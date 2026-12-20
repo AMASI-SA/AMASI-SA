@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Exact native ea66 source passed complete Linux CI50649184919 and Android97 production-profile Metro/Hermes export. Signed APK97 and actual in-place96-to97 update verified, user completed normal MFA. Talal new account UI observed; data awaits backend publication. Android fontScale,keyboard,pinch,protected proof and complete account acceptance remain pending. Original private RN Web390 forcedRTL screenshot is invalid as geometry acceptance; corrected private harness was stopped to release emulator memory.",
   "release_state": "A3/B3 immutable and pushed; candidate workflow50660465920 completed success. Git manifests/6critical hashes independently matched and intent-only relation validated. At18:09 official shared/app status now active for foreign actor codex-whatsapp-outreach-2537-20261220, source393c8e9c15cf805b80e3e712b66e753bdd223bfc, deployment2cd727749ec1e0f07e192942386af219e1664eca, runtime rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c, prepared2026-12-20T18:06:41.956094+00:00. No reviewedB PR/actual rehearsal while foreign lease active; lease preserved.",
-  "next_safe_action": "Wait for the current owner to finish publication/verification. Obtain fresh official/app active:false before reviewedB PR or actual Linux clean-clone adapter rehearsal and/app changes. Then exactB3 full CI, source-preserving merge, actual adapter, ownprepare/prepublish, onepublish,newer visible success,official3probes and inactive. Complete read-only ADB account acceptance and merge native411 exacthead09ad after final checks; deliver existing verified97. No financial actions.",
+  "next_safe_action": "Follow foreign publication until its lease closes; then fresh official/app active:false, create B3 DraftPR and run actual Linux clean-clone adapter/final checks. Finish existing50662038045, exact-source preserving merge, actual/app adapter, ownprepare/prepublish/singlepublish,new visible success,official3probes/inactive. Read outreach enabled/inflight state before subsequent deployment; do not change live settings or financial data. Reconnect existing user AVD when memory permits and complete native account acceptance; no new build or data clearing.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -48,7 +48,7 @@
   "implementation_checkpoint": "bd1a56981cfdf70628671ab9be42e4051b61420d",
   "source_integration": "Production advanced with guarded default-off WhatsApp outreach source and final reviewed intent. This source starts directly at reviewed J2cd727 and applies the unchanged courier-only patch from A2. No task/peer paths overlap. Outreach source and prior frozen A/B pairs remain preserved.",
   "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
-  "device_state": "User started AMASI-R5-Isolated/emulator-5554 and authorized ADB. Actual96->97 in-place update passed: sameUID10209,dataDir,firstInstallTime and synthetic marker retained, no clear/uninstall. User completed MFA normally. Read-only native UI acceptance is in progress; no production financial action. Actual current-month data requires this backend release. Original mismatched RN Web geometry evidence stays invalid; no visual pass inferred from it.",
+  "device_state": "Actual96-to97 in-place update proof and normal MFA remain verified. Emulator process later closed and adbdevices became empty; no clear/uninstall was performed. Last availableRAM1.66GiB, below isolated emulator startup guard; preserve existing AVD/login and reconnect/restart only when resources permit. Current Talal screenshot before shutdown showed new UI with Not Found because backend not yet deployed. Full fontScale/keyboard/proof/monthly native acceptance pending.",
   "previous_frozen_pairs": [
     {
       "source_a": "63446a503df8f8374a036bab90838e0f6c2ef13a",
@@ -94,5 +94,17 @@
     "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
     "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
     "state": "active; untouched"
-  }
+  },
+  "functional_ci": {
+    "id": 50662038045,
+    "head_sha": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
+    "state": "backend_contracts_in_progress; frontend/browser-mobile-visibility/canonical-worker jobs passed",
+    "environment": "isolated GitHub Actions real-Mongo Replica Set; no Production DB or provider calls"
+  },
+  "foreign_lease_owner_chat": {
+    "thread_id": "01a28b6a-3dff-7310-af93-b739068989be",
+    "title": "إصلاح عدم وصول كود واتساب",
+    "state": "Read-only chat progress confirms Emergent cloud build still running, messages/settings not activated. Follow via wait_threads; fresh official/app inactive proof remains required before our rehearsal. No message was sent to the other chat."
+  },
+  "native_pr_state": "PR411 renamed/re-described around final implementation; still draft, exacthead09ad47fc540b7c6093906db716029344a77f93bd all8applicablechecks passed and12scope skips. Runtime sourceea66 immutable. Actual integrated backend/native UI acceptance still pending."
 }
