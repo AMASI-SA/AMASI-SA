@@ -543,3 +543,24 @@ failures; owner-binding failures remain distinct. No source/security change
 is warranted from that check alone. Root requested a bounded two-minute
 Auth0-only read pause if the publisher can explicitly yield CUA; the
 coordinator acknowledged the request but has not yet granted a start time.
+
+## Publisher manual browser takeover pending; Auth0 pause declined
+
+The publisher explicitly declined the bounded Auth0 pause. The coordinator
+reports its lease prepared20:29:57Z and last successful prepublish20:40:40Z,
+but no Publish click/new deployment proof. These are delegated historical
+gate results, not a new Root Guard read or permission to reuse the lease.
+
+Root independently read the publisher chat's tool history and verified a
+successful requestUserTakeover('other') following markHandoff on its Portal
+tab. The publisher asks the owner to restore/open Code and return browser
+control. Manual takeover is pending; Root must make no CUA calls while that
+step is outstanding and must not operate Portal, Code or Auth0 during it.
+Root has made no browser or Production write in this inspection turn.
+
+The exact next dependency is the owner's requested browser restoration in the
+publisher chat, then that publisher's actual verified completion and explicit
+coordinated Auth0 window. A generic reconnect or Root chat continuation does
+not clear the foreign lease or establish that handoff. Administrative Auth0
+inspection remains incomplete; all completed evidence and pending grant checks
+are preserved in connector-scope-refresh-20261220.json.

@@ -77,6 +77,18 @@
     "bounded_auth0_read_pause_requested": true,
     "coordinator_has_granted_start_time": false
   },
+  "publisher_manual_handoff": {
+    "bounded_auth0_pause_declined": true,
+    "lease_prepared_utc_as_relayed": "2026-12-20T20:29:57Z",
+    "last_prepublish_utc_as_relayed": "2026-12-20T20:40:40Z",
+    "new_publish_or_verified_completion_reported": false,
+    "manual_takeover_api_success_confirmed_in_publisher_history": true,
+    "manual_takeover_pending": true,
+    "owner_browser_restoration_required_in_publisher_chat": true,
+    "root_cua_calls_during_takeover": false,
+    "foreign_lease_touched": false,
+    "auth0_administrative_inspection_complete": false
+  },
   "pending": [
     "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",
     "Prepare only the evidenced minimal scope/grant correction, preserve security boundaries and obtain action-time confirmation for a UI access expansion.",
