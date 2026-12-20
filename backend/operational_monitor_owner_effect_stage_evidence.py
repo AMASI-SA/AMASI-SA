@@ -12,8 +12,6 @@ import json
 import re
 from pathlib import Path
 
-from accounting_ledger_v2 import stage_evidence_fields
-
 SCHEMA = "mezan-monitor-owner-effect-stage-evidence-v1"
 HEX40 = re.compile(r"[a-f0-9]{40}\Z")
 HEX64 = re.compile(r"[a-f0-9]{64}\Z")
@@ -22,20 +20,16 @@ MAX_ROWS_PER_COLLECTION = 1_000_000_000
 
 # Actual source collections; no full documents, IDs, amounts, receipts,
 # banking references, credentials, or customer/supplier names in the handoff.
-PROTECTED = (
-    "mezan_supplier_invoices_v2",
-    "mezan_supplier_receiving_sessions_v1",
-    *stage_evidence_fields(include_audit=True),
-    "financial_movements",
-    "general_ledger",
-    "account_transactions",
-    "accounts",
-    "operational_balance_states_v1",
-    "operational_balance_receipts_v1",
-    "operational_balance_operation_claims_v1",
-    "operational_accounting_monitor_headers_v1",
-    "operational_accounting_monitor_items_v1",
-)
+# The offline report format must be usable without Mongo or accounting imports.
+def snapshot_fields(report):
+    contract = Path(__file__).with_name("owner_stage_snapshot_fields_v1.json")
+    fields = json.loads(contract.read_text(encoding="utf-8"))[report]
+    if not fields or len(set(fields)) != len(fields):
+        raise ValueError("invalid stage snapshot contract")
+    return tuple(fields)
+
+
+PROTECTED = snapshot_fields("owner_effect")
 TOP = frozenset({
     "schema", "candidate_sha", "accounting_base_sha", "environment",
     "synthetic_only", "production_contacted", "readonly_capture_attested",

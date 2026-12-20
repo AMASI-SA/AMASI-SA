@@ -10,34 +10,11 @@ import argparse
 import json
 from pathlib import Path
 
-from accounting_ledger_v2 import stage_evidence_fields
-
 import operational_monitor_owner_effect_stage_evidence as base
 
 SCHEMA = "mezan-monitor-owner-manual-courier-stage-evidence-v1"
 MAX_BYTES = base.MAX_BYTES
-PROTECTED = (
-    "store_delivery_payment_reviews",
-    "store_delivery_receipts",
-    "operational_driver_review_events_v1",
-    "store_delivery_collections",
-    "store_delivery_assignments",
-    "unified_orders",
-    "operational_balance_states_v1",
-    "operational_balance_receipts_v1",
-    "operational_balance_operation_claims_v1",
-    "operational_driver_bank_files_v1",
-    "operational_driver_bank_movements_v1",
-    "operational_driver_bank_imports_v1",
-    "mz2_daily_movements",
-    "mz2_daily_movement_files",
-    "accounting_source_files",
-    *stage_evidence_fields(include_audit=False),
-    "general_ledger",
-    "accounts",
-    "operational_accounting_monitor_headers_v1",
-    "operational_accounting_monitor_items_v1",
-)
+PROTECTED = base.snapshot_fields("manual_courier")
 TOP_FIELDS = base.TOP
 OWNER_FIELDS = base.OWNER_FIELDS | frozenset({
     "receipt_review_permission_checked", "revoked_receipt_permission_denied",
