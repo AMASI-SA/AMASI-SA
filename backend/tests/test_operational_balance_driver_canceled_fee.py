@@ -73,7 +73,8 @@ def test_canceled_before_delivery_has_no_native_fee_or_driver_action(mode):
 @pytest.mark.parametrize("fault", ["unconfirmed", "fee_fact", "earning_proof", "party", "currency",
     "current_earning_amount", "current_assignment_order", "duplicate_positive", "expected",
     "business_date_missing", "business_date_before_opening", "business_date_mismatch", "payment_total",
-    "payment_party", "payment_currency", "payment_overallocation", "payment_fee"])
+    "payment_party", "payment_currency", "payment_overallocation", "payment_fee", "partial_settlement",
+    "kind_transfer", "kind_correction", "kind_wallet_funding", "kind_unknown", "payment_account_scope"])
 def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
     data = native_delivery()
     prior = calculate(data)
@@ -99,6 +100,9 @@ def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
         elif fault == "payment_party": payment["party_id"] = "other-driver"
         elif fault == "payment_currency": payment["currency"] = "USD"
         elif fault == "payment_fee": payment["actual_fee_amount"] = "1.00"
+        elif fault == "payment_account_scope": payment["settlement_scope"] = "account"
+        elif fault == "partial_settlement": payment.update(kind="settlement", amount="20.00")
+        elif fault.startswith("kind_"): payment["kind"] = fault.removeprefix("kind_")
         else:
             payment["amount"] = payment["allocations"][0]["amount"] = "20.00"
         prior["movements"] = [payment]
@@ -106,6 +110,28 @@ def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
     before = deepcopy((prior, data))
     result = calculate(data, prior)
     assert driver_reviews(result)
+    assert result["movements"] == prior["movements"] and result["openings"] == prior["openings"]
+    assert (prior, data) == before
+
+
+@pytest.mark.parametrize("dated", [True, False])
+@pytest.mark.parametrize("kind", ["settlement", "collection", "refund"])
+def test_saved_cash_allocation_kinds_keep_the_same_recorded_fee(kind, dated):
+    # The original Movement writer accepts these allocated cash kinds; transfer,
+    # correction and wallet funding have separate scopes and cannot pay a driver fee.
+    data = native_delivery(dated=dated)
+    prior = calculate(data)
+    prior["movements"] = [{"id": "original-cash-allocation", "kind": kind, "direction": "outgoing",
+        "party_type": "store_driver", "party_id": "driver", "currency": "SAR", "amount": "10.00",
+        "actual_fee_amount": "0.00",
+        "allocations": [{"obligation_id": "shipping:100:base_shipping", "amount": "10.00"}]}]
+    cancel(data, "inactive")
+    before = deepcopy((prior, data))
+    result = calculate(data, prior)
+    assert driver_reviews(result) == []
+    assert fee_total(result) == 10
+    assert result["engine"]["facts"] == prior["engine"]["facts"]
+    assert result["engine"]["obligations"]["shipping:100:base_shipping"] == prior["engine"]["obligations"]["shipping:100:base_shipping"]
     assert result["movements"] == prior["movements"] and result["openings"] == prior["openings"]
     assert (prior, data) == before
 

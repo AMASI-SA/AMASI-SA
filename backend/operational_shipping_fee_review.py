@@ -166,8 +166,11 @@ class DriverEarnings:
             # rescan every payment and allocation for every individual order.
             counts = Counter(v.get("obligation_id") for v in allocations)
             try:
-                allocations_fit = (amount(m.get("amount")) > 0
-                    and sum((amount(v["amount"]) for v in allocations), Decimal(0)) <= amount(m["amount"]))
+                total_allocated = sum((amount(v["amount"]) for v in allocations), Decimal(0))
+                payment_amount = amount(m.get("amount"))
+                allocations_fit = (payment_amount > 0
+                    and total_allocated <= payment_amount
+                    and (m.get("kind") != "settlement" or total_allocated == payment_amount))
             except (ValueError, ArithmeticError, TypeError, KeyError):
                 allocations_fit = False
             for allocation in allocations:
@@ -181,8 +184,11 @@ class DriverEarnings:
                     # as an advance. Only provider/POS settlements can add an
                     # actual fee; it cannot inflate a driver fee allocation.
                     valid = (allocations_fit and allocated > 0 and counts[key] == 1
-                        and m.get("kind") == "payment" and m.get("direction") == "outgoing"
+                        and m.get("kind") in {"payment", "collection", "refund", "settlement"}
+                        and m.get("direction") == "outgoing"
+                        and m.get("settlement_scope") != "account"
                         and amount(m.get("actual_fee_amount", 0)) == 0
+                        and target.get("kind") == "shipping" and target.get("direction") == "payable"
                         and m.get("party_type") == target.get("party_type") == "store_driver"
                         and m.get("party_id") == target.get("party_id")
                         and m.get("currency") == target.get("currency") == "SAR")
