@@ -145,7 +145,7 @@
   },
   "owner_balance_report_hold": {
     "active": true,
-    "report_source": "Original owner messages read in the publisher chat; a registered driver was named but numeric before/after amounts were not supplied",
+    "report_source": "Original later owner clarifications now supply displayed before/after amounts and a separate earlier staff-versus-driver difference. Values are preserved privately, not published. Exact cents, matching timestamps and the actual current Native DTO remain unverified; no duplicate question sent.",
     "no_new_publish_activation_financial_write": true,
     "rollback_restore_or_lease_abort": false,
     "manual_takeover_pending": true,
@@ -165,6 +165,21 @@
     },
     "bounded_source_review": "The c273 booked canceled-driver-fee shortcut is guarded by exact prior identity/money/date/evidence/allocation checks. Existing tests assert exact obligation/fact/movement preservation; this is not a reproduction or dismissal of the live balance report. No patch or redundant test rerun.",
     "owner_report_root_cause": "not determined",
+    "source_account_trace": {
+      "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+      "driver_app_route": "/api/store-delivery/app/accounts/summary",
+      "owner_route_template": "/api/store-delivery/settlements/driver/{driver_id}/summary",
+      "shared_totals": "store_delivery_settlement_routes._totals -> operational_driver_account_read.read_accounts",
+      "net_basis": "Canonical outstanding_receivable minus outstanding_payable, including openings and reserved noncash responsibilities",
+      "cash_basis": "Separate COD cash less remitted; not the account-net field",
+      "required_sources_beyond_movement_pages": ["driver_payment_review_facts", "engine.obligations", "engine.delivery_register", "validated settlement links"],
+      "same_live_values_or_current_cause_verified": false,
+      "evidence_method": "Read exact accepted source A393 with git show; no access to a driver session and no CUA/API call or auth change",
+      "manual_takeover_still_pending": true,
+      "timing_confirmed_by_publisher": "Root continue is not a return of manual control in publisher chat. No new CUA window; further timing requests deferred until that condition changes.",
+      "private_comparison_projection_sha256": "45fec939285213a4a79add2866dd84f79d883edad1c6093b15ea0c86923db2f0",
+      "decision": "Keep both the temporal change and earlier cross-app difference separate. A historical rejected-receipt sum is a hypothesis, not proof of the current financial delta. Inspect the original owner Native summary after control return; do not fabricate a balancing movement."
+    },
     "next_safe_action": "Keep publication held. After user returns manual control and the publisher explicitly coordinates a read-only CUA window, compare the actual Native driver view with stored movements, earned fees and pending/rejected collection responsibilities. Pure GET diagnosis may precede new publication while respecting the owner's lease; no refresh, payment, receipt approval, restore, balance adjustment or lease abort. Do not create a circular requirement to publish before investigating the report."
   },
   "production_changed_by_this_perf_task": false,
