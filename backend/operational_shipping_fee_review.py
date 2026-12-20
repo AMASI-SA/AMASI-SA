@@ -166,10 +166,10 @@ class DriverEarnings:
             # rescan every payment and allocation for every individual order.
             counts = Counter(v.get("obligation_id") for v in allocations)
             try:
-                balanced = (amount(m.get("amount")) > 0
-                    and sum((amount(v["amount"]) for v in allocations), Decimal(0)) == amount(m["amount"]))
+                allocations_fit = (amount(m.get("amount")) > 0
+                    and sum((amount(v["amount"]) for v in allocations), Decimal(0)) <= amount(m["amount"]))
             except (ValueError, ArithmeticError, TypeError, KeyError):
-                balanced = False
+                allocations_fit = False
             for allocation in allocations:
                 key = allocation.get("obligation_id")
                 if not isinstance(key, str) or not key.startswith("shipping:"):
@@ -177,8 +177,12 @@ class DriverEarnings:
                 try:
                     allocated = amount(allocation.get("amount"))
                     target = self.state.get("obligations", {}).get(key) or {}
-                    valid = (balanced and allocated > 0 and counts[key] == 1
+                    # The native payment writer retains an unallocated remainder
+                    # as an advance. Only provider/POS settlements can add an
+                    # actual fee; it cannot inflate a driver fee allocation.
+                    valid = (allocations_fit and allocated > 0 and counts[key] == 1
                         and m.get("kind") == "payment" and m.get("direction") == "outgoing"
+                        and amount(m.get("actual_fee_amount", 0)) == 0
                         and m.get("party_type") == target.get("party_type") == "store_driver"
                         and m.get("party_id") == target.get("party_id")
                         and m.get("currency") == target.get("currency") == "SAR")

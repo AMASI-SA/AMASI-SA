@@ -1,5 +1,6 @@
 """Canceling a sale cannot reopen an already recorded native delivery fee."""
 from copy import deepcopy
+from decimal import Decimal
 
 import pytest
 
@@ -72,7 +73,7 @@ def test_canceled_before_delivery_has_no_native_fee_or_driver_action(mode):
 @pytest.mark.parametrize("fault", ["unconfirmed", "fee_fact", "earning_proof", "party", "currency",
     "current_earning_amount", "current_assignment_order", "duplicate_positive", "expected",
     "business_date_missing", "business_date_before_opening", "business_date_mismatch", "payment_total",
-    "payment_party", "payment_currency", "payment_overallocation"])
+    "payment_party", "payment_currency", "payment_overallocation", "payment_fee"])
 def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
     data = native_delivery()
     prior = calculate(data)
@@ -97,6 +98,7 @@ def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
         if fault == "payment_total": payment["allocations"][0]["amount"] = "11.00"
         elif fault == "payment_party": payment["party_id"] = "other-driver"
         elif fault == "payment_currency": payment["currency"] = "USD"
+        elif fault == "payment_fee": payment["actual_fee_amount"] = "1.00"
         else:
             payment["amount"] = payment["allocations"][0]["amount"] = "20.00"
         prior["movements"] = [payment]
@@ -104,6 +106,27 @@ def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
     before = deepcopy((prior, data))
     result = calculate(data, prior)
     assert driver_reviews(result)
+    assert result["movements"] == prior["movements"] and result["openings"] == prior["openings"]
+    assert (prior, data) == before
+
+
+@pytest.mark.parametrize("dated", [True, False])
+def test_payment_remainder_stays_on_account_after_canceled_native_delivery(dated):
+    from test_operational_driver_pending_receipts import driver
+    data = native_delivery(dated=dated)
+    prior = calculate(data)
+    receivable = Decimal(driver(prior)["outstanding_receivable"])
+    prior["movements"] = [{"id": "fee-and-advance", "kind": "payment", "direction": "outgoing",
+        "party_type": "store_driver", "party_id": "driver", "currency": "SAR", "amount": "20.00",
+        "allocations": [{"obligation_id": "shipping:100:base_shipping", "amount": "10.00"}]}]
+    cancel(data, "inactive")
+    before = deepcopy((prior, data))
+    result = calculate(data, prior)
+    assert driver_reviews(result) == []
+    assert driver(result)["outstanding_payable"] == "0.00"
+    assert Decimal(driver(result)["outstanding_receivable"]) == receivable + Decimal("10.00")
+    assert result["engine"]["obligations"]["shipping:100:base_shipping"] == prior["engine"]["obligations"]["shipping:100:base_shipping"]
+    assert result["engine"]["facts"] == prior["engine"]["facts"]
     assert result["movements"] == prior["movements"] and result["openings"] == prior["openings"]
     assert (prior, data) == before
 
