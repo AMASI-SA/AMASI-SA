@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T20:43:26.617242+00:00",
+  "checkpoint_at": "2026-12-20T20:45:52.740258+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -37,12 +37,12 @@
   },
   "actual_adapter_started": true,
   "lease_created": true,
-  "new_publication_started": false,
+  "new_publication_started": "unconfirmed_no_start_receipt_observed",
   "new_production_deploy_changed": false,
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Retain exact owned lease and shared window. Restore UI, inspect actual publication state before any further final click. If no start, rerun fresh prepublish immediately before one confirmed request. Try supported longer locator operation deadline for slow browser. No live write/activation/claim of successful publish. Do not abort a potentially started publish without actual evidence.",
+  "next": "Request documented browser takeover for opening/restoring Code only, then user returns control. Before any further final action inspect actual deployment state and own lease; never reuse historical prepublish as current. If no start, fresh prepublish directly before one confirmed publish. No other chat may prepare/clear this lease or use CUA until explicit coordination. No Live cap/token/send activation.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -128,6 +128,12 @@
     "code_11": "Root-owned Terminal2 fresh prepublish final-2 succeeded and returned prompt; protected Terminal1/Untitled1 untouched",
     "code_14": "New fallback editor failed to load; no terminal commands",
     "portal_13": "Original reviewed domain/free publish dialog; final click success unconfirmed",
-    "portal_9": "Sameproject latest event still old5a8/21:25 on last successful read; Republish-dialog attempt timed out, no final action here"
-  }
+    "portal_9": "Sameproject latest event still old5a8/21:25 on last successful read; Republish-dialog attempt timed out, no final action here",
+    "latest": "Existing Portal9/13 actions/reads fail intermittently with focus/dispatch deadlines; fresh Portal creation also failed webview attachment. Code11RootTerminal2 last executed final-2 prepublish successfully. No new publication start/completion observed. Supported manual recovery required before further commands/clicks."
+  },
+  "manual_recovery_required": true,
+  "new_publication_completion_observed": false,
+  "official_new_verify_started": false,
+  "lease_closed": false,
+  "last_owned_lease_gate": "20:40:40.455085Z prepublish ready true; no later actual guard status available"
 }
