@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20 21:44:33 UTC",
+  "checkpoint_at": "2026-12-20 21:51:37 UTC",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Official full verifier196349 is RUNNING with no overall launcher cutoff; never restart/kill/status/prepare in parallel. Parent196348 will save completed receipt/hash, exact A27/Dc6/RGe851/3 checks and then run status sequentially, recording active:false only if actually returned. Root pauses CUA focus for owner emulator-login-only window after explicit coordination; no other CUA/guard/app/financial/outreach changes. Printing/account timeout remains open for later read-only functional acceptance, no balance diagnosis claimed from deployment proof.",
+  "next": "Same unbounded official verifier196349 remains active, read I/O advanced from168734399 at21:47:54Z to255024719 at21:50:53Z; no result yet, not a verified-probe count. Parent handles final sequential status. Root has regained focus after publisher explicitly ended manual emulator-login window. Monitor only marker/process/receipt from owned Terminal4; NO parallel guard/status/restart or shared source/financial/activation write. Wait full receipt3/exactidentity/inactive, then final handoff.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -235,6 +235,24 @@
     "completed_summary": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-verify-completed.json",
     "post_verify_status_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-status-after-verify.json",
     "post_verify_status_sequential_only": true,
-    "no_parallel_guard": true
+    "no_parallel_guard": true,
+    "latest_read": {
+      "observed_at": "2026-12-20T21:50:53.387270+00:00",
+      "verifier_pid": 196349,
+      "verifier_exists": true,
+      "launcher_exists": true,
+      "rchar": 255024719,
+      "syscr": 86202,
+      "prior_rchar_214754": 168734399,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "completed_summary_exists": false
+    }
+  },
+  "emulator_login_focus_window": {
+    "returned_explicitly_by_publisher": true,
+    "owner_reported_home_screen": true,
+    "root_did_not_read_financial_accounts_or_print": true,
+    "root_browser_monitoring_resumed": true
   }
 }
