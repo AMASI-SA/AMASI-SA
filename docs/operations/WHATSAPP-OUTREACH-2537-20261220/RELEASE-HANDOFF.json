@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T20:25:34.727709+00:00",
+  "checkpoint_at": "2026-12-20T20:28:03.795353+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -35,14 +35,14 @@
       "sha256": "0699bc4fd2f51bd76e0593f3d0db4ed206dd7cb78bf0594668aedc4012d3222c"
     }
   },
-  "actual_adapter_started": false,
+  "actual_adapter_started": true,
   "lease_created": false,
   "new_publication_started": false,
   "new_production_deploy_changed": false,
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Run actual configured adapter retry on exactMc6 using unique root-2 log, then inspect materialized identity/proof. No lease until successful rehearsal. Frozen source/guard/env unchanged; no new deployed proof or Live activation.",
+  "next": "Own prepare actor codex-whatsapp-unified-2547-20261220 with python -B (unchanged guard), then prepublish immediately before one UI Publish changes. Portal reviewed correct project/domain/free republishes; current latest100th/2bd653f. Require newer green completion and full official verify3/statusfalse before any Live activation. No other CUA/guard owner.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -74,5 +74,22 @@
     "tracked_source_unchanged": true,
     "path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-preserved-bytecode",
     "manifest_sha256": "7831eacf7ebb6997d0b5dde93de4ef2f455963fbfa2d68393d9d8b53a7cca656"
+  },
+  "actual_adapter_success": {
+    "started_at": "2026-12-20T20:26:24.778171+00:00",
+    "finished_at": "2026-12-20T20:27:33.682966+00:00",
+    "exit_code": 0,
+    "seconds": 68.9,
+    "configured_command": "cd frontend && REACT_APP_BACKEND_URL=<reviewed-public-origin> yarn build",
+    "source_a": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "deployment_d": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "runtime_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+    "frontend_package_files": 1884,
+    "isolated_runtime_artifact_verified": true,
+    "frontend_package_tree_sha256": "32346bbe6656313433e72702328f5dbc31968a127c5d2d58c9bfdedc16fb9ea0",
+    "log_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/adapter-c6a40a9a-root-2.log",
+    "log_sha256": "32aa19929ec3226ad6a739c1695acbdc6184ecece32d4e0b2a2de9771e88ea56",
+    "result_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/adapter-c6a40a9a-root-2-result.json",
+    "result_sha256": "835a0b5e5628b5196c1304e26f273147a7bc2f39358691f0e716b4919bdc63bd"
   }
 }
