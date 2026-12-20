@@ -104,6 +104,18 @@
     "financial_data_read_or_written_by_root_this_turn": false,
     "browser_restore_guard_or_foreign_lease_action_by_root": false
   },
+  "publication_only_authorization_restored": {
+    "client_date_asia_riyadh": "2026-12-21",
+    "owner_approval_verified_by_coordinator": true,
+    "scope": "Publish frozen bundle for statement printing and review only",
+    "balance_investigation_continues": true,
+    "financial_activation_and_sending_restrictions_continue": true,
+    "duplicate_publication_approval_requested": false,
+    "manual_browser_control_returned": false,
+    "root_cua_or_live_window_granted": false,
+    "new_verified_publication_or_fresh_lease_state_received": false,
+    "root_production_or_browser_actions": false
+  },
   "pending": [
     "Wait for returned manual browser control and an explicit coordinated handoff with a safe current lease state. Require completion proof if a new publication occurred; do not operate or close the publisher's window on its behalf.",
     "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",

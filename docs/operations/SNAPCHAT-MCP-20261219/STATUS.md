@@ -587,3 +587,18 @@ publisher instead closes its unstarted window, do not invent a need to publish
 merely to unblock an Auth0 read. Root must not close or restore that window on
 its behalf. Administrative Auth0 inspection and Live binding remain pending;
 no additional generic reconnect is requested from the owner.
+
+## Publication-only authorization restored — 2026-12-21 Asia/Riyadh
+
+The coordinator independently verified the owner's newer approval in the
+publisher chat to publish the frozen bundle for statement printing/review.
+Only the publication hold was lifted. The balance investigation and limits
+on financial actions, activation and sending remain in force. This relayed
+authorization is not a new Root deployment instruction or authority over the
+publisher's lease, and no duplicate publication approval is requested.
+
+Manual takeover still has not returned according to the publisher; no CUA or
+Live window, newer GREEN/verify/statusfalse or fresh lease state was handed
+to Root. Auth0 administrative reads and Live binding therefore remain pending.
+Root has made no browser, grant, environment, source, lease or Production write.
+Await the explicit safe handoff; do not restore/abort or publish on its behalf.
