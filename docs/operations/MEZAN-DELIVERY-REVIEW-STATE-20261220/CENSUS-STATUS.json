@@ -2,10 +2,10 @@
   "task_id": "MEZAN-DELIVERY-REVIEW-STATE-20261220",
   "status_branch_only_never_merge": true,
   "source_pr": 2533,
-  "verified_source_head": "9756458455a9c04a9c81d6b9a3970de1601ff547",
+  "verified_source_head": "d8556d503051250dd0232f836d1e8d1134143c79",
   "status_branch": "codex/delivery-review-census-status-20261220",
   "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
-  "phase": "Full population verified; per-order current-source reconciliation in progress",
+  "phase": "Complete native census and local source verification; exact-head CI and release pending",
   "native_saved_snapshot_as_of": "2026-12-20T12:41:18.038571+00:00",
   "population": {
     "driver_identities": 11,
@@ -13,9 +13,19 @@
     "distinct_review_orders": 62,
     "unidentified_references": 0,
     "completed_first_resource_pages": [8, 8, 8, 2],
-    "completed_first_resource_distinct_orders": 26
+    "completed_first_resource_distinct_orders": 26,
+    "actual_native_pages": 12,
+    "current_order_statuses_checked": 62,
+    "in_transit": 15,
+    "in_transit_active_assignments_matched": 14,
+    "missing_active_driver_binding": 1,
+    "canceled": 23,
+    "delivered_provider_statement_reviews": 18,
+    "delivered_fee_evidence_reviews": 3,
+    "delivered_rejected_receipt_reviews": 3
   },
-  "evidence": "Actual authenticated native GET summary and all four native review pages of the first resource; canonical current-order MCP reads continue. Private evidence retains the order-level details; no customer/order/driver records are committed.",
+  "evidence": "Actual authenticated native summary and all 12 review pages share one saved as-of and reconcile 62 unique identified orders. Every current status was read through canonical MCP/native lookup. Five complete active-driver lists independently match 14 ongoing orders and show the remaining binding absent. Original December 16 observer-only proof accepts all three rejected receipt provenance chains and their sealed original rejection decisions; financial fingerprint unchanged. Ten of the current 18 provider-review cases exist as review cases in that older snapshot and all ten project outside driver scope. This is explicitly not proof that the older snapshot contains all current reviews. Private evidence retains per-order details and owner executor clarifications; no customer/order/driver records are committed.",
+  "verified_source_behavior": "Source PR2533 separates status/payment/delivery reviews, excludes internal carrier completion and unrelated courier dispatch checks, preserves earned fees, accepts matching rejection/resubmission provenance without approval, and gives specific assignment/receipt/earning guidance. 315 backend cases PASS using a dedicated disposable real Mongo replica set; 9 rendered frontend cases PASS. Zero skipped/deselected backend cases. Official source-base resolver accepts exact reviewed J1575 and no intent event exists in J..source head.",
   "findings_in_progress": [
     "Current in-transit deliveries can carry unrelated courier validation warnings",
     "Canceled cases can retain fee warnings, including inactive-shipment warnings requiring separate admission analysis",
@@ -25,10 +35,10 @@
   "limits": [
     "Do not treat historical archive rows as current production facts",
     "The population is the native pending-review set, not all deliveries or a complete ledger certification",
-    "Finish the other five resources and verify all actual status fields before reporting a complete classification",
+    "Complete census covers all current review resources, but remaining genuine source conflicts require original authorized workflows; owner clarifications do not manufacture delivery dates or native earning rows",
     "Preserve earned fees, receipt evidence, provider exceptions and the opening cutoff; do not clear reviews or invent evidence"
   ],
   "production_changed_by_this_task": false,
-  "deployment": "No lease or /app/Live mutation. Snapchat publisher retains the active window until newer GREEN + official verify3 + actual statusfalse handoff.",
-  "next_safe_action": "Read all remaining native resource pages, reconcile current canonical order statuses and source evidence, then add focused regressions/fixes on the source PR branch. Do not merge this status branch."
+  "deployment": "No lease or /app/Live mutation by this task. Snapchat handed the next window back after newer GREEN/verify3/actual statusfalse. Current IAB Code link cannot reconnect and Portal is loading; request only the current Code URL through the already authorized coordination chat. Do not infer current guard state from the prior handoff.",
+  "next_safe_action": "Finish exact-head source CI/review, normal source-only merge, build actual merge A with official J1575, freeze new intent-only B, then follow protocol v5. Independently read actual guard before /app changes. Restore cloud UI access through the current Code/Portal, without another publisher's lease or bypass. Do not merge this status branch."
 }
