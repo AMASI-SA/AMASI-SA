@@ -1,0 +1,19 @@
+{
+  "task_id": "COURIER-MONTHLY-UNIFIED-20261219",
+  "authorization": "User explicitly requested completion of the agreed fixes and publication of the latest unified APK; Play Protect investigation is deferred.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-monthly-unified-20261219",
+  "base_sha": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
+  "integrated_supplier_source": "c3884ca2ac380a75b8aae938a61713bb04602b8e",
+  "integrated_supplier_commit": "0dc0c9491e",
+  "native_repository": "AMASI-SA/amasi-mobile",
+  "native_branch": "codex/courier-monthly-unified-20261219",
+  "state": "integration_baseline_verified_monthly_slice_next",
+  "contract": "CONTRACT.md",
+  "verification": "Fresh integrated baseline: python -m pytest -q tests/test_native_supplier_received_regressions.py --tb=short --disable-warnings exited0,10 passed,6 warnings,9.27s. Native statement transport/calendar/print/share UI contracts also passed. No monthly-account or review feature is claimed implemented.",
+  "production_changed": false,
+  "financial_writes": false,
+  "release_lease_created": false,
+  "apk_submitted": false,
+  "next_safe_action": "Preserve this verified baseline remotely, then implement the canonical monthly read/archive seam and its native consumer before review mutations. Follow fresh protocol-v5 source/intent/adapter/lease/production gates before shipping."
+}
