@@ -1,0 +1,34 @@
+{
+  "task_id": "MEZAN-DELIVERY-REVIEW-STATE-20261220",
+  "status_branch_only_never_merge": true,
+  "source_pr": 2533,
+  "verified_source_head": "9756458455a9c04a9c81d6b9a3970de1601ff547",
+  "status_branch": "codex/delivery-review-census-status-20261220",
+  "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
+  "phase": "Full population verified; per-order current-source reconciliation in progress",
+  "native_saved_snapshot_as_of": "2026-12-20T12:41:18.038571+00:00",
+  "population": {
+    "driver_identities": 11,
+    "drivers_with_reviews": 6,
+    "distinct_review_orders": 62,
+    "unidentified_references": 0,
+    "completed_first_resource_pages": [8, 8, 8, 2],
+    "completed_first_resource_distinct_orders": 26
+  },
+  "evidence": "Actual authenticated native GET summary and all four native review pages of the first resource; canonical current-order MCP reads continue. Private evidence retains the order-level details; no customer/order/driver records are committed.",
+  "findings_in_progress": [
+    "Current in-transit deliveries can carry unrelated courier validation warnings",
+    "Canceled cases can retain fee warnings, including inactive-shipment warnings requiring separate admission analysis",
+    "Delivered cases can carry provider statement identity/total/overlap exceptions incorrectly attributed to the driver",
+    "One inspected delivered case has a native fee-evidence conflict; historical archive shows an assignment price but no matching earning row, requiring fresh source verification"
+  ],
+  "limits": [
+    "Do not treat historical archive rows as current production facts",
+    "The population is the native pending-review set, not all deliveries or a complete ledger certification",
+    "Finish the other five resources and verify all actual status fields before reporting a complete classification",
+    "Preserve earned fees, receipt evidence, provider exceptions and the opening cutoff; do not clear reviews or invent evidence"
+  ],
+  "production_changed_by_this_task": false,
+  "deployment": "No lease or /app/Live mutation. Snapchat publisher retains the active window until newer GREEN + official verify3 + actual statusfalse handoff.",
+  "next_safe_action": "Read all remaining native resource pages, reconcile current canonical order statuses and source evidence, then add focused regressions/fixes on the source PR branch. Do not merge this status branch."
+}
