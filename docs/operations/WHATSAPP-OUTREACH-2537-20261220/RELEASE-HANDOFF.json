@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:20:40.465546+00:00",
+  "checkpoint_at": "2026-12-20T23:22:50.035486+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Read adapter-1 result after natural completion. On failure inspect actual output without bypass. On success verify exact frozen identity and package/proof before own prepare. No newlease/publication/setting/customer send yet.",
+  "next": "Recheck private originals then own prepare on935/Aed/RG5ade, fresh prepublish immediately before one UI publish. Observe newer explicit success and run unchanged full official verify with three internal probes, unbounded launcher, then sequential status inactive. No live outreach settings or send before proof.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": false,
     "lease_created": false,
-    "next": "Read adapter-1 result after natural completion. On failure inspect actual output without bypass. On success verify exact frozen identity and package/proof before own prepare. No newlease/publication/setting/customer send yet.",
+    "next": "Recheck private originals then own prepare on935/Aed/RG5ade, fresh prepublish immediately before one UI publish. Observe newer explicit success and run unchanged full official verify with three internal probes, unbounded launcher, then sequential status inactive. No live outreach settings or send before proof.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -427,10 +427,22 @@
       "proof_sha256": "b5745ce86e68653c87420332a52cd4b1823f0b167e7ec09f295cc650cddf3b73"
     },
     "actual_adapter": {
-      "state": "launched_without_lease",
+      "state": "passed",
       "log_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/adapter-1.log",
       "result_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/adapter-1-result.json",
-      "result_not_yet_read": true
+      "result_not_yet_read": false,
+      "exit_code": 0,
+      "seconds": 70.25,
+      "finished_at": "2026-12-20T23:21:29.467850+00:00",
+      "log_sha256": "381b96c540925d28441d6b6a8484dd35bc9d6c02a426f76bc2d056420d8b171e",
+      "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
+      "runtime_id": "rg5-5ade68c167f79a4c9beed9f439106a922436a134df4c7a735d099ff79b464560",
+      "frontend_artifact_tree": "bc4355fd47ffb322560d78185e8db8ea11be2ecf167e08c1b1cfab977bf7639a",
+      "frontend_package_files": 1884,
+      "frontend_package_tree": "602bd130ad679fdd33ae8eac7329178fd5a50e22a7082f635ee782766a6396fb",
+      "backend_package_files": 1709,
+      "backend_package_tree": "ee45c0b12e6692ab8224215cbcc77271385a5f175eb430d05fa1efc59a056c8f",
+      "isolated_health_identity_json_routes_verified": true
     }
   }
 }
