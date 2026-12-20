@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T20:45:52.740258+00:00",
+  "checkpoint_at": "2026-12-20T20:59:25.305417+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Request documented browser takeover for opening/restoring Code only, then user returns control. Before any further final action inspect actual deployment state and own lease; never reuse historical prepublish as current. If no start, fresh prepublish directly before one confirmed publish. No other chat may prepare/clear this lease or use CUA until explicit coordination. No Live cap/token/send activation.",
+  "next": "Hold new publication clicks, activation and financial writes pending courier-balance read-only diagnosis. User manual browser recovery still pending; no CUA until explicit return. After return inspect actual publication and exact owned lease before deciding next step. Do not interrupt a deployment if started, do not repeat, rollback, restore balances or abort merely because of report. Preserve A/B/D/source/env/lease.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -135,5 +135,27 @@
   "new_publication_completion_observed": false,
   "official_new_verify_started": false,
   "lease_closed": false,
-  "last_owned_lease_gate": "20:40:40.455085Z prepublish ready true; no later actual guard status available"
+  "last_owned_lease_gate": "20:40:40.455085Z prepublish ready true; no later actual guard status available",
+  "publication_hold": {
+    "active": true,
+    "reason": "Owner reported inconsistent courier balances via authorized publisher chat",
+    "source_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
+    "new_clicks_activation_financial_writes_stopped": true,
+    "rollback_restore_abort_performed": false,
+    "manual_browser_takeover_still_pending": true,
+    "no_running_new_verifier_observed": true
+  },
+  "read_only_release_during_hold": {
+    "tool": "mezan_finance_manifest",
+    "revision": 18456,
+    "read_only": true,
+    "balance_recalculated": false,
+    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+    "boot_started_at": "2026-12-20T19:39:44.965294+00:00",
+    "verified_identity_available": true,
+    "native_logical_state_verified": false,
+    "scope": "storage_manifest",
+    "limits": "One read-only response from old running identity; does not prove every replica, absence of publication dispatch, or correctness/currentness of courier balances."
+  }
 }
