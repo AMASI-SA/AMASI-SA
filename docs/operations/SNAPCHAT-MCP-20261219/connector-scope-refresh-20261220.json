@@ -52,6 +52,19 @@
     "current_rbac_and_owner_client_grants_inspected": false,
     "coordinated_auth0_read_only_window_requested": true
   },
+  "public_auth0_inspection": {
+    "issuer_discovery_get_exit": 0,
+    "issuer_matches_resource_metadata": true,
+    "authorization_and_token_endpoints_present": true,
+    "standard_oidc_scopes_advertised": true,
+    "working_custom_google_product_scopes_also_absent_from_oidc_list": true,
+    "oidc_scope_list_used_to_diagnose_custom_scope_absence": false,
+    "auth0_provisioning_action_or_client_grant_source_found_in_searched_paths": false,
+    "searched_paths": [".github", "scripts", "docs", "backend"],
+    "administrative_settings_inspection_complete": false,
+    "cua_opened_during_publisher_window": false,
+    "explicit_admin_window_deferred_until_publisher_verified_handoff": true
+  },
   "pending": [
     "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",
     "Prepare only the evidenced minimal scope/grant correction, preserve security boundaries and obtain action-time confirmation for a UI access expansion.",

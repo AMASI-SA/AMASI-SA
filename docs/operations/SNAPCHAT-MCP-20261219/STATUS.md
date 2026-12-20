@@ -513,3 +513,21 @@ Root requested a short, explicitly coordinated Auth0 read-only CUA window at
 the publisher's next suitable pause or final handoff. No grant or Live write
 was included in that request. Continue the tenant/client inspection there;
 do not alter RBAC or substitute permissions claims to bypass required scopes.
+
+## Requested Auth0 inspection: public checks complete, admin window pending
+
+On the owner's next explicit inspection request, Root rechecked the shared
+window. Publishing2547 was handed to the WhatsApp publisher before its lease;
+the coordinator explicitly deferred both monitoring and Auth0 CUA until the
+actual newer GREEN + official verify3 + actual statusfalse handoff. Root has
+not opened CUA or relied on a historical inactive lease result in this step.
+
+The public issuer discovery GET succeeded and matches the configured issuer,
+authorization endpoint and token endpoint. It advertises standard OIDC scopes,
+omitting existing working Google/product API scopes as well as Snapchat; this
+list is not evidence that the custom Snapchat API permissions are absent.
+A targeted source search found no Auth0 provisioning/action/client-grant
+configuration in .github, scripts, docs or backend. No source edit or scope
+policy workaround was made. Administrative RBAC, client access policy, owner
+permissions and the real authorize request remain uninspected pending the
+coordinated window. The requested inspection is not claimed complete.
