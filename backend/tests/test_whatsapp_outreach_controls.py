@@ -6,6 +6,7 @@ import httpx
 import pytest
 from cryptography.fernet import Fernet
 from fastapi import FastAPI
+from browser_security import BrowserSecurityMiddleware
 from mongomock_motor import AsyncMongoMockClient
 from pydantic import SecretStr
 
@@ -34,7 +35,8 @@ async def test_owner_edit_and_readback_preserves_reserved_money(env):
     async def owner(request):
         return {"id": "owner-a", "role": "owner"}
     app = FastAPI(); app.include_router(make_whatsapp_outreach_router(env, owner))
-    headers = {"Origin": "https://mezansalla.com", "X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1"}
+    headers = {"Origin": "https://mezansalla.com", "Sec-Fetch-Site": "same-origin",
+               "X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1"}
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://mezansalla.com") as client:
         saved = await client.put("/whatsapp-outreach/settings", headers=headers, json={"version": 0, "daily_limit_sar": "10.00"})
         assert saved.status_code == 200
@@ -49,12 +51,73 @@ async def test_owner_edit_and_readback_preserves_reserved_money(env):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("forwarded_host", [None, "attacker.invalid"])
+async def test_owner_cap_save_through_internal_proxy_host_preserves_browser_guards(env, forwarded_host):
+    async def owner(request):
+        return {"id": "owner-a", "role": "owner"}
+    app = FastAPI()
+    app.include_router(make_whatsapp_outreach_router(env, owner))
+    app.add_middleware(BrowserSecurityMiddleware, trusted_origins={"https://mezansalla.com"})
+    headers = {
+        "Origin": "https://mezansalla.com",
+        "Sec-Fetch-Site": "same-origin",
+        "X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1",
+        "Cookie": "access_token=synthetic-transport-fixture",
+    }
+    if forwarded_host is not None:
+        headers["X-Forwarded-Host"] = forwarded_host
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://backend.internal:8001") as client:
+        saved = await client.put("/whatsapp-outreach/settings", headers=headers,
+                                 json={"version": 0, "daily_limit_sar": "10.00"})
+    assert saved.status_code == 200
+    assert saved.json()["version"] == 1
+    assert saved.json()["daily_limit_sar"] == "10.00"
+    assert saved.json()["enabled"] is False
+    assert saved.json()["in_flight_count"] == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("origin,fetch_site", [
+    ("https://attacker.invalid", "same-origin"),
+    ("https://mezansalla.com.attacker.invalid", "same-origin"),
+    ("http://mezansalla.com", "same-origin"),
+    ("https://mezansalla.com:444", "same-origin"),
+    ("https://mezansalla.com/", "same-origin"),
+    ("https://mezansalla.com/path", "same-origin"),
+    (None, "same-origin"),
+    ("null", "same-origin"),
+    ("https://mezansalla.com", None),
+    ("https://mezansalla.com", "cross-site"),
+    ("https://mezansalla.com", "same-site"),
+    ("https://mezansalla.com", "none"),
+])
+async def test_proxy_headers_cannot_override_control_origin_or_browser_site(env, origin, fetch_site):
+    async def owner(request):
+        return {"id": "owner-a", "role": "owner"}
+    app = FastAPI()
+    app.include_router(make_whatsapp_outreach_router(env, owner))
+    headers = {"X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1",
+               "X-Forwarded-Host": "mezansalla.com", "X-Forwarded-Proto": "https"}
+    if origin is not None:
+        headers["Origin"] = origin
+    if fetch_site is not None:
+        headers["Sec-Fetch-Site"] = fetch_site
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://mezansalla.com") as client:
+        response = await client.put("/whatsapp-outreach/settings", headers=headers,
+                                    json={"version": 0, "daily_limit_sar": "10.00"})
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "same_origin_required"
+    assert await OutreachService(env).store.settings("owner-a") is None
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("case", ["employee", "foreign_origin", "missing_intent"])
 async def test_settings_cannot_be_changed_by_employee_or_cross_site(env, case):
     async def user(request):
         return {"id": "owner-a", "role": "employee" if case == "employee" else "owner"}
     app = FastAPI(); app.include_router(make_whatsapp_outreach_router(env, user))
     headers = {"Origin": "https://attacker.invalid" if case == "foreign_origin" else "https://mezansalla.com",
+               "Sec-Fetch-Site": "same-origin",
                "X-Mezan-Outreach-Intent": "" if case == "missing_intent" else "manage-whatsapp-outreach-v1"}
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://mezansalla.com") as client:
         response = await client.put("/whatsapp-outreach/settings", headers=headers, json={"version": 0, "daily_limit_sar": "100.00"})
@@ -69,7 +132,8 @@ async def test_submitted_secret_is_not_echoed_in_validation_response(env):
     app = FastAPI(); app.include_router(make_whatsapp_outreach_router(env, owner))
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://mezansalla.com") as client:
         response = await client.post("/whatsapp-outreach/connection",
-            headers={"Origin": "https://mezansalla.com", "X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1"},
+            headers={"Origin": "https://mezansalla.com", "Sec-Fetch-Site": "same-origin",
+                     "X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1"},
             json={"access_token": "PRIVATE_SYNTHETIC_TOKEN_MUST_NOT_ECHO", "phone_number_id": {}, "authorize_sending": True})
         assert response.status_code == 422
         assert "PRIVATE_SYNTHETIC_TOKEN" not in response.text

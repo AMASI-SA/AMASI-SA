@@ -2,9 +2,9 @@
   "task": "WhatsApp outreach owner settings save acceptance",
   "branch": "codex/whatsapp-settings-save-20261221",
   "base_deployment_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
-  "state": "Scoped owner-page error presentation repair verified in focused CI; underlying save failure remains open; not deployed",
+  "state": "Owner-page error presentation and internal-proxy transport compatibility repaired; local security/budget tests pass; Linux and native acceptance pending; not deployed",
   "observed": {
-    "cap_save_attempts": 1,
+    "cap_save_attempts": 3,
     "ui_error_text": "[object Object]",
     "readback_version": 0,
     "sending_enabled": false,
@@ -17,13 +17,21 @@
   },
   "confirmed_code_finding": "The shared formatter handles detail.msg but not detail.message. The old page test replaced it with a more permissive implementation, concealing the unreadable error.",
   "underlying_save_rejection": "Unknown; do not infer a transport or security cause from the synthetic regression fixture.",
+  "runtime_log_limit": "The platform log view remained fixed at2026-12-20T22:28:18Z even after reopening/reloading. It did not capture the measured save at22:31:52.331Z. No HTTP failure code or production Host has been observed. Authoritative settings readback remained version0/OFF.",
   "baseline_verification": {
     "sha": "315deaeae49fc2a2e17c9d167765b2750803e2f2",
     "workflow_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50687897463",
     "frontend_job": 156408100977,
     "result": "RED: exactly the new error-message test failed; received [object Object]. Other three page tests passed in 0.859 seconds. Backend job156408100624 passed."
   },
-  "repair": "Read nonempty sanitized detail.message in this owner page before the existing formatter. Shared formatting, save/connection/activation requests, guards and permissions remain unchanged.",
+  "presentation_repair": "Read nonempty sanitized detail.message in this owner page before the existing formatter. Shared formatting and request bodies remain unchanged.",
+  "proxy_transport_repair": {
+    "baseline": "A legitimate public-origin request reaching the real router and BrowserSecurityMiddleware with a synthetic internal proxy Host returned403 instead of200; one failing test in4.08s.",
+    "policy": "Trust only the governed https://mezansalla.com browser origin, require Sec-Fetch-Site same-origin and the existing explicit intent. Do not derive trusted origins from Host or forwarded headers. Owner authentication, JSON bounds, settings versions and default-OFF behavior remain enforced.",
+    "tests": "Positive internal-Host cases with and without spoofed forwarded Host; negative foreign/suffix/http/port/path/null/missing origins and cross-site/same-site/none/missing fetch metadata reject before settings creation.",
+    "local_verification": "91passed,2existing Pydantic deprecation warnings in17.12s: controls,budget,dispatch,real-JWT page catalog. This uses mocks for Mongo; Linux real-Mongo verification remains required.",
+    "production_causation": "The proxy compatibility defect is reproduced; its relationship to the live failure still needs native post-release acceptance."
+  },
   "verification": {
     "sha": "4e8d4528d9be924dda94263759492800069669d9",
     "workflow_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50688099562",
@@ -34,7 +42,8 @@
     "regression_behavior": "Readable structured rejection, exactly one write, a reconciliation GET and no activation"
   },
   "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2549",
-  "next": "Identify the actual sanitized runtime save rejection and verify its cause before any retry or release. Presentation repair alone does not fix or authorize the failing save.",
+  "cross_chat_coordination": "Stopped at the user's explicit request. Do not message, read, wait on or schedule windows with other chats. Continue this WhatsApp task independently under the production guard.",
+  "next": "Run focused Linux verification and review the combined repair. Any subsequent release needs a new immutable source/intent pair and all release gates. Then verify a native cap save/readback with sending OFF before secure token entry and activation; no production success is claimed from synthetic tests.",
   "production_changed_by_this_followup": false,
   "customer_sends": 0,
   "financial_writes": 0,
