@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20 22:03:50 UTC",
+  "checkpoint_at": "2026-12-20T22:18:00Z",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Release phase complete: newer green actual Deployment finished/current2e4b4e2 + full unchanged verify3/exact A27/Dc6/RGe851 + actualstatusfalse, no abort. Root CUA explicitly off for publisher's scoped read-only printing/source-incomplete window, then regain by explicit handoff for authorized WhatsApp setup. Preserve/app and source while windows run; do not redeploy merely for account source-incomplete. Monthly-source completeness, balance correctness and printing functional acceptance remain OPEN. Outreach10SAR cap/connection/activation remain unapplied; secure user token entry must be inside Mezan, never chat.",
+  "next": "Read sanitized runtime request status/error without mutations; diagnose and verify before any retry. Keep current frozen source and sending OFF.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -292,12 +292,38 @@
   "release_phase_complete": true,
   "publication_handoff_sent_to_both_authorized_chats": true,
   "coordinated_window": {
-    "owner_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
-    "scope": "Read-only native account/source-incomplete diagnosis and statement printing acceptance",
+    "owner_chat": "01a279e1-9301-7d71-8a75-aff9ff17739d",
+    "scope": "Relay a separate Auth0 read-only window to the previously authorized Snapchat chat",
     "target_minutes": 5,
     "explicit_release_required": true,
     "root_cua_stopped": true,
-    "no_app_update_prepare_publish_financial_or_outreach_activation": true,
-    "monitor_and_snapchat_deferred": true
+    "no_grants_live_source_app_guard_financial_or_send_write": true,
+    "next_owner_after_explicit_return": "WhatsApp root diagnosis/settings window; no parallel CUA"
+  },
+  "whatsapp_owner_ui_acceptance": {
+    "ui_url": "https://mezansalla.com/settings/whatsapp",
+    "readback_url": "https://mezansalla.com/api/whatsapp-outreach/settings",
+    "cap_save_attempts": 1,
+    "result": "UI displayed [object Object] error; authoritative GET remained version0. Explicit cap persistence is not confirmed; no blind mutation retry.",
+    "readback": {
+      "version": 0,
+      "enabled": false,
+      "daily_limit_sar": "10.00",
+      "reserved_sar": "0.00",
+      "remaining_sar": "10.00",
+      "has_token": false,
+      "callback_verified": false,
+      "ingress_configured": true,
+      "source_release_ready": true,
+      "source_release_matches": false,
+      "in_flight_count": 0
+    },
+    "connection_nonsecret_fields_prepared": true,
+    "connection_submitted": false,
+    "credential_entered": false,
+    "customer_sends": 0,
+    "formatter_finding": "Existing formatApiErrorDetail handles detail.msg but not detail.message. This explains the unreadable toast, not the underlying HTTP failure.",
+    "root_cause_of_save_failure": "not yet established",
+    "next": "Read sanitized runtime request status/error without mutations; diagnose and verify before any retry. Keep current frozen source and sending OFF."
   }
 }
