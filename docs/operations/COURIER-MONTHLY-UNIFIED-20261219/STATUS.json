@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "integrated_implementation_verified_release_gates_pending",
+  "state": "continuity_branch_frozen_release_candidate_ready_waiting_runtime_gates",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -22,7 +22,7 @@
   "production_changed": false,
   "financial_writes": false,
   "release_lease_created": false,
-  "apk_submitted": false,
+  "apk_submitted": true,
   "implemented_in_continuation": [
     "Canonical Riyadh monthly account, immutable report-only closing/rollover, separate carried components, late-period adjustments, scoped stable ten-entry ledger/drill-down pages and archive-consistent arbitrary-date statements/PDF.",
     "Saved source-locked payment correction stays pending; distinct atomic review matches/posts bank, configured POS, courier cash or expressly received company cash exactly once. Fresh destination/catalog/grant/phase checks, original responsibility provenance, standard cross-import claims and GET-only outcome reconciliation.",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Unified runtime source verified through actual builders/parsers/components, complete project Linux CI, and clean Android production-profile export. Private RN Web harness renders actual components/styles;390px account observed, further320/680/zoom/forms checks pending due intermittent browser-control/iframe loading problems. Native Android fontScale/keyboard/pinch and update installation remain unverified.",
-  "release_state": "No sourceA/intentB pair frozen, no lease/prepare/publish. Exact reviewed intent baseJ4c976b0d3a487b13d4e0bd5f732158f3e6ce1378 remains unchanged through current task/source-only Production ancestry. Fresh official /app inactive status must be read before rehearsal/workspace changes; existing browser session intermittently fails control. Do not reuse earlier inactive status as current proof.",
-  "next_safe_action": "Collect the existing EAS submission result without resubmitting. Restore/refresh browser control and read official /app guard status; proceed only inactive. Validate frozen source A/J provenance, explicitly dispatch existing mezan-production-release.yml with candidate_source_base_git_sha=4c976b0d3a487b13d4e0bd5f732158f3e6ce1378, review external generated artifact, create intent-only B, then actual Linux clean-clone adapter rehearsals. Complete remaining rendered/native acceptance, final source CI/review and source-preserving production integration. Own prepare/prepublish immediately before single authorized publish, newer visible Deployment Succeeded, official3 probes and inactive status required before completion. Verify signed APK content/signature/update and link. No production financial/ad/receipt action; Play Protect stays deferred.",
+  "release_state": "A/B frozen on release branch and pushed unchanged. Full candidate validation passed in Linux CI. Additional local independent Git manifests and6critical hashes passed; full local filesystem validation rejects Windows0666 modes, as expected, without weakening guards. No release PR created yet because reviewedB PR would automatically start actual adapter rehearsal before fresh official inactive app status. No/app changes, lease, prepare, prepublish or publish.",
+  "next_safe_action": "Monitor existing EAS build and availableRAM; user requested waiting for the emulator. Stop only provably owned disposable test services to release resources. Once memory permits guarded isolated emulator startup, verify96->97 update without clearing data; inspect APK exact source,signer,permissions,content and hash. Restore browser and read fresh official/app inactive status BEFORE actual Linux adapter rehearsal or workspace changes. Then create releasePR for frozenB, run actual rehearsal/finalCI, integrate tree-equivalently without squash/rebase, own prepare/prepublish, one publish, newer Deployment Succeeded and official3probes/inactive status. Do not edit frozen release source/docs; keep progress on this continuity branch and Issue1006. No production money/ad/receipt action; Play Protect deferred.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -41,8 +41,25 @@
     "backend_fixture": "backend/tests/courier_native_contract_fixture.py"
   },
   "backend_checkpoint": "1d9f7b6b401072d024aeb6310b7b38ef97098322",
-  "native_checkpoint": "ea66e5cd2956768c118cec8945b109bf04b757fe",
+  "native_checkpoint": "849d9397ac0942a1756ed12d552f2fb61bbe5349",
   "production_observed_head": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
-  "apk_state": "First EAS attempt failed at initial Expo config before upload/reservation. Explicitly resolved unchanged courier-monthly-apk profile validates97/1.0.82/com.amasi.sa.mobile/OTA disabled. Immediately repeated inventory highest96. One subsequent build submission attempt has uploaded17.9MB using the existing remote keystore and is still computing its required fingerprint; no build ID yet. Do not blindly retry or skip fingerprint; inspect saved request output and fresh EAS inventory first.",
-  "apk_submission_in_flight": true
+  "apk_state": "EAS97/1.0.82 build accepted,IN_PROGRESS. Normal fingerprint47c70d69c55226584daac59902a5b8b1d41e8842,existing remote signer. Final binary validation pending. Never resubmit without checking this ID.",
+  "apk_submission_in_flight": false,
+  "branch_purpose": "Continuity only; deploy the immutable separate release branch, never this original merge-history checkpoint branch.",
+  "release_branch": "codex/courier-monthly-release-20261220",
+  "release_source_a": "63446a503df8f8374a036bab90838e0f6c2ef13a",
+  "release_intent_b": "654ac6440d57d0598752186ffcdd3a90cdc16ca3",
+  "release_id": "rg5-29a9399708cd5bd2a29b989918850542bb133e2b42414faec828d01e98b59993",
+  "release_intent_workflow": {
+    "id": 50652868885,
+    "state": "success",
+    "head_sha": "63446a503df8f8374a036bab90838e0f6c2ef13a",
+    "full_linux_candidate_validation": "passed",
+    "actual_cloud_adapter_rehearsal": "not run; fresh official inactive app status required"
+  },
+  "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe",
+  "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
+  "user_device_preference": "User explicitly chose waiting for sufficient emulator memory instead of connecting a physical phone.",
+  "device_state": "Fresh isolated Android35 AVD prepared only onD:/CodexTasks/courier-monthly-20261220/android-uat. No boot,APK install,app launch or Production contact. Guarded starter requires3584MB free; latest1378MB,adb empty. Existing AVDs preserved. Private visual harness390 ordering proof invalidated due wrong wrapper; corrected source ready but CUA intermittently fails. Actual geometry/nativefont/keyboard/pinch/update remains unverified.",
+  "resource_cleanup": "Disposable Mongo43036 was shut down after tests. Optional recursive deletion of its owned test data was blocked by automatic policy; no deletion or bypass was performed. Test data/logs preserved onC. UseD for APK/emulator files; source/reports intact."
 }
