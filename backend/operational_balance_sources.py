@@ -6,6 +6,7 @@ Unsupported or ambiguous evidence is reported as incomplete, never as zero.
 """
 from operational_state_pages import read_view
 from operational_order_read_pages import OrderPages, RawOrders, native_order, native_orders, order_page_scope, order_page_sink
+from operational_shipping_destination import with_verified_destination
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
@@ -93,6 +94,7 @@ REFRESH_ORDER_FIELDS = (
     'merchant', 'merchant_id', 'store_id', 'salla_shipment_id', 'tracking_number',
     'shipping_number', 'shipping_company_code', 'shipping_company',
     'shipping_status', 'shipment_status', 'salla_operational_return_waybills', 'salla_first_delivered', 'salla_delivery_history_check',
+    'shipping_address_raw', 'shipping_address_source_path', 'salla_address_verified_at', 'salla_address_provider_updated_at',
 )
 # Existing MZ2 daily-movement codes plus explicitly requested operational types.
 # The physical registry is shared. Only explicit operational provenance or a
@@ -1635,6 +1637,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                 issue(out, 'canonical_salla_source_missing', source.get('order_number'))
                 continue
             try:
+                raw = with_verified_destination(raw, source, owner=owner, as_of=now)
                 created = instant(raw.get('date') or raw.get('created_at') or raw.get('order_date'))
                 if created > now:
                     continue
@@ -2061,7 +2064,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
             await cpu_budget.checkpoint()
             if isinstance(order_rows, OrderPages):
                 _, row = next(order_rows.get_rows([raw]))
-                raw = native_order(row)
+                raw = with_verified_destination(native_order(row), row, owner=owner, as_of=now)
             event = service_event(record, raw, confirmation_facts)
             if not event:
                 continue
