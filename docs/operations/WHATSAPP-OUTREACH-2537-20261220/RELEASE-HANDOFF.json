@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T22:18:00Z",
+  "checkpoint_at": "2026-12-20T22:42:25Z",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -292,13 +292,8 @@
   "release_phase_complete": true,
   "publication_handoff_sent_to_both_authorized_chats": true,
   "coordinated_window": {
-    "owner_chat": "01a279e1-9301-7d71-8a75-aff9ff17739d",
-    "scope": "Relay a separate Auth0 read-only window to the previously authorized Snapchat chat",
-    "target_minutes": 5,
-    "explicit_release_required": true,
-    "root_cua_stopped": true,
-    "no_grants_live_source_app_guard_financial_or_send_write": true,
-    "next_owner_after_explicit_return": "WhatsApp root diagnosis/settings window; no parallel CUA"
+    "state": "closed",
+    "reason": "All prior active reading windows ended; the user stopped further chat coordination. Do not arrange another window."
   },
   "whatsapp_owner_ui_acceptance": {
     "ui_url": "https://mezansalla.com/settings/whatsapp",
@@ -325,5 +320,35 @@
     "formatter_finding": "Existing formatApiErrorDetail handles detail.msg but not detail.message. This explains the unreadable toast, not the underlying HTTP failure.",
     "root_cause_of_save_failure": "not yet established",
     "next": "Read sanitized runtime request status/error without mutations; diagnose and verify before any retry. Keep current frozen source and sending OFF."
+  },
+  "cross_chat_coordination": {
+    "state": "stopped_by_user",
+    "instruction": "خلاص وقف التنسيق مع المحادثه الاخرى",
+    "no_outbound_messages": true,
+    "no_thread_reads_or_waits": true,
+    "no_new_windows_or_delegation": true
+  },
+  "independent_settings_repair": {
+    "source_candidate": "ed31239ddc9206de1f2800c039911d1177109ed4",
+    "base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "branch": "codex/whatsapp-settings-save-20261221",
+    "draft_pr": 2549,
+    "focused_ci": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50689928724",
+    "focused_ci_status": "passed",
+    "producer_candidate_ci": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50689928746",
+    "local_tests": "91passed/2warnings17.12s",
+    "scope": "Owner page readable structured errors; exact governed browser origin plus same-origin fetch metadata and existing intent, independent of internal Host and forwarded headers.",
+    "synthetic_proxy_regression": "RED403 then GREEN; live Host/HTTP error unobserved",
+    "actual_cap_save_attempts": 3,
+    "actual_readback": {
+      "version": 0,
+      "enabled": false,
+      "has_token": false,
+      "callback_verified": false,
+      "in_flight_count": 0
+    },
+    "production_changed_by_followup": false,
+    "lease_created": false,
+    "next": "Independently finish exact-source checks, fresh guard status, review/freeze the authentic Linux candidate intent and require complete reviewed-B gates before any further publication."
   }
 }
