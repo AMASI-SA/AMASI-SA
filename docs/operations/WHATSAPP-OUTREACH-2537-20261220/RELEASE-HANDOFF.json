@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:15:30.454059+00:00",
+  "checkpoint_at": "2026-12-20T23:16:45.572421+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Normal exact-B merge after fresh origin proof; immutable pair preserved. Then fresh guard inactive, private original-file capture, FF-only exact merge, actual configured adapter without lease, own prepare/prepublish, single publish, newer success, full official verify3 and inactive. Native cap acceptance only after publication proof.",
+  "next": "Fresh official /app inactive, private capture with immutable preserve_2549_files.py from835d8654516860a97ab54f378b7b04850f357a7d; verify all originals, FF-only c6 to935, actual configured adapter before lease. Then own prepare/prepublish, one publish, newer success, full official verify3 and inactive. No native setting or send before proof.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": false,
     "lease_created": false,
-    "next": "Normal exact-B merge after fresh origin proof; immutable pair preserved. Then fresh guard inactive, private original-file capture, FF-only exact merge, actual configured adapter without lease, own prepare/prepublish, single publish, newer success, full official verify3 and inactive. Native cap acceptance only after publication proof.",
+    "next": "Fresh official /app inactive, private capture with immutable preserve_2549_files.py from835d8654516860a97ab54f378b7b04850f357a7d; verify all originals, FF-only c6 to935, actual configured adapter before lease. Then own prepare/prepublish, one publish, newer success, full official verify3 and inactive. No native setting or send before proof.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -375,7 +375,7 @@
         "tracked_clean": true,
         "source": "Native Code10 Terminal4 official guard command; ended naturally to prompt."
       },
-      "merged": false,
+      "merged": true,
       "new_lease": false,
       "new_publication": false,
       "all_checks": {
@@ -393,7 +393,11 @@
         "active": false,
         "head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
         "tracked_clean": true
-      }
+      },
+      "deployment_sha": "935a19c1d5fd50dac00ebb5a2111aa8c64f96c6f",
+      "merged_tree_equals_b": true,
+      "a_ancestor": true,
+      "post_a_intent_only": true
     },
     "focused_results": {
       "backend_passed": 244,
