@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "backend/mobile_order_tracking.py"
+      - "backend/mobile_order_delivery_proof.py"
       - "backend/mobile_app_permissions.py"
       - "backend/mobile_app_request_context.py"
       - "backend/server.py"
@@ -33,6 +34,7 @@ on:
       - "backend/tests/test_employee_financ*.py"
       - "backend/tests/test_employee_balance_reads.py"
       - "backend/tests/test_mobile_order_tracking.py"
+      - "backend/tests/test_mobile_order_delivery_proof.py"
       - ".github/workflows/mobile-order-tracking.yml"
   workflow_dispatch:
 
@@ -88,6 +90,7 @@ jobs:
         run: >-
           python -m pytest --noconftest -p no:cacheprovider -q --tb=short
           tests/test_mobile_order_tracking.py
+          tests/test_mobile_order_delivery_proof.py
           tests/test_mobile_app_request_context.py
           tests/test_mobile_app_manager_role.py
           tests/test_mobile_app_permission_owner_resolution.py
