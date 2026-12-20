@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T21:28:52.888419+00:00",
+  "checkpoint_at": "2026-12-20 21:42:21 UTC",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Follow the ONE started publication event96f337d4. Never re-click/reprepare/abort merely due elapsed time. Wait newer explicit green completion then run full unchanged python-B official verify3 without a short overall timeout, capture receipt/hash and actual inactive status. Preserve exact A/B/D/source/lease. No finance/ad/outreach activation or customer sends.",
+  "next": "Newer explicit green Deployment finished event96f337d4/current2e4b4e2 observed. Record actual wording; do not invent Succeeded. Start full unchanged python-B official production_release_guard.py verify --url https://mezansalla.com on exact own A27/Dc6/RGe851. No short overall launcher timeout and no parallel guard; capture full3-probe receipt/hash and sequential actualstatusfalse. No finance/ad/outreach activation. Publication alone is not final acceptance.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -132,7 +132,7 @@
     "latest": "Control restored and own Terminal3 one-character pending command cleared without execution; fresh official status read, Portal reloaded and reviewed same project/domain/latest100th2bd653f with no newer start event. Review dialog opened successfully. Protected Terminal1/Untitled1 untouched."
   },
   "manual_recovery_required": false,
-  "new_publication_completion_observed": false,
+  "new_publication_completion_observed": true,
   "official_new_verify_started": false,
   "lease_closed": false,
   "last_owned_lease_gate": "20:40:40.455085Z prepublish ready true; no later actual guard status available",
@@ -211,8 +211,16 @@
     "observed_stage": "Packaging your latest changes... Taking a snapshot of your latest code.",
     "workspace_ready_observed": true,
     "newer_than_previous_event": "5a8ef7e8-e743-5be8-98d5-0b4cc6c5d31a",
-    "success_observed": false,
+    "success_observed": true,
     "official_verify_passed": false,
-    "prior_failed_ui_attempts_preserved_in_history": true
-  }
+    "prior_failed_ui_attempts_preserved_in_history": true,
+    "visible_completion_label": "Deployment finished Dec 21, 12:40 AM",
+    "visible_completion_riyadh": "2026-12-21T00:40:00+03:00",
+    "visible_version": "2e4b4e2",
+    "visible_current_counter": "100th publish",
+    "previous_version_now": "99th publish / 2bd653f",
+    "green_completion_visually_observed": true,
+    "literal_succeeded_word_observed": false
+  },
+  "checkpoint_write_note": "Compound local checkpoint command was rejected before execution as blocked by policy, without further reason. This scoped documentation-only GitHub contents update preserves the same authorized milestone; no Production source/guard/lease change."
 }
