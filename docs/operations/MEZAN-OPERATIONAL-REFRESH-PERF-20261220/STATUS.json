@@ -21,7 +21,13 @@
     "source_setup_ms": 17038.204,
     "source_collection_ms_at_cancel": 43715.734,
     "aggregate_ms_at_cancel": 56985.6,
-    "cancelled_stages": ["source_delivery_history", "profit_product_supplier", "profit_products", "source_collection", "aggregate"],
+    "cancelled_stages": [
+      "source_delivery_history",
+      "profit_product_supplier",
+      "profit_products",
+      "source_collection",
+      "aggregate"
+    ],
     "timings_overlap_do_not_sum": true,
     "no_new_successful_snapshot_confirmed": true,
     "source_cache_effects_not_independently_enumerated": true
@@ -35,11 +41,41 @@
   },
   "contract": {
     "observable_outcome": "A measured reduction in the failing original refresh critical path, within the unchanged request deadlines and reader bounds, with identical financial/evidence semantics and current driver-review acceptance after a normal successful refresh.",
-    "environments": ["Owned local checkout", "Disposable or separately isolated original-data benchmark only"],
-    "scope": ["One demonstrated read/CPU duplication or serial dependency in the original refresh preparation", "Focused regression/performance evidence", "Task documentation"],
-    "unchanged": ["Principal and commission independence", "Earned driver fees and cancellation rules", "Original delivery/capture/source identity and period evidence", "All owner/session checks", "Revision/CAS and complete immutable archive validation", "Failure/cancellation cleanup and worker isolation", "Financial source writers and approvals", "Production source and current publisher A/B freeze", "Request timeouts, capacity limits and release guard"],
-    "risks": ["Stale cross-request/owner state reuse", "Loss or corruption of archived history", "Unbounded read/CPU concurrency", "Detached cancellation work", "Incomplete projections or changes to accounting results"],
-    "completion_evidence": ["Repeatable before/after baseline on the same workload", "Focused regression that detects the original defect", "Financial/archive/evidence parity and negative/cancellation checks", "Proportionate integrated tests and ordinary exact-head CI", "Separate guarded release after the current publisher handoff", "Successful original Live refresh plus complete current Native census and genuine monitoring-cycle evidence"]
+    "environments": [
+      "Owned local checkout",
+      "Disposable or separately isolated original-data benchmark only"
+    ],
+    "scope": [
+      "One demonstrated read/CPU duplication or serial dependency in the original refresh preparation",
+      "Focused regression/performance evidence",
+      "Task documentation"
+    ],
+    "unchanged": [
+      "Principal and commission independence",
+      "Earned driver fees and cancellation rules",
+      "Original delivery/capture/source identity and period evidence",
+      "All owner/session checks",
+      "Revision/CAS and complete immutable archive validation",
+      "Failure/cancellation cleanup and worker isolation",
+      "Financial source writers and approvals",
+      "Production source and current publisher A/B freeze",
+      "Request timeouts, capacity limits and release guard"
+    ],
+    "risks": [
+      "Stale cross-request/owner state reuse",
+      "Loss or corruption of archived history",
+      "Unbounded read/CPU concurrency",
+      "Detached cancellation work",
+      "Incomplete projections or changes to accounting results"
+    ],
+    "completion_evidence": [
+      "Repeatable before/after baseline on the same workload",
+      "Focused regression that detects the original defect",
+      "Financial/archive/evidence parity and negative/cancellation checks",
+      "Proportionate integrated tests and ordinary exact-head CI",
+      "Separate guarded release after the current publisher handoff",
+      "Successful original Live refresh plus complete current Native census and genuine monitoring-cycle evidence"
+    ]
   },
   "diagnosis": {
     "root": "Native evidence acquisition and critical path; integration owner",
@@ -47,10 +83,33 @@
     "parallel_read_only_source_profit_review": "Existing audit_financial_cutoff agent; no writes",
     "chosen_patch": null,
     "benchmark_complete": false,
-    "runtime_changed": false
+    "runtime_changed": false,
+    "snapshot_review": "No material duplicate full decode; do not change archive or authorization gates for a two-checkpoint saving.",
+    "candidate_hypothesis": "Repeated iteration of the existing encrypted lookup spool repeats decode/BSON work during shipping history preparation; measure before proposing one fused pure pass. Cipher, validation, full source rows and query limits unchanged.",
+    "profile_scope": "Observer-only original archive; ordinary source read profile, not end-to-end Live deadline/financial acceptance."
   },
   "coordination": "Five-minute CUA window closed at19:34:59Z and explicitly returned to authorized WhatsApp chat/next publisher. The latter may prepare/publish c6a; no root CUA/app/source push to Production/lease/publish in parallel. Snapchat Live save failed without changes and is deferred. Any later root patch stays isolated until handoff.",
   "production_changed_by_this_perf_task": false,
-  "not_claimed": ["All stalled financial entries resolved", "A fresh complete driver census", "A successful current saved monitor cycle", "Unchanged business sources after native evidence acquisition", "A fix or benchmark success before execution"],
-  "next_safe_action": "Finish read-only root-cause review, choose one falsifiable small hypothesis, reproduce and measure locally before editing runtime. Do not retry Live refresh or raise budgets to manufacture acceptance. Keep current publisher freeze intact."
+  "not_claimed": [
+    "All stalled financial entries resolved",
+    "A fresh complete driver census",
+    "A successful current saved monitor cycle",
+    "Unchanged business sources after native evidence acquisition",
+    "A fix or benchmark success before execution"
+  ],
+  "next_safe_action": "Finish read-only root-cause review, choose one falsifiable small hypothesis, reproduce and measure locally before editing runtime. Do not retry Live refresh or raise budgets to manufacture acceptance. Keep current publisher freeze intact.",
+  "isolated_profile_stage": {
+    "port": 27316,
+    "bind": "127.0.0.1",
+    "process_id": 22324,
+    "original_archive_date": "2026-12-16",
+    "source_revision": 18151,
+    "original_unified_orders": 21357,
+    "observer_read_only_privileges_verified": true,
+    "production_connected": false,
+    "source_or_financial_write": false,
+    "owner_role_verified_from_archived_users": true,
+    "data_and_auth_paths": "Existing private mezan-owner-stage-20261216; credentials not exported",
+    "shutdown_required_after_profile": true
+  }
 }
