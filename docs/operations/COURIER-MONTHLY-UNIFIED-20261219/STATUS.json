@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "combined_frozen_pair_and_PR_ready_exact_B_CI_in_progress",
+  "state": "exact_B_linux_adapters_reviewed_final_backend_checks_in_progress",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "FrozenA27a80/Bfacbf reviewed and pushed with intent-onlydiff; DraftPR2547 attached. Candidate and combined scopedCI passed, independent manifests6critical/1493frontend/1708backend/368control verified. Fresh officialinactive gate19:12:21 preceded reviewedB PR and actualcleancloneCI. FinalB checks running. No own/app changes,lease,prepare/prepublish/publish. CurrentSnapchatLivebinding must finish before baseline/prepare; do not alter frozen source/docs.",
-  "next_safe_action": "Monitor exactB PR2547/50668118067 (both actualLinuxhost adapters) and50668117849/fullrequiredchecks. Resolve failures without rewriting A/B; otherwise ready+normalmerge exactB preservingSourceA. Wait Snapchat binding/CUA handoff, then fresh officialinactive status and preservationbaseline before safely synchronizing/app to exact freshorigin. Run actual configuredadapter; ownprepare/prepublish immediatelybefore onepublish, newexplicitSucceeded and fullofficialverify3 (784HTTPrequests perprobe may take tensofminutes),theninactive. Send finalsource/runtimeproof tooutreachowner before activation. ResumeAVD onlyafter separateOVH315resourcehandoff,normalMFA/nativeaccount/font/keyboard/proof/PDFacceptance; merge native411 anddeliver existingverified97 link. No financialwrites.",
+  "release_state": "Frozen A27a80/Bfac reviewed and pushed; DraftPR2547. ExactB release workflow50668118067 SUCCESS including actual HostNode20/24 clean-clone adapters; downloaded full evidence independently checked against intent and identical isolated package boundaries. Final3 broad backend checks remain running with no failure observed. No own app change/baseline/lease/prepare/prepublish/publish. Snapchat window then separately timed monitor window must end before shared release work.",
+  "next_safe_action": "Await final3 exact-B checks (Operational Backend, stock eligibility and real-Mongo review); both actual Linux adapters already passed. Await explicit Snapchat completion then the separate monitor refresh/census window completion and CUA release. No baseline, app update or lease until that handoff. If checks pass, ready and normal source-preserving merge exact B, then fresh official inactive status, preserve untracked files, synchronize exact fresh origin, run configured adapter, prepare/prepublish, one publish, explicit newer Succeeded and full official3-probe verification followed by inactive status. Resume preserved AVD only after independent OVH resource release; complete real native acceptance and merge411, then deliver existing verified97.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -46,7 +46,7 @@
   "apk_state": "Finished and independently binary-verified EAS97/1.0.82 build ee03e330-f045-4999-81de-85044aff9892 from nativeea66. SHA2561c146547b1cf3d980dae2d60607a7d5b913b95a8cfde3b5e67b2db62033a0eb0; exact same signer as96, same native permissions and100-library membership,OTA disabled,ZIP CRC and new packaged monthly/correction/neutral ledger strings verified.",
   "apk_submission_in_flight": false,
   "implementation_checkpoint": "bd1a56981cfdf70628671ab9be42e4051b61420d",
-  "source_integration": "Unfrozen v4 source preserves all monthly/supplier/cancellation/outreach changes from reviewedJ2cd727. EDF is original test-only repair; peer UTC372696f was cherry-picked with original-SHA provenance asb1a3f22. All4peer file Git blobs exactly match reviewed372696f, frontend bytes unchanged sinceA3, full-history intent edits J..HEAD empty. No old frozen pair rewritten.",
+  "source_integration": "Frozen source A27a80 preserves all monthly/supplier/cancellation/outreach changes from reviewed J2cd727. EDF is the original test-only repair; UTC372696f was cherry-picked with provenance as b1a3f22. All4 peer blobs and EDF exactly match accepted source. SourceA did not edit intent afterJ; direct intent-only Bfac is frozen and pushed. No frozen pair rewritten.",
   "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
   "device_state": "Owned restart PID41688 used existing AMASI-R5-Isolated/emulator5554,1536MiB1core, no config/data clearing. Boot completed and97UID/dataDir/firstInstallTime retained. Graceful adb emu kill completed2026-12-20T18:41:42.4563762Z; owner process stopped and adb empty. Resource handoff requested by chat أكمل نشر واتساب أماسي #315 after explicit user agreement reported there. No cross-chat reply sent; do not restart until that resource priority is released. Recheck normal app login when native acceptance resumes.",
   "previous_frozen_pairs": [
@@ -126,7 +126,7 @@
     "target_thread_id": "01a28b6a-3dff-7310-af93-b739068989be",
     "agreement": "Root courier chat owns the next combined release; outreach owner supplies reviewed UTC ingress fix and adopted EDF, then handles WhatsApp connection/activation only after final identity proof.",
     "edf_adoption": "Owner reviewed fullEDF and adopted identical test bytes in its local1e750a0261; no duplicate runtime permission change needed.",
-    "reply_state": "Await full ingress commitSHA and green CI; no new frozen pair until all agreed source is integrated."
+    "reply_state": "UTC372 integrated with provenance; owner independently accepted exactA27/Bfac and all5WhatsApp blobs, reviewed both actual Linux adapters, and closed superseded PR2546 without merging. Root remains the sole combined publisher."
   },
   "focused_v4_verification_commands": {
     "cwd": "C:/Users/amasi/.codex/worktrees/courier-monthly-release-20261220/AMASI-SA",
@@ -173,14 +173,16 @@
     "abort_performed": false
   },
   "shared_app_hold": {
-    "state": "Monitor window explicitly released. Root read officialinactive status and closedCUA. Snapchat limitedLivebinding now has the CUA window via authorized outreach/monitor coordination; root waits for completion before baseline/app/prepare/lease.",
-    "root_actions_during_hold": "GitHub/source/isolatedCI only; noCUA orLivewrites"
+    "state": "Snapchat limited Live-binding window remains active through outreach/monitor relay; last report no value saved yet. After explicit Snapchat completion, a separate five-minute monitor refresh/census timing slot was accepted while finalCI runs. Each participant owns its authorization and gates. Root waits both completion reports and CUA release before baseline/app/prepare/lease.",
+    "root_actions_during_hold": "GitHub and isolated CI evidence only; no CUA or Live write",
+    "financial_or_ad_write_authorization_granted_by_timing": false
   },
   "outreach_ingress_pending": {
-    "branch": "codex/whatsapp-ingress-utc-20261220",
-    "state": "Owner preparing limited receive-only UTC comparison repair and real-Mongo CI; branch not yet remotely found at first fetch, so root has not reviewed/integrated it.",
-    "reported_scope": "customer_intelligence/channel_gateway handles Mongo naive UTC against aware provider timestamps; older/equal/newer,naive/offset cases covered;39localtests reported. No sending,financial,startup,keys orpermission change.",
-    "required_handoff": "full immutablecommitSHA, exact diff, passingCI including realMongo; root review before merge"
+    "state": "integrated_and_independently_accepted_pending_combined_publication",
+    "original_commit": "372696f25038cdc2f32477ed89e9da869a9bff1d",
+    "local_commit": "b1a3f22e55abcf79d0a2750e675015514402d0c8",
+    "audit_pr": "2546 closed superseded; branch retained, no standalone merge",
+    "verification": "Exact sourceA combined real-Mongo CI50667357754 passed230 backend/3frontend, zero skips; exactB core release and both Linux adapters passed50668118067. Final broad backend checks remain pending."
   },
   "continuity_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
   "source_parent_checkpoint": "77f78b4ecb4fbc8bbaa8af02cf028a0ce7ed3d81",
@@ -269,8 +271,22 @@
   "exact_B_ci": {
     "head_sha": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
     "release_workflow": 50668118067,
+    "release_conclusion": "success",
+    "adapter_jobs": [
+      156346631482,
+      156346631463
+    ],
+    "adapter_evidence_review": "passed; source/runtime/artifact match intent, identical package boundaries on Linux hosts20.20.2 and24.19.0; actual Production Cloud snapshot ordering remains unobserved",
+    "backend_isolated_files": 1709,
+    "frontend_package_files": 1884,
     "operational_balance_workflow": 50668117849,
-    "state": "in_progress; no failed/cancelled/timedout check observed at checkpoint"
+    "pending_observed": [
+      "Operational Balance Backend",
+      "Stock eligibility, reservation and consumption on isolated Mongo",
+      "real-mongo-review"
+    ],
+    "failures_observed": [],
+    "checkpoint_at": "2026-12-20T19:26:03.381924+00:00"
   },
   "first_rehearsal_gate": {
     "official_command": "cd /app && python scripts/production_release_guard.py status",
