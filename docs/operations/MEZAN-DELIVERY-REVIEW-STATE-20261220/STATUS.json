@@ -3,7 +3,7 @@
   "branch": "codex/native-cancel-fee-reviewed-20261220",
   "reviewed_base": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
   "previous_preserved_checkpoint": "codex/monitor-delivery-state-20261220 @ 5a1a300e28b727a3849eabcbd9db5b52afa86b59",
-  "phase": "Historical D18991 official adapter2 PASS; current reviewed D2cd727 publication started once21:14Riyadh under its owner; newer GREEN/verify3/monitor acceptance pending",
+  "phase": "Combined source A393c visible in public health with exact reviewed hashes; WhatsApp owner official verify/handoff and independent monitor/worker acceptance pending; root browser stopped",
   "cancellation_followup": {
     "reviewed_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
     "intermediate_certificate_pr": 2538,
@@ -77,7 +77,7 @@
   "source_pr": 2540,
   "reviewed_current_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
   "status_branch_only_never_merge": true,
-  "checkpoint_observed_at": "2026-12-20T18:16:17.748621+00:00",
+  "checkpoint_observed_at": "2026-12-20T18:36:04.139150+00:00",
   "production_branch_changed": true,
   "production_change_scope": "Own actions: reviewed GitHub source/intent merges, Preview FF/empty-key preservation, bytecode quarantine and successful adapter2; no own Live deployment or financial/source-data write. Later origin and concurrent publication recorded separately.",
   "final_actual_source_merge": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
@@ -226,7 +226,35 @@
     },
     "workspace_sha_boundary": "workspace_sha records our historical verified FF only; current shared /app may have advanced under the concurrent publisher. Root has not independently re-read current guard/workspace.",
     "root_prepare_started": false,
-    "root_publish_started": false
+    "root_publish_started": false,
+    "public_combined_source_observed": {
+      "observed_at_approx": "2026-12-20T18:28:00+00:00",
+      "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+      "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+      "boot_started_at": "2026-12-20T18:25:09.920317+00:00",
+      "all_six_critical_hashes_equal_reviewed_intent": true,
+      "backend_control_manifest_hashes_equal_reviewed_intent": true,
+      "frontend_source_artifact_index_hashes_equal_reviewed_intent": true,
+      "evidence": "Independent root Cloud IAB GET /api/health DOM read; not official verify3 or lease closure."
+    },
+    "browser_coordination": "Root CUA fully stopped since18:28 at publisher request; no UI, Code, Portal or viewer interaction until explicit handoff. User directly authorized coordination with this WhatsApp chat; sender owns lease and official verify.",
+    "native_pre_release_acceptance": {
+      "driver_saved_party_snapshot": 63,
+      "snapshot_display_riyadh": "2026-12-20 20:11:26",
+      "headers": 25,
+      "header_coverage": "25partial; observed_count only, not exhaustive count",
+      "payroll_saved_rows": 1,
+      "payroll_reason": "employee_salary_contract_incomplete source incident, undated; no salary posting/backfill",
+      "worker_heartbeat_verified": false,
+      "viewer": "Old MongoViewer session ended; fresh official viewer session needed after handoff. No URI/token extraction or alternative connection."
+    },
+    "prepared_private_postcheck": {
+      "file": "cloud-post-combined-preservation-2545.py",
+      "source_lf_sha256": "b287f71ed1808f46b4bb4670e9d690d75e1cb04650a822729f901fc54ac5e018",
+      "command_chars": 3170,
+      "executed": false
+    },
+    "old_private_prepare_command": "cloud-prepare-2541.py explicitly stops with SystemExit; historical D18991 must not be prepared/published."
   },
   "preview_workspace_changed": true
 }
