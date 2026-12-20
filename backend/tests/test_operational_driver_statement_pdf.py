@@ -49,6 +49,20 @@ def test_grouped_delivery_and_cash_rows_reconcile_to_canonical_totals_and_keep_u
     assert (source, native) == before
 
 
+def test_first_financial_row_is_the_before_date_opening_without_turnover_or_order_reference():
+    source = period()
+    model = statement_model(source, deliveries())
+    opening = model['opening_row']
+    assert opening['label'] == 'رصيد سابق' and opening['business_date'] == '2026-10-31'
+    assert opening['balance_for'] == 1000 and opening['balance_against'] == 0
+    assert opening['credit'] == opening['debit'] == 0 and opening['order_number'] == ''
+    assert model['closing'] == 530 and model['fees'] == 20
+    import fitz
+    pdf = fitz.open(stream=render_pdf(source, deliveries()), filetype='pdf')
+    page_text = pdf[1].get_text()
+    assert page_text.index('2026-10-31') < page_text.index('2026-11-02')
+
+
 @pytest.mark.parametrize('change', ['closing', 'totals', 'hidden', 'scope', 'print', 'negative', 'currency'])
 def test_incomplete_or_unauthorized_statement_is_not_rendered(change):
     source = period()

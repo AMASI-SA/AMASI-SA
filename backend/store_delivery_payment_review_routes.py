@@ -103,12 +103,16 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
     router = APIRouter(prefix="/store-delivery/payment-review", tags=["Store Delivery Payment Review"])
     from operational_driver_bank_statement_routes import attach_bank_statement_routes
     attach_bank_statement_routes(router, db, current_user, _require_accountant, _merchant_user_id)
+    from operational_driver_payment_correction import install_correction_routes
+    install_correction_routes(router, db, current_user)
 
     @router.get("/pending")
     async def pending_reviews(
         method: str | None = Query(default=None),
         driver_id: str | None = Query(default=None),
         limit: int = Query(default=250, ge=1, le=1000),
+        offset: int = Query(default=0, ge=0),
+        expected_queue_revision: str | None = Query(default=None, pattern=r'^[a-f0-9]{64}$'),
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
         from operational_manual_receipt_review import access
@@ -118,9 +122,18 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
             query["payment_method"] = normalize_text(method)
         if driver_id:
             query["driver_id"] = normalize_text(driver_id)
+        from operational_balance_store import digest
+        metadata = await db[DRIVER_PAYMENT_REVIEWS].find(query,
+            {'_id': 0, 'assignment_id': 1, 'id': 1, 'revision': 1, 'submitted_at': 1}).sort([
+                ('submitted_at', 1), ('assignment_id', 1)]).limit(20001).to_list(20001)
+        if len(metadata) > 20000:
+            raise HTTPException(409, detail={'code': 'driver_payment_review_queue_capacity'})
+        queue_revision = digest(metadata)
+        if expected_queue_revision is not None and expected_queue_revision != queue_revision:
+            raise HTTPException(409, detail={'code': 'driver_payment_review_queue_changed'})
         reviews = await db[DRIVER_PAYMENT_REVIEWS].find(
             query, {"_id": 0, "user_id": 0}
-        ).sort("submitted_at", 1).to_list(length=limit)
+        ).sort([('submitted_at', 1), ('assignment_id', 1)]).skip(offset).limit(limit).to_list(length=limit)
         assignment_ids = [row.get("assignment_id") for row in reviews if row.get("assignment_id")]
         assignments = (
             await db[ASSIGNMENTS].find(
@@ -149,7 +162,15 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
                 "driver_name": driver.get("name") or assignment.get("driver_name_snapshot") or review.get("driver_name_snapshot"),
                 "driver_phone": driver.get("phone"),
             })
-        return {"items": items, "total": len(items)}
+        current_metadata = await db[DRIVER_PAYMENT_REVIEWS].find(query,
+            {'_id': 0, 'assignment_id': 1, 'id': 1, 'revision': 1, 'submitted_at': 1}).sort([
+                ('submitted_at', 1), ('assignment_id', 1)]).limit(20001).to_list(20001)
+        if digest(current_metadata) != queue_revision:
+            raise HTTPException(409, detail={'code': 'driver_payment_review_queue_changed'})
+        await access(db, user, expected_owner=user_id)
+        next_offset = offset + len(items) if offset + len(items) < len(metadata) else None
+        return {"items": items, "total": len(metadata), "queue_revision": queue_revision,
+                "next_offset": next_offset, "complete": next_offset is None}
 
     @router.get("/{assignment_id}/approval-options")
     async def approval_options(
@@ -300,6 +321,18 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
             result["blocker"] = "payment_review_not_required"
         return result
 
+    @router.get('/{assignment_id}/state')
+    async def saved_review_state(assignment_id: str, user: dict = Depends(current_user)):
+        from operational_manual_receipt_review import access
+        _, owner, _, review = await access(db, user, assignment_id=assignment_id)
+        result = {key: review.get(key) for key in ('assignment_id', 'driver_id', 'status',
+            'financial_source', 'operational_event_id', 'manual_approval_event_id',
+            'accounting_posting_status', 'accounting_posting_note')}
+        result.update(review_id=review.get('id'), decision=review.get('status') if review.get('status') in {'approved', 'rejected'} else None,
+                      note=review.get('review_note'))
+        await access(db, user, expected_owner=owner, assignment_id=assignment_id)
+        return result
+
     @router.get("/bank-accounts")
     async def official_bank_accounts(user: dict = Depends(current_user)) -> dict[str, Any]:
         actor = await _require_accountant(db, user)
@@ -313,6 +346,12 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         payload: ReceiptDecisionInput,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
+        # A saved correction can only be finalized with its exact source/revision
+        # contract. The legacy manual-approval shortcut must not bypass it.
+        from operational_manual_receipt_review import access
+        _, _, _, correction_review = await access(db, user, assignment_id=assignment_id)
+        if payload.decision == 'approved' and correction_review.get('saved_correction') and correction_review.get('status') == 'pending':
+            raise HTTPException(409, detail={'code': 'driver_payment_saved_correction_finalize_required'})
         if payload.decision == 'approved':
             from operational_manual_receipt_review import approve, uses_manual_workflow
             if await uses_manual_workflow(db, principal=user, assignment_id=assignment_id):

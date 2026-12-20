@@ -1,0 +1,246 @@
+{
+  "task_id": "COURIER-MONTHLY-UNIFIED-20261219",
+  "authorization": "User explicitly requested completion of the agreed fixes and publication of the latest unified APK; Play Protect investigation is deferred.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-monthly-release-20261220-v4",
+  "base_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "integrated_supplier_source": "c3884ca2ac380a75b8aae938a61713bb04602b8e",
+  "integrated_supplier_commit": "0dc0c9491e",
+  "native_repository": "AMASI-SA/amasi-mobile",
+  "native_branch": "codex/courier-monthly-unified-20261219",
+  "state": "combined_source_ready_exact_CI_and_frozen_intent_pending",
+  "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
+  "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
+  "continuation_milestone": "Integrated reviewed receive-only UTC repair with courier monthly source; owner-settings inventory and real signed-staff HTTP denials verified. Exactly one combined source/intent publication planned; broad combined CI and native acceptance remain pending.",
+  "pull_request": "combined_release_PR_pending_final_source_A_and_intent_B",
+  "native_pull_request": "https://github.com/AMASI-SA/amasi-mobile/pull/411",
+  "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
+  "handoff_document": "HANDOFF.md",
+  "contract": "CONTRACT.md",
+  "verification": "Fresh corrected combined backend suite:290 passed,6 warnings,10 subtests,391.51s,exit0 using both explicit disposable real-Mongo URIs. After merging exact current Production cancellation-fee source:180 passed725.36s,exit0 including monthly/archive/PDF/correction/cancellation invariants. Fresh post-merge actual native-to-FastAPI contract38 ASGI requests passed,exit0 and fixture cleanup verified. These runs overlap and are not additive. Native AMASI Mobile CI50649184919 succeeded at exact ea66e5cd2956768c118cec8945b109bf04b757fe; all PR411 checks complete/green or deliberate scope skips. Android97 production-profile Metro/Hermes export succeeded with one7.12MB bundle; source checkout clean. Final backend Linux CI and protocol-v5 candidate/rehearsal gates still pending.",
+  "production_changed": false,
+  "financial_writes": false,
+  "release_lease_created": false,
+  "apk_submitted": true,
+  "implemented_in_continuation": [
+    "Canonical Riyadh monthly account, immutable report-only closing/rollover, separate carried components, late-period adjustments, scoped stable ten-entry ledger/drill-down pages and archive-consistent arbitrary-date statements/PDF.",
+    "Saved source-locked payment correction stays pending; distinct atomic review matches/posts bank, configured POS, courier cash or expressly received company cash exactly once. Fresh destination/catalog/grant/phase checks, original responsibility provenance, standard cross-import claims and GET-only outcome reconciliation.",
+    "Complete revision-bound pending queue, saved standard review state, mobile-actor-bound retry-safe receive/pay confirmation requests, actual completed-delivery protected proof API and native viewer.",
+    "Landscape PDF first financial row is the prior balance dated before From; all transactions retained. Synthetic normal/multi-page/empty PDFs visually inspected:7 pages across3 documents."
+  ],
+  "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
+  "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
+  "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
+  "next_safe_action": "Commit/push combined sourceA, dispatch candidate-onlymezan-production-release with explicitJ2cd and exact-source whatsapp-outreach workflow. Review externalcandidate/manifests/6criticalhashes,freeze intent-onlyB without source/doc edits. Wait for monitorCUA handoff,read freshofficial/app active:false before reviewedB PR/rehearsal/appchange. Require finalallCI andLinuxcleanclone, preservingproductionmerge, actual/appadapter, ownprepare/prepublish/singlepublish,newexplicitSucceeded,official3probes/inactive. Send finalidentity proof tooutreachowner; resumeexistingAVD onlyafterOVH315resourcehandoff fornormalMFA/nativeacceptance andexisting97linkdelivery.",
+  "latest_actual_contract_evidence": {
+    "asgi_requests": 38,
+    "result": "passed",
+    "scope": "synthetic disposable loopback Mongo only",
+    "native_selector": "yarn verify:courier-backend-contract",
+    "backend_fixture": "backend/tests/courier_native_contract_fixture.py"
+  },
+  "backend_checkpoint": "1d9f7b6b401072d024aeb6310b7b38ef97098322",
+  "native_checkpoint": "09ad47fc540b7c6093906db716029344a77f93bd",
+  "production_observed_head": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "apk_state": "Finished and independently binary-verified EAS97/1.0.82 build ee03e330-f045-4999-81de-85044aff9892 from nativeea66. SHA2561c146547b1cf3d980dae2d60607a7d5b913b95a8cfde3b5e67b2db62033a0eb0; exact same signer as96, same native permissions and100-library membership,OTA disabled,ZIP CRC and new packaged monthly/correction/neutral ledger strings verified.",
+  "apk_submission_in_flight": false,
+  "implementation_checkpoint": "bd1a56981cfdf70628671ab9be42e4051b61420d",
+  "source_integration": "Unfrozen v4 source preserves all monthly/supplier/cancellation/outreach changes from reviewedJ2cd727. EDF is original test-only repair; peer UTC372696f was cherry-picked with original-SHA provenance asb1a3f22. All4peer file Git blobs exactly match reviewed372696f, frontend bytes unchanged sinceA3, full-history intent edits J..HEAD empty. No old frozen pair rewritten.",
+  "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
+  "device_state": "Owned restart PID41688 used existing AMASI-R5-Isolated/emulator5554,1536MiB1core, no config/data clearing. Boot completed and97UID/dataDir/firstInstallTime retained. Graceful adb emu kill completed2026-12-20T18:41:42.4563762Z; owner process stopped and adb empty. Resource handoff requested by chat أكمل نشر واتساب أماسي #315 after explicit user agreement reported there. No cross-chat reply sent; do not restart until that resource priority is released. Recheck normal app login when native acceptance resumes.",
+  "previous_frozen_pairs": [
+    {
+      "source_a": "63446a503df8f8374a036bab90838e0f6c2ef13a",
+      "intent_b": "654ac6440d57d0598752186ffcdd3a90cdc16ca3",
+      "branch": "codex/courier-monthly-release-20261220",
+      "pull_request": 2542,
+      "state": "preserved_superseded_after_production_intent_advance"
+    },
+    {
+      "source_a": "b1118f50dc4af03b0ee82194a54f0fcc70a472e8",
+      "intent_b": "0e9992abb32af99d604714f73071f5180bc7a4cc",
+      "source_base_j": "18991e65d212df06e1074098f10660861a5424c0",
+      "branch": "codex/courier-monthly-release-20261220-v2",
+      "candidate_workflow": 50659420413,
+      "candidate_result": "success",
+      "state": "preserved_superseded_after_outreach_production_advance"
+    },
+    {
+      "source_a": "187cef8e972e2a03f787201223427b78f03c635a",
+      "intent_b": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
+      "source_base_j": "2cd727749ec1e0f07e192942386af219e1664eca",
+      "branch": "codex/courier-monthly-release-20261220-v3",
+      "release_id": "rg5-a1a258b953e669a4b696f2d036c36f0b591fa65564a89d4fdc28d35f953693ff",
+      "candidate_workflow": 50660465920,
+      "state": "preserved_superseded_after_inherited_catalog_test_failure"
+    }
+  ],
+  "functional_ci": {
+    "id": 50662038045,
+    "head_sha": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
+    "state": "failed_one_inherited_catalog_assertion",
+    "passed": 9366,
+    "subtests_passed": 151,
+    "warnings": 13,
+    "duration_seconds": 1252.18,
+    "failed_test": "test_web_page_catalog_security.py::test_all_authenticated_app_routes_have_a_grant_replacement_or_owner_review_policy",
+    "extra_route": "/settings/whatsapp",
+    "other_jobs": "frontend/browser-mobile-visibility/canonical-worker succeeded"
+  },
+  "inherited_failure_evidence": "Identical J2cd/B3 Git blobs for App.js,web_page_access.py,the failingtest and outreach routes; both operational page tuples unchanged. Outreach0e0b8ca8b6 added the route. Root RED reproduced same assertion locally1failed9.47s. Existing frontend ProtectedRoute+OwnerOnlyRoute and backend owner checks already enforce the boundary; repair inventory and negative HTTP tests without adding staff grants or routing-only exceptions.",
+  "test_repair_commit": "edf7e05f21b7256eb9569b20073a4888a0623685",
+  "focused_v4_verification": {
+    "catalog_module": {
+      "passed": 19,
+      "duration_seconds": 21.94,
+      "warnings": "2existing Pydantic deprecations"
+    },
+    "outreach_controls_and_budget": {
+      "passed": 34,
+      "duration_seconds": 4.01
+    },
+    "root_independent_formerly_failing_test": {
+      "passed": 1,
+      "duration_seconds": 1.9,
+      "previous_red": "same route assertion1failed9.47s"
+    },
+    "negative_http_cases": 10,
+    "seams": "real signed authentication and actual outreach router; managed all+forged grants denied by page guard, legacy staff denied owner_only; no business/provider/data effects",
+    "environment": "dotenv/bytecode/pytestcache disabled; mocks/ASGI/MockTransport only and fallback Mongo loopback port1; no external or Production contact",
+    "git_diff_check": "passed",
+    "runtime_frontend_workflow_changes": "none versus sourceA3"
+  },
+  "release_branch": "codex/courier-monthly-release-20261220-v4",
+  "release_intent_workflow": {
+    "state": "candidate_only_dispatch_pending_after_final_source_commit",
+    "candidate_source_base_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+    "actual_cloud_adapter_rehearsal": "not started; freshinactive and CUAwindow handoff required"
+  },
+  "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe",
+  "coordination_state": {
+    "authorization": "Direct user approved sending repair and coordinating publication; receiving owner independently read the exact user reply.",
+    "target_chat": "إصلاح عدم وصول كود واتساب",
+    "target_thread_id": "01a28b6a-3dff-7310-af93-b739068989be",
+    "agreement": "Root courier chat owns the next combined release; outreach owner supplies reviewed UTC ingress fix and adopted EDF, then handles WhatsApp connection/activation only after final identity proof.",
+    "edf_adoption": "Owner reviewed fullEDF and adopted identical test bytes in its local1e750a0261; no duplicate runtime permission change needed.",
+    "reply_state": "Await full ingress commitSHA and green CI; no new frozen pair until all agreed source is integrated."
+  },
+  "focused_v4_verification_commands": {
+    "cwd": "C:/Users/amasi/.codex/worktrees/courier-monthly-release-20261220/AMASI-SA",
+    "environment": {
+      "PYTHON_DOTENV_DISABLED": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "backend;backend/tests",
+      "MONGO_URL": "mongodb://127.0.0.1:1/?directConnection=true",
+      "unset_test_uris": [
+        "OPERATIONAL_TEST_MONGO_URI",
+        "MZ2_TEST_MONGO_URI",
+        "MZ2_TEST_STANDALONE_URI",
+        "WHATSAPP_OUTREACH_TEST_MONGO_URI"
+      ]
+    },
+    "catalog": {
+      "command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_web_page_catalog_security.py --asyncio-mode=auto -o asyncio_default_fixture_loop_scope=function --tb=short",
+      "exit_code": 0,
+      "result": "19 passed,2existingwarnings,21.94s"
+    },
+    "controls_budget": {
+      "command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_whatsapp_outreach_controls.py backend/tests/test_whatsapp_outreach_budget.py --asyncio-mode=auto -o asyncio_default_fixture_loop_scope=function --tb=short",
+      "exit_code": 0,
+      "result": "34 passed,4.01s"
+    },
+    "root_regression": {
+      "command": "python -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_web_page_catalog_security.py::test_all_authenticated_app_routes_have_a_grant_replacement_or_owner_review_policy --tb=short",
+      "exit_code": 0,
+      "result": "1 passed,2existingwarnings,1.90s; before repair same test1failed9.47s"
+    }
+  },
+  "prior_production_proof": {
+    "evidence_source": "Reported by exact lease owner; root will still read fresh official status after reserved CUA window.",
+    "verified": true,
+    "checks": 3,
+    "frontend_requests_per_probe": 784,
+    "closed_at": "2026-12-20T18:52:54.016822Z",
+    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+    "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+    "receipt": "/app/.release-preserved/whatsapp-outreach-2537-20261220/official-verify-2cd727749e-full.json",
+    "receipt_sha256": "ed0c92aa9f19dcec40cccb79c41d92fefa8f7af4430e736a0b49736d2c60e69a",
+    "lease_closed_normally": true,
+    "abort_performed": false
+  },
+  "shared_app_hold": {
+    "state": "Short CUA post-preservation read window reserved for operational-monitor chat. Await explicit timing handoff from outreach owner before any CUA/appupdate/actualrehearsal/lease.",
+    "root_actions_during_hold": "Local source review/integration and isolated non-rehearsal CI only; no shared/app or guard lifecycle action."
+  },
+  "outreach_ingress_pending": {
+    "branch": "codex/whatsapp-ingress-utc-20261220",
+    "state": "Owner preparing limited receive-only UTC comparison repair and real-Mongo CI; branch not yet remotely found at first fetch, so root has not reviewed/integrated it.",
+    "reported_scope": "customer_intelligence/channel_gateway handles Mongo naive UTC against aware provider timestamps; older/equal/newer,naive/offset cases covered;39localtests reported. No sending,financial,startup,keys orpermission change.",
+    "required_handoff": "full immutablecommitSHA, exact diff, passingCI including realMongo; root review before merge"
+  },
+  "continuity_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
+  "source_parent_checkpoint": "77f78b4ecb4fbc8bbaa8af02cf028a0ce7ed3d81",
+  "integrated_utc_original_commit": "372696f25038cdc2f32477ed89e9da869a9bff1d",
+  "integrated_utc_local_commit": "b1a3f22e55abcf79d0a2750e675015514402d0c8",
+  "integrated_utc_review": "Root independently reviewed the11-line comparison-only change: naive BSON/provider datetimes interpreted asUTC, strict older/nonnewer predicates retained. Persistence,identity,authentication,keys,permissions,startup,sending and financial behavior unchanged. All48matrix cases and complete workflow/runbook preserved.",
+  "integrated_utc_ci": {
+    "id": 50666581294,
+    "head_sha": "372696f25038cdc2f32477ed89e9da869a9bff1d",
+    "conclusion": "success",
+    "backend_job": 156341021724,
+    "backend_result": "230passed4warnings9.34s,zero skips,27realMongo cases included",
+    "frontend_job": 156341021971,
+    "frontend_result": "3testsPASS; Linuxbuild5.43s",
+    "root_log_review": "passed; complete logs retained privately"
+  },
+  "combined_scoped_ci": {
+    "state": "pending exact combinedsource WhatsApp workflow dispatch"
+  },
+  "changed_files": [
+    ".github/workflows/employee-stage-card-counts.yml",
+    ".github/workflows/mobile-order-tracking.yml",
+    ".github/workflows/operational-balance-web.yml",
+    ".github/workflows/whatsapp-outreach.yml",
+    "backend/customer_intelligence/channel_gateway.py",
+    "backend/mobile_app_request_context.py",
+    "backend/mobile_order_delivery_proof.py",
+    "backend/mobile_order_tracking.py",
+    "backend/operational_balance_engine.py",
+    "backend/operational_balance_workspace.py",
+    "backend/operational_driver_monthly.py",
+    "backend/operational_driver_monthly_archive.py",
+    "backend/operational_driver_monthly_routes.py",
+    "backend/operational_driver_monthly_statements.py",
+    "backend/operational_driver_payment_correction.py",
+    "backend/operational_driver_payment_correction_effects.py",
+    "backend/operational_driver_responsibility.py",
+    "backend/operational_driver_review_report.py",
+    "backend/operational_driver_review_store.py",
+    "backend/operational_driver_statement_pdf.py",
+    "backend/operational_manual_receipt_review.py",
+    "backend/operational_web_page_policy.py",
+    "backend/preparation_route_history.py",
+    "backend/store_delivery_payment_review_routes.py",
+    "backend/store_delivery_settlement_routes.py",
+    "backend/tests/courier_native_contract_fixture.py",
+    "backend/tests/test_accounting_ledger_v2.py",
+    "backend/tests/test_courier_payment_correction_edges.py",
+    "backend/tests/test_courier_payment_corrections.py",
+    "backend/tests/test_courier_settlement_request_reconciliation.py",
+    "backend/tests/test_mobile_order_delivery_proof.py",
+    "backend/tests/test_native_supplier_received_regressions.py",
+    "backend/tests/test_operational_driver_monthly.py",
+    "backend/tests/test_operational_driver_monthly_http.py",
+    "backend/tests/test_operational_driver_monthly_release.py",
+    "backend/tests/test_operational_driver_statement_pdf.py",
+    "backend/tests/test_web_page_catalog_security.py",
+    "backend/tests/test_whatsapp_channel_gateway_utc.py",
+    "docs/operations/COURIER-MONTHLY-UNIFIED-20261219/CONTRACT.md",
+    "docs/operations/COURIER-MONTHLY-UNIFIED-20261219/HANDOFF.md",
+    "docs/operations/COURIER-MONTHLY-UNIFIED-20261219/STATUS.json",
+    "docs/operations/NATIVE-SUPPLIER-RECEIVED-20261218/STATUS.json",
+    "docs/operations/WHATSAPP-OUTREACH-2537-UTC-OWNER.md"
+  ]
+}

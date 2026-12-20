@@ -14,6 +14,23 @@ from recurring_obligations_routes import make_recurring_obligations_router, WARE
 from web_page_access import FIELD, PAGES, make_web_page_access_router, web_page_access_for_user
 
 
+# Administrative settings remain outside assignable employee page grants and
+# the two bank_manage financial source-review policies below. Each declaration
+# is also exercised against its actual authenticated HTTP handlers.
+OWNER_ONLY_SETTINGS = {
+    "/settings/whatsapp": {
+        "id": "settings.whatsapp_outreach",
+        "api_routes": (
+            ("GET", "/api/whatsapp-outreach/settings"),
+            ("PUT", "/api/whatsapp-outreach/settings"),
+            ("POST", "/api/whatsapp-outreach/connection"),
+            ("POST", "/api/whatsapp-outreach/activation"),
+            ("PUT", "/api/whatsapp-outreach/consent"),
+        ),
+    },
+}
+
+
 def test_every_visible_navigation_target_has_a_catalogue_decision():
     src = Path(__file__).resolve().parents[2] / "frontend/src/components"
     routes = {
@@ -43,13 +60,103 @@ def test_all_authenticated_app_routes_have_a_grant_replacement_or_owner_review_p
         "/operational-balances/provider-history": ("/provider-history-reviews", "/provider-history-reviews/approve"),
     }
     assert owner_reviews <= routes and owner_reviews.isdisjoint(visible_paths)
-    assert routes <= visible_paths | routing_only | owner_reviews
+    owner_settings = set(OWNER_ONLY_SETTINGS)
+    assert owner_settings == {"/settings/whatsapp"}
+    assert owner_settings <= routes
+    assert owner_settings.isdisjoint(visible_paths | routing_only | owner_reviews)
+    assert routes <= visible_paths | routing_only | owner_reviews | owner_settings
     for page in OPERATIONAL_OWNER_REVIEW_PAGES:
         assert page["owner_only"] is True and page["owner_permission"] == "bank_manage"
         assert page["id"] not in {grant["id"] for grant in PAGES}
         assert re.search(r'<Route\s+path="' + re.escape(page["to"]) +
                          r'"\s+element=\{\s*<ProtectedRoute>\s*<OwnerOnlyRoute>', source)
+    for path, policy in OWNER_ONLY_SETTINGS.items():
+        assert policy["id"] not in {grant["id"] for grant in PAGES}
+        assert re.search(r'<Route\s+path="' + re.escape(path) +
+                         r'"\s+element=\{\s*<ProtectedRoute>\s*<OwnerOnlyRoute>', source)
     assert all(not page.get("owner_only") for page in PAGES)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("managed", [True, False], ids=["all-and-forged-grants", "legacy-staff"])
+@pytest.mark.parametrize("method,path,payload", [
+    ("GET", "/api/whatsapp-outreach/settings", None),
+    ("PUT", "/api/whatsapp-outreach/settings", {"version": 0, "daily_limit_sar": "10.00"}),
+    ("POST", "/api/whatsapp-outreach/connection", {
+        "version": 0, "phone_number_id": "111111", "waba_id": "222222",
+        "store_origin": "https://synthetic.example", "access_token": "synthetic-token",
+        "authorize_sending": True,
+    }),
+    ("POST", "/api/whatsapp-outreach/activation", {"version": 0, "enabled": True}),
+    ("PUT", "/api/whatsapp-outreach/consent", {
+        "phone": "966500000001", "granted": True, "source": "synthetic documented consent",
+    }),
+])
+async def test_owner_settings_cannot_be_delegated_and_reject_before_service_or_data_effects(
+        monkeypatch, managed, method, path, payload):
+    import whatsapp_outreach.routes as outreach
+    from web_page_access import configured_page_modes
+
+    monkeypatch.setenv("JWT_SECRET", "test-only-owner-settings-signed-session-secret")
+    store = AsyncMongoMockClient().owner_settings_grant_test
+    modes = {page["id"]: "write" if "write_label" in page else "read" for page in PAGES}
+    staff = {"id": "staff", "created_by": "owner", "role": "employee", "is_active": True}
+    if managed:
+        forged = {policy["id"]: "write" for policy in OWNER_ONLY_SETTINGS.values()}
+        staff[FIELD] = {"owner_id": "owner", "revision": 1,
+            "grants": [{"id": key, "mode": mode} for key, mode in {**modes, **forged}.items()]}
+        assert configured_page_modes(staff) == modes
+        assert not {page["to"] for page in web_page_access_for_user(staff)["pages"]} & set(OWNER_ONLY_SETTINGS)
+    else:
+        assert configured_page_modes(staff) is None
+    await store.users.insert_many([{"id": "owner", "role": "owner", "is_active": True}, staff])
+
+    async def signed_actor(request: Request):
+        return await get_current_user_from_db(request, store)
+
+    router = outreach.make_whatsapp_outreach_router(store, signed_actor)
+    declared = set(OWNER_ONLY_SETTINGS["/settings/whatsapp"]["api_routes"])
+    assert {(verb, "/api" + route.path) for route in router.routes for verb in route.methods} == declared
+    assert (method, path) in declared
+    app = FastAPI()
+    app.include_router(router, prefix="/api")
+
+    # Keep authentication, page enforcement and the real router's owner guard.
+    # Tripwires cover only business/data/provider collaborators after admission.
+    calls = []
+    async def unexpected_business_call(*args, **kwargs):
+        calls.append("business")
+        raise AssertionError("An owner-settings request reached a business/data operation")
+    def unexpected_provider_or_release(*args, **kwargs):
+        calls.append("provider_or_release")
+        raise AssertionError("An owner-settings request reached provider/release work")
+    for name in ("status", "settings", "create", "configure", "set_enabled"):
+        monkeypatch.setattr(outreach.OutreachStore, name, unexpected_business_call)
+    for name in ("activate", "consent"):
+        monkeypatch.setattr(outreach.OutreachService, name, unexpected_business_call)
+    monkeypatch.setattr(outreach, "MetaProvider", unexpected_provider_or_release)
+    monkeypatch.setattr(outreach, "current_release", unexpected_provider_or_release)
+
+    async def saved_data():
+        snapshot = {}
+        for name in await store.list_collection_names():
+            rows = await store[name].find({}).to_list(None)
+            if rows:
+                snapshot[name] = rows
+        return snapshot
+
+    before = await saved_data()
+    headers = {
+        "Authorization": "Bearer " + create_access_token("staff", "staff@example.invalid", mfa_verified=True),
+        "Origin": "https://mezansalla.com", "X-Mezan-Outreach-Intent": outreach.INTENT,
+        "Content-Type": "application/json",
+    }
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="https://mezansalla.com") as client:
+        response = await client.request(method, path, headers=headers, **({"json": payload} if payload is not None else {}))
+    assert response.status_code == 403, response.text
+    assert response.json()["detail"]["code"] == ("web_page_operation_not_available" if managed else "owner_only")
+    assert calls == []
+    assert await saved_data() == before
 
 
 @pytest.mark.asyncio

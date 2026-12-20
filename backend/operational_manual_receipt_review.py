@@ -298,6 +298,9 @@ async def _post(scoped, owner, actor, review, collection, assignment, receipt, k
 
 async def approve(db, *, principal, assignment_id, note='', clock=None):
     actor, owner, _, saved_review = await access(db, principal, assignment_id=assignment_id)
+    if saved_review.get('status') == 'pending' and saved_review.get('saved_correction'):
+        fail('driver_payment_saved_correction_finalize_required',
+             'احفظ وراجع تصحيح طريقة الدفع من نافذته المخصصة لتسجيل الأثر مرة واحدة', 409)
     if saved_review.get('status') == 'approved':
         # An acknowledgement retry is a fresh authorized read, not another
         # monetary owner lock or archive scan after a lost mobile response.

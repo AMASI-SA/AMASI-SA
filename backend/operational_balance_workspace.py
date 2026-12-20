@@ -915,15 +915,17 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
         for fact in checked_rows(facts):
             if fact["driver_id"] != identity or fact["currency"] != currency:
                 continue
-            target_kind = "bank" if fact["destination_type"] == "bank" else "pos_receivable"
+            target_kind = fact["destination_type"]
             item = {"id": "driver-review-info:" + fact["id"], "kind": "driver_payment_review",
                     "party_type": kind, "party_id": identity, "actor_id": fact.get("approved_by"),
                     "approved_at": fact.get("approved_at"), "order_number": fact.get("order_number"),
+                    "order_id": fact.get("order_id"), "delivered_at": fact.get("delivered_at"),
                     "reference": fact.get("transaction_reference"), "bank_name": fact.get("destination_name"),
                     "workspace_resources": [{"kind": kind, "id": identity},
                                             {"kind": target_kind, "id": fact["destination_id"]}]}
             if _can_row(policy, resource, item):
-                row = make_row(policy, resource, item, Decimal(fact["amount"]), "informational", "إثبات تحصيل للمؤسسة")
+                row = make_row(policy, resource, item, Decimal(fact["amount"]), "informational",
+                    "اعتماد نقد مع الموصل" if target_kind == "store_driver" else "إثبات تحصيل للمؤسسة")
                 row["informational"] = True
                 result.append(row)
     preparation_checkpoint()
@@ -1157,6 +1159,10 @@ def install_workspace_routes(router, db, current_user, scope):
             await fill_historical_headers(db, owner, resources, computed, state, policy)
         result = await prepare_in_thread(read_diagnostics.thread_call("project", callback),
                                         actor, owner, policy, state, resources, computed)
+        if (isinstance(result, dict) and result.get('resource', {}).get('kind') == 'store_driver'
+                and {'items', 'date_from', 'date_to', 'opening_balance'} <= result.keys()):
+            from operational_driver_monthly_statements import apply_driver_monthly_statement
+            result = await apply_driver_monthly_statement(db, owner, state, result['resource'], policy, computed, result)
         if courier_pdf:
             if result['scope'] != 'all' or result['resource'].get('balance') is None:
                 fail('operational_print_forbidden', 'يتطلب الكشف الكامل صلاحية الرصيد وجميع الحركات والطباعة', 403)
@@ -1172,6 +1178,9 @@ def install_workspace_routes(router, db, current_user, scope):
         if (actor["id"], owner, policy.version, policy.owner_override) != (current_actor["id"], current_owner, current.version, current.owner_override):
             fail("operational_access_changed", "تغيرت صلاحياتك؛ أعد فتح الصفحة", 409)
         return result
+
+    from operational_driver_monthly_routes import install_driver_monthly_routes
+    install_driver_monthly_routes(router, db, current_user, checked_read, load)
 
     @router.get("/workspace/context")
     async def context(request: Request, ad_bank_fx: bool = False, home_preview: bool = False, directory_only: bool = False, provider_positions: bool = False, user=Depends(current_user)):
@@ -1504,7 +1513,8 @@ def install_workspace_routes(router, db, current_user, scope):
             resource = next((r for r in resources if (r['kind'], r['id']) == ('store_driver', identity)), None)
             if not resource or resource['access']['movements'] == 'none':
                 fail('operational_workspace_not_found', 'الكشف غير متاح', 404)
-            return period_statement(resource, ledger_items(state, computed, resource, policy),
+            from operational_driver_monthly import driver_monthly_rows
+            return period_statement(resource, driver_monthly_rows(state, computed, resource, policy),
                 date_from=date_from, date_to=date_to, actor=_actor_snapshot(actor), generated_at=now(),
                 purpose='print', started_at=state.get('started_at'), already_projected=True)
         content = await run_visible_report_read(request, lambda: checked_read(user, project,
@@ -1527,7 +1537,10 @@ def install_workspace_routes(router, db, current_user, scope):
             resource = next((r for r in resources if (r["kind"], r["id"]) == (kind, identity)), None)
             if not resource or resource["access"]["movements"] == "none":
                 fail("operational_workspace_not_found", "الكشف غير متاح", 404)
-            return period_statement(resource, ledger_items(state, computed, resource, policy),
+            from operational_driver_monthly import driver_monthly_rows
+            rows = (driver_monthly_rows(state, computed, resource, policy) if kind == "store_driver"
+                    else ledger_items(state, computed, resource, policy))
+            return period_statement(resource, rows,
                 date_from=date_from, date_to=date_to, actor=_actor_snapshot(actor), generated_at=now(),
                 purpose=purpose, started_at=state.get("started_at"), already_projected=True)
         return await run_visible_report_read(request, lambda: checked_read(user, project, selected_resource=(kind, identity), invoice_headers=True, provider_positions=kind == "provider"))
