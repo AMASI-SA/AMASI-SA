@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "descriptor_delta_assessed_prelease_single_publisher_transfer_pending",
+  "state": "coordinated_single_publisher_accepted_release_in_progress",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "App FF to Mc6a40 completed after fresh official inactive gate and verified private backup. ExactBtree/Aancestor/intentonlydiff/trackedclean assertions passed afterFF. Original-file hash loop then failed at one file, before ff-proof sidecar; do not claim all current files unchanged or cache-only yet. Root did not start adapter/lease/prepare/publish/verify. CUA connection failed again; explicit limited preparation-only handoff granted to authorized outreach chat. Publisher ownership has NOT transferred: root still prepares/publishes only after peer returns CUA/proof.",
-  "next_safe_action": "Offer sole publication role to authorized outreach owner and wait explicit acceptance before any prepare. Root remains CUA/sharedguard-off. Publisher must preserve latest descriptor copy, recheck exactMc6/origin/clean/inactive and unchanged env/name-set, run actual configured adapter without lease, then ownprepare/prepublish immediately before onepublish. Require newer explicit DeploymentSucceeded beyond100th/2bd653f, full official3-probe verify with enough runtime and finalinactive; no duplicate verifier/short kill. Return exact sourceA27/deploymentMc6/runtimeRGe851, receipts/hashes and visible success evidence. Root then independently reviews handoff and completes native acceptance after OVH resource release; no real financial test submits.",
+  "release_state": "All finalCI green and normal source-preserving merge/appFF Mc6 complete.1481-file private backup/tar verified; only duplicate-only untracked env-name descriptor differs with both actualenvfiles and1480 others exact. That limited descriptor drift is accepted with original/current private preservation and no guard waiver. Authorized outreach owner explicitly accepted sole publication responsibility; actualadapter/prepare/publish/officialverify completion not yet claimed. Root performs no parallel CUA/guard/app action.",
+  "next_safe_action": "Follow authorized publisher with wait_threads and inspect returned source/deployment/runtime, actualadapter proof, newer explicit DeploymentSucceeded, full officialverify3 receipt/hash and inactive status. Root must not run CUA, Guard, prepare, verifier or any app modification concurrently. Do not claim deployment from a started/finished row alone or rerun the old2cd preservation helper. A27/Bfac/Mc6 remain immutable. After final proof, finish native acceptance using existing signed97 only after independent OVH resource release, normal login, real monthly/ledger/archive/dialog/font/keyboard/proof/pinch/PDF checks without financial submits; merge native411 and deliver existing APK.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -124,7 +124,7 @@
     "authorization": "Direct user approved sending repair and coordinating publication; receiving owner independently read the exact user reply.",
     "target_chat": "إصلاح عدم وصول كود واتساب",
     "target_thread_id": "01a28b6a-3dff-7310-af93-b739068989be",
-    "agreement": "Previous root-only publisher agreement is being replaced before any lease: offer authorized outreach owner the sole adapter/prepare/publish/officialverify role on exactMc6 to overcome root CUA failure. Await explicit acceptance; root will not use CUA, prepare or shared guard concurrently. No broader access or source change granted.",
+    "agreement": "Explicitly accepted replacement before any lease: authorized outreach owner is now the sole adapter/prepare/prepublish/publish/officialverify operator for exactA27/Bfac/Mc6/RGe851. Root remains CUA/sharedguard-off until final proof. Both monitor and Snapchat windows deferred until officialverify/inactive. No source/intent/guard or broader authorization change; outreach activation remains off.",
     "edf_adoption": "Owner reviewed fullEDF and adopted identical test bytes in its local1e750a0261; no duplicate runtime permission change needed.",
     "reply_state": "UTC372 integrated with provenance; owner independently accepted exactA27/Bfac and all5WhatsApp blobs, reviewed both actual Linux adapters, and closed superseded PR2546 without merging. Root remains the sole combined publisher."
   },
@@ -173,10 +173,9 @@
     "abort_performed": false
   },
   "shared_app_hold": {
-    "state": "Peer preparation-only window explicitly returned at prompt before any adapter. Root CUA still closed due repeated CDP failures. Sole publication role transfer is proposed before any lease and awaits acceptance.",
-    "adapter_started": false,
-    "lease_created_by_root_or_peer": false,
-    "source_env_database_mutation_by_peer": false
+    "state": "Exclusive full release window belongs to authorized outreach publisher until final proof/statusinactive. Root stopped CUA and shared Guard, and will not mutate app.",
+    "source_identity": "A27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a/Bfacbf39ddd318cb3a9b0464eb10f0038d787989f/Mc6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "runtime_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77"
   },
   "outreach_ingress_pending": {
     "state": "integrated_and_independently_accepted_pending_combined_publication",
@@ -392,10 +391,15 @@
     "decision": "Accept only duplicate-only name descriptor drift outside the reviewed tracked source; preserve old archive and a current private copy. Actual env values/files and1480 other records are unchanged. No attribution of producer, restoration, source/environment/DB edit, guard waiver or broader drift exception. New name-set/env/other-file drift requires a stop."
   },
   "publication_owner_transfer": {
-    "state": "offered_pending_explicit_acceptance",
-    "proposed_owner_thread": "01a28b6a-3dff-7310-af93-b739068989be",
-    "user_authorization": "Direct human approved repair handoff and publication coordination; existing publication authorization persists. This changes operator responsibility only on the already reviewed exact release, before any lease.",
-    "root_prepare_or_publish_allowed_while_pending": false
+    "state": "accepted_active",
+    "owner_thread": "01a28b6a-3dff-7310-af93-b739068989be",
+    "owner_chat": "إصلاح عدم وصول كود واتساب",
+    "acceptance": "Explicit acceptance received; replaces previous root-only publisher agreement before any lease.",
+    "scope": "Exact reviewed release: actualadapter then ownprepare/prepublish/onepublish/full officialverify3/inactive; safe preservation reports.",
+    "root_lease_created": false,
+    "root_CUA_and_shared_guard": "off until final handoff",
+    "other_CUA_windows": "monitor and Snapchat deferred until verify/inactive",
+    "outreach_activation": "still off, separately authorized after proof"
   },
   "native_adb_toolchain": {
     "adb": "37.0.1-15733141",
