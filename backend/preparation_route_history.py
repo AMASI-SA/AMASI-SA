@@ -376,8 +376,9 @@ def install_supplier_dispatch_route_guard() -> None:
         batch_ids: set[str] | None = None,
         piece_ids: set[str] | None = None,
         dispatch_rows: list[dict[str, Any]] | None = None,
+        received_only: bool = False,
     ) -> dict[str, Any]:
-        scoped = batch_ids is not None or piece_ids is not None
+        scoped = batch_ids is not None or piece_ids is not None or received_only
         internal_limit = max(limit, _INTERNAL_WORKSPACE_LIMIT) if piece_grain and not scoped else limit
         options = {}
         if batch_ids is not None:
@@ -386,6 +387,8 @@ def install_supplier_dispatch_route_guard() -> None:
             options["piece_ids"] = piece_ids
         if dispatch_rows is not None:
             options["dispatch_rows"] = dispatch_rows
+        if received_only:
+            options["received_only"] = True
         result = await original(
             db,
             user_id=user_id,
@@ -394,7 +397,11 @@ def install_supplier_dispatch_route_guard() -> None:
             piece_grain=piece_grain,
             **options,
         )
-        if not piece_grain:
+        # Live receipt reads already enforce current order eligibility and
+        # physical custody in preparation_received_stage. Keep their complete
+        # bounded list/count contract; the historical route filter below has
+        # a file cap and may record transitions, so it must not run here.
+        if not piece_grain or received_only:
             return result
 
         query = {

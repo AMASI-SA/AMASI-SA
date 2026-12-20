@@ -52,12 +52,19 @@ RESUBMISSION_SETS = {
     'unified_orders': {'store_delivery_payment_status', 'store_delivery_payment_review_status', 'store_delivery_updated_at'},
     'store_delivery_receipts': {'status', 'bound_at', 'review_status', 'superseded_at', 'superseded_by'},
 }
+CORRECTION_SETS = {
+    'store_delivery_payment_reviews': {'saved_correction', 'revision'},
+}
+FINALIZATION_SETS = {name: set(fields) for name, fields in SETS.items()}
+FINALIZATION_SETS['store_delivery_payment_reviews'] |= {'payment_method', 'amount', 'bank_account_id', 'bank_name_snapshot'}
+FINALIZATION_SETS['store_delivery_collections'] |= {'payment_method', 'amount', 'cod_custody_amount', 'bank_account_id', 'bank_name_snapshot'}
+FINALIZATION_SETS['store_delivery_assignments'] |= {'collection_method', 'collection_amount'}
 
 
 class ReviewDatabase:
     """Reads are owner-scoped; writes are checked before reaching Mongo."""
     def __init__(self, root, session, owner, *, operation='review'):
-        if operation not in {'review', 'receipt_resubmission', 'manual_review', 'manual_post'}:
+        if operation not in {'review', 'receipt_resubmission', 'manual_review', 'manual_post', 'payment_correction', 'payment_finalization'}:
             fail('operational_driver_review_capability_denied')
         self.__root, self.__session, self.__owner = root, session, owner
         self.__operation = operation
@@ -76,7 +83,7 @@ class ReviewDatabase:
         """
         from operational_balance_archive import ArchiveError, stage_pages, validated_events
         from operational_state_pages import LEGACY_CLAIM, is_page, validate_document, validate_legacy_claim
-        if self.__operation not in {'review', 'manual_post'} or not isinstance(pages, list):
+        if self.__operation not in {'review', 'manual_post', 'payment_finalization'} or not isinstance(pages, list):
             self.reject()
         for row in pages:
             if not isinstance(row, dict) or row.get('owner_id') != self.__owner:
@@ -108,7 +115,7 @@ class ReviewDatabase:
         await stage_pages(self.__root, pages)
 
     def __getitem__(self, name):
-        if name not in READS and not (self.__operation == 'manual_review' and name in MANUAL_READ_EXTRAS):
+        if name not in READS and not (self.__operation in {'manual_review', 'payment_correction', 'payment_finalization'} and name in MANUAL_READ_EXTRAS):
             self.reject()
         if self.__operation == 'manual_review' and name not in {'users', EVENTS, 'store_delivery_payment_reviews',
                 'store_delivery_assignments', 'store_delivery_collections', 'store_delivery_receipts', 'unified_orders'} | MANUAL_READ_EXTRAS:
@@ -171,14 +178,14 @@ class _Collection:
         return await self.__collection.find_one(query, *args, session=self.__session, **kwargs)
 
     async def insert_one(self, row):
-        if (self.__operation not in {'review', 'manual_review'} or self.__collection.name != EVENTS or row.get('user_id') != self.__owner
+        if (self.__operation not in {'review', 'manual_review', 'payment_correction', 'payment_finalization'} or self.__collection.name != EVENTS or row.get('user_id') != self.__owner
                 or not isinstance(row.get('_id'), str) or not row['_id']):
             self.__db.reject()
         return await self.__collection.insert_one(row, session=self.__session)
 
     async def replace_one(self, query, row):
         self._check(query)
-        if (self.__operation not in {'review', 'manual_post'} or self.__collection.name != STATES or row.get('_id') != self.__owner
+        if (self.__operation not in {'review', 'manual_post', 'payment_finalization'} or self.__collection.name != STATES or row.get('_id') != self.__owner
                 or row.get('owner_id') != self.__owner or type(query.get('revision')) is not int
                 or row.get('revision') != query['revision'] + 1):
             self.__db.reject()
@@ -190,6 +197,24 @@ class _Collection:
         self._check(query)
         name = self.__collection.name
         values = update.get('$set', {})
+        if self.__operation == 'payment_correction':
+            previous = query.get('revision')
+            valid_revision = (type(previous) is int and values.get('revision') == previous + 1
+                or previous == {'$exists': False} and values.get('revision') == 2)
+            if (name not in CORRECTION_SETS or set(update) != {'$set'} or set(values) != CORRECTION_SETS[name]
+                    or query.get('_id') is None or query.get('status') != 'pending' or not valid_revision):
+                self.__db.reject()
+            return await self.__collection.update_one(query, update, session=self.__session)
+        if self.__operation == 'payment_finalization':
+            if (name not in FINALIZATION_SETS or set(update) != {'$set'} or not set(values) <= FINALIZATION_SETS[name]
+                    or query.get('_id') is None or not values):
+                self.__db.reject()
+            if name in {'mz2_daily_movements', BANK_MOVEMENTS}:
+                if query.get('status') != 'unclassified' or values.get('status') != 'operational_consumed':
+                    self.__db.reject()
+            elif name != 'unified_orders' and values.get('financial_source') != 'operational':
+                self.__db.reject()
+            return await self.__collection.update_one(query, update, session=self.__session)
         if self.__operation in {'manual_review', 'manual_post'}:
             if self.__operation == 'manual_post' and name == EVENTS:
                 if (set(update) != {'$set'} or query.get('_id') is None or not values
