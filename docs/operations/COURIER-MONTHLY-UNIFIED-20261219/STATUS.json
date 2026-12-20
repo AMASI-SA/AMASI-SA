@@ -509,9 +509,18 @@
     "no_new_apk_build": true
   },
   "receipt_rejection_timing_check": {
-    "status": "Historical local proof confirms the affected rejected receipts were already rejected in the 16 December archive; exact decision timestamps not yet independently obtained.",
-    "limits": "Historical observer database is stopped, original compressed dump not found at its recorded path, and current available RAM was 2.60GiB. No database or emulator restarted.",
-    "customer_details_location": "Private only."
+    "status": "Completed from the moved original archive offline.",
+    "observed_at_utc": "2026-12-20 21:35:36 UTC",
+    "verified_original_decisions": 3,
+    "historical_archive_date": "2026-12-16",
+    "matched_review_collection_assignment_and_decision_timestamps": true,
+    "original_decision_seals_verified": true,
+    "target_collection_inventory_verified": true,
+    "production_connected": false,
+    "database_started": false,
+    "financial_or_source_write": false,
+    "customer_details_location": "Exact names, order numbers, amounts, dates and extraction evidence remain in the private task folder.",
+    "balance_incident_root_cause_verified": false
   },
   "manual_browser_restore_return": {
     "user_reply": "Owner confirmed done after opening Code and returning control.",
@@ -519,5 +528,12 @@
     "publisher_owns_window": true,
     "root_interference": false,
     "prior_pending_restore_is_historical": true
+  },
+  "native_print_device_check": {
+    "adb_devices_found": 0,
+    "emulator_restarted": false,
+    "resource_hold_still_active": true,
+    "owner_asked_whether_staff_app_is_available_on_phone": true,
+    "publication_verification_still_gates_live_printing": true
   }
 }
