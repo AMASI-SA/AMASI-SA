@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T20:22:45.170258+00:00",
+  "checkpoint_at": "2026-12-20T20:25:34.727709+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,5 +42,37 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Fresh official inactive status, fresh origin exact clean D, preserve descriptor current+old without originals edits, actual configured adapter. Only after success own prepare/prepublish and one publish, newer explicit success plus full official verify3 and inactive. Then independent live WhatsApp setup. No parallel CUA/guard."
+  "next": "Run actual configured adapter retry on exactMc6 using unique root-2 log, then inspect materialized identity/proof. No lease until successful rehearsal. Frozen source/guard/env unchanged; no new deployed proof or Live activation.",
+  "root_final_preservation": {
+    "observed_at": "2026-12-20T20:24:07.457971+00:00",
+    "exact_origin_d_and_tracked_clean": true,
+    "unchanged_other_records": 1480,
+    "actual_env_unchanged": true,
+    "old_name_entries": 21914,
+    "current_name_entries": 21954,
+    "same_unique_name_set": true,
+    "no_name_removals": true,
+    "private_current_copy_preserved": true,
+    "proof_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-final-preservation/proof.json",
+    "proof_sha256": "be157e3efdf414e1951b257e5d1848fb44328c461b8b0635e491072d5cab1dfb"
+  },
+  "adapter_attempt_1": {
+    "exit_code": 1,
+    "seconds": 1.76,
+    "reason": "Prepackaged generated backend bytecode refused; no guard weakening",
+    "log_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/adapter-c6a40a9a-root-1.log",
+    "log_sha256": "bd7a0eaceb1df76ef368a4e9cb8ae6f2f89997403f5aa7133cdb8ecd5e14c435",
+    "result_sha256": "66bf546f2305210d30695ce97836e33fa582806412a286ecd795933a7547d6db"
+  },
+  "generated_bytecode_preserved": {
+    "observed_at": "2026-12-20T20:25:04.259740+00:00",
+    "directories": 1,
+    "files": 2,
+    "bytes": 120563,
+    "only_untracked_pyc_files_no_symlinks": true,
+    "hashes_modes_verified_after_move": true,
+    "tracked_source_unchanged": true,
+    "path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-preserved-bytecode",
+    "manifest_sha256": "7831eacf7ebb6997d0b5dde93de4ef2f455963fbfa2d68393d9d8b53a7cca656"
+  }
 }
