@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T22:50:29Z",
+  "checkpoint_at": "2026-12-20T23:15:30.454059+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Read sanitized runtime request status/error without mutations; diagnose and verify before any retry. Keep current frozen source and sending OFF.",
+  "next": "Normal exact-B merge after fresh origin proof; immutable pair preserved. Then fresh guard inactive, private original-file capture, FF-only exact merge, actual configured adapter without lease, own prepare/prepublish, single publish, newer success, full official verify3 and inactive. Native cap acceptance only after publication proof.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": false,
     "lease_created": false,
-    "next": "Finish all exact-B checks and actual Linux Host20/24 clean-clone rehearsals. Preserve frozen A/B. Then normal reviewed merge, fresh inactive guard, file preservation, FF-only, actual adapter, own prepare/prepublish, one publish, newer visible success, official verify3 and inactive before native cap/readback or secure credentials.",
+    "next": "Normal exact-B merge after fresh origin proof; immutable pair preserved. Then fresh guard inactive, private original-file capture, FF-only exact merge, actual configured adapter without lease, own prepare/prepublish, single publish, newer success, full official verify3 and inactive. Native cap acceptance only after publication proof.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -367,7 +367,7 @@
       "independent_git_blob_byte_mode_review": "passed 2026-12-20T22:47:22.549555Z",
       "windows_official_loader": "not passed due NTFS0666; no guard/permission change. Linux producer proof and mandatory Linux reviewed-B rehearsals remain authoritative.",
       "reviewed_b_run": 50690714245,
-      "reviewed_b_ci": "in_progress",
+      "reviewed_b_ci": "passed",
       "actual_cloud_guard_before_b": {
         "active": false,
         "head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
@@ -377,7 +377,23 @@
       },
       "merged": false,
       "new_lease": false,
-      "new_publication": false
+      "new_publication": false,
+      "all_checks": {
+        "success": 23,
+        "scope_skips": 6,
+        "remaining": 0,
+        "backend_run": 50690714250,
+        "backend_job": 156417211598,
+        "backend_completed_at": "2026-12-20T23:10:43Z"
+      },
+      "linux_clean_clone_host20_job": 156417469856,
+      "linux_clean_clone_host24_job": 156417469904,
+      "independent_boundary_review": "Host20/24 identical boundary; SHA256 594e2c50fc7343b2054bc336ea18f67598fa8d87d13ecb8c1b5ff893fa51836c; no platform snapshot-order claim",
+      "fresh_native_guard_before_merge": {
+        "active": false,
+        "head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+        "tracked_clean": true
+      }
     },
     "focused_results": {
       "backend_passed": 244,
