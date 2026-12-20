@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:16:45.572421+00:00",
+  "checkpoint_at": "2026-12-20T23:20:40.465546+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Fresh official /app inactive, private capture with immutable preserve_2549_files.py from835d8654516860a97ab54f378b7b04850f357a7d; verify all originals, FF-only c6 to935, actual configured adapter before lease. Then own prepare/prepublish, one publish, newer success, full official verify3 and inactive. No native setting or send before proof.",
+  "next": "Read adapter-1 result after natural completion. On failure inspect actual output without bypass. On success verify exact frozen identity and package/proof before own prepare. No newlease/publication/setting/customer send yet.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": false,
     "lease_created": false,
-    "next": "Fresh official /app inactive, private capture with immutable preserve_2549_files.py from835d8654516860a97ab54f378b7b04850f357a7d; verify all originals, FF-only c6 to935, actual configured adapter before lease. Then own prepare/prepublish, one publish, newer success, full official verify3 and inactive. No native setting or send before proof.",
+    "next": "Read adapter-1 result after natural completion. On failure inspect actual output without bypass. On success verify exact frozen identity and package/proof before own prepare. No newlease/publication/setting/customer send yet.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -408,6 +408,29 @@
       "frontend_passed": 4,
       "frontend_seconds": 1.368,
       "frontend_build_seconds": 7.87
+    },
+    "original_file_preservation": {
+      "records": 1507,
+      "actual_env_files": 2,
+      "baseline_sha256": "ef31957a61ca836ddfefbab2a831cbb68da166b0d2a8b2f7edba6987d678fb2f",
+      "archive_bytes": 110366720,
+      "archive_sha256": "a1c03565e568e9f6df948893b6c5a7c37fbd2e5a5ceea25910d9d5226b591df5",
+      "private_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01",
+      "readback_verified": true
+    },
+    "actual_app_ff": {
+      "finished_at": "2026-12-20T23:19:40.655057+00:00",
+      "deployment_sha": "935a19c1d5fd50dac00ebb5a2111aa8c64f96c6f",
+      "exact_original_records_before_and_after": 1507,
+      "actual_env_unchanged": true,
+      "tracked_clean": true,
+      "proof_sha256": "b5745ce86e68653c87420332a52cd4b1823f0b167e7ec09f295cc650cddf3b73"
+    },
+    "actual_adapter": {
+      "state": "launched_without_lease",
+      "log_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/adapter-1.log",
+      "result_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/adapter-1-result.json",
+      "result_not_yet_read": true
     }
   }
 }
