@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:24:57.524529+00:00",
+  "checkpoint_at": "2026-12-20T23:26:57.954438+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Fresh prepublish on existing owned lease, then immediate ONE Publish changes to mezansalla.com (free republish dialog confirmed). Do not repeat if dispatch ambiguous. Follow newer explicit success then unchanged full official verify3 without short timeout and sequential status inactive. No setup activation/send before proof.",
+  "next": "Follow ONLY eventb6153019 to newer visible success. No new click/prepare/abort, source/app changes or parallel guard. Then full unchanged official verify3 with unbounded launcher and sequential actualstatusfalse. Sending OFF; no live settings or sends yet.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": false,
     "lease_created": true,
-    "next": "Fresh prepublish on existing owned lease, then immediate ONE Publish changes to mezansalla.com (free republish dialog confirmed). Do not repeat if dispatch ambiguous. Follow newer explicit success then unchanged full official verify3 without short timeout and sequential status inactive. No setup activation/send before proof.",
+    "next": "Follow ONLY eventb6153019 to newer visible success. No new click/prepare/abort, source/app changes or parallel guard. Then full unchanged official verify3 with unbounded launcher and sequential actualstatusfalse. Sending OFF; no live settings or sends yet.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -377,7 +377,7 @@
       },
       "merged": true,
       "new_lease": true,
-      "new_publication": false,
+      "new_publication": true,
       "all_checks": {
         "success": 23,
         "scope_skips": 6,
@@ -454,6 +454,21 @@
       "receipt_sha256": "c27a4a762820366d9a1139f2e320860664c9e81d60f1e2b4539255a3db074c26",
       "exit_code": 0,
       "all_1507_originals_exact_before_prepare": true
+    },
+    "prepublish": {
+      "exit_code": 0,
+      "finished_at": "2026-12-20T23:25:41.178637+00:00",
+      "ready_to_publish": true,
+      "receipt_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/prepublish-1.json",
+      "receipt_sha256": "62ca12d7200fba0030d371a7ee6a8412a50eee9fd6445c7ff004976fe470dd3d",
+      "exact_prepared_identity": true
+    },
+    "publication": {
+      "effective_request_count": 1,
+      "event_id": "b6153019-2848-5dc0-b0b1-3f4b6a120706",
+      "visible_start": "Deployment Started Dec21,02:26AM Riyadh",
+      "stage": "Packaging your latest changes...",
+      "completion_not_yet_observed": true
     }
   }
 }
