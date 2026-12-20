@@ -368,3 +368,46 @@ the current owner mapping from its source at execution time and request the
 required action-time approval before saving expanded permissions. Connector
 Snapchat reauthorization, authenticated acceptance and Public Profile remain
 separate pending steps; no paid ad was launched.
+
+## Live save attempted; no value submitted — 2026-12-20T19:28Z
+
+The monitoring coordinator explicitly returned CUA control and relayed the
+next publisher's agreement to wait before baseline, adapter or prepare. Root
+then executed the actual official Guard status command from /app in its own
+Code20/Terminal2 with PYTHONDONTWRITEBYTECODE=1 and python -B. The command
+reported active:false and returned to a fresh shell prompt. No precise remote
+timestamp was captured for this observation; the coordinator's earlier
+19:12:21Z result is separate, delegated evidence, not the time of Root's check.
+
+The current Secrets UI now lists MEZAN_MCP_SNAPCHAT_OWNER_BINDING; its Live
+value is unset. Root re-read the explicitly labeled Google Live binding,
+checked its seven-field schema, expected issuer, enabled state and exact
+previously verified owner boundary, then prepared the strict eight-field
+Snapchat candidate in browser memory only. No identity values or candidate
+payload are retained in this checkpoint. Test and all other keys were left
+untouched. The blank Preview registration must not be repeated.
+
+The More actions menu eventually displayed Edit. Opening Edit, subsequent
+AX/DOM reads and the bounded screenshot attempt failed with CDP focus or
+snapshot timeouts. A single page reload did not restore the edit flow. No
+candidate value was entered or submitted and no Save action occurred. This
+is a concrete interface blocker, not successful Live activation or an owner
+permission denial. The official Production viewer opened through Database
+reported Token has expired; no new stored-binding or worker record was read.
+Stored-binding precedence therefore remains unverified for the current DB.
+
+Root explicitly released CUA and the unsuccessful save window back to the
+authorized coordinator, allowing its short acceptance window and the next
+publisher to proceed. No manual takeover is pending. Root made no Production
+configuration, database, governed source, lease, financial or advertising
+write. The original unsaved editor buffer was preserved. Metadata and the
+exact safe next steps are in live-binding-save-attempt-20261220.json.
+
+Next, wait for the next actual publisher's new GREEN, official verify3 and
+actual statusfalse handoff. Reacquire a coordinated configuration window,
+check current Guard status again, rebuild the mapping from current labeled
+Live data, check the current stored-binding boundary, and obtain the required
+browser action-time confirmation before saving expanded permissions. Verify
+saved versus runtime-effective configuration separately, then reauthorize
+the two connector scopes and run authenticated read-only Snapchat acceptance.
+No old release identity, foreign lease or stale prepared payload may be reused.
