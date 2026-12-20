@@ -193,9 +193,10 @@ jobs:
           # in parent draft #2396. Allow them ONLY with exact source Git blobs:
           # any new modification to those files requires a separate review.
           reviewed_crosscutting_sha = {
-              # Explicit owner-authorized activation: only the default-off hook.
-              # The focused AST invariant preserves every pre-existing job.
-              "backend/background_worker_runtime.py": "42c823a7abd3c6c4be386da38c4e96f7d6008ce0",
+              # #2537: the existing monitor hook plus exactly two outreach
+              # startup statements. The frozen AST test preserves all legacy
+              # jobs; no path permissions or financial writers are expanded.
+              "backend/background_worker_runtime.py": "b8e730ab3cf860f9fd09e7dc0545861f2ea463a7",
               "backend/operational_balance_routes.py": "26b4a9f2574b9756f3d785c638b800745db050f4",
               "backend/operational_web_page_policy.py": "a31ddd267a94db4d09e00e9365219bfc955695f5",
               # #2453: sealed synthetic fixtures + generation query coverage;

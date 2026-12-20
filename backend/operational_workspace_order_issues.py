@@ -198,6 +198,9 @@ def indexed(packets):
         for item in checked_rows(party["pending_order_details"]):
             row = orders.setdefault(item["order_id"], {"order_id": item["order_id"],
                 "order_number": item.get("order_number"), "groups": []})
+            for key in ('order_status', 'order_status_name'):
+                if key in item:
+                    row[key] = item[key]
             row["groups"].append({key: party[key] for key in ("kind", "id", "name")} |
                                  {"known": item["known"], "reasons": item["reasons"]})
     return {"orders": sorted(orders.values(), key=lambda row: (row["order_number"] or "", row["order_id"]), reverse=True),
@@ -262,7 +265,7 @@ async def read_order_issues(db, principal, load, cache, kind, identity, query, p
             if snapshot is None:
                 state = await read_financial_position_state(db, owner)
                 packets = await prepare_in_thread(review_groups, state, names, include_unassigned)
-                labelled = await attach_order_numbers(db, owner, packets)
+                labelled = await attach_order_numbers(db, owner, packets, include_status=True)
                 snapshot, counts = await prepare_in_thread(indexed, labelled)
                 cache.save(key(source_key(state)), snapshot, counts)
     response = await prepare_in_thread(page_of, snapshot, query, page)

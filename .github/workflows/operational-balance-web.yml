@@ -130,6 +130,12 @@ jobs:
           backend/tests/test_store_delivery_noncash_review.py
           backend/tests/test_operational_driver_review_mongo.py
           backend/tests/test_operational_manual_receipt_review.py
+          backend/tests/test_courier_payment_corrections.py
+          backend/tests/test_courier_payment_correction_edges.py
+          backend/tests/test_courier_settlement_request_reconciliation.py
+          backend/tests/test_operational_driver_monthly.py
+          backend/tests/test_operational_driver_monthly_http.py
+          backend/tests/test_operational_driver_monthly_release.py
           backend/tests/test_operational_driver_pending_receipts.py
           backend/tests/test_operational_driver_statement_pdf.py
           backend/tests/test_store_delivery_review_counts.py

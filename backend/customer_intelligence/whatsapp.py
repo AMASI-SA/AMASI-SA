@@ -60,6 +60,7 @@ class WhatsAppBodyTooLargeError(WhatsAppPayloadError):
 class WhatsAppStatusEvent:
     external_message_id: str
     delivery_state: Literal["sent", "delivered", "read", "failed"]
+    outreach_reference: str | None = None
 
 
 @dataclass
@@ -334,6 +335,13 @@ class WhatsAppInboundAdapter:
         return WhatsAppStatusEvent(
             external_message_id=message_id,
             delivery_state=state,
+            outreach_reference=(
+                str(raw_status.get("biz_opaque_callback_data"))
+                if isinstance(raw_status.get("biz_opaque_callback_data"), str)
+                and len(raw_status["biz_opaque_callback_data"]) == 48
+                and all(c in "0123456789abcdef" for c in raw_status["biz_opaque_callback_data"])
+                else None
+            ),
         )
 
     async def verify_and_normalize(
@@ -466,6 +474,13 @@ def make_whatsapp_inbound_router(
                 headers=dict(request.headers),
                 body=body,
             )
+            # This receive-only observer handles opt-outs and delivery proof;
+            # it never calls a send endpoint or executes an AI workflow.
+            from whatsapp_outreach.callbacks import observe_verified_message, observe_verified_status
+            for context, message in batch.messages:
+                await observe_verified_message(db, context, message)
+            for context, event in batch.statuses:
+                await observe_verified_status(db, context, event)
             results = [
                 await inbound_gateway.ingest_inbound(
                     context=context,

@@ -369,13 +369,20 @@ class ChannelGateway:
             if existing_conversation
             else None
         )
+        # BSON dates decoded without tz_aware are naive UTC. Compare instants
+        # using that same UTC meaning for legacy naive provider events, too.
+        occurred_at = message.occurred_at
+        if occurred_at.tzinfo is None:
+            occurred_at = occurred_at.replace(tzinfo=timezone.utc)
+        if isinstance(existing_last_message_at, datetime) and existing_last_message_at.tzinfo is None:
+            existing_last_message_at = existing_last_message_at.replace(tzinfo=timezone.utc)
         event_is_strictly_older = bool(
             isinstance(existing_last_message_at, datetime)
-            and message.occurred_at < existing_last_message_at
+            and occurred_at < existing_last_message_at
         )
         event_is_not_newer = bool(
             isinstance(existing_last_message_at, datetime)
-            and message.occurred_at <= existing_last_message_at
+            and occurred_at <= existing_last_message_at
         )
 
         content_ciphertext = encrypt_private_payload(

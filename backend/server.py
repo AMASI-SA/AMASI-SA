@@ -3474,6 +3474,8 @@ api.include_router(make_whatsapp_inbound_router(db))
 api.include_router(make_instagram_inbound_router(db))
 api.include_router(make_360dialog_inbound_router(db))
 api.include_router(make_temporary_whatsapp_provisioning_router(db, current_user))
+from whatsapp_outreach.routes import make_whatsapp_outreach_router
+api.include_router(make_whatsapp_outreach_router(db, current_user))
 
 # ── Qoyod Invoice MVP — Day 2 (Settings + Catalogs + Health) ───────
 # Pipeline (webhook, normalization, push) lands in Day 3-4. Today we
