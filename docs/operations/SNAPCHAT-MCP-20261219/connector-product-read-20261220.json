@@ -1,0 +1,65 @@
+{
+  "task": "SNAPCHAT-MCP-20261219",
+  "scope": "Authenticated existing Mezan product reads while Snapchat Live save waits",
+  "observed_utc": "2026-12-20T19:50:36Z/2026-12-20T19:51:13Z",
+  "production_changed": false,
+  "source": "mezan_saved_catalogue",
+  "live_provider_read": false,
+  "snapchat_tool_authenticated_acceptance": false,
+  "target": {
+    "salla_product_id": "1632717766",
+    "sku": "100",
+    "name": "سلسال وردة ولؤلؤة من أماسي",
+    "product_type": "service",
+    "status": "active",
+    "price": 82.41,
+    "currency": "SAR",
+    "quantity": null,
+    "unlimited_quantity": true,
+    "image_present": true,
+    "storefront_url_present": true,
+    "last_synced_at_as_returned": "2026-12-20T14:20:36.838000"
+  },
+  "searches": [
+    {
+      "query": "100",
+      "target_rank_on_page": 1,
+      "declared_matches_total": 141,
+      "returned_count": 25,
+      "complete": false,
+      "next_offset": 25,
+      "remaining_pages_not_needed_to_verify_found_target": true
+    },
+    {
+      "query": "1632717766",
+      "target_rank_on_page": 1,
+      "declared_matches_total": 1,
+      "returned_count": 1,
+      "complete": true,
+      "next_offset": null
+    },
+    {
+      "query": "سلسال وردة ولؤلؤة",
+      "target_rank_on_page": 1,
+      "declared_matches_total": 1,
+      "returned_count": 1,
+      "complete": true,
+      "next_offset": null
+    }
+  ],
+  "detail_limits": {
+    "details_complete": false,
+    "embedded_variants_complete": false,
+    "status_is_live": false,
+    "ready_to_share": false,
+    "no_live_availability_claim": true
+  },
+  "writes": {
+    "live_configuration": false,
+    "database": false,
+    "product_or_media": false,
+    "paid_advertising": false,
+    "financial": false,
+    "release_lease": false
+  }
+}

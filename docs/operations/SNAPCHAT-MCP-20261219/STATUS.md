@@ -432,3 +432,33 @@ reauthorization and Public Profile remain pending. Continue from the explicit
 next-publisher handoff; do not treat a statusfalse read during its baseline as
 permission to interfere with its browser/configuration window. Production
 changed by Root in this retry: no. This is a waiting checkpoint, not completion.
+
+## Authenticated product reads during release wait — 2026-12-20T19:51Z
+
+The existing Mezan product tools were exercised read-only while CUA remained
+reserved by the publisher. Search by SKU100, Salla1632717766 and the literal
+Arabic product name all returned the requested product first. ID/name searches
+each returned one complete result; the SKU query returned a partial25-item
+page of141 declared matches, with the exact SKU first. No full catalogue or
+remaining-page claim is made. Saved detail confirmed service type, unlimited
+quantity with null quantity, image and storefront URL presence, and82.41SAR.
+
+These responses explicitly identify mezan_saved_catalogue, not a live Salla
+observation. Detail completeness, embedded variant completeness and
+ready_to_share were false; the target's last_synced_at was14:20:36.838 on the
+same date. No direct Salla GET, token refresh, product/media write or Snapchat
+tool was invoked for this check. Compact field and pagination evidence is in
+connector-product-read-20261220.json. It validates the existing authenticated
+product route only; it does not establish Snapchat caller grants or Live save.
+
+Official Snap documentation was rechecked during the wait. Public Profile
+access requires app allowlisting; its OAuth app is created through Business
+Details and authorized with snapchat-profile-api. The current integration
+uses the documented account sharing-policies GET and keeps scope diagnostics
+separate from provider permission denial. No app approval was inferred or
+profile flag enabled. References: [Get Started](https://www.developers.snap.com/marketing-api/Public-Profile-API/GetStarted),
+[Authentication](https://www.developers.snap.com/marketing-api/Ads-API/authentication)
+and [Profile Asset Management](https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement).
+
+The retry still awaits the publisher's actual completion and coordinated
+configuration window. Root continues without CUA or any Production mutation.
