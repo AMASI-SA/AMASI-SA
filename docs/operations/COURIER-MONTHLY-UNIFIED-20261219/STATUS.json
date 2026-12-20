@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Exact native ea66 source passed complete Linux CI50649184919 and Android97 production-profile Metro/Hermes export. Signed APK97 and actual in-place96-to97 update verified, user completed normal MFA. Talal new account UI observed; data awaits backend publication. Android fontScale,keyboard,pinch,protected proof and complete account acceptance remain pending. Original private RN Web390 forcedRTL screenshot is invalid as geometry acceptance; corrected private harness was stopped to release emulator memory.",
-  "release_state": "Source A3 pushed. Candidate-only workflow50660465920 running. Prior frozen pairs intact and superseded because production advanced; no force push/rebase. Official/app inactive at17:58:59Z and tracked clean on2cd727. Fresh inactive proof required before reviewedB rehearsal and/app changes. No lease/prepare/prepublish/publish by task.",
-  "next_safe_action": "Run candidate-only governed A/B intent build with explicit J2cd727. Independently validate external artifact, then freeze intent-onlyB. Fresh inactive official guard before reviewedB PR/actual adapter rehearsal, then full current CI/source-preserving integration and v5 publication/verification. Finish authenticated native ADB acceptance after backend publication. No financial actions.",
+  "release_state": "A3/B3 immutable and pushed; candidate workflow50660465920 completed success. Git manifests/6critical hashes independently matched and intent-only relation validated. At18:09 official shared/app status now active for foreign actor codex-whatsapp-outreach-2537-20261220, source393c8e9c15cf805b80e3e712b66e753bdd223bfc, deployment2cd727749ec1e0f07e192942386af219e1664eca, runtime rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c, prepared2026-12-20T18:06:41.956094+00:00. No reviewedB PR/actual rehearsal while foreign lease active; lease preserved.",
+  "next_safe_action": "Wait for the current owner to finish publication/verification. Obtain fresh official/app active:false before reviewedB PR or actual Linux clean-clone adapter rehearsal and/app changes. Then exactB3 full CI, source-preserving merge, actual adapter, ownprepare/prepublish, onepublish,newer visible success,official3probes and inactive. Complete read-only ADB account acceptance and merge native411 exacthead09ad after final checks; deliver existing verified97. No financial actions.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -41,7 +41,7 @@
     "backend_fixture": "backend/tests/courier_native_contract_fixture.py"
   },
   "backend_checkpoint": "1d9f7b6b401072d024aeb6310b7b38ef97098322",
-  "native_checkpoint": "ea66e5cd2956768c118cec8945b109bf04b757fe",
+  "native_checkpoint": "09ad47fc540b7c6093906db716029344a77f93bd",
   "production_observed_head": "2cd727749ec1e0f07e192942386af219e1664eca",
   "apk_state": "Finished and independently binary-verified EAS97/1.0.82 build ee03e330-f045-4999-81de-85044aff9892 from nativeea66. SHA2561c146547b1cf3d980dae2d60607a7d5b913b95a8cfde3b5e67b2db62033a0eb0; exact same signer as96, same native permissions and100-library membership,OTA disabled,ZIP CRC and new packaged monthly/correction/neutral ledger strings verified.",
   "apk_submission_in_flight": false,
@@ -70,14 +70,29 @@
   "branch_purpose": "Continuity only; frozen release source and intent are on the separate immutable release branch.",
   "release_branch": "codex/courier-monthly-release-20261220-v3",
   "release_source_a": "187cef8e972e2a03f787201223427b78f03c635a",
-  "release_intent_b": null,
-  "release_id": null,
+  "release_intent_b": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
+  "release_id": "rg5-a1a258b953e669a4b696f2d036c36f0b591fa65564a89d4fdc28d35f953693ff",
   "release_intent_workflow": {
     "id": 50660465920,
-    "state": "in_progress",
+    "state": "success",
     "head_sha": "187cef8e972e2a03f787201223427b78f03c635a",
-    "actual_cloud_adapter_rehearsal": "not yet; candidate-only generation"
+    "actual_cloud_adapter_rehearsal": "not yet; candidate-only generation",
+    "full_linux_candidate_validation": "passed"
   },
   "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe",
-  "resource_cleanup": "Owned disposable Mongo stopped and private RN Web harness stopped to release resources for user emulator. Optional test-data deletion was blocked; data/logs preserved and no deletion bypass attempted."
+  "resource_cleanup": "Owned disposable Mongo stopped and private RN Web harness stopped to release resources for user emulator. Optional test-data deletion was blocked; data/logs preserved and no deletion bypass attempted.",
+  "compatibility_review": "Independent fresh static review: zero overlapping paths; all26 upstream files preserved;37task source blobs match A2 and onlySTATUS differs;48Python files AST-parse. J2cd727 Git pair/manifests validate. Explicit outreach backend/frontend workflow50661004152 succeeded atA3 including configured realMongo; no dispatch to real providers.",
+  "outreach_compatibility_workflow": {
+    "id": 50661004152,
+    "state": "success",
+    "head_sha": "187cef8e972e2a03f787201223427b78f03c635a"
+  },
+  "foreign_lease": {
+    "actor": "codex-whatsapp-outreach-2537-20261220",
+    "observed_at": "2026-12-20T18:09:23Z",
+    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+    "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+    "state": "active; untouched"
+  }
 }
