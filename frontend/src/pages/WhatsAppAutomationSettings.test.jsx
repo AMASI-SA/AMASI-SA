@@ -2,12 +2,13 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import WhatsAppAutomationSettings from "./WhatsAppAutomationSettings";
 import api from "../lib/api";
+import { toast } from "sonner";
 
 jest.mock("react-router-dom", () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("../lib/api", () => ({
     __esModule: true, default: { get: jest.fn(), put: jest.fn(), post: jest.fn() },
-    formatApiErrorDetail: (detail) => detail?.message || detail || "",
+    formatApiErrorDetail: jest.requireActual("../lib/api").formatApiErrorDetail,
 }));
 
 let host, root;
@@ -49,6 +50,22 @@ test("sending cannot be enabled without verified opt-out ingress", async () => {
     expect(enable.disabled).toBe(true);
     expect(host.textContent).toContain("التحقق من استقبال إشعارات واتساب");
     expect(api.post).not.toHaveBeenCalled();
+});
+
+test("a rejected cap save displays the server message and reconciles without retrying the write", async () => {
+    const message = "يلزم فتح إعدادات واتساب من موقع ميزان نفسه.";
+    api.put.mockRejectedValueOnce({ response: { status: 403, data: {
+        detail: { code: "same_origin_required", message },
+    } } });
+    await act(async () => root.render(<WhatsAppAutomationSettings />));
+    await act(async () => host.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+
+    expect(toast.error).toHaveBeenCalledWith(message);
+    expect(api.put).toHaveBeenCalledTimes(1);
+    expect(api.get).toHaveBeenCalledTimes(2);
+    expect(api.post).not.toHaveBeenCalled();
+    expect(host.textContent).toContain("الإرسال متوقف");
+    expect(toast.success).not.toHaveBeenCalled();
 });
 
 test("pause is available immediately and never sends a message from the page", async () => {
