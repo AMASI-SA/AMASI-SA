@@ -59,8 +59,6 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
         tasks.append(asyncio.create_task(campaign_shadow_jobs(db), name='campaign-ai-shadow-jobs'))
         from demand_read_jobs import run as demand_reads
         tasks.append(asyncio.create_task(demand_reads(db, wake_event=read_wake_event), name='demand-read-projections'))
-        from whatsapp_outreach.worker import run as whatsapp_outreach
-        tasks.append(asyncio.create_task(whatsapp_outreach(db), name='whatsapp-template-outreach'))
         from operational_finance_read_model import start as ready_balances
         ready_balances_task = ready_balances(db)
         if ready_balances_task is not None:

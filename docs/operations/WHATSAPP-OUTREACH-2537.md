@@ -5,6 +5,16 @@ cart and delivered-order review templates with an aggregate **10 SAR/day**
 allowance, editable in Mezan. This is separate from Salla Engage and the AI
 worker's USD budget. Target sender ends 4780. No historical sending approved.
 
+## Integration boundary
+
+PR2539 contains the default-off outreach feature, settings and worker module.
+It deliberately does not change the shared worker startup or the financial
+monitor's frozen legacy-job test. A separate, narrowly reviewed startup
+integration must add only the explicit outreach hook and its exact-shape
+compatibility assertion, retaining the original legacy-job digest and the
+financial writer boundary. Do not deploy/activate PR2539 alone. The final v5
+source/intent must include both accepted changes; no live activation is claimed.
+
 ## Implementation and scope
 
 Owner page: **Settings → WhatsApp — automatic messages**,
