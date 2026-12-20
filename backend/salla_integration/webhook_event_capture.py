@@ -294,6 +294,18 @@ async def capture_unknown_event(
                     "synced": False, "reason": "address_projection_failed"
                 }
 
+    # Prospective outreach gets only verified, owner-bound events after the
+    # canonical cart/order write. It does not send, backfill, grant consent,
+    # modify orders or change the operational webhook's existing outcome.
+    if cart_sync.get("synced") or (order_sync.get("synced") and not order_sync.get("stale")):
+        try:
+            from whatsapp_outreach.service import OutreachService
+            outreach_owner = await _resolve_user_id(db, merchant_id)
+            if outreach_owner:
+                await OutreachService(db).capture_verified_salla(outreach_owner, event_body)
+        except Exception as exc:
+            log.warning("whatsapp_outreach_capture_failed type=%s", type(exc).__name__)
+
     # Order notifications carry no independent refund identity. Resolve only
     # confirmed financial sources belonging to the original payment provider.
     if event_name in {"order.refunded", "order.updated", "order.status.updated"}:
