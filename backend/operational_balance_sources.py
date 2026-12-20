@@ -1281,6 +1281,12 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             issue(out, 'store_driver_assignment_ambiguous', identity)
             party_id = None
             order.pop('carrier', None)
+        if (notice_category(*order_status(raw)) == 'canceled'
+                and data['_driver_fee_review'].has_booked_fee(order, delivery_event)):
+            # Collection validation above remains independent. A later sale
+            # cancellation does not require an active assignment or a new price
+            # for this already recorded service, and cannot create another fee.
+            return
         when = created if undated else instant(delivery_event['delivered_at']) if delivery_event else instant(
             shipping.get('delivered_at') or raw.get('updated_at') or raw.get('date_updated') or created)
         if undated and delivery_event.get('recognition_basis') == 'owner_confirmed_after_start':

@@ -1,9 +1,22 @@
 {
   "task_id": "MEZAN-DELIVERY-REVIEW-STATE-20261220",
-  "branch": "codex/delivery-review-source-2532-20261220",
+  "branch": "codex/native-cancel-fee-reviewed-20261220",
   "reviewed_base": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
   "previous_preserved_checkpoint": "codex/monitor-delivery-state-20261220 @ 5a1a300e28b727a3849eabcbd9db5b52afa86b59",
-  "phase": "Complete native driver census reconciled; expanded source fixes verified locally; exact-head CI and release pending",
+  "phase": "Native cancellation follow-up: focused regressions pass; integrated verification and fresh source/intent release pending",
+  "cancellation_followup": {
+    "reviewed_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
+    "intermediate_certificate_pr": 2538,
+    "certificate_only_not_deployed": true,
+    "contract": "A fee recorded for a native delivered service remains exactly once after sale cancellation even if the assignment becomes inactive, canceled or absent. A sale canceled before delivery earns no driver fee. Independent collection and contradictory financial evidence remain in review.",
+    "change": "Read-only exact saved-fee admission after independent collection validation; no new earning, amount, business date, payment, allocation or source-data write.",
+    "before": "Six regressions reproduce canceled/inactive/removed assignment reviews across dated and original undated native earnings; existing fee and money remain unchanged.",
+    "focused_verification": "45 focused cases cover dated/undated assignment lifecycle, saved/current identity and money conflicts, original business dates, allocated payment scope, legitimate advances and the original writer's allocated cash/settlement kinds; two pending noncash receipt controls retain responsibility200.00 without approval. Fresh final integrated verification is required.",
+    "integration_progress": "Full19-file runs completed640PASS on S2b92,648PASS on Sa05 and651PASS on Sbef860 on disposable real Mongo27320, zero skips/deselections. The original two Mongo setup failures were resolved by exporting the dedicated URI. Fresh final integration remains required after the allocated-settlement compatibility correction.",
+    "independent_review": "Two read-only reviewers examined the bounded revisions. Finance's saved-date/expected/allocation findings were reproduced and corrected; partial payment20/allocated10 exposed and then verified the writer's legitimate advance. A fully allocated native settlement is also accepted by the original writer. Reader compatibility now follows its allocated cash kinds (payment/collection/refund) and fully allocated settlement, all outgoing/SAR/exact native payable; transfer/correction/wallet funding/unknown kinds and account-scope allocations remain rejected. This changes no writer or capability. Original Riyadh day, zero expected amount, native actual-fee0 and one-pass allocation checks remain. Commerce passed16 then15 independent probes. Fresh final review closure is required.",
+    "cloud_access": "Fresh IAB Code tab22 executed a unique read marker and official guard status=false. Actual read at2026-12-20T15:26:56.201034Z found /app HEAD1575e6d1f23ca54b3f36e30c2cfbc5078a41397b on Production with tracked files clean. No shared workspace/source/env mutation or lease from this task.",
+    "next": "Verify this source on a branch created directly from reviewed J4c976; require independent review, integrated tests and exact-head CI, then normal source merge and fresh exact actual-merge A/B. Do not publish superseded Bbd770."
+  },
   "scope": [
     "Do not attribute provider statement conflicts to a driver solely through a shared order",
     "Exclude active native driver assignments before validating an unrelated courier dispatch tariff",
