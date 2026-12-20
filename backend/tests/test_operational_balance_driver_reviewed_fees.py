@@ -95,7 +95,11 @@ def test_real_receipt_writer_followed_by_source_refresh_accrues_fee_once(method,
         meta = {"financial_source": "store_delivery_operational",
                 "financial_handoff_status": "pending_mz2_driver_balance_link", "accounting_status": "operational_only"}
         await db.store_delivery_assignments.update_one({"user_id": "owner", "id": aid},
-            {"$set": {**meta, "delivery_fee_snapshot": 20}})
+            {"$set": {**meta, "delivery_fee_snapshot": 20,
+                      "collection_method": method, "collection_amount": "200.00"}})
+        await db.store_delivery_collections.update_one({"assignment_id": aid}, {"$set": meta})
+        await db.unified_orders.update_one({"user_id": "owner"}, {"$set": {
+            "raw_by_source.salla_direct.created_at": "2026-10-06T09:00:00+00:00"}})
         await db.store_delivery_driver_earnings.insert_one({**meta, "user_id": "owner", "id": "original-native-fee",
             "assignment_id": aid, "driver_id": "driver", "order_id": "order-1", "order_number": "1",
             "amount": 20, "status": "due", "earned_at": REVIEW_DELIVERED})
@@ -119,6 +123,15 @@ def test_real_receipt_writer_followed_by_source_refresh_accrues_fee_once(method,
         result = await calculate(saved)
         assert fee_total(result) == 20
         assert not review(result)
+        assert not any(i["code"] == "operational_driver_responsibility_conflict"
+                       for i in result["engine"]["issues"])
+        pending = [r for r in result["engine"]["obligations"].values()
+                   if r.get("kind") == "driver_review_responsibility"]
+        if decision == "rejected":
+            assert len(pending) == 1 and pending[0]["confirmed"] == "200.00"
+            assert not result.get("driver_payment_review_facts")
+        else:
+            assert not pending
         assert result["engine"]["facts"]["native_driver_earning:order-1"]["earning_id"] == "original-native-fee"
         assert result["engine"]["obligations"]["shipping:order-1:base_shipping"]["confirmed"] == "20.00"
         assert result["movements"] == saved["movements"] and result["openings"] == saved["openings"]

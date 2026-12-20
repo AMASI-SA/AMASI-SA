@@ -80,3 +80,42 @@ test('bank reviews show the current status and unposted impact on the authorized
   expect(host.textContent).toContain('لم يُضف مبلغ هذا الإيصال إلى رصيد البنك.');
   expect(http.get).toHaveBeenCalledTimes(1);
 });
+
+test.each(['جاري التوصيل', 'تم التوصيل', 'ملغي'])('saved order status %s stays separate from its fee review', async status => {
+  http.get.mockResolvedValue({data:result([{...rows[0], order_status_name:status}], 1)});
+  await render();
+  const cells = host.querySelectorAll('tbody tr td');
+  expect(cells[1].textContent).toBe(status);
+  expect(cells[2].textContent).toBe('أجرة الشحن');
+  await click('عرض السبب');
+  expect(host.textContent).toContain('حالة الطلب في المصدر: ' + status);
+  expect(http.get).toHaveBeenCalledTimes(1);
+});
+
+test('payment statement identity review is explicitly labelled as payment evidence', async () => {
+  const provider={kind:'provider',id:'salla',name:'سلة',access:{movements:'all'}};
+  http.get.mockResolvedValue({data:result([{order_id:'one',order_number:'9001',order_status_name:'تم التوصيل',groups:[{
+    ...provider,known:'المدفوع المثبت في صفحة الطلب: 300.00 SAR',
+    reasons:[{code:'provider_statement_identity_conflict',message:'هوية سطر كشف الدفع تحتاج مطابقة.'}],
+  }]}],1)});
+  await render({...context,resources:[provider]},provider);
+  expect(host.querySelectorAll('tbody tr td')[2].textContent).toBe('مطابقة كشف الدفع');
+  await click('عرض السبب');
+  expect(host.textContent).toContain('حالة الطلب في المصدر: تم التوصيل');
+  expect(host.textContent).toContain('المدفوع المثبت في صفحة الطلب: 300.00 SAR');
+  expect(host.textContent).toContain('طابق هوية الطلب ورقمه مع سطر العملية في كشف المنصة.');
+});
+
+test.each([
+  ['operational_driver_responsibility_conflict', 'تم التوصيل', 'مطابقة إيصال المندوب', 'مع إبقاء قرار الرفض'],
+  ['operational_delivery_driver_assignment_required', 'جاري التوصيل', 'ربط المندوب', 'حالة جاري التوصيل طبيعية'],
+])('driver review %s identifies its independent issue', async (code, status, label, advice) => {
+  http.get.mockResolvedValue({data:result([{...rows[0], order_status_name:status,
+    groups:[{...driver, known:null, reasons:[{code,message:'دليل مستقل يحتاج مطابقة.'}]}]}], 1)});
+  await render();
+  expect(host.querySelectorAll('tbody tr td')[1].textContent).toBe(status);
+  expect(host.querySelectorAll('tbody tr td')[2].textContent).toBe(label);
+  await click('عرض السبب');
+  expect(host.textContent).toContain(advice);
+  expect(http.get).toHaveBeenCalledTimes(1);
+});

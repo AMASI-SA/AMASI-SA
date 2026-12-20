@@ -36,9 +36,9 @@ def test_scoped_order_pages_canonical_references_no_per_row_reads_and_revoked_pe
     def count_projection(*args):
         reads.append(True)
         return original(*args)
-    async def count_labels(*args):
+    async def count_labels(*args, **kwargs):
         labels.append(True)
-        return await original_labels(*args)
+        return await original_labels(*args, **kwargs)
     monkeypatch.setattr(subject, "review_groups", count_projection)
     monkeypatch.setattr(subject, "attach_order_numbers", count_labels)
 
@@ -52,7 +52,8 @@ def test_scoped_order_pages_canonical_references_no_per_row_reads_and_revoked_pe
                    {"code": "operational_delivery_courier_identity_ambiguous", "order_id": "9999", "currency": "SAR"}]
         await db[STATES].update_one({"_id":"owner"}, {"$set": {"engine.issues":issues,"engine.as_of":"2026-11-19T10:00:00Z"}})
         for i in range(101,111):
-            await db.unified_orders.insert_one({"user_id":"owner","raw_by_source":{"salla_direct":{"id":str(i),"reference_id":str(8000+i)}}})
+            await db.unified_orders.insert_one({"user_id":"owner","raw_by_source":{"salla_direct":{"id":str(i),"reference_id":str(8000+i),
+                "status":{"slug":"completed","customized":{"slug":"out_for_delivery","name":"جاري التوصيل"}}}}})
         await grant(db, operations=[], resources=[resource("store_driver","driver-1",movements="all"),
                                                  resource("store_driver","driver-2",movements="own")])
         headers={"X-Test-User":"staff"}
@@ -72,6 +73,8 @@ def test_scoped_order_pages_canonical_references_no_per_row_reads_and_revoked_pe
         assert len(second["items"])==2 and not {r["order_id"] for r in first["items"]} & {r["order_id"] for r in second["items"]}
         found=(await client.get(BASE+"/order-issues",params={"q":"٨١٠١"},headers=headers)).json()
         assert found["total"]==1 and len(found["items"][0]["groups"][0]["reasons"])==2
+        assert found['items'][0]['order_status'] == 'out_for_delivery'
+        assert found['items'][0]['order_status_name'] == 'جاري التوصيل'
         assert len(reads)==len(labels)==1
         scoped=await client.get(BASE+"/order-issues",params={"kind":"store_driver","id":"driver-2"},headers=headers)
         assert scoped.status_code==404 and len(reads)==1

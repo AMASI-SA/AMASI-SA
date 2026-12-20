@@ -119,6 +119,47 @@ def test_empty_details_do_not_access_database():
     assert attach(db, {"status": "draft", "currencies": {}}) == {"status": "draft", "currencies": {}}
 
 
+class StatusReadOnlyDB(ReadOnlyDB):
+    def find(self, query, projection):
+        assert projection == {**PROJECTION, "raw_by_source.salla_direct.status": 1}
+        return super().find(query, PROJECTION)
+
+
+@pytest.mark.parametrize("status,key,label", [
+    ("delivered", "delivered", "تم التوصيل"),
+    ({"slug": "completed", "customized": {"slug": "out_for_delivery", "name": "جاري التوصيل"}},
+     "out_for_delivery", "جاري التوصيل"),
+    ("canceled", "canceled", "ملغي"),
+])
+def test_optional_status_uses_the_same_canonical_scoped_identity_without_financial_changes(status, key, label):
+    row = source("100", "90100")
+    row['raw_by_source']['salla_direct']['status'] = status
+    db = StatusReadOnlyDB([row, source("100", "PRIVATE OTHER OWNER", owner="other")])
+    value = report("100")
+    before = deepcopy(value)
+    result = asyncio.run(labels.attach_order_numbers(db, "owner", value, include_status=True))
+    only, = rows(result)
+    assert (only['order_number'], only['order_status'], only['order_status_name']) == ('90100', key, label)
+    assert len(db.calls) == 1 and value == before
+    only.pop('order_status'); only.pop('order_status_name')
+    assert without_label_metadata(result) == without_label_metadata(before)
+    assert 'PRIVATE' not in str(result)
+
+
+@pytest.mark.parametrize('mode', ['stale', 'duplicate', 'foreign'])
+def test_status_is_never_guessed_for_an_unproven_identity(mode):
+    row = source('100', '90100', stale=mode == 'stale')
+    row['raw_by_source']['salla_direct']['status'] = 'delivered'
+    records = [row, deepcopy(row)] if mode == 'duplicate' else [row]
+    if mode == 'foreign':
+        records[0]['user_id'] = 'other'
+    db = StatusReadOnlyDB(records, inject_unscoped=mode == 'foreign')
+    result = asyncio.run(labels.attach_order_numbers(db, 'owner', report('100'), include_status=True))
+    only, = rows(result)
+    assert only['order_number'] is None
+    assert only['order_status'] is None and only['order_status_name'] is None
+
+
 @pytest.mark.parametrize("identity", [None, True, 1.5, "", " 100", "100\n"])
 def test_invalid_order_identity_is_unavailable_without_query(identity):
     value = report(identity)

@@ -79,7 +79,9 @@ class Collection:
             assert query == {'user_id': 'owner', 'status': {'$in': ['pending', 'rejected']}}
             fields = ('id', 'user_id', 'assignment_id', 'order_id', 'order_number', 'driver_id',
                 'currency', 'payment_method', 'amount', 'status', 'submitted_at', 'receipt_reference',
-                'ledger_txn_group_id', 'financial_txn_group_id', 'accounting_operation_id')
+                'ledger_txn_group_id', 'financial_txn_group_id', 'accounting_operation_id',
+                'financial_source', 'operational_event_id', 'operational_review_revision', 'operational_approval_status',
+                'reviewed_at', 'reviewed_by', 'revision', 'resubmitted_at')
             assert projection == {'_id': 0, **dict.fromkeys(fields, 1)}
             self.db.reads.append(self.name)
             return Cursor([{k: v for k, v in row.items() if k in fields}

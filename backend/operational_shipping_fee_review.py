@@ -47,6 +47,15 @@ def amount(value):
         raise ValueError("driver_fee_evidence_conflict") from None
 
 
+def review_action(reason, evidence):
+    if reason == "driver_fee_evidence_conflict":
+        if evidence.get("assignment_status") in {"assigned", "out_for_delivery"}:
+            return "حالة الطلب في المصدر مكتملة، لكن إسناد المندوب لم يؤكد التسليم؛ طابق المنفّذ الفعلي وسجل التسليم قبل إثبات الأجرة."
+        if evidence.get("native_earning_count") == 0:
+            return "التسليم مسجل للمندوب، لكن سجل استحقاق الأجرة الأصلي غير موجود؛ طابق أصل الاستحقاق قبل إضافة الأجرة."
+    return REASONS[reason]
+
+
 def _closed_payout_at(p):
     # The native writer caps payouts at earnings already due. A fully approved
     # payout cannot include a delivery that had not happened by its posting time.
@@ -279,6 +288,8 @@ class DriverEarnings:
             return info, None
         except (ValueError, ArithmeticError, TypeError, KeyError) as exc:
             code = str(exc) if str(exc) in REASONS else "driver_fee_evidence_conflict"
+            if code == "driver_fee_evidence_conflict":
+                info.update(assignment_status=a.get("status"), native_earning_count=len(earning_rows))
             return info, code
 
 
