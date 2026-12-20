@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "WIP diagnosis only; no runtime edit or new deployment",
+  "phase": "Diagnosis only; no runtime patch. Current saved-monitor task liveness proved. Original manual refresh85 timed out; verify existing owner300 automation before choosing a code change.",
   "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_deployment": "2cd727749ec1e0f07e192942386af219e1664eca",
   "current_verified_live_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
@@ -86,7 +86,43 @@
     "runtime_changed": false,
     "snapshot_review": "No material duplicate full decode; do not change archive or authorization gates for a two-checkpoint saving.",
     "candidate_hypothesis": "Repeated iteration of the existing encrypted lookup spool repeats decode/BSON work during shipping history preparation; measure before proposing one fused pure pass. Cipher, validation, full source rows and query limits unchanged.",
-    "profile_scope": "Observer-only original archive; ordinary source read profile, not end-to-end Live deadline/financial acceptance."
+    "profile_scope": "Observer-only original archive; ordinary source read profile, not end-to-end Live deadline/financial acceptance.",
+    "ordinary_source_profile": {
+      "result": "failed at bounded primary-order read; not an end-to-end financial refresh",
+      "snapshot_unpack_ms": 7341.208,
+      "orders": 21357,
+      "orders_cursor_read_ms": 20009.458,
+      "lookup_page_decodes": 0,
+      "financial_writer_called": false,
+      "read_only_observer": true,
+      "production_connected": false,
+      "comparable_to_owned_live_path": false,
+      "baseline_sha256": null,
+      "failure_projection_sha256": "ce0b439f36d1266ae3bcedf12654181d32c62a6359b6bdf5b8021d31da1e8bea"
+    },
+    "archive_gate_review": {
+      "source": "Independent read-only source review and original fixtures on immutableD2cd",
+      "roots": 2,
+      "pages": 39,
+      "snapshot_authorization_calls": 36,
+      "only_adjacent_duplicate_checkpoints": 2,
+      "runtime_changes_made": false,
+      "decision": "Insufficient material gain; preserve archive and authorization code unchanged."
+    },
+    "history_query_profile": {
+      "archive_collection_documents": 100,
+      "indexes": [
+        "_id_"
+      ],
+      "queries_first_batch_returned": 0,
+      "millis": [
+        0,
+        1
+      ],
+      "source": "Read-only original Dec16 archive; raw-BSON diagnostic metadata avoided unrelated invalid UTF8 serverInfo decoding without weakening source decoding.",
+      "fresh_live_plan_proved": false,
+      "index_change_proposed_or_made": false
+    }
   },
   "coordination": "Five-minute CUA window closed at19:34:59Z and explicitly returned to authorized WhatsApp chat/next publisher. The latter may prepare/publish c6a; no root CUA/app/source push to Production/lease/publish in parallel. Snapchat Live save failed without changes and is deferred. Any later root patch stays isolated until handoff.",
   "production_changed_by_this_perf_task": false,
@@ -97,7 +133,7 @@
     "Unchanged business sources after native evidence acquisition",
     "A fix or benchmark success before execution"
   ],
-  "next_safe_action": "Finish read-only root-cause review, choose one falsifiable small hypothesis, reproduce and measure locally before editing runtime. Do not retry Live refresh or raise budgets to manufacture acceptance. Keep current publisher freeze intact.",
+  "next_safe_action": "Respect active2547 publisher window. Read real owner automation enabled/last_success/next_due/outcome after permitted handoff (or delegated read). If disabled, handle original owner opt-in only within current user authorization and verified release gates; if running/enabled, follow its genuine outcome. Do not infer failure of the300-second scheduler from the85-second manual failure, reset due times, retry Live refresh, or introduce speculative performance changes. Reconsider targeted lookup profiling only if a remaining genuine scheduled failure warrants it.",
   "isolated_profile_stage": {
     "port": 27316,
     "bind": "127.0.0.1",
@@ -110,6 +146,20 @@
     "source_or_financial_write": false,
     "owner_role_verified_from_archived_users": true,
     "data_and_auth_paths": "Existing private mezan-owner-stage-20261216; credentials not exported",
-    "shutdown_required_after_profile": true
+    "shutdown_required_after_profile": false,
+    "stopped": true,
+    "owned_pid_and_listener_verified_before_graceful_shutdown": true,
+    "data_and_evidence_retained": true,
+    "whole_archive_immutable_reverified": false
+  },
+  "existing_large_cohort_path": {
+    "visible_request_seconds": 85,
+    "scheduled_request_seconds": 300,
+    "source": "backend/operational_demand_refresh.py constants/comment and operational_balance_automation.py",
+    "owner_enabled_status_currently_verified": false,
+    "owner_last_outcome_currently_verified": false,
+    "background_task_liveness_is_not_owner_enabled_or_success_proof": true,
+    "native_read_only_status_route": "/api/operational-balances/automation",
+    "timing_request": "Authorized WhatsApp chat may read safe metadata when it does not interrupt active publisher; otherwise after handoff. No run/save/flag/due-time change requested."
   }
 }
