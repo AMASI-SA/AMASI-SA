@@ -89,7 +89,23 @@
     "foreign_lease_touched": false,
     "auth0_administrative_inspection_complete": false
   },
+  "publication_financial_review_hold": {
+    "client_date_asia_riyadh": "2026-12-21",
+    "fresh_permission_check_utc": "2026-12-20T21:01:57Z",
+    "primary_scope_count": 7,
+    "snapchat_read_scope_recorded": false,
+    "snapchat_write_scope_recorded": false,
+    "snapchat_tools_available": 20,
+    "publisher_hold_reported_by_coordinator": true,
+    "manual_takeover_pending": true,
+    "present_lease_state_unread": true,
+    "new_verified_publication_or_cua_handoff_received": false,
+    "financial_acceptance_claimed_by_root": false,
+    "financial_data_read_or_written_by_root_this_turn": false,
+    "browser_restore_guard_or_foreign_lease_action_by_root": false
+  },
   "pending": [
+    "Wait for returned manual browser control and an explicit coordinated handoff with a safe current lease state. Require completion proof if a new publication occurred; do not operate or close the publisher's window on its behalf.",
     "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",
     "Prepare only the evidenced minimal scope/grant correction, preserve security boundaries and obtain action-time confirmation for a UI access expansion.",
     "Verify newly issued scopes before another connected capability call; do not repeat generic reconnects without changing or verifying the scope request.",

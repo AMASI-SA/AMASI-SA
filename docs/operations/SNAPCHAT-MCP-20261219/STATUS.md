@@ -564,3 +564,26 @@ coordinated Auth0 window. A generic reconnect or Root chat continuation does
 not clear the foreign lease or establish that handoff. Administrative Auth0
 inspection remains incomplete; all completed evidence and pending grant checks
 are preserved in connector-scope-refresh-20261220.json.
+
+## Publisher financial review hold — 2026-12-21 Asia/Riyadh
+
+The coordinator reports an owner balance-discrepancy complaint and a hold on
+additional publishing/activation pending diagnosis. Manual browser takeover
+remains pending, the present lease state is unread, and no newer GREEN,
+verify3/statusfalse or CUA handoff has been received. The coordinator's limited
+read of an older runtime/snapshot is not financial acceptance or replica-wide
+proof. Root has not restored the browser, operated a guard, touched the foreign
+lease or read/written financial data in response.
+
+The only new functional check was Plugin Management permission inspection at
+2026-12-20T21:01:57Z (Dec21 Asia/Riyadh): the same Primary link still records
+seven scopes without Snapchat read/write, and20 Snapchat tools remain exposed.
+No connected Snapchat call was repeated without a grant change.
+
+Continue only after the publisher's manual takeover is returned and an
+explicit coordinated handoff establishes a safe current lease state. If a
+new publication actually occurs, require its formal completion proof; if the
+publisher instead closes its unstarted window, do not invent a need to publish
+merely to unblock an Auth0 read. Root must not close or restore that window on
+its behalf. Administrative Auth0 inspection and Live binding remain pending;
+no additional generic reconnect is requested from the owner.
