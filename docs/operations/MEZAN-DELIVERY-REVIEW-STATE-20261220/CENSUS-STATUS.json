@@ -5,7 +5,7 @@
   "verified_source_head": "a20e548737b6ac26715b10fe5a792f6cc97e9393",
   "status_branch": "codex/delivery-review-census-status-20261220",
   "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
-  "phase": "Actual source2540 merged; final exact-A artifact independently verified; intent-onlyB in Draft2541, CI pending; NOT LIVE",
+  "phase": "Source2540 and final intent2541 merged normally; all four required and BOTH clean-clone rehearsals PASS; cloud connection blocked; NOT LIVE",
   "native_saved_snapshot_as_of": "2026-12-20T15:41:18.038571+03:00",
   "population": {
     "driver_identities": 11,
@@ -45,11 +45,11 @@
   ],
   "production_changed_by_this_task": false,
   "deployment": "NOT STARTED; no owned lease, cloud adapter, prepare, prepublish or publish.",
-  "next_safe_action": "Require exact-B CI50649479035, all four required checks and both actual Host20/24 clean-clone adapters; normal intent-only merge after a fresh Production ref check. Restore the official cloud terminal, obtain a new actual guard statusfalse before any /app/env/adapter operation, then preserve/update/rehearse and use own prepare/immediate prepublish/one publish/newer GREEN/official verify3/actual statusfalse. Do not publish2538.",
+  "next_safe_action": "Restore the official cloud terminal, obtain a new actual guard statusfalse before any /app/env/adapter operation, then preserve/update/rehearse and use own prepare/immediate prepublish/one publish/newer GREEN/official verify3/actual statusfalse. Freshly verify Production is still reviewed D18991 before a preserved FF; if governed source changes, freeze a new A/B. Do not publish2538 or reuse any old lease/receipt.",
   "production_branch_changed": true,
   "live_deployment_changed": false,
   "initial_source_pr": 2533,
-  "checkpoint_observed_at": "2026-12-20T16:22:25.091494+00:00",
+  "checkpoint_observed_at": "2026-12-20T16:42:17.373793+00:00",
   "reviewed_current_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
   "final_actual_source_merge": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
   "final_intent_b": "e18fbe2a33dcbcea75ae61d4610d40a8718cec22",
@@ -79,6 +79,10 @@
     "intent_b": "e18fbe2a33dcbcea75ae61d4610d40a8718cec22",
     "intent_pr": 2541,
     "intent_only_diff_verified": true,
+    "deployment_git_sha": "18991e65d212df06e1074098f10660861a5424c0",
+    "deployment_tree": "72c6359f43045aff3bb3c63404b4174a1caab3a0",
+    "deployment_merge_tree_equals_B": true,
+    "final_merge_proof_sha256": "795f1b37df34a1adb3d092c65e010e37b4ae885faed32f1bcbaa0b1b54d60c51",
     "source_tree": "594242df43cc21db0db384c1076d0d667c03c5ce",
     "source_merge_tree_equals_reviewed_head": true,
     "source_history_has_no_intent_event": true,
@@ -93,9 +97,11 @@
     "backend_runtime_files": 1693,
     "release_control_files": 367,
     "exact_b_ci_run": 50649479035,
-    "exact_b_ci_state": "Pending; actual clean-clones not yet passed",
+    "exact_b_ci_state": "SUCCESS; all four required and BOTH real Host20/24 clean-clone adapters passed",
+    "broader_B_checks": "No failed B check at merge; CodeQL Python and Operational Balance Backend were pending at readiness checkpoint, not claimed passed.",
     "cloud_changed": false,
     "live_deployed": false,
     "validation_boundary": "Independent immutable Git blob/mode/byte/identity verification; full POSIX filesystem enforcement remains with official Linux CI and the Cloud adapter. Windows strict loader reports .env mode0666 and is not claimed as PASS."
-  }
+  },
+  "deployment_git_sha": "18991e65d212df06e1074098f10660861a5424c0"
 }
