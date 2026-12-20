@@ -26,7 +26,8 @@
     "primary_recorded_scope_count": 7,
     "snapchat_read_scope_recorded": false,
     "snapchat_write_scope_recorded": false,
-    "permission_preference_changed_by_root": false
+    "permission_preference_changed_by_root": false,
+    "same_connection_verified_by_canonical_app_reference": true
   },
   "first_connected_read": {
     "tool": "mezan_snapchat_capabilities",
@@ -42,10 +43,19 @@
     "authenticated_native_read_succeeded": false,
     "owner_binding_checked_successfully": false
   },
+  "after_challenge": {
+    "new_prompt_visible_to_owner": false,
+    "successful_return_to_chatgpt_settings_screenshots_supplied": true,
+    "another_generic_reconnect_prescribed": false,
+    "consent_absence_alone_treated_as_defect": false,
+    "actual_authorize_request_scopes_verified": false,
+    "current_rbac_and_owner_client_grants_inspected": false,
+    "coordinated_auth0_read_only_window_requested": true
+  },
   "pending": [
-    "Determine whether the actual new-scope authorization prompt is visible.",
-    "Complete that request if available and re-read recorded grants before another capability call.",
-    "If no prompt appears, inspect current app OAuth scope settings/request before prescribing another generic reconnect.",
+    "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",
+    "Prepare only the evidenced minimal scope/grant correction, preserve security boundaries and obtain action-time confirmation for a UI access expansion.",
+    "Verify newly issued scopes before another connected capability call; do not repeat generic reconnects without changing or verifying the scope request.",
     "Save owner binding only in a coordinated configuration window with current Guard status and action-time confirmation.",
     "Verify Public Profile app approval and provider authorization separately."
   ],

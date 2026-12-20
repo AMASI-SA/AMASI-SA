@@ -497,3 +497,19 @@ Public Profile provider approval remain separate pending gates. The next safe
 action is to finish the new scope request if surfaced, re-read granted scopes,
 and retry only the read capability call. If no prompt appears, inspect the
 current app's OAuth scope request/settings before asking for another reconnect.
+
+The owner then confirmed no new prompt appeared and supplied successful
+return-to-ChatGPT settings screenshots. Looking up the exact app reference
+visible in that UI confirmed the same Primary link and unchanged seven scopes;
+the name lookup was not selecting a different connection. Do not ask for more
+generic reconnects or treat missing consent UI alone as the defect: Auth0 may
+skip first-party consent, while RBAC/client grant policy can constrain scopes.
+The actual authorize request, API RBAC state and applicable owner/client grants
+have not yet been inspected. [Auth0 scopes](https://auth0.com/docs/get-started/apis/scopes)
+and [Auth0 authorization guide](https://auth0.com/blog/auth0-authorization-guide-scopes-roles-client-grants/)
+are the diagnostic references, not evidence of this tenant's current settings.
+
+Root requested a short, explicitly coordinated Auth0 read-only CUA window at
+the publisher's next suitable pause or final handoff. No grant or Live write
+was included in that request. Continue the tenant/client inspection there;
+do not alter RBAC or substitute permissions claims to bypass required scopes.
