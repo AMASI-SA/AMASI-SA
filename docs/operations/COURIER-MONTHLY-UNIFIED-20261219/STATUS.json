@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "Production balance incident under read-only investigation; combined release on hold.",
+  "state": "Owner requested combined publication to review account files; sole publisher awaits actual browser-control return.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "Owner reported a courier balance discrepancy. Sole publisher accepted HOLD without another publish click, activation, financial write, rollback, restore or abort. Its prepared A27/Bfac/Mc6/RGe851 lease remains owned by that publisher and manual browser takeover is still pending. No new Deployment Succeeded or official verification proof exists; frozen release source is unchanged.",
-  "next_safe_action": "Diagnose the reported courier discrepancy using existing source and permitted read-only evidence. Obtain the current authenticated account summary/statement and compare with historical evidence before deciding any code or data correction. Keep CUA/Guard and the publisher lease untouched during pending manual takeover.",
+  "release_state": "The owner explicitly requested publishing the new update, enabling account-file printing in the app and reviewing the figures from those files. This supersedes the diagnostic publication HOLD only. Frozen A27/Bfac/Mc6/RGe851 is unchanged. The sole publisher confirmed manual browser takeover is still pending; no new click, Deployment Succeeded or official verify proof. Financial diagnosis stays open with read-only review and no balance correction, recalculation, restore, rollback or activation.",
+  "next_safe_action": "Wait for actual human return of browser control to the sole publisher after opening Code. The publisher must inspect current platform/lease state before any retry, renew prepublish if no dispatch began and follow explicit newer Succeeded plus official verify3/inactive. After final identity proof, verify native read-only account PDF export and review the affected courier account from actual files. Keep independent AVD resource hold; do not restart an emulator or a database while available RAM remains constrained.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -481,5 +481,30 @@
     "evidence": "Private balance-incident-readonly-20261220.json",
     "root_cause_verified": false,
     "financial_correction_authorized_or_performed": false
+  },
+  "publisher_resume_request": {
+    "observed_at_utc": "2026-12-20 21:19:26 UTC",
+    "authority": "Owner explicitly requested publish new update, run app file printing and review from files.",
+    "publication_hold_lifted_by_owner": true,
+    "balance_incident_resolved": false,
+    "immutable_source": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "immutable_intent": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+    "deployment": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
+    "publisher_ack": "Browser control has not yet returned; no CUA or guard resumption until actual human return.",
+    "user_input_requested": "Open Code and return browser control to the sole publisher; publication authorization is already present.",
+    "root_cua_or_guard_action": false,
+    "financial_write_authorized": false
+  },
+  "printing_acceptance": {
+    "status": "Pending verified production deployment and actual authenticated native export.",
+    "existing_evidence": "Three private synthetic monthly-PDF artifacts already exist: complete35transactions, opening-before-date, empty-period. These are not live customer account files.",
+    "fresh_verification_required": "Actual app account PDF export for the requested period, opening/movements/closing consistency, complete pagination, readable landscape output, no financial submission.",
+    "no_new_apk_build": true
+  },
+  "receipt_rejection_timing_check": {
+    "status": "Historical local proof confirms the affected rejected receipts were already rejected in the 16 December archive; exact decision timestamps not yet independently obtained.",
+    "limits": "Historical observer database is stopped, original compressed dump not found at its recorded path, and current available RAM was 2.60GiB. No database or emulator restarted.",
+    "customer_details_location": "Private only."
   }
 }
