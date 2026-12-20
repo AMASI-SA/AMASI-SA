@@ -5,7 +5,7 @@
   "verified_source_head": "47182a802bed6ce35f5b849d022d30d7ed5f3eb4",
   "status_branch": "codex/delivery-review-census-status-20261220",
   "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
-  "phase": "Source PR2533 merged normally; exact actual merge A candidate pending; cloud editor disconnected",
+  "phase": "Reviewed exact-M intent-only B frozen in Draft2538; fresh CI/clean-clone verification pending; cloud terminal disconnected",
   "native_saved_snapshot_as_of": "2026-12-20T15:41:18.038571+03:00",
   "population": {
     "driver_identities": 11,
@@ -45,9 +45,19 @@
   ],
   "production_changed_by_this_task": false,
   "deployment": "No lease or /app/Live mutation by this task. Snapchat handed the next window back after newer GREEN/verify3/actual statusfalse. Current IAB Code link cannot reconnect and Portal is loading; request only the current Code URL through the already authorized coordination chat. Do not infer current guard state from the prior handoff.",
-  "next_safe_action": "Wait for official candidate50640587747 on actual merge A1b374/J1575; validate artifact exact Git manifests/digest/identity; freeze fresh intent-only B on codex/delivery-review-final-release-20261220. Do not reuse artifact17370750837/Sd855. Restore cloud terminal and read actual guard before any /app change or rehearsal. No new lease or publish.",
+  "next_safe_action": "Monitor exact-B2538 required checks and BOTH Host20/24 clean-clone adapters, plus the still-running relevant source47182 contracts. Restore cloud Code/terminal; actual guard status must be false before /app changes or local rehearsal. Then normal intent-only merge, preserve/FF shared workspace, official Cloud adapter match, own prepare/immediate prepublish/publish once, newer GREEN + official verify3 + actual statusfalse. No status-branch merge, no S artifact reuse, no source pushes after A.",
   "source_merge_a": "1b3740cc67224282677ba1cb1150e353e8939468",
   "final_candidate_run": 50640587747,
   "production_branch_changed": true,
-  "live_deployment_changed": false
+  "live_deployment_changed": false,
+  "intent_b": "bd770c809570332375b5df72f6562cc1801b49de",
+  "intent_pr": 2538,
+  "runtime_release_id": "rg5-a7d151dacc3560ea44e282dbcb2163f4df11d640a4ab13f05fa7848a6fc29006",
+  "intent_sha256": "d53d3a632d41030773e7e6a38ef29cfcc148caa255728a522700c9fec7c3e212",
+  "candidate_run": 50640587747,
+  "candidate_artifact": 17371647830,
+  "candidate_zip_sha256": "265b878d5e1944a467d11f5030e3f871460d6fcf0c5c1fbaf26ab05067f7afc3",
+  "candidate_artifact_bytes": 499032,
+  "intent_only_diff_verified": true,
+  "exact_a_candidate_verified": "Official exact-A workflow SUCCESS; actual artifact ZIP/digest and all1491 frontend Git blobs/modes/bytes,1693 backend and367 control manifests,critical hashes,deterministic identity independently match A/J. Windows full POSIX loader not claimed PASS; strict Linux CI/Cloud enforcement remain required."
 }
