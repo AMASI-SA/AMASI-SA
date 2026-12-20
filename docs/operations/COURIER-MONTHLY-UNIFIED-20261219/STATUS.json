@@ -8,11 +8,11 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "integrated_implementation_verified_release_gates_pending",
+  "state": "source_v4_verified_ready_pending_cross_chat_coordination_and_release_gates",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
-  "continuation_milestone": "Actual cross-language contract bridge and neutral informational ledger repair verified. Historical accounting raw-collection-name test now admits only exact SHA256-pinned existing offline metadata schema files; separate AST access guard still enforced. WIP: source integration, complete CI, actual device and release gates pending.",
+  "continuation_milestone": "ExactB3 functional CI9366passed151subtests with one inherited owner-settings catalog assertion failure. New v4 source preserves all runtime bytes and repairs explicit nondelegable owner-settings test inventory/HTTP boundary coverage before freezing a new identity.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
   "native_pull_request": "https://github.com/AMASI-SA/amasi-mobile/pull/411",
   "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
@@ -30,9 +30,9 @@
     "Landscape PDF first financial row is the prior balance dated before From; all transactions retained. Synthetic normal/multi-page/empty PDFs visually inspected:7 pages across3 documents."
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
-  "native_state": "Exact native ea66 source passed complete Linux CI50649184919 and Android97 production-profile Metro/Hermes export. Signed APK97 and actual in-place96-to97 update verified, user completed normal MFA. Talal new account UI observed; data awaits backend publication. Android fontScale,keyboard,pinch,protected proof and complete account acceptance remain pending. Original private RN Web390 forcedRTL screenshot is invalid as geometry acceptance; corrected private harness was stopped to release emulator memory.",
-  "release_state": "A3/B3 immutable and pushed; candidate workflow50660465920 completed success. Git manifests/6critical hashes independently matched and intent-only relation validated. At18:09 official shared/app status now active for foreign actor codex-whatsapp-outreach-2537-20261220, source393c8e9c15cf805b80e3e712b66e753bdd223bfc, deployment2cd727749ec1e0f07e192942386af219e1664eca, runtime rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c, prepared2026-12-20T18:06:41.956094+00:00. No reviewedB PR/actual rehearsal while foreign lease active; lease preserved.",
-  "next_safe_action": "Follow foreign publication until its lease closes; then fresh official/app active:false, create B3 DraftPR and run actual Linux clean-clone adapter/final checks. Finish existing50662038045, exact-source preserving merge, actual/app adapter, ownprepare/prepublish/singlepublish,new visible success,official3probes/inactive. Read outreach enabled/inflight state before subsequent deployment; do not change live settings or financial data. Reconnect existing user AVD when memory permits and complete native account acceptance; no new build or data clearing.",
+  "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
+  "release_state": "Verified sourceA4 test-only repair ready, not frozen. PreservedA3/B3 remain unchanged. Other outreach owner chat independently reported repairing the same classification; coordinate the handoff before freezing another potentially superseded pair. User permission needed only for cross-chat messaging, not for already-authorized implementation/publication. No own/app change or lease.",
+  "next_safe_action": "Push sourceA4 and continuity checkpoint. Obtain explicit user authorization before messaging chat إصلاح عدم وصول كود واتساب with pure test-repair commit edf7e05f21b7256eb9569b20073a4888a0623685 and coordinating one production integration. Continue read-only publication/lease checks. Then choose fresh exactJ, generate/freeze valid new A/B without rewriting any old pair, finalCI/actualrehearsal/preservingmerge/ownpublish/verify3. Keep emulator stopped until resource handoff from أكمل نشر واتساب أماسي #315, then finish normal login/native acceptance. No financial actions.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -46,9 +46,9 @@
   "apk_state": "Finished and independently binary-verified EAS97/1.0.82 build ee03e330-f045-4999-81de-85044aff9892 from nativeea66. SHA2561c146547b1cf3d980dae2d60607a7d5b913b95a8cfde3b5e67b2db62033a0eb0; exact same signer as96, same native permissions and100-library membership,OTA disabled,ZIP CRC and new packaged monthly/correction/neutral ledger strings verified.",
   "apk_submission_in_flight": false,
   "implementation_checkpoint": "bd1a56981cfdf70628671ab9be42e4051b61420d",
-  "source_integration": "Production advanced with guarded default-off WhatsApp outreach source and final reviewed intent. This source starts directly at reviewed J2cd727 and applies the unchanged courier-only patch from A2. No task/peer paths overlap. Outreach source and prior frozen A/B pairs remain preserved.",
+  "source_integration": "Fresh Production remains reviewed J2cd727749ec1e0f07e192942386af219e1664eca. V4 branches from preserved A3, before its intent-onlyB3, and adds only the focused owner-settings catalog test repair plus this status. No runtime/frontend/workflow change or frozen-pair rewrite. The existing2financial bank_manage owner reviews remain distinct and unchanged.",
   "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
-  "device_state": "Actual96-to97 in-place update proof and normal MFA remain verified. Emulator process later closed and adbdevices became empty; no clear/uninstall was performed. Last availableRAM1.66GiB, below isolated emulator startup guard; preserve existing AVD/login and reconnect/restart only when resources permit. Current Talal screenshot before shutdown showed new UI with Not Found because backend not yet deployed. Full fontScale/keyboard/proof/monthly native acceptance pending.",
+  "device_state": "Owned restart PID41688 used existing AMASI-R5-Isolated/emulator5554,1536MiB1core, no config/data clearing. Boot completed and97UID/dataDir/firstInstallTime retained. Graceful adb emu kill completed2026-12-20T18:41:42.4563762Z; owner process stopped and adb empty. Resource handoff requested by chat أكمل نشر واتساب أماسي #315 after explicit user agreement reported there. No cross-chat reply sent; do not restart until that resource priority is released. Recheck normal app login when native acceptance resumes.",
   "previous_frozen_pairs": [
     {
       "source_a": "63446a503df8f8374a036bab90838e0f6c2ef13a",
@@ -65,46 +65,60 @@
       "candidate_workflow": 50659420413,
       "candidate_result": "success",
       "state": "preserved_superseded_after_outreach_production_advance"
+    },
+    {
+      "source_a": "187cef8e972e2a03f787201223427b78f03c635a",
+      "intent_b": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
+      "source_base_j": "2cd727749ec1e0f07e192942386af219e1664eca",
+      "branch": "codex/courier-monthly-release-20261220-v3",
+      "release_id": "rg5-a1a258b953e669a4b696f2d036c36f0b591fa65564a89d4fdc28d35f953693ff",
+      "candidate_workflow": 50660465920,
+      "state": "preserved_superseded_after_inherited_catalog_test_failure"
     }
   ],
-  "branch_purpose": "Continuity only; frozen release source and intent are on the separate immutable release branch.",
-  "release_branch": "codex/courier-monthly-release-20261220-v3",
-  "release_source_a": "187cef8e972e2a03f787201223427b78f03c635a",
-  "release_intent_b": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
-  "release_id": "rg5-a1a258b953e669a4b696f2d036c36f0b591fa65564a89d4fdc28d35f953693ff",
-  "release_intent_workflow": {
-    "id": 50660465920,
-    "state": "success",
-    "head_sha": "187cef8e972e2a03f787201223427b78f03c635a",
-    "actual_cloud_adapter_rehearsal": "not yet; candidate-only generation",
-    "full_linux_candidate_validation": "passed"
-  },
-  "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe",
-  "resource_cleanup": "Owned disposable Mongo stopped and private RN Web harness stopped to release resources for user emulator. Optional test-data deletion was blocked; data/logs preserved and no deletion bypass attempted.",
-  "compatibility_review": "Independent fresh static review: zero overlapping paths; all26 upstream files preserved;37task source blobs match A2 and onlySTATUS differs;48Python files AST-parse. J2cd727 Git pair/manifests validate. Explicit outreach backend/frontend workflow50661004152 succeeded atA3 including configured realMongo; no dispatch to real providers.",
-  "outreach_compatibility_workflow": {
-    "id": 50661004152,
-    "state": "success",
-    "head_sha": "187cef8e972e2a03f787201223427b78f03c635a"
-  },
-  "foreign_lease": {
-    "actor": "codex-whatsapp-outreach-2537-20261220",
-    "observed_at": "2026-12-20T18:09:23Z",
-    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
-    "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
-    "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
-    "state": "active; untouched"
-  },
   "functional_ci": {
     "id": 50662038045,
     "head_sha": "7bfb7b6366d5e47c9069e7d612b2a33542a97953",
-    "state": "backend_contracts_in_progress; frontend/browser-mobile-visibility/canonical-worker jobs passed",
-    "environment": "isolated GitHub Actions real-Mongo Replica Set; no Production DB or provider calls"
+    "state": "failed_one_inherited_catalog_assertion",
+    "passed": 9366,
+    "subtests_passed": 151,
+    "warnings": 13,
+    "duration_seconds": 1252.18,
+    "failed_test": "test_web_page_catalog_security.py::test_all_authenticated_app_routes_have_a_grant_replacement_or_owner_review_policy",
+    "extra_route": "/settings/whatsapp",
+    "other_jobs": "frontend/browser-mobile-visibility/canonical-worker succeeded"
   },
-  "foreign_lease_owner_chat": {
-    "thread_id": "01a28b6a-3dff-7310-af93-b739068989be",
-    "title": "إصلاح عدم وصول كود واتساب",
-    "state": "Read-only chat progress confirms Emergent cloud build still running, messages/settings not activated. Follow via wait_threads; fresh official/app inactive proof remains required before our rehearsal. No message was sent to the other chat."
+  "inherited_failure_evidence": "Identical J2cd/B3 Git blobs for App.js,web_page_access.py,the failingtest and outreach routes; both operational page tuples unchanged. Outreach0e0b8ca8b6 added the route. Root RED reproduced same assertion locally1failed9.47s. Existing frontend ProtectedRoute+OwnerOnlyRoute and backend owner checks already enforce the boundary; repair inventory and negative HTTP tests without adding staff grants or routing-only exceptions.",
+  "test_repair_commit": "edf7e05f21b7256eb9569b20073a4888a0623685",
+  "focused_v4_verification": {
+    "catalog_module": {
+      "passed": 19,
+      "duration_seconds": 21.94,
+      "warnings": "2existing Pydantic deprecations"
+    },
+    "outreach_controls_and_budget": {
+      "passed": 34,
+      "duration_seconds": 4.01
+    },
+    "root_independent_formerly_failing_test": {
+      "passed": 1,
+      "duration_seconds": 1.9,
+      "previous_red": "same route assertion1failed9.47s"
+    },
+    "negative_http_cases": 10,
+    "seams": "real signed authentication and actual outreach router; managed all+forged grants denied by page guard, legacy staff denied owner_only; no business/provider/data effects",
+    "environment": "dotenv/bytecode/pytestcache disabled; mocks/ASGI/MockTransport only and fallback Mongo loopback port1; no external or Production contact",
+    "git_diff_check": "passed",
+    "runtime_frontend_workflow_changes": "none versus sourceA3"
   },
-  "native_pr_state": "PR411 renamed/re-described around final implementation; still draft, exacthead09ad47fc540b7c6093906db716029344a77f93bd all8applicablechecks passed and12scope skips. Runtime sourceea66 immutable. Actual integrated backend/native UI acceptance still pending."
+  "branch_purpose": "Continuity only; deploy only a separately reviewed frozen source/intent pair.",
+  "release_branch": "codex/courier-monthly-release-20261220-v4",
+  "release_source_a": "77f78b4ecb4fbc8bbaa8af02cf028a0ce7ed3d81",
+  "release_intent_b": null,
+  "release_id": null,
+  "release_intent_workflow": {
+    "state": "not_started_pending_coordination_of_overlapping_owner_repair",
+    "actual_cloud_adapter_rehearsal": "not started"
+  },
+  "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe"
 }
