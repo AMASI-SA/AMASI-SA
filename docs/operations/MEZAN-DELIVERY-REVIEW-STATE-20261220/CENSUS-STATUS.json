@@ -5,7 +5,7 @@
   "verified_source_head": "a20e548737b6ac26715b10fe5a792f6cc97e9393",
   "status_branch": "codex/delivery-review-census-status-20261220",
   "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
-  "phase": "Combined source A393c visible in public health with exact reviewed hashes; WhatsApp owner official verify/handoff and independent monitor/worker acceptance pending; root browser stopped",
+  "phase": "Combined release D2cd GREEN and official verify3/statusfalse complete; Native still reads pre-boot financial snapshot; current worker heartbeat and fresh census not yet accepted",
   "native_saved_snapshot_as_of": "2026-12-20T15:41:18.038571+03:00",
   "population": {
     "driver_identities": 11,
@@ -44,12 +44,12 @@
     "Preserve earned fees, receipt evidence, provider exceptions and the opening cutoff; do not clear reviews or invent evidence"
   ],
   "production_changed_by_this_task": false,
-  "deployment": "Root did not prepare/publish. Historical official adapter2 passed; concurrent WhatsApp publisher owns the later release window. No Live completion or monitor acceptance is claimed yet.",
-  "next_safe_action": "Respect the concurrent WhatsApp release window; do not prepare/publish historical D18991 or change shared /app. Follow its current publication and exact identity proof read-only. After newer GREEN, official verify3 and actual statusfalse, independently accept the included monitor source and current Live UI/worker heartbeat; only plan a new release if a genuine remaining source change is required.",
+  "deployment": "Combined package was published and verified once by the authorized WhatsApp publisher. Root independently observed green/public identity; delegated official receipt is explicit. No root prepare/publish, refresh or financial/source-data write.",
+  "next_safe_action": "Do not republish D18991 or duplicate the verified combined publication. Complete original Native source-calculation acceptance through the established authorized path after coordinating the active window, then census every current driver page. Independently verify a genuine Live monitor cycle. Preserve independent receipt/payment issues in their correct scope; no invented delivery dates, fees, receipt approvals or deletion. Capacity-bound MCP ready balances remain unavailable, not zero.",
   "production_branch_changed": true,
-  "live_deployment_changed": false,
+  "live_deployment_changed": true,
   "initial_source_pr": 2533,
-  "checkpoint_observed_at": "2026-12-20T18:36:04.141079+00:00",
+  "checkpoint_observed_at": "2026-12-20T19:13:43.973030+00:00",
   "reviewed_current_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
   "final_actual_source_merge": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
   "final_intent_b": "e18fbe2a33dcbcea75ae61d4610d40a8718cec22",
@@ -224,7 +224,7 @@
       "frontend_source_artifact_index_hashes_equal_reviewed_intent": true,
       "evidence": "Independent root Cloud IAB GET /api/health DOM read; not official verify3 or lease closure."
     },
-    "browser_coordination": "Root CUA fully stopped since18:28 at publisher request; no UI, Code, Portal or viewer interaction until explicit handoff. User directly authorized coordination with this WhatsApp chat; sender owns lease and official verify.",
+    "browser_coordination": "Root read-only window explicitly released to authorized chats. No CUA until their next handoff.",
     "native_pre_release_acceptance": {
       "driver_saved_party_snapshot": 63,
       "snapshot_display_riyadh": "2026-12-20 20:11:26",
@@ -241,7 +241,185 @@
       "command_chars": 3170,
       "executed": false
     },
-    "old_private_prepare_command": "cloud-prepare-2541.py explicitly stops with SystemExit; historical D18991 must not be prepared/published."
+    "old_private_prepare_command": "cloud-prepare-2541.py explicitly stops with SystemExit; historical D18991 must not be prepared/published.",
+    "concurrent_publication_completion": {
+      "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+      "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+      "intent_b": "1a10155486acbe8ccf7cbea3547a45660ee2d01e",
+      "reviewed_j": "39286d4666648cb554407687f72a7296c3098b04",
+      "runtime_release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+      "event_id": "5a8ef7e8-e743-5be8-98d5-0b4cc6c5d31a",
+      "green_at_riyadh": "2026-12-20T21:25:00+03:00",
+      "visible_wording": "Deployment finished",
+      "platform": "2bd653f",
+      "green_independently_observed_by_root": true,
+      "public_identity_and_reviewed_manifest_hashes_independently_matched_by_root": true,
+      "official_verify": {
+        "source": "Delegated receipt from the actual authorized WhatsApp publisher; not root-run verification or independent file-byte read.",
+        "finished_at": "2026-12-20T18:52:54.016822+00:00",
+        "exit": 0,
+        "verified": true,
+        "checks": 3,
+        "frontend_requests_per_probe": 784,
+        "boot_observations": [
+          "2026-12-20T18:25:09.950315+00:00",
+          "2026-12-20T18:25:09.920317+00:00"
+        ],
+        "receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/official-verify-2cd727749e-full.json",
+        "receipt_sha256": "ed0c92aa9f19dcec40cccb79c41d92fefa8f7af4430e736a0b49736d2c60e69a",
+        "summary_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/official-verify-completed-summary.json",
+        "summary_sha256": "f140181cacbb2292962258bd717b37e2d66e89b483b37f2a5a58a556ef0c9edd",
+        "actual_guard_status_after_verify": {
+          "active": false
+        },
+        "lease_closed_normally": true,
+        "status_is_historical_not_authority_for_a_later_live_write": true
+      },
+      "root_prepare_or_publish_performed": false,
+      "monitor_source_bytes_preserved_in_combined_package": true,
+      "obsolete_root_D18991_must_not_be_published": true
+    },
+    "current_native_acceptance": {
+      "observed_after_official_release": true,
+      "method": "Authenticated owner Native GET pages through cloud IAB; no recalculation or financial/source-data write.",
+      "driver_snapshot_as_of": "2026-12-20T18:16:08.071165+00:00",
+      "started_at": "2026-10-31T21:30:01.284707+00:00",
+      "driver_identified_orders": 55,
+      "driver_parties": 11,
+      "unidentified_references": 0,
+      "nonzero_party_counts": [
+        23,
+        14,
+        11,
+        4,
+        3
+      ],
+      "snapshot_predates_new_source_boot": true,
+      "fresh_post_correction_census_complete": false,
+      "osama_first_page": {
+        "read": true,
+        "page": 1,
+        "page_size": 8,
+        "total": 23,
+        "pages": 3,
+        "all_visible_orders_ongoing": true,
+        "saved_prepublication_assignment_warning_still_present": true
+      },
+      "assets_last_source_calculation_riyadh": "2026-12-20T21:16:00+03:00",
+      "interpretation": "Existing native review projects saved engine results. New source publication alone does not rebuild old issues; the 55 are not a fresh complete census or 55 proven current defects.",
+      "normal_refresh_boundary": "The original explicit refresh/owner-opt-in automation uses current source/evidence admission and may create internal bank-credit recognition movements. No raw API or financial refresh was invoked during the read-only window.",
+      "worker_heartbeat_current": "not_verified",
+      "worker_viewer_result": "A fresh official Production View database action opened an unconnected access form. No URI/token extraction or alternative connection, no current worker collection read.",
+      "previous_monitor_activation": "Historical Dec18 genuine worker cycle is documented separately; not proof of a cycle on the newly deployed release.",
+      "browser_window_released": true,
+      "next_publisher_and_snapchat_live_save_coordination": "Authorized WhatsApp chat informed; Snapchat informed. Root does not message the third publisher without direct user authorization.",
+      "no_financial_or_source_data_write": true
+    },
+    "post_combined_original_1456_byte_preservation_independently_verified": false
   },
-  "preview_workspace_changed": true
+  "preview_workspace_changed": true,
+  "current_verified_publication": {
+    "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "intent_b": "1a10155486acbe8ccf7cbea3547a45660ee2d01e",
+    "reviewed_j": "39286d4666648cb554407687f72a7296c3098b04",
+    "runtime_release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+    "event_id": "5a8ef7e8-e743-5be8-98d5-0b4cc6c5d31a",
+    "green_at_riyadh": "2026-12-20T21:25:00+03:00",
+    "visible_wording": "Deployment finished",
+    "platform": "2bd653f",
+    "green_independently_observed_by_root": true,
+    "public_identity_and_reviewed_manifest_hashes_independently_matched_by_root": true,
+    "official_verify": {
+      "source": "Delegated receipt from the actual authorized WhatsApp publisher; not root-run verification or independent file-byte read.",
+      "finished_at": "2026-12-20T18:52:54.016822+00:00",
+      "exit": 0,
+      "verified": true,
+      "checks": 3,
+      "frontend_requests_per_probe": 784,
+      "boot_observations": [
+        "2026-12-20T18:25:09.950315+00:00",
+        "2026-12-20T18:25:09.920317+00:00"
+      ],
+      "receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/official-verify-2cd727749e-full.json",
+      "receipt_sha256": "ed0c92aa9f19dcec40cccb79c41d92fefa8f7af4430e736a0b49736d2c60e69a",
+      "summary_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/official-verify-completed-summary.json",
+      "summary_sha256": "f140181cacbb2292962258bd717b37e2d66e89b483b37f2a5a58a556ef0c9edd",
+      "actual_guard_status_after_verify": {
+        "active": false
+      },
+      "lease_closed_normally": true,
+      "status_is_historical_not_authority_for_a_later_live_write": true
+    },
+    "root_prepare_or_publish_performed": false,
+    "monitor_source_bytes_preserved_in_combined_package": true,
+    "obsolete_root_D18991_must_not_be_published": true
+  },
+  "current_native_acceptance": {
+    "observed_after_official_release": true,
+    "method": "Authenticated owner Native GET pages through cloud IAB; no recalculation or financial/source-data write.",
+    "driver_snapshot_as_of": "2026-12-20T18:16:08.071165+00:00",
+    "started_at": "2026-10-31T21:30:01.284707+00:00",
+    "driver_identified_orders": 55,
+    "driver_parties": 11,
+    "unidentified_references": 0,
+    "nonzero_party_counts": [
+      23,
+      14,
+      11,
+      4,
+      3
+    ],
+    "snapshot_predates_new_source_boot": true,
+    "fresh_post_correction_census_complete": false,
+    "osama_first_page": {
+      "read": true,
+      "page": 1,
+      "page_size": 8,
+      "total": 23,
+      "pages": 3,
+      "all_visible_orders_ongoing": true,
+      "saved_prepublication_assignment_warning_still_present": true
+    },
+    "assets_last_source_calculation_riyadh": "2026-12-20T21:16:00+03:00",
+    "interpretation": "Existing native review projects saved engine results. New source publication alone does not rebuild old issues; the 55 are not a fresh complete census or 55 proven current defects.",
+    "normal_refresh_boundary": "The original explicit refresh/owner-opt-in automation uses current source/evidence admission and may create internal bank-credit recognition movements. No raw API or financial refresh was invoked during the read-only window.",
+    "worker_heartbeat_current": "not_verified",
+    "worker_viewer_result": "A fresh official Production View database action opened an unconnected access form. No URI/token extraction or alternative connection, no current worker collection read.",
+    "previous_monitor_activation": "Historical Dec18 genuine worker cycle is documented separately; not proof of a cycle on the newly deployed release.",
+    "browser_window_released": true,
+    "next_publisher_and_snapchat_live_save_coordination": "Authorized WhatsApp chat informed; Snapchat informed. Root does not message the third publisher without direct user authorization.",
+    "no_financial_or_source_data_write": true
+  },
+  "finance_read_copy_capacity": {
+    "source_revision": 18442,
+    "saved_financial_as_of": "2026-12-20T18:16:08.071165+00:00",
+    "update_state": "failed",
+    "last_error_code": "finance_mcp_capacity_exceeded",
+    "reason": "paged_root_bytes",
+    "actual_bytes": 188009103,
+    "limit_bytes": 33554432,
+    "report_root_bytes": 81910726,
+    "excluded_history_bytes": 106098377,
+    "current_for_revision": false,
+    "boundary": "Bounded MCP ready-balance read-copy capacity failure only; no conclusion that original financial posting stopped or balances are zero. Limits unchanged.",
+    "courier_report_pages_read": 6,
+    "courier_report_records_read": 278,
+    "courier_report_revision_stable": true,
+    "courier_report_boundary": "engine.cod_reports projection; not a complete ledger, driver-assignment or fee-entry proof."
+  },
+  "current_ci_followup": {
+    "current_combined_required_checks_and_both_clean_clone_hosts": "PASS",
+    "broader_current_combined_backend_ci": {
+      "run": 50659217254,
+      "job": 156317999906,
+      "result": "1 failed, 9304 passed, 151 subtests passed",
+      "failed_test": "test_web_page_catalog_security.py::test_all_authenticated_app_routes_have_a_grant_replacement_or_owner_review_policy",
+      "cause": "/settings/whatsapp missing from catalog decision",
+      "owner_acknowledged_and_reproduced": true,
+      "owner_preparing_bounded_followup": true,
+      "boundary": "Not an inherited Docker failure and not all-CI-green. Existing route has actual owner guard; no access-policy weakening requested."
+    }
+  },
+  "private_acceptance_projection_sha256": "542b6760d77627bc51ca169082cedccc53ded3ff0ed949189af21b77bf43de25"
 }
