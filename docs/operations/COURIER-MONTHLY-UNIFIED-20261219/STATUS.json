@@ -3,14 +3,14 @@
   "authorization": "User explicitly requested completion of the agreed fixes and publication of the latest unified APK; Play Protect investigation is deferred.",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-monthly-unified-20261219",
-  "base_sha": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
+  "base_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_supplier_source": "c3884ca2ac380a75b8aae938a61713bb04602b8e",
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "continuity_branch_frozen_release_candidate_ready_waiting_runtime_gates",
+  "state": "integrated_implementation_verified_release_gates_pending",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
-  "fresh_production_base": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
+  "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
   "continuation_milestone": "Actual cross-language contract bridge and neutral informational ledger repair verified. Historical accounting raw-collection-name test now admits only exact SHA256-pinned existing offline metadata schema files; separate AST access guard still enforced. WIP: source integration, complete CI, actual device and release gates pending.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
@@ -30,9 +30,9 @@
     "Landscape PDF first financial row is the prior balance dated before From; all transactions retained. Synthetic normal/multi-page/empty PDFs visually inspected:7 pages across3 documents."
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
-  "native_state": "Unified runtime source verified through actual builders/parsers/components, complete project Linux CI, and clean Android production-profile export. Private RN Web harness renders actual components/styles;390px account observed, further320/680/zoom/forms checks pending due intermittent browser-control/iframe loading problems. Native Android fontScale/keyboard/pinch and update installation remain unverified.",
-  "release_state": "A/B frozen on release branch and pushed unchanged. Full candidate validation passed in Linux CI. Additional local independent Git manifests and6critical hashes passed; full local filesystem validation rejects Windows0666 modes, as expected, without weakening guards. No release PR created yet because reviewedB PR would automatically start actual adapter rehearsal before fresh official inactive app status. No/app changes, lease, prepare, prepublish or publish.",
-  "next_safe_action": "Monitor existing EAS build and availableRAM; user requested waiting for the emulator. Stop only provably owned disposable test services to release resources. Once memory permits guarded isolated emulator startup, verify96->97 update without clearing data; inspect APK exact source,signer,permissions,content and hash. Restore browser and read fresh official/app inactive status BEFORE actual Linux adapter rehearsal or workspace changes. Then create releasePR for frozenB, run actual rehearsal/finalCI, integrate tree-equivalently without squash/rebase, own prepare/prepublish, one publish, newer Deployment Succeeded and official3probes/inactive status. Do not edit frozen release source/docs; keep progress on this continuity branch and Issue1006. No production money/ad/receipt action; Play Protect deferred.",
+  "native_state": "Exact native ea66 source passed complete Linux CI50649184919 and Android97 production-profile Metro/Hermes export. Signed APK97 and actual in-place96-to97 update verified, user completed normal MFA. Talal new account UI observed; data awaits backend publication. Android fontScale,keyboard,pinch,protected proof and complete account acceptance remain pending. Original private RN Web390 forcedRTL screenshot is invalid as geometry acceptance; corrected private harness was stopped to release emulator memory.",
+  "release_state": "Source A3 pushed. Candidate-only workflow50660465920 running. Prior frozen pairs intact and superseded because production advanced; no force push/rebase. Official/app inactive at17:58:59Z and tracked clean on2cd727. Fresh inactive proof required before reviewedB rehearsal and/app changes. No lease/prepare/prepublish/publish by task.",
+  "next_safe_action": "Run candidate-only governed A/B intent build with explicit J2cd727. Independently validate external artifact, then freeze intent-onlyB. Fresh inactive official guard before reviewedB PR/actual adapter rehearsal, then full current CI/source-preserving integration and v5 publication/verification. Finish authenticated native ADB acceptance after backend publication. No financial actions.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -41,25 +41,43 @@
     "backend_fixture": "backend/tests/courier_native_contract_fixture.py"
   },
   "backend_checkpoint": "1d9f7b6b401072d024aeb6310b7b38ef97098322",
-  "native_checkpoint": "849d9397ac0942a1756ed12d552f2fb61bbe5349",
-  "production_observed_head": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
-  "apk_state": "EAS97/1.0.82 build accepted,IN_PROGRESS. Normal fingerprint47c70d69c55226584daac59902a5b8b1d41e8842,existing remote signer. Final binary validation pending. Never resubmit without checking this ID.",
+  "native_checkpoint": "ea66e5cd2956768c118cec8945b109bf04b757fe",
+  "production_observed_head": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "apk_state": "Finished and independently binary-verified EAS97/1.0.82 build ee03e330-f045-4999-81de-85044aff9892 from nativeea66. SHA2561c146547b1cf3d980dae2d60607a7d5b913b95a8cfde3b5e67b2db62033a0eb0; exact same signer as96, same native permissions and100-library membership,OTA disabled,ZIP CRC and new packaged monthly/correction/neutral ledger strings verified.",
   "apk_submission_in_flight": false,
-  "branch_purpose": "Continuity only; deploy the immutable separate release branch, never this original merge-history checkpoint branch.",
-  "release_branch": "codex/courier-monthly-release-20261220",
-  "release_source_a": "63446a503df8f8374a036bab90838e0f6c2ef13a",
-  "release_intent_b": "654ac6440d57d0598752186ffcdd3a90cdc16ca3",
-  "release_id": "rg5-29a9399708cd5bd2a29b989918850542bb133e2b42414faec828d01e98b59993",
+  "implementation_checkpoint": "bd1a56981cfdf70628671ab9be42e4051b61420d",
+  "source_integration": "Production advanced with guarded default-off WhatsApp outreach source and final reviewed intent. This source starts directly at reviewed J2cd727 and applies the unchanged courier-only patch from A2. No task/peer paths overlap. Outreach source and prior frozen A/B pairs remain preserved.",
+  "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
+  "device_state": "User started AMASI-R5-Isolated/emulator-5554 and authorized ADB. Actual96->97 in-place update passed: sameUID10209,dataDir,firstInstallTime and synthetic marker retained, no clear/uninstall. User completed MFA normally. Read-only native UI acceptance is in progress; no production financial action. Actual current-month data requires this backend release. Original mismatched RN Web geometry evidence stays invalid; no visual pass inferred from it.",
+  "previous_frozen_pairs": [
+    {
+      "source_a": "63446a503df8f8374a036bab90838e0f6c2ef13a",
+      "intent_b": "654ac6440d57d0598752186ffcdd3a90cdc16ca3",
+      "branch": "codex/courier-monthly-release-20261220",
+      "pull_request": 2542,
+      "state": "preserved_superseded_after_production_intent_advance"
+    },
+    {
+      "source_a": "b1118f50dc4af03b0ee82194a54f0fcc70a472e8",
+      "intent_b": "0e9992abb32af99d604714f73071f5180bc7a4cc",
+      "source_base_j": "18991e65d212df06e1074098f10660861a5424c0",
+      "branch": "codex/courier-monthly-release-20261220-v2",
+      "candidate_workflow": 50659420413,
+      "candidate_result": "success",
+      "state": "preserved_superseded_after_outreach_production_advance"
+    }
+  ],
+  "branch_purpose": "Continuity only; frozen release source and intent are on the separate immutable release branch.",
+  "release_branch": "codex/courier-monthly-release-20261220-v3",
+  "release_source_a": "187cef8e972e2a03f787201223427b78f03c635a",
+  "release_intent_b": null,
+  "release_id": null,
   "release_intent_workflow": {
-    "id": 50652868885,
-    "state": "success",
-    "head_sha": "63446a503df8f8374a036bab90838e0f6c2ef13a",
-    "full_linux_candidate_validation": "passed",
-    "actual_cloud_adapter_rehearsal": "not run; fresh official inactive app status required"
+    "id": 50660465920,
+    "state": "in_progress",
+    "head_sha": "187cef8e972e2a03f787201223427b78f03c635a",
+    "actual_cloud_adapter_rehearsal": "not yet; candidate-only generation"
   },
   "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe",
-  "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
-  "user_device_preference": "User explicitly chose waiting for sufficient emulator memory instead of connecting a physical phone.",
-  "device_state": "Fresh isolated Android35 AVD prepared only onD:/CodexTasks/courier-monthly-20261220/android-uat. No boot,APK install,app launch or Production contact. Guarded starter requires3584MB free; latest1378MB,adb empty. Existing AVDs preserved. Private visual harness390 ordering proof invalidated due wrong wrapper; corrected source ready but CUA intermittently fails. Actual geometry/nativefont/keyboard/pinch/update remains unverified.",
-  "resource_cleanup": "Disposable Mongo43036 was shut down after tests. Optional recursive deletion of its owned test data was blocked by automatic policy; no deletion or bypass was performed. Test data/logs preserved onC. UseD for APK/emulator files; source/reports intact."
+  "resource_cleanup": "Owned disposable Mongo stopped and private RN Web harness stopped to release resources for user emulator. Optional test-data deletion was blocked; data/logs preserved and no deletion bypass attempted."
 }
