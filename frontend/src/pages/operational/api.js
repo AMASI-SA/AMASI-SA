@@ -53,6 +53,8 @@ export const operationalApi = {
   inventoryAvailability: (config = {}) => data(api.get(`${base}/inventory`, config)),
   supplierAdjustmentEntry: (supplier,number,config = {}) => data(api.get(`${base}/supplier-adjustments/entry/${encodeURIComponent(supplier)}/${encodeURIComponent(number)}`, config)),
   saveSupplierAdjustment: body => data(api.post(`${base}/supplier-adjustments`,body)),
+  preparationRules: id => data(api.get(`${base}/inventory-products/${encodeURIComponent(id)}/preparation`)),
+  savePreparation: (id, body) => data(api.put(`${base}/inventory-products/${encodeURIComponent(id)}/preparation`, body)),
   sallaReview: () => data(api.get(`${base}/standalone-inventory/salla`)),
   sallaDecision: body => data(api.post(`${base}/standalone-inventory/salla/decision`, body)),
   sallaCheck: params => data(api.post(`${base}/standalone-inventory/salla/check`, {}, {params})),
