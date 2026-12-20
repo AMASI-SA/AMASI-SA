@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "merged_verified_B_awaiting_fresh_app_baseline_and_publication",
+  "state": "merged_verified_release_recovering_shared_terminal_before_baseline",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "PR2547 merged normally2026-12-20T19:36:54Z as c6a40a9a17ced4efed7033b83ac98c48b8d9afe8. Fresh fetched merge is exactly Bfac tree; A27 ancestor and only intent differs afterA. All finalB checks complete:38SUCCESS/6scopeSKIP/1NEUTRAL, no pending/failure. Production runtime unchanged and app not updated; no own lease/prepare/publish. Snapchat then monitor windows explicitly ended; fresh post-refresh baseline is required before app/prepare.",
-  "next_safe_action": "CUA handoff is explicit. Restore CUA documentation, run fresh official inactive guard status, capture actual post-monitor baseline and confirm outreach disabled/inflight0, then preserve unrelated/untracked files and safely fast-forward app to exact fresh origin c6a40a9a17ced4efed7033b83ac98c48b8d9afe8. Run configured adapter without lease; prepare/prepublish immediately before one publish. Require newer explicit Deployment Succeeded and full official3-probe verify, then inactive status. Deliver exact identity proof to outreach owner. Resume preserved AVD only after independent OVH resource release; finish native account/font/keyboard/proof/PDF acceptance, merge411 and deliver existing verified97. No financial test writes.",
+  "next_safe_action": "Recover a responsive owned Bash through documented CUA APIs; inspect unsubmitted input/result before retry. Prefer a reviewed existing preservation helper or separate paste, observation and Return calls. Fresh official inactive status and actual post-monitor baseline/outreach-off+inflight0 precede app fast-forward to exactc6a40. All finalCI and immutable A27/Bfac merge proofs already complete; do not rebuild/refreeze/rerun CI. Then configuredadapter, ownprepare/prepublish, one publish, explicitSucceeded and officialfullverify3/statusfalse. AVD stays off until separateOVH resource release.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -173,9 +173,9 @@
     "abort_performed": false
   },
   "shared_app_hold": {
-    "state": "Released explicitly2026-12-20T19:34:59.023Z via authorized outreach owner. Snapchat deferred without any Live save; monitor window completed within5min. Root may continue fresh baseline and protocol gates. Other chats keep CUA/Live writes stopped until final proof.",
-    "monitor_refresh_observation": "Original refresh19:33:12.929Z timed out; saved snapshot remained18:16. No retry and no successful fresh census receipt. Source-cache partial internal effects were not excluded; capture new actual baseline, never reuse pre-refresh baseline.",
-    "own_live_writes": false
+    "state": "Root owns the shared release window after explicit peer return19:34:59.023Z. Peers remain CUA/Live-off; terminal recovery is ongoing, no lease or source update.",
+    "monitor_refresh_observation": "Post19:33 refresh-timeout actual baseline still required; earlier partial cache effects were not excluded.",
+    "root_browser_tabs": "1Emergent/2originalVSCode/5recoveryVSCode retained; oldtemporary3/4 remainedclosed"
   },
   "outreach_ingress_pending": {
     "state": "integrated_and_independently_accepted_pending_combined_publication",
@@ -310,5 +310,18 @@
     "lease_created": false,
     "next": "Wait explicit coordinated CUA handoff, then fresh official inactive status before baseline and app synchronization."
   },
-  "production_branch_head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8"
+  "production_branch_head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+  "shared_app_observation": {
+    "official_status_at": "2026-12-20T19:40:57Z",
+    "active": false,
+    "head": "2cd727749ec1e0f07e192942386af219e1664eca",
+    "fresh_fetched_origin": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "tracked_clean": true,
+    "untracked_count": 1477,
+    "untracked_collisions": [],
+    "source_updated": false,
+    "lease_created": false,
+    "prepare_or_publish_attempted": false
+  },
+  "baseline_state": "Not complete. First audit command failed Python parsing before execution. Corrected long input hit CUA timeout before Return and was observed still unsubmitted in owned Terminal2; input cancellation/recovery attempted only in that idle Bash, never in any guard/verifier. No financial or settings write was part of either command. Fresh owned Terminal4 and one new VSCode tab5 were opened to recover editor connection. Terminal1 and peer unsaved Untitled1 remain untouched. No successful baseline file is claimed."
 }
