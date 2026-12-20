@@ -1167,9 +1167,15 @@ def append_components(order, base_id, product_cost, services, quantity, supplier
 def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, cod, *, delivery_event=None, started_at=None):
     """Attach existing delivery money rules without importing old sale effects."""
     from operational_delivery_evidence import status_delivery
+    from operational_delivery_register import notice_category, order_status
     identity, order_number = order['id'], order['order_number']
     created = instant(order['created_at'])
     undated = status_delivery(delivery_event)
+    if (delivery_event is None and notice_category(*order_status(raw)) == 'canceled'
+            and not data['_driver_fee_review'].requires_delivery_proof(order)):
+        # No service was admitted. Retained delivered services reach this reader
+        # with their independent event; any native earning must still be checked.
+        return
     try:
         shipping = raw.get('salla_shipping_current') or raw.get('shipping') or {}
         carrier_key = shipping.get('company_code') or shipping.get('company')
@@ -1346,7 +1352,7 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             for problem in problems:
                 issue(out, problem['code'], identity, component=problem['component'],
                       recognition_state='confirmed' if order.get('status') in {'delivered', 'تم التوصيل'} else 'expected')
-        elif carrier_key or assignments:
+        elif (carrier_key or assignments) and (party_kind != 'store_driver' or completed_assignment or delivery_event):
             if undated and party_id and rates:
                 issue(out, 'shipping_delivery_tariff_period_unproven', identity, component='shipping_fee',
                       required_action='التوصيل مثبت؛ طابق تعرفة واحدة تغطي الفترة الممكنة من إنشاء الطلب حتى إثبات حالته، أو اعتمد دليل الأجرة الأصلي.')

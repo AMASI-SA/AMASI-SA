@@ -33,6 +33,7 @@ REASONS = {
     "driver_fee_evidence_conflict": "بيانات إسناد التوصيل أو الأجرة متعارضة.",
     "canonical_salla_source_missing": "بيانات طلب سلة الأساسية غير متوفرة.",
     "canonical_salla_refresh_required": "بيانات الطلب تحتاج تحديثًا موثقًا من سلة.",
+    "provider_statement_identity_conflict": "رقم الطلب أو هويته يختلف عن دليل كشف الدفع المحفوظ؛ يلزم مطابقة الربط في كشف المنصة.",
 }
 GLOBAL_FAILURES = {"operational_refresh_failed", "operational_source_setup_incomplete", "operational_source_timeout",
     "operational_source_read_timeout", "operational_source_read_invalid", "operational_capacity_requires_archive",
@@ -197,8 +198,9 @@ def apply_table_coverage(tables, parties, obligations, issues, facts, *, currenc
         target = (kind, str(party)) if kind and party else None
         if not target and obligation:
             target = (obligation["party_type"], str(obligation["party_id"]))
-        if not target and identity and len(contexts[identity]) == 1:
-            target = next(iter(contexts[identity]))
+        matching_contexts = {context for context in contexts[identity] if not families or context[0] in families} if identity else set()
+        if not target and len(matching_contexts) == 1:
+            target = next(iter(matching_contexts))
         if target:
             families = {target[0]}
             party_warnings.add(target)
