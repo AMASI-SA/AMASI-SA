@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "waiting_for_publisher_manual_browser_restore_with_owned_lease",
+  "state": "Production balance incident under read-only investigation; combined release on hold.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "Reviewed code and signed97 are ready; appMc6/immutableA27-Bfac and private preservation verified. Actualadapter2 passed after safe bytecode preservation. Sole publisher owns active preparedlease and latestprepublish succeeded20:40:40Z. Browser click dispatch uncertain and manual browser restore now requested. No official newdeployment completion proof yet. Root must not claim success, run parallel Guard/CUA, abort publisher lease or perform financial tests. Production globalstate unknown pending platform read; single Root publichealth GET still saw priorrelease.",
-  "next_safe_action": "Wait actual human browser return to publisher: Code tab only, no manual publish request. Publisher retains sole lease and CUA ownership. After return inspect platform state without blind retry, renewprepublish if no release began, click once, require newer explicitSucceeded and fullofficialverify3/inactive plus receipt/hashes. Root then independently reviews final identity and completes native acceptance only after OVH resource release; no financial test submits, no newAPKbuild, nativePR411 stillpending. Do not mistake this pending-user state or old healthyrelease for task completion.",
+  "release_state": "Owner reported a courier balance discrepancy. Sole publisher accepted HOLD without another publish click, activation, financial write, rollback, restore or abort. Its prepared A27/Bfac/Mc6/RGe851 lease remains owned by that publisher and manual browser takeover is still pending. No new Deployment Succeeded or official verification proof exists; frozen release source is unchanged.",
+  "next_safe_action": "Diagnose the reported courier discrepancy using existing source and permitted read-only evidence. Obtain the current authenticated account summary/statement and compare with historical evidence before deciding any code or data correction. Keep CUA/Guard and the publisher lease untouched during pending manual takeover.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -464,5 +464,22 @@
       50670601257
     ],
     "rerun_requested_by_root": false
+  },
+  "balance_incident": {
+    "observed_at_utc": "2026-12-20 21:09:23 UTC",
+    "priority": "Hold publication and native acceptance for diagnosis",
+    "customer_details_location": "Private local evidence only; no names, balances, receipts or raw financial records in this checkpoint.",
+    "root_production_writes": false,
+    "refresh_or_recalculation_triggered": false,
+    "rollback_or_restore_performed": false,
+    "latest_read_revision": 18457,
+    "stored_as_of": "2026-12-20T20:07:33.303811+00:00",
+    "responding_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "responding_release": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+    "verified_balance_aggregate_available": false,
+    "limits": "Selected native roots were verified within projection scope; the manifest is not a full logical-state or balance acceptance. Saved balance-copy update previously failed finance_mcp_capacity_exceeded. No named-party current authenticated summary captured.",
+    "evidence": "Private balance-incident-readonly-20261220.json",
+    "root_cause_verified": false,
+    "financial_correction_authorized_or_performed": false
   }
 }
