@@ -7,6 +7,8 @@ on:
       - backend/tests/test_whatsapp_outreach_*.py
       - backend/customer_intelligence/whatsapp.py
       - backend/salla_integration/webhook_event_capture.py
+      - backend/background_worker_runtime.py
+      - backend/tests/test_operational_monitor_worker_service.py
       - frontend/src/pages/WhatsAppAutomationSettings*
       - .github/workflows/whatsapp-outreach.yml
   workflow_dispatch:
@@ -27,6 +29,8 @@ jobs:
       WHATSAPP_OUTREACH_TEST_MONGO_URI: mongodb://127.0.0.1:27017
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -47,11 +51,14 @@ jobs:
           tests/test_customer_intelligence_whatsapp_360dialog.py
           tests/test_salla_abandoned_carts_v1.py
           tests/test_salla_abandoned_cart_order_reconciliation.py
+          tests/test_operational_monitor_worker_service.py
   frontend:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: frontend/.nvmrc

@@ -14,6 +14,8 @@ integration must add only the explicit outreach hook and its exact-shape
 compatibility assertion, retaining the original legacy-job digest and the
 financial writer boundary. Do not deploy/activate PR2539 alone. The final v5
 source/intent must include both accepted changes; no live activation is claimed.
+Focused CI checks outreach and legacy-worker contracts on the exact reviewed
+PR head, including after the separate startup integration.
 
 ## Implementation and scope
 
