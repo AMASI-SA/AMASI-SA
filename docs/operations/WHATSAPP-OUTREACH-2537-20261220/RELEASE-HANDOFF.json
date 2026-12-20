@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T20:59:25.305417+00:00",
+  "checkpoint_at": "2026-12-20T21:19:04.603083+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Hold new publication clicks, activation and financial writes pending courier-balance read-only diagnosis. User manual browser recovery still pending; no CUA until explicit return. After return inspect actual publication and exact owned lease before deciding next step. Do not interrupt a deployment if started, do not repeat, rollback, restore balances or abort merely because of report. Preserve A/B/D/source/env/lease.",
+  "next": "Publication-only HOLD lifted after direct human messages independently read in authorized publisher chat. Wait for actual manual-control return; no CUA until then. After return inspect actual platform dispatch/stage and exact owned guard lease first. If no start, fresh prepublish directly before one confirmed publish; if started, follow without interruption/repetition. Require newer explicit green completion, full unchanged verify3 and inactive before acceptance. No new prepare/abort/source/pair change or balance write. Outreach cap/connection/activation remain unapplied.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -137,13 +137,20 @@
   "lease_closed": false,
   "last_owned_lease_gate": "20:40:40.455085Z prepublish ready true; no later actual guard status available",
   "publication_hold": {
-    "active": true,
+    "active": false,
     "reason": "Owner reported inconsistent courier balances via authorized publisher chat",
     "source_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
     "new_clicks_activation_financial_writes_stopped": true,
     "rollback_restore_abort_performed": false,
     "manual_browser_takeover_still_pending": true,
-    "no_running_new_verifier_observed": true
+    "no_running_new_verifier_observed": true,
+    "lifted_for_publication_only": true,
+    "verified_direct_owner_item_ids": [
+      "01a29551-53ec-76d1-9be8-56bd84af6256",
+      "01a29551-5a47-7b33-ae1e-14454afa0459",
+      "01a29551-6b06-7581-8bfc-a002ad7338ab"
+    ],
+    "owner_scope": "Publish existing reviewed update to enable account-statement printing, then read/review files; no balance correction/recalculation/DBrestore/financial/ad/outreach activation."
   },
   "read_only_release_during_hold": {
     "tool": "mezan_finance_manifest",
@@ -157,5 +164,7 @@
     "native_logical_state_verified": false,
     "scope": "storage_manifest",
     "limits": "One read-only response from old running identity; does not prove every replica, absence of publication dispatch, or correctness/currentness of courier balances."
-  }
+  },
+  "financial_review_open": true,
+  "manual_browser_takeover_still_pending": true
 }
