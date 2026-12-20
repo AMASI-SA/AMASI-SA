@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "Publication additionally HOLD for the owner's reported driver-balance discrepancy. No runtime patch or financial correction. Sole publisher manual takeover remains pending; current guard state is unknown and no new publish start/GREEN/verify is proven. Read-only Native diagnosis must precede any decision to resume publication.",
+  "phase": "Owner directly reauthorized publication of the frozen reviewed update for statement printing/review. Only publication HOLD is lifted; balance investigation and financial-write/activation hold remain. Manual control return and actual dispatch/guard verification are still pending; no new publication success is claimed.",
   "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_deployment": "2cd727749ec1e0f07e192942386af219e1664eca",
   "current_verified_live_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
@@ -146,7 +146,8 @@
   "owner_balance_report_hold": {
     "active": true,
     "report_source": "Original later owner clarifications now supply displayed before/after amounts and a separate earlier staff-versus-driver difference. Values are preserved privately, not published. Exact cents, matching timestamps and the actual current Native DTO remain unverified; no duplicate question sent.",
-    "no_new_publish_activation_financial_write": true,
+    "publication_hold": false,
+    "financial_write_or_automation_activation_hold": true,
     "rollback_restore_or_lease_abort": false,
     "manual_takeover_pending": true,
     "current_guard_status": "unknown; another chat's prepared lease has not been handed off or cleared",
@@ -180,7 +181,20 @@
       "private_comparison_projection_sha256": "45fec939285213a4a79add2866dd84f79d883edad1c6093b15ea0c86923db2f0",
       "decision": "Keep both the temporal change and earlier cross-app difference separate. A historical rejected-receipt sum is a hypothesis, not proof of the current financial delta. Inspect the original owner Native summary after control return; do not fabricate a balancing movement."
     },
-    "next_safe_action": "Keep publication held. After user returns manual control and the publisher explicitly coordinates a read-only CUA window, compare the actual Native driver view with stored movements, earned fees and pending/rejected collection responsibilities. Pure GET diagnosis may precede new publication while respecting the owner's lease; no refresh, payment, receipt approval, restore, balance adjustment or lease abort. Do not create a circular requirement to publish before investigating the report."
+    "next_safe_action": "Respect the owner's scoped publication permission for the frozen package. The publisher first regains actual manual control, checks dispatch/lease and follows fresh gates or continues an already started deployment without a duplicate click. Keep balance investigation read-only: after explicit CUA timing compare Native account/statement fields, movements, earned fees and pending/rejected collection responsibilities. No refresh, monetary correction, approval, restore, financial automation activation or lease abort."
+  },
+  "scoped_publication_permission": {
+    "source": "Root directly read the original owner messages in the existing publisher chat",
+    "owner_message_ids": ["01a29551-53ec-76d1-9be8-56bd84af6256", "01a29551-5a47-7b33-ae1e-14454afa0459", "01a29551-6b06-7581-8bfc-a002ad7338ab"],
+    "allowed": "Publish the reviewed frozen update to print statements and review their contents",
+    "financial_investigation_open": true,
+    "financial_correction_recalculation_restore_or_activation_allowed_by_this_permission": false,
+    "advertising_or_message_activation_allowed": false,
+    "manual_takeover_returned_or_cua_window_granted": false,
+    "actual_current_dispatch_guard_state": "Unknown; publisher will inspect after control return",
+    "new_green_verify3_or_statusfalse": false,
+    "publisher_checkpoint": "43705b2b47df411e3ad70ff3ff954483ad794947",
+    "root_action": "Relayed the exact scoped change to authorized WhatsApp and Snapchat chats; no CUA, app, Live, financial, lease or publication operation"
   },
   "production_changed_by_this_perf_task": false,
   "not_claimed": [
@@ -190,7 +204,7 @@
     "Unchanged business sources after native evidence acquisition",
     "A fix or benchmark success before execution"
   ],
-  "next_safe_action": "Respect active2547 publisher window. Read real owner automation enabled/last_success/next_due/outcome after permitted handoff (or delegated read). If disabled, handle original owner opt-in only within current user authorization and verified release gates; if running/enabled, follow its genuine outcome. Do not infer failure of the300-second scheduler from the85-second manual failure, reset due times, retry Live refresh, or introduce speculative performance changes. Reconsider targeted lookup profiling only if a remaining genuine scheduled failure warrants it.",
+  "next_safe_action": "Respect the sole publisher and pending manual takeover; no new approval is needed for the already authorized printing/review package. After explicit handoff read owner automation enabled/last_success/next_due/outcome and current Native driver/statement data only. Keep financial automation activation, refresh/recalculation and balance corrections deferred while the financial investigation remains open. Follow genuine outcomes without due-time resets or speculative performance/source changes; obtain actual monitor-cycle acceptance independently of task liveness.",
   "isolated_profile_stage": {
     "port": 27316,
     "bind": "127.0.0.1",
