@@ -1412,7 +1412,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
     if now < start:
         raise ValueError('operational_source_time_range_invalid')
     out = {key: [] for key in ('orders', 'delivery_events', 'prepaid_shipping_events', 'completed_shipping_events',
-                               'driver_delivery_adoption_events',
+                               'driver_delivery_adoption_events', 'driver_cash_adoption_events',
                                'dispatch_shipping_events',
                                'completed_shipping_candidates', 'supplier_receipts', 'supplier_returns', 'employees',
                                'ad_snapshots', 'recurring', 'fee_policies', 'issues')}
@@ -1680,6 +1680,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     raise ValueError('order_identity_missing')
                 if source_ids[identity] != 1 or source_numbers[order_number] != 1:
                     raise ValueError('canonical_order_identity_ambiguous')
+                adoption_valid = False
                 if operational_state and ADOPTION_PREFIX + identity in confirmation_facts:
                     try:
                         register, adopted = approved_for_source(operational_state, source, register, as_of=now,
@@ -1687,6 +1688,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                             assignments=data['store_delivery_assignments'],
                             earnings=data['store_delivery_driver_earnings'], collections=data['store_delivery_collections'],
                             review_index=completion_review_index)
+                        adoption_valid = True
                         if register:
                             out['delivery_register'][identity] = register
                             service_candidates[identity] = (row_ix if isinstance(order_rows, OrderPages) else raw, register)
@@ -1980,15 +1982,32 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     # Only Salla's order status admits a new delivery. Native assignments
                     # still supply money and the recipient, independently of admission.
                     adopted_service = bool(register and register.get('owner_driver_adoption_id'))
+                    cash_authorized = False
+                    from operational_driver_cash_adoption import PREFIX as CASH_ADOPTION, approved as approved_owner_cash
+                    if CASH_ADOPTION + identity in confirmation_facts:
+                        try:
+                            cash_event = approved_owner_cash(operational_state, source, register, as_of=now,
+                                drivers=data['store_drivers'], assignments=data['store_delivery_assignments'],
+                                earnings=data['store_delivery_driver_earnings'], collections=data['store_delivery_collections'],
+                                fee_valid=adoption_valid)
+                            if cash_event is not None:
+                                out['driver_cash_adoption_events'].append(cash_event)
+                            cash_authorized = True
+                        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+                            cash_record = confirmation_facts[CASH_ADOPTION + identity]
+                            issue(out, str(exc), identity, order_id=identity, order_number=order_number,
+                                party_type='store_driver', component='driver_custody',
+                                party_id=cash_record.get('driver_id') if isinstance(cash_record, dict) else None)
                     if adopted_service and cod:
                         # Delivery/fee authority cannot prove customer cash or
                         # where an earlier physical deposit was posted.
                         order.pop('cod', None)
                         order.pop('cod_amount', None)
-                        issue(out, 'driver_adoption_cash_source_review_required', identity,
-                            order_id=identity, order_number=order_number, party_type='store_driver',
-                            party_id=register['party_id'], component='driver_custody',
-                            required_action='طابق تحصيل العميل وتوريده مع أصل قيد الصندوق قبل اعتماد اكتمال الحساب؛ لا تنشئ توريدًا مكررًا.')
+                        if not cash_authorized:
+                            issue(out, 'driver_adoption_cash_source_review_required', identity,
+                                order_id=identity, order_number=order_number, party_type='store_driver',
+                                party_id=register['party_id'], component='driver_custody',
+                                required_action='طابق تحصيل العميل وتوريده مع أصل قيد الصندوق قبل اعتماد اكتمال الحساب؛ لا تنشئ توريدًا مكررًا.')
                     event = service_event(register, raw, confirmation_facts) if register and not adopted_service else None
                     delivered = register and register.get('current_status') in {'delivered', 'تم التوصيل'}
                     allow_shipping = not adopted_service and (bool(event and delivered) or not register)

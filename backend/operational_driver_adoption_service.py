@@ -18,6 +18,8 @@ from operational_completed_shipping_sources import _values
 from operational_delivery_confirmation_service import _owner, _scope
 from operational_delivery_confirmation_sources import ORDER_FIELDS, _read
 from operational_driver_delivery_adoption import PREFIX, APPLIED, candidate, record, validated
+from operational_driver_cash_adoption import (PREFIX as CASH_PREFIX, APPLIED as CASH_APPLIED, SCHEMA as CASH_SCHEMA,
+    candidate as cash_candidate, record as cash_record, validated as validated_cash)
 from operational_financial_activity_runtime import prepare_in_thread
 from operational_state_pages import read_view
 from operational_supplier_invoice_preview import SnapshotReads
@@ -32,13 +34,20 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
         raise ValueError('driver_adoption_order_selection_invalid')
     if len(drivers) != 1 or drivers[0].get('id') != payload['driver_id']:
         raise ValueError('driver_adoption_driver_unavailable')
+    cash_requests = payload.get('cash_collections') or []
+    if (not isinstance(cash_requests, list) or len(cash_requests) > 10
+            or any(not isinstance(r, dict) for r in cash_requests)
+            or len({r.get('order_number') for r in cash_requests}) != len(cash_requests)
+            or any(r.get('order_number') not in numbers or r.get('physical_collection_confirmed') is not True
+                or r.get('not_remitted') is not True for r in cash_requests)):
+        raise ValueError('driver_adoption_cash_selection_invalid')
     raw_rows = [(row, (row.get('raw_by_source') or {}).get('salla_direct') or {}) for row in sources]
     id_counts = Counter(str(raw.get('id') or '') for _, raw in raw_rows)
     number_counts = Counter(str(raw.get('reference_id') or raw.get('order_number') or '') for _, raw in raw_rows)
     index = build_review_index(state)
     event = {'party_type': 'store_driver', 'party_id': payload['driver_id'], 'currency': 'SAR'}
     openings, payouts, _, _ = index.party_view(event)
-    items, issues, values = [], [], []
+    items, issues, values, contexts = [], [], [], {}
     for number in numbers:
         matches = [(row, raw) for row, raw in raw_rows
             if str(raw.get('reference_id') or raw.get('order_number') or '') == number]
@@ -60,11 +69,13 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
                 items.append({'order_id': oid, 'order_number': number, 'amount': saved['amount'],
                     'state': 'applied' if APPLIED + oid in state.get('engine', {}).get('facts', {}) else 'pending_reconciliation',
                     'order_created_at': saved['order_created_at']})
+                contexts[number] = (source, saved)
                 continue
             value = candidate(state, source, drivers[0], amount=payload['amount'],
                 created_from=payload['created_from'], as_of=stamp, assignments=assignments,
                 earnings=earnings, collections=collections, review_index=index)
             values.append(value)
+            contexts[number] = (source, value)
             payment = raw.get('payment') or {}
             method = payment.get('method') if isinstance(payment, dict) else None
             method = str(method or raw.get('payment_method') or '').lower()
@@ -75,14 +86,44 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
             code = str(error)
             issues.append({'order_number': number, 'code': code if code.startswith('driver_adoption_') else 'driver_adoption_source_invalid',
                 'message': MESSAGE})
+    fee_count = len(values)
+    fee_total = format(sum((Decimal(v['amount']) for v in values), Decimal(0)), '.2f')
+    cash_items, cash_values = [], []
+    for request in cash_requests:
+        number = request['order_number']
+        try:
+            if number not in contexts:
+                raise ValueError('driver_adoption_cash_delivery_conflict')
+            source, delivery = contexts[number]
+            oid = delivery['order_id']
+            saved = state.get('engine', {}).get('facts', {}).get(CASH_PREFIX + oid)
+            if saved is not None:
+                saved = validated_cash(saved, owner=owner, started_at=state['started_at'])
+                if (saved['driver_id'], saved['order_number'], saved['amount']) != (payload['driver_id'], number, request['amount']):
+                    raise ValueError('driver_adoption_cash_saved_conflict')
+                cash_items.append({'order_id': oid, 'order_number': number, 'amount': saved['amount'],
+                    'state': 'applied' if CASH_APPLIED + oid in state.get('engine', {}).get('facts', {}) else 'pending_reconciliation'})
+                continue
+            value = cash_candidate(state, source, drivers[0], delivery, amount=request['amount'],
+                assignments=assignments, earnings=earnings, collections=collections, review_index=index)
+            cash_values.append(value)
+            cash_items.append({'order_id': oid, 'order_number': number, 'amount': value['amount'], 'state': 'available'})
+        except (ValueError, TypeError, KeyError, ArithmeticError) as error:
+            code = str(error)
+            issues.append({'order_number': number,
+                'code': code if code.startswith('driver_adoption_') else 'driver_adoption_cash_source_invalid', 'message': MESSAGE})
+    values.extend(cash_values)
     result = {'session_scope': digest([owner, actor]), 'revision': state['revision'],
         'driver_id': drivers[0]['id'], 'driver_name': drivers[0]['name'],
         'created_from': payload['created_from'], 'amount': payload['amount'], 'currency': 'SAR',
         'items': items, 'issues': issues, 'openings': openings, 'payouts': payouts,
-        'new_count': len(values), 'fee_total': format(sum((Decimal(v['amount']) for v in values), Decimal(0)), '.2f'),
+        'new_count': fee_count, 'fee_total': fee_total,
         'can_confirm': bool(values and not issues), 'already_saved': not values and not issues,
-        'cash_effect': '0.00', 'opening_change': '0.00',
-        'collection_note': 'اعتماد التوصيل والأجرة مستقل عن تحصيل العميل وتوريده. طابق أصل التوريد دون إنشاء إيصال مكرر.'}
+        'cash_items': cash_items, 'cash_count': len(cash_values),
+        'cash_effect': format(sum((Decimal(v['amount']) for v in cash_values), Decimal(0)), '.2f'),
+        'cashbox_effect': '0.00', 'opening_change': '0.00',
+        'collection_note': ('المبالغ المحددة تحصيل بعهدة الموصل وقت المراجعة؛ يسجل توريدها عند الاستلام الفعلي.' if cash_requests else
+            'اعتماد التوصيل والأجرة مستقل عن تحصيل العميل وتوريده. طابق أصل التوريد دون إنشاء إيصال مكرر.')}
     result['preview_hash'] = digest([result, values, drivers, assignments, earnings, collections])
     return result, values
 
@@ -156,20 +197,26 @@ async def confirm(db, owner, actor, payload, *, clock=None):
             fail('driver_adoption_preview_stale', MESSAGE)
         if proposal['already_saved']:
             return {'ok': True, 'session_scope': proposal['session_scope'], 'saved_count': len(proposal['items']),
-                'pending_reconciliation': any(r['state'] != 'applied' for r in proposal['items'])}
+                'pending_reconciliation': any(r['state'] != 'applied' for r in [*proposal['items'], *proposal['cash_items']])}
         if not proposal['can_confirm'] or proposal['preview_hash'] != payload['expected_preview_hash']:
             fail('driver_adoption_preview_stale', MESSAGE)
         for value in values:
-            saved = record(state, value, actor=actor, confirmed_at=stamp, preview_hash=proposal['preview_hash'])
-            key = PREFIX + value['order_id']
+            is_cash = value.get('schema') == CASH_SCHEMA
+            if is_cash:
+                saved = cash_record(state, value, state['engine']['facts'].get(PREFIX + value['order_id']),
+                    actor=actor, confirmed_at=stamp, preview_hash=proposal['preview_hash'])
+            else:
+                saved = record(state, value, actor=actor, confirmed_at=stamp, preview_hash=proposal['preview_hash'])
+            key = (CASH_PREFIX if is_cash else PREFIX) + value['order_id']
             if key in state.setdefault('engine', {}).setdefault('facts', {}):
                 fail('driver_adoption_saved_conflict', MESSAGE)
             state['engine']['facts'][key] = saved
-            audit(state, actor, 'owner_driver_delivery_adoption', None, saved,
-                payload['evidence_ref'], 'owner_driver_delivery_adoption', stamp)
+            audit_kind = 'owner_driver_cash_adoption' if is_cash else 'owner_driver_delivery_adoption'
+            audit(state, actor, audit_kind, None, saved, payload['evidence_ref'], audit_kind, stamp)
         await _owner(db, owner, actor)
         await active_gate(db, owner, state)
         response = {'ok': True, 'session_scope': proposal['session_scope'], 'saved_count': len(values),
+            'cash_saved_count': proposal['cash_count'], 'delivery_saved_count': proposal['new_count'],
             'pending_reconciliation': True}
         remember(state, action, payload, response)
         return response

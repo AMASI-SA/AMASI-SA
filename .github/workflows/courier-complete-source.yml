@@ -3,7 +3,7 @@ name: Courier Complete Source
 on:
   workflow_dispatch:
   push:
-    branches: [codex/courier-complete-source-20261221, codex/courier-delivery-root-20261221]
+    branches: [codex/courier-complete-source-20261221, codex/courier-delivery-root-20261221, codex/courier-historical-source-proof-20261221]
 
 permissions:
   contents: read
@@ -57,6 +57,8 @@ jobs:
         run: >-
           python -B -m pytest --noconftest -p no:cacheprovider -q
           backend/tests/test_operational_balance_driver_adoption_integration.py
+          backend/tests/test_operational_balance_driver_cash_adoption.py
+          backend/tests/test_operational_balance_driver_cash_review.py
           backend/tests/test_store_delivery_cash_durable_attempt.py
           backend/tests/test_mz2_driver_physical_cash.py
           backend/tests/test_store_delivery_driver_app_v2_contract.py

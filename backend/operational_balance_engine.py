@@ -1210,6 +1210,8 @@ def reconcile(state, sources, as_of):
     resolved_fees = apply_reviewed_fees(result, sources, put, fact, issue)
     from operational_driver_delivery_adoption import apply_fees as apply_adopted_driver_fees
     apply_adopted_driver_fees(result, sources.get('driver_delivery_adoption_events', []), put, fact, issue, as_of=now)
+    from operational_driver_cash_adoption import apply_cash as apply_adopted_driver_cash
+    apply_adopted_driver_cash(result, sources.get('driver_cash_adoption_events', []), put, fact, issue, as_of=now)
     from operational_prepaid_shipping import apply_events
     apply_events(result, sources.get('prepaid_shipping_events', []), start, now, issue)
     if resolved_fees:

@@ -2,12 +2,27 @@
 from typing import Literal
 
 from fastapi import Depends
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from starlette.requests import Request
 
 from operational_balance_store import fail
 from operational_driver_delivery_adoption import created_boundary, fee_amount
 from operational_visible_report_read import run_visible_report_read
+
+
+class CashCollection(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    order_number: str = Field(pattern=r'^\d{1,30}$')
+    amount: str = Field(pattern=r'^\d+\.\d{2}$', max_length=12)
+    physical_collection_confirmed: StrictBool
+    not_remitted: StrictBool
+
+    @field_validator('physical_collection_confirmed', 'not_remitted')
+    @classmethod
+    def explicit_cash(cls, value):
+        if value is not True:
+            raise ValueError('explicit original cash collection and unremitted confirmation required')
+        return value
 
 
 class PreviewInput(BaseModel):
@@ -18,6 +33,15 @@ class PreviewInput(BaseModel):
     created_from: str = Field(pattern=r'^\d{4}-\d{2}-\d{2}$')
     expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
     visible: Literal[True]
+    cash_collections: list[CashCollection] = Field(default_factory=list, max_length=10)
+
+    @field_validator('cash_collections')
+    @classmethod
+    def unique_cash_orders(cls, value):
+        numbers = [row.order_number for row in value]
+        if len(set(numbers)) != len(numbers) or any(not n.isascii() for n in numbers):
+            raise ValueError('select unique original cash orders')
+        return sorted(value, key=lambda row: row.order_number)
 
     @field_validator('order_numbers')
     @classmethod

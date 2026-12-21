@@ -2,12 +2,14 @@
   "task_id": "COURIER-HISTORICAL-SOURCE-PROOF-20261221",
   "branch": "codex/courier-historical-source-proof-20261221",
   "base": "c2e3bd3036016ea34bfa9d1189a932f917a0a136",
-  "state": "WIP intended source/reducer RED reproduced; implementation not started",
-  "verification": "One focused test failed for the intended reason in6.24s: the existing fee-only adopter correctly creates no cash claim, so a separate explicit owner cash authority is ignored. This does not authorize a Production write or weaken the fee-only guard.",
+  "state": "WIP independent cash authority, source/reducer and optional owner API implemented; real Mongo and owner UI verification pending",
+  "verification": "Intended source RED1/6.24s, then GREEN27/6.43s. Semantic/claim tests GREEN45/6.19s;21cash cases including real canonical header, unchanged month completeness guard and one later actual remittance passed5.89s. Latest integrated domain/model/preview/fee review run78passed/16.37s.22actual HTTP/CAS/actor integration cases collected, not executed locally; exact-source CI required.",
+  "behavior": "A separate immutable owner cash fact links the approved original service to exact original COD amount. It attests no invented native capture/photo, original collection clock or cashbox receipt. One canonical order custody claim is recognized on normal reconciliation. Source/identity/actor/seal/payout/native-claim conflicts hold; applied original cash survives later paid/status/carrier changes, while one actual later remittance reduces custody once.",
+  "public_api": "Optional finite cash selections require explicit strict true collection/unremitted statements and exact original COD totals. Preview separates fees, custody and zero cashbox effect. Existing owner/snapshot/CAS/replay and bank_manage scope retained. Confirmation saves separate evidence/audit facts only; original native rows, obligations and movements stay unchanged until normal reconciliation.",
   "authority": "The owner explicitly confirmed actual collection and no remittance for the selected original orders. Private facts supersede the earlier uncertain reply. No customer/order data enters Git.",
   "scope": "A separate owner-attested cash authority linked to the finite delivery adoption. Preserve the fee-only no-cash contract, original native records and all actual remittances. No fake driver proof or new cashbox receipt.",
   "production_changed": false,
   "financial_write": false,
   "release_lease_created": false,
-  "next_safe_action": "Run the focused source/reducer RED for independently confirmed owner cash, then implement a narrow separate authority with snapshot/CAS/replay and source/claim matching. Do not apply the privately preserved unverified assignment prototype."
+  "next_safe_action": "Run exact-source real Mongo CI including22owner HTTP/CAS/actor cases; add explicit owner cash selection UI and its actual component tests. Existing-assignment and external-executor corrections remain separate pending work. Root prevention full50705179490 succeeded all four jobs atd6; courier22 build50707727680 has passed private reference preservation and is building. No Production writes or release lease."
 }
