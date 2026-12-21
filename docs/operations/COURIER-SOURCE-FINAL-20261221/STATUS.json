@@ -5,7 +5,7 @@
   "recovered_feature_checkpoint": "ab1ced729cf33dcd9b4679d600148c09e7c525c6",
   "production_changed": false,
   "financial_write": false,
-  "state": "Candidate source A: current Production reconstruction verified locally; exact combined source CI and reviewed intent B pending",
+  "state": "Source candidate revision2: runtime unchanged; actual HTTP proof-before-effects compatibility contract verified; regenerate exact source CI and candidate intent",
   "native_build_run": 50854159159,
   "financial_state": "No live owner correction, fee/cash adoption, refresh/recalculation or receipt decision. Actual party balances are still unaccepted until original order-level sources and earlier remittances reconcile. Missing sources remain explicit; completeness guard unchanged.",
   "source_base_git_sha": "a381e7bfc117129a434444275e7035b3ae6b42a3",
@@ -20,5 +20,9 @@
   "native_repository": "AMASI-SA/amasi-mobile",
   "courier22": "Prior signed22 artifact remains independently preserved; no new courier build requested or submitted here.",
   "verified_candidate": "Focused actual owner proposal/source23passed6.23s; actual Mongo owner HTTP16passed35.52s including inline/packed/paged state, concurrent identical replay, stale source/fee/revision, financial evidence, actual mobile actor, changed owner role, acknowledged custody, and full rollback after native writes. Actual owner TSX5passed8.257s. These results precede current-production integration and are not integrated release acceptance.",
-  "current_production_integration": "Actual isolated replica HTTP/current-work and current Production Qoyod/option-preparation regression selection44passed/1existingwarning/48.84s exit0. Overlapping operational routes/API merge independently inspected: existing current Production content retained, only feature attachments/functions added. No tracked intent or release-control module changed."
+  "current_production_integration": "Actual isolated replica HTTP/current-work and current Production Qoyod/option-preparation regression selection44passed/1existingwarning/48.84s exit0. Overlapping operational routes/API merge independently inspected: existing current Production content retained, only feature attachments/functions added. No tracked intent or release-control module changed.",
+  "prior_candidate_ci": "A327d205bda2f7c868d024105b4646ddd6198017c: focused combined source50857178673 both jobs SUCCESS; readiness50857269646 backend/host20/host24/Frontend build and intent-candidate generation SUCCESS. Store Delivery Backend50857269764 failed1lexical proof test because Salla IO moved behind durable adapters;427cases passed. Candidate intent for327 is not adopted or reused after this revision. Other broad PR jobs are still running.",
+  "proof_contract_repair": "Replaced only the brittle helper-name introspection test with24actual public HTTP/isolated-Mongo cases: missing/unknown/foreign-driver/foreign-assignment proof across assigned/out-for-delivery and cash/bank/POS. Every case requires422/exact proof code, zero provider awaits, and identical native/order/workflow/evidence/fee/cash/ledger rows. Combined security and durable cash53passed41.23s exit0. No runtime proof gate or security policy changed. Exact source workflow requires all24cases without skips.",
+  "broad_local_backend": "Exact featureab1 source selection583passed4warnings440.72s exit0 on owned disposable real Mongo; JUnit preserved privately. This is separate from the44current-Production integration and subsequent proof-contract suite; counts overlap and are not additive.",
+  "browser_observation": "Existing Code IDE showed a reconnecting cached terminal. Fresh independent Code URL reports sleeping workspace and links Wake up servers; opened the specific Emergent project, currently blank/loading. No fresh /app guard command, workspace change, lease or publish occurred. Old displayed inactive status is not current proof."
 }
