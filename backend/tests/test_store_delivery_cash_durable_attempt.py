@@ -12,12 +12,16 @@ import store_delivery_driver_app_routes as delivery
 from .test_store_delivery_bank_transfer_completion import fixture, upload
 
 
+async def cash_payload(client):
+    proof = await upload(client, 'delivery-proof', 'proof_reference')
+    return {'barcode': '101', 'target_status': 'delivered', 'payment_method': 'cash',
+        'delivery_proof_reference': proof, 'physical_cash_amount': '70.00', 'physical_cash_confirmed': True}
+
+
 @pytest.mark.asyncio
 async def test_cash_provider_success_then_storage_failure_recovers_original_capture_without_reposting(monkeypatch):
     async with fixture(monkeypatch) as (db, client, provider):
-        proof = await upload(client, 'delivery-proof', 'proof_reference')
-        payload = {'barcode': '101', 'target_status': 'delivered', 'payment_method': 'cash',
-            'delivery_proof_reference': proof, 'physical_cash_amount': '70.00', 'physical_cash_confirmed': True}
+        payload = await cash_payload(client)
         original_transaction = capture.operational_owner
         failed = False
         async def unavailable_once(*args, **kwargs):
@@ -44,7 +48,9 @@ async def test_cash_provider_success_then_storage_failure_recovers_original_capt
         assert recovered.status_code == 200, recovered.text
         assert recovered.json()['status'] == 'delivered'
         provider.assert_awaited_once()
-        assert readback.await_count >= 1
+        # The confirmed provider result was durably saved before the injected
+        # final transaction failure; a second provider operation is unnecessary.
+        readback.assert_not_awaited()
         assert await db.store_delivery_driver_earnings.count_documents({}) == 1
         assert await db.store_delivery_collections.count_documents({}) == 1
         fee = await db.store_delivery_driver_earnings.find_one({})
@@ -57,3 +63,70 @@ async def test_cash_provider_success_then_storage_failure_recovers_original_capt
         assert await db.store_delivery_collections.count_documents({}) == 1
         provider.assert_awaited_once()
         assert await db.general_ledger.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_cash_unknown_provider_response_is_resumed_by_read_only_confirmation(monkeypatch):
+    async with fixture(monkeypatch) as (db, client, provider):
+        payload = await cash_payload(client)
+        provider.side_effect = TimeoutError('synthetic response lost after provider accepted')
+        readback = AsyncMock(return_value={'slug': 'delivered', 'verified_slug': 'delivered'})
+        monkeypatch.setattr(delivery, '_read_salla_delivered_status', readback)
+        first = await client.post('/store-delivery/app/deliveries/status', json=payload)
+        assert first.status_code == 503, first.text
+        saved = (await db.store_delivery_assignments.find_one({}))['noncash_delivery_attempt']
+        assert saved['state'] == 'uncertain' and saved['collection']['amount'] == 70
+        assert await db.store_delivery_collections.count_documents({}) == 0
+        await db.unified_orders.update_one({}, {'$set': {'remaining_amount': 0, 'paid_amount': 70}})
+        recovered = await client.post('/store-delivery/app/deliveries/status', json=payload)
+        assert recovered.status_code == 200, recovered.text
+        provider.assert_awaited_once()
+        readback.assert_awaited_once()
+        assert await db.store_delivery_collections.count_documents({}) == 1
+        assert await db.store_delivery_driver_earnings.count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('change', [
+    {'physical_cash_amount': '69.00'}, {'delivery_proof_reference': 'changed'},
+    {'conversation_evidence_reference': 'changed'}, {'payment_method': 'bank_transfer'},
+])
+async def test_cash_pending_attempt_cannot_change_original_request(monkeypatch, change):
+    async with fixture(monkeypatch) as (db, client, provider):
+        payload = await cash_payload(client)
+        provider.side_effect = TimeoutError('synthetic unknown result')
+        first = await client.post('/store-delivery/app/deliveries/status', json=payload)
+        assert first.status_code == 503, first.text
+        before = await db.store_delivery_assignments.find_one({})
+        refused = await client.post('/store-delivery/app/deliveries/status', json={**payload, **change})
+        assert refused.status_code in {409, 422}, refused.text
+        assert await db.store_delivery_assignments.find_one({}) == before
+        provider.assert_awaited_once()
+        assert await db.store_delivery_collections.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('assigned', [False, True])
+async def test_cash_complete_replay_is_atomic_and_bound_to_original_conversation(monkeypatch, assigned):
+    async with fixture(monkeypatch) as (db, client, provider):
+        payload = await cash_payload(client)
+        if assigned:
+            await db.store_delivery_assignments.update_one({}, {'$set': {'status': 'assigned'}})
+        conversation = await upload(client, 'customer-conversation', 'evidence_reference')
+        payload['conversation_evidence_reference'] = conversation
+        result = await client.post('/store-delivery/app/deliveries/status', json=payload)
+        assert result.status_code == 200, result.text
+        assignment = await db.store_delivery_assignments.find_one({})
+        assert assignment['status'] == 'delivered' and 'noncash_delivery_attempt' not in assignment
+        assert 'cash_delivery_request_fingerprint' not in result.json()
+        assert (await db.store_delivery_customer_conversation_evidence.find_one({}))['status'] == 'bound'
+        before = await db.store_delivery_events.count_documents({})
+        replay = await client.post('/store-delivery/app/deliveries/status', json=payload)
+        assert replay.status_code == 200, replay.text
+        refused = await client.post('/store-delivery/app/deliveries/status', json={**payload,
+            'conversation_evidence_reference': None})
+        assert refused.status_code == 409, refused.text
+        assert await db.store_delivery_events.count_documents({}) == before
+        assert await db.store_delivery_driver_earnings.count_documents({}) == 1
+        # A pickup response that already proves delivered must never be regressed.
+        provider.assert_awaited_once()

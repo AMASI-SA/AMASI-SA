@@ -2,7 +2,7 @@
   "task_id": "COURIER-DELIVERY-ROOT-20261221",
   "branch": "codex/courier-delivery-root-20261221",
   "base": "84993540eea7432e33ce2018d0aba8cd07e4066e",
-  "state": "WIP root-cause reproduction; no production fix or financial acceptance claimed.",
+  "state": "WIP durable cash-attempt implementation after a verified real-Mongo RED; integrated Mongo verification pending. No production fix or financial acceptance claimed.",
   "requirements": [
     "Identical evidence yields identical completed count and account on refresh.",
     "Original executor, delivery time and fee remain historically bound.",
@@ -11,7 +11,7 @@
   ],
   "current_evidence": {
     "client": "Actual TSX deterministic harness proves a legacy response can replace a newer balance on courier17; existing newer21 source retains the newer response. Signed artifact/current installed rollout still requires verification.",
-    "server": "Source inspection shows cash provider status update before local atomic capture; new synthetic real-Mongo HTTP fault test is prepared. Reproduction has not executed yet; no historical causality is asserted.",
+    "server": "Exact e3ecb553b440806d0b33ee9b8482dde3ab08ba85 CI 50702271115 reproduced the provider-success/local-fault/source-paid-update retry bug: one intended failure and 287 passes. Retry wrongly returned 422 instead of recovering the original capture. This proves the mechanism, not causality for any historical account.",
     "historical_recovery": "Separate source-completion candidate contains owner-only bounded missing-driver adoption. It is not a substitute for the root investigation. Unverified existing-assignment extension is preserved privately and removed from the tested tree.",
     "review_correction": "A previous historical external-carrier association was unsupported by direct GET/original native evidence. Do not reclassify that order from that assertion. Private owner facts remain private."
   },
@@ -20,5 +20,13 @@
   "financial_write": false,
   "release_lease_created": false,
   "native_build_submitted": false,
-  "next_safe_action": "Execute exact-source isolated Mongo root reproduction and inspect the failure. Implement only after the mechanism is demonstrated; preserve original money and authority boundaries."
+  "implementation": {
+    "status": "Unverified WIP pending exact-source real Mongo CI",
+    "behavior": "Persist an owner/actor/driver/assignment-bound original request before provider IO. Retain source amount, original fee and physical cash separately. Confirmed local recovery requires no repeat POST; unknown provider outcomes recover by GET. Pickup and final capture consume fenced metadata; final evidence, one fee and one collection bind atomically.",
+    "write_scope": "The attempt profile cannot insert fees, collections, receipts or financial rows. Existing final operational cash capability retains financial gates. No source refresh, recalculation or live writes.",
+    "local_verification": "Six actual driver route contracts passed in 3.14s; six changed production modules parsed successfully; git diff --check passed. Real Mongo integration has not yet run on this implementation.",
+    "regression_contract_change": "A failed final transaction retains only the recovery journal and serialization revision; all money and prior business fields roll back. A webhook remaining-amount change preserves the original captured responsibility; a genuine order-total change still blocks capture.",
+    "remaining": "Run exact source focused Mongo CI, inspect failures, verify concurrency and capability boundaries, add restart DTO/native recovery, then broader regression and source review. Existing source-history merge caveat requires a fresh linear release source before any future A/B freeze."
+  },
+  "next_safe_action": "Push labeled WIP, follow focused real Mongo CI, repair only actual failures. Complete cash restart/native contract and historical audited recovery independently; no deployment lease or live financial adoption is authorized by this checkpoint."
 }

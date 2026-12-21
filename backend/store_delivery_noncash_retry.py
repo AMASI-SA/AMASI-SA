@@ -327,17 +327,18 @@ async def _save_provider_state(db, *, owner, actor, driver, assignment, attempt,
     await operational_owner(db, owner, save, profile=PROFILE)
 
 
-async def _persist_pickup(scoped, *, owner, actor, driver, assignment, payload, attempt):
+async def _persist_pickup(scoped, *, owner, actor, driver, assignment, payload, attempt,
+                          request_fingerprint=None, replay=None):
     """Commit the proved pickup and journal the next dispatch in one transaction."""
     from operational_atomic import _DRIVER_CASH_UNSETS
     from store_delivery_payment_evidence_routes import canonical_order_for_assignment
 
     current = await _current(scoped, owner, actor, driver, assignment)
     if current.get("status") == "delivered":
-        return {"replay": await noncash_delivery_retry(scoped, owner=owner, actor=actor,
+        return {"replay": await (replay or noncash_delivery_retry)(scoped, owner=owner, actor=actor,
             driver=driver, assignment=current, payload=payload)}
     stored = current.get(ATTEMPT) or {}
-    if stored.get("fingerprint") != _fingerprint(payload):
+    if stored.get("fingerprint") != (request_fingerprint or _fingerprint)(payload):
         _conflict()
     if stored.get("token") != attempt["token"] or _phase(stored) != "pickup":
         _pending()
