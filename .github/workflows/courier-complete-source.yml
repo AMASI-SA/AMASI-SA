@@ -62,6 +62,7 @@ jobs:
           backend/tests/test_operational_balance_shipping_destination.py
           backend/tests/test_operational_courier_dispatch.py
           backend/tests/test_operational_balance_party_coverage.py
+          backend/tests/test_operational_balance_delivery_review_classification.py
           backend/tests/test_operational_balance_retained_delivery.py
           backend/tests/test_operational_balance_retained_delivery_integration.py
           backend/tests/test_operational_driver_monthly.py

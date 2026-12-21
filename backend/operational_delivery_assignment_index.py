@@ -135,3 +135,17 @@ def has_active_assignment_for_number(assignments, order_number, *, owner, assign
 
     return any(str(row.get('order_number')) == order_number and row.get('active') is not False
                and row.get('status') in {'assigned', 'out_for_delivery', 'delivered'} for row in checked())
+
+
+def has_assignment_claim(assignments, order_id, order_number, *, owner, assignment_index=None):
+    """An invalid/inactive saved binding is evidence to review, not no binding."""
+    _checkpoint()
+    if (type(assignment_index) is DeliveryAssignmentIndex and assignment_index.matches(assignments, owner)
+            and type(order_id) is str and type(order_number) is str):
+        return bool(assignment_index.invalid_owner or assignment_index.by_id.get(order_id)
+                    or assignment_index.by_number.get(order_number) or assignment_index.raw_numbers.get(order_number))
+    for row in assignments:
+        _checkpoint()
+        if str(row.get('order_id') or '') == order_id or str(row.get('order_number') or '') == order_number:
+            return True
+    return False

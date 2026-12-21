@@ -21,7 +21,7 @@ from operational_piece_index import index_preparation_pieces
 from operational_courier_fee_history import build_recorded_courier_fee_lookup
 from operational_courier_hold_history import build_courier_hold_lookup
 from operational_cost_catalog_index import build_cost_catalog_index
-from operational_delivery_assignment_index import build_delivery_assignment_index, active_assignments_for_number, indexed_driver_assignment
+from operational_delivery_assignment_index import build_delivery_assignment_index, active_assignments_for_number, indexed_driver_assignment, has_assignment_claim
 from operational_delivery_collection_index import build_delivery_collection_index, delivery_collection_rows
 from operational_issue_index import append_issue, append_unique_issue, enable_issue_index, finish_issue_index
 from shipping_companies import normalize_shipping_company
@@ -1190,6 +1190,8 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             'company_name': shipping.get('company_name') or shipping.get('company')})
         if (delivery_event is None and not assignments and internal
                 and order_status(raw)[0] not in DELIVERED
+                and not has_assignment_claim(data['store_delivery_assignments'], identity, order_number,
+                    owner=owner, assignment_index=data.get('_assignment_index'))
                 and not data['_driver_fee_review'].requires_delivery_proof(order)
                 and not data['_driver_fee_review'].has_booked_fee(order, delivery_event)):
             # An internal order still awaiting its first delivery/assignment has
