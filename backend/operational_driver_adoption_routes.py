@@ -2,7 +2,7 @@
 from typing import Literal
 
 from fastapi import Depends
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 from starlette.requests import Request
 
 from operational_balance_store import fail
@@ -34,6 +34,13 @@ class PreviewInput(BaseModel):
     expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
     visible: Literal[True]
     cash_collections: list[CashCollection] = Field(default_factory=list, max_length=10)
+    adoption_kind: Literal['missing_driver', 'existing_assignment'] = 'missing_driver'
+
+    @model_validator(mode='after')
+    def original_assignment_fee_only(self):
+        if self.adoption_kind == 'existing_assignment' and self.cash_collections:
+            raise ValueError('original assignment fee review cannot inherit cash collection authority')
+        return self
 
     @field_validator('cash_collections')
     @classmethod
@@ -83,6 +90,13 @@ class ConfirmInput(PreviewInput):
         return value
 
 
+def _request_body(payload):
+    body = payload.model_dump()
+    if body['adoption_kind'] == 'missing_driver':
+        body.pop('adoption_kind')  # Retain pre-existing default request/replay fingerprints.
+    return body
+
+
 def attach_driver_adoption_routes(router, db, current_user, scope, guarded):
     async def same(user, owner, actor):
         fresh, fresh_owner, _ = await scope(db, user, 'bank_manage')
@@ -94,7 +108,7 @@ def attach_driver_adoption_routes(router, db, current_user, scope, guarded):
         from operational_driver_adoption_service import preview
         async def read_page():
             actor, owner, _ = await scope(db, user, 'bank_manage')
-            result = await preview(db, owner, actor['id'], payload.model_dump())
+            result = await preview(db, owner, actor['id'], _request_body(payload))
             await same(user, owner, actor['id'])
             return result
         return await run_visible_report_read(request, read_page)
@@ -103,6 +117,6 @@ def attach_driver_adoption_routes(router, db, current_user, scope, guarded):
     async def confirm_driver_adoption(payload: ConfirmInput, user=Depends(guarded('bank_manage'))):
         from operational_driver_adoption_service import confirm
         actor, owner, _ = await scope(db, user, 'bank_manage')
-        return await confirm(db, owner, actor['id'], payload.model_dump())
+        return await confirm(db, owner, actor['id'], _request_body(payload))
 
     return router

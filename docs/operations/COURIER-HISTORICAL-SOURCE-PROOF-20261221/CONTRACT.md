@@ -37,3 +37,19 @@ merged or accepted. No past native earning, photo or delivery clock is fabricate
 
 Production, Release Guard, APK installation and financial writes remain untouched.
 The root prevention source and courier22 candidate stay independently recoverable.
+## Original assignment fee recovery
+
+The explicit `existing_assignment` review kind preserves the original native
+assignment and its exact owner/order/driver/SAR fee. It requires a single active
+assignment, consistent known clocks and no original earning, collection or
+booked fee. The owner attests the actual earlier service; the new financial
+recognition uses the review date and invents no native completion, capture,
+photo or delivery time. Later carrier changes cannot transfer the recorded fee.
+Conflicting later native evidence retains the one recorded fee and requires
+matching. This kind cannot adopt cash; the independent finite cash review for
+missing-driver services keeps its own explicit authority.
+
+Default legacy records and request/replay fingerprints remain compatible.
+Changing the selected physical driver, period or fee clears prior cash authority
+in the UI. No owner adoption writes original assignment, earning, collection,
+movement, cashbox receipt or general ledger rows.

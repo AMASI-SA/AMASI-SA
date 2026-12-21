@@ -26,6 +26,7 @@ const cashReviewMatches = (value, body) => {
 export default function DriverDeliveryAdoption({ sessionScope }) {
     const [open, setOpen] = useState(false), [drivers, setDrivers] = useState([]);
     const [driver, setDriver] = useState(''), [numbers, setNumbers] = useState('');
+    const [kind, setKind] = useState('missing_driver');
     const [amount, setAmount] = useState(''), [createdFrom, setCreatedFrom] = useState('');
     const [reference, setReference] = useState(''), [confirmed, setConfirmed] = useState(false);
     const [cashRows, setCashRows] = useState([]), [cashConfirmed, setCashConfirmed] = useState(false);
@@ -38,6 +39,7 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
         setOpen(false); setDrivers([]); setDriver(''); setNumbers(''); setAmount(''); setCreatedFrom('');
         setReference(''); setConfirmed(false); setResult(null); setNotice(''); setBusy(false);
         setCashRows([]); setCashConfirmed(false);
+        setKind('missing_driver');
         return () => { identity.current.generation += 1; cleanup.current?.(); };
     }, [sessionScope]);
     const current = expected => expected.scope === identity.current.scope && expected.generation === identity.current.generation;
@@ -58,6 +60,7 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
     };
     const edit = setter => event => {
         setter(event.target.value); setResult(null); setConfirmed(false); pending.current = null; setNotice('');
+        setCashConfirmed(false);
     };
     const invalidateCash = () => { setResult(null); setConfirmed(false); pending.current = null; setNotice(''); };
     const editCash = (index, field) => event => {
@@ -67,6 +70,7 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
     };
     const selection = () => ({ order_numbers: numbers.trim().split(/[\s,،]+/).filter(Boolean).sort(),
         driver_id: driver, amount, created_from: createdFrom, expected_session_scope: sessionScope, visible: true,
+        ...(kind === 'existing_assignment' ? {adoption_kind: kind} : {}),
         ...(cashRows.length ? {cash_collections: cashRows.map(row => ({order_number: row.order_number.trim(),
             amount: Number.isFinite(cashCents(row.amount.trim())) ? (cashCents(row.amount.trim()) / 100).toFixed(2) : row.amount.trim(),
             physical_collection_confirmed: cashConfirmed, not_remitted: cashConfirmed}))
@@ -86,6 +90,7 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
         read(config => api.previewDriverAdoption(body, config), value => {
             if (value.session_scope !== sessionScope || !hash.test(value.preview_hash || '')
                 || value.driver_id !== driver || !money.test(value.fee_total || '')
+                || (value.adoption_kind || 'missing_driver') !== kind
                 || !cashReviewMatches(value, body) || value.opening_change !== '0.00'
                 || !Array.isArray(value.items) || !Array.isArray(value.issues)) throw new Error('invalid review');
             setResult(value);
@@ -111,16 +116,21 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
         finally { if (current(expected)) { lock.current = false; setBusy(false); } }
     };
     return <section>
-        <button type="button" onClick={toggle} disabled={busy}>اعتماد توصيلات سابقة بلا موصل</button>
+        <button type="button" onClick={toggle} disabled={busy}>اعتماد توصيلات وأجور سابقة</button>
         {open && <div className="op-card">
             <p>اختر الموصل الذي سلّم الطلبات فعليًا وأجرته، ثم راجع الافتتاح والسدادات السابقة. يبقى التحصيل والتوريد بحاجة إلى دليلهما المستقل.</p>
+            <label>نوع المراجعة<select aria-label="نوع مراجعة التوصيل" value={kind} disabled={busy} onChange={event => {
+                setKind(event.target.value); setCashRows([]); setCashConfirmed(false); invalidateCash();
+            }}><option value="missing_driver">توصيل سابق بلا موصل محفوظ</option>
+                <option value="existing_assignment">أجرة مفقودة بإسناد محفوظ</option></select></label>
+            {kind === 'existing_assignment' && <p>يجب أن يطابق الموصل والأجرة الإسناد الأصلي للتوصيل السابق.</p>}
             <label>الموصل<select aria-label="الموصل الفعلي" value={driver} onChange={edit(setDriver)} disabled={busy}>
                 <option value="">اختر الموصل</option>{drivers.filter(d => d.ready !== false).map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
             </select></label>
             <label>أرقام الطلبات<textarea aria-label="أرقام الطلبات" value={numbers} onChange={edit(setNumbers)} disabled={busy} /></label>
             <label>أجرة التوصيلة بالريال<input aria-label="أجرة التوصيلة" inputMode="decimal" value={amount} onChange={edit(setAmount)} disabled={busy} /></label>
             <label>الطلبات المنشأة من<input aria-label="بداية إنشاء الطلبات" type="date" value={createdFrom} onChange={edit(setCreatedFrom)} disabled={busy} /></label>
-            <div>
+            {kind === 'missing_driver' && <div>
                 <button type="button" disabled={busy || cashRows.length >= 10} onClick={() => {
                     setCashRows(rows => [...rows, {order_number: '', amount: ''}]); setCashConfirmed(false); invalidateCash();
                 }}>إضافة تحصيل نقدي غير مورّد</button>
@@ -133,10 +143,10 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
                 </div>)}
                 {cashRows.length > 0 && <label><input type="checkbox" aria-label="تأكيد التحصيل وعدم التوريد" checked={cashConfirmed}
                     disabled={busy} onChange={event => {setCashConfirmed(event.target.checked); invalidateCash();}} />أؤكد أن الموصل حصل هذه المبالغ نقدًا ولم يوردها حتى وقت هذه المراجعة.</label>}
-            </div>
+            </div>}
             <button type="button" disabled={busy || !driver || !amount || !createdFrom || !numbers.trim()} onClick={preview}>معاينة التوصيلات والأجرة</button>
             {result && <div>
-                <p>الموصل: {result.driver_name} · التوصيلات الجديدة: {result.new_count} · إجمالي الأجرة: <bdi>{result.fee_total} ريال</bdi></p>
+                <p>الموصل: {result.driver_name} · {kind === 'existing_assignment' ? 'الأجور الجديدة' : 'التوصيلات الجديدة'}: {result.new_count} · إجمالي الأجرة: <bdi>{result.fee_total} ريال</bdi></p>
                 <p>{result.collection_note}</p>
                 {result.cash_items?.length > 0 && <div>
                     <p>التحصيل الجديد بعهدة الموصل: <bdi>{result.cash_effect} ريال</bdi> · التوريد المسجل بهذه المراجعة: <bdi>{result.cashbox_effect} ريال</bdi></p>

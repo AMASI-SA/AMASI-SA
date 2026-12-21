@@ -67,6 +67,8 @@ jobs:
           backend/tests/test_operational_balance_driver_adoption_review.py
           backend/tests/test_operational_balance_driver_delivery_adoption.py
           backend/tests/test_operational_balance_driver_original_assignment_adoption.py
+          backend/tests/test_operational_balance_driver_original_assignment_review.py
+          backend/tests/test_operational_balance_driver_original_assignment_integration.py
           backend/tests/test_operational_balance_shipping_destination.py
           backend/tests/test_operational_courier_dispatch.py
           backend/tests/test_operational_balance_party_coverage.py
@@ -85,8 +87,10 @@ jobs:
           cases = list(ET.parse('courier-complete-source.xml').iter('testcase'))
           actual = [c for c in cases if 'test_operational_balance_driver_adoption_integration' in c.get('classname', '')]
           assert len(actual) >= 11, len(actual)
+          original = [c for c in cases if 'test_operational_balance_driver_original_assignment_integration' in c.get('classname', '')]
+          assert len(original) == 5, len(original)
           assert not any(list(c.iter('failure')) or list(c.iter('error')) or list(c.iter('skipped')) for c in cases)
-          print(f'{len(cases)} executed cases, including {len(actual)} real Mongo HTTP/CAS/actor cases; no skips/failures/errors')
+          print(f'{len(cases)} executed cases, including {len(actual)} existing and {len(original)} original-assignment real Mongo HTTP/CAS cases; no skips/failures/errors')
           PY
       - uses: actions/upload-artifact@v4
         if: always()

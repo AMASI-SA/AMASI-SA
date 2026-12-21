@@ -35,6 +35,9 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
     if len(drivers) != 1 or drivers[0].get('id') != payload['driver_id']:
         raise ValueError('driver_adoption_driver_unavailable')
     cash_requests = payload.get('cash_collections') or []
+    kind = payload.get('adoption_kind', 'missing_driver')
+    if kind == 'existing_assignment' and cash_requests:
+        raise ValueError('driver_adoption_cash_existing_assignment_review_required')
     if (not isinstance(cash_requests, list) or len(cash_requests) > 10
             or any(not isinstance(r, dict) for r in cash_requests)
             or len({r.get('order_number') for r in cash_requests}) != len(cash_requests)
@@ -61,19 +64,20 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
             saved = state.get('engine', {}).get('facts', {}).get(PREFIX + oid)
             if saved is not None:
                 saved = validated(saved, owner=owner, started_at=state['started_at'])
-                if (saved['driver_id'], saved['amount'], saved['created_from']) != (
-                        payload['driver_id'], payload['amount'], payload['created_from']):
+                if (saved['driver_id'], saved['amount'], saved['created_from'], saved.get('adoption_kind', 'missing_driver')) != (
+                        payload['driver_id'], payload['amount'], payload['created_from'], kind):
                     raise ValueError('driver_adoption_saved_conflict')
                 # A saved authority is immutable. Source divergence after saving
                 # is shown by the ordinary collector, never silently reapproved.
                 items.append({'order_id': oid, 'order_number': number, 'amount': saved['amount'],
                     'state': 'applied' if APPLIED + oid in state.get('engine', {}).get('facts', {}) else 'pending_reconciliation',
-                    'order_created_at': saved['order_created_at']})
+                    'order_created_at': saved['order_created_at'],
+                    **({'assignment_id': saved['assignment_id']} if kind == 'existing_assignment' else {})})
                 contexts[number] = (source, saved)
                 continue
             value = candidate(state, source, drivers[0], amount=payload['amount'],
                 created_from=payload['created_from'], as_of=stamp, assignments=assignments,
-                earnings=earnings, collections=collections, review_index=index)
+                earnings=earnings, collections=collections, review_index=index, adoption_kind=kind)
             values.append(value)
             contexts[number] = (source, value)
             payment = raw.get('payment') or {}
@@ -81,6 +85,7 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
             method = str(method or raw.get('payment_method') or '').lower()
             items.append({'order_id': oid, 'order_number': number, 'amount': value['amount'],
                 'order_created_at': value['order_created_at'], 'state': 'available',
+                **({'assignment_id': value['assignment_id']} if kind == 'existing_assignment' else {}),
                 'payment_method': method, 'collection_review': 'independent_original_evidence_required'})
         except (ValueError, TypeError, KeyError, ArithmeticError) as error:
             code = str(error)
@@ -117,6 +122,7 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
     result = {'session_scope': digest([owner, actor]), 'revision': state['revision'],
         'driver_id': drivers[0]['id'], 'driver_name': drivers[0]['name'],
         'created_from': payload['created_from'], 'amount': payload['amount'], 'currency': 'SAR',
+        'adoption_kind': kind,
         'items': items, 'issues': issues, 'openings': openings, 'payouts': payouts,
         'new_count': fee_count, 'fee_total': fee_total,
         'can_confirm': bool(values and not issues), 'already_saved': not values and not issues,

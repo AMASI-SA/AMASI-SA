@@ -63,6 +63,25 @@ test('duplicate order selection is rejected before any preview', async () => {
     expect(host.textContent).toContain('دون تكرار');
 });
 
+test('original assignment review requires its own matching preview and clears a cash draft', async () => {
+    await render(); await select(); await click('إضافة تحصيل نقدي');
+    await fill('رقم طلب التحصيل 1', '10'); await fill('المبلغ المحصل 1', '300.00');
+    await fill('نوع مراجعة التوصيل', 'existing_assignment');
+    expect(host.querySelector('[aria-label="رقم طلب التحصيل 1"]')).toBeNull();
+    expect(button('إضافة تحصيل نقدي')).toBeUndefined();
+    api.previewDriverAdoption.mockResolvedValueOnce(proposal());
+    await click('معاينة التوصيلات');
+    expect(button('حفظ اعتماد')).toBeUndefined();
+    api.previewDriverAdoption.mockResolvedValueOnce({...proposal(), adoption_kind: 'existing_assignment'});
+    await click('معاينة التوصيلات');
+    expect(host.textContent).toContain('الأجور الجديدة');
+    await fill('مرجع المراجعة', 'تأكيد المالك للتوصيل ومطابقة الإسناد والأجرة الأصليين');
+    await act(async () => host.querySelector('[aria-label="تأكيد التوصيل والأجرة"]').click());
+    await click('حفظ اعتماد');
+    expect(api.confirmDriverAdoption.mock.calls[0][0]).toEqual(expect.objectContaining({adoption_kind: 'existing_assignment'}));
+    expect(api.confirmDriverAdoption.mock.calls[0][0].cash_collections).toBeUndefined();
+});
+
 test('a response from a previous owner scope cannot expose or authorize a new review', async () => {
     let finish;
     api.previewDriverAdoption.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
@@ -119,6 +138,19 @@ test('a cash amount edited after preview clears both authority confirmations and
     expect(host.textContent).not.toContain('إجمالي الأجرة:');
     expect(host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').checked).toBe(false);
     expect(button('حفظ اعتماد')).toBeUndefined();
+    expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
+});
+
+test('changing the physical driver clears the earlier cash collection authority', async () => {
+    api.entities.mockResolvedValue({items: [{id: 'driver', name: 'موصل اختبار', ready: true},
+        {id: 'other', name: 'موصل آخر', ready: true}]});
+    await render(); await select(); await click('إضافة تحصيل نقدي');
+    await fill('رقم طلب التحصيل 1', '10'); await fill('المبلغ المحصل 1', '300.00');
+    await act(async () => host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').click());
+    await fill('الموصل الفعلي', 'other');
+    expect(host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').checked).toBe(false);
+    await click('معاينة التوصيلات');
+    expect(api.previewDriverAdoption).not.toHaveBeenCalled();
     expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
 });
 
