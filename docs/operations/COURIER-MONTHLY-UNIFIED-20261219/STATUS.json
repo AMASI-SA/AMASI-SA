@@ -639,13 +639,15 @@
   "source_completion_candidate": {
     "repository": "AMASI-SA/AMASI-SA",
     "branch": "codex/courier-complete-source-20261221",
-    "sha": "ffbbce1c17a14fc9da3737ff4f00c262e532f0aa",
-    "state": "WIP: owner named-driver historical adoption replaces general-driver proposal; source/reducer domain only, public persistence and cash source matching unfinished.",
-    "verification": "16 focused synthetic public source/reducer tests passed. Address/dispatch earlier source31a exact CI50695908272 green:9381passed+151subtests,113demandread,16shipping+18subtests; all four jobs successful. Address new test renamed to CI glob for next run.",
-    "production_changed": false,
+    "sha": "b03c083ac6ff7f14f18420152c91488987bb7804",
+    "state": "WIP: owner-only bounded snapshot review/CAS and visible UI; full real-Mongo exact-source CI50699697592 running.",
+    "verification": "151 focused/adjacent backend passed/3existingwarnings/53.63s; owner React review3passed/8.594s; existing web page catalog19passed/2existingwarnings/15.37s. New real Mongo HTTP/CAS/actor/race cases not yet accepted.",
+    "user_contract": "Named physical driver and independent fee for finite selected cohort. Latest owner correction: remittance is uncertain. Preserve explicit source gaps; never infer cashbox receipt, zero custody or final debt.",
+    "runtime_read_only_observation": "Current MCP returns source ed31239ddc9206de1f2800c039911d1177109ed4 / RG5ade68c1... at revision18462. Current origin935a19c1d5 contains separate WhatsApp-only changes since Dc6. No fresh official release acceptance or lease state is asserted.",
+    "production_changed_by_this_task": false,
     "financial_write": false,
     "release_lease_created": false,
     "native_build_submitted": false,
-    "next_safe_action": "Harden source/profile matching and complete bounded owner-only review/CAS seam. Match owner-confirmed cash deposits separately; do not infer or duplicate receipts. No cross-chat coordination."
+    "next_safe_action": "Wait for exact-source isolated CI, correct any actual failures; independent source matching continues without other chats. Current app source gaps remain open."
   }
 }
