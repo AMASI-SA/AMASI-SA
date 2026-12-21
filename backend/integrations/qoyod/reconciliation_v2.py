@@ -356,12 +356,12 @@ def _verified_fx_total(node, *, reference, currency, original_total):
         return None
 
 
-async def _saved_foreign_totals(db, *, orders, invoice_references, marker_user_ids):
+async def _saved_foreign_totals(db, *, orders, invoice_references, orders_user_id):
     """Read only narrow historical Salla FX facts for existing non-COD invoices."""
     foreign = {ref: row for ref, row in orders.items()
                if ref in invoice_references
                and _currency(row.get("currency")) in {"KWD", "AED", "BHD", "OMR", "QAR"}
-               and not is_cod_family(row.get("payment_method_native") or row.get("payment_method"))}
+               and not any(is_cod_family(row.get(key)) for key in ("payment_method", "payment_method_native"))}
     if not foreign:
         return {}
     from integrations.qoyod_manual.send import _iter_order_payload_nodes
@@ -371,26 +371,44 @@ async def _saved_foreign_totals(db, *, orders, invoice_references, marker_user_i
     projection = {"_id": 0, "salla_order_number": 1}
     projection.update({prefix + path + "." + field: 1
                        for prefix in prefixes for path in paths for field in fields})
+    direct_projection = {"_id": 0, "order_number": 1}
+    direct_projection.update({"raw_by_source.salla_direct" + path + "." + field: 1
+                              for path in paths for field in fields})
     values = {}
+
+    def collect(ref, payload):
+        order = foreign.get(ref)
+        if order is None:
+            return
+        for node in _iter_order_payload_nodes(payload):
+            total = _verified_fx_total(node, reference=ref,
+                currency=_currency(order.get("currency")),
+                original_total=order.get("total_amount"))
+            if total is not None:
+                values.setdefault(ref, set()).add(total)
+
     refs = list(foreign)
     for offset in range(0, len(refs), 100):
+        batch = refs[offset:offset + 100]
+        # Accounting facts must belong to the exact Orders V2 owner,
+        # never a legacy marker owner, even when the reference matches.
         cursor = db.integration_inbox.find(
-            {"user_id": {"$in": marker_user_ids},
-             "salla_order_number": {"$in": refs[offset:offset + 100]}}, projection)
+            {"user_id": str(orders_user_id),
+             "salla_order_number": {"$in": batch}}, projection)
         if hasattr(cursor, "batch_size"):
             cursor = cursor.batch_size(100)
         async for event in cursor:
             ref = str(event.get("salla_order_number") or "")
-            order = foreign.get(ref)
-            if order is None:
-                continue
             for prefix in prefixes:
-                for node in _iter_order_payload_nodes(event.get(prefix)):
-                    total = _verified_fx_total(node, reference=ref,
-                        currency=_currency(order.get("currency")),
-                        original_total=order.get("total_amount"))
-                    if total is not None:
-                        values.setdefault(ref, set()).add(total)
+                collect(ref, event.get(prefix))
+        cursor = db.unified_orders.find(
+            {"user_id": str(orders_user_id), "order_number": {"$in": batch},
+             "raw_by_source.salla_direct": {"$exists": True}}, direct_projection)
+        if hasattr(cursor, "batch_size"):
+            cursor = cursor.batch_size(100)
+        async for row in cursor:
+            collect(str(row.get("order_number") or ""),
+                    (row.get("raw_by_source") or {}).get("salla_direct"))
         await asyncio.sleep(0)
     # Conflicting historical conversions are unresolved, never a match.
     return {ref: float(next(iter(totals))) for ref, totals in values.items() if len(totals) == 1}
@@ -494,7 +512,7 @@ async def run_reconciliation_v2(
 
     foreign_totals = await _saved_foreign_totals(
         db, orders=unified, invoice_references=local_inv,
-        marker_user_ids=marker_user_ids)
+        orders_user_id=str(orders_user_id))
     counts: dict[str, int] = {k: 0 for k in _ALL_STATUSES}
     rows: list[dict] = []
     claimed_refs: set[str] = set()
@@ -592,7 +610,7 @@ async def run_reconciliation_v2(
                                   "repair-recon-markers")})
             continue
 
-        cod = is_cod_family(u.get("payment_method_native") or u.get("payment_method"))
+        cod = any(is_cod_family(u.get(key)) for key in ("payment_method", "payment_method_native"))
         currency = base["salla_currency"]
         comparison_total = salla_total if currency == "SAR" or cod else foreign_totals.get(on)
         if not cod:
