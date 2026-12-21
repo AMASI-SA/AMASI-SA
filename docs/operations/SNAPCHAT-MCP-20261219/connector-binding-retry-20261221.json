@@ -1,0 +1,67 @@
+{
+  "task": "SNAPCHAT-MCP-20261219",
+  "client_date_asia_riyadh": "2026-12-21",
+  "user_request": "Retry after owner reports Snapchat connection; check video upload and campaign readiness",
+  "administrative_checkpoint_clock_utc": "2026-12-21T18:54:25Z",
+  "primary_scope_check": {
+    "same_primary_connection_as_previous_check": true,
+    "recorded_scope_count": 9,
+    "snapchat_read_scope_present": true,
+    "snapchat_write_scope_present": true,
+    "scope_preference_or_auth0_grant_saved_by_root": false
+  },
+  "snapchat_capability_retry": {
+    "is_error": true,
+    "error": "snapchat_mcp_binding_required",
+    "error_code": "INVALID_ARGUMENT",
+    "old_oauth_scope_error_returned": false,
+    "authenticated_owner_binding_accepted": false,
+    "accounts_profiles_or_pixels_read": false,
+    "does_not_prove_binding_is_absent": true
+  },
+  "existing_google_context_read": {
+    "is_error": false,
+    "observed_at_as_returned": "2026-12-21T18:49:23.173594+00:00",
+    "source": "mezan_google_ads_connections",
+    "expected_store_connection_matches": true,
+    "live_provider_availability_proven": false,
+    "exact_oauth_subject_or_binding_source_proven": false
+  },
+  "fresh_source_read": {
+    "production_branch_head_fetched": "860d903b9c844705a2370c164a285b68bf5759e2",
+    "snapchat_blob": "f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a",
+    "matches_previously_reviewed_snapchat_blob": true,
+    "stored_record_precedes_environment_fallback": true,
+    "binding_required_can_mean_missing_disabled_or_mismatched_binding": true,
+    "runtime_release_identity_not_independently_verified_this_turn": true,
+    "worktree_or_app_source_updated": false
+  },
+  "administrative_read": {
+    "official_mezan_project_opened": true,
+    "official_database_viewer_opened_from_project_database_page": true,
+    "database_viewer_connected_to_production": false,
+    "app_name_prepared": true,
+    "mongodb_password_field_empty": true,
+    "copy_mongo_url_attempted_once": true,
+    "clipboard_mongo_uri_available": false,
+    "uri_or_credentials_printed_or_persisted": false,
+    "preview_access_not_substituted_for_production": true,
+    "portal_and_database_form_marked_for_continuation": true,
+    "manual_connection_required_before_binding_inspection": true
+  },
+  "video_and_campaign_acceptance": {
+    "video_file_supplied_in_current_request": false,
+    "upload_attempted": false,
+    "media_processing_verified": false,
+    "draft_or_campaign_created": false,
+    "paid_delivery_started": false
+  },
+  "root_writes": {
+    "live_or_test_configuration": false,
+    "database_binding_or_other_records": false,
+    "source_or_release_lease": false,
+    "financial": false,
+    "advertising": false
+  },
+  "next_safe_step": "Owner completes the existing official Production viewer connection using the project's Mongo URL directly in its masked field, without sending credentials to chat. After return of browser control, inspect the exact stored binding and current owner tuple; prepare only the applicable two Snapchat grant fields and honor current release status and action-time confirmation before any write."
+}

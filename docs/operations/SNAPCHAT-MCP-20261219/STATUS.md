@@ -712,3 +712,42 @@ owner binding and Snapchat Public Profile app/provider authorization remain
 incomplete. No paid ad, budget, financial, source, database, Live/Test or
 release write occurred. The old scheduling dependency is superseded by the
 owner's explicit stop-coordination instruction.
+
+## Owner reconnect retry: scopes accepted; native binding still blocks
+
+The owner reported Snapchat connected and requested a fresh readiness check
+on2026-12-21. The same Primary connection now records nine scopes, including
+both mezan:snapchat_ads:read and mezan:snapchat_ads:write. This supersedes the
+earlier unsaved Auth0 staging as the current activation blocker. Root did not
+click that historical Save or claim the owner's external actions as its own.
+
+The new connected mezan_snapchat_capabilities call passes the prior OAuth
+scope gate and returns snapchat_mcp_binding_required / INVALID_ARGUMENT.
+Existing Google connection metadata still resolves the expected store, but
+does not prove the current exact subject or whether its binding came from
+the database or environment. No further identical Snapchat call was made
+without a binding change, and no upload or advertising write was attempted.
+
+A fresh Git fetch of Production head860d903b9c844705a2370c164a285b68bf5759e2
+shows the unchanged reviewed Snapchat blobf01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a.
+The resolver checks a stored binding before its environment fallback. The
+observed error can represent an absent, disabled or mismatched binding; it
+does not independently prove that a record or Secret is missing. This source
+read is not deployed identity verification, and /app was not changed.
+
+Root opened the correct project's Database page and its official viewer.
+The viewer has no active Production connection. Its app name was prepared,
+but its Mongo URL password field is empty. The page explicitly says app-name
+access is for Preview and a Mongo URL is needed for live data. Root did not
+substitute Preview for Production. One Copy Mongo URL attempt left the
+documented browser clipboard empty; no URI was read, printed or persisted.
+The Portal Database page and viewer form were marked for continuation.
+
+The next safe step is the owner's manual connection in this official viewer,
+followed by an exact binding/owner inspection. Any later write must preserve
+unrelated grants, check current release status and obtain applicable browser
+action-time confirmation. No current Guard status was run by Root. No Live,
+Test, DB, source, release-lease, financial or advertising write occurred, and
+no further cross-chat coordination was performed. No video file has been
+supplied in this request. Full compact evidence is retained in
+connector-binding-retry-20261221.json.

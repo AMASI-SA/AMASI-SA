@@ -13,7 +13,13 @@
     "new_verified_publication_received": true,
     "root_cua_read_attempted": true,
     "root_auth0_administrative_read_succeeded": true,
-    "root_client_grant_two_scope_change_staged_unsaved": true,
+    "previous_auth0_staging_superseded_by_new_issued_scope_evidence": true,
+    "current_primary_recorded_scope_count": 9,
+    "current_snapchat_read_and_write_scopes_recorded": true,
+    "latest_snapchat_capability_error": "snapchat_mcp_binding_required",
+    "snapchat_owner_binding_read_accepted": false,
+    "current_database_binding_state_known": false,
+    "official_production_database_connection_handoff_required": true,
     "root_auth0_save_clicked": false,
     "action_time_confirmation_required_before_save": true,
     "root_browser_handoff_tab_preserved": true,
@@ -42,9 +48,9 @@
   },
   "connected_surface_after_refresh": {
     "snapchat_tools_available": 20,
-    "primary_recorded_scope_count": 7,
-    "snapchat_read_scope_recorded": false,
-    "snapchat_write_scope_recorded": false,
+    "primary_recorded_scope_count": 9,
+    "snapchat_read_scope_recorded": true,
+    "snapchat_write_scope_recorded": true,
     "permission_preference_changed_by_root": false,
     "same_connection_verified_by_canonical_app_reference": true
   },
@@ -167,12 +173,14 @@
     "writes_performed": false
   },
   "current_administrative_evidence": "auth0-client-grant-review-20261221.json",
+  "latest_runtime_retry_evidence": "connector-binding-retry-20261221.json",
   "pending": [
     "Respect the owner's instruction to stop coordination with other chats; do not send or wait for more cross-chat scheduling messages.",
-    "The two Snapchat permissions are staged in the selected ChatGPT user-delegated grant form. Obtain browser action-time confirmation, then save only this explicit addition and verify the persisted grant changes from six to eight.",
-    "Auth0 RBAC is disabled, user-delegated access requires a per-app grant, and the selected existing ChatGPT grant lacks both Snapchat scopes. Do not enable all future permissions, machine-to-machine access or broader API policies.",
-    "Verify newly issued scopes before another connected capability call; do not repeat generic reconnects without changing or verifying the scope request.",
+    "The latest Primary connection now records both Snapchat scopes among nine scopes, and the retry passed the old OAuth gate. Do not repeat the obsolete Auth0-save or generic reconnect request.",
+    "Complete the official Production database viewer connection, then inspect the exact owner binding. The current binding_required error alone cannot distinguish missing, disabled or mismatched stored/environment bindings.",
     "Before any Live binding save, check current Guard status and verify the exact current caller/owner tuple and any database binding that can shadow the environment fallback. Obtain the applicable browser action-time confirmation.",
+    "Preserve every unrelated grant when correcting a stored record; use the documented Snapchat-only environment fallback only if no stored binding shadows it. Verify runtime effectiveness before retrying authenticated Snapchat accounts/profiles/pixels.",
+    "A real video has not been supplied or uploaded and no campaign has been created. Obtain the intended file and required exact plan before upload/preview; do not launch a paid test.",
     "Verify Public Profile app approval and provider authorization separately."
   ],
   "no_root_writes": [
