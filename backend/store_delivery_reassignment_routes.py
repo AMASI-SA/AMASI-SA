@@ -335,10 +335,18 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
         if normalized_status is not None:
             query["status"] = normalized_status
 
-        total = await db[ASSIGNMENTS].count_documents(query)
-        items = await db[ASSIGNMENTS].find(query, {"_id": 0, "user_id": 0}).sort(
-            "assigned_at", -1
-        ).skip(offset).limit(limit).to_list(length=limit)
+        review = []
+        current_rows = None
+        if normalize_text(status_filter) == "current":
+            from store_delivery_current_work import read_current_work
+            current_rows, review = await read_current_work(db, user_id, driver_id=normalize_text(driver_id) or None)
+            total = len(current_rows)
+            items = current_rows[offset:offset + limit]
+        else:
+            total = await db[ASSIGNMENTS].count_documents(query)
+            items = await db[ASSIGNMENTS].find(query, {"_id": 0, "user_id": 0}).sort(
+                "assigned_at", -1
+            ).skip(offset).limit(limit).to_list(length=limit)
         page_orders = await _orders_for_assignments(db, user_id, items)
         enriched = []
         for item in items:
@@ -350,7 +358,7 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
 
         summary = None
         if include_summary:
-            summary_rows = await db[ASSIGNMENTS].find(
+            summary_rows = current_rows if current_rows is not None else await db[ASSIGNMENTS].find(
                 query,
                 {
                     "_id": 0,
@@ -369,6 +377,8 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
             "offset": offset,
             "has_more": offset + len(enriched) < total,
             "summary": summary,
+            **({"review_required_total": len(review), "review_required": review[:limit],
+                "current_source_complete": not review} if current_rows is not None else {}),
         }
 
     @router.get("/waiting")
