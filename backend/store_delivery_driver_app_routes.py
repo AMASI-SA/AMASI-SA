@@ -493,6 +493,28 @@ async def _read_salla_delivered_status(db, *, user_id, assignment, order, phase=
     return {"order_id": internal_id, "slug": normalize_text(status["slug"]), "verified_slug": normalize_text(status["slug"])}
 
 
+async def _finish_driver_cash_delivery(db, *, merchant_id, actor, driver, assignment, payload):
+    from store_delivery_cash_retry import complete_cash_delivery
+    async def sync(order, phase):
+        return await _push_salla_delivery_status(db, user_id=merchant_id,
+            assignment=assignment, order=order, slug='delivering' if phase == 'pickup' else 'delivered', single_post_attempt=True)
+    async def read(order, phase):
+        return await _read_salla_delivered_status(db, user_id=merchant_id,
+            assignment=assignment, order=order, phase=phase)
+    result = await complete_cash_delivery(db, owner=merchant_id, actor=actor, driver=driver,
+        assignment=assignment, payload=payload, sync_status=sync, read_status=read, clock=_now)
+    result.pop('cash_delivery_request_fingerprint', None)
+    if result.pop('_cash_capture_replayed', False):
+        return result
+    try:
+        from accounting_shipping_native_observer import observe_driver_delivery
+        await observe_driver_delivery(db, owner=merchant_id, assignment_id=assignment['id'])
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception('MZ2 driver responsibility observation failed after delivery')
+    return result
+
+
 async def _finish_driver_noncash_delivery(db, *, merchant_id, actor, driver, assignment, payload, collection=None, earning=None):
     from store_delivery_noncash_retry import complete_noncash_delivery
     async def sync(order, phase):
@@ -627,6 +649,7 @@ async def _enrich_assignments_with_order_state(
     for assignment in items:
         row = dict(assignment)
         row.pop(ATTEMPT, None)
+        row.pop('cash_delivery_request_fingerprint', None)
         row.pop("pending_delivery_completion", None)
         keys = {normalize_text(row.get("order_id")), normalize_text(row.get("order_number"))} - {""}
         candidates = {id(order): order for key in keys for order in by_key.get(key, [])}
@@ -1993,8 +2016,10 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
             result = await cash_delivery_retry(db, owner=merchant_id, actor=actor, driver=driver, assignment=assignment,
                 payment_method=payload.payment_method, actual_amount=payload.physical_cash_amount,
                 confirmed=payload.physical_cash_confirmed, proof_reference=normalize_text(payload.delivery_proof_reference),
-                receipt_reference=normalize_text(payload.receipt_reference), bank_account_id=normalize_text(payload.bank_account_id))
+                receipt_reference=normalize_text(payload.receipt_reference), bank_account_id=normalize_text(payload.bank_account_id),
+                conversation_reference=normalize_text(payload.conversation_evidence_reference))
             result.pop("_cash_capture_replayed", None)
+            result.pop('cash_delivery_request_fingerprint', None)
             return result
         if (current == DELIVERY_STATUS_DELIVERED and target == DELIVERY_STATUS_DELIVERED
                 and payload.payment_method in {None, "cash", PAYMENT_METHOD_BANK_TRANSFER, PAYMENT_METHOD_CARD_TERMINAL}):
@@ -2012,7 +2037,10 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         if target == DELIVERY_STATUS_DELIVERED and assignment.get("noncash_delivery_attempt"):
             # Reuse the captured amount/evidence even if a delivery webhook has
             # already changed remaining_amount after an uncertain provider IO.
-            return await _finish_driver_noncash_delivery(db, merchant_id=merchant_id, actor=actor,
+            from store_delivery_cash_retry import KIND
+            finish = (_finish_driver_cash_delivery if assignment['noncash_delivery_attempt'].get('kind') == KIND
+                else _finish_driver_noncash_delivery)
+            return await finish(db, merchant_id=merchant_id, actor=actor,
                 driver=driver, assignment=assignment, payload=payload)
 
         # Delivery proof is a system-level prerequisite for every new delivered
@@ -2050,6 +2078,10 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
                 cash_requirements, payload.physical_cash_amount, payload.physical_cash_confirmed)
         elif payload.physical_cash_amount is not None or payload.physical_cash_confirmed:
             raise HTTPException(status_code=422, detail={"code": "driver_physical_cash_not_applicable"})
+
+        if physical_cash_amount is not None:
+            return await _finish_driver_cash_delivery(db, merchant_id=merchant_id, actor=actor,
+                driver=driver, assignment=assignment, payload=payload)
 
         conversation_reference = normalize_text(payload.conversation_evidence_reference)
         conversation_row = None
@@ -2139,28 +2171,6 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
                 )
             return await _bind_status_conversation(updated)
 
-        if (target == DELIVERY_STATUS_DELIVERED and current == DELIVERY_STATUS_ASSIGNED
-                and physical_cash_amount is not None):
-            await _move_out_for_delivery(
-                assignment=assignment,
-                actor=actor,
-                driver=driver,
-                merchant_id=merchant_id,
-            )
-            assignment = await db[ASSIGNMENTS].find_one(
-                {
-                    "user_id": merchant_id,
-                    "id": assignment["id"],
-                    "driver_id": driver["id"],
-                    "active": True,
-                },
-                {"_id": 0},
-            )
-            if not assignment:
-                raise HTTPException(status_code=409, detail={"code": "driver_delivery_status_conflict"})
-            current = DELIVERY_STATUS_OUT_FOR_DELIVERY
-
-        now = _now()
         now = _now()
         order = await canonical_order_for_assignment(db, user_id=merchant_id, assignment=assignment)
         try:
@@ -2237,34 +2247,8 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         }
         if bank is not None:
             collection_row.update(collection_bank_snapshot(bank))
-        if physical_cash_amount is None:
-            return await _finish_driver_noncash_delivery(db, merchant_id=merchant_id, actor=actor,
-                driver=driver, assignment=assignment, payload=payload, collection=collection_row, earning=earning_row)
-
-        salla_sync = await _push_salla_delivery_status(
-            db,
-            user_id=merchant_id,
-            assignment=assignment,
-            order=order,
-            slug="delivered",
-        )
-
-        if physical_cash_amount is not None:
-            from store_delivery_delivery_commit import commit_cash_delivery
-            delivered_result = await commit_cash_delivery(db, owner=merchant_id, actor=actor, driver=driver,
-                assignment=assignment, collection=collection_row, earning=earning_row,
-                actual_amount=physical_cash_amount, confirmed_at=now, salla_slug=salla_sync["slug"])
-            if delivered_result.pop("_cash_capture_replayed", False):
-                return delivered_result
-            # Same original gated recognition, only after the operational commit.
-            # The observer consumes expected COD, never the physical observation.
-            try:
-                from accounting_shipping_native_observer import observe_driver_delivery
-                await observe_driver_delivery(db, owner=merchant_id, assignment_id=assignment["id"])
-            except Exception:
-                import logging
-                logging.getLogger(__name__).exception("MZ2 driver responsibility observation failed after delivery")
-            return await _bind_status_conversation(delivered_result)
+        return await _finish_driver_noncash_delivery(db, merchant_id=merchant_id, actor=actor,
+            driver=driver, assignment=assignment, payload=payload, collection=collection_row, earning=earning_row)
     @router.get("/settlements/pending")
     async def pending_settlements(user: dict = Depends(current_user)) -> dict[str, Any]:
         actor = _require_store_driver(user)

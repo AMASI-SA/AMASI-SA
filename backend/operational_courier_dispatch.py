@@ -11,7 +11,7 @@ from courier_shipping_policy import base_price, destination
 from courier_cod_fee_rules import split_tax_amount
 from operational_balance_store import digest
 from operational_completed_shipping_admission import build_review_index, recorded_base_fee
-from operational_delivery_evidence import _courier, _current_shipping, _instant
+from operational_delivery_evidence import _courier, _current_shipping, _instant, is_store_delivery_carrier
 from operational_delivery_register import order_status
 
 SCHEMA = "operational_courier_dispatch_fee_v1"
@@ -50,6 +50,8 @@ def source_event(data, setup, source, raw, state, owner, start, end, shipment_co
                                        owner=owner, assignment_index=assignment_index):
         return None
     current, shipment, waybill = _current_shipping(raw, source, require_delivered=False, require_label=False)
+    if is_store_delivery_carrier(current):
+        return None  # A missing native executor remains the driver reader's gap.
     party, carrier_key = _courier(setup, owner, current)
     if not any(r.get("party_id") == party and _instant(r["effective_from"]) <= end
                and (not r.get("effective_to") or created < _instant(r["effective_to"])) for r in policies):
