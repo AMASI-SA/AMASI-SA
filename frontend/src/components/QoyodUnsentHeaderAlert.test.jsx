@@ -77,3 +77,17 @@ test('local zero is labeled as saved data and never as all invoices sent', async
     expect(container.textContent).toContain('حسب الفواتير المحفوظة');
     expect(container.textContent).not.toContain('جميع الفواتير');
 });
+
+test('saved comparison labels the scope and never implies ready-to-send', async () => {
+    const result = payload(856);
+    Object.assign(result.data.local_summary, { source: 'reconciliation_snapshot',
+        from_date: '2026-07-01', to_date: '2026-12-21' });
+    api.get.mockResolvedValue(result);
+    await render();
+    expect(countText()).toBe((856).toLocaleString('ar-SA'));
+    expect(container.textContent).toContain('آخر مطابقة شاملة');
+    expect(container.textContent).toContain('2026-07-01');
+    expect(container.textContent).toContain('الدفع عند الاستلام');
+    expect(container.textContent).not.toContain('حسب الفواتير المحفوظة');
+    expect(api.post).not.toHaveBeenCalled();
+});
