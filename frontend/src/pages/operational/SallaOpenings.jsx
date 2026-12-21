@@ -6,6 +6,7 @@ import {syncProductsV2} from '../../services/mezanProductsV2';
 import {InventoryProductOptions} from '../../components/inventory/suite/InventoryProductFields';
 import {inventoryConfiguration,validateInventoryConfiguration} from '../../lib/inventoryProductConfiguration';
 import {inventoryOptionPolicyRevision} from '../../lib/inventoryOptionPolicy';
+import {OptionPreparationRules} from '../../components/inventory/suite/OptionPreparationRules';
 import './sallaOpenings.css';
 
 const states=['بانتظار الاعتماد','متطابق','مستبعد','غير محدود','فرق في الكمية','ميزان فقط','تحتاج مراجعة'];
@@ -68,6 +69,38 @@ function ProductThumb({src}){
   return src&&!failed
     ? <img alt="" src={src} loading="lazy" referrerPolicy="no-referrer" style={{...style,objectFit:'cover'}} onError={()=>setFailed(true)}/>
     : <span title="الصورة غير متوفرة" style={{...style,display:'grid',placeItems:'center'}}><Cube size={22}/></span>;
+}
+
+function Preparation({product,close,done}){
+  const ref=useRef(null),lock=useRef(false);
+  const [form,setForm]=useState(null),[error,notify]=useState(''),[busy,working]=useState(false);
+  useEffect(()=>{
+    const dialog=ref.current;
+    let active=true;
+    dialog.showModal();
+    api.preparationRules(product.id).then(data=>{if(active)setForm(data);})
+      .catch(e=>{if(active)notify(messageFor(e));});
+    return ()=>{active=false;dialog.close();};
+  },[product.id]);
+  async function save(){
+    if(lock.current||!form)return;
+    lock.current=true;working(true);notify('');
+    try{
+      const {token,revision,default_route,rules}=form;
+      const result=await api.savePreparation(product.id,{token,revision,default_route,rules});
+      if(result.ok)done();else notify('تعذر تأكيد الحفظ');
+    }catch(e){notify(messageFor(e));}
+    finally{lock.current=false;working(false);}
+  }
+  return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(!busy)close();}}>
+    <h2>طريقة التجهيز · {product.name}</h2>
+    <p>تسري على كل ألوان ومقاسات المنتج في ميزان. لا تغيّر مخزون سلة أو الرصيد الافتتاحي.</p>
+    {form?.stale&&<p role="alert">تغيّرت خيارات المنتج. راجع جميع الخيارات قبل الحفظ.</p>}
+    {form?<OptionPreparationRules product={form} value={form} onChange={setForm} disabled={busy}/>:!error&&<p>جارٍ التحميل…</p>}
+    {error&&<p role="alert">{error}</p>}
+    <div className="bar"><button disabled={busy} onClick={close}>إلغاء</button>
+      <button className="primary" disabled={!form||busy} onClick={save}>حفظ في ميزان</button></div>
+  </dialog>;
 }
 
 function Classification({row:r,close,done}){
@@ -187,6 +220,7 @@ export default function SallaOpenings(){
   const rows=useMemo(()=>data?reviewRows(data.catalog.products,data.stock.items):[],[data]);
   const found=rows.filter(r=>(!type||r.type===type)&&(status===-1||r.state===status)&&belongs(r,tab)&&
     [r.p.name,r.p.sku,r.label,...r.lots.map(spec)].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
+  const [editing,edit]=useState(null);
   const [classifying,classify]=useState(null);
   const pick=n=>{go(n);filter(-1);more(60);};
   async function open(r){
@@ -226,11 +260,12 @@ export default function SallaOpenings(){
           },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.unit)}</td>
           <td>{r.approved?r.initial:'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
           <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span></td>
-          <td>{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':'تصنيف كسلعة فعلية'}</button>}
+          <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':'تصنيف كسلعة فعلية'}</button>}
           {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
         </tr>)}</tbody></table></div>
         <footer className="bar"><span>عرض {Math.min(found.length,limit)} من {found.length}</span>{found.length>limit&&<button onClick={()=>more(limit+60)}>عرض المزيد</button>}<span>— رصيد غير مثبت　 •　 0 كمية مؤكدة تساوي صفرًا</span></footer>
       </section>
+      {editing&&<Preparation product={editing} close={()=>edit(null)} done={()=>{edit(null);notify("حُفظت طريقة التجهيز في ميزان");}}/>}
       {classifying&&<Classification row={classifying} close={()=>classify(null)} done={msg=>{classify(null);load(false,msg);}}/>}
       {row&&<Review row={row} catalog={data.catalog} close={()=>select(null)} done={msg=>{select(null);load(false,msg);}}/>}
     </>}

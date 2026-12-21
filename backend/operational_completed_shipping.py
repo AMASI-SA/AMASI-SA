@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 from operational_balance_store import digest
 from operational_completed_shipping_admission import build_review_index, recorded_base_fee, require_admission, review
 from operational_courier_transitions import COMPLETED_PROOF, completed_state
-from operational_delivery_evidence import _courier, _current_shipping, _instant
+from operational_delivery_evidence import _courier, _current_shipping, _instant, is_store_delivery_carrier
 from operational_order_completed_evidence import bind_completed_waybill, completion_time
 
 SCHEMA = 'operational_completed_shipping_v1'
@@ -53,6 +53,8 @@ def deferred_source_event(data, setup, source, raw, state, owner, start, end, hi
     current = source.get('salla_shipping_current') or raw.get('salla_shipping_current') or {}
     if not isinstance(current, dict) or not _has_completion(raw, current, history):
         return None
+    if is_store_delivery_carrier(current):
+        return None  # Old completion markers do not turn internal delivery into an external courier fee.
     from operational_delivery_assignment_index import has_active_assignment_for_number
     if has_active_assignment_for_number(data.get('store_delivery_assignments', []), number,
             owner=owner, assignment_index=assignment_index):

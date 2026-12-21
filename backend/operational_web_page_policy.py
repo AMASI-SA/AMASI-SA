@@ -132,6 +132,10 @@ def enforce_operational_web_pages(modes, path, method, query=None):
     match = re.fullmatch(r"/workspace/(?:ledger|statements|history)/([^/]+)/[^/]+", path)
     if match and method == "GET":
         return _allow(modes, "assets" if match[1] in ASSETS else "parties")
+    if re.fullmatch(r"/workspace/courier-months/[^/]+(?:/(?:entries|archive))?", path) and method == "GET":
+        return _allow(modes, "parties", "collections")
+    if re.fullmatch(r"/workspace/courier-months/[^/]+/(?:rollover|\d{4}-\d{2}/close)", path) and method == "POST":
+        return _allow(modes, "collections", write=True)
     if path in {"/workspace/entries", "/workspace/ad-funding-quote"} and method == "POST":
         return _allow(modes, "entry", write=True)
     if re.fullmatch(r"/workspace/pending-commands/[^/]+", path) and method in {"GET", "POST", "DELETE"}:

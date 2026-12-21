@@ -20,7 +20,7 @@ from operational_piece_index import index_preparation_pieces
 from operational_courier_fee_history import build_recorded_courier_fee_lookup
 from operational_courier_hold_history import build_courier_hold_lookup
 from operational_cost_catalog_index import build_cost_catalog_index
-from operational_delivery_assignment_index import build_delivery_assignment_index, active_assignments_for_number
+from operational_delivery_assignment_index import build_delivery_assignment_index, active_assignments_for_number, indexed_driver_assignment
 from operational_delivery_collection_index import build_delivery_collection_index, delivery_collection_rows
 from operational_issue_index import append_issue, append_unique_issue, enable_issue_index, finish_issue_index
 from shipping_companies import normalize_shipping_company
@@ -1167,9 +1167,15 @@ def append_components(order, base_id, product_cost, services, quantity, supplier
 def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, cod, *, delivery_event=None, started_at=None):
     """Attach existing delivery money rules without importing old sale effects."""
     from operational_delivery_evidence import status_delivery
+    from operational_delivery_register import notice_category, order_status
     identity, order_number = order['id'], order['order_number']
     created = instant(order['created_at'])
     undated = status_delivery(delivery_event)
+    if (delivery_event is None and notice_category(*order_status(raw)) == 'canceled'
+            and not data['_driver_fee_review'].requires_delivery_proof(order)):
+        # No service was admitted. Retained delivered services reach this reader
+        # with their independent event; any native earning must still be checked.
+        return
     try:
         shipping = raw.get('salla_shipping_current') or raw.get('shipping') or {}
         carrier_key = shipping.get('company_code') or shipping.get('company')
@@ -1275,6 +1281,12 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             issue(out, 'store_driver_assignment_ambiguous', identity)
             party_id = None
             order.pop('carrier', None)
+        if (notice_category(*order_status(raw)) == 'canceled'
+                and data['_driver_fee_review'].has_booked_fee(order, delivery_event)):
+            # Collection validation above remains independent. A later sale
+            # cancellation does not require an active assignment or a new price
+            # for this already recorded service, and cannot create another fee.
+            return
         when = created if undated else instant(delivery_event['delivered_at']) if delivery_event else instant(
             shipping.get('delivered_at') or raw.get('updated_at') or raw.get('date_updated') or created)
         if undated and delivery_event.get('recognition_basis') == 'owner_confirmed_after_start':
@@ -1322,9 +1334,9 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
                         from operational_historical_shipping_fee import register_candidate
                         register_candidate(out, data['_fee_review_numbers'], delivery_event,
                                            rate=rate, quote=quote, earning=evidence)
-                    from operational_shipping_fee_review import REASONS
+                    from operational_shipping_fee_review import review_action
                     issue(out, reason, identity, component='shipping_fee', recognition_state='confirmed',
-                          driver_fee_review=evidence, required_action=REASONS[reason])
+                          driver_fee_review=evidence, required_action=review_action(reason, evidence))
                     return
                 from operational_historical_shipping_fee import register_candidate
                 register_candidate(out, data['_fee_review_numbers'], delivery_event,
@@ -1337,6 +1349,14 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
                     base = evidence['candidate_amount']
                     quote = {'cost': base, 'currency': evidence['currency'], 'fee_complete': True, 'component_issues': [],
                              'fee_components': [{'id': 'base_shipping', 'amount': base, 'complete': True}]}
+        native_in_progress = False
+        if (party_kind == 'store_driver' and len(assignments) == 1
+                and assignments[0].get('status') in {'assigned', 'out_for_delivery'}):
+            try:
+                native_in_progress = indexed_driver_assignment(data['store_delivery_assignments'], owner,
+                    identity, order_number, assignment_index=data.get('_assignment_index')) is assignments[0]
+            except (ValueError, TypeError, KeyError):
+                pass  # An invalid or ambiguous binding still reaches the review below.
         if party_id and quote:
             if party_kind == 'courier' and delivery_event and order_number in data['_fee_review_numbers']:
                 from operational_historical_shipping_fee import register_candidate
@@ -1346,7 +1366,7 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             for problem in problems:
                 issue(out, problem['code'], identity, component=problem['component'],
                       recognition_state='confirmed' if order.get('status') in {'delivered', 'تم التوصيل'} else 'expected')
-        elif carrier_key or assignments:
+        elif (carrier_key or assignments) and (not native_in_progress or completed_assignment or delivery_event):
             if undated and party_id and rates:
                 issue(out, 'shipping_delivery_tariff_period_unproven', identity, component='shipping_fee',
                       required_action='التوصيل مثبت؛ طابق تعرفة واحدة تغطي الفترة الممكنة من إنشاء الطلب حتى إثبات حالته، أو اعتمد دليل الأجرة الأصلي.')

@@ -38,7 +38,8 @@ def _direct_identity(number: str, item_id: str, index: int) -> str:
 
 
 def has_direct_route(workflow: dict) -> bool:
-    return any(isinstance(row, dict) and row.get("preparation_route") == "direct_assembly"
+    return any(isinstance(row, dict) and (row.get("preparation_route") == "direct_assembly" or (row.get("option_plan") or {}).get("direct_prefix")
+                                         or (row.get("option_plan") or {}).get("route") == "internal_preparation")
                for row in workflow.get("items") or [])
 
 
@@ -70,7 +71,7 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
     if (not states or "" in states or set(states) != set(frozen)
             or len(states) != len(state_rows) or len(frozen) != len(frozen_rows)):
         return None
-    fields = ("quantity", "preparation_route", "supplier_export", "direct_assembly_piece_ids")
+    fields = ("quantity", "preparation_route", "supplier_export", "direct_assembly_piece_ids", "option_plan")
     if any(any(state.get(key) != frozen[item_id].get(key) for key in fields) for item_id, state in states.items()):
         return None
     data = order.model_dump(mode="json")
@@ -94,7 +95,8 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
         if item_id in seen or not quantity or quantity != _unit_quantity(state.get("quantity")):
             return None
         seen.add(item_id)
-        if state.get("preparation_route") == "direct_assembly":
+        if (state.get("preparation_route") == "direct_assembly"
+                or (state.get("option_plan") or {}).get("route") == "internal_preparation"):
             expected = [_direct_identity(number, item_id, index) for index in range(1, quantity + 1)]
             if state.get("supplier_export") is True or state.get("direct_assembly_piece_ids") != expected:
                 return None
@@ -102,8 +104,15 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
         elif state.get("supplier_export") is False or state.get("preparation_route") not in (None, "", "supplier_file"):
             return None
         else:
-            required += quantity
-            allocated += len(by_item.get(item_id, set()).intersection(range(1, quantity + 1)))
+            prefix = (state.get("option_plan") or {}).get("direct_prefix", 0)
+            if prefix:
+                if (not 0 < prefix < quantity or by_item.get(item_id, set()).intersection(range(1, prefix + 1))
+                        or state.get("direct_assembly_piece_ids") != [
+                            _direct_identity(number, item_id, index) for index in range(1, prefix + 1)]):
+                    return None
+                direct += prefix
+            required += quantity - prefix
+            allocated += len(by_item.get(item_id, set()).intersection(range(prefix + 1, quantity + 1)))
     if seen != set(states) or not direct:
         return None
     return {"fully_routed": required == allocated, "direct_quantity": direct,

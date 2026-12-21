@@ -6,8 +6,11 @@ on:
       - "backend/preparation_progress_counts.py"
       - "backend/preparation_section_reads.py"
       - "backend/preparation_supplier_dispatch.py"
+      - "backend/preparation_route_history.py"
+      - "backend/mobile_app_request_context.py"
       - "backend/mobile_employee_monitoring_workspace_routes.py"
       - "backend/tests/test_preparation_stage_card_counts.py"
+      - "backend/tests/test_native_supplier_received_regressions.py"
       - ".github/workflows/employee-stage-card-counts.yml"
 permissions:
   contents: read
@@ -35,9 +38,16 @@ jobs:
           python -m py_compile backend/preparation_stage_card_counts.py
           backend/preparation_progress_counts.py
           backend/preparation_supplier_dispatch.py
+          backend/preparation_route_history.py
+          backend/mobile_app_request_context.py
           backend/mobile_employee_monitoring_workspace_routes.py
       - name: Verify stage badges do not hydrate products
         working-directory: backend
         env:
           TEST_PROGRESS_MONGO_URI: mongodb://127.0.0.1:27017
-        run: python -m pytest -q --tb=short tests/test_preparation_stage_card_counts.py tests/test_preparation_progress_counts.py
+        run: >-
+          python -m pytest -q --tb=short
+          tests/test_preparation_stage_card_counts.py tests/test_preparation_progress_counts.py
+          tests/test_native_supplier_received_regressions.py tests/test_mobile_app_request_context.py
+          tests/test_supplier_category_contract.py tests/test_mobile_employee_monitoring_workspace_owner.py
+          tests/test_preparation_route_history.py

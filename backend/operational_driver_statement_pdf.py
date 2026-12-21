@@ -175,7 +175,13 @@ def statement_model(period, deliveries):
     if (balance != closing or credit != decimal(period['totals']['for_party'])
             or debit != decimal(period['totals']['for_us'])):
         fail('operational_driver_statement_incomplete', 'تفاصيل الكشف لا تطابق الرصيد المسجل؛ راجع المصدر', 409)
-    return {'period': period, 'rows': rows, 'opening': opening, 'closing': closing,
+    previous_day = (datetime.fromisoformat(period['date_from']).date() - timedelta(days=1)).isoformat()
+    opening_row = {'index': '-', 'business_date': previous_day, 'at': '', 'order_number': '',
+        'label': 'رصيد سابق', 'credit': Decimal(0), 'debit': Decimal(0),
+        'balance_for': max(opening, 0), 'balance_against': max(-opening, 0),
+        'notes': ['الرصيد المعتمد حتى نهاية اليوم السابق لبداية الفترة؛ لا يضاف إلى حركة الفترة.'],
+        'delivery': False, 'pending': False, 'unbooked': False, 'opening': True}
+    return {'period': period, 'rows': rows, 'opening_row': opening_row, 'opening': opening, 'closing': closing,
         'fees': fees, 'cash': cash, 'paid': paid, 'remitted': remitted, 'pending': pending,
         'approved': approved, 'delivery_count': len(deliveries), 'native_fees': native_fees,
         'booked_count': len(booked_orders), 'unknown_fees': unknown_fees,
@@ -222,7 +228,10 @@ def render_pdf(period, deliveries, *, as_of=None):
     columns = [('ملاحظات', 220), ('رصيد عليه', 70), ('رصيد له', 65), ('عليه', 65), ('له', 65),
                ('رقم الطلب', 85), ('الحركة', 75), ('تاريخ الحركة', 100), ('م', 40)]
     chunks, chunk, used = [], [], 0
-    for row in model['rows']:
+    # Opening is a brought-forward row, not another credit/debit transaction.
+    # Empty statements retain their compact one-page opening/closing summary.
+    print_rows = [model['opening_row'], *model['rows']] if model['rows'] else []
+    for row in print_rows:
         preparation_checkpoint()
         lines = wrap(' • '.join(row['notes']), 8.3, 208)
         label_lines = wrap(row['label'], 8.4, 63)

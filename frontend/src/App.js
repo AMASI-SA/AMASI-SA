@@ -58,6 +58,7 @@ const MezanComponents = lazy(() => import("./pages/MezanComponents"));
 const AppsIntegrationsControlCenter = lazy(() => import("./pages/AppsIntegrationsControlCenter"));
 const SnapchatV2Page = lazy(() => import("./pages/SnapchatV2Page"));
 const InstagramCustomerIntelligenceIntegration = lazy(() => import("./pages/InstagramCustomerIntelligenceIntegration"));
+const WhatsAppAutomationSettings = lazy(() => import("./pages/WhatsAppAutomationSettings"));
 const CustomerIntelligenceCenter = lazy(() => import("./pages/CustomerIntelligenceCenter"));
 const OrderTrackingNotes = lazy(() => import("./pages/OrderTrackingNotes"));
 const AdsManager = lazy(() => import("./pages/AdsManager"));
@@ -427,6 +428,7 @@ export function AppRoutes() {
                     </ProtectedRoute>
                 }
             />
+            <Route path="/settings/whatsapp" element={<ProtectedRoute><OwnerOnlyRoute><Layout><WhatsAppAutomationSettings /></Layout></OwnerOnlyRoute></ProtectedRoute>} />
             <Route
                 path="/customer-intelligence"
                 element={

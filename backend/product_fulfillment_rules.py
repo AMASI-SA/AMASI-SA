@@ -442,7 +442,9 @@ def evaluate_order_fulfillment(
         "route_stage": "ready_to_ship" if ready else "reviewed",
         "ready_to_ship": ready,
         "preparation_stages_required": not ready,
-        "supplier_export_order_required": bool(preparation_lines),
+        "supplier_export_order_required": any(
+            line.get("supplier_export_eligible", True) for line in preparation_lines
+        ),
         "instant_items_excluded_from_supplier_export": bool(direct_lines),
         "blockers": list(dict.fromkeys(blockers)),
         "preorder_required": bool(preorder_blocked),

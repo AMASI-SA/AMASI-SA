@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import re
 import runpy
 from copy import deepcopy
@@ -1444,6 +1445,16 @@ def test_v2_collection_names_are_absent_from_other_backend_production_modules():
         "accounting_audit_log_v2",
         "accounting_ledger_sequences_v2",
     }
+    # These existing offline schema checkers name the protected collections as
+    # metadata keys. They have no database/HTTP/ledger collaborator. Pin their
+    # complete reviewed LF source so this exception cannot admit raw access or
+    # silently expand to other modules. The separate AST access guard remains.
+    offline_metadata_schemas = {
+        "operational_monitor_owner_manual_courier_stage_evidence.py":
+            "268d8bc8f10072723d9796104afb97aebc8397d86884ed47a4c2dad7e9a10e2e",
+        "operational_monitor_owner_effect_stage_evidence.py":
+            "4f4920df3eaef28fb83ddefff2293fc03463531963762b2d324e97fac2fb7a5c",
+    }
     offenders = []
     for path in backend.rglob("*.py"):
         if (
@@ -1456,6 +1467,11 @@ def test_v2_collection_names_are_absent_from_other_backend_production_modules():
             continue
         text = path.read_text(encoding="utf-8")
         if any(name in text for name in protected):
+            if path.parent == backend and path.name in offline_metadata_schemas:
+                assert hashlib.sha256(text.encode("utf-8")).hexdigest() == offline_metadata_schemas[path.name], (
+                    "Offline metadata schema changed; independently review its complete source"
+                )
+                continue
             offenders.append(path.relative_to(backend.parent).as_posix())
     assert offenders == []
 

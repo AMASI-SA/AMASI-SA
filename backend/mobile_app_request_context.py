@@ -188,6 +188,12 @@ async def mobile_app_request_user(
         return user
 
     required = required_mobile_permissions(path)
+    # Native supplier creation needs the same category/service picker as web.
+    # Authorize only this catalog GET; do not lend the owner principal to the
+    # supplier financial/payment routes or other directory mutations.
+    if (str(method or "").upper() == "GET"
+            and str(path or "").rstrip("/") == "/api/suppliers-v2/workspace"):
+        required = _permissions("app.page.suppliers")
     # Assembly renders an operational card's private image saved in review.
     # Permit only this asset read, without granting the review page or its
     # mutations; the asset route still enforces merchant ownership.
