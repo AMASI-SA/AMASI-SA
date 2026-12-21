@@ -15,6 +15,15 @@ from integrations.qoyod.candidate_orders import (
 )
 
 
+async def _diagnose_for_payment(diagnose, db, **identity):
+    result = await diagnose(db, **identity)
+    if not result.get("ok") and result.get("code") == "no_items":
+        # Status-only inbox rows may omit the lines. Use the same scoped
+        # recovery and amount checks as the sender, never fabricate lines.
+        return await diagnose(db, **identity, allow_verified_salla_recovery=True)
+    return result
+
+
 async def recheck_payment_read_only(
     db,
     *,
@@ -81,7 +90,8 @@ async def recheck_payment_read_only(
     if outcome == "ready" and qoyod_user_id:
         if preflight_fn is None:
             from integrations.qoyod_manual.diagnose import diagnose_totals
-            preflight_fn = diagnose_totals
+            from functools import partial
+            preflight_fn = partial(_diagnose_for_payment, diagnose_totals)
         preflight = await preflight_fn(
             db,
             user_id=qoyod_user_id,

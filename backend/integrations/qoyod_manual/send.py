@@ -2538,9 +2538,23 @@ async def _find_historical_positive_canon(
     return _merge_recovered_accounting(current, recovered_candidates[0][1])
 
 
+def _check_prepaid_scope(enabled, projected, resolved):
+    if not enabled:
+        return
+    for method in (projected, resolved):
+        if is_cod_family(method) or str(method or "").strip().lower() not in {
+            "mada", "credit_card", "bank", "bank_transfer", "tamara_installment",
+            "tabby_installment", "stc_pay", "apple_pay", "emkan_installment", "paypal",
+        }:
+            raise ManualSendRefused(
+                "prepaid_scope_changed",
+                "طريقة الدفع عند الاستلام أو غير مؤكدة. لم تُرسل الفاتورة.")
+
+
 async def manual_send_one(
     db, *, user_id: str, order_number: str,
     orders_user_id: Optional[str] = None, actor: str = "manual-ui",
+    prepaid_only: bool = False,
     allow_missing_salla_order_date: bool = False,
     allow_historical_positive_total: bool = False,
     recovery_expected_total: Optional[str] = None,
@@ -2705,6 +2719,12 @@ async def manual_send_one(
         order_number=str(order_number),
     )
     payment_method = _resolve_current_payment_method(canon, payment_facts)
+    _check_prepaid_scope(prepaid_only, marker_payment_method, payment_method)
+    if prepaid_only and any(is_cod_family(method) for method in (
+        marker_canon.get("payment_method_native"), canon.get("payment_method"),
+        canon.get("payment_method_native"), payment_facts.get("payment_method_native"),
+    )):
+        raise ManualSendRefused("prepaid_scope_changed", "تعارض في طريقة الدفع مع الدفع عند الاستلام")
     receiving_bank_name = payment_facts.get("receiving_bank_name")
     canon = _overlay_order_engine_facts(canon, payment_facts)
     canon = await _prepare_sar_invoice_canon_from_inbox(
