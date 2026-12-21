@@ -11,6 +11,8 @@ export const operationalApi = {
   confirmDeliveryAfterStart: body => data(api.post(`${base}/delivery-after-start/confirm`, body)),
   previewDriverAdoption: (body, config = {}) => data(api.post(`${base}/driver-delivery-adoptions/preview`, body, {timeout: 40000, ...config})),
   confirmDriverAdoption: body => data(api.post(`${base}/driver-delivery-adoptions/confirm`, body, {timeout: 45000})),
+  previewExecutorReview: (body, config = {}) => data(api.post(`${base}/delivery-executor-reviews/preview`, body, {timeout: 40000, ...config})),
+  confirmExecutorReview: body => data(api.post(`${base}/delivery-executor-reviews/confirm`, body, {timeout: 45000})),
   customerWalletContext: (config = {}) => data(api.get(`${base}/customer-wallet/context`, config)),
   saveCustomerWalletSnapshot: body => data(api.post(`${base}/customer-wallet/snapshot`, body)),
   receivingInvoiceCoverage: (config = {}) => data(api.get(`${base}/supplier-invoice-review`, {...config, params: {...config.params, receiving_only: true}})),

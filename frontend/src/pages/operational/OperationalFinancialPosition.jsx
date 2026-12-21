@@ -23,6 +23,7 @@ import CustomerWalletBalance from "./CustomerWalletBalance";
 import PendingOrdersDialog from "./PendingOrdersDialog";
 import CompletedShippingFeeReview from "./CompletedShippingFeeReview";
 import DriverDeliveryAdoption from "./DriverDeliveryAdoption";
+import ExternalExecutorReview from "./ExternalExecutorReview";
 import { canMatchCourierOrder, canReadOperationalPage, courierRecoveryMessage, visibleOperationalRead, refreshVisibleSnapshot } from "./visibleOperationalRead";
 import { FINANCIAL_PAGES, financialPage, financialViewFromSearch, financialViewHref,
     financialSnapshotKey, financialSnapshotParams, hasFinancialSnapshot, sameFinancialSnapshot } from "./financialPositionViews";
@@ -683,6 +684,7 @@ export default function OperationalFinancialPosition() {
                 {data && user?.role === "owner" && ["couriers", "drivers"].includes(view) && <div className="ofp-owner-controls ofp-no-print">
                     {view === "couriers" && <a className="ofp-button" href="/shipping-settings-v2?from=operational-tools">مراجعة تعرفة شركات الشحن</a>}
                     {view === "drivers" && <DriverDeliveryAdoption key={`driver-adoption:${scope}:${report.session_scope}`} sessionScope={report.session_scope} />}
+                    {view === "drivers" && <ExternalExecutorReview key={`executor-review:${scope}:${report.session_scope}`} sessionScope={report.session_scope} />}
                     <HistoricalShippingFeeReview key={scope + report.session_scope + activeCurrency} orders={data.shipping_fee_review_orders} />
                     <CompletedShippingFeeReview key={`completed:${scope}:${report.session_scope}:${activeCurrency}`} sessionScope={report.session_scope} orders={data.shipping_fee_review_orders} />
                 </div>}
