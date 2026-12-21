@@ -159,3 +159,31 @@ def test_reconciliation_filters_complete_generation_before_paging():
     result = read()
     assert result["rows_complete"] is False
     assert result["filtered_row_count"] is None
+
+
+def test_unified_only_amount_preview_fails_closed_without_verified_lines():
+    from integrations.qoyod_manual import diagnose
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock, patch
+    inbox = SimpleNamespace(find_one=AsyncMock(return_value=None))
+    unified = SimpleNamespace(find_one=AsyncMock(return_value={"payment_method": "mada"}))
+    db = SimpleNamespace(integration_inbox=inbox, unified_orders=unified)
+    with patch.object(diagnose, "_find_unified_salla_accounting_canon",
+                      new=AsyncMock(return_value=None)) as get_details:
+        legacy = asyncio.run(diagnose.diagnose_totals(db, user_id="main",
+            orders_user_id="owner", order_number="123456789"))
+        assert legacy["code"] == "order_not_found"
+        get_details.assert_not_called()
+        outcome = asyncio.run(diagnose.diagnose_totals(db, user_id="main",
+            orders_user_id="owner", order_number="123456789", allow_unified_preview=True))
+        assert outcome["code"] == "unified_salla_details_incomplete"
+        unified.find_one.assert_awaited_once_with(
+            {"user_id": "owner", "order_number": "123456789"},
+            {"_id": 0, "payment_method": 1, "payment_method_native": 1})
+        get_details.assert_awaited_once_with(db, unified_owner_id="owner", order_number="123456789")
+        get_details.reset_mock()
+        unified.find_one.return_value = {"payment_method": "cash_on_delivery"}
+        outcome = asyncio.run(diagnose.diagnose_totals(db, user_id="main",
+            orders_user_id="owner", order_number="123456789", allow_unified_preview=True))
+        assert outcome["code"] == "unified_preview_excluded_payment"
+        get_details.assert_not_called()
