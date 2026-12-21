@@ -3,7 +3,7 @@ name: Courier Complete Source
 on:
   workflow_dispatch:
   push:
-    branches: [codex/courier-complete-source-20261221, codex/courier-delivery-root-20261221, codex/courier-historical-source-proof-20261221, codex/courier-source-final-20261221-01a2998b, codex/courier-source-current-20261221-01a2998b, codex/courier-source-latest-20261221-01a2998b]
+    branches: [codex/courier-complete-source-20261221, codex/courier-delivery-root-20261221, codex/courier-historical-source-proof-20261221, codex/courier-source-final-20261221-01a2998b, codex/courier-source-current-20261221-01a2998b, codex/courier-source-latest-20261221-01a2998b, codex/courier-count-stability-20261222-01a29a8f]
 
 permissions:
   contents: read
@@ -75,6 +75,9 @@ jobs:
           backend/tests/test_store_delivery_unassignment.py
           backend/tests/test_store_delivery_current_work_parity.py
           backend/tests/test_store_delivery_current_status.py
+          backend/tests/test_store_delivery_completed_count_stability.py
+          backend/tests/test_operational_balance_driver_period_scope.py
+          backend/tests/test_operational_balance_driver_shared_account.py
           backend/tests/test_store_delivery_driver_security.py
           backend/tests/test_store_delivery_management_views.py
           backend/tests/test_operational_balance_shipping_destination.py
@@ -107,6 +110,11 @@ jobs:
           assert len(unassign) == 23, len(unassign)
           parity = [c for c in cases if 'test_store_delivery_current_work_parity' in c.get('classname', '')]
           assert len(parity) == 8, len(parity)
+          history = [c for c in cases if 'test_store_delivery_completed_count_stability' in c.get('classname', '')]
+          assert len(history) == 11, len(history)
+          shared_account = [c for c in cases if 'test_operational_balance_driver_shared_account' in c.get('classname', '')
+                            and 'test_real_pending_noncash_and_approval_match_the_canonical_account' in c.get('name', '')]
+          assert len(shared_account) == 1, len(shared_account)
           executor = [c for c in cases if 'test_operational_delivery_executor_review_integration' in c.get('classname', '')]
           assert len(executor) == 16, len(executor)
           proof = [c for c in cases if 'test_store_delivery_driver_security' in c.get('classname', '')

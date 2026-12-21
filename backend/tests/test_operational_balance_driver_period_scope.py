@@ -54,7 +54,10 @@ async def test_preopening_only_driver_keeps_the_directory_and_both_summaries_ava
         assert body["net_due_to_driver"] == body["net_due_from_driver"] == 0
         assert body["balance_source"] == "operational_balances_canonical"
         assert body["operational_started_at"] == START and body["operational_as_of"] == NOW
-    assert driver.json()["delivery_counts"]["delivered"] == 0
+    # Native delivery history is a count of work; the financial opening still
+    # excludes all of the old money and retains its separate period counter.
+    assert driver.json()["delivery_counts"]["delivered"] == 3
+    assert driver.json()["operational_delivered_count"] == 0
     assert await db.operational_balance_states_v1.find_one({"_id": "owner"}) == before
 
 

@@ -2395,11 +2395,10 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         actor = _require_store_driver(user)
         driver = await _driver_for_user(db, actor)
         merchant_id = _merchant_id(driver)
-        assignments = await db[ASSIGNMENTS].find(
-            {"user_id": merchant_id, "driver_id": driver["id"], "active": True},
-            {"_id": 0, "status": 1, "order_id": 1, "order_number": 1},
-        ).to_list(length=5000)
-        assignments = await _enrich_assignments_with_order_state(db, merchant_id, assignments)
+        from store_delivery_current_work import read_current_work
+        from store_delivery_history_counts import completed_delivery_count
+        assignments, current_review = await read_current_work(db, merchant_id, driver_id=driver["id"])
+        completed = await completed_delivery_count(db, merchant_id, driver["id"])
         collections = await db[DRIVER_COLLECTIONS].find(
             {"user_id": merchant_id, "driver_id": driver["id"]},
             {"_id": 0, "amount": 1, "payment_method": 1, "review_status": 1},
@@ -2409,15 +2408,17 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         from store_delivery_settlement_routes import _totals
         totals = await _totals(db, merchant_id, driver["id"])
         counts = {state: sum(1 for row in assignments if row.get("status") == state)
-                  for state in (DELIVERY_STATUS_ASSIGNED, DELIVERY_STATUS_OUT_FOR_DELIVERY, DELIVERY_STATUS_DELIVERED)}
-        if "operational_delivered_count" in totals:
-            counts[DELIVERY_STATUS_DELIVERED] = totals["operational_delivered_count"]
+                  for state in (DELIVERY_STATUS_ASSIGNED, DELIVERY_STATUS_OUT_FOR_DELIVERY)}
+        counts[DELIVERY_STATUS_DELIVERED] = completed
         def collected(method, *, pending=False):
             return round(sum(float(row.get("amount") or 0) for row in collections
                 if row.get("payment_method") == method
                 and (not pending or row.get("review_status") in {"pending", "pending_accountant_review"})), 2)
         return {
             "driver_id": driver["id"], **totals, "delivery_counts": counts,
+            "delivery_counts_source": "native_assignment_history",
+            "current_source_complete": not current_review,
+            "review_required_total": len(current_review), "review_required": current_review,
             "earnings_total": totals["delivery_earnings_total"],
             "earnings_paid": totals["delivery_earnings_paid"],
             "earnings_due": totals["delivery_earnings_due"],

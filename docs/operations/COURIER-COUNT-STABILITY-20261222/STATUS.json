@@ -1,0 +1,48 @@
+{
+  "task_id": "COURIER-COUNT-STABILITY-20261222",
+  "state": "SOURCE_CONTRACT_VERIFIED_RELEASE_GATES_REQUIRED",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-count-stability-20261222-01a29a8f",
+  "base_git_sha": "a45fe55e5b58cc4b332bcb8fe71f684922337332",
+  "scope": "Keep the courier completed-delivery history independent of saved financial-period counts; align summary current-work eligibility with the shared reader.",
+  "behavior": [
+    "Count distinct original native completed orders, including retired assignments, within the authenticated merchant and driver.",
+    "Reject incomplete, contradictory or truncated history rather than report a complete zero.",
+    "Keep saved operational_delivered_count and all existing financial totals under their original financial-period policy.",
+    "Return current-work source review metadata without changing assignment, collection, fee or settlement data."
+  ],
+  "changed_files": [
+    "backend/store_delivery_driver_app_routes.py",
+    "backend/store_delivery_history_counts.py",
+    "backend/tests/test_store_delivery_completed_count_stability.py",
+    "backend/tests/test_operational_balance_driver_period_scope.py",
+    ".github/workflows/courier-complete-source.yml",
+    "docs/operations/COURIER-COUNT-STABILITY-20261222/STATUS.json"
+  ],
+  "verification": {
+    "red": "Before the runtime patch: 5 failed, 1 passed in the six original synthetic HTTP counter cases.",
+    "local_command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_store_delivery_completed_count_stability.py backend/tests/test_store_delivery_current_status.py backend/tests/test_operational_balance_driver_period_scope.py backend/tests/test_operational_balance_driver_shared_account.py -k 'not test_real_pending_noncash_and_approval_match_the_canonical_account'",
+    "local_result": "exit 0; 83 passed, 1 explicitly deselected; 11 new history cases executed",
+    "real_database": "The required shared-account case passed in the existing isolated real Mongo replica-set CI; the local-only selection remains explicitly documented above.",
+    "ci": {
+      "source_sha": "f563352dd75785f07eaf47d40f39cddffb6190e0",
+      "run_id": 50916744907,
+      "backend": "success;686 executed,11 new history cases;0 skips/errors/failures",
+      "real_mongo_shared_account": "Required real Mongo case executed and passed",
+      "frontend": "success"
+    },
+    "diff_review": "Verified merchant/driver scope, history identity/capacity failure behavior, compatibility with installed courier22, shared current eligibility and preservation of financial projection/settlement bytes; no source changes resulted from review."
+  },
+  "production_changed_for_this_task": false,
+  "financial_writes": false,
+  "native_courier_changed": false,
+  "release_state": "No new intent, lease or publication. The base release was already independently verified and its lease closed.",
+  "incomplete": [
+    "Fresh exact-SHA release CI and clean-clone adapter rehearsals for the final source/intent handoff.",
+    "The suspected second delivery is not proved completed by removal from the current list; live source and native completion evidence must be reconciled.",
+    "The full production release gates and post-deploy courier UI acceptance."
+  ],
+  "next_safe_action": "Commit and push this source checkpoint, verify its fresh candidate build, freeze an intent-only commit, require exact-SHA CI and clean clones, then follow the existing authorized production release gates. Record every material handoff in Issue1006 without editing frozen source.",
+  "verified_feature_checkpoint_sha": "f563352dd75785f07eaf47d40f39cddffb6190e0",
+  "checkpoint_note": "This source document records the immutable feature-checkpoint evidence above. Once the governed source/intent handoff is frozen, current exact release SHA, CI, review, lease and deployment receipts are maintained in the task block of Issue1006; changing this frozen source document would require a new source build."
+}
