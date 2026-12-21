@@ -85,6 +85,9 @@ def candidate(state, source, driver, *, amount, created_from, as_of,
     end = _instant(as_of)
     if not created_boundary(created_from) <= created <= end:
         raise ValueError('driver_adoption_order_outside_period')
+    for field in ('updated_at', 'date_updated'):
+        if raw.get(field) and _instant(raw[field]) > end:
+            raise ValueError('driver_adoption_source_in_future')
     current = carrier_fields(raw, source.get('salla_shipping_current') or {})
     from shipping_companies import normalize_shipping_company
     if (not is_store_delivery_carrier(current)
@@ -143,6 +146,28 @@ def validated(value, *, owner, started_at):
     return value
 
 
+def _bound_register(value, register, raw):
+    key, label = order_status(raw)
+    return {**(register or {}), 'order_id': value['order_id'], 'order_number': value['order_number'],
+        'order_created_at': value['order_created_at'], 'recorded_at': (register or {}).get('recorded_at') or value['confirmed_at'],
+        'party_type': 'store_driver', 'party_id': value['driver_id'], 'party_name': value['driver_name'],
+        'current_status': key, 'current_status_name': label, 'owner_driver_adoption_id': value['id']}
+
+
+def _require_saved_fee(state, value):
+    key = 'shipping:' + value['order_id'] + ':base_shipping'
+    engine = state.get('engine', {})
+    charge, proof = engine.get('obligations', {}).get(key) or {}, engine.get('facts', {}).get(key) or {}
+    if (charge.get('id') != key or charge.get('kind') != 'shipping' or charge.get('direction') != 'payable'
+            or charge.get('party_type') != 'store_driver' or charge.get('party_id') != value['driver_id']
+            or charge.get('currency') != 'SAR' or charge.get('confirmed') != value['amount']
+            or charge.get('adoption_id') != value['id'] or charge.get('actual_delivery_at') is not None
+            or charge.get('business_date_basis') != 'owner_driver_delivery_adoption'
+            or charge.get('business_date') != _instant(value['confirmed_at']).astimezone(RIYADH).date().isoformat()
+            or proof != {'cost': value['amount'], 'currency': 'SAR'}):
+        raise ValueError('driver_adoption_saved_fee_conflict')
+
+
 def approved_for_source(state, source, register, *, as_of, drivers=(), assignments=(), earnings=(), collections=(), review_index=None):
     raw = (source.get('raw_by_source') or {}).get('salla_direct') or {}
     oid = str(raw.get('id') or '')
@@ -158,13 +183,14 @@ def approved_for_source(state, source, register, *, as_of, drivers=(), assignmen
         # Source changes cannot silently transfer it to a different driver.
         if applied != {'adoption_id': value['id'], 'adoption_seal': value['seal']}:
             raise ValueError('driver_adoption_saved_conflict')
+        _require_saved_fee(state, value)
         if register and register.get('party_id') not in (None, value['driver_id']):
             raise ValueError('driver_adoption_saved_conflict')
         if (any(_native_claim(a, oid, value['order_number']) and (a.get('active') is True
                 or a.get('status') == 'delivered' or a.get('delivered_at')) for a in assignments)
                 or any(_native_claim(row, oid, value['order_number']) for row in (*earnings, *collections))):
             raise ValueError('driver_adoption_native_evidence_appeared')
-        return register, None
+        return _bound_register(value, register, raw), None
     # Recheck native claims and all money keys before admitting a pending fee.
     matches = [d for d in drivers if d.get('id') == value['driver_id'] and d.get('user_id') == state['owner_id']]
     if len(matches) != 1:
@@ -177,11 +203,7 @@ def approved_for_source(state, source, register, *, as_of, drivers=(), assignmen
         raise ValueError('driver_adoption_source_changed')
     if register and register.get('party_id') not in (None, value['driver_id']):
         raise ValueError('driver_adoption_existing_assignment')
-    key, label = order_status(raw)
-    bound = {**(register or {}), 'order_id': oid, 'order_number': value['order_number'],
-        'order_created_at': value['order_created_at'], 'recorded_at': (register or {}).get('recorded_at') or value['confirmed_at'],
-        'party_type': 'store_driver', 'party_id': value['driver_id'], 'party_name': value['driver_name'],
-        'current_status': key, 'current_status_name': label, 'owner_driver_adoption_id': value['id']}
+    bound = _bound_register(value, register, raw)
     return bound, {'order_id': oid, 'adoption_id': value['id'], 'adoption_seal': value['seal']}
 
 

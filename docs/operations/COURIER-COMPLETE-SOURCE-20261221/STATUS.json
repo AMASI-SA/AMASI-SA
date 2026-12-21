@@ -22,7 +22,7 @@
     "Remaining actual driver source gaps, native version/printing acceptance and final release review remain open.",
     "Current observed runtime source differs from the prior accepted publication; independently review current origin before any new release. No cross-chat coordination."
   ],
-  "next_safe_action": "Run exact-source real-Mongo CI, verify integrated owner UI and reconcile existing source gaps. No new Production mutation, native build, lease or financial write is authorized by this checkpoint.",
+  "next_safe_action": "Complete isolated exact-source real Mongo verification and fix failures. Current source origin merge contains reviewed WhatsApp-only changes; no frozen A/B is reused. No new lease, deployment, source refresh, financial write or APK.",
   "verified_destination_slice": {
     "behavior": "The owner-scoped financial cursor preserves verified recipient destination evidence. A pure projection supplies city/country pricing while rejecting buyer-profile, unverified/future/malformed/cross-scope evidence; newer explicit recipient observations and immutable issued-shipment snapshots are preserved.",
     "red": "Two intended behavioral failures: missing cursor evidence and missing fee despite verified saved destination.",
@@ -38,6 +38,8 @@
       "backend/tests/test_operational_balance_driver_delivery_adoption.py"
     ],
     "evidence": "151 local focused/adjacent tests passed,3existing warnings in53.63s; actual React flow3passed in8.594s. Prior intended regression RED8 captured; source/driver/payout revalidation and independent incomplete-COD checks now covered.",
-    "limitations": "New real-Mongo HTTP/CAS cases exist but are not yet executed. Overall task OPEN; source snapshot reads are not themselves customer collection proof."
-  }
+    "limitations": "New real-Mongo HTTP/CAS cases exist but are not yet executed. Overall task OPEN; source snapshot reads are not themselves customer collection proof.",
+    "last_hardening": "Additional intended RED4 plus one real inclusive-cutoff repeat failure; then45focusedcasespassed/9.28s. Applied markers require the original exact fee; future observations fail closed; owner calendar eligibility persists without inventing an original delivery time."
+  },
+  "ci_strategy": "Existing full Operational Balance Web run50699697592 remains tied to b03. New focused exact-source real-Mongo/HTTP/CAS and integrated UI workflow follows reviewed current origin integration; it does not replace mandatory release gates or claim financial acceptance."
 }

@@ -147,3 +147,39 @@ def test_missing_original_order_cannot_make_the_saved_owner_evidence_look_comple
     assert 'shipping:100:base_shipping' not in result['engine']['obligations']
     assert any(i['code'] == 'driver_adoption_source_unavailable' and
         i['party_id'] == driver['id'] for i in sources['issues'])
+
+
+def test_inclusive_owner_calendar_cutoff_survives_repeat_even_before_original_activation_time():
+    from operational_balance_sources import collect_sources
+    from operational_balance_engine import reconcile
+    from test_operational_balance_sources import HardBoundaryDB, run
+    state, data, source, driver = fixture()
+    state['started_at'] = '2026-10-31T21:30:01+00:00'
+    source['raw_by_source']['salla_direct']['created_at'] = '2026-10-31T21:10:00+00:00'
+    approve_fixture(state, source, driver)
+    sources = run(collect_sources(HardBoundaryDB(data), 'owner', state['started_at'], OBSERVED, operational_state=state))
+    first = reconcile(state, sources, OBSERVED)
+    sources = run(collect_sources(HardBoundaryDB(data), 'owner', first['started_at'], LATER, operational_state=first))
+    again = reconcile(first, sources, LATER)
+    assert sources['delivery_register']['100']['party_id'] == driver['id']
+    assert again['engine']['delivery_register'][DELIVERY_PREFIX + '100']['party_id'] == driver['id']
+    assert again['engine']['obligations']['shipping:100:base_shipping']['confirmed'] == '20.00'
+
+
+@pytest.mark.parametrize('change', ['missing', 'wrong_driver', 'wrong_amount'])
+def test_applied_marker_cannot_hide_a_missing_or_conflicting_saved_fee(change):
+    state, data, source, driver = fixture()
+    approve_fixture(state, source, driver)
+    first, _ = calculate(state, data)
+    if change == 'missing': del first['engine']['obligations']['shipping:100:base_shipping']
+    elif change == 'wrong_driver': first['engine']['obligations']['shipping:100:base_shipping']['party_id'] = 'other'
+    else: first['engine']['obligations']['shipping:100:base_shipping']['confirmed'] = '10.00'
+    _, sources = calculate(first, data, LATER)
+    assert any(i['code'] == 'driver_adoption_saved_fee_conflict' for i in sources['issues'])
+
+
+def test_a_future_canonical_observation_cannot_authorize_a_current_fee():
+    state, data, source, driver = fixture()
+    source['raw_by_source']['salla_direct']['updated_at'] = LATER
+    with pytest.raises(ValueError, match='driver_adoption_source_in_future'):
+        candidate(state, source, driver, amount='20', created_from='2026-11-01', as_of=OBSERVED)
