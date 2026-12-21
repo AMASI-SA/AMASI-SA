@@ -57,8 +57,38 @@ def _native_claim(row, oid, number):
     return str(row.get('order_id') or '') == oid or str(row.get('order_number') or '') == number
 
 
+def assignment_binding(row):
+    return {key: row.get(key) for key in ('user_id', 'id', 'order_id', 'order_number', 'driver_id',
+        'active', 'status', 'assigned_at', 'delivered_at', 'delivery_fee_snapshot', 'currency')}
+
+
+def _original_assignment(assignments, *, oid, number, driver_id, amount, created, as_of):
+    claims = [row for row in assignments if _native_claim(row, oid, number)
+        and (row.get('active') is True or row.get('status') == 'delivered' or row.get('delivered_at'))]
+    if len(claims) != 1:
+        raise ValueError('driver_adoption_original_assignment_conflict')
+    row = claims[0]
+    try:
+        assigned_at = _instant(row.get('assigned_at'))
+        valid = (bool(_text(row.get('id'))) and row.get('active') is True
+            and str(row.get('order_id') or '') == oid and str(row.get('order_number') or '') == number
+            and row.get('driver_id') == driver_id and row.get('currency', 'SAR') == 'SAR'
+            and row.get('status') in {'assigned', 'out_for_delivery', 'delivered'}
+            and fee_amount(row.get('delivery_fee_snapshot')) == fee_amount(amount)
+            and created <= assigned_at <= as_of
+            and (not row.get('delivered_at') or row.get('status') == 'delivered'
+                and assigned_at <= _instant(row['delivered_at']) <= as_of)
+            and sum(item.get('id') == row['id'] for item in assignments) == 1)
+    except (ValueError, TypeError, KeyError, ArithmeticError):
+        valid = False
+    if not valid:
+        raise ValueError('driver_adoption_original_assignment_conflict')
+    return {'adoption_kind': 'existing_assignment', 'assignment_id': row['id'],
+        'assignment_hash': digest(assignment_binding(row))}
+
+
 def candidate(state, source, driver, *, amount, created_from, as_of,
-              assignments=(), earnings=(), collections=(), review_index=None):
+              assignments=(), earnings=(), collections=(), review_index=None, adoption_kind='missing_driver'):
     owner = state['owner_id']
     raw = (source.get('raw_by_source') or {}).get('salla_direct')
     if source.get('user_id') != owner or not isinstance(raw, dict):
@@ -97,7 +127,13 @@ def candidate(state, source, driver, *, amount, created_from, as_of,
     for row in (*assignments, *earnings, *collections):
         if row.get('user_id') != owner:
             raise ValueError('driver_adoption_owner_source_mismatch')
-    if any(_native_claim(a, oid, number) and (a.get('active') is True or a.get('status') == 'delivered'
+    original = {}
+    if adoption_kind == 'existing_assignment':
+        original = _original_assignment(assignments, oid=oid, number=number, driver_id=driver['id'],
+            amount=amount, created=created, as_of=end)
+    elif adoption_kind != 'missing_driver':
+        raise ValueError('driver_adoption_kind_invalid')
+    elif any(_native_claim(a, oid, number) and (a.get('active') is True or a.get('status') == 'delivered'
             or a.get('delivered_at')) for a in assignments):
         raise ValueError('driver_adoption_existing_assignment')
     if any(_native_claim(row, oid, number) for row in (*earnings, *collections)):
@@ -113,7 +149,7 @@ def candidate(state, source, driver, *, amount, created_from, as_of,
         'created_from': created_from, 'driver_id': str(driver['id']), 'driver_name': str(driver['name']),
         'amount': fee_amount(amount), 'currency': 'SAR', 'source_hash': digest(source_binding(source)),
         'driver_hash': digest(driver_binding(driver)), 'opening_payout_hash': prior_hash,
-        'source_carrier': current, 'source_status': 'delivered', 'collection_attested': False}
+        'source_carrier': current, 'source_status': 'delivered', 'collection_attested': False, **original}
 
 
 def record(state, value, *, actor, confirmed_at, preview_hash):
@@ -135,6 +171,13 @@ def validated(value, *, owner, started_at):
             or value.get('confirmed_by') != owner or value.get('started_at') != started_at
             or value.get('delivery_attested') is not True or value.get('fee_attested') is not True
             or value.get('collection_attested') is not False or value.get('currency') != 'SAR'
+            or value.get('adoption_kind', 'missing_driver') not in {'missing_driver', 'existing_assignment'}
+            or (value.get('adoption_kind', 'missing_driver') == 'existing_assignment'
+                and (not _text(value.get('assignment_id')) or not isinstance(value.get('assignment_hash'), str)
+                    or len(value['assignment_hash']) != 64
+                    or any(c not in '0123456789abcdef' for c in value['assignment_hash'])))
+            or (value.get('adoption_kind', 'missing_driver') == 'missing_driver'
+                and ('assignment_id' in value or 'assignment_hash' in value))
             or any(not _text(value.get(key)) for key in ('id', 'order_id', 'order_number', 'driver_id', 'driver_name', 'source_hash', 'preview_hash', 'driver_hash', 'opening_payout_hash'))
             or value.get('seal') != digest({key: item for key, item in value.items() if key != 'seal'})
             or value.get('id') != digest([owner, started_at, value.get('order_id'), SCHEMA])
@@ -151,7 +194,8 @@ def _bound_register(value, register, raw):
     return {**(register or {}), 'order_id': value['order_id'], 'order_number': value['order_number'],
         'order_created_at': value['order_created_at'], 'recorded_at': (register or {}).get('recorded_at') or value['confirmed_at'],
         'party_type': 'store_driver', 'party_id': value['driver_id'], 'party_name': value['driver_name'],
-        'current_status': key, 'current_status_name': label, 'owner_driver_adoption_id': value['id']}
+        'current_status': key, 'current_status_name': label, 'owner_driver_adoption_id': value['id'],
+        **({'assignment_id': value['assignment_id']} if value.get('adoption_kind') == 'existing_assignment' else {})}
 
 
 def _require_saved_fee(state, value):
@@ -162,6 +206,7 @@ def _require_saved_fee(state, value):
             or charge.get('party_type') != 'store_driver' or charge.get('party_id') != value['driver_id']
             or charge.get('currency') != 'SAR' or charge.get('confirmed') != value['amount']
             or charge.get('adoption_id') != value['id'] or charge.get('actual_delivery_at') is not None
+            or (value.get('adoption_kind') == 'existing_assignment' and charge.get('assignment_id') != value['assignment_id'])
             or charge.get('business_date_basis') != 'owner_driver_delivery_adoption'
             or charge.get('business_date') != _instant(value['confirmed_at']).astimezone(RIYADH).date().isoformat()
             or proof != {'cost': value['amount'], 'currency': 'SAR'}):
@@ -186,8 +231,15 @@ def approved_for_source(state, source, register, *, as_of, drivers=(), assignmen
         _require_saved_fee(state, value)
         if register and register.get('party_id') not in (None, value['driver_id']):
             raise ValueError('driver_adoption_saved_conflict')
-        if (any(_native_claim(a, oid, value['order_number']) and (a.get('active') is True
-                or a.get('status') == 'delivered' or a.get('delivered_at')) for a in assignments)
+        original = {}
+        if value.get('adoption_kind') == 'existing_assignment':
+            original = _original_assignment(assignments, oid=oid, number=value['order_number'],
+                driver_id=value['driver_id'], amount=value['amount'], created=_instant(value['order_created_at']),
+                as_of=_instant(as_of))
+            if any(original[key] != value[key] for key in ('assignment_id', 'assignment_hash')):
+                raise ValueError('driver_adoption_original_assignment_conflict')
+        if (any(_native_claim(a, oid, value['order_number']) and (not original or a.get('id') != original['assignment_id'])
+                and (a.get('active') is True or a.get('status') == 'delivered' or a.get('delivered_at')) for a in assignments)
                 or any(_native_claim(row, oid, value['order_number']) for row in (*earnings, *collections))):
             raise ValueError('driver_adoption_native_evidence_appeared')
         return _bound_register(value, register, raw), None
@@ -197,9 +249,11 @@ def approved_for_source(state, source, register, *, as_of, drivers=(), assignmen
         raise ValueError('driver_adoption_driver_unavailable')
     checked = candidate(state, source, matches[0],
         amount=value['amount'], created_from=value['created_from'], as_of=as_of,
-        assignments=assignments, earnings=earnings, collections=collections, review_index=review_index)
+        assignments=assignments, earnings=earnings, collections=collections, review_index=review_index,
+        adoption_kind=value.get('adoption_kind', 'missing_driver'))
     if any(checked[key] != value[key] for key in ('order_id', 'order_number', 'order_created_at',
-            'source_hash', 'driver_hash', 'opening_payout_hash')):
+            'source_hash', 'driver_hash', 'opening_payout_hash')) or any(
+                checked.get(key) != value.get(key) for key in ('adoption_kind', 'assignment_id', 'assignment_hash')):
         raise ValueError('driver_adoption_source_changed')
     if register and register.get('party_id') not in (None, value['driver_id']):
         raise ValueError('driver_adoption_existing_assignment')
@@ -235,6 +289,7 @@ def apply_fees(state, events, put, fact, issue, *, as_of):
             business_date_basis='owner_driver_delivery_adoption', fee_component='base_shipping',
             order_id=oid, order_number=value['order_number'], party_name=value['driver_name'],
             recognition_event='owner_driver_delivery_adoption', adoption_id=value['id'],
-            actual_delivery_at=None, recorded_at=value['confirmed_at'])
+            actual_delivery_at=None, recorded_at=value['confirmed_at'],
+            **({'assignment_id': value['assignment_id']} if value.get('adoption_kind') == 'existing_assignment' else {}))
         fact(key, {'cost': value['amount'], 'currency': 'SAR'})
         fact(APPLIED + oid, marker)
