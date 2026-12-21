@@ -31,6 +31,18 @@ class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+class PreparationChoice(Input):
+    route: Literal['direct_assembly', 'internal_preparation', 'supplier_file']
+    physical: bool = Field(strict=True)
+
+
+class PreparationRules(Input):
+    revision: int = Field(ge=0, strict=True)
+    token: str = Field(min_length=1, max_length=128)
+    default_route: Literal['direct_assembly', 'internal_preparation', 'supplier_file']
+    rules: dict[str, PreparationChoice] = Field(max_length=100)
+
+
 class InventoryOptionRoles(Input):
     expected_revision: int = Field(ge=0, strict=True)
     catalog_fingerprint: str = Field(pattern=r'^[a-f0-9]{64}$')
@@ -673,6 +685,16 @@ def make_operational_balance_router(db, current_user):
     async def update_inventory_option_roles(product_id: str, payload: InventoryOptionRoles, user=Depends(current_user)):
         from inventory_option_policy import save_policy
         return await save_policy(db, user, product_id, payload.model_dump())
+
+    @router.get('/inventory-products/{product_id}/preparation')
+    async def read_preparation_rules(product_id: str, user=Depends(current_user)):
+        from option_preparation_policy import policy
+        return await policy(db, user, product_id)
+
+    @router.put('/inventory-products/{product_id}/preparation')
+    async def write_preparation_rules(product_id: str, payload: PreparationRules, user=Depends(current_user)):
+        from option_preparation_policy import policy
+        return await policy(db, user, product_id, payload.model_dump())
 
     @router.get('/standalone-inventory/salla')
     async def salla_review(user=Depends(current_user)):

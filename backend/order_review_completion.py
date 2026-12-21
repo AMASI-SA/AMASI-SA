@@ -513,7 +513,8 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
                     "operation_id": identity}
         if local:
             response.update(state="completed", completion_mode=LOCAL_COMPLETION_MODE)
-        commit_fields = {}
+        commit_fields = {"items": op["items"]} if local and any(
+            item.get("option_plan") for item in op["items"]) else {}
         if readback_binding is not None:
             from review_completion_readback import committed_proof
             commit_fields["committed_revision"] = revision + 1
@@ -544,10 +545,19 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
         current = await load_order(scoped)
         snapshot = await scoped.unified_orders.find_one(selector) or {}
         watermark = snapshot.get("g47_salla_snapshot") or {}
+        # This in-memory marker is consumed before persisting workflow data.
+        for item in local_op["items"]:
+            if not item.get("preparation_route") or item.get("route_source") == "product_default":
+                item["_resolve_options"] = True
         decision = await build_order_fulfillment_decision(
             scoped, user_id=user_id, order=current,
             operational_items=local_op["operational_items"], review_items=local_op["items"],
         )
+        for item in local_op["items"]:
+            item.pop("_resolve_options", None)
+        if any(item.get("option_plan", {}).get("covered") for item in local_op["items"]):
+            if not decision.get("inventory_reservation_ids"):
+                _conflict("option_stock_reservation_required")
         ticket = await reconcile_component_order_lifecycle(
             scoped, user_id=user_id, order=current, actor_id=local_op["actor_id"],
             decision=decision, strict=True,
