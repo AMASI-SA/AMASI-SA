@@ -63,6 +63,9 @@ def _saved_request(attempt):
 def pending_delivery_completion(assignment, *, owner, driver_id):
     """Owner/driver-bound restart DTO; never expose the internal journal."""
     attempt = assignment.get(ATTEMPT)
+    from store_delivery_cash_retry import KIND, pending_completion
+    if isinstance(attempt, dict) and attempt.get('kind') == KIND:
+        return pending_completion(assignment, owner=owner, driver_id=driver_id)
     if (not isinstance(attempt, dict) or not driver_id or assignment.get("driver_id") != driver_id
             or assignment.get("user_id", owner) != owner or not assignment.get("active")
             or not assignment.get("id") or not assignment.get("order_id") or not assignment.get("order_number")
@@ -327,17 +330,18 @@ async def _save_provider_state(db, *, owner, actor, driver, assignment, attempt,
     await operational_owner(db, owner, save, profile=PROFILE)
 
 
-async def _persist_pickup(scoped, *, owner, actor, driver, assignment, payload, attempt):
+async def _persist_pickup(scoped, *, owner, actor, driver, assignment, payload, attempt,
+                          request_fingerprint=None, replay=None):
     """Commit the proved pickup and journal the next dispatch in one transaction."""
     from operational_atomic import _DRIVER_CASH_UNSETS
     from store_delivery_payment_evidence_routes import canonical_order_for_assignment
 
     current = await _current(scoped, owner, actor, driver, assignment)
     if current.get("status") == "delivered":
-        return {"replay": await noncash_delivery_retry(scoped, owner=owner, actor=actor,
+        return {"replay": await (replay or noncash_delivery_retry)(scoped, owner=owner, actor=actor,
             driver=driver, assignment=current, payload=payload)}
     stored = current.get(ATTEMPT) or {}
-    if stored.get("fingerprint") != _fingerprint(payload):
+    if stored.get("fingerprint") != (request_fingerprint or _fingerprint)(payload):
         _conflict()
     if stored.get("token") != attempt["token"] or _phase(stored) != "pickup":
         _pending()

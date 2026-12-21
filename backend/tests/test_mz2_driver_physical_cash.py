@@ -80,6 +80,22 @@ async def financial_snapshot(db):
     return result
 
 
+def without_delivery_journal(rows):
+    """A failed final capture retains only its pre-dispatch recovery journal.
+
+    The journal and shared serialization revision are intentional durable
+    metadata. Every pre-existing business and financial field still rolls back.
+    """
+    from bson import json_util
+    result = deepcopy(rows)
+    for name in ('store_delivery_assignments', 'mz2_atomic_owners'):
+        values = [json_util.loads(row) for row in result.get(name, [])]
+        for row in values:
+            row.pop('noncash_delivery_attempt' if name == 'store_delivery_assignments' else 'revision', None)
+        result[name] = sorted(json_util.dumps(row, sort_keys=True) for row in values)
+    return result
+
+
 async def confirmed_fixture(cash, number="1", *, expected="500.00", actual="500.00"):
     """Seed the existing delivered shape and use the actual pure evidence builder.
 
@@ -326,7 +342,15 @@ async def test_concurrent_delivery_confirmation_records_once(cash):
     payload.update({"physical_cash_amount": "500.00", "physical_cash_confirmed": True})
     before = await financial_snapshot(cash.db)
     responses = await asyncio.gather(*(cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload) for _ in range(3)))
-    assert all(response.status_code == 200 for response in responses), [r.text for r in responses]
+    assert any(response.status_code == 200 for response in responses), [r.text for r in responses]
+    for response in responses:
+        assert response.status_code in {200, 503}, response.text
+        if response.status_code == 503:
+            assert response.json()['detail']['code'] == 'driver_delivery_in_progress'
+            assert response.headers['retry-after'] == '2'
+            replay = await cash.driver_http.post('/store-delivery/app/deliveries/status', json=payload)
+            assert replay.status_code == 200, replay.text
+    cash.salla.assert_awaited_once()
     assert await cash.db.store_delivery_collections.count_documents({"user_id": OWNER}) == 1
     assert await cash.db[driver_routes.DRIVER_EARNINGS].count_documents({"user_id": OWNER}) == 1
     assert (await view(cash))["totals"]["confirmed_cash"] == "500.00"
@@ -667,7 +691,8 @@ async def test_delivery_capture_rolls_back_all_local_state_on_insert_failure_or_
     target = driver_routes.DRIVER_COLLECTIONS if failure == "after_collection" else driver_routes.EVENTS
     async def fault(collection, *args, **kwargs):
         result = await original(collection, *args, **kwargs)
-        if collection.name == target and collection.database.name == cash.db.name:
+        if (collection.name == target and collection.database.name == cash.db.name
+                and (target != driver_routes.EVENTS or args[0].get('event_type') == 'store_delivery_delivered')):
             injections.append(kwargs.get("session"))
             assert kwargs.get("session") is not None
             if failure != "caught_financial_escalation":
@@ -689,20 +714,23 @@ async def test_delivery_capture_rolls_back_all_local_state_on_insert_failure_or_
         with pytest.raises(RuntimeError, match="after cash capture insert"):
             await cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload)
     assert len(injections) == 1
-    assert await snapshot(cash.db) == before
+    after = await snapshot(cash.db)
+    saved = await cash.db.store_delivery_assignments.find_one({'user_id': OWNER, 'id': 'physical-assignment-1'})
+    assert saved['noncash_delivery_attempt']['state'] == 'confirmed'
+    assert without_delivery_journal(after) == without_delivery_journal(before)
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("case", ["amount", "driver_revoked", "proof_revoked"])
+@pytest.mark.parametrize("case", ["order_total", "driver_revoked", "proof_revoked"])
 async def test_delivery_capture_rechecks_current_identity_amount_and_proof_after_external_response(cash, case):
     assignment, payload = await prepare_delivery(cash)
     payload.update({"physical_cash_amount": "500.00", "physical_cash_confirmed": True})
     before_finance = await financial_snapshot(cash.db)
     mutation_done = []
     async def external(*args, **kwargs):
-        if case == "amount":
+        if case == "order_total":
             await cash.db.unified_orders.update_one({"user_id": OWNER, "order_number": "1"},
-                {"$set": {"remaining_amount": "400.00"}})
+                {"$set": {"total_amount": "400.00"}})
         elif case == "driver_revoked":
             await cash.db.users.update_one({"id": "cash-driver-user"}, {"$set": {"is_active": False}})
         else:
@@ -712,7 +740,7 @@ async def test_delivery_capture_rechecks_current_identity_amount_and_proof_after
         return {"slug": "delivered", "verified_slug": "delivered"}
     cash.salla.side_effect = external
     response = await cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload)
-    expected_status = {"amount": 409, "driver_revoked": 403, "proof_revoked": 422}[case]
+    expected_status = {"order_total": 409, "driver_revoked": 403, "proof_revoked": 422}[case]
     assert response.status_code == expected_status, response.text
     assert mutation_done == [True]
     assert (await cash.db.store_delivery_assignments.find_one({"id": assignment}))["status"] == "out_for_delivery"
