@@ -1522,6 +1522,10 @@ def make_operational_balance_router(db, current_user):
     attach_completed_shipping_routes(router, db, current_user, scope, guarded)
     from operational_delivery_confirmation_routes import attach_delivery_confirmation_routes
     attach_delivery_confirmation_routes(router, db, current_user, scope, guarded)
+    from operational_driver_adoption_routes import attach_driver_adoption_routes
+    attach_driver_adoption_routes(router, db, current_user, scope, guarded)
+    from operational_delivery_executor_review_routes import attach_executor_review_routes
+    attach_executor_review_routes(router, db, current_user, scope, guarded)
     from operational_demand_refresh_routes import attach_demand_refresh_routes
     attach_demand_refresh_routes(router, db, current_user, scope)
     from operational_ad_correction_routes import attach_ad_correction_routes

@@ -66,7 +66,10 @@ _PROFILES = {
     "driver_cash_delivery": frozenset({
         "store_delivery_assignments", "store_delivery_collections", "store_delivery_driver_earnings",
         "store_delivery_delivery_proofs", "store_delivery_events", "unified_orders", "order_review_workflows",
+        "store_delivery_customer_conversation_evidence",
     }),
+    "driver_cash_attempt": frozenset({"store_delivery_assignments", "unified_orders",
+        "order_review_workflows", "store_delivery_events"}),
     "driver_noncash_delivery": frozenset({
         "store_delivery_assignments", "store_delivery_collections", "store_delivery_driver_earnings",
         "store_delivery_delivery_proofs", "store_delivery_receipts", "store_delivery_payment_reviews",
@@ -414,6 +417,9 @@ class _Collection:
                 allowed = {"insert_one"} if name in _DRIVER_NONCASH_INSERTS else {"update_one", "find_one_and_update"}
                 if method not in allowed:
                     _reject(self.__state)
+            if self.__state["profile"] == "driver_cash_attempt":
+                if method != ('insert_one' if name == 'store_delivery_events' else 'update_one'):
+                    _reject(self.__state)
             if self.__state["profile"] in {"employee_setup", "employee_lifecycle"}:
                 if method not in {"insert_one", "update_one"} or (
                         name == "mezan_employee_events_v2" and method != "insert_one"):
@@ -609,6 +615,11 @@ class _Collection:
                     or doc.get("status") != "uploaded"):
                 _reject(self.__state)
         if self.__state["profile"] == "driver_cash_delivery":
+            from store_delivery_cash_attempt_contract import valid_completion_insert
+            if name == 'store_delivery_events' and doc.get('event_type') == 'store_delivery_status_evidence':
+                if not valid_completion_insert(name, doc, self.__owner):
+                    _reject(self.__state)
+                return
             if not set(doc) <= _DRIVER_CASH_INSERTS[name]:
                 _reject(self.__state)
             if name == "store_delivery_events":
@@ -625,6 +636,10 @@ class _Collection:
                 from store_delivery_cash_evidence import validate_evidence
                 if not validate_evidence(doc, self.__owner, doc.get("driver_id")):
                     _reject(self.__state)
+        if self.__state["profile"] == "driver_cash_attempt":
+            from store_delivery_cash_attempt_contract import valid_insert
+            if not valid_insert(name, doc, self.__owner):
+                _reject(self.__state)
         if self.__state["profile"] == "driver_noncash_delivery" and not _valid_noncash_insert(name, doc):
             _reject(self.__state)
         if self.__state["profile"] == "driver_cash_reconciliation":
@@ -693,9 +708,11 @@ class _Collection:
                for op, values in update.items() for field, value in values.items()):
             _reject(self.__state, "operational_owner_scope_conflict")
         if self.__state["profile"] == "driver_cash_delivery":
+            from store_delivery_cash_attempt_contract import completion_fields
+            extra_sets, extra_unsets = completion_fields(name, query, update)
             if (kwargs.get("upsert") or not set(update) <= {"$set", "$unset"}
-                    or not set(update.get("$set", {})) <= _DRIVER_CASH_SETS[name]
-                    or not set(update.get("$unset", {})) <= _DRIVER_CASH_UNSETS[name]):
+                    or not set(update.get("$set", {})) <= _DRIVER_CASH_SETS.get(name, frozenset()) | extra_sets
+                    or not set(update.get("$unset", {})) <= _DRIVER_CASH_UNSETS.get(name, frozenset()) | extra_unsets):
                 _reject(self.__state)
             values = update.get("$set", {})
             if name == "store_delivery_assignments" and (
@@ -705,6 +722,10 @@ class _Collection:
                 _reject(self.__state)
             if name == "store_delivery_delivery_proofs" and (
                     query.get("status") != "uploaded" or values.get("status") != "bound"):
+                _reject(self.__state)
+        if self.__state["profile"] == "driver_cash_attempt":
+            from store_delivery_cash_attempt_contract import valid_update
+            if not valid_update(name, query, update, self.__owner, kwargs):
                 _reject(self.__state)
         if self.__state["profile"] == "driver_noncash_delivery":
             if (kwargs.get("upsert") or not set(update) <= {"$set", "$unset"}

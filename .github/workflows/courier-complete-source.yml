@@ -1,0 +1,152 @@
+name: Courier Complete Source
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/courier-complete-source-20261221, codex/courier-delivery-root-20261221, codex/courier-historical-source-proof-20261221, codex/courier-source-final-20261221-01a2998b, codex/courier-source-current-20261221-01a2998b, codex/courier-source-latest-20261221-01a2998b]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: courier-complete-source-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: backend:backend/tests
+      PYTHON_DOTENV_DISABLED: '1'
+      OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27305/?replicaSet=couriercompletion
+      MZ2_TEST_MONGO_URI: mongodb://127.0.0.1:27305/?replicaSet=couriercompletion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing pinned test dependencies
+        run: >-
+          python -m pip install pytest==9.1.1 pytest-asyncio==1.3.0 fastapi==0.142.2 pydantic==2.13.5
+          httpx==0.28.1 motor==3.7.1 pymongo==4.18.3 python-multipart==0.0.32 opentelemetry-api==1.45.3
+          cryptography==50.0.0 reportlab==4.5.1 PyMuPDF==1.28.2 qrcode==8.2 arabic-reshaper==3.0.1 python-bidi==0.6.10
+          bcrypt==4.1.3 PyJWT==2.15.0 mongomock==4.3.0 mongomock-motor==0.0.36 openpyxl==3.1.5
+          email-validator==2.3.0 python-dotenv==1.2.2 requests==2.34.2
+      - name: Start isolated real Mongo replica set
+        run: |
+          set -euo pipefail
+          docker run --detach --name courier-completion-rs --network host mongo:8 --port 27305 --replSet couriercompletion --bind_ip 127.0.0.1
+          for attempt in $(seq 1 40); do
+            if docker exec courier-completion-rs mongosh --port 27305 --quiet --eval 'db.adminCommand({ping:1})'; then break; fi
+            sleep 1
+          done
+          docker exec courier-completion-rs mongosh --port 27305 --quiet --eval 'rs.initiate({_id:"couriercompletion",members:[{_id:0,host:"127.0.0.1:27305"}]})'
+          for attempt in $(seq 1 40); do
+            if docker exec courier-completion-rs mongosh --port 27305 --quiet --eval 'if(!db.hello().isWritablePrimary){quit(1)}'; then break; fi
+            sleep 1
+          done
+          docker exec courier-completion-rs mongosh --port 27305 --quiet --eval 'if(!db.hello().isWritablePrimary){quit(1)}'
+      - name: Record immutable source
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > courier-complete-source.txt
+      - name: Run owner HTTP CAS source and monthly regressions
+        run: >-
+          python -B -m pytest --noconftest -p no:cacheprovider -q
+          backend/tests/test_operational_balance_driver_adoption_integration.py
+          backend/tests/test_operational_balance_driver_cash_adoption.py
+          backend/tests/test_operational_balance_driver_cash_review.py
+          backend/tests/test_store_delivery_cash_durable_attempt.py
+          backend/tests/test_mz2_driver_physical_cash.py
+          backend/tests/test_store_delivery_driver_app_v2_contract.py
+          backend/tests/test_store_delivery_bank_transfer_completion.py
+          backend/tests/test_store_delivery_noncash_atomic.py
+          backend/tests/test_operational_balance_driver_adoption_review.py
+          backend/tests/test_operational_balance_driver_delivery_adoption.py
+          backend/tests/test_operational_balance_driver_original_assignment_adoption.py
+          backend/tests/test_operational_balance_driver_original_assignment_review.py
+          backend/tests/test_operational_balance_driver_original_assignment_integration.py
+          backend/tests/test_operational_balance_external_executor_confirmation.py
+          backend/tests/test_operational_delivery_executor_review.py
+          backend/tests/test_operational_delivery_executor_review_integration.py
+          backend/tests/test_store_delivery_unassignment.py
+          backend/tests/test_store_delivery_current_work_parity.py
+          backend/tests/test_store_delivery_current_status.py
+          backend/tests/test_store_delivery_driver_security.py
+          backend/tests/test_store_delivery_management_views.py
+          backend/tests/test_operational_balance_shipping_destination.py
+          backend/tests/test_operational_courier_dispatch.py
+          backend/tests/test_operational_balance_party_coverage.py
+          backend/tests/test_operational_balance_delivery_review_classification.py
+          backend/tests/test_operational_balance_retained_delivery.py
+          backend/tests/test_operational_balance_retained_delivery_integration.py
+          backend/tests/test_operational_driver_monthly.py
+          backend/tests/test_operational_driver_monthly_http.py
+          backend/tests/test_courier_city_policy.py
+          backend/tests/test_web_page_catalog_security.py
+          backend/tests/test_qoyod_prepaid_backlog.py
+          backend/tests/test_qoyod_reconciliation_v2.py
+          backend/tests/test_qoyod_comparison_prepaid.py
+          backend/tests/test_option_preparation_plan.py
+          backend/tests/test_option_preparation_policy.py
+          backend/tests/test_option_split_assembly.py
+          --junitxml=courier-complete-source.xml
+      - name: Reject absent skipped or failed public adoption cases
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse('courier-complete-source.xml').iter('testcase'))
+          actual = [c for c in cases if 'test_operational_balance_driver_adoption_integration' in c.get('classname', '')]
+          assert len(actual) >= 11, len(actual)
+          original = [c for c in cases if 'test_operational_balance_driver_original_assignment_integration' in c.get('classname', '')]
+          assert len(original) == 5, len(original)
+          unassign = [c for c in cases if 'test_store_delivery_unassignment' in c.get('classname', '')]
+          assert len(unassign) == 23, len(unassign)
+          parity = [c for c in cases if 'test_store_delivery_current_work_parity' in c.get('classname', '')]
+          assert len(parity) == 8, len(parity)
+          executor = [c for c in cases if 'test_operational_delivery_executor_review_integration' in c.get('classname', '')]
+          assert len(executor) == 16, len(executor)
+          proof = [c for c in cases if 'test_store_delivery_driver_security' in c.get('classname', '')
+                   and 'requires_valid_proof_before_any_status_or_salla_write' in c.get('name', '')]
+          assert len(proof) == 24, len(proof)
+          assert not any(list(c.iter('failure')) or list(c.iter('error')) or list(c.iter('skipped')) for c in cases)
+          print(f'{len(cases)} executed cases, including {len(actual)} existing and {len(original)} original-assignment real Mongo HTTP/CAS cases; no skips/failures/errors')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: courier-complete-source-backend
+          path: |
+            courier-complete-source.txt
+            courier-complete-source.xml
+      - name: Remove owned isolated database container
+        if: always()
+        run: docker rm --force courier-completion-rs
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: corepack enable && corepack prepare yarn@1.22.22 --activate
+      - run: yarn install --frozen-lockfile --non-interactive
+      - name: Integrated owner UI and existing operational flows
+        run: >-
+          node node_modules/react-scripts/bin/react-scripts.js test --watch=false --runInBand --resetMocks=false
+          --resolver ./scripts/jest-package-exports.cjs
+          --testMatch '**/src/pages/operational/**/*.test.{js,jsx,ts,tsx}' '**/WhatsAppAutomationSettings.test.jsx'
+      - name: Build current exact source
+        run: yarn build

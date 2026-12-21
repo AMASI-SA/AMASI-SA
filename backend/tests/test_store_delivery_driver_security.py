@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import asyncio
-import inspect
 from pathlib import Path
 
 import pytest
@@ -63,23 +62,36 @@ def test_driver_status_schema_keeps_proof_target_specific_not_globally_required(
     assert payload.receipt_reference is None
 
 
-def test_build37_delivered_requires_valid_proof_before_any_status_or_salla_write():
-    source = inspect.getsource(
-        driver_app_module.make_store_delivery_driver_app_router
-    )
-    update_block = source.split(
-        '@router.post("/deliveries/status")', 1
-    )[1].split('@router.post("/deliveries/exception")', 1)[0]
-
-    required_at = update_block.index('"delivery_proof_required"')
-    validate_at = update_block.index("validate_delivery_proof_reference(")
-    move_at = update_block.index("_move_out_for_delivery(")
-    salla_at = update_block.index("_push_salla_delivery_status(")
-
-    assert required_at < move_at
-    assert validate_at < move_at
-    assert validate_at < salla_at
-    assert 'if target == DELIVERY_STATUS_DELIVERED:' in update_block
+@pytest.mark.asyncio
+@pytest.mark.parametrize('status', ['assigned', 'out_for_delivery'])
+@pytest.mark.parametrize('method', ['cash', 'bank_transfer', 'card_terminal'])
+@pytest.mark.parametrize('proof_state', ['missing', 'unknown', 'different_driver', 'different_assignment'])
+async def test_build37_delivered_requires_valid_proof_before_any_status_or_salla_write(monkeypatch, status, method, proof_state):
+    # Exercise the public route: Salla IO now lives behind the durable delivery
+    # adapters, so a lexical search for a particular helper no longer proves
+    # that proof admission precedes every state/provider effect.
+    from .test_store_delivery_bank_transfer_completion import fixture, upload
+    async with fixture(monkeypatch) as (db, client, provider):
+        proof = None
+        if proof_state == 'unknown':
+            proof = 'unknown-proof-reference'
+        elif proof_state != 'missing':
+            proof = await upload(client, 'delivery-proof', 'proof_reference')
+            field = 'driver_id' if proof_state == 'different_driver' else 'assignment_id'
+            await db.store_delivery_delivery_proofs.update_one({'token': proof}, {'$set': {field: 'different'}})
+        await db.store_delivery_assignments.update_one({}, {'$set': {'status': status}})
+        names = ('store_delivery_assignments', 'unified_orders', 'order_review_workflows',
+            'store_delivery_driver_earnings', 'store_delivery_collections', 'store_delivery_payment_reviews',
+            'store_delivery_receipts', 'store_delivery_delivery_proofs', 'store_delivery_events', 'general_ledger')
+        before = {name: await db[name].find({}).to_list(None) for name in names}
+        response = await client.post('/store-delivery/app/deliveries/status', json={
+            'barcode': '101', 'target_status': 'delivered', 'payment_method': method,
+            'delivery_proof_reference': proof, 'physical_cash_amount': '70.00' if method == 'cash' else None,
+            'physical_cash_confirmed': method == 'cash', 'bank_account_id': 'bank' if method == 'bank_transfer' else None})
+        assert response.status_code == 422, response.text
+        assert response.json()['detail']['code'] == ('delivery_proof_required' if proof_state == 'missing' else 'delivery_proof_invalid')
+        provider.assert_not_awaited()
+        assert {name: await db[name].find({}).to_list(None) for name in names} == before
 
 
 def test_driver_pin_requires_exactly_six_ascii_digits():

@@ -345,7 +345,12 @@ def make_store_delivery_driver_router(db: Any, current_user: Callable[..., Any])
             },
             {"_id": 0, "driver_id": 1, "status": 1},
         ).to_list(length=100000)
-        counts = _driver_delivery_counts(assignment_rows)
+        from store_delivery_current_work import read_current_work
+        current_rows, review = await read_current_work(db, user_id)
+        # Delivery history is retained; today's work uses the same policy as
+        # the courier home and staff current-work list.
+        counts = _driver_delivery_counts([
+            *[row for row in assignment_rows if row.get('status') == 'delivered'], *current_rows])
         from store_delivery_review_counts import pending_review_counts
         approvals = await pending_review_counts(db, user_id, [item['id'] for item in items])
         empty_counts = {
@@ -356,6 +361,7 @@ def make_store_delivery_driver_router(db: Any, current_user: Callable[..., Any])
         }
         for item in items:
             item["delivery_counts"] = counts.get(normalize_text(item.get("id")), empty_counts.copy())
+            item['assignment_review_required_count'] = sum(row['driver_id'] == item['id'] for row in review)
             item['pending_approvals'] = approvals[item['id']]
         return {"items": items, "total": len(items), "coverage_mode": "shipping_company"}
 
