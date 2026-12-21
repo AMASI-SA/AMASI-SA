@@ -1070,10 +1070,13 @@ async def _assigned_reconcile_order_stage(
             quantity = max(0, int(round(float(getattr(item, "quantity", 0)))))
         except (TypeError, ValueError, OverflowError):
             quantity = 0
-        required += quantity
-        allocated += min(quantity, len({
+        prefix = (states.get(item_id, {}).get("option_plan") or {}).get("direct_prefix", 0)
+        if prefix and not 0 < prefix < quantity:
+            raise HTTPException(409, detail={"code": "supplier_stock_quantity_changed"})
+        required += quantity - prefix
+        allocated += min(quantity - prefix, len({
             index for index in allocated_by_item.get(item_id, set())
-            if not local_contract or index <= quantity
+            if not local_contract or prefix < index <= quantity
         }))
     remaining = max(0, required - allocated)
     now = _now()
@@ -2132,10 +2135,12 @@ def _workflow_assembly_pieces(
         })
 
     for row in workflow.get("items") or []:
-        if _text(row.get("preparation_route")) != "direct_assembly":
+        prefix = (row.get("option_plan") or {}).get("direct_prefix", 0)
+        internal = (row.get("option_plan") or {}).get("route") == "internal_preparation"
+        if not internal and not prefix and _text(row.get("preparation_route")) != "direct_assembly":
             continue
         order_item_id = _text(row.get("order_item_id"))
-        quantity = max(1, int(row.get("quantity") or 1))
+        quantity = prefix or max(1, int(row.get("quantity") or 1))
         stored_piece_ids = [
             _text(value).lower()
             for value in (row.get("direct_assembly_piece_ids") or [])
@@ -2176,7 +2181,7 @@ def _workflow_assembly_pieces(
                 "specifications_snapshot": list(
                     row.get("specifications_snapshot") or []
                 ),
-                "responsible_employee_name": "مخزون المستودع",
+                "responsible_employee_name": "تجهيز داخلي" if internal else "مخزون المستودع",
                 "status": PIECE_STATUS_READY_FOR_ASSEMBLY,
                 "assembly_status": (
                     "ready" if piece_id in ready_piece_ids else "pending"
@@ -2745,10 +2750,18 @@ def _local_assembly_coverage_complete(
         for piece in pieces:
             if _text(piece.get("order_item_id")) != line_id:
                 continue
-            if (direct or not preparation_only) and _text(piece.get("assembly_status")) != "ready":
+            is_direct = direct or bool(line.get("internal_units"))
+            if line.get("direct_prefix"):
+                idx = piece.get("unit_index")
+                if type(idx) is not int or not 1 <= idx <= quantity:
+                    return False
+                is_direct = idx <= line["direct_prefix"]
+                if is_direct != (piece.get("virtual_kind") == "direct_assembly"):
+                    return False
+            if (is_direct or not preparation_only) and _text(piece.get("assembly_status")) != "ready":
                 continue
             covered = (
-                piece.get("virtual_kind") == "direct_assembly" if direct else
+                piece.get("virtual_kind") == "direct_assembly" if is_direct else
                 not piece.get("virtual_kind")
                 and (_piece_has_completed_preparation_receipt(piece)
                      or (piece.get("assembly_preparation_receipt_optional") is True
@@ -3631,6 +3644,8 @@ async def _assembly_order_board(
         {"preparation_piece_count": {"$gt": 0}},
         {"ready_to_ship_source": "preparation_receipt"},
         {"items.preparation_route": "direct_assembly"},
+        {"items.option_plan.direct_prefix": {"$gt": 0}},
+        {"items.option_plan.route": "internal_preparation"},
         {"operational_items.0": {"$exists": True}},
     ]
     if physical_order_numbers:

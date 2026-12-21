@@ -1103,6 +1103,13 @@ async def _build_batch_lines(
             if isinstance(row, dict) and _text(row.get("order_item_id"))
         }
         state = snapshot_state or states.get(order_item_id, {}) or {}
+        prefix = (states.get(order_item_id, {}).get("option_plan") or {}).get("direct_prefix", 0)
+        if prefix:
+            indices = allocation.get("unit_indices") or []
+            maximum = _unit_quantity(states[order_item_id].get("quantity"))
+            if (not indices or any(type(i) is not int or not prefix < i <= maximum for i in indices)
+                    or len(set(indices)) != len(indices) or len(indices) != allocation.get("quantity")):
+                raise HTTPException(409, detail={"code": "supplier_stock_overlap"})
         if state.get("supplier_export") is False:
             raise HTTPException(
                 status_code=409,
@@ -1318,8 +1325,11 @@ async def _reconcile_order_stage(
         if state.get("supplier_export") is False:
             continue
         quantity = _unit_quantity(item.get("quantity"))
-        required += quantity
-        allocated += min(quantity, len(allocated_by_item.get(item_id, set())))
+        prefix = (state.get("option_plan") or {}).get("direct_prefix", 0)
+        if prefix and not 0 < prefix < quantity:
+            raise HTTPException(409, detail={"code": "supplier_stock_quantity_changed"})
+        required += quantity - prefix
+        allocated += len({i for i in allocated_by_item.get(item_id, set()) if prefix < i <= quantity})
     remaining = max(0, required - allocated)
     now = _now_iso()
     progress = {

@@ -428,7 +428,7 @@ def aggregate_reviewed_products(
                 # Ready virtual units have no supplier allocation row. Keep
                 # their durable unit positions unavailable without writing a
                 # synthetic allocation or changing the reviewed identity.
-                "started_unit_indices": ([
+                "started_unit_indices": (list(range(1, (state.get("option_plan") or {}).get("direct_prefix", 0) + 1)) + [
                     index for index, piece_id in enumerate(state.get("direct_assembly_piece_ids") or [], 1)
                     if piece_id in (state.get("assembly_ready_piece_ids") or [])
                 ] if workflow.get("completion_mode") == LOCAL_COMPLETION_MODE else []),
@@ -846,8 +846,11 @@ def _available_workflow_pipeline(query: dict[str, Any]) -> list[dict[str, Any]]:
             "input": {"$range": [0, {"$size": array("$$s.direct_assembly_piece_ids")}]}, "as": "i",
             "cond": {"$and": [
                 {"$eq": [{"$type": {"$arrayElemAt": [array("$$s.direct_assembly_piece_ids"), "$$i"]}}, "string"]},
-                {"$in": [{"$arrayElemAt": [array("$$s.direct_assembly_piece_ids"), "$$i"]},
-                          array("$$s.assembly_ready_piece_ids")]},
+                {"$or": [
+                    {"$lt": ["$$i", {"$ifNull": ["$$s.option_plan.direct_prefix", 0]}]},
+                    {"$in": [{"$arrayElemAt": [array("$$s.direct_assembly_piece_ids"), "$$i"]},
+                              array("$$s.assembly_ready_piece_ids")]},
+                ]},
             ]},
         }}, "as": "i", "in": {"$add": ["$$i", 1]}},
     }, []]}
