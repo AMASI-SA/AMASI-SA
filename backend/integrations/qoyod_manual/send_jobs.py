@@ -32,6 +32,7 @@ TERMINAL = frozenset({"succeeded", "refused", "needs_review"})
 # Refusal is retryable only when we can identify a pre-write business gate.
 # Provider errors, malformed create responses and partial payments are unknown.
 PRE_WRITE_REFUSALS = frozenset({
+    "prepaid_scope_changed", "manual_prewrite_salla_refresh_failed",
     "order_not_found", "not_qoyod_eligible_status", "no_salla_order_date",
     "before_floor_date", "not_completed", "zero_total_refused",
     "unsupported_invoice_currency", "foreign_currency_accounting_facts_missing",
@@ -85,7 +86,7 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None):
     order_number = str(order_number).strip()
     if not order_number or len(order_number) > 80:
         raise HTTPException(422, "invalid_order_number")
-    if operation not in {"send", "retry"}:
+    if operation not in {"send", "retry", "send_prepaid"}:
         raise ValueError("invalid_manual_send_operation")
     request_id = str(request_id or "legacy").strip()
     if not request_id or len(request_id) > 128:
@@ -129,6 +130,19 @@ async def read_job(db, *, user, job_id):
     return _public(row)
 
 
+async def read_order_attempt(db, *, user, order_number):
+    """Expose only the current owner's status and refusal code, never a retry."""
+    actor = await require_qoyod_security_owner(db, user)
+    reference = str(order_number).strip()
+    row = await db.qoyod_manual_send_jobs.find_one(
+        {"_id": _key(actor["id"], reference), "orders_user_id": actor["id"],
+         "order_number": reference},
+        {"status": 1, "error.code": 1, "_id": 0})
+    if not row:
+        return {"status": "no_manual_job"}
+    return {"status": row["status"], "code": (row.get("error") or {}).get("code")}
+
+
 def _result(result, order_number):
     return {"ok": True, "order_number": order_number,
             **{key: result[key] for key in
@@ -155,14 +169,21 @@ async def execute_send(db, row):
         return await retry_failed_order(db, orders_user_id=row["orders_user_id"],
             order_number=row["order_number"], actor=actor,
             send_fn=auto_send.manual_send_one)
-    eligible, refresh = await auto_send._refresh_and_verify_salla_status(
-        db, orders_user_id=row["orders_user_id"], order_number=row["order_number"])
+    try:
+        eligible, refresh = await auto_send._refresh_and_verify_salla_status(
+            db, orders_user_id=row["orders_user_id"], order_number=row["order_number"])
+    except ManualSendRefused as exc:
+        if exc.code != "salla_status_refresh_failed":
+            raise
+        # Only this first read is known to precede any possible write.
+        raise ManualSendRefused("manual_prewrite_salla_refresh_failed", exc.message) from exc
     if not eligible:
         raise ManualSendRefused("not_qoyod_eligible_status",
             "حالة الطلب الحالية في سلة ليست ضمن حالات الإرسال المسموحة")
     return await auto_send.manual_send_one(db, user_id="main", orders_user_id=row["orders_user_id"],
         order_number=row["order_number"], actor=actor,
-        allow_missing_salla_order_date=True, allow_historical_positive_total=True)
+        allow_missing_salla_order_date=True, allow_historical_positive_total=True,
+        **({"prepaid_only": True} if row["operation"] == "send_prepaid" else {}))
 
 
 async def _hold_unknown(db, row):

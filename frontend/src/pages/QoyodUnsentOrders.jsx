@@ -38,6 +38,7 @@ export default function QoyodUnsentOrders() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState(verifiedMode ? "الكل" : "لم يُرسل");
+  const [prepaidOnly, setPrepaidOnly] = useState(false);
   const [days, setDays] = useState(30);
   const [error, setError] = useState(null);
   const [sallaStatus, setSallaStatus] = useState("");
@@ -95,8 +96,10 @@ export default function QoyodUnsentOrders() {
   const [paymentCheckOrder, setPaymentCheckOrder] = useState(null);
   const [paymentCheckResults, setPaymentCheckResults] = useState([]);
   const unifiedReadModel = data?.source_authority === "unified_orders";
+  const scopedOrders = (data?.orders || []).filter((o) => !prepaidOnly ||
+    (o.status === "لم يُرسل" && !o.retry_allowed && /^(mada|credit_card|bank|bank_transfer|tamara_installment|tabby_installment|stc_pay|apple_pay|emkan_installment|paypal)$/.test(String(o.payment_method || "").trim().toLowerCase())));
   const allUnsentOrderNumbers = Array.from(new Set(
-    (data?.orders || [])
+    scopedOrders
       .filter((order) => order.status === "لم يُرسل"
         && !["sent", "review"].includes(orderSendResults[String(order.order_number)]?.outcome))
       .map((order) => String(order.order_number || "").trim())
@@ -106,7 +109,7 @@ export default function QoyodUnsentOrders() {
   const recoverySelectionCount = recoveryRunning ? recoveryTotal : recoveryOrderNumbers.length;
   const bulkRecoveryAvailable = Boolean(data);
   const paymentCheckOrderNumbers = Array.from(new Set(
-    (data?.orders || [])
+    scopedOrders
       .filter((order) => ["لم يُرسل", "فشل"].includes(order.status))
       .map((order) => String(order.order_number || "").trim())
       .filter((value) => /^\d+$/.test(value)),
@@ -119,7 +122,14 @@ export default function QoyodUnsentOrders() {
       const { data: result } = await api.post(
         `${QOYOD_BASE}/manual/recheck-payment/${encodeURIComponent(orderNumber)}`,
       );
-      setPaymentCheckResults([result]);
+      if (prepaidOnly) {
+        const attempt = await api.get(
+          `${QOYOD_BASE}/manual/attempt/${encodeURIComponent(orderNumber)}`,
+        ).then((response) => response.data).catch(() => ({ status: "unavailable" }));
+        setPaymentCheckResults([{ ...result, attempt }]);
+      } else {
+        setPaymentCheckResults([result]);
+      }
     } catch (requestError) {
       const detail = requestError?.response?.data?.detail;
       setPaymentCheckResults([{
@@ -183,6 +193,7 @@ export default function QoyodUnsentOrders() {
     setError(null);
     try {
       await sendQoyodManualBatch(recoveryOrderNumbers, {
+        prepaidOnly,
         signal: controller.signal,
         retryOrderNumbers: (data?.orders || []).filter((order) => order.retry_allowed === true)
           .map((order) => order.order_number),
@@ -230,7 +241,7 @@ export default function QoyodUnsentOrders() {
     setError(null);
     try {
       const result = await sendQoyodManualJob(orderNumber, {
-        retry, signal: controller.signal, onProgress: showSendProgress,
+        prepaidOnly, retry, signal: controller.signal, onProgress: showSendProgress,
       });
       if (controller.signal.aborted) return;
       const alreadySent = result?.retry_outcome === "already_sent";
@@ -276,7 +287,9 @@ export default function QoyodUnsentOrders() {
     try {
       const params = verifiedMode
         ? { from_date: "2026-07-01", status: "verified_absent", limit: 5000 }
-        : { days: d, limit: 1000 };
+        : prepaidOnly
+          ? { from_date: "2026-07-01", status: "لم يُرسل", limit: 5000 }
+          : { days: d, limit: 1000 };
       if (ss) params.salla_status = ss;
       if (q && q.trim()) params.search = q.trim();
       const result = await loadQoyodUnsentOrders(
@@ -297,7 +310,7 @@ export default function QoyodUnsentOrders() {
         setLoading(false);
       }
     }
-  }, [verifiedMode]);
+  }, [verifiedMode, prepaidOnly]);
 
   useEffect(() => {
     fetchAll(days, sallaStatus, search);
@@ -306,7 +319,7 @@ export default function QoyodUnsentOrders() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [days, sallaStatus, fetchAll]);
 
-  const orders = (data?.orders || []).filter(
+  const orders = scopedOrders.filter(
     (o) => tab === "الكل" || o.status === tab);
   const snapshotAvailable = Boolean(data && data.snapshot_available !== false
     && (!verifiedMode || data.invoice_presence?.complete));
@@ -366,7 +379,20 @@ export default function QoyodUnsentOrders() {
               <option key={s} value={s}>{s} ({n})</option>
             ))}
           </select>
-          <select disabled={verifiedMode} value={days} onChange={(e) => setDays(Number(e.target.value))}
+          {!verifiedMode && <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={prepaidOnly} disabled={sendFlowBusy || loading || paymentCheckRunning}
+              onChange={(event) => {
+                setPrepaidOnly(event.target.checked);
+                setTab("لم يُرسل");
+                setData(null);
+                setRecoveryOpen(false);
+                setSearch("");
+                setSallaStatus("");
+                setPaymentCheckResults([]);
+              }} />
+            غير المرسل منذ 1 يوليو 2026 بطرق دفع معروفة باستثناء الدفع عند الاستلام
+          </label>}
+          <select disabled={verifiedMode || prepaidOnly} value={days} onChange={(e) => setDays(Number(e.target.value))}
             data-testid="unsent-days-select"
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
             <option value={7}>آخر 7 أيام</option>
@@ -406,6 +432,10 @@ export default function QoyodUnsentOrders() {
       {diagnosisOrder && <QoyodTotalsDiagnosis key={diagnosisOrder}
         orderNumber={diagnosisOrder} onClose={() => setDiagnosisOrder(null)} />}
 
+      {prepaidOnly && data && <div className="text-sm font-bold">
+        الطلبات المعروضة بعد استبعاد الدفع عند الاستلام وطرق الدفع غير المعروفة والمحاولات التي تتطلب إعادة منفصلة {scopedOrders.length}
+        {data.truncated && " · الفحص المعروض جزئي"}
+      </div>}
       {bulkRecoveryAvailable && recoveryOpen && (
         <div id="qoyod-recovery-panel"
              className="rounded-xl border border-rose-300 bg-rose-50 p-4 space-y-3"
@@ -437,7 +467,7 @@ export default function QoyodUnsentOrders() {
             </div>
             <button
               onClick={runRecoveryBatch}
-              disabled={sendFlowBusy || !recoveryOrderNumbers.length}
+              disabled={loading || sendFlowBusy || !recoveryOrderNumbers.length}
               data-testid="qoyod-recovery-send"
               className="rounded-lg bg-rose-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
               {recoveryRunning
@@ -487,7 +517,7 @@ export default function QoyodUnsentOrders() {
         </div>
       )}
 
-      {!verifiedMode && <>
+      {!verifiedMode && !prepaidOnly && <>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {["لم يُرسل", "فشل", "مكرر", "أُرسل"].map((s) => (
           <CountCard key={s} label={s} value={counts[s]}
@@ -550,6 +580,9 @@ export default function QoyodUnsentOrders() {
                 <span className="font-mono">{result.order_number}</span>
                 <span className="mx-2 font-bold">{result.outcome}</span>
                 <span>{result.message}</span>
+                {result.attempt && <span>حالة المحاولة اليدوية في ميزان فقط
+                  <bdi dir="ltr"> {result.attempt.status} {result.attempt.code}</bdi>
+                </span>}
               </div>
             ))}
           </div>
@@ -692,6 +725,9 @@ export default function QoyodUnsentOrders() {
                           ? "text-emerald-800" : orderSendResults[String(o.order_number)].outcome === "review"
                             ? "text-amber-800" : "text-sky-800"}`}>
                         {orderSendResults[String(o.order_number)].message}
+                        {orderSendResults[String(o.order_number)].code && (
+                          <span dir="ltr"> · {orderSendResults[String(o.order_number)].code}</span>
+                        )}
                         {orderSendResults[String(o.order_number)].invoiceId
                           && ` — فاتورة ${orderSendResults[String(o.order_number)].invoiceId}`}
                       </div>
