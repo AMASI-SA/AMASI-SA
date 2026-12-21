@@ -4,7 +4,11 @@ import { toast } from "sonner";
 import api, { formatApiErrorDetail } from "../lib/api";
 
 const intent = { headers: { "X-Mezan-Outreach-Intent": "manage-whatsapp-outreach-v1" } };
-const errorText = (error) => formatApiErrorDetail(error?.response?.data?.detail) || "تعذر حفظ إعدادات واتساب.";
+const errorText = (error) => {
+    const detail = error?.response?.data?.detail;
+    if (typeof detail?.message === "string" && detail.message.trim()) return detail.message;
+    return formatApiErrorDetail(detail) || "تعذر حفظ إعدادات واتساب.";
+};
 
 export function WhatsAppAutomationView({ state, limit, setLimit, saving, save, toggle, reactivate, refresh, connection, setConnection, connect, consent, setConsent, saveConsent }) {
     const pricingExpired = !!state.pricing_valid_until && new Date(state.pricing_valid_until).getTime() <= Date.now();

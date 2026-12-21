@@ -2,7 +2,6 @@
 import json
 import os
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
@@ -16,7 +15,9 @@ from .service import OutreachService, current_release
 from .store import OutreachStore
 
 INTENT = "manage-whatsapp-outreach-v1"
+CONTROL_ORIGIN = "https://mezansalla.com"
 MESSAGES = {
+    "same_origin_required": "تعذر التحقق من مصدر الطلب. افتح إعدادات واتساب من موقع ميزان ثم حدّث الصفحة.",
     "settings_changed": "تغيرت الإعدادات. حدّث الصفحة ثم أعد المحاولة.",
     "invalid_daily_limit": "أدخل حدًا يوميًا بين 0.01 و1000 ريال، بمنزلتين عشريتين كحد أقصى.",
     "verified_whatsapp_connection_required": "أكمل ربط رقم واتساب الموثق أولًا.",
@@ -65,10 +66,13 @@ def make_whatsapp_outreach_router(db, current_user):
 
     async def write(request):
         user_id = await owner(request)
-        supplied = request.headers.get("origin", "")
+        supplied = request.headers.get("origin", "").strip()
+        # The governed client has one public origin. A reverse proxy may use
+        # an internal Host; neither Host nor caller-supplied forwarded headers
+        # may choose which browser origin is trusted for these owner writes.
         if (request.headers.get("x-mezan-outreach-intent") != INTENT
-                or not supplied or urlsplit(supplied).netloc != request.headers.get("host")
-                or urlsplit(supplied).scheme not in {"http", "https"}):
+                or supplied != CONTROL_ORIGIN
+                or request.headers.get("sec-fetch-site", "").strip().lower() != "same-origin"):
             raise failure("same_origin_required", 403)
         if request.headers.get("content-type", "").split(";", 1)[0] != "application/json":
             raise failure("json_required", 415)
