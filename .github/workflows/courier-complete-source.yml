@@ -69,6 +69,7 @@ jobs:
           backend/tests/test_operational_balance_driver_original_assignment_adoption.py
           backend/tests/test_operational_balance_driver_original_assignment_review.py
           backend/tests/test_operational_balance_driver_original_assignment_integration.py
+          backend/tests/test_operational_balance_external_executor_confirmation.py
           backend/tests/test_operational_balance_shipping_destination.py
           backend/tests/test_operational_courier_dispatch.py
           backend/tests/test_operational_balance_party_coverage.py

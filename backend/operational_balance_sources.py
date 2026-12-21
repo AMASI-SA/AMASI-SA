@@ -1412,7 +1412,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
     if now < start:
         raise ValueError('operational_source_time_range_invalid')
     out = {key: [] for key in ('orders', 'delivery_events', 'prepaid_shipping_events', 'completed_shipping_events',
-                               'driver_delivery_adoption_events', 'driver_cash_adoption_events',
+                               'driver_delivery_adoption_events', 'driver_cash_adoption_events', 'executor_confirmation_events',
                                'dispatch_shipping_events',
                                'completed_shipping_candidates', 'supplier_receipts', 'supplier_returns', 'employees',
                                'ad_snapshots', 'recurring', 'fee_policies', 'issues')}
@@ -1635,6 +1635,8 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
             if retained:
                 driver_groups = data['_driver_groups'] = await prepare_in_thread(assignment_groups, data['store_delivery_assignments'], owner)
             assignment_index = await prepare_in_thread(build_delivery_assignment_index, data['store_delivery_assignments'], owner)
+            from operational_delivery_executor_confirmation import build_index as executor_index, source_record as executor_record
+            external_executor_index = await prepare_in_thread(executor_index, data['store_delivery_assignments'])
             data['_assignment_index'] = assignment_index
             data['_collection_index'] = await prepare_in_thread(build_delivery_collection_index, data['store_delivery_collections'], owner)
             from operational_driver_pending_receipts import review_index
@@ -1680,6 +1682,20 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     raise ValueError('order_identity_missing')
                 if source_ids[identity] != 1 or source_numbers[order_number] != 1:
                     raise ValueError('canonical_order_identity_ambiguous')
+                if retained and operational_state:
+                    try:
+                        register, executor_event = executor_record(operational_state, source, register, setup,
+                            data, external_executor_index, as_of=now)
+                        if executor_event is not None:
+                            out['executor_confirmation_events'].append(executor_event)
+                        if register:
+                            out['delivery_register'][identity] = register
+                            service_candidates[identity] = (row_ix if isinstance(order_rows, OrderPages) else raw, register)
+                    except (ValueError, TypeError, KeyError, ArithmeticError) as exc:
+                        known = previous_register.get('salla_delivered_order:' + identity) or {}
+                        issue(out, str(exc), identity, order_id=identity, order_number=order_number,
+                            party_type=known.get('party_type') or 'store_driver', party_id=known.get('party_id'),
+                            component='shipping_fee', required_action='طابق تأكيد جهة التوصيل مع الإسناد والقيود المحفوظة.')
                 adoption_valid = False
                 if operational_state and ADOPTION_PREFIX + identity in confirmation_facts:
                     try:

@@ -265,6 +265,8 @@ def reconcile(state, sources, as_of):
     initialize_admission(result, as_of)
     obligations = engine.setdefault("obligations", {})
     facts = engine.setdefault("facts", {})
+    from operational_delivery_executor_confirmation import apply_events as apply_executor_confirmations
+    apply_executor_confirmations(result, sources.get('executor_confirmation_events', []), as_of=as_of)
     from operational_delivery_register import POLICY, PREFIX
     if "delivery_register" in sources:
         register = engine.setdefault("delivery_register", {})
