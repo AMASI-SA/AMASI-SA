@@ -835,7 +835,12 @@ export function LatestOrders({ orders, totals = {}, operatingContext }) {
         <div className="divide-y divide-slate-100">{orders.slice(0, 8).map((order) => {
             const id = String(order.order_number);
             const status = orderStatusLabel(order);
-            const itemCount = Number(order.items?.length || order.items_count || 0);
+            const itemCount = Array.isArray(order.items) && order.items.length
+                ? order.items.reduce((sum, item) => {
+                    const quantity = Number(item?.quantity ?? item?.qty ?? 1);
+                    return sum + (Number.isInteger(quantity) && quantity >= 0 ? quantity : 1);
+                }, 0)
+                : Number(order.items_count || 0);
             const payment = order.payment?.method_native || order.payment?.method || order.payment_method || "غير محدد";
             return <Link
                 key={id}
