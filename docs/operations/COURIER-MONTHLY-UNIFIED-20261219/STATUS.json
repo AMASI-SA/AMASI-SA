@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: durable cash recovery and native unavailable-zero defects repaired in isolated source; broader CI and candidate/device acceptance still pending. No Production or financial writes.",
+  "state": "OPEN: cash recovery prevention, native account freshness and separate owner historical cash authority verified in isolated source. Historical assignment/executor corrections, staff98 build and governed Production integration remain pending.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "Continue original Salla/source matching and inspect verified destination evidence in isolated reads. User confirmed own couriers and inclusive order creation eligibility from November 1; identifying the actual driver remains necessary. Preserve strict monthly validation and all source gaps. No cross-chat coordination or live financial writes.",
+  "next_safe_action": "Checkpoint/build staff98, complete bounded historical source corrections with tests. Before v5 freeze create fresh linear A from reviewed origin J; current WIP intent ancestry is not valid A. No Production write/new lease.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -666,14 +666,16 @@
     "previous_full_ci": "50699697592:b03 had9452passed+151subtests and1 genuine invalid-assignment-classification regression; guard fixed and79adjacent casespassed. Do not call the failed run green.",
     "release_history": "Current WIP merged newer Production intent history; not valid A. Make a linear source candidate from fresh reviewed J before any v5 freeze."
   },
-  "owner_facts_current": "Physical driver confirmations are preserved privately. Latest remittance answer is uncertain. A previously claimed external-carrier association was unsupported and corrected after GET/original record review; it must not justify a reclassification.",
+  "owner_facts_current": "Latest explicit owner confirmation establishes actual collection and no remittance for the finite privately recorded original orders. Supersedes all earlier uncertain/deposited statements. No live financial fact saved. Earlier unsupported carrier association was corrected after GET/original-record review; it cannot justify reclassification.",
   "native_current": {
     "repository": "AMASI-SA/amasi-mobile",
     "branch": "codex/courier-durable-cash-22-20261221",
-    "sha": "7689233e2136eb1ee4b96fa86b9d853fd2066808",
-    "version": "1.0.21/22 source only",
-    "verification": "Cash restart actual TSX RED2/GREEN2. Missing/failed/null account showed misleading zero:RED3/GREEN3.105existing/new checks passed8.52s and typecheck passed. Newer account and completed count retained after older delayed response; valid actual zero stays visible. Original21 freshness fence reused.",
-    "artifact": "Recovered exact original checksum-pinned signed courier19 locally and verified package/version/certificate. Unpublished private Draft reference upload in progress. Own push verifies source/layout only; signed candidate requires explicit workflow_dispatch after reference ready. No new APK built/installed yet."
+    "sha": "78a5f43475ad21c37f15c92ec6cf04dba1470198",
+    "version": "1.0.21/22 signed candidate",
+    "ci": "50707727680 all4jobs SUCCESS;artifact17399795873",
+    "apk_sha256": "a7b37d14a4941eea530522ed51ea9603c80d7af3a68eb32a70dd9a31c498469d",
+    "verification": "105native checks/typecheck passed. Downloaded ZIP digest and original package/certificate/Firebase resource values verified locally. ADB17to22 update succeeded on owned AMASI-R5-Isolated, sameUID10210/firstInstallTime/dataDir; staff97 UID10209/package metadata untouched.22launch reached courier login without observed crash; driver sign-in requested, account acceptance pending.",
+    "reference": "Original checksum-pinned courier19 preserved as unpublished private draft build input. No draft publication."
   },
   "production_changed_by_this_task": false,
   "financial_write": false,
@@ -682,8 +684,20 @@
     "branch": "codex/courier-delivery-root-20261221",
     "source_sha": "d6d047caf71f0119444804bc6b2d3b3119840770",
     "checkpoint_sha": "c2e3bd3036016ea34bfa9d1189a932f917a0a136",
-    "focused_ci": "50704647542 success:380passed/3warnings/82.31s; includes11real owner HTTP/CAS cases and cash recovery/restart/caught capability escalation; no skips/failures",
-    "full_ci": "50705179490 in progress, three of four jobs succeeded",
-    "previous_iteration": "7f2 run50704110382 failed6/368passed; all8new cash cases green. Repaired incorrect legacy test targeting, retained durable-journal rollback expectation and verified concurrent503 explicit retry contract. Fresh focused run is green."
+    "focused_ci": "50704647542 success:380passed/3warnings/82.31s including11real owner HTTP/CAS cases, zero skips/failures",
+    "full_ci": "50705179490 all4jobs SUCCESS:9458passed+151subtests/13warnings/1212.73s;113passed/5warnings/68.57s;16passed+18subtests/0.54s",
+    "previous_iteration": "50704110382 failed6/368passed, all8new cash cases green. Fresh focused source corrects legacy rollback/concurrent503 explicit-retry expectations without weakening guards."
+  },
+  "historical_source_current": {
+    "branch": "codex/courier-historical-source-proof-20261221",
+    "sha": "40cea2ee5c4a6220d7b0a98245270549ab755397",
+    "ci": "50710753543 bothjobs SUCCESS:424backend/3warnings/149.20s including22real HTTP/CAS/actor cases;99UI suites/1687tests and Linux build success",
+    "behavior": "Separate immutable owner cash proof, exact original COD total, explicit collection/unremitted authority and finite selected orders. Original fee linkage, owner/snapshot/CAS/replay fences retained. One canonical custody claim; later actual remittance reduces once. No fake native capture/photo/date or cashbox receipt.",
+    "pending": "Original-assignment missing-fee recovery and external-executor correction not implemented/saved. No zeroing unknown costs/cash."
+  },
+  "staff98_current": {
+    "branch": "codex/staff-monthly-98-20261221",
+    "base": "9c179800679e35109ca4c64c1b4cbd6c2f2c9c52",
+    "state": "Uncommitted WIP: strict internal98 profile and97 VM regressions passed; preserves97 profile, adds existing monthly GET120s budget. Original97 EAS reference recovered privately. Checkpoint before signed local CI. No98 APK."
   }
 }
