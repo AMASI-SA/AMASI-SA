@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "Actual source matching continues; verified candidate slices are recoverable and unpublished.",
+  "state": "OPEN: root-cause repair requested; isolated public cash failure now reproduced. No Production or financial changes.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -21,7 +21,7 @@
   "verification": "Prior exactA/B/Mc6 Linux and real-Mongo CI remains valid; no runtime source changed. Fresh official publication handoff, independently matching connector identity, authenticated native97 PDF print/save, all8pages rendered/inspected, all153sequence numbers and Decimal arithmetic verified. These do not certify financial completeness or balances.",
   "production_changed": true,
   "financial_writes": false,
-  "release_lease_created": true,
+  "release_lease_created": false,
   "apk_submitted": true,
   "implemented_in_continuation": [
     "Canonical Riyadh monthly account, immutable report-only closing/rollover, separate carried components, late-period adjustments, scoped stable ten-entry ledger/drill-down pages and archive-consistent arbitrary-date statements/PDF.",
@@ -634,7 +634,7 @@
     "financial_write": false,
     "unresolved": "Executor and real source matching remain open. Customer records, source census, native PDFs and source-history evidence stay private. Root source-address hydration investigation is not yet confirmed."
   },
-  "cross_chat_coordination_current": "Stopped by explicit user instruction; do not send, read or wait on other chats for coordination.",
+  "cross_chat_coordination_current": "Stopped explicitly; no other chats read/contacted/waited.",
   "user_business_rule": "Own couriers; completed deliveries for orders created from November1 inclusive are eligible. This rule does not invent an individual executor, fee, collection, original delivery timestamp or approval.",
   "source_completion_candidate": {
     "repository": "AMASI-SA/AMASI-SA",
@@ -649,5 +649,25 @@
     "release_lease_created": false,
     "native_build_submitted": false,
     "next_safe_action": "Wait for exact-source isolated CI, correct any actual failures; independent source matching continues without other chats. Current app source gaps remain open."
-  }
+  },
+  "root_reproduction": {
+    "repository": "AMASI-SA/AMASI-SA",
+    "branch": "codex/courier-delivery-root-20261221",
+    "sha": "e3ecb553b440806d0b33ee9b8482dde3ab08ba85",
+    "ci": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50702271115",
+    "result": "Intended RED:1failed/287passed/3warnings/51.96s on real isolated Mongo. Successful provider update plus local storage unavailability followed by source remaining=0 makes identical retry return422 driver_physical_cash_not_applicable instead of recovering original cash/fee. This is demonstrated current behavior, not proof of every historical incident's cause.",
+    "next": "Journal physical cash delivery intent and original amount before provider IO; recover by readback and commit once. Preserve actor/proof/workflow and financial capabilities. Reuse established noncash recovery without broadening money authority."
+  },
+  "source_completion_current": {
+    "branch": "codex/courier-complete-source-20261221",
+    "sha": "84993540eea7432e33ce2018d0aba8cd07e4066e",
+    "focused_ci": "50701941914 green",
+    "full_ci": "50701944266 running",
+    "previous_full_ci": "50699697592:b03 had9452passed+151subtests and1 genuine invalid-assignment-classification regression; guard fixed and79adjacent casespassed. Do not call the failed run green.",
+    "release_history": "Current WIP merged newer Production intent history; not valid A. Make a linear source candidate from fresh reviewed J before any v5 freeze."
+  },
+  "owner_facts_current": "Physical driver confirmations are preserved privately. Latest remittance answer is uncertain. A previously claimed external-carrier association was unsupported and corrected after GET/original record review; it must not justify a reclassification.",
+  "native_current": "Emulator courier17/1.0.16 confirmed. Actual TSX RED17/GREEN21 freshness proof exists. Signed courier21 run44554293144/source72f90 succeeded, but APK artifact14545312694 is now404 and no exact-name local copy found. No update/build/installation performed; retrieve or prepare a verified artifact before any update claim.",
+  "production_changed_by_this_task": false,
+  "financial_write": false
 }
