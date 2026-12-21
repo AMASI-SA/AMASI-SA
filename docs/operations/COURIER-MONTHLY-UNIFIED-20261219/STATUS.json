@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: root prevention full CI and historical owner cash/original-assignment source/API/UI green. External-executor correction, staff98 artifact, role acceptance and governed Production integration remain pending.",
+  "state": "OPEN: root prevention and bounded historical source domain/refactor CI green. External-executor owner issuer/API/UI, count-reference reconciliation, staff98 artifact and governed Production integration remain pending.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "Complete source/executor correction with bounded owner evidence and real source tests, follow staff98 signed run and the one private upload. Before release form fresh linear source from reviewed latest J preserving unrelated changes, then exact-source CI and governed A/B/rehearsal/gates. No live financial write until full publication proof.",
+  "next_safe_action": "Reconcile reported completed-count reference against actual native/report cohorts, finish bounded external-executor owner issuer/API/UI with real Mongo guards, follow the single staff98 signed run. Create fresh linear source from reviewed latest J preserving unrelated changes, exact-source CI, governed A/B and release proof before any authorized live source correction.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -676,7 +676,8 @@
     "apk_sha256": "a7b37d14a4941eea530522ed51ea9603c80d7af3a68eb32a70dd9a31c498469d",
     "verification": "105native checks/typecheck passed. Downloaded ZIP digest and original package/certificate/Firebase resource values verified locally. ADB17to22 update succeeded on owned AMASI-R5-Isolated, sameUID10210/firstInstallTime/dataDir; staff97 UID10209/package metadata untouched.22launch reached courier login without observed crash; driver sign-in requested, account acceptance pending.",
     "reference": "Original checksum-pinned courier19 preserved as unpublished private draft build input. No draft publication.",
-    "checkpoint_sha": "b02510729a727f9373c4b0e71cc0ae97cd74e03f"
+    "checkpoint_sha": "b02510729a727f9373c4b0e71cc0ae97cd74e03f",
+    "device_acceptance": "Actual signed22 authenticated driver home/account/report observed using authorized ADB. Account canonical delivery register and report native collection rows expose different cohort definitions; owner old WhatsApp reference requires order-level reconciliation. This is observation, not accepted balance or completed root repair. No financial action or session extraction."
   },
   "production_changed_by_this_task": false,
   "financial_write": false,
@@ -691,16 +692,16 @@
   },
   "historical_source_current": {
     "branch": "codex/courier-historical-source-proof-20261221",
-    "sha": "0bcf4fac9951673dbfd656ec03c8ed2325e55894",
-    "ci": "50798823918 bothjobs SUCCESS:459backend/3warnings/94.96s,22existing+5original-assignment real Mongo HTTP/CAS cases, zero skips/errors/failures;99UI suites/1689tests, Linux build4.74s",
+    "sha": "bd62870db876084a4ae6fb7fdc1877677e04f6d3",
+    "ci": "50816332719 bothjobs SUCCESS:498 backend/3 warnings/127.81s, including all23 existing native unassignment cases and22 existing plus5 original-assignment real Mongo HTTP/CAS cases, no skips/errors/failures;99 UI suites/1689tests, build5.48s",
     "behavior": "Separate immutable owner cash proof, exact original COD total, explicit collection/unremitted authority and finite selected orders. Original fee linkage, owner/snapshot/CAS/replay fences retained. One canonical custody claim; later actual remittance reduces once. No fake native capture/photo/date or cashbox receipt.",
-    "pending": "External-executor correction not implemented. Original-assignment fee recovery now includes public owner API and actual UI, default replay compatibility, no cash adoption in this mode. Changing physical driver clears earlier cash authority; actual RED1 then all9UIcases green.25domain cases and integrated108synthetic cases passed. No unknown cost/cash is zeroed."
+    "pending": "External executor source/reducer sealed confirmation domain implemented and16 cases pass. Native unassignment body mechanically extracted with AST equivalence; real Mongo23 cases retained. Actual owner issuer/API/UI and atomic evidence admission remain unimplemented; no legitimate live proof can yet be issued. No live adoption saved."
   },
   "staff98_current": {
     "branch": "codex/staff-monthly-98-20261221",
     "base": "9c179800679e35109ca4c64c1b4cbd6c2f2c9c52",
-    "state": "Pushed strict98 profile and original97 reference helper.0e17006e source CI succeeded; signed build stopped before APK at original artifact403. Local byte-range probes prove defaulturllib403 versus selectedagent206+APK magic. Fixed agent, identical pinned SHA/size/package/certificate/Firebase checks. Fresh manual run50801259031 pending. No98 APK; one original private draft upload remains pending, no duplicate upload or publication.",
-    "sha": "2fa3f982f3c5fb51caa0681fece586dea52082f5"
+    "state": "Manual50810544323:source passed, immutable original97 preparation passed, actual signed EAS local build step running. Native98 APK verification/upload pending; no98 installed or distributed. Prior signer format regression fixed with RED4/6 thenGREEN6. Wrapper exports inherited strict98 environment before Expo config and passed actual config preflight. Original97 private unpublished reference upload completed once; exact SHA/size retained. No duplicate build or upload.",
+    "sha": "c864730076075993c984dc62297b004e7612fb78"
   },
-  "production_read_observation": "Read-only native manifest revision18480 source546bf5c9114e16991f847462e2914282075607d6/RG77826969 at current boot10:08:04Z; financial coverage incomplete. Fresh isolated origin fetch points to a381e7bfc1, includes unrelated reviewed inventory/Qoyod changes since935. No lease/official guard status inferred; no other chat read/contacted."
+  "production_read_observation": "Read-only native revision18494, source546bf5c9114e16991f847462e2914282075607d6/RG77826969, boot13:50:59Z. Balance evidence materialization reports finance_mcp_capacity_exceeded, not a valid complete fresh balance. No official guard/lease/deployment inference and no refresh/recalculation. Isolated origin points to a381e7bfc1 including unrelated inventory/Qoyod changes; must preserve fresh J."
 }
