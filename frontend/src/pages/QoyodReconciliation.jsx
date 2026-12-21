@@ -93,7 +93,14 @@ export default function QoyodReconciliation() {
         setRefreshBusy(true);
       }
       try {
-        if (refresh) await api.post("/integrations/qoyod/reconciliation-refresh");
+        if (refresh) {
+          const started = await api.post("/integrations/qoyod/reconciliation-refresh");
+          if (started.data?.scan) {
+            // A changed filter may supersede this query, but the shared
+            // refresh status still applies to the latest displayed page.
+            setData(previous => previous ? { ...previous, scan: started.data.scan } : previous);
+          }
+        }
         if (id !== requestId.current) return;
         const res = await api.get("/integrations/qoyod/reconciliation-report", {
           params: { page, page_size: PAGE_SIZE, from_date: fromDate, to_date: toDate,
