@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: root-cause repair requested; isolated public cash failure now reproduced. No Production or financial changes.",
+  "state": "OPEN: durable cash recovery and native unavailable-zero defects repaired in isolated source; broader CI and candidate/device acceptance still pending. No Production or financial writes.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -662,12 +662,28 @@
     "branch": "codex/courier-complete-source-20261221",
     "sha": "84993540eea7432e33ce2018d0aba8cd07e4066e",
     "focused_ci": "50701941914 green",
-    "full_ci": "50701944266 running",
+    "full_ci": "50701944266 all four jobs success;9458passed+151subtests/13warnings/893.30s,113passed,16passed+18subtests. This is earlier source849, not coverage of new cash.",
     "previous_full_ci": "50699697592:b03 had9452passed+151subtests and1 genuine invalid-assignment-classification regression; guard fixed and79adjacent casespassed. Do not call the failed run green.",
     "release_history": "Current WIP merged newer Production intent history; not valid A. Make a linear source candidate from fresh reviewed J before any v5 freeze."
   },
   "owner_facts_current": "Physical driver confirmations are preserved privately. Latest remittance answer is uncertain. A previously claimed external-carrier association was unsupported and corrected after GET/original record review; it must not justify a reclassification.",
-  "native_current": "Emulator courier17/1.0.16 confirmed. Actual TSX RED17/GREEN21 freshness proof exists. Signed courier21 run44554293144/source72f90 succeeded, but APK artifact14545312694 is now404 and no exact-name local copy found. No update/build/installation performed; retrieve or prepare a verified artifact before any update claim.",
+  "native_current": {
+    "repository": "AMASI-SA/amasi-mobile",
+    "branch": "codex/courier-durable-cash-22-20261221",
+    "sha": "7689233e2136eb1ee4b96fa86b9d853fd2066808",
+    "version": "1.0.21/22 source only",
+    "verification": "Cash restart actual TSX RED2/GREEN2. Missing/failed/null account showed misleading zero:RED3/GREEN3.105existing/new checks passed8.52s and typecheck passed. Newer account and completed count retained after older delayed response; valid actual zero stays visible. Original21 freshness fence reused.",
+    "artifact": "Recovered exact original checksum-pinned signed courier19 locally and verified package/version/certificate. Unpublished private Draft reference upload in progress. Own push verifies source/layout only; signed candidate requires explicit workflow_dispatch after reference ready. No new APK built/installed yet."
+  },
   "production_changed_by_this_task": false,
-  "financial_write": false
+  "financial_write": false,
+  "root_implementation": {
+    "repository": "AMASI-SA/AMASI-SA",
+    "branch": "codex/courier-delivery-root-20261221",
+    "source_sha": "d6d047caf71f0119444804bc6b2d3b3119840770",
+    "checkpoint_sha": "c2e3bd3036016ea34bfa9d1189a932f917a0a136",
+    "focused_ci": "50704647542 success:380passed/3warnings/82.31s; includes11real owner HTTP/CAS cases and cash recovery/restart/caught capability escalation; no skips/failures",
+    "full_ci": "50705179490 in progress, three of four jobs succeeded",
+    "previous_iteration": "7f2 run50704110382 failed6/368passed; all8new cash cases green. Repaired incorrect legacy test targeting, retained durable-journal rollback expectation and verified concurrent503 explicit retry contract. Fresh focused run is green."
+  }
 }
