@@ -3,8 +3,8 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-complete-source-20261221",
   "base_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
-  "state": "Verified candidate slice; overall source completion remains open.",
-  "user_contract": "Actual source completeness; no partial recorded view. User approved internal completed deliveries created from November1 inclusive and not assigned to a named driver under a general store-driver account at the expressly approved fee. This classification is not yet implemented/applied. Existing named records and independent customer collection/cash evidence must be preserved.",
+  "state": "WIP: audited named-driver adoption domain/source/reducer slice; public persistence seam remains absent.",
+  "user_contract": "Actual complete sources. Owner named the actual physical driver for the finite reviewed cohort and confirmed its cash deposits; this supersedes the general driver proposal. No standing assignment policy. Existing cash/fees and original evidence must be matched, never duplicated.",
   "cross_chat_coordination": "Stopped at the user explicit request. No other chat is contacted or asked to wait.",
   "behavior": "Internal store delivery does not enter an external dispatch tariff. A delivered internal order without an executor retains its own explicit source gap independently of external tariff configuration.",
   "verification": {
@@ -17,16 +17,27 @@
   "release_lease_created": false,
   "native_build_submitted": false,
   "incomplete": [
-    "Actual executor and fee source matching remain open.",
-    "Root source-address hydration investigation remains unverified.",
-    "No new source intent, Production publication or signed native artifact is accepted by this checkpoint."
+    "Owner-only snapshot preview, CAS confirmation and visible review UI are not implemented.",
+    "Cash deposit statement must be matched to existing source evidence; no cash inference or duplicate receipt.",
+    "Remaining actual driver source gaps and native acceptance remain open.",
+    "No new release intent, deployment, lease, financial write or APK exists."
   ],
-  "next_safe_action": "Run the existing immutable-source real-Mongo CI; implement and test the owner-approved general store-driver rule and fee without moving existing named fees or inferring customer collection. No release lease or Production changes.",
+  "next_safe_action": "Complete and test the bounded owner-only adoption seam with fresh source checks, existing fee/claim matching and separate cash evidence. Keep WIP unmerged and Production unchanged.",
   "verified_destination_slice": {
     "behavior": "The owner-scoped financial cursor preserves verified recipient destination evidence. A pure projection supplies city/country pricing while rejecting buyer-profile, unverified/future/malformed/cross-scope evidence; newer explicit recipient observations and immutable issued-shipment snapshots are preserved.",
     "red": "Two intended behavioral failures: missing cursor evidence and missing fee despite verified saved destination.",
     "verification": "106 passed/3 existing warnings/46.63s across destination, dispatch, counterparty coverage, monthly HTTP, retained-delivery unit and city policy modules.",
     "historical_replay": "Targeted owner-verified archived city projections recovered without Production contact or any money posting; customer evidence remains private.",
-    "remaining_integration": "Separate retained integration command exit1:14 passed/1 failed before a product assertion because required dedicated Mongo on127.0.0.1:27305 was unavailable. Real-Mongo CI is still required."
+    "remaining_integration": "CI50695908272 exact source31a succeeded in all four jobs with a real isolated Mongo replica set. The new address test filename was outside its test glob and is renamed in this checkpoint; final exact-source CI must run it."
+  },
+  "driver_adoption_wip": {
+    "files": [
+      "backend/operational_driver_delivery_adoption.py",
+      "backend/operational_balance_sources.py",
+      "backend/operational_balance_engine.py",
+      "backend/tests/test_operational_balance_driver_delivery_adoption.py"
+    ],
+    "evidence": "Focused synthetic public source/reducer regression RED, then16passed in7.77s, including duplicate identity, later native evidence and idempotence. No API/storage/role/race/live acceptance claimed.",
+    "limitations": "Current domain prototype requires source/driver revalidation hardening before any persistence seam or readiness claim."
   }
 }

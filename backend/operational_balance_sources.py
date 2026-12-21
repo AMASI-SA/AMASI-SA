@@ -1399,6 +1399,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
     if now < start:
         raise ValueError('operational_source_time_range_invalid')
     out = {key: [] for key in ('orders', 'delivery_events', 'prepaid_shipping_events', 'completed_shipping_events',
+                               'driver_delivery_adoption_events',
                                'dispatch_shipping_events',
                                'completed_shipping_candidates', 'supplier_receipts', 'supplier_returns', 'employees',
                                'ad_snapshots', 'recurring', 'fee_policies', 'issues')}
@@ -1665,6 +1666,24 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     raise ValueError('order_identity_missing')
                 if source_ids[identity] != 1 or source_numbers[order_number] != 1:
                     raise ValueError('canonical_order_identity_ambiguous')
+                from operational_driver_delivery_adoption import PREFIX as ADOPTION_PREFIX, approved_for_source
+                if operational_state and ADOPTION_PREFIX + identity in confirmation_facts:
+                    try:
+                        register, adopted = approved_for_source(operational_state, source, register, as_of=now,
+                            assignments=data['store_delivery_assignments'],
+                            earnings=data['store_delivery_driver_earnings'], collections=data['store_delivery_collections'],
+                            review_index=completion_review_index)
+                        if register:
+                            out['delivery_register'][identity] = register
+                            service_candidates[identity] = (row_ix if isinstance(order_rows, OrderPages) else raw, register)
+                        if adopted is not None:
+                            out['driver_delivery_adoption_events'].append(adopted)
+                    except (ValueError, TypeError, KeyError, ArithmeticError) as exc:
+                        saved_adoption = confirmation_facts[ADOPTION_PREFIX + identity]
+                        issue(out, str(exc), identity, order_id=identity, order_number=order_number,
+                              party_type='store_driver',
+                              party_id=saved_adoption.get('driver_id') if isinstance(saved_adoption, dict) else None,
+                              required_action='طابق اعتماد التوصيل مع الإسناد والأجرة المحفوظين قبل إضافة أي استحقاق.')
                 if register and register.get('party_type') == 'store_driver' and not register.get('party_id'):
                     # Service admission does not identify who earned its fee.
                     # Keep this gap even when no external dispatch tariff runs.
@@ -1946,9 +1965,10 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                 if retained:
                     # Only Salla's order status admits a new delivery. Native assignments
                     # still supply money and the recipient, independently of admission.
-                    event = service_event(register, raw, confirmation_facts) if register else None
+                    adopted_service = bool(register and register.get('owner_driver_adoption_id'))
+                    event = service_event(register, raw, confirmation_facts) if register and not adopted_service else None
                     delivered = register and register.get('current_status') in {'delivered', 'تم التوصيل'}
-                    allow_shipping = bool(event and delivered) or not register
+                    allow_shipping = not adopted_service and (bool(event and delivered) or not register)
                     if event and delivered:
                         # Retain any independently proven shipment / custody / clock from
                         # the normal reader. Failure here cannot revoke Salla's delivery.
@@ -2062,6 +2082,8 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         # another component (items, payment, freshness) could not be normalized.
         for oid, (raw, record) in service_candidates.items():
             await cpu_budget.checkpoint()
+            if record.get('owner_driver_adoption_id'):
+                continue  # Its separate owner fee attests no native receipt/cash action.
             if isinstance(order_rows, OrderPages):
                 _, row = next(order_rows.get_rows([raw]))
                 raw = with_verified_destination(native_order(row), row, owner=owner, as_of=now)
