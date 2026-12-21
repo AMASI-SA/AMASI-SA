@@ -26,19 +26,28 @@ export default function QoyodUnsentHeaderAlert() {
         active.current = session;
         setState({ ownerId, summary: null, error: "", busy: false });
         if (!ownerId) return;
-        const controller = new AbortController();
-        request.current = controller;
-        // One saved-count request on mount. No timers, provider sync,
-        // visibility refresh, route refresh or automatic retry.
-        api.get("/integrations/qoyod/header-count", { signal: controller.signal }).then(({ data }) => {
-            if (!controller.signal.aborted && active.current === session) {
-                setState({ ownerId, summary: validSummary(data.local_summary) ? data.local_summary : null, error: "", busy: false });
-            }
-        }).catch(() => {
-            if (!controller.signal.aborted && active.current === session)
-                setState({ ownerId, summary: null, error: "تعذر قراءة آخر عدد محفوظ", busy: false });
-        });
-        return () => { active.current = null; request.current?.abort(); controller.abort(); };
+        const loadSaved = () => {
+            request.current?.abort();
+            const controller = new AbortController();
+            request.current = controller;
+            // One saved-count request on mount. No timers, provider sync,
+            // visibility refresh, route refresh or automatic retry.
+            api.get("/integrations/qoyod/header-count", { signal: controller.signal }).then(({ data }) => {
+                if (!controller.signal.aborted && active.current === session) {
+                    setState({ ownerId, summary: validSummary(data.local_summary) ? data.local_summary : null, error: "", busy: false });
+                }
+            }).catch(() => {
+                if (!controller.signal.aborted && active.current === session)
+                    setState({ ownerId, summary: null, error: "تعذر قراءة آخر عدد محفوظ", busy: false });
+            });
+        };
+        loadSaved();
+        window.addEventListener("qoyod-comparison-published", loadSaved);
+        return () => {
+            window.removeEventListener("qoyod-comparison-published", loadSaved);
+            active.current = null;
+            request.current?.abort();
+        };
     }, [ownerId]);
 
     const refresh = async () => {
@@ -72,12 +81,20 @@ export default function QoyodUnsentHeaderAlert() {
                     قيود: المتبقي <span data-testid="qoyod-unsent-header-alert-count">{summary.count.toLocaleString("ar-SA")}</span> طلبًا {summary.source === "reconciliation_snapshot"
                         ? "حسب آخر مطابقة شاملة في تاريخها · يشمل المحجوز والدفع عند الاستلام"
                         : "كتقدير محلي حسب الفواتير المحفوظة في ميزان"}
+                    {summary.source === "reconciliation_snapshot" && (
+                        <span className="mr-2 text-xs">
+                            {summary.breakdown_unavailable ? "تعذّر تأكيد توزيع الإجمالي" :
+                                Number.isInteger(summary.confirmed_absent) && Number.isInteger(summary.verification_required) && summary.verification_required > 0
+                                    ? <>تأكّد غياب الفاتورة عن {summary.confirmed_absent.toLocaleString("ar-SA")} · يحتاج تحققًا {summary.verification_required.toLocaleString("ar-SA")}</>
+                                    : null}
+                        </span>
+                    )}
                     <span className="mr-2 text-xs">نطاق الحساب: {summary.from_date && summary.to_date
                         ? <span dir="ltr">{summary.from_date} – {summary.to_date}</span>
                         : "غير محفوظ؛ حدّث العدد لمعرفة بداية الاحتساب"}</span>
                     <span className="mr-2 text-xs">آخر حساب: {dateLabel(summary.updated_at)} {summary.source === "local_invoice_mirror" && <>· آخر مزامنة للفواتير: {dateLabel(summary.latest_invoice_sync_at)}</>}</span>
                 </> : "قيود: لم يُحسب العدد بعد؛ اضغط تحديث العدد"}
-                <span className="mr-2 text-xs">تحديث يدوي فقط من النتائج المحفوظة · لا يجلب فواتير من قيود</span>
+                <span className="mr-2 text-xs">يعرض النتيجة المحفوظة · لا يجلب فواتير من قيود</span>
                 {error && <span className="mr-2 text-xs" data-testid="qoyod-summary-error">{error}</span>}
             </div>
             <button onClick={refresh} disabled={busy} className="rounded border px-3 py-1.5 text-xs font-bold">{busy ? "جارٍ حساب العدد…" : "تحديث العدد"}</button>
