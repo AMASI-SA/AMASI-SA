@@ -30,6 +30,8 @@ from __future__ import annotations
 import asyncio
 
 from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from integrations.qoyod.payment_methods import is_cod_family
 from typing import Any, Optional
 
 from integrations.qoyod.eligible_orders import (
@@ -301,8 +303,98 @@ async def _has_marker_in_inbox(
     )
 
 
+def _decimal_money(value):
+    if isinstance(value, dict):
+        value = value.get("amount")
+    if value in (None, "") or isinstance(value, bool):
+        return None
+    try:
+        value = Decimal(str(value))
+        return value if value.is_finite() else None
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+
+
 def _fmt(v):
-    return None if v is None else round(float(v), 2)
+    value = _decimal_money(v)
+    try:
+        return float(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) if value is not None else None
+    except (InvalidOperation, OverflowError):
+        return None
+
+
+def _currency(value):
+    if isinstance(value, dict):
+        value = value.get("code") or value.get("currency") or value.get("value")
+    return str(value or "").strip().upper()
+
+
+def _verified_fx_total(node, *, reference, currency, original_total):
+    """Only historical, exact-reference Salla FX with the same native total."""
+    if not isinstance(node, dict):
+        return None
+    ref = node.get("reference_id") or node.get("order_number") or node.get("reference")
+    if str(ref or "") != reference:
+        return None
+    exchange = node.get("exchange_rate")
+    amounts = node.get("amounts")
+    if not isinstance(exchange, dict) or not isinstance(amounts, dict):
+        return None
+    native = amounts.get("total")
+    source_total = _decimal_money(native)
+    if source_total is None or source_total != _decimal_money(original_total) or source_total <= 0:
+        return None
+    declared = _currency(native.get("currency")) if isinstance(native, dict) else ""
+    if any(value and value != currency for value in (declared, _currency(node.get("currency")))):
+        return None
+    rate = _decimal_money(exchange.get("rate"))
+    if rate is None or rate <= 0 or _currency(exchange.get("base_currency")) != "SAR" or _currency(exchange.get("exchange_currency")) != currency:
+        return None
+    try:
+        return (source_total * rate).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    except InvalidOperation:
+        return None
+
+
+async def _saved_foreign_totals(db, *, orders, invoice_references, marker_user_ids):
+    """Read only narrow historical Salla FX facts for existing non-COD invoices."""
+    foreign = {ref: row for ref, row in orders.items()
+               if ref in invoice_references
+               and _currency(row.get("currency")) in {"KWD", "AED", "BHD", "OMR", "QAR"}
+               and not is_cod_family(row.get("payment_method_native") or row.get("payment_method"))}
+    if not foreign:
+        return {}
+    from integrations.qoyod_manual.send import _iter_order_payload_nodes
+    prefixes = ("raw_payload", "adapted_payload")
+    paths = ("", ".data", ".order", ".data.order", ".data.data", ".payload", ".payload.data")
+    fields = ("reference_id", "order_number", "reference", "currency", "amounts.total", "exchange_rate")
+    projection = {"_id": 0, "salla_order_number": 1}
+    projection.update({prefix + path + "." + field: 1
+                       for prefix in prefixes for path in paths for field in fields})
+    values = {}
+    refs = list(foreign)
+    for offset in range(0, len(refs), 100):
+        cursor = db.integration_inbox.find(
+            {"user_id": {"$in": marker_user_ids},
+             "salla_order_number": {"$in": refs[offset:offset + 100]}}, projection)
+        if hasattr(cursor, "batch_size"):
+            cursor = cursor.batch_size(100)
+        async for event in cursor:
+            ref = str(event.get("salla_order_number") or "")
+            order = foreign.get(ref)
+            if order is None:
+                continue
+            for prefix in prefixes:
+                for node in _iter_order_payload_nodes(event.get(prefix)):
+                    total = _verified_fx_total(node, reference=ref,
+                        currency=_currency(order.get("currency")),
+                        original_total=order.get("total_amount"))
+                    if total is not None:
+                        values.setdefault(ref, set()).add(total)
+        await asyncio.sleep(0)
+    # Conflicting historical conversions are unresolved, never a match.
+    return {ref: float(next(iter(totals))) for ref, totals in values.items() if len(totals) == 1}
+
 
 
 def _invoice_row_in_range(inv: dict, *, start: date, end: date) -> bool:
@@ -400,6 +492,9 @@ async def run_reconciliation_v2(
         if proof["order_number"] in local_inv
     }
 
+    foreign_totals = await _saved_foreign_totals(
+        db, orders=unified, invoice_references=local_inv,
+        marker_user_ids=marker_user_ids)
     counts: dict[str, int] = {k: 0 for k in _ALL_STATUSES}
     rows: list[dict] = []
     claimed_refs: set[str] = set()
@@ -419,6 +514,7 @@ async def run_reconciliation_v2(
             "salla_status":     salla_status,
             "customer_name":    customer,
             "salla_total":      salla_total,
+            "salla_currency":   _currency(u.get("currency")) or None,
             "qoyod_invoice_id": None,
             "invoice_number":   None,
             "qoyod_date":       None,
@@ -496,25 +592,29 @@ async def run_reconciliation_v2(
                                   "repair-recon-markers")})
             continue
 
+        cod = is_cod_family(u.get("payment_method_native") or u.get("payment_method"))
+        currency = base["salla_currency"]
+        comparison_total = salla_total if currency == "SAR" or cod else foreign_totals.get(on)
+        if not cod:
+            base["salla_total_sar"] = comparison_total
         diff = None
-        if salla_total is not None and qoyod_total is not None:
-            diff = round(salla_total - qoyod_total, 2)
+        if comparison_total is not None and qoyod_total is not None:
+            diff = round(comparison_total - qoyod_total, 2)
 
-        if diff is None or abs(diff) <= _TOLERANCE:
+        if (diff is not None and abs(diff) <= _TOLERANCE) or (cod and diff is None):
             counts[MATCHED] += 1
-            note = "مطابق تماماً" if diff is not None else \
-                "مطابق (المبلغ غير محدد)"
+            note = "مطابق تماماً" if diff is not None else "مطابق (المبلغ غير محدد)"
             rows.append({**base, "match": MATCHED, "note": note,
                          "difference": diff})
         else:
             counts[AMOUNT_MISMATCH] += 1
-            rows.append({
-                **base,
-                "match": AMOUNT_MISMATCH,
-                "difference": diff,
-                "note": (f"فرق {diff:+.2f} ريال بين سلة وقيود — "
-                         "يحتاج مراجعة"),
-            })
+            if diff is None:
+                note = ("المبلغ أو دليل سعر صرف سلة التاريخي غير مكتمل؛ "
+                        "لا يمكن إثبات فرق بالريال، يحتاج مراجعة")
+            else:
+                note = f"فرق {diff:+.2f} ريال بين سلة وقيود — يحتاج مراجعة"
+            rows.append({**base, "match": AMOUNT_MISMATCH,
+                         "difference": diff, "note": note})
 
     # قيود invoices that had NO matching Salla order eligible.
     for ref, inv in local_inv.items():
