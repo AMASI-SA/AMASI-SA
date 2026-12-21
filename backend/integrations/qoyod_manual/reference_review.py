@@ -1,0 +1,130 @@
+"""One owner-reviewed, prepaid-only recovery of a failed invoice GET.
+
+The quarantine stays open during execution. Never convert an interrupted
+attempt, product failure, partial payment or an old lock into authorization.
+"""
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+
+
+class ReviewRequired(Exception):
+    pass
+
+
+def reference_failure(error):
+    detail = error.get("detail") if isinstance(error, dict) else None
+    return (isinstance(detail, dict) and error.get("code") == "qoyod_http_error"
+            and detail.get("endpoint") == "GET /invoices"
+            and type(detail.get("status_code")) is int and detail["status_code"] == 404)
+
+
+def evidence(hold, lock, number):
+    run = hold.get("run_id") if isinstance(hold, dict) else None
+    if not (isinstance(hold, dict) and isinstance(lock, dict) and isinstance(run, str) and run.startswith("qoyod-auto-")
+            and hold.get("_id") == f"main:{number}" and hold.get("status") == "open"
+            and reference_failure(hold) and lock and lock.get("status") == "failed"
+            and lock.get("actor") == f"auto-plan-b:{run}"
+            and lock.get("lock_id") and reference_failure(lock.get("last_error"))
+            and isinstance(hold.get("last_seen_at"), datetime)
+            and isinstance(lock.get("finished_at"), datetime)
+            and not hold.get("last_manual_retry_at") and not hold.get("last_manual_retry_error")
+            and not hold.get("manual_retry_attempt_count") and not hold.get("resolved_at")):
+        raise ReviewRequired()
+    for row in (hold, lock):
+        if (row.get("user_id") != "main" or row.get("order_number") != number
+                or any(row.get(key) for key in (
+                    "manual_qoyod_invoice_id", "manual_qoyod_payment_id",
+                    "resolved_invoice_id", "resolved_payment_id", "qoyod_invoice_id"))):
+            raise ReviewRequired()
+    return {"hold_id": hold["_id"], "run_id": run, "last_seen_at": hold["last_seen_at"],
+            "lock_id": lock["lock_id"]}
+
+
+async def require_idle(db):
+    if not await db.qoyod_auto_cycles.find_one({
+            "_id": "main", "status": "idle", "phase": "complete",
+            "manual_requested": {"$ne": True}}, {"_id": 1}):
+        raise ReviewRequired()
+
+
+async def inspect_failure(db, number):
+    await require_idle(db)
+    match = {"user_id": "main", "order_number": number}
+    hold = await db.qoyod_manual_auto_quarantines.find_one(
+        {**match, "_id": f"main:{number}"})
+    lock = await db.qoyod_manual_send_locks.find_one(match)
+    return evidence(hold, lock, number)
+
+
+def same_hold(proof):
+    return {"_id": proof["hold_id"], "user_id": "main", "status": "open",
+            "run_id": proof["run_id"], "last_seen_at": proof["last_seen_at"],
+            "code": "qoyod_http_error", "detail.endpoint": "GET /invoices",
+            "detail.status_code": 404, "last_manual_retry_at": None,
+            "last_manual_retry_error": None, "resolved_at": None}
+
+
+async def check_hold(db, proof):
+    await require_idle(db)
+    if not await db.qoyod_manual_auto_quarantines.find_one(same_hold(proof), {"_id": 1}):
+        raise ReviewRequired()
+
+
+def validate_payment(result, number):
+    if (result.get("ok") is not True or result.get("read_only") is not True
+            or str(result.get("order_number")) != number or result.get("outcome") != "ready"
+            or result.get("code") == "qoyod_preflight_deferred_to_sender_projection"):
+        raise ReviewRequired()
+    try:
+        total = Decimal(str(result.get("total_amount")))
+    except InvalidOperation as exc:
+        raise ReviewRequired() from exc
+    if not total.is_finite() or total <= 0:
+        raise ReviewRequired()
+    return str(total)
+
+
+async def recover(db, row, actor):
+    from .auto_send import _refresh_and_verify_salla_status
+    from .payment_recheck import recheck_payment_read_only
+    from .send import manual_send_one, ManualSendRefused, _check_prepaid_scope
+
+    number, owner = row["order_number"], row["orders_user_id"]
+    proof = row["reference_failure"]
+    if await inspect_failure(db, number) != proof:
+        raise ReviewRequired()
+    payment = await recheck_payment_read_only(
+        db, orders_user_id=owner, order_number=number, qoyod_user_id="main")
+    total = validate_payment(payment, number)
+    method = payment.get("payment_method")
+    _check_prepaid_scope(True, method, method)
+    eligible, _ = await _refresh_and_verify_salla_status(
+        db, orders_user_id=owner, order_number=number)
+    if not eligible or await inspect_failure(db, number) != proof:
+        raise ReviewRequired()
+    try:
+        result = await manual_send_one(
+            db, user_id="main", orders_user_id=owner, order_number=number,
+            actor=actor, prepaid_only=True, recovery_expected_total=total,
+            expected_failed_lock=proof["lock_id"])
+    except ManualSendRefused as exc:
+        # Even an existing invoice isn't a confirmed paid recovery.
+        raise ReviewRequired() from exc
+    invoice, payment_id = result.get("invoice_id"), result.get("payment_id")
+    if (not result.get("ok") or result.get("invoice_only")
+            or str(result.get("order_number")) != number
+            or not all(str(v).isascii() and str(v).isdigit() and int(v) > 0
+                       for v in (invoice, payment_id))):
+        raise ReviewRequired()
+    lock = await db.qoyod_manual_send_locks.find_one({
+        "user_id": "main", "order_number": number, "actor": actor, "status": "succeeded"})
+    if (not lock or str(lock.get("manual_qoyod_invoice_id")) != str(invoice)
+            or str(lock.get("manual_qoyod_payment_id")) != str(payment_id)):
+        raise ReviewRequired()
+    changed = await db.qoyod_manual_auto_quarantines.update_one(
+        same_hold(proof), {"$set": {"status": "resolved", "resolved_by": actor,
+            "resolved_at": datetime.now(timezone.utc), "resolution": "verified_prepaid_reference",
+            "resolved_invoice_id": invoice, "resolved_payment_id": payment_id}})
+    if changed.matched_count != 1:
+        raise ReviewRequired()
+    return result

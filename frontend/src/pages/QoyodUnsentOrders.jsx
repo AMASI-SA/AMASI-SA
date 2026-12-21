@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { reviewReferences } from "../lib/qoyodReferenceReview";
 import api from "../lib/api";
 import {
   QOYOD_MANUAL_BATCH_LIMIT, sendQoyodManualBatch, sendQoyodManualJob,
@@ -39,6 +40,10 @@ export default function QoyodUnsentOrders() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState(verifiedMode ? "الكل" : "لم يُرسل");
   const [prepaidOnly, setPrepaidOnly] = useState(false);
+  const [reviewInput, setReviewInput] = useState("");
+  const [reviewPlan, setReviewPlan] = useState(null);
+  const [reviewLog, setReviewLog] = useState([]);
+  const reviewed = useRef(new Set());
   const [days, setDays] = useState(30);
   const [error, setError] = useState(null);
   const [sallaStatus, setSallaStatus] = useState("");
@@ -175,6 +180,39 @@ export default function QoyodUnsentOrders() {
       setPaymentCheckResults([...collected]);
     }
     setPaymentCheckRunning(false);
+  };
+
+  const references = prepaidOnly ? reviewReferences(data) : [];
+  const requested = [...new Set(reviewInput.trim().split(/[\s,،]+/).filter(Boolean))];
+  const canReview = requested.length > 0 && requested.length <= 3
+    && requested.every(n => references.includes(n) && !reviewed.current.has(n));
+  const confirmReferences = async () => {
+    if (!canReview || reviewPlan?.source !== data || !prepaidOnly
+        || reviewPlan.numbers.join() !== requested.join()
+        || !requested.every(n => reviewReferences(data).includes(n))) return;
+    const controller = beginSendFlow();
+    if (!controller) return;
+    setRecoveryRunning(true);
+    setReviewPlan(null);
+    setReviewInput("");
+    requested.forEach(n => reviewed.current.add(n));
+    try {
+      await sendQoyodManualBatch(requested, {
+        prepaidOnly: true, reviewReference: true, signal: controller.signal,
+        onProgress: job => showSendProgress(job, false),
+        onResult: ({ orderNumber, status, value }) => {
+          const paid = status === "fulfilled" && value?.invoice_id && value?.payment_id;
+          setReviewLog(old => [...old, paid
+            ? `${orderNumber} — فاتورة ${value.invoice_id} وسند ${value.payment_id}`
+            : `${orderNumber} — يلزم فحص السجل قبل أي إجراء آخر`]);
+        },
+      });
+    } catch {
+      setError("تعذرت متابعة المراجعة. تحقق من السجل ولا تكرر المحاولة.");
+    } finally {
+      finishSendFlow(controller);
+      if (!controller.signal.aborted) setRecoveryRunning(false);
+    }
   };
 
   const runRecoveryBatch = async () => {
@@ -382,6 +420,8 @@ export default function QoyodUnsentOrders() {
           {!verifiedMode && <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={prepaidOnly} disabled={sendFlowBusy || loading || paymentCheckRunning}
               onChange={(event) => {
+                setReviewPlan(null);
+                setReviewInput("");
                 setPrepaidOnly(event.target.checked);
                 setTab("لم يُرسل");
                 setData(null);
@@ -432,6 +472,19 @@ export default function QoyodUnsentOrders() {
       {diagnosisOrder && <QoyodTotalsDiagnosis key={diagnosisOrder}
         orderNumber={diagnosisOrder} onClose={() => setDiagnosisOrder(null)} />}
 
+      {prepaidOnly && references.length > 0 && <section className="rounded-lg border p-4 space-y-2">
+        <h2 className="font-bold">مراجعة فشل البحث عن مرجع الفاتورة (404)</h2>
+        <p>مرشحة للمراجعة فقط ({references.length}). اختر حتى ثلاثة أرقام من المطابقة الحالية. سيُفحص الدفع والمرجع مباشرة لكل طلب، ويبقى الحجز حتى ثبوت الفاتورة والسداد.</p>
+        <details><summary>عرض الأرقام</summary><p dir="ltr">{references.join(", ")}</p></details>
+        <input dir="ltr" className="border p-2" aria-label="أرقام مراجعة المرجع" value={reviewInput}
+          disabled={sendFlowBusy} onChange={event => { setReviewInput(event.target.value); setReviewPlan(null); }} />
+        {reviewPlan?.source === data
+          ? <button disabled={!canReview || sendFlowBusy || loading || paymentCheckRunning}
+              onClick={confirmReferences}>تأكيد فحص وإرسال المؤهل فقط من {reviewPlan.numbers.join("، ")}</button>
+          : <button disabled={!canReview || sendFlowBusy || loading || paymentCheckRunning}
+              onClick={() => setReviewPlan({ source: data, numbers: requested })}>مراجعة الأرقام دون إرسال</button>}
+      </section>}
+      {reviewLog.map(line => <p key={line} role="status">{line}</p>)}
       {prepaidOnly && data && <div className="text-sm font-bold">
         الطلبات المعروضة بعد استبعاد الدفع عند الاستلام وطرق الدفع غير المعروفة والمحاولات التي تتطلب إعادة منفصلة {scopedOrders.length}
         {data.truncated && " · الفحص المعروض جزئي"}

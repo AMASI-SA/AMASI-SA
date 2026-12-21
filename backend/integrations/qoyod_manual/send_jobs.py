@@ -86,7 +86,7 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None):
     order_number = str(order_number).strip()
     if not order_number or len(order_number) > 80:
         raise HTTPException(422, "invalid_order_number")
-    if operation not in {"send", "retry", "send_prepaid"}:
+    if operation not in {"send", "retry", "send_prepaid", "review_reference"}:
         raise ValueError("invalid_manual_send_operation")
     request_id = str(request_id or "legacy").strip()
     if not request_id or len(request_id) > 128:
@@ -97,6 +97,17 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None):
            "order_number": order_number, "operation": operation,
            "request_id": request_id, "status": "queued", "created_at": now,
            "generation": uuid.uuid4().hex}
+    if operation == "review_reference":
+        from .reference_review import inspect_failure, ReviewRequired
+        if request_id == "legacy" or not order_number.isascii() or not order_number.isdigit():
+            raise HTTPException(422, "invalid_reference_review")
+        if await db.qoyod_manual_send_jobs.find_one(
+                {"user_id": "main", "order_number": order_number}, {"_id": 1}):
+            raise HTTPException(409, "review_existing_attempt")
+        try:
+            row["reference_failure"] = await inspect_failure(db, order_number)
+        except ReviewRequired as exc:
+            raise HTTPException(409, "reference_review_not_proven") from exc
     try:
         await db.qoyod_manual_send_jobs.insert_one(row)
         return _public(row)
@@ -105,7 +116,8 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None):
     # A new explicit send/retry may rearm a definite pre-write refusal. Such
     # a refusal can precede failure metadata, so the UI may still use /send.
     # Same-key replays, unknown work and completed sends never rearm here.
-    if (request_id != "legacy"
+    if (operation != "review_reference" and existing.get("operation") != "review_reference"
+            and request_id != "legacy"
             and existing["status"] == "refused"
             and request_id != existing.get("request_id")):
         restarted = await db.qoyod_manual_send_jobs.find_one_and_update(
@@ -164,6 +176,13 @@ async def execute_send(db, row):
     # from an old inbox row by itself. Projection is local after the single
     # authoritative Salla refresh performed below or by failed_retry.
     from integrations.qoyod_manual import auto_send
+    if row["operation"] == "review_reference":
+        from .reference_review import recover, ReviewRequired
+        try:
+            return await recover(db, row, actor)
+        except ReviewRequired as exc:
+            raise ManualSendRefused("reference_review_required",
+                "يلزم التحقق من الحجز والفاتورة والسداد دون إعادة الإرسال") from exc
     if row["operation"] == "retry":
         from integrations.qoyod_manual.failed_retry import retry_failed_order
         return await retry_failed_order(db, orders_user_id=row["orders_user_id"],
@@ -188,6 +207,10 @@ async def execute_send(db, row):
 
 async def _hold_unknown(db, row):
     """Do not release invoice locks or reopen a newer operator resolution."""
+    if row.get("operation") == "review_reference":
+        # An original hold already exists. Never overwrite its evidence or
+        # reopen a concurrent resolution. The terminal job blocks any replay.
+        return
     at = row.get("started_at") or row["created_at"]
     selector = {"_id": f"main:{row['order_number']}"}
     old = await db.qoyod_manual_auto_quarantines.find_one(selector)
@@ -275,6 +298,9 @@ async def _run_with_runner(db, token, *, executor=None):
     lease_lost = asyncio.Event()
 
     async def before_write():
+        if row.get("operation") == "review_reference":
+            from .reference_review import check_hold
+            await check_hold(db, row["reference_failure"])
         if not await runner_lease.is_current(db, token):
             raise RuntimeError("manual_runner_lease_lost")
         if not await db.qoyod_manual_send_jobs.find_one(

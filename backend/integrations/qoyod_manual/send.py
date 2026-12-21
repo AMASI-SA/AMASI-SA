@@ -1037,7 +1037,7 @@ def _to_int(v: Any) -> Optional[int]:
 
 
 async def _acquire_lock(db, *, user_id: str, order_number: str,
-                        actor: str) -> str:
+                        actor: str, expected_failed_lock: Optional[str] = None) -> str:
     """G1 — atomic idempotency lock.
 
     Uses `findOneAndUpdate` with $setOnInsert so only ONE concurrent
@@ -1056,6 +1056,13 @@ async def _acquire_lock(db, *, user_id: str, order_number: str,
     now = datetime.now(timezone.utc)
     existing = await coll.find_one(
         {"order_number": order_number, "user_id": user_id})
+    if expected_failed_lock is not None and (
+            not existing or not expected_failed_lock
+            or existing.get("lock_id") != expected_failed_lock
+            or existing.get("status") != "failed"
+            or existing.get("manual_qoyod_invoice_id")
+            or existing.get("manual_qoyod_payment_id")):
+        raise ManualSendRefused("recovery_live_facts_changed", "تغير سجل المحاولة السابقة")
     if existing:
         status = str(existing.get("status") or "")
         # `already_sent` here mirrors the inbox-level guard in
@@ -1096,7 +1103,10 @@ async def _acquire_lock(db, *, user_id: str, order_number: str,
         # Reset failed / stale-in_progress locks in place.
         acquired = await coll.update_one(
             {"order_number": order_number, "user_id": user_id,
-             "lock_id": existing.get('lock_id'), 'status': existing.get('status')},
+             "lock_id": existing.get('lock_id'), 'status': existing.get('status'),
+             **({"last_error": existing.get("last_error"),
+                 "manual_qoyod_invoice_id": None, "manual_qoyod_payment_id": None}
+                if expected_failed_lock is not None else {})},
             {"$set": {"status": "in_progress", "lock_id": lock_id,
                        "started_at": now, "actor": actor,
                        "last_error": None}})
@@ -2595,6 +2605,7 @@ async def manual_send_one(
     allow_missing_salla_order_date: bool = False,
     allow_historical_positive_total: bool = False,
     recovery_expected_total: Optional[str] = None,
+    expected_failed_lock: Optional[str] = None,
 ) -> dict:
     """Push a single Salla order to Qoyod using the 4-step manual path.
 
@@ -2775,6 +2786,9 @@ async def manual_send_one(
     _assert_sar_currency(canon)
     resolved_total = _money_decimal(canon.get("total_amount"))
     salla_total = _q2(resolved_total) if resolved_total is not None else 0.0
+    if expected_failed_lock is not None and (
+            not prepaid_only or recovery_expected_total is None or manual_pay_id_existing):
+        raise ManualSendRefused("recovery_live_facts_changed", "يلزم التحقق من سجل السداد")
     if recovery_expected_total is not None:
         if (manual_inv_id_existing or is_cod_family(payment_method)
                 or _money_decimal(recovery_expected_total) != _money_decimal(salla_total)):
@@ -2908,7 +2922,8 @@ async def manual_send_one(
 
     # ── Guard G1b — atomic idempotency lock ────────────────────────
     lock_id = await _acquire_lock(
-        db, user_id=user_id, order_number=str(order_number), actor=actor)
+        db, user_id=user_id, order_number=str(order_number), actor=actor,
+        **({"expected_failed_lock": expected_failed_lock} if expected_failed_lock is not None else {}))
 
     # ── Payment-only retry branch (2026-07-09) ─────────────────────
     # If Plan B previously created an invoice (`manual_qoyod_invoice_id`

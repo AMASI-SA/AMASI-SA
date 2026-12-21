@@ -1,0 +1,130 @@
+"""Synthetic cases only. No provider or production database calls."""
+import unittest
+from datetime import datetime, timezone
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
+
+from integrations.qoyod_manual import reference_review as review
+
+
+class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        now = datetime.now(timezone.utc)
+        error = dict(code="qoyod_http_error", detail=dict(endpoint="GET /invoices", status_code=404))
+        self.hold = dict(**error, _id="main:123", user_id="main", order_number="123",
+                         run_id="qoyod-auto-test", last_seen_at=now, status="open")
+        self.lock = dict(lock_id="l", actor="auto-plan-b:qoyod-auto-test", status="failed",
+                         last_error=error, finished_at=now, user_id="main", order_number="123")
+        self.payment = dict(ok=True, read_only=True, order_number="123", outcome="ready",
+                            total_amount="11.25", payment_method="mada")
+
+    def test_paired_evidence(self):
+        proof = review.evidence(self.hold, self.lock, "123")
+        self.assertEqual(proof["lock_id"], "l")
+        self.assertEqual(review.same_hold(proof)["last_seen_at"], self.hold["last_seen_at"])
+
+    def test_ambiguous_and_previously_attempted_are_blocked(self):
+        for patch in [dict(status="resolved"), dict(code="automatic_run_interrupted"),
+                      dict(code="manual_job_outcome_unknown"), dict(manual_retry_attempt_count=1),
+                      dict(last_manual_retry_error={"code": "unknown"}), dict(user_id="other"),
+                      dict(run_id="qoyod-auto-other"), dict(order_number="124")]:
+            with self.subTest(patch=patch), self.assertRaises(review.ReviewRequired):
+                review.evidence({**self.hold, **patch}, self.lock, "123")
+
+    def test_partial_and_active_locks_block(self):
+        for patch in [dict(status="in_progress"), dict(status="partial_payment_failed"),
+                      dict(status="succeeded"), dict(manual_qoyod_invoice_id=42),
+                      dict(manual_qoyod_payment_id=7), dict(lock_id=None), dict(last_error={})]:
+            with self.subTest(patch=patch), self.assertRaises(review.ReviewRequired):
+                review.evidence(self.hold, {**self.lock, **patch}, "123")
+
+    def test_get_only(self):
+        for endpoint, status in [("GET /products", 404), ("POST /invoices", 404),
+                                 ("GET /invoices", "404"), ("GET /invoices", 500)]:
+            with self.subTest(endpoint=endpoint, status=status), self.assertRaises(review.ReviewRequired):
+                review.evidence(dict(self.hold, detail=dict(endpoint=endpoint, status_code=status)),
+                                self.lock, "123")
+
+    def test_amount_and_identity(self):
+        self.assertEqual(review.validate_payment(self.payment, "123"), "11.25")
+        for patch in [dict(total_amount=x) for x in (0, -1, "NaN", None, "Infinity")] + [
+                dict(outcome="review"), dict(order_number="321"), dict(read_only=False),
+                dict(code="qoyod_preflight_deferred_to_sender_projection")]:
+            with self.subTest(patch=patch), self.assertRaises(review.ReviewRequired):
+                review.validate_payment(dict(self.payment, **patch), "123")
+
+    async def test_no_cycle_evidence(self):
+        db = SimpleNamespace(qoyod_auto_cycles=SimpleNamespace(find_one=AsyncMock(return_value=None)))
+        with self.assertRaises(review.ReviewRequired):
+            await review.inspect_failure(db, "123")
+
+    async def test_changed_hold_prevents_write(self):
+        db = SimpleNamespace(qoyod_auto_cycles=SimpleNamespace(find_one=AsyncMock(return_value={"_id": "main"})),
+                             qoyod_manual_auto_quarantines=SimpleNamespace(find_one=AsyncMock(return_value=None)))
+        with self.assertRaises(review.ReviewRequired):
+            await review.check_hold(db, review.evidence(self.hold, self.lock, "123"))
+
+    async def run_recovery(self, *, payment_id=19, saved_payment="19", previous=None,
+                           method="mada", refresh=True, matched=1):
+        proof = review.evidence(self.hold, self.lock, "123")
+        self.sender = AsyncMock(return_value=dict(ok=True, order_number="123",
+                                                 invoice_id=18, payment_id=payment_id))
+        self.update = AsyncMock(return_value=SimpleNamespace(matched_count=matched))
+        lock = dict(manual_qoyod_invoice_id="18", manual_qoyod_payment_id=saved_payment)
+        db = SimpleNamespace(
+            qoyod_manual_send_locks=SimpleNamespace(find_one=AsyncMock(return_value=lock)),
+            qoyod_manual_auto_quarantines=SimpleNamespace(update_one=self.update))
+        row = dict(order_number="123", orders_user_id="owner", reference_failure=proof)
+        class Refused(Exception):
+            pass
+
+        def scope(enabled, projected, resolved):
+            if not enabled or projected != "mada" or resolved != "mada":
+                raise Refused()
+
+        prefix = review.__package__ + "."
+        modules = {
+            prefix + "send": SimpleNamespace(
+                manual_send_one=self.sender, ManualSendRefused=Refused, _check_prepaid_scope=scope),
+            prefix + "auto_send": SimpleNamespace(
+                _refresh_and_verify_salla_status=AsyncMock(return_value=(refresh, {}))),
+            prefix + "payment_recheck": SimpleNamespace(
+                recheck_payment_read_only=AsyncMock(return_value=dict(self.payment, payment_method=method))),
+        }
+        with patch.dict("sys.modules", modules), patch.object(
+                review, "inspect_failure", AsyncMock(side_effect=[proof, previous or proof])):
+            try:
+                return await review.recover(db, row, "reviewer")
+            except Refused as exc:
+                raise review.ReviewRequired() from exc
+
+    async def test_success_only_after_matched_receipt(self):
+        result = await self.run_recovery()
+        self.assertEqual(result["payment_id"], 19)
+        self.sender.assert_awaited_once()
+        args = self.sender.await_args.kwargs
+        self.assertIs(args["prepaid_only"], True)
+        self.assertEqual(args["expected_failed_lock"], "l")
+        self.assertEqual(args["recovery_expected_total"], "11.25")
+        self.update.assert_awaited_once()
+        self.assertEqual(self.update.await_args.args[0]["status"], "open")
+        self.assertEqual(self.update.await_args.args[1]["$set"]["status"], "resolved")
+
+    async def test_changed_or_unpaid_never_sent(self):
+        for options in (dict(previous={"lock_id": "new"}), dict(refresh=False),
+                        dict(method="cod"), dict(method="unknown")):
+            with self.subTest(options=options), self.assertRaises(review.ReviewRequired):
+                await self.run_recovery(**options)
+            self.sender.assert_not_awaited()
+            self.update.assert_not_awaited()
+
+    async def test_missing_or_different_receipt_keeps_hold(self):
+        for options in (dict(payment_id=None), dict(saved_payment="21")):
+            with self.subTest(options=options), self.assertRaises(review.ReviewRequired):
+                await self.run_recovery(**options)
+            self.update.assert_not_awaited()
+
+    async def test_resolution_race_is_not_success(self):
+        with self.assertRaises(review.ReviewRequired):
+            await self.run_recovery(matched=0)
+        self.sender.assert_awaited_once()

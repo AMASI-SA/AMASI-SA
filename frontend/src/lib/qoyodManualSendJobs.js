@@ -64,13 +64,14 @@ function pendingFailure() {
 }
 
 export async function sendQoyodManualJob(order, {
-  prepaidOnly = false, retry = false, signal, onProgress, maxWaitMs = 16 * 60 * 1000,
+  reviewReference = false, prepaidOnly = false, retry = false, signal, onProgress, maxWaitMs = 16 * 60 * 1000,
 } = {}) {
   if (signal?.aborted) throw abortError();
+  if (reviewReference && (!prepaidOnly || retry)) throw new Error("يلزم مسار مراجعة الدفع المسبق");
   let data;
   try {
     ({ data } = await api.post(
-      `${BASE}/${prepaidOnly ? "send-prepaid" : retry ? "retry-failed" : "send"}/${encodeURIComponent(order)}`,
+      `${BASE}/${prepaidOnly ? "send-prepaid" : retry ? "retry-failed" : "send"}/${encodeURIComponent(order)}${reviewReference ? "/review-reference" : ""}`,
       undefined,
       { headers: { "Idempotency-Key": requestKey(order) }, signal, timeout: 15000 },
     ));
@@ -85,6 +86,8 @@ export async function sendQoyodManualJob(order, {
     throw error;
   }
   if (signal?.aborted) throw abortError();
+  if (reviewReference && (data?.job?.operation !== "review_reference"
+      || String(data.job.order_number) !== String(order))) throw pendingFailure();
   // Accept a completed response from the prior backend during a rolling update.
   if (!data?.job && data && (data.ok === true || data.invoice_id || data.invoice_number)) {
     clearKey(order);
@@ -121,7 +124,7 @@ export async function sendQoyodManualJob(order, {
 // next submission need not wait for the browser to observe every prior result.
 // Each order retains the same durable job, refusal and unknown-outcome rules.
 export async function sendQoyodManualBatch(orderNumbers, {
-  signal, onProgress, onResult, maxWaitMs, retryOrderNumbers = [], prepaidOnly = false,
+  signal, onProgress, onResult, maxWaitMs, reviewReference = false, retryOrderNumbers = [], prepaidOnly = false,
 } = {}) {
   if (signal?.aborted) throw abortError();
   const orders = Array.from(new Set(orderNumbers
@@ -138,7 +141,7 @@ export async function sendQoyodManualBatch(orderNumbers, {
       let result;
       try {
         const value = await sendQoyodManualJob(orderNumber, {
-          prepaidOnly, retry: retryOrders.has(orderNumber), signal, onProgress, maxWaitMs,
+          ...(reviewReference ? { reviewReference: true } : {}), prepaidOnly, retry: retryOrders.has(orderNumber), signal, onProgress, maxWaitMs,
         });
         result = { orderNumber, status: "fulfilled", value };
       } catch (reason) {

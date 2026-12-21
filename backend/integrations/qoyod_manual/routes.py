@@ -209,6 +209,13 @@ def make_qoyod_manual_router(db, current_user) -> APIRouter:
                     "traceback_tail":    tb_text.splitlines()[-15:],
                 })
 
+    @router.post("/send-prepaid/{order_number}/review-reference", status_code=202)
+    async def review_reference(order_number: str, request: Request, user=Depends(current_user)):
+        from .send_jobs import enqueue
+        return await enqueue(db, user=user, order_number=order_number,
+                             operation="review_reference",
+                             request_id=request.headers.get("Idempotency-Key"))
+
     @router.post("/send-prepaid/{order_number}", status_code=202)
     async def send_prepaid(order_number: str, request: Request, user=Depends(current_user)):
         from .send_jobs import enqueue
