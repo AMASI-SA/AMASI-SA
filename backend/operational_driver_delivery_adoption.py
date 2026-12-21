@@ -8,7 +8,7 @@ from decimal import Decimal, InvalidOperation
 from zoneinfo import ZoneInfo
 
 from operational_balance_store import digest
-from operational_completed_shipping_admission import recorded_base_fee
+from operational_completed_shipping_admission import build_review_index, recorded_base_fee
 from operational_delivery_evidence import _instant, _text, is_store_delivery_carrier
 from operational_delivery_register import carrier_fields, order_status
 
@@ -16,6 +16,20 @@ PREFIX = 'owner_driver_delivery_adoption:'
 APPLIED = 'owner_driver_delivery_adoption_applied:'
 SCHEMA = 'operational_owner_driver_delivery_adoption_v1'
 RIYADH = ZoneInfo('Asia/Riyadh')
+
+
+def source_binding(source):
+    raw = (source.get('raw_by_source') or {}).get('salla_direct') or {}
+    return {**{k: source.get(k) for k in ('user_id', 'order_id', 'order_number', 'order_status',
+        'order_status_slug', 'salla_shipping_current', 'g47_salla_snapshot')},
+        'raw': {k: raw.get(k) for k in ('id', 'reference_id', 'order_number', 'status', 'date',
+            'created_at', 'order_date', 'updated_at', 'date_updated', 'currency', 'payment',
+            'payment_method', 'amounts', 'total', 'shipping', 'salla_shipping_current')}}
+
+
+def driver_binding(driver):
+    return {k: driver.get(k) for k in ('user_id', 'id', 'name', 'currency', 'status',
+        'active', 'is_active', 'deleted', 'is_deleted', 'archived', 'is_archived', 'deleted_at')}
 
 
 def fee_amount(value):
@@ -55,7 +69,9 @@ def candidate(state, source, driver, *, amount, created_from, as_of,
         raise ValueError('driver_adoption_order_identity_mismatch')
     if (driver.get('user_id') != owner or not _text(driver.get('id')) or not _text(driver.get('name'))
             or driver.get('status') not in (None, 'active') or driver.get('is_active') is False
-            or driver.get('deleted') or driver.get('archived') or driver.get('currency', 'SAR') != 'SAR'):
+            or driver.get('active') is False or any(driver.get(k) for k in
+                ('deleted', 'is_deleted', 'archived', 'is_archived', 'deleted_at'))
+            or driver.get('currency', 'SAR') != 'SAR'):
         raise ValueError('driver_adoption_driver_unavailable')
     watermark = source.get('g47_salla_snapshot') or {}
     if not isinstance(watermark, dict) or watermark.get('requires_authoritative_refresh'):
@@ -85,9 +101,15 @@ def candidate(state, source, driver, *, amount, created_from, as_of,
         raise ValueError('driver_adoption_existing_native_evidence')
     if recorded_base_fee(state, oid, review_index=review_index):
         raise ValueError('driver_adoption_fee_already_recorded')
+    index = review_index or build_review_index(state)
+    event = {'party_type': 'store_driver', 'party_id': str(driver['id']), 'currency': 'SAR'}
+    _, _, prior_hash, invalid = index.party_view(event)
+    if invalid:
+        raise ValueError('driver_adoption_prior_payout_review_required')
     return {'order_id': oid, 'order_number': number, 'order_created_at': created.isoformat(),
         'created_from': created_from, 'driver_id': str(driver['id']), 'driver_name': str(driver['name']),
-        'amount': fee_amount(amount), 'currency': 'SAR', 'source_hash': digest(source),
+        'amount': fee_amount(amount), 'currency': 'SAR', 'source_hash': digest(source_binding(source)),
+        'driver_hash': digest(driver_binding(driver)), 'opening_payout_hash': prior_hash,
         'source_carrier': current, 'source_status': 'delivered', 'collection_attested': False}
 
 
@@ -110,7 +132,7 @@ def validated(value, *, owner, started_at):
             or value.get('confirmed_by') != owner or value.get('started_at') != started_at
             or value.get('delivery_attested') is not True or value.get('fee_attested') is not True
             or value.get('collection_attested') is not False or value.get('currency') != 'SAR'
-            or any(not _text(value.get(key)) for key in ('id', 'order_id', 'order_number', 'driver_id', 'driver_name', 'source_hash', 'preview_hash'))
+            or any(not _text(value.get(key)) for key in ('id', 'order_id', 'order_number', 'driver_id', 'driver_name', 'source_hash', 'preview_hash', 'driver_hash', 'opening_payout_hash'))
             or value.get('seal') != digest({key: item for key, item in value.items() if key != 'seal'})
             or value.get('id') != digest([owner, started_at, value.get('order_id'), SCHEMA])
             or fee_amount(value.get('amount')) != value.get('amount')
@@ -121,7 +143,7 @@ def validated(value, *, owner, started_at):
     return value
 
 
-def approved_for_source(state, source, register, *, as_of, assignments=(), earnings=(), collections=(), review_index=None):
+def approved_for_source(state, source, register, *, as_of, drivers=(), assignments=(), earnings=(), collections=(), review_index=None):
     raw = (source.get('raw_by_source') or {}).get('salla_direct') or {}
     oid = str(raw.get('id') or '')
     value = state.get('engine', {}).get('facts', {}).get(PREFIX + oid)
@@ -144,10 +166,14 @@ def approved_for_source(state, source, register, *, as_of, assignments=(), earni
             raise ValueError('driver_adoption_native_evidence_appeared')
         return register, None
     # Recheck native claims and all money keys before admitting a pending fee.
-    checked = candidate(state, source, {'id': value['driver_id'], 'name': value['driver_name'], 'user_id': state['owner_id']},
+    matches = [d for d in drivers if d.get('id') == value['driver_id'] and d.get('user_id') == state['owner_id']]
+    if len(matches) != 1:
+        raise ValueError('driver_adoption_driver_unavailable')
+    checked = candidate(state, source, matches[0],
         amount=value['amount'], created_from=value['created_from'], as_of=as_of,
         assignments=assignments, earnings=earnings, collections=collections, review_index=review_index)
-    if any(checked[key] != value[key] for key in ('order_id', 'order_number', 'order_created_at')):
+    if any(checked[key] != value[key] for key in ('order_id', 'order_number', 'order_created_at',
+            'source_hash', 'driver_hash', 'opening_payout_hash')):
         raise ValueError('driver_adoption_source_changed')
     if register and register.get('party_id') not in (None, value['driver_id']):
         raise ValueError('driver_adoption_existing_assignment')

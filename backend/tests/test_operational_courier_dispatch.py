@@ -140,6 +140,23 @@ def test_default_delivered_contract_still_waits_for_delivery():
     assert delivered["engine"]["obligations"]["shipping:100:base_shipping"]["confirmed"] == "11.50"
 
 
+@pytest.mark.parametrize('status', ['under_review', 'pending_payment', 'in_progress', 'completed', 'out_for_delivery'])
+def test_unassigned_internal_order_without_earned_service_has_no_missing_earned_fee(status):
+    state, data = scenario(status=status)
+    source = data['unified_orders'][0]
+    source['raw_by_source']['salla_direct']['shipping'].update(company='مندوب الرياض', company_code='mandoob_riyadh')
+    source['salla_shipping_current'].update(company_name='مندوب الرياض', company_code='mandoob_riyadh')
+    result, sources = calculate(state, data)
+    assert not any(i['code'] == 'shipping_identity_or_rate_incomplete' for i in sources['issues'])
+    assert 'shipping:100:base_shipping' not in result['engine']['obligations']
+    assert result['movements'] == state['movements']
+    source['raw_by_source']['salla_direct']['status'] = 'delivered'
+    source['salla_shipping_current']['status'] = 'delivered'
+    delivered, fresh = calculate(result, data, LATER)
+    assert any(i['code'] == 'operational_delivery_driver_assignment_required' for i in fresh['issues'])
+    assert 'shipping:100:base_shipping' not in delivered['engine']['obligations']
+
+
 def test_a_later_delivered_contract_does_not_inherit_an_expired_dispatch_rule():
     state, data = scenario()
     next_version = deepcopy(state["courier_tariffs"][0])

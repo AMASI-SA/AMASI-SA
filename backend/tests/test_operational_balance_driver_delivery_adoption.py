@@ -15,6 +15,7 @@ def fixture():
     raw['shipping'].update(company='مندوب الرياض', company_code='mandoob_riyadh')
     source['salla_shipping_current'].update(company_name='مندوب الرياض', company_code='mandoob_riyadh')
     driver = {'user_id': 'owner', 'id': 'synthetic-driver', 'name': 'موصل اختبار', 'status': 'active'}
+    data['store_drivers'] = [driver]
     return state, data, source, driver
 
 
@@ -106,3 +107,43 @@ def test_a_new_native_claim_after_approval_preserves_money_and_requests_matching
     later, sources = calculate(first, data, LATER)
     assert later['engine']['obligations']['shipping:100:base_shipping'] == previous_fee
     assert any(i['code'] == 'driver_adoption_native_evidence_appeared' for i in sources['issues'])
+
+
+@pytest.mark.parametrize('change', ['source', 'driver', 'payout'])
+def test_pending_adoption_rechecks_source_driver_and_previous_payouts(change):
+    state, data, source, driver = fixture()
+    approve_fixture(state, source, driver)
+    if change == 'source':
+        source['raw_by_source']['salla_direct']['updated_at'] = LATER
+    elif change == 'driver':
+        driver['status'] = 'inactive'
+    else:
+        state['movements'].append({'id': 'new-payout', 'party_type': 'store_driver',
+            'party_id': driver['id'], 'direction': 'outgoing', 'kind': 'payment',
+            'amount': '20.00', 'currency': 'SAR', 'allocations': []})
+    result, sources = calculate(state, data, LATER)
+    assert 'shipping:100:base_shipping' not in result['engine']['obligations']
+    assert any(i['code'].startswith('driver_adoption_') for i in sources['issues'])
+
+
+def test_cod_delivery_and_fee_do_not_invent_collection_or_cashbox_remittance():
+    state, data, source, driver = fixture()
+    source['raw_by_source']['salla_direct']['payment'] = {'method': 'cod'}
+    approve_fixture(state, source, driver)
+    result, sources = calculate(state, data)
+    assert result['engine']['obligations']['shipping:100:base_shipping']['confirmed'] == '20.00'
+    assert not any(key.startswith('cod:') for key in result['engine']['obligations'])
+    assert not any(key.startswith('cod_collection:') for key in result['engine']['facts'])
+    assert result['movements'] == state['movements']
+    assert any(i['code'] == 'driver_adoption_cash_source_review_required' and
+        i['party_id'] == driver['id'] for i in sources['issues'])
+
+
+def test_missing_original_order_cannot_make_the_saved_owner_evidence_look_complete():
+    state, data, source, driver = fixture()
+    approve_fixture(state, source, driver)
+    data['unified_orders'] = []
+    result, sources = calculate(state, data)
+    assert 'shipping:100:base_shipping' not in result['engine']['obligations']
+    assert any(i['code'] == 'driver_adoption_source_unavailable' and
+        i['party_id'] == driver['id'] for i in sources['issues'])

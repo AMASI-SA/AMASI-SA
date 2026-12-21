@@ -1,0 +1,74 @@
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import DriverDeliveryAdoption from './DriverDeliveryAdoption';
+import { operationalApi as api, requestId } from './api';
+
+jest.mock('./api', () => ({ operationalApi: { entities: jest.fn(), previewDriverAdoption: jest.fn(), confirmDriverAdoption: jest.fn() },
+    requestId: jest.fn(), messageFor: () => 'تعذرت العملية؛ أعد المحاولة.' }));
+global.IS_REACT_ACT_ENVIRONMENT = true;
+const scope = 'a'.repeat(64);
+const proposal = () => ({ session_scope: scope, preview_hash: 'b'.repeat(64), driver_id: 'driver', driver_name: 'موصل اختبار',
+    new_count: 1, fee_total: '20.00', cash_effect: '0.00', opening_change: '0.00', can_confirm: true,
+    items: [{ order_id: '100', order_number: '10', amount: '20.00', state: 'available' }],
+    openings: [], payouts: [], issues: [], collection_note: 'تحصيل العميل وتوريده مستقلان عن أجرة التوصيل.' });
+let host, root;
+const render = async next => { await act(async () => root.render(<DriverDeliveryAdoption sessionScope={next || scope} />)); };
+const button = text => [...host.querySelectorAll('button')].find(n => n.textContent.includes(text));
+const click = async text => { await act(async () => button(text).click()); };
+const fill = async (label, value) => {
+    const node = host.querySelector(`[aria-label="${label}"]`);
+    await act(async () => {
+        const type = node.tagName === 'TEXTAREA' ? HTMLTextAreaElement : node.tagName === 'SELECT' ? HTMLSelectElement : HTMLInputElement;
+        Object.getOwnPropertyDescriptor(type.prototype, 'value').set.call(node, value);
+        node.dispatchEvent(new Event(node.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+    });
+};
+const select = async () => {
+    await click('اعتماد توصيلات'); await fill('الموصل الفعلي', 'driver'); await fill('أرقام الطلبات', '10');
+    await fill('أجرة التوصيلة', '20.00'); await fill('بداية إنشاء الطلبات', '2026-11-01');
+};
+beforeEach(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host);
+    api.entities.mockResolvedValue({ items: [{ id: 'driver', name: 'موصل اختبار', ready: true }] });
+    api.previewDriverAdoption.mockResolvedValue(proposal());
+    api.confirmDriverAdoption.mockResolvedValue({ ok: true, session_scope: scope, saved_count: 1, pending_reconciliation: true });
+    requestId.mockReturnValue('idempotent-owner-request');
+});
+afterEach(async () => { await act(async () => root.unmount()); host.remove(); jest.resetAllMocks(); delete document.visibilityState; });
+
+test('explicit owner review saves only the displayed driver fee and retains the request identity after an unknown result', async () => {
+    await render(); expect(api.entities).not.toHaveBeenCalled(); expect(api.previewDriverAdoption).not.toHaveBeenCalled();
+    await select(); await click('معاينة التوصيلات');
+    expect(host.textContent).toContain('20.00 ريال');
+    expect(host.textContent).toContain('تحصيل العميل وتوريده مستقلان');
+    expect(button('حفظ اعتماد').disabled).toBe(true);
+    await fill('مرجع المراجعة', 'مراجعة المالك للتوصيل والسداد');
+    await act(async () => host.querySelector('[type="checkbox"]').click());
+    api.confirmDriverAdoption.mockRejectedValueOnce(new Error('unknown transport result'));
+    await click('حفظ اعتماد'); await click('حفظ اعتماد');
+    expect(api.confirmDriverAdoption).toHaveBeenCalledTimes(2);
+    const saved = api.confirmDriverAdoption.mock.calls.map(args => args[0]);
+    expect(saved[0]).toEqual(saved[1]);
+    expect(saved[0]).toEqual(expect.objectContaining({ request_id: 'idempotent-owner-request', driver_id: 'driver',
+        order_numbers: ['10'], amount: '20.00', expected_preview_hash: 'b'.repeat(64),
+        confirm_delivery_fee_and_previous_payments: true, expected_session_scope: scope }));
+    expect(host.textContent).toContain('حُفظ اعتماد التوصيلات والأجرة');
+    expect(requestId).toHaveBeenCalledTimes(1);
+});
+
+test('duplicate order selection is rejected before any preview', async () => {
+    await render(); await select(); await fill('أرقام الطلبات', '10، 10'); await click('معاينة التوصيلات');
+    expect(api.previewDriverAdoption).not.toHaveBeenCalled();
+    expect(host.textContent).toContain('دون تكرار');
+});
+
+test('a response from a previous owner scope cannot expose or authorize a new review', async () => {
+    let finish;
+    api.previewDriverAdoption.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    await render(); await select(); await click('معاينة التوصيلات');
+    await render('c'.repeat(64));
+    await act(async () => finish(proposal()));
+    expect(host.textContent).not.toContain('إجمالي الأجرة:');
+    expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
+});

@@ -52,6 +52,7 @@ OPERATIONAL_OWNER_REVIEW_PAGES = (
      "api_paths": ("/provider-history-reviews", "/provider-history-reviews/approve")},
 )
 _OWNER_REVIEW_API_PATHS = frozenset(path for page in OPERATIONAL_OWNER_REVIEW_PAGES for path in page["api_paths"])
+_OWNER_EVIDENCE_API_PATHS = frozenset({'/driver-delivery-adoptions/preview', '/driver-delivery-adoptions/confirm'})
 SCOPE_REPORTS = frozenset({"reports", "specialized", "access"})
 WORKSPACE = frozenset(p["id"] for p in OPERATIONAL_WEB_PAGES if p["id"] != "balances.statements" and p["id"].split(".")[1] not in SCOPE_REPORTS)
 
@@ -70,7 +71,7 @@ def enforce_operational_web_pages(modes, path, method, query=None):
         return
     path = path[len(API):].rstrip("/")
     query = query or {}
-    if path in _OWNER_REVIEW_API_PATHS:
+    if path in _OWNER_REVIEW_API_PATHS | _OWNER_EVIDENCE_API_PATHS:
         # No employee page grant delegates these owner approvals. Owners and
         # unmanaged clients still pass through the canonical router's scope.
         _deny()

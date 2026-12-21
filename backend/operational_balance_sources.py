@@ -1185,6 +1185,17 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
                    and c.get('confirmed_at') and matches_courier_key(c, carrier_key)]
         assignments = active_assignments_for_number(data['store_delivery_assignments'], order_number,
             owner=owner, assignment_index=data.get('_assignment_index'))
+        from operational_delivery_evidence import DELIVERED, is_store_delivery_carrier
+        internal = is_store_delivery_carrier({'company_code': shipping.get('company_code'),
+            'company_name': shipping.get('company_name') or shipping.get('company')})
+        if (delivery_event is None and not assignments and internal
+                and order_status(raw)[0] not in DELIVERED
+                and not data['_driver_fee_review'].requires_delivery_proof(order)
+                and not data['_driver_fee_review'].has_booked_fee(order, delivery_event)):
+            # An internal order still awaiting its first delivery/assignment has
+            # no earned service to price. Existing delivered or earned evidence
+            # keeps the independent review below.
+            return
         party_kind, party_id = 'courier', parties[0]['courier_key'] if len(parties) == 1 else None
         if delivery_event:
             party_kind, party_id = delivery_event['party_type'], delivery_event['party_id']
@@ -1406,6 +1417,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
     enable_issue_index(out)
     out['delivery_event_coverage'] = {'version': 1, 'started_at': start.isoformat(), 'as_of': now.isoformat()}
     from operational_delivery_register import HISTORY_CHECK, assignment_groups, history_version, notice_category, observe, order_status, service_event, uses_retained_deliveries
+    from operational_driver_delivery_adoption import PREFIX as ADOPTION_PREFIX, approved_for_source
     retained = uses_retained_deliveries(now)
     if retained:
         out['delivery_register'] = {}
@@ -1666,10 +1678,10 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     raise ValueError('order_identity_missing')
                 if source_ids[identity] != 1 or source_numbers[order_number] != 1:
                     raise ValueError('canonical_order_identity_ambiguous')
-                from operational_driver_delivery_adoption import PREFIX as ADOPTION_PREFIX, approved_for_source
                 if operational_state and ADOPTION_PREFIX + identity in confirmation_facts:
                     try:
                         register, adopted = approved_for_source(operational_state, source, register, as_of=now,
+                            drivers=data['store_drivers'],
                             assignments=data['store_delivery_assignments'],
                             earnings=data['store_delivery_driver_earnings'], collections=data['store_delivery_collections'],
                             review_index=completion_review_index)
@@ -1966,6 +1978,15 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     # Only Salla's order status admits a new delivery. Native assignments
                     # still supply money and the recipient, independently of admission.
                     adopted_service = bool(register and register.get('owner_driver_adoption_id'))
+                    if adopted_service and cod:
+                        # Delivery/fee authority cannot prove customer cash or
+                        # where an earlier physical deposit was posted.
+                        order.pop('cod', None)
+                        order.pop('cod_amount', None)
+                        issue(out, 'driver_adoption_cash_source_review_required', identity,
+                            order_id=identity, order_number=order_number, party_type='store_driver',
+                            party_id=register['party_id'], component='driver_custody',
+                            required_action='طابق تحصيل العميل وتوريده مع أصل قيد الصندوق قبل اعتماد اكتمال الحساب؛ لا تنشئ توريدًا مكررًا.')
                     event = service_event(register, raw, confirmation_facts) if register and not adopted_service else None
                     delivered = register and register.get('current_status') in {'delivered', 'تم التوصيل'}
                     allow_shipping = not adopted_service and (bool(event and delivered) or not register)
@@ -2310,6 +2331,17 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                 continue
             issue(out, 'operational_delivery_confirmation_source_unavailable', oid, component='shipping_fee',
                   order_id=oid, order_number=record['order_number'], party_type=record['party_type'], party_id=record['party_id'])
+        for key, record in confirmation_facts.items():
+            if not key.startswith(ADOPTION_PREFIX):
+                continue
+            oid = key.removeprefix(ADOPTION_PREFIX)
+            if source_ids.get(oid):
+                continue
+            await cpu_budget.checkpoint()
+            issue(out, 'driver_adoption_source_unavailable', oid, order_id=oid,
+                order_number=record.get('order_number') if isinstance(record, dict) else None,
+                party_type='store_driver', party_id=record.get('driver_id') if isinstance(record, dict) else None,
+                required_action='طابق أصل الطلب المعتمد قبل قبول اكتمال الحساب.')
         finish_coverage(customer_tenders, counted_order_ids - inspected_order_ids)
         finish_issue_index(out)
         from operational_entity_freshness import source_entities
