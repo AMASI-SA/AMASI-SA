@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-21T00:01:30.713185+00:00",
+  "checkpoint_at": "2026-12-21T22:58:46+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": true,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Secure manual token entry and scoped connection save in prepared owner form. Sending remains OFF. On return read sanitized visible result and native settings; never extract password input. Require exact existing native phone/store binding and fresh authenticated inbound callback, then fresh approved template/currency/source gates before authorized activation. Do not revive expired temporary provisioning or infer marketing consent from inbound hello. No other-chat coordination.",
+  "next": "Owner connects official viewer Production form using existing privately managed production URI; read only scoped channel configuration. Actual Production operator execution context remains required for CLI dry_run/apply.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -571,5 +571,58 @@
     "receipt_sha256": "fd9659477e4766624f9a37227d8258021cb51f96f1fb3c8f0716ce884e7136f8",
     "completed_summary_sha256": "d4c878e3ccc10e9abc8766f6bcd792e409f650ce0bd58211a305e12da5923a1f",
     "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39"
+  },
+  "connection_diagnostic_20261222": {
+    "task": "WHATSAPP-OUTREACH-2537-20261220",
+    "observed_at_utc": "2026-12-21T22:58:46+00:00",
+    "state": "WIP - connection rejected; actual Production binding not yet inspected",
+    "user_scope": "Continue diagnosing Mezan connection error; no other-chat coordination",
+    "error_code": "existing_channel_binding_required",
+    "error_message_ar": "يلزم ربط استقبال الرقم نفسه بميزان والتحقق منه. لا تغيّر ربط البوت الحالي.",
+    "code_reference_read": "a45fe55e5b58cc4b332bcb8fe71f684922337332",
+    "code_reference_is_not_live_identity_proof": true,
+    "code_boundary": "After MetaProvider.binding, require exact owner/provider/connected/ingress/HMAC channel, then matching Salla store_id and channel merchant_id",
+    "unresolved_alternatives": [
+      "no exact qualifying channel",
+      "channel merchant differs from current Salla store"
+    ],
+    "native_settings_readback": {
+      "version": 1,
+      "enabled": false,
+      "daily_limit_sar": "10.00",
+      "reserved_sar": "0.00",
+      "remaining_sar": "10.00",
+      "has_token": false,
+      "callback_verified": false,
+      "ingress_configured": true,
+      "source_release_ready": true,
+      "source_release_matches": false,
+      "connection_fields_empty": true
+    },
+    "token_input": "Never read, copied or logged; may remain in browser password field following failed submission",
+    "official_viewer": {
+      "opened_from": "Emergent published project Database > View database",
+      "project": "salla-analytics",
+      "renewed_session_authenticated": true,
+      "preview_opened_by_app_name_only": true,
+      "preview_is_not_production_evidence": true,
+      "production_state": "Production Database Not Set Up; Configure Production URL required",
+      "production_channel_read": false,
+      "mongo_uri_copied_or_exposed_by_root": false
+    },
+    "approved_provisioning": "Existing scripts/provision_whatsapp_channel.py in verified actual Production context; read-only dry_run before any explicitly scoped apply",
+    "boundaries": [
+      "No manual Mongo channel insert",
+      "No revival or extension of expired temporary provisioning route",
+      "No Preview-to-Production equivalence claim",
+      "No bot callback replacement",
+      "No source/app/lease/deploy/DB changes in this diagnostic",
+      "No activation or customer sends",
+      "No cross-chat reads or messages",
+      "No catalog-linking POST repeated"
+    ],
+    "catalog_evidence_request": "Own searched records did not contain old empty product_catalogs GET or HTTP200 success:true link response; time/API version unavailable; never reconstruct as observed",
+    "next_safe_action": "Owner connects official viewer Production form using existing privately managed production URI; read only scoped channel configuration. Actual Production operator execution context remains required for CLI dry_run/apply.",
+    "production_changed_by_this_diagnostic": false
   }
 }
