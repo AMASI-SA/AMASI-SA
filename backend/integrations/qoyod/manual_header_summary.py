@@ -1,8 +1,6 @@
-"""Manually refreshed, display-only counts from the local invoice mirror.
+"""Display the latest complete comparison, or a labelled local estimate.
 
-Never calls a provider or drives sending. GET reads one small saved document;
-POST counts projected local records under a cross-process lease and cooldown.
-This is local absence, deliberately not certified provider absence.
+No provider reads or send decisions. The fallback recount uses a lease.
 """
 import asyncio
 from datetime import datetime, timedelta, timezone
@@ -18,7 +16,44 @@ from integrations.qoyod.invoice_review import (
 )
 
 
+async def _saved_comparison(db, tenant, owner):
+    """Read only counts and dates from the same published generation as the report."""
+    scans = getattr(db, 'qoyod_full_scans', None)
+    if scans is None:
+        return None
+    fields = ('generation', 'updated_at', 'orders_user_id', 'invoice_presence.count',
+              'invoice_presence.complete', 'invoice_presence.orders_user_id',
+              'unsent_meta.from_date', 'unsent_meta.to_date', 'unsent_meta.scan_truncated')
+    row = await scans.find_one(
+        {'_id': str(tenant), 'last_success.orders_user_id': str(owner)},
+        {'_id': 0, **{f'last_success.{key}': 1 for key in fields}},
+    ) or {}
+    saved = row.get('last_success') or {}
+    proof = saved.get('invoice_presence') or {}
+    meta = saved.get('unsent_meta') or {}
+    count = proof.get('count')
+    if (not saved.get('generation') or saved.get('orders_user_id') != str(owner)
+            or proof.get('orders_user_id') != str(owner) or proof.get('complete') is not True
+            or type(count) is not int or count < 0 or meta.get('scan_truncated') is not False):
+        return None
+    try:
+        stamp = datetime.fromisoformat(saved['updated_at'].replace('Z', '+00:00'))
+        floor, _ = parse_review_range(None, None)
+        start, end = parse_review_range(meta['from_date'], meta['to_date'])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    if (stamp.tzinfo is None or start != floor or start.isoformat() != meta['from_date']
+            or end.isoformat() != meta['to_date']):
+        return None
+    return {'source': 'reconciliation_snapshot', 'count': count,
+            'updated_at': stamp.isoformat(), 'from_date': start.isoformat(),
+            'to_date': end.isoformat()}
+
+
 async def read_manual_summary(db, *, tenant, owner):
+    comparison = await _saved_comparison(db, tenant, owner)
+    if comparison is not None:
+        return {'local_summary': comparison}
     row = await db.qoyod_header_counts.find_one(
         {'_id': f'{tenant}:{owner}'}, {'_id': 0, 'summary': 1},
     ) or {}
@@ -65,6 +100,9 @@ async def _count_local(db, tenant, owner):
 
 
 async def refresh_manual_summary(db, *, tenant, owner):
+    comparison = await _saved_comparison(db, tenant, owner)
+    if comparison is not None:
+        return {'local_summary': comparison}
     collection = db.qoyod_header_counts
     key = f'{tenant}:{owner}'
     now = datetime.now(timezone.utc)

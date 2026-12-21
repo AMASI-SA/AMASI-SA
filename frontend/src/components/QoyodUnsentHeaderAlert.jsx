@@ -5,7 +5,7 @@ import api from "../lib/api";
 import { useOptionalAuth } from "../context/AuthContext";
 
 export function validSummary(value) {
-    return value?.source === "local_invoice_mirror" && Number.isInteger(value.count)
+    return ["local_invoice_mirror", "reconciliation_snapshot"].includes(value?.source) && Number.isInteger(value.count)
         && value.count >= 0 && Number.isFinite(Date.parse(value.updated_at));
 }
 const dateLabel = value => Number.isFinite(Date.parse(value))
@@ -28,7 +28,7 @@ export default function QoyodUnsentHeaderAlert() {
         if (!ownerId) return;
         const controller = new AbortController();
         request.current = controller;
-        // One small saved-document read on mount. No timers, provider sync,
+        // One saved-count request on mount. No timers, provider sync,
         // visibility refresh, route refresh or automatic retry.
         api.get("/integrations/qoyod/header-count", { signal: controller.signal }).then(({ data }) => {
             if (!controller.signal.aborted && active.current === session) {
@@ -69,13 +69,15 @@ export default function QoyodUnsentHeaderAlert() {
             <WarningCircle size={22} weight="fill" className="shrink-0 text-amber-600" />
             <div className="min-w-0 flex-1 text-sm font-extrabold">
                 {summary ? <>
-                    قيود: المتبقي <span data-testid="qoyod-unsent-header-alert-count">{summary.count.toLocaleString("ar-SA")}</span> طلبًا حسب الفواتير المحفوظة في ميزان
+                    قيود: المتبقي <span data-testid="qoyod-unsent-header-alert-count">{summary.count.toLocaleString("ar-SA")}</span> طلبًا {summary.source === "reconciliation_snapshot"
+                        ? "حسب آخر مطابقة شاملة في تاريخها · يشمل المحجوز والدفع عند الاستلام"
+                        : "كتقدير محلي حسب الفواتير المحفوظة في ميزان"}
                     <span className="mr-2 text-xs">نطاق الحساب: {summary.from_date && summary.to_date
                         ? <span dir="ltr">{summary.from_date} – {summary.to_date}</span>
                         : "غير محفوظ؛ حدّث العدد لمعرفة بداية الاحتساب"}</span>
-                    <span className="mr-2 text-xs">آخر حساب: {dateLabel(summary.updated_at)} · آخر مزامنة للفواتير: {dateLabel(summary.latest_invoice_sync_at)}</span>
+                    <span className="mr-2 text-xs">آخر حساب: {dateLabel(summary.updated_at)} {summary.source === "local_invoice_mirror" && <>· آخر مزامنة للفواتير: {dateLabel(summary.latest_invoice_sync_at)}</>}</span>
                 </> : "قيود: لم يُحسب العدد بعد؛ اضغط تحديث العدد"}
-                <span className="mr-2 text-xs">تحديث يدوي فقط · لا يجلب فواتير من قيود</span>
+                <span className="mr-2 text-xs">تحديث يدوي فقط من النتائج المحفوظة · لا يجلب فواتير من قيود</span>
                 {error && <span className="mr-2 text-xs" data-testid="qoyod-summary-error">{error}</span>}
             </div>
             <button onClick={refresh} disabled={busy} className="rounded border px-3 py-1.5 text-xs font-bold">{busy ? "جارٍ حساب العدد…" : "تحديث العدد"}</button>

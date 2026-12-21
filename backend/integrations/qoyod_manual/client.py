@@ -517,8 +517,9 @@ class ManualQoyodClient:
         if self._invoice_reference_snapshot is not None and str(reference) not in self._invoice_reference_snapshot:
             self._invoice_reference_snapshot = None
 
-    async def find_invoice_by_reference(self, reference: str
-                                         ) -> Optional[dict]:
+    async def find_invoice_by_reference(
+        self, reference: str, *, prepaid_only: bool = False,
+    ) -> Optional[dict]:
         """Return the first invoice whose reference matches — used by
         the duplicate-check safety net (guard #1 supplement)."""
         if not reference:
@@ -554,7 +555,7 @@ class ManualQoyodClient:
             # reference exists. Any incomplete/failed scan raises and keeps
             # the caller's write path closed.
             self._invoice_reference_snapshot = (
-                await self._load_complete_invoice_reference_snapshot()
+                await self._load_complete_invoice_reference_snapshot(prepaid_only=prepaid_only)
             )
             return self._invoice_reference_snapshot.get(
                 normalized_reference
@@ -574,7 +575,7 @@ class ManualQoyodClient:
         if any(self._invoice_rows(body) for body in bodies):
             # A provider may ignore an unsupported filter. A limited first
             # page without the reference is not proof that it is absent.
-            self._invoice_reference_snapshot = await self._load_complete_invoice_reference_snapshot()
+            self._invoice_reference_snapshot = await self._load_complete_invoice_reference_snapshot(prepaid_only=prepaid_only)
             return self._invoice_reference_snapshot.get(normalized_reference)
         return None
 
@@ -603,7 +604,7 @@ class ManualQoyodClient:
         return None
 
     async def _load_complete_invoice_reference_snapshot(
-        self,
+        self, *, prepaid_only: bool = False,
     ) -> dict[str, dict]:
         """Read all Qoyod invoice pages or fail before any later write.
 
@@ -614,7 +615,11 @@ class ManualQoyodClient:
         by_reference: dict[str, dict] = {}
         seen_ids: set[str] = set()
         expected_count = None
-        for page in range(1, _INVOICE_SCAN_MAX_PAGES + 1):
+        # An extended scan needs a stable declared total on EVERY page.
+        # Never infer absence from reaching either budget.
+        declared_every_page = True
+        budget = _INVOICE_SCAN_MAX_PAGES * (2 if prepaid_only else 1)
+        for page in range(1, budget + 1):
             try:
                 body = await self._request(
                     "GET",
@@ -651,6 +656,11 @@ class ManualQoyodClient:
                     by_reference.setdefault(value, row)
 
             meta = body.get('meta') if isinstance(body, dict) else None
+            if not isinstance(meta, dict) or 'total' not in meta:
+                declared_every_page = False
+                if page > _INVOICE_SCAN_MAX_PAGES:
+                    raise ManualQoyodError(status_code=0, endpoint='GET /invoices',
+                        response_excerpt='extended invoice total missing')
             if isinstance(meta, dict) and 'total' in meta:
                 total = meta['total']
                 if isinstance(total, str) and total.isdigit():
@@ -667,7 +677,12 @@ class ManualQoyodClient:
                     return by_reference
             elif len(rows) < _INVOICE_SCAN_PAGE_SIZE:
                 return by_reference
-            if page < _INVOICE_SCAN_MAX_PAGES \
+            if page == _INVOICE_SCAN_MAX_PAGES and (
+                not declared_every_page or expected_count is None
+                or expected_count > budget * _INVOICE_SCAN_PAGE_SIZE
+            ):
+                break
+            if page < budget \
                     and _INVOICE_SCAN_DELAY_SECONDS > 0:
                 await asyncio.sleep(_INVOICE_SCAN_DELAY_SECONDS)
 

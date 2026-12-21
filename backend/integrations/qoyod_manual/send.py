@@ -297,8 +297,38 @@ def _align_qoyod_document_total(
     }
 
 
+def _exact_product_nets(lines, count, target):
+    """Represent fractional unit prices at wire precision without moving any net."""
+    if not 0 < count <= len(lines):
+        return None
+    result = [dict(line) for line in lines]
+    changed = False
+    for i, line in enumerate(result):
+        qty = _strict_decimal(line.get("quantity"), field="quantity")
+        unit = _strict_decimal(line.get("unit_price"), field="unit_price")
+        discount = _strict_decimal(line.get("discount") or 0, field="discount")
+        rounded = unit.quantize(_TWO_PLACES, rounding=ROUND_HALF_UP)
+        if unit == rounded and discount == discount.quantize(_TWO_PLACES):
+            continue
+        if (i >= count or line.get("discount_type") != "amount"
+                or qty <= 0 or qty != qty.to_integral_value()):
+            return None
+        net = qty * unit - discount
+        adjusted = qty * rounded - net
+        if (net < 0 or discount == 0 or adjusted < 0 or adjusted != adjusted.quantize(_TWO_PLACES)
+                or abs(adjusted - discount) > Decimal("0.01") * qty):
+            return None
+        line.update(unit_price=float(rounded), discount=float(adjusted))
+        if qty * Decimal(str(line["unit_price"])) - Decimal(str(line["discount"])) != net:
+            return None
+        changed = True
+    if changed and _predict_qoyod_document_total(result)["predicted_total"] == _q2(target):
+        return result
+    return None
+
+
 def _preflight_qoyod_invoice_payload(
-    payload: dict, *, salla_total: float,
+    payload: dict, *, salla_total: float, prepaid_products: int = 0,
 ) -> dict:
     """Fail before any Qoyod write when its documented rounding will drift.
 
@@ -317,6 +347,8 @@ def _preflight_qoyod_invoice_payload(
             "لا تحتوي فاتورة قيود على بنود قابلة للتحقق قبل الإرسال.",
         )
 
+    original = [dict(line) for line in lines] if prepaid_products and all(
+        isinstance(line, dict) for line in lines) else None
     for index, line in enumerate(lines):
         if not isinstance(line, dict):
             continue
@@ -330,9 +362,13 @@ def _preflight_qoyod_invoice_payload(
     normalized = _predict_qoyod_document_total(lines)
     # Retain the reviewed one-halalah tolerance instead of moving it across zero.
     if not _within_amount_tolerance(normalized["predicted_total"] - salla_total):
-        _align_qoyod_document_total(
-            lines, salla_total=salla_total,
-            item_line_count=len(lines), adjustment_product_id=None)
+        exact = _exact_product_nets(original, prepaid_products, salla_total) if original else None
+        if exact:
+            lines[:] = exact
+        else:
+            _align_qoyod_document_total(
+                lines, salla_total=salla_total,
+                item_line_count=len(lines), adjustment_product_id=None)
     prediction = _predict_qoyod_document_total(lines)
     predicted_total = Decimal(str(prediction["predicted_total"]))
     expected = Decimal(str(_q2(salla_total)))
@@ -360,7 +396,7 @@ def _preflight_qoyod_invoice_payload(
 
 
 def _preflight_qoyod_invoice(
-    *, canon: dict, settings: dict, salla_total: float,
+    *, canon: dict, settings: dict, salla_total: float, prepaid_only: bool = False,
 ) -> dict:
     """Build and validate the invoice before creating any Qoyod resource."""
     line_resolutions: dict[str, int] = {}
@@ -381,7 +417,8 @@ def _preflight_qoyod_invoice(
         send_date_iso=_riyadh_today_iso(),
     )
     return _preflight_qoyod_invoice_payload(
-        payload, salla_total=salla_total)
+        payload, salla_total=salla_total,
+        prepaid_products=len(canon.get("items") or []) if prepaid_only else 0)
 
 
 _STALE_PAYMENT_METHODS = frozenset({
@@ -2848,7 +2885,7 @@ async def manual_send_one(
     # payload before credentials/client/locks/customer/product mutations.
     if not manual_inv_id_existing:
         _preflight_qoyod_invoice(
-            canon=canon,
+            canon=canon, prepaid_only=prepaid_only,
             settings=settings,
             salla_total=salla_total,
         )
@@ -2926,7 +2963,7 @@ async def manual_send_one(
     client.invalidate_invoice_absence(str(order_number))
     try:
         existing_inv = await client.find_invoice_by_reference(
-            str(order_number))
+            str(order_number), **({"prepaid_only": True} if prepaid_only else {}))
     except ManualQoyodError as exc:
         # An unavailable/unauthorized lookup is UNKNOWN, never evidence that
         # the reference is absent. Fail closed before any customer, product,
@@ -3168,7 +3205,9 @@ async def _run_all_steps(
              "breakdown":              breakdown})
 
     # Check the final outgoing payload too; placeholder preflight is not enough.
-    final_preflight = _preflight_qoyod_invoice_payload(invoice_payload, salla_total=salla_total)
+    final_preflight = _preflight_qoyod_invoice_payload(
+        invoice_payload, salla_total=salla_total,
+        prepaid_products=len(canon.get("items") or []) if prepaid_only else 0)
     expected_total = final_preflight["qoyod_predicted_total"]
     breakdown["expected_qoyod_total"] = expected_total
     breakdown["difference"] = final_preflight["difference"]

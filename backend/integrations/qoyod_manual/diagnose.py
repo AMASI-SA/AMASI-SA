@@ -137,6 +137,7 @@ async def diagnose_totals(db, *, user_id: str,
         str(it.get("sku") or "").strip(): idx + 1
         for idx, it in enumerate(canon.get("items") or [])
     }
+    breakdown = {}
     try:
         _invoice, expected_total, breakdown = _build_invoice_payload(
             canon=canon, contact_id=0,
@@ -152,13 +153,22 @@ async def diagnose_totals(db, *, user_id: str,
         breakdown["difference"] = checked["difference"]
     except ManualSendRefused as exc:
         extra = exc.extra or {}
-        breakdown = extra.get("breakdown") or {}
+        if exc.code == "qoyod_preflight_total_mismatch" and breakdown:
+            # Use the rejected wire amount, never the earlier passing LRM total.
+            predicted = extra["qoyod_predicted_total"]
+            breakdown = {**breakdown, "expected_qoyod_total": predicted,
+                         "difference": extra["difference"],
+                         "difference_source_hint": "wire_precision",
+                         "preflight": extra}
+            extra = {**extra, "expected_qoyod_total": predicted}
+        else:
+            breakdown = extra.get("breakdown") or {}
 
         # A totals mismatch means the diagnosis itself completed
         # successfully. Return the same top-level shape as a passing
         # diagnosis so the existing UI renders TotalsBreakdown, while
         # preserving the refusal code/message and exact LRM metadata.
-        if exc.code == "totals_mismatch" and breakdown:
+        if exc.code in {"totals_mismatch", "qoyod_preflight_total_mismatch"} and breakdown:
             salla_total = _q2(extra.get(
                 "salla_total", canon.get("total_amount")))
             expected_total = _q2(extra.get(
@@ -171,7 +181,8 @@ async def diagnose_totals(db, *, user_id: str,
                 or breakdown.get("rounding_distribution")
                 or {}
             )
-            within_tolerance = _within_amount_tolerance(difference)
+            within_tolerance = (exc.code == "totals_mismatch"
+                                and _within_amount_tolerance(difference))
             return {
                 "ok": True,
                 "diagnosis_status": (
