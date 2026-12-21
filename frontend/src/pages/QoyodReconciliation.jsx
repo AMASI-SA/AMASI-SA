@@ -13,7 +13,7 @@
  * NO send button and NO write-back to Qoyod. The local repair action only
  * restores Mezan markers/accounting from already-synced real invoices.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import api from "../lib/api";
 
 const OUTCOMES = [
@@ -74,35 +74,59 @@ export default function QoyodReconciliation() {
   const [fromDate, setFromDate] = useState("2026-07-01");
   const [toDate, setToDate] = useState(todayRiyadh);
   const [page, setPage] = useState(1);
+  const requestId = useRef(0);
+  const refreshing = useRef(false);
+  const [refreshBusy, setRefreshBusy] = useState(false);
+  const queryKey = JSON.stringify([tab, fromDate, toDate, page]);
   const [repairingMarkers, setRepairingMarkers] = useState(false);
   const [repairResult, setRepairResult] = useState(null);
   const [repairError, setRepairError] = useState(null);
 
   const runReport = useCallback(
     async ({ refresh = false } = {}) => {
+      if (refresh && refreshing.current) return;
+      const id = ++requestId.current;
       setLoading(true);
       setError(null);
+      if (refresh) {
+        refreshing.current = true;
+        setRefreshBusy(true);
+      }
       try {
-        const res = refresh
-          ? await api.post("/integrations/qoyod/reconciliation-refresh")
-          : await api.get("/integrations/qoyod/reconciliation-report");
+        if (refresh) {
+          const started = await api.post("/integrations/qoyod/reconciliation-refresh");
+          if (started.data?.scan) {
+            // A changed filter may supersede this query, but the shared
+            // refresh status still applies to the latest displayed page.
+            setData(previous => previous ? { ...previous, scan: started.data.scan } : previous);
+          }
+        }
+        if (id !== requestId.current) return;
+        const res = await api.get("/integrations/qoyod/reconciliation-report", {
+          params: { page, page_size: PAGE_SIZE, from_date: fromDate, to_date: toDate,
+            ...(tab === "الكل" ? {} : { match: tab }) },
+        });
+        if (id !== requestId.current) return;
         if (res.data?.ok === false) {
           throw new Error(res.data.error || "تعذر تشغيل تقرير المطابقة");
-        } else {
-          setData(res.data);
-          setPage(1);
         }
+        setData({ ...res.data, queryKey });
       } catch (e) {
+        if (id !== requestId.current) return;
         setError(extractDetail(e));
         setData(previous => previous ? { ...previous, scan: {
           ...previous.scan, stale: true, last_error: 'refresh_failed',
           running: false,
         } } : previous);
       } finally {
-        setLoading(false);
+        if (refresh) {
+          refreshing.current = false;
+          setRefreshBusy(false);
+        }
+        if (id === requestId.current) setLoading(false);
       }
     },
-    [],
+    [tab, fromDate, toDate, page, queryKey],
   );
 
   const repairMarkers = useCallback(async () => {
@@ -128,6 +152,7 @@ export default function QoyodReconciliation() {
   // persistent and reconciliation must reflect it on every open.
   useEffect(() => {
     runReport();
+    return () => { requestId.current += 1; };
   }, [runReport]);
 
   useEffect(() => {
@@ -141,22 +166,17 @@ export default function QoyodReconciliation() {
     return () => window.clearInterval(timer);
   }, [data?.scan?.running, runReport]);
 
-  const rows = useMemo(
-    () =>
-      (data?.rows || []).filter(
-        (r) => (tab === "الكل" || r.match === tab)
-          && (!r.salla_date || (r.salla_date >= fromDate && r.salla_date.slice(0, 10) <= toDate)),
-      ),
-    [data, tab, fromDate, toDate],
-  );
+  const currentData = data?.queryKey === queryKey ? data : null;
+  const rows = currentData?.rows || [];
+  const rowCount = currentData?.filtered_row_count ?? currentData?.available_filtered_row_count ?? 0;
   const snapshotAvailable = Boolean(data && data.snapshot_available !== false && data.scan?.updated_at);
   const counts = data?.counts || {};
   const sync = data?.sync_summary;
 
-  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
+  const totalPages = Math.max(1, Math.ceil(rowCount / PAGE_SIZE));
+  const currentPage = currentData?.page ?? 1;
   const startIdx = (currentPage - 1) * PAGE_SIZE;
-  const pageRows = rows.slice(startIdx, startIdx + PAGE_SIZE);
+  const pageRows = rows;
   // Reset to first page when switching tab.
   const switchTab = (t) => {
     setTab(t);
@@ -191,7 +211,8 @@ export default function QoyodReconciliation() {
               type="date"
               value={fromDate}
               max={toDate}
-              onChange={(e) => setFromDate(e.target.value)}
+              onChange={(e) => { if (e.target.value) { setFromDate(e.target.value); setPage(1); } }}
+              min="2026-07-01"
               data-testid="recon-from-date"
               className="mr-1 rounded-lg border border-slate-200 bg-white px-2 py-2"
             />
@@ -203,7 +224,7 @@ export default function QoyodReconciliation() {
               value={toDate}
               min={fromDate}
               max={todayRiyadh}
-              onChange={(e) => setToDate(e.target.value)}
+              onChange={(e) => { if (e.target.value) { setToDate(e.target.value); setPage(1); } }}
               data-testid="recon-to-date"
               className="mr-1 rounded-lg border border-slate-200 bg-white px-2 py-2"
             />
@@ -220,7 +241,7 @@ export default function QoyodReconciliation() {
           </button>
           <button
             onClick={() => runReport({ refresh: true })}
-            disabled={loading || data?.scan?.running}
+            disabled={loading || refreshBusy || data?.scan?.running}
             data-testid="recon-run-btn"
             className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white hover:bg-slate-700 disabled:opacity-50"
           >
@@ -234,7 +255,7 @@ export default function QoyodReconciliation() {
           ? new Date(data.scan.updated_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" }) : "لا توجد نتيجة ناجحة بعد"}.
         {(data?.scan?.stale || data?.scan?.last_error) && " النتيجة قديمة؛ اضغط تحديث الفحص للحصول على نتيجة جديدة."}
         {data?.scan?.running && " التحديث جارٍ؛ تظهر آخر نتيجة ناجحة حتى اكتماله."}
-        {data?.truncated && ` يعرض الجدول أول ${data.returned_row_count} من ${data.matched_row_count} نتيجة؛ العدادات تشمل الفحص الكامل.`}
+        {data?.rows_complete === false && snapshotAvailable && " الصفوف المحفوظة غير مكتملة؛ لا يمكن تأكيد الأعداد المفلترة قبل تحديث الفحص يدوياً."}
       </div>
       {repairError && (
         <div
@@ -431,7 +452,9 @@ export default function QoyodReconciliation() {
                       className="px-3 py-6 text-center text-slate-400"
                       data-testid="recon-empty-rows"
                     >
-                      لا توجد سجلات في هذا التصنيف
+                      {!currentData || loading ? "جارٍ قراءة الصفوف المحفوظة…"
+                        : currentData.rows_complete !== true ? "لا يمكن تأكيد خلو هذا التصنيف؛ بيانات الصفوف غير مكتملة."
+                        : "لا توجد سجلات في هذا التصنيف"}
                     </td>
                   </tr>
                 )}
@@ -463,7 +486,9 @@ export default function QoyodReconciliation() {
                       {r.customer_name || "—"}
                     </td>
                     <td className="px-3 py-2 font-mono" dir="ltr">
-                      {fmt(r.salla_total)}
+                      {fmt(r.salla_total)} {r.salla_currency || ""}
+                      {r.salla_currency && r.salla_currency !== "SAR" && r.salla_total_sar != null &&
+                        <div className="text-[10px] text-slate-500">{fmt(r.salla_total_sar)} SAR</div>}
                     </td>
                     <td className="px-3 py-2 font-mono" dir="ltr">
                       {fmt(r.qoyod_total)}
@@ -567,17 +592,17 @@ export default function QoyodReconciliation() {
                   عرض{" "}
                   <span dir="ltr" className="font-mono">
                     {startIdx + 1}–
-                    {Math.min(startIdx + PAGE_SIZE, rows.length)}
+                    {startIdx + rows.length}
                   </span>{" "}
                   من{" "}
                   <span dir="ltr" className="font-mono">
-                    {rows.length}
+                    {rowCount}{currentData?.rows_complete !== true ? ' (محفوظ جزئياً)' : ''}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    onClick={() => setPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage <= 1}
                     data-testid="recon-prev-page"
                     className={`rounded-lg border px-3 py-1.5 text-xs ${
@@ -598,7 +623,7 @@ export default function QoyodReconciliation() {
                   <button
                     type="button"
                     onClick={() =>
-                      setPage((p) => Math.min(totalPages, p + 1))
+                      setPage(Math.min(totalPages, currentPage + 1))
                     }
                     disabled={currentPage >= totalPages}
                     data-testid="recon-next-page"

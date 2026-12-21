@@ -145,8 +145,9 @@ async def execute_scan(db, *, tenant, owner):
     report = _public_reconciliation(raw)
     report['scan_metrics'] = {'returned_audit_rows': raw['_candidate_audit']['scanned_rows'],
                               'mongo_batch_size': 100, 'provider_page_size': 50}
-    total_rows = len(report['rows'])
-    report['rows'] = report['rows'][:REPORT_ROW_LIMIT]
+    reconciliation_rows = report['rows']
+    total_rows = len(reconciliation_rows)
+    report['rows'] = reconciliation_rows[:REPORT_ROW_LIMIT]
     report['returned_row_count'] = len(report['rows'])
     report['matched_row_count'] = total_rows
     report['truncated'] = total_rows > REPORT_ROW_LIMIT
@@ -162,7 +163,7 @@ async def execute_scan(db, *, tenant, owner):
     presence.update(orders_user_id=str(owner), snapshot_started_at=generation)
     if presence.get('complete') is not True or type(presence.get('count')) is not int:
         raise ScanFailure('summary_verification')
-    return report, presence, view
+    return report, presence, view, reconciliation_rows
 
 
 async def _run(db, tenant, owner, claim, executor):
@@ -206,6 +207,17 @@ async def _run(db, tenant, owner, claim, executor):
                     'offset': offset, 'rows': view['orders'][offset:offset + 100],
                 })
                 await asyncio.sleep(0)
+        reconciliation_rows = output[3] if len(output) > 3 else None
+        reconciliation_meta = None
+        if reconciliation_rows is not None:
+            reconciliation_meta = {'row_count': len(reconciliation_rows)}
+            for offset in range(0, len(reconciliation_rows), 100):
+                await db.qoyod_reconciliation_scan_views.insert_one({
+                    '_id': f'{tenant}:{token}:{offset}', 'tenant': str(tenant),
+                    'generation': token, 'created_at': claim['last_attempt_at'],
+                    'offset': offset, 'rows': reconciliation_rows[offset:offset + 100],
+                })
+                await asyncio.sleep(0)
         finished = utcnow()
         # Fenced publication: an expired/replaced lease cannot publish a result.
         published = await db.qoyod_full_scans.update_one(
@@ -214,6 +226,7 @@ async def _run(db, tenant, owner, claim, executor):
                       'last_slot': slot_key(finished),
                       'last_success': {'orders_user_id': str(owner), 'slot': slot_key(finished),
                                        'generation': token, 'unsent_meta': view_meta,
+                                       'reconciliation_meta': reconciliation_meta,
                                        'updated_at': finished.isoformat(),
                                        'report': report, 'invoice_presence': presence}}},
         )
@@ -230,6 +243,11 @@ async def _run(db, tenant, owner, claim, executor):
                 'tenant': str(tenant), 'generation': {'$nin': [token, previous]},
                 'created_at': {'$lt': claim['last_attempt_at']},
             })
+            if reconciliation_meta is not None:
+                await db.qoyod_reconciliation_scan_views.delete_many({
+                    'tenant': str(tenant), 'generation': {'$nin': [token, previous]},
+                    'created_at': {'$lt': claim['last_attempt_at']},
+                })
     except BaseException as exc:
         failure = {'stage': 'scan', 'error_type': type(exc).__name__}
         if isinstance(exc, ScanFailure):
@@ -331,3 +349,56 @@ async def read_unsent_view(db, *, tenant, owner, days=30, limit=1000,
     except (KeyError, TypeError, ValueError):
         result['scan']['stale'] = True
     return result
+
+
+async def read_reconciliation_page(db, *, tenant, owner, page=1, page_size=15,
+                                   match=None, from_date=None, to_date=None):
+    """Filter the complete published report before paging; never run a scan."""
+    from integrations.qoyod.invoice_review import parse_review_range, _parse_iso_date
+    start, end = parse_review_range(from_date, to_date)
+    state = await db.qoyod_full_scans.find_one({'_id': str(tenant)}, {'_id': 0}) or {}
+    public = _public_state(state, owner)
+    saved = state.get('last_success') or {}
+    report = public['report']
+    if report is None:
+        return {'ok': True, 'counts': {}, 'rows': [], 'scan': public['scan'],
+                'snapshot_available': False, 'rows_complete': False,
+                'filtered_row_count': None, 'page': 1, 'page_size': page_size}
+    def includes(row):
+        day = _parse_iso_date(row.get('salla_date') or row.get('qoyod_date'))
+        return bool(day and start <= day <= end and (not match or row.get('match') == match))
+    meta = saved.get('reconciliation_meta')
+    rows = []
+    complete = False
+    if meta is not None:
+        cursor = db.qoyod_reconciliation_scan_views.find(
+            {'tenant': str(tenant), 'generation': saved['generation']},
+            {'_id': 0, 'offset': 1, 'rows': 1}).sort('offset', 1).batch_size(1)
+        offset = 0
+        valid = True
+        async for chunk in cursor:
+            chunk_rows = chunk.get('rows') or []
+            if chunk.get('offset') != offset or not 1 <= len(chunk_rows) <= 100:
+                valid = False
+                break
+            offset += len(chunk_rows)
+            rows.extend(row for row in chunk_rows if includes(row))
+            await asyncio.sleep(0)
+        complete = valid and offset == meta.get('row_count') == report.get('matched_row_count')
+        if not complete:
+            # Partial or damaged generations cannot claim filtered absence.
+            rows = []
+    else:
+        # Legacy results may contain only the first thousand rows. Expose
+        # their partial nature instead of claiming a category has no records.
+        rows = [row for row in report.get('rows', []) if includes(row)]
+        complete = not report.get('truncated') and len(report.get('rows', [])) == report.get('matched_row_count')
+    page_size = max(1, min(int(page_size), 100))
+    page = max(1, min(int(page), max(1, (len(rows) + page_size - 1) // page_size)))
+    offset = (page - 1) * page_size
+    selected = rows[offset:offset + page_size]
+    return {**report, 'rows': selected, 'scan': public['scan'],
+            'snapshot_available': True, 'rows_complete': complete,
+            'filtered_row_count': len(rows) if complete else None,
+            'available_filtered_row_count': len(rows), 'page': page, 'page_size': page_size,
+            'returned_row_count': len(selected), 'truncated': not complete}

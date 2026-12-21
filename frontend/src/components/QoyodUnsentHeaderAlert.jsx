@@ -70,6 +70,9 @@ export default function QoyodUnsentHeaderAlert() {
             <div className="min-w-0 flex-1 text-sm font-extrabold">
                 {summary ? <>
                     قيود: المتبقي <span data-testid="qoyod-unsent-header-alert-count">{summary.count.toLocaleString("ar-SA")}</span> طلبًا حسب الفواتير المحفوظة في ميزان
+                    <span className="mr-2 text-xs">نطاق الحساب: {summary.from_date && summary.to_date
+                        ? <span dir="ltr">{summary.from_date} – {summary.to_date}</span>
+                        : "غير محفوظ؛ حدّث العدد لمعرفة بداية الاحتساب"}</span>
                     <span className="mr-2 text-xs">آخر حساب: {dateLabel(summary.updated_at)} · آخر مزامنة للفواتير: {dateLabel(summary.latest_invoice_sync_at)}</span>
                 </> : "قيود: لم يُحسب العدد بعد؛ اضغط تحديث العدد"}
                 <span className="mr-2 text-xs">تحديث يدوي فقط · لا يجلب فواتير من قيود</span>

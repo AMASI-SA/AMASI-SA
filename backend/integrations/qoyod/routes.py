@@ -363,7 +363,7 @@ def _public_reconciliation(value) -> dict:
         if not isinstance(row, dict):
             continue
         item = _public_fields(row, "order_number salla_date salla_status customer_name "
-                              "salla_total qoyod_invoice_id invoice_number qoyod_date "
+                              "salla_total salla_currency salla_total_sar qoyod_invoice_id invoice_number qoyod_date "
                               "qoyod_total paid_amount remaining qoyod_status match note difference")
         item["debug"] = _public_fields(row.get("debug"), "order_number qoyod_reference "
                                       "invoice_id payment_id remaining match_source reference "
@@ -3952,9 +3952,21 @@ def make_qoyod_router(db, current_user) -> APIRouter:
         ),
         from_date: Optional[str] = Query(None),
         to_date: Optional[str] = Query(None),
+        page: Optional[int] = Query(None, ge=1),
+        page_size: int = Query(15, ge=1, le=100),
+        match: Optional[str] = Query(None),
         user=Depends(current_user),
     ):
         user = await require_qoyod_security_owner(db, user)
+        if page is not None:
+            from integrations.qoyod.scheduled_scan import read_reconciliation_page
+            try:
+                return await read_reconciliation_page(
+                    db, tenant=_tenant_id(user), owner=orders_owner_id(user),
+                    page=page, page_size=page_size, match=match,
+                    from_date=from_date, to_date=to_date)
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
         from integrations.qoyod.scheduled_scan import read_scan
         result = await read_scan(db, tenant=_tenant_id(user), owner=orders_owner_id(user))
         saved_report = result.pop('report')
