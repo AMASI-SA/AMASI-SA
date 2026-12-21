@@ -635,5 +635,17 @@
     "unresolved": "Executor and real source matching remain open. Customer records, source census, native PDFs and source-history evidence stay private. Root source-address hydration investigation is not yet confirmed."
   },
   "cross_chat_coordination_current": "Stopped by explicit user instruction; do not send, read or wait on other chats for coordination.",
-  "user_business_rule": "Own couriers; completed deliveries for orders created from November1 inclusive are eligible. This rule does not invent an individual executor, fee, collection, original delivery timestamp or approval."
+  "user_business_rule": "Own couriers; completed deliveries for orders created from November1 inclusive are eligible. This rule does not invent an individual executor, fee, collection, original delivery timestamp or approval.",
+  "source_completion_candidate": {
+    "repository": "AMASI-SA/AMASI-SA",
+    "branch": "codex/courier-complete-source-20261221",
+    "sha": "ffbbce1c17a14fc9da3737ff4f00c262e532f0aa",
+    "state": "WIP: owner named-driver historical adoption replaces general-driver proposal; source/reducer domain only, public persistence and cash source matching unfinished.",
+    "verification": "16 focused synthetic public source/reducer tests passed. Address/dispatch earlier source31a exact CI50695908272 green:9381passed+151subtests,113demandread,16shipping+18subtests; all four jobs successful. Address new test renamed to CI glob for next run.",
+    "production_changed": false,
+    "financial_write": false,
+    "release_lease_created": false,
+    "native_build_submitted": false,
+    "next_safe_action": "Harden source/profile matching and complete bounded owner-only review/CAS seam. Match owner-confirmed cash deposits separately; do not infer or duplicate receipts. No cross-chat coordination."
+  }
 }
