@@ -97,7 +97,7 @@ jobs:
           unassign = [c for c in cases if 'test_store_delivery_unassignment' in c.get('classname', '')]
           assert len(unassign) == 23, len(unassign)
           parity = [c for c in cases if 'test_store_delivery_current_work_parity' in c.get('classname', '')]
-          assert len(parity) == 5, len(parity)
+          assert len(parity) == 8, len(parity)
           assert not any(list(c.iter('failure')) or list(c.iter('error')) or list(c.iter('skipped')) for c in cases)
           print(f'{len(cases)} executed cases, including {len(actual)} existing and {len(original)} original-assignment real Mongo HTTP/CAS cases; no skips/failures/errors')
           PY

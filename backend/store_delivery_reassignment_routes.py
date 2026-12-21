@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, timezone
+from decimal import Decimal
 from typing import Any, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -369,6 +370,16 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
             ).to_list(length=max(total, 1))
             summary_orders = await _orders_for_assignments(db, user_id, summary_rows)
             summary = _assignment_totals(summary_rows, summary_orders)
+            if current_rows is not None:
+                # Same authoritative per-customer values exposed by courier
+                # home, including non-cash methods. Keep COD custody separate.
+                known = [row for row in current_rows if row.get('outstanding_amount_available') is True
+                         and row.get('outstanding_amount') is not None]
+                summary.update({
+                    'outstanding_total': float(sum((Decimal(str(row['outstanding_amount']))
+                                                    for row in known), Decimal('0'))),
+                    'outstanding_unavailable_count': len(current_rows) - len(known),
+                })
 
         return {
             "items": enriched,

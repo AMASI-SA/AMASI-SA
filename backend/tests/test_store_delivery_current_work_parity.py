@@ -81,6 +81,58 @@ def test_missing_source_is_explicit_review_and_does_not_invent_delivery(monkeypa
     assert asyncio.run(db[ASSIGNMENTS].count_documents({'id': 'assignment-target', 'active': True})) == 1
 
 
+@pytest.mark.parametrize('known', [True, False])
+def test_current_customer_remaining_matches_courier_for_all_methods(monkeypatch, known):
+    source = order('target', payment_method='mada', remaining_amount=204.8 if known else None,
+                   paid_amount=0 if known else None, total_amount=204.8 if known else None)
+    db, courier, _, provider = setup(monkeypatch, target_order=source)
+    app = FastAPI()
+    app.include_router(make_store_delivery_reassignment_router(db, lambda: {'id': 'merchant', 'role': 'owner'}))
+    staff = TestClient(app).get('/store-delivery/assignments?driver_id=driver&status=current')
+    assert staff.status_code == 200
+    actual = staff.json()
+    native = next(row for row in courier.get('/store-delivery/app/deliveries/home').json()['items']
+                  if row['id'] == 'assignment-target')
+    row = next(row for row in actual['items'] if row['id'] == native['id'])
+    assert row['outstanding_amount'] == native['outstanding_amount'] == (204.8 if known else None)
+    assert actual['summary']['outstanding_total'] == (204.8 if known else 0)
+    assert actual['summary']['outstanding_unavailable_count'] == (0 if known else 1)
+    # Keep COD-only cash separate; this is not cash received or courier debt.
+    assert actual['summary']['cod_total'] == 0 and row['cod_outstanding'] == 0
+    provider.assert_not_awaited()
+
+
+def test_pending_original_completion_keeps_parity_without_exposing_courier_replay(monkeypatch):
+    from store_delivery_noncash_retry import ATTEMPT, _fingerprint
+    request = dict(payment_method='card_terminal', receipt_reference='private-receipt',
+                   delivery_proof_reference='private-proof', bank_account_id='',
+                   conversation_evidence_reference='', physical_cash_amount=None, physical_cash_confirmed=False)
+    pending = dict(phase='delivery', state='confirmed', token='private-token',
+                   request_payload=request, fingerprint=_fingerprint(request),
+                   collection={**request, 'amount': 70, 'user_id': 'merchant', 'driver_id': 'driver',
+                               'assignment_id': 'assignment-target', 'order_id': 'internal-target',
+                               'order_number': 'target'})
+    db, courier, _, provider = setup(monkeypatch,
+        target_order=order('target', slug='delivered', name='تم التوصيل'),
+        target_assignment=assignment('target', **{ATTEMPT: pending}))
+    before = asyncio.run(db[ASSIGNMENTS].find_one({'id': 'assignment-target'}))
+    app = FastAPI()
+    app.include_router(make_store_delivery_reassignment_router(db, lambda: {'id': 'merchant', 'role': 'owner'}))
+    staff = TestClient(app).get('/store-delivery/assignments?driver_id=driver&status=current')
+    home = courier.get('/store-delivery/app/deliveries/home').json()
+    assert 'pending_delivery_completion' in next(row for row in home['items'] if row['id'] == 'assignment-target')
+    result = staff.json()
+    assert ids(result['items']) == ids(home['items']) == {'assignment-current', 'assignment-target'}
+    item = next(row for row in result['items'] if row['id'] == 'assignment-target')
+    assert item['completion_pending_verification'] is True
+    assert result['review_required_total'] == 0
+    for private in (ATTEMPT, 'pending_delivery_completion', 'private-receipt', 'private-proof',
+                    'private-token', pending['fingerprint']):
+        assert private not in staff.text
+    assert asyncio.run(db[ASSIGNMENTS].find_one({'id': 'assignment-target'})) == before
+    provider.assert_not_awaited()
+
+
 @pytest.mark.asyncio
 async def test_public_current_work_parity_with_real_mongo_and_no_writes(monkeypatch):
     from motor.motor_asyncio import AsyncIOMotorClient
