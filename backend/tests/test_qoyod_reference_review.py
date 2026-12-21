@@ -128,3 +128,28 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(review.ReviewRequired):
             await self.run_recovery(matched=0)
         self.sender.assert_awaited_once()
+
+    async def test_snapshot_is_owner_bound_complete_unexpired_and_exact(self):
+        saved = dict(generation="g", invoice_presence=dict(
+            complete=True, orders_user_id="owner", expires_at="2099-01-01T00:00:00Z"),
+            unsent_meta=dict(from_date="2026-07-01", duplicate_qoyod_reference_count=0,
+                             scan_truncated=False, truncated=False,
+                             invoice_presence={"order_numbers": ["123"]}))
+        selection = AsyncMock(return_value={"_id": "chunk"})
+        db = SimpleNamespace(qoyod_full_scans=SimpleNamespace(
+            find_one=AsyncMock(return_value={"last_success": saved})),
+            qoyod_scan_views=SimpleNamespace(find_one=selection))
+        self.assertEqual(await review.reviewed_generation(db, "owner", "123"), "g")
+        query = selection.await_args.args[0]["rows"]["$elemMatch"]
+        self.assertNotIn("cod", query["payment_method"]["$in"])
+        self.assertEqual(query["provider_failure.endpoint"], "GET /invoices")
+        for owner, number in (("other", "123"), ("owner", "999")):
+            with self.assertRaises(review.ReviewRequired):
+                await review.reviewed_generation(db, owner, number)
+        for change in ({"complete": False}, {"expires_at": "2001-01-01T00:00:00Z"},
+                       {"expires_at": None}, {"expires_at": "2099-01-01"}):
+            with patch.dict(saved["invoice_presence"], change), self.assertRaises(review.ReviewRequired):
+                await review.reviewed_generation(db, "owner", "123")
+        selection.return_value = None
+        with self.assertRaises(review.ReviewRequired):
+            await review.reviewed_generation(db, "owner", "123")

@@ -40,6 +40,43 @@ def evidence(hold, lock, number):
             "lock_id": lock["lock_id"]}
 
 
+async def reviewed_generation(db, owner, number):
+    # The display proof only limits selection. It never replaces the live GET.
+    doc = await db.qoyod_full_scans.find_one(
+        {"_id": "main", "status": "succeeded", "last_success.orders_user_id": str(owner)},
+        {"last_success.generation": 1, "last_success.unsent_meta": 1,
+         "last_success.invoice_presence": 1})
+    saved = (doc or {}).get("last_success") or {}
+    meta = saved.get("unsent_meta") or {}
+    proof = saved.get("invoice_presence") or {}
+    generation = saved.get("generation")
+    try:
+        expiry = datetime.fromisoformat(str(proof.get("expires_at")).replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ReviewRequired() from exc
+    if (not generation or proof.get("orders_user_id") != str(owner)
+            or proof.get("complete") is not True or not expiry.tzinfo
+            or expiry <= datetime.now(timezone.utc)
+            or meta.get("from_date") != "2026-07-01"
+            or meta.get("duplicate_qoyod_reference_count") != 0
+            or meta.get("scan_truncated") is not False or meta.get("truncated") is not False
+            or number not in (meta.get("invoice_presence") or {}).get("order_numbers", [])):
+        raise ReviewRequired()
+    selected = await db.qoyod_scan_views.find_one({
+        "tenant": "main", "generation": generation, "rows": {"$elemMatch": {
+            "order_number": number, "status": "لم يُرسل", "retry_allowed": True,
+            "failure_source": "auto_quarantine", "failure_code": "qoyod_http_error",
+            "provider_failure.endpoint": "GET /invoices", "provider_failure.status_code": 404,
+            "payment_eligibility": "eligible", "has_qoyod_reference_match": False,
+            "payment_method": {"$in": ["mada", "credit_card", "bank", "bank_transfer",
+                "tamara_installment", "tabby_installment", "stc_pay", "apple_pay",
+                "emkan_installment", "paypal"]},
+        }}}, {"_id": 1})
+    if not selected:
+        raise ReviewRequired()
+    return generation
+
+
 async def require_idle(db):
     if not await db.qoyod_auto_cycles.find_one({
             "_id": "main", "status": "idle", "phase": "complete",

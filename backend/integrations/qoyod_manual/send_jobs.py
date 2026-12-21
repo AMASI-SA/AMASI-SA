@@ -57,7 +57,7 @@ def _key(owner, order_number):
 
 
 def _public(row):
-    job = {"id": row["_id"], "status": row["status"],
+    job = {"id": row["_id"], "status": "queued" if row["status"] == "reference_queued" else row["status"],
            "order_number": row["order_number"], "operation": row["operation"],
            "poll_after_seconds": 5}
     for key in ("created_at", "started_at", "finished_at"):
@@ -98,14 +98,18 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None):
            "request_id": request_id, "status": "queued", "created_at": now,
            "generation": uuid.uuid4().hex}
     if operation == "review_reference":
-        from .reference_review import inspect_failure, ReviewRequired
+        from .reference_review import inspect_failure, reviewed_generation, ReviewRequired
         if request_id == "legacy" or not order_number.isascii() or not order_number.isdigit():
             raise HTTPException(422, "invalid_reference_review")
         if await db.qoyod_manual_send_jobs.find_one(
                 {"user_id": "main", "order_number": order_number}, {"_id": 1}):
             raise HTTPException(409, "review_existing_attempt")
         try:
+            row["review_generation"] = await reviewed_generation(db, actor["id"], order_number)
             row["reference_failure"] = await inspect_failure(db, order_number)
+            # Older workers treat an unknown operation as a generic send.
+            # Their ordinary queued selector must never claim this job.
+            row["status"] = "reference_queued"
         except ReviewRequired as exc:
             raise HTTPException(409, "reference_review_not_proven") from exc
     try:
@@ -152,7 +156,7 @@ async def read_order_attempt(db, *, user, order_number):
         {"status": 1, "error.code": 1, "_id": 0})
     if not row:
         return {"status": "no_manual_job"}
-    return {"status": row["status"], "code": (row.get("error") or {}).get("code")}
+    return {"status": "queued" if row["status"] == "reference_queued" else row["status"], "code": (row.get("error") or {}).get("code")}
 
 
 def _result(result, order_number):
@@ -179,6 +183,11 @@ async def execute_send(db, row):
     if row["operation"] == "review_reference":
         from .reference_review import recover, ReviewRequired
         try:
+            if not await db.qoyod_full_scans.find_one({
+                    "_id": "main", "status": "succeeded",
+                    "last_success.orders_user_id": str(row["orders_user_id"]),
+                    "last_success.generation": row["review_generation"]}, {"_id": 1}):
+                raise ReviewRequired()
             return await recover(db, row, actor)
         except ReviewRequired as exc:
             raise ManualSendRefused("reference_review_required",
@@ -263,7 +272,8 @@ async def recover_expired(db):
 async def run_once(db, *, executor=None):
     await recover_expired(db)
     # Idle workers do not create or renew a global slot, or sample memory.
-    if not await db.qoyod_manual_send_jobs.find_one({"status": "queued"}, {"_id": 1}):
+    if not await db.qoyod_manual_send_jobs.find_one({"status": "queued"}, {"_id": 1}) and not await db.qoyod_manual_send_jobs.find_one(
+            {"status": "reference_queued", "operation": "review_reference"}, {"_id": 1}):
         return False
     # Defer new financial work while the container is under memory pressure.
     # Never pressure-cancel a send already between invoice and payment writes.
@@ -291,6 +301,12 @@ async def _run_with_runner(db, token, *, executor=None):
         {"status": "queued"}, {"$set": {"status": "running", "claim_token": token,
             "started_at": at, "lease_until": at + timedelta(seconds=LEASE_SECONDS)}},
         sort=[("created_at", 1)], return_document=ReturnDocument.AFTER)
+    if row is None:
+        row = await db.qoyod_manual_send_jobs.find_one_and_update(
+            {"status": "reference_queued", "operation": "review_reference"},
+            {"$set": {"status": "running", "claim_token": token,
+                      "started_at": at, "lease_until": at + timedelta(seconds=LEASE_SECONDS)}},
+            sort=[("created_at", 1)], return_document=ReturnDocument.AFTER)
     if row is None:
         return False
     selector = {"_id": row["_id"], "generation": row["generation"],
