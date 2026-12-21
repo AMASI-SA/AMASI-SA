@@ -649,6 +649,7 @@ async def _enrich_assignments_with_order_state(
     for assignment in items:
         row = dict(assignment)
         row.pop(ATTEMPT, None)
+        row.pop('cash_delivery_request_fingerprint', None)
         row.pop("pending_delivery_completion", None)
         keys = {normalize_text(row.get("order_id")), normalize_text(row.get("order_number"))} - {""}
         candidates = {id(order): order for key in keys for order in by_key.get(key, [])}

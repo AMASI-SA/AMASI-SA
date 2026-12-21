@@ -63,6 +63,9 @@ def _saved_request(attempt):
 def pending_delivery_completion(assignment, *, owner, driver_id):
     """Owner/driver-bound restart DTO; never expose the internal journal."""
     attempt = assignment.get(ATTEMPT)
+    from store_delivery_cash_retry import KIND, pending_completion
+    if isinstance(attempt, dict) and attempt.get('kind') == KIND:
+        return pending_completion(assignment, owner=owner, driver_id=driver_id)
     if (not isinstance(attempt, dict) or not driver_id or assignment.get("driver_id") != driver_id
             or assignment.get("user_id", owner) != owner or not assignment.get("active")
             or not assignment.get("id") or not assignment.get("order_id") or not assignment.get("order_number")

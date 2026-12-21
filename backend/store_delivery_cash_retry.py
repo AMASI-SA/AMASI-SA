@@ -35,6 +35,31 @@ def saved_request(attempt):
         return None
 
 
+def pending_completion(assignment, *, owner, driver_id):
+    """Expose only the bound original request, never internal claim tokens."""
+    from store_delivery_cash_attempt_contract import valid_attempt
+    attempt = assignment.get(ATTEMPT)
+    query = {'id': assignment.get('id'), 'driver_id': driver_id}
+    if (not driver_id or assignment.get('user_id', owner) != owner or assignment.get('driver_id') != driver_id
+            or assignment.get('active') is not True or not isinstance(attempt, dict)
+            or not valid_attempt(attempt, owner, query)
+            or assignment.get('status') != ('assigned' if _phase(attempt) == 'pickup' else 'out_for_delivery')
+            or normalize_text(assignment.get('order_id')) != attempt['order_basis']['order_id']
+            or normalize_text(assignment.get('order_number')) != attempt['order_basis']['order_number']):
+        return None
+    try:
+        if money(assignment.get('delivery_fee_snapshot')) != money(attempt['earning']['amount']):
+            return None
+    except (ValueError, ArithmeticError, TypeError):
+        return None
+    payload = {key: value or None for key, value in attempt['request_payload'].items()
+        if key not in {'physical_cash_amount', 'physical_cash_confirmed'}}
+    payload.update(barcode=normalize_text(assignment['order_number']), target_status='delivered',
+        physical_cash_amount=attempt['request_payload']['physical_cash_amount'], physical_cash_confirmed=True)
+    return {'version': 2, 'assignment_id': assignment['id'], 'order_number': normalize_text(assignment['order_number']),
+        'collection_amount': format(money(attempt['collection']['amount']), '.2f'), 'bank_name_snapshot': None, 'payload': payload}
+
+
 def order_basis(order):
     raw = (order.get('raw_by_source') or {}).get('salla_direct') or {}
     current = order.get('salla_shipping_current') or {}

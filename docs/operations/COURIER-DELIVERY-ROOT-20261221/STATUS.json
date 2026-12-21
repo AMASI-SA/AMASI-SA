@@ -21,12 +21,14 @@
   "release_lease_created": false,
   "native_build_submitted": false,
   "implementation": {
-    "status": "Unverified WIP pending exact-source real Mongo CI",
+    "status": "WIP integrated cash restart and capability regression cases; fresh exact-source Mongo CI pending",
     "behavior": "Persist an owner/actor/driver/assignment-bound original request before provider IO. Retain source amount, original fee and physical cash separately. Confirmed local recovery requires no repeat POST; unknown provider outcomes recover by GET. Pickup and final capture consume fenced metadata; final evidence, one fee and one collection bind atomically.",
     "write_scope": "The attempt profile cannot insert fees, collections, receipts or financial rows. Existing final operational cash capability retains financial gates. No source refresh, recalculation or live writes.",
-    "local_verification": "Six actual driver route contracts passed in 3.14s; six changed production modules parsed successfully; git diff --check passed. Real Mongo integration has not yet run on this implementation.",
+    "local_verification": "Six actual driver route contracts passed again in 2.77s; production AST and diff checks passed. Native counterpart has actual TSX restart RED2 then GREEN2 and 91 existing/new checks passing in 6.93s; no native artifact/device acceptance.",
+    "first_integrated_ci": "Exact 7f2d25bc562abe1efbd5644bf2129d3d3ce1d000 run50704110382: 368passed/6failed/3warnings/70.27s. All eight new cash public regression cases passed, including original RED recovery. Whole run failed: one concurrent request legitimately returned in-progress; two unrelated reconciliation assertions were accidentally edited and restored; three final capture assertions required journal-only persistence and targeting the final delivered event now that conversation binds atomically. These test corrections require fresh CI; no failure is hidden or marked green.",
+    "restart_contract": "Cash version2 restart DTO exposes only owner/driver/assignment-bound original photo, expected responsibility and distinct actual cash; no journal token/hash. Version1 noncash compatibility retained. Public restart GETs and caught capability escalation cases added for real Mongo verification.",
     "regression_contract_change": "A failed final transaction retains only the recovery journal and serialization revision; all money and prior business fields roll back. A webhook remaining-amount change preserves the original captured responsibility; a genuine order-total change still blocks capture.",
-    "remaining": "Run exact source focused Mongo CI, inspect failures, verify concurrency and capability boundaries, add restart DTO/native recovery, then broader regression and source review. Existing source-history merge caveat requires a fresh linear release source before any future A/B freeze."
+    "remaining": "Run fresh exact source focused Mongo CI, inspect failures, verify restart/concurrency/capability boundaries, then broader regression and source review. Native package still requires typecheck, candidate artifact and device checks. Existing source-history merge caveat requires a fresh linear release source before any future A/B freeze."
   },
   "next_safe_action": "Push labeled WIP, follow focused real Mongo CI, repair only actual failures. Complete cash restart/native contract and historical audited recovery independently; no deployment lease or live financial adoption is authorized by this checkpoint."
 }

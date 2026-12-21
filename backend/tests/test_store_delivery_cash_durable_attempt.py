@@ -130,3 +130,68 @@ async def test_cash_complete_replay_is_atomic_and_bound_to_original_conversation
         assert await db.store_delivery_driver_earnings.count_documents({}) == 1
         # A pickup response that already proves delivered must never be regressed.
         provider.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('assigned', [False, True])
+async def test_cash_restart_returns_only_the_original_driver_bound_request_without_writes(monkeypatch, assigned):
+    from .test_store_delivery_noncash_atomic import capture_snapshot
+    async with fixture(monkeypatch) as (db, client, provider):
+        if assigned:
+            await db.store_delivery_assignments.update_one({}, {'$set': {'status': 'assigned'}})
+        original = await cash_payload(client)
+        original['physical_cash_amount'] = '65.00'
+        provider.side_effect = TimeoutError('synthetic unknown provider response')
+        assert (await client.post('/store-delivery/app/deliveries/status', json=original)).status_code == 503
+        await db.unified_orders.update_one({}, {'$set': {'order_status_slug': 'delivered', 'remaining_amount': 0, 'paid_amount': 70}})
+        before = await capture_snapshot(db)
+        journal = (await db.store_delivery_assignments.find_one({}))['noncash_delivery_attempt']
+        for path in ('/store-delivery/app/deliveries', '/store-delivery/app/deliveries/home', '/store-delivery/app/deliveries/search/101'):
+            response = await client.get(path)
+            assert response.status_code == 200, response.text
+            item = response.json()['item'] if 'item' in response.json() else response.json()['items'][0]
+            pending = item['pending_delivery_completion']
+            assert pending['version'] == 2 and pending['collection_amount'] == '70.00'
+            assert pending['payload']['physical_cash_amount'] == '65.00'
+            assert pending['payload']['physical_cash_confirmed'] is True
+            assert pending['payload']['delivery_proof_reference'] == original['delivery_proof_reference']
+            assert 'noncash_delivery_attempt' not in item
+            assert journal['token'] not in response.text and journal['fingerprint'] not in response.text
+        assert await capture_snapshot(db) == before
+        readback = AsyncMock(return_value={'slug': 'delivered', 'verified_slug': 'delivered'})
+        monkeypatch.setattr(delivery, '_read_salla_delivered_status', readback)
+        result = await client.post('/store-delivery/app/deliveries/status', json=pending['payload'])
+        assert result.status_code == 200, result.text
+        row = await db.store_delivery_collections.find_one({})
+        assert row['amount'] == 70 and row['physical_cash_evidence']['physical_cash_amount'] == '65.00'
+        provider.assert_awaited_once()
+        readback.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('surface', ['collection', 'earning', 'ledger', 'assignment_money'])
+async def test_cash_intent_cannot_write_money_or_commit_after_catching_capability_rejection(monkeypatch, surface):
+    from operational_atomic import operational_owner
+    from .test_store_delivery_noncash_atomic import capture_snapshot
+    async with fixture(monkeypatch) as (db, client, provider):
+        payload = await cash_payload(client)
+        provider.side_effect = TimeoutError('synthetic unknown provider result')
+        assert (await client.post('/store-delivery/app/deliveries/status', json=payload)).status_code == 503
+        before = await capture_snapshot(db)
+        async def forbidden(scoped):
+            try:
+                if surface == 'assignment_money':
+                    await scoped.store_delivery_assignments.update_one({'user_id': 'merchant', 'id': 'assignment',
+                        'driver_id': 'driver', 'active': True, 'status': 'out_for_delivery'}, {'$set': {'collection_amount': 0}})
+                else:
+                    name = {'collection': 'store_delivery_collections', 'earning': 'store_delivery_driver_earnings',
+                        'ledger': 'accounting_general_ledger_v2'}[surface]
+                    await scoped[name].insert_one({'user_id': 'merchant', 'amount': 999})
+            except HTTPException as exc:
+                assert exc.status_code == 409
+            else:
+                pytest.fail('Cash intent obtained a money-writing capability')
+        with pytest.raises(HTTPException) as rejected:
+            await operational_owner(db, 'merchant', forbidden, profile='driver_cash_attempt')
+        assert rejected.value.status_code == 409
+        assert await capture_snapshot(db) == before
