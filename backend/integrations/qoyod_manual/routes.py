@@ -530,6 +530,7 @@ def make_qoyod_manual_router(db, current_user) -> APIRouter:
             user_id=_TENANT,
             orders_user_id=orders_owner_id(user),
             order_number=str(order_number),
+            allow_unified_preview=True,
         )
 
     @router.post("/repair-recon-markers")
