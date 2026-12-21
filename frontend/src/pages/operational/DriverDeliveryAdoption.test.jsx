@@ -72,3 +72,63 @@ test('a response from a previous owner scope cannot expose or authorize a new re
     expect(host.textContent).not.toContain('إجمالي الأجرة:');
     expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
 });
+
+test('explicit original cash is reviewed separately from the fee and an unknown save retries the identical request', async () => {
+    api.previewDriverAdoption.mockResolvedValue({ ...proposal(), cash_effect: '300.00', cashbox_effect: '0.00',
+        cash_count: 1, cash_items: [{order_id: '100', order_number: '10', amount: '300.00', state: 'available'}] });
+    await render(); await select();
+    expect(button('إضافة تحصيل نقدي')).toBeDefined();
+    await click('إضافة تحصيل نقدي');
+    await fill('رقم طلب التحصيل 1', '10'); await fill('المبلغ المحصل 1', '300');
+    await click('معاينة التوصيلات');
+    expect(api.previewDriverAdoption).not.toHaveBeenCalled();
+    await act(async () => host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').click());
+    await click('معاينة التوصيلات');
+    expect(host.textContent).toContain('300.00 ريال');
+    expect(api.previewDriverAdoption.mock.calls[0][0].cash_collections).toEqual([
+        {order_number: '10', amount: '300.00', physical_collection_confirmed: true, not_remitted: true}]);
+    await fill('مرجع المراجعة', 'تأكيد المالك للتحصيل الفعلي وعدم التوريد');
+    await act(async () => host.querySelector('[aria-label="تأكيد التوصيل والأجرة"]').click());
+    api.confirmDriverAdoption.mockRejectedValueOnce(new Error('uncertain save'));
+    await click('حفظ اعتماد'); await click('حفظ اعتماد');
+    const calls = api.confirmDriverAdoption.mock.calls.map(args => args[0]);
+    expect(calls).toHaveLength(2); expect(calls[0]).toEqual(calls[1]);
+    expect(calls[0].cash_collections[0].amount).toBe('300.00');
+    expect(requestId).toHaveBeenCalledTimes(1);
+});
+
+test('cash outside the selected orders is rejected before reading or saving authority', async () => {
+    await render(); await select(); await click('إضافة تحصيل نقدي');
+    await fill('رقم طلب التحصيل 1', '999'); await fill('المبلغ المحصل 1', '300.00');
+    await act(async () => host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').click());
+    await click('معاينة التوصيلات');
+    expect(api.previewDriverAdoption).not.toHaveBeenCalled();
+    expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
+    expect(host.textContent).toContain('دون تكرار');
+});
+
+test('a cash amount edited after preview clears both authority confirmations and the displayed preview', async () => {
+    api.previewDriverAdoption.mockResolvedValue({ ...proposal(), cash_effect: '300.00', cashbox_effect: '0.00',
+        cash_count: 1, cash_items: [{order_id: '100', order_number: '10', amount: '300.00', state: 'available'}] });
+    await render(); await select(); await click('إضافة تحصيل نقدي');
+    await fill('رقم طلب التحصيل 1', '10'); await fill('المبلغ المحصل 1', '300.00');
+    await act(async () => host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').click());
+    await click('معاينة التوصيلات');
+    expect(host.textContent).toContain('300.00 ريال');
+    await fill('المبلغ المحصل 1', '299.00');
+    expect(host.textContent).not.toContain('إجمالي الأجرة:');
+    expect(host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').checked).toBe(false);
+    expect(button('حفظ اعتماد')).toBeUndefined();
+    expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
+});
+
+test('a changed cash amount in the preview response cannot authorize saving', async () => {
+    api.previewDriverAdoption.mockResolvedValue({ ...proposal(), cash_effect: '301.00', cashbox_effect: '0.00',
+        cash_count: 1, cash_items: [{order_id: '100', order_number: '10', amount: '300.00', state: 'available'}] });
+    await render(); await select(); await click('إضافة تحصيل نقدي');
+    await fill('رقم طلب التحصيل 1', '10'); await fill('المبلغ المحصل 1', '300.00');
+    await act(async () => host.querySelector('[aria-label="تأكيد التحصيل وعدم التوريد"]').click());
+    await click('معاينة التوصيلات');
+    expect(button('حفظ اعتماد')).toBeUndefined();
+    expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
+});

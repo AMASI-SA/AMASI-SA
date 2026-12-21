@@ -102,6 +102,7 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
                 if (saved['driver_id'], saved['order_number'], saved['amount']) != (payload['driver_id'], number, request['amount']):
                     raise ValueError('driver_adoption_cash_saved_conflict')
                 cash_items.append({'order_id': oid, 'order_number': number, 'amount': saved['amount'],
+                    'confirmed_at': saved['confirmed_at'],
                     'state': 'applied' if CASH_APPLIED + oid in state.get('engine', {}).get('facts', {}) else 'pending_reconciliation'})
                 continue
             value = cash_candidate(state, source, drivers[0], delivery, amount=request['amount'],
@@ -122,7 +123,8 @@ def _proposal(state, sources, drivers, assignments, earnings, collections, paylo
         'cash_items': cash_items, 'cash_count': len(cash_values),
         'cash_effect': format(sum((Decimal(v['amount']) for v in cash_values), Decimal(0)), '.2f'),
         'cashbox_effect': '0.00', 'opening_change': '0.00',
-        'collection_note': ('المبالغ المحددة تحصيل بعهدة الموصل وقت المراجعة؛ يسجل توريدها عند الاستلام الفعلي.' if cash_requests else
+        'collection_note': ('التحصيل الجديد يسجل عهدة على الموصل. يسجل توريده عند الاستلام الفعلي.' if cash_values else
+            'هذه تحصيلات معتمدة سابقًا؛ رصيد حساب الموصل يخصم التوريدات المسجلة بعد اعتمادها.' if cash_requests else
             'اعتماد التوصيل والأجرة مستقل عن تحصيل العميل وتوريده. طابق أصل التوريد دون إنشاء إيصال مكرر.')}
     result['preview_hash'] = digest([result, values, drivers, assignments, earnings, collections])
     return result, values
