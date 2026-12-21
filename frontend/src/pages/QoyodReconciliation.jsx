@@ -76,6 +76,7 @@ export default function QoyodReconciliation() {
   const [page, setPage] = useState(1);
   const requestId = useRef(0);
   const refreshing = useRef(false);
+  const lastComparison = useRef(undefined);
   const [refreshBusy, setRefreshBusy] = useState(false);
   const queryKey = JSON.stringify([tab, fromDate, toDate, page]);
   const [repairingMarkers, setRepairingMarkers] = useState(false);
@@ -110,6 +111,12 @@ export default function QoyodReconciliation() {
         if (res.data?.ok === false) {
           throw new Error(res.data.error || "تعذر تشغيل تقرير المطابقة");
         }
+        const stamp = res.data?.scan?.updated_at;
+        if (stamp && !res.data.scan.running && !res.data.scan.last_error
+            && lastComparison.current !== undefined && lastComparison.current !== stamp) {
+          window.dispatchEvent(new Event("qoyod-comparison-published"));
+        }
+        lastComparison.current = stamp || null;
         setData({ ...res.data, queryKey });
       } catch (e) {
         if (id !== requestId.current) return;
