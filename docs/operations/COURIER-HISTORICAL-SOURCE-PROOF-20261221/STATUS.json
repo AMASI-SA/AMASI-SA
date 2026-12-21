@@ -1,0 +1,13 @@
+{
+  "task_id": "COURIER-HISTORICAL-SOURCE-PROOF-20261221",
+  "branch": "codex/courier-historical-source-proof-20261221",
+  "base": "c2e3bd3036016ea34bfa9d1189a932f917a0a136",
+  "state": "WIP intended source/reducer RED reproduced; implementation not started",
+  "verification": "One focused test failed for the intended reason in6.24s: the existing fee-only adopter correctly creates no cash claim, so a separate explicit owner cash authority is ignored. This does not authorize a Production write or weaken the fee-only guard.",
+  "authority": "The owner explicitly confirmed actual collection and no remittance for the selected original orders. Private facts supersede the earlier uncertain reply. No customer/order data enters Git.",
+  "scope": "A separate owner-attested cash authority linked to the finite delivery adoption. Preserve the fee-only no-cash contract, original native records and all actual remittances. No fake driver proof or new cashbox receipt.",
+  "production_changed": false,
+  "financial_write": false,
+  "release_lease_created": false,
+  "next_safe_action": "Run the focused source/reducer RED for independently confirmed owner cash, then implement a narrow separate authority with snapshot/CAS/replay and source/claim matching. Do not apply the privately preserved unverified assignment prototype."
+}
