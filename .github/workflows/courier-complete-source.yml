@@ -70,6 +70,7 @@ jobs:
           backend/tests/test_operational_balance_driver_original_assignment_review.py
           backend/tests/test_operational_balance_driver_original_assignment_integration.py
           backend/tests/test_operational_balance_external_executor_confirmation.py
+          backend/tests/test_store_delivery_unassignment.py
           backend/tests/test_operational_balance_shipping_destination.py
           backend/tests/test_operational_courier_dispatch.py
           backend/tests/test_operational_balance_party_coverage.py
@@ -90,6 +91,8 @@ jobs:
           assert len(actual) >= 11, len(actual)
           original = [c for c in cases if 'test_operational_balance_driver_original_assignment_integration' in c.get('classname', '')]
           assert len(original) == 5, len(original)
+          unassign = [c for c in cases if 'test_store_delivery_unassignment' in c.get('classname', '')]
+          assert len(unassign) == 23, len(unassign)
           assert not any(list(c.iter('failure')) or list(c.iter('error')) or list(c.iter('skipped')) for c in cases)
           print(f'{len(cases)} executed cases, including {len(actual)} existing and {len(original)} original-assignment real Mongo HTTP/CAS cases; no skips/failures/errors')
           PY
