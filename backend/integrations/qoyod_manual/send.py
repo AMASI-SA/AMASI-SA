@@ -3013,6 +3013,7 @@ async def manual_send_one(
             lock_id=lock_id, salla_total=salla_total,
             qoyod_account_id=qoyod_account_id,
             is_cod=is_cod,
+            prepaid_only=prepaid_only,
             payment_method=payment_method,
         )
         await sync_unified_order_accounting_from_result(
@@ -3047,7 +3048,7 @@ async def _run_all_steps(
     db, *, client: ManualQoyodClient, row: dict, canon: dict,
     settings: dict, user_id: str, order_number: str, lock_id: str,
     salla_total: float, qoyod_account_id: int, is_cod: bool,
-    payment_method: Optional[str],
+    payment_method: Optional[str], prepaid_only: bool = False,
 ) -> dict:
     steps_trace: list[dict] = []
 
