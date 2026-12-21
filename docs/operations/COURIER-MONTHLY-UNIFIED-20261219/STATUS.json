@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: root prevention and bounded historical source domain/refactor CI green. External-executor owner issuer/API/UI, count-reference reconciliation, staff98 artifact and governed Production integration remain pending.",
+  "state": "OPEN: staff/courier current-work and customer-money discrepancy repaired in reviewed isolated source; exact-source CI/native artifact pending. External-executor owner issuer/API/UI, financial completeness and governed Production integration remain incomplete.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "Reconcile reported completed-count reference against actual native/report cohorts, finish bounded external-executor owner issuer/API/UI with real Mongo guards, follow the single staff98 signed run. Create fresh linear source from reviewed latest J preserving unrelated changes, exact-source CI, governed A/B and release proof before any authorized live source correction.",
+  "next_safe_action": "Inspect current backend and native exact-source CI; finish finite actual-owner executor issuer/API/UI with native transaction and source admission guards; retain history/money. Follow earlier signed build without assuming it contains later changes; produce one final signed exact-source candidate when source is ready. Fresh linear reviewedJ integration and governed A/B/release proof before live source corrections.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -692,16 +692,20 @@
   },
   "historical_source_current": {
     "branch": "codex/courier-historical-source-proof-20261221",
-    "sha": "bd62870db876084a4ae6fb7fdc1877677e04f6d3",
-    "ci": "50816332719 bothjobs SUCCESS:498 backend/3 warnings/127.81s, including all23 existing native unassignment cases and22 existing plus5 original-assignment real Mongo HTTP/CAS cases, no skips/errors/failures;99 UI suites/1689tests, build5.48s",
+    "sha": "389fdff39360b77e6b34df56f44eccdfdb848f6c",
+    "ci": "Previous exact2870e1eb7af4b1041b23bca30ee61a22a4ebd75c run50846503684 SUCCESS:557backend/4warnings/86.74s with no skips/errors/failures;99websuites/1689tests/build4.57s. Current389 run50849691250 started; final results not yet inspected.",
     "behavior": "Separate immutable owner cash proof, exact original COD total, explicit collection/unremitted authority and finite selected orders. Original fee linkage, owner/snapshot/CAS/replay fences retained. One canonical custody claim; later actual remittance reduces once. No fake native capture/photo/date or cashbox receipt.",
-    "pending": "External executor source/reducer sealed confirmation domain implemented and16 cases pass. Native unassignment body mechanically extracted with AST equivalence; real Mongo23 cases retained. Actual owner issuer/API/UI and atomic evidence admission remain unimplemented; no legitimate live proof can yet be issued. No live adoption saved."
+    "pending": "External executor source/reducer sealed confirmation domain implemented and16 cases pass. Native unassignment body mechanically extracted with AST equivalence; real Mongo23 cases retained. Actual owner issuer/API/UI and atomic evidence admission remain unimplemented; no legitimate live proof can yet be issued. No live adoption saved.",
+    "current_work": "Shared actual courier-home policy for staff current lists/directory; filter before pagination and totals; excluded native assignments preserved as explicit review identities. All-method remaining customer amount is separate from COD-only cash. Missing amounts incomplete, not accepted zero. Pending courier replay payload/token/proof omitted from staff. Public HTTP RED3 then58 adjacent; amount extension RED2 then60adjacent+1privacy pass locally, realMongo mandatory inCI."
   },
   "staff98_current": {
     "branch": "codex/staff-monthly-98-20261221",
     "base": "9c179800679e35109ca4c64c1b4cbd6c2f2c9c52",
-    "state": "Manual50810544323:source passed, immutable original97 preparation passed, actual signed EAS local build step running. Native98 APK verification/upload pending; no98 installed or distributed. Prior signer format regression fixed with RED4/6 thenGREEN6. Wrapper exports inherited strict98 environment before Expo config and passed actual config preflight. Original97 private unpublished reference upload completed once; exact SHA/size retained. No duplicate build or upload.",
-    "sha": "c864730076075993c984dc62297b004e7612fb78"
+    "state": "Later actual current-work transport/TSX RED6 thenGREEN6 with review notice/references, remaining-money parity, legacy unknown, missing amounts/count and session-bound summary. StrictTypeScript/existing management/scanner16/monthlyUI regressions pass. Exact new source CI pending. Earlier eeba run50838612257 sourceSUCCESS, signed native build last observed in progress; it does not contain these later changes. No98 APK/install/distribution accepted.",
+    "sha": "a057fb55e69ae618d4b0c3575f7e1a5ff35f3c3c",
+    "previous_failure": "c864 run50810544323 native compile ended cancelled after actual512MiB metaspace exhaustion; isolated runner memory corrected without waiving lint/signature/Firebase/source gates."
   },
-  "production_read_observation": "Read-only native revision18494, source546bf5c9114e16991f847462e2914282075607d6/RG77826969, boot13:50:59Z. Balance evidence materialization reports finance_mcp_capacity_exceeded, not a valid complete fresh balance. No official guard/lease/deployment inference and no refresh/recalculation. Isolated origin points to a381e7bfc1 including unrelated inventory/Qoyod changes; must preserve fresh J."
+  "production_read_observation": "Read-only native revision18494, source546bf5c9114e16991f847462e2914282075607d6/RG77826969, boot13:50:59Z. Balance evidence materialization reports finance_mcp_capacity_exceeded, not a valid complete fresh balance. No official guard/lease/deployment inference and no refresh/recalculation. Isolated origin points to a381e7bfc1 including unrelated inventory/Qoyod changes; must preserve fresh J.",
+  "current_work_privacy": "All actual customer/order/device observations are private outsideGit; synthetic fixtures only in tests. No native or financial source corrected onLive.",
+  "salla_census_current": "User deferred Salla carrier census to focus on staff/courier mismatch. Filter/export request observed but no received file or authoritative two-status count; do not substitute global status counters or repeat export silently."
 }
