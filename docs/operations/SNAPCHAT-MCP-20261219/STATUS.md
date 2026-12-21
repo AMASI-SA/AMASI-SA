@@ -751,3 +751,32 @@ Test, DB, source, release-lease, financial or advertising write occurred, and
 no further cross-chat coordination was performed. No video file has been
 supplied in this request. Full compact evidence is retained in
 connector-binding-retry-20261221.json.
+
+## Production login completed; complete binding catalog reviewed
+
+The owner completed the requested database connection and returned control.
+Root explicitly switched from the viewer's initial Preview mode to Production.
+The first post-switch snapshot was still empty while loading; it was not used
+as absence proof. The settled Production page shows one database and452
+collections. After clearing the collection filter, a bounded DOM metadata read
+returned all452 collection names. mezan_mcp_actor_bindings_v1 is not in that
+complete visible catalog; three existing MCP product-operation collections are
+visible. No binding collection or record was created, and unrelated records
+were not exported or stored in this repository.
+
+The remaining preparation requires current labeled Live Google/Snapchat binding
+values and exact owner matching. Root attempted Secrets navigation and native
+and DOM reads, but repeated CDP frame/evaluation/focus timeouts prevented the
+current values from being read. A fresh same-browser Portal tab also failed;
+its close attempt failed at focus emulation. The connected Production viewer
+and existing Portal were marked for continuation. This is Portal control
+failure, not a new OAuth or database-login failure; do not ask the owner to
+repeat completed database authentication.
+
+No current Guard status was read and no grant change is ready for Save. No
+Live/Test, DB, source, release-lease, financial or advertising write occurred.
+Evidence and limits are retained in production-binding-catalog-20261221.json.
+Recover the existing Portal and open Manage > Secrets, then privately match
+the current Live tuple and prepare only the documented Snapchat binding. Do
+not guess a subject or create a new shared record that might shadow existing
+Google/product grants. Cross-chat coordination remains stopped by the owner.
