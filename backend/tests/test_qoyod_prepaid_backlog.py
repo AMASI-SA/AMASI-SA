@@ -69,3 +69,19 @@ def test_snapshot_filter_before_page_limit():
         status="لم يُرسل", limit=1))
     assert [row["order_number"] for row in view["orders"]] == ["5001"]
     assert view["counts_complete"]
+
+
+def test_attempt_diagnostic_is_owner_scoped_and_redacted(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(send_jobs, "require_qoyod_security_owner",
+                        AsyncMock(return_value={"id": "owner"}))
+    lookup = AsyncMock(return_value={"status": "needs_review",
+                                    "error": {"code": "interrupted", "message": "private"}})
+    db = SimpleNamespace(qoyod_manual_send_jobs=SimpleNamespace(find_one=lookup))
+    result = asyncio.run(send_jobs.read_order_attempt(db, user={}, order_number="123"))
+    assert result == {"status": "needs_review", "code": "interrupted"}
+    assert lookup.call_args.args[0] == {"_id": send_jobs._key("owner", "123"),
+                                       "orders_user_id": "owner", "order_number": "123"}
+    lookup.return_value = None
+    assert asyncio.run(send_jobs.read_order_attempt(
+        db, user={}, order_number="123")) == {"status": "no_manual_job"}
