@@ -1,0 +1,36 @@
+{
+  "task_id": "COURIER-DELIVERY-ROOT-20261221",
+  "branch": "codex/courier-delivery-root-20261221",
+  "base": "84993540eea7432e33ce2018d0aba8cd07e4066e",
+  "state": "OPEN: exact-source cash persistence/restart integration green; full regression and native artifact/device acceptance remain. No Production or financial changes.",
+  "requirements": [
+    "Identical evidence yields identical completed count and account on refresh.",
+    "Original executor, delivery time and fee remain historically bound.",
+    "Every actual money change is traceable; no missing cost is made zero.",
+    "Provider success followed by a local fault can resume once without duplicating status, fee or cash."
+  ],
+  "current_evidence": {
+    "client": "Actual TSX deterministic harness proves a legacy response can replace a newer balance on courier17; existing newer21 source retains the newer response. Signed artifact/current installed rollout still requires verification.",
+    "server": "Exact e3ecb553b440806d0b33ee9b8482dde3ab08ba85 CI 50702271115 reproduced the provider-success/local-fault/source-paid-update retry bug: one intended failure and 287 passes. Retry wrongly returned 422 instead of recovering the original capture. This proves the mechanism, not causality for any historical account.",
+    "historical_recovery": "Separate source-completion candidate contains owner-only bounded missing-driver adoption. It is not a substitute for the root investigation. Unverified existing-assignment extension is preserved privately and removed from the tested tree.",
+    "review_correction": "A previous historical external-carrier association was unsupported by direct GET/original native evidence. Do not reclassify that order from that assertion. Private owner facts remain private."
+  },
+  "cross_chat_coordination": "Stopped by explicit owner instruction.",
+  "production_changed": false,
+  "financial_write": false,
+  "release_lease_created": false,
+  "native_build_submitted": false,
+  "implementation": {
+    "status": "Exact d6d047caf71f0119444804bc6b2d3b3119840770 focused real Mongo CI50704647542 succeeded in both jobs",
+    "behavior": "Persist an owner/actor/driver/assignment-bound original request before provider IO. Retain source amount, original fee and physical cash separately. Confirmed local recovery requires no repeat POST; unknown provider outcomes recover by GET. Pickup and final capture consume fenced metadata; final evidence, one fee and one collection bind atomically.",
+    "write_scope": "The attempt profile cannot insert fees, collections, receipts or financial rows. Existing final operational cash capability retains financial gates. No source refresh, recalculation or live writes.",
+    "local_verification": "Six actual driver route contracts passed again in 2.77s; production AST and diff checks passed. Native counterpart has actual TSX restart RED2 then GREEN2 and 91 existing/new checks passing in 6.93s; no native artifact/device acceptance.",
+    "first_integrated_ci": "Exact 7f2d25bc562abe1efbd5644bf2129d3d3ce1d000 run50704110382: 368passed/6failed/3warnings/70.27s. All eight new cash public regression cases passed, including original RED recovery. Whole run failed: one concurrent request legitimately returned in-progress; two unrelated reconciliation assertions were accidentally edited and restored; three final capture assertions required journal-only persistence and targeting the final delivered event now that conversation binds atomically. These test corrections require fresh CI; no failure is hidden or marked green.",
+    "restart_contract": "Cash version2 restart DTO exposes only owner/driver/assignment-bound original photo, expected responsibility and distinct actual cash; no journal token/hash. Version1 noncash compatibility retained. Public restart GETs and caught capability escalation cases added for real Mongo verification.",
+    "integrated_green": "Run50704647542 source-contracts job156461268404:380passed/3warnings/82.31s, including11real owner HTTP/CAS cases, public cash retry/restart and caught capability escalation, no skips/failures/errors. Frontend job also succeeded.",
+    "broader_regression": "Operational Balance Web50705179490 dispatched on exact d6d047caf71f0119444804bc6b2d3b3119840770 and remains running. Prior source849 full50701944266 succeeded all four jobs:9458passed+151subtests/13warnings/893.30s, then113passed and16passed+18subtests. That earlier success does not cover this new cash code.",
+    "regression_contract_change": "A failed final transaction retains only the recovery journal and serialization revision; all money and prior business fields roll back. A webhook remaining-amount change preserves the original captured responsibility; a genuine order-total change still blocks capture.",
+    "remaining": "Follow full50705179490 to completion and independently review source. Native91checks and typecheck pass; signed candidate and emulator checks remain. Original checksum-pinned reference19 was recovered locally and signature/package verified; preserved privately for the candidate build. Existing source-history merge caveat requires a fresh linear release source before any future A/B freeze."
+  },
+  "next_safe_action": "Push labeled WIP, follow focused real Mongo CI, repair only actual failures. Complete cash restart/native contract and historical audited recovery independently; no deployment lease or live financial adoption is authorized by this checkpoint."
+}

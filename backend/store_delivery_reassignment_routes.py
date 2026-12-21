@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, timezone
+from decimal import Decimal
 from typing import Any, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -335,10 +336,18 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
         if normalized_status is not None:
             query["status"] = normalized_status
 
-        total = await db[ASSIGNMENTS].count_documents(query)
-        items = await db[ASSIGNMENTS].find(query, {"_id": 0, "user_id": 0}).sort(
-            "assigned_at", -1
-        ).skip(offset).limit(limit).to_list(length=limit)
+        review = []
+        current_rows = None
+        if normalize_text(status_filter) == "current":
+            from store_delivery_current_work import read_current_work
+            current_rows, review = await read_current_work(db, user_id, driver_id=normalize_text(driver_id) or None)
+            total = len(current_rows)
+            items = current_rows[offset:offset + limit]
+        else:
+            total = await db[ASSIGNMENTS].count_documents(query)
+            items = await db[ASSIGNMENTS].find(query, {"_id": 0, "user_id": 0}).sort(
+                "assigned_at", -1
+            ).skip(offset).limit(limit).to_list(length=limit)
         page_orders = await _orders_for_assignments(db, user_id, items)
         enriched = []
         for item in items:
@@ -350,7 +359,7 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
 
         summary = None
         if include_summary:
-            summary_rows = await db[ASSIGNMENTS].find(
+            summary_rows = current_rows if current_rows is not None else await db[ASSIGNMENTS].find(
                 query,
                 {
                     "_id": 0,
@@ -361,6 +370,16 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
             ).to_list(length=max(total, 1))
             summary_orders = await _orders_for_assignments(db, user_id, summary_rows)
             summary = _assignment_totals(summary_rows, summary_orders)
+            if current_rows is not None:
+                # Same authoritative per-customer values exposed by courier
+                # home, including non-cash methods. Keep COD custody separate.
+                known = [row for row in current_rows if row.get('outstanding_amount_available') is True
+                         and row.get('outstanding_amount') is not None]
+                summary.update({
+                    'outstanding_total': float(sum((Decimal(str(row['outstanding_amount']))
+                                                    for row in known), Decimal('0'))),
+                    'outstanding_unavailable_count': len(current_rows) - len(known),
+                })
 
         return {
             "items": enriched,
@@ -369,6 +388,8 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
             "offset": offset,
             "has_more": offset + len(enriched) < total,
             "summary": summary,
+            **({"review_required_total": len(review), "review_required": review[:limit],
+                "current_source_complete": not review} if current_rows is not None else {}),
         }
 
     @router.get("/waiting")
@@ -427,147 +448,8 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
         A transaction atomically releases the active projection, preserving
         immutable history and the external Salla status for later reassignment.
         """
-        actor = _require_operator(user)
-        user_id = _merchant_user_id(actor)
-        expected_driver = normalize_text(payload.expected_driver_id)
-        identifier = normalize_text(assignment_id)
-        if not identifier:
-            raise HTTPException(status_code=404, detail={"code": "store_delivery_assignment_not_found"})
-        now = _now()
-        try:
-            async with await db.client.start_session() as tx:
-                async with tx.start_transaction():
-                    assignment = await db[ASSIGNMENTS].find_one(
-                        {"user_id": user_id, "id": identifier, "active": True},
-                        {"_id": 0}, session=tx,
-                    )
-                    if not assignment:
-                        raise HTTPException(status_code=404, detail={"code": "store_delivery_assignment_not_found"})
-                    order = await db[ORDERS].find_one(
-                        {"user_id": user_id, "store_delivery_assignment_id": identifier,
-                         "$or": [{"order_id": assignment.get("order_id")},
-                                 {"order_number": assignment.get("order_number")}]},
-                        {"_id": 0}, session=tx,
-                    )
-                    workflow = await db[WORKFLOWS].find_one(
-                        {"user_id": user_id, "order_number": assignment.get("order_number"),
-                         "store_delivery_assignment_id": identifier},
-                        {"_id": 0}, session=tx,
-                    )
-                    if not order or not workflow:
-                        raise HTTPException(status_code=409, detail={"code": "assignment_projection_changed"})
-                    prior_status = _assert_unassignment_safe(
-                        assignment, order, workflow, expected_driver_id=expected_driver,
-                    )
-                    for collection in _UNASSIGN_EVIDENCE_COLLECTIONS:
-                        evidence = await db[collection].find_one(
-                            {"user_id": user_id, "assignment_id": identifier},
-                            {"_id": 1}, session=tx,
-                        )
-                        if evidence:
-                            raise HTTPException(status_code=409, detail={"code": "assignment_financial_evidence_exists"})
-                    session_receipt = await db["store_delivery_driver_receive_sessions"].find_one(
-                        {"user_id": user_id, "accepted.assignment_id": identifier},
-                        {"_id": 1}, session=tx,
-                    )
-                    # Scanning a parcel proves historical pickup, not a delivery
-                    # or a financial settlement. In-transit unassignment is
-                    # allowed without changing the preserved scanner session.
-                    if session_receipt and prior_status == "assigned":
-                        raise HTTPException(status_code=409, detail={"code": "assignment_in_custody_cannot_unassign"})
-                    acknowledged = await db[STORE_DELIVERY_INSTRUCTIONS].find_one(
-                        {"user_id": user_id, "order_id": assignment.get("order_id"),
-                         "driver_id": expected_driver, "status": "active",
-                         "$or": [{"acknowledged_at": {"$nin": [None, ""]}},
-                                 {"acknowledged_by_driver_id": {"$nin": [None, ""]}}]},
-                        {"_id": 1}, session=tx,
-                    )
-                    if acknowledged:
-                        raise HTTPException(status_code=409, detail={"code": "assignment_in_custody_cannot_unassign"})
-
-                    updated = await db[ASSIGNMENTS].update_one(
-                        {"user_id": user_id, "id": identifier,
-                         "driver_id": expected_driver, "active": True,
-                         "status": prior_status,
-                         "delivered_at": {"$in": [None, ""]}},
-                        {"$set": {"active": False, "status": "unassigned",
-                                  "unassigned_at": now, "unassigned_by": normalize_text(actor.get("id")),
-                                  "unassignment_reason": normalize_text(payload.reason), "updated_at": now,
-                                  "prior_assignment_status": prior_status}},
-                        session=tx,
-                    )
-                    if updated.modified_count != 1:
-                        raise HTTPException(status_code=409, detail={"code": "assignment_unassign_conflict"})
-
-                    updated_order = await db[ORDERS].update_one(
-                        {"user_id": user_id, "store_delivery_assignment_id": identifier,
-                         "store_delivery_driver_id": expected_driver,
-                         "store_delivery_status": prior_status,
-                         "$or": [{"order_id": assignment.get("order_id")},
-                                 {"order_number": assignment.get("order_number")}]},
-                        {"$unset": {field: "" for field in _UNASSIGN_ORDER_FIELDS},
-                         "$set": {"store_delivery_status": "unassigned",
-                                  "store_delivery_updated_at": now}},
-                        session=tx,
-                    )
-                    if updated_order.modified_count != 1:
-                        raise HTTPException(status_code=409, detail={"code": "assignment_unassign_conflict"})
-
-                    updated_workflow = await db[WORKFLOWS].update_one(
-                        {"user_id": user_id, "order_number": assignment.get("order_number"),
-                         "store_delivery_assignment_id": identifier,
-                         "store_courier_driver_profile_id": expected_driver,
-                         "store_courier_assignment_state": (
-                             ASSIGNED_WAITING_PICKUP if prior_status == "assigned" else "delivering"
-                         ),
-                         "stage": workflow.get("stage")},
-                        {"$unset": {field: "" for field in (
-                            *_UNASSIGN_WORKFLOW_FIELDS,
-                            "store_courier_picked_up_at",
-                            "store_courier_picked_up_by_id",
-                        )},
-                         "$set": {
-                             **({"stage": "completed"} if workflow.get("stage") == "delivering"
-                                and not assignment_carrier_changed(assignment, _order_shipping_company(order))
-                                and workflow.get("assembly_status") == "completed" else {}),
-                             "updated_at": now,
-                         }},
-                        session=tx,
-                    )
-                    if updated_workflow.modified_count != 1:
-                        raise HTTPException(status_code=409, detail={"code": "assignment_unassign_conflict"})
-
-                    await db[STORE_DELIVERY_INSTRUCTIONS].update_many(
-                        {"user_id": user_id, "order_id": assignment.get("order_id"),
-                         "driver_id": expected_driver, "status": "active"},
-                        {"$set": {"driver_id": None, "driver_name_snapshot": None,
-                                  "acknowledged_at": None, "acknowledged_by_driver_id": None,
-                                  "updated_at": now, "updated_by": normalize_text(actor.get("id"))},
-                         "$unset": {"last_reminder_code": "", "last_reminder_at": ""}},
-                        session=tx,
-                    )
-                    await db[EVENTS].insert_one({
-                        "id": str(uuid.uuid4()), "user_id": user_id,
-                        "event_type": "store_delivery_unassigned", "assignment_id": identifier,
-                        "order_id": assignment.get("order_id"),
-                        "order_number": assignment.get("order_number"),
-                        "driver_id": expected_driver,
-                        "reason": normalize_text(payload.reason),
-                        "prior_status": prior_status,
-                        "physical_return_confirmed": False,
-                        "actor_id": normalize_text(actor.get("id")), "occurred_at": now,
-                    }, session=tx)
-        except HTTPException:
-            raise
-        except Exception as exc:
-            # Never attempt to continue by issuing unprotected partial writes.
-            raise HTTPException(
-                status_code=503, detail={"code": "assignment_unassign_atomicity_unavailable"},
-            ) from exc
-        return {"ok": True, "assignment_id": identifier,
-                "driver_id": expected_driver, "order_number": assignment.get("order_number"),
-                "physical_return_confirmed": False,
-                "reassignment_eligible": True}
+        from store_delivery_unassignment import revoke_assignment
+        return await revoke_assignment(db, assignment_id, payload, user=user)
 
     @router.post("/{assignment_id}/reassign")
     async def reassign(assignment_id: str, payload: ReassignPayload,

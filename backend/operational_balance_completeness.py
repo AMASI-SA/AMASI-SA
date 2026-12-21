@@ -24,6 +24,10 @@ TABLE_KINDS = {
 ORDER_PREFIXES = ("shipping-prepaid:", "shipping-completed:", "shipping:",
                   "delivery_event:", "completed_shipping:", "cod_collection:", "cod:", "provider:")
 REASONS = {
+    'driver_adoption_cash_source_review_required': 'تحصيل العميل وتوريده غير مؤكدين؛ طابق أصل التحصيل وقيد الصندوق دون تكرار المبلغ.',
+    'driver_adoption_source_changed': 'تغيرت أدلة التوصيل أو الأجرة بعد اعتماد المالك؛ يلزم إعادة المطابقة.',
+    'driver_adoption_native_evidence_appeared': 'ظهر إسناد أو تحصيل أصلي بعد الاعتماد؛ طابق الدليلين قبل اعتماد الحساب.',
+    'driver_adoption_source_unavailable': 'أصل الطلب المعتمد غير متاح؛ يلزم التحقق منه قبل اعتماد اكتمال الحساب.',
     "operational_delivery_timestamp_missing": "تاريخ التسليم المؤكد غير متوفر.",
     "operational_delivery_order_waybill_unproven": "البوليصة الحالية لا تطابق دليل التسليم.",
     "operational_delivery_courier_identity_ambiguous": "هوية شركة الشحن غير محسومة.",
