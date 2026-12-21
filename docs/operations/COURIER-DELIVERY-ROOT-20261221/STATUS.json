@@ -1,0 +1,24 @@
+{
+  "task_id": "COURIER-DELIVERY-ROOT-20261221",
+  "branch": "codex/courier-delivery-root-20261221",
+  "base": "84993540eea7432e33ce2018d0aba8cd07e4066e",
+  "state": "WIP root-cause reproduction; no production fix or financial acceptance claimed.",
+  "requirements": [
+    "Identical evidence yields identical completed count and account on refresh.",
+    "Original executor, delivery time and fee remain historically bound.",
+    "Every actual money change is traceable; no missing cost is made zero.",
+    "Provider success followed by a local fault can resume once without duplicating status, fee or cash."
+  ],
+  "current_evidence": {
+    "client": "Actual TSX deterministic harness proves a legacy response can replace a newer balance on courier17; existing newer21 source retains the newer response. Signed artifact/current installed rollout still requires verification.",
+    "server": "Source inspection shows cash provider status update before local atomic capture; new synthetic real-Mongo HTTP fault test is prepared. Reproduction has not executed yet; no historical causality is asserted.",
+    "historical_recovery": "Separate source-completion candidate contains owner-only bounded missing-driver adoption. It is not a substitute for the root investigation. Unverified existing-assignment extension is preserved privately and removed from the tested tree.",
+    "review_correction": "A previous historical external-carrier association was unsupported by direct GET/original native evidence. Do not reclassify that order from that assertion. Private owner facts remain private."
+  },
+  "cross_chat_coordination": "Stopped by explicit owner instruction.",
+  "production_changed": false,
+  "financial_write": false,
+  "release_lease_created": false,
+  "native_build_submitted": false,
+  "next_safe_action": "Execute exact-source isolated Mongo root reproduction and inspect the failure. Implement only after the mechanism is demonstrated; preserve original money and authority boundaries."
+}
