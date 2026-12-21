@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:41:50.553188+00:00",
+  "checkpoint_at": "2026-12-21T00:01:30.713185+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -39,10 +39,10 @@
   "lease_created": true,
   "new_publication_started": true,
   "new_production_deploy_changed": true,
-  "live_cap_saved": false,
+  "live_cap_saved": true,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Wait on SAME verifier268651 unbounded. Root Code10 Terminal4 remains occupied. Root Terminal3 is idle and selected for marker/process/receipt READS ONLY; never start another guard or interrupt Terminal4. After completed proof/checks3/exactidentity/actualinactive, recheck originals then native cap save/readback while OFF. Token absent, no send.",
+  "next": "Secure manual token entry and scoped connection save in prepared owner form. Sending remains OFF. On return read sanitized visible result and native settings; never extract password input. Require exact existing native phone/store binding and fresh authenticated inbound callback, then fresh approved template/currency/source gates before authorized activation. Do not revive expired temporary provisioning or infer marketing consent from inbound hello. No other-chat coordination.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": true,
     "lease_created": true,
-    "next": "Wait on SAME verifier268651 unbounded. Root Code10 Terminal4 remains occupied. Root Terminal3 is idle and selected for marker/process/receipt READS ONLY; never start another guard or interrupt Terminal4. After completed proof/checks3/exactidentity/actualinactive, recheck originals then native cap save/readback while OFF. Token absent, no send.",
+    "next": "Secure manual token entry and scoped connection save in prepared owner form. Sending remains OFF. On return read sanitized visible result and native settings; never extract password input. Require exact existing native phone/store binding and fresh authenticated inbound callback, then fresh approved template/currency/source gates before authorized activation. Do not revive expired temporary provisioning or infer marketing consent from inbound hello. No other-chat coordination.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -477,7 +477,7 @@
       "literal_succeeded_word_observed": false
     },
     "official_verification": {
-      "state": "running",
+      "state": "passed",
       "started_at": "2026-12-20T23:41:13.260624+00:00",
       "parent_pid": 268650,
       "verifier_pid": 268651,
@@ -487,7 +487,89 @@
       "running_marker": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-verify-running.json",
       "completed_summary": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-verify-completed.json",
       "post_verify_status": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-status-after-verify.json",
-      "status_runs_sequentially_after_child_exit": true
-    }
+      "status_runs_sequentially_after_child_exit": true,
+      "finished_at": "2026-12-20T23:57:13.812923+00:00",
+      "seconds": 960.55,
+      "exit_code": 0,
+      "verified": true,
+      "checks": 3,
+      "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
+      "deployment_d": "935a19c1d5fd50dac00ebb5a2111aa8c64f96c6f",
+      "runtime_id": "rg5-5ade68c167f79a4c9beed9f439106a922436a134df4c7a735d099ff79b464560",
+      "exact_expected_identity": true,
+      "frontend_requests_per_probe": 784,
+      "boot_started_at_observations": [
+        "2026-12-20T23:38:22.439075+00:00"
+      ],
+      "receipt_sha256": "fd9659477e4766624f9a37227d8258021cb51f96f1fb3c8f0716ce884e7136f8",
+      "completed_summary_sha256": "d4c878e3ccc10e9abc8766f6bcd792e409f650ce0bd58211a305e12da5923a1f",
+      "actual_guard_status": {
+        "active": false,
+        "exit_code": 0,
+        "receipt_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+      }
+    },
+    "state": "RELEASE_VERIFIED_CAP_SAVED_AWAITING_SECURE_TOKEN_ENTRY",
+    "lease_closed_naturally": true,
+    "abort_performed": false,
+    "post_verification_preservation": {
+      "observed_at": "2026-12-20T23:59:24.891081+00:00",
+      "records": 1507,
+      "exact_other_originals": 1506,
+      "actual_env_unchanged": true,
+      "only_delta": "duplicate-only .emergent/stripped_env_names; same unique-name set and no entry removals",
+      "old_entries": 22154,
+      "current_entries": 22214,
+      "private_current_copy_sha256": "d8a3686a064a493ff3cac71a49414feaf9599d69d75249fc7e15ec70e2591fc6",
+      "fresh_guard_active": false,
+      "tracked_clean": true,
+      "proof_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/post-verification-preservation.json",
+      "proof_sha256": "29cf9b33b045a4b9115ae6cd6044416b55473739d5f962e31a6d76b2fd72732e",
+      "original_archive_unchanged": true
+    },
+    "native_cap_acceptance": {
+      "recorded_at": "2026-12-21T00:01:30.713185+00:00",
+      "new_release_save_attempts": 1,
+      "saved": true,
+      "authoritative_get": "https://mezansalla.com/api/whatsapp-outreach/settings",
+      "readback_version": 1,
+      "enabled": false,
+      "daily_limit_sar": "10.00",
+      "reserved_sar": "0.00",
+      "remaining_sar": "10.00",
+      "day": "2026-12-21",
+      "timezone": "Asia/Riyadh",
+      "has_token": false,
+      "callback_verified": false,
+      "source_release_ready": true,
+      "ingress_configured": true,
+      "in_flight_count": 0,
+      "http_write_status_not_directly_observed": true,
+      "success_basis": "One native save after reloading new page; authoritative GET advanced from version0 to1 with exact cap and OFF."
+    },
+    "secure_connection_handoff": {
+      "page": "https://mezansalla.com/settings/whatsapp",
+      "phone_number_id": "1505038929352795",
+      "waba_id": "1138801112235217",
+      "store_origin": "https://amasi-sa.com",
+      "nonsecret_fields_prepared": true,
+      "token_entered": false,
+      "authorize_checkbox": false,
+      "connection_submitted": false,
+      "manual_takeover_not_yet_requested": true,
+      "secret_handling": "User enters existing token directly in owner form, checks scoped authorization and submits. Never request/read/log token in chat or from another chat/env. After return read visible text/status only first; failed submissions may leave the password input populated."
+    },
+    "live_cap_saved": true,
+    "customer_sends": 0,
+    "financial_writes": 0
+  },
+  "current_verified_release": {
+    "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
+    "deployment_d": "935a19c1d5fd50dac00ebb5a2111aa8c64f96c6f",
+    "runtime_id": "rg5-5ade68c167f79a4c9beed9f439106a922436a134df4c7a735d099ff79b464560",
+    "checks": 3,
+    "receipt_sha256": "fd9659477e4766624f9a37227d8258021cb51f96f1fb3c8f0716ce884e7136f8",
+    "completed_summary_sha256": "d4c878e3ccc10e9abc8766f6bcd792e409f650ce0bd58211a305e12da5923a1f",
+    "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39"
   }
 }
