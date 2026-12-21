@@ -1,0 +1,39 @@
+{
+  "task_id": "COURIER-COUNT-STABILITY-20261222",
+  "state": "WIP_LOCAL_CONTRACTS_PASSED_CI_PENDING",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-count-stability-20261222-01a29a8f",
+  "base_git_sha": "a45fe55e5b58cc4b332bcb8fe71f684922337332",
+  "scope": "Keep the courier completed-delivery history independent of saved financial-period counts; align summary current-work eligibility with the shared reader.",
+  "behavior": [
+    "Count distinct original native completed orders, including retired assignments, within the authenticated merchant and driver.",
+    "Reject incomplete, contradictory or truncated history rather than report a complete zero.",
+    "Keep saved operational_delivered_count and all existing financial totals under their original financial-period policy.",
+    "Return current-work source review metadata without changing assignment, collection, fee or settlement data."
+  ],
+  "changed_files": [
+    "backend/store_delivery_driver_app_routes.py",
+    "backend/store_delivery_history_counts.py",
+    "backend/tests/test_store_delivery_completed_count_stability.py",
+    "backend/tests/test_operational_balance_driver_period_scope.py",
+    ".github/workflows/courier-complete-source.yml",
+    "docs/operations/COURIER-COUNT-STABILITY-20261222/STATUS.json"
+  ],
+  "verification": {
+    "red": "Before the runtime patch: 5 failed, 1 passed in the six original synthetic HTTP counter cases.",
+    "local_command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_store_delivery_completed_count_stability.py backend/tests/test_store_delivery_current_status.py backend/tests/test_operational_balance_driver_period_scope.py backend/tests/test_operational_balance_driver_shared_account.py -k 'not test_real_pending_noncash_and_approval_match_the_canonical_account'",
+    "local_result": "exit 0; 83 passed, 1 explicitly deselected; 11 new history cases executed",
+    "real_database": "The real Mongo shared-account case could not run locally because no isolated Mongo URI was configured. It remains mandatory in Courier Complete Source CI, with an isolated replica set and a no-skip assertion.",
+    "ci": "Pending remote checkpoint and exact-SHA execution."
+  },
+  "production_changed_for_this_task": false,
+  "financial_writes": false,
+  "native_courier_changed": false,
+  "release_state": "No new intent, lease or publication. The base release was already independently verified and its lease closed.",
+  "incomplete": [
+    "Independent diff review and exact-SHA CI, including real Mongo.",
+    "The suspected second delivery is not proved completed by removal from the current list; live source and native completion evidence must be reconciled.",
+    "Any later production publication needs a fresh governed source/intent pair and the complete release gates."
+  ],
+  "next_safe_action": "Push this WIP task checkpoint, record its exact SHA in Issue 1006, create a Draft PR and inspect exact-SHA CI; preserve the earlier frozen release source and unrelated work."
+}
