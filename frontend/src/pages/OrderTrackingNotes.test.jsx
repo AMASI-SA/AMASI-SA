@@ -6,6 +6,7 @@ jest.mock("react-router-dom", () => ({ useSearchParams: () => [new URLSearchPara
 jest.mock("../services/orderTrackingNotes", () => ({ getTrackedOrder: jest.fn(), createTrackingInstruction: jest.fn(), getMyTrackingInstructionHistory: jest.fn(), rejectTrackingInstruction: jest.fn() }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("../components/driver/InstructionTaskComments", () => () => null);
+jest.mock("../components/driver/CourierCancellationWithdrawal", () => () => null);
 let host, root;
 beforeEach(() => {
     global.IS_REACT_ACT_ENVIRONMENT = true;

@@ -693,6 +693,9 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
         router, db, current_user,
         require_operator=_require_operator, merchant_user_id=_merchant_user_id,
     )
+    from store_delivery_cancel_withdrawal import attach_staff_withdrawal_routes
+    attach_staff_withdrawal_routes(router, db, current_user,
+        require_operator=_require_operator, merchant_user_id=_merchant_user_id)
     return router
 
 

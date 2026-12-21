@@ -1,0 +1,101 @@
+{
+  "task": "DRIVER-CANCEL-DELIVERY-20261214",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/driver-cancel-delivery-20261214",
+  "source_baseline": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
+  "status": "Implemented; draft PR2438 open. Exact runtime source98581f71e98b7b9a8e991a8b5ca762f68e8dc12f passed488 Store Delivery backend tests,134 frontend tests and reproducible frontend builds.25 checks passed,6 skipped; one general Operational Balance Backend check remains running, no failures observed. No merge/release/production mutation. This final checkpoint changes status documentation only.",
+  "scope": "Investigate the driver app showing driver_cancellation_pending_staff_approval when confirming delivered. Preserve staff decision authority and all original delivery, payment, proof and cancellation history.",
+  "evidence": {
+    "reported_boundary": "User screenshot shows a failed delivery-confirmation dialog containing the raw technical code, not a completed delivery.",
+    "live_read_only": "Permitted native order read and cloud-browser order detail agree that the selected parcel is still delivering. The order tracking UI identifies the same courier and contains a recent native customer-requested-cancellation event after a prior unreachable-customer event. Customer identifiers, amounts, notes and event clocks are private and not copied into GitHub.",
+    "source_guard": "Existing delivered command may withdraw its own exact unapproved request only after fresh own proof and ordinary cash/receipt/bank/instruction validation. Any started/completed/unknown staff approval stays blocked. Cancellation request and decision history is preserved.",
+    "source_unchanged": "Fresh fetched origin production baseline is recorded above. These native route/reassignment/cancellation files are unchanged from the prior reviewed courier-release production merge; no assumption that the newest origin commit has already deployed.",
+    "existing_specification": "The original no-proof409 cancellation test remains passing; complete existing-client payload now succeeds through audited withdrawal and ordinary exactly-once capture. Final canceled assignment is retained with original driver/date/reason but omitted from both active APIs.",
+    "resolution_surface": "Inspected native staff cancellation approval and reassignment modules. They expose guarded approval that confirms Salla cancellation and preserves financial evidence. No explicit staff reject/withdraw-cancellation route was found in the searched native modules; do not substitute unassign/reassign or remove the flag behind the user's back.",
+    "android_limit": "The previously used emulator is currently disconnected; adb devices returns no attached device. No live Android mutation/reproduction, app reinstall or emulator boot attempted. Browser and source evidence provide the diagnosis."
+  },
+  "acceptance_contract": {
+    "cause": "confirmed by reported code, current native timeline event and exact source guard",
+    "business_resolution": "User explicitly requires the courier to press the existing delivered button after its own pending cancellation request, without staff approval or a separate withdrawal step. Started/completed/unknown staff approval stays blocked. Original cancellation and final canceled driver attribution must be retained.",
+    "code_change": "Implement compatible server/web behavior only. No mobile source change, APK build/update/publication or automatic delivery/cash confirmation. Existing proof, collection and approval-race controls remain mandatory.",
+    "financial_behavior": "A valid existing delivered command proceeds through unchanged ordinary fee/collection/proof capture exactly once. Explicit withdrawal alone posts no fee/collection. No live money action is authorized by tests."
+  },
+  "user_clarification_pending": false,
+  "requirements": {
+    "customer_reversal_confirmed": true,
+    "own_driver_may_withdraw_before_staff_approval": true,
+    "staff_resolution_supported": true,
+    "no_apk_update": true,
+    "existing_installed_client_payload_must_work": true,
+    "new_settlement_permission_must_be_explicit_and_default_off": true,
+    "settlement_catalog_change_requested": false,
+    "settlement_user_reports_configured_in_balances_app": true,
+    "existing_delivered_button_is_withdrawal_intent": true,
+    "no_separate_withdrawal_step": true,
+    "retain_canceled_driver_attribution_for_future_statistics": true
+  },
+  "verification": {
+    "withdrawal_api": "29 passed,14.80s,exit0 using disposable Mongo8.0.12 replica on loopback and synthetic data; both actors, no money/status completion, proof still required, unknown/started/completed approval denial, current operator/driver/owner isolation, typed confirmation, provider terminal denial, request/approval/reassignment races, real transaction rollback, replay cannot erase a newer request, uploaded evidence and global attention preservation, GET-only context.",
+    "regression_baseline": "Before implementation, all four existing installed-client payment scenarios failed409 driver_cancellation_pending_staff_approval with valid multipart proof/receipt and confirmed cash. No new client fields were supplied. These intended failures were recorded against checkpoint71cb728443277efb4b585fc24477c38d926acb85, before runtime edits. Earlier import/setup errors do not count as baseline proof.",
+    "frontend": "134 passed in11.578s,exit0 across6 affected/neighboring suites: courier withdrawal notice/control, order tracking, driver UI, employee payment review and operational receipt/bank-statement review. Final browser assets/build await CI. Windows generic testMatch CLI override plus repository resolver used; no lock/dependency source change. Final-source GitHub job151984744868 independently passed134 tests and matching two-clean-build reproducibility proof.",
+    "permission_catalog": "Live read-only employee permission modal exposes payment review but no courier settlement action. Backend currently requires store_delivery.settlements.manage. No checkbox changed or save clicked. App manager expansion must NOT automatically acquire the new financial action; keep new grant explicit like existing monetary exceptions. Latest steering: user says permission has been added through balances app. Stop the separate catalogue proposal; do not implement or grant it from this question. A synthetic regression proposal was archived privately outside the repository after it demonstrated missing catalogue and native403 (2 expected failures); dependency-path collection issues before that are not regression evidence. Runtime permission source remains unchanged.",
+    "canceled_orders_read_only": {
+      "scope": "Native Mezan order/Salla GET-only comparisons plus cloud-browser canceled filter, selected-order timeline and current stored financial manifest.",
+      "observed": "Canceled-order aggregate and one canceled courier-service order agree in Mezan and Salla. The previously reported courier order is still delivering in both; its latest native event is a cancellation request, not staff approval. No native completion/withdrawal event is visible after it.",
+      "financial_limit": "Only one page of redacted courier reports read at a pinned revision; unsupported field omissions prevent order-status/fee/custody joins. This is NOT an all-canceled-order financial audit. No inference of zero custody from generic order remaining_amount.",
+      "source_behavior": "Approved cancellation sets fee/COD due zero, removes active assignment, retains original request and physical-return-pending marker. Existing delivery/payment evidence blocks automatic cancellation/reversal.",
+      "tests": "python -m pytest -q tests/test_store_delivery_cancel_approval.py --tb=short: exit0;10 passed in4.02s, real disposable loopback Mongo replica, synthetic provider boundary. Current source file equals source declared by running native release and fetched origin production for these unchanged cancellation modules.",
+      "mutations": "No production order, fee, receipt, settlement, permission, provider status, financial state or refresh/write performed."
+    },
+    "installed_client": "68 passed in36.97s,exit0 across all three cancellation files after review races and fresh staff actor/grant revalidation. A subsequent deny-list refinement passed all4 native/staff revocation checks (4.48s,exit0). Current test inventory70. No actual Android device/production mutation used; the public HTTP payload and multipart proof/evidence routes exercise the installed-client contract.",
+    "wider_regression": "482 passed,6 existing deprecation warnings,218.06s,exit0 using current Store Delivery CI command on pre-review checkpoint7bd4677309efefdd029fddf2a2dfdd2b2567bfdc. Subsequent self-review reproduced two further race gaps (2 intended failures), fixed stale exception CAS and guarded pickup order/workflow clearing plus post-pickup check; focused2 passed. Full final CI is still required and this earlier run is not presented as proof of the later edits. Final-source Store Delivery CI subsequently passed488 tests; see final_source_ci. General operational-balance CI is still pending and must be inspected before any merge/release. No general CI failure was waived.",
+    "self_review": "Added fresh stored staff identity/owner/page-or-operator authorization before provider read and again inside withdrawal transaction. Native audit records actual employee rather than borrowed merchant principal; current denial/revocation wins. CAS fences prevent stale exception command after delivery journal and later request/projections from being erased during pickup. No live financial or permission change.",
+    "final_source_ci": {
+      "source_sha": "98581f71e98b7b9a8e991a8b5ca762f68e8dc12f",
+      "store_delivery_run": 49382527837,
+      "backend_job": 151984744153,
+      "backend_tests": "488 passed,6 existing deprecation warnings,116.96s,exit0; includes70 cancellation tests on final runtime source",
+      "frontend_job": 151984744868,
+      "frontend_tests": "134 passed,6 suites,4.051s,exit0",
+      "frontend_build": "Two clean builds matched; reproducibility proof65618b0a8aaf3e393d17c13f6397a533db1419dfae6d2198fee892fbe52b06c6",
+      "release_readiness_run": 49382527788,
+      "release_readiness": "Frontend build, Backend preflight and both host dispatcher contracts successful; unrequested adapter rehearsal/manual deployment skipped",
+      "all_ci_snapshot": {
+        "success": 25,
+        "skipped": 6,
+        "failed": [],
+        "pending": [
+          "Operational Balance Backend"
+        ]
+      },
+      "scope": "Final runtime source, not a production deployment identity; inherited release intent cannot be published."
+    }
+  },
+  "next_safe_action": "Read draft PR2438 current head and final CI, especially the general Operational Balance Backend check; this status-only checkpoint may trigger new identical-source CI. Verify only STATUS differs from tested source98581f71e98b7b9a8e991a8b5ca762f68e8dc12f. No source merge/publish performed. A separately authorized server release needs a new source/intent A/B contract, official inactive-lease check before cloud/rehearsal, prepare/prepublish, newer visible successful deployment and official three-probe verification. No Android/APK/OTA release is needed or authorized. Preserve final canceled driver history and do not claim complete financial reconciliation.",
+  "production_changed": false,
+  "financial_writes": false,
+  "runtime_files_changed": [
+    "backend/store_delivery_cancel_withdrawal.py",
+    "backend/store_delivery_driver_app_routes.py",
+    "backend/store_delivery_reassignment_routes.py",
+    "backend/order_tracking_notes_routes.py",
+    "backend/mobile_order_tracking.py",
+    "frontend/src/components/driver/CourierCancellationWithdrawal.jsx",
+    "frontend/src/pages/AmasiDeliveryApp.jsx",
+    "frontend/src/pages/OrderTrackingNotes.jsx",
+    "backend/store_delivery_delivery_commit.py",
+    "backend/store_delivery_noncash_retry.py"
+  ],
+  "lease_created": false,
+  "publish_performed": false,
+  "unrelated_work_preserved": "Original user workspace has unrelated dirty Qoyod work and was not modified. Prior courier-balance task branch, partial financial acceptance, frozen release identity, unsaved cloud editors and other conversations' source remain untouched. New dedicated worktree uses only the fresh origin baseline.",
+  "updated_at_utc": "2026-12-14T20:29:35.813308+00:00",
+  "test_process": "Owned disposable Mongo9168 stopped after exact executable/dbpath/replica/port identity check; test data/logs retained. Local bounded CI watcher14396 stopped after exact task-parent identification when returning the source implementation for review; remote GitHub checks continue normally. No local helper remains running.",
+  "pull_request": {
+    "number": 2438,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2438",
+    "draft": true,
+    "merged": false,
+    "verified_runtime_source_sha": "98581f71e98b7b9a8e991a8b5ca762f68e8dc12f"
+  }
+}

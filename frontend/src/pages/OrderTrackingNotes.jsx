@@ -14,6 +14,7 @@ import {
 } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import InstructionTaskComments from "../components/driver/InstructionTaskComments";
+import StaffCancellationWithdrawal from "../components/driver/CourierCancellationWithdrawal";
 
 import {
     approveTrackingInstruction,
@@ -308,6 +309,7 @@ export function OrderTrackingNotesPanel({ orderNumber = "", embedded = false }) 
             {loading && <div className="flex min-h-64 items-center justify-center"><SpinnerGap size={38} className="animate-spin text-violet-700" /></div>}
 
             {!loading && data && <>
+                <StaffCancellationWithdrawal key={selectedNumber} orderNumber={selectedNumber} onResolved={() => load(selectedNumber)} />
                 <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
                     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
                         <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="text-xs font-black text-slate-400">الطلب</div><h2 className="mt-1 text-2xl font-black">#{selectedNumber}</h2><div className="mt-1 font-bold text-slate-600">{data.order?.customer?.name || data.order?.customer_name || "—"}</div></div><div className="rounded-2xl bg-violet-100 px-4 py-3 text-center"><div className="text-xs font-black text-violet-500">المرحلة الحالية</div><div className="mt-1 font-black text-violet-950">{data.current_stage_label || data.current_stage}</div></div></div>
