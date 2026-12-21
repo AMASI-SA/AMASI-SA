@@ -1,0 +1,70 @@
+{
+  "task": "SNAPCHAT-MCP-20261219",
+  "client_date_asia_riyadh": "2026-12-22",
+  "checkpoint_type": "Read-only operational activation evidence; not a deployment or grant receipt",
+  "oauth_gate": {
+    "latest_primary_scope_count": 9,
+    "snapchat_read_and_write_scopes_recorded": true,
+    "latest_snapchat_capability_error": "snapchat_mcp_binding_required",
+    "identical_retry_without_binding_change_required": false
+  },
+  "existing_owner_authorization": {
+    "tool": "mezan_finance_balances",
+    "section": "status",
+    "is_error": false,
+    "read_only": true,
+    "balances_parties_or_summaries_requested": false,
+    "financial_or_cache_write_performed": false,
+    "labeled_live_binding_schema": "MEZAN_MCP_FINANCE_OWNER_BINDING; exact six core fields",
+    "private_live_core_tuple_read": true,
+    "schema_version_one_enabled_and_actor_equals_tenant": true,
+    "issuer_and_native_owner_match_previous_verified_context": true,
+    "source_authorizer_checks_exact_current_tuple_and_active_owner_role": true,
+    "private_values_persisted_in_report": false,
+    "private_values_lost_after_browser_kernel_reset": true,
+    "current_labeled_live_values_must_be_reread_before_save": true,
+    "google_seven_field_binding_read_claimed": false
+  },
+  "runtime_metadata_from_single_status_read": {
+    "source_git_sha": "df86102d76c056a9fe100857cead70ceba92ca72",
+    "release_id": "rg5-fe090bec7df3acd1d4c7c4f17021898407823849632f8914a713bd13cece792e",
+    "protocol_version": 5,
+    "verified_identity_available": true,
+    "official_three_probe_release_verification_by_root": false,
+    "limit": "Single authenticated status metadata read; not independent release completion proof or financial acceptance."
+  },
+  "remote_guard_and_placeholder_read": {
+    "read_started_utc": "2026-12-21T19:49:19.897037+00:00",
+    "working_directory": "/app",
+    "command": "python -B scripts/production_release_guard.py status",
+    "child_exit_code": 0,
+    "active": false,
+    "completion_marker_observed": true,
+    "python_bytecode_disabled_for_parent_and_child": true,
+    "backend_env_file_exists": true,
+    "snapchat_owner_binding_key_count": 1,
+    "preview_placeholder_value_empty": true,
+    "placeholder_added_again": false,
+    "evidence": "Own Code terminal output and native UI readback; no remote receipt file/hash was created.",
+    "limit": "Historical read only. Read current Guard status again immediately before any configuration save."
+  },
+  "production_database_catalog": {
+    "prior_complete_visible_catalog_count": 452,
+    "actor_binding_collection_present_in_that_catalog": false,
+    "database_write_performed": false,
+    "evidence_file": "production-binding-catalog-20261221.json"
+  },
+  "configuration_preparation": {
+    "portal_native_navigation_and_private_value_read_recovered": true,
+    "own_code_terminal_executed_read_successfully": true,
+    "add_custom_key_form_not_verified_ready": true,
+    "live_snapchat_binding_saved": false,
+    "browser_action_time_confirmation_still_required_before_access_expansion": true,
+    "live_or_test_environment_or_database_changed": false,
+    "source_or_release_lease_changed": false,
+    "financial_or_advertising_write_performed": false
+  },
+  "coordination_with_other_chats_stopped_by_owner": true,
+  "production_changed_by_root": false,
+  "next_safe_action": "Recover the existing Secrets form, privately reread the exact labeled Live Finance owner tuple, and prepare only the documented eight-field Snapchat environment fallback. Preserve Test and all other grants. Reread current Guard status and obtain browser action-time confirmation at the ready save action. Verify persisted and runtime-effective binding separately; then read Snapchat accounts/profiles/pixels. Do not repeat OAuth reconnect or database login, append the empty placeholder, guess a subject, create a shadowing common record, publish ungoverned changes, or run a paid test."
+}

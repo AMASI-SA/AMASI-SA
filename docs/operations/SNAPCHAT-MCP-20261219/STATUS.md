@@ -780,3 +780,48 @@ Recover the existing Portal and open Manage > Secrets, then privately match
 the current Live tuple and prepare only the documented Snapchat binding. Do
 not guess a subject or create a new shared record that might shadow existing
 Google/product grants. Cross-chat coordination remains stopped by the owner.
+
+## Native owner and Guard reads recovered; Live save still pending
+
+The native Portal path recovered after the owner's browser restoration. Root
+privately read the labeled Live Finance owner binding: its exact six core
+fields pass schema/enabled/actor-equals-tenant checks and match the previously
+verified issuer/native owner. This is Finance evidence, not a read of Google's
+different seven-field binding. No subject or other private value is stored.
+The private in-memory values were later lost on browser reset and must be
+reread from the current labeled Live row before preparing a save.
+
+An authenticated mezan_finance_balances(section="status") call succeeded with
+read_only=true. The source authorizer validates the exact current principal
+tuple and active native owner role. No balances, parties or summaries were
+requested, and no financial/cache write was performed. Returned single-read
+runtime metadata identifies source df86102d76c056a9fe100857cead70ceba92ca72 and
+release rg5-fe090bec7df3acd1d4c7c4f17021898407823849632f8914a713bd13cece792e.
+This is not Root's official three-probe deployment verification or financial
+acceptance. The original software release proof remains historical evidence.
+
+Root opened its own Code terminal without touching existing terminals or user
+buffers. A real read started at2026-12-21T19:49:19.897037+00:00: the unchanged
+Guard status child exited0 with active=false, followed by a completed metadata
+probe proving backend/.env exists and MEZAN_MCP_SNAPCHAT_OWNER_BINDING occurs
+exactly once with an empty Preview value. Parent and child disabled Python
+bytecode. No remote receipt file/hash was created; evidence is native terminal
+output/readback. This status is historical and must be refreshed before save.
+Do not append the completed placeholder again.
+
+Add-custom-key navigation then stalled in focus/input timeouts and browser
+resets. No current Live Snapchat value or ready-save form was verified, and no
+Save was clicked. Current nine OAuth scopes remain sufficient to reach the
+native binding gate; the latest Snapchat error is binding_required. Root has
+not changed Live/Test, DB, source, lease, budgets, financial or advertising
+state. No video was supplied/uploaded and no campaign was created.
+
+Bounded evidence is in owner-binding-readiness-20261222.json. Next recover the
+existing Secrets form, reread its labeled Live Finance tuple privately, prepare
+only the eight-field Snapchat environment fallback, recheck current Guard
+status, and obtain required browser action-time confirmation at the ready Save
+action. Preserve Test and every unrelated grant; do not create a shadowing
+common binding record or repeat completed OAuth/database authentication. Then
+verify persisted and runtime-effective binding before provider reads/upload.
+Cross-chat coordination remains stopped. Production changed by Root: no.
+This documentation-only continuation branch MUST NOT be merged or deployed.
