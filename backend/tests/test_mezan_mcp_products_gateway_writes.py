@@ -247,7 +247,7 @@ async def test_revoked_product_write_binding_blocks_chatgpt_file_upload(gateway,
                  "download_url": "https://files.oaiusercontent.com/example",
                  "file_name": "abaya.jpg",
                  "mime_type": "image/jpeg"},
-        "is_main": True, "sort": 0, "alt": "Brown abaya",
+        "is_main": True, "sort": 1, "alt": "Brown abaya",
         "idempotency_key": "brown_abaya_main_v1",
     }
     result = await call("mezan_product_upload_file_image", args)
