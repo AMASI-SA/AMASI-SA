@@ -1453,6 +1453,16 @@ def supplier_mezan_product_reference_price(
     }
 
 
+def _invoice_choice_snapshot(piece: dict[str, Any]) -> dict[str, Any]:
+    """Carry only frozen customer choices, never service plans or live prices."""
+    result = {}
+    for field, kind in (("product_options_snapshot", dict), ("specifications_snapshot", list)):
+        value = piece.get(field)
+        if isinstance(value, kind):
+            result[field] = value
+    return result
+
+
 def _supplier_piece_options(piece: dict[str, Any]) -> dict[str, Any]:
     options = piece.get("product_options_snapshot")
     if options is None:
@@ -3517,6 +3527,11 @@ async def _recent_session_events(
         for row in rows:
             piece_id = _text(row.get("piece_id"))
             current_piece = pieces_by_id.get(piece_id) or row
+            # Old scan events lack options. Only join the same tenant's physical piece.
+            if all(not row.get(k) or _text(row[k]) == _text(current_piece.get(k))
+                   for k in ("product_id", "order_item_id", "batch_id", "sku")):
+                for field, value in _invoice_choice_snapshot(current_piece).items():
+                    row.setdefault(field, value)
             if refresh_product_services:
                 live_services = await _supplier_live_piece_services(
                     db,
@@ -5434,6 +5449,7 @@ def make_supplier_receiving_router(
                     "session_id": session_id,
                     "session_reference": _text(session.get("reference")),
                     "event_type": "supplier_piece_scanned",
+                    **_invoice_choice_snapshot(updated_piece),
                     "piece_id": _text(updated_piece.get("piece_id")),
                     "batch_id": _text(updated_piece.get("batch_id")),
                     "file_number": _text(updated_piece.get("file_number")),
