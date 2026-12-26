@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_OWNER_PUBLISH_APPROVED;PRODUCTION_ADVANCED14FF;SOURCE_RECONCILIATION_AND_FRESH_CI_REQUIRED;R2_VERIFIED_WIP_PRESERVED",
+  "status": "R1_A4_FROZEN_FULL_LINUX_CI_RUNNING;OWNER_PUBLICATION_APPROVED;R2_INDEPENDENT_VERIFIED_WIP",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,7 +84,7 @@
       ]
     },
     "release": {
-      "state": "ALL_REQUIRED_R1_B_CHECKS_PASS;NOT_MERGED_OR_PREPARED_OR_PUBLISHED",
+      "state": "A4_FRESH_SOURCE_CI_RUNNING_AFTER_PRODUCTION14FF;NO_TASK_DEPLOYMENT",
       "open": [
         "Separate production merge/publication approval per AGENTS",
         "Verify inactive shared /app guard and resolve visible preexisting Publishing state",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Fix and verify only required lean stock-display catalog fields in R1next using original Mongo helpers; preserve PR2573 display and A3 hold/cost/authority behavior and all source records. Commit new source and run original full CI/governed candidate before new intent-only B. Do not deploy old dfecc over advanced14ff. User publish authorization recorded; before app/rehearsal inspect inactive guard and resolve existing publishing state. Independently finish R2 public-task-ID microfix with its own tests/checkpoint; no R2 activation.",
+  "next_safe_action": "Keep A4/source9feab immutable;finish all original Linux gates and fresh governed candidate,review exact API artifact/Git manifests,then intent-onlyB and actualB clean-clone CI. Follow owner publication approval while preserving production14ff;before/app modifications or rehearsal re-read official inactive guard and resolve other-owner publishing/lease without clearing it. No oldB/A3 artifact reuse. Independently review/checkpoint frozen R2 public-task-ID fix;no R2 code inR1 or worker/authority activation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "139d202e00fb40d7d8044a2744c2950612b4bb36",
+  "last_remote_checkpoint": "25672f78a149d609b0433a439c54e89a860e5cd6",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -392,9 +392,9 @@
     "evidence_sha256": "50e35146ede893ddceed90a4b895ef55fe005800ce000c8f7e9fda4556cddf83",
     "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
   },
-  "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
-  "release_candidate_source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-  "release_candidate_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+  "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+  "release_candidate_source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "release_candidate_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
   "ci_493298": {
     "state": "SUPERSEDED_AFTER_INVENTORY_COLLECTION_ERROR;NOT_A_RELEASE_PASS",
     "source": "493298060d712e93c289000506e5cdad5ed0452e",
@@ -518,7 +518,13 @@
   "superseded_pull_requests": {
     "2562": "closed;WIP coordination branch preserved",
     "2570": "closed;source937 preserved",
-    "replacement": "2574 remains Draft on current source"
+    "replacement": "2574 remains Draft on current source",
+    "2574": {
+      "number": 2574,
+      "state": "CLOSED_UNMERGED_PRESERVED",
+      "replacement": 2576,
+      "reason": "Production advanced14ff after owner approval;retain stock display and regenerate governed pair"
+    }
   },
   "local_physical_test_service": {
     "owned_pid": 9368,
@@ -698,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T20:28:25.690261+00:00",
+  "recorded_utc": "2026-12-26T20:45:32.046063+00:00",
   "reviewed_intent_B": {
     "state": "ALL_78_CI_PASSED_BUT_SUPERSEDED_FOR_DEPLOYMENT_BY_PRODUCTION14FF;PRESERVED_IMMUTABLE",
     "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
@@ -776,12 +782,17 @@
   },
   "release_handoff_document": "RELEASE-HANDOFF-B.md",
   "shared_deployment_observation": {
-    "existing_shared_project": "salla-analytics",
-    "visible_status": "Publishing your website to cloud...",
-    "new_Deployment_Succeeded_seen": false,
-    "guard_status_queried": false,
-    "lease_owner_not_inferred_from_UI": true,
-    "remote_commands_executed": false
+    "remote_context": "Linux bash in /app via code-server",
+    "official_status_command_executed": true,
+    "first_full_status_showed_prepared_source": "0d198a53e8742841518f9b9cf0170afa2131f266",
+    "first_full_status_showed_release_id": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+    "active_scalar_and_actor_not_captured_yet": true,
+    "second_readonly_status_summary": "pending while operation lock/process busy;do not treat as inactive",
+    "UI_latest_seen": "another Deployment Started Dec26 11:22PM;Building9min",
+    "remote_project_files_edited": false,
+    "no_lease_or_preview_or_publish_by_this_task": true,
+    "never_abort_or_close_another_owner_lease": true,
+    "unsaved_remote_editor_preserved": true
   },
   "R2_parallel_work": {
     "branch": "codex/amasi-ai-management-r2-20261226",
@@ -834,7 +845,18 @@
       "native_reproduced": true,
       "issue": "generic sanitizer masks some generated opaque hashes and breaks public lookup",
       "fix_in_97615bac": false,
-      "followup_scope": "public_task serialization only; no global sanitizer or authorization change; separate red/native test required"
+      "followup_scope": "public_task serialization only; no global sanitizer or authorization change; separate red/native test required",
+      "state": "LOCAL_GREEN_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_SECOND_REMOTE_CHECKPOINT",
+      "runtime_windows_sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad",
+      "test_windows_sha256": "fec688c5d958af66004c66fcce591cd84f2928931afeb27508ecdfb75ea2214b",
+      "red_native_cases": 1,
+      "focused_green": 21,
+      "combined_green": 85,
+      "failures_errors_skips": 0,
+      "only_source_change": "public_task+re import;33 other functions unchanged incltimeout classifier",
+      "bound": "only lowercase hex64==native_id task_id restored; final canonical32KiB; other text/refs sanitized",
+      "freeze_sha256": "5923980b30a91813fc85f0d1dd8bb3833eb95cb0d6dad13c65e4615caa37ba98",
+      "not_in_R1": true
     }
   },
   "approved_frontend_dependency_upgrade": {
@@ -874,7 +896,7 @@
     "patch_sha256": "f0c5122892d57c6f0ae6ec285ff0b0cf6784e091bf0cd14589dbf77ffc6ba810",
     "apply_three_way_clean": true,
     "intent_inherited14ff_unchanged": true,
-    "pending_native_integration_gap": "lean columns omit native stock-display image and preparation catalog fields",
+    "pending_native_integration_gap": null,
     "native_red_tests": 2,
     "red_authority_assertions_passed": "product10/2/8,component4/1/3,ready100,warnings[],all collections unchanged inside snapshot",
     "projection_before_fix_windows_sha256": "26a28821e492edd8044fe58c1fd54def1ea8c22e56b3f94cb1175e926b2f1555",
@@ -882,6 +904,45 @@
     "native_financial_paths_preserved": 15,
     "dependency_Pillow_security_paths_preserved": 61,
     "R2_exposure_or_retry_delta_included": false,
-    "new_candidate_or_lease_created": false
+    "new_candidate_or_lease_created": false,
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+    "state": "FROZEN_CLEAN_PUSHED;FRESH_NATIVE_LINUX_CI_RUNNING",
+    "inherited_intent_sha256": "fb2c859dfb6cd063b995701f1f72e61cf326cc9a3f272d0e781dfe2a3e9b41ab",
+    "intent_diff_and_history_after14ff_empty": true,
+    "source_changes_after_freeze": false,
+    "display_fix": {
+      "source_windows_sha256": "013eabb77ad40dcc118347332ee1a357f869fe4723fac71d58585eec6f7e4ad9",
+      "test_windows_sha256": "6760a3efdeeb494c2cdb6b64a93fc7216157ed87ecd4d7e1a4b6eefefc8de1d2",
+      "root_native_positive_cases": 4,
+      "independent_native_cases": 8,
+      "review_sha256": "a9b7bdd2c6381796d92e0e4ca4c905b4b7a88c08eeafdde7fbbe90bfe2aecdcb",
+      "preserved": "original14ff helper,original A3 quantities/receipts/costs/snapshot/limits;all collections unchanged",
+      "fallbacks": "canonical/raw/condition/local-policy/related-variant and invalid metadata;normal/Salla query parity",
+      "actual_MCP_source_projection_16KiB": "PASS",
+      "full_catalog_min_bytes": 145211,
+      "selected_catalog_max_bytes": 1516
+    },
+    "local_tests": {
+      "passed": 142,
+      "failed": 2,
+      "platform_reason": "Windows lacks/proc/self/statm; original rss function raises FileNotFoundError errno2; full test AST equalsA3",
+      "original_unfiltered_Linux_RSS_required": true,
+      "CI_not_waived": true
+    },
+    "runs": {
+      "amasi": 52005723232,
+      "g47": 52005723277,
+      "codeql": 52005723192,
+      "review_completion": 52005723162,
+      "security": 52005723172,
+      "readiness": 52005723241,
+      "dashboard": 52005723227,
+      "operational_web": 52005723248,
+      "eligibility": 52005723224
+    },
+    "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-ci-9feab1-20261226",
+    "prior_A3_B_artifact_reused": false
   }
 }
