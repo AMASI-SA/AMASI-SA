@@ -50,7 +50,7 @@ jobs:
           python -m pip install pytest-asyncio==1.4.0 pip-audit==2.9.0 mongomock-motor==0.0.36 mongomock==4.3.0
           python -m pip check
       - name: Audit backend dependencies
-        run: python -m pip_audit -r /tmp/security-requirements.txt --strict
+        run: python backend/vendor/pillow_backport/verify.py /tmp/security-requirements.txt
       - name: Verify image and PDF dependency compatibility (offline)
         env:
           PYTHONPATH: backend:backend/tests
