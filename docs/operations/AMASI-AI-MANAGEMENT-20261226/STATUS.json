@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_B4_74_SUCCESS_2_ORIGINAL_CONDITIONAL_SKIPS_LAST2_GATES_RUNNING;OWNER_PUBLISH_APPROVED",
+  "status": "R1_B4_ALL_ORIGINAL_AND_READY_REVIEW_CI_PASS;OWNER_MERGE_PUBLISH_APPROVED;APP_SCAN_NEXT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish original B4 Backend and Eligibility without rerun/timeout edits, inspect final78 check rollup and fresh production14ff. Approved non-squash merge must have treeB and ancestorA4 with only intent content diff after A4. Before /app changes recheck official active:false; preserve untracked files, fast-forward to exact origin M, governed local rehearsal before lease, prepare/prepublish, single Republish, explicit newer Deployment Succeeded and official verify3. Then actual native export plus8tools/nineproducts acceptance inside ChatGPT. R2 reviewed WIP waits final M before any new source/intent.",
+  "next_safe_action": "Run read-only existing-extras classification in actual /app (B4 object exists), using pinned WIP script bytes and original source exceptions. Review/preserve necessary extra files outside strict scopes without deleting or touching env/data. Freshfetch production14ff and approved merge PR2576 with expectedhead6c; validate M tree9bd/ancestor9feab/diffonlyintent. Recheck official guard inactive before /app fast-forward and local governed rehearsal; no lease until matching success, then prepare/prepublish, single Republish, newer explicit Deployment Succeeded and officialverify3. Actual public catalogue and authenticated ChatGPT financial/native-export acceptance follow. R2 outside R1.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "f825fba643b530c3b4d0b251392da3b8e5448665",
+  "last_remote_checkpoint": "5dc925ac4ea375b14fc56f03996f963fb54ff2e5",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,10 +704,10 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:25:54.987303+00:00",
+  "recorded_utc": "2026-12-26T21:38:32.062719+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
-    "state": "B4_PUSHED_FRESH_ORIGINAL_CI_RUNNING;ACTUAL_CLEANCLONE20_24_REQUIRED",
+    "state": "ALL_B4_GATES_PASS_READY_NOT_MERGED",
     "head": "6c6613330906ceeaf68631d02439695115f66d60",
     "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
     "parent": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
@@ -727,7 +727,7 @@
     "frontend_artifact_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
     "source_rollup_sha256": "a79903545f4dac04bf9e9f15fe28f5fe89c33ad4af3d8746826a2b903c534dbb",
     "owner_publication_approved": true,
-    "B_CI_completed": false,
+    "B_CI_completed": true,
     "actual_B_host20_and24_cleanclone_required": true,
     "source_modified_after_freeze": false,
     "app_or_production_changed_by_this_task": false,
@@ -747,15 +747,18 @@
     "evidence_folder": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-6c6613-20261226",
     "reviewers_including_lead": 4,
     "rollup_snapshot": {
-      "total": 78,
-      "success": 74,
-      "conditional_skipped": 2,
-      "in_progress": 2,
+      "total": 84,
+      "success": 82,
+      "original_conditional_skipped": 2,
+      "in_progress": 0,
       "neutral": 0,
-      "remaining": [
-        "Operational Backend160806180632",
-        "Eligibility160806183714"
-      ]
+      "document": "R1-B4-FINAL-CI-AFTER-READY.json",
+      "proof": {
+        "external_original_sha256": "e217b88d389620af72f6ec8267c4478b225ba50da8b5ff8c688333461438e443",
+        "tracked_git_sha256": "e217b88d389620af72f6ec8267c4478b225ba50da8b5ff8c688333461438e443",
+        "blob": "fe731557bddb3e4773f6ce45f8020c82f023edc2",
+        "normalization_only": true
+      }
     },
     "actual_B_cleanclone": {
       "state": "BOTH_EXECUTED_SUCCESS_FINAL_ARTIFACTS_REVIEWED",
@@ -817,6 +820,48 @@
         "tracked_git_bytes_sha256": "4014a6382ecdfb1160677da1133ab991f4a0996504c9313805a5a3558cb19067",
         "normalization_only": true
       }
+    },
+    "original_before_ready": {
+      "total": 78,
+      "success": 76,
+      "original_conditional_skipped": 2,
+      "root_original_bytes_sha256": "cd4ef2201cc44034f091991d91aa6785b7590c1afc61ebf30f381e28536004c4"
+    },
+    "operational_final": {
+      "state": "SUCCESS",
+      "backend_cases": 9600,
+      "backend_subtests": 151,
+      "demand": 113,
+      "shipping": 16,
+      "shipping_subtests": 18,
+      "eligibility": 7784,
+      "frontend": 2015,
+      "worker": 4,
+      "all_JUnit_failures_errors_skips": 0,
+      "backend_duration": "24m26s within original25min",
+      "report": {
+        "external_original_sha256": "54436c446020eb46e37009fee5e166c0924ce9ba9e4c914095df882f39b301e5",
+        "tracked_git_sha256": "3b2bf89e086c9fbb4b5c6a1d771ca6955d759386d32a2b47e22eccdb34ad2fd4",
+        "blob": "a7f2323036e6e7ce23b7583ae73e04a011182d53",
+        "normalization_only": true
+      },
+      "manifest_sha256": "a25a8ee8ef473fbc09025005f410b3793414cdc296555212693c2d26911322ad"
+    },
+    "ready_for_review": {
+      "draft": false,
+      "new_original_runs": [
+        52011809911,
+        52011809855
+      ],
+      "all_six_jobs": "SUCCESS",
+      "actual_checkout": "af9f4f26d198b4369b34e64e756da2b108509839",
+      "actual_checkout_tree_equals_B4": true,
+      "actual_parents": [
+        "14ff3e48641983090b51736b68c5cfc74ced8454",
+        "6c6613330906ceeaf68631d02439695115f66d60"
+      ],
+      "run_head_B4_not_claimed_as_actual_checkout": true,
+      "offline_fixtures_and_mock_transport": true
     }
   },
   "postdeploy_acceptance_map": {
@@ -1313,5 +1358,44 @@
     "stateful_report_calls": 0,
     "financial_source_writes": 0,
     "advertising_writes": 0
+  },
+  "postdeploy_acceptance_path": {
+    "state": "SOURCE_METADATA_REVIEW_ONLY_NO_HTTP_OR_REFRESH_YET",
+    "document": "R1-CHATGPT-ACCEPTANCE-PATH.md",
+    "proof": {
+      "external_original_sha256": "7a559fc5460d05065350b13c589d3e7a4d55f1227d477f36777620c5289dda38",
+      "tracked_git_sha256": "449cc7282582be7d5b9c2a46c1d67b47c4cda617c0a74e6422fb03208bcd0c82",
+      "blob": "0d455843f853bd5c44ff604368e620dfcfcbd4a2",
+      "normalization_only": true
+    },
+    "public_catalogue_verifier_without_bearer": true,
+    "authenticated_data_via_existing_native_OAuth_only": true,
+    "no_token_extraction_or_generic_dispatcher": true,
+    "existing_inventory": 55,
+    "new_eight_visible_currently": 0,
+    "no_actual_connection_refresh_or_permission_change": true
+  },
+  "prepublish_source_extras_scan": {
+    "state": "READ_ONLY_SCRIPT_REVIEWED_SAVED_NOT_EXECUTED_YET",
+    "document": "release-tools/classify_app_extras.py",
+    "proof": {
+      "external_original_sha256": "4eb7cfbac00e923c94dd3b58ec4f5b45cd1bb5a925e3959b4489ef8d9fcf4297",
+      "tracked_git_sha256": "4eb7cfbac00e923c94dd3b58ec4f5b45cd1bb5a925e3959b4489ef8d9fcf4297",
+      "blob": "da11762246981b196962f048ab014f07528f23f4",
+      "normalization_only": true
+    },
+    "current_app_HEAD_expected": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "compared_intent_commit": "6c6613330906ceeaf68631d02439695115f66d60",
+    "helper_blob": "a68993d04a654c4fea62f0bf15b61620946b8080",
+    "root_large_inline_attempt_not_executed": "CUA kernel reset before any API call; no terminal input sent",
+    "source_data_not_read_or_moved": true,
+    "known_adapter_cleanup": [
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release entire directory",
+      "backend/release_identity.json"
+    ],
+    "bytecode_and_unreviewed_extras_may_refuse_native_adapter": true,
+    "no_loosening_or_deletion": true
   }
 }

@@ -1,0 +1,1292 @@
+{
+  "tested_deployment_git_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+  "tested_deployment_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+  "governed_source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+  "pr": 2576,
+  "finalized_at": "2026-12-26T21:33:04.708967+00:00",
+  "evidence_directory": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-6c6613-20261226\\release_checks",
+  "status": "All three requested fresh B4 CI gates succeeded",
+  "boundary_check": {
+    "deployment_git_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+    "deployment_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "parent_source_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "source_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "source_base_is_ancestor": true,
+    "changed_paths_after_sourceA4": [
+      "release/release-intent-v5.json"
+    ],
+    "all_other_source_Git_blobs_unchanged": true,
+    "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "pull_request": {
+      "headRefOid": "6c6613330906ceeaf68631d02439695115f66d60",
+      "headRefName": "codex/amasi-ai-management-r1-next-20261226",
+      "baseRefOid": "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "baseRefName": "hotfix/prod-snap-meta-final",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2576"
+    },
+    "literal_scope_branch_preserved_and_matches": true,
+    "A4_evidence_unchanged": {
+      "REPORT.json": "e1e02e7ad9849914d93ae348395be7d44f398e72bc804ef2af85790c9c7a5d68",
+      "MANIFEST.json": "6a8bafca312038906f2297a79dae5a853215cc3afb7b29f2732b886c5d744148"
+    },
+    "workflow_sha256": {
+      "dashboard-runtime-adoption.yml": "499970151710728332ea66af18ae932cb1cdf35e876ae4371f0244bf4c2cf274",
+      "operational-balance-web.yml": "2be356adf8e126b50c3c09e66492c9dc9edac354710c09e34182ac450040c67b",
+      "operational-stock-eligibility.yml": "06eeb4a430e2e16f4f4c513fb73d13ee2bc2d8e33668b20bd2dd439e8892a9ac"
+    },
+    "evidence_directory": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-6c6613-20261226\\release_checks",
+    "no_A4_CI_outcome_reused_for_B4": true
+  },
+  "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T21:07:53Z",
+      "databaseId": 52008841328,
+      "event": "pull_request",
+      "headBranch": "codex/amasi-ai-management-r1-next-20261226",
+      "headSha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "jobs": [
+        {
+          "completedAt": "2026-12-26T21:15:08Z",
+          "conclusion": "success",
+          "databaseId": 160806182002,
+          "name": "frozen-reference-and-runtime",
+          "startedAt": "2026-12-26T21:10:58Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-26T21:11:00Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-26T21:10:59Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:10Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "startedAt": "2026-12-26T21:11:00Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:12Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 3,
+              "startedAt": "2026-12-26T21:11:10Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:15Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 4,
+              "startedAt": "2026-12-26T21:11:12Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:15Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 5,
+              "startedAt": "2026-12-26T21:11:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:33Z",
+              "conclusion": "success",
+              "name": "Install the isolated correctness dependencies",
+              "number": 6,
+              "startedAt": "2026-12-26T21:11:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:51Z",
+              "conclusion": "success",
+              "name": "Start isolated MongoDB 8.0.12 replica set",
+              "number": 7,
+              "startedAt": "2026-12-26T21:11:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:11:51Z",
+              "conclusion": "success",
+              "name": "Record exact source and isolated runtime identity",
+              "number": 8,
+              "startedAt": "2026-12-26T21:11:51Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:15Z",
+              "conclusion": "success",
+              "name": "Freeze reference responses under the approved mutation schedules",
+              "number": 9,
+              "startedAt": "2026-12-26T21:11:51Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:14:03Z",
+              "conclusion": "success",
+              "name": "Freeze approved Production read evidence against historical JSON",
+              "number": 10,
+              "startedAt": "2026-12-26T21:13:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:14:55Z",
+              "conclusion": "success",
+              "name": "Actual runtime against frozen JSON and Mongo-read evidence",
+              "number": 11,
+              "startedAt": "2026-12-26T21:14:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:03Z",
+              "conclusion": "success",
+              "name": "Runtime source, cancellation, identity and regression tests",
+              "number": 12,
+              "startedAt": "2026-12-26T21:14:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:04Z",
+              "conclusion": "success",
+              "name": "Require complete evidence and zero skipped tests",
+              "number": 13,
+              "startedAt": "2026-12-26T21:15:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:05Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 14,
+              "startedAt": "2026-12-26T21:15:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:05Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 25,
+              "startedAt": "2026-12-26T21:15:05Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:06Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 26,
+              "startedAt": "2026-12-26T21:15:05Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:06Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 27,
+              "startedAt": "2026-12-26T21:15:06Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:06Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 28,
+              "startedAt": "2026-12-26T21:15:06Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:15:06Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "startedAt": "2026-12-26T21:15:06Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841328/job/160806182002"
+        }
+      ],
+      "name": "Dashboard runtime adoption gate",
+      "status": "completed",
+      "updatedAt": "2026-12-26T21:15:09Z",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841328"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T21:07:53Z",
+      "databaseId": 52008840698,
+      "event": "pull_request",
+      "headBranch": "codex/amasi-ai-management-r1-next-20261226",
+      "headSha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "jobs": [
+        {
+          "completedAt": "2026-12-26T21:09:34Z",
+          "conclusion": "success",
+          "databaseId": 160806179751,
+          "name": "Canonical worker excludes operational balance jobs",
+          "startedAt": "2026-12-26T21:07:56Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-26T21:07:57Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-26T21:07:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:02Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "startedAt": "2026-12-26T21:07:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:02Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "startedAt": "2026-12-26T21:08:02Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:43Z",
+              "conclusion": "success",
+              "name": "Install the canonical runtime public dependency closure",
+              "number": 4,
+              "startedAt": "2026-12-26T21:08:02Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:03Z",
+              "conclusion": "success",
+              "name": "Start this job's isolated empty Mongo replica set",
+              "number": 5,
+              "startedAt": "2026-12-26T21:08:43Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:28Z",
+              "conclusion": "success",
+              "name": "Prove the exact source's canonical child boots and drains",
+              "number": 6,
+              "startedAt": "2026-12-26T21:09:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:30Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 7,
+              "startedAt": "2026-12-26T21:09:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:30Z",
+              "conclusion": "success",
+              "name": "Remove only this job's isolated Mongo fixture",
+              "number": 8,
+              "startedAt": "2026-12-26T21:09:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:30Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 15,
+              "startedAt": "2026-12-26T21:09:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:31Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 16,
+              "startedAt": "2026-12-26T21:09:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:31Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-12-26T21:09:31Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008840698/job/160806179751"
+        },
+        {
+          "completedAt": "2026-12-26T21:09:44Z",
+          "conclusion": "success",
+          "databaseId": 160806180070,
+          "name": "Operational Balance Frontend",
+          "startedAt": "2026-12-26T21:07:59Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-26T21:08:01Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-26T21:08:00Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:06Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "startedAt": "2026-12-26T21:08:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:10Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@v4",
+              "number": 3,
+              "startedAt": "2026-12-26T21:08:06Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:10Z",
+              "conclusion": "success",
+              "name": "Enable project Yarn version",
+              "number": 4,
+              "startedAt": "2026-12-26T21:08:10Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:48Z",
+              "conclusion": "success",
+              "name": "Install locked dependencies",
+              "number": 5,
+              "startedAt": "2026-12-26T21:08:10Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:40Z",
+              "conclusion": "success",
+              "name": "Run operational Web contracts",
+              "number": 6,
+              "startedAt": "2026-12-26T21:08:48Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:40Z",
+              "conclusion": "success",
+              "name": "Reject missing or skipped tests",
+              "number": 7,
+              "startedAt": "2026-12-26T21:09:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:41Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "startedAt": "2026-12-26T21:09:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:41Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@v4",
+              "number": 15,
+              "startedAt": "2026-12-26T21:09:41Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:41Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 16,
+              "startedAt": "2026-12-26T21:09:41Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:42Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-12-26T21:09:41Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008840698/job/160806180070"
+        },
+        {
+          "completedAt": "2026-12-26T21:13:22Z",
+          "conclusion": "success",
+          "databaseId": 160806180103,
+          "name": "Operational balances browser, mobile and visibility acceptance",
+          "startedAt": "2026-12-26T21:07:59Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-26T21:08:01Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-26T21:08:00Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:06Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "startedAt": "2026-12-26T21:08:01Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:06Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "startedAt": "2026-12-26T21:08:06Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:11Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-node@v4",
+              "number": 4,
+              "startedAt": "2026-12-26T21:08:06Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:12:41Z",
+              "conclusion": "success",
+              "name": "Install synthetic report and locked component dependencies",
+              "number": 5,
+              "startedAt": "2026-12-26T21:08:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:12:54Z",
+              "conclusion": "success",
+              "name": "Run the real report and pending-order dialog in sandboxed Chromium",
+              "number": 6,
+              "startedAt": "2026-12-26T21:12:41Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:09Z",
+              "conclusion": "success",
+              "name": "Run simple balances and permission screens at desktop and mobile widths",
+              "number": 7,
+              "startedAt": "2026-12-26T21:12:54Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:14Z",
+              "conclusion": "success",
+              "name": "Run actual inventory purchase and later receiving flow on desktop and mobile",
+              "number": 8,
+              "startedAt": "2026-12-26T21:13:09Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:16Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 9,
+              "startedAt": "2026-12-26T21:13:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:17Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 10,
+              "startedAt": "2026-12-26T21:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:19Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 11,
+              "startedAt": "2026-12-26T21:13:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:19Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-node@v4",
+              "number": 20,
+              "startedAt": "2026-12-26T21:13:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:19Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 21,
+              "startedAt": "2026-12-26T21:13:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:19Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 22,
+              "startedAt": "2026-12-26T21:13:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:13:19Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-12-26T21:13:19Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008840698/job/160806180103"
+        },
+        {
+          "completedAt": "2026-12-26T21:32:27Z",
+          "conclusion": "success",
+          "databaseId": 160806180632,
+          "name": "Operational Balance Backend",
+          "startedAt": "2026-12-26T21:08:01Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-26T21:08:03Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-26T21:08:02Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:07Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "startedAt": "2026-12-26T21:08:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:07Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "startedAt": "2026-12-26T21:08:07Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:17Z",
+              "conclusion": "success",
+              "name": "Install isolated test dependencies",
+              "number": 4,
+              "startedAt": "2026-12-26T21:08:07Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:29Z",
+              "conclusion": "success",
+              "name": "Start isolated projection Replica Set",
+              "number": 5,
+              "startedAt": "2026-12-26T21:08:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:08:29Z",
+              "conclusion": "success",
+              "name": "Record exact tested source",
+              "number": 6,
+              "startedAt": "2026-12-26T21:08:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:31:02Z",
+              "conclusion": "success",
+              "name": "Run operational contracts",
+              "number": 7,
+              "startedAt": "2026-12-26T21:08:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:20Z",
+              "conclusion": "success",
+              "name": "Run durable demand-read store, child, HTTP and builder contracts",
+              "number": 8,
+              "startedAt": "2026-12-26T21:31:02Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:22Z",
+              "conclusion": "success",
+              "name": "Preserve shipping summary and calculator contracts",
+              "number": 9,
+              "startedAt": "2026-12-26T21:32:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:22Z",
+              "conclusion": "success",
+              "name": "Reject missing or skipped tests",
+              "number": 10,
+              "startedAt": "2026-12-26T21:32:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:22Z",
+              "conclusion": "success",
+              "name": "Reject missing, skipped or failed demand-read acceptance",
+              "number": 11,
+              "startedAt": "2026-12-26T21:32:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:23Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 12,
+              "startedAt": "2026-12-26T21:32:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:24Z",
+              "conclusion": "success",
+              "name": "Remove this job's isolated Mongo fixture",
+              "number": 13,
+              "startedAt": "2026-12-26T21:32:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:24Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 25,
+              "startedAt": "2026-12-26T21:32:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:24Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 26,
+              "startedAt": "2026-12-26T21:32:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:32:24Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 27,
+              "startedAt": "2026-12-26T21:32:24Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008840698/job/160806180632"
+        }
+      ],
+      "name": "Operational Balance Web",
+      "status": "completed",
+      "updatedAt": "2026-12-26T21:32:27Z",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008840698"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T21:07:53Z",
+      "databaseId": 52008841427,
+      "event": "pull_request",
+      "headBranch": "codex/amasi-ai-management-r1-next-20261226",
+      "headSha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "jobs": [
+        {
+          "completedAt": "2026-12-26T21:25:58Z",
+          "conclusion": "success",
+          "databaseId": 160806183714,
+          "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+          "startedAt": "2026-12-26T21:09:50Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-26T21:09:52Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-26T21:09:51Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:57Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "startedAt": "2026-12-26T21:09:52Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:57Z",
+              "conclusion": "success",
+              "name": "Record exact tested source",
+              "number": 3,
+              "startedAt": "2026-12-26T21:09:57Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:09:57Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "startedAt": "2026-12-26T21:09:57Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:10:07Z",
+              "conclusion": "success",
+              "name": "Install focused test dependencies",
+              "number": 5,
+              "startedAt": "2026-12-26T21:09:57Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:10:24Z",
+              "conclusion": "success",
+              "name": "Start ephemeral loopback-only Mongo fixtures",
+              "number": 6,
+              "startedAt": "2026-12-26T21:10:07Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:53Z",
+              "conclusion": "success",
+              "name": "Run all Eligibility acceptance suites with real transactions",
+              "number": 7,
+              "startedAt": "2026-12-26T21:10:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:53Z",
+              "conclusion": "success",
+              "name": "Require executed passing tests with no skips",
+              "number": 8,
+              "startedAt": "2026-12-26T21:25:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:55Z",
+              "conclusion": "success",
+              "name": "Retain Eligibility backend test evidence",
+              "number": 9,
+              "startedAt": "2026-12-26T21:25:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:55Z",
+              "conclusion": "success",
+              "name": "Remove only this job's ephemeral Mongo fixtures",
+              "number": 10,
+              "startedAt": "2026-12-26T21:25:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:55Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 19,
+              "startedAt": "2026-12-26T21:25:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:55Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 20,
+              "startedAt": "2026-12-26T21:25:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-26T21:25:55Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 21,
+              "startedAt": "2026-12-26T21:25:55Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841427/job/160806183714"
+        }
+      ],
+      "name": "Operational Stock Eligibility",
+      "status": "completed",
+      "updatedAt": "2026-12-26T21:25:59Z",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841427"
+    }
+  ],
+  "all_check_rollup": {
+    "head_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+    "total": 78,
+    "terminal": 78,
+    "states": {
+      "SKIPPED": 2,
+      "SUCCESS": 76
+    },
+    "success": 76,
+    "skipped": 2,
+    "failures": 0,
+    "pending": 0,
+    "skipped_checks": [
+      {
+        "name": "reviewed-candidate",
+        "conclusion": "SKIPPED",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841374/job/160806185444"
+      },
+      {
+        "name": "Emergent manual redeploy required",
+        "conclusion": "SKIPPED",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841270/job/160808783595"
+      }
+    ],
+    "nonterminal_checks": [],
+    "failed_checks": [],
+    "raw_evidence": "PR-ROLLUP.json",
+    "raw_sha256": "02cff0986eec8e5d67b0e13487d5dda112ab51cdf857e17d2e9ce36f3883fe19",
+    "scope": "Fresh B4 GitHub PR rollup; full-check admission and original conditional skips are assessed by the release leader; no skipped check is counted as an executed test"
+  },
+  "artifacts": [
+    {
+      "id": 17934864135,
+      "name": "dashboard-runtime-adoption-6c6613330906ceeaf68631d02439695115f66d60",
+      "run": 52008841328,
+      "archive_digest_verified_against_GitHub": "sha256:33f4453686bcb6960d16daa1586ca24df9b9e93604fdf6bdaa6d7f44fb2ae7b6",
+      "archive_bytes": 1935975,
+      "extracted_files": 10,
+      "extracted_manifest_sha256": "77c03ebc52df9c744a6712c2291b2870b9a57ec8ab9d124c4f15eef7ad69e9e8"
+    },
+    {
+      "id": 17935149458,
+      "name": "operational-balances-browser-results",
+      "run": 52008840698,
+      "archive_digest_verified_against_GitHub": "sha256:21122ed50089f6c4013732df50670a8a2a07842fa75489112c6b344aa0949b37",
+      "archive_bytes": 752714,
+      "extracted_files": 3,
+      "extracted_manifest_sha256": "351d4e32d75c36835ba17a6012250b3fcf4653bb75742fcef79be8115eaaf240"
+    },
+    {
+      "id": 17935224175,
+      "name": "inventory-purchase-browser-results",
+      "run": 52008840698,
+      "archive_digest_verified_against_GitHub": "sha256:7a92ebf79338d2e4fe70b18cb1205f2fc1b460233421842b964698d6be5b5356",
+      "archive_bytes": 1305330,
+      "extracted_files": 2,
+      "extracted_manifest_sha256": "6fce0ccf3a53d3f7a27801bbdf7e155254cb1ac43cb6a19b8748a8f1b9a2e60e"
+    },
+    {
+      "id": 17935836060,
+      "name": "operational-frontend-results",
+      "run": 52008840698,
+      "archive_digest_verified_against_GitHub": "sha256:410db9a059c34bf33360ddd63c3443b130ceda1a7456c58b81199320258c10b3",
+      "archive_bytes": 64753,
+      "extracted_files": 1,
+      "extracted_manifest_sha256": "e61f5367d39115c14c1abe4d835c0de1546fd6e74f24a9e40a1fcedd6a0ada34"
+    },
+    {
+      "id": 17935982496,
+      "name": "simple-balances-browser-results",
+      "run": 52008840698,
+      "archive_digest_verified_against_GitHub": "sha256:095924363a8cb519bc61c8b0c48a385ee4a23f6e585d8f4149b56a8e66832f0e",
+      "archive_bytes": 1200640,
+      "extracted_files": 2,
+      "extracted_manifest_sha256": "5a139f8e7bf17f99b303ee8688c1b00ff70a2f5d106fb7bab25119de91307371"
+    },
+    {
+      "id": 17936195630,
+      "name": "operational-worker-results",
+      "run": 52008840698,
+      "archive_digest_verified_against_GitHub": "sha256:36115a81c86743ca294d7a0a1c6b3457eeecacfc1c370c76662bf9d1313b9c25",
+      "archive_bytes": 746,
+      "extracted_files": 2,
+      "extracted_manifest_sha256": "c60ba001084a3d9d25b7178931b1b540b4ce5a8b1e4e2f49d4eaf6979f32eb57"
+    },
+    {
+      "id": 17936641586,
+      "name": "operational-backend-results",
+      "run": 52008840698,
+      "archive_digest_verified_against_GitHub": "sha256:73c392565c6cd32a36869c7adab5ac89745acb85926a8e7b01f836e9935f2d29",
+      "archive_bytes": 177155,
+      "extracted_files": 6,
+      "extracted_manifest_sha256": "f57a66bfd3ffd539438cb4ff72f888c761d0d7bc3455b1ceaece49e3a15dd5cf"
+    },
+    {
+      "id": 17936726171,
+      "name": "eligibility-backend-6c6613330906ceeaf68631d02439695115f66d60",
+      "run": 52008841427,
+      "archive_digest_verified_against_GitHub": "sha256:566fc9db3f6ab12d3b7fbb5fab10170ac267e48b69ca57c54cb2a81539c8967f",
+      "archive_bytes": 132435,
+      "extracted_files": 1,
+      "extracted_manifest_sha256": "614d94f4af99c7b46bc7d7a3ac35ce06968cfe51d680bb22b9e9bfdbc4db2631"
+    }
+  ],
+  "actual_checkout_proof": {
+    "job-160806179751": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "evidence": "job-160806179751.log",
+      "log_sha256": "3489d768cee47e26a9999c0ff301dbab4d81a118c849d52810d6ad488437ac5b"
+    },
+    "job-160806180070": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "evidence": "job-160806180070.log",
+      "log_sha256": "ef735746a7f525758e5198f7186aa4111293f605ff1f6962e572b6854507577a"
+    },
+    "job-160806180103": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "evidence": "job-160806180103.log",
+      "log_sha256": "8751ab6719594e7f7fa01c3e8b175b106facb1aacbde118bed329b4b7544c1da"
+    },
+    "job-160806180632": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "evidence": "job-160806180632.log",
+      "log_sha256": "504978237b7bb4d8e8b8dfcbcedcd8531d8d43019996e0ae391cf278c05ca220"
+    },
+    "job-160806182002": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "evidence": "job-160806182002.log",
+      "log_sha256": "fd0043d570d1855f1f83c60b7a1f7c0c8a05fff4f07ad9db52e73683375a2d0b"
+    },
+    "job-160806183714": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "evidence": "job-160806183714.log",
+      "log_sha256": "2c52c09c996b0b5a63524afce22fc2b081806d126dd69ebab8c39e881c508a4c"
+    }
+  },
+  "dashboard": {
+    "tested_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+    "tested_checkout_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "run": 52008841328,
+    "job": 160806182002,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841328",
+    "status": "success",
+    "actual_checkout": {
+      "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "log": "job-160806182002.log",
+      "log_sha256": "fd0043d570d1855f1f83c60b7a1f7c0c8a05fff4f07ad9db52e73683375a2d0b"
+    },
+    "identity_lines": [
+      "6c6613330906ceeaf68631d02439695115f66d60",
+      "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+      "05b159dc4183f14adc7c370bfbd8014d8858e6b8",
+      "118d9f146c4202eebda2fe906327f2f173ef7345",
+      "2a7740359451a538be8df373266c4c92ca1a57c8",
+      "cc79cd3ba511a4ad0d1f594098aa441d813753d0",
+      "Python 3.11.18",
+      "Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux",
+      "{\"version\":\"8.0.12\",\"setName\":\"performancepr1\"}"
+    ],
+    "artifact_id": 17934864135,
+    "artifact_digest": "sha256:33f4453686bcb6960d16daa1586ca24df9b9e93604fdf6bdaa6d7f44fb2ae7b6",
+    "junit": {
+      "reference": {
+        "cases": 40,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "e1cb91b6511e83374a7a01a12f1abe746e8117447764a20b8c351642b06aa3e9"
+      },
+      "production-read-baseline": {
+        "cases": 40,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "9642c2196e47108e62d5c3aa20b2bf9b2997e671a0789579bcdca3e3d34ad2b2"
+      },
+      "runtime": {
+        "cases": 40,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "6fa2f85aaad8f7230364c76044bc2a9bbe753ed290665a72de3ec5172dda10fc"
+      },
+      "regression": {
+        "cases": 742,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "5ff4d94fcdb3bfd579b44b99c006aa996a3739df876cad09808f53aaaef4e9d4"
+      }
+    },
+    "captured_response_records": {
+      "reference-responses": 164,
+      "production-read-baseline": 164,
+      "runtime-responses": 164
+    },
+    "identical_request_key_sets": true,
+    "captured_response_sha256": {
+      "reference-responses": "320d6ae48e5d8a6171d75a67bb6fac69f28b2b3a24106062aa82a865b4a3de89",
+      "production-read-baseline": "d7f8f404e9bdd87921df94fcc9754fd4739b46b2a00863bd0d4fa77d4cdbb228",
+      "runtime-responses": "f10bd3593cb9e75e6a4542c5e9fd6a509ef909f5568b879adf4c2339174f937a"
+    },
+    "strict_original_financial_parity_and_read_contract_step": {
+      "name": "Require complete evidence and zero skipped tests",
+      "status": "success",
+      "financial_value_comparison": "original approved fee-contract extension of fixed reference, exact dict equality for all164; historical financial values unchanged",
+      "read_comparison": "assert_runtime_read_contract per all164 request keys; zero skip/failure/error assertions"
+    },
+    "read_call_counters": {
+      "production-read-baseline": {
+        "parser": 220,
+        "cost": 160,
+        "index": 160,
+        "advertising": 160,
+        "forced_index_checkpoints": 72
+      },
+      "runtime-responses": {
+        "parser": 220,
+        "cost": 160,
+        "index": 132,
+        "advertising": 160,
+        "forced_index_checkpoints": 18
+      }
+    },
+    "regression_subtests": 48,
+    "regression_footer": "742 passed, 10 warnings, 48 subtests passed in 7.85s",
+    "no_43_replay_generalization": true
+  },
+  "operational_web": {
+    "status": "success",
+    "backend": {
+      "tested_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "tested_checkout_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+      "run": 52008840698,
+      "job": 160806180632,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008840698",
+      "status": "success",
+      "started_at": "2026-12-26T21:08:01Z",
+      "completed_at": "2026-12-26T21:32:27Z",
+      "recorded_identity": [
+        "6c6613330906ceeaf68631d02439695115f66d60",
+        "9bd517afbe85e42d360f3e9ed4b661376db754f9"
+      ],
+      "artifact_id": 17936641586,
+      "archive_digest": "sha256:73c392565c6cd32a36869c7adab5ac89745acb85926a8e7b01f836e9935f2d29",
+      "junit": {
+        "operational-backend.xml": {
+          "cases": 9600,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0,
+          "sha256": "e8935283c086c339f019559eb15c29d65128a82979cfbe55de68ffdb3c346335"
+        },
+        "operational-demand-read.xml": {
+          "cases": 113,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0,
+          "sha256": "a4ba7fdede7951d595ebf689a4d4dee4eec8610db82b30f761ad7b2659699a78"
+        }
+      },
+      "operational_subtests_passed": 151,
+      "shipping_contracts": {
+        "tests": 16,
+        "subtests": 18,
+        "evidence": "Original shipping-contract step in saved B4 job log"
+      },
+      "benchmarks": {
+        "operational-demand-read-benchmark.json": {
+          "sha256": "b34a7f5bd8fd9671fb73451ae32a1b77023c722bdf9867d8c7f643e1b9cc566a",
+          "data_dimensions": {
+            "suppliers": 200,
+            "movements": 5000
+          },
+          "invariant_flags": {
+            "first_useful_target_met": true,
+            "ready_target_met": true,
+            "health_equivalent_target_met": true,
+            "staff_bootstrap_target_met": true
+          },
+          "all_flags_true": true,
+          "scalar_metrics": {
+            "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+            "cold_home_ms": 1998.4481320000214,
+            "cold_home_measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+            "child_lifecycle_ms": 2396.8402749999314,
+            "home_ready_p95_ms": 12.891505999959918,
+            "six_ready_reads_total_ms": 55.02867699988201,
+            "health_equivalent_max_ms": 1.8542899999829388,
+            "actual_staff_bootstrap_max_ms": 10.053707999986727,
+            "legacy_home_bytes": 86456,
+            "ready_home_bytes": 4124,
+            "legacy_resources": 222,
+            "ready_resources": 3,
+            "first_useful_target_met": true,
+            "ready_target_met": true,
+            "health_equivalent_target_met": true,
+            "staff_bootstrap_target_met": true
+          },
+          "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing"
+        },
+        "operational-demand-register-benchmark.json": {
+          "sha256": "9644c81f716e2f02c6930148d7498c3ab856584d7f61ea210cb69ef452d5d6cf",
+          "data_dimensions": {
+            "suppliers": 200,
+            "movements": 5000,
+            "pages": 20,
+            "page_size": 8
+          },
+          "invariant_flags": {
+            "financial_results_equal": true,
+            "source_unchanged": true
+          },
+          "all_flags_true": true,
+          "scalar_metrics": {
+            "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing",
+            "report_reduction_fraction": 0.95,
+            "legacy_p95_ms": 512.7193129999341,
+            "ready_p95_ms": 13.725973999953567,
+            "cold_build_ms": 906.7073700000492,
+            "six_ready_reads_total_ms": 54.68405800002074,
+            "financial_results_equal": true,
+            "source_unchanged": true
+          },
+          "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing"
+        }
+      },
+      "performance_scope": "Synthetic isolated loopback Mongo/ASGI evidence; no production or browser timing claim"
+    },
+    "frontend": {
+      "job": 160806180070,
+      "status": "success",
+      "actual_checkout": {
+        "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+        "log": "job-160806180070.log",
+        "log_sha256": "ef735746a7f525758e5198f7186aa4111293f605ff1f6962e572b6854507577a"
+      },
+      "tests": 2015,
+      "passed": 2015,
+      "failed": 0,
+      "pending": 0,
+      "sha256": "d1a9570120f74d53a8e0e2595808f343be4951921f8dccd12ca12d5802dba60c"
+    },
+    "worker": {
+      "job": 160806179751,
+      "status": "success",
+      "actual_checkout": {
+        "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+        "log": "job-160806179751.log",
+        "log_sha256": "3489d768cee47e26a9999c0ff301dbab4d81a118c849d52810d6ad488437ac5b"
+      },
+      "recorded_identity": [
+        "6c6613330906ceeaf68631d02439695115f66d60",
+        "9bd517afbe85e42d360f3e9ed4b661376db754f9"
+      ],
+      "junit": {
+        "cases": 4,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "4897d2d4a0042249efd9da502d8827bcbf5cc59337da640a3491b2002f18976f"
+      }
+    },
+    "browser": {
+      "tested_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+      "tested_checkout_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+      "run": 52008840698,
+      "job": 160806180103,
+      "status": "success",
+      "actual_checkout": {
+        "actual_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+        "log": "job-160806180103.log",
+        "log_sha256": "8751ab6719594e7f7fa01c3e8b175b106facb1aacbde118bed329b4b7544c1da"
+      },
+      "recorded_identity": [
+        "6c6613330906ceeaf68631d02439695115f66d60",
+        "9bd517afbe85e42d360f3e9ed4b661376db754f9"
+      ],
+      "manifests": [
+        {
+          "artifact_id": 17935149458,
+          "manifest": "artifact-17935149458\\source-manifest.json",
+          "manifest_sha256": "3562856da2346f2ecff5efc2c086b38fcd27cbf8cc3a618e5bd10ae32debbc00",
+          "file_entries": 23,
+          "scenario_count": 14,
+          "all_scenarios_passed": true,
+          "errors": 0,
+          "synthetic_only": true,
+          "evidence_sha256": "261da0cf7ebd27fe2796a056570fc6e43d7955573422a6f030fcf7acaacfb794"
+        },
+        {
+          "artifact_id": 17935224175,
+          "manifest": "artifact-17935224175\\source-manifest.json",
+          "manifest_sha256": "b6aee6f03c9d2fd48321e6deed927f67f646defc636e95f2803d2f8d65722e92",
+          "file_entries": 65,
+          "scenario_count": 8,
+          "all_scenarios_passed": true,
+          "errors": 0,
+          "synthetic_only": true,
+          "evidence_sha256": "6c701d48f7d807e4bd721077e04ad8168cd624e24e9790ffff2f7dd7ddc4e5bd"
+        },
+        {
+          "artifact_id": 17935982496,
+          "manifest": "artifact-17935982496\\source-manifest.json",
+          "manifest_sha256": "c74393a560b7da177924e41f22aab781ae99ff00afc3cbe340fa186b5ba31f1f",
+          "file_entries": 40,
+          "scenario_count": 14,
+          "all_scenarios_passed": true,
+          "errors": 0,
+          "synthetic_only": true,
+          "evidence_sha256": "4d1a81723e1296db7387bdb5e5b2e6003ddd3fbeafcb956f4e03fecd4317ceac"
+        }
+      ],
+      "unique_source_files_verified_against_immutable_Git": 120,
+      "total_manifest_entries": 128,
+      "browser_scenarios": 36,
+      "live_provider_or_production_data": false
+    }
+  },
+  "stock_eligibility": {
+    "tested_checkout_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+    "tested_checkout_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "run": 52008841427,
+    "job": 160806183714,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52008841427",
+    "status": "success",
+    "started_at": "2026-12-26T21:09:50Z",
+    "completed_at": "2026-12-26T21:25:58Z",
+    "recorded_identity": [
+      "6c6613330906ceeaf68631d02439695115f66d60",
+      "9bd517afbe85e42d360f3e9ed4b661376db754f9"
+    ],
+    "artifact_id": 17936726171,
+    "archive_digest": "sha256:566fc9db3f6ab12d3b7fbb5fab10170ac267e48b69ca57c54cb2a81539c8967f",
+    "cases": 7784,
+    "skips": 0,
+    "failures": 0,
+    "errors": 0,
+    "sha256": "c996488dc97723071d55a30b0118638c66148dd898f543e132bc9809b0a029c8",
+    "zero_skip_gate": "Require executed passing tests with no skips: success"
+  },
+  "source_native_scope_limit": "The new projection/Salla source-native acceptance including RSS is owned by the separate AMASI workflow/full-check rollup; these requested gates are not attributed tests they do not collect.",
+  "historical_evidence": "A4/A3/older-B/A2/493 evidence directories remain frozen and separate. No historical test outcome is reused as a B4 outcome.",
+  "remaining_requested_gates": [],
+  "skip_scope": "All observed test JUnit skip counts are zero. Conditional workflows in the global release rollup are assessed separately by the release leader.",
+  "agent_actions": {
+    "source_or_git_mutations": 0,
+    "reruns": 0,
+    "cancellations": 0,
+    "timeout_changes": 0,
+    "production_merges": 0,
+    "leases": 0,
+    "publications": 0,
+    "production_writes": 0,
+    "fixture_responses_printed": false
+  },
+  "next_step": "Release leader completes the fresh production/full-check rollup and original governed publication sequence for this B4 intent; this CI report does not establish a deployment."
+}
