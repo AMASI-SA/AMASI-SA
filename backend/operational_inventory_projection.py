@@ -110,6 +110,58 @@ def _authoritative_costs(cost_states):
     return costs
 
 
+def _stock_display(product, item, variant, verified):
+    """Presentation only. Never change preparation_state or the allocation identity."""
+    from operational_balance_inventory import image_url
+    from option_preparation_policy import FIELD
+    from option_preparation_plan import READY, INTERNAL, SUPPLIER
+
+    display = {}
+    matches = [v for v in (product.get("variants") or []) if isinstance(v, dict)
+               and variant and str(v.get("id")) == variant]
+    for value in [matches[0].get("image") if len(matches) == 1 else None, product.get("main_image")]:
+        try:
+            url = image_url(value)
+        except ValueError:
+            continue
+        if url:
+            display["main_image"] = url
+            break
+    if item.get("preparation_state") != "requires_preparation":
+        return display
+    policy = product.get(FIELD)
+    config = item.get("purchase_configuration")
+    if not isinstance(policy, dict) or not isinstance(config, dict):
+        return display
+    ids = config.get("deferred_option_ids")
+    rules = policy.get("options")
+    if not isinstance(ids, list) or not ids or not isinstance(rules, list):
+        return display
+    if not verified:
+        from option_preparation_policy import _catalog
+        from fastapi import HTTPException
+        try:
+            token = digest([product["mezan_product_id"], product.get("salla_product_id"),
+                            _catalog(product).get("options", [])])
+        except (HTTPException, KeyError, TypeError, ValueError, AttributeError):
+            return display
+        if policy.get("token") != token or policy.get("updated_by") != product.get("user_id"):
+            return display
+    pending = [r for r in rules if isinstance(r, dict) and r.get("id") in ids]
+    if len(pending) != len(ids) or any(not any(r.get("id") == k for r in pending) for k in ids):
+        return display
+    physical = [r for r in pending if r.get("physical") is not False]
+    if not physical and policy.get("default_route") == READY:
+        display["display_preparation"] = READY
+    elif physical:
+        routes = [r.get("route") for r in physical]
+        if all(route == INTERNAL for route in routes):
+            display["display_preparation"] = INTERNAL
+        elif all(route == SUPPLIER for route in routes):
+            display["display_preparation"] = SUPPLIER
+    return display
+
+
 def _project_rows(owner, data, products, resources, warehouses, locations, evidence, warnings, *, include_commercial_age=False, include_salla=False):
     preparation_checkpoint()
     costs = _authoritative_costs(data['mz2_inventory_cost_states'])
@@ -146,6 +198,8 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
             from operational_opening_inventory import projected_evidence
             record.update(projected_evidence(location, item, witnesses))
             verified = evidence.get("verified_salla_openings", {}).get((location["id"], lot))
+            if kind == "product" and not include_commercial_age:
+                record.update(_stock_display(source, item, variant, verified))
             if verified and not blocked:
                 record.update(verified["amounts"], fulfillment_eligible=True)
             cost_id = resource_id if kind == "component" else product_id
