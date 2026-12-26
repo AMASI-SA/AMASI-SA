@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-12-26T22:41:44.418550+00:00",
+  "native_gateway_health": {
+    "ok": true,
+    "environment": "production",
+    "access": "read-only",
+    "qoyod_network_access": false,
+    "server_time": "2026-12-26T22:38:07.403105+00:00"
+  },
+  "native_finance_manifest": {
+    "read_only": true,
+    "revision": 18819,
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5,
+    "verified_identity_available": true,
+    "boot_started_at": "2026-12-26T22:10:34.321192+00:00",
+    "financial_coverage_complete": false,
+    "balance_recalculated": false
+  },
+  "not_official_verify3_or_financial_accuracy_proof": true,
+  "ChatGPT_discovery": {
+    "observed_utc": "2026-12-26T22:41:44.418550+00:00",
+    "dialog": "ميزان — Mezan",
+    "visible_tool_names": 71,
+    "new_finance8_visible": [
+      "mezan_product_profitability",
+      "mezan_order_profitability",
+      "mezan_business_profitability",
+      "mezan_campaign_profitability",
+      "mezan_inventory_availability",
+      "mezan_ads_budget_monitor",
+      "mezan_ads_decision_dashboard",
+      "mezan_ai_executive_dashboard"
+    ],
+    "missing_finance8": [],
+    "discovery_confirmed": true,
+    "all8_actual_data_calls_verified": false,
+    "observation": "Clicked existing application card after refresh; native application dialog visibly listed all8 financial names and descriptions. No new account/grant/permission or package upload."
+  },
+  "workspace_recovery": {
+    "provider_UI_after_normal_reload": "Agent is sleeping .",
+    "existing_Resume_button_clicked_once": true,
+    "observed_after_click": "Resuming... disabled; operation pending",
+    "no_credit_purchase_or_paid_activation": true,
+    "original_verify_process_and_result": "unknown until same workspace returns; no duplicate invocation"
+  },
+  "stateful_native_financial_report_or_provider_write": false
+}

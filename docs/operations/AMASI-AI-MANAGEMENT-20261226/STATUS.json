@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_UI_SUCCESS_CATALOGUE8_PASS;OFFICIAL_VERIFY_RESULT_UNKNOWN_PREVIEW502;R2_SOURCE_A_PR2579_CI_STARTED",
+  "status": "R1_RUNTIME_MATCH_AND_CHATGPT8_DISCOVERY_CONFIRMED;OFFICIAL_VERIFY_RECOVERY_PENDING;R2_SOURCE_CI_PARTIAL_SUCCESS;R3_NATIVE80_WIP",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds. In parallel follow immutable R2 source A/PR2579 native CI and isolated R3 read-only observation fix.",
+  "next_safe_action": "Follow the already-requested normal Resume of the sleeping Emergent workspace. Inspect original verify-M8fc7-1.json/.stderr.log and actual process/official status before any retry; do not duplicate publish/verify or clear lease. Then official completion gate and original report/export/live-data acceptance. ChatGPT all8 catalogue discovery is confirmed; calls and financial correctness remain pending. In parallel finish exactR2A native CI/CodeQL and independentR3review; do not accept candidate/createB before allA gates pass.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "8ac38421bf13bb6955b41fc04f49fc34c74b2dd1",
+  "last_remote_checkpoint": "ea2b51549998467a9c6cbab96961f47c9eb9a0b5",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1689,7 +1689,11 @@
     },
     "R2_intent_B_lease_production_merge_or_publication": false,
     "worker_ad_authority_or_paid_activation": false,
-    "next_safe_action": "Inspect exact-A original workflow jobs, actual checkout/tree, JUnit/logs and candidate artifact. Preserve source A immutable. Do not create intent B before all gates pass. Source CI has no dependence on R1 preview-workspace recovery."
+    "next_safe_action": "Inspect exact-A original workflow jobs, actual checkout/tree, JUnit/logs and candidate artifact. Preserve source A immutable. Do not create intent B before all gates pass. Source CI has no dependence on R1 preview-workspace recovery.",
+    "three_owned_workflows": "ALL_SUCCESS on actualA163; full remaining gates/CodeQL aggregate pending",
+    "three_CI_report_sha256": "104412e507e2a1e96ec09a46d9d228a3ad6bf5c946228615fd37dfe1f6d74367",
+    "three_CI_manifest_sha256": "74b01f633cfc63d921930fa714d303bcd2a7e0e82e1c2614325f02491a3a0114",
+    "candidate_accepted_for_B": false
   },
   "R1_public_catalogue": {
     "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
@@ -1717,7 +1721,26 @@
     "OAuth_grant_or_binding_changed": false,
     "plugin_package_uploaded": false,
     "current_Codex_native_tool_inventory": "Existing55-tool inventory still has zero ofnew8; this is not proof of updated ChatGPT inventory/data acceptance.",
-    "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials."
+    "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials.",
+    "ChatGPT_actual_UI_catalogue": {
+      "observed_utc": "2026-12-26T22:41:44.418550+00:00",
+      "dialog": "ميزان — Mezan",
+      "visible_tool_names": 71,
+      "new_finance8_visible": [
+        "mezan_product_profitability",
+        "mezan_order_profitability",
+        "mezan_business_profitability",
+        "mezan_campaign_profitability",
+        "mezan_inventory_availability",
+        "mezan_ads_budget_monitor",
+        "mezan_ads_decision_dashboard",
+        "mezan_ai_executive_dashboard"
+      ],
+      "missing_finance8": [],
+      "discovery_confirmed": true,
+      "all8_actual_data_calls_verified": false,
+      "observation": "Clicked existing application card after refresh; native application dialog visibly listed all8 financial names and descriptions. No new account/grant/permission or package upload."
+    }
   },
   "R1_official_verification_workspace": {
     "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
@@ -1741,5 +1764,69 @@
     "duplicate_verify_publish_or_lease_abort": false,
     "financial_stateful_reports_or_provider_writes": false,
     "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds."
+  },
+  "R1_runtime_and_ChatGPT_discovery": {
+    "recorded_utc": "2026-12-26T22:41:44.418550+00:00",
+    "native_gateway_health": {
+      "ok": true,
+      "environment": "production",
+      "access": "read-only",
+      "qoyod_network_access": false,
+      "server_time": "2026-12-26T22:38:07.403105+00:00"
+    },
+    "native_finance_manifest": {
+      "read_only": true,
+      "revision": 18819,
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-26T22:10:34.321192+00:00",
+      "financial_coverage_complete": false,
+      "balance_recalculated": false
+    },
+    "not_official_verify3_or_financial_accuracy_proof": true,
+    "ChatGPT_discovery": {
+      "observed_utc": "2026-12-26T22:41:44.418550+00:00",
+      "dialog": "ميزان — Mezan",
+      "visible_tool_names": 71,
+      "new_finance8_visible": [
+        "mezan_product_profitability",
+        "mezan_order_profitability",
+        "mezan_business_profitability",
+        "mezan_campaign_profitability",
+        "mezan_inventory_availability",
+        "mezan_ads_budget_monitor",
+        "mezan_ads_decision_dashboard",
+        "mezan_ai_executive_dashboard"
+      ],
+      "missing_finance8": [],
+      "discovery_confirmed": true,
+      "all8_actual_data_calls_verified": false,
+      "observation": "Clicked existing application card after refresh; native application dialog visibly listed all8 financial names and descriptions. No new account/grant/permission or package upload."
+    },
+    "workspace_recovery": {
+      "provider_UI_after_normal_reload": "Agent is sleeping .",
+      "existing_Resume_button_clicked_once": true,
+      "observed_after_click": "Resuming... disabled; operation pending",
+      "no_credit_purchase_or_paid_activation": true,
+      "original_verify_process_and_result": "unknown until same workspace returns; no duplicate invocation"
+    },
+    "stateful_native_financial_report_or_provider_write": false
+  },
+  "R3_native_snap_observations": {
+    "branch": "codex/amasi-ai-management-r3-native-budget-20261227",
+    "head": "988f817f368647aacfc2b1ef5546fa0aa89b2b91",
+    "tree": "e4bd51a09fbb6e73e6fb310e6638510e74ceba2e",
+    "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "state": "PUSHED_WIP_NATIVE80_PASS_INDEPENDENT_REVIEW_RUNNING",
+    "valid_RED_failures": 3,
+    "focused_GREEN_passed": 25,
+    "combined_native_passed": 80,
+    "authority_eligible": false,
+    "certified_budget_evidence": null,
+    "report_sha256": "58b41abf4f630f9ef27476abf607f59edc1c71c3053a4b07539a59c5c3d28903",
+    "manifest_sha256": "b43edb6abae3233c71e099bac591595df065e4433dc6772bd13a4c7f16ae9158",
+    "PR_intent_lease_provider_changes": false
   }
 }

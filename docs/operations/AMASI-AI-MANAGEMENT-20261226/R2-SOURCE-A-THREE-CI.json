@@ -1,0 +1,848 @@
+{
+  "completed_at": "2026-12-26T22:39:51.957009+00:00",
+  "task": "PR2579 Source A original CI evidence, three owned workflows only",
+  "source_sha": "1631400758e74485c89ef5a46d3e11075ae65686",
+  "source_tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+  "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "PR": 2579,
+  "draft": true,
+  "current_PR_merge_sha": "d0f094751af5e8cba9ea904772f5eebce16bb2e8",
+  "PR_merge_tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+  "PR_merge_tree_equals_source": true,
+  "workflows": [
+    {
+      "name": "Security Gate",
+      "id": 52018207002,
+      "head_sha": "1631400758e74485c89ef5a46d3e11075ae65686",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52018207002",
+      "jobs": [
+        {
+          "id": 160836158878,
+          "name": "Frontend dependency and CSP checks",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:33:46Z",
+          "completed_at": "2026-12-26T22:37:06Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "e21d7ef16841a57600e991880862390cfd573f102e52ad5f2cbb710f7e399ec4",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frontend dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify patched dependency runtime compatibility",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify strict audit and local security backport contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run unmodified released braces compatibility suite",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Full frontend regression against patched dependency graph",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit production frontend dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject vulnerable spreadsheet runtime",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify production build and frontend security manifests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160836159135,
+          "name": "Backend security contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:34:10Z",
+          "completed_at": "2026-12-26T22:35:28Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "21d3c6e57c8f2ecc670ec765179a71e4614a2ba55ec15cef76c9ae4ca04c84e3",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate backend dependency policy",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install reproducible public dependency closure",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit backend dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify image and PDF dependency compatibility (offline)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile security-critical modules",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify governed frontend toolchain bootstrap contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run security contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run inherited security boundary regressions (offline)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify sensitive logging output (offline)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mezan Release Readiness",
+      "id": 52018207018,
+      "head_sha": "1631400758e74485c89ef5a46d3e11075ae65686",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52018207018",
+      "jobs": [
+        {
+          "id": 160836158364,
+          "name": "Frontend build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:33:20Z",
+          "completed_at": "2026-12-26T22:34:31Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "32818274e60c1ab5bc27deca645e1d98250d6c691de298796f6a9bc10dd874ca",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record governed frontend toolchain",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frontend dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test governed frontend build contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Classify reviewed B or source candidate A",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build production frontend twice and retain verified build B",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify retained frontend artifact and reproducibility proof",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Freeze a candidate reviewed intent from the source commit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain the candidate reviewed intent",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove install and build leave the worktree clean",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160836158604,
+          "name": "Host Node 24.19.0 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:33:51Z",
+          "completed_at": "2026-12-26T22:34:04Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "b4c8acb127b8bfffd1d2bf78c24bd0f2ad58de1c194943599b43bb7c4c489a2f",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable the observed Yarn Classic version",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test actual host engine admission and unchanged dispatch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160836158791,
+          "name": "Backend preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:34:37Z",
+          "completed_at": "2026-12-26T22:34:56Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "ce4a412d0230e5a4a15fcf412c620c7045ca01021804bb19ff3fd51280ba6710",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile backend Python sources",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run frontend identity and release guard unit suites",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160836158804,
+          "name": "Host Node 20.20.2 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:34:22Z",
+          "completed_at": "2026-12-26T22:34:35Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "53c511d41d884626ab0d70d119d462d2548f57efcbe552f4613d440a9c0bc426",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable the observed Yarn Classic version",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test actual host engine admission and unchanged dispatch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160838307622,
+          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-26T22:34:31Z",
+          "completed_at": "2026-12-26T22:34:31Z",
+          "actual_checkout_verified_in_log": null,
+          "log_sha256": null,
+          "steps": []
+        },
+        {
+          "id": 160838464416,
+          "name": "Emergent manual redeploy required",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-26T22:34:57Z",
+          "completed_at": "2026-12-26T22:34:56Z",
+          "actual_checkout_verified_in_log": null,
+          "log_sha256": null,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "name": "AMASI AI management contracts",
+      "id": 52018207023,
+      "head_sha": "1631400758e74485c89ef5a46d3e11075ae65686",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52018207023",
+      "jobs": [
+        {
+          "id": 160836158517,
+          "name": "native-contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-26T22:29:27Z",
+          "completed_at": "2026-12-26T22:32:46Z",
+          "actual_checkout_verified_in_log": true,
+          "log_sha256": "959dfc3a55a7446e92fd8131bb4b2f61e229d8afe8faaa6cd3d5696de0a36c6f",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install the existing native test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start an isolated native snapshot test replica",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify bounded financial reads, attribution, ownership and restart fences",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the strict immutable fee-contract extension",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the owner-only navigation inventory",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native physical inventory and its original Linux resource checks",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop the disposable test replica",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "owned_job_counts": {
+    "total_rows": 9,
+    "success": 7,
+    "conditional_skips": 2,
+    "failure": 0,
+    "timed_out": 0,
+    "cancelled": 0
+  },
+  "AMASI": {
+    "total_testcases": 929,
+    "JUnit": [
+      {
+        "file": "amasi-ai-contracts.xml",
+        "counts": {
+          "tests": 783,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "5f8b880cb01dbc6b6dd4355da4668a56d154f1d3d31cbf9b28dad4ff598ed084",
+        "path": "artifact-files\\17939497870\\amasi-ai-contracts.xml"
+      },
+      {
+        "file": "amasi-fee-contracts.xml",
+        "counts": {
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "0d9682abfad4db1b8cf68781120447ea81e9ad96a20e137307d74fd38a25fc99",
+        "path": "artifact-files\\17939497870\\amasi-fee-contracts.xml"
+      },
+      {
+        "file": "amasi-owner-navigation.xml",
+        "counts": {
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "17c1c6d99e0ee312f12ec6bb9b547c35c72810f896b61d66ad098a524225cc8b",
+        "path": "artifact-files\\17939497870\\amasi-owner-navigation.xml"
+      },
+      {
+        "file": "amasi-native-inventory.xml",
+        "counts": {
+          "tests": 93,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "da1333f21a668c70eb4b8ca7bd5806b39b6d8364231bd6b36356d80064157d5e",
+        "path": "artifact-files\\17939497870\\amasi-native-inventory.xml"
+      }
+    ],
+    "R2_native_200_fresh": {
+      "test_mezan_ai_team_runtime": 60,
+      "test_mezan_mcp_ai_team": 11,
+      "test_mezan_ai_team_plans": 11,
+      "test_mezan_ai_team_worker_hook": 3,
+      "test_mezan_ai_ads_exposure_evidence": 64,
+      "test_amasi_ai_scope_profile": 51
+    },
+    "RSS_original_cases": [
+      {
+        "classname": "backend.tests.test_operational_balance_inventory_projection",
+        "name": "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[0]",
+        "time": "0.273",
+        "failed": false,
+        "error": false,
+        "skipped": false
+      },
+      {
+        "classname": "backend.tests.test_operational_balance_inventory_projection",
+        "name": "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[1000]",
+        "time": "0.711",
+        "failed": false,
+        "error": false,
+        "skipped": false
+      }
+    ],
+    "stock_display_original_cases": [
+      {
+        "classname": "backend.tests.test_operational_balance_inventory_projection",
+        "name": "test_native_catalog_projection_preserves_stock_display_and_bundle_holds[main_image-options]",
+        "time": "0.259",
+        "failed": false,
+        "error": false,
+        "skipped": false
+      },
+      {
+        "classname": "backend.tests.test_operational_balance_inventory_projection",
+        "name": "test_native_catalog_projection_preserves_stock_display_and_bundle_holds[main_image-raw_salla]",
+        "time": "0.217",
+        "failed": false,
+        "error": false,
+        "skipped": false
+      },
+      {
+        "classname": "backend.tests.test_operational_balance_inventory_projection",
+        "name": "test_native_catalog_projection_preserves_stock_display_and_bundle_holds[display_preparation-options]",
+        "time": "0.277",
+        "failed": false,
+        "error": false,
+        "skipped": false
+      },
+      {
+        "classname": "backend.tests.test_operational_balance_inventory_projection",
+        "name": "test_native_catalog_projection_preserves_stock_display_and_bundle_holds[display_preparation-raw_salla]",
+        "time": "0.255",
+        "failed": false,
+        "error": false,
+        "skipped": false
+      }
+    ],
+    "Salla_cases": 56,
+    "original_inventory_command_anchors": [
+      {
+        "line": 531,
+        "text": "2026-12-26T22:32:26.4805049Z ##[group]Run python -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml backend/tests/test_operational_balance_inventory_projection.py backend/tests/test_operational_salla_release.py"
+      },
+      {
+        "line": 532,
+        "text": "2026-12-26T22:32:26.4806098Z \u001b[36;1mpython -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml backend/tests/test_operational_balance_inventory_projection.py backend/tests/test_operational_salla_release.py\u001b[0m"
+      }
+    ],
+    "no_k_filter_or_skip_for_inventory": true
+  },
+  "readiness_stdout_counts": {
+    "Backend preflight": 157,
+    "Host Node20.20.2": 10,
+    "Host Node24.19.0": 10,
+    "Frontend build contract": 57,
+    "test_failures": 0,
+    "test_skips": 0,
+    "JUnit_published": false,
+    "evidence_type": "Original stdout logs and job-step conclusions"
+  },
+  "security_stdout_counts": {
+    "backend_testcases": 470,
+    "backend_subtests": 29,
+    "backend_original_deselected": 1,
+    "backend_original_filter": "-k 'not test_success_cache_survives_fresh_database_client'",
+    "frontend_contracts_node": 210,
+    "original_released_braces_compatibility_mocha": 764,
+    "full_frontend_Jest_tests": 6001,
+    "full_frontend_Jest_suites": 515,
+    "test_failures": 0,
+    "JUnit_published": false,
+    "evidence_type": "Original stdout logs and job-step conclusions",
+    "original_filter_anchors": [
+      {
+        "line": 845,
+        "text": "2026-12-26T22:34:56.8645479Z \u001b[36;1m  -k 'not test_success_cache_survives_fresh_database_client'\u001b[0m"
+      },
+      {
+        "line": 884,
+        "text": "2026-12-26T22:35:04.8429989Z 88 passed, 1 deselected, 6 warnings in 7.21s"
+      }
+    ],
+    "braces_completion_anchor": [
+      {
+        "line": 1549,
+        "text": "2026-12-26T22:34:24.7019652Z   764 passing (58ms)"
+      }
+    ],
+    "dependency_audit": {
+      "frontend_production_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "frontend_runtime_dependencies": 406,
+      "backend_strict_audit_count": 136,
+      "backend_reported_advisory": "GHSA-rr9w-vmjp-9cg9",
+      "backend_original_verified_backport": "Verified patched ImageMath 8280c6db8c5847168630f2f1ca0ed1745ba9cbda3d110502d6b4918651e84942; original verifier reports resolved by verified backport",
+      "backend_audit_anchors": [
+        {
+          "line": 835,
+          "text": "2026-12-26T22:34:56.7984362Z Found 1 known vulnerability in 1 package"
+        },
+        {
+          "line": 836,
+          "text": "2026-12-26T22:34:56.8453233Z Verified patched ImageMath 8280c6db8c5847168630f2f1ca0ed1745ba9cbda3d110502d6b4918651e84942"
+        },
+        {
+          "line": 837,
+          "text": "2026-12-26T22:34:56.8453803Z Pillow GHSA-rr9w-vmjp-9cg9 resolved by verified backport"
+        },
+        {
+          "line": 838,
+          "text": "2026-12-26T22:34:56.8454299Z Strict audit complete 136"
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "artifact_id": 17939896815,
+    "artifact_name": "release-v5-reviewed-intent-candidate",
+    "artifact_run": 52018207018,
+    "zip_sha256": "b7705a16b0f7bbebb08ebd176b058c41a226fda8a3d639a9ab3e758864a5d8a2",
+    "api_digest": "sha256:b7705a16b0f7bbebb08ebd176b058c41a226fda8a3d639a9ab3e758864a5d8a2",
+    "api_digest_matches_download": true,
+    "raw_intent_path": "artifact-files\\17939896815\\release-intent-v5.json",
+    "raw_intent_bytes": 1787798,
+    "raw_intent_sha256": "873fe14948383bb41bd3b24018de4b5792ebd6b6d8399281e259a9e4f5a7549d",
+    "top_level_keys": [
+      "backend_runtime_source",
+      "branch",
+      "client_environment",
+      "critical_file_hashes",
+      "frontend_build",
+      "frontend_reproducibility",
+      "frontend_source",
+      "kind",
+      "protocol_version",
+      "release_control_source",
+      "runtime_identity",
+      "schema_version",
+      "source_base_git_sha",
+      "source_git_sha"
+    ],
+    "schema_version": 2,
+    "protocol_version": 5,
+    "source_git_sha": "1631400758e74485c89ef5a46d3e11075ae65686",
+    "source_base_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "branch": "hotfix/prod-snap-meta-final",
+    "source_matches_expected": true,
+    "base_matches_expected": true,
+    "release_id": "rg5-f2af16973ed1b80a1a539bc8db72032643fcffc985c2cfda17b35b828fe5a82b",
+    "backend_runtime_source_files": 1754,
+    "release_control_source_files": 372,
+    "accepted_for_B": false
+  },
+  "original_Linux_candidate_validation": {
+    "path": "native-candidate-validation.json",
+    "sha256": "0e0f68664ef38ce13797b42552afb558151d5da8a8f4e28f95ea99b4177cf283",
+    "local_rebuild_or_loader_rerun": false
+  },
+  "warnings": {
+    "GitHub_action_Node20_deprecation_warnings": 7,
+    "pytest_deprecation_warnings_preserved_in_logs": true,
+    "all_original_annotations_retained": true
+  },
+  "coverage_limit": "These three workflows only; other Source A gates are owned and reported separately. No overall PR readiness or B acceptance asserted.",
+  "no_source_edit": true,
+  "no_Git_mutation": true,
+  "no_rerun_dispatch_cancel_or_timeout_change": true,
+  "no_app_or_live_financial_provider_calls": true,
+  "no_B_or_intent_or_lease_created": true,
+  "no_flags_or_worker_or_paid_activation": true,
+  "evidence_directory": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-163140-20261227\\shared_memory"
+}

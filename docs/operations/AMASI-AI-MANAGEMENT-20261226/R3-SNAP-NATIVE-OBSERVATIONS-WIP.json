@@ -1,0 +1,238 @@
+{
+  "outcome": "Native Snapchat configured budget observations repaired and locally verified; WIP only",
+  "recorded_utc": "2026-12-26T22:40:14.534831+00:00",
+  "branch": "codex/amasi-ai-management-r3-native-budget-20261227",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-native-budget-20261227\\AMASI-SA",
+  "worktree_attached": true,
+  "HEAD": "988f817f368647aacfc2b1ef5546fa0aa89b2b91",
+  "tree": "e4bd51a09fbb6e73e6fb310e6638510e74ceba2e",
+  "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "RED_test_only_checkpoint": "98245e95e703323f77f2697d01c6f173cdca0860",
+  "remote_verified": "988f817f368647aacfc2b1ef5546fa0aa89b2b91",
+  "workingtree_clean": true,
+  "changed_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/snapchat_v2/client.py",
+    "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_snapchat_native_budget_observations.py"
+  ],
+  "file_facts": [
+    {
+      "path": "backend/snapchat_v2/client.py",
+      "Git_mode_blob": "100644 blob 792f14cfb0ec2af18a9707d99142781a94e4be44\tbackend/snapchat_v2/client.py",
+      "Git_bytes": 90822,
+      "Git_sha256": "e874d5773cb86ccfba55db7cd08a0f3fc4e08b94014b0a5862846aa207873a7a"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "Git_mode_blob": "100644 blob 6630bc2d3115315ef3eed86086965d0ff5d24dd5\tbackend/mezan_mcp/ads_decision_marketing.py",
+      "Git_bytes": 44498,
+      "Git_sha256": "a01d7942284af4ec1641a7b83e579f516334dc8c0b48f64e467592de18e04b6a"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "Git_mode_blob": "100644 blob d6098ea71d4bfd076b6b4c0e081af885a6b16c31\tbackend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "Git_bytes": 15253,
+      "Git_sha256": "64918fe2f042f1be111fa604965229606934de09fafd58eb9c39f3eeed22d8af"
+    },
+    {
+      "path": "backend/tests/test_snapchat_native_budget_observations.py",
+      "Git_mode_blob": "100644 blob 03b938306cc19c50bc96da153284e8b928bc24a3\tbackend/tests/test_snapchat_native_budget_observations.py",
+      "Git_bytes": 13593,
+      "Git_sha256": "454586ec05264c3e411a86d8dec4c048bc1f90d1abde1728e34e4ed866b9b355"
+    }
+  ],
+  "patch_sha256": "b554659a527f3ffe7dded3e3309352c7ebc0ada636489fd6628494f5b75cfdb9",
+  "patch_bytes": 20240,
+  "root_cause": [
+    "Native V2 client did not retain Ad Squad lifetime_budget_micro",
+    "DecisionDatabase marketing projection omitted campaign lifetime_spend_cap_micro",
+    "Observation fallback used Ad Squad lifetime name for campaigns and discarded lifetime when daily existed"
+  ],
+  "behavior": [
+    "Keep the native raw lifetime_budget_micro field at the existing strict client whitelist",
+    "Project campaign lifetime_spend_cap_micro from the existing collection",
+    "Report daily and type-specific lifetime limits as independent observations",
+    "Retain explicit zero; unknown/invalid/bool/negative/nonfinite values never become zero",
+    "Expose native_limit_field, configured_limit_only=true and authority_eligible=false on Snap observations",
+    "Preserve account-specific FX, owner/account isolation, native scheduling/timestamps and response/read bounds"
+  ],
+  "authority": {
+    "collector_evidence": null,
+    "commitments_complete": false,
+    "reporting_lag_complete": false,
+    "committed_remaining_sar": null,
+    "reporting_lag_buffer_sar": null,
+    "new_flags_or_authority_or_worker_activation": false,
+    "qualified_native_commitment_or_global_cap_proof_created": false
+  },
+  "RED1_qualification": "First run included test fixture tenant-query/legacy seed problems. It is retained but not claimed as the valid complete regression reproduction. Only RED2 is the unchanged-production-source three-defect RED evidence.",
+  "valid_RED2": {
+    "started_utc": "2026-12-26T22:31:08.539593+00:00",
+    "completed_utc": "2026-12-26T22:31:17.093961+00:00",
+    "command": [
+      "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-q",
+      "backend/tests/test_snapchat_native_budget_observations.py",
+      "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r3-native-budget-20261227\\accounting_map\\RED2-native-roundtrip.xml"
+    ],
+    "exit": 1,
+    "counts": {
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "case_failures": [
+      {
+        "name": "test_campaign_native_lifetime_spend_cap_survives_real_projection",
+        "failure": "AssertionError: assert None == 125000000\n +  where None = <built-in method get of dict object at 0x0000021F78720D00>('lifetime_spend_cap_micro')\n +    where <built-in method get of dict object at 0x0000021F78720D00> = ({} or {}).get\n +      where {} = <built-in method get of dict object at 0x0000021F78720D40>('raw')\n +        where <built-in method get of dict object at 0x0000021F78720D40> = {'active': True, 'ad_account_id': 'snapchat-account', 'ad_squad_id': None, 'campaign_id': None, ...}.get"
+      },
+      {
+        "name": "test_adsquad_native_lifetime_budget_survives_http_writer_and_collector",
+        "failure": "AssertionError: assert None == 30000000\n +  where None = <built-in method get of dict object at 0x0000021F7880B340>('lifetime_budget_micro')\n +    where <built-in method get of dict object at 0x0000021F7880B340> = {}.get"
+      },
+      {
+        "name": "test_daily_lifetime_and_parent_child_limits_are_individual_observations",
+        "failure": "AssertionError: assert {('ad_squad',...daily', 11.0)} == {('ad_squad',...fetime', 125)}\n  \n  Extra items in the right set:\n  ('ad_squad', 'lifetime', 30)\n  ('campaign', 'lifetime', 125)\n  Use -v to get more diff"
+      }
+    ],
+    "log_sha256": "a4f30eed24bd1f96fd262318e0153a613f4e62687563b0a44e91d659642b0f18",
+    "XML_sha256": "37325ef8654599c24ee260cfa56298960af94d10d3c899a09a05c94374ac1bdb",
+    "source_changed_before_RED": false,
+    "first_attempt_qualification": "Initial attempt included tenant-query/legacy shared seed fixture issues; corrected test setup only before this second unchanged-source run."
+  },
+  "fresh_focused_green": {
+    "started_utc": "2026-12-26T22:34:51.902528+00:00",
+    "completed_utc": "2026-12-26T22:35:21.915175+00:00",
+    "command": [
+      "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-q",
+      "backend/tests/test_snapchat_native_budget_observations.py",
+      "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r3-native-budget-20261227\\accounting_map\\GREEN25-native-boundaries.xml"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testcase_nodes": 25,
+    "failures": [],
+    "log_sha256": "db596d240923961a094e648b36dd5e736d5dee85b6a9705ec089da857375d10d",
+    "XML_sha256": "d5d75e346dad58a9e1b0c05a86ad409733ad06ade3c33036a82622f136ffe5f1",
+    "network": "HTTP MockTransport plus isolated loopback Mongo UUID DBs only"
+  },
+  "fresh_combined_green": {
+    "started_utc": "2026-12-26T22:36:11.767744+00:00",
+    "completed_utc": "2026-12-26T22:36:59.266360+00:00",
+    "command": [
+      "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-q",
+      "backend/tests/test_snapchat_native_budget_observations.py",
+      "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_snapchat_reporting_v2_foundation.py",
+      "backend/tests/test_snapchat_v2_entity_pagination_budget.py",
+      "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r3-native-budget-20261227\\accounting_map\\COMBINED-native-regressions.xml"
+    ],
+    "exit": 0,
+    "counts": {
+      "tests": 80,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "testcase_nodes": 80,
+    "failures": [],
+    "log_sha256": "88724a350d4fa15586ea4e69f6283f93c1bf547c3d006b490042b31248f10fdf",
+    "XML_sha256": "636d39d530ab60ac1740c54104085b41d4bada4d4d7231e5f0b6502638e9d3b3",
+    "network": "HTTP MockTransport plus isolated loopback Mongo UUID DBs only"
+  },
+  "combined_cases_by_classname": {
+    "backend.tests.test_snapchat_native_budget_observations": 25,
+    "backend.tests.test_mezan_ai_ads_budget_evidence": 21,
+    "backend.tests.test_mezan_mcp_ads_decision_marketing": 22,
+    "backend.tests.test_snapchat_reporting_v2_foundation": 11,
+    "backend.tests.test_snapchat_v2_entity_pagination_budget": 1
+  },
+  "AST_scope": {
+    "module_function_scope": [
+      {
+        "path": "backend/snapchat_v2/client.py",
+        "changed_functions": [
+          "SnapchatV2Client.fetch_entities"
+        ],
+        "unchanged_functions": 22,
+        "imports_unchanged": true
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_marketing.py",
+        "changed_functions": [
+          "_budget_observations"
+        ],
+        "unchanged_functions": 18,
+        "imports_unchanged": true
+      }
+    ],
+    "Meta_TikTok_branches_AST_exact_M": true,
+    "financial_reducers_and_authority_files_modified": false
+  },
+  "protected_sources": [
+    {
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "Git_mode_blob": "100644 blob d8e59fd03030375a3183533dcb06cb652f04fb5c\tbackend/mezan_ai_ads_budget_evidence.py",
+      "exact_M": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "Git_mode_blob": "100644 blob b375f66fb3d19700b65a12aa922f8c0ed70479f1\tbackend/mezan_mcp/ai_ads_authority.py",
+      "exact_M": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "Git_mode_blob": "100644 blob 92a7c6f09be61df386928219f73ac6355c5b363e\tbackend/mezan_mcp/ads_decision_profit.py",
+      "exact_M": true
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "Git_mode_blob": "100644 blob 2c7a4c42f217e374475208eb7b0880ed55ff6a9b\tbackend/mezan_mcp/gateway.py",
+      "exact_M": true
+    },
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "Git_mode_blob": "100644 blob 431290109f197e06110f6757ef9b13987c42e7e6\t.github/workflows/amasi-ai-management.yml",
+      "exact_M": true
+    },
+    {
+      "path": "release/release-intent-v5.json",
+      "Git_mode_blob": "100644 blob 3f528c1e947916fee5319866e5f6ba68a6c31fe2\trelease/release-intent-v5.json",
+      "exact_M": true
+    }
+  ],
+  "existing_test_change": "Exactly one fixture field name corrected from non-native campaign raw.lifetime_budget_micro to raw.lifetime_spend_cap_micro; assertions unchanged.",
+  "network_and_data": "Actual native client/decoder/entity writer and Motor/DecisionDatabase with HTTP MockTransport only; UUID databases on existing loopback replica. All test data disposable; readers leave source documents unchanged.",
+  "production_provider_financial_or_paid_actions": false,
+  "CI_or_dependency_or_release_intent_changes": false,
+  "R1_R2_app_or_lease_changes": false,
+  "limitations": [
+    "No live provider/API/store acceptance or production deployment was performed.",
+    "These are observed configuration limits, not strict provider delivery/billing ceilings, remaining commitments or monetary-lag bounds.",
+    "Existing two-decimal observation formatting remains; future monetary upper-bound proofs must use exact native raw micro amounts rather than rounded display amounts.",
+    "Native catalogue generation/account-wide partition and provider mutation fences remain unproved; no authority is granted.",
+    "Meta/TikTok hourly zero-fill/pagination concerns were reported read-only; those producers and all their branches remain unchanged.",
+    "No PR, source/release candidate, governed build or intent B was created."
+  ],
+  "next_safe_action": "Lead/independent reviewer inspects immutable four-path WIP; any later integration reconciles actual production and runs applicable native gates. Keep authority off and evidence unavailable until separate native commitment and monetary-lag proof exists.",
+  "evidence_directory": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r3-native-budget-20261227\\accounting_map"
+}
