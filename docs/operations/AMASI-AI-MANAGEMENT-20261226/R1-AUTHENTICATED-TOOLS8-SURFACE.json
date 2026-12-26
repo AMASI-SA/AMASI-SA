@@ -1,0 +1,194 @@
+{
+  "checked_utc": "2026-12-26T23:44:03+00:00",
+  "kind": "authenticated_native_Mezan_connector_read_only_surface_checks",
+  "full_financial_acceptance": false,
+  "native_owner_report_export_capture": false,
+  "irreversible_writes": false,
+  "tools": [
+    {
+      "name": "business",
+      "isError": false,
+      "called": true,
+      "complete": false,
+      "error": null,
+      "error_code": null,
+      "release": {
+        "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+        "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T23:13:01.005844+00:00"
+      },
+      "missing_data": [
+        "direct_operating_expense_coverage_unproven",
+        "financing_and_income_tax_coverage_unproven",
+        "historical_cost_snapshot_missing",
+        "historical_mezan_cost_unproven",
+        "historical_payment_fee_unproven",
+        "historical_shipping_actual_unavailable",
+        "historical_shipping_charge_unproven",
+        "native_accepted_payment_fee_unavailable",
+        "native_payment_complete_proof_missing",
+        "native_shipping_complete_proof_missing",
+        "shared_expense_coverage_requires_native_accounting_review"
+      ],
+      "source_gaps": [
+        "order_created_instant_missing"
+      ],
+      "expense_coverage_gaps": [
+        "direct_operating_expense_coverage_unproven",
+        "shared_operating_expenses_not_allocated"
+      ],
+      "period": {
+        "from_date": "2026-12-26",
+        "to_date": "2026-12-26"
+      },
+      "net_profit_remains_unknown": true,
+      "read_only_declared_by_tool": true,
+      "read_only_returned": true
+    },
+    {
+      "name": "inventory",
+      "isError": false,
+      "called": true,
+      "complete": false,
+      "error": null,
+      "error_code": null,
+      "release": {
+        "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+        "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T23:13:01.005844+00:00"
+      },
+      "items_returned": 1,
+      "sku": "AMS10011",
+      "update_state": "ready",
+      "snapshot_complete": true,
+      "read_only_declared_by_tool": true,
+      "read_only_returned": true
+    },
+    {
+      "name": "product",
+      "isError": true,
+      "called": true,
+      "complete": null,
+      "error": null,
+      "error_code": "MCP_INTERNAL_ERROR",
+      "release": null,
+      "arguments": {
+        "sku": "AMS10011",
+        "limit": 5,
+        "period": "custom",
+        "from_date": "2026-11-27",
+        "to_date": "2026-12-26"
+      },
+      "read_only_declared_by_tool": true,
+      "read_only_returned": null
+    },
+    {
+      "name": "campaign",
+      "isError": false,
+      "called": true,
+      "complete": false,
+      "error": null,
+      "error_code": null,
+      "release": {
+        "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+        "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T23:13:01.005844+00:00"
+      },
+      "source_gaps": [
+        "order_created_instant_missing"
+      ],
+      "gaps": [
+        "google_saved_entity_performance_and_budget_catalogue_unavailable"
+      ],
+      "items_returned": 2,
+      "period": {
+        "from_date": "2026-12-26",
+        "to_date": "2026-12-26"
+      },
+      "read_only_declared_by_tool": true,
+      "read_only_returned": true
+    },
+    {
+      "name": "budget",
+      "isError": true,
+      "called": true,
+      "complete": null,
+      "error": "The read-only diagnostic tool failed",
+      "error_code": "INVALID_ARGUMENT",
+      "release": null,
+      "read_only_declared_by_tool": true,
+      "read_only_returned": null
+    },
+    {
+      "name": "executive",
+      "isError": true,
+      "called": true,
+      "complete": null,
+      "error": "The read-only diagnostic tool failed",
+      "error_code": "INVALID_ARGUMENT",
+      "release": null,
+      "period": {
+        "from_date": "2026-12-26",
+        "to_date": "2026-12-26"
+      },
+      "read_only_declared_by_tool": true,
+      "read_only_returned": null
+    },
+    {
+      "name": "decision",
+      "isError": true,
+      "called": true,
+      "complete": null,
+      "error": "The read-only diagnostic tool failed",
+      "error_code": "INVALID_ARGUMENT",
+      "release": null,
+      "period": {
+        "from_date": "2026-12-26",
+        "to_date": "2026-12-26"
+      },
+      "read_only_declared_by_tool": true,
+      "read_only_returned": null
+    },
+    {
+      "name": "order",
+      "isError": false,
+      "called": true,
+      "complete": false,
+      "error": null,
+      "error_code": null,
+      "release": {
+        "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+        "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T23:12:04.836357+00:00"
+      },
+      "missing_data": [
+        "direct_operating_expense_coverage_unproven",
+        "historical_cost_snapshot_missing",
+        "historical_mezan_cost_unproven",
+        "historical_payment_fee_unproven",
+        "historical_shipping_actual_unavailable",
+        "historical_shipping_charge_unproven",
+        "native_accepted_payment_fee_unavailable",
+        "native_payment_complete_proof_missing",
+        "native_shipping_complete_proof_missing"
+      ],
+      "expense_coverage_gaps": [
+        "direct_operating_expense_coverage_unproven",
+        "shared_operating_expenses_not_allocated"
+      ],
+      "selection": "existing_order_observed_in_native_orders_UI;customer_and_order_identifiers_omitted",
+      "read_only_declared_by_tool": true,
+      "read_only_returned": true
+    }
+  ],
+  "successful_responses": 4,
+  "failed_responses": 4
+}

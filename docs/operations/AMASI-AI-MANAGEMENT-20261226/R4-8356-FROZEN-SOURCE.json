@@ -1,0 +1,176 @@
+{
+  "state": "FROZEN_WIP_for_independent_review_not_release_candidate",
+  "head": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+  "tree": "20cbaacd9a0ef67b2510ead8157c8495b7a4f803",
+  "sole_parent": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
+  "source_base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "remote": "8356351f1a95ba20a10de28cb24f5789c6e5a81e\trefs/heads/codex/amasi-ai-management-r4-hourly-evidence-20261227",
+  "working_tree_clean": true,
+  "net_M_scope_count": 8,
+  "files": [
+    {
+      "path": "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+      "Git_entry": "100644 blob d4d88a70e34f0b936e1ce07ab888b1248a8468a3\tbackend/integrations_control_center/dashboard_ads_platform_refresh.py",
+      "Git_blob_sha256": "cc7577a9dcabce36ed67f1dd86c97c05859325bddac059048ea57f1aca3baf30",
+      "working_sha256": "cc7577a9dcabce36ed67f1dd86c97c05859325bddac059048ea57f1aca3baf30"
+    },
+    {
+      "path": "backend/integrations_control_center/ads_platform_hourly.py",
+      "Git_entry": "100644 blob 2de2a8e1890f5553ae0695f9aa29009344e9592d\tbackend/integrations_control_center/ads_platform_hourly.py",
+      "Git_blob_sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412",
+      "working_sha256": "e1644ecf296e59d79b788cba86cf60f482d5976ce8ff199db152397a146c46c4"
+    },
+    {
+      "path": "backend/integrations_control_center/meta_campaign_reporting.py",
+      "Git_entry": "100644 blob db89d3192eb28ce4a43b9b13db97e1605aeb93ea\tbackend/integrations_control_center/meta_campaign_reporting.py",
+      "Git_blob_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a",
+      "working_sha256": "8a9c0765ee308297f1ce7e7630781d7ccf5b8b09fe1f40a509b5e6bd8af02fb8"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "Git_entry": "100644 blob 1adb48a7bee1f8ecb9968981af9c7103c3da84ca\tbackend/mezan_mcp/ads_decision_marketing.py",
+      "Git_blob_sha256": "5cfde9877b9cbcbb7fff33b17b1d09390272d188805ca53bf45cedb8e6a8000f",
+      "working_sha256": "c24e4c561b2e36a1038a99dfbbe12f816ad41df47122be37e91e9eb9995786dd"
+    },
+    {
+      "path": "backend/tests/test_native_ads_hourly_evidence.py",
+      "Git_entry": "100644 blob 0e21ec135b9f6ef0cff5776c8663a66f86e38962\tbackend/tests/test_native_ads_hourly_evidence.py",
+      "Git_blob_sha256": "13490162a66ffcac55d7a660d989f4850f535def6c53712a07b9e4fbf781d0cf",
+      "working_sha256": "13490162a66ffcac55d7a660d989f4850f535def6c53712a07b9e4fbf781d0cf"
+    },
+    {
+      "path": "backend/tests/test_tiktok_scheduler_hourly.py",
+      "Git_entry": "100644 blob 1b89918c3049d47e64a797ff855f12e9903416a5\tbackend/tests/test_tiktok_scheduler_hourly.py",
+      "Git_blob_sha256": "cf8820b8bdebac5fb2777320c80039a5c76014b427510e79182a3347cccdf86f",
+      "working_sha256": "77a65ee64abc1644edcf005e41cc2583007451b44759c77c041522ecf82ecc3c"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "Git_entry": "100644 blob 86131880d64516d65807f33ab4d89dd5cd23e738\tbackend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "Git_blob_sha256": "b95e6d125fba092b96b27a9eb3c1f02860cd6549dfea8e0cb8395234f669ee56",
+      "working_sha256": "8aaf0440d2e93fe7a62f634515d941f5c8e098732587e92e3bf71ce3d46ea16e"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "Git_entry": "100644 blob 6ad061388f92a5a691d8a59b9da4e86b204a7935\tbackend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "Git_blob_sha256": "e4e8d04450031d37f558792462a923bd36b9b7baa0f98dd781dfd1da5bb57758",
+      "working_sha256": "483f6111d3c6fb367eddb254922a2b965c4ce82640596bbd2a05471e99472e07"
+    }
+  ],
+  "after_5b_scope": [
+    "backend/integrations_control_center/meta_campaign_reporting.py",
+    "backend/tests/test_native_ads_hourly_evidence.py"
+  ],
+  "default_pager_AST_without_optional_hourly_guards_equal_5b": true,
+  "other_prior_module_definitions_AST_equal_5b": true,
+  "old_native_test_definitions_AST_equal_5b": 17,
+  "old_assertions_AST_equal_M": {
+    "backend/tests/test_tiktok_scheduler_hourly.py": 39,
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": 72,
+    "backend/tests/test_mezan_ai_ads_budget_evidence.py": 44
+  },
+  "old_assertion_count": 155,
+  "intent_net_and_history_empty": true,
+  "verification": {
+    "full_149_passed": 149,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 50.13,
+    "once_on_exact_HEAD": true,
+    "old132_ids_preserved": true,
+    "new17_ids": [
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[after_boolean]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[after_list]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[after_number]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[before_number]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[cursors_list]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[cursors_null]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_empty]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_false]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_list]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_null]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_object]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_whitespace]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_zero]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[paging_null]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_supported_terminal_shape_keeps_explicit_zero[empty_paging]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_supported_terminal_shape_keeps_explicit_zero[paging_absent]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_supported_terminal_shape_keeps_explicit_zero[typed_cursors_only]"
+      ]
+    ],
+    "groups": {
+      "backend.tests.test_native_ads_hourly_evidence": 82,
+      "backend.tests.test_mezan_mcp_ads_decision_marketing": 22,
+      "backend.tests.test_mezan_ai_ads_budget_evidence": 21,
+      "backend.tests.test_tiktok_scheduler_hourly": 16,
+      "backend.tests.test_meta_native_reporting": 6,
+      "backend.tests.test_dashboard_ads_hourly_spend_v1": 2
+    },
+    "xml_sha256": "3dc76365c4cea0d23d3b5e973c03922190e21a79d324c01a80d308da45ec4e97",
+    "original_reviewer_3_passed": 3,
+    "reviewer_seconds": 4.46,
+    "reviewer_xml_sha256": "749724f9d57316ff370f368d1092232bbd491eee5177261411816fe74d210c80",
+    "reviewer_test_sha256": "25b10fc1b41c871f9fdcb4f3290046b28fce7c18d40c6b417d112b8fde888b5c"
+  },
+  "old_freeze_preserved": {
+    "FUTURE-CLOSURE/SOURCE-FREEZE.json": "3ecaa8cfd7b3ed7e1903e4b17a194246a23160e1b7613a649138d222216987a2",
+    "FUTURE-CLOSURE/SUMMARY.md": "40f3475ac6bc21a37c0e418a9b7940776d4ec5c42ca4e0d93d9e899a50567506",
+    "FUTURE-CLOSURE/MANIFEST.json": "53aa0f84c1114e727d8ab8db0dc871d546af4085ec4c157b1123d84d3e42cc23"
+  },
+  "M_patch_sha256": "c188127d2383dfe55d0793de61fe080544aa30b0a4631846eea5182c6f847d17",
+  "separate_static_baseline": "M-STATIC-BASELINE:1fail/1pass,unchanged/notwaived",
+  "live_provider_or_production_changes": false,
+  "new_authority_or_hard_cap_proven": false,
+  "Windows_FS_mode_validation_claimed": false
+}

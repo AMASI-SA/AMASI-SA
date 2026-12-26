@@ -1,0 +1,135 @@
+{
+  "observed_at": "2026-12-26T23:46:34.717427+00:00",
+  "scope": "read-only source diagnosis; external synthetic native Mongo/ASGI probes only",
+  "source": {
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r1-next-20261226\\AMASI-SA",
+    "local_head": "6c6613330906ceeaf68631d02439695115f66d60",
+    "production_merge_object": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "m_and_b_trees_identical": true,
+    "tracked_and_untracked_status": "",
+    "files": [
+      {
+        "path": "backend/mezan_mcp/gateway.py",
+        "canonical_git_sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd",
+        "worktree_sha256": "d1462ffe566c483a06a7476ba9fbb4ecc317bcd71f53f5eee2fc9eabd19f9158"
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_read.py",
+        "canonical_git_sha256": "df5fcb55fb35bc7cb372c35dd3a8a6ff1d922708c6657982dc2f046b1a0b96c8",
+        "worktree_sha256": "ed704e89b55727fd68528d07ce5ba6d0d9525c34614611f471658d5919432241"
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_sources.py",
+        "canonical_git_sha256": "917dd131612a1f8feff4db33b99199a5fe273660cb894e82a99dcb0a6c1c664e",
+        "worktree_sha256": "4b66455e7d1842f47c2d4a72d7dcf04210bb1f27cdbaec4005aaf2fda5a1535c"
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_profit.py",
+        "canonical_git_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+        "worktree_sha256": "bd1007e56245a4420886cd6fbb09318ddc551fafc5d919a0edb4894c137a3120"
+      },
+      {
+        "path": "backend/product_v2_routes.py",
+        "canonical_git_sha256": "a6ccac50935816c4816c7f26f5e9224d0ed76dd97cd785e319f774adfabc20eb",
+        "worktree_sha256": "6d618f3720134e1a4170e35848db883c072a15e08db9595202740b1312280d44"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ads_decision.py",
+        "canonical_git_sha256": "9b4ddcb884e1c3422fb011994aa43dbd20ef952f6ff17bbdd512aa79841044ff",
+        "worktree_sha256": "7a14b49a19fdce8cf030dcb7843c3433b05cefbf55c6189969cc9705509d3106"
+      }
+    ]
+  },
+  "live_observation": {
+    "origin": "parent supplied, not reissued by this reviewer",
+    "tool": "mezan_product_profitability",
+    "sku": "AMS10011",
+    "limit": 5,
+    "period": "custom",
+    "from_date": "2026-11-27",
+    "to_date": "2026-12-26",
+    "reported_error": "MCP -32603 Internal error",
+    "reported_runtime_identity": "A4/RG5-dbcc; root has paused stateful finance report"
+  },
+  "finding": {
+    "status": "confirmed_source_defect; live_request_cause_not_proven",
+    "severity": "medium",
+    "trigger": "Existing catalogue product with native BSON last_synced_at datetime and no selected order facts in the requested window",
+    "producer": "product_v2_routes._now and normalize_salla_product persist last_synced_at as datetime",
+    "path": [
+      "ads_decision_sources.catalogue retains last_synced_at",
+      "ads_decision_read.product_rows empty-facts fallback returns source_updated_at raw",
+      "gateway._tool_result uses default=str only for text, retains raw financial structuredContent",
+      "gateway._jsonrpc_result constructs JSONResponse after the protected try/except/finally"
+    ],
+    "native_exception": "TypeError: Object of type datetime is not JSON serializable",
+    "native_http_status": 500,
+    "audit_limitation": "The synthetic failing request was audited outcome=ok before final response serialization failed",
+    "scope_of_no_order_label": "Fallback applies when no product group was produced, not only when there were no confirmed orders; pending matching facts take a different branch",
+    "not_zero": "No profit or missing historical charges were inferred; the expected successful no-order response is complete=false and profit=None"
+  },
+  "evidence": {
+    "junit": "native-diagnostic.xml",
+    "log": "native-diagnostic.log",
+    "probe_source": "test_native_product_no_orders_diagnostic.py",
+    "counts": {
+      "tests": 3,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "test_native_product_contract[native_datetime_empty]",
+        "properties": {
+          "case": "native_datetime_empty",
+          "http_status": "500",
+          "audit_outcome": "ok",
+          "native_exception": "Object of type datetime is not JSON serializable"
+        },
+        "status": "failure",
+        "failure_message": "TypeError: Object of type datetime is not JSON serializable"
+      },
+      {
+        "name": "test_native_product_contract[iso_control_empty]",
+        "properties": {
+          "case": "iso_control_empty",
+          "http_status": "200",
+          "audit_outcome": "ok"
+        },
+        "status": "pass",
+        "failure_message": null
+      },
+      {
+        "name": "test_native_product_contract[native_datetime_matching_order]",
+        "properties": {
+          "case": "native_datetime_matching_order",
+          "http_status": "200",
+          "audit_outcome": "ok"
+        },
+        "status": "pass",
+        "failure_message": null
+      }
+    ],
+    "mongo": "existing disposable loopback Mongo replica set at port27426; native harness creates UUID test databases and drops them in finally",
+    "boundary": "real native product normalizer -> real BSON persistence -> native bounded DecisionDatabase/query/calculation -> native public MCP ASGI route",
+    "auth_and_release": "original synthetic finance test harness supplies synthetic OAuth owner and release; this is not proof of live authorization or deployed runtime",
+    "no_call_mutations": "The external cases compare all local database records before/after the MCP read; assertions passed even for HTTP500",
+    "provider_calls": 0,
+    "production_calls": 0,
+    "source_edits": 0
+  },
+  "limits": [
+    "The local endpoint emitted HTTP500, not JSON-RPC -32603; connector translation into -32603 is not observable in this source or probe",
+    "No live native traceback, returned product row, or order-selection coverage was available; the live request is not proven to satisfy the empty-facts trigger",
+    "Successful business daily, inventory SKU, and small campaign reads do not establish the product/month path or rule out upstream transport issues",
+    "Source has no literal -32603/Internal error generator; bounded source/owner/release failures inside invoke normally become result.isError, not this final encoding crash"
+  ],
+  "minimal_repair_proposal_only": {
+    "scope": "ads_decision_read.product_rows fallback source_updated_at leaf",
+    "contract": "Return JSON-native timestamp (ISO8601 for datetime) before financial structuredContent; keep None/unknown, original timestamp, owner/release gates, financial values and budgets unchanged",
+    "tests": "Preserve this native normalizer/BSON/public-route no-order case, the ISO and matching-order controls; add missing timestamp and native source_updated_at fallback coverage in any authorized repair",
+    "not_performed": "No implementation, general sanitizer, live retry, deployment, or runtime/lease action was performed"
+  }
+}

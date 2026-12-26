@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_OWN_LEASE_CLOSED_ABORT_VERIFY_INCOMPLETE;R2_AB_ALL28_GATES_PASS;R3_SOURCE_EXTRA_CI_REVIEWED;R4_5B1E_REVIEW_FINDING_FIX_IN_PROGRESS",
+  "status": "R1_OWN_LEASE_CLOSED_ABORT_VERIFY_INCOMPLETE;R1_FINANCIAL_SURFACE5_CONDITIONAL_READS;R2_AB28_PASS;R3_SOURCE_CI_REVIEWED;R4_8356_149PASS_REVIEW;FINANCIAL_TOOL_FIXES_ACTIVE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately.",
+  "next_safe_action": "Our lease isclosed bynativeabort0/statusfalse; do nottakeanotherleaseorrepublish. PreservewaitingQoyod/inventoryreleases. Complete narrow productJSON and optionalbudgetcataloguecapacity fixes in twoisolatedM-basedworktrees, thenindependentreview. Finish R4 835 finalreview; allpriorfailedprobesretained. Nativeownerreport/exportfinancialacceptance stillneedsfullyverifiedruntime; reconcilefuture sourcewithfreshorigin afterotherownersadvance.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "74f127cdf9",
+  "last_remote_checkpoint": "f2ec555332",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1982,12 +1982,12 @@
   },
   "R4_hourly_evidence_WIP": {
     "branch": "codex/amasi-ai-management-r4-hourly-evidence-20261227",
-    "head": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
-    "tree": "5477858fb0e0b9207ee305eef74f6513d18a24f7",
-    "state": "5b local132passed but independent malformed Meta continuation probe failed; narrow same8paths correction in progress; no acceptance claim",
+    "head": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "tree": "20cbaacd9a0ef67b2510ead8157c8495b7a4f803",
+    "state": "Frozen8paths149PASS0F/E/S plus copy3PASS; independent numeric continuation probe1PASS, final independent report pending",
     "baseline": "SeparatepreexistingstaticMetaimporttest1fail/1passonliteralMretained, notwaivedorcountedgreen",
     "lease_provider_or_production_actions": false,
-    "source_freeze_sha256": "3ecaa8cfd7b3ed7e1903e4b17a194246a23160e1b7613a649138d222216987a2",
+    "source_freeze_sha256": "710a134ef55519667b62c8cc603754ea41b7a2f68874ff096290eeef3a7560ba",
     "root_manifest_verified": true,
     "baseline_test_only_AST_proposal": "External only, not applied; independent scope review required",
     "independent_finding": {
@@ -2000,7 +2000,11 @@
       "log_sha256": "354063157824a91da2b7066f186eade462a4d764df304e4cc2712bf7209dbca0",
       "authorized_fix": "Validate nested paging/next types in max_rows hourly mode only; preserve default campaign pager and original limits; add native regression; new commit without amending5b",
       "source_or_authority_activation": false
-    }
+    },
+    "manifest_sha256": "2b213e5bf9a046a3d343240e9df4c96f504dcfa073acc5d91db166b26254747d",
+    "previous132cases_and155asserts_preserved": true,
+    "baseline_static_test_still_unwaived": true,
+    "CI_profile_intent_or_production_activation": false
   },
   "R1_verify2_recovery": {
     "observed_utc": "2026-12-26T23:34:47.842276+00:00",
@@ -2084,5 +2088,63 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-26T23:39:28.298845+00:00"
+  "last_updated_utc": "2026-12-26T23:39:28.298845+00:00",
+  "R1_authenticated_tools8_surface": {
+    "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
+    "called": 8,
+    "successful_read_only_responses": 4,
+    "errors": 4,
+    "passed": [
+      "business",
+      "campaign",
+      "inventory",
+      "order"
+    ],
+    "failed": [
+      "product:MCP_INTERNAL_ERROR",
+      "budget:INVALID_ARGUMENT",
+      "executive:INVALID_ARGUMENT",
+      "decision:INVALID_ARGUMENT"
+    ],
+    "net_profit_remains_unknown": true,
+    "native_report_export_acceptance": false,
+    "diagnosis_owners": {
+      "product": "shared_memory",
+      "budget_and_dependent_dashboards": "release_checks"
+    },
+    "no_actual_financial_or_advertising_writes": true,
+    "supplement": "R1-AMS10011-HISTORICAL-READ-CONTROL.json",
+    "unique_tools_with_successful_read_in_at_least_one_test": 5,
+    "original_product_no_order_case_still_failed": true
+  },
+  "R1_live_diagnoses": {
+    "budget": {
+      "confirmed_local_native_defect": "501configured budget catalogue rows trigger internal capacity ValueError; valid{} accepted",
+      "live_cause": "not yet proven",
+      "report_sha256": "429e966550dbe32f1625ee6250f96bcb0ad74fa00481aa2c690317dcb5409ae2",
+      "writer": "accounting_map",
+      "branch": "codex/amasi-ai-budget-catalogue-20261227",
+      "base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "scope": [
+        "backend/mezan_mcp/ads_decision_marketing.py",
+        "backend/tests/test_mezan_budget_catalogue_capacity.py"
+      ],
+      "limits_or_auth_raise_authorized": false
+    },
+    "product": {
+      "confirmed_local_native_defect": "BSON timestamp in no-order fallback fails final JSONResponse encoding;1nativefailure+2controls",
+      "live_cause": "supported by historical-day read control, but live BSON type not proven",
+      "report_sha256": "ff997be7ca3ab9b3d06eb4e3e47b7f49e5204387572cc5fca5785abb13d0db95",
+      "writer": "shared_memory",
+      "branch": "codex/amasi-ai-product-json-20261227",
+      "base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "scope": [
+        "backend/mezan_mcp/ads_decision_read.py",
+        "backend/tests/test_mezan_product_profitability_catalogue_json.py"
+      ],
+      "fix_contract": "Original finance projection on timestamp leaf only; preserve unknowns/numbers/order/guards"
+    },
+    "root_all_diagnostic_manifests_verified": true,
+    "irreversible_production_write": false
+  }
 }

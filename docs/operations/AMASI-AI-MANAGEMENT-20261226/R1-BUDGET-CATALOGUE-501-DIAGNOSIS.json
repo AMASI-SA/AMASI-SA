@@ -1,0 +1,308 @@
+{
+  "finalized_at": "2026-12-26T23:46:53.496854+00:00",
+  "reviewed_source": {
+    "checkout_B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "production_M_reference": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_A4_reference": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "B4_M_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "B4_M_whole_tree_equal": true,
+    "relevant_files_A4_B4_M_equal": [
+      {
+        "path": "backend/mezan_mcp/gateway.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "2c7a4c42f217e374475208eb7b0880ed55ff6a9b",
+        "sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd",
+        "bytes": 24271
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_read.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "8b2042ed49d2d93778cbdf7e09f79dcf73205908",
+        "sha256": "df5fcb55fb35bc7cb372c35dd3a8a6ff1d922708c6657982dc2f046b1a0b96c8",
+        "bytes": 16795
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_marketing.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "fc2fa11496b2a27747673f0e7f33e03b56e65704",
+        "sha256": "213f93ec2d197e463bcfb485ba0830311e7a863ba318b24e42fe5f5b0df1e4bc",
+        "bytes": 43415
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_reports.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "018c22ab41082e60fe5270c60af0de71d21d9184",
+        "sha256": "23001a4ca7a067283c5ef9279f0d8c51a2bae9cc85e801e06c1afcd2b78b813a",
+        "bytes": 21649
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_sources.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "abfc52d8996a9847f1e3d08791b67cc463cc92bd",
+        "sha256": "917dd131612a1f8feff4db33b99199a5fe273660cb894e82a99dcb0a6c1c664e",
+        "bytes": 18070
+      },
+      {
+        "path": "backend/mezan_mcp/ai_executive.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+        "sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+        "bytes": 22828
+      },
+      {
+        "path": "backend/mezan_mcp/finance_read.py",
+        "B4_M_A4_bytes_equal": true,
+        "Git_blob": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+        "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+        "bytes": 25970
+      }
+    ]
+  },
+  "verdict": "Confirmed native catalogue-capacity failure + obscured internal-error routing; exact live root cause remainsPARTIAL/unconfirmed. This is diagnosis, not a fix or release gatePASS.",
+  "request_contract": {
+    "budget_arguments": {},
+    "accepted_by_original_validator": true,
+    "unknown_limit_rejected": true,
+    "date_default_valid": true
+  },
+  "routing": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "lines": [
+        55,
+        57
+      ],
+      "meaning": "Budget tool properties are{}; no caller-provided dates/limit required or accepted."
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "lines": [
+        204,
+        209,
+        212,
+        375,
+        386
+      ],
+      "meaning": "Input-schema rejection is a specific JSON-RPC -32602 error. Independent schema check accepts{} and rejects unsupportedlimit."
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "lines": [
+        401,
+        402
+      ],
+      "meaning": "After valid arguments, route enters ads_decision_read.invoke."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "lines": [
+        147,
+        156,
+        166,
+        167,
+        188,
+        189
+      ],
+      "meaning": "Native authorization/release and snapshot are common; budget tool calls budget_monitor; decision/executive tools call dashboard before executive summary."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "lines": [
+        227,
+        229,
+        247
+      ],
+      "meaning": "Dashboard unconditionally invokes budget_monitor after campaign/inventory reads; its error aborts both dashboard variants."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "lines": [
+        106,
+        110,
+        173,
+        186,
+        188,
+        326
+      ],
+      "meaning": "Optional budget catalogue reads use internal500-record caps and raiseValueError at501; Meta covers currentRiyadh date minus2 through currentdate, regardless of custom report period."
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "lines": [
+        468,
+        471,
+        473,
+        476
+      ],
+      "meaning": "InternalKeyError/ValueError/LookupError and arbitraryException collapse to the same generic tool error. This path emits noerror_code=INVALID_ARGUMENT field; connector classification alone cannot identify the cause."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1-BUDGET-CATALOGUE-CAPACITY",
+      "severity": "medium",
+      "source_confidence": "high; independently reproduced",
+      "production_cause_confidence": "unconfirmed pending boundedmetadata/trace",
+      "trigger": "A valid owner-bound native catalogue contains501 active Snapchat campaign/ad-squad facts or501 Meta campaign-day facts in the3-date window. Caller arguments{} are valid.",
+      "confirmed_result": "The optional catalogue read raisesValueError(ads_decision_source_scope_too_large), aborting budget_monitor while under shared row/byte budgets. Static native routing converts it to the exact reportedgenericerror and propagates it through both dashboards.",
+      "control": "At500 ownedrows plus3foreignrows, the native snapshot read succeeds, displays an explicitly incomplete100-item catalogue and keeps missing spend/remaining unknown. At501 Meta rows, campaign_profitability(limit2) still succeeds with2returned,total501.",
+      "observed": {
+        "meta": {
+          "platform": "meta",
+          "native_collection": "mezan_meta_campaign_performance_daily_v2",
+          "local_owner_rows_control": 500,
+          "foreign_rows": 3,
+          "control_success": true,
+          "control_budget_items": 100,
+          "control_spend_and_remaining_unknown": true,
+          "local_owner_rows_failing": 501,
+          "exception": {
+            "type": "ValueError",
+            "message": "ads_decision_source_scope_too_large",
+            "trace": [
+              {
+                "file": "test_r1_budget_diagnostic.py",
+                "function": "test_native_500_control_501_budget_scope_failure",
+                "line": 84
+              },
+              {
+                "file": "ads_decision_marketing.py",
+                "function": "budget_monitor",
+                "line": 326
+              },
+              {
+                "file": "ads_decision_marketing.py",
+                "function": "_budget_observations",
+                "line": 186
+              },
+              {
+                "file": "ads_decision_marketing.py",
+                "function": "_read",
+                "line": 110
+              }
+            ]
+          },
+          "DecisionDatabase_rows_at_failure": 502,
+          "DecisionDatabase_bytes_at_failure": 141003,
+          "all_collections_unchanged_by_reads": true,
+          "campaign_read_control": {
+            "success": true,
+            "returned": 2,
+            "total_entities": 501
+          },
+          "scope": "Native source/helper reproduction plus independent public-schema validation; no MCP invoke/release predicate was mocked or overridden."
+        },
+        "snapchat": {
+          "platform": "snapchat",
+          "native_collection": "mezan_snapchat_entity_facts_v2",
+          "local_owner_rows_control": 500,
+          "foreign_rows": 3,
+          "control_success": true,
+          "control_budget_items": 100,
+          "control_spend_and_remaining_unknown": true,
+          "local_owner_rows_failing": 501,
+          "exception": {
+            "type": "ValueError",
+            "message": "ads_decision_source_scope_too_large",
+            "trace": [
+              {
+                "file": "test_r1_budget_diagnostic.py",
+                "function": "test_native_500_control_501_budget_scope_failure",
+                "line": 84
+              },
+              {
+                "file": "ads_decision_marketing.py",
+                "function": "budget_monitor",
+                "line": 326
+              },
+              {
+                "file": "ads_decision_marketing.py",
+                "function": "_budget_observations",
+                "line": 173
+              },
+              {
+                "file": "ads_decision_marketing.py",
+                "function": "_read",
+                "line": 110
+              }
+            ]
+          },
+          "DecisionDatabase_rows_at_failure": 502,
+          "DecisionDatabase_bytes_at_failure": 115957,
+          "all_collections_unchanged_by_reads": true,
+          "campaign_read_control": null,
+          "scope": "Native source/helper reproduction plus independent public-schema validation; no MCP invoke/release predicate was mocked or overridden."
+        }
+      },
+      "narrow_direction": "Keep the native owner/session/row/byte/time fences. Distinguish internal capacity from invalidcallerarguments with a typed safe code; use a bounded native catalogue page/projection and an explicit incomplete/capacity gap so optional catalogue capacity does not discard independent financial sections. Do not silentlytruncate ascomplete, inflatecaps or activateauthority.",
+      "scope_limit": "This demonstrates a realistic source defect matching all three live symptoms, not the actualproductionrowcount or underlyingexception."
+    }
+  ],
+  "minimum_safe_production_linkage": {
+    "minimum": "Only owner-scopedcount metadata bounded at501, or a redacted internalexception code/stack; no financial/customer rows, tokens, URLs or credentials.",
+    "Snapchat": {
+      "collection": "mezan_snapchat_entity_facts_v2",
+      "native_filter_fields": [
+        "user_id=authorizedowner",
+        "ad_account_id=currentconnectedaccount",
+        "active=True",
+        "entity_type in campaign/ad_squad"
+      ],
+      "threshold": 501
+    },
+    "Meta": {
+      "collection": "mezan_meta_campaign_performance_daily_v2",
+      "native_filter_fields": [
+        "user_id=authorizedowner",
+        "ad_account_id=currentconnectedaccount",
+        "date>=Riyadhnowdate-2days",
+        "date<=Riyadhnowdate"
+      ],
+      "threshold": 501
+    },
+    "other_source_caps": "Other admitted causes include account/FXlimit200, hourlylimit5000, TikTokcataloguelimit2 or a differentgeneric runtimeexception. No live source was examined to eliminate these.",
+    "allowed_route": "Use only an existing authorized bounded diagnostic/metadata capability; if unavailable, retain this causal limitation rather than bypassing a predicate."
+  },
+  "independent_tests": {
+    "counts": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "interpretation": "3 diagnostic checks passed: the two capacity checks deliberately assert that the internal defect occurs. They do not demonstrate correctlargecatalogue behavior.",
+    "args": [
+      "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r1-budget-invalid-argument-20261227\\release_checks\\test_r1_budget_diagnostic.py",
+      "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r1-budget-invalid-argument-20261227\\release_checks\\targeted.xml"
+    ],
+    "test_sha256": "8de1b31ff9a097913b4d9f5d0af0f9f2a75ecac6025f5ddd1f6eaa5d6ec1afb3",
+    "log_sha256": "d36672e29c94eacf13275d8f89392c66a47c0bdfdf44d0f5d752aa7988902d2b",
+    "JUnit_sha256": "2b8b1e6d061dec7da694fa6ad6ffd5bce7a16a8be611d13e3130798e4d0878a7",
+    "real_storage": "Only explicitloopback27426,UUID testdatabases and actualsnapshottransactions; fixturecleanup finallydropsonlyownedUUID databases.",
+    "boundary": "Native DecisionDatabase,scopefilters,pagination and financialfunctions run unchanged. No MCPinvoke,releaseidentity,authorization,globalcaps or predicates were patched/overridden. No productiontool/provider/networkcall was repeated."
+  },
+  "R4_frozen_evidence_preserved": {
+    "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r4-hourly-evidence-20261227\\release_checks",
+    "hashes": {
+      "REPORT.json": "553611acf0e4cf21a23b6ba75caca8e46c9d44f69973373b610bb042f4c38796",
+      "MANIFEST.json": "8549b86b969436e1d3cf89bc99e10e2c248bc673b9e3cf9d87dddecdc6b25f3e"
+    }
+  },
+  "agent_actions": {
+    "repository_source_or_test_edits": 0,
+    "Git_mutations": 0,
+    "live_MCP_retries": 0,
+    "release_guard_app_UI_or_lease_actions": 0,
+    "provider_or_production_financial_writes": 0,
+    "source_or_release_predicate_overrides": 0
+  },
+  "next_safe_action": "Coordinatingowner may obtain only the boundedmetadata link above if an approvedcapability exists, then assigns a narrowcurrent-productionbranch fix and regression. Preserve unknownspend/remaining and allauthority/releasegates. No sourceedit is performed by this review."
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "Two additional authenticated read-only controls after initial8 surface calls",
+  "sku": "AMS10011",
+  "native_order_search": "Original native orders UI SKU search found an existing confirmed order dated2026-11-19; customer/order identifiers omitted",
+  "order_profitability": "read_onlytrue,confirmedtrue; contains AMS10011 and a second catalogue item; strict historical margin incomplete",
+  "product_profitability": {
+    "period": {
+      "from_date": "2026-11-19",
+      "to_date": "2026-11-19"
+    },
+    "limit": 5,
+    "read_only": true,
+    "items": 1,
+    "confirmed_orders": 1,
+    "complete": false,
+    "native_order_margin_complete": false
+  },
+  "contrast_with_original_error": "Original product request for2026-11-27..2026-12-26 failed withMCPinternalerror. Correct historical-day control succeeds; this supports fallback diagnosis but does not prove live BSON type or complete source coverage.",
+  "variant_acceptance": "Returned order line has blank variant_id; it does not prove gold/silver historical variant cost coverage.",
+  "missing_data": [
+    "historical_cost_snapshot_missing",
+    "historical_mezan_cost_unproven",
+    "historical_shipping_charge_unproven",
+    "historical_payment_fee_unproven",
+    "native_shipping_complete_proof_missing",
+    "native_payment_complete_proof_missing",
+    "direct_operating_expense_coverage_unproven"
+  ],
+  "actual_profit_or_missing_cost_inferred": false,
+  "financial_values_or_customer_identifiers_persisted": false,
+  "financial_write_or_report_export_capture": false
+}
