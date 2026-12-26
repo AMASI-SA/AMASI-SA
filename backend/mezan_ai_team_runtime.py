@@ -417,6 +417,17 @@ def _pick(value, names):
     return {name: value[name] for name in names if name in value}
 
 
+# Preserve the canonical narrow margin independently of net profit, CPA and
+# execution readiness. Native per-order/journal proof payloads stay excluded.
+NATIVE_MARGIN_FIELDS = (
+    "order_margin_before_shared_operating_expenses_sar",
+    "known_order_margin_before_shared_operating_expenses_subtotal_sar",
+    "order_margin_after_ads_before_unallocated_expenses_sar",
+    "native_order_margin_complete", "margin_scope", "margin_source_contract",
+    "margin_missing_data", "expense_coverage_gaps",
+)
+
+
 async def _saved_report(db, row):
     from operational_finance_read_model import configured_identity
     from mezan_mcp.ads_decision_read import invoke
@@ -444,14 +455,14 @@ async def _saved_report(db, row):
             "contribution_before_ads_sar", "contribution_after_ads_sar", "advertising_spend_sar", "operating_profit_known_scope_sar", "net_profit_sar",
             "daily_break_even_sales_before_ads_sar", "monthly_break_even_sales_before_ads_sar", "break_even_basis", "average_order_value_sar",
             "average_profit_before_ads_per_order_sar", "known_confirmed_profit_subtotal_sar", "month_end_profit_forecast_sar", "available_experiment_budget_sar",
-            "expense_allocation", "revenue_basis", "missing_data")))
+            "expense_allocation", "revenue_basis", "missing_data", *NATIVE_MARGIN_FIELDS)))
     else:
         compact.update(_pick(result, ("level", "total_entities", "next_offset", "attribution_coverage", "platform_vs_salla", "source_contract")))
         compact["items"] = []
         for campaign in (result.get("items") or [])[:5]:
             item = _pick(campaign, ("platform", "account_id", "campaign_id", "group_id", "ad_id", "level", "spend_sar", "profit_before_advertising_sar",
                 "profit_after_advertising_sar", "cost_per_confirmed_order_sar", "customer_acquisition_cost_sar", "roas", "roi", "conversion_rate",
-                "conversion_rate_basis", "complete", "eligible_to_scale", "scale_eligibility_basis", "profitability_status", "gaps", "as_of"))
+                "conversion_rate_basis", "complete", "eligible_to_scale", "scale_eligibility_basis", "profitability_status", "gaps", "as_of", *NATIVE_MARGIN_FIELDS))
             item["salla"] = _pick(campaign.get("salla") or {}, ("confirmed_orders", "pending_orders", "cancelled_orders", "refunded_orders", "revenue_sar", "revenue_ex_vat_sar", "product_cost_sar", "execution_cost_sar", "source"))
             compact["items"].append(item)
         compact["coverage"] = "bounded_campaign_page_follow_native_tool_next_offset_for_remaining_entities"

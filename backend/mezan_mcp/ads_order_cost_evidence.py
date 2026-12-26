@@ -7,6 +7,7 @@ Large indivisible legacy packets return a gap rather than raising read limits.
 from __future__ import annotations
 
 import asyncio
+from copy import deepcopy
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import re
@@ -19,6 +20,8 @@ from pymongo.errors import PyMongoError
 from operational_balance_store import STATES
 from operational_balance_archive import AUDIT_PAGES, SNAPSHOT, ISSUES, ArchiveError
 from operational_state_pages import PAGED
+from operational_order_charge_export import MODELS as CHARGE_MODELS, PAGES as CHARGE_PAGES, MAX_PAGE_BYTES as CHARGE_PAGE_BYTES
+from operational_finance_read_model import COLLECTION as FINANCE_MODELS, SCHEMA as FINANCE_SCHEMA
 
 SHIPPING_EVENTS = "mz2_shipping_native_events_v2"
 SHIPPING_EVIDENCE = "mz2_courier_delivery_evidence_v1"
@@ -38,7 +41,9 @@ STATE_PATHS = ("engine.facts", "engine.obligations", "engine.provider_fee_inputs
 # through the read-only adapter below, retaining its original hash/audit checks.
 from accounting_ledger_v2 import GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION, AUDIT_COLLECTION, AccountingLedgerV2Error
 COLLECTIONS = frozenset({STATES, AUDIT_PAGES, SHIPPING_EVENTS, SHIPPING_EVIDENCE, LEGACY_SHIPPING_EVENTS, SETTLEMENT_FILES, SETTLEMENT_ENTRIES,
-                         GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION, AUDIT_COLLECTION})
+                         GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION, AUDIT_COLLECTION, CHARGE_MODELS, CHARGE_PAGES, FINANCE_MODELS})
+OWNER_COLLECTIONS = frozenset({STATES, AUDIT_PAGES, CHARGE_MODELS, CHARGE_PAGES, FINANCE_MODELS})
+OWNER_SINGLETONS = frozenset({STATES, CHARGE_MODELS, FINANCE_MODELS})
 EVENT_PROJECTION = {"_id": 1, "user_id": 1, "kind": 1, "party_type": 1, "party_id": 1,
                     "order_number": 1, "evidence_id": 1, "rate": 1, "costs": 1,
                     "txn_group_id": 1, "created_at": 1}
@@ -136,6 +141,7 @@ class _Budget:
         self.deadline = min(deadline, time.monotonic() + MAX_SECONDS)
         self.bytes = self.rows = self.reads = 0
         self.journal_groups, self.journal_entries = {}, {}
+        self.charge_manifest = None
         self.shared_budget, self.parent_error = shared_budget, None
         if shared_budget is not None:
             if not all(callable(getattr(shared_budget, name, None)) for name in ("consume", "remaining_ms", "check_capacity")):
@@ -178,8 +184,8 @@ class _Budget:
     def guard(self, collection, query):
         if collection not in COLLECTIONS or not isinstance(query, dict):
             _fail("native_cost_collection_denied")
-        key = "owner_id" if collection in {STATES, AUDIT_PAGES} else "user_id"
-        if query.get(key) != self.owner or collection == STATES and query.get("_id") != self.owner:
+        key = "owner_id" if collection in OWNER_COLLECTIONS else "user_id"
+        if query.get(key) != self.owner or collection in OWNER_SINGLETONS and query.get("_id") != self.owner:
             _fail("native_cost_tenant_scope_denied")
         self.reads += 1
         if self.reads > MAX_READS:
@@ -200,16 +206,23 @@ class _Budget:
     async def rows_for(self, collection, query, projection=None, *, limit=2, sort=None, preflight=True, session=True):
         # Check exact matched cardinality/bytes before transferring payload.
         # This also bounds the native core's otherwise complete journal reads.
+        if collection in {CHARGE_MODELS, FINANCE_MODELS}:
+            preflight = True
         if preflight:
             stages = [{"$limit": min(limit + 1, MAX_ROWS + 1)}]
             if projection is not None:
                 stages.append({"$project": projection})
-            stages.append({"$group": {"_id": None, "count": {"$sum": 1}, "bytes": {"$sum": {"$bsonSize": "$$ROOT"}}}})
+            group = {"_id": None, "count": {"$sum": 1}, "bytes": {"$sum": {"$bsonSize": "$$ROOT"}}}
+            if collection == CHARGE_PAGES:
+                group["largest"] = {"$max": {"$bsonSize": "$$ROOT"}}
+            stages.append({"$group": group})
             stats = await self.aggregate(collection, query, stages, session=session)
             if stats:
                 self.check_capacity(stats[0]["bytes"], stats[0]["count"])
                 if stats[0]["count"] > limit:
                     _fail("native_cost_source_capacity")
+                if collection == CHARGE_PAGES and stats[0]["largest"] > CHARGE_PAGE_BYTES:
+                    _fail("native_charge_export_page_invalid")
         self.guard(collection, query)
         self.check_capacity(0, 1)
         cursor = self.db[collection].find(query, projection, session=self.session if session else None).max_time_ms(self.ms()).limit(limit + 1)
@@ -226,7 +239,10 @@ class _Budget:
 
     async def one(self, collection, query, projection=None, **kwargs):
         rows = await self.rows_for(collection, query, projection, limit=1, **kwargs)
-        return rows[0] if rows else None
+        row = rows[0] if rows else None
+        if collection == CHARGE_MODELS and kwargs.get("session", True) and self.charge_manifest is None:
+            self.charge_manifest = deepcopy(row)
+        return row
 
 
 class _NativeCursor:
@@ -556,7 +572,47 @@ def _imported_payment(order, files, entries):
         "proof_scope": "last_native_import_file_matching_current_actual_fields;not_full_payment_timeline", "gaps": []}
 
 
-async def load_native_order_cost_evidence(db, owner, orders, *, session, expected_state, deadline, shared_budget=None):
+def _cache_release_matches(budget, release):
+    return budget.shared_budget is None or getattr(budget.shared_budget, "release", None) == release
+
+
+async def _cached_order_states(budget, orders, header, release):
+    from operational_order_charge_export import read_selected, mini_state, ExportUnavailable
+    if not _cache_release_matches(budget, release):
+        return {}, None, "native_charge_export_verified_source_required"
+    try:
+        cached = await read_selected(budget, budget.owner, list(dict.fromkeys(_identity(order) for order in orders.values())),
+            source=header, release=release)
+    except ExportUnavailable as error:
+        return {}, None, str(error)
+    states = {}
+    for key, order in orders.items():
+        payload = cached["rows"].get(_identity(order))
+        if (isinstance(payload, dict) and not payload.get("unavailable")
+                and payload.get("order_id") == _identity(order) and payload.get("order_number") == order["order_number"]):
+            states[key] = (mini_state(payload, budget.owner, header), payload.get("payment_entry"))
+    return states, cached, "native_charge_export_selected_rows_unavailable" if len(states) < len(orders) else None
+
+
+async def _recheck_cached_generation(budget, header, cached, release):
+    """A caller snapshot must not retain a superseded native export lease."""
+    from operational_order_charge_export import MODEL_FIELDS, FINANCE_FIELDS, SCHEMA
+    manifest = await budget.one(CHARGE_MODELS, {"_id": budget.owner, "owner_id": budget.owner}, MODEL_FIELDS, session=False)
+    ready = await budget.one(FINANCE_MODELS, {"_id": budget.owner, "owner_id": budget.owner}, FINANCE_FIELDS, session=False)
+    if (not _cache_release_matches(budget, release) or not manifest or manifest != budget.charge_manifest or manifest.get("schema") != SCHEMA
+            or manifest.get("generation") != cached["generation"] or _binding(manifest.get("source"), budget.owner) != header
+            or manifest.get("producer_release_id") != release.get("release_id")
+            or manifest.get("producer_source_sha") != release.get("source_git_sha")):
+        _fail("native_charge_export_not_current")
+    if (not ready or ready.get("schema") != FINANCE_SCHEMA or type(ready.get("ready_revision")) is not int
+            or ready["ready_revision"] != header["revision"] or ready.get("native_report_generation") != cached["generation"]
+            or ready.get("producer_release_id") != release.get("release_id")
+            or ready.get("producer_source_sha") != release.get("source_git_sha")
+            or ready.get("native_export_basis") != "completed_canonical_native_report"):
+        _fail("native_charge_export_native_report_not_current")
+
+
+async def load_native_order_cost_evidence(db, owner, orders, *, session, expected_state, deadline, shared_budget=None, release=None):
     """Return internal order-keyed cost proof; this grants no execution authority.
 
     expected_state is the native header (or its flat revision/status/started_at/
@@ -565,6 +621,8 @@ async def load_native_order_cost_evidence(db, owner, orders, *, session, expecte
     An optional shared_budget supplies consume(collection, rows), remaining_ms()
     and non-billing check_capacity(projected_bytes, projected_rows). Parent
     denials propagate unchanged; this reader never resets its request counters.
+    A verified caller release enables the selected native charge export before
+    any large-state read. No release preserves the original native-only path.
     """
     from mezan_attribution_order_ledger import _order_key
     if not isinstance(owner, str) or not _text(owner) or not isinstance(orders, (list, tuple)) or len(orders) > MAX_ORDERS:
@@ -599,12 +657,19 @@ async def load_native_order_cost_evidence(db, owner, orders, *, session, expecte
                 if expected != header:
                     _fail("native_state_revision_changed")
                 result["source_revision"] = header
+                pinned_release = dict(release) if isinstance(release, dict) else release
+                cached_states, cached = {}, None
+                if release is not None:
+                    cached_states, cached, cache_gap = await _cached_order_states(budget, selected, header, pinned_release)
+                    if cache_gap:
+                        result["gaps"].append(cache_gap)
                 state, state_gap = None, None
-                try:
-                    state = await _state(budget, header)
-                except (EvidenceGap, ArchiveError) as error:
-                    state_gap = str(error) if isinstance(error, EvidenceGap) else "native_state_integrity_unavailable"
-                    result["gaps"].append(state_gap)
+                if len(cached_states) < len(selected):
+                    try:
+                        state = await _state(budget, header)
+                    except (EvidenceGap, ArchiveError) as error:
+                        state_gap = str(error) if isinstance(error, EvidenceGap) else "native_state_integrity_unavailable"
+                        result["gaps"].append(state_gap)
                 numbers = [row["order_number"] for row in selected.values()]
                 events = await budget.rows_for(SHIPPING_EVENTS, {"user_id": owner, "kind": "fee", "order_number": {"$in": numbers}}, EVENT_PROJECTION, limit=MAX_ORDERS * 2)
                 legacy_events = await budget.rows_for(LEGACY_SHIPPING_EVENTS,
@@ -620,19 +685,21 @@ async def load_native_order_cost_evidence(db, owner, orders, *, session, expecte
                 if state is not None:
                     from operational_financial_activity_runtime import prepare_in_thread
                     from dashboard_operational_statement_fees import build_operational_statement_fee_index
-                    fees = await prepare_in_thread(build_operational_statement_fee_index, owner, state, numbers, accepted_as_of=datetime.now(timezone.utc))
+                    live_numbers = [order["order_number"] for key, order in selected.items() if key not in cached_states]
+                    fees = await prepare_in_thread(build_operational_statement_fee_index, owner, state, live_numbers, accepted_as_of=datetime.now(timezone.utc))
                 for key, order in selected.items():
                     row, oid = result["orders"][key], _identity(order)
                     row["source_revision"] = header
-                    gap = _version_gap(state, order, oid) if state is not None else state_gap
+                    native_state, native_fee = cached_states.get(key, (state, fees.get(order["order_number"])))
+                    gap = _version_gap(native_state, order, oid) if native_state is not None else state_gap
                     if (order.get("g47_salla_snapshot") or {}).get("requires_authoritative_refresh"):
                         gap = "native_order_authoritative_refresh_required"
                     if gap:
                         row["gaps"].append(gap)
-                    elif state is not None:
-                        row["shipping"] = _frozen_shipping(state, order, oid)
+                    elif native_state is not None:
+                        row["shipping"] = _frozen_shipping(native_state, order, oid)
                         try:
-                            row["payment"] = _payment(order, fees.get(order["order_number"]), state, oid,
+                            row["payment"] = _payment(order, native_fee, native_state, oid,
                                 owner=owner, as_of=header["as_of"])
                         except (ValueError, TypeError, KeyError, HTTPException):
                             row["payment"] = _unknown("native_payment_current_order_binding_invalid")
@@ -658,7 +725,10 @@ async def load_native_order_cost_evidence(db, owner, orders, *, session, expecte
                         row["shipping"] = _unknown("legacy_posted_shipping_event_needs_separate_verified_journal_adapter")
                     row["complete"] = row["shipping"]["complete"] and row["payment"]["complete"]
                     row["gaps"] = sorted(set(row["gaps"] + row["shipping"]["gaps"] + row["payment"]["gaps"]))
-                # Read outside a caller snapshot to detect a newer owner state.
+                if cached_states:
+                    await _recheck_cached_generation(budget, header, cached, pinned_release)
+                # Read outside a caller snapshot after the cache fences too,
+                # so a newer owner state invalidates every returned component.
                 after = await budget.one(STATES, {"_id": owner, "owner_id": owner}, HEADER, preflight=False, session=False)
                 if _binding(after, owner) != header:
                     _fail("native_state_revision_changed")

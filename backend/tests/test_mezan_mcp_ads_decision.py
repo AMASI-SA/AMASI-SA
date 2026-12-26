@@ -469,3 +469,112 @@ async def test_public_order_margin_uses_native_confirmed_shipping_and_accepted_f
     assert payload["profit_before_ads_sar"] is None and payload["complete"] is False
     assert payload["products"][0]["native_order_margin_complete"] is True
     assert await records(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("generation_race", [False, True])
+async def test_public_mcp_uses_automatic_selected_charges_for_28mib_source_and_fences_generation(mongo_uri, monkeypatch, generation_race):
+    from copy import deepcopy
+    from types import SimpleNamespace
+    import httpx
+    from fastapi import FastAPI
+    from motor.motor_asyncio import AsyncIOMotorCollection
+    from order_cost_authority import line_fingerprint
+    from operational_balance_archive import compact_financial_snapshot, SNAPSHOT
+    import operational_order_charge_export as charge
+    import tests.test_operational_order_charge_export as producer
+    from tests.test_mezan_mcp_ads_order_cost_evidence import native_state, current_order
+    from tests.test_mezan_mcp_finance_read import records
+    from mezan_mcp import ads_order_cost_evidence as evidence
+    from mezan_mcp.gateway import make_mezan_mcp_router
+
+    state = native_state()
+    state["engine"]["facts"]["unrelated-private-history"] = {"padding": "x" * (28 * 1024 * 1024)}
+    stored = compact_financial_snapshot(state, 16 * 1024 * 1024)
+    monkeypatch.setattr(producer, "native_state", lambda: deepcopy(stored))
+    # Automatic mode executes the real ordinary job, canonical finance export
+    # and post-ready charge publisher. This test never captures/publishes one.
+    generator = producer.h.__wrapped__(mongo_uri, monkeypatch, SimpleNamespace(param="automatic"))
+    native = await anext(generator)
+    try:
+        db, capture, principal = native
+        owner = state["owner_id"]
+        ready = await db[evidence.FINANCE_MODELS].find_one({"_id": owner})
+        model = await db[charge.MODELS].find_one({"_id": owner})
+        assert model["generation"] == ready["native_report_generation"] == capture.generation
+        assert len(capture.state["engine"]["facts"]["unrelated-private-history"]["padding"]) == 28 * 1024 * 1024
+        order = current_order()
+        order.update(payment_status="paid", paid_amount=100, remaining_amount=0, payment_verified=True,
+            products=[{"id": "native-line", "product_id": "p1", "sku": "AMS10011", "quantity": 1, "total_price": 100}])
+        await db.unified_orders.insert_one(deepcopy(order))
+        await db.mezan_products_v2.insert_one({"user_id": owner, "salla_product_id": "p1", "mezan_product_id": "mpv2_p1",
+            "sku": "AMS10011", "price": 100})
+        item = order["products"][0]
+        cost = {**costs()[0], "line_total": 40, "base_total": 40, "product_components_total": 0, "selected_options_total": 0}
+        await db.mezan_order_item_cost_snapshots_v2.insert_one({"user_id": owner, "order_number": order["order_number"],
+            "order_item_id": item["id"], "product_id": item["product_id"], "quantity": 1,
+            "line_fingerprint": line_fingerprint(item), "cost": cost})
+        app = FastAPI()
+        async def auth(_request):
+            return principal
+        app.include_router(make_mezan_mcp_router(db, auth_dependency=auth))
+        before = await records(db)
+        calls = []
+        reader = evidence.load_native_order_cost_evidence
+        async def tracked_reader(*args, **kwargs):
+            assert kwargs["release"] == kwargs["shared_budget"].release == producer.RELEASE
+            calls.append(kwargs["release"])
+            return await reader(*args, **kwargs)
+        monkeypatch.setattr(evidence, "load_native_order_cost_evidence", tracked_reader)
+        async def no_root(*args, **kwargs):
+            raise AssertionError("Public MCP attempted to reload the 28MiB native root")
+        monkeypatch.setattr(evidence, "_state", no_root)
+        selected = charge.read_selected
+        async def selected_then_changed(*args, **kwargs):
+            result = await selected(*args, **kwargs)
+            if generation_race:
+                await db[evidence.FINANCE_MODELS].update_one({"_id": owner}, {"$set": {"native_report_generation": "f" * 32}})
+            return result
+        monkeypatch.setattr(charge, "read_selected", selected_then_changed)
+        find = AsyncIOMotorCollection.find
+        def bounded_find(collection, query=None, projection=None, *args, **kwargs):
+            if collection.database.name == db.name and collection.name == evidence.STATES:
+                assert projection is not None and not projection.get(SNAPSHOT) and not projection.get("engine.facts")
+            return find(collection, query, projection, *args, **kwargs)
+        monkeypatch.setattr(AsyncIOMotorCollection, "find", bounded_find)
+        request = httpx.AsyncClient.request
+        async def local_transport_only(client, *args, **kwargs):
+            assert isinstance(client._transport, httpx.ASGITransport), "Public decision attempted provider HTTP I/O"
+            return await request(client, *args, **kwargs)
+        monkeypatch.setattr(httpx.AsyncClient, "request", local_transport_only)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://test") as client:
+            response = (await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"}, json={
+                "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                    "name": "mezan_product_profitability", "arguments": {"sku": "AMS10011", "from_date": "2026-11-01", "to_date": "2026-11-01"},
+                },
+            })).json()["result"]
+        assert response["isError"] is False, response
+        payload = response["structuredContent"]
+        assert calls == [producer.RELEASE] and payload["release"] == producer.RELEASE
+        assert len(payload["items"]) == 1
+        row = payload["items"][0]
+        assert row["order_margin_before_shared_operating_expenses_sar"] == (None if generation_race else 39.95)
+        assert row["native_order_margin_complete"] is (not generation_race)
+        assert row["profit_before_ads_sar"] is None and row["profit_after_ads_sar"] is None
+        assert row["break_even_cpa_sar"] is None and row["target_cpa_sar"] is None
+        assert row["complete"] is False and payload["complete"] is False and payload["read_only"] is True
+        assert row["product_cost_sar"] == 40
+        sources = {source["source"] for source in payload["sources"]}
+        assert {charge.MODELS, charge.PAGES, evidence.FINANCE_MODELS} <= sources
+        assert payload["read_budget"]["bytes"] < 100000
+        assert payload["source_consistency"].startswith("native_mongo_read_only_snapshot")
+        assert "unrelated-private-history" not in str(payload) and "source_event_keys" not in str(payload)
+        monkeypatch.setattr(AsyncIOMotorCollection, "find", find)
+        expected = deepcopy(before)
+        if generation_race:
+            for record in expected[evidence.FINANCE_MODELS]:
+                if record["_id"] == owner:
+                    record["native_report_generation"] = "f" * 32
+        assert await records(db) == expected
+    finally:
+        await generator.aclose()

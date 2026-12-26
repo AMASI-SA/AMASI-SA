@@ -78,6 +78,7 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/operational_finance_native_export.py",
         "backend/operational_order_charge_export.py",
         "backend/tests/test_operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_supervision.py",
         "backend/operational_inventory_projection.py",
         "backend/ai_management_routes.py",
         "backend/mezan_ai_team_runtime.py",

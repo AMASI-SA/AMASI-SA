@@ -184,8 +184,10 @@ async def test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns(db, m
         assert result["paid_model_calls"] is False and result["provider_writes"] is False
         if kind == "saved_finance_review":
             assert result["net_profit_sar"] is None and result["confirmed_sales_sar"] == 100
+            assert not set(runtime.NATIVE_MARGIN_FIELDS) & set(result)
         else:
             assert result["items"][0]["spend_sar"] is None and result["next_offset"] == 5
+            assert not set(runtime.NATIVE_MARGIN_FIELDS) & set(result["items"][0])
     assert [name for name, _ in calls] == ["mezan_business_profitability", "mezan_campaign_profitability"]
     monkeypatch.setattr(model, "configured_identity", lambda: SimpleNamespace(tenant_id="owner-b"))
     with pytest.raises(ValueError, match="owner_binding_mismatch"):
@@ -209,6 +211,102 @@ async def test_canonical_saved_review_reads_real_native_sources_without_writes(d
     assert result["complete"] is False and result["sources"]
     assert sorted(await db.list_collection_names()) == before
     assert await db["mezan_campaign_ai_shadow_jobs_v1"].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["saved_finance_review", "saved_campaign_review"])
+@pytest.mark.parametrize("coverage", ["complete_margin", "missing_margin", "known_subtotal_only"])
+async def test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority(db, monkeypatch, kind, coverage):
+    from copy import deepcopy
+    from types import SimpleNamespace
+    from tests.test_mezan_mcp_ads_order_cost_evidence import native_state, current_order
+    from tests.test_mezan_mcp_ads_decision import costs
+    from mezan_mcp import ads_decision_read, ads_order_cost_evidence
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    from mezan_mcp.ads_decision_profit import order_facts, MARGIN_SCOPE, MARGIN_SOURCE
+    from mezan_mcp.ads_decision_reports import business_profitability
+    from mezan_mcp.ads_decision_marketing import campaign_profitability, ACCOUNTS, LEDGER, META_CAMPAIGNS
+    import operational_finance_read_model as model
+    import time
+
+    owner = "owner-a"
+    clock = datetime(2026, 11, 4, 0, 30, tzinfo=timezone.utc)
+    native_period = runtime.review_period
+    monkeypatch.setattr(runtime, "review_period", lambda arguments: native_period(arguments, clock=clock))
+    monkeypatch.setattr(model, "configured_identity", lambda: SimpleNamespace(tenant_id=owner, scopes=frozenset({"mezan:finance:read"})))
+    state = native_state()
+    state.update(_id=owner, owner_id=owner)
+    await db[ads_order_cost_evidence.STATES].insert_one(state)
+    orders = []
+    for index in range(2 if coverage == "known_subtotal_only" else 1):
+        order = current_order()
+        order.update(user_id=owner, products=[{"id": "line-only", "product_id": "p2", "sku": "AMS13367", "quantity": 1, "total_price": 100}])
+        if index:
+            order.update(order_id="two", salla_order_id="two", order_number="order-two")
+            order["raw_by_source"]["salla_direct"].update(id="two", reference_id="order-two")
+        orders.append(order)
+    packet = await ads_order_cost_evidence.load_native_order_cost_evidence(db, owner, orders, session=None,
+        expected_state=state, deadline=time.monotonic() + 8)
+    facts = []
+    for index, order in enumerate(orders):
+        cost = deepcopy(costs()[1])
+        if coverage == "missing_margin" or index:
+            cost["calculation_cost_available"] = False
+        fact = order_facts(order, [cost], {}, {}, "confirmed", native_cost_evidence=packet["orders"][order["order_id"]])
+        facts.append(fact)
+    await db[ACCOUNTS].insert_one({"user_id": owner, "provider": "meta_ads", "external_account_id": "account-a", "ad_account_id": "account-a",
+        "mezan_integration_account_id": "native-account", "currency": "SAR", "timezone": "Asia/Riyadh", "connection_status": "connected", "connection_provenance": "api_connection"})
+    await db[LEDGER].insert_many([{"user_id": owner, "order_key": fact["order_key"], "order_created_at": "2026-11-01T09:00:00+00:00",
+        "attribution": {"quality": "confirmed", "decision_safe": True, "provider": "meta", "account_id": "account-a", "campaign_id": "campaign-a"}} for fact in facts])
+    await db[META_CAMPAIGNS].insert_many([{"user_id": owner, "ad_account_id": "account-a", "campaign_id": "campaign-a", "date": f"2026-11-0{day}",
+        "currency_native": "SAR", "spend_native": 5, "clicks": 1, "purchases": 0, "purchase_value_native": 0, "observed_at": clock.isoformat()} for day in (1, 2, 3)])
+    canonical = []
+    async def boundary(data, name, identity, arguments):
+        period = ads_decision_read.period_for(arguments, now=clock)
+        scoped = DecisionDatabase(data, owner, deadline=time.monotonic() + 15)
+        if name == "mezan_business_profitability":
+            report = await business_profitability(scoped, owner, period, facts, identity.scopes)
+        else:
+            report = await campaign_profitability(scoped, owner, period, facts, arguments=arguments, scopes=identity.scopes)
+        canonical.append(deepcopy(report))
+        # Future report expansion must not silently move private proof into
+        # shared memory. Only the explicit canonical margin fields may pass.
+        report["native_cost_proof"] = {"txn_group_id": "never-return-private-journal", "customer_name": "never-return-private-customer"}
+        for campaign in report.get("items", []):
+            campaign["cost_component_provenance"] = report["native_cost_proof"]
+        return {**report, "generated_at": clock.isoformat()}
+    monkeypatch.setattr(ads_decision_read, "invoke", boundary)
+
+    task = await runtime.enqueue(db, owner, kind, "native-margin-" + kind + "-" + coverage,
+        {"days": 3, "period_mode": "rolling_completed_days"})
+    claim = await runtime.claim_next(db, owner)
+    assert await runtime.process_claim(db, claim) is True
+    stored = await runtime.task_get(db, owner, task["task_id"])
+    observation = await db[runtime.MEMORY].find_one({"task_id": task["task_id"]})
+    assert observation["result"] == stored["result"]
+    source = canonical[0] if kind == "saved_finance_review" else canonical[0]["items"][0]
+    saved = stored["result"] if kind == "saved_finance_review" else stored["result"]["items"][0]
+    assert {key: saved[key] for key in runtime.NATIVE_MARGIN_FIELDS} == {key: source[key] for key in runtime.NATIVE_MARGIN_FIELDS}
+    assert saved["margin_scope"] == MARGIN_SCOPE and saved["margin_source_contract"] == MARGIN_SOURCE
+    assert saved["complete"] is False
+    if coverage == "complete_margin":
+        assert saved["order_margin_before_shared_operating_expenses_sar"] == 34.95 and saved["native_order_margin_complete"] is True
+    else:
+        assert saved["order_margin_before_shared_operating_expenses_sar"] is None and saved["native_order_margin_complete"] is False
+        assert saved["margin_missing_data"]
+    if coverage == "known_subtotal_only":
+        assert saved["known_order_margin_before_shared_operating_expenses_subtotal_sar"] == 34.95
+        assert saved["order_margin_after_ads_before_unallocated_expenses_sar"] is None
+    assert saved["expense_coverage_gaps"] and "never-return" not in repr(observation)
+    assert "break_even_cpa_sar" not in saved and "target_cpa_sar" not in saved
+    if kind == "saved_finance_review":
+        assert saved["net_profit_sar"] is None and saved["contribution_before_ads_sar"] is None
+        assert saved["daily_break_even_sales_before_ads_sar"] is None
+    else:
+        assert saved["profit_before_advertising_sar"] is None and saved["profit_after_advertising_sar"] is None
+        assert saved["eligible_to_scale"] is False and saved["customer_acquisition_cost_sar"] is None
+    assert stored["result"]["provider_writes"] is False and stored["result"]["paid_model_calls"] is False
+    assert len(runtime.canonical(stored["result"]).encode()) <= 32768
 
 
 @pytest.mark.asyncio

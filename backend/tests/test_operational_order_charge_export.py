@@ -61,8 +61,31 @@ all bytes, preflights, sessions and current-parent bounds stay native here.
             super().guard(collection, query)
 
 
+class Harness(tuple):
+    pass
+
+
+async def execute_bootstrap(db, *, builder, authorize, monkeypatch, mode="isolated", failure_calls=None):
+    if mode == "automatic":
+        return await jobs.execute_once(db, builder=builder, authorize=authorize)
+    async def optional_publisher(data, capture, *, principal):
+        if mode == "automatic_failure":
+            failure_calls.append(True)
+            job = await data[store.JOBS].find_one({"_id": capture.job_id})
+            ready = await data[finance_model.COLLECTION].find_one({"_id": capture.owner})
+            assert job["status"] == "ready" and ready["native_report_generation"] == capture.generation
+            raise RuntimeError("synthetic optional charge export failure")
+        return "isolated_charge_publisher_suppressed"
+    # Isolate publisher/race tests from the newly automatic bridge. Native job
+    # publication and canonical finance export remain completely real.
+    with monkeypatch.context() as bootstrap:
+        bootstrap.setattr(export, "publish_capture", optional_publisher)
+        return await jobs.execute_once(db, builder=builder, authorize=authorize)
+
+
 @pytest_asyncio.fixture
-async def h(mongo_uri, monkeypatch):
+async def h(mongo_uri, monkeypatch, request):
+    mode = getattr(request, "param", "isolated")
     monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
     monkeypatch.setenv("MEZAN_FINANCE_READ_MODEL_ENABLED", "true")
     monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", "https://charge-export.example.test/")
@@ -75,25 +98,32 @@ async def h(mongo_uri, monkeypatch):
     state = native_state()
     await db.users.insert_one({"id": OWNER, "role": "owner"})
     await db[finance_read.STATES].insert_one(deepcopy(state))
+    before_source = await db[finance_read.STATES].find_one({"_id": OWNER})
     captures = []
+    failure_calls = []
     async def canonical_builder(data, value, checkpoint):
         await checkpoint()
         loaded = await read_financial_position_state(data, OWNER)
         report = await prepare_in_thread(build_financial_position, loaded, view="summary")
         native = finance_export._CAPTURE.get()
-        captures.append((export.capture_source(loaded, report, owner=native.owner, source=native.source, release=native.release,
-            generation=native.generation, started_at=native.started_at, job_id=store.projection_key(value)), native.principal))
+        charge_capture = (export.capture_source(loaded, report, owner=native.owner, source=native.source, release=native.release,
+            generation=native.generation, started_at=native.started_at, job_id=store.projection_key(value))
+            if mode == "isolated" else native.order_charges)
+        captures.append((charge_capture, native.principal))
         return {"header": report, "rows": None}
     async def authorized(data, value):
         principal = finance_model.configured_identity()
         return await finance_read.authorize(data, principal, deadline=time.monotonic() + 3) == OWNER
     await store.demand(db, spec(state), "native_charge_consumer")
-    assert await jobs.execute_once(db, builder=canonical_builder, authorize=authorized)
+    assert await execute_bootstrap(db, builder=canonical_builder, authorize=authorized, monkeypatch=monkeypatch,
+        mode=mode, failure_calls=failure_calls)
     capture, principal = captures[0]
     assert capture is not None
     ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
     assert ready["native_report_generation"] == capture.generation
-    yield db, capture, principal
+    value = Harness((db, capture, principal))
+    value.before_source, value.failure_calls = before_source, failure_calls
+    yield value
     await client.drop_database(name)
     client.close()
 
@@ -329,7 +359,7 @@ async def test_optional_cpu_or_publication_failure_never_changes_ready_native_re
 
 
 @pytest.mark.asyncio
-async def test_next_genuine_report_replaces_only_prior_owner_generation_and_old_capture_cannot_win(h):
+async def test_next_genuine_report_replaces_only_prior_owner_generation_and_old_capture_cannot_win(h, monkeypatch):
     db, old_capture, _ = h
     assert await publish(h) == "updated"
     await db[finance_read.STATES].update_one({"_id": OWNER}, {"$inc": {"revision": 1}})
@@ -346,7 +376,7 @@ async def test_next_genuine_report_replaces_only_prior_owner_generation_and_old_
     async def authorized(_data, _value):
         return True
     await store.demand(db, spec(current), "next_charge_consumer")
-    assert await jobs.execute_once(db, builder=builder, authorize=authorized)
+    assert await execute_bootstrap(db, builder=builder, authorize=authorized, monkeypatch=monkeypatch)
     new_capture, principal = captures[0]
     newer = db, new_capture, principal
     assert await publish(newer) == "updated"
@@ -355,3 +385,37 @@ async def test_next_genuine_report_replaces_only_prior_owner_generation_and_old_
     assert await publish(h) == "native_charge_export_source_changed"
     result, _ = await read(newer)
     assert result["source_revision"]["revision"] == current["revision"] and result["rows"]["one"]["payment_entry"]["fee_net"] == "7.00"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("h", ["automatic"], indirect=True)
+async def test_real_automatic_post_ready_bridge_populates_charge_cache_without_manual_capture_or_publish(h):
+    db, capture, _ = h
+    job = await db[store.JOBS].find_one({"_id": capture.job_id})
+    ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    model = await db[export.MODELS].find_one({"_id": OWNER})
+    assert job["status"] == "ready"
+    assert ready["native_report_generation"] == model["generation"] == capture.generation
+    result, budget = await read(h)
+    payload = result["rows"]["one"]
+    fragment = export.mini_state(payload, OWNER, result["source_revision"])
+    order = current_order()
+    assert evidence._version_gap(fragment, order, "one") is None
+    assert evidence._frozen_shipping(fragment, order, "one")["amount_sar"] == "12.00"
+    payment = evidence._payment(order, payload["payment_entry"], fragment, "one", owner=OWNER, as_of=result["source_revision"]["as_of"])
+    assert payment["complete"] is True and payment["amount_sar"] == "8.05"
+    assert budget.bytes < evidence.MAX_BYTES
+    assert await db[finance_read.STATES].find_one({"_id": OWNER}) == h.before_source
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
+async def test_automatic_optional_export_failure_leaves_real_native_job_and_report_ready(h):
+    db, capture, _ = h
+    assert h.failure_calls == [True]
+    job = await db[store.JOBS].find_one({"_id": capture.job_id})
+    ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    assert job["status"] == "ready" and job["header"]["status"] == "active"
+    assert ready["native_report_generation"] == capture.generation
+    assert await db[export.MODELS].count_documents({}) == await db[export.PAGES].count_documents({}) == 0
+    assert await db[finance_read.STATES].find_one({"_id": OWNER}) == h.before_source

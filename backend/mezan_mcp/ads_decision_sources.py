@@ -278,7 +278,7 @@ async def load_facts(db, owner, period, arguments=None, products=None):
         # narrow original projection for VAT/shipping and payment eligibility.
         originals = {str(row.get("order_number") or ""): row for row in rows}
         native_components = await load_native_order_cost_evidence(db._db, owner, rows, session=db.session,
-            expected_state=None, deadline=db.deadline, shared_budget=db)
+            expected_state=None, deadline=db.deadline, shared_budget=db, release=db.release)
         orders = hydrate_order_currency_fields(deepcopy(rows))
         for order in orders:
             original = originals[str(order.get("order_number") or "")]

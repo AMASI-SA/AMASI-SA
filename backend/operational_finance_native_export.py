@@ -28,6 +28,8 @@ class NativeReportCapture:
     generation: str
     snapshot: dict | None = None
     invalid: bool = False
+    job_id: str | None = None
+    order_charges: object | None = None
 
 
 async def begin_capture(db,spec, *, generation,started_at):
@@ -53,8 +55,14 @@ async def begin_capture(db,spec, *, generation,started_at):
         release=reads.release_identity()
     except Exception:
         return None
+    from demand_read_store import projection_key
+    try:
+        job_id=projection_key(spec)
+    except (TypeError,ValueError,KeyError):
+        job_id=None
     return NativeReportCapture(owner,dict(source),release,principal,
-        started_at.replace(tzinfo=timezone.utc) if started_at.tzinfo is None else started_at,generation)
+        started_at.replace(tzinfo=timezone.utc) if started_at.tzinfo is None else started_at,generation,
+        job_id=job_id)
 
 
 @contextmanager
@@ -78,6 +86,7 @@ def capture_report(state,report):
             or report.get('as_of')!=expected['as_of'] or report.get('started_at')!=expected['started_at']):
         capture.invalid=True
         capture.snapshot=None
+        capture.order_charges=None
         return
     try:
         from operational_finance_read_model import build_snapshot_from_report
@@ -85,11 +94,22 @@ def capture_report(state,report):
         if capture.snapshot is not None and capture.snapshot!=value:
             capture.invalid=True
             capture.snapshot=None
+            capture.order_charges=None
         else:
             capture.snapshot=value
     except Exception:
         capture.invalid=True
         capture.snapshot=None
+        capture.order_charges=None
+    if not capture.invalid and capture.job_id is not None:
+        # Retain only this already loaded state reference. Projection, native
+        # reducers and derived writes run after the ordinary job is ready.
+        try:
+            from operational_order_charge_export import capture_source
+            capture.order_charges=capture_source(state,report,owner=capture.owner,source=capture.source,
+                release=capture.release,generation=capture.generation,started_at=capture.started_at,job_id=capture.job_id)
+        except Exception:
+            capture.order_charges=None
 
 
 async def publish_capture(db,capture):

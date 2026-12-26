@@ -1,6 +1,29 @@
 {
   "read_only": true,
   "production_changed": false,
+  "production_changed_by_this_task": false,
+  "latest_read_only_boundary": {
+    "server_time": "2026-12-26T16:44:55.007938+00:00",
+    "financial_revision": 18780,
+    "runtime_source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
+    "runtime_release_id": "rg5-b5e270795146aa9f93c1eb8bc534dbb78dc9ea6e54a493276099f45f43046952",
+    "protocol": 5,
+    "verified_identity_available": true,
+    "task_candidate_deployed": false,
+    "task_deployment_verified": false,
+    "finance_ready_for_revision": false,
+    "finance_error": "finance_mcp_capacity_exceeded",
+    "capacity_actual_bytes": 198157236,
+    "capacity_limit_bytes": 33554432,
+    "report_root_bytes": 85784554,
+    "report_root_leaves": 329,
+    "excluded_history_bytes": 112372682,
+    "inventory_observation_complete": false,
+    "inventory_error": "finance_mcp_inventory_source_capacity",
+    "new_eight_financial_tools_in_connector_inventory": false,
+    "scope": "native_manifest_finance_status_inventory_status_and_health_only;no_calculation_queue_refresh_or_provider_write",
+    "interpretation": "existing deployed native boundaries still report capacity gaps; local tests are not production financial acceptance"
+  },
   "coverage": "saved_catalogue_identity_and_declared_quantity_only;not_physical_stock_or_actual_profit",
   "products": [
     {

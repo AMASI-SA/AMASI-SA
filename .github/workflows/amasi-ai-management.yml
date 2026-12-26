@@ -8,6 +8,7 @@ on:
       - backend/mezan_ai_team_runtime.py
       - backend/ai_management_routes.py
       - backend/operational_finance_native_export.py
+      - backend/operational_order_charge_export.py
       - backend/operational_finance_read_model.py
       - backend/operational_financial_activity_runtime.py
       - backend/operational_financial_position_core.py
@@ -19,6 +20,9 @@ on:
       - backend/tests/test_mezan_mcp_*.py
       - backend/tests/test_mezan_ai_*.py
       - backend/tests/test_ai_management_routes.py
+      - backend/tests/test_operational_finance_native_export.py
+      - backend/tests/test_operational_order_charge_export.py
+      - backend/tests/test_operational_order_charge_supervision.py
       - frontend/src/pages/AMASIManagement*
       - .github/workflows/amasi-ai-management.yml
 
@@ -33,6 +37,7 @@ jobs:
       PYTHONPATH: backend:.
       GOOGLE_ADS_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
       OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
+      DEMAND_READ_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
       TEST_TIKTOK_MONGO_URL: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
       JWT_SECRET: ci-only-amasi-ai-management-disposable-signing-secret
     steps:
@@ -83,6 +88,7 @@ jobs:
           backend/tests/test_operational_preparation_cpu_budget.py
           backend/tests/test_operational_finance_native_export.py
           backend/tests/test_operational_order_charge_export.py
+          backend/tests/test_operational_order_charge_supervision.py
           backend/tests/test_mezan_ai_team_runtime.py
           backend/tests/test_mezan_ai_team_worker_hook.py
           backend/tests/test_mezan_ai_team_plans.py

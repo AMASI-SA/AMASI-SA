@@ -88,6 +88,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_balance_inventory_projection.py",
     "backend/tests/test_operational_finance_native_export.py",
     "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_operational_order_charge_supervision.py",
     "backend/tests/test_operational_inventory_projection_eligibility.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
     "backend/tests/test_web_page_catalog_security.py",

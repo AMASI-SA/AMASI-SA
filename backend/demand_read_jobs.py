@@ -29,6 +29,7 @@ HEARTBEAT_SECONDS = 5
 MONITOR_SECONDS = 1
 POLL_SECONDS = 2
 MAX_JOB_SECONDS = 180
+POST_READY_SECONDS = 8
 MAX_ATTEMPTS = 3
 
 
@@ -161,8 +162,10 @@ async def execute_claim(db, key, token, generation, *, builder=None, authorize=N
     metrics = {"family": row["family"], "outcome": "failed", "pid": os.getpid(),
                "build_ms": 0.0, "materialize_ms": 0.0, "authorize_ms": 0.0, "check_ms": 0.0, "check_calls": 0}
     from demand_read_diagnostics import _number, capture, save_owner_trace
+    deadline = started + MAX_JOB_SECONDS
     if _number(startup_started) and 0 <= started - startup_started <= MAX_JOB_SECONDS + LEASE_SECONDS:
         metrics["startup_ms"] = (started - startup_started) * 1000
+        deadline = startup_started + MAX_JOB_SECONDS
     if _number(runner_import_ms) and runner_import_ms <= (MAX_JOB_SECONDS + LEASE_SECONDS) * 1000:
         metrics["runner_import_ms"] = runner_import_ms
     async def checkpoint():
@@ -233,7 +236,15 @@ async def execute_claim(db, key, token, generation, *, builder=None, authorize=N
         # published successfully. Optional export cannot queue work or fail the
         # ordinary report, and owns no accounting/provider mutation capability.
         with suppress(Exception):
-            await publish_capture(db,finance_capture)
+            remaining = min(POST_READY_SECONDS, max(0, deadline - time.monotonic()))
+            if remaining > 0:
+                # Both optional publishers share one budget after publication;
+                # none of it extends the original child lifetime.
+                async with asyncio.timeout(remaining):
+                    finance_published=await publish_capture(db,finance_capture)
+                    if finance_published=='updated' and finance_capture is not None:
+                        from operational_order_charge_export import publish_capture as publish_order_charges
+                        await publish_order_charges(db,finance_capture.order_charges,principal=finance_capture.principal)
         metrics["outcome"] = "ready"
         return True
     except DemandExpired:
@@ -333,6 +344,7 @@ async def run_claim(db, row, *, launcher=None):
     process = monitor = waiter = collector = None
     child_metrics = []
     started = time.monotonic()
+    deadline = started + MAX_JOB_SECONDS
     outcome = "failed"
     async def completed():
         return await db[store.JOBS].find_one({"_id": row["_id"], "generation": row["generation"],
@@ -366,12 +378,17 @@ async def run_claim(db, row, *, launcher=None):
         monitor = asyncio.create_task(watch())
         waiter = asyncio.create_task(process.wait())
         done, _ = await asyncio.wait_for(asyncio.wait([monitor, waiter], return_when=asyncio.FIRST_COMPLETED),
-                                         timeout=MAX_JOB_SECONDS)
+                                         timeout=max(0, deadline - time.monotonic()))
         if monitor in done:
             if await monitor:
                 outcome = "ready"
-                with suppress(asyncio.TimeoutError):
-                    await asyncio.wait_for(asyncio.shield(waiter), 3)
+                remaining = min(POST_READY_SECONDS, max(0, deadline - time.monotonic()))
+                if remaining > 0:
+                    with suppress(asyncio.TimeoutError):
+                        await asyncio.wait_for(asyncio.shield(waiter), remaining)
+        elif await completed():
+            # A post-publication failure cannot downgrade the saved result.
+            outcome = "ready"
         elif waiter.result() != 0:
             await _fail(db, row, "read_preparation_failed")
         elif not await completed():
@@ -387,7 +404,10 @@ async def run_claim(db, row, *, launcher=None):
         outcome = "cancelled"
         raise
     except asyncio.TimeoutError:
-        await _fail(db, row, "read_preparation_timeout")
+        if await completed():
+            outcome = "ready"
+        else:
+            await _fail(db, row, "read_preparation_timeout")
     except Exception:
         await _fail(db, row, "read_worker_unavailable")
     finally:

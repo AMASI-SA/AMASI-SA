@@ -642,3 +642,307 @@ def test_native_accepted_capture_branch_does_not_require_statement_only_coverage
     assert entry["available"] is True and "payment_coverage_complete" not in entry
     payment=evidence._payment(current_order(),entry,snapshot,"one",owner=OWNER,as_of=snapshot["engine"]["as_of"])
     assert payment["complete"] is True and payment["amount_sar"]=="8.05"
+
+
+@pytest_asyncio.fixture
+async def charge_h(mongo_uri,monkeypatch,request):
+    """Reuse an actual ready ordinary report + native finance export job."""
+    from tests.test_operational_order_charge_export import h as native_fixture
+    import operational_order_charge_export as charge
+    import httpx
+    def forbidden(*args,**kwargs):raise AssertionError("Charge reader attempted provider I/O")
+    monkeypatch.setattr(httpx.AsyncClient,"request",forbidden)
+    generator=native_fixture.__wrapped__(mongo_uri,monkeypatch,request)
+    value=await anext(generator)
+    try:
+        # The ordinary post-success bridge may already have published exactly
+        # this generation; repeated publication must be native-idempotent.
+        assert await charge.publish_capture(value[0],value[1],principal=value[2]) in {"updated","current"}
+        yield value
+    finally:
+        await generator.aclose()
+
+
+@pytest_asyncio.fixture
+async def large_charge_h(mongo_uri,monkeypatch,request):
+    import tests.test_operational_order_charge_export as native
+    from operational_balance_archive import compact_financial_snapshot
+    original=native_state()
+    original["engine"]["facts"]["unrelated-private-archive"]={"padding":"x"*(28*1024*1024)}
+    packed=compact_financial_snapshot(original,16*1024*1024)
+    monkeypatch.setattr(native,"native_state",lambda:deepcopy(packed))
+    generator=charge_h.__wrapped__(mongo_uri,monkeypatch,request)
+    value=await anext(generator)
+    try:
+        assert len(value[1].state["engine"]["facts"]["unrelated-private-archive"]["padding"])==28*1024*1024
+        yield value
+    finally:
+        await generator.aclose()
+
+
+async def read_charges(h,*,orders=None,release=None,parent=None,session=None,db=None):
+    from tests.test_operational_order_charge_export import RELEASE
+    return await evidence.load_native_order_cost_evidence(db if db is not None else h[0],OWNER,
+        orders if orders is not None else [current_order()],session=session,expected_state=h[1].source,
+        deadline=time.monotonic()+8,shared_budget=parent,release=RELEASE if release is None else release)
+
+
+@pytest.mark.asyncio
+async def test_actual_ordinary_export_serves_28mib_state_inside_shared_budget_without_root_fetch(large_charge_h,monkeypatch):
+    from tests.test_operational_order_charge_export import RELEASE
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    import operational_order_charge_export as charge
+    def forbidden(*args,**kwargs):raise AssertionError("Selected charge export fetched the large native state")
+    monkeypatch.setattr(evidence,"_state",forbidden)
+    parent=DecisionDatabase(large_charge_h[0],OWNER,deadline=time.monotonic()+15,release=RELEASE)
+    before=await records(large_charge_h[0])
+    result=await read_charges(large_charge_h,parent=parent,db=parent._db)
+    row=result["orders"]["one"]
+    assert row["shipping"]["amount_sar"]=="12.00" and row["payment"]["amount_sar"]=="8.05"
+    assert row["complete"] and result["complete"] and not result["gaps"]
+    assert result["read_budget"]["bytes"]==parent.bytes<50000
+    assert result["read_budget"]["rows"]==parent.rows<100
+    assert parent.evidence[STATES]["records_read"]==2
+    assert {charge.MODELS,charge.PAGES,evidence.FINANCE_MODELS}<=parent.evidence.keys()
+    assert await records(large_charge_h[0])==before
+    assert set(await large_charge_h[0][charge.PAGES].index_information())=={"_id_"}
+
+
+@pytest.mark.asyncio
+async def test_legacy_no_release_does_not_read_selected_charge_collections(charge_h,monkeypatch):
+    import operational_order_charge_export as charge
+    async def forbidden(*args,**kwargs):raise AssertionError("Legacy no-release path attempted a charge-cache read")
+    monkeypatch.setattr(charge,"read_selected",forbidden)
+    result=await evidence.load_native_order_cost_evidence(charge_h[0],OWNER,[current_order()],session=None,
+        expected_state=charge_h[1].source,deadline=time.monotonic()+8)
+    assert result["complete"] and result["orders"]["one"]["payment"]["amount_sar"]=="8.05"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("defect",["missing_page","source","digest","rehash","release","foreign_owner","finance_generation"])
+async def test_unusable_charge_export_falls_back_to_native_proofs_without_promoting_cache_amounts(charge_h,monkeypatch,defect):
+    import operational_order_charge_export as charge
+    from tests.test_operational_order_charge_export import RELEASE
+    db=charge_h[0]
+    caller_release=dict(RELEASE)
+    if defect=="missing_page":await db[charge.PAGES].delete_many({"owner_id":OWNER})
+    elif defect=="source":await db[charge.MODELS].update_one({"_id":OWNER},{"$inc":{"source.revision":1}})
+    elif defect in {"digest","rehash"}:
+        page=await db[charge.PAGES].find_one({"owner_id":OWNER})
+        page["payload"]["shipping_facts"]["shipping_fee:one"]["cost"]="0.00"
+        update={"payload":page["payload"]}
+        if defect=="rehash":update["content_sha256"]=charge._hash(page["payload"])
+        await db[charge.PAGES].update_one({"_id":page["_id"]},{"$set":update})
+    elif defect=="release":caller_release["source_git_sha"]="f"*40
+    elif defect=="foreign_owner":await db[charge.MODELS].update_one({"_id":OWNER},{"$set":{"owner_id":"foreign-owner"}})
+    else:await db[evidence.FINANCE_MODELS].update_one({"_id":OWNER},{"$set":{"native_report_generation":"f"*32}})
+    native=evidence._state
+    calls=[]
+    async def live(*args):calls.append(True);return await native(*args)
+    monkeypatch.setattr(evidence,"_state",live)
+    result=await read_charges(charge_h,release=caller_release)
+    assert calls==[True]
+    assert result["complete"] and result["orders"]["one"]["shipping"]["amount_sar"]=="12.00"
+    assert result["orders"]["one"]["payment"]["amount_sar"]=="8.05"
+    assert any(code.startswith("native_charge_export_") for code in result["gaps"])
+
+
+@pytest.mark.asyncio
+async def test_cache_missing_for_28mib_source_remains_unknown_without_packet_payload_fetch(large_charge_h,monkeypatch):
+    import operational_order_charge_export as charge
+    await large_charge_h[0][charge.PAGES].delete_many({"owner_id":OWNER})
+    import motor.motor_asyncio as motor
+    native=motor.AsyncIOMotorCollection.find
+    def bounded(collection,query=None,projection=None,*args,**kwargs):
+        if collection.name==STATES:
+            assert not (projection or {}).get(evidence.SNAPSHOT),"Large indivisible native packet was transferred"
+        return native(collection,query,projection,*args,**kwargs)
+    monkeypatch.setattr(motor.AsyncIOMotorCollection,"find",bounded)
+    result=await read_charges(large_charge_h)
+    assert not result["complete"] and result["orders"]["one"]["shipping"]["amount_sar"] is None
+    assert result["orders"]["one"]["payment"]["amount_sar"] is None
+    assert "native_charge_export_selected_rows_unavailable" in result["gaps"]
+    assert "native_state_packet_capacity" in result["gaps"]
+    assert result["read_budget"]["bytes"]<50000
+
+
+@pytest.mark.asyncio
+async def test_selected_charge_key_is_native_identity_not_internal_order_join(charge_h):
+    order=current_order();order["order_id"]="separate-internal-join"
+    result=await read_charges(charge_h,orders=[order])
+    assert result["complete"] and set(result["orders"])=={"separate-internal-join"}
+    assert result["orders"]["separate-internal-join"]["payment"]["amount_sar"]=="8.05"
+
+
+@pytest.mark.asyncio
+async def test_selected_current_order_version_mismatch_cannot_use_cached_actuals(charge_h):
+    order=current_order();order["raw_by_source"]["salla_direct"]["updated_at"]="2026-11-03T12:00:00+03:00"
+    result=await read_charges(charge_h,orders=[order])
+    row=result["orders"]["one"]
+    assert not row["complete"] and row["shipping"]["amount_sar"] is None and row["payment"]["amount_sar"] is None
+    assert "native_order_version_changed" in row["gaps"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field",["actual_partial_refund_amount","pending_refund_amount"])
+async def test_current_refund_change_after_selected_page_read_invalidates_old_payment(charge_h,monkeypatch,field):
+    import operational_order_charge_export as charge
+    native=charge.read_selected
+    order=current_order()
+    async def changed(*args,**kwargs):
+        packet=await native(*args,**kwargs)
+        order.update(actual_refund_amount=0,actual_partial_refund_amount=0)
+        order[field]=40
+        return packet
+    monkeypatch.setattr(charge,"read_selected",changed)
+    result=await read_charges(charge_h,orders=[order])
+    row=result["orders"]["one"]
+    assert row["shipping"]["amount_sar"]=="12.00" and not row["payment"]["complete"]
+    assert row["payment"]["amount_sar"] is None
+    expected="native_payment_refund_coverage_changed" if field=="actual_partial_refund_amount" else "native_payment_pending_refund_coverage_unproven"
+    assert expected in row["payment"]["gaps"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("ambiguity",[False,True])
+async def test_cached_aggregate_does_not_bypass_native_journal_or_legacy_authority_guards(charge_h,ambiguity):
+    await seed_sealed_shipping(charge_h[0])
+    if ambiguity:
+        await charge_h[0][evidence.LEGACY_SHIPPING_EVENTS].insert_one({"_id":"legacy-posted-same-order","user_id":OWNER,
+            "kind":"courier_fee","status":"posted","facts":{"order_number":"order-one"}})
+    result=await read_charges(charge_h)
+    shipping=result["orders"]["one"]["shipping"]
+    if ambiguity:
+        assert shipping["amount_sar"] is None and shipping["gaps"]==["native_shipping_multiple_accounting_authorities"]
+    else:
+        assert shipping["source"]=="accounting_shipping_native:verified_unreversed_journal"
+        assert shipping["amount_sar"]=="12.00" and shipping["input_vat_sar"]=="1.80" and shipping["gross_payable_sar"]=="13.80"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation",["source_revision","finance_generation","export_generation","export_root","export_job","caller_release"])
+async def test_cache_fences_detect_changes_outside_caller_transaction(charge_h,monkeypatch,mutation):
+    import operational_order_charge_export as charge
+    from tests.test_operational_order_charge_export import RELEASE
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    parent=DecisionDatabase(charge_h[0],OWNER,deadline=time.monotonic()+15,release=RELEASE)
+    native=charge.read_selected
+    async def changed(*args,**kwargs):
+        packet=await native(*args,**kwargs)
+        if mutation=="source_revision":await charge_h[0][STATES].update_one({"_id":OWNER},{"$inc":{"revision":1}})
+        elif mutation=="finance_generation":await charge_h[0][evidence.FINANCE_MODELS].update_one({"_id":OWNER},{"$set":{"native_report_generation":"f"*32}})
+        elif mutation=="export_generation":await charge_h[0][charge.MODELS].update_one({"_id":OWNER},{"$set":{"generation":"f"*32}})
+        elif mutation=="export_root":await charge_h[0][charge.MODELS].update_one({"_id":OWNER},{"$set":{"root_sha256":"f"*64}})
+        elif mutation=="export_job":await charge_h[0][charge.MODELS].update_one({"_id":OWNER},{"$set":{"job_id":"f"*64}})
+        else:parent.release={**RELEASE,"source_git_sha":"f"*40}
+        return packet
+    monkeypatch.setattr(charge,"read_selected",changed)
+    async with await charge_h[0].client.start_session() as session:
+        async with session.start_transaction():
+            result=await read_charges(charge_h,parent=parent,session=session,db=parent._db)
+    assert not result["complete"]
+    assert result["orders"]["one"]["shipping"]["amount_sar"] is None and result["orders"]["one"]["payment"]["amount_sar"] is None
+    expected={"source_revision":"native_state_revision_changed","finance_generation":"native_charge_export_native_report_not_current",
+        "export_generation":"native_charge_export_not_current","export_root":"native_charge_export_not_current",
+        "export_job":"native_charge_export_not_current","caller_release":"native_charge_export_not_current"}[mutation]
+    assert expected in result["gaps"]
+
+
+@pytest.mark.asyncio
+async def test_parent_budget_refuses_before_selected_charge_payload_and_owner_denial_escapes(charge_h,monkeypatch):
+    from tests.test_operational_order_charge_export import RELEASE
+    from mezan_mcp.ads_decision_sources import DecisionDatabase,MAX_BYTES
+    import operational_order_charge_export as charge
+    import motor.motor_asyncio as motor
+    native=motor.AsyncIOMotorCollection.find
+    def no_page_fetch(collection,*args,**kwargs):
+        assert collection.name!=charge.PAGES,"Parent exhaustion allowed a charge-page payload read"
+        return native(collection,*args,**kwargs)
+    monkeypatch.setattr(motor.AsyncIOMotorCollection,"find",no_page_fetch)
+    parent=DecisionDatabase(charge_h[0],OWNER,deadline=time.monotonic()+15,release=RELEASE)
+    parent.bytes=MAX_BYTES-2000
+    with pytest.raises(HTTPException) as error:await read_charges(charge_h,parent=parent,db=parent._db)
+    assert error.value.detail["code"]=="finance_mcp_decision_source_capacity"
+    monkeypatch.setattr(motor.AsyncIOMotorCollection,"find",native)
+    denial=HTTPException(403,{"code":"finance_mcp_binding_revoked"})
+    class Denied(DecisionDatabase):
+        def consume(self,collection,rows):
+            if collection==charge.PAGES:raise denial
+            super().consume(collection,rows)
+    parent=Denied(charge_h[0],OWNER,deadline=time.monotonic()+15,release=RELEASE)
+    with pytest.raises(HTTPException) as error:await read_charges(charge_h,parent=parent,db=parent._db)
+    assert error.value is denial
+
+
+@pytest.mark.asyncio
+async def test_oversize_charge_page_is_rejected_from_size_probe_before_transfer(charge_h,monkeypatch):
+    import operational_order_charge_export as charge
+    import motor.motor_asyncio as motor
+    await charge_h[0][charge.PAGES].update_one({"owner_id":OWNER},{"$set":{"unexpected_private_payload":"x"*50000}})
+    native=motor.AsyncIOMotorCollection.find
+    def no_page_fetch(collection,*args,**kwargs):
+        assert collection.name!=charge.PAGES,"Oversize native charge page was transferred"
+        return native(collection,*args,**kwargs)
+    monkeypatch.setattr(motor.AsyncIOMotorCollection,"find",no_page_fetch)
+    result=await read_charges(charge_h)
+    assert not result["complete"] and result["gaps"]==["native_charge_export_page_invalid"]
+    assert result["read_budget"]["bytes"]<50000
+
+
+@pytest.mark.asyncio
+async def test_cache_requires_parent_caller_release_and_positive_owner_queries(charge_h):
+    from tests.test_operational_order_charge_export import RELEASE
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    parent=DecisionDatabase(charge_h[0],OWNER,release={**RELEASE,"source_git_sha":"f"*40})
+    result=await read_charges(charge_h,parent=parent,db=parent._db)
+    assert result["complete"] and "native_charge_export_verified_source_required" in result["gaps"]
+    assert evidence.CHARGE_MODELS not in parent.evidence
+    budget=evidence._Budget(charge_h[0],OWNER,None,time.monotonic()+8)
+    for collection in (evidence.CHARGE_MODELS,evidence.CHARGE_PAGES,evidence.FINANCE_MODELS):
+        with pytest.raises(evidence.EvidenceGap,match="tenant_scope_denied"):
+            await budget.one(collection,{"user_id":OWNER,"_id":OWNER})
+
+
+@pytest.mark.asyncio
+async def test_two_selected_cache_batches_share_one_aggregate_read_budget(charge_h):
+    from tests.test_operational_order_charge_export import RELEASE
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    parent=DecisionDatabase(charge_h[0],OWNER,deadline=time.monotonic()+15,release=RELEASE)
+    first=await read_charges(charge_h,parent=parent,db=parent._db)
+    second=await read_charges(charge_h,parent=parent,db=parent._db)
+    assert first["complete"] and second["complete"]
+    assert parent.bytes==first["read_budget"]["bytes"]+second["read_budget"]["bytes"]
+    assert parent.rows==first["read_budget"]["rows"]+second["read_budget"]["rows"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("wallet",["40.00",None])
+async def test_selected_cache_preserves_real_statement_wallet_proof_and_partial_payment_flag(mongo_uri,monkeypatch,request,wallet):
+    from operational_balance_store import initial
+    from tests.test_operational_statement_payment import calculate,sources,statement,START
+    from tests.test_dashboard_statement_payment_fees import dashboard_order
+    import tests.test_operational_order_charge_export as native
+    base=initial(OWNER);base.update(status="active",revision=9,started_at=START)
+    shares=[("salla","60.00","2.00")]
+    inputs=sources([statement(*shares[0],owner=OWNER)],wallet=wallet)
+    inputs["orders"][0]["payment"]["order_page_balance"]["owner_id"]=OWNER
+    snapshot=calculate(base,inputs)
+    monkeypatch.setattr(native,"native_state",lambda:deepcopy(snapshot))
+    generator=charge_h.__wrapped__(mongo_uri,monkeypatch,request)
+    fixture=await anext(generator)
+    try:
+        source=dashboard_order(shares,wallet);source["user_id"]=OWNER
+        source.update(payment_fee_status="actual",actual_payment_fee=0,actual_payment_vat=0)
+        page=await fixture[0][evidence.CHARGE_PAGES].find_one({"owner_id":OWNER})
+        accepted=page["payload"]["payment_entry"]
+        assert accepted["recognition_basis"]=="statement_order_created_at" and accepted["components"]
+        assert accepted["payment_coverage_complete"] is (wallet is not None)
+        def forbidden(*args,**kwargs):raise AssertionError("Selected native statement proof reloaded full state")
+        monkeypatch.setattr(evidence,"_state",forbidden)
+        result=await read_charges(fixture,orders=[source])
+        payment=result["orders"]["order-one"]["payment"]
+        assert payment["amount_sar"]==("2.00" if wallet is not None else None)
+        assert payment["complete"] is (wallet is not None)
+        if wallet is None:assert payment["gaps"]==["provider_statement_fee_coverage_incomplete"]
+    finally:
+        await generator.aclose()
