@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R2_WIP_RECONCILED_ON_REVIEWED_R1_B4;INTEGRATION_TESTS_PENDING;NOT_RELEASE_CANDIDATE",
+  "status": "R2_B4_RECONCILED_WIP_NATIVE_200_PASS;NOT_RELEASE_CANDIDATE",
   "branch": "codex/amasi-ai-management-r2-20261226",
   "base_commit": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
   "production_changed": false,
@@ -132,10 +132,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Run original R2 native runtime/team/plans/worker, exposure diagnostic and literal scope contracts on this integrated WIP. Preserve evidence, then wait for approved R1 B4 complete CI/publication/verify3 and reconcile the actual final production commit before any R2 source freeze/candidate/PR. No R2 deployment, paid models, AI worker or ad authority activation.",
+  "next_safe_action": "Preserve this verified R2 WIP and obtain an independent source-boundary review. Lead completes R1 B4 original CI and approved publication/verify3/live financial acceptance; reconcile its actual production merge before any R2 freeze or candidate. No R2 publication, worker/ad authority/paid activation.",
   "pull_request": null,
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "54765fe5631dd41146583aa19e267e84eb55ebd1",
+  "last_remote_checkpoint": "c232ad9541017c77d39de5808678971488445f28",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -523,7 +523,7 @@
     "B_created": false,
     "lease_or_publish": false
   },
-  "recorded_utc": "2026-12-26T21:14:53.483610+00:00",
+  "recorded_utc": "2026-12-26T21:18:23.374918+00:00",
   "source_port_14ff": {
     "from_source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
     "from_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -683,7 +683,18 @@
     ],
     "all_other_paths_exact_B4": true,
     "R1_source_or_B_modified": false,
-    "local_integration_tests": "PENDING",
+    "local_integration_tests": {
+      "state": "PASS",
+      "native_tests": 200,
+      "failures_errors_skips": 0,
+      "seconds": 56.35,
+      "source_tested": "c232ad9541017c77d39de5808678971488445f28",
+      "result_document": "R2-B4-INTEGRATION-RESULT.json",
+      "result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+      "junit_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+      "log_sha256": "2f5d0b5e7a6b0441b9aba27c460780862f39e4832e07845a3e65b1180047780c",
+      "full_R1_production_reconciliation_still_required": true
+    },
     "reconcile_final_R1_production_M_before_any_R2_freeze": true,
     "worker_or_ads_or_paid_activation": false
   }
