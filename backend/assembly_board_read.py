@@ -63,7 +63,7 @@ SOURCE_PROJECTION = {
 WORKFLOW_PROJECTION = {
     "_id": 0, **{field: 1 for field in (
         "user_id", "order_number", "completion_mode", "review_completion_operation_id",
-        "stage", "assembly_status", "assembly_completion_basis", "carrier_name",
+        "stock_route", "stage", "assembly_status", "assembly_completion_basis", "carrier_name",
     )},
     **{f"items.{field}": 1 for field in (
         "order_item_id", "quantity", "preparation_route", "direct_assembly_piece_ids", "assembly_ready_piece_ids",

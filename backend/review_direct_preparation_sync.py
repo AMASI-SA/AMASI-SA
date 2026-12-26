@@ -50,6 +50,19 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
     missing direct identity cannot be interpreted as an empty required set.
     """
     number = _text(getattr(order, "order_number", None))
+    if workflow.get("stock_route"):
+        from stock_order_files import verify, units
+        if not number or workflow.get("user_id") != user_id or workflow.get("order_number") != number:
+            return None
+        if not workflow.get("stock_file"):
+            return {"fully_routed": False, "remaining_quantity": len(units(workflow))}
+        await verify(db, workflow, order)
+        picked = units(workflow)
+        if not picked or picked != workflow["stock_file"]["units"]:
+            return None
+        if workflow.get("stock_auto") and workflow["stock_route"] == "full":
+            return {"fully_routed": True, "direct_quantity": len(picked), "required_quantity": 0,
+                    "allocated_quantity": 0, "remaining_quantity": 0}
     if (not number or workflow.get("user_id") != user_id or workflow.get("order_number") != number
             or workflow.get("completion_mode") != LOCAL_COMPLETION_MODE
             or not has_direct_route(workflow)):
@@ -72,6 +85,8 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
             or len(states) != len(state_rows) or len(frozen) != len(frozen_rows)):
         return None
     fields = ("quantity", "preparation_route", "supplier_export", "direct_assembly_piece_ids", "option_plan")
+    if workflow.get("stock_route"):
+        fields += ("stock_pick", "stock_service_only", "stock_locations", "stock_specs")
     if any(any(state.get(key) != frozen[item_id].get(key) for key in fields) for item_id, state in states.items()):
         return None
     data = order.model_dump(mode="json")
@@ -152,7 +167,9 @@ async def reconcile_direct_preparation_after_review(db, *, user_id: str, order_n
     import preparation_piece_operations as pieces
     selector = {"user_id": user_id, "order_number": order_number}
     workflow = await db[WORKFLOWS].find_one(selector, {"_id": 0}) or {}
-    if not has_direct_route(workflow) or workflow.get("completion_mode") != LOCAL_COMPLETION_MODE:
+    auto = workflow.get("stock_auto") and workflow.get("stock_route") == "full"
+    stages = ["ready_to_ship", "in_progress"] if auto else ["reviewed", "in_progress"]
+    if not has_direct_route(workflow) or (not auto and workflow.get("completion_mode") != LOCAL_COMPLETION_MODE):
         return result
     evidence = {"state": "pending", "retry_post": False, "reconcile": "get_only"}
     try:
@@ -186,10 +203,13 @@ async def reconcile_direct_preparation_after_review(db, *, user_id: str, order_n
             if not allow_dispatch:
                 return False
             async def owned(scoped):
-                await current_scope(scoped)
+                checked = await current_scope(scoped)
+                if checked.get("stock_route"):
+                    from stock_order_files import instructions
+                    await instructions(scoped, checked, actor)
                 reserved = await scoped[WORKFLOWS].update_one({**selector,
                     "revision": revision, "review_completion_operation_id": operation_id,
-                    "stage": {"$in": ["reviewed", "in_progress"]},
+                    "stage": {"$in": stages},
                     "salla_status_sync_state": {"$exists": False}}, {"$set": {
                         "salla_status_sync_state": "dispatch_started"}})
                 return reserved.modified_count == 1
@@ -238,7 +258,7 @@ async def reconcile_direct_preparation_after_review(db, *, user_id: str, order_n
                 "preparation_fully_allocated_at": now,
                 "preparation_progress": {**coverage, "updated_at": now}, "updated_at": now,
                 "updated_by": _text(actor.get("id"))}
-            if latest.get("stage") == "reviewed":
+            if latest.get("stage") in ("reviewed", "ready_to_ship"):
                 patch.update(in_progress_at=now, in_progress_by=_text(actor.get("id")),
                     in_progress_by_name=_text(actor.get("name") or actor.get("email")))
             # This is a status-only continuation of the already committed
@@ -249,7 +269,7 @@ async def reconcile_direct_preparation_after_review(db, *, user_id: str, order_n
                 patch["preparation_progress"]["last_batch_id"] = batch_id
                 update["$addToSet"] = {"preparation_batch_ids": batch_id}
             changed = await scoped[WORKFLOWS].update_one({**selector, "revision": revision,
-                "review_completion_operation_id": operation_id, "stage": {"$in": ["reviewed", "in_progress"]}},
+                "review_completion_operation_id": operation_id, "stage": {"$in": stages}},
                 update)
             if changed.modified_count != 1:
                 raise HTTPException(409, detail={"code": "preparation_status_scope_changed"})

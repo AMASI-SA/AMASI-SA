@@ -485,6 +485,11 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
         }
         if local:
             document["completion_mode"] = LOCAL_COMPLETION_MODE
+            from stock_order_files import classify, enabled
+            if enabled() and any(line.get("requires_branch_inventory") for line in final_decision.get("lines", [])):
+                if document.get("stock_file"):
+                    _conflict("stock_file_already_issued")
+                document.update(await classify(scoped, user_id, current, final_decision, op["items"]))
             # An explicit approval cannot inherit an earlier auto-route rollback
             # target below reviewed. Never change original provider/source data.
             for key in ("auto_routed_instant", "auto_route_previous_stage", "ready_to_ship_at"):
@@ -514,7 +519,7 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
         if local:
             response.update(state="completed", completion_mode=LOCAL_COMPLETION_MODE)
         commit_fields = {"items": op["items"]} if local and any(
-            item.get("option_plan") for item in op["items"]) else {}
+            item.get("option_plan") or item.get("stock_locations") for item in op["items"]) else {}
         if readback_binding is not None:
             from review_completion_readback import committed_proof
             commit_fields["committed_revision"] = revision + 1

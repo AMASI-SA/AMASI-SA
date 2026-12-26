@@ -167,7 +167,9 @@ def resolve(policy, specs, ids, quantity, stock):
                         and o["name"] in physical for o in policy["options"])):
         raise ValueError("review_stock")
     if covered and not split and route == SUPPLIER:
-        raise ValueError("external_work_on_stock")
+        from stock_order_files import enabled
+        if not enabled():
+            raise ValueError("external_work_on_stock")
     if route == SUPPLIER and any(o["route"] == INTERNAL for o in by_name.values()
                                  if o["name"] in specs and not o["physical"]):
         raise ValueError("mixed_work")

@@ -1196,6 +1196,7 @@ async def build_order_fulfillment_decision(
             "inventory_available": inventory_available,
             "available_quantity": available_quantity,
             "warehouse_ids": warehouse_ids,
+            **({"stock_review_policy": True} if product.get(FIELD) and not plan else {}),
             "order_specifications": specifications,
             "inventory_match_type": inventory_match_type,
             "inventory_configuration_keys": inventory_configuration_keys,
@@ -1955,7 +1956,8 @@ async def _auto_route_instant_order(
                 "component_lifecycle": component_lifecycle, "reason": "component_acceptance_blocked"}
     from reviewed_products_catalog import has_unreviewed_source_additions
     if workflow and (
-        (current_stage == "in_progress" and (
+        workflow.get("stock_route") or workflow.get("stock_file")
+        or (current_stage == "in_progress" and (
             workflow.get("source_additions_reviewed") is True
             or has_unreviewed_source_additions(order.model_dump(mode="json"), workflow)
         ))
@@ -1991,6 +1993,23 @@ async def _apply_auto_route_decision(
     db: Any, *, user_id: str, order: Any, workflow: dict[str, Any] | None,
     current_stage: str, decision: dict[str, Any],
 ) -> dict[str, Any]:
+    from stock_order_files import enabled, classify, manual_payment
+    stock_fields = {}
+    if enabled() and decision.get("ready_to_ship") and any(
+            line.get("requires_branch_inventory") for line in decision.get("lines", [])):
+        if workflow and (workflow.get("items") or workflow.get("review_completion_operation_id")):
+            return {"promoted": False, "stage": current_stage, "decision": decision, "reverted": False}
+        if (manual_payment(order) or current_stage != "pending_review" or (workflow or {}).get("operational_items")
+                or any(line.get("stock_review_policy") for line in decision["lines"])):
+            decision = {**decision, "ready_to_ship": False, "route_stage": "pending_review"}
+        else:
+            try:
+                stock_fields = await classify(db, user_id, order, decision)
+            except HTTPException as error:
+                if error.status_code != 409:
+                    raise
+                decision = {**decision, "ready_to_ship": False, "route_stage": "pending_review",
+                            "stock_hold": error.detail}
     if decision.get("ready_to_ship") is not True:
         if (
             workflow
@@ -2053,6 +2072,7 @@ async def _apply_auto_route_decision(
                 "user_id": user_id,
                 "order_number": order.order_number,
                 "stage": current_stage,
+                **({"revision": workflow.get("revision")} if stock_fields else {}),
                 "$or": [
                     {"claim_batch_id": {"$exists": False}},
                     {"claim_batch_id": None},
@@ -2066,6 +2086,7 @@ async def _apply_auto_route_decision(
                     workflow.get("ready_to_ship_at") or now
                 ),
                 "auto_routed_instant": True,
+                **stock_fields,
                 "auto_route_previous_stage": current_stage,
                 "auto_routed_at": now,
                 "updated_at": now,
@@ -2085,6 +2106,7 @@ async def _apply_auto_route_decision(
             "fulfillment_decision": decision,
             "ready_to_ship_at": now,
             "auto_routed_instant": True,
+            **stock_fields,
             "auto_route_previous_stage": "pending_review",
             "auto_routed_at": now,
             "created_at": now,
@@ -2488,6 +2510,7 @@ def make_fulfillment_v2_router(
             {
                 "user_id": context["merchant_id"],
                 "stage": "ready_to_ship",
+                "stock_route": {"$exists": False},
             },
             {"_id": 0},
         ).sort("ready_to_ship_at", 1).limit(limit * 3).to_list(limit * 3)
@@ -3012,6 +3035,7 @@ def make_fulfillment_v2_router(
                 "user_id": context["merchant_id"],
                 "order_number": {"$in": order_numbers},
                 "stage": "ready_to_ship",
+                "stock_route": {"$exists": False},
                 "$or": [
                     {"claim_batch_id": {"$exists": False}},
                     {"claim_batch_id": None},
@@ -3085,6 +3109,7 @@ def make_fulfillment_v2_router(
                 "user_id": context["merchant_id"],
                 "order_number": {"$in": order_numbers},
                 "stage": "ready_to_ship",
+                "stock_route": {"$exists": False},
                 "$or": [
                     {"claim_batch_id": {"$exists": False}},
                     {"claim_batch_id": None},

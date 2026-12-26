@@ -461,6 +461,12 @@ def plan_preparation_allocations(
         if pending > 0:
             raise ValueError("reviewed_product_allocation_incomplete")
 
+    kinds = {bool(row["line"].get("stock_service_only")) for row in planned}
+    if len(kinds) > 1:
+        raise ValueError("stock_service_requires_separate_file")
+    if True in kinds and any(not row["line"].get("cabinet_number") or row["quantity"] != 1
+                             for row in planned):
+        raise ValueError("stock_service_select_individual_units")
     return planned
 
 
@@ -1184,6 +1190,8 @@ async def _build_batch_lines(
         ) or 1
         result.append({
             "line_number": index,
+            **({"stock_service_only": True, "cabinet_number": allocation["line"]["cabinet_number"]}
+               if allocation["line"].get("stock_service_only") else {}),
             "group_key": _text(allocation.get("group_key")),
             "order_number": order_number,
             "order_item_id": order_item_id,
@@ -1206,7 +1214,9 @@ async def _build_batch_lines(
             "color": card_fields["color"],
             "note": card_fields["note"],
             "product_options": card_fields["product_options"],
-            "file_spec_fields": spec_fields,
+            "file_spec_fields": ([{"name": "خدمة فقط • رقم الدولاب",
+                                   "value": allocation["line"]["cabinet_number"]}, *spec_fields]
+                                 if allocation["line"].get("stock_service_only") else spec_fields),
             "preparation_note": _text(state.get("preparation_note")) or None,
         })
 
@@ -1330,6 +1340,8 @@ async def _reconcile_order_stage(
             raise HTTPException(409, detail={"code": "supplier_stock_quantity_changed"})
         required += quantity - prefix
         allocated += len({i for i in allocated_by_item.get(item_id, set()) if prefix < i <= quantity})
+    if workflow.get("stock_route") and not workflow.get("stock_file"):
+        return False, max(1, required - allocated)
     remaining = max(0, required - allocated)
     now = _now_iso()
     progress = {
