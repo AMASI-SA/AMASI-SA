@@ -107,16 +107,18 @@ def test_salla_opening_before_cutover():
     assert len(db[RECEIPTS]) == 1
 
 
-async def consumed_product_fixture(*, direct=0):
-    """Use native opening/allocation/planning; mutate only an in-memory post-state."""
-    from mongomock_motor import AsyncMongoMockClient
+async def consumed_product_fixture(db=None, *, direct=0):
+    """Use native opening/allocation/planning in the supplied isolated test DB."""
     from operational_balance_store import digest
     from operational_opening_inventory import SCHEMA, RECEIPTS, place_compiled, stable_configuration_key
     from operational_salla_release import SOURCE, ENTRIES, releases
     from bundle_fulfillment_v2 import inventory_lots, allocate_leaves
     from stock_component_consumption_service import UNITS, _id, _plan_deductions
 
-    db, owner = AsyncMongoMockClient()["salla_consumed_product"], "test"
+    if db is None:
+        from mongomock_motor import AsyncMongoMockClient
+        db = AsyncMongoMockClient()["salla_consumed_product"]
+    owner = "test"
     pid, provider, variant = "product", "123", "v1"
     token = "salla-opening-" + hashlib.sha256(json.dumps([provider, variant], separators=(",", ":")).encode()).hexdigest()
     batch = digest([SOURCE, owner, token])
@@ -208,6 +210,53 @@ def test_native_consumed_product_remainder(mode):
         assert lots[0]["available"] == Decimal(expected)
         assert before == {name: await db[name].find({}).to_list(None) for name in await db.list_collection_names()}
     offline(run())
+
+
+@pytest.mark.parametrize("mode", ["bundle", "ordinary", "mixed"])
+def test_consumed_product_remainder_real_mongo_snapshot(mode):
+    from tests.test_operational_balance_integration import run
+
+    async def scenario(db):
+        from bundle_fulfillment_v2 import inventory_lots
+        from operational_inventory_projection import projection
+        from operational_salla_release import releases
+        from stock_component_consumption_service import UNITS
+
+        db, owner, location, rid, evidence, unit = await consumed_product_fixture(
+            db, direct=1 if mode == "mixed" else 0)
+        await db["mezan_products_v2"].update_one(
+            {"user_id": owner, "mezan_product_id": "product"}, {"$set": {"name": "Fixture product"}})
+        await db["warehouse_locations_warehouses"].update_one(
+            {"user_id": owner, "id": "w"}, {"$set": {"name": "Fixture warehouse"}})
+        if mode == "ordinary":
+            await db[UNITS].delete_many({})
+            await db["mezan_inventory_reservations_v2"].insert_one(dict(user_id=owner, status="consumed",
+                order_number="direct-order", consumed_batch_id="direct-batch", consumed_at="now",
+                allocations=[dict(receipt_id=rid, location_id="l", inventory_row_key="receipt:" + rid, quantity=2)]))
+
+        async def all_collections():
+            return {name: await db[name].find({}).sort("_id", 1).to_list(None)
+                    for name in sorted(await db.list_collection_names())}
+
+        before = await all_collections()
+        expected = 7 if mode == "mixed" else 8
+        assert location["occupancy"]["items"][0]["quantity"] == expected
+        assert ("l", rid) in await releases(db, owner, [location], evidence)
+        lots = await inventory_lots(db, owner, [], pin=False)
+        assert len(lots) == 1 and lots[0]["available"] == Decimal(expected)
+        # Actual Motor session + snapshot transaction, including the new
+        # consumed-unit query and its explicit nested-field BSON projection.
+        result = await projection(db, owner)
+        row, = result["items"]
+        assert row["product_id"] == "product" and row["variant_id"] == "v1"
+        assert row["location_id"] == "l"
+        assert row["physical"] == row["available"] == expected
+        assert row["reserved"] == row["held"] == 0
+        assert row["fulfillment_eligible"] is True
+        assert row["availability_issues"] == []
+        assert await all_collections() == before
+
+    run(scenario)
 
 
 @pytest.mark.parametrize("path,value", [

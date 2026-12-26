@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_IMPLEMENTATION_NOT_A_RELEASE_CANDIDATE",
+  "status": "WIP_COORDINATION_CHECKPOINT;CLEAN_CURRENT_SOURCE493298_IN_EXACT_CI",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "On the isolated current-production checkout run the complete affected original inventory eligibility/Salla tests with owned27462 and unchanged helper plus exact task scope. Preserve the approved source/test hashes. Update current-lineage docs, commit/push sourceA from9263 without changing intent or its history, open a new Draft PR, run fresh full exact-source CI/governed build, then review intent-onlyB. No /app/lease/spending/publication.",
+  "next_safe_action": "Keep source493298 unchanged while three reviewers monitor exact-source CI and save bounded evidence. Update this WIP checkpoint/issue2563 for milestones instead of changing candidate A. If every required gate passes, review fresh governed candidate artifact and original source manifest, then prepare intent-onlyB and its original clean-clone gates. No /app/lease/publish/provider/financial writes; separately authorized publication still required.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "af0d4c905b8a5880b5fba0aed911afbad912ff72",
+  "last_remote_checkpoint": "e0303f15610548afde3fc791f3783b0c7a6140f7",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -297,7 +297,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "WIP_awaiting_integrated_CI_not_source_A_or_release_intent",
+  "current_checkpoint": "WIP_CONTINUITY_ONLY;ACTUAL_SOURCE_CANDIDATE493298_ON_SEPARATE_CURRENT_BRANCH",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -324,31 +324,41 @@
     }
   },
   "consumed_bundle_release_read": {
-    "state": "LOCAL_VERIFIED_AND_INDEPENDENTLY_REVIEWED;ORIGINAL_RS_AND_MERGED_CI_PENDING",
+    "state": "LOCAL_GENUINE_MONGO_ACCEPTED_AND_INDEPENDENTLY_REVIEWED;EXACT_CI_RUNNING",
     "scope": "operational_salla_release.py and its direct test only; candidate/remainder/pricing/classification and all writers unchanged",
     "reproduction": "Native product bundle consumption10=>8 with consumed typed allocation and no mirrored ordinary reservation currently fails valuation reconciliation; ordinary consumed reservation control succeeds",
     "evidence": "checkpoints/amasi-salla-consumed-bundle-9965/REPAIR-FREEZE.json",
     "fix_owner": "release_checks; not part of this checkpoint until frozen and independently reviewed",
     "source_sha256": "1c941ba8954f952b60a904eae67e3b6a4daa246b47c9b22e8b1c3a891b2ae7a6",
-    "test_sha256": "deca1f3208d37d7923bbd26401b077d64ccad05b6cbfbc8f1c88f059b05d54e3",
-    "tests": "53passed0skips/2.44s; actual native allocator and deduction planner in offline post-state fixture; before2failed(bundle,mixed)/2passed(ordinary,original)",
+    "test_sha256": "1ca32dcd3774d82d65be91edeffe273d9747a221f8bc6e6e11897cd4bdf98a09",
+    "tests": "56passed0skips/7.10s:53 original offline cases plus3 actual Mongo cases; root179 integrated passed before adding3 cases, then root3 positive Mongo passed7.94s on current checkout",
     "scope_tests": "50passed0skips/11.56s after adding only the two reviewed exact paths",
     "limits": "owner+consumed+selected lot IDs;15 exact projection paths,20001 sentinel,20000 documents and20000 aggregate allocations; unknown/invalid/duplicate cannot supply zero proof",
     "unchanged": "original units/remainder_matches/candidate/matches_snapshot AST; all original assertions and all writers unchanged",
     "independent_review": "accounting_map matched exact frozen hashes and approved read-only scope; root source review agreed; genuine RS acceptance remains pending",
-    "ci": "Both exact paths trigger AMASI workflow; original projection file and consumed-reader file run unfiltered in same Linux inventory step"
+    "ci": "Both exact paths trigger AMASI workflow; original projection file and consumed-reader file run unfiltered in same Linux inventory step",
+    "genuine_mongo": "Original runner with UUID DBs/cleanup; actual Motor snapshot in projection; physical=available8/8/7,reserved=held0,eligible true,no issues,all collections unchanged",
+    "limitations": "Post-state built with native allocation and deduction planner; does not claim a full consume writer transaction acceptance",
+    "independent_mongo_review": "accounting_map matched final hashes and approved test-only delta; default mock/runner/permissions unchanged; no new skips/defaults",
+    "mongo_evidence": "checkpoints/amasi-salla-consumed-bundle-9965/MONGO-ACCEPTANCE-FREEZE.json"
   },
   "new_clean_lineage": {
     "branch": "codex/amasi-ai-management-r1-current-20261226",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "state": "REVIEWED_TASK_DELTA_AND_CONSUMED_FIX_APPLIED;FINAL_ACCEPTANCE_AND_SOURCE_COMMIT_PENDING",
+    "state": "SOURCE_COMMITTED_AND_PUSHED;DRAFT_PR2574;EXACT_CI_RUNNING",
     "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
     "prior937_preserved": true,
     "tracked_new_intent_or_lease": false,
     "assembled_source_tree_before_final_docs": "29ba3c37187a7ed8de26e76b3aec17db02df4259",
     "exact_scope_branch_changed": true,
     "earlier_scope_tests": "50passed0skips/6.37s; next exact assembled scope recheck includes newly reviewed Salla pair",
-    "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained"
+    "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained",
+    "head": "493298060d712e93c289000506e5cdad5ed0452e",
+    "tree": "dc30a05c66368ae6ec0e34db6965eef0727e4213",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
+    "source_base_resolver_verified": true,
+    "full_intent_history_between_base_and_A_empty": true,
+    "working_tree_clean_at_push": true
   },
   "ci_9965": {
     "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
@@ -376,5 +386,30 @@
     "consumed_fix_included": false,
     "evidence_sha256": "50e35146ede893ddceed90a4b895ef55fe005800ce000c8f7e9fda4556cddf83",
     "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
+  },
+  "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
+  "release_candidate_source": "493298060d712e93c289000506e5cdad5ed0452e",
+  "release_candidate_tree": "dc30a05c66368ae6ec0e34db6965eef0727e4213",
+  "ci_493298": {
+    "state": "RUNNING;NO_PASS_INFERRED",
+    "source": "493298060d712e93c289000506e5cdad5ed0452e",
+    "runs": {
+      "amasi_contracts": 51991285001,
+      "dashboard_full_runtime": 51991284875,
+      "operational_balance_web": 51991285041,
+      "stock_eligibility": 51991284702,
+      "security": 51991285055,
+      "release_readiness": 51991284804
+    },
+    "evidence_folder": "checkpoints/amasi-ci-493298-20261226",
+    "parallel_reviewers_including_lead": 4,
+    "roles": {
+      "lead": "coordination,all-check rollup,durable handoff,source preservation",
+      "release_checks": "full164 runtime and strict read-audit,original operational backend,stock eligibility",
+      "shared_memory": "native AMASI contracts,fee/navigation,and unfiltered Linux inventory/RSS/consumed cases",
+      "accounting_map": "security,frozen-lock frontend,governed candidate A/B and source lineage"
+    },
+    "candidateB_created": false,
+    "production_changed": false
   }
 }
