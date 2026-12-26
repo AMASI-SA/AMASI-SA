@@ -1,0 +1,172 @@
+{
+  "completed_at": "2026-12-26T22:47:21.112163+00:00",
+  "task": "Independent R3 native Snapchat budget-field retention review",
+  "target_head": "988f817f368647aacfc2b1ef5546fa0aa89b2b91",
+  "target_tree": "e4bd51a09fbb6e73e6fb310e6638510e74ceba2e",
+  "branch": "codex/amasi-ai-management-r3-native-budget-20261227",
+  "baseline_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "changed_paths_count": 4,
+  "specification_verdict": "Pass for bounded native-field preservation and diagnostic-only contract",
+  "engineering_verdict": "Pass within reviewed four-path WIP slice; no material runtime finding",
+  "release_acceptance_verdict": "Partial: WIP; future integrated source/CI/profile qualification outstanding, no production readiness or budget enforcement completion claimed",
+  "material_runtime_findings": [],
+  "integration_gap": {
+    "severity": "Medium as a future Source A acceptance gap, not a defect in the scoped WIP behavior",
+    "confidence": "High for the two inspected workflow explicit test lists",
+    "location": ".github/workflows/amasi-ai-management.yml and .github/workflows/snapchat-reporting-v2.yml",
+    "missing_explicit_file": "backend/tests/test_snapchat_native_budget_observations.py",
+    "direction": "Include exact new native roundtrip test and matching explicit scope when lead prepares the integrated R3 Source A; do not generalize task branch proof."
+  },
+  "requirement_matrix": [
+    {
+      "requirement": "Campaign lifetime_spend_cap_micro survives native transport and scoped projection",
+      "observable": "Native client already retained campaign field at M; R3 adds missing positive DecisionDatabase projection and reads campaign-specific lifetime field",
+      "evidence": [
+        "backend/snapchat_v2/client.py:477",
+        "backend/mezan_mcp/ads_decision_marketing.py:49",
+        "backend/mezan_mcp/ads_decision_marketing.py:173",
+        "original RED2/GREEN25 actual Mongo"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "Ad Squad lifetime_budget_micro survives native transport/writer/Mongo",
+      "observable": "Only one native raw whitelist key added; unchanged sync_pipeline forwards fetched rows and existing writer replaces raw under exact owner/account/type/entity",
+      "evidence": [
+        "backend/snapchat_v2/client.py:482",
+        "backend/snapchat_v2/sync_pipeline.py:292",
+        "backend/snapchat_v2/entities.py:48,98",
+        "original GREEN25"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "Daily/lifetime and parent/child limits never become additive commitments",
+      "observable": "Up to two distinct configured observations per entity, native field discriminator retained; no sum into spend/commitments",
+      "evidence": [
+        "backend/mezan_mcp/ads_decision_marketing.py:180,183,226,238",
+        "original daily/lifetime/parent-child test",
+        "independent omission probe"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "Missing/invalid/wrong-level values stay unknown; explicit zero distinct",
+      "observable": "None/bool/NaN/infinity/negative/invalid rejected as unknown; entity-specific field only; zero retains native literal value",
+      "evidence": [
+        "backend/mezan_mcp/ads_decision_marketing.py:74,183,187,189",
+        "original GREEN25 parametrized cases",
+        "independent omission probe same saved identities"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "Original budgets/tenant/FX/time/freshness guards stay intact",
+      "observable": "500+1 saved source sentinel, shared16MiB/20000rows/15s and200account limits unchanged; final100observations mark incomplete; no SAR peg for foreign currency",
+      "evidence": [
+        "backend/mezan_mcp/ads_decision_sources.py:11,79,110,150",
+        "backend/mezan_mcp/ads_decision_marketing.py:107,141,174,238",
+        "original GREEN25 FX/owner/time/100case",
+        "independent native501 sentinel returns503 source_capacity"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "No BudgetEvidence or ad execution authority minted",
+      "observable": "All Snap observations configured_limit_only=True/authority_eligible=False; collector unchanged returns evidence=None, commitment/lag unknown, hardcap/execution false",
+      "evidence": [
+        "backend/mezan_mcp/ads_decision_marketing.py:233",
+        "backend/mezan_ai_ads_budget_evidence.py:223,235,244,257",
+        "original80 plus independent probes read-only DB snapshots"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "Other providers and protected files unchanged",
+      "observable": "Meta/TikTok branches and all18 other marketing functions AST exact M; M→988 Git diff exactly4 paths; other-provider diagnostic output identical across independent sync lifecycle",
+      "evidence": [
+        "M-to-R3-compare.json",
+        "independent-AST-scope.json",
+        "original_evidence_source_binding.json",
+        "omission-probe.json"
+      ],
+      "result": "Pass"
+    },
+    {
+      "requirement": "Source A/CI qualification for eventual R3 integration",
+      "observable": "Current AMASI/Snapchat Reporting explicit pytest lists do not include the newly added native roundtrip file; R3 is intentionally WIP, no current Source A CI claimed",
+      "evidence": [
+        ".github/workflows/amasi-ai-management.yml original explicit test list",
+        ".github/workflows/snapchat-reporting-v2.yml:112"
+      ],
+      "result": "Partial",
+      "next": "Lead to include exact new test file in appropriate future source gate and exact scope during integration; no broad profile/branch identity relaxation."
+    }
+  ],
+  "original_evidence_review": {
+    "RED1": "Qualified fixture/tenant setup failure; not used as clean regression proof",
+    "RED2": {
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skips": 0,
+      "source_unchanged_before_failure": true
+    },
+    "GREEN25": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "combined_native": {
+      "tests": 80,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "rerun_by_reviewer": false
+    },
+    "all_four_frozen_canonical_hashes_match": true
+  },
+  "independent_execution": {
+    "counts": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "XML_sha256": "e32ab1759e3494cc2e41b4091a7a7773f2014636226f297d700f035a01c40f8c",
+    "log_sha256": "a598e3bdd5f9a1dde2bf6728c2b4f1cff530510785a1fc90a430aeec5c633948",
+    "cases": [
+      {
+        "name": "test_later_native_sync_omission_clears_prior_caps_without_changing_other_provider_observations",
+        "time": "1.159"
+      },
+      {
+        "name": "test_native_501_entity_sentinel_is_rejected_instead_of_reported_complete",
+        "time": "7.787"
+      }
+    ],
+    "initial_external_harness_error": "First collection imported repository-root tests package instead of backend/tests; no case executed. Preserved original log/XML/qualification. Corrected only execution cwd to external evidence folder, no source/assertion changes.",
+    "no_assertion_weakening": true,
+    "source_before_after_unchanged": true,
+    "fixture_UUID_cleanup_verified": true
+  },
+  "numeric_oracles": "All monetary/cap values in tests are synthetic fixtures; no live business data read.",
+  "remaining_product_limits": [
+    "Saved configured caps are not complete remaining commitments.",
+    "No monetary provider reporting-lag bound established.",
+    "No account-wide catalogue/delivery completeness certificate established.",
+    "Existing missing cached fields stay unknown until ordinary authorized native sync receives them; no MCP refresh/backfill/activation added.",
+    "No live Snapchat field availability or live provider delivery proved by MockTransport tests."
+  ],
+  "actions": {
+    "source_edits": false,
+    "Git_mutations": false,
+    "PR_or_intent_or_lease": false,
+    "app_or_R1_verification": false,
+    "live_provider_or_paid_calls": false,
+    "production_flags_or_authority_activation": false,
+    "existing_native80_repeated": false
+  },
+  "evidence_directory": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r3-native-budget-20261227\\shared_memory"
+}

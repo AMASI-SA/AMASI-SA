@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_RUNTIME_MATCH_AND_CHATGPT8_DISCOVERY_CONFIRMED;OFFICIAL_VERIFY_RECOVERY_PENDING;R2_SOURCE_CI_PARTIAL_SUCCESS;R3_NATIVE80_WIP",
+  "status": "R2_SOURCE_A26_GATES_PASS_NATIVE_CANDIDATE_ACCEPTED_FOR_B;R1_WORKSPACE502_LIVE_READONLY_PAGE_PASS;R3_CI_QUALIFICATION",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Follow the already-requested normal Resume of the sleeping Emergent workspace. Inspect original verify-M8fc7-1.json/.stderr.log and actual process/official status before any retry; do not duplicate publish/verify or clear lease. Then official completion gate and original report/export/live-data acceptance. ChatGPT all8 catalogue discovery is confirmed; calls and financial correctness remain pending. In parallel finish exactR2A native CI/CodeQL and independentR3review; do not accept candidate/createB before allA gates pass.",
+  "next_safe_action": "Create intent-only R2 B directly above frozenA163 from original accepted candidate873fe149 bytes; verify original Git binding, push and inspect all original B gates/Host20/24 actual rehearsals. Do not merge/publishR2/createlease without later ownerapproval and sharedR1lease resolution. Continue safe reconnect attempts for same sleeping/app workspace; inspect original verify1 output/process/status before anyretry. All8ChatGPTcatalogue and one selectedfacts page are confirmed; aggregatedbalances/nativeexport/all8data remain pending originalreport afterofficialgate. IndependentR3CIqualification and R4partialhourlyevidence reproduction/fix proceed in isolation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "ea2b51549998467a9c6cbab96961f47c9eb9a0b5",
+  "last_remote_checkpoint": "895f5c2482f161ff1a3c901cd9f93a691de61495",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1651,7 +1651,7 @@
   },
   "R2_current_source_A": {
     "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
-    "state": "FROZEN_SOURCE_A_DRAFT_PR_OPEN_FULL_NATIVE_CI_PENDING",
+    "state": "SOURCE_A_NATIVE_CHECKS_COMPLETE_ALL_EXPECTED_GATES_PASS",
     "A": "1631400758e74485c89ef5a46d3e11075ae65686",
     "tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
     "base_J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
@@ -1689,11 +1689,19 @@
     },
     "R2_intent_B_lease_production_merge_or_publication": false,
     "worker_ad_authority_or_paid_activation": false,
-    "next_safe_action": "Inspect exact-A original workflow jobs, actual checkout/tree, JUnit/logs and candidate artifact. Preserve source A immutable. Do not create intent B before all gates pass. Source CI has no dependence on R1 preview-workspace recovery.",
+    "next_safe_action": "Create one intent-only B from the unmodified native candidate bytes directly above A, verify native Git binding and push; run all original B gates including Host20/24 clean-clone rehearsals. No R2 production merge/publication or lease authority.",
     "three_owned_workflows": "ALL_SUCCESS on actualA163; full remaining gates/CodeQL aggregate pending",
     "three_CI_report_sha256": "104412e507e2a1e96ec09a46d9d228a3ad6bf5c946228615fd37dfe1f6d74367",
     "three_CI_manifest_sha256": "74b01f633cfc63d921930fa714d303bcd2a7e0e82e1c2614325f02491a3a0114",
-    "candidate_accepted_for_B": false
+    "candidate_accepted_for_B": true,
+    "all_native_checks": {
+      "total": 26,
+      "success": 22,
+      "original_skips": 4,
+      "pending_failed": 0
+    },
+    "final_source_gates_document": "R2-A163-FINAL-SOURCE-GATES.json",
+    "root_candidate_binding_document": "R2-A163-ROOT-CANDIDATE-BINDING.json"
   },
   "R1_public_catalogue": {
     "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
@@ -1763,7 +1771,13 @@
     "UI_current_version_observed": "100th publish2c2281b; prior99th6de77dc",
     "duplicate_verify_publish_or_lease_abort": false,
     "financial_stateful_reports_or_provider_writes": false,
-    "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds."
+    "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds.",
+    "last_reconnect_response_utc": "2026-12-26 22:47:35 UTC",
+    "last_reconnect_result": "Bad gateway502; same providerCodehost; ownproject stillAgentissleeping/Resuming...disabled",
+    "user_reply": "not restored, then explicitly asked root to retry; retryfailed502",
+    "manual_takeover_pending": false,
+    "control": "returned to root by explicit try-connecting request",
+    "official_verify_result": "UNKNOWN; no second invocation or lease abort/clear"
   },
   "R1_runtime_and_ChatGPT_discovery": {
     "recorded_utc": "2026-12-26T22:41:44.418550+00:00",
@@ -1827,6 +1841,69 @@
     "certified_budget_evidence": null,
     "report_sha256": "58b41abf4f630f9ef27476abf607f59edc1c71c3053a4b07539a59c5c3d28903",
     "manifest_sha256": "b43edb6abae3233c71e099bac591595df065e4433dc6772bd13a4c7f16ae9158",
-    "PR_intent_lease_provider_changes": false
+    "PR_intent_lease_provider_changes": false,
+    "independent_review": "PASS within4paths;2independent probes0F/E/S;no material runtimefinding",
+    "review_sha256": "2dc7e9d5c5b660658666688aaad42ee0f0656fd811dcba505cfc9753778b9c12",
+    "review_manifest_sha256": "f864b75cd7f70ca762e2f0736d3b341c7604469bfbd05ddaa4fc7bb7b0c236c2",
+    "CI_qualification": "In progress on isolatedR3; exact new native test inAMASI and exactR3branch/taskscope; runtime988 frozen"
+  },
+  "R1_readonly_large_section_probe": {
+    "recorded_utc": "2026-12-26 22:50:27 UTC",
+    "kind": "readonly_production_diagnostic_not_release_guard_completion",
+    "source_revision": 18819,
+    "release": {
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-26T22:10:34.321192+00:00"
+    },
+    "request": {
+      "tool": "mezan_finance_records",
+      "section": "facts",
+      "expected_revision": 18819,
+      "offset": 0,
+      "limit": 1
+    },
+    "result": {
+      "read_only": true,
+      "returned_records": 1,
+      "next_offset": 1,
+      "native_read_scope": {
+        "kind": "selected_roots",
+        "paths": [
+          "engine.facts"
+        ],
+        "selected_content_verified": true,
+        "complete_aggregate": false
+      },
+      "financial_coverage_complete": false
+    },
+    "context": {
+      "selected_section_stored_bytes": 28802799,
+      "existing_full_source_failure_actual": 199184983,
+      "unchanged_byte_limit": 33554432
+    },
+    "saved_balance_model": {
+      "source_revision": 18819,
+      "snapshot_revision": null,
+      "current_for_revision": false,
+      "update_state": "failed",
+      "last_error_code": "finance_mcp_capacity_exceeded",
+      "failed_at": "2026-12-26T22:12:41.958000+00:00",
+      "capacity_failure": {
+        "reason": "paged_root_bytes",
+        "actual": 199184983,
+        "limit": 33554432
+      },
+      "report_roots": {
+        "paged_root_bytes": 86252139,
+        "paged_leaf_count": 330,
+        "excluded_history_bytes": 112932844,
+        "excluded_history_leaves": 431
+      }
+    },
+    "qualification": "One actual bounded selected-root page succeeded. No full ledger, aggregate balance, all8-data or financial accuracy acceptance. No native report/export refresh, source/provider write, credential change or limit increase; ordinary native report remains pending official verify recovery.",
+    "financial_rows_or_amounts_persisted": false
   }
 }

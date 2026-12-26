@@ -1,0 +1,59 @@
+{
+  "recorded_utc": "2026-12-26 22:50:27 UTC",
+  "kind": "readonly_production_diagnostic_not_release_guard_completion",
+  "source_revision": 18819,
+  "release": {
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5,
+    "verified_identity_available": true,
+    "boot_started_at": "2026-12-26T22:10:34.321192+00:00"
+  },
+  "request": {
+    "tool": "mezan_finance_records",
+    "section": "facts",
+    "expected_revision": 18819,
+    "offset": 0,
+    "limit": 1
+  },
+  "result": {
+    "read_only": true,
+    "returned_records": 1,
+    "next_offset": 1,
+    "native_read_scope": {
+      "kind": "selected_roots",
+      "paths": [
+        "engine.facts"
+      ],
+      "selected_content_verified": true,
+      "complete_aggregate": false
+    },
+    "financial_coverage_complete": false
+  },
+  "context": {
+    "selected_section_stored_bytes": 28802799,
+    "existing_full_source_failure_actual": 199184983,
+    "unchanged_byte_limit": 33554432
+  },
+  "saved_balance_model": {
+    "source_revision": 18819,
+    "snapshot_revision": null,
+    "current_for_revision": false,
+    "update_state": "failed",
+    "last_error_code": "finance_mcp_capacity_exceeded",
+    "failed_at": "2026-12-26T22:12:41.958000+00:00",
+    "capacity_failure": {
+      "reason": "paged_root_bytes",
+      "actual": 199184983,
+      "limit": 33554432
+    },
+    "report_roots": {
+      "paged_root_bytes": 86252139,
+      "paged_leaf_count": 330,
+      "excluded_history_bytes": 112932844,
+      "excluded_history_leaves": 431
+    }
+  },
+  "qualification": "One actual bounded selected-root page succeeded. No full ledger, aggregate balance, all8-data or financial accuracy acceptance. No native report/export refresh, source/provider write, credential change or limit increase; ordinary native report remains pending official verify recovery.",
+  "financial_rows_or_amounts_persisted": false
+}

@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-12-26T22:46:58.259059+00:00",
+  "state": "PRE_ACCEPTANCE_GIT_BINDING_PASS_OTHER_SOURCE_GATES_PENDING",
+  "source_A": "1631400758e74485c89ef5a46d3e11075ae65686",
+  "source_tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+  "base_J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "candidate_raw_bytes": 1787798,
+  "candidate_raw_sha256": "873fe14948383bb41bd3b24018de4b5792ebd6b6d8399281e259a9e4f5a7549d",
+  "runtime_release_id": "rg5-f2af16973ed1b80a1a539bc8db72032643fcffc985c2cfda17b35b828fe5a82b",
+  "native_resolver_base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "native_Git_backend_manifest_match": true,
+  "native_Git_control_manifest_match": true,
+  "critical6_match_source_Git_bytes": true,
+  "runtime_frontend_proof_matches_intent": true,
+  "backend_file_count": 1754,
+  "control_file_count": 372,
+  "frontend_artifact_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+  "local_filesystem_loader_or_mode_override": false,
+  "qualification": "Read-only original Git source-manifest functions and deterministic ID checked; full POSIX filesystem/build validation is the retained original Linux CI job, not claimed locally. No B/lease/publication created; candidate not accepted until all source gates pass."
+}
