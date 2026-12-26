@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_A4_FROZEN_FULL_LINUX_CI_RUNNING;OWNER_PUBLICATION_APPROVED;R2_INDEPENDENT_VERIFIED_WIP",
+  "status": "R1_A4_FROZEN_LAST_ORIGINAL_BACKEND_GATE_RUNNING;OWNER_PUBLICATION_APPROVED;R2_VERIFIED_WIP_PUSHED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish final two original A4 source gates and final CI rollup before anyB; candidate reviewed outside repo only. Freshfetch production14ff and exact clean source9feab, copy candidate bytes28a9ad... unchanged into intent, commit only intent above9feab, then original fullB and actual Host20/24 clean-clone gates. Keep A4/B immutable; progress on this WIP branch/issue only. Owner publication approved, but /app changes/rehearsal require official inactive guard and no other owner deployment; never clear another lease. After governed prepare/prepublish publish once, newer explicitsuccess+verify3, then actual finance8/ChatGPT/native report/export acceptance. R2 secondcheckpoint54765 is independent and not released.",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
+  "next_safe_action": "Wait original Operational Backend160796121240 and inspect final77check rollup; no rerun or timeout changes. If all original gates pass, freshfetch production14ff and clean source9feab, commit exact candidate28a bytes as intent-only B, then fullB and actual Host20/24 clean-clone. Recheck official /app status inactive before any change/rehearsal; approved merge/publish/verify3 then actual new native export and all8 ChatGPT financial tools acceptance. No R2 activation.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "c349837b6362d1e668e55600c37192579cdcb8c7",
+  "last_remote_checkpoint": "b7510e3f85dca1290eae358d99b468e9bd5ebbf2",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -296,7 +296,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CONTINUITY_ONLY;IMMUTABLE_SOURCE_A3_AND_INTENT_ONLY_B_ON_SEPARATE_REVIEW_BRANCH",
+  "current_checkpoint": "DURABLE_A4_ACCEPTANCE_PLAN_AND_ACTUAL_APP_STATUS;NO_B_OR_TASK_DEPLOYMENT_YET",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T20:55:41.307321+00:00",
+  "recorded_utc": "2026-12-26T21:05:07.839382+00:00",
   "reviewed_intent_B": {
     "state": "ALL_78_CI_PASSED_BUT_SUPERSEDED_FOR_DEPLOYMENT_BY_PRODUCTION14FF;PRESERVED_IMMUTABLE",
     "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
@@ -771,14 +771,23 @@
     }
   },
   "postdeploy_acceptance_map": {
-    "state": "SOURCE_ONLY_NOT_LIVE_ACCEPTED",
-    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-    "markdown_sha256": "63937a763c5f956051601e1c4195029f1aa3c061e5a67f1df3db1837c8eb7a11",
-    "json_sha256": "58df36c7d37f36665e63d3537bb8894fe13d60a4b61ee02d5efc8f84a190c5ed",
+    "state": "A4_SOURCE_ONLY_NOT_LIVE_ACCEPTED",
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "markdown_sha256": "4492c9aed1313d53613885703c814ee6c18e9c00c72e84e3b94b4c807e6a77db",
+    "json_sha256": "747f21400a81f7984b0bab22542aa878532bb7e8887e6a0dad89576c10eb96bf",
+    "source_equivalence_sha256": "3db788403e1c906f8f7a55108b277b1b688521f6560b55d47c4131c9a7ed795a",
+    "manifest_sha256": "3e267e5c73b2884614e5bc2874117c675ad3aea8a9483f8cd123c54488473bf4",
+    "source_files_equal_to_A3": 22,
     "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "candidate_intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+    "eight_tools_and_nine_products": true,
+    "replacement_SKU": "AMS10011",
     "stateful_native_report_probe_deferred_until_verified_publish": true,
     "AI_team_worker_not_required_for_first_financial_tools": true,
-    "durable_document": "POST-DEPLOY-READ-ACCEPTANCE.md"
+    "durable_document": "POST-DEPLOY-A4-ACCEPTANCE.md",
+    "live_calls": 0,
+    "runtime_financial_acceptance": false
   },
   "release_handoff_document": "RELEASE-HANDOFF-B.md",
   "shared_deployment_observation": {
@@ -786,13 +795,24 @@
     "official_status_command_executed": true,
     "first_full_status_showed_prepared_source": "0d198a53e8742841518f9b9cf0170afa2131f266",
     "first_full_status_showed_release_id": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
-    "active_scalar_and_actor_not_captured_yet": true,
-    "second_readonly_status_summary": "pending while operation lock/process busy;do not treat as inactive",
-    "UI_latest_seen": "another Deployment Started Dec26 11:22PM;Building9min",
+    "active_scalar_and_actor_not_captured_yet": false,
+    "second_readonly_status_summary": {
+      "active": false,
+      "official_command_exit": 0,
+      "root_prompt_returned": true
+    },
+    "UI_latest_seen": "Overview shows prior Deployment finished Dec26 23:36, publication100/6de77dc; not this task and not task completion proof",
     "remote_project_files_edited": false,
     "no_lease_or_preview_or_publish_by_this_task": true,
     "never_abort_or_close_another_owner_lease": true,
-    "unsaved_remote_editor_preserved": true
+    "unsaved_remote_editor_preserved": true,
+    "observed_git": {
+      "HEAD": "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_status": []
+    },
+    "lease_availability_must_be_rechecked_before_mutation": true,
+    "untracked_and_unsaved_editor_preserved": true
   },
   "R2_parallel_work": {
     "branch": "codex/amasi-ai-management-r2-20261226",
@@ -911,7 +931,7 @@
     "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
     "tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
     "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
-    "state": "A4_NATIVE_AMASI_G47_REVIEW_SECURITY_READINESS_QL_PASS;LAST_TWO_SOURCE_GATES_RUNNING",
+    "state": "A4_73_SUCCESS_3_ORIGINAL_CONDITIONAL_SKIPS_LAST_BACKEND_RUNNING",
     "inherited_intent_sha256": "fb2c859dfb6cd063b995701f1f72e61cf326cc9a3f272d0e781dfe2a3e9b41ab",
     "intent_diff_and_history_after14ff_empty": true,
     "source_changes_after_freeze": false,
@@ -949,12 +969,11 @@
     "prior_A3_B_artifact_reused": false,
     "root_rollup_snapshot": {
       "total": 77,
-      "success": 72,
+      "success": 73,
       "conditional_skipped": 3,
-      "in_progress": 2,
+      "in_progress": 1,
       "remaining": [
-        "Operational Balance Backend160796121240",
-        "Stock eligibility160796122058"
+        "Operational Balance Backend160796121240"
       ]
     },
     "candidate_A4": {
@@ -994,7 +1013,7 @@
         "zip_sha256": "81be2a0fbec47386ddbeaf6cc13400154ea12dab07b4ccf2803e8140fa52e7fc"
       },
       "G47": {
-        "state": "SUCCESS_FINAL_REPORT_BEING_FINALIZED",
+        "state": "SUCCESS_FINAL_REPORT_FROZEN",
         "backend_cases": 359,
         "backend_subtests": 127,
         "salla_cases": 262,
@@ -1041,13 +1060,32 @@
         "unique_browser_files_equal_exact_Git": 120
       },
       "review_completion": {
-        "state": "SUCCESS_FINAL_REPORT_BEING_FINALIZED",
+        "state": "SUCCESS_FINAL_REPORT_FROZEN",
         "five_artifact_XML_testcase_nodes": 1612,
         "subtests": 728,
         "declared_total": 2340,
         "combined_assignment_log_only_cases": 70,
         "artifact_retention_limitation": "Original job executed and zero-skip-checked sixth XML but original upload lists only five; preserve70-case stdout+workflow evidence, do not fabricate XML or rerun to hide omission"
-      }
+      },
+      "stock_eligibility": {
+        "state": "SUCCESS",
+        "cases": 7784,
+        "failures_errors_skips": 0,
+        "job": 160796122058,
+        "artifact": 17935595927,
+        "zip_sha256": "4c7d23edc524a3a947e69c5fc1504fc6c9f046c4e8cd8543cd53911d5f0e5ae6"
+      },
+      "shared_final_report_sha256": "262e05ae0199f12357c2fb22888bcaf120184cab2f3869baeeb335dada2347b0"
     }
+  },
+  "postdeploy_acceptance_map_A3_historical": {
+    "state": "SOURCE_ONLY_NOT_LIVE_ACCEPTED",
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "markdown_sha256": "63937a763c5f956051601e1c4195029f1aa3c061e5a67f1df3db1837c8eb7a11",
+    "json_sha256": "58df36c7d37f36665e63d3537bb8894fe13d60a4b61ee02d5efc8f84a190c5ed",
+    "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "stateful_native_report_probe_deferred_until_verified_publish": true,
+    "AI_team_worker_not_required_for_first_financial_tools": true,
+    "durable_document": "POST-DEPLOY-READ-ACCEPTANCE.md"
   }
 }

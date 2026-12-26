@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "review_kind": "source_only_postdeploy_acceptance_plan_not_execution",
+  "created_at": "2026-12-26T21:00:05.714301+00:00",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "source_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+  "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+  "candidate_json_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+  "target_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "deployment_commit_B": "not_created_by_this_plan; use later prepared B or approved tree-equivalent deployment commit",
+  "root_independent_candidate_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-9feab1-independent-candidate-review.json",
+    "sha256": "e8c8fb2ba8d14a0371c2743b1d5eaaa04bf569dd54b69fd6c6675b12b730a4a2",
+    "scope": "candidate/source-manifest integrity; not live deployment/configuration proof"
+  },
+  "source_equivalence": {
+    "file": "POST-DEPLOY-A4-SOURCE-EQUIVALENCE.json",
+    "count": 22,
+    "equal_count": 22,
+    "runtime_proof": false
+  },
+  "configuration_from_unchanged_A4_code": {
+    "descriptor_flag": "MEZAN_MCP_FINANCE_READ_ENABLED=true",
+    "required_scopes": [
+      "MEZAN_MCP_REQUIRED_SCOPE (default mezan:read)",
+      "mezan:finance:read"
+    ],
+    "additional_data_flags": {
+      "MEZAN_MCP_INVENTORY_READ_ENABLED=true": "required for successful dedicated inventory reads, plus a valid independently saved observation",
+      "MEZAN_FINANCE_READ_MODEL_ENABLED=true": "required for automatic native finance capture/publication and ordinary native read-model producer"
+    },
+    "owner_binding": {
+      "environment_option": "MEZAN_MCP_FINANCE_OWNER_BINDING",
+      "exact_json_fields": [
+        "schema_version",
+        "issuer",
+        "subject",
+        "tenant_id",
+        "actor_id",
+        "enabled"
+      ],
+      "requirements": [
+        "schema_version is integer 1; enabled is true",
+        "issuer/subject/tenant_id exactly match configured issuer and authenticated principal",
+        "actor_id equals tenant_id",
+        "live users actor has owner role and is active/nondeleted/nondisabled",
+        "binding JSON at most 4096 characters; identity strings 1..512 characters",
+        "optional mezan_mcp_actor_bindings_v1 row, if present, must match all identities with enabled and finance_read_enabled true"
+      ],
+      "optional_database_row_is_mandatory": false
+    },
+    "oauth_options": {
+      "MEZAN_MCP_OAUTH_ISSUER": "required exact canonical public HTTPS issuer",
+      "MEZAN_MCP_OAUTH_AUDIENCE": "optional; defaults to resource_url()",
+      "MEZAN_MCP_RESOURCE_URL": "optional canonical resource; default public base plus /api/ai/mcp",
+      "MEZAN_MCP_OAUTH_JWKS_URL": "optional; default issuer/.well-known/jwks.json",
+      "MEZAN_MCP_REQUIRED_SCOPE": "default mezan:read",
+      "MEZAN_MCP_TENANT_CLAIM": "default mezan_tenant_id",
+      "algorithms": [
+        "RS256",
+        "ES256"
+      ],
+      "claims_required": [
+        "exp",
+        "iat",
+        "sub"
+      ]
+    },
+    "worker_independence": {
+      "MEZAN_AI_TEAM_WORKER_ENABLED_required": false,
+      "financial_reads_can_work_with_team_worker_disabled": true,
+      "native_demand_worker_is_distinct": true,
+      "executive_dashboard_model_execution": false
+    },
+    "cursor_key": {
+      "option": "JWT_SECRET",
+      "minimum_length_characters": 32,
+      "on_short_or_missing": "record_cursor_key_unavailable (503)",
+      "dedicated_cursor_secret_option_in_A3": null,
+      "oauth_jwks_is_cursor_key_substitute": false,
+      "used_by_eight_decision_tools_or_finance_verifier": false,
+      "rotation_required_for_eight_tool_acceptance": false,
+      "actual_production_length_or_configuration_known": false
+    }
+  },
+  "configuration_values_observed": false,
+  "live_calls_executed": 0,
+  "runtime_acceptance_executed": false,
+  "official_prerequisite": [
+    "separately authorized reviewed-B deployment and a newer visible Deployment Succeeded",
+    "python scripts/production_release_guard.py verify --url https://mezansalla.com succeeds all three internal probes",
+    "exact source9feab1/targetrg5-dbcc/current prepared deployment identity/critical hashes and JSON build-meta MIME checked; lease closes as specified by official protocol"
+  ],
+  "later_commands_only": {
+    "catalogue": "python scripts/verify_amasi_ai_mcp.py https://mezansalla.com/api/ai/mcp --finance",
+    "bounded_read_smoke": "python scripts/verify_amasi_ai_mcp.py https://mezansalla.com/api/ai/mcp --finance --check-data --sku AMS10998 --from-date \"YYYY-MM-DD\" --to-date \"YYYY-MM-DD\"",
+    "bearer_source": "MEZAN_MCP_BEARER_TOKEN; never put bearer in CLI arguments/logs"
+  },
+  "verifier_limit": "--finance verifies all eight descriptors, then only budget monitor and optional one product read; it is not an eight-data-tool or financial-accuracy proof",
+  "native_first_export_acceptance": {
+    "stateful_routes": [
+      "GET /api/operational-balances/workspace/report",
+      "GET /api/operational-balances/workspace/position"
+    ],
+    "authorized_only_after_official_verify3": true,
+    "side_effects": "durable read demand/consumer renewal/wake_read_projections and disposable derived report/model/charge pages; even polling GETs are not a neutral probe",
+    "source_financial_writes_allowed": false,
+    "comparison_screens_can_prepare_derived_read_jobs": true,
+    "sequence": [
+      "Read native finance status first; capture current revision and release without enqueue",
+      "Owner deliberately opens the original workspace report/position with its native scope; if no valid ready result, ordinary demand job runs",
+      "Observe original ready job, then separately verify current finance model/charge generation and current release; optional export failure never becomes ready proof",
+      "Read one exact existing order with native-cost provenance; export missing/stale/capacity remains unknown",
+      "If ready was already cached, no new capture is implied; allow normal native cache expiry/reopen if needed, never delete cache or force financial refresh"
+    ],
+    "original_export_contract": "MEZAN_FINANCE_READ_MODEL_ENABLED + finance flag + active owner binding + actor=owner + original report/position family + current source/release; post-ready finance then charge publish share min(8s,remaining180s)",
+    "derived_collections": [
+      "operational_finance_read_models_v1",
+      "operational_order_charge_models_v1",
+      "operational_order_charge_pages_v1"
+    ],
+    "read_only_status_comparator": "mezan_finance_balances(section=status); inventory status has its own generation",
+    "legacy_reports_not_automatic_capture_route": "GET /api/operational-balances/reports computes directly outside the demand-child capture path"
+  },
+  "all_eight_tool_cases": [
+    {
+      "name": "mezan_ads_budget_monitor",
+      "arguments": {},
+      "native_comparator": "Saved account-hour spend for current Riyadh day, explicit Mezan FX and connected account set",
+      "assertions": [
+        "daily_cap_sar=15000",
+        "automatic_spend_enforcement=false",
+        "unknown_is_zero=false",
+        "missing spend/FX/accounts means complete=false and total/remaining unknown, with known subtotal separate"
+      ]
+    },
+    {
+      "name": "mezan_order_profitability",
+      "arguments": {
+        "order_number": "<EXISTING_CONFIRMED_NATIVE_ORDER>"
+      },
+      "native_comparator": "Owner order detail OrderProfitabilityCard and frozen actual order cost/charge evidence",
+      "assertions": [
+        "canonical revenue and product/variant/component historical cost match for the same basis",
+        "actual fee net+explicit VAT and shipping expense counted once",
+        "named native margin may be known; strict profit/CPA remain unknown for unproved direct/shared expenses/refunds"
+      ]
+    },
+    {
+      "name": "mezan_product_profitability",
+      "arguments": {
+        "period": "custom",
+        "from_date": "<MATCHED_RIYADH_DAY>",
+        "to_date": "<SAME_DAY>",
+        "compare_previous": false,
+        "sku": "AMS10998",
+        "limit": 1
+      },
+      "native_comparator": "Same selected purchased lines/variants and historical cost authority; repeat for all nine SKUs",
+      "assertions": [
+        "catalogue identity is separate from order financial proof",
+        "no order evidence or missing cost remains unknown, not current catalogue cost or zero",
+        "only selected product lines are returned"
+      ]
+    },
+    {
+      "name": "mezan_inventory_availability",
+      "arguments": {
+        "period": "custom",
+        "from_date": "<MATCHED_RIYADH_DAY>",
+        "to_date": "<SAME_DAY>",
+        "compare_previous": false,
+        "sku": "AMS10011",
+        "limit": 1
+      },
+      "native_comparator": "Original operational physical availability view for the same product/variant/location and observation",
+      "assertions": [
+        "separate inventory generation/release/observation age recorded",
+        "physical/reserved/held/available comparison only on matching native scope",
+        "Salla declared quantity/unlimited and display-only labels do not prove physical availability"
+      ]
+    },
+    {
+      "name": "mezan_business_profitability",
+      "arguments": {
+        "period": "custom",
+        "from_date": "<MATCHED_RIYADH_DAY>",
+        "to_date": "<SAME_DAY>",
+        "compare_previous": false
+      },
+      "native_comparator": "Native same-period order cohort, payroll/recurring accrual components and period account-hour advertising totals",
+      "assertions": [
+        "ads period total subtracted once; no re-subtraction of saved order allocations",
+        "shared expenses not silently allocated to products",
+        "net_profit_sar/forecast/experiment budget stay null under current contract"
+      ]
+    },
+    {
+      "name": "mezan_campaign_profitability",
+      "arguments": {
+        "period": "custom",
+        "from_date": "<MATCHED_RIYADH_DAY>",
+        "to_date": "<SAME_DAY>",
+        "compare_previous": false,
+        "platform": "<CONNECTED_PLATFORM>",
+        "account_id": "<NATIVE_ACCOUNT>",
+        "campaign_id": "<NATIVE_CAMPAIGN>",
+        "level": "campaign",
+        "limit": 1
+      },
+      "native_comparator": "Original campaign view with the exact account/campaign/dates and separated platform versus Salla attribution",
+      "assertions": [
+        "platform metrics not equated with Salla orders/revenue",
+        "one owning attribution per order across platforms; ambiguity/unattributed explicit",
+        "native cost/exVAT/FX basis and missing source coverage disclosed"
+      ]
+    },
+    {
+      "name": "mezan_ads_decision_dashboard",
+      "arguments": {
+        "period": "custom",
+        "from_date": "<MATCHED_RIYADH_DAY>",
+        "to_date": "<SAME_DAY>",
+        "compare_previous": false,
+        "limit": 1
+      },
+      "native_comparator": "Details already accepted above, identical chosen period/cohort",
+      "assertions": [
+        "summary values/links/gaps match detail tools",
+        "no scale readiness from missing profit/attribution/inventory/spend proof"
+      ]
+    },
+    {
+      "name": "mezan_ai_executive_dashboard",
+      "arguments": {
+        "period": "custom",
+        "from_date": "<MATCHED_RIYADH_DAY>",
+        "to_date": "<SAME_DAY>",
+        "compare_previous": false,
+        "limit": 1
+      },
+      "native_comparator": "Saved financial/ads/inventory/team status; its extra built-in period windows are separately disclosed",
+      "assertions": [
+        "read-only status, current release, null unknown net/forecast/available experiment budget",
+        "team records are not a heartbeat; worker activation not required",
+        "capacity error remains blocked evidence; no row/byte/time limit raised"
+      ]
+    }
+  ],
+  "nine_products": [
+    {
+      "sku": "AMS10998",
+      "cached_product_ids": [
+        "458846001"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS13367",
+      "cached_product_ids": [
+        "2111081193"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS13324",
+      "cached_product_ids": [
+        "700752548"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS11911",
+      "cached_product_ids": [
+        "857133413"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS11509",
+      "cached_product_ids": [
+        "669955132"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS13326",
+      "cached_product_ids": [
+        "610263299"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS13368",
+      "cached_product_ids": [
+        "1123310801"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "201",
+      "cached_product_ids": [
+        "1824209322"
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "prior_catalogue_only": true,
+      "native_financial_ui_matched": false
+    },
+    {
+      "sku": "AMS10011",
+      "cached_product_ids": [
+        "1526914315"
+      ],
+      "replaces": "AMS13354",
+      "owner_replacement_authorized": true,
+      "variants": [
+        {
+          "variant_id": "1667313558",
+          "label": "فضي",
+          "option_value_ids": [
+            746273154
+          ]
+        },
+        {
+          "variant_id": "1028542103",
+          "label": "ذهبي",
+          "option_value_ids": [
+            2118146179
+          ]
+        }
+      ],
+      "initial_financial_acceptance": "pending_after_official_verify3",
+      "cached_salla_quantities_are_not_financial_or_physical_proof": true,
+      "native_financial_ui_matched": false
+    }
+  ],
+  "financial_comparison_rules": [
+    "Use the same existing confirmed order/variant/quantity/options and historical revision/current source binding; never create an order just for acceptance",
+    "Use a matched inclusive Riyadh historical day ending no later than yesterday where possible; pin returned revision/as_of and re-read if it changes",
+    "Compare canonical revenue_sar, explicit sales VAT and exVAT separately; native order UI uses gross order total and may use estimates/settings",
+    "MCP native margin reuses summarize_order_profitability then removes explicit sales VAT; compare margin only when the underlying historical product/shipping/payment inputs agree",
+    "Explicit zero VAT is different from absent VAT; fee net+VAT and shipping expense/recoverable VAT kept separate; do not count cost leaves twice",
+    "Native current catalogue/current profitability estimates and configured charges cannot fill missing historical actual charges in MCP",
+    "Business net_profit_sar is deliberately null in current code; known contribution margin is not final net/CPA/cash collected",
+    "Saved attribution allocation, platform conversion metrics, refunds/cancellations, payroll/fixed accrual and daily media spend are distinct scopes",
+    "Compare amounts in halalas on identical scope; formatting alone is not a discrepancy, and scope mismatches must not be hidden by loose tolerances",
+    "Preserve PII-free acceptance receipts: release, source revision, SKU/variant alias, period, component proof scope and gaps; do not commit customer names/phones/raw provider/files/journal refs"
+  ],
+  "product_acceptance_outcomes": [
+    "matched_and_native_financial_components_compared",
+    "catalogue_only_no_eligible_historical_order: read functionality may pass but product financial acceptance remains pending",
+    "unknown_native_cost_or_inventory_gap: preserve null, no source repair or zero substitution",
+    "scope_or_revision_mismatch: comparison pending until like-for-like evidence exists"
+  ],
+  "discovery_sequence": [
+    "Actual deployed tools/list must contain all eight selected canonical names with their exact expected scopes/effects and no duplicate names; other tool groups may also be present.",
+    "Execute all eight bounded tools explicitly, not only the verifier smoke subset",
+    "Then inspect actual ChatGPT connected-tool inventory for the same eight canonical service tools (allowing connector namespace prefixes) and invoke a harmless selected read through that connector; endpoint catalogue alone does not prove connector discovery.",
+    "If connector cache is stale use the ordinary owner-controlled connection refresh, without widening scopes or activating workers/providers"
+  ],
+  "prohibited_during_acceptance": [
+    "POST /operational-balances/refresh or re-reconciliation/import/backfill/reprice/save",
+    "source financial/order/cost/inventory/reservation/ERP writes",
+    "AI team worker/model/advertising authority/provider spending activation",
+    "force-delete cache or raise resource/row/byte/page/time limits",
+    "synthetic order, guessed historical cost, Salla zero-cost substitution",
+    "treat raw catalogue/label/Salla quantity as physical stock or actual profit"
+  ],
+  "native_screen_sources": {
+    "backend/order_profitability_summary.py": {
+      "A4_blob": "6e5335ba265072216f41e17ee28f693d507b3aa3",
+      "A4_sha256": "3b40dc28fbec05891ee460cb0306f1bf346760ed0769396f6a24de2a30672103"
+    },
+    "backend/order_engine/routes.py": {
+      "A4_blob": "c70b0a936f817f72827d1626a0dd376ffa211de8",
+      "A4_sha256": "8bed39c61b9d4d6f4d9953b186e57116a319adedefd568f1539a3f1dc69b3847"
+    },
+    "backend/order_cost_authority.py": {
+      "A4_blob": "8710aa4a3296b6bfb7f913b9fcfa87167a22ca51",
+      "A4_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1"
+    },
+    "frontend/src/components/orders/OrderProfitabilityCard.jsx": {
+      "A4_blob": "f96921fefe348650d5bdf7b45be6cd316408cd39",
+      "A4_sha256": "266ddac02d637ba106aa29e6b25414e19c4cfdaf9ddcba75fed88d424e809d17"
+    },
+    "frontend/src/pages/operational/api.js": {
+      "A4_blob": "1ab1b8c4ebdddfbfe8abd48a27636ab1f6410dd2",
+      "A4_sha256": "4eb0be374238c0d3fdb6edb20a1b0540e14a13378327c1ac52d0fa507cebae9c"
+    },
+    "backend/operational_inventory_projection.py": {
+      "A4_blob": "18852c40d34a240cbba4e7ec4c11c80b17f69de8",
+      "A4_sha256": "fa0d102e31d325556be2acc528ff9b98d3918223b6eff0f5892ef70017c8a8de"
+    },
+    "frontend/src/pages/operational/InventoryAvailability.jsx": {
+      "A4_blob": "5aa0da09912ded18e881cd56c5aaeddf0edd4a24",
+      "A4_sha256": "257f25ca85ee45c3b29a24e6af25b6dfdd94137cbffcd2ec211675af4c2f4e4d"
+    },
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json": {
+      "A4_blob": "ff3beeb0cf6c57c2b04c3f823af769cd5070cb1d",
+      "A4_sha256": "8a4eaf1e3153b9b4866dccbe0dd36d694ae8e86cf154c773519614ccdf85c648"
+    }
+  },
+  "previous_evidence_preservation": {
+    "original_SHA256_json_sha256": "af317ab577857cbb9bb4365a874b646e9ad9da278a8267eac192c537ae8967e2",
+    "all_original_files_verified": 41,
+    "candidate_summary_or_prior_evidence_modified": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "new_files": {
+    "POST-DEPLOY-A4-SOURCE-EQUIVALENCE.json": "3db788403e1c906f8f7a55108b277b1b688521f6560b55d47c4131c9a7ed795a",
+    "POST-DEPLOY-A4-ACCEPTANCE.json": "747f21400a81f7984b0bab22542aa878532bb7e8887e6a0dad89576c10eb96bf",
+    "POST-DEPLOY-A4-ACCEPTANCE.md": "4492c9aed1313d53613885703c814ee6c18e9c00c72e84e3b94b4c807e6a77db"
+  },
+  "previous_evidence_count_verified": 41,
+  "previous_manifest_unchanged_sha256": "af317ab577857cbb9bb4365a874b646e9ad9da278a8267eac192c537ae8967e2"
+}

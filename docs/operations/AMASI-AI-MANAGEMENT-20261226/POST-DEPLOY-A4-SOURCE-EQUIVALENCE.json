@@ -1,0 +1,280 @@
+{
+  "kind": "immutable_source_equivalence_not_runtime_acceptance",
+  "A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+  "A4": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+  "old_map_json_sha256": "58df36c7d37f36665e63d3537bb8894fe13d60a4b61ee02d5efc8f84a190c5ed",
+  "count": 22,
+  "equivalent_count": 22,
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "A3_blob": "8b2042ed49d2d93778cbdf7e09f79dcf73205908",
+      "A4_blob": "8b2042ed49d2d93778cbdf7e09f79dcf73205908",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "df5fcb55fb35bc7cb372c35dd3a8a6ff1d922708c6657982dc2f046b1a0b96c8",
+      "A4_sha256": "df5fcb55fb35bc7cb372c35dd3a8a6ff1d922708c6657982dc2f046b1a0b96c8",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "A3_blob": "018c22ab41082e60fe5270c60af0de71d21d9184",
+      "A4_blob": "018c22ab41082e60fe5270c60af0de71d21d9184",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "23001a4ca7a067283c5ef9279f0d8c51a2bae9cc85e801e06c1afcd2b78b813a",
+      "A4_sha256": "23001a4ca7a067283c5ef9279f0d8c51a2bae9cc85e801e06c1afcd2b78b813a",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "A3_blob": "fc2fa11496b2a27747673f0e7f33e03b56e65704",
+      "A4_blob": "fc2fa11496b2a27747673f0e7f33e03b56e65704",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "213f93ec2d197e463bcfb485ba0830311e7a863ba318b24e42fe5f5b0df1e4bc",
+      "A4_sha256": "213f93ec2d197e463bcfb485ba0830311e7a863ba318b24e42fe5f5b0df1e4bc",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "A3_blob": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+      "A4_blob": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "A4_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/finance_stream.py",
+      "A3_blob": "088c0c008532f07ec5c298d2de501994c9eab9f5",
+      "A4_blob": "088c0c008532f07ec5c298d2de501994c9eab9f5",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "56202643b2e831c38349539171ae59e170bdf470dd372ddeefce6e80a729c023",
+      "A4_sha256": "56202643b2e831c38349539171ae59e170bdf470dd372ddeefce6e80a729c023",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "A3_blob": "dc4e9f14a1947e6be52b99475b72c2afe95cf6db",
+      "A4_blob": "dc4e9f14a1947e6be52b99475b72c2afe95cf6db",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214",
+      "A4_sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/security.py",
+      "A3_blob": "98ad6c20d9857cc14a09178d51a4df0923c2c6ea",
+      "A4_blob": "98ad6c20d9857cc14a09178d51a4df0923c2c6ea",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "bd7aa620bcdbe7426e45e9a0600bd248d8e4e9791c5a334762398c94fc4f5aea",
+      "A4_sha256": "bd7aa620bcdbe7426e45e9a0600bd248d8e4e9791c5a334762398c94fc4f5aea",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "A3_blob": "2c7a4c42f217e374475208eb7b0880ed55ff6a9b",
+      "A4_blob": "2c7a4c42f217e374475208eb7b0880ed55ff6a9b",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd",
+      "A4_sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "A3_blob": "abfc52d8996a9847f1e3d08791b67cc463cc92bd",
+      "A4_blob": "abfc52d8996a9847f1e3d08791b67cc463cc92bd",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "917dd131612a1f8feff4db33b99199a5fe273660cb894e82a99dcb0a6c1c664e",
+      "A4_sha256": "917dd131612a1f8feff4db33b99199a5fe273660cb894e82a99dcb0a6c1c664e",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_order_cost_evidence.py",
+      "A3_blob": "b0009154f4fa08d9861801bc100d162e562f99a0",
+      "A4_blob": "b0009154f4fa08d9861801bc100d162e562f99a0",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "ff13e0b0be7ec31713aed9d4d1e185c224add362fda5d692684a70c936b75aee",
+      "A4_sha256": "ff13e0b0be7ec31713aed9d4d1e185c224add362fda5d692684a70c936b75aee",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "A3_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "A4_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "A4_sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/operational_finance_native_export.py",
+      "A3_blob": "beeb63ef863dd22647ef8b9eadb8d443334593ee",
+      "A4_blob": "beeb63ef863dd22647ef8b9eadb8d443334593ee",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "d3b02e7065fee30e7684a7017ac1e2c3d8102f4891800ad29f11faac8be359ba",
+      "A4_sha256": "d3b02e7065fee30e7684a7017ac1e2c3d8102f4891800ad29f11faac8be359ba",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/operational_finance_read_model.py",
+      "A3_blob": "fa683f7a5ae41a1346a0f384fa1c99651d6f0e1e",
+      "A4_blob": "fa683f7a5ae41a1346a0f384fa1c99651d6f0e1e",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "5b8635a26899ba6137fe3b85a00aade1cee6f1018ed8688a7b157e38316eb293",
+      "A4_sha256": "5b8635a26899ba6137fe3b85a00aade1cee6f1018ed8688a7b157e38316eb293",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/operational_order_charge_export.py",
+      "A3_blob": "465962b3b7af78c31ac1dee5d7a8b6bfd5ede5bf",
+      "A4_blob": "465962b3b7af78c31ac1dee5d7a8b6bfd5ede5bf",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "36cfdbbd91f310d14863598e194029d7264e778450f3d450d2c1abe51bb11464",
+      "A4_sha256": "36cfdbbd91f310d14863598e194029d7264e778450f3d450d2c1abe51bb11464",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/operational_workspace_demand_routes.py",
+      "A3_blob": "14c7a19dba4d33bd87b7e87c417cb9b9c6455c50",
+      "A4_blob": "14c7a19dba4d33bd87b7e87c417cb9b9c6455c50",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "26fa716855b79f0203fcc98e15167ba39595a4dd186c4fe8a6552b058f767b91",
+      "A4_sha256": "26fa716855b79f0203fcc98e15167ba39595a4dd186c4fe8a6552b058f767b91",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/operational_workspace_read_builders.py",
+      "A3_blob": "cb1d1d688ca1dc05f26efc9e3925bfecf444480e",
+      "A4_blob": "cb1d1d688ca1dc05f26efc9e3925bfecf444480e",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "903281d5cdbabaf1e8acd4936feeab0362b4120083c57fb659d9ae30cdcfa067",
+      "A4_sha256": "903281d5cdbabaf1e8acd4936feeab0362b4120083c57fb659d9ae30cdcfa067",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/operational_balance_routes.py",
+      "A3_blob": "44f463016af1b9af682191d07dbb276b6fdd473a",
+      "A4_blob": "44f463016af1b9af682191d07dbb276b6fdd473a",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "244f6b19732cdd04c05267887b876b003fde9741ae69ebc641d5ef56283d7238",
+      "A4_sha256": "244f6b19732cdd04c05267887b876b003fde9741ae69ebc641d5ef56283d7238",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/demand_read_jobs.py",
+      "A3_blob": "e55ad2f3cecc9183a26c5821d15e2a24ccbdbc4b",
+      "A4_blob": "e55ad2f3cecc9183a26c5821d15e2a24ccbdbc4b",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "819e25b43fe0017a0441fcb81d694523368fcfc5978ca1ba8d7686294a2d119e",
+      "A4_sha256": "819e25b43fe0017a0441fcb81d694523368fcfc5978ca1ba8d7686294a2d119e",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "A3_blob": "01823faedcdbc86dc3273538b3e071b3a03e5e5d",
+      "A4_blob": "01823faedcdbc86dc3273538b3e071b3a03e5e5d",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "b663a0fffe467a0a51c2bda9b3473f5ab579b914a05cfc42ce299134512b9f9e",
+      "A4_sha256": "b663a0fffe467a0a51c2bda9b3473f5ab579b914a05cfc42ce299134512b9f9e",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "backend/background_worker_runner.py",
+      "A3_blob": "24cbd585a6940d23ae41e88aa8a8c90bbc658fca",
+      "A4_blob": "24cbd585a6940d23ae41e88aa8a8c90bbc658fca",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+      "A4_sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "scripts/verify_amasi_ai_mcp.py",
+      "A3_blob": "5043513a79996cfbd126f4ac90125705b71c8b9f",
+      "A4_blob": "5043513a79996cfbd126f4ac90125705b71c8b9f",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "f6b32e698c261986b0cf85ffa18abd2e77cee81b03626013254b01f68b4c0e51",
+      "A4_sha256": "f6b32e698c261986b0cf85ffa18abd2e77cee81b03626013254b01f68b4c0e51",
+      "Git_content_blob_mode_equal": true
+    },
+    {
+      "path": "scripts/verify_mezan_mcp_gateway.py",
+      "A3_blob": "4fdaa8941fb0db75523ec11388072ca54b540c67",
+      "A4_blob": "4fdaa8941fb0db75523ec11388072ca54b540c67",
+      "A3_mode": "100644",
+      "A4_mode": "100644",
+      "A3_sha256": "c04afc4dd916f30cfa751c572705012af219bc6d2e678135e0420a0771520c18",
+      "A4_sha256": "c04afc4dd916f30cfa751c572705012af219bc6d2e678135e0420a0771520c18",
+      "Git_content_blob_mode_equal": true
+    }
+  ],
+  "A3_to_A4_other_paths": [
+    "M\tbackend/operational_inventory_projection.py",
+    "M\tbackend/tests/test_amasi_ai_scope_profile.py",
+    "M\tbackend/tests/test_operational_balance_inventory_projection.py",
+    "A\tbackend/tests/test_stock_display_only.py",
+    "M\tdocs/operations/AMASI-AI-MANAGEMENT-20261226/CI-BASELINE.md",
+    "M\tdocs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+    "M\tdocs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+    "M\tfrontend/src/components/inventory/suite/InventoryProjectionViews.jsx",
+    "M\tfrontend/src/pages/operational/InventoryAvailability.jsx",
+    "M\tfrontend/src/pages/operational/InventoryAvailability.test.jsx",
+    "M\trelease/release-intent-v5.json",
+    "M\tscripts/amasi_ai_scope_profile.py"
+  ],
+  "additional_A4_comparison_sources": {
+    "backend/order_profitability_summary.py": {
+      "A4_blob": "6e5335ba265072216f41e17ee28f693d507b3aa3",
+      "A4_sha256": "3b40dc28fbec05891ee460cb0306f1bf346760ed0769396f6a24de2a30672103"
+    },
+    "backend/order_engine/routes.py": {
+      "A4_blob": "c70b0a936f817f72827d1626a0dd376ffa211de8",
+      "A4_sha256": "8bed39c61b9d4d6f4d9953b186e57116a319adedefd568f1539a3f1dc69b3847"
+    },
+    "backend/order_cost_authority.py": {
+      "A4_blob": "8710aa4a3296b6bfb7f913b9fcfa87167a22ca51",
+      "A4_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1"
+    },
+    "frontend/src/components/orders/OrderProfitabilityCard.jsx": {
+      "A4_blob": "f96921fefe348650d5bdf7b45be6cd316408cd39",
+      "A4_sha256": "266ddac02d637ba106aa29e6b25414e19c4cfdaf9ddcba75fed88d424e809d17"
+    },
+    "frontend/src/pages/operational/api.js": {
+      "A4_blob": "1ab1b8c4ebdddfbfe8abd48a27636ab1f6410dd2",
+      "A4_sha256": "4eb0be374238c0d3fdb6edb20a1b0540e14a13378327c1ac52d0fa507cebae9c"
+    },
+    "backend/operational_inventory_projection.py": {
+      "A4_blob": "18852c40d34a240cbba4e7ec4c11c80b17f69de8",
+      "A4_sha256": "fa0d102e31d325556be2acc528ff9b98d3918223b6eff0f5892ef70017c8a8de"
+    },
+    "frontend/src/pages/operational/InventoryAvailability.jsx": {
+      "A4_blob": "5aa0da09912ded18e881cd56c5aaeddf0edd4a24",
+      "A4_sha256": "257f25ca85ee45c3b29a24e6af25b6dfdd94137cbffcd2ec211675af4c2f4e4d"
+    },
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json": {
+      "A4_blob": "ff3beeb0cf6c57c2b04c3f823af769cd5070cb1d",
+      "A4_sha256": "8a4eaf1e3153b9b4866dccbe0dd36d694ae8e86cf154c773519614ccdf85c648"
+    }
+  },
+  "interpretation": "No procedure/flag/scope/owner/export/tool/cursor delta in the 22 map files. Native inventory display/projection and frontend changes outside them still require new-release acceptance; source equivalence is not production/configuration/runtime proof."
+}
