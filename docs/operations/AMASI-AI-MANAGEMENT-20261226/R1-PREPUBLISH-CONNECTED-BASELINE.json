@@ -1,0 +1,73 @@
+{
+  "observed_utc": "2026-12-26T21:10:54.007Z",
+  "scope": "read_only_connected_Mezan_prepublication_baseline;not_task_publication_or_official_verify3",
+  "calls": {
+    "balances": {
+      "read_only": true,
+      "source_revision": 18818,
+      "current_for_revision": false,
+      "update_state": "failed",
+      "last_error_code": "finance_mcp_capacity_exceeded",
+      "capacity_failure": {
+        "reason": "paged_root_bytes",
+        "actual": 199179355,
+        "limit": 33554432
+      },
+      "capacity_report_roots": {
+        "paged_root_bytes": 86249284,
+        "paged_leaf_count": 330,
+        "excluded_history_bytes": 112930071,
+        "excluded_history_leaves": 431
+      },
+      "source_as_of": null,
+      "data_complete": null,
+      "release": {
+        "source_git_sha": "0d198a53e8742841518f9b9cf0170afa2131f266",
+        "release_id": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T20:59:37.553495+00:00"
+      }
+    },
+    "manifest": {
+      "read_only": true,
+      "revision": 18818,
+      "native_logical_state_verified": false,
+      "native_read_scope": {
+        "kind": "storage_manifest",
+        "paths": [],
+        "selected_content_verified": false,
+        "complete_aggregate": false
+      },
+      "stored_as_of": "2026-12-26T20:54:39.600046+00:00",
+      "release": {
+        "source_git_sha": "0d198a53e8742841518f9b9cf0170afa2131f266",
+        "release_id": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T20:35:08.768673+00:00"
+      }
+    },
+    "inventory": {
+      "read_only": true,
+      "snapshot_generation": null,
+      "snapshot_complete": false,
+      "observation_complete": false,
+      "update_state": "failed",
+      "last_error_code": "finance_mcp_inventory_source_capacity",
+      "data_complete": null,
+      "release": {
+        "source_git_sha": "0d198a53e8742841518f9b9cf0170afa2131f266",
+        "release_id": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-26T20:59:37.553495+00:00"
+      }
+    }
+  },
+  "stateful_report_calls": 0,
+  "financial_source_writes": 0,
+  "advertising_writes": 0,
+  "new_eight_financial_tools_in_this_chat_inventory": [],
+  "next": "After approved verified deployment9feab/rg5-dbcc and officialverify3, ordinary new owner report/native export and actual eight-tool/ChatGPT acceptance; never raise capacity limits or treat null as zero."
+}

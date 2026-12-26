@@ -136,7 +136,7 @@
   "next_safe_action": "Observe all original B4 CI on6c661333 and actual Host20.20.2+24.19.0 clean-clone adapter runs. Do not change A4/B4. After successful complete B rollup and fresh production14ff/app inactive checks, authorized non-squash merge with treeB and ancestorA4; preserve unrelated /app files, run native governed rehearsal before lease, prepare/prepublish, single publish, explicit newer Deployment Succeeded +official verify3. Then ordinary native report export and8financial tools/nineproduct ChatGPT acceptance. R2 independent/not activated.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "d022f393debd779dacef99c590eaaebfa94c7f3c",
+  "last_remote_checkpoint": "fdfc24c6649a368b3ad59fe4b3ebddeab3fc8567",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:09:06.412374+00:00",
+  "recorded_utc": "2026-12-26T21:11:15.845508+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
     "state": "B4_PUSHED_FRESH_ORIGINAL_CI_RUNNING;ACTUAL_CLEANCLONE20_24_REQUIRED",
@@ -1142,5 +1142,30 @@
   },
   "release_candidate_deployment": "6c6613330906ceeaf68631d02439695115f66d60",
   "release_candidate_deployment_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
-  "release_handoff_A3_historical_document": "RELEASE-HANDOFF-B.md"
+  "release_handoff_A3_historical_document": "RELEASE-HANDOFF-B.md",
+  "prepublication_connected_baseline": {
+    "document": "R1-PREPUBLISH-CONNECTED-BASELINE.json",
+    "sha256": "611dc538ddcfe8148acd77c23578077175008cb3a3f3999193f81a0027d67e6e",
+    "revision": 18818,
+    "state": "CURRENT_PRODUCTION_CAPACITY_ERRORS_CONFIRMED_READ_ONLY",
+    "balances": {
+      "current_for_revision": false,
+      "error": "finance_mcp_capacity_exceeded",
+      "actual_root_bytes": 199179355,
+      "limit": 33554432,
+      "report_root_bytes": 86249284,
+      "excluded_history_bytes": 112930071
+    },
+    "inventory": {
+      "snapshot_generation": null,
+      "error": "finance_mcp_inventory_source_capacity"
+    },
+    "new_eight_tool_names_in_chat_inventory": 0,
+    "observed_running_source": "0d198a53e8742841518f9b9cf0170afa2131f266",
+    "observed_running_release": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+    "official_task_verification": false,
+    "stateful_report_calls": 0,
+    "financial_source_writes": 0,
+    "advertising_writes": 0
+  }
 }
