@@ -136,7 +136,7 @@
   "next_safe_action": "Observe all original B4 CI on6c661333 and actual Host20.20.2+24.19.0 clean-clone adapter runs. Do not change A4/B4. After successful complete B rollup and fresh production14ff/app inactive checks, authorized non-squash merge with treeB and ancestorA4; preserve unrelated /app files, run native governed rehearsal before lease, prepare/prepublish, single publish, explicit newer Deployment Succeeded +official verify3. Then ordinary native report export and8financial tools/nineproduct ChatGPT acceptance. R2 independent/not activated.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "dfa7eb3a2293f090846d38e563295382b2d25519",
+  "last_remote_checkpoint": "c29fe1f298ad80c76f9bf85eb323edf8ff3d97c6",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:15:49.906073+00:00",
+  "recorded_utc": "2026-12-26T21:19:06.408526+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
     "state": "B4_PUSHED_FRESH_ORIGINAL_CI_RUNNING;ACTUAL_CLEANCLONE20_24_REQUIRED",
@@ -745,7 +745,32 @@
       "eligibility": 52008841427
     },
     "evidence_folder": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-6c6613-20261226",
-    "reviewers_including_lead": 4
+    "reviewers_including_lead": 4,
+    "rollup_snapshot": {
+      "total": 78,
+      "success": 71,
+      "conditional_skipped": 2,
+      "transient_CodeQL_aggregate_neutral": 1,
+      "in_progress": 4,
+      "remaining": [
+        "Operational Backend160806180632",
+        "Eligibility160806183714",
+        "Review160806180024",
+        "QL Python160806181344 then aggregate160807586814"
+      ]
+    },
+    "actual_B_cleanclone": {
+      "state": "BOTH_EXECUTED_SUCCESS_FINAL_AGENT_REPORT_PENDING",
+      "hosts": [
+        "20.20.2",
+        "24.19.0"
+      ],
+      "governed_node": "22.23.2",
+      "yarn": "1.22.22",
+      "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "runtime_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "route_MIME_JSON_and_isolated_backend": "agent checked fresh artifacts"
+    }
   },
   "postdeploy_acceptance_map": {
     "state": "A4_SOURCE_ONLY_NOT_LIVE_ACCEPTED",
@@ -795,7 +820,7 @@
     "branch": "codex/amasi-ai-management-r2-20261226",
     "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
-    "state": "R2_B4_RECONCILIATION_STRUCTURALLY_VERIFIED_WIP_PUSHED;NATIVE_INTEGRATION_TESTS_PENDING",
+    "state": "R2_B4_RECONCILED_AND_NATIVE_200_PASS_WIP_PUSHED;INDEPENDENT_BOUNDARY_REVIEW_PENDING",
     "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
     "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
     "source_changes_so_far": true,
@@ -836,7 +861,7 @@
       "live_provider_queries": 0,
       "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
     },
-    "remote_head": "c232ad9541017c77d39de5808678971488445f28",
+    "remote_head": "4ac6a873ccb9e6be6fbc0bc4db839cf716c120f6",
     "scope_tests": 51,
     "public_task_ID_bug": {
       "native_reproduced": true,
@@ -880,12 +905,25 @@
       "R2_seven_code_paths_exact_54765": true,
       "all_other_source_and_intent_paths_exact_B4": true,
       "not_release_candidate": true,
-      "integration_tests": "PENDING",
+      "integration_tests": "PASS_200_ORIGINAL_CASES_ZERO_SKIPS",
       "R1_modified": false,
       "production_or_app_or_lease_or_publish": false,
       "record_sha256": "eaab0e0b4142f5ec5f27536c18bf207ca3361b5cead67ed09ec1040177b61373",
       "native_test_plan": "Original runtime/team/plans/worker85, Google exposure64, literal scope51; all local disposable Mongo /MockTransport. No test changes or CI rerun.",
-      "final_R1_production_commit_still_required_before_R2_freeze": true
+      "final_R1_production_commit_still_required_before_R2_freeze": true,
+      "native_integration_result": {
+        "head_tested": "c232ad9541017c77d39de5808678971488445f28",
+        "native_tests": 200,
+        "seconds": 56.35,
+        "failures_errors_skips": 0,
+        "result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+        "junit_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+        "log_sha256": "2f5d0b5e7a6b0441b9aba27c460780862f39e4832e07845a3e65b1180047780c",
+        "document_in_R2": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+        "later_commit_docs_only": true,
+        "native_Mongo_and_mock_only": true
+      },
+      "independent_boundary_review": "assigned accounting_map after B report; no retest or source edits"
     }
   },
   "approved_frontend_dependency_upgrade": {
