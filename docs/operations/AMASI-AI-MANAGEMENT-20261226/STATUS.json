@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_R1_REVIEWED_A3_B_ALL_REQUIRED_CI_PASS;SEPARATE_PUBLICATION_APPROVAL_REQUIRED;R2_INDEPENDENT_IMPLEMENTATION",
+  "status": "R1_OWNER_PUBLISH_APPROVED;PRODUCTION_ADVANCED14FF;SOURCE_RECONCILIATION_AND_FRESH_CI_REQUIRED;R2_VERIFIED_WIP_PRESERVED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Obtain separately authorized publication for exact reviewed B/sourceA3 per AGENTS. Inspect inactive shared /app guard and resolve current platform publishing state before any workspace mutation or rehearsal. No source edits to A3/B; R2 remains an independent WIP.",
+  "next_safe_action": "Fix and verify only required lean stock-display catalog fields in R1next using original Mongo helpers; preserve PR2573 display and A3 hold/cost/authority behavior and all source records. Commit new source and run original full CI/governed candidate before new intent-only B. Do not deploy old dfecc over advanced14ff. User publish authorization recorded; before app/rehearsal inspect inactive guard and resolve existing publishing state. Independently finish R2 public-task-ID microfix with its own tests/checkpoint; no R2 activation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "c902f7501363c509ec1407638395984d44b70639",
+  "last_remote_checkpoint": "139d202e00fb40d7d8044a2744c2950612b4bb36",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -698,9 +698,9 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T20:18:50.137679+00:00",
+  "recorded_utc": "2026-12-26T20:28:25.690261+00:00",
   "reviewed_intent_B": {
-    "state": "FROZEN_PUSHED_CLEAN;ALL_78_REQUIRED_CHECKS_TERMINAL;SEPARATE_PUBLICATION_APPROVAL_PENDING",
+    "state": "ALL_78_CI_PASSED_BUT_SUPERSEDED_FOR_DEPLOYMENT_BY_PRODUCTION14FF;PRESERVED_IMMUTABLE",
     "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
     "parent": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
@@ -787,7 +787,7 @@
     "branch": "codex/amasi-ai-management-r2-20261226",
     "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
-    "state": "ISOLATED_WIP_IMPLEMENTATION;R1_IMMUTABLE;NO_PRODUCTION_ACTIVATION",
+    "state": "VERIFIED_WIP_PUSHED;SEPARATE_PUBLIC_TASK_ID_BUG_FOLLOWUP_STARTING",
     "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
     "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
     "source_changes_so_far": true,
@@ -808,11 +808,13 @@
       "finding": "Native deadline HTTPException503 was terminal; only two exact native timeout codes are eligible for existing retry policy",
       "red": "2 failed assertions with original native deadline code/status and genuine Mongo; unchanged runtime hash verified",
       "focused_green": "18passed;22deselected for focused scope only",
-      "full_runtime_team_plans_worker": "64passed+1test-identity lookup failure under investigation; not green or ready yet",
-      "no_worker_activation": true
+      "full_runtime_team_plans_worker": "65passed0failures/errors/skips41.11s;fixture lookup corrected using trusted nativeID with explicit sanitizer mapping; original first failure retained",
+      "no_worker_activation": true,
+      "freeze_sha256": "c42954f5f5ba4fff7eca4256bb1156fe7bd73e9d518cb1f0467a7c2834a1c8ca",
+      "independent_classifier_cases": 29
     },
     "google_exposure": {
-      "state": "missing-feature red then bounded native-client reader implementation",
+      "state": "LOCAL_VERIFIED_NATIVE_CLIENT_DIAGNOSTIC_PRESERVED",
       "semantics": "billable_media_lifetime_upper_bound for qualified CUSTOM_PERIOD only; not daily delivery/tax/FX/global proof",
       "authority_eligible": false,
       "no_collector_hook_or_source_ledger_or_provider_write": true,
@@ -820,7 +822,19 @@
       "source_docs": [
         "https://support.google.com/google-ads/answer/10486938/about-campaign-total-budgets",
         "https://developers.google.com/google-ads/api/docs/campaigns/budgets/create-budgets"
-      ]
+      ],
+      "tests_original_conftest": 64,
+      "tests_with_native_client": 88,
+      "live_provider_queries": 0,
+      "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
+    },
+    "remote_head": "97615bacbae6728f9ef2e1b050d92c84a5402e2f",
+    "scope_tests": 51,
+    "public_task_ID_bug": {
+      "native_reproduced": true,
+      "issue": "generic sanitizer masks some generated opaque hashes and breaks public lookup",
+      "fix_in_97615bac": false,
+      "followup_scope": "public_task serialization only; no global sanitizer or authorization change; separate red/native test required"
     }
   },
   "approved_frontend_dependency_upgrade": {
@@ -838,5 +852,36 @@
     "qoyod_network_access": false,
     "release_identity_not_returned": true,
     "official_release_verification": false
+  },
+  "publication_authorization": {
+    "owner_answer": "yes,merge,publish,verify",
+    "requested_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "recorded_utc": "2026-12-26T20:28:25.690261+00:00",
+    "production_advance_before_any_task_merge": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "current_action": "preserve existing stock display; build and verify new R1 source/intent on current production before any publication",
+    "R2_not_part_of_publication": true,
+    "no_production_merge_app_lease_preview_or_publish_by_task": true
+  },
+  "R1_next_source_reconciliation": {
+    "branch": "codex/amasi-ai-management-r1-next-20261226",
+    "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r1-next-20261226/AMASI-SA",
+    "remote_WIP": "982cf9eb602b134c20f6b57e70d9cfad09ac4d05",
+    "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "production_PR": 2573,
+    "source_A3_port_from9263": true,
+    "ported_paths": 93,
+    "patch_sha256": "f0c5122892d57c6f0ae6ec285ff0b0cf6784e091bf0cd14589dbf77ffc6ba810",
+    "apply_three_way_clean": true,
+    "intent_inherited14ff_unchanged": true,
+    "pending_native_integration_gap": "lean columns omit native stock-display image and preparation catalog fields",
+    "native_red_tests": 2,
+    "red_authority_assertions_passed": "product10/2/8,component4/1/3,ready100,warnings[],all collections unchanged inside snapshot",
+    "projection_before_fix_windows_sha256": "26a28821e492edd8044fe58c1fd54def1ea8c22e56b3f94cb1175e926b2f1555",
+    "protected_review_sha256": "9a5607d7252d696bf1ec10b2c8a1a437f20d0fa371030d31c037c221b3323167",
+    "native_financial_paths_preserved": 15,
+    "dependency_Pillow_security_paths_preserved": 61,
+    "R2_exposure_or_retry_delta_included": false,
+    "new_candidate_or_lease_created": false
   }
 }
