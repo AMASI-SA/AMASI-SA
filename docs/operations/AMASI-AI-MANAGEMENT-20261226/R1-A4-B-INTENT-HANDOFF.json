@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
+  "state": "INTENT_ONLY_B_PUSHED_CI_REQUIRED_NOT_DEPLOYED",
+  "head": "6c6613330906ceeaf68631d02439695115f66d60",
+  "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+  "parent": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "source_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+  "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+  "branch": "codex/amasi-ai-management-r1-next-20261226",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+  "intent_path": "release/release-intent-v5.json",
+  "only_diff_from_A": [
+    "release/release-intent-v5.json"
+  ],
+  "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+  "raw_git_blob": "3f528c1e947916fee5319866e5f6ba68a6c31fe2",
+  "bytes": 1787250,
+  "runtime_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "frontend_artifact_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+  "source_rollup_sha256": "a79903545f4dac04bf9e9f15fe28f5fe89c33ad4af3d8746826a2b903c534dbb",
+  "owner_publication_approved": true,
+  "B_CI_completed": false,
+  "actual_B_host20_and24_cleanclone_required": true,
+  "source_modified_after_freeze": false,
+  "app_or_production_changed_by_this_task": false
+}

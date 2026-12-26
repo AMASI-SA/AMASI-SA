@@ -1,0 +1,550 @@
+{
+  "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "observed_utc": "2026-12-26T21:07:15.277Z",
+  "total": 77,
+  "counts": {
+    "skipped": 3,
+    "success": 74
+  },
+  "checks": [
+    {
+      "id": 160798183361,
+      "name": "Emergent manual redeploy required",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723241/job/160798183361"
+    },
+    {
+      "id": 160798182423,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723241/job/160798182423"
+    },
+    {
+      "id": 160797039771,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/runs/160797039771"
+    },
+    {
+      "id": 160796903226,
+      "name": "Backend settings and zero-write regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723244/job/160796903226"
+    },
+    {
+      "id": 160796903164,
+      "name": "Frontend Snapchat settings tests and build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723244/job/160796903164"
+    },
+    {
+      "id": 160796755584,
+      "name": "Snapchat frontend test and build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723154/job/160796755584"
+    },
+    {
+      "id": 160796562837,
+      "name": "Publication frontend and existing media flow",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723173/job/160796562837"
+    },
+    {
+      "id": 160796562763,
+      "name": "Publication backend and existing write guards",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723173/job/160796562763"
+    },
+    {
+      "id": 160796122907,
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723239/job/160796122907"
+    },
+    {
+      "id": 160796122726,
+      "name": "Backend security contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723172/job/160796122726"
+    },
+    {
+      "id": 160796122384,
+      "name": "Frontend dependency and CSP checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723172/job/160796122384"
+    },
+    {
+      "id": 160796122058,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723224/job/160796122058"
+    },
+    {
+      "id": 160796122012,
+      "name": "Backend preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723241/job/160796122012"
+    },
+    {
+      "id": 160796121948,
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723193/job/160796121948"
+    },
+    {
+      "id": 160796121933,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723239/job/160796121933"
+    },
+    {
+      "id": 160796121808,
+      "name": "Frontend build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723241/job/160796121808"
+    },
+    {
+      "id": 160796121799,
+      "name": "Fail-closed settings and multi-account scope guard",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723244/job/160796121799"
+    },
+    {
+      "id": 160796121791,
+      "name": "native-workspace-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723160/job/160796121791"
+    },
+    {
+      "id": 160796121730,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723241/job/160796121730"
+    },
+    {
+      "id": 160796121702,
+      "name": "reviewed-candidate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723225/job/160796121702"
+    },
+    {
+      "id": 160796121666,
+      "name": "Canonical worker excludes operational balance jobs",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723248/job/160796121666"
+    },
+    {
+      "id": 160796121644,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723236/job/160796121644"
+    },
+    {
+      "id": 160796121588,
+      "name": "Offline payload + consent + replay tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723262/job/160796121588"
+    },
+    {
+      "id": 160796121561,
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723248/job/160796121561"
+    },
+    {
+      "id": 160796121552,
+      "name": "native-reporting-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723160/job/160796121552"
+    },
+    {
+      "id": 160796121534,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723193/job/160796121534"
+    },
+    {
+      "id": 160796121497,
+      "name": "Operational Balance Frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723248/job/160796121497"
+    },
+    {
+      "id": 160796121424,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723241/job/160796121424"
+    },
+    {
+      "id": 160796121303,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723199/job/160796121303"
+    },
+    {
+      "id": 160796121284,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723277/job/160796121284"
+    },
+    {
+      "id": 160796121279,
+      "name": "replica-set-acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723200/job/160796121279"
+    },
+    {
+      "id": 160796121274,
+      "name": "exact-server-mount-and-real-mongo",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723286/job/160796121274"
+    },
+    {
+      "id": 160796121270,
+      "name": "Snapchat native backend tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723154/job/160796121270"
+    },
+    {
+      "id": 160796121240,
+      "name": "Operational Balance Backend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723248/job/160796121240"
+    },
+    {
+      "id": 160796121225,
+      "name": "signed-source-and-bounded-mongo",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723164/job/160796121225"
+    },
+    {
+      "id": 160796121212,
+      "name": "Production bank review and navigation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723262/job/160796121212"
+    },
+    {
+      "id": 160796121186,
+      "name": "Delegation, real Mongo races and final transport revocation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723228/job/160796121186"
+    },
+    {
+      "id": 160796121169,
+      "name": "frontend-test-and-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723218/job/160796121169"
+    },
+    {
+      "id": 160796121145,
+      "name": "scope",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723173/job/160796121145"
+    },
+    {
+      "id": 160796121080,
+      "name": "frontend-test-and-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723249/job/160796121080"
+    },
+    {
+      "id": 160796121027,
+      "name": "G47 purchase and receiving UI tests and build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723277/job/160796121027"
+    },
+    {
+      "id": 160796120963,
+      "name": "native-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723232/job/160796120963"
+    },
+    {
+      "id": 160796120907,
+      "name": "Owner delegation UI and exact native amounts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723228/job/160796120907"
+    },
+    {
+      "id": 160796120869,
+      "name": "frontend-auth-recovery",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723251/job/160796120869"
+    },
+    {
+      "id": 160796120859,
+      "name": "backend-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723218/job/160796120859"
+    },
+    {
+      "id": 160796120806,
+      "name": "backend-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723249/job/160796120806"
+    },
+    {
+      "id": 160796120784,
+      "name": "local-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723147/job/160796120784"
+    },
+    {
+      "id": 160796120772,
+      "name": "offline",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723318/job/160796120772"
+    },
+    {
+      "id": 160796120646,
+      "name": "linux-acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723207/job/160796120646"
+    },
+    {
+      "id": 160796120638,
+      "name": "backend-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723176/job/160796120638"
+    },
+    {
+      "id": 160796120598,
+      "name": "frozen-reference-and-runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723227/job/160796120598"
+    },
+    {
+      "id": 160796120573,
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723180/job/160796120573"
+    },
+    {
+      "id": 160796120564,
+      "name": "Cabinet archive atomic contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723324/job/160796120564"
+    },
+    {
+      "id": 160796120500,
+      "name": "backend-runtime-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723251/job/160796120500"
+    },
+    {
+      "id": 160796120410,
+      "name": "backend-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723174/job/160796120410"
+    },
+    {
+      "id": 160796120268,
+      "name": "isolated-real-mongo",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723237/job/160796120268"
+    },
+    {
+      "id": 160796120261,
+      "name": "backend-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723270/job/160796120261"
+    },
+    {
+      "id": 160796120233,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723180/job/160796120233"
+    },
+    {
+      "id": 160796120189,
+      "name": "Cabinet archive interface contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723324/job/160796120189"
+    },
+    {
+      "id": 160796120131,
+      "name": "native-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723208/job/160796120131"
+    },
+    {
+      "id": 160796120070,
+      "name": "frontend-test-and-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723174/job/160796120070"
+    },
+    {
+      "id": 160796120040,
+      "name": "CodeQL (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723192/job/160796120040"
+    },
+    {
+      "id": 160796120034,
+      "name": "frontend-test-and-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723270/job/160796120034"
+    },
+    {
+      "id": 160796120016,
+      "name": "worker-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723156/job/160796120016"
+    },
+    {
+      "id": 160796119990,
+      "name": "employee-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723198/job/160796119990"
+    },
+    {
+      "id": 160796119975,
+      "name": "trusted-device-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723266/job/160796119975"
+    },
+    {
+      "id": 160796119961,
+      "name": "real-mongo-review",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723162/job/160796119961"
+    },
+    {
+      "id": 160796119941,
+      "name": "manual-job-ui",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723237/job/160796119941"
+    },
+    {
+      "id": 160796119887,
+      "name": "google-read-write-boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723170/job/160796119887"
+    },
+    {
+      "id": 160796119886,
+      "name": "frontend-test-and-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723179/job/160796119886"
+    },
+    {
+      "id": 160796119848,
+      "name": "source-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723191/job/160796119848"
+    },
+    {
+      "id": 160796119780,
+      "name": "products-boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723170/job/160796119780"
+    },
+    {
+      "id": 160796119748,
+      "name": "CodeQL (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723192/job/160796119748"
+    },
+    {
+      "id": 160796119688,
+      "name": "backend-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723179/job/160796119688"
+    },
+    {
+      "id": 160796119595,
+      "name": "real-mongo-tracking",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723149/job/160796119595"
+    },
+    {
+      "id": 160796119576,
+      "name": "read-only-boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723170/job/160796119576"
+    },
+    {
+      "id": 160796119506,
+      "name": "receipt-heavy-monthly-reports",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52005723153/job/160796119506"
+    }
+  ]
+}
