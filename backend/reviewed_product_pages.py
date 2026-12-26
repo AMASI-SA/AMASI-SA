@@ -23,7 +23,7 @@ async def _group_index(db: Any, *, user_id: str, query: str = "") -> tuple[dict[
     pipeline.append({"$project": {"order_number": 1,
         **({"items": 1} if query else {"items." + field: 1 for field in (
             "order_item_id", "product_id", "parent_product_id", "product_key", "product_name", "name",
-            "sku", "selected_image_url", "supplier_export", "source_addition", "review_status")})}})
+            "stock_service_only", "stock_locations", "sku", "selected_image_url", "supplier_export", "source_addition", "review_status")})}})
     cursor = db[WORKFLOWS].aggregate(pipeline, batchSize=64)
     groups: dict[str, Any] = {}
     try:

@@ -3,6 +3,8 @@ from collections import Counter
 
 
 def assembly_queue_group(workflow, physical_pieces):
+    if workflow.get("stock_route") == "full":
+        return None
     items = workflow.get("items") or []
     if not items:
         return None

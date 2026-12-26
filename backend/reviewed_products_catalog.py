@@ -420,6 +420,8 @@ def aggregate_reviewed_products(
                 group["image_url"] = image
             customer_spec_fields = reviewed_customer_spec_fields(item, state)
             source_line = {
+                **({"stock_service_only": True, "stock_locations": state["stock_locations"]}
+                   if state.get("stock_service_only") else {}),
                 "group_key": key,
                 "order_number": order_number,
                 "order_item_id": _text(item.get("order_item_id")),
@@ -703,8 +705,12 @@ def expand_reviewed_ready_units(catalog: dict[str, Any]) -> dict[str, Any]:
             })
             for unit_index in available_indices:
                 ready_unit_id = stable_ready_unit_id(line, unit_index)
+                service = {}
+                if line.get("stock_service_only"):
+                    service = {"stock_service_only": True,
+                               "cabinet_number": line["stock_locations"][unit_index-1]["cabinet_number"]}
                 unit_line = {
-                    **line,
+                    **line, **service,
                     "group_key": ready_unit_id,
                     "ready_unit_id": ready_unit_id,
                     "unit_index": unit_index,
@@ -715,6 +721,7 @@ def expand_reviewed_ready_units(catalog: dict[str, Any]) -> dict[str, Any]:
                 row = {
                     **product,
                     "group_key": ready_unit_id,
+                    **service,
                     "base_product_group_key": _text(product.get("group_key")),
                     "piece_level": True,
                     "ready_unit_id": ready_unit_id,
