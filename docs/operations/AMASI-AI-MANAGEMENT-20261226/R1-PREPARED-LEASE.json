@@ -1,0 +1,22 @@
+{
+  "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+  "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "protocol_version": 5,
+  "prepared_at": "2026-12-26T21:55:36.655955+00:00",
+  "native_prepare_exit": 0,
+  "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
+  "status_active": true,
+  "publish_started": false,
+  "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
+  "critical_file_hashes": {
+    "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+    "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3",
+    "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+    "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_LOCAL_GOVERNED_REHEARSAL_PASS_READY_FOR_OWNER_AUTHORIZED_PREPARE;NO_LEASE_OR_PUBLISH_YET",
+  "status": "R1_OWN_V5_LEASE_PREPARED_NATIVE_EXIT0;PREPUBLISH_AND_AUTHORIZED_UI_PUBLISH_NEXT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Verify saved local native result frontend tree3eabc and receipts, then run original prepare --actor AMASI-AI-MANAGEMENT-20261226-root from /app; capture exactM8fc7/source9feab/rg5-dbcc/critical hashes and own lease identity. Immediately before authorized Republish run prepublish; no local source changes between it and click. Require newer explicit Deployment Succeeded vs100th/6de77dc/Dec26 23:36, then officialverify3 closes matching lease/statusinactive. Actual public MCP catalogue and authenticated ChatGPT8tool/nineSKU/new native export acceptance afterward. Current liveapp still prior release.",
+  "next_safe_action": "Own v5 lease active for exact M8fc7/source9feab/rg5-dbcc, actor AMASI-AI-MANAGEMENT-20261226-root, prepared2026-12-26T21:55:36.655955Z. Do not abort or replace it blindly. Run original prepublish immediately before authorized own-tab766759434 Republish; require nativeexit0/ready_to_publish=true/exact identities. If a confirmation modal is the true final Re-publish changes action, rerun prepublish immediately before that final action. No source changes. Then newer explicit UI Deployment Succeeded plus officialverify3 exact prepared critical hashes/frontend metadata and statusinactive. No financial/provider write beforeboth; actual native export/catalogue+ChatGPT8tool/nineSKU acceptance next.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "5d4a57a149dcec5c538c9507c63bee27ad9f205f",
+  "last_remote_checkpoint": "44d44b6f57d32052bf43f86a6cf29a120d99cbbb",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:54:44.916029+00:00",
+  "recorded_utc": "2026-12-26T21:57:31.373503+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
     "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
@@ -902,7 +902,7 @@
     },
     "UI_latest_seen": "Own project Manage/Overview:100th publication6de77dc; prior Deployment finished Dec26 23:36; no task publish",
     "remote_project_files_edited": true,
-    "no_lease_or_preview_or_publish_by_this_task": true,
+    "no_lease_or_preview_or_publish_by_this_task": false,
     "never_abort_or_close_another_owner_lease": true,
     "unsaved_remote_editor_preserved": true,
     "observed_git": {
@@ -940,7 +940,10 @@
       "lease_created": false,
       "publish_started": false
     },
-    "application_runtime_not_yet_deployed": true
+    "application_runtime_not_yet_deployed": true,
+    "own_lease_prepared": true,
+    "own_preview_clicked": false,
+    "own_publish_started": false
   },
   "R2_parallel_work": {
     "branch": "codex/amasi-ai-management-r2-20261226",
@@ -1569,10 +1572,42 @@
       "security": 52012679120,
       "codeql": 52012679053
     },
-    "state": "ALL_THREE_SUCCESS_AGENT_REPORT_FINALIZING",
+    "state": "ALL_THREE_TERMINAL_SUCCESS11_OF11",
     "actual_checkout": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
     "M_tree_equals_fully_tested_B4": true,
     "AMASI_push_trigger": "not configured; no manual duplicate run",
-    "no_rerun_or_timeout_change": true
+    "no_rerun_or_timeout_change": true,
+    "checks": {
+      "total": 11,
+      "success": 11,
+      "pending_failed_skipped": 0
+    },
+    "actual_M_checkout_jobs": 10,
+    "handoff_job": "summary-only; no checkout/lease/deploy",
+    "report_sha256": "29ce6be4cd163bbf9835fc83323db8b3ce699c6d6302772987ae535f24d324bf",
+    "manifest_sha256": "c7736369126bc9123d654152cce17eb5dc47075d886c8b87bb50cf9a1b9262cb"
+  },
+  "production_release_lease": {
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5,
+    "prepared_at": "2026-12-26T21:55:36.655955+00:00",
+    "native_prepare_exit": 0,
+    "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
+    "status_active": true,
+    "publish_started": false,
+    "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
+    "critical_file_hashes": {
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+      "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+    },
+    "durable_document": "R1-PREPARED-LEASE.json"
   }
 }
