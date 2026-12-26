@@ -270,7 +270,30 @@ async def test_native_pagination_and_overall_timeout_are_bounded(db, monkeypatch
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("platform", ["meta", "tiktok"])
-@pytest.mark.parametrize("mutation", ["legacy", "owner", "account", "timezone", "observation"])
+@pytest.mark.parametrize("bound", ["rows", "bytes", "pagination_type"])
+async def test_native_response_bounds_never_materialize_complete_hours(db, monkeypatch, platform, bound):
+    batch = rows(platform)
+    if bound == "rows":
+        batch.append(deepcopy(batch[0]))
+    elif bound == "bytes":
+        batch[0]["unexpected_provider_blob"] = "x" * (24 * 16 * 1024)
+    response = packet(platform, batch)
+    if bound == "pagination_type":
+        if platform == "meta":
+            response["paging"] = []
+        else:
+            response["data"]["page_info"]["page"] = True
+    result, calls = await sync(db, monkeypatch, platform, [response])
+    report, arbitrary, part, saved = await read(db, platform)
+    assert len(calls) == 1 and result["status"] == "failed"
+    assert report["total_spend_sar"] is None and arbitrary["total_spend_sar"] is None
+    assert part["hours_known"] == 0 and all(row["spend_native"] is None for row in saved)
+    assert all("unexpected_provider_blob" not in row and len(str(row)) < 2048 for row in saved)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+@pytest.mark.parametrize("mutation", ["legacy", "owner", "account", "timezone", "native_timezone", "observation"])
 async def test_read_boundary_never_rebinds_legacy_or_current_proof(db, monkeypatch, platform, mutation):
     await sync(db, monkeypatch, platform, [packet(platform, rows(platform))])
     key = {"user_id": OWNER, "hour_index_account_local": 1}
@@ -278,12 +301,16 @@ async def test_read_boundary_never_rebinds_legacy_or_current_proof(db, monkeypat
               "owner": {"$set": {"user_id": "other-owner"}},
               "account": {"$set": {"ad_account_id": "other-account"}},
               "timezone": {"$set": {"account_timezone": "UTC"}},
+              "native_timezone": {"$set": {"timezone": "UTC"}},
               "observation": {"$set": {"observed_at": (CLOCK + timedelta(seconds=30)).isoformat()}}}[mutation]
-    await db[PLATFORM_HOURLY_COLLECTION].update_one(key, change)
+    if mutation == "native_timezone":
+        await db.mezan_integration_accounts_v2.update_one({"user_id": OWNER}, change)
+    else:
+        await db[PLATFORM_HOURLY_COLLECTION].update_one(key, change)
     report, arbitrary, part, _ = await read(db, platform)
     assert not report["complete"] and not arbitrary["complete"]
     assert report["total_spend_sar"] is None and arbitrary["total_spend_sar"] is None
-    assert part["hours_known"] == 23
+    assert part["hours_known"] == (0 if mutation == "native_timezone" else 23)
 
 
 @pytest.mark.asyncio

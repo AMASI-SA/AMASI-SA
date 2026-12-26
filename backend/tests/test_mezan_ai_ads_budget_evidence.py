@@ -220,7 +220,8 @@ async def test_source_digest_is_stable_for_same_saved_evidence_and_excludes_priv
 async def test_a_fresh_older_hour_cannot_hide_stale_current_hour_in_admission_witness(db):
     await sources(db)
     await db[marketing.HOURS].update_one({"provider": "meta", "hour_start_utc": (START + timedelta(hours=6)).isoformat(timespec="seconds")},
-        {"$set": {"observed_at": (CLOCK - timedelta(minutes=2)).isoformat()}})
+        {"$set": {"observed_at": (CLOCK - timedelta(minutes=2)).isoformat(),
+                  "coverage.observed_at": (CLOCK - timedelta(minutes=2)).isoformat()}})
     result = await collect(db)
     assert result.diagnostics["spend_coverage_complete"] is True  # Native monitor's broad freshness is 15m.
     assert result.diagnostics["spend_observation_fresh_for_admission"] is False

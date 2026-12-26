@@ -158,7 +158,7 @@ def _source_time(row):
     return _instant(row.get("observed_at") or row.get("updated_at") or row.get("last_seen_at"))
 
 
-def _provider_hour_complete(platform, row):
+def _provider_hour_complete(platform, row, account):
     if platform == "snapchat":
         return (row.get("coverage") or {}).get("status") == "complete"
     if platform not in {"meta", "tiktok"}:
@@ -176,7 +176,7 @@ def _provider_hour_complete(platform, row):
         and proof.get("ad_account_id") == row.get("ad_account_id")
         and proof.get("hour_start_utc") == row.get("hour_start_utc")
         and proof.get("currency_native") == row.get("currency_native")
-        and proof.get("account_timezone") == row.get("account_timezone")
+        and proof.get("account_timezone") == row.get("account_timezone") == account.get("timezone")
         and observed is not None and observed == _instant(row.get("observed_at")))
 
 
@@ -304,7 +304,7 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
                 if rate is None:
                     gaps.append("fx_missing_or_currency_mismatch")
                     continue
-                qualified = _provider_hour_complete(platform, row)
+                qualified = _provider_hour_complete(platform, row, account)
                 if not qualified:
                     gaps.append("provider_hour_coverage_incomplete")
                     if platform not in {"meta", "tiktok"}:
@@ -425,7 +425,7 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
             elif rate is None:
                 gaps.append("fx_missing_or_currency_mismatch")
             else:
-                qualified = _provider_hour_complete(platform, row)
+                qualified = _provider_hour_complete(platform, row, account)
                 if not qualified:
                     gaps.append("provider_hour_coverage_incomplete")
                 if qualified or platform in {"meta", "tiktok"}:
