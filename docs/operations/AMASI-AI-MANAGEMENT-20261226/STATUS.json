@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_COORDINATION_CHECKPOINT;CORRECTED_SOURCE_EBC2B2_IN_EXACT_CI",
+  "status": "WIP_NATIVE_STOCKTAKE_CONSUMER_RECONCILIATION_IN_PROGRESS;SOURCE_A2_NOT_RELEASABLE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Independently review fresh A2 governed candidate bytes/source manifests against current production base, then create an intent-onlyB without changing A2 so original clean-clone adapter checks can run. Continue all required exact-source gates; explain any failure or incomplete CodeQL coverage. No /app/lease/provider/financial writes/publication before separate authorization and official verification.",
+  "next_safe_action": "Finish/freeze the narrow stocktake consumer and native test correction on WIP, independently review AST/snapshot/permission/quantity/cost/journal invariants, run original65 native cases plus new realMongo regressions on local UUID DBs without changing helpers/server settings, checkpoint, add exact reviewed scope pair, and transfer to new sourceA3 on current branch without changing intent. Fresh exact-source CI and governed build required; keep A2/code/artifact as historical evidence only. No /app/lease/production writes/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "5a227d7b0e10ea6945fe5b6c4c8f0f558e70a61d",
+  "last_remote_checkpoint": "0ae225e77760782463fb9c90df92e00a036c44e1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -425,7 +425,7 @@
     "candidate_artifact_reusable": false
   },
   "ci_ebc2b2": {
-    "state": "PARTIAL_VERIFIED_NATIVE822_GREEN;REMAINING_GATES_RUNNING",
+    "state": "BLOCKED_BY_G47_STOCKTAKE_REGRESSION;OTHER_GATES_CONTINUE",
     "source": "ebc2b29393d14d641699264b7d5d2061d500303d",
     "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -476,7 +476,24 @@
       "tracked_B_created": false
     },
     "frontend_security": "SUCCESS exactA2;515suites6000tests;406dependency audit all severities0 and exceptionsNONE; two7886-module builds and CSPmanifest pass",
-    "codeql_coverage": "NEUTRAL aggregate missing current Python configuration while Python analysis is running; JavaScript current analysis passed; not a success/finding; followup active"
+    "codeql_coverage": "RESOLVED:current Python analysis2491278318 uploaded and check160754064558 changed NEUTRAL=>SUCCESS; Python/JavaScript/aggregate all success;no new alerts/annotations;FINAL sha256475187317e5f02725e5fb24fc00d40e93922a08736fd0354224ce1ecd03f5503",
+    "dashboard": "SUCCESS exactA2/tree5037;40reference+40baseline+40runtime;164runtime responses,742regressions+48subtests;strict read-audit and zero skips;reviewer proof saved",
+    "stock_eligibility": "SUCCESS exactA2;7780cases/321classnames;zero failures/errors/skips;require-no-skips passed;JUnit sha25624b534fd51edbaaf1e41fe80c1b1947986f4277ec4a95b6bec569ec702c7bfa2",
+    "security_and_readiness": "SUCCESS exactA2;strict136backend/Pillow,515suite6000frontend,406audit zero/noexceptions,governedAB+nativeLinuxcandidatevalidation,Host20/24 each10,preflight157;cleancloneB skipped as required forA",
+    "g47_failure": {
+      "run": 51992201688,
+      "job": 160752810926,
+      "step": "native inventory counts and purchase configurations",
+      "counts": "64passed1failed0errors0skips;dependent supplier/order-cost XML absent because their test steps did not run",
+      "test": "StocktakeMongoIntegration.test_bundle_product_holds_remain_protected",
+      "expected": "409 stocktake_reserved_quantity",
+      "actual": "409 stocktake_lot_unavailable",
+      "baseline": "PR2571 tested00268/tree2c277 equivalent to production9263:65passed;workflow,pip command,pytest command and test blob match",
+      "baseline_result_sha256": "6ca349d19d43a3e4b8e67b7202777e2ebb750c1fcd31ac495e3e6161a20d4935",
+      "material_root_cause": "stocktake _post_lines starts from live.reserved now including product bundle holds, then adds the same bundle allocations again; can over-reject a valid increase2=>3 withhold2",
+      "additional_fixture_gap": "original partial inventory_identity lacks native product/allocation IDs; new reader correctly treats it as unknown before posting",
+      "incorrect_financial_write_proven": false
+    }
   },
   "superseded_pull_requests": {
     "2562": "closed;WIP coordination branch preserved",
@@ -498,5 +515,26 @@
     "requests_not_claimed_as_terminal_results": true,
     "report": "C:/Users/amasi/.codex/checkpoints/amasi-superseded-ci-cancel-confirmed-owner-20261226.json",
     "current_A2_runs_cancelled_by_root": false
+  },
+  "stocktake_consumer_reconciliation": {
+    "state": "AUTHOR_IMPLEMENTING_INDEPENDENT_REVIEW_PENDING",
+    "exclusive_owner": "accounting_map",
+    "files": [
+      "backend/inventory_stocktake_service.py",
+      "backend/tests/test_inventory_stocktake_integration.py"
+    ],
+    "plan": "Consume verified projection.reserved once in same scoped transaction; retain all unknown/held/issues and counted<reserved gates. Keep owner/admission/transaction/price/journal functions unchanged. Use native allocator for original positive hold fixture and retain assertions; add positive/mixed/unknown Mongo regressions.",
+    "independent_reviewer": "shared_memory",
+    "scope_profile_update": "root will add only these two exact reviewed paths after freeze; original146 legacy paths/security/release guards unchanged",
+    "source_A3_required": true,
+    "A2_candidate_artifact_not_reusable_for_A3": true
+  },
+  "intent_B_attempt": {
+    "state": "STOPPED_BEFORE_ANY_INTENT_COPY_OR_COMMIT",
+    "reason": "all-check prefreeze guard detected G47failure before validation/copy",
+    "A2_still_clean": true,
+    "tracked_intent_remains_production9263": true,
+    "B_created": false,
+    "lease_or_publish": false
   }
 }
