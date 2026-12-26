@@ -136,7 +136,7 @@
   "next_safe_action": "Observe all original B4 CI on6c661333 and actual Host20.20.2+24.19.0 clean-clone adapter runs. Do not change A4/B4. After successful complete B rollup and fresh production14ff/app inactive checks, authorized non-squash merge with treeB and ancestorA4; preserve unrelated /app files, run native governed rehearsal before lease, prepare/prepublish, single publish, explicit newer Deployment Succeeded +official verify3. Then ordinary native report export and8financial tools/nineproduct ChatGPT acceptance. R2 independent/not activated.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "fdfc24c6649a368b3ad59fe4b3ebddeab3fc8567",
+  "last_remote_checkpoint": "dfa7eb3a2293f090846d38e563295382b2d25519",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:11:15.845508+00:00",
+  "recorded_utc": "2026-12-26T21:15:49.906073+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
     "state": "B4_PUSHED_FRESH_ORIGINAL_CI_RUNNING;ACTUAL_CLEANCLONE20_24_REQUIRED",
@@ -795,7 +795,7 @@
     "branch": "codex/amasi-ai-management-r2-20261226",
     "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
-    "state": "SECOND_VERIFIED_WIP_PUSHED;NO_R2_IN_R1_OR_ACTIVATION",
+    "state": "R2_B4_RECONCILIATION_STRUCTURALLY_VERIFIED_WIP_PUSHED;NATIVE_INTEGRATION_TESTS_PENDING",
     "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
     "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
     "source_changes_so_far": true,
@@ -836,7 +836,7 @@
       "live_provider_queries": 0,
       "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
     },
-    "remote_head": "54765fe5631dd41146583aa19e267e84eb55ebd1",
+    "remote_head": "c232ad9541017c77d39de5808678971488445f28",
     "scope_tests": 51,
     "public_task_ID_bug": {
       "native_reproduced": true,
@@ -857,6 +857,35 @@
       "remote_checkpoint": "54765fe5631dd41146583aa19e267e84eb55ebd1",
       "independent_cases": 5,
       "independent_review_sha256": "832234fb68e8f172443bfec007dd83f4b368cdee4431a9eaf633bc0770137403"
+    },
+    "B4_reconciliation": {
+      "recorded_utc": "2026-12-26T21:14:58.799402+00:00",
+      "head": "c232ad9541017c77d39de5808678971488445f28",
+      "tree": "df68e92431900dc9848753ac448b0c68819d4ee9",
+      "parents": [
+        "54765fe5631dd41146583aa19e267e84eb55ebd1",
+        "6c6613330906ceeaf68631d02439695115f66d60"
+      ],
+      "diff_from_B4": [
+        ".github/workflows/amasi-ai-management.yml",
+        "backend/mezan_ai_ads_exposure_evidence.py",
+        "backend/mezan_ai_team_runtime.py",
+        "backend/tests/test_amasi_ai_scope_profile.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+        "backend/tests/test_mezan_ai_team_runtime.py",
+        "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+        "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+        "scripts/amasi_ai_scope_profile.py"
+      ],
+      "R2_seven_code_paths_exact_54765": true,
+      "all_other_source_and_intent_paths_exact_B4": true,
+      "not_release_candidate": true,
+      "integration_tests": "PENDING",
+      "R1_modified": false,
+      "production_or_app_or_lease_or_publish": false,
+      "record_sha256": "eaab0e0b4142f5ec5f27536c18bf207ca3361b5cead67ed09ec1040177b61373",
+      "native_test_plan": "Original runtime/team/plans/worker85, Google exposure64, literal scope51; all local disposable Mongo /MockTransport. No test changes or CI rerun.",
+      "final_R1_production_commit_still_required_before_R2_freeze": true
     }
   },
   "approved_frontend_dependency_upgrade": {
