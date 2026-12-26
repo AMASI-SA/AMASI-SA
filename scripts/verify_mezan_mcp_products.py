@@ -164,9 +164,9 @@ EXPECTED_INPUTS = {
             "download_url": {"type": "string"}, "file_id": {"type": "string"},
             "mime_type": {"type": "string"}, "file_name": {"type": "string"}},
             "required": ["download_url", "file_id"], "additionalProperties": False},
-        "alt": {"type": "string", "maxLength": 250, "default": ""},
-        "sort": {"type": "integer", "minimum": 0, "maximum": 10, "default": 1},
-        "is_main": {"type": "boolean", "default": False},
+        "alt": {"type": "string", "maxLength": 250},
+        "sort": {"type": "integer", "minimum": 1, "maximum": 10},
+        "is_main": {"type": "boolean"},
         "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}},
         ["product_id", "file", "idempotency_key"]),
     "mezan_product_file_image_receipt": _schema({

@@ -20,7 +20,7 @@ def _file(*, filename="brown.jpg", url="https://files.oaiusercontent.com/private
 
 def _args(*, key="brown_abaya_front_20261212", file=None):
     return {"product_id": "1152623234", "idempotency_key": key, "file": file or _file(),
-            "is_main": True, "sort": 0, "alt": "عباية هودي بنية من الأمام"}
+            "is_main": True, "sort": 1, "alt": "عباية هودي بنية من الأمام"}
 
 
 def test_chatgpt_schema_supports_file_params_without_changing_existing_tools(monkeypatch):
@@ -35,6 +35,13 @@ def test_chatgpt_schema_supports_file_params_without_changing_existing_tools(mon
     file_schema = x["inputSchema"]["properties"]["file"]
     assert set(file_schema["properties"]) == {"download_url", "file_id", "mime_type", "file_name"}
     assert file_schema["required"] == ["download_url", "file_id"]
+    fields = x["inputSchema"]["properties"]
+    assert fields["sort"]["minimum"] == 1
+    assert all("default" not in fields[name] for name in ("is_main", "sort", "alt"))
+    validator = Draft202012Validator(x["inputSchema"])
+    assert validator.is_valid({"product_id": "1152623234", "file": _file(),
+                               "idempotency_key": "bare_photo_schema"})
+    assert not validator.is_valid({**_args(), "sort": 0})
     assert x["annotations"]["readOnlyHint"] is False
     assert x["annotations"]["destructiveHint"] is True
     assert products.WRITE_SCOPE in x["securitySchemes"][0]["scopes"]
@@ -105,7 +112,7 @@ async def test_upload_one_image_exactly_once_and_verify_by_salla_id(monkeypatch)
     async def write(_db, owner, method, path, fields, *, photo):
         state["writes"] += 1
         assert owner == "owner" and method == "POST" and path == "/products/1152623234/images"
-        assert fields == {"default": 1, "sort": 0, "alt": "عباية هودي بنية من الأمام"}
+        assert fields == {"default": 1, "sort": 1, "alt": "عباية هودي بنية من الأمام"}
         assert photo[2] == "image/jpeg"
         state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/image.jpg"})
         return {"data": {"id": 2222, "image": {"original": {"url": "https://cdn.salla.sa/store/image.jpg"}}}}
@@ -184,6 +191,144 @@ def _mock_upload_transport(monkeypatch, state, write):
     monkeypatch.setattr(images, "_download", download)
     monkeypatch.setattr(images, "_salla_multipart", write)
     monkeypatch.setattr(asyncio, "sleep", no_wait)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mime,filename,content", [
+    ("image/jpeg", "flower.jpg", b"\xff\xd8\xffcontent"),
+    ("image/png", "flower.png", b"\x89PNG\r\n\x1a\ncontent"),
+    ("image/webp", "flower.webp", b"RIFF\x08\x00\x00\x00WEBPcontent"),
+])
+async def test_default_attachment_sends_photo_only(monkeypatch, mime, filename, content):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0}
+
+    async def write(_db, owner, method, path, fields, *, photo):
+        state["attempts"] += 1
+        assert fields == {}
+        assert photo == (filename, content, mime)
+        state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/new"})
+        return {"data": {"id": 2222}}
+
+    _mock_upload_transport(monkeypatch, state, write)
+    async def download(_file):
+        return content, mime, filename
+    monkeypatch.setattr(images, "_download", download)
+    args = {"product_id": "1152623234", "idempotency_key": "bare_photo_upload",
+            "file": {**_file(filename=filename), "mime_type": mime}}
+    result = await images.upload(db, {"id": "owner"}, args)
+    assert result["verified"] and result["status"] == "completed"
+    assert (await images.upload(db, {"id": "owner"}, args))["verified"]
+    assert state["attempts"] == 1
+    assert not any(key in result for key in ("alt", "sort", "is_main"))
+
+
+@pytest.mark.asyncio
+async def test_zero_sort_rejected_before_file_or_provider_access(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    async def forbidden(*args, **kwargs):
+        pytest.fail("invalid image sort must be rejected before provider or file access")
+    monkeypatch.setattr(images, "_remote", forbidden)
+    monkeypatch.setattr(images, "_download", forbidden)
+    monkeypatch.setattr(images, "_salla_multipart", forbidden)
+    with pytest.raises(HTTPException) as exc:
+        await images.upload(db, {"id": "owner"}, {**_args(), "sort": 0})
+    assert exc.value.status_code == 422
+    assert exc.value.detail["code"] == "products_mcp_image_sort_must_start_at_one"
+    assert await db[images.RECEIPTS].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_422_and_alternate_key_remain_fenced(monkeypatch, caplog):
+    from salla_integration.service import SallaError
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0}
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        raise SallaError("private upstream error", status_code=422)
+
+    _mock_upload_transport(monkeypatch, state, write)
+    result = await images.upload(db, {"id": "owner"}, _args())
+    assert result["failure_code"] == "provider_validation_rejected"
+    assert result["provider_http_status"] == 422
+    assert result["status"] == "unknown" and result["safe_to_retry"] is False
+    assert "private upstream error" not in caplog.text and "private upstream error" not in str(result)
+    assert (await images.upload(db, {"id": "owner"}, _args()))["status"] == "unknown"
+    alternate = {**_args(key="alternate_key_same_bytes")}
+    for field in ("is_main", "sort", "alt"):
+        alternate.pop(field)
+    with pytest.raises(HTTPException) as exc:
+        await images.upload(db, {"id": "owner"}, alternate)
+    assert exc.value.detail["code"] == "products_mcp_image_prior_upload_unresolved"
+    assert state["attempts"] == 1
+    assert await db[images.RECEIPTS].count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+async def test_legacy_zero_sort_unknown_receipt_remains_readable_and_fenced(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    args = {**_args(), "sort": 0}
+    identity = {"file_id": args["file"]["file_id"], "product_id": args["product_id"],
+                "alt": args["alt"], "sort": 0, "is_main": True}
+    await db[images.RECEIPTS].insert_one({
+        "user_id": "owner", "product_id": args["product_id"],
+        "idempotency_key": args["idempotency_key"], "fingerprint": images._fingerprint(identity),
+        "status": "unknown", "sha256": hashlib.sha256(b"\xff\xd8\xffcontent").hexdigest(),
+        "provider_http_status": 422, "safe_to_retry": False, "reconciliation_required": True,
+    })
+    async def forbidden(*args, **kwargs):
+        pytest.fail("legacy unknown receipt must not read file or post")
+    monkeypatch.setattr(images, "_download", forbidden)
+    monkeypatch.setattr(images, "_salla_multipart", forbidden)
+    result = await images.upload(db, {"id": "owner"}, args)
+    assert result["status"] == "unknown" and not result["safe_to_retry"]
+    assert (await images.receipt(db, {"id": "owner"}, args))["provider_http_status"] == 422
+
+
+@pytest.mark.asyncio
+async def test_legacy_proven_not_sent_receipt_resumes_original_valid_payload(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    args = _args()
+    identity = {"file_id": args["file"]["file_id"], "product_id": args["product_id"],
+                "alt": args["alt"], "sort": args["sort"], "is_main": args["is_main"]}
+    await db[images.RECEIPTS].insert_one({
+        "user_id": "owner", "product_id": args["product_id"],
+        "idempotency_key": args["idempotency_key"], "fingerprint": images._fingerprint(identity),
+        "status": "not_sent", "sha256": hashlib.sha256(b"\xff\xd8\xffcontent").hexdigest(),
+        "safe_to_retry": True, "provider_attempts": 3,
+    })
+    state = {"images": [], "attempts": 0}
+    async def write(_db, owner, method, path, fields, *, photo):
+        assert fields == {"default": 1, "sort": 1, "alt": args["alt"]}
+        state["attempts"] += 1
+        state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/new.jpg"})
+        return {"data": {"id": 2222}}
+    _mock_upload_transport(monkeypatch, state, write)
+    result = await images.upload(db, {"id": "owner"}, args)
+    assert result["verified"] and result["provider_attempts"] == 4 and state["attempts"] == 1
+
+
+@pytest.mark.asyncio
+async def test_multipart_wire_body_contains_only_photo_when_no_metadata(monkeypatch):
+    from product_media_draft_routes import _salla_multipart
+    import product_media_draft_routes as media
+    original = httpx.AsyncClient
+    async def token(*args, **kwargs):
+        return "test-token"
+    def respond(request):
+        assert request.method == "POST"
+        body = request.read()
+        assert b'name="photo"; filename="flower.jpg"' in body
+        assert b"Content-Type: image/jpeg" in body
+        assert b"test-image" in body
+        assert b'name="default"' not in body and b'name="sort"' not in body and b'name="alt"' not in body
+        return httpx.Response(200, json={"data": {"id": 2222}})
+    monkeypatch.setattr(media, "ensure_fresh_access_token", token)
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: original(transport=httpx.MockTransport(respond), **kwargs))
+    result = await _salla_multipart(None, "owner", "POST", "/products/1152623234/images",
+                                    {}, photo=("flower.jpg", b"test-image", "image/jpeg"))
+    assert result["data"]["id"] == 2222
 
 
 @pytest.mark.asyncio
