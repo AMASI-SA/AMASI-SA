@@ -835,6 +835,8 @@ def build_financial_position(state, *, cost_exposure=None, generated_at=None,
     preparation_checkpoint()
     include_table = lambda identity: detail_tables is None or identity in detail_tables
     projection = annotate_report_coverage(report(state, provider_balances_sar=True, ad_balances_sar=True, provider_balances_net=True))
+    from operational_finance_native_export import capture_report
+    capture_report(state,projection)
     result = {"schema_version": 1, "authority": "operational_balance_report", "status": projection["status"],
               "started_at": projection["started_at"], "as_of": projection["as_of"],
               "generated_at": generated_at or projection["as_of"], "currency_order": [], "currencies": {},

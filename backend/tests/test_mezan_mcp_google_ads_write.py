@@ -97,7 +97,7 @@ async def preview(w, **changes):
 @pytest.mark.asyncio
 async def test_write_catalog_opt_in_scopes_annotations(w, monkeypatch):
     tools = (await w.rpc("tools/list")).json()["result"]["tools"]
-    assert len(tools) == 17
+    assert len(tools) == 18
     by_name = {t["name"].removeprefix("mezan_google_ads_"): t for t in tools}
     for name in ("save_draft", "preview", "execute", "reconcile", "proposal"):
         tool = by_name[name]
@@ -105,7 +105,7 @@ async def test_write_catalog_opt_in_scopes_annotations(w, monkeypatch):
         assert tool["annotations"]["readOnlyHint"] is (name == "proposal")
     assert by_name["execute"]["annotations"]["destructiveHint"] is True
     monkeypatch.delenv("MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED")
-    assert len((await w.rpc("tools/list")).json()["result"]["tools"]) == 12
+    assert len((await w.rpc("tools/list")).json()["result"]["tools"]) == 13
     assert "error" in await w.call("preview", {})
     assert w.provider.writes == w.provider.preflights == 0
     monkeypatch.setenv("MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED", "true")

@@ -2,7 +2,7 @@ import pytest
 from fastapi import HTTPException
 
 from test_web_page_access import GRANTS, actor, build_client, save, store
-from web_legacy_page_policy import LEGACY_WEB_PAGES, enforce_legacy_web_pages
+from web_legacy_page_policy import LEGACY_WEB_PAGES, OWNER_ONLY_WEB_DESTINATIONS, enforce_legacy_web_pages
 
 
 def access(kind, identity, *, scope="all", balance=True, report=True):
@@ -155,7 +155,46 @@ def test_legacy_menu_inventory_covers_actual_sidebar_destinations():
     sidebar = Path(__file__).resolve().parents[2].joinpath("frontend/src/components/Sidebar.jsx").read_text()
     urls = set(re.findall(r'to:\s*"([^"]+)",\s*label:', sidebar))
     covered = {url for p in PAGES for url in [p["to"], *p.get("aliases", [])] if isinstance(url, str)}
+    owner_only = {page["to"] for page in OWNER_ONLY_WEB_DESTINATIONS}
+    assert owner_only == {"/ai/amasi-management"}
+    assert owner_only <= urls
+    assert owner_only.isdisjoint(covered)
+    assert all(page["owner_only"] is True and page["employee_grantable"] is False
+               for page in OWNER_ONLY_WEB_DESTINATIONS)
+    covered |= owner_only
     assert urls - covered == set()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", ["read", "write"])
+async def test_owner_only_menu_destinations_cannot_be_granted_to_employees(store, mode):
+    from web_page_access import FIELD, PAGES
+
+    destination, = OWNER_ONLY_WEB_DESTINATIONS
+    assert destination["to"] not in {page["to"] for page in PAGES}
+    assert destination["id"] not in {page["id"] for page in PAGES}
+    legacy_id = "legacy.ai.amasi_management"
+    forbidden_keys = (destination["id"], destination["to"], legacy_id)
+    async with await build_client(store) as client:
+        listing = await client.get(GRANTS, headers=actor("owner"))
+        assert listing.status_code == 200
+        assert destination["to"] not in {page["to"] for page in listing.json()["pages"]}
+        before = await store.users.find_one({"id": "employee"})
+        for key in forbidden_keys:
+            rejected = await save(client, {key: mode})
+            assert rejected.status_code == 422
+            assert rejected.json()["detail"]["code"] == "invalid_web_page_mode"
+        assert await store.users.find_one({"id": "employee"}) == before
+
+        # Stale or forged grants must also remain outside the employee session.
+        await store.users.update_one({"id": "employee"}, {"$set": {FIELD: {
+            "owner_id": "owner", "revision": 1,
+            "grants": [{"id": key, "mode": mode} for key in forbidden_keys],
+        }}})
+        session = await client.get("/api/test-session-pages", headers=actor("employee"))
+        assert session.status_code == 200 and session.json() == {"pages": []}
+        legacy = await client.get(f"{GRANTS}/legacy-read/{legacy_id}", headers=actor("employee"))
+        assert legacy.status_code == 403
 
 
 @pytest.mark.asyncio

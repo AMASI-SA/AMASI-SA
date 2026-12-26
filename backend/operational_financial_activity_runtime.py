@@ -2,11 +2,93 @@
 import asyncio
 from contextlib import contextmanager
 from contextvars import ContextVar
-from threading import Event
+from threading import Event, Lock
+import time
 
 from operational_balance_store import fail
 
 _STOP = ContextVar('operational_daily_read_stop', default=None)
+_CPU_USAGE = ContextVar('operational_preparation_cpu_usage', default=None)
+_CPU_THREAD = ContextVar('operational_preparation_cpu_thread', default=None)
+
+
+class PreparationCpuUsage:
+    """CPU consumed by one preparation, excluding unrelated process work."""
+    def __init__(self):
+        self._seconds=0.0
+        self._lock=Lock()
+
+    def add(self,seconds):
+        with self._lock:
+            self._seconds+=max(0.0,seconds)
+
+    @property
+    def seconds(self):
+        with self._lock:
+            return self._seconds
+
+
+@contextmanager
+def preparation_cpu_scope():
+    usage=PreparationCpuUsage()
+    token=_CPU_USAGE.set(usage)
+    try:
+        yield usage
+    finally:
+        _CPU_USAGE.reset(token)
+
+
+def _record_thread_cpu():
+    active=_CPU_THREAD.get()
+    if active is not None:
+        current=time.thread_time()
+        active[0].add(current-active[1])
+        active[1]=current
+
+
+def _cpu_owned_call(function,args,kwargs,usage):
+    token=_CPU_THREAD.set([usage,time.thread_time()])
+    try:
+        return function(*args,**kwargs)
+    finally:
+        _record_thread_cpu()
+        _CPU_THREAD.reset(token)
+
+
+class _CpuAwaitable:
+    """Measure only synchronous execution steps of the owned coroutine.
+
+    Time while its Future is suspended belongs to the scheduler or another
+    task. Worker threads are accounted separately in prepare_in_thread. All
+    exceptions, including repeated cancellation, pass into the original
+    iterator so its normal worker/socket cleanup remains owned and joined.
+    """
+    def __init__(self,awaitable,usage):
+        self.awaitable,self.usage=awaitable,usage
+
+    def __await__(self):
+        iterator=self.awaitable.__await__()
+        value,error=None,None
+        try:
+            while True:
+                started=time.thread_time()
+                try:
+                    pending=iterator.throw(error) if error is not None else iterator.send(value)
+                except StopIteration as completed:
+                    return completed.value
+                finally:
+                    self.usage.add(time.thread_time()-started)
+                try:
+                    value=yield pending
+                    error=None
+                except BaseException as raised:
+                    value,error=None,raised
+        finally:
+            iterator.close()
+
+
+async def account_preparation_cpu(awaitable,usage):
+    return await _CpuAwaitable(awaitable,usage)
 
 
 @contextmanager
@@ -19,6 +101,7 @@ def preparation_scope(stop):
 
 
 def preparation_checkpoint():
+    _record_thread_cpu()
     stop = _STOP.get()
     if stop is not None and stop.is_set():
         raise asyncio.CancelledError
@@ -65,7 +148,9 @@ async def prepare_in_thread(function, *args, **kwargs):
         with preparation_scope(Event()):
             return await prepare_in_thread(function, *args, **kwargs)
     preparation_checkpoint()
-    task = asyncio.create_task(asyncio.to_thread(function, *args, **kwargs))
+    usage=_CPU_USAGE.get()
+    task = asyncio.create_task(asyncio.to_thread(_cpu_owned_call,function,args,kwargs,usage)
+                               if usage is not None else asyncio.to_thread(function,*args,**kwargs))
     try:
         result = await asyncio.shield(task)
     except asyncio.CancelledError:

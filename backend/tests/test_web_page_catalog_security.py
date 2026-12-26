@@ -28,6 +28,24 @@ OWNER_ONLY_SETTINGS = {
             ("PUT", "/api/whatsapp-outreach/consent"),
         ),
     },
+    "/ai/amasi-management": {
+        "id": "settings.amasi_ai_management",
+        "api_routes": (
+            ("GET", "/api/ai-management/status"),
+            ("GET", "/api/ai-management/ads-authority/budget-evidence"),
+            ("PUT", "/api/ai-management/goals"),
+            ("POST", "/api/ai-management/emergency-stop"),
+            ("POST", "/api/ai-management/ads-authority/configure"),
+            ("POST", "/api/ai-management/ads-authority/revoke"),
+            ("GET", "/api/ai-management/team"),
+            ("POST", "/api/ai-management/team/owner-instructions"),
+            ("POST", "/api/ai-management/team/schedules/{schedule_id}/activation"),
+            ("POST", "/api/ai-management/team/emergency-stop"),
+            ("GET", "/api/ai-management/team/default-plan"),
+            ("POST", "/api/ai-management/team/default-plan/prepare"),
+            ("POST", "/api/ai-management/team/default-plan/activate"),
+        ),
+    },
 }
 
 
@@ -40,7 +58,7 @@ def test_every_visible_navigation_target_has_a_catalogue_decision():
     mapped = {url for row in PAGES for url in [row["to"], *row.get("aliases", [])]}
     # Meta app's review-only credentials have their own restricted navigation.
     routes.discard("/integrations-v2?provider=meta_ads")
-    assert routes <= mapped
+    assert routes <= mapped | set(OWNER_ONLY_SETTINGS)
     assert len({page["id"] for page in PAGES}) == len(PAGES)
     assert len({page["to"] for page in PAGES}) == len(PAGES)
     assert all(urlsplit(page["to"]).path.startswith("/") and page["label"] and page["section_label"] for page in PAGES)
@@ -61,7 +79,7 @@ def test_all_authenticated_app_routes_have_a_grant_replacement_or_owner_review_p
     }
     assert owner_reviews <= routes and owner_reviews.isdisjoint(visible_paths)
     owner_settings = set(OWNER_ONLY_SETTINGS)
-    assert owner_settings == {"/settings/whatsapp"}
+    assert owner_settings == {"/settings/whatsapp", "/ai/amasi-management"}
     assert owner_settings <= routes
     assert owner_settings.isdisjoint(visible_paths | routing_only | owner_reviews)
     assert routes <= visible_paths | routing_only | owner_reviews | owner_settings
@@ -160,6 +178,74 @@ async def test_owner_settings_cannot_be_delegated_and_reject_before_service_or_d
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("managed", [True, False], ids=["all-and-forged-grants", "legacy-staff"])
+@pytest.mark.parametrize("method,template", OWNER_ONLY_SETTINGS["/ai/amasi-management"]["api_routes"])
+async def test_amasi_owner_routes_cannot_be_delegated_or_reach_services(monkeypatch, managed, method, template):
+    import ai_management_routes as management
+    from mezan_mcp import ai_team, ai_ads_authority
+    import mezan_ai_team_plans as plans
+    import mezan_ai_team_runtime as runtime
+    from web_page_access import configured_page_modes
+
+    monkeypatch.setenv("JWT_SECRET", "test-only-amasi-settings-signed-session-secret")
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_AI_MEMORY_WRITE_ENABLED", "true")
+    store = AsyncMongoMockClient().amasi_owner_settings_grant_test
+    staff = {"id": "staff", "created_by": "owner", "role": "employee", "is_active": True}
+    if managed:
+        modes = {page["id"]: "write" if "write_label" in page else "read" for page in PAGES}
+        forged = {policy["id"]: "write" for policy in OWNER_ONLY_SETTINGS.values()}
+        staff[FIELD] = {"owner_id": "owner", "revision": 1,
+            "grants": [{"id": key, "mode": mode} for key, mode in {**modes, **forged}.items()]}
+        assert configured_page_modes(staff) == modes
+        assert not {page["to"] for page in web_page_access_for_user(staff)["pages"]} & set(OWNER_ONLY_SETTINGS)
+    else:
+        assert configured_page_modes(staff) is None
+    await store.users.insert_many([{"id": "owner", "role": "owner", "is_active": True}, staff])
+    router = APIRouter()
+    router.include_router(management.make_ai_management_router(store))
+    ai_team.attach_owner_routes(router, store)
+    router.include_router(plans.make_team_plan_router(store))
+    declared = set(OWNER_ONLY_SETTINGS["/ai/amasi-management"]["api_routes"])
+    app = FastAPI()
+    app.include_router(router, prefix="/api")
+    # FastAPI0.140 retains nested include nodes instead of flattening routes.
+    # Its public schema proves all mounted operations without relying on those
+    # private node attributes; signed requests below still exercise each path.
+    assert {(verb.upper(), path) for path, operations in app.openapi()["paths"].items()
+            for verb in operations if verb in {"get", "post", "put", "patch", "delete", "head", "options", "trace"}} == declared
+    calls = []
+    async def unexpected_service(*args, **kwargs):
+        calls.append(True)
+        raise AssertionError("A delegated AMASI request reached a native service")
+    for module, names in ((plans, ("read_default_plan", "prepare_default_plan", "activate_selected_plan")),
+                          (ai_team, ("save_owner_instruction",)), (runtime, ("activate_schedule", "set_emergency_stop")),
+                          (ai_ads_authority, ("read_status", "configure_from_draft", "revoke", "emergency_stop"))):
+        for name in names:
+            monkeypatch.setattr(module, name, unexpected_service)
+    sid = "a" * 64
+    payloads = {
+        "/api/ai-management/goals": {"expected_revision": 0, **management.DEFAULT_GOALS},
+        "/api/ai-management/ads-authority/configure": {"draft_id": sid, "digest": "b" * 64, "expected_revision": 0},
+        "/api/ai-management/ads-authority/revoke": {"expected_revision": 0},
+        "/api/ai-management/team/owner-instructions": {"title": "Owner instruction", "body": "Owner scope", "idempotency_key": "owner-route-test"},
+        "/api/ai-management/team/schedules/{schedule_id}/activation": {"active": True, "expected_revision": 1},
+        "/api/ai-management/team/emergency-stop": {"stopped": True},
+        "/api/ai-management/team/default-plan/activate": {"expected_plan_revision": 1,
+            "selections": [{"schedule_id": sid, "expected_revision": 1}], "enable_event_catch_up": False},
+    }
+    before = {name: await store[name].find({}).to_list(None) for name in await store.list_collection_names()}
+    headers = {"Authorization": "Bearer " + create_access_token("staff", "staff@example.invalid", mfa_verified=True)}
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="https://mezansalla.com") as client:
+        response = await client.request(method, template.replace("{schedule_id}", sid), headers=headers,
+            **({"json": payloads.get(template, {})} if method != "GET" else {}))
+    assert response.status_code == 403, response.text
+    assert calls == []
+    after = {name: await store[name].find({}).to_list(None) for name in await store.list_collection_names()}
+    assert after == before
+
+
+@pytest.mark.asyncio
 async def test_one_signed_browser_session_observes_grant_revocation_and_exact_tenant(monkeypatch):
     monkeypatch.setenv("JWT_SECRET", "test-only-page-boundary-secret-for-signed-session")
     store = AsyncMongoMockClient().page_grant_test
@@ -237,7 +323,7 @@ def test_owner_review_routes_cannot_be_delegated_by_all_or_forged_page_grants(mo
     from operational_balance_store import STATES
     import operational_completed_shipping_service as shipping
     import operational_provider_history_service as provider
-    from test_operational_balance_access import BASE, headers, run, save_policy
+    from tests.test_operational_balance_access import BASE, headers, run, save_policy
     from web_page_access import configured_page_modes
 
     # Exercise the actual router/actor scope while replacing only the financial

@@ -135,8 +135,8 @@ def test_projection_snapshot_does_not_mix_receipt_status_commits(monkeypatch):
         await catalog(db);await contract_stock(db)
         read_locations,release=asyncio.Event(),asyncio.Event()
         original=module.records
-        async def paused(database,owner,collection):
-            rows=await original(database,owner,collection)
+        async def paused(database,owner,collection,**kwargs):
+            rows=await original(database,owner,collection,**kwargs)
             if collection=='warehouse_locations':
                 read_locations.set();await release.wait()
             return rows

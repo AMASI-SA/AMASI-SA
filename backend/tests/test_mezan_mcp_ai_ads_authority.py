@@ -1,0 +1,368 @@
+"""Global AI admission tests use only a disposable local Mongo database."""
+import asyncio
+from dataclasses import replace
+from datetime import datetime, timedelta, timezone
+import os
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from fastapi import HTTPException
+from motor.motor_asyncio import AsyncIOMotorClient
+import pytest
+import pytest_asyncio
+
+from mezan_mcp import ai_ads_authority as authority
+
+NOW = datetime(2026, 12, 26, 14, tzinfo=timezone.utc)
+
+
+@pytest_asyncio.fixture
+async def db(monkeypatch):
+    uri = os.environ.get("GOOGLE_ADS_TEST_MONGO_URI")
+    if not uri:
+        pytest.skip("disposable local Mongo replica set not configured")
+    assert urlsplit(uri).hostname in {"localhost", "127.0.0.1", "::1"}
+    client = AsyncIOMotorClient(uri, tz_aware=True, serverSelectionTimeoutMS=3000)
+    database = client["mezan_ai_authority_" + uuid4().hex]
+    monkeypatch.setenv("MEZAN_MCP_AI_ADS_AUTHORITY_ENABLED", "true")
+    monkeypatch.setattr(authority, "installed_platform_fences", lambda: set(authority.PLATFORMS))
+    await database.users.insert_one({"id": "owner", "role": "owner", "is_active": True})
+    await database.mezan_integration_accounts_v2.insert_many([
+        {"user_id": "owner", "provider": platform + "_ads", "external_account_id": "account",
+         "connection_provenance": "api_connection", "connection_status": "connected"}
+        for platform in ("snapchat", "google")])
+    try:
+        yield database
+    finally:
+        await client.drop_database(database.name)
+        client.close()
+
+
+def grant(agent="snap_specialist", platform="snapchat"):
+    return {"agent_id": agent, "platforms": [platform], "account_ids": ["account"],
+        "allowed_actions": ["launch", "increase_budget", "pause", "reduce_budget"],
+        "max_action_commitment_sar": "10000", "max_daily_reserved_sar": "15000",
+        "max_actions_per_day": 20, "expires_at": (NOW + timedelta(days=1)).isoformat()}
+
+
+def budget(spend="1000", **changes):
+    return authority.BudgetEvidence(day="2026-12-26", observed_at=NOW,
+        expected_accounts=(("snapchat", "account"), ("google", "account")),
+        observed_accounts=(("snapchat", "account"), ("google", "account")),
+        actual_spend_sar=spend, committed_remaining_sar="1000", reporting_lag_buffer_sar="500",
+        complete=True, commitments_complete=True, fx_complete=True,
+        source_digest="b" * 64, **changes)
+
+
+def permit(index="one", amount="1000", platform="snapchat", action="increase_budget"):
+    return authority.NativePermit(owner_id="owner", platform=platform, account_id="account",
+        agent_id="snap_specialist" if platform == "snapchat" else "google_specialist",
+        execution_id="execution-" + index, proposal_id="proposal-" + index,
+        operation_digest="a" * 64, action=action, native_authorized=True,
+        native_policy_revision=2, native_policy_expires_at=NOW + timedelta(hours=2),
+        observed_at=NOW, additional_commitment_native=amount, currency="SAR",
+        fx_rate_to_sar="1", fx_source="same_currency_sar", fx_observed_at=NOW)
+
+
+async def configured(db, grants=None):
+    draft = await authority.prepare_policy(db, "owner", "agent-subject",
+        {"request_id": "draft-key", "expected_revision": 0, "daily_cap_sar": "15000",
+         "expires_at": (NOW + timedelta(days=1)).isoformat(), "grants": grants or [grant()]}, now=NOW)
+    return await authority.configure_from_draft(db, "owner", "owner", draft["draft_id"], draft["digest"],
+                                               expected_revision=0, now=NOW)
+
+
+async def activated(db, grants=None):
+    result = await configured(db, grants)
+    return await authority.activate(db, "owner", "owner", expected_revision=result["revision"],
+        configuration_digest=result["configuration_digest"], acknowledgement=authority.FENCE_VERSION,
+        budget_evidence=budget(), now=NOW)
+
+
+def error_code(error):
+    return error.value.detail["code"]
+
+
+@pytest.mark.asyncio
+async def test_absent_authority_is_default_off_and_draft_never_grants(db):
+    result = await authority.read_status(db, "owner", now=NOW)
+    assert result["enabled"] is False
+    assert result["hard_spend_cap_guaranteed"] is False
+    assert result["today"]["actual_high_water_sar"] is None
+    assert result["today"]["exposure_sar"] is None
+    await authority.prepare_policy(db, "owner", "agent-subject",
+        {"request_id": "agent-prepares-only", "expected_revision": 0, "daily_cap_sar": "15000",
+         "expires_at": (NOW + timedelta(days=1)).isoformat(), "grants": [grant()]}, now=NOW)
+    assert await db[authority.CONTROLS].count_documents({}) == 0
+    assert (await authority.read_status(db, "owner", now=NOW))["enabled"] is False
+
+
+@pytest.mark.asyncio
+async def test_agent_cannot_approve_or_activate_its_draft(db):
+    result = await configured(db)
+    with pytest.raises(HTTPException) as error:
+        await authority.activate(db, "owner", "agent-subject", expected_revision=result["revision"],
+            configuration_digest=result["configuration_digest"], acknowledgement=authority.FENCE_VERSION,
+            budget_evidence=budget(), now=NOW)
+    assert error_code(error) == "ai_ads_owner_ui_required"
+
+
+@pytest.mark.asyncio
+async def test_configuration_is_disabled_until_explicit_activation(db):
+    result = await configured(db)
+    assert result["enabled"] is False
+    assert result["revision"] == 1
+    assert not (await authority.read_status(db, "owner", now=NOW))["activation_valid"]
+
+
+@pytest.mark.asyncio
+async def test_activation_requires_all_installed_platform_fences_and_budget_coverage(db, monkeypatch):
+    result = await configured(db)
+    monkeypatch.setattr(authority, "installed_platform_fences", lambda: set())
+    with pytest.raises(HTTPException) as error:
+        await authority.activate(db, "owner", "owner", expected_revision=result["revision"],
+            configuration_digest=result["configuration_digest"], acknowledgement=authority.FENCE_VERSION,
+            budget_evidence=budget(), now=NOW)
+    assert error_code(error) == "ai_ads_native_fence_missing"
+
+
+@pytest.mark.asyncio
+async def test_concurrent_distinct_platform_increases_share_one_global_cap(db):
+    await activated(db, [grant(), grant("google_specialist", "google")])
+    results = await asyncio.gather(
+        authority.reserve_native_action(db, "owner", permit("snap", "7000"), budget(), now=NOW),
+        authority.reserve_native_action(db, "owner", permit("google", "7000", "google"), budget(), now=NOW),
+        return_exceptions=True)
+    assert sum(isinstance(result, dict) for result in results) == 1
+    assert sum(isinstance(result, HTTPException) for result in results) == 1
+    status = await authority.read_status(db, "owner", now=NOW)
+    assert status["today"]["reserved_sar"] == 7000
+    assert status["today"]["exposure_sar"] == 9500
+
+
+@pytest.mark.asyncio
+async def test_same_execution_retry_reserves_once(db):
+    await activated(db)
+    results = await asyncio.gather(*[
+        authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW) for _ in range(8)])
+    assert len({result["reservation_id"] for result in results}) == 1
+    assert (await authority.read_status(db, "owner", now=NOW))["today"]["reserved_sar"] == 1000
+
+
+@pytest.mark.asyncio
+async def test_same_execution_changed_operation_cannot_reuse_reservation(db):
+    await activated(db)
+    await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", replace(permit(), operation_digest="c" * 64), budget(), now=NOW)
+    assert error_code(error) == "ai_ads_idempotency_conflict"
+
+
+@pytest.mark.asyncio
+async def test_missing_other_platform_blocks_increase_without_zero_substitution(db):
+    await activated(db)
+    incomplete = replace(budget(), observed_accounts=(("snapchat", "account"),))
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", permit(), incomplete, now=NOW)
+    assert error_code(error) == "ai_ads_budget_coverage_incomplete"
+    assert (await authority.read_status(db, "owner", now=NOW))["today"]["reserved_sar"] == 0
+
+
+@pytest.mark.asyncio
+async def test_emergency_stop_wins_before_final_native_claim(db):
+    await activated(db)
+    claim = await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    stopped = await authority.emergency_stop(db, "owner", "owner", now=NOW)
+    assert stopped["emergency_stopped"] is True
+    with pytest.raises(HTTPException) as error:
+        await authority.require_native_write(db, "owner", claim["reservation_id"], permit(), now=NOW)
+    assert error_code(error) == "ai_ads_emergency_stopped"
+
+
+@pytest.mark.asyncio
+async def test_final_native_claim_can_be_acknowledged_only_once(db):
+    await activated(db)
+    claim = await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    await authority.require_native_write(db, "owner", claim["reservation_id"], permit(), now=NOW)
+    with pytest.raises(HTTPException) as error:
+        await authority.require_native_write(db, "owner", claim["reservation_id"], permit(), now=NOW)
+    assert error_code(error) == "ai_ads_dispatch_already_claimed"
+
+
+@pytest.mark.asyncio
+async def test_unknown_outcome_never_expires_or_refunds(db):
+    await activated(db)
+    claim = await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    await authority.require_native_write(db, "owner", claim["reservation_id"], permit(), now=NOW)
+    result = await authority.reconcile_reservation(db, "owner", claim["reservation_id"], permit(),
+                                                 outcome="unknown", now=NOW)
+    assert result["state"] == "uncertain"
+    assert (await authority.read_status(db, "owner", now=NOW + timedelta(hours=1)))["today"]["reserved_sar"] == 1000
+
+
+@pytest.mark.asyncio
+async def test_stale_native_proof_and_revised_owner_policy_are_rejected(db):
+    result = await activated(db)
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", replace(permit(), observed_at=NOW - timedelta(minutes=5)),
+                                             budget(), now=NOW)
+    assert error_code(error) == "ai_ads_native_proof_stale"
+    claim = await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    await authority.revoke(db, "owner", "owner", expected_revision=result["revision"], now=NOW)
+    with pytest.raises(HTTPException) as error:
+        await authority.require_native_write(db, "owner", claim["reservation_id"], permit(), now=NOW)
+    assert error_code(error) == "ai_ads_authority_disabled"
+
+
+@pytest.mark.asyncio
+async def test_native_unapproved_proposal_is_not_authorized_by_global_grant(db):
+    await activated(db)
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", replace(permit(), native_authorized=False), budget(), now=NOW)
+    assert error_code(error) == "ai_ads_native_authorization_required"
+
+
+@pytest.mark.asyncio
+async def test_missing_financial_snapshot_still_allows_authorized_defensive_reduction(db):
+    await activated(db)
+    defensive = permit("defensive", "0", action="reduce_budget")
+    claim = await authority.reserve_native_action(db, "owner", defensive, None, now=NOW)
+    assert claim["reserved_sar"] == 0
+    assert claim["state"] == "reserved"
+
+
+@pytest.mark.asyncio
+async def test_fx_amount_is_rounded_up_and_bound_to_native_proof(db):
+    await activated(db)
+    usd = replace(permit(amount="0.01"), currency="USD", fx_rate_to_sar="3.7544",
+                  fx_source="mezan_ad_account_cost_settings_v2")
+    claim = await authority.reserve_native_action(db, "owner", usd, budget(), now=NOW)
+    assert claim["reserved_sar"] == 0.04
+
+
+@pytest.mark.asyncio
+async def test_new_riyadh_day_cannot_reuse_old_reserved_action(db):
+    await activated(db)
+    claim = await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    later = datetime(2026, 12, 26, 21, 0, 1, tzinfo=timezone.utc)
+    refreshed = replace(permit(), observed_at=later, fx_observed_at=later,
+                        native_policy_expires_at=later + timedelta(hours=1))
+    with pytest.raises(HTTPException) as error:
+        await authority.require_native_write(db, "owner", claim["reservation_id"], refreshed, now=later)
+    assert error_code(error) in {"ai_ads_reservation_day_changed", "ai_ads_operation_binding_changed"}
+
+
+@pytest.mark.asyncio
+async def test_public_status_contains_no_provider_tokens_or_customer_data(db):
+    await activated(db)
+    await db["mezan_google_ads_credentials_v2"].insert_one({"user_id": "owner", "access_token": "DO-NOT-READ"})
+    result = await authority.read_status(db, "owner", now=NOW)
+    assert "DO-NOT-READ" not in str(result)
+    assert result["hard_spend_cap_guaranteed"] is False
+    assert result["provider_writes_performed"] == 0
+
+
+def test_mcp_surface_never_accepts_owner_activation_or_native_permits(monkeypatch):
+    monkeypatch.setenv("MEZAN_MCP_AI_ADS_AUTHORITY_ENABLED", "true")
+    assert authority.NAMES == {"mezan_ai_ads_authority_status", "mezan_ai_ads_authority_prepare"}
+    assert not authority.OWNER_NAMES
+    assert all("native_permit" not in name for name in authority.NAMES)
+
+
+@pytest.mark.asyncio
+async def test_budget_snapshot_cannot_become_fresh_by_refreshing_native_proposal_only(db):
+    await activated(db)
+    original = permit()
+    claim = await authority.reserve_native_action(db, "owner", original, budget(), now=NOW)
+    later = NOW + timedelta(minutes=2)
+    refreshed = replace(original, observed_at=later, fx_observed_at=later)
+    with pytest.raises(HTTPException) as error:
+        await authority.require_native_write(db, "owner", claim["reservation_id"], refreshed, now=later)
+    assert error_code(error) == "ai_ads_budget_coverage_incomplete"
+
+
+@pytest.mark.asyncio
+async def test_older_complete_snapshot_cannot_overwrite_newer_commitments(db):
+    await activated(db)
+    await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    later = NOW + timedelta(seconds=30)
+    newer = replace(budget(), observed_at=later, committed_remaining_sar="2000", source_digest="c" * 64)
+    await authority.reserve_native_action(db, "owner", replace(permit("newer"), observed_at=later,
+        fx_observed_at=later), newer, now=later)
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", replace(permit("older"), observed_at=later,
+            fx_observed_at=later), budget(), now=later)
+    assert error_code(error) == "ai_ads_budget_revision_changed"
+    assert (await authority.read_status(db, "owner", now=later))["today"]["committed_remaining_sar"] == 2000
+
+
+@pytest.mark.asyncio
+async def test_once_activated_feature_switch_off_blocks_ai_instead_of_bypassing_cap(db, monkeypatch):
+    await activated(db)
+    monkeypatch.setenv("MEZAN_MCP_AI_ADS_AUTHORITY_ENABLED", "false")
+    assert await authority.guard_required(db, "owner", automated=True) is True
+    assert await authority.guard_required(db, "owner", automated=False) is False
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    assert error_code(error) == "ai_ads_runtime_disabled"
+
+
+@pytest.mark.asyncio
+async def test_verified_receipt_without_exact_execution_budget_coverage_does_not_refund(db):
+    await activated(db)
+    original = permit()
+    claim = await authority.reserve_native_action(db, "owner", original, budget(), now=NOW)
+    await authority.require_native_write(db, "owner", claim["reservation_id"], original, now=NOW)
+    with pytest.raises(HTTPException) as error:
+        await authority.reconcile_reservation(db, "owner", claim["reservation_id"], original,
+            outcome="verified_visible_in_budget", budget_evidence=budget(),
+            provider_receipt_digest="d" * 64, provider_verified_at=NOW, now=NOW)
+    assert error_code(error) == "ai_ads_reconciliation_receipt_required"
+    assert (await authority.read_status(db, "owner", now=NOW))["today"]["reserved_sar"] == 1000
+
+
+@pytest.mark.asyncio
+async def test_only_exact_visible_reconciled_execution_releases_reservation(db):
+    await activated(db)
+    original = permit()
+    claim = await authority.reserve_native_action(db, "owner", original, budget(), now=NOW)
+    await authority.require_native_write(db, "owner", claim["reservation_id"], original, now=NOW)
+    later = NOW + timedelta(seconds=30)
+    newer = replace(budget(), observed_at=later, committed_remaining_sar="2000", source_digest="e" * 64,
+                    covered_execution_ids=(original.execution_id,))
+    await authority.reconcile_reservation(db, "owner", claim["reservation_id"], original,
+        outcome="verified_visible_in_budget", budget_evidence=newer,
+        provider_receipt_digest="d" * 64, provider_verified_at=NOW, now=later)
+    result = await authority.read_status(db, "owner", now=later)
+    assert result["today"]["reserved_sar"] == 0
+    assert result["today"]["committed_remaining_sar"] == 2000
+
+
+@pytest.mark.asyncio
+async def test_expected_coverage_must_match_actual_connected_account_catalogue(db):
+    await activated(db)
+    await db.mezan_integration_accounts_v2.insert_one({"user_id": "owner", "provider": "meta_ads",
+        "external_account_id": "newly-linked", "connection_provenance": "api_connection", "connection_status": "connected"})
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", permit(), budget(), now=NOW)
+    assert error_code(error) == "ai_ads_budget_coverage_incomplete"
+
+
+@pytest.mark.asyncio
+async def test_catalogue_change_after_reservation_blocks_final_native_dispatch(db):
+    await activated(db)
+    original = permit()
+    claim = await authority.reserve_native_action(db, "owner", original, budget(), now=NOW)
+    await db.mezan_integration_accounts_v2.update_one({"provider": "google_ads"},
+                                                   {"$set": {"connection_status": "disconnected"}})
+    with pytest.raises(HTTPException) as error:
+        await authority.require_native_write(db, "owner", claim["reservation_id"], original, now=NOW)
+    assert error_code(error) == "ai_ads_budget_coverage_incomplete"
+
+
+@pytest.mark.asyncio
+async def test_risk_increase_cannot_use_zero_or_missing_commitment(db):
+    await activated(db)
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", permit(amount="0"), budget(), now=NOW)
+    assert error_code(error) == "ai_ads_incremental_commitment_required"

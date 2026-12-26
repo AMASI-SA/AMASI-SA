@@ -142,7 +142,9 @@ def human_snapshot(snapshot):
 def immutable(row):
     keys = ("proposal_id", "provider", "user_id", "actor_id", "action", "account_id", "currency", "time_zone", "auth_epoch", "before_digest", "draft_id", "draft_revision", "operations", "reason", "planned", "financial_bound", "expires_at", "correlation_label")
     # Preserve approval digests for existing manual proposals.
-    return {**{key: row.get(key) for key in keys}, **({"ai_source": row["ai_source"]} if "ai_source" in row else {}), **({"automation_source": row["automation_source"]} if "automation_source" in row else {})}
+    return {**{key: row.get(key) for key in keys}, **({"ai_source": row["ai_source"]} if "ai_source" in row else {}),
+        **({"automation_source": row["automation_source"]} if "automation_source" in row else {}),
+        **({"server_ai_origin": True} if row.get("server_ai_origin") is True else {})}
 
 
 async def record_event(db, row, status, *, expected_status=None, expected_submission_started=False, audit=True, **updates):
@@ -304,6 +306,9 @@ async def _preview_google_action(db, actor, body, *, client_factory=GoogleAdsCli
             "submission_started": False, "input_digest": request_hash, "idempotency_key": payload["idempotency_key"], "events": []}
         if automation_source is not None:
             row["automation_source"] = automation_source
+        from mezan_mcp.ai_ads_authority import request_is_ai
+        if request_is_ai(actor["user_id"]):
+            row["server_ai_origin"] = True
         if ai_source:
             row["ai_source"] = ai_source
             row["expires_at"] = min(row["expires_at"], ai_source["expires_at"])
@@ -375,6 +380,9 @@ async def _execute_google_proposal(db, actor, proposal_id, confirmation_digest, 
             from . import google_ads_automation_creation_gateway as automation_gateway
         else:
             raise problem("google_automation_gateway_required", "نوع التفويض الآلي غير متاح.", 403)
+        from mezan_mcp.ai_ads_authority import enforce_native_dispatch
+        await enforce_native_dispatch(db, row["user_id"], platform="google",
+            proposal_id=row["proposal_id"], operation=row["operations"], automated=True, phase="preflight")
         await automation_gateway._execution_preflight(db, row)
     else:
         await execution_permission(db, actor, row["account_id"], row["action"], budget=bound.get("budget_native"), budget_mode=bound.get("budget_mode", "DAILY"))
@@ -427,6 +435,10 @@ async def _execute_google_proposal(db, actor, proposal_id, confirmation_digest, 
         # The durable dispatch floor has no blocking audit call between its
         # acknowledgement and provider dispatch. Events remain in the proposal.
         await record_event(db, row, "submitted", expected_status="approved", audit=False, submission_started=True, submitted_at=now().isoformat(), reconcile_after=(now() + timedelta(seconds=30)).isoformat())
+        from mezan_mcp.ai_ads_authority import enforce_native_dispatch
+        await enforce_native_dispatch(db, row["user_id"], platform="google",
+            proposal_id=row["proposal_id"], operation=row["operations"],
+            automated=automation or bool(row.get("ai_source")) or row.get("server_ai_origin") is True)
         if automation:
             # No await between this kill-switch observation and the HTTP call.
             # The acknowledged floor remains durable when dispatch is stopped.
