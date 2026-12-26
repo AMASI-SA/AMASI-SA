@@ -70,7 +70,9 @@ packaging==26.2
 pandas==3.0.3
 passlib==1.7.4
 pathspec==1.1.1
-pillow==13.0.0
+--find-links ./backend/vendor/pillow_backport
+--find-links ./vendor/pillow_backport
+pillow==13.0.0+mezan.1
 platformdirs==4.9.6
 pluggy==1.6.0
 propcache==0.5.2

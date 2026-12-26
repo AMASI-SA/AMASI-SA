@@ -27,3 +27,12 @@ test.each([
 ])("excludes unsafe row %o", patch => {
   expect(reviewReferences({ ...data, orders: [{ ...row, ...patch }] }, 1)).toEqual([]);
 });
+
+test("interruptions require separate preview and still exclude unknown or deferred payments", () => {
+  const interrupted = { ...row, failure_code: "automatic_run_interrupted", provider_failure: null };
+  expect(reviewReferences({ ...data, orders: [interrupted] }, 1)).toEqual([]);
+  expect(reviewReferences({ ...data, orders: [interrupted] }, 1, true)).toEqual(["123"]);
+  for (const payment_method of ["cod", "", "unknown"]) {
+    expect(reviewReferences({ ...data, orders: [{ ...interrupted, payment_method }] }, 1, true)).toEqual([]);
+  }
+});
