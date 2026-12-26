@@ -106,6 +106,7 @@ export default function QoyodUnsentOrders() {
   const allUnsentOrderNumbers = Array.from(new Set(
     scopedOrders
       .filter((order) => order.status === "لم يُرسل"
+        && order.failure_code !== "automatic_run_interrupted"
         && !["sent", "review"].includes(orderSendResults[String(order.order_number)]?.outcome))
       .map((order) => String(order.order_number || "").trim())
       .filter((value) => /^\d+$/.test(value)),
@@ -776,7 +777,9 @@ export default function QoyodUnsentOrders() {
                       {paymentCheckOrder === o.order_number
                         ? "جاري الفحص فقط…" : "فحص الدفع فقط"}
                     </button>
-                    {o.status === "لم يُرسل" && o.order_number ? (
+                    {o.failure_code === "automatic_run_interrupted" ? (
+                      <span className="text-amber-800">محجوز حتى فحص الانقطاع ومراجعة المرجع</span>
+                    ) : o.status === "لم يُرسل" && o.order_number ? (
                       <button type="button"
                         onClick={() => sendOrder(o.order_number, { retry: o.retry_allowed === true })}
                         disabled={sendFlowBusy || orderSendResults[String(o.order_number)]?.outcome === "sent"}
