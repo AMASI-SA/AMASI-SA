@@ -208,7 +208,15 @@ async def compile_plan(db, owner, document, locations):
             specs = canonical_specifications(allocation["specifications"])
             configuration = (stable_id("component-configuration", identity["resource_id"]) if identity["item_type"] == "stock_component"
                 else build_inventory_configuration_key(sku=identity.get("sku") or identity["product_id"], preparation_state=allocation["preparation_state"], specifications=specs))
-            if existing and any(item.get("configuration_key") != configuration
+            adoption = None
+            if any(item.get("valuation_status") or item.get("source_type") == "standalone_inventory_entry" for item in existing):
+                from salla_opening_adoption import verify_lot
+                if len(existing) != 1 or len(location["occupancy"]["items"]) != 1 or location.get("valuation_status"):
+                    fail("mixed_pending_opening_requires_reconciliation")
+                adoption = await verify_lot(db, owner, location, existing[0], identity, qty, cost)
+                if existing[0].get("purchase_configuration"):
+                    configuration = existing[0]["configuration_key"]
+            if existing and any((item.get("configuration_key") != configuration)
                     or item.get("preparation_state") != allocation["preparation_state"]
                     or canonical_specifications(item.get("specifications") or {}) != specs
                     or not (item.get("receipt_id") or item.get("lot_id")) for item in existing):
@@ -223,7 +231,8 @@ async def compile_plan(db, owner, document, locations):
             # evidence adds valuation authority; it cannot rewrite history.
             adopted_items = [{**item, **identity} for item in existing]
             allocations.append({**allocation, "quantity": format(qty, "f"), "warehouse_id": location["warehouse_id"],
-                "specifications": specs, "configuration_key": configuration, "adopted_items": adopted_items})
+                "specifications": specs, "configuration_key": configuration, "adopted_items": adopted_items,
+                **({"operational_adoption": adoption} if adoption else {})})
         if allocated != quantity:
             fail("allocation_quantity_mismatch")
         apportioned = [(value * number(item["quantity"]) / quantity).quantize(Decimal("0.01"), rounding=ROUND_DOWN) for item in allocations]
@@ -313,14 +322,25 @@ async def approve_opening_inventory(db, *, user, import_id, evidence_sha256, bas
                     "preparation_state": allocation["preparation_state"], "specifications": allocation["specifications"],
                     "source_type": "opening_inventory", "source_id": import_id, "cost_policy_version": COST_POLICY,
                     "unit_purchase_cost": plan["opening_unit_cost"], "placed_at": stamp}
-                await scoped[RECEIPTS].insert_one({"_id": receipt_id, "id": receipt_id, "user_id": owner, "schema_version": SCHEMA,
+                adoption = allocation.get("operational_adoption")
+                if adoption:
+                    # Native costed lot replaces the pending occupancy in place.
+                    # Original receipt remains immutable and linked for audit.
+                    prior = adoption["prior_lot"]
+                    for field in ("configuration_key", "purchase_configuration", "purchase_option_labels",
+                                  "deferred_option_labels", "condition", "unit", "placed_at"):
+                        if field in prior:
+                            item[field] = prior[field]
+                await scoped[RECEIPTS].insert_one({
+                    **({"operational_adoption": adoption} if adoption else {}),
+                    "_id": receipt_id, "id": receipt_id, "user_id": owner, "schema_version": SCHEMA,
                     **item, "location_id": allocation["location_id"], "warehouse_id": allocation["warehouse_id"],
                     "opening_total_cost": allocation["opening_total_cost"],
                     "adopted_receipt_ids": [old.get("receipt_id") or old.get("lot_id") for old in allocation["adopted_items"]],
                     "evidence_ref": document.evidence_ref, "source_file_id": row["source_file_id"], "evidence_sha256": evidence_sha256,
                     "opening_txn_group_id": document.opening_txn_group_id, "cutover_at": timestamp(document.cutover_at), "status": "posted"})
                 await scoped[LOCATIONS].update_one({"user_id": owner, "id": allocation["location_id"]}, {"$set": {
-                    "occupancy": {"items": allocation["adopted_items"] or [item], "total_quantity": item["quantity"]}, "state": "occupied", "updated_at": stamp}})
+                    "occupancy": {"items": [item] if adoption else allocation["adopted_items"] or [item], "total_quantity": item["quantity"]}, "state": "occupied", "updated_at": stamp}})
                 receipts.append(receipt_id)
             await scoped[COST_STATES].insert_one({"_id": plan["cost_key"], "user_id": owner, "inventory_identity": identity,
                 "average_cost": plan["opening_unit_cost"], "authoritative": True, "cost_policy_version": COST_POLICY,
@@ -338,3 +358,4 @@ async def approve_opening_inventory(db, *, user, import_id, evidence_sha256, bas
         await scoped[IMPORTS].update_one({"_id": import_id, "state": "imported"}, {"$set": approval})
         return public({**row, **approval})
     return await atomic_owner(db, owner, approve)
+

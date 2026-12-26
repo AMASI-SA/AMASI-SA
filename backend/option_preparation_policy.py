@@ -129,7 +129,7 @@ def resolve(policy, specs, ids, quantity, stock):
     plan = plan_options([line], matching)[0]
     parts = plan["parts"]
     if plan["review_required"] or not parts:
-        raise ValueError("review_stock")
+        raise ValueError(plan.get("reason") or "review_stock")
     covered = sum(p["quantity"] for p in parts if p.get("inventory_row_key"))
     split = 0 < covered < quantity
     if split and (parts[-1]["route"] != SUPPLIER or any(

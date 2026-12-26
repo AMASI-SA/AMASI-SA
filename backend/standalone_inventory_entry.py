@@ -204,6 +204,19 @@ async def opening_review(db, user):
     from salla_stock_opening import cached_counts
     owner = (await owner_actor(db, user))['id']
     catalog = await context(db, user, salla_review=True)
+    # Read-only hints, never posting authority. Keep inspection available on a blocked transition.
+    from accounting_writer_transition import transition_state
+    from accounting_module_contract import accounting_permissions_for_user
+    from fastapi import HTTPException
+    try:
+        state = (await transition_state(root_db(db), owner))['state']
+    except HTTPException:
+        state = 'unknown'
+    permissions = accounting_permissions_for_user(await owner_actor(db, user, owner))
+    catalog['valuation_review'] = {
+        'writer': state,
+        'posting_granted': 'accounting.opening_balances.post' in permissions,
+    }
     products_by_id = {p['id']: p for p in catalog['products']}
     keys = {}
     from salla_stock_opening import service_candidate, physical_key
@@ -256,9 +269,11 @@ async def opening_review(db, user):
         async for review in db[REVIEWS].find(query, {'history': 0}):
             keys[review['_id']].update(excluded=review['excluded'], revision=review['revision'],
                                        reason=review['reason'])
-        async for entry in db[ENTRIES].find(query, {'result.lines': 1}):
-            line = entry['result']['lines'][0]
-            keys[entry['_id']].update(approved=True, approved_cost=line.get('unit_cost'))
+        from salla_opening_amount import saved_opening
+        async for entry in db[ENTRIES].find(query, {'result.lines': 1, 'result.status': 1,
+                'result.currency': 1, 'result.financial_effect': 1, 'result.total_quantity': 1,
+                'result.total_cost': 1}):
+            keys[entry['_id']].update(approved=True, **saved_opening(entry.get('result')))
     return catalog
 
 
