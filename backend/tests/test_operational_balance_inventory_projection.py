@@ -404,3 +404,61 @@ def test_bundle_product_join_operations_are_bounded_for_unique_and_ambiguous_lot
         assert all((row['physical'],row['reserved'],row['available'])==(2,1,1) for row in product_rows[1:])
         assert not result['warnings']
     assert (component['physical'],component['reserved'],component['available'])==(4,1,3)
+
+
+@pytest.mark.parametrize("catalog_source", ["options", "raw_salla"])
+@pytest.mark.parametrize("field", ["main_image", "display_preparation"])
+def test_native_catalog_projection_preserves_stock_display_and_bundle_holds(catalog_source, field):
+    async def scenario(db):
+        from operational_balance_store import digest
+        from operational_purchase_metadata import configuration
+        from option_preparation_policy import FIELD, _catalog, build_policy
+        from option_preparation_plan import READY, INTERNAL
+        from operational_inventory_projection import records, _stock_display
+
+        allocation = await bundle_product_hold(db)
+        product = await db.mezan_products_v2.find_one({"user_id": "owner", "mezan_product_id": "product"})
+        product.update(main_image="https://example.org/base.jpg",
+            variants=[{"id": "v1", "image": "https://example.org/variant.jpg"}, {"id": "v2"}],
+            options=[{"id": "gift", "name": "Gift", "type": "text", "required": False}])
+        if catalog_source == "raw_salla":
+            product["raw_salla"] = {"options": product.pop("options"), "description": "excluded provider description"}
+        catalog = _catalog(product)
+        policy = build_policy(catalog["options"], {"default_route": READY,
+            "rules": {"gift": {"physical": False, "route": INTERNAL}}})
+        policy.update(token=digest(["product", product.get("salla_product_id"), catalog["options"]]),
+                      updated_by="owner", revision=1)
+        product[FIELD] = policy
+        await db.mezan_products_v2.replace_one({"_id": product["_id"]}, deepcopy(product))
+        config, _ = configuration({"state": "raw", "selections": [], "inputs": [],
+            "deferred_option_ids": ["gift"]}, catalog)
+        await db.warehouse_locations.update_one({"id": "loc", "user_id": "owner"},
+            {"$set": {"occupancy.items.0.purchase_configuration": config}})
+        await db.mezan_inventory_receipts_v2.update_one({"id": "raw", "user_id": "owner"},
+            {"$set": {"purchase_configuration": config}})
+        location = await db.warehouse_locations.find_one({"id": "loc", "user_id": "owner"})
+        item = location["occupancy"]["items"][0]
+        expected = _stock_display(product, item, "v1", None)
+        assert expected == {"main_image": "https://example.org/variant.jpg", "display_preparation": READY}
+
+        async def all_collections():
+            return {name: await db[name].find({}).sort("_id", 1).to_list(None)
+                    for name in sorted(await db.list_collection_names())}
+
+        before = await all_collections()
+        for include_salla in (False, True):
+            projected = (await records(db, "owner", "mezan_products_v2",
+                identities={"product"}, include_salla=include_salla))[0]
+            assert _catalog(projected)["options"] == catalog["options"]
+            assert _stock_display(projected, item, "v1", None) == expected
+            assert "description" not in projected.get("raw_salla", {})
+        result = await projection(db, "owner")
+        raw, ready, component = result["items"]
+        assert (raw["physical"], raw["reserved"], raw["available"]) == (10, 2, 8)
+        assert (component["physical"], component["reserved"], component["available"]) == (4, 1, 3)
+        assert ready["available"] == 100 and result["warnings"] == []
+        assert raw["preparation_state"] == item["preparation_state"] == "requires_preparation"
+        assert allocation["inventory_identity"]["item_type"] == "product"
+        assert raw[field] == expected[field]
+        assert await all_collections() == before
+    run(scenario)

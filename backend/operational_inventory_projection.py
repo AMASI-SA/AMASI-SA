@@ -15,12 +15,16 @@ LIMIT=20000
 POLICY='moving-weighted-average-v1'
 
 # Read the normalized physical authority, not catalogue provider snapshots,
-# descriptions, images or completed reservation histories. These projections
-# are internal to the read-only view; receipt proofs remain complete because
-# the original eligibility/compiler checks validate their exact schema.
+# descriptions, image payloads or completed reservation histories. Native
+# image URLs and exact preparation-catalog inputs retain the stock display.
+# Receipt proofs remain complete: the original compiler checks their schema.
 SOURCE_COLUMNS = {
     'mezan_products_v2': dict.fromkeys(('mezan_product_id','salla_product_id','name','sku','unit',
-        'variants.id','archived','deleted_at','active'), 1),
+        'user_id','main_image','variants.id','variants.image','variants.selections',
+        'variants.related_options','variants.related_option_values','options','options_count',
+        'raw_salla.options','raw_salla_details.options','mezan_preparation_routes_v1',
+        'mezan_inventory_option_policy','status','active','is_active','archived','deleted_at',
+        'deleted','is_archived','is_deleted'), 1),
     'mezan_cost_resources_v2': dict.fromkeys(('id','name','kind','track_inventory','unit',
         'archived','deleted_at','active'), 1),
     'warehouse_locations_warehouses': dict.fromkeys(('id','name','status'), 1),
@@ -46,7 +50,9 @@ async def records(db,owner,collection, *, include_salla=False, identities=None):
     if collection not in SOURCES:raise ValueError('inventory_projection_source_not_allowed')
     columns = dict(SOURCE_COLUMNS[collection])
     if include_salla and collection == 'mezan_products_v2':
-        columns.pop('variants.id', None)
+        for path in tuple(columns):
+            if path.startswith('variants.'):
+                columns.pop(path)
         columns.update(SALLA_COLUMNS)
     query={'user_id':owner, **ACTIVE_FILTERS.get(collection,{})}
     if identities is not None:

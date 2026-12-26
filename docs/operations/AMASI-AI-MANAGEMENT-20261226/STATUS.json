@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_R1_PORT_ON_PRODUCTION14FF;STOCK_DISPLAY_NATIVE_FIELD_AUDIT_PENDING;NOT_RELEASE_READY",
+  "status": "SOURCE_A4_LOCAL_NATIVE_DISPLAY_RECONCILED;FRESH_EXACT_SOURCE_CI_REQUIRED;NO_NEW_INTENT_OR_DEPLOYMENT",
   "branch": "codex/amasi-ai-management-r1-next-20261226",
   "base_commit": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
   "production_changed": false,
@@ -132,7 +132,7 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Complete native projection proof of preserved PR2573 photos/preparation labels with A3 bundle holds; minimally project needed native fields and test with original helpers, preserve protected production files/intent and frozen stocktake fix. Then final source commit, fresh full CI and governed A/B build, freeze new intent-only B. Never deploy historical dfecc B over production14ff. User merge/publish/verify authorization is recorded; current app/lease/deploy remains untouched.",
+  "next_safe_action": "Fresh full required CI on this immutable source, original unfiltered Linux RSS and all financial/inventory/security gates; new governed candidate/build/manifests from this source and base14ff only. Freeze intent-only B only after all source gates pass. Do not reuse A3 candidate or oldB over advanced production. Then execute owner-authorized merge/publish/verify under inactive shared guard and preserve other leases/files; no R2 included.",
   "pull_request": null,
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "cbe8e8e6aa676830c68e165b872bfd54bcfacc64",
@@ -295,7 +295,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_ONLY_PORT93PATHS_FROM_A3;NO_NEW_INTENT;PENDING_NATIVE_DISPLAY_RECONCILIATION",
+  "current_checkpoint": "SOURCE_A4_COMMITTED_IDENTITY_TO_BE_RECORDED_EXTERNALLY;CI_NOT_YET_COMPLETE",
   "production_git_update_observed": {
     "head": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "pull_request": 2573,
@@ -523,7 +523,7 @@
     "B_created": false,
     "lease_or_publish": false
   },
-  "recorded_utc": "2026-12-26T20:27:14.868740+00:00",
+  "recorded_utc": "2026-12-26T20:40:30.388340+00:00",
   "source_port_14ff": {
     "from_source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
     "from_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -536,7 +536,27 @@
     "projection_after_initial_union_sha256_windows_bytes": "26a28821e492edd8044fe58c1fd54def1ea8c22e56b3f94cb1175e926b2f1555",
     "known_pending_gap": "A3 lean product columns omit fields needed by preserved production _stock_display; native read-path proof/fix pending",
     "scope_branch_adjustments_only": "3 exact literals from R1-current to R1-next; original permissions/legacy scopes/gates unchanged",
-    "R2_not_included": true
+    "R2_not_included": true,
+    "pending_native_gap": null,
+    "display_reconciliation": {
+      "scope": "exact native display/catalog metadata fields only; remove child variants projections before full Salla parent projection",
+      "projection_windows_sha256": "013eabb77ad40dcc118347332ee1a357f869fe4723fac71d58585eec6f7e4ad9",
+      "test_windows_sha256": "6760a3efdeeb494c2cdb6b64a93fc7216157ed87ecd4d7e1a4b6eefefc8de1d2",
+      "original_red_cases": 2,
+      "root_native_positive_cases": 4,
+      "independent_native_cases": 8,
+      "independent_review_sha256": "a9b7bdd2c6381796d92e0e4ca4c905b4b7a88c08eeafdde7fbbe90bfe2aecdcb",
+      "native_authority_quantities": "product10/2/8,component4/1/3,ready100; all original collections unchanged in snapshot",
+      "Salla_parent_child_collision_rejected_by_native_query_test": true,
+      "catalog_fallbacks_and_invalid_metadata_verified": true,
+      "full_to_selected_catalog_bytes": {
+        "full_at_least": 145211,
+        "selected_at_most": 1516
+      },
+      "actual_MCP_source_projection_16KiB_budget": "PASS",
+      "stock_display_helper_AST_same_as_production14ff": true,
+      "existing_cost_snapshot_limits_filters_unchanged": true
+    }
   },
   "publication_authorization": {
     "owner_answer": "yes merge,publish,verify R1",
@@ -555,5 +575,24 @@
     "independent_classifier_cases": 29,
     "global_cap_authority_worker_activation": false,
     "not_part_of_this_R1": true
+  },
+  "previous_source_A3": null,
+  "previous_source_A3_tree": null,
+  "previous_review_pull_request": null,
+  "release_candidate_source": null,
+  "release_candidate_tree": null,
+  "release_candidate_identity_basis": "Resolve immutable Git HEAD of this commit; full SHA/tree recorded in canonical WIP STATUS and issue2563 after commit; no self-reference.",
+  "local_source_A4_verification": {
+    "command": "native pytest on projection, Salla reader, original stock-display helper and exact scope; no conftest per unchanged native workflow",
+    "passed": 142,
+    "failed": 2,
+    "failed_cases": [
+      "unchanged Linux native RSS[0]",
+      "unchanged Linux native RSS[1000]"
+    ],
+    "platform_diagnosis": "Windows lacks /proc/self/statm; extracted unchanged native rss function raises FileNotFoundError errno2. Full original test AST equals A3. Original unfiltered Ubuntu CI must execute both without waiver.",
+    "root_focused_new_cases": "4passed9.65s;33deselected focused step only",
+    "independent_native_display_and_negative_metadata": "8passed0fail/error/skip9.15s",
+    "not_a_Linux_resource_gate_pass": true
   }
 }
