@@ -72,3 +72,17 @@ test('side questions and text are a neutral summary without stock controls',asyn
   expect(host.querySelector('[aria-label="الاسم · البند 1"]')).not.toBeNull();
   expect(host.querySelector('[aria-label="المقاس: سنتان"]')).not.toBeNull();
 });
+
+
+test('opening row locks the actual stock color but keeps independent options editable',async()=>{
+  const onChange=jest.fn();
+  const definition={...product,options:[{id:'color',name:'اللون',type:'radio',required:true,stock_identity:true,values:[{id:'silver',name:'فضي'},{id:'gold',name:'ذهبي'}]},...product.options.slice(1)]};
+  const config={...initial,selections:[{option_id:'color',value_id:'silver'},{option_id:'emb',value_id:'yes'}]};
+  await render(<InventoryProductOptions product={definition} config={config} onChange={onChange} fixedChoices={{color:'silver'}}/>);
+  expect(host.textContent).toContain('فضي');
+  expect(host.textContent).not.toContain('ذهبي');
+  expect(host.querySelector('[aria-label="اللون: فضي"]')).toBeNull();
+  expect(host.querySelector('[aria-label="اللون: ذهبي"]')).toBeNull();
+  await click('تطريز: لا');
+  expect(onChange).toHaveBeenCalledWith(expect.objectContaining({selections:expect.arrayContaining([{option_id:'color',value_id:'silver'},{option_id:'emb',value_id:'no'}])}));
+});
