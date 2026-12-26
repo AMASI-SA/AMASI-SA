@@ -209,6 +209,38 @@ def make_qoyod_manual_router(db, current_user) -> APIRouter:
                     "traceback_tail":    tb_text.splitlines()[-15:],
                 })
 
+    @router.post("/review-interruptions-preview")
+    async def preview_interruptions(numbers: list[str], user=Depends(current_user)):
+        from security_sensitive_routes import require_qoyod_security_owner
+        from .reference_review import interruption_candidates, ReviewRequired
+        await require_qoyod_security_owner(db, user)
+        if not 0 < len(numbers) <= 300 or any(
+                not n.isascii() or not n.isdigit() or len(n) > 30 for n in numbers):
+            raise HTTPException(422, "invalid_interruption_review")
+        try:
+            return {"read_only": True, "numbers": await interruption_candidates(db, numbers)}
+        except ReviewRequired as exc:
+            raise HTTPException(409, "interruption_review_busy") from exc
+
+    @router.post("/send-prepaid/review-group/{scope}", status_code=202)
+    async def queue_review_group(scope: str, numbers: list[str], request: Request,
+                                 user=Depends(current_user)):
+        from .send_jobs import enqueue_reference_group
+        return await enqueue_reference_group(db, user=user, numbers=numbers, scope=scope,
+                                             request_id=request.headers.get("Idempotency-Key"))
+
+    @router.get("/reference-review-progress")
+    async def reference_progress(user=Depends(current_user)):
+        from security_sensitive_routes import require_qoyod_security_owner
+        actor = await require_qoyod_security_owner(db, user)
+        cursor = db.qoyod_manual_send_jobs.find(
+            {"user_id": "main", "orders_user_id": actor["id"], "operation": "review_reference"},
+            {"_id": 0, "order_number": 1, "status": 1, "error.code": 1,
+             "result.invoice_id": 1, "result.payment_id": 1, "result.invoice_only": 1}
+        ).sort("created_at", -1).limit(1001)
+        rows = await cursor.to_list(length=1001)
+        return {"read_only": True, "truncated": len(rows) > 1000, "jobs": rows[:1000]}
+
     @router.post("/send-prepaid/{order_number}/review-reference", status_code=202)
     async def review_reference(order_number: str, request: Request, user=Depends(current_user)):
         from .send_jobs import enqueue
