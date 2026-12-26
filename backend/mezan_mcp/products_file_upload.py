@@ -196,8 +196,9 @@ def _image_ids(remote: dict) -> list[str] | None:
 def _provider_failure(exc: Exception) -> dict:
     # Never persist exceptions, raw response text, credentials or signed URLs.
     if isinstance(exc, SallaError):
-        code = "provider_reauth_required" if exc.needs_reauth else "provider_http_error"
         status = exc.status_code
+        code = ("provider_reauth_required" if exc.needs_reauth else
+                "provider_validation_rejected" if status == 422 else "provider_http_error")
     else:
         code = {
             httpx.ConnectTimeout: "provider_connect_timeout",
@@ -235,39 +236,64 @@ async def upload(db, owner_user: dict, arguments: dict) -> dict:
     # Validate the file source BEFORE reading an external URL, even if a prior
     # receipt exists. A signed URL is never persisted in the receipt.
     _file_url(file)
-    identity = {"file_id": file["file_id"], "product_id": product_id,
-                "alt": alt, "sort": sort, "is_main": main}
-    fp = _fingerprint(identity)
+    # Preserve the provider's defaults when the caller only wants to attach
+    # a file. Explicit metadata remains available, but is never fabricated.
+    fields = {}
+    if "is_main" in arguments:
+        fields["default"] = 1 if main else 0
+    if "sort" in arguments:
+        fields["sort"] = sort
+    if "alt" in arguments:
+        fields["alt"] = alt
+    identity = {"file_id": file["file_id"], "product_id": product_id}
+    legacy_fp = _fingerprint({**identity, "alt": alt, "sort": sort, "is_main": main})
+    fp = _fingerprint({**identity, "provider_fields": fields, "version": 2})
     receipts = db[RECEIPTS]
     await receipts.create_index([("user_id", 1), ("product_id", 1), ("idempotency_key", 1)], unique=True)
     filter_ = {"user_id": owner, "product_id": product_id, "idempotency_key": key}
     existing = await receipts.find_one(filter_, {"_id": 0})
     if existing:
-        if existing["fingerprint"] != fp:
+        if existing["fingerprint"] not in (fp, legacy_fp):
             _fail("image_idempotency_conflict", 409)
         if existing.get("status") != "not_sent" or existing.get("safe_to_retry") is not True:
             return _public(existing)
+        # Older proven-not-sent receipts must resume the exact original request,
+        # not silently switch to the new payload format.
+        if existing["fingerprint"] == legacy_fp:
+            fields = {"default": 1 if main else 0, "sort": sort, "alt": alt}
+    if sort == 0:
+        _fail("image_sort_must_start_at_one")
     remote = await _remote(db, owner, product_id)
     if len(remote.get("images") or []) >= MAX_IMAGE_COUNT:
         _fail("image_limit_reached", 409)
     data, mime, filename = await _download(file)
     digest = hashlib.sha256(data).hexdigest()
     before_ids = _image_ids(remote)
+    # A different key must not become a workaround for a prior ambiguous
+    # request with the same exact file bytes on this owner/product.
+    unresolved = await receipts.find_one({
+        "user_id": owner, "product_id": product_id, "sha256": digest,
+        "idempotency_key": {"$ne": key},
+        "status": {"$in": ["prepared", "executing", "unknown", "unverified"]},
+    }, {"_id": 0, "idempotency_key": 1})
+    if unresolved:
+        _fail("image_prior_upload_unresolved", 409)
     if existing:
         # A proven pre-send failure can be resumed ONLY with the same receipt
         # and the same attachment bytes; never replay an unknown/executing POST.
         if existing.get("sha256") != digest:
             _fail("image_idempotency_conflict", 409)
-        claim_filter = {**filter_, "status": "not_sent", "safe_to_retry": True, "fingerprint": fp}
+        claim_filter = {**filter_, "status": "not_sent", "safe_to_retry": True, "fingerprint": existing["fingerprint"]}
     else:
+        metadata = {name: arguments[name] for name in ("is_main", "sort", "alt") if name in arguments}
         record = {**filter_, "fingerprint": fp, "status": "prepared", "sha256": digest,
-                  "is_main": main, "sort": sort, "alt": alt, "provider_write_attempted": False,
+                  **metadata, "provider_write_attempted": False,
                   "provider_attempts": 0, "verified": False, "updated_at": _now()}
         try:
             await receipts.insert_one(record.copy())
         except DuplicateKeyError:
             existing = await receipts.find_one(filter_, {"_id": 0})
-            if existing and existing.get("fingerprint") == fp:
+            if existing and existing.get("fingerprint") in (fp, legacy_fp):
                 return _public(existing)
             _fail("image_idempotency_conflict", 409)
         claim_filter = {**filter_, "status": "prepared"}
@@ -282,7 +308,7 @@ async def upload(db, owner_user: dict, arguments: dict) -> dict:
         try:
             response = await _salla_multipart(
                 db, owner, "POST", f"/products/{product_id}/images",
-                {"default": 1 if main else 0, "sort": sort, "alt": alt},
+                fields,
                 photo=(filename, data, mime),
             )
         except _PRE_SEND_ERRORS as exc:
