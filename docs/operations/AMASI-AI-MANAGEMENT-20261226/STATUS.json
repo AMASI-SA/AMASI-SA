@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Monitor exact-source ebc2b2 CI through terminal results, including previously uncollected original inventory/RSS/Salla cases. Keep ebc2 immutable while reviewers save evidence outside all checkouts. Explain any failure; do not reuse493 build. If all gates pass, review fresh governed artifact and prepare intent-onlyB with original clean-clone checks. Update WIP/issue2563 without changing frozen source. No /app/lease/production write/publication.",
+  "next_safe_action": "Independently review fresh A2 governed candidate bytes/source manifests against current production base, then create an intent-onlyB without changing A2 so original clean-clone adapter checks can run. Continue all required exact-source gates; explain any failure or incomplete CodeQL coverage. No /app/lease/provider/financial writes/publication before separate authorization and official verification.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "654c66c4f42c982c58e26d263cb1fbca8af847fa",
+  "last_remote_checkpoint": "5a227d7b0e10ea6945fe5b6c4c8f0f558e70a61d",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -197,7 +197,7 @@
     "owner": "3frozen source/test files; ready for merged-source CI; not inside937"
   },
   "product_leaf_bundle_hold": {
-    "state": "LOCAL_VERIFIED_AND_INDEPENDENTLY_REVIEWED_PENDING_MERGED_SOURCE_CI",
+    "state": "EXACT_A2_LINUX_PROJECTION33_PASSED_INCLUDING_ORIGINAL_RSS;LIVE_PENDING",
     "reproduction": "synthetic physical10 and native product-leaf bundle hold2: canonical fulfillment remaining8,old projection available10/reserved0",
     "source_predates_cc98_merge": true,
     "native_writer_bypass_demonstrated": false,
@@ -324,7 +324,7 @@
     }
   },
   "consumed_bundle_release_read": {
-    "state": "LOCAL_GENUINE_MONGO_ACCEPTED_AND_INDEPENDENTLY_REVIEWED;EXACT_CI_RUNNING",
+    "state": "EXACT_A2_LINUX_SALLA56_AND_NATIVE_MONGO_PASSED;LIVE_PENDING",
     "scope": "operational_salla_release.py and its direct test only; candidate/remainder/pricing/classification and all writers unchanged",
     "reproduction": "Native product bundle consumption10=>8 with consumed typed allocation and no mirrored ordinary reservation currently fails valuation reconciliation; ordinary consumed reservation control succeeds",
     "evidence": "checkpoints/amasi-salla-consumed-bundle-9965/REPAIR-FREEZE.json",
@@ -425,7 +425,7 @@
     "candidate_artifact_reusable": false
   },
   "ci_ebc2b2": {
-    "state": "RUNNING;NO_PASS_INFERRED",
+    "state": "PARTIAL_VERIFIED_NATIVE822_GREEN;REMAINING_GATES_RUNNING",
     "source": "ebc2b29393d14d641699264b7d5d2061d500303d",
     "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -442,11 +442,61 @@
     "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-ebc2b2-20261226",
     "parallel_reviewers_including_lead": 4,
     "intentB_created": false,
-    "production_changed": false
+    "production_changed": false,
+    "native_acceptance": {
+      "run": 51992201732,
+      "job": 160752805816,
+      "exact_checkout_and_tree_verified": true,
+      "native": 680,
+      "fee_helper": 33,
+      "owner_navigation": 20,
+      "inventory": 89,
+      "projection": 33,
+      "salla": 56,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "original_rss_parameters_executed": [
+        "0",
+        "1000"
+      ],
+      "no_selection_filter": true,
+      "artifact": 17928989579,
+      "artifact_zip_sha256": "6a02a920dca6e8dc14a63419ec9ec36b97999a76863fe559ccd7a0b835cae3c2",
+      "result_sha256": "f9c729f9ed030d7181f782e6dff12e669faaa22d4fedbc5fc7ff64ed4373d4b9"
+    },
+    "readiness_build": {
+      "job": 160753474391,
+      "state": "SUCCESS_ORIGINAL_LINUX_CANDIDATE_LOADER_AND_REPRODUCIBLE_BUILD;ROOT_REVIEW_PENDING",
+      "candidate_artifact": 17930191140,
+      "zip_sha256": "77675e76ac0772f6856575f587cbbecca6a41bae07a56de96aea05a3c2956cdc",
+      "intent_file_sha256": "653388d5e15c993b100a19bec72bd1f34475c4710a65ad43defe815d3b92eaf9",
+      "source": "ebc2b29393d14d641699264b7d5d2061d500303d",
+      "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+      "tracked_B_created": false
+    },
+    "frontend_security": "SUCCESS exactA2;515suites6000tests;406dependency audit all severities0 and exceptionsNONE; two7886-module builds and CSPmanifest pass",
+    "codeql_coverage": "NEUTRAL aggregate missing current Python configuration while Python analysis is running; JavaScript current analysis passed; not a success/finding; followup active"
   },
   "superseded_pull_requests": {
     "2562": "closed;WIP coordination branch preserved",
     "2570": "closed;source937 preserved",
     "replacement": "2574 remains Draft on current source"
+  },
+  "local_physical_test_service": {
+    "owned_pid": 9368,
+    "port": 27462,
+    "replica_set": "operationalphysical",
+    "state": "GRACEFULLY_STOPPED_AND_PORT_CLOSED;ALL_TEST_FILES_RETAINED",
+    "ownership_checks": "manifest,exact data path,executable,OS+CIM creation UTC instants,listener PID and native hello primary/setName",
+    "source_records_changed": false,
+    "shared_mongo35600_touched": false
+  },
+  "obsolete_ci_cleanup": {
+    "scope": "only own closed/superseded PR2562 and obsolete493 readiness",
+    "six_WIP654_cancel_requests_accepted": true,
+    "requests_not_claimed_as_terminal_results": true,
+    "report": "C:/Users/amasi/.codex/checkpoints/amasi-superseded-ci-cancel-confirmed-owner-20261226.json",
+    "current_A2_runs_cancelled_by_root": false
   }
 }
