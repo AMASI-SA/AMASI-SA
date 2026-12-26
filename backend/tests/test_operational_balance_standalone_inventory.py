@@ -357,3 +357,28 @@ def test_configured_catalog_ignores_unused_old_variant_labels_and_http_control_i
         # A broken variant is not silently admitted as a stocked ready product.
         with pytest.raises(HTTPException): await command(db)
     run(scenario)
+
+def test_standalone_repeated_receipts_with_production_unique_index_and_legacy_receipt():
+    async def scenario(db):
+        from product_inventory_receipt_routes import ensure_inventory_receipt_indexes
+        await setup(db)
+        await ensure_inventory_receipt_indexes(db)
+        a = await command(db)
+        first = await save(db, OWNER, a)
+        old = await db[RECEIPTS].find_one({'source_id': first['batch_id']})
+        # Simulate an immutable receipt written by the old code before upgrade.
+        await db[RECEIPTS].update_one({'_id': old['_id']}, {'$unset': {'idempotency_key': ''}})
+        b = await command(db, 'two', 3)
+        second = await save(db, OWNER, b)
+        assert await save(db, OWNER, b) == second
+        c = await command(db, 'three', 2)
+        await save(db, OWNER, c)
+        receipts = await db[RECEIPTS].find({}).to_list(10)
+        assert len(receipts) == 3
+        assert sum('idempotency_key' not in r for r in receipts) == 1
+        assert all(r.get('idempotency_key', r['id']) == r['id'] for r in receipts)
+        assert (await db.warehouse_locations.find_one({'id':'shelf'}))['occupancy']['total_quantity'] == 10
+        stock = await projection(db, 'owner')
+        assert sum(r['physical'] for r in stock['items']) == 10
+        assert {r['operational_unit_cost'] for r in stock['items']} == {'12.50'}
+    run(scenario)

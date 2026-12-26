@@ -17,6 +17,8 @@ def build_policy(options, payload):
         key = str(option.get("id") or "")
         name = normalize_specification_name(option.get("name"))
         rule = rules.get(key)
+        if option.get("stock_count_variant"):
+            rule = {"route": "direct_assembly", "physical": True}
         if (not key or not name or name in names or not isinstance(rule, dict)
                 or rule.get("route") not in ROUTES or type(rule.get("physical")) is not bool
                 or (option.get("stock_identity") and not rule["physical"])):
@@ -26,7 +28,7 @@ def build_policy(options, payload):
                   for v in option.get("values") or []]
         result.append(dict(id=key, name=name, route=rule["route"], physical=rule["physical"],
                            values=values))
-    if len({r["id"] for r in result}) != len(result) or len(result) != len(rules):
+    if len({r["id"] for r in result}) != len(result) or set(rules) - {r["id"] for r in result}:
         raise ValueError("catalog")
     return dict(default_route=payload["default_route"], options=result)
 
@@ -69,10 +71,13 @@ async def policy(db, user, product_id, payload=None):
         return {"ok": True, "revision": saved["revision"]}
     await owner_actor(db, user, owner)
     current = old if old.get("token") == token else {}
+    rules = {r["id"]: dict(route=r["route"], physical=r["physical"])
+             for r in current.get("options", [])}
+    for option in options:
+        if option.get("stock_count_variant"):
+            rules[option["id"]] = {"route": "direct_assembly", "physical": True}
     return dict(options=options, token=token, revision=revision, stale=bool(old and not current),
-                default_route=current.get("default_route"),
-                rules={r["id"]: dict(route=r["route"], physical=r["physical"])
-                       for r in current.get("options", [])})
+                default_route=current.get("default_route"), rules=rules)
 
 
 def resolve(policy, specs, ids, quantity, stock):

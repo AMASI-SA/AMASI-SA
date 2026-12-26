@@ -19,6 +19,7 @@ export function OptionPreparationRules({product, value = {}, onChange, disabled 
       onChange={default_route => onChange({...value, default_route})}/>
     <p>القطعة الجاهزة المطابقة تغطي العمل المنفّذ عليها. تبقى إضافات الطلب مثل كرت الإهداء مطلوبة.</p>
     {(product.options || []).map(option => {
+      if (option.stock_count_variant) return <p key={option.id}><strong>{option.name}</strong> · مواصفة مخزنية جاهزة، تحدد تلقائيًا حسب الخيار.</p>;
       const rule = {...rules[option.id], ...(option.stock_identity ? {physical: true} : {})};
       const update = patch => onChange({...value, rules: {...rules, [option.id]: {...rule, ...patch}}});
       return <fieldset key={option.id}>

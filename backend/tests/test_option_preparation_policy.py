@@ -61,6 +61,14 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_policy(self.options, self.payload)
 
+    def test_counted_variant_is_ready_automatically_gift_remains_independent(self):
+        options = [dict(id="1", name="لون", stock_identity=True, stock_count_variant=True),
+                   dict(id="2", name="كرت")]
+        payload = dict(default_route=READY, rules={"2": dict(route=INTERNAL, physical=False)})
+        rules = build_policy(options, payload)["options"]
+        self.assertEqual((rules[0]["route"], rules[0]["physical"]), (READY, True))
+        self.assertEqual((rules[1]["route"], rules[1]["physical"]), (INTERNAL, False))
+
     def test_incomplete_policy(self):
         del self.payload["rules"]["2"]
         with self.assertRaises(ValueError):

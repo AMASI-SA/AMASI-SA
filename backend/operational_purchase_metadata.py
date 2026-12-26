@@ -98,6 +98,14 @@ def _products(stored, *, opening_cached_options=False, salla_review=False):
             from salla_stock_opening import normalize_variants, cached_counts
             row=normalize_variants(row)
         options,issues=option_contract(row)
+        if opening_cached_options:
+            count_rows = cached_counts(row)
+            variants = [count for count in count_rows if count['variant']]
+            if variants and all(count['choices'] for count in variants):
+                dimensions = {oid for count in variants for oid in count['choices']}
+                for option in options:
+                    if option['id'] in dimensions and option.get('role_locked'):
+                        option['stock_count_variant'] = True
         policy = row.get('mezan_inventory_option_policy')
         revision = policy.get('revision', 0) if isinstance(policy, dict) else 0
         result.append({'id':identity,'kind':'product','name':row['name'],'image_url':image_url(row.get('main_image')),'sku':row.get('sku') or '', 'unit':row.get('unit') or 'piece','options':options,'configuration_issues':issues,'selection_combinations':combinations(row,options),'conditional_rules_verified':not issues,'configuration_contract_version':2,'physical_option_ids':[option['id'] for option in options if option.get('stock_identity')], 'inventory_option_policy_revision': revision})
