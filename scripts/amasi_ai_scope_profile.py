@@ -32,6 +32,8 @@ EXPECTED_EVENT_METADATA = {
 # The two fee-contract test paths extend only reviewed additive metadata from
 # the immutable05b fixtures; no calculator, golden, read-audit or guard change.
 # Owner navigation metadata remains separate from employee-assignable pages.
+# The Salla pair is a bounded read-only native-consumption reconciliation;
+# candidate/remainder/amount rules and all writers remain outside its change.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
@@ -64,6 +66,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/operational_financial_activity_runtime.py",
     "backend/operational_financial_position_core.py",
     "backend/operational_inventory_projection.py",
+    "backend/operational_salla_release.py",
     "backend/server.py",
     "backend/tests/test_ai_management_routes.py",
     "backend/tests/test_amasi_ai_scope_profile.py",
@@ -95,6 +98,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_order_charge_export.py",
     "backend/tests/test_operational_order_charge_supervision.py",
     "backend/tests/test_operational_inventory_projection_eligibility.py",
+    "backend/tests/test_operational_salla_release.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
     "backend/tests/test_web_page_catalog_security.py",
     "backend/tests/test_web_legacy_page_policy.py",

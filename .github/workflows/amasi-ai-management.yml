@@ -28,6 +28,8 @@ on:
       - backend/web_legacy_page_policy.py
       - backend/tests/test_web_legacy_page_policy.py
       - backend/tests/test_operational_balance_inventory_projection.py
+      - backend/operational_salla_release.py
+      - backend/tests/test_operational_salla_release.py
       - frontend/src/pages/AMASIManagement*
       - .github/workflows/amasi-ai-management.yml
 
@@ -127,6 +129,7 @@ jobs:
         run: >-
           python -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml
           backend/tests/test_operational_balance_inventory_projection.py
+          backend/tests/test_operational_salla_release.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

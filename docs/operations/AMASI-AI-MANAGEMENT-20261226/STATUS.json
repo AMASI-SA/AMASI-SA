@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish and independently review the narrow consumed-product-bundle release reader, then run original physical eligibility on owned27462/operationalphysical plus integrated projection tests. Preserve9263 image upload changes, checkpoint all reviewed fixes, transfer task delta excluding intent into the clean current-production lineage, update only exact branch/path scope, and run fresh full CI and governed candidate build. No /app/intentB/lease/spending/publication.",
+  "next_safe_action": "On the isolated current-production checkout run the complete affected original inventory eligibility/Salla tests with owned27462 and unchanged helper plus exact task scope. Preserve the approved source/test hashes. Update current-lineage docs, commit/push sourceA from9263 without changing intent or its history, open a new Draft PR, run fresh full exact-source CI/governed build, then review intent-onlyB. No /app/lease/spending/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "9965b5e04c5716a913f937927bbd704e9726ece1",
+  "last_remote_checkpoint": "af0d4c905b8a5880b5fba0aed911afbad912ff72",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -324,19 +324,31 @@
     }
   },
   "consumed_bundle_release_read": {
-    "state": "CONFIRMED_FAIL_CLOSED_READ_GAP_FIX_IN_PROGRESS",
+    "state": "LOCAL_VERIFIED_AND_INDEPENDENTLY_REVIEWED;ORIGINAL_RS_AND_MERGED_CI_PENDING",
     "scope": "operational_salla_release.py and its direct test only; candidate/remainder/pricing/classification and all writers unchanged",
     "reproduction": "Native product bundle consumption10=>8 with consumed typed allocation and no mirrored ordinary reservation currently fails valuation reconciliation; ordinary consumed reservation control succeeds",
-    "evidence": "checkpoints/amasi-salla-consumed-bundle-9965/PROOF.json;sha256=a32053487b9a9afe3b2a8574724c031854d5e1ebf49ee8ba3b83e5eda8dbd438",
-    "fix_owner": "release_checks; not part of this checkpoint until frozen and independently reviewed"
+    "evidence": "checkpoints/amasi-salla-consumed-bundle-9965/REPAIR-FREEZE.json",
+    "fix_owner": "release_checks; not part of this checkpoint until frozen and independently reviewed",
+    "source_sha256": "1c941ba8954f952b60a904eae67e3b6a4daa246b47c9b22e8b1c3a891b2ae7a6",
+    "test_sha256": "deca1f3208d37d7923bbd26401b077d64ccad05b6cbfbc8f1c88f059b05d54e3",
+    "tests": "53passed0skips/2.44s; actual native allocator and deduction planner in offline post-state fixture; before2failed(bundle,mixed)/2passed(ordinary,original)",
+    "scope_tests": "50passed0skips/11.56s after adding only the two reviewed exact paths",
+    "limits": "owner+consumed+selected lot IDs;15 exact projection paths,20001 sentinel,20000 documents and20000 aggregate allocations; unknown/invalid/duplicate cannot supply zero proof",
+    "unchanged": "original units/remainder_matches/candidate/matches_snapshot AST; all original assertions and all writers unchanged",
+    "independent_review": "accounting_map matched exact frozen hashes and approved read-only scope; root source review agreed; genuine RS acceptance remains pending",
+    "ci": "Both exact paths trigger AMASI workflow; original projection file and consumed-reader file run unfiltered in same Linux inventory step"
   },
   "new_clean_lineage": {
     "branch": "codex/amasi-ai-management-r1-current-20261226",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "state": "BASE_CHECKOUT_CREATED_AND_ATTACHED;TASK_DELTA_NOT_APPLIED",
+    "state": "REVIEWED_TASK_DELTA_AND_CONSUMED_FIX_APPLIED;FINAL_ACCEPTANCE_AND_SOURCE_COMMIT_PENDING",
     "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
     "prior937_preserved": true,
-    "tracked_new_intent_or_lease": false
+    "tracked_new_intent_or_lease": false,
+    "assembled_source_tree_before_final_docs": "29ba3c37187a7ed8de26e76b3aec17db02df4259",
+    "exact_scope_branch_changed": true,
+    "earlier_scope_tests": "50passed0skips/6.37s; next exact assembled scope recheck includes newly reviewed Salla pair",
+    "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained"
   },
   "ci_9965": {
     "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
@@ -344,7 +356,25 @@
     "stock_eligibility": "SUCCESS",
     "frozen_reference_and_runtime": "SUCCESS",
     "native_contracts": "SUCCESS",
-    "frontend_build": "FAILURE; exact job/source explanation under independent review; no gate waiver",
-    "deployment": "NOT_REQUESTED;WIP lineage remains unreleasable"
+    "frontend_build": "FAILURE_BEFORE_BUILD;Classify reviewed B or source A; intended full-history intent ancestry refusal, not an application test/build failure",
+    "deployment": "NOT_REQUESTED;WIP lineage remains unreleasable",
+    "frontend_run": 51985572630,
+    "frontend_job": 160731738729,
+    "frontend_checkout": "9965b5e04c5716a913f937927bbd704e9726ece1",
+    "frontend_base": "cc98b15bbf3473687e4846ada731af686d12e78a",
+    "frontend_production_advance_caused_failure": false,
+    "frontend_evidence": "checkpoints/amasi-frontend-pr2562-head9965-20261226/SUMMARY.md; exact9965 checkout and inherited0cd/b9de intent history; new clean source lineage required"
+  },
+  "assembled_original_inventory_acceptance": {
+    "wip_source": "af0d4c905b8a5880b5fba0aed911afbad912ff72",
+    "production_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "index_tree": "c2396645c1dcd3a2a970e77b9140687686cfb93f",
+    "matches_native_merge_tree": true,
+    "preserved_production_paths": 7,
+    "result": "77passed0skipped;2original Linux RSS cases deselected on Windows;45.57s; six original inventory/eligibility/Salla/adoption/amount/routing files",
+    "genuine_original_rs": "owned127.0.0.1:27462/operationalphysical; original helper unchanged",
+    "consumed_fix_included": false,
+    "evidence_sha256": "50e35146ede893ddceed90a4b895ef55fe005800ce000c8f7e9fda4556cddf83",
+    "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
   }
 }
