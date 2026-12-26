@@ -69,6 +69,17 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual((rules[0]["route"], rules[0]["physical"]), (READY, True))
         self.assertEqual((rules[1]["route"], rules[1]["physical"]), (INTERNAL, False))
 
+    def test_unchanged_ready_stock_policy_survives_new_ui_flag(self):
+        from option_preparation_policy import _matching_policy
+        options = [dict(id="1", stock_count_variant=True), dict(id="2")]
+        saved = {"token": "old", "options": [{"id": "1", "route": READY, "physical": True},
+                                               {"id": "2", "route": INTERNAL, "physical": False}]}
+        self.assertTrue(_matching_policy(saved, "new", "old", options))
+        saved["options"][0]["route"] = SUPPLIER
+        self.assertFalse(_matching_policy(saved, "new", "old", options))
+        saved["options"][0]["route"] = READY
+        self.assertFalse(_matching_policy(saved, "new", "different-old", options))
+
     def test_incomplete_policy(self):
         del self.payload["rules"]["2"]
         with self.assertRaises(ValueError):
