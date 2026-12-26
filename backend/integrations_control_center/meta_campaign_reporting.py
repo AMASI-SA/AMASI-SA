@@ -136,7 +136,10 @@ async def _paged_get(
     params: dict[str, Any],
     *,
     operation: str,
+    max_rows: int | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
+    if max_rows is not None and (type(max_rows) is not int or max_rows < 1):
+        raise ValueError("meta_read_row_limit_invalid")
     rows: list[dict[str, Any]] = []
     provider_calls = 0
     after: str | None = None
@@ -153,6 +156,13 @@ async def _paged_get(
                 response,
                 operation,
                 provider_calls=provider_calls,
+            )
+        # The optional bound is used by the much smaller account-hour report.
+        # Existing campaign callers retain their original paging contract.
+        if max_rows is not None and len(response.content) > max_rows * 16 * 1024:
+            raise MetaCampaignReportingError(
+                f"{operation}_response_limit", "Meta reporting response exceeded its bound.",
+                status_code=502, retryable=True, provider_calls=provider_calls,
             )
         payload = response.json() or {}
         if not isinstance(payload, dict):
@@ -171,6 +181,16 @@ async def _paged_get(
                 status_code=502,
                 retryable=True,
                 provider_calls=provider_calls,
+            )
+        if max_rows is not None and (
+            not isinstance(payload.get("data"), list)
+            or any(not isinstance(row, dict) for row in page_rows)
+            or len(rows) + len(page_rows) > max_rows
+            or (payload.get("paging") is not None and not isinstance(payload["paging"], dict))
+        ):
+            raise MetaCampaignReportingError(
+                f"{operation}_rows_or_paging_invalid", "Meta reporting rows exceeded or failed their bound.",
+                status_code=502, retryable=True, provider_calls=provider_calls,
             )
         rows.extend(row for row in page_rows if isinstance(row, dict))
 

@@ -58,7 +58,14 @@ async def sources(db, *, amount=100):
                     action_report_time="conversion", attribution_key=marketing.SNAP_ATTRIBUTION_KEY, coverage={"status": "complete"})
                 await db[marketing.SNAP_HOURS].insert_one(row)
             else:
-                row.update(provider=platform, hour_start_utc=point.isoformat(timespec="seconds"), currency_native=currency, observed_at=CLOCK.isoformat())
+                row.update(provider=platform, hour_start_utc=point.isoformat(timespec="seconds"),
+                    account_timezone="Asia/Riyadh", currency_native=currency, observed_at=CLOCK.isoformat())
+                if platform in {"meta", "tiktok"}:
+                    row["coverage"] = {"version": 1, "status": "complete", "complete_response": True,
+                        "explicit_spend_present": True, "provider_row_count": 1, "provider": platform,
+                        "ad_account_id": aid, "hour_start_utc": row["hour_start_utc"],
+                        "account_timezone": "Asia/Riyadh", "currency_native": currency,
+                        "observed_at": CLOCK.isoformat()}
                 await db[marketing.HOURS].insert_one(row)
     await db[marketing.FX].insert_one({"user_id": OWNER, "mezan_integration_account_id": "native-meta-account",
         "native_currency": "USD", "exchange_rate_to_sar": "3.80", "updated_at": CLOCK})

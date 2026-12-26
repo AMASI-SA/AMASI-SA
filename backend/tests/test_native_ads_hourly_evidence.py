@@ -1,10 +1,12 @@
-"""Two controlled native-provider scenarios; no source fixes or live HTTP."""
+"""Native HTTP -> sync/writer -> isolated Mongo -> actual financial reader.
+
+Only authentication, configuration, clock and HTTP are fixture boundaries.
+No provider, production, financial, authority or release action is performed.
+"""
+import asyncio
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
-import hashlib
-import json
-from pathlib import Path
-import uuid
+from uuid import uuid4
 
 import httpx
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -12,149 +14,304 @@ import pytest
 import pytest_asyncio
 
 from integrations_control_center import dashboard_ads_platform_refresh as native
-from integrations_control_center.ads_platform_hourly import PLATFORM_HOURLY_COLLECTION
-from mezan_mcp.ads_decision_marketing import budget_monitor
+from integrations_control_center.ads_platform_hourly import PLATFORM_HOURLY_COLLECTION, upsert_platform_hour
+from mezan_mcp.ads_decision_marketing import budget_monitor, spend_for_period
 from mezan_mcp.ads_decision_sources import DecisionDatabase
 from tests.test_google_ads_management import mongo_uri
 
-ROOT = Path(__file__).resolve().parents[2]
-assert Path(native.__file__).resolve().is_relative_to(ROOT / "backend")
-OWNER = "hourly-probe-owner"
+OWNER = "native-hourly-owner"
 DAY = date(2026, 12, 26)
-CLOCK = datetime(2026, 12, 26, 20, 59, 59, tzinfo=timezone.utc)
+CLOCK = datetime(2026, 12, 26, 20, 30, tzinfo=timezone.utc)  # Riyadh23:30:24 hour starts.
 START = datetime(2026, 12, 25, 21, tzinfo=timezone.utc)
-PERIOD = {"start": START, "end": START + timedelta(days=1), "now": CLOCK,
-          "from_date": DAY.isoformat(), "to_date": DAY.isoformat(), "timezone": "Asia/Riyadh"}
+REAL_CLIENT = httpx.AsyncClient
+IDS = {"meta": "act_1001", "tiktok": "2001"}
+SCOPES = frozenset({"mezan:finance:read"})
 
 
 @pytest_asyncio.fixture
 async def db(mongo_uri):
-    client = AsyncIOMotorClient(mongo_uri,
-        serverSelectionTimeoutMS=1000)
-    name = "hourly_completeness_probe_" + uuid.uuid4().hex
-    assert name.startswith("hourly_completeness_probe_") and len(name.rsplit("_", 1)[-1]) == 32
+    client = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    name = "native_hourly_evidence_" + uuid4().hex
     database = client[name]
     await database.command("ping")
-    yield database
-    await client.drop_database(name)
-    client.close()
+    try:
+        yield database
+    finally:
+        await client.drop_database(name)
+        client.close()
 
 
-def meta_row(hour, spend="0"):
-    row = {"hourly_stats_aggregated_by_advertiser_time_zone": f"{hour:02d}:00:00 - {hour:02d}:59:59",
-        "impressions": "0", "clicks": "0", "actions": [], "account_currency": "SAR", "account_id": "1001",
-        "date_start": DAY.isoformat(), "date_stop": DAY.isoformat()}
-    if spend is not None:
-        row["spend"] = spend
-    return row
+def rows(platform, day=DAY):
+    if platform == "meta":
+        return [{"account_id": "1001", "account_currency": "SAR", "date_start": str(day),
+                 "date_stop": str(day), "hourly_stats_aggregated_by_advertiser_time_zone":
+                     f"{hour:02d}:00:00 - {hour:02d}:59:59", "spend": "0",
+                 "impressions": "0", "clicks": "0", "actions": []} for hour in range(24)]
+    return [{"dimensions": {"advertiser_id": "2001", "stat_time_hour": f"{day} {hour:02d}:00:00"},
+             "metrics": {"spend": "0", "impressions": "0", "clicks": "0", "conversion": "0"}}
+            for hour in range(24)]
 
 
-def tiktok_row(hour, spend="0"):
-    metrics = {"impressions": "0", "clicks": "0", "conversion": "0"}
-    if spend is not None:
-        metrics["spend"] = spend
-    return {"dimensions": {"advertiser_id": "2001", "stat_time_hour": f"{DAY} {hour:02d}:00:00"},
-            "metrics": metrics}
+def metrics(platform, row):
+    return row if platform == "meta" else row["metrics"]
 
 
-async def exercise(db, monkeypatch, platform, wire_case):
-    aid = "act_1001" if platform == "meta" else "2001"
-    account = {"user_id": OWNER, "provider": platform + "_ads", "external_account_id": aid,
-        "ad_account_id": aid, "mezan_integration_account_id": "native-" + aid,
-        "connection_provenance": "api_connection", "connection_status": "connected",
-        "mezan_selected": True, "currency": "SAR", "timezone": "Asia/Riyadh"}
-    await db.mezan_integration_accounts_v2.insert_one(account)
-    calls, deliveries = [], []
-    row = meta_row if platform == "meta" else tiktok_row
-    rows = [row(hour) for hour in range(24)]
-    if wire_case == "metric_missing":
-        rows[1] = row(1, None)
-    if wire_case == "page_incomplete":
-        rows = [row(0, "10")]
+def packet(platform, batch, *, page=1, total_pages=1, total=None, cursor=None):
+    if platform == "meta":
+        paging = {} if cursor is None else {"next": "https://graph.facebook.com/ignored-safe-origin",
+                                           "cursors": {"after": cursor}}
+        return {"data": batch, "paging": paging}
+    return {"code": 0, "data": {"list": batch, "page_info": {
+        "page": page, "total_page": total_pages, "total_number": len(batch) if total is None else total}}}
 
-    def provider(request):
+
+async def sync(db, monkeypatch, platform, packets, *, clock=CLOCK, day=DAY, zone="Asia/Riyadh", delay=0):
+    aid = IDS[platform]
+    await db.mezan_integration_accounts_v2.update_one({"user_id": OWNER, "provider": platform + "_ads",
+        "external_account_id": aid}, {"$set": {"user_id": OWNER, "provider": platform + "_ads",
+        "external_account_id": aid, "ad_account_id": aid, "mezan_integration_account_id": "native-" + aid,
+        "connection_provenance": "api_connection", "connection_status": "connected", "mezan_selected": True,
+        "currency": "SAR", "timezone": zone}}, upsert=True)
+    calls = []
+
+    async def transport(request):
         assert request.method == "GET"
-        expected_host = "graph.facebook.com" if platform == "meta" else "business-api.tiktok.com"
-        assert request.url.host == expected_host
-        page2 = request.url.params.get("after") == "probe2" if platform == "meta" else request.url.params.get("page") == "2"
-        delivered = [row(1, "20")] if page2 else deepcopy(rows)
-        calls.append({"method": request.method, "host": request.url.host, "path": request.url.path,
-            "page": request.url.params.get("page"), "after": request.url.params.get("after"),
-            "requested_page_size": request.url.params.get("page_size") or request.url.params.get("limit")})
-        deliveries.extend(deepcopy(delivered))
-        if platform == "meta":
-            assert request.url.path.endswith("/act_1001/insights")
-            paging = {"next": "https://graph.facebook.com/v22.0/act_1001/insights?after=probe2"} if wire_case == "page_incomplete" and not page2 else {}
-            return httpx.Response(200, json={"data": delivered, "paging": paging})
-        assert request.url.path.endswith("/report/integrated/get/")
-        info = {"page": 2 if page2 else 1,
-                "total_page": 2 if wire_case == "page_incomplete" else 1,
-                "total_number": 2 if wire_case == "page_incomplete" else 24}
-        return httpx.Response(200, json={"code": 0, "data": {"list": delivered, "page_info": info}})
+        assert request.url.host == ("graph.facebook.com" if platform == "meta" else "business-api.tiktok.com")
+        assert request.url.path.endswith("/" + aid + "/insights" if platform == "meta" else "/report/integrated/get/")
+        index = len(calls)
+        calls.append({"host": request.url.host, "path": request.url.path,
+                      "page": request.url.params.get("page"), "after": request.url.params.get("after")})
+        if delay:
+            await asyncio.sleep(delay)
+        assert index < len(packets), "native read exceeded the controlled response sequence"
+        response = packets[index]
+        if isinstance(response, Exception):
+            raise response
+        return httpx.Response(200, json=deepcopy(response))
 
-    # Only external prerequisites and clock are fixtures. Native account selection,
-    # metric parsing, zero-fill, paging behavior, writer and reader are untouched.
-    async def credential(*args):
-        assert args[0] is db and args[1] == OWNER
-        return "mock-auth-boundary-only"
+    async def credential(actual_db, owner, *_args):
+        assert actual_db is db and owner == OWNER
+        return "synthetic-auth-boundary"
 
     module = native.meta if platform == "meta" else native.tiktok
     monkeypatch.setattr(native, platform + "_oauth_configured", lambda: True)
     monkeypatch.setattr(module, platform + "_reporting_enabled", lambda: True)
     monkeypatch.setattr(module, "_credential", credential)
     if platform == "meta":
-        monkeypatch.setattr(module, "meta_appsecret_proof", lambda _: "mock-proof-auth-boundary-only")
-    monkeypatch.setattr(native, "_utcnow", lambda: CLOCK)
-    real_client = httpx.AsyncClient
-    monkeypatch.setattr(native.httpx, "AsyncClient",
-        lambda **options: real_client(transport=httpx.MockTransport(provider), **options))
-    refresh = await (native._refresh_meta_hourly(db, OWNER, DAY) if platform == "meta"
-                     else native._refresh_tiktok_hourly(db, OWNER, DAY))
-    assert refresh["hourly_rows_saved"] == 24, refresh
-    stored = await db[PLATFORM_HOURLY_COLLECTION].find({"user_id": OWNER}, {"_id": 0}).sort("hour_index_account_local", 1).to_list(25)
-    before_reader = deepcopy(stored)
-    scoped = DecisionDatabase(db, OWNER)
-    report = await budget_monitor(scoped, OWNER, PERIOD, scopes=frozenset({"mezan:finance:read"}))
-    after_reader = await db[PLATFORM_HOURLY_COLLECTION].find({"user_id": OWNER}, {"_id": 0}).sort("hour_index_account_local", 1).to_list(25)
-    assert after_reader == before_reader
-    part = next(item for group in report["platforms"] for item in group["accounts"] if item["platform"] == platform)
-    explicit = [(i, item.get("spend") if platform == "meta" else item.get("metrics", {}).get("spend")) for i, item in enumerate(deliveries)]
-    trace = {"platform": platform, "wire_case": wire_case,
-        "source_entrypoint": native.__name__ + "." + ("_refresh_meta_hourly" if platform == "meta" else "_refresh_tiktok_hourly"),
-        "native_selected_account_count": 1, "HTTP_calls": calls,
-        "delivered_rows": len(deliveries), "delivered_spend_fields": explicit,
-        "declared_pending_page": wire_case == "page_incomplete",
-        "missing_metric_rows": [index for index, value in explicit if value is None],
-        "native_refresh_result": refresh,
-        "persisted_rows": len(stored), "persisted_hours": [item["hour_index_account_local"] for item in stored],
-        "persisted_hour_1_spend_native": next(item["spend_native"] for item in stored if item["hour_index_account_local"] == 1),
-        "persisted_total_native": sum(item["spend_native"] for item in stored),
-        "budget_monitor": {key: report.get(key) for key in ["complete", "total_spend_sar", "known_subtotal_sar", "automatic_spend_enforcement", "unknown_is_zero"]},
-        "account_part": part, "reader_source_unchanged": True,
-        "shared_reader_bytes": scoped.bytes, "shared_reader_rows": scoped.rows,
-        "real_flags_env_or_connection_changes": False,
-        "fixture_boundaries": ["OAuth configured predicate", "reporting enabled predicate", "credential boundary", "Meta appsecret proof boundary (synthetic)", "UTC clock", "HTTP MockTransport"],
-        "target_logic_mocked": False, "provider_or_financial_writes": False,
-        "qualification": "Protocol-declared partial/missing metric fixture; not evidence that live API emits it at this <=24-hour cardinality, nor live lost revenue."}
-    print(json.dumps(trace, sort_keys=True, default=str))
-    assert len(calls) == 1 and refresh["status"] == "complete" and refresh["hourly_rows_saved"] == 24
-    assert len(stored) == 24 and part["hours_expected"] == part["hours_known"] == 24
-    if wire_case == "explicit_zero_24":
-        assert len(deliveries) == 24 and all(value == "0" for _, value in explicit)
-        assert report["complete"] is True and report["total_spend_sar"] == 0
+        monkeypatch.setattr(module, "meta_appsecret_proof", lambda _: "synthetic-proof-boundary")
+    monkeypatch.setattr(native, "_utcnow", lambda: clock)
+    monkeypatch.setattr(native.httpx, "AsyncClient", lambda **kwargs:
+        REAL_CLIENT(transport=httpx.MockTransport(transport), **kwargs))
+    result = await (native._refresh_meta_hourly(db, OWNER, day) if platform == "meta"
+                    else native._refresh_tiktok_hourly(db, OWNER, day))
+    return result, calls
+
+
+async def read(db, platform, clock=CLOCK):
+    period = {"start": START, "end": START + timedelta(days=1), "now": clock,
+              "from_date": str(DAY), "to_date": str(DAY), "timezone": "Asia/Riyadh"}
+    before = await db[PLATFORM_HOURLY_COLLECTION].find({}, {"_id": 0}).sort("hour_start_utc", 1).to_list(101)
+    report = await budget_monitor(DecisionDatabase(db, OWNER), OWNER, period, scopes=SCOPES)
+    closed = {**period, "end": clock.replace(minute=0, second=0, microsecond=0)}
+    arbitrary = await spend_for_period(DecisionDatabase(db, OWNER), OWNER, closed, scopes=SCOPES)
+    after = await db[PLATFORM_HOURLY_COLLECTION].find({}, {"_id": 0}).sort("hour_start_utc", 1).to_list(101)
+    assert before == after
+    part = next(account for group in report["platforms"] for account in group["accounts"]
+                if account["platform"] == platform)
+    assert report["automatic_spend_enforcement"] is False and report["unknown_is_zero"] is False
+    return report, arbitrary, part, before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+@pytest.mark.parametrize("wire_case", ["explicit_zero_24", "page_incomplete", "metric_missing"])
+async def test_native_hourly_completeness(db, monkeypatch, platform, wire_case):
+    batch = rows(platform)
+    if wire_case == "metric_missing":
+        metrics(platform, batch[1]).pop("spend")
+    if wire_case == "page_incomplete":
+        metrics(platform, batch[0])["spend"] = "10"
+        response = packet(platform, batch[:1], total_pages=2, total=24, cursor="page2")
+        packets = [response, httpx.ReadTimeout("synthetic boundary timeout")]
     else:
-        # Desired fail-closed completeness, measured only after the full native
-        # producer→Mongo→public-tool reader trace has been saved above.
-        assert report["complete"] is False, "Unexhausted pagination/missing spend was accepted as a complete 24-hour financial observation"
+        packets = [packet(platform, batch)]
+    result, calls = await sync(db, monkeypatch, platform, packets)
+    report, arbitrary, part, saved = await read(db, platform)
+    assert len(saved) == 24 and part["hours_expected"] == 24
+    if wire_case == "explicit_zero_24":
+        assert len(calls) == 1 and result["status"] == "complete"
+        assert report["complete"] and arbitrary["complete"]
+        assert report["total_spend_sar"] == arbitrary["total_spend_sar"] == 0
+        assert part["hours_known"] == 24
+        assert all(row["spend_native"] == 0 and row["coverage"]["explicit_spend_present"] for row in saved)
+    else:
+        assert report["complete"] is False and arbitrary["complete"] is False
+        assert report["total_spend_sar"] is None and arbitrary["total_spend_sar"] is None
+        assert report["remaining_sar"] is None and report["forecast_end_of_day_sar"] is None
+        assert part["hours_known"] < 24 and result["status"] in {"partial", "failed"}
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("wire_case", ["explicit_zero_24", "page_incomplete", "metric_missing"])
-async def test_meta_native_hourly_completeness(db, monkeypatch, wire_case):
-    await exercise(db, monkeypatch, "meta", wire_case)
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+@pytest.mark.parametrize("bad", [None, "", True, "NaN", "Infinity", "-1", "bad", "1e999"])
+async def test_invalid_spend_never_becomes_zero(db, monkeypatch, platform, bad):
+    batch = rows(platform)
+    metrics(platform, batch[1])["spend"] = bad
+    await sync(db, monkeypatch, platform, [packet(platform, batch)])
+    report, arbitrary, part, saved = await read(db, platform)
+    hour = next(row for row in saved if row["hour_index_account_local"] == 1)
+    assert hour["spend_native"] is None and hour["observed_at"] is None
+    assert hour["coverage"]["status"] == "incomplete"
+    assert report["total_spend_sar"] is None and arbitrary["total_spend_sar"] is None
+    assert part["hours_known"] == 23
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("wire_case", ["explicit_zero_24", "page_incomplete", "metric_missing"])
-async def test_tiktok_native_hourly_completeness(db, monkeypatch, wire_case):
-    await exercise(db, monkeypatch, "tiktok", wire_case)
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+@pytest.mark.parametrize("bad", ["missing_hour", "duplicate_hour", "account", "day", "currency"])
+async def test_hour_identity_and_source_scope_fail_closed(db, monkeypatch, platform, bad):
+    batch = rows(platform)
+    if bad == "missing_hour":
+        batch.pop(1)
+    elif bad == "duplicate_hour":
+        batch[1] = deepcopy(batch[0])
+    elif bad == "account":
+        (batch[1] if platform == "meta" else batch[1]["dimensions"])["account_id" if platform == "meta" else "advertiser_id"] = "9999"
+    elif bad == "day":
+        if platform == "meta":
+            batch[1]["date_start"] = "2026-12-25"
+        else:
+            batch[1]["dimensions"]["stat_time_hour"] = "2026-12-25 01:00:00"
+    elif platform == "meta":
+        batch[1]["account_currency"] = "USD"
+    await sync(db, monkeypatch, platform, [packet(platform, batch)])
+    if bad == "currency" and platform == "tiktok":
+        # TikTok has no currency column here: native account currency and the
+        # stored proof/FX cannot be rebound by changing the saved row alone.
+        await db[PLATFORM_HOURLY_COLLECTION].update_one({"user_id": OWNER, "hour_index_account_local": 1},
+                                                       {"$set": {"currency_native": "USD"}})
+    report, arbitrary, part, _ = await read(db, platform)
+    assert not report["complete"] and not arbitrary["complete"] and part["hours_known"] < 24
+    assert report["total_spend_sar"] is None and arbitrary["total_spend_sar"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+async def test_partial_complete_failed_and_recovery_keep_actual_source_time(db, monkeypatch, platform):
+    batch = rows(platform)
+    metrics(platform, batch[1]).pop("spend")
+    await sync(db, monkeypatch, platform, [packet(platform, batch)])
+    assert (await read(db, platform))[2]["hours_known"] == 23
+    batch = rows(platform)
+    metrics(platform, batch[1])["spend"] = "5"
+    good_clock = CLOCK + timedelta(seconds=30)
+    await sync(db, monkeypatch, platform, [packet(platform, batch)], clock=good_clock)
+    good, _, part, saved = await read(db, platform, good_clock)
+    assert good["complete"] and good["total_spend_sar"] == 5 and part["hours_known"] == 24
+    value_fields = ("hour_start_utc", "spend_native", "spend_sar", "currency_native", "observed_at", "updated_at")
+    financial = [{key: row.get(key) for key in value_fields} for row in saved]
+    failed_clock = good_clock + timedelta(seconds=30)
+    await sync(db, monkeypatch, platform, [httpx.ReadTimeout("synthetic boundary timeout")], clock=failed_clock)
+    failed, arbitrary, part, saved = await read(db, platform, failed_clock)
+    assert [{key: row.get(key) for key in value_fields} for row in saved] == financial
+    assert all(row["last_attempt_at"] == failed_clock.isoformat() and row["observed_at"] == good_clock.isoformat() for row in saved)
+    assert not failed["complete"] and not arbitrary["complete"] and part["hours_known"] == 0
+    assert failed["total_spend_sar"] is None and failed["forecast_end_of_day_sar"] is None
+    assert failed["known_subtotal_sar"] == 5
+    assert "previous_or_unqualified" in failed["known_subtotal_basis"]
+    metrics(platform, batch[1])["spend"] = "7"
+    clock = failed_clock + timedelta(seconds=30)
+    await sync(db, monkeypatch, platform, [packet(platform, batch)], clock=clock)
+    good, _, part, _ = await read(db, platform, clock)
+    assert good["complete"] and good["total_spend_sar"] == 7 and part["hours_known"] == 24
+    # An older failure cannot replace the newer actual observation/CAS.
+    await sync(db, monkeypatch, platform, [httpx.ReadTimeout("older failure")], clock=good_clock)
+    assert (await read(db, platform, clock))[0]["total_spend_sar"] == 7
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+async def test_existing_native_pager_exhausts_two_pages(db, monkeypatch, platform):
+    batch = rows(platform)
+    metrics(platform, batch[1])["spend"] = "10"
+    metrics(platform, batch[13])["spend"] = "20"
+    responses = [packet(platform, batch[:12], total_pages=2, total=24, cursor="page2"),
+                 packet(platform, batch[12:], page=2, total_pages=2, total=24)]
+    result, calls = await sync(db, monkeypatch, platform, responses)
+    report, arbitrary, part, _ = await read(db, platform)
+    assert len(calls) == 2 and result["status"] == "complete"
+    assert report["total_spend_sar"] == arbitrary["total_spend_sar"] == 30
+    assert report["complete"] and part["hours_known"] == 24
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+@pytest.mark.parametrize("bad", ["cap", "changed_or_repeated", "timeout"])
+async def test_native_pagination_and_overall_timeout_are_bounded(db, monkeypatch, platform, bad):
+    batch = rows(platform)
+    delay = 0
+    if bad == "timeout":
+        monkeypatch.setattr(native, "META_HOURLY_TIMEOUT_SECONDS" if platform == "meta" else "TIKTOK_HOURLY_TIMEOUT_SECONDS", .01)
+        responses, delay = [packet(platform, batch)], .05
+    elif bad == "cap":
+        if platform == "meta":
+            responses = [packet(platform, [batch[i]], cursor="next" + str(i)) for i in range(20)]
+        else:
+            responses = [packet(platform, batch[:1], total_pages=41, total=24)]
+    else:
+        responses = [packet(platform, batch[:1], total_pages=2, total=24, cursor="same"),
+                     packet(platform, batch[1:2], page=2, total_pages=3, total=24, cursor="same")]
+    result, calls = await sync(db, monkeypatch, platform, responses, delay=delay)
+    report, arbitrary, part, _ = await read(db, platform)
+    assert result["status"] == "failed" and result["errors_count"] == 1
+    assert not report["complete"] and not arbitrary["complete"] and part["hours_known"] == 0
+    assert len(calls) <= (20 if platform == "meta" else 40)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+@pytest.mark.parametrize("mutation", ["legacy", "owner", "account", "timezone", "observation"])
+async def test_read_boundary_never_rebinds_legacy_or_current_proof(db, monkeypatch, platform, mutation):
+    await sync(db, monkeypatch, platform, [packet(platform, rows(platform))])
+    key = {"user_id": OWNER, "hour_index_account_local": 1}
+    change = {"legacy": {"$unset": {"coverage": ""}},
+              "owner": {"$set": {"user_id": "other-owner"}},
+              "account": {"$set": {"ad_account_id": "other-account"}},
+              "timezone": {"$set": {"account_timezone": "UTC"}},
+              "observation": {"$set": {"observed_at": (CLOCK + timedelta(seconds=30)).isoformat()}}}[mutation]
+    await db[PLATFORM_HOURLY_COLLECTION].update_one(key, change)
+    report, arbitrary, part, _ = await read(db, platform)
+    assert not report["complete"] and not arbitrary["complete"]
+    assert report["total_spend_sar"] is None and arbitrary["total_spend_sar"] is None
+    assert part["hours_known"] == 23
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+async def test_riyadh_day_requires_both_native_utc_dates(db, monkeypatch, platform):
+    previous = DAY - timedelta(days=1)
+    first, second = rows(platform, previous), rows(platform)
+    metrics(platform, first[21])["spend"] = "5"
+    metrics(platform, second[1])["spend"] = "7"
+    await sync(db, monkeypatch, platform, [packet(platform, first)], day=previous, zone="UTC")
+    incomplete, _, part, _ = await read(db, platform)
+    assert not incomplete["complete"] and part["hours_known"] == 3
+    await sync(db, monkeypatch, platform, [packet(platform, second)], zone="UTC")
+    report, arbitrary, part, saved = await read(db, platform)
+    assert report["complete"] and report["total_spend_sar"] == 12 and part["hours_known"] == 24
+    assert arbitrary["total_spend_sar"] == 12 and len(saved) == 48
+
+
+@pytest.mark.asyncio
+async def test_google_shared_writer_default_contract_is_unchanged(db):
+    await db.mezan_integration_accounts_v2.insert_one({"user_id": OWNER, "provider": "google_ads",
+        "external_account_id": "google1", "ad_account_id": "google1", "currency": "SAR",
+        "timezone": "Asia/Riyadh", "connection_provenance": "api_connection", "connection_status": "connected"})
+    for hour in range(24):
+        await upsert_platform_hour(db, user_id=OWNER, provider="google", ad_account_id="google1", display_name=None,
+            day=DAY, hour_index=hour, account_timezone="Asia/Riyadh", currency_native="SAR", spend_native=0,
+            fx_rate_to_sar=1, spend_sar=0, source_mode="original-google-contract", observed_at=CLOCK.isoformat())
+    report, arbitrary, part, saved = await read(db, "google")
+    assert report["complete"] and arbitrary["complete"] and report["total_spend_sar"] == 0
+    assert part["hours_known"] == 24 and all("coverage" not in row for row in saved)
+    assert all(row["source_only"] is True and row["accounting_eligible"] is False for row in saved)

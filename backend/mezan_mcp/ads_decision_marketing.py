@@ -16,6 +16,7 @@ PLATFORMS = ("snapchat", "tiktok", "meta", "google")
 DAILY_CAP_SAR = 15000
 MAX_ROWS = 5000
 MAX_SOURCE_AGE = 900
+KNOWN_SUBTOTAL_BASIS = "saved_numeric_amounts_at_original_timestamps_may_include_previous_or_unqualified_observations"
 SNAP_ATTRIBUTION_KEY = build_attribution_key("conversion", {"swipe": "28_DAY", "view": "7_DAY"})
 ACCOUNTS = "mezan_integration_accounts_v2"
 FX = "mezan_ad_account_cost_settings_v2"
@@ -40,7 +41,11 @@ COLLECTION_PROJECTIONS = {
     FX: _projection("user_id", "mezan_integration_account_id", "native_currency",
         "exchange_rate_to_sar", "updated_at"),
     HOURS: _projection("user_id", "provider", "ad_account_id", "hour_start_utc",
-        "account_timezone", "currency_native", "spend_native", "observed_at", "updated_at"),
+        "account_timezone", "currency_native", "spend_native", "observed_at", "updated_at",
+        "coverage.version", "coverage.status", "coverage.complete_response",
+        "coverage.explicit_spend_present", "coverage.provider_row_count", "coverage.provider",
+        "coverage.ad_account_id", "coverage.hour_start_utc", "coverage.account_timezone",
+        "coverage.currency_native", "coverage.observed_at"),
     SNAP_HOURS: _projection("user_id", "provider", "ad_account_id", "hour_start_utc",
         "hour_end_utc", "entity_type", "external_id", "campaign_id", "ad_squad_id", "ad_id",
         "currency", "account_timezone", "action_report_time", "attribution_key", "spend_native",
@@ -153,6 +158,28 @@ def _source_time(row):
     return _instant(row.get("observed_at") or row.get("updated_at") or row.get("last_seen_at"))
 
 
+def _provider_hour_complete(platform, row):
+    if platform == "snapchat":
+        return (row.get("coverage") or {}).get("status") == "complete"
+    if platform not in {"meta", "tiktok"}:
+        return True
+    proof = row.get("coverage")
+    if not isinstance(proof, dict):
+        return False
+    observed = _instant(proof.get("observed_at"))
+    return (type(proof.get("version")) is int and proof["version"] == 1
+        and proof.get("status") == "complete"
+        and proof.get("complete_response") is True
+        and proof.get("explicit_spend_present") is True
+        and type(proof.get("provider_row_count")) is int and proof["provider_row_count"] == 1
+        and proof.get("provider") == platform
+        and proof.get("ad_account_id") == row.get("ad_account_id")
+        and proof.get("hour_start_utc") == row.get("hour_start_utc")
+        and proof.get("currency_native") == row.get("currency_native")
+        and proof.get("account_timezone") == row.get("account_timezone")
+        and observed is not None and observed == _instant(row.get("observed_at")))
+
+
 def _serialize_time(value):
     return value.isoformat() if value is not None else None
 
@@ -260,6 +287,7 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
                 gaps.append("account_identity_ambiguous")
             closed_known = Decimal(0)
             closed_hours = 0
+            qualified_hours = 0
             for point in required:
                 rows_at_hour = indexed.get(point) or []
                 if not rows_at_hour and point == now:
@@ -276,14 +304,19 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
                 if rate is None:
                     gaps.append("fx_missing_or_currency_mismatch")
                     continue
-                if platform == "snapchat" and (row.get("coverage") or {}).get("status") != "complete":
+                qualified = _provider_hour_complete(platform, row)
+                if not qualified:
                     gaps.append("provider_hour_coverage_incomplete")
-                    continue
+                    if platform not in {"meta", "tiktok"}:
+                        continue
+                # Preserve the existing saved-amount subtotal. Qualification
+                # separately controls known hours, complete totals and forecasts.
                 known.append(amount * rate)
                 stamp = _source_time(row)
                 if stamp is not None:
                     stamps.append(stamp)
-                if point + timedelta(hours=1) <= now:
+                qualified_hours += int(qualified)
+                if qualified and point + timedelta(hours=1) <= now:
                     closed_known += amount * rate
                     closed_hours += 1
             last = max(stamps) if stamps else None
@@ -293,8 +326,9 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
             complete = bool(required) and not gaps
             part = {"platform": platform, "account_id": aid, "currency": account.get("currency"),
                 "timezone": account.get("timezone"), "spend_sar": _money(sum(known)) if complete else None,
-                "known_subtotal_sar": _money(sum(known)) if known else None, "complete": complete,
-                "hours_expected": len(required), "hours_known": len(known), "closed_hours_known": closed_hours,
+                "known_subtotal_sar": _money(sum(known)) if known else None,
+                "known_subtotal_basis": KNOWN_SUBTOTAL_BASIS, "complete": complete,
+                "hours_expected": len(required), "hours_known": qualified_hours, "closed_hours_known": closed_hours,
                 "closed_spend_sar": _money(closed_known) if closed_hours else None,
                 "as_of": _serialize_time(last), "gaps": sorted(set(gaps)),
                 "source": SNAP_HOURS if platform == "snapchat" else HOURS,
@@ -328,6 +362,7 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
         "day_start_utc": start.isoformat(), "day_end_utc": end.isoformat(), "daily_cap_sar": DAILY_CAP_SAR,
         "total_spend_sar": _money(total) if complete else None,
         "known_subtotal_sar": _money(sum(known)) if known else None,
+        "known_subtotal_basis": KNOWN_SUBTOTAL_BASIS,
         "remaining_sar": _money(Decimal(DAILY_CAP_SAR) - total) if complete and total is not None else None,
         "forecast_end_of_day_sar": _money(forecast), "forecast_method": "mean_of_observed_closed_hours" if forecast is not None else None,
         "complete": complete, "platforms": platform_rows, "budgets": budgets, "alerts": alerts,
@@ -376,7 +411,7 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
             point = _instant(row.get("hour_start_utc"))
             if point is not None and start <= point < cutoff:
                 by_hour[point].append(row)
-        known, stamps = [], []
+        known, stamps, qualified_hours = [], [], 0
         for point in required:
             candidates = by_hour.get(point) or []
             if len(candidates) != 1:
@@ -389,12 +424,16 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
                 gaps.append("spend_missing")
             elif rate is None:
                 gaps.append("fx_missing_or_currency_mismatch")
-            elif platform == "snapchat" and (row.get("coverage") or {}).get("status") != "complete":
-                gaps.append("provider_hour_coverage_incomplete")
-            elif point + timedelta(hours=1) <= end:
-                known.append(amount * rate)
             else:
-                gaps.append("partial_hour_boundary")
+                qualified = _provider_hour_complete(platform, row)
+                if not qualified:
+                    gaps.append("provider_hour_coverage_incomplete")
+                if qualified or platform in {"meta", "tiktok"}:
+                    if point + timedelta(hours=1) <= end:
+                        known.append(amount * rate)
+                        qualified_hours += int(qualified)
+                    else:
+                        gaps.append("partial_hour_boundary")
             stamp = _source_time(row)
             if stamp is not None:
                 stamps.append(stamp)
@@ -414,7 +453,8 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
         amount = _money(sum(known, Decimal(0))) if known else None
         rows_out.append({"platform": platform, "account_id": aid, "complete": complete,
             "spend_sar": amount if complete else None, "known_subtotal_sar": amount,
-            "hours_expected": len(required), "hours_known": len(known),
+            "known_subtotal_basis": KNOWN_SUBTOTAL_BASIS,
+            "hours_expected": len(required), "hours_known": qualified_hours,
             "as_of": _serialize_time(latest), "gaps": sorted(set(gaps)),
             "source": SNAP_HOURS if platform == "snapchat" else HOURS, "fx_source": FX})
     platform_rows = []
@@ -430,6 +470,7 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
     return {"read_only": True, "currency": "SAR", "timezone": "Asia/Riyadh",
         "period_start": start.isoformat(), "period_end": end.isoformat(),
         "total_spend_sar": _money(total), "known_subtotal_sar": _money(sum(known)) if known else None,
+        "known_subtotal_basis": KNOWN_SUBTOTAL_BASIS,
         "complete": bool(rows_out) and all(row["complete"] for row in rows_out),
         "accounts": rows_out, "platforms": platform_rows, "unknown_is_zero": False,
         "source_contract": {"accounts": ACCOUNTS, "hourly": [HOURS, SNAP_HOURS], "fx": FX}}
