@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_COORDINATION_CHECKPOINT;CLEAN_CURRENT_SOURCE493298_IN_EXACT_CI",
+  "status": "WIP_COORDINATION_CHECKPOINT;CORRECTED_SOURCE_EBC2B2_IN_EXACT_CI",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep source493298 unchanged while three reviewers monitor exact-source CI and save bounded evidence. Update this WIP checkpoint/issue2563 for milestones instead of changing candidate A. If every required gate passes, review fresh governed candidate artifact and original source manifest, then prepare intent-onlyB and its original clean-clone gates. No /app/lease/publish/provider/financial writes; separately authorized publication still required.",
+  "next_safe_action": "Monitor exact-source ebc2b2 CI through terminal results, including previously uncollected original inventory/RSS/Salla cases. Keep ebc2 immutable while reviewers save evidence outside all checkouts. Explain any failure; do not reuse493 build. If all gates pass, review fresh governed artifact and prepare intent-onlyB with original clean-clone checks. Update WIP/issue2563 without changing frozen source. No /app/lease/production write/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "e0303f15610548afde3fc791f3783b0c7a6140f7",
+  "last_remote_checkpoint": "654c66c4f42c982c58e26d263cb1fbca8af847fa",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -345,7 +345,7 @@
   "new_clean_lineage": {
     "branch": "codex/amasi-ai-management-r1-current-20261226",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "state": "SOURCE_COMMITTED_AND_PUSHED;DRAFT_PR2574;EXACT_CI_RUNNING",
+    "state": "NEW_SOURCE_EBC2B2_PUSHED;DRAFT_PR2574;FRESH_CI_RUNNING",
     "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
     "prior937_preserved": true,
     "tracked_new_intent_or_lease": false,
@@ -353,12 +353,14 @@
     "exact_scope_branch_changed": true,
     "earlier_scope_tests": "50passed0skips/6.37s; next exact assembled scope recheck includes newly reviewed Salla pair",
     "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained",
-    "head": "493298060d712e93c289000506e5cdad5ed0452e",
-    "tree": "dc30a05c66368ae6ec0e34db6965eef0727e4213",
+    "head": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
     "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
     "source_base_resolver_verified": true,
     "full_intent_history_between_base_and_A_empty": true,
-    "working_tree_clean_at_push": true
+    "working_tree_clean_at_push": true,
+    "prior_source_preserved": "493298060d712e93c289000506e5cdad5ed0452e",
+    "only_change_from493": "workflow adds five native PDF test dependency pins matching existing production requirements; runtime code/tests unchanged"
   },
   "ci_9965": {
     "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
@@ -388,10 +390,10 @@
     "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
   },
   "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
-  "release_candidate_source": "493298060d712e93c289000506e5cdad5ed0452e",
-  "release_candidate_tree": "dc30a05c66368ae6ec0e34db6965eef0727e4213",
+  "release_candidate_source": "ebc2b29393d14d641699264b7d5d2061d500303d",
+  "release_candidate_tree": "5037f8f475d46869d51fca28174460378f20c4c9",
   "ci_493298": {
-    "state": "RUNNING;NO_PASS_INFERRED",
+    "state": "SUPERSEDED_AFTER_INVENTORY_COLLECTION_ERROR;NOT_A_RELEASE_PASS",
     "source": "493298060d712e93c289000506e5cdad5ed0452e",
     "runs": {
       "amasi_contracts": 51991285001,
@@ -410,6 +412,41 @@
       "accounting_map": "security,frozen-lock frontend,governed candidate A/B and source lineage"
     },
     "candidateB_created": false,
+    "production_changed": false,
+    "native_contracts": "680passed0failures/errors/skips",
+    "fee_helper": "33passed0failures/errors/skips",
+    "owner_navigation": "20passed0failures/errors/skips",
+    "inventory": "0cases;1collection error:ModuleNotFoundError reportlab in existing fulfillment_batch_pdf import; RSS/Salla not executed",
+    "native_result_sha256": "1956300ec08a20aeefd8a95c12e6bb62b9df07bdf1eb27fb6f71cf5a9d7f3bf1",
+    "dashboard": "job success; final164/raw-read-audit evidence under reviewer extraction",
+    "operational_balance": "cancelled backend,no JUnit; browser/frontend/worker success only",
+    "stock": "cancelled;not a pass",
+    "readiness": "root requested cancel of obsolete candidate run51991284804 after exact identity validation; terminal confirmation pending; replacement run51992201630 required",
+    "candidate_artifact_reusable": false
+  },
+  "ci_ebc2b2": {
+    "state": "RUNNING;NO_PASS_INFERRED",
+    "source": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
+    "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "runs": {
+      "amasi_contracts": 51992201732,
+      "dashboard_full_runtime": 51992201786,
+      "operational_balance_web": 51992201792,
+      "stock_eligibility": 51992201478,
+      "security": 51992201468,
+      "release_readiness": 51992201630
+    },
+    "workflow_fix": "reportlab4.5.1/PyMuPDF1.28.2/qrcode8.2/arabic-reshaper3.0.1/python-bidi0.6.10; five exact existing native production requirement versions; no production dependency modification or Pillow change",
+    "proof": "original native source-base resolver passed; no intent diff/history; only one workflow differs from493; old artifact not reused",
+    "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-ebc2b2-20261226",
+    "parallel_reviewers_including_lead": 4,
+    "intentB_created": false,
     "production_changed": false
+  },
+  "superseded_pull_requests": {
+    "2562": "closed;WIP coordination branch preserved",
+    "2570": "closed;source937 preserved",
+    "replacement": "2574 remains Draft on current source"
   }
 }
