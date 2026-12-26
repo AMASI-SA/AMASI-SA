@@ -130,6 +130,22 @@ def _graph_error(
     )
 
 
+def _hourly_paging_valid(payload: dict[str, Any]) -> bool:
+    if "paging" not in payload:
+        return True
+    paging = payload["paging"]
+    if not isinstance(paging, dict):
+        return False
+    if "next" in paging and (not isinstance(paging["next"], str) or not paging["next"].strip()):
+        return False
+    if "cursors" not in paging:
+        return True
+    cursors = paging["cursors"]
+    return isinstance(cursors, dict) and all(
+        key not in cursors or isinstance(cursors[key], str) for key in ("after", "before")
+    )
+
+
 async def _paged_get(
     client: httpx.AsyncClient,
     url: str,
@@ -186,7 +202,7 @@ async def _paged_get(
             not isinstance(payload.get("data"), list)
             or any(not isinstance(row, dict) for row in page_rows)
             or len(rows) + len(page_rows) > max_rows
-            or (payload.get("paging") is not None and not isinstance(payload["paging"], dict))
+            or not _hourly_paging_valid(payload)
         ):
             raise MetaCampaignReportingError(
                 f"{operation}_rows_or_paging_invalid", "Meta reporting rows exceeded or failed their bound.",

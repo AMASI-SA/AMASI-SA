@@ -292,6 +292,52 @@ async def test_native_response_bounds_never_materialize_complete_hours(db, monke
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["paging_null", "next_null", "next_zero", "next_false",
+    "next_list", "next_object", "next_empty", "next_whitespace", "cursors_null",
+    "cursors_list", "after_boolean", "after_number", "after_list", "before_number"])
+async def test_meta_invalid_typed_paging_never_proves_complete_hours(db, monkeypatch, case):
+    batch = rows("meta")
+    response = packet("meta", batch)
+    invalid_next = {"next_null": None, "next_zero": 0, "next_false": False,
+                    "next_list": [], "next_object": {}, "next_empty": "", "next_whitespace": " "}
+    if case == "paging_null":
+        response["paging"] = None
+    elif case in invalid_next:
+        response["paging"]["next"] = invalid_next[case]
+    elif case.startswith("cursors_"):
+        response["paging"]["cursors"] = None if case == "cursors_null" else []
+    elif case == "before_number":
+        response["paging"]["cursors"] = {"before": 7}
+    else:
+        response = packet("meta", batch[:12], cursor="page2")
+        response["paging"]["cursors"]["after"] = {
+            "after_boolean": True, "after_number": 7, "after_list": ["page2"]}[case]
+    responses = [response, packet("meta", batch[12:])]
+    result, calls = await sync(db, monkeypatch, "meta", responses)
+    report, arbitrary, part, saved = await read(db, "meta")
+    assert report["complete"] is False and arbitrary["complete"] is False
+    assert report["total_spend_sar"] is None and report["remaining_sar"] is None
+    assert report["forecast_end_of_day_sar"] is None and part["hours_known"] == 0
+    assert result["status"] == "failed" and len(calls) == 1
+    assert all(row["spend_native"] is None and row["coverage"]["status"] == "incomplete" for row in saved)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("terminal", ["paging_absent", "empty_paging", "typed_cursors_only"])
+async def test_meta_supported_terminal_shape_keeps_explicit_zero(db, monkeypatch, terminal):
+    response = packet("meta", rows("meta"))
+    if terminal == "paging_absent":
+        response.pop("paging")
+    elif terminal == "typed_cursors_only":
+        response["paging"]["cursors"] = {"before": "opaque-before", "after": "opaque-after"}
+    result, calls = await sync(db, monkeypatch, "meta", [response])
+    report, arbitrary, part, _ = await read(db, "meta")
+    assert result["status"] == "complete" and len(calls) == 1
+    assert report["complete"] and arbitrary["complete"] and part["hours_known"] == 24
+    assert report["total_spend_sar"] == arbitrary["total_spend_sar"] == 0
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("platform", ["meta", "tiktok"])
 @pytest.mark.parametrize("mutation", ["legacy", "owner", "account", "timezone", "native_timezone", "observation"])
 async def test_read_boundary_never_rebinds_legacy_or_current_proof(db, monkeypatch, platform, mutation):
