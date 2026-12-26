@@ -298,12 +298,17 @@ def make_product_v2_details_router(db: Any, current_user: Callable) -> APIRouter
 
     @router.get("/{product_id}/costs")
     async def get_product_costs(product_id: str, user: dict = Depends(current_user)) -> dict[str, Any]:
-        await ensure_detail_indexes(db)
         user_id = str(user["id"])
         product = await db[PRODUCTS].find_one(_product_lookup(product_id, user_id), {"_id": 0, "salla_product_id": 1, "cost_price_from_salla": 1, "variants": 1})
         if not product:
             raise HTTPException(status_code=404, detail={"code": "product_v2_not_found"})
-        profile = await db[COST_PROFILES].find_one({"user_id": user_id, "salla_product_id": str(product["salla_product_id"])}, {"_id": 0}) or {}
+        profiles = await db[COST_PROFILES].find(
+            {"user_id": user_id, "salla_product_id": str(product["salla_product_id"])},
+            {"_id": 0},
+        ).limit(2).to_list(length=2)
+        if len(profiles) > 1:
+            raise HTTPException(status_code=409, detail={"code": "product_cost_profile_ambiguous"})
+        profile = profiles[0] if profiles else {}
         return {
             "salla_product_id": str(product["salla_product_id"]),
             "cost_price_from_salla": product.get("cost_price_from_salla"),

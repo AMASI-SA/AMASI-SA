@@ -1,0 +1,51 @@
+{
+  "task_id": "ERP-COST-READONLY-20261226",
+  "state": "WIP_CHECKPOINT_NOT_READY_FOR_MERGE_OR_DEPLOYMENT",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/mezan-cost-reader-20261226",
+  "base_sha": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+  "handler_tested_original_source_sha": "04f39dbdb27ceea4012ec2c95bdb4f8f152d3929",
+  "tested_source_blob_identical_at_base": true,
+  "problem": "Cached product cost GET creates detail indexes. Removing it alone could select an arbitrary duplicate profile.",
+  "change": "Existing GET only: bounded owner/Salla-product query, duplicates return409, no index writes; existing response/null/zero and PUT unchanged.",
+  "changed_files": [
+    "backend/product_v2_details_routes.py",
+    "backend/tests/test_product_v2_costs_readonly.py",
+    "docs/operations/ERP-COST-READONLY-20261226/STATUS.json"
+  ],
+  "verification": {
+    "red": "9 failed at original index creation; exit1",
+    "green": "9 passed in0.86s; exit0",
+    "rerun": false,
+    "reuse_basis": "API and test bytes identical to fresh private proof; unchanged API blob at production branch base. Owned working files use tested LF bytes after git apply produced CRLF.",
+    "api_sha256": "0fb9e7e88967089b1f1c8d3fdaf744902ba4da5d7c4fded7d1d0f5654204cc7a",
+    "test_sha256": "305b42737f8b3a9f9088945f66f11165fdf19d364a353f77d57241c5016adb77",
+    "api_ast_other_than_get_unchanged": true,
+    "response_return_ast_unchanged": true,
+    "patch_apply_and_diff_checks": "exit0"
+  },
+  "test_scope": "Actual isolated handler/helper AST through FastAPI/HTTPX ASGITransport and MongoMock. No application/server/conftest or .env imports; no external network. Not full-app auth or real Mongo acceptance.",
+  "dependencies": {
+    "python": "3.13.15",
+    "fastapi": "0.140.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.14.4",
+    "pymongo": "4.20.3",
+    "pytest": "9.2.0",
+    "mongomock_motor": "0.0.36",
+    "all_source_pins_matched": false
+  },
+  "ci": "Not requested.42 push workflows inspected; checkpoint branch matches none. No PR yet to avoid broad redundant PR runs before source handoff.",
+  "production_changed": false,
+  "financial_or_stock_writes": false,
+  "release_guard": "Not invoked; no shared /app operation or deployment.",
+  "unrelated_work": "Original checkout, other chats, production branch and leases preserved.",
+  "canonical_handoff": "Issue1006 body and existing continuation read.2500-comment limit already reached; do not rewrite another active chat ledger comment. Recoverable task status is on this dedicated branch.",
+  "pending": [
+    "Independent review and source-pinned validation as applicable",
+    "Coordinate inclusion with existing stock/source release owner",
+    "No cost read from production through fixed GET until separately authorized verified release",
+    "Opening historical cost and writer/cutoff approvals remain separate"
+  ],
+  "next_safe_action": "Review source diff and reuse immutable handler proof. Run only missing targeted source-pinned acceptance before merge. Do not publish or activate stock/finance from this checkpoint."
+}
