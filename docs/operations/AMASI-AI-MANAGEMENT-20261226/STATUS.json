@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_PRODUCTION_GIT_M_MERGED_TREE_B_VERIFIED;APP_NOT_DEPLOYED;REHEARSAL_NEXT",
+  "status": "R1_APP_FAST_FORWARDED_M_PRESERVED_AND_NATIVE_SOURCE_PREFLIGHT_PASS;REHEARSAL_NEXT_NO_LEASE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Recheck official /app status inactive. Fetch production and assert origin exactly M8fc7/treeB9bd/ancestorA4+B4/intent-only; preserve all untracked data and fast-forward /app to M only. Preserve the two original helper bytecode files/cache directory and any needed four known generated paths before dispatcher bootstrap; no delete/reset/guard weakening. Run native source preflight and full governed local rehearsal with public origin; no lease until exact success. Then prepare actor AMASI-AI-MANAGEMENT-20261226-root, immediateprepublish, single authorized Republish, newer explicit Deployment Succeeded and officialverify3/statusinactive. Actual public catalogue then existing-OAuth ChatGPT eight-tool/financial/native export acceptance; R2 independent.",
+  "next_safe_action": "From actual /app M8fc7, run dispatcher rehearsal with PYTHONDONTWRITEBYTECODE=1 and public REACT_APP_BACKEND_URL=https://mezansalla.com; retain sanitized log outside strict scopes under preservation root. No lease until exact built=true/protocol5/sourceA4/rg5-dbcc/proof/package matches and original native verification. Existing originals are preserved, never reused as release input. Then prepare actor AMASI-AI-MANAGEMENT-20261226-root, immediateprepublish, single authorized Republish on own Emergent tab766759434, newer explicit Deployment Succeeded and verify3/statusinactive. Mpush Readiness/Security already pass; CodeQLPython being watched by release_checks. Actual public catalogue +authenticated existing-OAuth financial/native export/nineSKU acceptance follows.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "ba6ceea42f04f6d4c8033ffe6481f47e226c5d09",
+  "last_remote_checkpoint": "7185dae04e8c0b60b1a2faf3a500bfe4e212e4a8",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:43:12.323796+00:00",
+  "recorded_utc": "2026-12-26T21:48:59.251908+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
     "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
@@ -901,7 +901,7 @@
       "root_prompt_returned": true
     },
     "UI_latest_seen": "Own project Manage/Overview:100th publication6de77dc; prior Deployment finished Dec26 23:36; no task publish",
-    "remote_project_files_edited": false,
+    "remote_project_files_edited": true,
     "no_lease_or_preview_or_publish_by_this_task": true,
     "never_abort_or_close_another_owner_lease": true,
     "unsaved_remote_editor_preserved": true,
@@ -925,10 +925,22 @@
     },
     "own_emergent_handoff_tab": "766759434",
     "code_server_tab": "766759393",
-    "metadata_fetch_only": true,
+    "metadata_fetch_only": false,
     "other_chat_tab_not_claimed_or_modified": true,
     "app_HEAD_before_task_update": "14ff3e48641983090b51736b68c5cfc74ced8454",
-    "metadata_checkpoint_fetch_only": true
+    "metadata_checkpoint_fetch_only": true,
+    "actual_app_fast_forward": {
+      "exit": 0,
+      "HEAD": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "origin": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+      "tracked_clean": true,
+      "untracked_files_preserved": true,
+      "guard_active_before_update": false,
+      "lease_created": false,
+      "publish_started": false
+    },
+    "application_runtime_not_yet_deployed": true
   },
   "R2_parallel_work": {
     "branch": "codex/amasi-ai-management-r2-20261226",
@@ -975,7 +987,7 @@
       "live_provider_queries": 0,
       "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
     },
-    "remote_head": "4ac6a873ccb9e6be6fbc0bc4db839cf716c120f6",
+    "remote_head": "12aa386413a84e13431d86d94a47ab21e7a605ae",
     "scope_tests": 51,
     "public_task_ID_bug": {
       "native_reproduced": true,
@@ -1055,7 +1067,20 @@
         }
       }
     },
-    "actual_M_reconciliation": "delegated exclusively to accounting_map; R1liveverify3 still pending"
+    "actual_M_reconciliation": {
+      "state": "PUSHED_METADATA_MERGE_AND_DOCUMENTATION_ONLY",
+      "merge": "563297bce1dc610075fa84181f3727e2b36646e4",
+      "merge_tree": "a5cd30da73624038e17b64d6569fe63dc009fe1e",
+      "merge_tree_equals_previous4ac": true,
+      "M_ancestor": true,
+      "final": "12aa386413a84e13431d86d94a47ab21e7a605ae",
+      "final_tree": "f8cf17103bc9d41fb535a47b4780db89465adc23",
+      "only_change_after_merge": "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+      "source_tests_intent_flags_unchanged": true,
+      "native200_not_repeated": true,
+      "report_sha256": "f10c43311f7bd4171307249c16d24df1dffc6543ff14e6370b92fe7e16732f09",
+      "R2_freeze_PR_or_publication": false
+    }
   },
   "approved_frontend_dependency_upgrade": {
     "axios_declaration": "^1.22.0",
@@ -1463,5 +1488,45 @@
     "lease_or_publish": false,
     "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
     "durable_document": "R1-M-PRODUCTION-GIT-MERGE.json"
+  },
+  "app_preservation": {
+    "recorded_utc": "2026-12-26T21:47:26.103378+00:00",
+    "HEAD": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "preservation_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "atomic_renames": [
+      "backend/__pycache__",
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release",
+      "backend/release_identity.json"
+    ],
+    "before_and_after_inode_mode_equal": true,
+    "cache_sha256_before_after": {
+      "frontend_build_identity.cpython-311.pyc": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+      "release_protocol_v5.cpython-311.pyc": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d"
+    },
+    "old_identity_sha256_before_after": "7eca483cf8642ffffbafadcbaddcbac82b24e3596a5f0230292de5c58e418c71",
+    "original_files_deleted": false,
+    "tracked_source_changed": false,
+    "env_or_business_data_touched": false,
+    "guard_active_before": false,
+    "lease_created": false,
+    "free_bytes": 1294270464,
+    "measured_old_dependencies_bytes": 435281955,
+    "measured_old_build_bytes": 11758702,
+    "measured_old_proof_directory_bytes": 5617,
+    "measured_rebuild_headroom_check": "free >2*435281955+268435456 passed",
+    "durable_document": "R1-APP-PRESERVATION-RECEIPT.json"
+  },
+  "native_post_ff_source_preflight": {
+    "state": "PASS_ORIGINAL_load_release_intent",
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "backend_files": 1753,
+    "control_files": 372,
+    "frontend_files": 1503,
+    "guard_active": false,
+    "old_ignored_identity_absence_before_build": "native status emitted FileNotFound diagnostic because old identity was preserved; full source preflight returnedsuccess; new ignored identity must be materialized by governedbuild beforeprepare",
+    "release_outputs_not_yet_materialized": true
   }
 }

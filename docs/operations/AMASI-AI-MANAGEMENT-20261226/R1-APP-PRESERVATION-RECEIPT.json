@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-12-26T21:47:26.103378+00:00",
+  "HEAD": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "preservation_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+  "atomic_renames": [
+    "backend/__pycache__",
+    "frontend/node_modules",
+    "frontend/build",
+    "frontend/.release",
+    "backend/release_identity.json"
+  ],
+  "before_and_after_inode_mode_equal": true,
+  "cache_sha256_before_after": {
+    "frontend_build_identity.cpython-311.pyc": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+    "release_protocol_v5.cpython-311.pyc": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d"
+  },
+  "old_identity_sha256_before_after": "7eca483cf8642ffffbafadcbaddcbac82b24e3596a5f0230292de5c58e418c71",
+  "original_files_deleted": false,
+  "tracked_source_changed": false,
+  "env_or_business_data_touched": false,
+  "guard_active_before": false,
+  "lease_created": false,
+  "free_bytes": 1294270464,
+  "measured_old_dependencies_bytes": 435281955,
+  "measured_old_build_bytes": 11758702,
+  "measured_old_proof_directory_bytes": 5617,
+  "measured_rebuild_headroom_check": "free >2*435281955+268435456 passed"
+}
