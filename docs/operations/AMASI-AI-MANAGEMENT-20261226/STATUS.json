@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep A4/source9feab immutable;finish all original Linux gates and fresh governed candidate,review exact API artifact/Git manifests,then intent-onlyB and actualB clean-clone CI. Follow owner publication approval while preserving production14ff;before/app modifications or rehearsal re-read official inactive guard and resolve other-owner publishing/lease without clearing it. No oldB/A3 artifact reuse. Independently review/checkpoint frozen R2 public-task-ID fix;no R2 code inR1 or worker/authority activation.",
+  "next_safe_action": "Finish final two original A4 source gates and final CI rollup before anyB; candidate reviewed outside repo only. Freshfetch production14ff and exact clean source9feab, copy candidate bytes28a9ad... unchanged into intent, commit only intent above9feab, then original fullB and actual Host20/24 clean-clone gates. Keep A4/B immutable; progress on this WIP branch/issue only. Owner publication approved, but /app changes/rehearsal require official inactive guard and no other owner deployment; never clear another lease. After governed prepare/prepublish publish once, newer explicitsuccess+verify3, then actual finance8/ChatGPT/native report/export acceptance. R2 secondcheckpoint54765 is independent and not released.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "25672f78a149d609b0433a439c54e89a860e5cd6",
+  "last_remote_checkpoint": "c349837b6362d1e668e55600c37192579cdcb8c7",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T20:45:32.046063+00:00",
+  "recorded_utc": "2026-12-26T20:55:41.307321+00:00",
   "reviewed_intent_B": {
     "state": "ALL_78_CI_PASSED_BUT_SUPERSEDED_FOR_DEPLOYMENT_BY_PRODUCTION14FF;PRESERVED_IMMUTABLE",
     "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
@@ -798,7 +798,7 @@
     "branch": "codex/amasi-ai-management-r2-20261226",
     "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
-    "state": "VERIFIED_WIP_PUSHED;SEPARATE_PUBLIC_TASK_ID_BUG_FOLLOWUP_STARTING",
+    "state": "SECOND_VERIFIED_WIP_PUSHED;NO_R2_IN_R1_OR_ACTIVATION",
     "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
     "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
     "source_changes_so_far": true,
@@ -839,14 +839,14 @@
       "live_provider_queries": 0,
       "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
     },
-    "remote_head": "97615bacbae6728f9ef2e1b050d92c84a5402e2f",
+    "remote_head": "54765fe5631dd41146583aa19e267e84eb55ebd1",
     "scope_tests": 51,
     "public_task_ID_bug": {
       "native_reproduced": true,
       "issue": "generic sanitizer masks some generated opaque hashes and breaks public lookup",
       "fix_in_97615bac": false,
       "followup_scope": "public_task serialization only; no global sanitizer or authorization change; separate red/native test required",
-      "state": "LOCAL_GREEN_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_SECOND_REMOTE_CHECKPOINT",
+      "state": "GREEN_INDEPENDENTLY_REVIEWED_PUSHED",
       "runtime_windows_sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad",
       "test_windows_sha256": "fec688c5d958af66004c66fcce591cd84f2928931afeb27508ecdfb75ea2214b",
       "red_native_cases": 1,
@@ -856,7 +856,10 @@
       "only_source_change": "public_task+re import;33 other functions unchanged incltimeout classifier",
       "bound": "only lowercase hex64==native_id task_id restored; final canonical32KiB; other text/refs sanitized",
       "freeze_sha256": "5923980b30a91813fc85f0d1dd8bb3833eb95cb0d6dad13c65e4615caa37ba98",
-      "not_in_R1": true
+      "not_in_R1": true,
+      "remote_checkpoint": "54765fe5631dd41146583aa19e267e84eb55ebd1",
+      "independent_cases": 5,
+      "independent_review_sha256": "832234fb68e8f172443bfec007dd83f4b368cdee4431a9eaf633bc0770137403"
     }
   },
   "approved_frontend_dependency_upgrade": {
@@ -904,11 +907,11 @@
     "native_financial_paths_preserved": 15,
     "dependency_Pillow_security_paths_preserved": 61,
     "R2_exposure_or_retry_delta_included": false,
-    "new_candidate_or_lease_created": false,
+    "new_candidate_or_lease_created": "candidate A4 reviewed outside repository; no trackedB or lease",
     "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
     "tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
     "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
-    "state": "FROZEN_CLEAN_PUSHED;FRESH_NATIVE_LINUX_CI_RUNNING",
+    "state": "A4_NATIVE_AMASI_G47_REVIEW_SECURITY_READINESS_QL_PASS;LAST_TWO_SOURCE_GATES_RUNNING",
     "inherited_intent_sha256": "fb2c859dfb6cd063b995701f1f72e61cf326cc9a3f272d0e781dfe2a3e9b41ab",
     "intent_diff_and_history_after14ff_empty": true,
     "source_changes_after_freeze": false,
@@ -943,6 +946,108 @@
       "eligibility": 52005723224
     },
     "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-ci-9feab1-20261226",
-    "prior_A3_B_artifact_reused": false
+    "prior_A3_B_artifact_reused": false,
+    "root_rollup_snapshot": {
+      "total": 77,
+      "success": 72,
+      "conditional_skipped": 3,
+      "in_progress": 2,
+      "remaining": [
+        "Operational Balance Backend160796121240",
+        "Stock eligibility160796122058"
+      ]
+    },
+    "candidate_A4": {
+      "artifact": 17934731691,
+      "run": 52005723241,
+      "zip_sha256": "6f2316684fb83a9bf053fcce940bf7c1b67f1959b2b1acb3ab2bb85d5edecefa",
+      "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+      "bytes": 1787250,
+      "target_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "frontend_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+      "root_independent_review_sha256": "e8c8fb2ba8d14a0371c2743b1d5eaaa04bf569dd54b69fd6c6675b12b730a4a2",
+      "native_Git_manifests": {
+        "backend": 1753,
+        "control": 372,
+        "frontend": 1503,
+        "critical_files": 6
+      },
+      "root_Git_modes_blobs_bytes_hashes_and_pure_RG5_match": true,
+      "control_summary_uses_original_native_helper": true,
+      "authoritative_filesystem_validation": "original successful Linux CI; no Windows filesystem-mode bypass",
+      "tracked_B_created": false,
+      "prior_artifact_reused": false
+    },
+    "verified_current_results": {
+      "AMASI": {
+        "passed": 826,
+        "failures_errors_skips": 0,
+        "groups": [
+          680,
+          33,
+          20,
+          93
+        ],
+        "original_Linux_RSS0_and1000": "both executed/passed",
+        "four_stock_display_native_cases": "all passed",
+        "artifact": 17934846371,
+        "zip_sha256": "81be2a0fbec47386ddbeaf6cc13400154ea12dab07b4ccf2803e8140fa52e7fc"
+      },
+      "G47": {
+        "state": "SUCCESS_FINAL_REPORT_BEING_FINALIZED",
+        "backend_cases": 359,
+        "backend_subtests": 127,
+        "salla_cases": 262,
+        "salla_subtests": 98,
+        "native_inventory": 68,
+        "supplier": 120,
+        "order_cost": 436,
+        "failures_errors_skips": 0
+      },
+      "security_readiness": {
+        "state": "SUCCESS",
+        "frontend_suites": 515,
+        "frontend_tests": 6001,
+        "frontend_audit_dependencies": 406,
+        "audit_severities_all_zero": true,
+        "audit_exceptions": "NONE",
+        "backend_audit_packages": 136,
+        "native_Pillow_verified": true,
+        "preflight": 157,
+        "governed_frontend": 57,
+        "host_engine_contracts_each": 10,
+        "full_B_cleanclone": "conditional sourceA skip; actual B execution still required",
+        "summary_sha256": "15106b3b1861c7fc7d4645771e4b7164deaeb2fa2c757e1154ab6d3bf6b9d3f9"
+      },
+      "CodeQL": {
+        "state": "SUCCESS_CURRENT_MERGE",
+        "merge": "5dc9c7b87bb7251f7c443bfc0533a35814c49533",
+        "merge_tree_equals_source": true,
+        "python_analysis": 2491614072,
+        "javascript_analysis": 2491586423,
+        "aggregate_check": 160797039771,
+        "annotations": 0,
+        "transient_missing_python_neutral_resolved": true
+      },
+      "dashboard_UI": {
+        "strict_runtime_records_each_arm": 164,
+        "cases_each_arm": 40,
+        "regression_cases": 742,
+        "regression_subtests": 48,
+        "strict_financial_read_audit": "PASS",
+        "frontend_tests": 2015,
+        "worker": 4,
+        "browser_scenarios": 36,
+        "unique_browser_files_equal_exact_Git": 120
+      },
+      "review_completion": {
+        "state": "SUCCESS_FINAL_REPORT_BEING_FINALIZED",
+        "five_artifact_XML_testcase_nodes": 1612,
+        "subtests": 728,
+        "declared_total": 2340,
+        "combined_assignment_log_only_cases": 70,
+        "artifact_retention_limitation": "Original job executed and zero-skip-checked sixth XML but original upload lists only five; preserve70-case stdout+workflow evidence, do not fabricate XML or rerun to hide omission"
+      }
+    }
   }
 }
