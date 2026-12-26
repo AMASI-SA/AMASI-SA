@@ -2,7 +2,7 @@
 
 R2 current-lineage WIP: `codex/amasi-ai-management-r2-current-20261227` starts directly from official R1 production Git merge `8fc7e79a8c13e95d45b878a783f38c75696a30f6`. Exactly10 source/document paths are transplanted from preserved old R2 `12aa386413a84e13431d86d94a47ab21e7a605ae`, without its intent history; only three profile/test branch literals and current-lineage metadata then change. Native scope51 passed with no failures/errors/skips; prior native200 evidence is reused only for unchanged sources. See STATUS.R2_current_clean_lineage.
 
-R1 is merged in Git with a tree identical to reviewed B4 `6c6613330906ceeaf68631d02439695115f66d60` and source A4 `9feab1e9f053b0c03422b56beba5b3fede7adcf1`. This preparation has not observed live publication or official verify3. R2 remains WIP: no source freeze, intent, candidate, PR, release, worker/ad authority or paid activation before the lead completes R1 live verification and reviews fresh production.
+R1 Git merge M `8fc7e79a8c13e95d45b878a783f38c75696a30f6` has the same tree as reviewed B4 `6c6613330906ceeaf68631d02439695115f66d60`. The diff from source A4 `9feab1e9f053b0c03422b56beba5b3fede7adcf1` to M changes only `release/release-intent-v5.json`. This preparation has not observed live publication or official verify3. R2 remains WIP: no source freeze, intent, candidate, PR, release, worker/ad authority or paid activation before the lead completes R1 live verification and reviews fresh production.
 
 هذه إضافات إلى ميزان الحالي. لم تنشر هذه المهمة تغييرات إنتاجية ولم تُفعّل أي إنفاق أو خدمة نماذج مدفوعة. سجّل GitHub رفض إضافة تعليق إلى #1006 لأن عدد تعليقاته تجاوز 2500؛ المتابعة المستقلة #2563 مرتبطة به.
 
