@@ -59,6 +59,13 @@ def test_salla_opening_before_cutover():
     assert _inventory_eligibility(loc, item, evidence)
     assert read() is None
     assert evidence["verified_salla_openings"]["l", rid]["amounts"]["operational_inventory_value"] == "246.00"
+    from salla_stock_opening import physical_key
+    product = db["mezan_products_v2"][0]
+    product["type"] = "service"
+    assert read()
+    db["mezan_salla_opening_reviews_v1"].append(dict(_id=physical_key(owner, product), user_id=owner,
+        physical=True, revision=1, product="p", provider_id="123"))
+    assert read() is None
     loc["inspection_status"] = "failed"
     assert read()
     del loc["inspection_status"]

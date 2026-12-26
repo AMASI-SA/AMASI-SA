@@ -106,7 +106,22 @@ async def releases(db, owner, locations, evidence):
                          "allocations.receipt_id": {"$in": list(ids)}})
     if any(len(data) > 20000 for data in (entries, catalog, warehouses, costs, history)):
         return {}
+    from salla_stock_opening import physical_key, physical_allowed
+    definitions = await read("mezan_bundle_definitions_v2", {**scope, "product_id": {"$in": list(products)}})
+    keys = [physical_key(owner, p) for p in catalog if p.get("salla_product_id") and p.get("mezan_product_id")]
+    reviews = await read("mezan_salla_opening_reviews_v1", {**scope, "_id": {"$in": keys}})
+    if len(definitions) > 20000 or len(reviews) > 20000:
+        return {}
+    physical = {r["_id"]: r for r in reviews}
     blocked = {(c.get("inventory_identity") or {}).get("product_id") for c in costs}
+    blocked.update(d.get("product_id") for d in definitions
+                   if d.get("product_type") in ("bundle", "composite", "digital"))
+    for p in catalog:
+        raw = p.get("raw_salla") or {}
+        kinds = {p.get("product_type"), p.get("type"), raw.get("type"), raw.get("product_type")}
+        if kinds - {None, "", "product"} and not (p.get("salla_product_id") and p.get("mezan_product_id")
+                and physical_allowed(p, {}, physical.get(physical_key(owner, p), {}))):
+            blocked.add(p.get("mezan_product_id"))
     enabled = {w["id"] for w in warehouses if w.get("id") and w.get("status") != "disabled"}
     counts = Counter(p.get("mezan_product_id") for p in catalog)
     by_pid = {p["mezan_product_id"]: p for p in catalog if counts[p.get("mezan_product_id")] == 1 and p.get("mezan_product_id")}

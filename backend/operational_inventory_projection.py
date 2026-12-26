@@ -50,7 +50,8 @@ class _SnapshotReads:
 
     def __getitem__(self, name):
         if name not in SOURCES | {"mezan_inventory_receipts_v2", "mz2_atomic_owners",
-                                  "mz2_opening_inventory_initializations", "mz2_standalone_inventory_entries_v1"}:
+                                  "mz2_opening_inventory_initializations", "mz2_standalone_inventory_entries_v1",
+                                  "mezan_salla_opening_reviews_v1", "mezan_bundle_definitions_v2"}:
             raise ValueError("inventory_projection_source_not_allowed")
         collection, session, wrap = self.db[name], self.session, self.cursor_wrapper
         class ReadCollection:
