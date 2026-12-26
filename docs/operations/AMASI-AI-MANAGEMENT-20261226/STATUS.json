@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_STOCKTAKE_CONSUMER_FIX_LOCAL_VERIFIED_AND_REVIEWED;NEW_SOURCE_A3_PENDING",
+  "status": "WIP_COORDINATION_CHECKPOINT;SOURCE_A3_19A4DB_IN_FRESH_EXACT_CI",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Checkpoint frozen stocktake guard/test and exact scope pair, transfer only these four reviewed files into current branch retaining its exact branch literal, run scope/unchanged-source checks, update review docs and commit/push new sourceA3 with unchanged9263 intent. Independently verify transfer and native source-base resolver. Run fresh exact-source CI and governed build; A2 candidate cannot be reused. No intentB until known failures resolved;no /app/lease/production writes/publication.",
+  "next_safe_action": "Continue four parallel lanes through terminal exactA3 results; verify G47 native68 and all original downstream evidence now execute. Preserve source19a4 without further source edits while reviewing new governed candidate; never reuse A2 artifact. Explain any failure, then intent-onlyB and original B clean-clone checks when ready. Update WIP/issue2563 for progress without changing frozen source. No /app/lease/provider/financial writes/publication before separate authorization and official verification.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "68353ae7cb7a32348fb6022751738b23e90949b0",
+  "last_remote_checkpoint": "cbe8e8e6aa676830c68e165b872bfd54bcfacc64",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -345,7 +345,7 @@
   "new_clean_lineage": {
     "branch": "codex/amasi-ai-management-r1-current-20261226",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "state": "NEW_SOURCE_EBC2B2_PUSHED;DRAFT_PR2574;FRESH_CI_RUNNING",
+    "state": "SOURCE_A3_COMMITTED_PUSHED_CLEAN;FRESH_CI_RUNNING",
     "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
     "prior937_preserved": true,
     "tracked_new_intent_or_lease": false,
@@ -353,14 +353,15 @@
     "exact_scope_branch_changed": true,
     "earlier_scope_tests": "50passed0skips/6.37s; next exact assembled scope recheck includes newly reviewed Salla pair",
     "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained",
-    "head": "ebc2b29393d14d641699264b7d5d2061d500303d",
-    "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
+    "head": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
     "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
     "source_base_resolver_verified": true,
     "full_intent_history_between_base_and_A_empty": true,
     "working_tree_clean_at_push": true,
-    "prior_source_preserved": "493298060d712e93c289000506e5cdad5ed0452e",
-    "only_change_from493": "workflow adds five native PDF test dependency pins matching existing production requirements; runtime code/tests unchanged"
+    "prior_source_preserved": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "only_change_from493": "workflow adds five native PDF test dependency pins matching existing production requirements; runtime code/tests unchanged",
+    "only_change_from_A2": "seven reviewed guard/test/scope/task-doc paths; original intent and protected production files unchanged"
   },
   "ci_9965": {
     "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
@@ -390,8 +391,8 @@
     "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
   },
   "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
-  "release_candidate_source": "ebc2b29393d14d641699264b7d5d2061d500303d",
-  "release_candidate_tree": "5037f8f475d46869d51fca28174460378f20c4c9",
+  "release_candidate_source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+  "release_candidate_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
   "ci_493298": {
     "state": "SUPERSEDED_AFTER_INVENTORY_COLLECTION_ERROR;NOT_A_RELEASE_PASS",
     "source": "493298060d712e93c289000506e5cdad5ed0452e",
@@ -534,7 +535,7 @@
     "current_A2_runs_cancelled_by_root": false
   },
   "stocktake_consumer_reconciliation": {
-    "state": "FROZEN_NATIVE68_AND_SCOPE50_PASS;INDEPENDENT_REVIEW_APPROVED;TRANSFER_A3_PENDING",
+    "state": "TRANSFERRED_BY_EXACT_HASH_TO_SOURCE_A3;LOCAL_NATIVE68_SCOPE50_AND_INDEPENDENT_REVIEW_PASS;FRESH_CI_RUNNING",
     "exclusive_owner": "accounting_map",
     "files": [
       "backend/inventory_stocktake_service.py",
@@ -563,5 +564,34 @@
     "tracked_intent_remains_production9263": true,
     "B_created": false,
     "lease_or_publish": false
+  },
+  "ci_19a4db": {
+    "state": "RUNNING;NO_PREVIOUS_PASS_INFERRED",
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
+    "source_parent": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "runs": {
+      "amasi_contracts": 51996688972,
+      "g47_focused": 51996688967,
+      "dashboard_full_runtime": 51996689305,
+      "operational_balance_web": 51996689208,
+      "stock_eligibility": 51996689152,
+      "security": 51996689011,
+      "release_readiness": 51996689270,
+      "codeql": 51996689175
+    },
+    "reviewers_including_lead": 4,
+    "roles": {
+      "lead": "coordination,all-check rollup,continuity,source/intent boundary",
+      "shared_memory": "AMASI822 and fullG47,original hold-protection plus positive/mixed/unknown regressions",
+      "accounting_map": "security,frozen-lock frontend,governed fresh candidate A3,Host20/24 and preflight",
+      "release_checks": "independent seven-path transfer,full164/read-audit,operational/backend/browser/worker/eligibility"
+    },
+    "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-19a4db-20261226",
+    "previous_A2_artifact_reused": false,
+    "intentB_created": false,
+    "production_changed": false
   }
 }
