@@ -1,0 +1,32 @@
+{
+  "state": "PUBLISH_REQUESTED_PACKAGING_NOT_SUCCESS",
+  "project": "salla-analytics",
+  "url": "https://mezansalla.com",
+  "own_browser_tab": "766759434",
+  "ui_started_local": "Dec27 12:59AM Asia/Riyadh",
+  "ui_latest_stage": "Packaging your latest changes... 1m9s; Workspace ready; Taking a snapshot of your latest code.",
+  "prior_ui_baseline": "100th publish6de77dc; Deployment finished Dec26 23:36",
+  "actual_final_Publish_changes_clicks": 1,
+  "initial_Republish_click": "opened confirmation panel only",
+  "confirmation": "Free republishes; correct mezansalla.com destination",
+  "prepublish_before_initial_and_final_buttons": {
+    "executions": 2,
+    "both_native_exit": 0,
+    "both_ready_to_publish": true,
+    "both_json_sha256": "b9e306347601ba8b170ffca4adc44cd5c0ab914a26ed4caf3f77a006c58cc1e8",
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "deployment": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "native_files": [
+      "prepublish-M8fc7-1.json",
+      "prepublish-M8fc7-2.json"
+    ]
+  },
+  "own_prepared_lease_still_active_expected": true,
+  "UI_new_explicit_Deployment_Succeeded": false,
+  "official_verify3_executed": false,
+  "financial_stateful_reports_or_provider_writes": false,
+  "do_not_reclick_publish": true,
+  "actual_Cloud_build_argv_cwd_or_package_snapshot_order_not_observed": true
+}
