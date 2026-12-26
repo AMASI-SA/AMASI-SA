@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_NATIVE_STOCKTAKE_CONSUMER_RECONCILIATION_IN_PROGRESS;SOURCE_A2_NOT_RELEASABLE",
+  "status": "WIP_STOCKTAKE_CONSUMER_FIX_LOCAL_VERIFIED_AND_REVIEWED;NEW_SOURCE_A3_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish/freeze the narrow stocktake consumer and native test correction on WIP, independently review AST/snapshot/permission/quantity/cost/journal invariants, run original65 native cases plus new realMongo regressions on local UUID DBs without changing helpers/server settings, checkpoint, add exact reviewed scope pair, and transfer to new sourceA3 on current branch without changing intent. Fresh exact-source CI and governed build required; keep A2/code/artifact as historical evidence only. No /app/lease/production writes/publication.",
+  "next_safe_action": "Checkpoint frozen stocktake guard/test and exact scope pair, transfer only these four reviewed files into current branch retaining its exact branch literal, run scope/unchanged-source checks, update review docs and commit/push new sourceA3 with unchanged9263 intent. Independently verify transfer and native source-base resolver. Run fresh exact-source CI and governed build; A2 candidate cannot be reused. No intentB until known failures resolved;no /app/lease/production writes/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "0ae225e77760782463fb9c90df92e00a036c44e1",
+  "last_remote_checkpoint": "68353ae7cb7a32348fb6022751738b23e90949b0",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -425,7 +425,7 @@
     "candidate_artifact_reusable": false
   },
   "ci_ebc2b2": {
-    "state": "BLOCKED_BY_G47_STOCKTAKE_REGRESSION;OTHER_GATES_CONTINUE",
+    "state": "HISTORICAL_GATES_PASSED_EXCEPT_KNOWN_G47;NEW_A3_REQUIRED",
     "source": "ebc2b29393d14d641699264b7d5d2061d500303d",
     "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -493,6 +493,23 @@
       "material_root_cause": "stocktake _post_lines starts from live.reserved now including product bundle holds, then adds the same bundle allocations again; can over-reject a valid increase2=>3 withhold2",
       "additional_fixture_gap": "original partial inventory_identity lacks native product/allocation IDs; new reader correctly treats it as unknown before posting",
       "incorrect_financial_write_proven": false
+    },
+    "operational_backend_final": {
+      "run": 51992201792,
+      "job": 160752913590,
+      "state": "SUCCESS_EXACT_A2",
+      "operational_cases": 9596,
+      "operational_subtests": 151,
+      "demand_read_cases": 113,
+      "shipping_cases": 16,
+      "shipping_subtests": 18,
+      "frontend_cases": 2014,
+      "worker_cases": 4,
+      "browser": "PASS with120source files matched",
+      "zero_skips_failures_errors": true,
+      "performance_and_source_invariance": "all native flags passed; actual localASGI200suppliers/5000movements; native financial equality and unchanged source",
+      "report_sha256": "0e542a0538cbc7fd96441e9921465acc4a4345c60e0d16a45b7fd4fb2dee5da3",
+      "manifest_sha256": "bd999de27d5a9bafa21ba8109b0eb9596a8c9ac374a9d3b7f89a256396d498c0"
     }
   },
   "superseded_pull_requests": {
@@ -517,7 +534,7 @@
     "current_A2_runs_cancelled_by_root": false
   },
   "stocktake_consumer_reconciliation": {
-    "state": "AUTHOR_IMPLEMENTING_INDEPENDENT_REVIEW_PENDING",
+    "state": "FROZEN_NATIVE68_AND_SCOPE50_PASS;INDEPENDENT_REVIEW_APPROVED;TRANSFER_A3_PENDING",
     "exclusive_owner": "accounting_map",
     "files": [
       "backend/inventory_stocktake_service.py",
@@ -527,7 +544,17 @@
     "independent_reviewer": "shared_memory",
     "scope_profile_update": "root will add only these two exact reviewed paths after freeze; original146 legacy paths/security/release guards unchanged",
     "source_A3_required": true,
-    "A2_candidate_artifact_not_reusable_for_A3": true
+    "A2_candidate_artifact_not_reusable_for_A3": true,
+    "source_sha256": "8ef4c52d14770fd6362155fc558e6ed381aafcb4fced52916e046caa7dea3a98",
+    "test_sha256": "8e38c39ec98bb3933609d2f00a61ccc34e02a74cbe7b8936353e95f65367ecce",
+    "before": "new genuine Mongo positive2=>3/hold2 failed409reserved;1failure/8.39s",
+    "after": "same positive passed200/4.98s; original hold protection,mixed4=>3 with direct1+bundle2,and sparse unknown case3passed/8.21s",
+    "native_acceptance": "original five-file native suite68passed0failures/errors/skips;100.90s;original loopback server-only helper/UUID cleanup unchanged",
+    "scope": "50passed0skips/6.41s;only two reviewed exact literals;legacy146 list/hash and existing Snap suites untouched",
+    "financial_evidence": "native invoice/approve-receive creates mixed4; posting uses original scoped transaction; costs and existing journal groups/legs unchanged; new adjustment1000minor debit=credit and native journal verified; unknown case leaves8 authorities unchanged",
+    "ast": "only one duplicate if subtree removed from_post_lines;31other service functions/imports/constants unchanged; original test assertions kept, native allocator fixture added,3 new tests",
+    "repair_manifest_sha256": "aa594691a6d89b2126179b838b17874436d98c9f35263fe8f7e03b8739219c1b",
+    "independent_review_sha256": "68ea0eb4a0cbc88a00a7703d24ade288120508e37e1a9b13f23e7ff9413edeb5"
   },
   "intent_B_attempt": {
     "state": "STOPPED_BEFORE_ANY_INTENT_COPY_OR_COMMIT",

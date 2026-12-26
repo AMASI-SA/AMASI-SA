@@ -34,12 +34,15 @@ EXPECTED_EVENT_METADATA = {
 # Owner navigation metadata remains separate from employee-assignable pages.
 # The Salla pair is a bounded read-only native-consumption reconciliation;
 # candidate/remainder/amount rules and all writers remain outside its change.
+# The reviewed stocktake pair consumes complete reservations once; permission,
+# pricing, transaction and sealed-journal bodies are unchanged.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
     "backend/ai_management_routes.py",
     "backend/background_worker_runner.py",
     "backend/demand_read_jobs.py",
+    "backend/inventory_stocktake_service.py",
     "backend/integrations_control_center/google_ads_management.py",
     "backend/integrations_control_center/meta_campaign_management.py",
     "backend/integrations_control_center/tiktok_campaign_management.py",
@@ -73,6 +76,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/dashboard_runtime_fee_contract.py",
     "backend/tests/test_dashboard_runtime_fee_contract.py",
     "backend/tests/test_campaign_ai_meta_provider_uncertainty_p0_4.py",
+    "backend/tests/test_inventory_stocktake_integration.py",
     "backend/tests/test_mezan_ai_ads_native_hooks.py",
     "backend/tests/test_mezan_ai_team_plans.py",
     "backend/tests/test_mezan_ai_team_runtime.py",

@@ -80,6 +80,8 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/tests/test_operational_order_charge_export.py",
         "backend/tests/test_operational_order_charge_supervision.py",
         "backend/operational_inventory_projection.py",
+        "backend/inventory_stocktake_service.py",
+        "backend/tests/test_inventory_stocktake_integration.py",
         "backend/operational_salla_release.py",
         "backend/tests/test_operational_salla_release.py",
         "backend/ai_management_routes.py",
