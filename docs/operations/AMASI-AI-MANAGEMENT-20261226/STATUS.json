@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_VERIFY2_RUNNING_SAME_OWN_LEASE;R2_AB_ALL28_GATES_PASS;R3_SOURCE_PR2580;R4_LOCAL130_WIP",
+  "status": "R1_VERIFY2_RESULT_UNKNOWN_CODE502;R2_AB_ALL28_GATES_PASS;R3_SOURCE_EXTRA_CI_REVIEWED;R4_5B1E_REVIEW_FINDING_FIX_IN_PROGRESS",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,13 +84,12 @@
       ]
     },
     "release": {
-      "state": "R1_UI_SUCCESS_OFFICIAL_VERIFY_UNKNOWN_WORKSPACE502",
+      "state": "NATIVE_VERIFY2_RESULT_UNKNOWN_AFTER_CODE_DISCONNECTED_AND_502",
       "open": [
-        "Separate production merge/publication approval per AGENTS",
-        "Verify inactive shared /app guard and resolve visible preexisting Publishing state",
-        "Preserve exact A3/B and existing production work; merge commit must be tree-equivalent to B",
-        "Governed rehearsal before prepare/prepublish; newer explicit Deployment Succeeded and official verify3",
-        "All eight actual ChatGPT tool catalogue/data and native report-export/financial-screen acceptance"
+        "R1 merge/publication already authorized and performed once; do not republish",
+        "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease.",
+        "Ordinary native report/export and eight authenticated financial data acceptance still pending",
+        "After own lease closure allow waiting Qoyod/inventory releases; preserve their leases and reconcile future candidates with fresh origin"
       ]
     },
     "owner_center": {
@@ -133,10 +132,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Read this already-running native result only; do not duplicate. Success must beverifiedtrue/checks3/exactM/source/release/frontend; original native success closesmatchinglease thenstatusinactive. If refusal, inspect savedstderr, nosuccessclaim; onlyownexactSHA/releaseID nativeabortwhenjustified. R1priorityuntilownleaseclosedforQoyod/inventory. PreserveR2reviewedpair; noR2mergepublishauthority. FinishR3sourceextra-workflowreview and independentR4review while nativeverify2runs.",
+  "next_safe_action": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "1a727e0bfd9e5a295df8b5bf293fc9578b409220",
+  "last_remote_checkpoint": "6e9cd507b664e3ffea22f4a73a04fcff018af263",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1966,15 +1965,70 @@
     "net_paths": 7,
     "runtime4_exact_reviewed988": true,
     "root_CI_review_sha256": "9e3cd13c3d054ddf7e3695c47c936cb11814759bf298f7bc34a375c783d2b26b",
-    "state": "Original15Sourceworkflows; AMASI852/Readiness/Securitygreen, finalglobalextra-workflow evidence review pending; noBaccepted",
-    "MZ2": "Attempt1 failedDockerHuboauth502 beforetests; originalfailedjob retriedonce only afterauthHTTPS200, sameA/workflow/tags/timeouts; attempt2SUCCESS350. Bothattemptsretained, no waiver."
+    "state": "Original source workflow evidence archived; candidate final acceptance and B still pending, no lease/publication",
+    "MZ2": "Attempt1 failedDockerHuboauth502 beforetests; originalfailedjob retriedonce only afterauthHTTPS200, sameA/workflow/tags/timeouts; attempt2SUCCESS350. Bothattemptsretained, no waiver.",
+    "extra4_original_workflows": {
+      "report_sha256": "bb47a00681b46a2bbdce1f5221f0feecc4593d65829a61472a1401cda0e3d4a3",
+      "manifest_sha256": "9ff4ae5389afab2d6d29f35f883c91c61a9e6c9a465dfb7abc39cb674b8da792",
+      "root_all_manifest_files_verified": true,
+      "jobs_success": 9,
+      "pytest_original_skips": 32,
+      "JUnit_or_artifacts_emitted": false,
+      "synthetic_checkout": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+      "tree_matches_source_A": true,
+      "native_RS3_skipped_cases_not_counted_passed": true
+    }
   },
   "R4_hourly_evidence_WIP": {
     "branch": "codex/amasi-ai-management-r4-hourly-evidence-20261227",
-    "head": "ab9392c78c4ba583957ce1ee6181c523bdbf1002",
-    "tree": "211daa5199095c3fb3aa02c9b8bdbc47cbebaecf",
-    "state": "Producer/testWIP8paths; agentreported130native+adjacentpass0F/E/S; independentreviewpending",
+    "head": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
+    "tree": "5477858fb0e0b9207ee305eef74f6513d18a24f7",
+    "state": "5b local132passed but independent malformed Meta continuation probe failed; narrow same8paths correction in progress; no acceptance claim",
     "baseline": "SeparatepreexistingstaticMetaimporttest1fail/1passonliteralMretained, notwaivedorcountedgreen",
-    "lease_provider_or_production_actions": false
+    "lease_provider_or_production_actions": false,
+    "source_freeze_sha256": "3ecaa8cfd7b3ed7e1903e4b17a194246a23160e1b7613a649138d222216987a2",
+    "root_manifest_verified": true,
+    "baseline_test_only_AST_proposal": "External only, not applied; independent scope review required",
+    "independent_finding": {
+      "severity": "Medium",
+      "source": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
+      "case": "In bounded hourly mode, Meta paging.next=0 is treated as final response. Native HTTPMockTransport->MongoUUID->actual financial reader incorrectly yields complete=true,total0,remaining15000.",
+      "proof": "Synthetic benign regression, not a claim of actual provider partial data or actual lost spend",
+      "result": "1FAIL/2PASS; failure preserved; equal-time failure and older-success CAS probes both passed",
+      "xml_sha256": "586d6f79d07a9e79a2aa6a0fab1ad54d7d842ce4904991649be76a938d91a3fa",
+      "log_sha256": "354063157824a91da2b7066f186eade462a4d764df304e4cc2712bf7209dbca0",
+      "authorized_fix": "Validate nested paging/next types in max_rows hourly mode only; preserve default campaign pager and original limits; add native regression; new commit without amending5b",
+      "source_or_authority_activation": false
+    }
+  },
+  "R1_verify2_recovery": {
+    "observed_utc": "2026-12-26T23:34:47.842276+00:00",
+    "state": "NATIVE_VERIFY2_RESULT_UNKNOWN_AFTER_CODE_DISCONNECTED_AND_502",
+    "started_utc": "2026-12-26T23:18:49.831345+00:00",
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "native_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "output_base": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "original_verify1": "TLS UNEXPECTED_EOF for a frontend asset; empty stdout and stderr hashes retained separately",
+    "original_verify2": "Started once; no actual exit or final output observed. Do not infer result from stale Terminal4 contents.",
+    "recovery_observations": [
+      "Fresh Chrome Code503 actually worked and original verify1 was inspected before native verify2 launch.",
+      "Code503 later reported Disconnected. Attempting to reconnect; Reload Window then displayed Bad gateway Error code502.",
+      "A new recovery tab remained about:blank after two navigation timeouts; no command was launched there.",
+      "Existing Salla Analytics project showed Agent is sleeping. Resume clicked once; subsequent observed state remained Resume/sleeping.",
+      "Asked owner to restore same workspace without republishing or clearing lease."
+    ],
+    "financial_tool_discovery": {
+      "native_connector_tools8_available": true,
+      "actual_authenticated_financial_calls8_complete": false,
+      "native_health_call": {
+        "ok": true,
+        "server_time": "2026-12-26T23:33:14.358520+00:00"
+      },
+      "discovery_is_not_full_financial_acceptance": true
+    },
+    "republish_prepare_abort_source_change_or_irreversible_write": false,
+    "next": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease."
   }
 }

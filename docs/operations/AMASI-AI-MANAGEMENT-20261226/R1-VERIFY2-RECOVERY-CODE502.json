@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-12-26T23:34:47.842276+00:00",
+  "state": "NATIVE_VERIFY2_RESULT_UNKNOWN_AFTER_CODE_DISCONNECTED_AND_502",
+  "started_utc": "2026-12-26T23:18:49.831345+00:00",
+  "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+  "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "native_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+  "output_base": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+  "original_verify1": "TLS UNEXPECTED_EOF for a frontend asset; empty stdout and stderr hashes retained separately",
+  "original_verify2": "Started once; no actual exit or final output observed. Do not infer result from stale Terminal4 contents.",
+  "recovery_observations": [
+    "Fresh Chrome Code503 actually worked and original verify1 was inspected before native verify2 launch.",
+    "Code503 later reported Disconnected. Attempting to reconnect; Reload Window then displayed Bad gateway Error code502.",
+    "A new recovery tab remained about:blank after two navigation timeouts; no command was launched there.",
+    "Existing Salla Analytics project showed Agent is sleeping. Resume clicked once; subsequent observed state remained Resume/sleeping.",
+    "Asked owner to restore same workspace without republishing or clearing lease."
+  ],
+  "financial_tool_discovery": {
+    "native_connector_tools8_available": true,
+    "actual_authenticated_financial_calls8_complete": false,
+    "native_health_call": {
+      "ok": true,
+      "server_time": "2026-12-26T23:33:14.358520+00:00"
+    },
+    "discovery_is_not_full_financial_acceptance": true
+  },
+  "republish_prepare_abort_source_change_or_irreversible_write": false,
+  "next": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease."
+}

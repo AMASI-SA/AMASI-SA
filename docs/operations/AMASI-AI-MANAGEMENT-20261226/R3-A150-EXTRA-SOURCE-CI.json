@@ -1,0 +1,832 @@
+{
+  "finalized_at": "2026-12-26T23:28:05.109596+00:00",
+  "source_sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+  "source_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+  "source_base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "PR": 2580,
+  "scope": "Four additional original R3 source workflows only; immutable seven-workflow report remains frozen. MZ2 evidence/attempt history is separately owned by shared_memory.",
+  "status": "4 original attempt1 workflows SUCCESS; all9jobs executedSUCCESS; job-level conditional skips0",
+  "runs": [
+    {
+      "id": 52021475970,
+      "name": "Snapchat Reporting V2 Shadow",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475970",
+      "event": "pull_request",
+      "head_sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "head_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+      "attempt": 1,
+      "conclusion": "success",
+      "workflow": ".github/workflows/snapchat-reporting-v2.yml",
+      "raw_run_API_sha256": "4359fd17b6028717cf67305dec4cb7b59e8ba74635033c994a5ab97d9b48fa5b",
+      "raw_job_metadata_sha256": "cc02c5d5304f2d6a46d62f34c9e5b94a18ee6f385b946d6de6e8d12fb2351750"
+    },
+    {
+      "id": 52021475982,
+      "name": "Snapchat MCP native management",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475982",
+      "event": "pull_request",
+      "head_sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "head_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+      "attempt": 1,
+      "conclusion": "success",
+      "workflow": ".github/workflows/snapchat-mcp-management.yml",
+      "raw_run_API_sha256": "e852314afe2ed2ac52797e20d83f57c6e220a00b498b0c9ac03a0ea5088fe4e0",
+      "raw_job_metadata_sha256": "6fc1876399c13217b47058ed8955e6f42229625a773008e56886ecee1af6367d"
+    },
+    {
+      "id": 52021475917,
+      "name": "Mezan MCP Gateway security tests",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475917",
+      "event": "pull_request",
+      "head_sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "head_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+      "attempt": 1,
+      "conclusion": "success",
+      "workflow": ".github/workflows/mezan-mcp-gateway-tests.yml",
+      "raw_run_API_sha256": "c0d29db19b4b00bdc4ef79f5e9c07781cadb5fb8e82e96802a63751284c8a20d",
+      "raw_job_metadata_sha256": "5b70a2d6db9d25d1dcc64755eb868ff0892cbfe073ace01763f40d735d856221"
+    },
+    {
+      "id": 52021476001,
+      "name": "Snapchat Integrations V2",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021476001",
+      "event": "pull_request",
+      "head_sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "head_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+      "attempt": 1,
+      "conclusion": "success",
+      "workflow": ".github/workflows/snapchat-integrations-v2.yml",
+      "raw_run_API_sha256": "d4e96b8747b32ca2e3f053775ef1554dde36b6e4092b1e0dc96958ad8d1506af",
+      "raw_job_metadata_sha256": "85022c4f549ac72061cd0316c348d253ca208f98dd6d5d0bba6458a2e7b7d2a0"
+    }
+  ],
+  "jobs": [
+    {
+      "run": 52021475970,
+      "id": 160846628362,
+      "name": "Snapchat attribution details UI",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475970/job/160846628362",
+      "status": "success",
+      "started_at": "2026-12-26T22:58:54Z",
+      "completed_at": "2026-12-26T22:59:49Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "92e089a80200945989164f322c0e5c8bbebffcf3994e889e365d863f867b9e83"
+      },
+      "framework": "jest",
+      "passed": 361,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "Test Suites: 10 passed, 10 total",
+        "Tests:       361 passed, 361 total",
+        "Snapshots:   0 total"
+      ],
+      "log": "job-160846628362.log",
+      "log_sha256": "92e089a80200945989164f322c0e5c8bbebffcf3994e889e365d863f867b9e83",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enable Yarn Classic",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test order attribution details and page integration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021475970,
+      "id": 160846628670,
+      "name": "Snapchat reporting V2 foundation",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475970/job/160846628670",
+      "status": "success",
+      "started_at": "2026-12-26T22:59:21Z",
+      "completed_at": "2026-12-26T23:00:13Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "82adc77a990e746e41bce5846da929154c3a1eb1fa2053d121ac44b9e2e9ec09"
+      },
+      "framework": "pytest",
+      "passed": 561,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "561 passed, 3 warnings in 21.09s"
+      ],
+      "log": "job-160846628670.log",
+      "log_sha256": "82adc77a990e746e41bce5846da929154c3a1eb1fa2053d121ac44b9e2e9ec09",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install targeted dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile reporting V2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run reporting V2 tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021475982,
+      "id": 160846628482,
+      "name": "backend",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475982/job/160846628482",
+      "status": "success",
+      "started_at": "2026-12-26T22:58:36Z",
+      "completed_at": "2026-12-26T22:59:19Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "567045883eb6b90c7c4a763fe77e4302a9987ccb49702ca8c40024568afb5278"
+      },
+      "framework": "pytest",
+      "passed": 481,
+      "pytest_skipped": 29,
+      "original_footers": [
+        "481 passed, 29 skipped, 6 warnings in 16.19s"
+      ],
+      "log": "job-160846628482.log",
+      "log_sha256": "567045883eb6b90c7c4a763fe77e4302a9987ccb49702ca8c40024568afb5278",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install isolated test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify Snapchat MCP, native financial gates and retry safety",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/verify_mezan_mcp_snapchat.py --help",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021475982,
+      "id": 160846628877,
+      "name": "frontend",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475982/job/160846628877",
+      "status": "success",
+      "started_at": "2026-12-26T22:59:22Z",
+      "completed_at": "2026-12-26T23:00:03Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "e3e6a8a5ff82816ff5aa3058b046a504b9646c9d3be1960edeef4ed1f0717197"
+      },
+      "framework": "jest",
+      "passed": 137,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "Test Suites: 7 passed, 7 total",
+        "Tests:       137 passed, 137 total",
+        "Snapshots:   0 total"
+      ],
+      "log": "job-160846628877.log",
+      "log_sha256": "e3e6a8a5ff82816ff5aa3058b046a504b9646c9d3be1960edeef4ed1f0717197",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run corepack enable && corepack prepare yarn@1.22.22 --activate",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run yarn install --frozen-lockfile --non-interactive",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify owner workflows without provider writes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021475917,
+      "id": 160846628010,
+      "name": "read-only-boundary",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475917/job/160846628010",
+      "status": "success",
+      "started_at": "2026-12-26T22:57:54Z",
+      "completed_at": "2026-12-26T22:58:09Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "4736f97c2f5b547553a860b8d775e7f137e308d2a808a1cb9f7f093bda4d9340"
+      },
+      "framework": "pytest",
+      "passed": 38,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "38 passed in 0.82s"
+      ],
+      "log": "job-160846628010.log",
+      "log_sha256": "4736f97c2f5b547553a860b8d775e7f137e308d2a808a1cb9f7f093bda4d9340",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install isolated test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile gateway and application entrypoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run MCP security and transport tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check Preview verifier entrypoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021475917,
+      "id": 160846628389,
+      "name": "google-read-write-boundary",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475917/job/160846628389",
+      "status": "success",
+      "started_at": "2026-12-26T22:58:22Z",
+      "completed_at": "2026-12-26T22:59:26Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "afd171885fe6d1c1d503a6756838e5550d46f17f0d2afd47d7797600f77bb837"
+      },
+      "framework": "pytest",
+      "passed": 226,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "226 passed in 15.90s"
+      ],
+      "log": "job-160846628389.log",
+      "log_sha256": "afd171885fe6d1c1d503a6756838e5550d46f17f0d2afd47d7797600f77bb837",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install production-compatible Google test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test MCP through native Google services with isolated provider transport",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021475917,
+      "id": 160846628528,
+      "name": "products-boundary",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021475917/job/160846628528",
+      "status": "success",
+      "started_at": "2026-12-26T22:59:26Z",
+      "completed_at": "2026-12-26T22:59:58Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "f9ee1417ea58e6d0c434c76e17bae227aca6e77f6d7c3fc9fa9b2c0f43464719"
+      },
+      "framework": "pytest",
+      "passed": 334,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "334 passed in 13.58s"
+      ],
+      "log": "job-160846628528.log",
+      "log_sha256": "f9ee1417ea58e6d0c434c76e17bae227aca6e77f6d7c3fc9fa9b2c0f43464719",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install product boundary test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify typed MCP and native product workflows",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify read-only deployment checker entrypoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021476001,
+      "id": 160846628512,
+      "name": "Snapchat native backend tests",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021476001/job/160846628512",
+      "status": "success",
+      "started_at": "2026-12-26T22:59:25Z",
+      "completed_at": "2026-12-26T23:00:31Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "ceacc30faae9ae3f5928b9a35c36e4f5d53a95fa48f78533fe05f73338bb6c56"
+      },
+      "framework": "pytest",
+      "passed": 119,
+      "pytest_skipped": 3,
+      "original_footers": [
+        "119 passed, 3 skipped, 2 warnings in 8.38s"
+      ],
+      "log": "job-160846628512.log",
+      "log_sha256": "ceacc30faae9ae3f5928b9a35c36e4f5d53a95fa48f78533fe05f73338bb6c56",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install public backend test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile Snapchat V2 connector",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enforce legacy isolation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Snapchat V2 tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 52021476001,
+      "id": 160847598104,
+      "name": "Snapchat frontend test and build",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52021476001/job/160847598104",
+      "status": "success",
+      "started_at": "2026-12-26T23:01:08Z",
+      "completed_at": "2026-12-26T23:01:54Z",
+      "actual_checkout": {
+        "actual_checkout_sha": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+        "actual_checkout_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+        "direct_source_checkout": false,
+        "log_sha256": "11805ba693e86f2421d28bd02d211c6b45d7a4c127b9ff2caeacd2b1a27e98f2"
+      },
+      "framework": "jest",
+      "passed": 46,
+      "pytest_skipped": 0,
+      "original_footers": [
+        "Test Suites: 5 passed, 5 total",
+        "Tests:       46 passed, 46 total",
+        "Snapshots:   0 total"
+      ],
+      "log": "job-160847598104.log",
+      "log_sha256": "11805ba693e86f2421d28bd02d211c6b45d7a4c127b9ff2caeacd2b1a27e98f2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enable Yarn Classic",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install frontend dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Snapchat frontend tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build frontend",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "checkout_proof": {
+    "actual_checkout_all9_jobs": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+    "synthetic_merge_tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+    "parents": [
+      "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "150d9a684a85569554acffbb8645ae4d29033a6c"
+    ],
+    "source_content_equal": true,
+    "raw_Git_API": "git-commit-daa9a7f901c38675f436068beef501c8e04fc5a2.json",
+    "raw_Git_API_sha256": "8b955cb604e16f17f92d97e70fa03c86b9c520d917cc9235ee58c2f2c5a659dd",
+    "limitation": "Every log records the synthetic PR merge checkout. It is kept distinct from sourceA; exact tree equality proves identical content."
+  },
+  "workflow_source_proof": {
+    "source_sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+    "base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "workflows": {
+      "52021475970": {
+        "path": ".github/workflows/snapchat-reporting-v2.yml",
+        "git_blob_oid": "3ac0199c0db7ffa2b3e1348e7e352955a83b22c3",
+        "sha256": "b9fd6be03946cba29c08b524dcf6021aba86dcc2391f9827ab455b3801d7f875",
+        "unchanged_from_M": true,
+        "evidence": "workflows\\snapchat-reporting-v2.yml"
+      },
+      "52021475982": {
+        "path": ".github/workflows/snapchat-mcp-management.yml",
+        "git_blob_oid": "cce51a29d7f19c93c10d4f1789c8492717a795b3",
+        "sha256": "a16392c860879f216d01b2737ad0d3d8e77d466cd6304590e66626038d3134f6",
+        "unchanged_from_M": true,
+        "evidence": "workflows\\snapchat-mcp-management.yml"
+      },
+      "52021475917": {
+        "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+        "git_blob_oid": "7e881adcdce899fe90070697603af4070bb8cf10",
+        "sha256": "1ad3b5cb4ef70a779a39230e7d17ac8cab8905196261512fa4427f8ae5c9413f",
+        "unchanged_from_M": true,
+        "evidence": "workflows\\mezan-mcp-gateway-tests.yml"
+      },
+      "52021476001": {
+        "path": ".github/workflows/snapchat-integrations-v2.yml",
+        "git_blob_oid": "7061a681dee29fbc54ab0c9eabcc41f67b47addb",
+        "sha256": "74f96c7f7ec7745083f00ef5c33d76cbfc53c68c006ab0db655dcca6f069d616",
+        "unchanged_from_M": true,
+        "evidence": "workflows\\snapchat-integrations-v2.yml"
+      }
+    }
+  },
+  "artifacts_API": [
+    {
+      "run": 52021475970,
+      "artifacts": 0,
+      "raw_API": "artifacts-52021475970.json",
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    {
+      "run": 52021475982,
+      "artifacts": 0,
+      "raw_API": "artifacts-52021475982.json",
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    {
+      "run": 52021475917,
+      "artifacts": 0,
+      "raw_API": "artifacts-52021475917.json",
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    {
+      "run": 52021476001,
+      "artifacts": 0,
+      "raw_API": "artifacts-52021476001.json",
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    }
+  ],
+  "JUnit_and_artifact_limit": "All four original artifact APIs report zero artifacts. No JUnit XML/digest was emitted or fabricated; original full logs, footers and API hashes are retained.",
+  "test_results": {
+    "executed_passed_across_jobs_with_overlap": 2303,
+    "pytest_skipped": 32,
+    "job_level_skips": 0,
+    "deduplicated_test_count_claimed": false,
+    "per_job": {
+      "160846628362": {
+        "framework": "jest",
+        "passed": 361,
+        "pytest_skipped": 0
+      },
+      "160846628670": {
+        "framework": "pytest",
+        "passed": 561,
+        "pytest_skipped": 0
+      },
+      "160846628482": {
+        "framework": "pytest",
+        "passed": 481,
+        "pytest_skipped": 29
+      },
+      "160846628877": {
+        "framework": "jest",
+        "passed": 137,
+        "pytest_skipped": 0
+      },
+      "160846628010": {
+        "framework": "pytest",
+        "passed": 38,
+        "pytest_skipped": 0
+      },
+      "160846628389": {
+        "framework": "pytest",
+        "passed": 226,
+        "pytest_skipped": 0
+      },
+      "160846628528": {
+        "framework": "pytest",
+        "passed": 334,
+        "pytest_skipped": 0
+      },
+      "160846628512": {
+        "framework": "pytest",
+        "passed": 119,
+        "pytest_skipped": 3
+      },
+      "160847598104": {
+        "framework": "jest",
+        "passed": 46,
+        "pytest_skipped": 0
+      }
+    }
+  },
+  "pytest_skip_admissions": {
+    "MCP_backend": {
+      "observed": 29,
+      "static_matching_cases_using_w": 29,
+      "fixture_dependency": "w -> mongo_uri imported from tests.test_google_ads_management",
+      "original_condition": "No GOOGLE_ADS_TEST_MONGO_URI and no official GOOGLE_ADS_TEST_MONGOD file => pytest.skip at test_google_ads_management.py:52",
+      "workflow_environment": "No Mongo service or Mongo URI is configured in original Snapchat MCP native management job.",
+      "distinct_native_execution": "Gateway google-read-write-boundary runs original same Google write tests with explicit Mongo8.0.26 loopback; its complete aggregate is226 passed/0 skipped."
+    },
+    "Integrations_backend": {
+      "observed": 3,
+      "native_case_family": {
+        "name": "test_native_selection_guarded_snapshot_and_saved_ads_read",
+        "line": 19,
+        "fixtures": [
+          "monkeypatch",
+          "selected_count",
+          "storage"
+        ],
+        "explicit_param_count": 6,
+        "params": [
+          {
+            "names": "selected_count",
+            "case_count": 3
+          },
+          {
+            "names": "storage",
+            "case_count": 2
+          }
+        ],
+        "unresolved": []
+      },
+      "original_condition": "storage=real requires MZ2_TEST_MONGO_URI exactly mongodb://127.0.0.1:27018/?replicaSet=sallaRecoveryTest; otherwise original pytest.skip at test_snapchat_account_selection_v2.py:42.",
+      "workflow_environment": "Original Snapchat Integrations job configures no replica-set service or MZ2_TEST_MONGO_URI.",
+      "scope": "Three mock-storage counterparts can execute, but these three real-storage cases are not counted as passed by this report."
+    },
+    "limits": "Original quiet output has no per-node skip reasons/JUnit. Counts are raw execution evidence; fixture admission mapping is independent static source proof. No skipped case was rerun or waived."
+  },
+  "native_and_zero_write_scope": {
+    "Reporting": "Original Mongo7 service on127.0.0.1:27017 with SNAP_PERIOD_TEST_MONGO=1; reporting561 passed, no skips.",
+    "Gateway": "Original Google native-boundary uses Mongo8.0.26 at127.0.0.1:27017, unique per-test database names and an isolated MockTransport provider. All226 passed with no skip; gateway read-only38 and product boundary334 also passed.",
+    "assertion_evidence": "NATIVE-ISOLATION-EXCERPTS.json and hashed native-source Git blobs record original no-mutation facade, read-only HTTP method, account read snapshot equality, provider-denial zero-write and loopback fixture contracts. Positive mock writes and disposable database fixture writes are expected; no assertion of zero local fixture writes.",
+    "limits": "This is archived original isolated CI evidence plus static source inspection. It is not live-provider or production-data acceptance and does not execute any financial/advertising operation."
+  },
+  "frozen_seven_workflow_report": {
+    "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-150d9a-20261227\\release_checks",
+    "hashes": {
+      "REPORT.json": "901ea33fb4b7327f5776114bce15302555b1db87a688e056cce3b6984675edb1",
+      "MANIFEST.json": "fbb80b511c483f3b8c91ab023788b1ac582ccf68dd0bf2d8c52ba98137d41340"
+    },
+    "unchanged": true
+  },
+  "agent_actions": {
+    "source_or_Git_mutations": 0,
+    "tests_or_collection_run": 0,
+    "workflow_reruns": 0,
+    "workflow_dispatches": 0,
+    "timeouts_or_gate_changes": 0,
+    "R1_app_or_lease_actions": 0,
+    "live_provider_or_financial_writes": 0
+  },
+  "next_step": "Lead combines this report with original seven-workflow, Security/Readiness/AMASI and MZ2 owner evidence under original source-candidate policy; no candidate acceptance or B3 creation is performed by this report."
+}
