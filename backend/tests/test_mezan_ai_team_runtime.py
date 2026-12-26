@@ -123,6 +123,149 @@ async def test_default_digest_has_no_provider_calls_and_public_result_is_json_sa
 
 
 @pytest.mark.asyncio
+async def test_public_enqueue_task_id_remains_a_lookup_key_for_native_task(db):
+    request_key = "http-denial-" + uuid.UUID(int=149).hex
+    native_id = runtime.key("owner-a", "task:" + request_key)
+    queued = await runtime.enqueue(db, "owner-a", "team_digest", request_key, {})
+    native = await db[runtime.TASKS].find_one({"_id": native_id, "user_id": "owner-a"})
+    assert native is not None and native["task_id"] == native_id
+    found = await runtime.task_get(db, "owner-a", queued["task_id"])
+    assert found is not None, "the public enqueue task_id must identify its persisted native task"
+    assert queued["task_id"] == found["task_id"] == native_id
+
+
+@pytest.mark.asyncio
+async def test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup(db, mongo_uri):
+    from mezan_mcp.security import sanitize_output
+    owner = "owner-a"
+    request_key = "http-denial-" + uuid.UUID(int=149).hex
+    queued = await runtime.enqueue(db, owner, "team_digest", request_key, {})
+    assert queued["task_id"] == runtime.key(owner, "task:" + request_key)
+    assert sanitize_output(queued["task_id"]) != queued["task_id"]
+    first_client = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    try:
+        first_db = first_client[db.name]
+        first = await runtime.claim_next(first_db, owner)
+        assert first["_id"] == queued["task_id"]
+        assert await runtime.checkpoint(first_db, first, {"phase": "read_complete", "result": {
+            "source": "native_saved", "complete": False, "net_profit_sar": None,
+            "body": "buyer@example.test 0551234567 access_token=privateValue",
+            "task_id": first["_id"], "access_token": "never-public"}})
+        await first_db[runtime.TASKS].update_one({"_id": first["_id"], "user_id": owner}, {
+            "$set": {"lease_until": datetime.now(timezone.utc) - timedelta(seconds=1)}})
+    finally:
+        first_client.close()
+    restarted = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    try:
+        fresh = restarted[db.name]
+        assert (await runtime.task_get(fresh, owner, queued["task_id"]))["status"] == "running"
+        second = await runtime.claim_next(fresh, owner)
+        assert second["_id"] == first["_id"] and second["lease_token"] != first["lease_token"]
+        assert second["attempts"] == 2
+        assert await runtime.complete(fresh, first, {"source": "stale-worker"}) is False
+        assert await runtime.process_claim(fresh, second,
+            handler=lambda *_: pytest.fail("the saved checkpoint must survive restart")) is True
+        completed = await runtime.task_get(fresh, owner, queued["task_id"])
+        duplicate = await runtime.enqueue(fresh, owner, "team_digest", request_key, {})
+        assert completed["task_id"] == duplicate["task_id"] == queued["task_id"]
+        assert completed["status"] == duplicate["status"] == "completed"
+        assert completed["result"]["net_profit_sar"] is None
+        assert completed["result"]["task_id"] == sanitize_output(queued["task_id"])
+        assert all(value not in repr(completed) for value in (
+            "buyer@example.test", "0551234567", "privateValue", "never-public", "stale-worker"))
+        assert "[email redacted]" in completed["result"]["body"]
+        assert "[phone redacted]" in completed["result"]["body"]
+        assert await runtime.task_get(fresh, "owner-b", queued["task_id"]) is None
+        assert await runtime.task_get(fresh, owner, sanitize_output(queued["task_id"])) is None
+        assert await fresh[runtime.TASKS].count_documents({"user_id": owner}) == 1
+        assert await fresh[runtime.MEMORY].count_documents({"user_id": owner, "record_type": "system_observation"}) == 1
+    finally:
+        restarted.close()
+
+
+def test_public_task_preserves_only_bound_native_task_id_and_keeps_payload_redacted():
+    from copy import deepcopy
+    from mezan_mcp.security import sanitize_output
+    native_id = runtime.key("owner-a", "task:http-denial-" + uuid.UUID(int=149).hex)
+    row = {"_id": native_id, "task_id": native_id, "kind": "team_digest", "status": "completed",
+        "schedule_id": native_id, "source_observation_id": native_id,
+        "parameters": {"task_id": native_id, "body": "buyer@example.test 0551234567"},
+        "plan_context": {"body": "buyer@example.test 0551234567"},
+        "result": {"task_id": native_id, "body": "buyer@example.test 0551234567 access_token=privateValue",
+            "phone": "0551234567", "access_token": "privateValue"},
+        "checkpoint": {"private": "not-public"}, "lease_token": "not-public"}
+    original = deepcopy(row)
+    result = runtime.public_task(row)
+    assert row == original
+    assert result["task_id"] == native_id
+    assert result["parameters"]["task_id"] == result["result"]["task_id"] == sanitize_output(native_id)
+    assert result["schedule_id"] == result["source_observation_id"] == sanitize_output(native_id)
+    assert "_id" not in result and "checkpoint" not in result and "lease_token" not in result
+    assert all(value not in repr(result) for value in ("buyer@example.test", "0551234567", "privateValue", "not-public"))
+    assert result["provider_writes"] is False and result["paid_model_calls"] is False
+
+
+@pytest.mark.parametrize("shape", ["mismatched", "missing_native_id", "uppercase", "non_hex", "short", "long", "non_string", "missing_task_id"])
+def test_public_task_does_not_exempt_invalid_or_unbound_identifiers(shape):
+    from mezan_mcp.security import sanitize_output
+    native_id = runtime.key("owner-a", "task:http-denial-" + uuid.UUID(int=149).hex)
+    row = {"_id": native_id, "task_id": native_id}
+    if shape == "mismatched":
+        row["_id"] = "a" * 64
+    elif shape == "missing_native_id":
+        row.pop("_id")
+    elif shape == "missing_task_id":
+        row.pop("task_id")
+    else:
+        row["task_id"] = {"uppercase": native_id.upper(), "non_hex": "g" + native_id[1:],
+            "short": native_id[:-1], "long": native_id + "a", "non_string": 149}[shape]
+        row["_id"] = row["task_id"]
+    result = runtime.public_task(row)
+    assert result["task_id"] == sanitize_output(row.get("task_id"))
+    if isinstance(row.get("task_id"), str):
+        assert "[phone redacted]" in result["task_id"]
+
+
+@pytest.mark.parametrize("identifier", ["contains[redacted]", "contains space", "\ninvalid", "x" * 161, {"$ne": None}, None, 149])
+def test_public_task_lookup_argument_validation_rejects_invalid_identifiers(identifier):
+    from mezan_mcp import ai_team
+    with pytest.raises(ValueError, match="argument"):
+        ai_team.validate_arguments({"task_id": identifier}, {"properties": {"task_id": ai_team.IDENTIFIER}, "required": ["task_id"]})
+
+
+def test_public_task_keeps_the_existing_serialized_capacity_boundary():
+    native_id = runtime.key("owner-a", "task:public-capacity-boundary")
+    row = {"_id": native_id, "task_id": native_id, "result": {"body": ""}}
+    overhead = len(runtime.canonical(runtime.public_task(row)).encode())
+    row["result"]["body"] = "x" * (32768 - overhead)
+    assert len(runtime.canonical(runtime.public_task(row)).encode()) == 32768
+    row["result"]["body"] += "x"
+    with pytest.raises(ValueError, match="task_result_capacity"):
+        runtime.public_task(row)
+
+
+def test_public_task_checks_capacity_after_restoring_a_compressed_native_id(monkeypatch):
+    from mezan_mcp import security
+    native_id = runtime.key("owner-a", "task:public-capacity-boundary")
+    row = {"_id": native_id, "task_id": native_id, "result": {"body": ""}}
+    overhead = len(runtime.canonical(runtime.public_task(row)).encode())
+    ordinary_sanitize = security.sanitize_output
+    def compressed_identifier(value):
+        sanitized = ordinary_sanitize(value)
+        if isinstance(value, dict) and value.get("task_id") == native_id:
+            sanitized["task_id"] = "[redacted]"
+        return sanitized
+    # Exercise a redactor that compresses the key while retaining all ordinary
+    # PII rules. The final byte cap must not depend on a redaction's length.
+    monkeypatch.setattr(security, "sanitize_output", compressed_identifier)
+    row["result"]["body"] = "x" * (32768 - overhead)
+    assert len(runtime.canonical(runtime.public_task(row)).encode()) == 32768
+    row["result"]["body"] += "x"
+    with pytest.raises(ValueError, match="task_result_capacity"):
+        runtime.public_task(row)
+
+
+@pytest.mark.asyncio
 async def test_emergency_stop_fences_enqueues_claims_and_running_commits(db):
     await runtime.enqueue(db, "owner-a", "team_digest", "stop-inflight-test", {})
     row = await runtime.claim_next(db, "owner-a")
@@ -394,6 +537,185 @@ async def test_lost_commit_ack_retries_same_transaction_without_replaying_callba
     assert await runtime.transaction(db, write) == {"saved": True}
     assert len(callbacks) == 1 and len(sessions) == 2 and sessions[0] is sessions[1]
     assert await db["transaction_probe"].count_documents({}) == 1
+
+
+async def _expired_native_read(db, owner, producer):
+    """Use the real native deadline guards, rather than fabricate an error."""
+    import time
+    if producer == "decision":
+        from mezan_mcp.ads_decision_sources import DecisionDatabase
+        DecisionDatabase(db, owner, deadline=time.monotonic() - 1).remaining_ms()
+    else:
+        from mezan_mcp.finance_read import bounded_read
+        await bounded_read(db.users, {"id": owner}, {"role": 1}, deadline=time.monotonic() - 1)
+    pytest.fail("The expired native deadline did not reject the read")
+
+
+async def _saved_retry_evidence(db, row):
+    return await db.synthetic_saved_review_evidence.find_one(
+        {"user_id": row["user_id"]}, {"_id": 0, "user_id": 0})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("producer,code", [
+    ("decision", "finance_mcp_decision_read_timeout"),
+    ("finance", "finance_mcp_read_timeout"),
+])
+async def test_native_read_timeout_retries_after_client_restart_without_duplicate_result(db, mongo_uri, producer, code):
+    from fastapi import HTTPException
+    owner = "owner-a"
+    queued = await runtime.enqueue(db, owner, "saved_finance_review", "native-timeout-restart-" + producer, {})
+    await db.synthetic_saved_review_evidence.insert_one({"user_id": owner,
+        "source": "synthetic_saved_evidence", "complete": False, "net_profit_sar": None,
+        "source_gaps": ["synthetic_coverage_unknown"], "provider_writes": False, "paid_model_calls": False})
+    observed_errors = []
+    async def expired(native_db, row):
+        try:
+            await _expired_native_read(native_db, row["user_id"], producer)
+        except HTTPException as error:
+            observed_errors.append((error.status_code, error.detail))
+            raise
+
+    first_client = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    try:
+        first = await runtime.claim_next(first_client[db.name], owner)
+        assert await runtime.process_claim(first_client[db.name], first, handler=expired) is False
+    finally:
+        first_client.close()
+    assert observed_errors == [(503, {"code": code})]
+    waiting = await db[runtime.TASKS].find_one({"_id": queued["task_id"]})
+    assert waiting["status"] == "retry_wait"
+    assert waiting["attempts"] == 1 and waiting["error_code"] == "source_temporarily_unavailable"
+    assert runtime.aware(waiting["next_attempt_at"]) > runtime.now()
+    assert await db[runtime.MEMORY].count_documents({"user_id": owner}) == 0
+
+    await db[runtime.TASKS].update_one({"_id": queued["task_id"]},
+        {"$set": {"next_attempt_at": runtime.now() - timedelta(seconds=1)}})
+    restarted = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    try:
+        fresh = restarted[db.name]
+        second = await runtime.claim_next(fresh, owner)
+        assert second["task_id"] == queued["task_id"] and second["attempts"] == 2
+        assert second["request_hash"] == first["request_hash"]
+        assert second["lease_token"] != first["lease_token"]
+        assert await runtime.complete(fresh, first, {"source": "late_old_worker"}) is False
+        assert await runtime.process_claim(fresh, second, handler=_saved_retry_evidence) is True
+        assert await runtime.complete(fresh, second, {"source": "duplicate"}) is False
+        assert await runtime.claim_next(fresh, owner) is None
+        task = await runtime.task_get(fresh, owner, queued["task_id"])
+        observation = await fresh[runtime.MEMORY].find_one({"task_id": queued["task_id"], "user_id": owner})
+        assert task["status"] == "completed" and task["result"]["net_profit_sar"] is None
+        assert task["result"] == observation["result"]
+        assert [attempt["outcome"] for attempt in task["attempt_history"]] == ["retry_wait", "completed"]
+        assert observation["execution_authority"] is False
+        assert await fresh[runtime.MEMORY].count_documents({"task_id": queued["task_id"]}) == 1
+    finally:
+        restarted.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status,detail", [
+    (403, {"code": "finance_mcp_read_timeout"}),
+    (503.0, {"code": "finance_mcp_read_timeout"}),
+    (403, {"code": "finance_mcp_binding_revoked"}),
+    (503, {"code": "finance_mcp_release_unverified"}),
+    (503, {"code": "finance_mcp_unknown"}),
+    (503, {"code": "finance_mcp_capacity_exceeded"}),
+    (503, "finance_mcp_read_timeout"),
+    (503, {"message": "finance_mcp_read_timeout"}),
+    (503, {"code": ["finance_mcp_read_timeout"]}),
+    (503, {"code": "finance_mcp_read_timeout", "extra": "untrusted-private-error"}),
+    (409, {"code": "finance_mcp_decision_read_timeout"}),
+])
+async def test_native_timeout_retry_allowlist_does_not_retry_other_http_errors(db, status, detail):
+    from fastapi import HTTPException
+    # This deterministic string-detail case also exercises an opaque task hash
+    # containing phone-like digits without changing its native lookup identity.
+    suffix = uuid.UUID(int=149).hex if isinstance(detail, str) else uuid.uuid4().hex
+    request_key = "http-denial-" + suffix
+    queued = await runtime.enqueue(db, "owner-a", "saved_finance_review", request_key, {})
+    row = await runtime.claim_next(db, "owner-a")
+    assert row["_id"] == row["task_id"] == runtime.key("owner-a", "task:" + request_key)
+    assert queued["task_id"] == row["_id"]
+    async def denied(*_):
+        raise HTTPException(status, detail)
+    assert await runtime.process_claim(db, row, handler=denied) is False
+    stored = await db[runtime.TASKS].find_one({"_id": row["_id"], "user_id": "owner-a"})
+    assert stored["status"] == "failed" and stored["error_code"] == "source_review_required"
+    assert stored["attempts"] == 1
+    assert "untrusted-private-error" not in repr(stored)
+    assert await runtime.claim_next(db, "owner-a") is None
+    assert await db[runtime.MEMORY].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_native_read_capacity_error_remains_terminal(db):
+    from mezan_mcp.ads_decision_sources import DecisionDatabase, MAX_ROWS
+    task = await runtime.enqueue(db, "owner-a", "saved_finance_review", "native-capacity-terminal", {})
+    row = await runtime.claim_next(db, "owner-a")
+    async def capacity(native_db, claimed):
+        DecisionDatabase(native_db, claimed["user_id"]).check_capacity(0, MAX_ROWS + 1)
+    assert await runtime.process_claim(db, row, handler=capacity) is False
+    stored = await runtime.task_get(db, "owner-a", task["task_id"])
+    assert stored["status"] == "failed" and stored["attempts"] == 1
+    assert stored["error_code"] == "source_review_required"
+    assert await db[runtime.MEMORY].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_native_read_timeout_respects_last_attempt_bound(db):
+    task = await runtime.enqueue(db, "owner-a", "saved_finance_review", "native-timeout-exhaustion", {})
+    async def expired(native_db, claimed):
+        await _expired_native_read(native_db, claimed["user_id"], "decision")
+    for attempt in range(1, runtime.MAX_ATTEMPTS + 1):
+        row = await runtime.claim_next(db, "owner-a")
+        assert row["attempts"] == attempt
+        assert await runtime.process_claim(db, row, handler=expired) is False
+        stored = await runtime.task_get(db, "owner-a", task["task_id"])
+        assert stored["status"] == ("retry_wait" if attempt < runtime.MAX_ATTEMPTS else "failed")
+        await db[runtime.TASKS].update_one({"_id": task["task_id"]},
+            {"$set": {"next_attempt_at": runtime.now() - timedelta(seconds=1)}})
+    assert await runtime.claim_next(db, "owner-a") is None
+    assert await db[runtime.MEMORY].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_native_read_timeout_cannot_mutate_a_lost_lease(db):
+    task = await runtime.enqueue(db, "owner-a", "saved_finance_review", "native-timeout-lost-lease", {})
+    first = await runtime.claim_next(db, "owner-a")
+    async def expired_after_lease(native_db, claimed):
+        await native_db[runtime.TASKS].update_one({"_id": claimed["_id"]},
+            {"$set": {"lease_until": runtime.now() - timedelta(seconds=1)}})
+        await _expired_native_read(native_db, claimed["user_id"], "finance")
+    assert await runtime.process_claim(db, first, handler=expired_after_lease) is False
+    untouched = await db[runtime.TASKS].find_one({"_id": task["task_id"]})
+    assert untouched["status"] == "running" and untouched["attempts"] == 1
+    assert untouched.get("attempt_history") is None
+    second = await runtime.claim_next(db, "owner-a")
+    assert second["lease_token"] != first["lease_token"] and second["attempts"] == 2
+    assert await runtime.complete(db, first, {"source": "stale"}) is False
+    assert await db[runtime.MEMORY].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("revocation", ["stop", "owner_disabled"])
+async def test_native_read_timeout_does_not_resume_after_owner_revocation(db, revocation):
+    task = await runtime.enqueue(db, "owner-a", "saved_finance_review", "native-timeout-revoked-" + revocation, {})
+    row = await runtime.claim_next(db, "owner-a")
+    async def expired(native_db, claimed):
+        await _expired_native_read(native_db, claimed["user_id"], "decision")
+    assert await runtime.process_claim(db, row, handler=expired) is False
+    assert (await runtime.task_get(db, "owner-a", task["task_id"]))["status"] == "retry_wait"
+    await db[runtime.TASKS].update_one({"_id": task["task_id"]},
+        {"$set": {"next_attempt_at": runtime.now() - timedelta(seconds=1)}})
+    if revocation == "stop":
+        await runtime.set_emergency_stop(db, {"id": "owner-a", "role": "owner"}, "owner-a", True)
+        await runtime.set_emergency_stop(db, {"id": "owner-a", "role": "owner"}, "owner-a", False)
+        assert (await runtime.task_get(db, "owner-a", task["task_id"]))["error_code"] == "owner_emergency_stop"
+    else:
+        await db.users.update_one({"id": "owner-a"}, {"$set": {"disabled": True}})
+    assert await runtime.claim_next(db, "owner-a") is None
+    assert await db[runtime.MEMORY].count_documents({}) == 0
 
 
 @pytest.mark.asyncio

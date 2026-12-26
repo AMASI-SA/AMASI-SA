@@ -1,8 +1,8 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE_A4_LOCAL_NATIVE_DISPLAY_RECONCILED;FRESH_EXACT_SOURCE_CI_REQUIRED;NO_NEW_INTENT_OR_DEPLOYMENT",
-  "branch": "codex/amasi-ai-management-r1-next-20261226",
-  "base_commit": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+  "status": "R2_CURRENT_SOURCE_PRE_REVIEW;ACTUAL_NET9_SCOPE_CHECK_REQUIRED;R1_ACCEPTANCE_TRACKED_SEPARATELY",
+  "branch": "codex/amasi-ai-management-r2-current-20261227",
+  "base_commit": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
   "production_changed": false,
   "production_evidence": {
     "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
@@ -132,10 +132,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Fresh full required CI on this immutable source, original unfiltered Linux RSS and all financial/inventory/security gates; new governed candidate/build/manifests from this source and base14ff only. Freeze intent-only B only after all source gates pass. Do not reuse A3 candidate or oldB over advanced production. Then execute owner-authorized merge/publish/verify under inactive shared guard and preserve other leases/files; no R2 included.",
+  "next_safe_action": "Run the original scope CLI on the final committed actual net9 Git diff, verify original source lineage and independent review, and open a Draft PR to freshly confirmed production M for all native source gates. Source review and automatic CI candidate generation may run during R1 live verification. Accept the candidate and create intent-only B only after all exact-source gates pass. R2 production publication needs a separately reviewed pair and owner authorization. No R2 lease, worker/ad authority or paid activation.",
   "pull_request": null,
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "cbe8e8e6aa676830c68e165b872bfd54bcfacc64",
+  "last_remote_checkpoint": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -295,7 +295,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_A4_COMMITTED_IDENTITY_TO_BE_RECORDED_EXTERNALLY;CI_NOT_YET_COMPLETE",
+  "current_checkpoint": "R2_CURRENT_NET9_SOURCE_PRE_REVIEW;FULL_SHA_IN_CONTINUATION_LEDGER",
   "production_git_update_observed": {
     "head": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "pull_request": 2573,
@@ -523,7 +523,7 @@
     "B_created": false,
     "lease_or_publish": false
   },
-  "recorded_utc": "2026-12-26T20:40:30.388340+00:00",
+  "recorded_utc": "2026-12-26T22:08:20.211899+00:00",
   "source_port_14ff": {
     "from_source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
     "from_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -559,12 +559,13 @@
     }
   },
   "publication_authorization": {
-    "owner_answer": "yes merge,publish,verify R1",
-    "requested_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
-    "source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-    "production_advanced_after_question": true,
-    "new_source_and_intent_and_CI_required": true,
-    "no_production_merge_app_lease_or_publish_yet": true
+    "owner_answer": "explicit approval to merge,publish,verify R1",
+    "requested_reviewed_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "not_executed": true,
+    "new_production_base_after_question": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "R1_next_branch": "codex/amasi-ai-management-r1-next-20261226",
+    "R1_requires_new_governed_source_intent_and_CI": true,
+    "R2_not_in_R1_release": true
   },
   "R2_checkpoint": {
     "branch": "codex/amasi-ai-management-r2-20261226",
@@ -594,5 +595,216 @@
     "root_focused_new_cases": "4passed9.65s;33deselected focused step only",
     "independent_native_display_and_negative_metadata": "8passed0fail/error/skip9.15s",
     "not_a_Linux_resource_gate_pass": true
+  },
+  "R2_verified_work": {
+    "initial_base_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "not_release_candidate_until_reconciled_with_current_production": true,
+    "frozen_windows_worktree_sha256": {
+      "backend/mezan_ai_team_runtime.py": "ff510e75d1a380d28cbb7998600a73cb82a08461793978749dcfa38282b2876b",
+      "backend/tests/test_mezan_ai_team_runtime.py": "274c725689d346f7e9ab7b188b3efe65debc1cd95d5c42c9862179f496d1e622",
+      "backend/mezan_ai_ads_exposure_evidence.py": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520",
+      "backend/tests/test_mezan_ai_ads_exposure_evidence.py": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898"
+    },
+    "native_timeout_retry": {
+      "red": 2,
+      "red_failure": "failed instead of retry_wait for actual native expired deadline",
+      "green_combined": 65,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "restart_client_reclaim_single_result_and_memory": true,
+      "unchanged_existing_AST_functions": 32,
+      "independent_classifier_matrix_passed": 29,
+      "freeze_sha256": "c42954f5f5ba4fff7eca4256bb1156fe7bd73e9d518cb1f0467a7c2834a1c8ca"
+    },
+    "google_exposure_diagnostic": {
+      "tests_with_original_conftest": 64,
+      "combined_native_client_tests": 88,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "transport": "native GoogleAdsClient+compatible_read using MockTransport; no live provider query",
+      "authority_eligible": false,
+      "global_budget_evidence_complete": false,
+      "original_collector_unchanged_and_remains_None": true,
+      "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
+    },
+    "scope_contract_tests": {
+      "passed": 51,
+      "seconds": 6.7,
+      "exact_branch": "codex/amasi-ai-management-r2-20261226",
+      "only_new_allowed_paths": [
+        "backend/mezan_ai_ads_exposure_evidence.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+      ],
+      "no_legacy_allowlist_or_gate_waiver": true
+    },
+    "public_task_identity_followup": {
+      "state": "FIXED_LOCAL_NATIVE_GREEN_AND_INDEPENDENTLY_REVIEWED",
+      "previous_checkpoint": "97615bacbae6728f9ef2e1b050d92c84a5402e2f",
+      "windows_sha256": {
+        "backend/mezan_ai_team_runtime.py": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad",
+        "backend/tests/test_mezan_ai_team_runtime.py": "fec688c5d958af66004c66fcce591cd84f2928931afeb27508ecdfb75ea2214b"
+      },
+      "red_native_lookup_cases_failed_before_fix": 1,
+      "focused_green": 21,
+      "combined_runtime_team_plans_worker_green": 85,
+      "all_junit_failures_errors_skips": 0,
+      "independent_targeted_green": 5,
+      "independent_review_sha256": "832234fb68e8f172443bfec007dd83f4b368cdee4431a9eaf633bc0770137403",
+      "freeze_sha256": "5923980b30a91813fc85f0d1dd8bb3833eb95cb0d6dad13c65e4615caa37ba98",
+      "source_scope": "public_task only plus re import;33 other functions unchanged",
+      "contract": "only lowercase ASCII hex64 task_id==native row._id restored; canonical32KiB rechecked; all other fields still sanitized",
+      "no_global_sanitizer_lookup_owner_schema_or_activation_change": true
+    }
+  },
+  "R1_source_current": {
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "B4_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "pull_request": 2576,
+    "state": "R1_GIT_MERGED;LIVE_PUBLICATION_AND_VERIFY3_PENDING_AT_LEAD_HANDOFF",
+    "R2_included": false
+  },
+  "R2_B4_reconciliation": {
+    "original_R2_head": "54765fe5631dd41146583aa19e267e84eb55ebd1",
+    "reviewed_R1_B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "intent_inherited_B4_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+    "R2_code_paths_exact_original_54765": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/mezan_ai_ads_exposure_evidence.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "backend/tests/test_mezan_ai_team_runtime.py",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "all_other_paths_exact_B4": true,
+    "R1_source_or_B_modified": false,
+    "local_integration_tests": {
+      "state": "PASS",
+      "native_tests": 200,
+      "failures_errors_skips": 0,
+      "seconds": 56.35,
+      "source_tested": "c232ad9541017c77d39de5808678971488445f28",
+      "result_document": "R2-B4-INTEGRATION-RESULT.json",
+      "result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+      "junit_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+      "log_sha256": "2f5d0b5e7a6b0441b9aba27c460780862f39e4832e07845a3e65b1180047780c",
+      "full_R1_production_reconciliation_still_required": true
+    },
+    "reconcile_final_R1_production_M_before_any_R2_freeze": true,
+    "worker_or_ads_or_paid_activation": false
+  },
+  "R2_R1_production_merge_reconciliation": {
+    "R1_production_merge": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "R1_production_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "R1_production_tree_exact_B4": true,
+    "fresh_origin_verified_before_merge": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "R2_merge_checkpoint": "563297bce1dc610075fa84181f3727e2b36646e4",
+    "R2_merge_parents": [
+      "4ac6a873ccb9e6be6fbc0bc4db839cf716c120f6",
+      "8fc7e79a8c13e95d45b878a783f38c75696a30f6"
+    ],
+    "R2_entire_tree_before_and_after_merge": "a5cd30da73624038e17b64d6569fe63dc009fe1e",
+    "merge_content_diff_paths": [],
+    "source_conflicts": 0,
+    "R1_M_is_ancestor": true,
+    "R2_code_tests_intent_and_flags_changed": false,
+    "native_tests_reexecuted": 0,
+    "test_reuse_basis": "Entire merge tree is identical to pre-merge4ac; only this STATUS metadata is updated separately afterward.",
+    "prior_native_tests": 200,
+    "prior_native_failures_errors_skips": 0,
+    "prior_native_source_tested": "c232ad9541017c77d39de5808678971488445f28",
+    "prior_native_xml_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+    "prior_native_external_result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+    "independent_source_boundary_review_sha256": "95bc7945f863cb11bfc92bf8b024c3cabd181c7176029775c69331112faf1512",
+    "R1_live_state_at_lead_handoff": "NOT_PUBLISHED;OFFICIAL_VERIFY3_NOT_PERFORMED",
+    "R1_live_publication_or_verify3_observed_by_this_task": false,
+    "R2_candidate_or_PR_or_release_created": false,
+    "worker_ads_authority_or_paid_activation": false,
+    "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-r2-M-8fc7e7-20261226/accounting_map"
+  },
+  "R2_current_clean_lineage": {
+    "branch": "codex/amasi-ai-management-r2-current-20261227",
+    "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "base_M_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "transplanted_from_old_R2": "12aa386413a84e13431d86d94a47ab21e7a605ae",
+    "transplant_method": "net source-only Git patch of exactly10 paths; no merge/squash/rebase of old R2 ancestry",
+    "old_R2_preserved_branch": "codex/amasi-ai-management-r2-20261226",
+    "old_R2_preserved_head": "12aa386413a84e13431d86d94a47ab21e7a605ae",
+    "initial_exact_transplant_tree": "f8cf17103bc9d41fb535a47b4780db89465adc23",
+    "profile_changes": "Exactly three branch literal replacements in two profile/test files; no scope generalization or legacy146 change.",
+    "nonprofile_source_test_workflow_paths_exact_old_R2": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/mezan_ai_ads_exposure_evidence.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "backend/tests/test_mezan_ai_team_runtime.py"
+    ],
+    "intent_transplanted_or_edited": false,
+    "intent_net_diff_since_M": false,
+    "intent_history_recheck_before_freeze_required": true,
+    "native_scope": {
+      "passed": 51,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "XML_sha256": "0f024988b8304a2133f60936d5ee76e20b2a5e06d2bbf89213686bbc347ff4ec",
+      "log_sha256": "3719f92bdde2bbcc966a9c9dc07d9915c002768bdf3405a48a1f06e091fbfbcf",
+      "command": "python -m pytest --noconftest -q backend/tests/test_amasi_ai_scope_profile.py"
+    },
+    "previous_integrated_200": {
+      "new_execution": false,
+      "source_tested": "c232ad9541017c77d39de5808678971488445f28",
+      "XML_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+      "external_result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+      "qualification": "Historical native200 evidence retained for unchanged source; new branch literals are separately checked by the fresh native51 scope run.",
+      "result_document_preserved_at": "https://github.com/AMASI-SA/AMASI-SA/blob/12aa386413a84e13431d86d94a47ab21e7a605ae/docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+      "Git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+      "current_source_candidate_contains_result_document": false
+    },
+    "Git_mode_proof": "Native Git index/tree modes and blob identities; no Windows filesystem-mode validation claimed.",
+    "R1_Git_merged": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "R1_live_publishing_or_official_verify3_observed_by_this_task": false,
+    "R2_source_frozen_or_candidate_or_PR_or_release_created": false,
+    "worker_ads_authority_or_paid_activation": false,
+    "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-r2-current-20261227/accounting_map",
+    "immutable_WIP_head_record": "Record exact committed HEAD/tree in external evidence and canonical continuation ledger; no self-referential commit SHA.",
+    "final_net_diff_paths": 9,
+    "final_scope": "Seven code/test/CI paths plus README and STATUS; historical native200 result document retained remotely outside the new source candidate."
+  },
+  "R2_parallel_source_gate_authority": {
+    "recorded_utc": "2026-12-26T22:23:46.229059+00:00",
+    "state": "SOURCE_REVIEW_AND_DRAFT_PR_CI_ALLOWED_IN_PARALLEL;NO_R2_RELEASE_AUTHORITY",
+    "authority": "Owner explicitly requests parallel execution without waiting unless a real technical dependency exists",
+    "fresh_production_git": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "reviewed_clean_source": "7bf7871aecfd46997d273b174265de7590821c5b",
+    "documentation_correction": "a92de3c2ab49bf334799d55e705b28523f22f017",
+    "this_checkpoint_changes": "README execution sequence and this status metadata only; code, CI, intent, flags unchanged",
+    "source_candidate": "Original Mezan Release Readiness builds a source-A candidate automatically on PR; acceptance of that artifact and a later intent-only B require all exact-source gates",
+    "R1_verification": "UI success observed by lead; one original official verify command still running, tracked in canonical branch codex/mezan-ads-readonly-20261226; no duplicate invocation",
+    "not_authorized_by_source_CI": [
+      "R2 production merge/publication",
+      "R2 release lease",
+      "AI worker activation",
+      "advertising authority activation",
+      "paid models or services"
+    ],
+    "next_safe_action": "Independently review this docs-only checkpoint and exact lineage; freeze source SHA via Draft PR to current production; inspect all original source checks and retain artifacts. Do not create intent B before source gates pass."
+  },
+  "R2_source_scope_preflight": {
+    "recorded_utc": "2026-12-26T22:26:23.020390+00:00",
+    "reproduced_head": "678d9c82e1733fbe4bd642a6535d8dc4a7032f9d",
+    "original_CLI_RED_exit": 1,
+    "rejected_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+    "actual_git_diff_nul_sha256": "330091f0d8419541f9bed2c7c4931b9d21f0e99b2ab5ac4778dcf5f0c26e5d62",
+    "repair": "Exclude unnecessary evidence-document addition from final source; preserve identical Git bytes on the old remote R2 branch and canonical continuation branch.",
+    "prior_document": "https://github.com/AMASI-SA/AMASI-SA/blob/12aa386413a84e13431d86d94a47ab21e7a605ae/docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+    "prior_Git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+    "code_CI_profile_allowlist_legacy146_unchanged": true,
+    "required_before_PR": "Run original check-extra-paths on final committed actual Git diff (all9paths), original source resolver, independent final diff/remote review; no repeated51/200 needed for this docs-only change."
   }
 }
