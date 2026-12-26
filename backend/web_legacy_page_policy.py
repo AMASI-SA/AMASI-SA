@@ -3,6 +3,14 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from datetime import date
 
 
+# Reviewed Sidebar destinations outside the employee page-grant catalogue.
+# Keep these separate from LEGACY_WEB_PAGES, which supplies employee readers.
+OWNER_ONLY_WEB_DESTINATIONS = (
+    {"id": "ai.amasi_management", "to": "/ai/amasi-management",
+     "label": "مركز إدارة أماسي", "owner_only": True, "employee_grantable": False},
+)
+
+
 _MENU = (
     ("/legacy-dashboard", "لوحة التحكم القديمة", "dashboard"),
     ("/orders", "الطلبات", "orders"),

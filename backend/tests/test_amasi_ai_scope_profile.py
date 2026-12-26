@@ -93,6 +93,8 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/background_worker_runner.py",
         "backend/tests/test_mezan_ai_team_worker_hook.py",
         "backend/tests/test_web_page_catalog_security.py",
+        "backend/tests/test_web_legacy_page_policy.py",
+        "backend/web_legacy_page_policy.py",
         "backend/tests/test_review_acceptance_requirements.py",
         "backend/mezan_mcp/ai_executive.py",
         "backend/mezan_mcp/ads_order_cost_evidence.py",

@@ -18,7 +18,7 @@ from bson.errors import InvalidBSON
 
 from operational_balance_archive import ArchiveError
 from operational_state_pages import (
-    _decode_leaf, _reference, _valid_reference, storage_fields, validate_document,
+    _decode_leaf, _marked, _reference, _valid_reference, storage_fields, validate_document,
 )
 from operational_financial_activity_runtime import prepare_in_thread
 from . import finance_read as reads
@@ -53,9 +53,16 @@ def decode_cursor(value,context,root):
         if not hmac.compare_digest(signature,expected):
             raise ValueError()
         body=json.loads(raw)
+        # The envelope occupies 17 bytes; every element has a type byte and
+        # a nonempty NUL-terminated key (at least three bytes). This bounds
+        # absolute ordinals by the verified BSON root, independently of the
+        # work permitted in one request. Existing v1 cursors remain valid.
+        size=root.get('size')
         if (set(body)!=set(context)|{'index','position'} or any(body[k]!=v for k,v in context.items())
-                or type(body['index']) is not int or not 0<body['index']<=reads.MAX_ROWS
-                or type(body['position']) is not int or not 15<=body['position']<root['size']-2):
+                or type(size) is not int or not 17<size<=2**31-1
+                or type(body['position']) is not int or not 15<=body['position']<size-2
+                or type(body['index']) is not int or not 0<body['index']<=(size-17)//3
+                or body['index']>(body['position']-15)//3):
             raise ValueError()
         return body['index'],body['position']
     except (ValueError,TypeError,KeyError,UnicodeError):
@@ -172,15 +179,28 @@ async def element_length(source, kind, position):
     raise ArchiveError('unsupported native BSON type')
 
 
-async def page(adapter, owner, stored, name, offset, limit, cursor=None):
-    from .finance_projection import SECTIONS, alias, project_record
+def record_root(owner, stored, name):
+    from .finance_projection import SECTIONS
+    from operational_balance_archive import MARKER
     path = '.'.join(SECTIONS[name])
     fields = storage_fields(owner, stored)
     # Nested report roots and ERP movement deduplication require the ordinary
     # full verifier; never weaken their global identity checks.
-    if path not in fields or name == 'movements':
+    if (path not in fields or name == 'movements'
+            or MARKER in stored and name in {'audit', 'reconciliation_audit'}):
         reads.fail('section_requires_full_read', 503)
-    source = NativeRanges(adapter, owner, path, fields[path])
+    value=stored
+    for part in path.split('.'):
+        value=value.get(part) if isinstance(value,dict) else None
+    if not _marked(value):
+        raise ArchiveError('native record root marker mismatch')
+    return path,fields[path]
+
+
+async def page(adapter, owner, stored, name, offset, limit, cursor=None):
+    from .finance_projection import alias, project_record
+    path,root=record_root(owner,stored,name)
+    source = NativeRanges(adapter, owner, path, root)
     header = await source.read(0, 11)
     if (struct.unpack('<i', header[:4])[0] != source.root['size']
             or header[4] not in {3,4} or header[5:] != b'value\0'):
@@ -192,17 +212,21 @@ async def page(adapter, owner, stored, name, offset, limit, cursor=None):
     end = start+length-1
     if await source.read(end, 2) != b'\0\0':
         raise ArchiveError('invalid native record document terminator')
-    context=cursor_context(owner,stored,path,fields[path])
+    context=cursor_context(owner,stored,path,root)
     position,index=start+4,0
     if cursor is not None:
-        index,position=decode_cursor(cursor,context,fields[path])
+        index,position=decode_cursor(cursor,context,root)
         if offset is not None and offset != index:
             reads.fail('record_cursor_offset_mismatch',422)
         offset=index
     offset=0 if offset is None else offset
     rows,seen=[],set()
+    examined=0
     stats = {'visited':0,'private_fields_omitted':0,'unsupported_fields_omitted':0,'redacted_values':0}
     while position < end and index < offset+limit:
+        if examined >= reads.MAX_ROWS:
+            reads.capacity_failure('section_rows', examined+1, reads.MAX_ROWS)
+        examined+=1
         kind = (await source.read(position, 1))[0]
         key, key_length = await source.cstring(position+1)
         if not key or key in seen or header[4] == 4 and key != str(index):
@@ -223,13 +247,11 @@ async def page(adapter, owner, stored, name, offset, limit, cursor=None):
             identity = {'index':index} if header[4] == 4 else {'key_ref':alias(owner,key)}
             rows.append({**identity,'value':projected})
         position, index = following, index+1
-        if index > reads.MAX_ROWS:
-            reads.capacity_failure('section_rows', index, reads.MAX_ROWS)
     if position == end and index < offset:
         reads.fail('offset_out_of_range',422)
     stats.pop('visited')
     return {'section':name,'records':rows,'offset':offset,
-        'next_offset':index if position < end else None,
+        'next_offset':index if position < end and index<=reads.MAX_ROWS else None,
         'next_cursor':encode_cursor(context,index,position) if position < end else None,
         'total_records':index if position == end else None,
         'page_complete':True,'section_complete':offset == 0 and position == end,

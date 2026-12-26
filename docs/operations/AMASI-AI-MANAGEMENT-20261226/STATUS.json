@@ -3,8 +3,8 @@
   "status": "WIP_IMPLEMENTATION_NOT_A_RELEASE_CANDIDATE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
-  "latest_production_base_merged": "c315097c4d90cc264ce9b4cf54062caa4e0e1800",
-  "merged_source_checkpoint": "b9de659a134e554091fdaf1518c772474462904f",
+  "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
+  "merged_source_checkpoint": "0cd4bf7b5b47932a0a274f14e1be73880b7674f6",
   "production_changed": false,
   "production_evidence": {
     "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
@@ -137,9 +137,41 @@
   "next_safe_action": "Checkpoint the independently reviewed strict fee-oracle extension and run the unchanged Linux164 gate; finish the separately owned cumulative financial cursor correction, then transfer reviewed deltas to the clean R1 lineage with its exact branch scope, and rebuild fresh sourceA. No intentB/lease/spending/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "d506bea5b4334e25cf0ec2f3b79191695dc1accb",
+  "last_remote_checkpoint": "f3e527a867c2536b9156be387359d90733b3e1ed",
+  "production_advance_cc98": {
+    "pull_request": 2569,
+    "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
+    "merge_tree": "db43a0c00386c2cd2fb75df8bf958618fb5ba1be",
+    "merge_matches_preview": true,
+    "five_frozen_agent_files_preserved_by_sha256": true,
+    "new_clean_lineage_required": true,
+    "prior_review937_preserved_not_updated_or_published": true
+  },
+  "ci_f3e527": {
+    "dashboard_run": 51982461132,
+    "dashboard_job": 160721860493,
+    "reference_cases": 40,
+    "approved_baseline_cases": 40,
+    "runtime_cases": 40,
+    "actual_runtime_responses": 164,
+    "regressions": 742,
+    "subtests": 48,
+    "complete_evidence_zero_skips_and_strict_read_audit": "PASS",
+    "amasi_contracts": "664passed0skipped;121.78s; separate pure fee helper33passed",
+    "security": "PASS strict136backend audit/verified native Pillow;515suites6000frontend tests/no exceptions or blocking advisories",
+    "evidence_manifest_sha256": "eb0fd0a2cbeca7e813eaf1440e530ae1b735005f90e1c8f79c705b4e03805b40",
+    "remaining": "final native Operational Backend result and new merged-source CI; WIP lineage not releasable"
+  },
+  "owner_navigation_inventory": {
+    "state": "LOCAL_FIXED_AFTER_EXACT_CI_REPRODUCTION",
+    "original_failure": "PR2570 native operational contracts: /ai/amasi-management absent from reviewed Sidebar destination inventory",
+    "change": "explicit OWNER_ONLY_WEB_DESTINATIONS; separate from LEGACY_WEB_PAGES and employee PAGES",
+    "tests": "20passed; includes actual Sidebar coverage,read/write grant rejection,forged persisted grants ignored",
+    "employee_permissions_expanded": false,
+    "remaining": "fresh complete native operational workflow after checkpoint"
+  },
   "strict_fee_oracle_extension": {
-    "state": "LOCAL_INDEPENDENTLY_REVIEWED_PENDING_LINUX164",
+    "state": "VERIFIED_FULL_LINUX164_ON_F3E;NEXT_SOURCE_RECHECK_REQUIRED",
     "files": ["backend/tests/dashboard_runtime_fee_contract.py", "backend/tests/test_dashboard_runtime_fee_contract.py"],
     "fixture_source": "05b159dc4183f14adc7c370bfbd8014d8858e6b8; unchanged native seeded cases",
     "additions": "authority pricing/observation metadata, submethod pricing/completeness metadata, and conditional known-fee visibility already present in productiond30",
@@ -149,13 +181,24 @@
     "independent_review": "frozen hashes matched; original fixture/case/rounding/Tamara functions and imports unchanged; no financial drift or ignored fields found",
     "runtime_golden_plugin_workflow_read_audit_guard_changed": false,
     "task_ci_change": "separate pure contract step uses existing backend/tests import context;2exact scoped test paths, no general exception",
-    "remaining": "fresh full Linux40cases/164runtime requests and downstream checks"
+    "remaining": "fresh next-source CI after reviewed production merge and remaining capacity/navigation changes"
   },
   "cumulative_financial_cursor": {
-    "state": "CONFIRMED_PAGINATION_CONTRACT_LIMIT;CORRECTION_IN_PROGRESS",
+    "state": "LOCAL_VERIFIED_AND_INDEPENDENTLY_REVIEWED",
     "finding": "index100000 accepted but100001 rejected; global section cap prevents full archived traversal even when page work is bounded",
     "scope": "separate signed absolute ordinal from per-request100000work cap; allow only verified eligible native roots; retain32MiB/256pages/CPU3s/limit50/directoffset100000 and movements exclusion",
-    "owner": "shared_memory agent;3files on WIP only; not inside937 or this checkpoint"
+    "tests": "109passed0skipped including genuine Mongo100005 and cursor99998-to100003-to100005; per-request work and shared bytes/pages remain bounded",
+    "independent_review": "frozen hashes matched;1ordinal test independently passed; no concrete budget/source/identity defect found",
+    "cpu_scope": "native read-model limited_build CPU3s unchanged; this is not a new universal3s CPU limit on MCP records; record deadline remains15s",
+    "limitations": "only verified exact paged native roots; dense inline/unsupported/movements remain fail-closed; fixture anchor is internal, not a public seek API or2000 HTTP-call throughput test",
+    "owner": "3frozen source/test files; ready for merged-source CI; not inside937"
+  },
+  "product_leaf_bundle_hold": {
+    "state": "CONFIRMED_READ_PROJECTION_BUG;FIX_IN_PROGRESS",
+    "reproduction": "synthetic physical10 and native product-leaf bundle hold2: canonical fulfillment remaining8,old projection available10/reserved0",
+    "source_predates_cc98_merge": true,
+    "native_writer_bypass_demonstrated": false,
+    "scope": "read-only allocation matching in operational_inventory_projection and its direct Mongo test; no writer/reservation/quantity mutation"
   },
   "parallel_review_lineage": {
     "branch": "codex/amasi-ai-management-r1-20261226",

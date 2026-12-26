@@ -130,7 +130,8 @@ def descriptors(factory):
                 "First obtain expected_revision from mezan_finance_manifest. Restart if revision changes. "
                 "Identifiers are stable tenant-scoped aliases; PII/free text omitted. Check projection omissions. "
                 "Large archives verify only selected roots within the same budget; inspect native_read_scope. "
-                "For oversized native roots follow next_cursor with the same revision and section; "
+                "For streamed native roots follow next_cursor without offset, with the same revision and section, "
+                "including beyond 100000 records. next_offset may be null while next_cursor continues; "
                 "their order is native storage order and total count stays unknown until the terminal page. "
                 "Otherwise follow next_offset until null. Never treat a page as the full ledger.",
                 {"section": {"type": "string", "enum": list(SECTIONS)},
@@ -197,48 +198,63 @@ async def invoke(db, name, principal, arguments):
         except TimeoutError:
             fail("read_timeout", 503)
     deadline = time.monotonic() + MAX_SECONDS
+    archive_budget = _ArchiveBudget()
     if name == 'mezan_finance_records' and arguments.get('cursor') is not None:
-        return await streamed_records(db,principal,arguments,deadline=deadline)
+        return await streamed_records(db,principal,arguments,deadline=deadline,archive_budget=archive_budget)
     try:
-        async with consistent_state(db, principal, arguments.get("expected_revision"), deadline=deadline) as (state, owner, release):
+        async with consistent_state(db, principal, arguments.get("expected_revision"), deadline=deadline,archive_budget=archive_budget) as (state, owner, release):
             result = await prepare_in_thread(response, state, owner, release, name, arguments)
     except HTTPException as exc:
         capacity = safe_capacity(exc.detail)
-        if (not capacity or capacity['reason'] not in {'paged_root_bytes', 'paged_leaf_count'}
+        if capacity and capacity['reason']=='section_rows' and name=='mezan_finance_records':
+            return await streamed_records(db,principal,arguments,deadline=deadline,archive_budget=archive_budget,fallback_error=exc)
+        if (not capacity or capacity['reason'] not in {'paged_root_bytes', 'paged_leaf_count', 'section_rows'}
                 or name not in {'mezan_finance_manifest', 'mezan_finance_records'}):
             raise
         from .finance_projection import SECTIONS
         selected = set() if name == 'mezan_finance_manifest' else {'.'.join(SECTIONS[arguments['section']])}
         try:
-            async with consistent_state(db, principal, arguments.get('expected_revision'), selected=selected, deadline=deadline) as (state, owner, release):
+            async with consistent_state(db, principal, arguments.get('expected_revision'), selected=selected, deadline=deadline,archive_budget=archive_budget) as (state, owner, release):
                 result = await prepare_in_thread(response, state, owner, release, name, arguments)
         except HTTPException as selected_error:
+            if (capacity['reason']=='section_rows' and isinstance(selected_error.detail,dict)
+                    and selected_error.detail.get('code')=='operational_selected_format_unsupported'):
+                raise exc
             selected_capacity = safe_capacity(selected_error.detail)
             if (name != 'mezan_finance_records' or not selected_capacity
-                    or selected_capacity['reason'] not in {'paged_root_bytes','paged_leaf_count'}):
+                    or selected_capacity['reason'] not in {'paged_root_bytes','paged_leaf_count','section_rows'}):
                 raise
             # Large roots are native immutable BSON. Read only the requested
             # records through their verified leaf ranges, retaining the same
             # admission/deadline/revision fence. This is never a whole-root or
             # whole-state completeness claim.
-            result=await streamed_records(db,principal,arguments,deadline=deadline)
+            result=await streamed_records(db,principal,arguments,deadline=deadline,archive_budget=archive_budget,
+                fallback_error=selected_error if selected_capacity['reason']=='section_rows' else None)
     return result
 
 
-async def streamed_records(db,principal,arguments, *, deadline):
+async def streamed_records(db,principal,arguments, *, deadline,archive_budget=None,fallback_error=None):
     from .finance_stream import page as stream_page
     from operational_balance_archive import ArchiveError
     from operational_financial_activity_runtime import prepare_in_thread
-    async with consistent_state(db,principal,arguments.get('expected_revision'),selected=set(),deadline=deadline) as (state,owner,release):
-        result=await prepare_in_thread(response,state,owner,release,'mezan_finance_manifest',{})
-        result.pop('sections',None)
-        try:
-            result.update(await stream_page(NativeArchiveReads(db,owner,deadline),owner,state,
-                arguments['section'],arguments.get('offset'),arguments.get('limit',25),arguments.get('cursor')))
-        except ArchiveError:
-            fail('archive_record_page_invalid',503)
-        if len(json.dumps(result,ensure_ascii=False,allow_nan=False).encode())>1024*1024:
-            fail('response_capacity',503)
+    archive_budget=archive_budget if archive_budget is not None else _ArchiveBudget()
+    try:
+        async with consistent_state(db,principal,arguments.get('expected_revision'),selected=set(),deadline=deadline,
+                archive_budget=archive_budget) as (state,owner,release):
+            result=await prepare_in_thread(response,state,owner,release,'mezan_finance_manifest',{})
+            result.pop('sections',None)
+            try:
+                result.update(await stream_page(NativeArchiveReads(db,owner,deadline,budget=archive_budget),owner,state,
+                    arguments['section'],arguments.get('offset'),arguments.get('limit',25),arguments.get('cursor')))
+            except ArchiveError:
+                fail('archive_record_page_invalid',503)
+            if len(json.dumps(result,ensure_ascii=False,allow_nan=False).encode())>1024*1024:
+                fail('response_capacity',503)
+    except HTTPException as error:
+        if (fallback_error is not None and isinstance(error.detail,dict) and error.detail.get('code') in {
+                'operational_selected_format_unsupported','finance_mcp_section_requires_full_read'}):
+            raise fallback_error
+        raise
     return result
 
 
@@ -313,11 +329,25 @@ async def bounded_read(collection, query, projection=None, *, deadline):
             raise
 
 
+class _ArchiveBudget:
+    """One request retains its archive admission across native fallbacks."""
+    def __init__(self):
+        self.pages = self.bytes = self.decoded_bytes = 0
+
+
 class NativeArchiveReads:
     """Only exact owner/id find_one calls; no cursors, aggregate or writes."""
-    def __init__(self, db, owner, deadline):
+    def __init__(self, db, owner, deadline, *, budget=None):
         self._db, self.owner, self.deadline = db, owner, deadline
-        self.pages, self.bytes = 0, 0
+        self._budget = budget if budget is not None else _ArchiveBudget()
+
+    @property
+    def pages(self):
+        return self._budget.pages
+
+    @property
+    def bytes(self):
+        return self._budget.bytes
 
     def __getitem__(self, name):
         if name != PAGES:
@@ -331,16 +361,21 @@ class NativeArchiveReads:
                         or not isinstance(query["_id"], str)
                         or not re.fullmatch(r"[0-9a-f]{64}", query["_id"])):
                     fail("query_denied", 403)
-                parent.pages += 1
+                parent._budget.pages += 1
                 if parent.pages > MAX_PAGES:
                     capacity_failure("archive_read_pages", parent.pages, MAX_PAGES)
                 row = await bounded_read(parent._db[PAGES], query, deadline=parent.deadline)
                 from bson import BSON
                 from operational_financial_activity_runtime import prepare_in_thread
                 size = await prepare_in_thread(lambda: len(BSON.encode(row))) if row is not None else 0
-                parent.bytes += size
+                parent._budget.bytes += size
                 if parent.bytes > MAX_BYTES:
                     capacity_failure("archive_read_bytes", parent.bytes, MAX_BYTES)
+                if (isinstance(row,dict) and row.get('kind')=='state_leaf_v1'
+                        and type(row.get('size')) is int and row['size']>0):
+                    parent._budget.decoded_bytes += row['size']
+                    if parent._budget.decoded_bytes > MAX_BYTES:
+                        capacity_failure('archive_read_bytes', parent._budget.decoded_bytes, MAX_BYTES)
                 return row
 
         return Collection()
@@ -386,7 +421,7 @@ def preflight(owner, stored, selected=None):
 
 
 @asynccontextmanager
-async def consistent_state(db, principal, expected_revision=None, *, selected=None, deadline=None):
+async def consistent_state(db, principal, expected_revision=None, *, selected=None, deadline=None,archive_budget=None):
     """Fail fast when busy; never acquire an operational or financial lease."""
     global _busy
     from operational_balance_store import logical_state
@@ -414,7 +449,7 @@ async def consistent_state(db, principal, expected_revision=None, *, selected=No
                     report_roots = await prepare_in_thread(preflight, owner, stored)
                 else:
                     report_roots = await prepare_in_thread(preflight, owner, stored, selected)
-                adapter = NativeArchiveReads(db, owner, deadline)
+                adapter = NativeArchiveReads(db, owner, deadline,budget=archive_budget)
                 try:
                     if selected is None:
                         state = await logical_state(adapter, owner, stored)
@@ -428,7 +463,15 @@ async def consistent_state(db, principal, expected_revision=None, *, selected=No
                 # Projection/serialization is performed before the final fresh fence.
                 yield state, owner, release
                 await authorize(db, principal, deadline=deadline)
-                after = await bounded_read(db[STATES], query, {"revision": 1, "owner_id": 1}, deadline=deadline)
+                fence=dict(query)
+                from operational_state_pages import PAGED
+                from operational_balance_archive import SNAPSHOT
+                if PAGED in stored:
+                    # The native revision normally changes with these values.
+                    # Exact metadata/compatibility matching also rejects a
+                    # replaced root at the same revision, without reloading it.
+                    fence.update({PAGED:stored[PAGED],SNAPSHOT:stored[SNAPSHOT]})
+                after = await bounded_read(db[STATES], fence, {"revision": 1, "owner_id": 1}, deadline=deadline)
                 if not after or type(after.get("revision")) is not int or after["revision"] != revision:
                     fail("revision_changed")
     except TimeoutError:

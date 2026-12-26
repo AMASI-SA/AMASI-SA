@@ -31,6 +31,7 @@ EXPECTED_EVENT_METADATA = {
 # Existing legacy entries remain in the workflow.
 # The two fee-contract test paths extend only reviewed additive metadata from
 # the immutable05b fixtures; no calculator, golden, read-audit or guard change.
+# Owner navigation metadata remains separate from employee-assignable pages.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
@@ -96,6 +97,8 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_inventory_projection_eligibility.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
     "backend/tests/test_web_page_catalog_security.py",
+    "backend/tests/test_web_legacy_page_policy.py",
+    "backend/web_legacy_page_policy.py",
     "backend/tests/test_review_acceptance_requirements.py",
     "backend/tests/test_verify_amasi_ai_mcp.py",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json",
