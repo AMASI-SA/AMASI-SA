@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
+  "status": "R1_UI_SUCCESS_CATALOGUE8_PASS;OFFICIAL_VERIFY_RESULT_UNKNOWN_PREVIEW502;R2_SOURCE_A_PR2579_CI_STARTED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,7 +84,7 @@
       ]
     },
     "release": {
-      "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
+      "state": "R1_UI_SUCCESS_OFFICIAL_VERIFY_UNKNOWN_WORKSPACE502",
       "open": [
         "Separate production merge/publication approval per AGENTS",
         "Verify inactive shared /app guard and resolve visible preexisting Publishing state",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Read result of already-running original verify. If exit0/checks3, verify exact prepared source/deployment/release/frontend and inactive status, then persist proof before native owner report/public catalogue/ChatGPT acceptance. If failure, diagnose original result; keep matching own lease and do not publish/abort/retry concurrently.",
+  "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds. In parallel follow immutable R2 source A/PR2579 native CI and isolated R3 read-only observation fix.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "f34c5eeecdf03c7afaba724908b71833eefe3311",
+  "last_remote_checkpoint": "8ac38421bf13bb6955b41fc04f49fc34c74b2dd1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1598,7 +1598,7 @@
     "prepared_at": "2026-12-26T21:55:36.655955+00:00",
     "native_prepare_exit": 0,
     "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
-    "status_active": "last observed true; pending native verify result",
+    "status_active": "last observed true; current status unknown after workspace502; do not abort/clear",
     "publish_started": true,
     "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
     "critical_file_hashes": {
@@ -1611,7 +1611,7 @@
     },
     "durable_document": "R1-PREPARED-LEASE.json"
   },
-  "live_application_status": "UI explicit success; official verify3 still running; live identity and financial acceptance not yet confirmed",
+  "live_application_status": "New UI publish100th2c2281b succeeded; public8tools contracts passed; official verify3 result unknown because preview workspace returned502. No financial data acceptance yet.",
   "production_deployment": {
     "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
     "project": "salla-analytics",
@@ -1639,13 +1639,107 @@
     },
     "own_prepared_lease_still_active_expected": true,
     "UI_new_explicit_Deployment_Succeeded": false,
-    "official_verify3_executed": "RUNNING_ONE_INVOCATION_RESULT_PENDING",
+    "official_verify3_executed": "ONE_ORIGINAL_INVOCATION_RESULT_UNKNOWN_AFTER_WORKSPACE502",
     "financial_stateful_reports_or_provider_writes": false,
     "do_not_reclick_publish": true,
     "actual_Cloud_build_argv_cwd_or_package_snapshot_order_not_observed": true,
     "durable_document": "R1-PUBLISH-STARTED.json",
     "UI_new_explicit_success": true,
     "UI_explicit_success_literal": "Deployment successful",
-    "durable_latest_document": "R1-UI-SUCCESS-VERIFY-RUNNING.json"
+    "durable_latest_document": "R1-WORKSPACE-502-VERIFY-UNKNOWN.json",
+    "UI_current_published_version": "100th2c2281b"
+  },
+  "R2_current_source_A": {
+    "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+    "state": "FROZEN_SOURCE_A_DRAFT_PR_OPEN_FULL_NATIVE_CI_PENDING",
+    "A": "1631400758e74485c89ef5a46d3e11075ae65686",
+    "tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+    "base_J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "branch": "codex/amasi-ai-management-r2-current-20261227",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2579",
+    "draft": true,
+    "final_net_paths": 9,
+    "functional_code_test_CI_paths": 7,
+    "documentation_paths": 2,
+    "source_native_resolver": "PASS original real-Git resolver returns J; intent net and complete history untouched",
+    "actual_scope_CLI": "PASS original CLI on all9 actual Git diff paths, including paths that could be legacy-allowed",
+    "actual_scope_nul_sha256": "6f10e96e43bedb6f0927fbe169a1253601f2bebd3346a12a18e6cdc5bc6a6030",
+    "independent_final_review_sha256": "fb6f63443635a3f4e65832ead1e3baf0189186563f836a1a444897d395d4829e",
+    "independent_final_manifest_sha256": "2df5ee4c0fd27159e08d6860ba08b39428d3cd6e5c1a59849608b7952f13a606",
+    "scope_repair": "OriginalCLI rejected historical result-doc addition at678. Excluded that unnecessary new source path; kept exact historical result on preserved old12aa remote branch and canonical WIP. No allowlist or guard change.",
+    "historical_result_git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+    "legacy_scope_count": 146,
+    "legacy_scope_hash": "69845f0309a058850d2e21135176dd44c168bb6cfcb5ed7b9ee3e0f829faffd4",
+    "new_suite_reruns_for_docs": 0,
+    "historical_native200": "passed on unchanged runtime/exposure; not new remote-CI evidence",
+    "clean_branch_scope51": "passed separately before later docs-only changes; actual final scopeCLI9 independently passed",
+    "expected_source_CI": {
+      "workflows": 10,
+      "Actions_job_rows": 25,
+      "executing": 21,
+      "original_conditional_skips": 4,
+      "separate_CodeQL_aggregate": 1
+    },
+    "candidate": "Original Frontend build generates release-v5-reviewed-intent-candidate automatically; acceptance and intent-only B wait for all exact-source gates",
+    "agent_ownership": {
+      "shared_memory": "Security Gate, Mezan Release Readiness/candidate, AMASI",
+      "release_checks": "Operational Web/Eligibility,G47,Qoyod,CodeQL,SnapchatSettings/Publication",
+      "accounting_map": "isolated R3 native Snapchat budget observation fix from M",
+      "root": "R1 official verify recovery and actual financial/ChatGPT acceptance"
+    },
+    "R2_intent_B_lease_production_merge_or_publication": false,
+    "worker_ad_authority_or_paid_activation": false,
+    "next_safe_action": "Inspect exact-A original workflow jobs, actual checkout/tree, JUnit/logs and candidate artifact. Preserve source A immutable. Do not create intent B before all gates pass. Source CI has no dependence on R1 preview-workspace recovery."
+  },
+  "R1_public_catalogue": {
+    "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+    "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "command": "python scripts/verify_amasi_ai_mcp.py https://mezansalla.com/api/ai/mcp --finance",
+    "checkout": "mezan-amasi-r1-next-20261226/AMASI-SA at B4",
+    "exit_code": 0,
+    "stdout": "PASS 8 selected tool descriptors, scopes and effects",
+    "bearer_used": false,
+    "financial_data_calls": false,
+    "financial_accuracy_verified": false,
+    "names": [
+      "mezan_product_profitability",
+      "mezan_order_profitability",
+      "mezan_business_profitability",
+      "mezan_campaign_profitability",
+      "mezan_inventory_availability",
+      "mezan_ads_budget_monitor",
+      "mezan_ads_decision_dashboard",
+      "mezan_ai_executive_dashboard"
+    ],
+    "ChatGPT_settings_path": "/settings/plugins-settings/plugin_asdk_app_6b11ed3be9948191a95fed88e450b854",
+    "actual_UI": "Existing Mezan account connected; correct endpoint; native button تحديث الأدوات observed and clicked once. Button later re-enabled without visible error; no explicit success toast was observed.",
+    "client_permission_scope_changed": false,
+    "OAuth_grant_or_binding_changed": false,
+    "plugin_package_uploaded": false,
+    "current_Codex_native_tool_inventory": "Existing55-tool inventory still has zero ofnew8; this is not proof of updated ChatGPT inventory/data acceptance.",
+    "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials."
+  },
+  "R1_official_verification_workspace": {
+    "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+    "state": "PREVIEW_WORKSPACE_502_OFFICIAL_VERIFY_RESULT_UNKNOWN",
+    "workspace_host": "vscode-f5e6b93a-68a2-4155-84ad-e55b4fa936d3.preview.emergentagent.com",
+    "observed_UI": "Disconnected. Attempting to reconnect. Reload Window clicked once, then Cloudflare Bad gateway Error code502; Host Error; browser andCloudflareworking.",
+    "Cloudflare_response_time_utc": "2026-12-26 22:28:41 UTC",
+    "own_Emergent_Code_panel": "loading without workspace access",
+    "verify_last_known_process": {
+      "pid": 63088,
+      "state": "S",
+      "elapsed_seconds": 564.8,
+      "stdout_file_exists": false,
+      "stderr_file_exists": false
+    },
+    "verify_result": "UNKNOWN; process may still run or may have completed; must inspect original result files on recovery before any retry",
+    "last_observed_lease": "own active M8fc7/source9feab/rg5-dbcc; no result/statusinactive observed",
+    "UI_success_observed": true,
+    "UI_newer_finished": "Dec27 01:11AM Riyadh",
+    "UI_current_version_observed": "100th publish2c2281b; prior99th6de77dc",
+    "duplicate_verify_publish_or_lease_abort": false,
+    "financial_stateful_reports_or_provider_writes": false,
+    "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds."
   }
 }

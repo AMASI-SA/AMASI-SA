@@ -1,0 +1,25 @@
+{
+  "head": "c232ad9541017c77d39de5808678971488445f28",
+  "started_utc": "2026-12-26T21:16:21.661740+00:00",
+  "completed_utc": "2026-12-26T21:17:20.150417+00:00",
+  "exit_code": 0,
+  "counts": {
+    "tests": 200,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testcase_nodes": 200,
+  "files": [
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+    "backend/tests/test_amasi_ai_scope_profile.py"
+  ],
+  "junit_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+  "log_sha256": "2f5d0b5e7a6b0441b9aba27c460780862f39e4832e07845a3e65b1180047780c",
+  "local_disposable_loopback_Mongo_and_mock_transport_only": true,
+  "app_or_production_or_provider_writes": false
+}

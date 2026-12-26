@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+  "state": "PREVIEW_WORKSPACE_502_OFFICIAL_VERIFY_RESULT_UNKNOWN",
+  "workspace_host": "vscode-f5e6b93a-68a2-4155-84ad-e55b4fa936d3.preview.emergentagent.com",
+  "observed_UI": "Disconnected. Attempting to reconnect. Reload Window clicked once, then Cloudflare Bad gateway Error code502; Host Error; browser andCloudflareworking.",
+  "Cloudflare_response_time_utc": "2026-12-26 22:28:41 UTC",
+  "own_Emergent_Code_panel": "loading without workspace access",
+  "verify_last_known_process": {
+    "pid": 63088,
+    "state": "S",
+    "elapsed_seconds": 564.8,
+    "stdout_file_exists": false,
+    "stderr_file_exists": false
+  },
+  "verify_result": "UNKNOWN; process may still run or may have completed; must inspect original result files on recovery before any retry",
+  "last_observed_lease": "own active M8fc7/source9feab/rg5-dbcc; no result/statusinactive observed",
+  "UI_success_observed": true,
+  "UI_newer_finished": "Dec27 01:11AM Riyadh",
+  "UI_current_version_observed": "100th publish2c2281b; prior99th6de77dc",
+  "duplicate_verify_publish_or_lease_abort": false,
+  "financial_stateful_reports_or_provider_writes": false,
+  "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds."
+}

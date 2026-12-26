@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-26T22:26:45.738524+00:00",
+  "head": "1631400758e74485c89ef5a46d3e11075ae65686",
+  "mode": "green",
+  "actual_git_diff_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/mezan_ai_ads_exposure_evidence.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "path_count": 9,
+  "paths_nul_sha256": "6f10e96e43bedb6f0927fbe169a1253601f2bebd3346a12a18e6cdc5bc6a6030",
+  "original_CLI_exit": 0,
+  "stdout": "{\"ok\": true, \"profile\": \"amasi-ai-management-20261226\", \"validated_paths\": 9}\n",
+  "stderr": "",
+  "all_paths_checked_even_if_legacy_allowed": true,
+  "source_gate_changed": false,
+  "test_double_or_filesystem_override": false
+}

@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+  "endpoint": "https://mezansalla.com/api/ai/mcp",
+  "command": "python scripts/verify_amasi_ai_mcp.py https://mezansalla.com/api/ai/mcp --finance",
+  "checkout": "mezan-amasi-r1-next-20261226/AMASI-SA at B4",
+  "exit_code": 0,
+  "stdout": "PASS 8 selected tool descriptors, scopes and effects",
+  "bearer_used": false,
+  "financial_data_calls": false,
+  "financial_accuracy_verified": false,
+  "names": [
+    "mezan_product_profitability",
+    "mezan_order_profitability",
+    "mezan_business_profitability",
+    "mezan_campaign_profitability",
+    "mezan_inventory_availability",
+    "mezan_ads_budget_monitor",
+    "mezan_ads_decision_dashboard",
+    "mezan_ai_executive_dashboard"
+  ],
+  "ChatGPT_settings_path": "/settings/plugins-settings/plugin_asdk_app_6b11ed3be9948191a95fed88e450b854",
+  "actual_UI": "Existing Mezan account connected; correct endpoint; native button تحديث الأدوات observed and clicked once. Button later re-enabled without visible error; no explicit success toast was observed.",
+  "client_permission_scope_changed": false,
+  "OAuth_grant_or_binding_changed": false,
+  "plugin_package_uploaded": false,
+  "current_Codex_native_tool_inventory": "Existing55-tool inventory still has zero ofnew8; this is not proof of updated ChatGPT inventory/data acceptance.",
+  "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials."
+}

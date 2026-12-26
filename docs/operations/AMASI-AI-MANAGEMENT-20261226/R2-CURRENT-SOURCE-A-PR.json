@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+  "state": "FROZEN_SOURCE_A_DRAFT_PR_OPEN_FULL_NATIVE_CI_PENDING",
+  "A": "1631400758e74485c89ef5a46d3e11075ae65686",
+  "tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+  "base_J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "branch": "codex/amasi-ai-management-r2-current-20261227",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2579",
+  "draft": true,
+  "final_net_paths": 9,
+  "functional_code_test_CI_paths": 7,
+  "documentation_paths": 2,
+  "source_native_resolver": "PASS original real-Git resolver returns J; intent net and complete history untouched",
+  "actual_scope_CLI": "PASS original CLI on all9 actual Git diff paths, including paths that could be legacy-allowed",
+  "actual_scope_nul_sha256": "6f10e96e43bedb6f0927fbe169a1253601f2bebd3346a12a18e6cdc5bc6a6030",
+  "independent_final_review_sha256": "fb6f63443635a3f4e65832ead1e3baf0189186563f836a1a444897d395d4829e",
+  "independent_final_manifest_sha256": "2df5ee4c0fd27159e08d6860ba08b39428d3cd6e5c1a59849608b7952f13a606",
+  "scope_repair": "OriginalCLI rejected historical result-doc addition at678. Excluded that unnecessary new source path; kept exact historical result on preserved old12aa remote branch and canonical WIP. No allowlist or guard change.",
+  "historical_result_git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+  "legacy_scope_count": 146,
+  "legacy_scope_hash": "69845f0309a058850d2e21135176dd44c168bb6cfcb5ed7b9ee3e0f829faffd4",
+  "new_suite_reruns_for_docs": 0,
+  "historical_native200": "passed on unchanged runtime/exposure; not new remote-CI evidence",
+  "clean_branch_scope51": "passed separately before later docs-only changes; actual final scopeCLI9 independently passed",
+  "expected_source_CI": {
+    "workflows": 10,
+    "Actions_job_rows": 25,
+    "executing": 21,
+    "original_conditional_skips": 4,
+    "separate_CodeQL_aggregate": 1
+  },
+  "candidate": "Original Frontend build generates release-v5-reviewed-intent-candidate automatically; acceptance and intent-only B wait for all exact-source gates",
+  "agent_ownership": {
+    "shared_memory": "Security Gate, Mezan Release Readiness/candidate, AMASI",
+    "release_checks": "Operational Web/Eligibility,G47,Qoyod,CodeQL,SnapchatSettings/Publication",
+    "accounting_map": "isolated R3 native Snapchat budget observation fix from M",
+    "root": "R1 official verify recovery and actual financial/ChatGPT acceptance"
+  },
+  "R2_intent_B_lease_production_merge_or_publication": false,
+  "worker_ad_authority_or_paid_activation": false,
+  "next_safe_action": "Inspect exact-A original workflow jobs, actual checkout/tree, JUnit/logs and candidate artifact. Preserve source A immutable. Do not create intent B before all gates pass. Source CI has no dependence on R1 preview-workspace recovery."
+}
