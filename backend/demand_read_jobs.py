@@ -196,9 +196,12 @@ async def execute_claim(db, key, token, generation, *, builder=None, authorize=N
             return False
         await checkpoint()
         stamp = time.monotonic()
+        from operational_finance_native_export import begin_capture,capture_scope,publish_capture
+        finance_capture=await begin_capture(db,spec,generation=row['generation'],started_at=row['started_at'])
         try:
             with capture(metrics, enabled=spec["owner_id"] == spec["actor_id"]):
-                result = await builder(db, spec, checkpoint)
+                with capture_scope(finance_capture):
+                    result = await builder(db, spec, checkpoint)
         finally:
             metrics["build_ms"] = (time.monotonic() - stamp) * 1000
         await checkpoint()
@@ -226,6 +229,11 @@ async def execute_claim(db, key, token, generation, *, builder=None, authorize=N
         async with await db.client.start_session() as session:
             await session.with_transaction(publish, read_concern=ReadConcern("snapshot"),
                                            write_concern=WriteConcern("majority", j=True))
+        # Reuse a compact canonical report only after this native display job
+        # published successfully. Optional export cannot queue work or fail the
+        # ordinary report, and owns no accounting/provider mutation capability.
+        with suppress(Exception):
+            await publish_capture(db,finance_capture)
         metrics["outcome"] = "ready"
         return True
     except DemandExpired:

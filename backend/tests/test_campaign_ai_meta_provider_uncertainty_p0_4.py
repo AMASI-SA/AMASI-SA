@@ -47,6 +47,12 @@ class _Client:
 
 
 async def _prepare_meta_test(monkeypatch, client):
+    from mezan_mcp import ai_ads_authority
+    async def no_shared_owner_policy(*args, **kwargs):
+        return None
+    # These are transport-outcome unit tests; shared admission has separate real
+    # Mongo tests. The previous database stub is intentionally only object().
+    monkeypatch.setattr(ai_ads_authority, "_load", no_shared_owner_policy)
     async def preflight(*args, **kwargs):
         return {}
     async def accounting_complete(*args, **kwargs):

@@ -50,7 +50,6 @@ def order_facts(order, costs, settings, configs, status_category):
     from marketing_report_costs import allocate
     from order_cost_authority import order_items
     from order_currency import order_amount_to_sar, order_total_sar
-    from order_profitability_summary import single_order_costs
     from mezan_attribution_ledger_sync import profit_facts_from_order
     from mezan_attribution_order_ledger import _order_key
 
@@ -61,14 +60,30 @@ def order_facts(order, costs, settings, configs, status_category):
     if tax is not None and (tax < 0 or revenue is None or tax > revenue):
         tax = None
     ex_vat = _difference(revenue, tax)
-    direct = single_order_costs(order, settings, configs)
-    # Keep the native negotiated shipping policy, but distinguish it from invoice evidence.
-    shipping, fees = direct["shipping_cost_sar"], direct["payment_fees_sar"]
+    saved_ads = profit_facts_from_order(order) or {}
+    bound_fact = number(saved_ads.get("revenue_sar")) == number(revenue) and revenue is not None
+    # Native current shipping/payment settings are estimates, not proof of a
+    # historical charge. Only persisted order financial facts or actual fees
+    # may support a historical contribution or acquisition ceiling.
+    shipping = number(saved_ads.get("shipping_sar")) if bound_fact else None
+    fees = number(order.get("actual_payment_fee")) if order.get("payment_fee_status") == "actual" else (
+        number(saved_ads.get("fees_sar")) if bound_fact else None)
+    if shipping is not None and shipping < 0:
+        shipping = None
+    if fees is not None and fees < 0:
+        fees = None
+    direct = {"shipping_cost_source": "saved_order_financial_fact" if shipping is not None else "historical_charge_unproven",
+        "payment_fee_source": "actual" if order.get("payment_fee_status") == "actual" and fees is not None else "saved_order_financial_fact" if fees is not None else "historical_charge_unproven"}
+    native_fact = next((value for value in (order.get("mezan_profit"), order.get("profit_facts"), order.get("profit"))
+        if isinstance(value, dict) and (value.get("known") is True or value.get("profit_accounting_known") is True)
+        and number(value.get("revenue_sar")) == number(revenue)), {})
+    direct_opex = number(native_fact.get("direct_operating_expenses_sar")) if bound_fact and native_fact.get("direct_operating_expenses_complete") is True else None
+    if direct_opex is not None and direct_opex < 0:
+        direct_opex = None
     adjusted = status_category in {"cancelled", "refunded"} or any(
         (number(order.get(field)) or Decimal(0)) > 0 for field in
         ("actual_refund_amount", "actual_partial_refund_amount", "pending_refund_amount"))
     confirmed = status_category == "confirmed" and not adjusted
-    saved_ads = profit_facts_from_order(order) or {}
     advertising = number(saved_ads.get("allocated_ad_spend_sar"))
     if number(saved_ads.get("revenue_sar")) != number(revenue) or advertising is not None and advertising < 0:
         advertising = None
@@ -86,6 +101,7 @@ def order_facts(order, costs, settings, configs, status_category):
         return allocate(value, weights) if allocation_known else [None] * len(items)
     revenues, taxes = allocated(revenue), allocated(tax)
     shipping_parts, fee_parts, ad_parts = allocated(shipping), allocated(fees), allocated(advertising)
+    opex_parts = allocated(direct_opex)
     customer_shipping = first_number(order, "raw_by_source.salla_direct.amounts.shipping", "customer_shipping_amount")
     customer_shipping = order_amount_to_sar(customer_shipping, order)
     shipping_paid_parts = allocated(customer_shipping)
@@ -95,10 +111,11 @@ def order_facts(order, costs, settings, configs, status_category):
     for index, item in enumerate(items):
         cost = costs[index] if index < len(costs) else {}
         available = (cost.get("historical_cost_verified") is True and cost.get("mezan_cost_complete") is True
-                     and cost.get("calculation_cost_available") is True and number(cost.get("line_total")) is not None)
+                     and cost.get("calculation_cost_available") is True and number(cost.get("line_total")) is not None
+                     and number(cost["line_total"]) >= 0 and cost.get("cost_stage") == "actual")
         cost_total = money(cost["line_total"]) if available else None
         line_net = _difference(revenues[index], taxes[index])
-        line_execution = total([{"v": shipping_parts[index]}, {"v": fee_parts[index]}], "v")
+        line_execution = total([{"v": shipping_parts[index]}, {"v": fee_parts[index]}, {"v": opex_parts[index]}], "v")
         profit = (money(number(line_net) - number(cost_total) - number(line_execution))
                   if confirmed and all(number(v) is not None for v in (line_net, cost_total, line_execution)) else None)
         q = number(item.get("quantity"))
@@ -115,6 +132,8 @@ def order_facts(order, costs, settings, configs, status_category):
             "customization_cost_sar": money(cost.get("selected_options_total")) if available else None,
             "packaging_cost_sar": _packaging(cost) if available else None,
             "product_cost_sar": cost_total, "shipping_cost_sar": shipping_parts[index],
+            "historical_expected_product_cost_sar": money(cost.get("line_total")) if cost.get("historical_cost_verified") is True and cost.get("cost_stage") == "expected" else None,
+            "direct_operating_expenses_sar": opex_parts[index],
             "customer_shipping_sar": shipping_paid_parts[index], "payment_fees_sar": fee_parts[index],
             "discount_sar": discounts[index], "advertising_cost_sar": money(ad_parts[index]),
             "profit_before_ads_sar": profit, "profit_after_ads_sar": _difference(profit, ad_parts[index]),
@@ -124,12 +143,18 @@ def order_facts(order, costs, settings, configs, status_category):
             "missing_cost_reasons": sorted(set(cost.get("missing_cost_reasons") or []) | (
                 {"historical_mezan_cost_unproven"} if not available else set()))})
     product_cost = total(result, "product_cost_sar") if result else None
-    execution = total([{"v": shipping}, {"v": fees}], "v")
+    execution = total([{"v": shipping}, {"v": fees}, {"v": direct_opex}], "v")
     before = (money(number(ex_vat) - number(product_cost) - number(execution))
               if confirmed and all(number(v) is not None for v in (ex_vat, product_cost, execution)) else None)
     reasons = {reason for row in result for reason in row["missing_cost_reasons"]}
     if tax is None:
         reasons.add("sales_vat_missing")
+    if shipping is None:
+        reasons.add("historical_shipping_charge_unproven")
+    if fees is None:
+        reasons.add("historical_payment_fee_unproven")
+    if direct_opex is None:
+        reasons.add("direct_operating_expense_coverage_unproven")
     if not allocation_known:
         reasons.add("native_line_amounts_missing")
     if adjusted:
@@ -141,6 +166,7 @@ def order_facts(order, costs, settings, configs, status_category):
         "revenue_sar": money(revenue), "revenue_ex_vat_sar": ex_vat, "sales_vat_sar": money(tax),
         "product_cost_sar": product_cost, "execution_cost_sar": execution,
         "shipping_cost_sar": money(shipping), "payment_fees_sar": money(fees),
+        "direct_operating_expenses_sar": money(direct_opex),
         "advertising_cost_sar": money(advertising), "profit_before_ads_sar": before,
         "profit_after_ads_sar": _difference(before, advertising), "products": result,
         "complete": before is not None, "missing_data": sorted(reasons),
@@ -198,7 +224,7 @@ def product_summary(facts, arguments):
             "refunded_orders": len({fact["order_key"] for fact, row in entries if fact["status_category"] == "refunded" or "refund_cost_reconciliation_required" in fact["missing_data"]}),
             **{key: total(confirmed, key) if confirmed else None for key in ("revenue_sar", "revenue_ex_vat_sar", "supplier_cost_sar",
                 "product_resources_cost_sar", "customization_cost_sar", "packaging_cost_sar", "product_cost_sar", "shipping_cost_sar",
-                "customer_shipping_sar", "payment_fees_sar", "discount_sar", "advertising_cost_sar", "profit_after_ads_sar")},
+                "customer_shipping_sar", "payment_fees_sar", "discount_sar", "advertising_cost_sar", "profit_after_ads_sar", "direct_operating_expenses_sar", "historical_expected_product_cost_sar")},
             "sale_price_after_tax_sar": _weighted_price(confirmed, "sale_price_after_tax_sar"),
             "sale_price_before_tax_sar": _weighted_price(confirmed, "sale_price_before_tax_sar"),
             "profit_before_ads_sar": before, "known_profit_before_ads_subtotal_sar": known_total(confirmed, "profit_before_ads_sar"),
@@ -207,7 +233,7 @@ def product_summary(facts, arguments):
             "target_cpa_sar": money(max(Decimal(0), number(cpa) - desired)) if cpa is not None and desired is not None else None,
             "requested_profit_feasible": number(cpa) >= desired if cpa is not None and desired is not None else None,
             "break_even_roas": money(number(revenue) / number(before)) if before is not None and before > 0 and revenue is not None else None,
-            "direct_operating_expenses_sar": None, "direct_expenses_allocation": "unlinked_expenses_not_allocated_to_products",
+            "direct_expenses_allocation": "explicit_complete_native_order_facts_only;shared_expenses_not_allocated",
             "cost_stages": sorted({row["cost_stage"] for fact, row in entries if row.get("cost_stage")}),
             "cost_authorities": sorted({row["cost_authority"] for fact, row in entries if row.get("cost_authority")}),
             "complete": bool(confirmed) and before is not None,

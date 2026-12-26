@@ -205,6 +205,9 @@ async def preview_meta_mutation(
         "provider_write_state": "not_attempted",
         "provider_write_uncertain": False,
     }
+    from mezan_mcp.ai_ads_authority import request_is_ai
+    if request_is_ai(user_id):
+        document["server_ai_origin"] = True
     try:
         await db[COLLECTION].insert_one(document)
     except Exception:  # noqa: BLE001
@@ -227,6 +230,14 @@ async def execute_meta_proposal(db: Any, user_id: str, proposal_id: str) -> dict
         return _public_proposal(proposal)
     if proposal.get("status") != "previewed":
         raise HTTPException(status_code=409, detail={"code": "meta_proposal_not_executable"})
+    from mezan_mcp.ai_ads_authority import enforce_native_dispatch
+    shared_operation = {key: proposal.get(key) for key in ("account_id", "entity_id", "entity_type", "action", "planned")}
+    shared_preflight = await enforce_native_dispatch(db, user_id, platform="meta", proposal_id=proposal_id,
+        operation=shared_operation, automated=proposal.get("server_ai_origin") is True, phase="preflight")
+    if shared_preflight.get("required") is True and proposal["action"] == "clone_campaign":
+        # The native clone flow issues a second, dynamic child rename. It has no
+        # separate durable AI step/receipt binding yet; refuse before creation.
+        raise HTTPException(409, {"code": "ai_ads_multistep_native_binding_required"})
 
     readiness = await inspect_meta_management_readiness(db, user_id)
     ready_accounts = {
@@ -259,6 +270,8 @@ async def execute_meta_proposal(db: Any, user_id: str, proposal_id: str) -> dict
     access_token = await _credential(db, user_id, _now())
     try:
         async with httpx.AsyncClient(timeout=25.0) as client:
+            await enforce_native_dispatch(db, user_id, platform="meta", proposal_id=proposal_id,
+                operation=shared_operation, automated=proposal.get("server_ai_origin") is True)
             if proposal["action"] == "clone_campaign":
                 response = await client.post(
                     f"{meta_graph_base()}/{proposal['entity_id']}/copies",
@@ -305,6 +318,8 @@ async def execute_meta_proposal(db: Any, user_id: str, proposal_id: str) -> dict
                 )
                 if not copied_id:
                     raise RuntimeError("meta_clone_missing_campaign_id")
+                await enforce_native_dispatch(db, user_id, platform="meta", proposal_id=proposal_id,
+                    operation=shared_operation, automated=proposal.get("server_ai_origin") is True)
                 rename_response = await client.post(
                     f"{meta_graph_base()}/{copied_id}",
                     data={

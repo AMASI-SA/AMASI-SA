@@ -9,12 +9,12 @@ from mezan_mcp.ads_decision_profit import order_facts, product_summary
 from tests.test_mezan_mcp_finance_read import h, mongo_uri  # real disposable Mongo/OAuth harness
 
 
-def test_six_tools_inherit_finance_read_scope(monkeypatch):
+def test_eight_tools_inherit_finance_read_scope(monkeypatch):
     from mezan_mcp.gateway import tool_descriptors
     monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
     tools = {tool["name"]: tool for tool in tool_descriptors()}
     assert decision.NAMES <= tools.keys()
-    assert len(decision.NAMES) == 6
+    assert len(decision.NAMES) == 8
     for name in decision.NAMES:
         assert tools[name]["annotations"]["readOnlyHint"] is True
         assert tools[name]["annotations"]["destructiveHint"] is False
@@ -39,6 +39,9 @@ def source_order(**changes):
         "currency": "SAR", "original_currency": "SAR", "total_amount": 345,
         "total_amount_sar": 345, "tax": 45, "discount": 15,
         "payment_fee_status": "actual", "actual_payment_fee": 6,
+        "profit_facts": {"known": True, "revenue_sar": 345, "net_profit_sar": 147,
+            "shipping_sar": 12, "fees_sar": 6, "direct_operating_expenses_complete": True,
+            "direct_operating_expenses_sar": 0, "source_contract": "mezan_order_profit_fact"},
         "shipping_cost": 12, "raw_by_source": {"salla_direct": {"amounts": {"shipping": {"amount": 0}}}},
         "products": [{"id": "line-1", "product_id": "p1", "sku": "AMS11509", "variant_id": "small", "quantity": 2, "total_price": 230},
                      {"id": "line-2", "product_id": "p2", "sku": "AMS13367", "quantity": 1, "total_price": 115}],
@@ -98,6 +101,51 @@ def test_advertising_allocation_must_match_current_order_revenue():
     assert fact["profit_after_ads_sar"] is None
 
 
+def test_today_shipping_and_payment_settings_never_reprice_historical_orders():
+    fact = order_facts(source_order(profit_facts=None, payment_fee_status=None, shipping_company="Carrier"),
+        costs(), {"payment_methods": [{"name": "card", "fee_percent": 0}]}, {"Carrier": {"cost_per_order": 0}}, "confirmed")
+    assert fact["shipping_cost_sar"] is None
+    assert fact["payment_fees_sar"] is None
+    assert fact["profit_before_ads_sar"] is None
+    assert product_summary([fact], {})[0]["break_even_cpa_sar"] is None
+
+
+def test_expected_historical_supplier_cost_is_not_realized_profit():
+    expected = costs()
+    expected[0]["cost_stage"] = "expected"
+    fact = order_facts(source_order(), expected, {}, {}, "confirmed")
+    row = product_summary([fact], {"sku": "AMS11509"})[0]
+    assert row["historical_expected_product_cost_sar"] == 90
+    assert row["product_cost_sar"] is None
+    assert row["profit_before_ads_sar"] is None and row["break_even_cpa_sar"] is None
+    assert row["complete"] is False
+
+
+def test_unlinked_direct_operating_expense_cannot_be_silently_zero():
+    order = source_order()
+    order["profit_facts"].pop("direct_operating_expenses_complete")
+    fact = order_facts(order, costs(), {}, {}, "confirmed")
+    assert fact["direct_operating_expenses_sar"] is None
+    assert fact["profit_before_ads_sar"] is None
+    assert product_summary([fact], {})[0]["break_even_cpa_sar"] is None
+
+
+def test_scale_candidates_require_all_account_and_variant_stock_proof():
+    from mezan_mcp.ads_decision_reports import scale_readiness
+    campaigns = {"complete": True, "items": [{"complete": True, "eligible_to_scale": True, "campaign_id": "c",
+        "purchased_products": [{"product_id": "p1", "variant_id": "small", "quantity": 2}]}]}
+    inventory = {"snapshot_complete": True, "items": [{"product_id": "p1", "variant_id": "small", "available": 5,
+        "complete": True, "made_to_order": False}]}
+    budget = {"complete": True, "remaining_sar": 1000, "alerts": [], "budgets": {"complete": True, "items": [{"current": True}]}}
+    products = [{"salla_product_id": "p1", "mezan_product_id": "mpv2_p1"}]
+    assert scale_readiness(campaigns, inventory, budget, products)[0]["campaign_id"] == "c"
+    inventory["items"][0]["variant_id"] = "large"
+    assert scale_readiness(campaigns, inventory, budget, products) == []
+    inventory["items"][0]["variant_id"] = "small"
+    budget["complete"] = False
+    assert scale_readiness(campaigns, inventory, budget, products) == []
+
+
 def test_break_even_and_target_cpa_use_order_count_not_quantity():
     fact = order_facts(source_order(), costs(), {}, {}, "confirmed")
     row = product_summary([fact], {"sku": "AMS11509", "target_profit_per_order_sar": 20})[0]
@@ -106,6 +154,14 @@ def test_break_even_and_target_cpa_use_order_count_not_quantity():
     assert row["break_even_cpa_sar"] == 98
     assert row["target_cpa_sar"] == 78
     assert row["profit_after_ads_sar"] is None
+
+
+def test_product_id_alias_does_not_expose_other_products_in_same_basket():
+    fact = order_facts(source_order(), costs(), {}, {}, "confirmed")
+    rows = decision.product_rows([fact], {"product_id": "mpv2_p1"}, [
+        {"salla_product_id": "p1", "mezan_product_id": "mpv2_p1", "sku": "AMS11509"}])
+    assert [row["product_id"] for row in rows] == ["p1"]
+    assert rows[0]["profit_before_ads_sar"] == 98
 
 
 @pytest.mark.asyncio
@@ -123,7 +179,6 @@ async def test_product_tool_real_cost_authority_and_no_source_writes(h):
             "order_item_id": item["id"], "product_id": item["product_id"], "quantity": item["quantity"],
             "line_fingerprint": line_fingerprint(item), "cost": cost})
     before = sorted(await h.db.list_collection_names())
-    response = await h.call("unused")  # exercise harness separately from new direct tool call
     import httpx
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as client:
         response = (await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"},
@@ -155,3 +210,7 @@ async def test_read_database_rejects_mutation_cross_tenant_and_write_pipelines(h
         await db["unified_orders"].update_one({}, {"$set": {"total_amount": 0}})
     with pytest.raises(HTTPException):
         db["unified_orders"].aggregate([{"$match": {"user_id": h.identity.tenant_id}}, {"$merge": "unified_orders"}])
+    await h.db.operating_rentals.insert_many([{"user_id": h.identity.tenant_id, "annual_amount": 100} for _ in range(3)])
+    with pytest.raises(HTTPException) as overflow:
+        await db["operating_rentals"].find({"user_id": h.identity.tenant_id}).to_list(2)
+    assert overflow.value.detail["code"] == "finance_mcp_decision_native_source_rows_truncated"

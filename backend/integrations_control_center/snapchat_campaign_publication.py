@@ -6,6 +6,7 @@ parent approval, stable child identities, and fresh current-inventory proof.
 from __future__ import annotations
 
 import asyncio
+from contextlib import nullcontext
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -311,6 +312,9 @@ def _public(row: dict[str, Any], token: str | None = None) -> dict[str, Any]:
 
 async def _save(db: Any, row: dict[str, Any], values: dict[str, Any]) -> dict[str, Any]:
     values = {**values, "revision": row["revision"] + 1, "updated_at": media._iso()}
+    from mezan_mcp.ai_ads_authority import request_is_ai
+    if request_is_ai(row["user_id"]):
+        values["server_ai_origin"] = True
     if values.get("status") == "approved":
         values["approval_revision"] = values["revision"]
     raw_event = values.get("last_event") or {}
@@ -416,9 +420,11 @@ def _request_values(payload: PublicationInput) -> dict[str, Any]:
 
 def _new_document(user_id: str, publication_id: str, request: dict[str, Any],
         plan: dict[str, Any], *, token: str | None) -> dict[str, Any]:
+    from mezan_mcp.ai_ads_authority import request_is_ai
     at = media._now()
     state = "previewed" if token else "draft"
     return {"_id": publication_id, "publication_id": publication_id, "user_id": user_id,
+        **({"server_ai_origin": True} if request_is_ai(user_id) else {}),
         "account_id": plan["account_id"], "request_fingerprint": _hash(request),
         "plan": plan, "plan_fingerprint": _hash(plan), "status": state, "revision": 1,
         "current_step": 0, "lease_token": None, "confirm_token_hash": _hash(token) if token else None,
@@ -1013,8 +1019,10 @@ async def run_publication(db: Any, user_id: str, publication_id: str) -> dict[st
                     steps[index]["execution_requested"] = True
                     row = await _save(db, row, {"steps": steps,
                         "last_event": {"event": "child_execution_requested", "step": index}})
-                    child = await management.execute_snapchat_management_proposal(db, user_id, user_id,
-                        child["proposal_id"], publication_worker_claim=row["lease_token"])
+                    from mezan_mcp.ai_ads_authority import mcp_ai_origin
+                    with mcp_ai_origin(user_id) if row.get("server_ai_origin") is True else nullcontext():
+                        child = await management.execute_snapchat_management_proposal(db, user_id, user_id,
+                            child["proposal_id"], publication_worker_claim=row["lease_token"])
                 child = await _child(db, row, index)
                 if not child:
                     raise _fail("child_parent_binding_failed")

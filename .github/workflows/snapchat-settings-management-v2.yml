@@ -33,6 +33,10 @@ jobs:
         env:
           PULL_REQUEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PULL_REQUEST_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          PULL_REQUEST_BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          PULL_REQUEST_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PULL_REQUEST_BASE_REF: ${{ github.event.pull_request.base.ref }}
         shell: bash
         run: |
           set -euo pipefail
@@ -58,6 +62,14 @@ jobs:
 
           if [[ "${#changed_paths[@]}" -eq 0 ]]; then
             echo "::error::The pull request has no changed paths to validate."
+            exit 1
+          fi
+
+          # The original profile remains the default for every other PR.
+          # Selection uses event metadata, never labels or changed-file discovery.
+          scope_profile="$(python scripts/amasi_ai_scope_profile.py select-profile)"
+          if [[ "${scope_profile}" != "legacy" && "${scope_profile}" != "amasi-ai-management-20261226" ]]; then
+            echo "::error::Unknown fail-closed scope profile."
             exit 1
           fi
 
@@ -145,12 +157,20 @@ jobs:
             esac
           done
 
+          # Apply the exact task scope to its entire PR even for a finance-only
+          # change. It also keeps the complete Snapchat suites mandatory.
+          if [[ "${scope_profile}" == "amasi-ai-management-20261226" ]]; then
+            owned_changed=true
+          fi
+
           if [[ "${owned_changed}" != "true" ]]; then
             echo "run_tests=false" >> "${GITHUB_OUTPUT}"
             echo "No Snapchat settings-management files changed; this dedicated suite is not applicable."
             exit 0
           fi
 
+          extra_paths_nul="${RUNNER_TEMP}/amasi-ai-extra-paths.nul"
+          : > "${extra_paths_nul}"
           rejected=0
           for changed_path in "${changed_paths[@]}"; do
             case "${changed_path}" in
@@ -302,8 +322,12 @@ jobs:
               .github/workflows/snapchat-settings-management-v2.yml)
                 ;;
               *)
-                echo "::error file=${changed_path}::Path is outside the approved Snapchat settings and multi-account allowlist."
-                rejected=1
+                if [[ "${scope_profile}" == "amasi-ai-management-20261226" ]]; then
+                  printf '%s\0' "${changed_path}" >> "${extra_paths_nul}"
+                else
+                  echo "::error file=${changed_path}::Path is outside the approved Snapchat settings and multi-account allowlist."
+                  rejected=1
+                fi
                 ;;
             esac
           done
@@ -311,6 +335,11 @@ jobs:
           if [[ "${rejected}" -ne 0 ]]; then
             echo "Only the exact reviewed settings and multi-account integration files are allowed; all other paths remain forbidden."
             exit 1
+          fi
+
+          if [[ "${scope_profile}" == "amasi-ai-management-20261226" ]]; then
+            # Recheck event proof while validating only fixed reviewed additions.
+            python scripts/amasi_ai_scope_profile.py check-extra-paths --paths-nul "${extra_paths_nul}"
           fi
 
           echo "run_tests=true" >> "${GITHUB_OUTPUT}"

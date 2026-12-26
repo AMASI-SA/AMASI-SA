@@ -1,0 +1,89 @@
+name: AMASI AI management contracts
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - backend/mezan_mcp/**
+      - backend/mezan_ai_team_runtime.py
+      - backend/ai_management_routes.py
+      - backend/operational_finance_native_export.py
+      - backend/operational_finance_read_model.py
+      - backend/operational_financial_activity_runtime.py
+      - backend/operational_financial_position_core.py
+      - backend/operational_inventory_projection.py
+      - backend/demand_read_jobs.py
+      - backend/integrations_control_center/*management.py
+      - backend/integrations_control_center/snapchat_campaign_publication.py
+      - backend/campaign_ai_monitor_legacy.py
+      - backend/tests/test_mezan_mcp_*.py
+      - backend/tests/test_mezan_ai_*.py
+      - backend/tests/test_ai_management_routes.py
+      - frontend/src/pages/AMASIManagement*
+      - .github/workflows/amasi-ai-management.yml
+
+permissions:
+  contents: read
+
+jobs:
+  native-contracts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: backend:.
+      GOOGLE_ADS_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
+      OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
+      JWT_SECRET: ci-only-amasi-ai-management-disposable-signing-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the existing native test dependencies
+        run: >-
+          python -m pip install fastapi==0.140.0 pydantic==2.13.4
+          motor==3.7.1 pymongo==4.18.3 httpx==0.28.1
+          python-multipart==0.0.32 cryptography==50.0.0
+          PyJWT==2.15.1 bcrypt==4.1.3 python-dotenv==1.2.4
+          pillow==13.0.0 openai==1.99.9 openpyxl==3.1.5
+          pandas==3.0.3 numpy==2.4.6
+          pytest==9.1.1 pytest-asyncio==1.4.0 mongomock-motor==0.0.36 jsonschema
+      - name: Start an isolated native snapshot test replica
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --name amasi-ai-mongo -p 27017:27017 mongo:8.0.26 --replSet amasi-ai --bind_ip_all
+          for attempt in $(seq 1 40); do
+            if docker exec amasi-ai-mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec amasi-ai-mongo mongosh --quiet --eval 'rs.initiate({_id:"amasi-ai",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for attempt in $(seq 1 40); do
+            if docker exec amasi-ai-mongo mongosh --quiet --eval 'if (!db.hello().isWritablePrimary) quit(1)' >/dev/null 2>&1; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Verify bounded financial reads, attribution, ownership and restart fences
+        run: >-
+          python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml
+          backend/tests/test_mezan_mcp_ads_decision.py
+          backend/tests/test_mezan_mcp_ads_decision_marketing.py
+          backend/tests/test_mezan_mcp_ads_inventory.py
+          backend/tests/test_mezan_mcp_ads_platforms.py
+          backend/tests/test_mezan_mcp_google_conversion_diagnostics.py
+          backend/tests/test_mezan_mcp_finance_stream.py
+          backend/tests/test_operational_preparation_cpu_budget.py
+          backend/tests/test_operational_finance_native_export.py
+          backend/tests/test_mezan_ai_team_runtime.py
+          backend/tests/test_mezan_mcp_ai_team.py
+          backend/tests/test_ai_management_routes.py
+          backend/tests/test_mezan_mcp_ai_ads_authority.py
+          backend/tests/test_mezan_ai_ads_native_hooks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amasi-ai-native-contracts
+          path: amasi-ai-contracts.xml
+      - name: Stop the disposable test replica
+        if: always()
+        run: docker stop --time 10 amasi-ai-mongo

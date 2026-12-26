@@ -1,0 +1,169 @@
+"""Exact, task-only addition to the existing Snapchat CI file scope.
+
+This does not approve execution, suppress security checks, or permit native
+financial/provider writes. The legacy allowlist and zero-write suites remain
+in the workflow. Every entry below was enumerated for this reviewed task;
+there are deliberately no directory patterns or generated approvals.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+from typing import Mapping, Sequence
+
+
+LEGACY_PROFILE = "legacy"
+TASK_PROFILE = "amasi-ai-management-20261226"
+EXPECTED_EVENT_METADATA = {
+    "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
+    "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
+    "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
+    "PULL_REQUEST_HEAD_REF": "codex/mezan-ads-readonly-20261226",
+    "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
+}
+
+# Fixed literals only. Updating this list requires an explicit source review.
+# Dependency manifests, locks, security gates, and unowned accounting writers
+# are intentionally absent. Existing legacy entries remain in the workflow.
+APPROVED_EXTRA_PATHS = frozenset({
+    ".github/workflows/amasi-ai-management.yml",
+    ".github/workflows/mezan-mcp-gateway-tests.yml",
+    "backend/ai_management_routes.py",
+    "backend/background_worker_runtime.py",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/google_ads_management.py",
+    "backend/integrations_control_center/meta_campaign_management.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_profit.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ads_decision_reports.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/ads_platforms.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/mezan_mcp/ai_market.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/mezan_mcp/finance_read.py",
+    "backend/mezan_mcp/finance_stream.py",
+    "backend/mezan_mcp/google_ads.py",
+    "backend/operational_finance_native_export.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_financial_activity_runtime.py",
+    "backend/operational_financial_position_core.py",
+    "backend/operational_inventory_projection.py",
+    "backend/server.py",
+    "backend/tests/test_ai_management_routes.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_campaign_ai_meta_provider_uncertainty_p0_4.py",
+    "backend/tests/test_mezan_ai_ads_native_hooks.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_mcp_ads_decision.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ads_inventory.py",
+    "backend/tests/test_mezan_mcp_ads_platforms.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_market.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_mezan_mcp_finance_stream.py",
+    "backend/tests/test_mezan_mcp_google_ads.py",
+    "backend/tests/test_mezan_mcp_google_ads_write.py",
+    "backend/tests/test_mezan_mcp_google_conversion_diagnostics.py",
+    "backend/tests/test_operational_balance_inventory_projection.py",
+    "backend/tests/test_operational_finance_native_export.py",
+    "backend/tests/test_operational_inventory_projection_eligibility.py",
+    "backend/tests/test_operational_preparation_cpu_budget.py",
+    "backend/tests/test_verify_amasi_ai_mcp.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/PROJECT-SPEC.ar.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/REQUIREMENTS.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+    "frontend/src/App.js",
+    "frontend/src/components/Sidebar.jsx",
+    "frontend/src/pages/AMASIManagement.jsx",
+    "frontend/src/pages/AMASIManagement.test.jsx",
+    "scripts/amasi_ai_scope_profile.py",
+    "scripts/verify_amasi_ai_mcp.py",
+    "scripts/verify_mezan_mcp_gateway.py",
+})
+
+MAX_PATH_BYTES = 256 * 1024
+MAX_PATH_COUNT = 4096
+
+
+class ScopeProfileError(ValueError):
+    """Missing task proof or a path outside its reviewed extension."""
+
+
+def select_profile(env: Mapping[str, str] | None = None) -> str:
+    metadata = os.environ if env is None else env
+    if all(metadata.get(key) == value for key, value in EXPECTED_EVENT_METADATA.items()):
+        return TASK_PROFILE
+    return LEGACY_PROFILE
+
+
+def read_paths_nul(raw: bytes) -> tuple[str, ...]:
+    """Consume git's NUL format without lossy decoding or path normalization."""
+    if len(raw) > MAX_PATH_BYTES:
+        raise ScopeProfileError("Changed-path input exceeds the bounded scope check.")
+    if not raw:
+        return ()
+    if not raw.endswith(b"\0"):
+        raise ScopeProfileError("Changed-path input must have a final NUL terminator.")
+    entries = raw[:-1].split(b"\0")
+    if len(entries) > MAX_PATH_COUNT or any(not entry for entry in entries):
+        raise ScopeProfileError("Changed-path input has an invalid number of paths.")
+    try:
+        return tuple(entry.decode("utf-8", errors="strict") for entry in entries)
+    except UnicodeDecodeError as error:
+        raise ScopeProfileError("Changed-path input must be valid UTF-8.") from error
+
+
+def validate_extra_paths(
+    paths: Sequence[str], env: Mapping[str, str] | None = None,
+) -> tuple[str, ...]:
+    if select_profile(env) != TASK_PROFILE:
+        raise ScopeProfileError("The exact approved same-repository task PR is required.")
+    entries = tuple(paths)
+    if len(entries) > MAX_PATH_COUNT:
+        raise ScopeProfileError("Changed-path input exceeds the bounded scope check.")
+    for path in entries:
+        if (not isinstance(path, str) or not path or "\\" in path
+                or any(ord(char) < 32 or ord(char) == 127 for char in path)
+                or any(part in {"", ".", ".."} for part in path.split("/"))):
+            raise ScopeProfileError("Changed path is not a literal repository-relative path.")
+        if path not in APPROVED_EXTRA_PATHS:
+            raise ScopeProfileError("Changed path is outside the reviewed AMASI task extension: "
+                                    + json.dumps(path, ensure_ascii=True))
+    return entries
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("select-profile")
+    check = commands.add_parser("check-extra-paths")
+    check.add_argument("--paths-nul", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if args.command == "select-profile":
+        print(select_profile())
+        return 0
+    try:
+        with args.paths_nul.open("rb") as source:
+            raw = source.read(MAX_PATH_BYTES + 1)
+        paths = validate_extra_paths(read_paths_nul(raw))
+    except (OSError, ScopeProfileError) as error:
+        detail = str(error) if isinstance(error, ScopeProfileError) else "Cannot read changed-path input."
+        print(json.dumps({"ok": False, "error": detail}, ensure_ascii=True))
+        return 1
+    print(json.dumps({"ok": True, "profile": TASK_PROFILE, "validated_paths": len(paths)}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

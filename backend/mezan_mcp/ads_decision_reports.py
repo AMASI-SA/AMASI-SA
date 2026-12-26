@@ -67,70 +67,146 @@ async def business_profitability(db, owner, period, facts, scopes):
 
 
 async def inventory_availability(raw_db, db, owner, principal, arguments, period, products, facts):
+    from datetime import datetime, timezone
+    from pymongo.read_concern import ReadConcern
     from . import inventory_read
     from .finance_projection import alias
     status = await inventory_read.read_ready(raw_db, principal, {"section": "status"})
     by_product = defaultdict(list)
     if status.get("snapshot_complete"):
         refs = [alias(owner, str(p.get("mezan_product_id") or p.get("id") or p.get("salla_product_id"))) for p in products]
-        query = {"owner_id": owner, "generation": status["snapshot_generation"], "rows.product_id_ref": {"$in": refs}}
-        cursor = raw_db[inventory_read.PAGES].find(query, {"rows": 1, "content_sha256": 1, "index": 1}).max_time_ms(1500).batch_size(4)
-        page_count = 0
-        try:
-            async for page in cursor:
-                page_count += 1
-                if page_count > 400:
-                    fail("inventory_page_capacity")
-                rows = page.get("rows")
-                inventory_read.validate_rows(rows)
-                index = page.get("index")
-                if (type(index) is not int or index < 0 or index * inventory_read.PAGE_SIZE >= status["total_records"]
-                        or len(rows) != min(inventory_read.PAGE_SIZE, status["total_records"] - index * inventory_read.PAGE_SIZE)
-                        or inventory_read.checksum(rows) != page.get("content_sha256")):
-                    fail("inventory_snapshot_invalid")
-                for row in rows:
-                    if row.get("product_id_ref") in refs:
-                        by_product[row["product_id_ref"]].append(row)
-        finally:
-            await cursor.close()
+        generation=status["snapshot_generation"]
+        count=status["total_records"]
+        expected_pages=(count+inventory_read.PAGE_SIZE-1)//inventory_read.PAGE_SIZE
+        if expected_pages>400:
+            fail("inventory_page_capacity")
+        selector={"owner_id":owner,"generation":generation}
+        # Prove that every canonical page is present before a filtered page
+        # query can establish product coverage. Headers and selected contents
+        # share their own read-only inventory snapshot; the financial snapshot
+        # and its generation must never be presented as the same authority.
+        async with await raw_db.client.start_session() as session:
+            async with session.start_transaction(read_concern=ReadConcern("snapshot")):
+                headers={}
+                columns={"index":1,"content_sha256":1,"row_count":{"$cond":[
+                    {"$isArray":"$rows"},{"$size":"$rows"},-1]}}
+                cursor=raw_db[inventory_read.PAGES].find(selector,columns,session=session).max_time_ms(db.remaining_ms()).batch_size(16)
+                try:
+                    async for header in cursor:
+                        db.consume(inventory_read.PAGES,[header])
+                        index=header.get("index")
+                        checksum=header.get("content_sha256")
+                        if (type(index) is not int or not 0<=index<expected_pages or index in headers
+                                or header.get("_id")!=inventory_read.page_key(owner,generation,index)
+                                or header.get("row_count")!=min(inventory_read.PAGE_SIZE,count-index*inventory_read.PAGE_SIZE)
+                                or not isinstance(checksum,str) or len(checksum)!=64
+                                or any(char not in '0123456789abcdef' for char in checksum)):
+                            fail("inventory_snapshot_invalid")
+                        headers[index]=checksum
+                        if len(headers)>expected_pages:
+                            fail("inventory_snapshot_invalid")
+                finally:
+                    await cursor.close()
+                if len(headers)!=expected_pages:
+                    fail("inventory_snapshot_incomplete")
+                query={**selector,"rows.product_id_ref":{"$in":refs}}
+                cursor=raw_db[inventory_read.PAGES].find(query,{"rows":1,"content_sha256":1,"index":1},session=session).max_time_ms(db.remaining_ms()).batch_size(4)
+                seen_pages,seen_rows=set(),set()
+                try:
+                    async for page in cursor:
+                        db.consume(inventory_read.PAGES,[page])
+                        rows=page.get("rows")
+                        inventory_read.validate_rows(rows)
+                        index=page.get("index")
+                        if (type(index) is not int or index not in headers or index in seen_pages
+                                or page.get("_id")!=inventory_read.page_key(owner,generation,index)
+                                or len(rows)!=min(inventory_read.PAGE_SIZE,count-index*inventory_read.PAGE_SIZE)
+                                or page.get("content_sha256")!=headers[index]
+                                or inventory_read.checksum(rows)!=headers[index]):
+                            fail("inventory_snapshot_invalid")
+                        seen_pages.add(index)
+                        for row in rows:
+                            if row["row_ref"] in seen_rows:
+                                fail("inventory_snapshot_invalid")
+                            seen_rows.add(row["row_ref"])
+                            if row.get("product_id_ref") in refs:
+                                by_product[row["product_id_ref"]].append(row)
+                finally:
+                    await cursor.close()
         after = await inventory_read.read_ready(raw_db, principal, {"section": "status", "expected_generation": status["snapshot_generation"]})
         if not after.get("snapshot_complete"):
             fail("inventory_observation_expired", 409)
-    sold = defaultdict(lambda: defaultdict(float))
+    identities={}
+    for product in products:
+        pid=str(product.get("salla_product_id") or product.get("mezan_product_id") or product.get("id") or "")
+        for key in ("salla_product_id","mezan_product_id","id"):
+            value=product.get(key)
+            if value is not None:
+                value=str(value)
+                if value in identities and identities[value]!=pid:
+                    fail("inventory_catalog_identity_ambiguous",409)
+                identities[value]=pid
+    sold=defaultdict(lambda:defaultdict(lambda:number(0)))
+    missing_sales=set()
     for fact in facts:
         if fact["confirmed"]:
             for row in fact["products"]:
-                sold[row["product_id"]][row["variant_id"]] += row["quantity"] or 0
+                pid=identities.get(str(row.get("product_id") or ""))
+                if pid is None:
+                    continue
+                variant=str(row.get("variant_id") or "")
+                quantity=number(row.get("quantity"))
+                if quantity is None or quantity<0:
+                    missing_sales.add((pid,variant))
+                else:
+                    sold[pid][variant]+=quantity
     result = []
-    days = (period["end"] - period["start"]).days
+    observed_end=min(period["end"],period.get("now") or datetime.now(timezone.utc))
+    days=max(0.0,(observed_end-period["start"]).total_seconds()/86400)
     for product in products:
-        pid = str(product.get("salla_product_id") or product.get("id") or "")
+        pid = str(product.get("salla_product_id") or product.get("mezan_product_id") or product.get("id") or "")
         mezan_id = str(product.get("mezan_product_id") or product.get("id") or pid)
         groups = defaultdict(list)
         for row in by_product[alias(owner, mezan_id)]:
             groups[row.get("variant_id_ref")].append(row)
         if not groups:
             groups[None] = []
-        variants = {alias(owner, str(v["id"])): str(v["id"]) for v in product.get("variants") or [] if v.get("id")}
+        variants={alias(owner,str(v["id"])):v for v in product.get("variants") or [] if isinstance(v,dict) and v.get("id")}
         for variant_ref, rows in groups.items():
-            variant = variants.get(variant_ref, "")
+            variant=str(variants.get(variant_ref,{}).get("id") or "")
+            variant_known=variant_ref is None or variant_ref in variants
             if arguments.get("variant_id") and arguments["variant_id"] != variant:
                 continue
             quantities = {key: total(rows, key) if rows else None for key in ("physical", "reserved", "held", "available")}
-            sales = sold[pid].get(variant, 0) if variant else sum(sold[pid].values())
-            daily = sales / days if days > 0 else None
+            physical_complete=bool(rows) and status.get("snapshot_complete") is True and status.get("warning_count")==0
+            known_quantities=dict(quantities)
+            if not physical_complete:
+                quantities={key:None for key in quantities}
+            sales_missing=((pid,variant) in missing_sales if variant_ref is not None else any(key[0]==pid for key in missing_sales))
+            sales=(sold[pid].get(variant,number(0)) if variant_ref is not None else sum(sold[pid].values(),number(0))) if variant_known and not sales_missing else None
+            daily=number(sales)/number(days) if sales is not None and days>0 else None
             stock_days = money(number(quantities["available"]) / number(daily)) if quantities["available"] is not None and daily else None
             made_to_order = product.get("unlimited_quantity") is True
-            result.append({"product_id": pid, "sku": product.get("sku"), "variant_id": variant or None,
+            lead=number(product.get("supplier_lead_time_days",product.get("lead_time_days")))
+            lead=money(lead) if lead is not None and 0<=lead<=3650 else None
+            missing=[]
+            if not physical_complete:missing.append("physical_inventory_coverage_unproven")
+            if not variant_known:missing.append("inventory_variant_catalog_identity_missing")
+            if sales_missing:missing.append("confirmed_sales_quantity_missing")
+            if made_to_order:missing.append("supplier_capacity_or_lead_time_unproven")
+            result.append({"product_id": pid, "sku": variants.get(variant_ref,{}).get("sku") or product.get("sku"), "variant_id": variant or None,
                 "variant_ref": variant_ref, **quantities,
+                "known_observed_quantities":known_quantities,
                 "made_to_order": made_to_order, "supplier_capacity_confirmed": False,
-                "supplier_lead_time_days": product.get("supplier_lead_time_days", product.get("lead_time_days")),
+                "supplier_lead_time_days":lead,
                 "average_daily_confirmed_units": money(daily), "days_until_stockout": stock_days,
+                "sales_observation_days":round(days,6),"average_daily_sales_basis":"confirmed_purchased_units_per_elapsed_riyadh_day",
                 "at_risk_of_stockout": stock_days < 7 if stock_days is not None else None,
-                "slow_moving": quantities["physical"] > 0 and sales == 0 and days >= 30 if quantities["physical"] is not None else None,
-                "complete": bool(rows) and all(v is not None for v in quantities.values()) and status.get("snapshot_complete") is True,
+                "slow_moving": quantities["physical"]>0 and sales==0 and days>=30 if quantities["physical"] is not None and sales is not None else None,
+                "physical_inventory_complete":physical_complete and all(v is not None for v in quantities.values()),
+                "complete":physical_complete and all(v is not None for v in quantities.values()) and variant_known and sales is not None and not made_to_order,
                 "observed_at": status.get("observed_at"), "source": "native_physical_inventory:verified_generation",
-                "missing_data": (["physical_inventory_unproven"] if not rows else []) + (["supplier_capacity_or_lead_time_unproven"] if made_to_order else [])})
+                "missing_data":missing})
     return {"items": result, "snapshot_generation": status.get("snapshot_generation"), "observed_at": status.get("observed_at"),
         "snapshot_complete": status.get("snapshot_complete"), "update_state": status.get("update_state"),
         "last_error_code": status.get("last_error_code"), "complete": bool(result) and all(row["complete"] for row in result)}
@@ -142,17 +218,54 @@ async def dashboard(raw_db, db, owner, principal, arguments, period, facts):
     campaigns = await campaign_profitability(db, owner, period, facts, arguments=arguments, scopes=principal.scopes)
     known = [row for row in rows if row.get("profit_before_ads_sar") is not None]
     best = sorted(known, key=lambda r: -r["profit_before_ads_sar"])[:5]
-    products = []
-    for row in best:
-        products.extend(await catalogue(db, owner, {"product_id": row["product_id"], "limit": 1}))
+    wanted = sorted({row["product_id"] for row in best} | {product["product_id"] for row in campaigns.get("items", [])
+        if row.get("eligible_to_scale") for product in row.get("purchased_products") or [] if product.get("product_id")})
+    products = (await catalogue(db, owner, {"_product_ids": wanted, "limit": 25}))[:25] if wanted else []
     inventory = await inventory_availability(raw_db, db, owner, principal, arguments, period, products, facts)
     budget = await budget_monitor(db, owner, period, scopes=principal.scopes)
     return {"most_profitable_products": best,
         "loss_making_products": sorted([r for r in known if r["profit_before_ads_sar"] < 0], key=lambda r: r["profit_before_ads_sar"])[:5],
         "campaigns": campaigns, "budget": budget, "inventory": inventory,
-        "scale_eligible_campaigns": [], "scale_gate": "requires_complete_campaign_profit_attribution_inventory_and_daily_spend",
+        "scale_eligible_campaigns": scale_readiness(campaigns, inventory, budget, products),
+        "scale_gate": "complete_actual_profit_attribution_stock_current_hourly_spend_and_current_commitment_catalogue;proposal_still_requires_native_authority",
         "budget_wasting_campaigns": [{key: row.get(key) for key in ("platform", "account_id", "campaign_id", "spend_sar", "profit_after_advertising_sar")}
-            for row in campaigns.get("items", []) if row.get("spend_sar") and row.get("salla_confirmed_orders") == 0][:5],
+            for row in campaigns.get("items", []) if row.get("spend_sar") and (row.get("salla") or {}).get("confirmed_orders") == 0][:5],
         "missing_cost_products": [{key: row.get(key) for key in ("product_id", "sku", "variant_id", "missing_data")} for row in rows if not row["complete"]][:5],
         "profitability_opportunities": ["resolve_missing_historical_costs", "confirm_supplier_capacity_before_scaling"] if any(not row["complete"] for row in rows) else [],
         "complete": False}
+
+
+def scale_readiness(campaigns, inventory, budget, products):
+    """A bounded proposal candidate, never permission or an ad execution."""
+    budgets = budget.get("budgets") or {}
+    if (campaigns.get("complete") is not True or inventory.get("snapshot_complete") is not True
+            or budget.get("complete") is not True or budgets.get("complete") is not True
+            or not budgets.get("items") or any(row.get("current") is not True for row in budgets["items"])
+            or number(budget.get("remaining_sar")) is None or number(budget["remaining_sar"]) <= 0
+            or any(alert in budget.get("alerts", []) for alert in ("daily_cap_reached", "forecast_exceeds_daily_cap", "spend_coverage_incomplete"))):
+        return []
+    aliases = {str(product[key]): str(product.get("salla_product_id") or product.get("id")) for product in products
+               for key in ("salla_product_id", "mezan_product_id", "id") if product.get(key)}
+    available = defaultdict(list)
+    for row in inventory.get("items") or []:
+        available[(row.get("product_id"), row.get("variant_id") or "")].append(row)
+    result = []
+    for campaign in campaigns.get("items") or []:
+        purchased = campaign.get("purchased_products") or []
+        if campaign.get("complete") is not True or not campaign.get("eligible_to_scale") or not purchased:
+            continue
+        ready = True
+        for product in purchased:
+            pid = aliases.get(str(product.get("product_id") or ""))
+            rows = available.get((pid, str(product.get("variant_id") or ""))) or []
+            quantity = number(product.get("quantity"))
+            if (not rows or quantity is None or quantity <= 0 or any(row.get("complete") is not True
+                    or row.get("made_to_order") and row.get("supplier_capacity_confirmed") is not True
+                    or number(row.get("available")) is None for row in rows)
+                    or sum((number(row["available"]) for row in rows), number(0)) <= 0):
+                ready = False
+                break
+        if ready:
+            result.append({key: campaign.get(key) for key in ("platform", "account_id", "campaign_id", "group_id", "ad_id",
+                "profit_after_advertising_sar", "cost_per_confirmed_order_sar")})
+    return result[:5]

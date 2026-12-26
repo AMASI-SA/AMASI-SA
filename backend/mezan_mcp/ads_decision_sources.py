@@ -1,5 +1,6 @@
 """Bounded native-source adapter for decision reads. No DB/provider mutation API."""
 import asyncio
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import time
 
@@ -94,7 +95,8 @@ class DecisionCursor:
         return self
 
     async def to_list(self, length=None):
-        maximum = min(length if length is not None else MAX_ROWS + 1, MAX_ROWS + 1)
+        requested = length if length is not None else MAX_ROWS
+        maximum = min(requested + 1, MAX_ROWS + 1)
         rows = []
         try:
             while len(rows) < maximum:
@@ -105,6 +107,8 @@ class DecisionCursor:
                 self.parent.consume(self.name, page)
                 rows.extend(page)
                 await asyncio.sleep(0)
+            if len(rows) > requested:
+                fail("native_source_rows_truncated")
             return rows
         finally:
             await self.cursor.close()
@@ -171,6 +175,8 @@ ORDER_PROJECTION = {"_id": 0, **{key: 1 for key in ORDER_FIELDS},
 async def catalogue(db, owner, arguments):
     query = {"user_id": owner}
     selectors = []
+    if arguments.get("_product_ids") is not None:
+        selectors.append({"$or": [{key: {"$in": arguments["_product_ids"]}} for key in ("id", "salla_product_id", "mezan_product_id")]})
     if arguments.get("sku"):
         selectors.append({"$or": [{"sku": arguments["sku"]}, {"variants.sku": arguments["sku"]}]})
     if arguments.get("product_id"):
@@ -203,6 +209,8 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             configs[name] = configs[name.lower()] = row
     query = {"user_id": owner, "order_date": {"$gte": (period["start"].date() - timedelta(days=1)).isoformat(),
         "$lt": (period["end"].date() + timedelta(days=1)).isoformat()}}
+    if arguments.get("order_number"):
+        query = {"user_id": owner, "order_number": arguments["order_number"]}
     if products is not None:
         identities = {str(row[key]) for row in products for key in ("id", "salla_product_id", "mezan_product_id") if row.get(key)}
         skus = {str(row.get("sku")) for row in products if row.get("sku")} | {arguments["sku"]} if arguments.get("sku") else {str(row.get("sku")) for row in products if row.get("sku")}
@@ -213,7 +221,13 @@ async def load_facts(db, owner, period, arguments=None, products=None):
     cursor = db["unified_orders"].find(query, ORDER_PROJECTION).sort("order_number", 1)
     facts, batch, issues, seen = [], [], set(), set()
     async def prepare(rows):
-        orders = hydrate_order_currency_fields(rows)
+        # The currency hydrator intentionally discards raw input. Keep the
+        # narrow original projection for VAT/shipping and payment eligibility.
+        originals = {str(row.get("order_number") or ""): row for row in rows}
+        orders = hydrate_order_currency_fields(deepcopy(rows))
+        for order in orders:
+            original = originals[str(order.get("order_number") or "")]
+            order["raw_by_source"] = deepcopy(original.get("raw_by_source") or {})
         authority = await load_order_cost_authority(db, owner, orders, current_profitability_estimate=False)
         for order in orders:
             number = str(order.get("order_number") or "")
@@ -227,7 +241,8 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             costs = [resolve_order_line_cost(item, order_number=number, product_id=item.get("parent_product_id") or item.get("product_id"),
                 catalog_cost={"historical_cost_verified": False, "calculation_cost_available": False,
                     "missing_cost_reasons": ["historical_cost_snapshot_missing"]}, authority=authority) for item in order_items(order)]
-            facts.append(order_facts(order, costs, settings, configs, category))
+            facts.append({**order_facts(order, costs, settings, configs, category),
+                "order_created_at": order.get("created_at_utc") or order.get("order_created_at") or order.get("source_created_at")})
     async for order in cursor:
         raw = (order.get("raw_by_source") or {}).get("salla_direct") or {}
         instant = next((order.get(key) for key in ("created_at_utc", "order_created_at", "source_created_at") if order.get(key)), None)
@@ -236,8 +251,10 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             created = _instant(instant)
         except (ValueError, TypeError):
             issues.add("order_created_instant_missing")
+            if arguments.get("order_number"):
+                batch.append(order)
             continue
-        if not period["start"] <= created < period["end"]:
+        if not arguments.get("order_number") and not period["start"] <= created < period["end"]:
             continue
         batch.append(order)
         if len(batch) >= 100:
