@@ -330,6 +330,35 @@ async def test_riyadh_day_requires_both_native_utc_dates(db, monkeypatch, platfo
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "tiktok"])
+async def test_observation_before_hour_start_cannot_prove_later_spend(db, monkeypatch, platform):
+    before = datetime(2026, 12, 25, 21, 55, tzinfo=timezone.utc)  # Riyadh00:55.
+    after = before + timedelta(minutes=10)  # Riyadh01:05,within15m freshness.
+    response = packet(platform, rows(platform))
+    await sync(db, monkeypatch, platform, [response], clock=before)
+    period = {"start": START, "end": START + timedelta(days=1), "now": after,
+              "from_date": str(DAY), "to_date": str(DAY)}
+    report = await budget_monitor(DecisionDatabase(db, OWNER), OWNER, period, scopes=SCOPES)
+    assert report["complete"] is False and report["total_spend_sar"] is None
+    future = await db[PLATFORM_HOURLY_COLLECTION].find_one({"user_id": OWNER, "hour_index_account_local": 1})
+    assert future["spend_native"] is None and future["coverage"]["status"] == "incomplete"
+    assert future["coverage"]["explicit_spend_present"] is True
+    # Independently guard a stored pre-hour certificate, not only the producer.
+    earlier = {**future["coverage"], "status": "complete", "reason": None}
+    await db[PLATFORM_HOURLY_COLLECTION].update_one({"_id": future["_id"]}, {"$set": {
+        "spend_native": 0, "spend_sar": 0, "coverage": earlier,
+        "observed_at": before.isoformat(), "updated_at": before.isoformat()}})
+    report = await budget_monitor(DecisionDatabase(db, OWNER), OWNER, period, scopes=SCOPES)
+    assert report["complete"] is False and report["total_spend_sar"] is None
+    # A genuine later native observation, after hour1 starts, can qualify it.
+    await sync(db, monkeypatch, platform, [response], clock=after)
+    report = await budget_monitor(DecisionDatabase(db, OWNER), OWNER, period, scopes=SCOPES)
+    part = next(account for group in report["platforms"] for account in group["accounts"]
+                if account["platform"] == platform)
+    assert report["complete"] and report["total_spend_sar"] == 0 and part["hours_known"] == 2
+
+
+@pytest.mark.asyncio
 async def test_google_shared_writer_default_contract_is_unchanged(db):
     await db.mezan_integration_accounts_v2.insert_one({"user_id": OWNER, "provider": "google_ads",
         "external_account_id": "google1", "ad_account_id": "google1", "currency": "SAR",

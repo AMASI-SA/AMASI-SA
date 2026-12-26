@@ -167,6 +167,7 @@ def _provider_hour_complete(platform, row, account):
     if not isinstance(proof, dict):
         return False
     observed = _instant(proof.get("observed_at"))
+    hour_start = _instant(row.get("hour_start_utc"))
     return (type(proof.get("version")) is int and proof["version"] == 1
         and proof.get("status") == "complete"
         and proof.get("complete_response") is True
@@ -177,7 +178,8 @@ def _provider_hour_complete(platform, row, account):
         and proof.get("hour_start_utc") == row.get("hour_start_utc")
         and proof.get("currency_native") == row.get("currency_native")
         and proof.get("account_timezone") == row.get("account_timezone") == account.get("timezone")
-        and observed is not None and observed == _instant(row.get("observed_at")))
+        and observed is not None and hour_start is not None and observed >= hour_start
+        and observed == _instant(row.get("observed_at")))
 
 
 def _serialize_time(value):

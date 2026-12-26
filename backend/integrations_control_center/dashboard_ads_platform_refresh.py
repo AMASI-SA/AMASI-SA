@@ -206,8 +206,9 @@ async def _refresh_native_hourly(db, user_id, day, *, provider, token, accounts)
             missing_elapsed = False
             for hour in range(24):
                 bucket = buckets.get(hour)
-                complete = bucket is not None and failure is None
-                if not complete and local_hour_start_utc(day, hour, timezone_name) <= reference:
+                hour_started = local_hour_start_utc(day, hour, timezone_name) <= reference
+                complete = bucket is not None and failure is None and hour_started
+                if not complete and hour_started:
                     missing_elapsed = True
                 await upsert_platform_hour(
                     db, user_id=user_id, provider=provider, ad_account_id=account_id,
@@ -221,9 +222,11 @@ async def _refresh_native_hourly(db, user_id, day, *, provider, token, accounts)
                     conversions=bucket["conversions"] if complete else 0,
                     source_mode=provider + "_marketing_hourly_reporting_v1", observed_at=observed_at,
                     coverage={"version": 1, "status": "complete" if complete else "incomplete",
-                              "complete_response": failure is None, "explicit_spend_present": complete,
+                              "complete_response": failure is None,
+                              "explicit_spend_present": bucket is not None and failure is None,
                               "provider_row_count": counts.get(hour, 0),
-                              "reason": None if complete else failure or "hourly_explicit_amount_unproven"},
+                              "reason": None if complete else failure or (
+                                  "hour_not_observed_yet" if not hour_started else "hourly_explicit_amount_unproven")},
                 )
                 saved += 1
                 proven += int(complete)
