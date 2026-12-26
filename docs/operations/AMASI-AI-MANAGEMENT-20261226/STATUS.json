@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_COORDINATION_CHECKPOINT;SOURCE_A3_19A4DB_IN_FRESH_EXACT_CI",
+  "status": "WIP_A3_NATIVE_G47_SECURITY_BUILD_VERIFIED;LAST_SOURCE_GATES_UNDER_FINAL_REVIEW",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,10 +134,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Continue four parallel lanes through terminal exactA3 results; verify G47 native68 and all original downstream evidence now execute. Preserve source19a4 without further source edits while reviewing new governed candidate; never reuse A2 artifact. Explain any failure, then intent-onlyB and original B clean-clone checks when ready. Update WIP/issue2563 for progress without changing frozen source. No /app/lease/provider/financial writes/publication before separate authorization and official verification.",
+  "next_safe_action": "Finish remaining exactA3 source gates and final rollup before freezing B; candidate is fully reviewed but remains outside repository. Once every required source gate is successful, fresh-fetch base9263,copy exact candidate bytes113881... into intent,commitB with only that path and parentA3,and run original B clean-clone/identity gates. If any source change is needed before B,create/rebuild new source;never reuse A2. Continue WIP/issue records;no /app/lease/publish/production writes before separate authorization and official verification.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "cbe8e8e6aa676830c68e165b872bfd54bcfacc64",
+  "last_remote_checkpoint": "48d47c300405dda3129ce6925c618803773941c2",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -555,7 +555,10 @@
     "financial_evidence": "native invoice/approve-receive creates mixed4; posting uses original scoped transaction; costs and existing journal groups/legs unchanged; new adjustment1000minor debit=credit and native journal verified; unknown case leaves8 authorities unchanged",
     "ast": "only one duplicate if subtree removed from_post_lines;31other service functions/imports/constants unchanged; original test assertions kept, native allocator fixture added,3 new tests",
     "repair_manifest_sha256": "aa594691a6d89b2126179b838b17874436d98c9f35263fe8f7e03b8739219c1b",
-    "independent_review_sha256": "68ea0eb4a0cbc88a00a7703d24ade288120508e37e1a9b13f23e7ff9413edeb5"
+    "independent_review_sha256": "68ea0eb4a0cbc88a00a7703d24ade288120508e37e1a9b13f23e7ff9413edeb5",
+    "committed_LF_source_sha256": "6a85ea49d7abdc1b7e07c89222c35e3a94c78ce2437c2782920539463f09558b",
+    "committed_LF_test_sha256": "c7a603609a6a4ea081dc0bfa4b787b149a31d6a91806bbe32a00d38bec678b4a",
+    "hash_scope": "8ef4/8e38 are Windows worktree CRLF;committed LF hashes above;normalizing only CRLF gives byte equality;native manifest binds committed Git blobs"
   },
   "intent_B_attempt": {
     "state": "STOPPED_BEFORE_ANY_INTENT_COPY_OR_COMMIT",
@@ -566,7 +569,7 @@
     "lease_or_publish": false
   },
   "ci_19a4db": {
-    "state": "RUNNING;NO_PREVIOUS_PASS_INFERRED",
+    "state": "CORE_GATES_VERIFIED;FINAL_ROLLUP_NOT_YET_DECLARED_COMPLETE",
     "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
     "tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -592,6 +595,83 @@
     "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-19a4db-20261226",
     "previous_A2_artifact_reused": false,
     "intentB_created": false,
-    "production_changed": false
+    "production_changed": false,
+    "rollup_snapshot": {
+      "total": 77,
+      "groups": {
+        "IN_PROGRESS:": 1,
+        "COMPLETED:SKIPPED": 3,
+        "COMPLETED:SUCCESS": 73
+      },
+      "failed": [],
+      "remaining": [
+        {
+          "name": "Operational Balance Backend",
+          "status": "IN_PROGRESS"
+        }
+      ]
+    },
+    "amasi_and_g47": {
+      "state": "SUCCESS_EXACT_A3",
+      "amasi_total": 822,
+      "amasi_reports": [
+        680,
+        33,
+        20,
+        89
+      ],
+      "rss_cases": [
+        "0",
+        "1000"
+      ],
+      "salla": 56,
+      "g47_backend": 359,
+      "g47_salla_projection": 262,
+      "g47_native_inventory": 68,
+      "g47_supplier_bundle": 120,
+      "g47_order_cost": 436,
+      "all_junit_failures_errors_skips": 0,
+      "g47_frontend": "241Jest JSON+336additional step passed;build success",
+      "four_stocktake_cases_executed": true,
+      "result_sha256": "6dc21ad242b3d392ef5c718295737f0c5f4063675fd3f9cf2d63187740526884"
+    },
+    "security_readiness": {
+      "state": "SUCCESS_EXACT_A3",
+      "backend_audit_packages": 136,
+      "native_pillow_verified": true,
+      "frontend_suites": 515,
+      "frontend_tests": 6000,
+      "dependency_audit_packages": 406,
+      "blocking_advisories": 0,
+      "exceptions": "NONE",
+      "host20_contracts": 10,
+      "host24_contracts": 10,
+      "preflight_tests": 157,
+      "governed_AB_and_native_Linux_loader": "PASS",
+      "B_cleanclone": "conditional skip on sourceA;must execute after B",
+      "summary_sha256": "7ba2c57a2edfda2e7ac77fa569a06efcf26abc3819e6ff778e4b7d23d331acf0"
+    },
+    "fresh_candidate": {
+      "artifact": 17931456009,
+      "zip_sha256": "bc6ef7d76f519344c70ff33414112e845f01cb6cb1957bf34224ded7cc8a26fb",
+      "intent_sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397",
+      "runtime_release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
+      "frontend_artifact_tree_sha256": "a266ec4ae572b2a81df0acedb16c3dc12ea4ea7db68b338436c853e389459122",
+      "root_independent_review": "all original backend1753/control372 manifests and every frontend1503 Git blob/mode/byte/SHA record equal;ZIP/JSON match native artifact",
+      "full_filesystem_validation": "original LinuxCI loader passed;Windows Git review does not bypass or replace modes",
+      "root_review_sha256": "3cbeb21fd99a302c7621d751a0eb2e5aead5879012f4c68eb25bb430e6ca2672",
+      "tracked_B_created": false
+    },
+    "independent_transfer_review_sha256": "1fd5d244b267d9b37bcc02ace7dc79c41a893ef066d57423d0e6d6ddc7d3cf14"
+  },
+  "inventory_projection_callers_review": {
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "literal_module_callers": [
+      "operational_balance_routes.py",
+      "inventory_stocktake_service.py",
+      "mezan_mcp/inventory_read.py"
+    ],
+    "review": "web/MCP consumers return/project the verified rows without separately adding reserved units;stocktake duplicate is removed;consumed movement ledger is a separate historical event view,not another reservation sum",
+    "scope": "static direct-import caller audit only"
   }
 }
