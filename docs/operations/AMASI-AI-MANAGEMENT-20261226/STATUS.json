@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R2_WIP_LOCAL_VERIFIED_PUBLIC_TASK_ID_AND_RETRY;NOT_RELEASE_CANDIDATE",
+  "status": "R2_WIP_RECONCILED_ON_REVIEWED_R1_B4;INTEGRATION_TESTS_PENDING;NOT_RELEASE_CANDIDATE",
   "branch": "codex/amasi-ai-management-r2-20261226",
   "base_commit": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
   "production_changed": false,
@@ -132,10 +132,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Preserve both verified R2 microfixes and the non-authorizing Google diagnostic as WIP; do not deploy from historical B ancestry. Lead completes current R1/source9feab fresh Linux CI/governed pair and owner-approved publication under inactive shared guard, then reconciles R2 with final production before its own review/CI. No global cap authority or live worker/paid model activation.",
+  "next_safe_action": "Run original R2 native runtime/team/plans/worker, exposure diagnostic and literal scope contracts on this integrated WIP. Preserve evidence, then wait for approved R1 B4 complete CI/publication/verify3 and reconcile the actual final production commit before any R2 source freeze/candidate/PR. No R2 deployment, paid models, AI worker or ad authority activation.",
   "pull_request": null,
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "97615bacbae6728f9ef2e1b050d92c84a5402e2f",
+  "last_remote_checkpoint": "54765fe5631dd41146583aa19e267e84eb55ebd1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -295,18 +295,13 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SECOND_R2_MICROFIX;EXACT_REMOTE_SHA_RECORDED_IN_CONTINUATION_LEDGER",
+  "current_checkpoint": "R2_B4_RECONCILIATION_WIP;FULL_SHA_IN_CONTINUATION_LEDGER",
   "production_git_update_observed": {
-    "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "preserve_changes": [
-      "420a17e78a frontend security",
-      "3070770bea verified Pillow backport",
-      "4e2e30f212 Qoyod recovery",
-      "cc98b15bbf verified Salla availability/opening/consumed-history classification",
-      "9263e6b7e0 product image upload reliability"
-    ],
-    "deployment_checked": false,
-    "changed_by_this_task": false
+    "head": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "pull_request": 2573,
+    "change": "Inventory photos and preparation labels",
+    "changed_by_this_task": false,
+    "deployed_identity_not_verified": true
   },
   "resolved_environment_blockers": [
     "User confirmed disk cleanup; C free increased from <200MiB to >2GiB",
@@ -528,7 +523,79 @@
     "B_created": false,
     "lease_or_publish": false
   },
-  "recorded_utc": "2026-12-26T20:47:09.559847+00:00",
+  "recorded_utc": "2026-12-26T21:14:53.483610+00:00",
+  "source_port_14ff": {
+    "from_source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "from_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "new_base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "paths": 93,
+    "source_only_patch_sha256": "f0c5122892d57c6f0ae6ec285ff0b0cf6784e091bf0cd14589dbf77ffc6ba810",
+    "three_way_apply_exit": 0,
+    "unmerged_entries": 0,
+    "intent_unchanged_from_new_production": true,
+    "projection_after_initial_union_sha256_windows_bytes": "26a28821e492edd8044fe58c1fd54def1ea8c22e56b3f94cb1175e926b2f1555",
+    "known_pending_gap": "A3 lean product columns omit fields needed by preserved production _stock_display; native read-path proof/fix pending",
+    "scope_branch_adjustments_only": "3 exact literals from R1-current to R1-next; original permissions/legacy scopes/gates unchanged",
+    "R2_not_included": true,
+    "pending_native_gap": null,
+    "display_reconciliation": {
+      "scope": "exact native display/catalog metadata fields only; remove child variants projections before full Salla parent projection",
+      "projection_windows_sha256": "013eabb77ad40dcc118347332ee1a357f869fe4723fac71d58585eec6f7e4ad9",
+      "test_windows_sha256": "6760a3efdeeb494c2cdb6b64a93fc7216157ed87ecd4d7e1a4b6eefefc8de1d2",
+      "original_red_cases": 2,
+      "root_native_positive_cases": 4,
+      "independent_native_cases": 8,
+      "independent_review_sha256": "a9b7bdd2c6381796d92e0e4ca4c905b4b7a88c08eeafdde7fbbe90bfe2aecdcb",
+      "native_authority_quantities": "product10/2/8,component4/1/3,ready100; all original collections unchanged in snapshot",
+      "Salla_parent_child_collision_rejected_by_native_query_test": true,
+      "catalog_fallbacks_and_invalid_metadata_verified": true,
+      "full_to_selected_catalog_bytes": {
+        "full_at_least": 145211,
+        "selected_at_most": 1516
+      },
+      "actual_MCP_source_projection_16KiB_budget": "PASS",
+      "stock_display_helper_AST_same_as_production14ff": true,
+      "existing_cost_snapshot_limits_filters_unchanged": true
+    }
+  },
+  "publication_authorization": {
+    "owner_answer": "explicit approval to merge,publish,verify R1",
+    "requested_reviewed_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "not_executed": true,
+    "new_production_base_after_question": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "R1_next_branch": "codex/amasi-ai-management-r1-next-20261226",
+    "R1_requires_new_governed_source_intent_and_CI": true,
+    "R2_not_in_R1_release": true
+  },
+  "R2_checkpoint": {
+    "branch": "codex/amasi-ai-management-r2-20261226",
+    "remote_head": "97615bacbae6728f9ef2e1b050d92c84a5402e2f",
+    "runtime_tests": 65,
+    "google_tests_with_native_client": 88,
+    "scope_tests": 51,
+    "independent_classifier_cases": 29,
+    "global_cap_authority_worker_activation": false,
+    "not_part_of_this_R1": true
+  },
+  "previous_source_A3": null,
+  "previous_source_A3_tree": null,
+  "previous_review_pull_request": null,
+  "release_candidate_source": null,
+  "release_candidate_tree": null,
+  "release_candidate_identity_basis": "Resolve immutable Git HEAD of this commit; full SHA/tree recorded in canonical WIP STATUS and issue2563 after commit; no self-reference.",
+  "local_source_A4_verification": {
+    "command": "native pytest on projection, Salla reader, original stock-display helper and exact scope; no conftest per unchanged native workflow",
+    "passed": 142,
+    "failed": 2,
+    "failed_cases": [
+      "unchanged Linux native RSS[0]",
+      "unchanged Linux native RSS[1000]"
+    ],
+    "platform_diagnosis": "Windows lacks /proc/self/statm; extracted unchanged native rss function raises FileNotFoundError errno2. Full original test AST equals A3. Original unfiltered Ubuntu CI must execute both without waiver.",
+    "root_focused_new_cases": "4passed9.65s;33deselected focused step only",
+    "independent_native_display_and_negative_metadata": "8passed0fail/error/skip9.15s",
+    "not_a_Linux_resource_gate_pass": true
+  },
   "R2_verified_work": {
     "initial_base_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "not_release_candidate_until_reconciled_with_current_production": true,
@@ -591,22 +658,33 @@
       "no_global_sanitizer_lookup_owner_schema_or_activation_change": true
     }
   },
-  "publication_authorization": {
-    "owner_answer": "explicit approval to merge,publish,verify R1",
-    "requested_reviewed_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
-    "not_executed": true,
-    "new_production_base_after_question": "14ff3e48641983090b51736b68c5cfc74ced8454",
-    "R1_next_branch": "codex/amasi-ai-management-r1-next-20261226",
-    "R1_requires_new_governed_source_intent_and_CI": true,
-    "R2_not_in_R1_release": true
-  },
   "R1_source_current": {
-    "branch": "codex/amasi-ai-management-r1-next-20261226",
     "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
     "tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "B4_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
     "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "pull_request": 2576,
-    "state": "FROZEN_FULL_LINUX_CI_RUNNING;NO_NEW_INTENT_YET",
+    "state": "B4_FROZEN_FRESH_ORIGINAL_CI_RUNNING",
     "R2_included": false
+  },
+  "R2_B4_reconciliation": {
+    "original_R2_head": "54765fe5631dd41146583aa19e267e84eb55ebd1",
+    "reviewed_R1_B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "intent_inherited_B4_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+    "R2_code_paths_exact_original_54765": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/mezan_ai_ads_exposure_evidence.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "backend/tests/test_mezan_ai_team_runtime.py",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "all_other_paths_exact_B4": true,
+    "R1_source_or_B_modified": false,
+    "local_integration_tests": "PENDING",
+    "reconcile_final_R1_production_M_before_any_R2_freeze": true,
+    "worker_or_ads_or_paid_activation": false
   }
 }

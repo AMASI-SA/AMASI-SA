@@ -1,5 +1,13 @@
+import {useState} from 'react';
 import {inventoryConfigDescription} from '../../../lib/inventoryProductConfiguration';
 import { ArrowLeft, CheckCircle, Cube, WarningCircle, Warehouse, ChartBar, Plus, Receipt, ClipboardText } from "@phosphor-icons/react";
+
+export function StockPhoto({src,size=23}) {
+  const [failed,setFailed]=useState(null);
+  return src && src!==failed
+    ? <img alt="" src={src} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(src)}/>
+    : <Cube size={size}/>;
+}
 
 export const inventoryNumber = (value) => value == null || value === "" || !Number.isFinite(Number(value)) ? null : Number(value);
 export const inventoryDisplay = (value) => {
@@ -43,7 +51,7 @@ export function InventoryProjectionMetrics({ summary }) {
 }
 
 function ProjectionItem({ row }) {
-  return <span className="mz-stock-item"><span className="mz-stock-item-icon">{row.main_image ? <img alt="" src={row.main_image}/> : <Cube size={23}/>}</span><span><strong>{row.name}</strong><small><bdi>{row.sku || (row.resource_id ? "مكوّن مخزني" : "بدون رقم مخزني")}</bdi> · {stockSpecifications(row.specifications,row)}</small></span></span>;
+  return <span className="mz-stock-item"><span className="mz-stock-item-icon"><StockPhoto src={row.main_image}/></span><span><strong>{row.name}</strong><small><bdi>{row.sku || (row.resource_id ? "مكوّن مخزني" : "بدون رقم مخزني")}</bdi> · {stockSpecifications(row.specifications,row)}</small></span></span>;
 }
 
 export function InventoryHomeProjection({ result, context, onNavigate }) {
