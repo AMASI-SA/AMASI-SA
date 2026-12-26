@@ -29,6 +29,8 @@ EXPECTED_EVENT_METADATA = {
 # The two frontend dependency files cover the owner's explicit three-version
 # security upgrade request; they do not authorize backend dependency changes.
 # Existing legacy entries remain in the workflow.
+# The two fee-contract test paths extend only reviewed additive metadata from
+# the immutable05b fixtures; no calculator, golden, read-audit or guard change.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
@@ -64,6 +66,8 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/server.py",
     "backend/tests/test_ai_management_routes.py",
     "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/dashboard_runtime_fee_contract.py",
+    "backend/tests/test_dashboard_runtime_fee_contract.py",
     "backend/tests/test_campaign_ai_meta_provider_uncertainty_p0_4.py",
     "backend/tests/test_mezan_ai_ads_native_hooks.py",
     "backend/tests/test_mezan_ai_team_plans.py",

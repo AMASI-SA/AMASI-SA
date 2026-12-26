@@ -23,6 +23,8 @@ on:
       - backend/tests/test_operational_finance_native_export.py
       - backend/tests/test_operational_order_charge_export.py
       - backend/tests/test_operational_order_charge_supervision.py
+      - backend/tests/dashboard_runtime_fee_contract.py
+      - backend/tests/test_dashboard_runtime_fee_contract.py
       - frontend/src/pages/AMASIManagement*
       - .github/workflows/amasi-ai-management.yml
 
@@ -103,11 +105,19 @@ jobs:
           backend/tests/test_review_acceptance_requirements.py
           backend/tests/test_mezan_mcp_ai_ads_authority.py
           backend/tests/test_mezan_ai_ads_native_hooks.py
+      - name: Verify the strict immutable fee-contract extension
+        env:
+          PYTHONPATH: backend:backend/tests:.
+        run: >-
+          python -m pytest --noconftest -q --junitxml=amasi-fee-contracts.xml
+          backend/tests/test_dashboard_runtime_fee_contract.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: amasi-ai-native-contracts
-          path: amasi-ai-contracts.xml
+          path: |
+            amasi-ai-contracts.xml
+            amasi-fee-contracts.xml
       - name: Stop the disposable test replica
         if: always()
         run: docker stop --time 10 amasi-ai-mongo

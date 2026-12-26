@@ -40,6 +40,13 @@ MUTATION_CASES = frozenset({
 INDEX_CASES = frozenset({
     "catalog", "profile", "product_binding", "option_binding", "resource", "policy",
 })
+FROZEN_SUBMETHODS = {
+    "salla": frozenset({"apple_pay", "mada"}),
+    "bank_transfer": frozenset({"bank_transfer"}),
+    "tabby": frozenset({"tabby"}),
+    "tamara": frozenset({"tamara"}),
+    "cash_on_delivery": frozenset({"cash_on_delivery"}),
+}
 
 
 def _fixture_contract(fixture_case):
@@ -93,6 +100,48 @@ def _exclude_unknown_fx_fixed_fee(response, case):
     row["fees_complete"] = False
 
 
+def _extend_pricing_metadata(rows, *, blank_method, unknown_fx):
+    """Derive additive fields from the pinned 05b159dc payment cohort only."""
+    priced = False
+    for row in rows:
+        if row["key"] == "ad_bank_commissions":
+            continue
+        assert row["key"] in FROZEN_SUBMETHODS, "Unreviewed frozen payment group"
+        assert (type(row.get("orders_count")) is int
+                and row["orders_count"] > 0), "Unreviewed frozen payment count"
+        # All displayed frozen payment groups have matching default terms,
+        # including the zero-fee bank-transfer group. The hidden blank-method
+        # row has no displayed group; advertising never establishes pricing.
+        priced = True
+        for sub in row["sub_methods"]:
+            assert sub["key"] in FROZEN_SUBMETHODS[row["key"]], "Unreviewed frozen submethod"
+            assert (type(sub.get("orders_count")) is int
+                    and sub["orders_count"] > 0), "Unreviewed frozen submethod count"
+            assert not {"fees_complete", "has_priced_orders"}.intersection(sub), (
+                "Frozen submethod metadata already present")
+            extended = {}
+            for key, value in sub.items():
+                extended[key] = value
+                if key == "orders_count":
+                    extended["fees_complete"] = not (unknown_fx and sub["key"] == "tamara")
+                    extended["has_priced_orders"] = True
+            sub.clear()
+            sub.update(extended)
+    observations = []
+    # seed_mixed() fixes these identities, sequence and original currencies.
+    # Neither has native payment_actions or an actual/estimated fee result.
+    # The unverified KWD order never supplies a fabricated SAR amount.
+    for included, number, method, reason, sar in (
+        (unknown_fx, "1000010", "tamara", "payment_sales_currency_unverified", None),
+        (blank_method, "1000014", "غير محدد", "payment_method_unconfigured", 100.0),
+    ):
+        if included:
+            observations.append({"order_number": number, "method": method, "reason": reason,
+                "order_sar": sar, "paid_sar": None, "difference_sar": None,
+                "estimated_fee_sar": None, "actual_fee_sar": None})
+    return priced, observations
+
+
 def extend_frozen_fee_contract(response, *, fixture_case):
     """Extend a parsed frozen response in place, retaining every other field.
 
@@ -114,6 +163,7 @@ def extend_frozen_fee_contract(response, *, fixture_case):
     assert response["source_contract"]["payment_gateway_fees"] == OLD_FEE_SOURCE
     totals = response["totals"]
     assert totals.get("legacy_analyses_count", 0) == 0, "Unreviewed legacy-analysis fixture"
+    assert "known_gateway_fees_sar" not in totals, "Frozen known-fee visibility already present"
     if unknown_fx:
         _exclude_unknown_fx_fixed_fee(response, case)
     elif case != "arabic_status_normalization":
@@ -134,6 +184,8 @@ def extend_frozen_fee_contract(response, *, fixture_case):
     detail = totals["electronic_net_breakdown"]
     electronic_scope_exists = detail["included_count"] + detail["excluded_count"] > 0
     electronic_complete = not blank_method or electronic_scope_exists
+    priced, observations = _extend_pricing_metadata(
+        response["payment_breakdown"], blank_method=blank_method, unknown_fx=unknown_fx)
     authority = {
         "basis": FEE_BASIS,
         "complete": not reasons,
@@ -145,6 +197,9 @@ def extend_frozen_fee_contract(response, *, fixture_case):
         "known_payment_fees_sar": (float(known.quantize(Decimal(".01")))
             if blank_method or any(row["key"] != "ad_bank_commissions" for row in response["payment_breakdown"])
             else 0),
+        "has_priced_orders": priced,
+        "observations": observations,
+        "observation_count": len(observations),
         "reason_codes": reasons,
         "incomplete_buckets": unknown,
         "electronic_complete": electronic_complete,
@@ -173,6 +228,8 @@ def extend_frozen_fee_contract(response, *, fixture_case):
     extended_totals = {}
     inserted = False
     wallet_inserted = False
+    known_visible = bool(reasons) and totals.get("sales_currency_conversion_complete") is True and priced
+    known_inserted = False
     for key, value in totals.items():
         extended_totals[key] = value
         if key == "regular_shipping_cost":
@@ -189,8 +246,14 @@ def extend_frozen_fee_contract(response, *, fixture_case):
             extended_totals["payment_fees_complete"] = not reasons
             extended_totals["payment_fee_review_reasons"] = reasons
             inserted = True
+        if key == "product_cost_complete" and known_visible:
+            # d30's additive visibility copies this already-derived known
+            # amount. It neither reprices fees nor certifies profit or cash.
+            extended_totals["known_gateway_fees_sar"] = authority["known_payment_fees_sar"]
+            known_inserted = True
     assert inserted, "Frozen fee response missing its legacy totals boundary"
     assert wallet_inserted, "Frozen fee response missing its regular shipping boundary"
+    assert not known_visible or known_inserted, "Frozen fee response missing its product-cost boundary"
     totals.clear()
     totals.update(extended_totals)
     if reasons:

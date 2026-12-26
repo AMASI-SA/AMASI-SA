@@ -106,6 +106,8 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         ".github/workflows/amasi-ai-management.yml",
         "scripts/amasi_ai_scope_profile.py",
         "backend/tests/test_amasi_ai_scope_profile.py",
+        "backend/tests/dashboard_runtime_fee_contract.py",
+        "backend/tests/test_dashboard_runtime_fee_contract.py",
     ]
     paths.extend(
         "docs/operations/AMASI-AI-MANAGEMENT-20261226/" + name

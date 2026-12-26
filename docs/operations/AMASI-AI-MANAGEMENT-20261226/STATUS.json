@@ -134,10 +134,29 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Checkpoint the verified actual-child supervisor, public MCP selected-cache path and typed margin memory integration, then run exact integrated CI. Prepare a separate clean source lineage only after review; no spending enablement or publication.",
+  "next_safe_action": "Checkpoint the independently reviewed strict fee-oracle extension and run the unchanged Linux164 gate; finish the separately owned cumulative financial cursor correction, then transfer reviewed deltas to the clean R1 lineage with its exact branch scope, and rebuild fresh sourceA. No intentB/lease/spending/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "9bd82e8bdfeac1482c08d037d9d44b61d1dc57c4",
+  "last_remote_checkpoint": "d506bea5b4334e25cf0ec2f3b79191695dc1accb",
+  "strict_fee_oracle_extension": {
+    "state": "LOCAL_INDEPENDENTLY_REVIEWED_PENDING_LINUX164",
+    "files": ["backend/tests/dashboard_runtime_fee_contract.py", "backend/tests/test_dashboard_runtime_fee_contract.py"],
+    "fixture_source": "05b159dc4183f14adc7c370bfbd8014d8858e6b8; unchanged native seeded cases",
+    "additions": "authority pricing/observation metadata, submethod pricing/completeness metadata, and conditional known-fee visibility already present in productiond30",
+    "focus": "275passed0skipped; root50scope and33fee-contract cases passed after CI import environment corrected",
+    "preservation": "all164 frozen inputs retain byte-identical previous contract after removing only authorized additive paths in independent preservation proof; gate itself compares complete JSON",
+    "captured_runtime": "43full wires pass exact JSON and unchanged source-read contract;15metadata/money/read mutations rejected",
+    "independent_review": "frozen hashes matched; original fixture/case/rounding/Tamara functions and imports unchanged; no financial drift or ignored fields found",
+    "runtime_golden_plugin_workflow_read_audit_guard_changed": false,
+    "task_ci_change": "separate pure contract step uses existing backend/tests import context;2exact scoped test paths, no general exception",
+    "remaining": "fresh full Linux40cases/164runtime requests and downstream checks"
+  },
+  "cumulative_financial_cursor": {
+    "state": "CONFIRMED_PAGINATION_CONTRACT_LIMIT;CORRECTION_IN_PROGRESS",
+    "finding": "index100000 accepted but100001 rejected; global section cap prevents full archived traversal even when page work is bounded",
+    "scope": "separate signed absolute ordinal from per-request100000work cap; allow only verified eligible native roots; retain32MiB/256pages/CPU3s/limit50/directoffset100000 and movements exclusion",
+    "owner": "shared_memory agent;3files on WIP only; not inside937 or this checkpoint"
+  },
   "parallel_review_lineage": {
     "branch": "codex/amasi-ai-management-r1-20261226",
     "head": "937820fb612db597b3f896953d8a14eae59923e0",
