@@ -243,6 +243,10 @@ async def _load_inventory_evidence(db: Any, owner: str, locations: list[dict]) -
                 keys.update(_text(key) for key in receipt.get("adopted_receipt_ids") or [])
             for key in keys - {""}:
                 result.setdefault((location_id, key), []).append(receipt)
+    from operational_salla_release import releases
+    operational = await releases(db, owner, locations, result)
+    if operational:
+        result["verified_salla_openings"] = operational
     # Bundle product leaves share physical stock with ordinary product holds.
     # Carry their allocations alongside receipt evidence so every existing
     # inventory-row consumer sees the same available quantity.
@@ -335,12 +339,16 @@ def _inventory_eligibility(location: dict, item: dict, evidence: dict) -> str | 
                  and lot in (r.get("adopted_receipt_ids") or []) and _text(r.get("id")) != lot]
     if not receipts or len(direct) > 1 or len(adoptions) > 1 or len(receipts) != len(direct) + len(adoptions):
         return "receipt_evidence_missing_or_ambiguous"
+    from operational_salla_release import matches_snapshot
+    certificate = evidence.get("verified_salla_openings", {}).get((_text(location.get("id")), lot))
+    operational = (len(receipts) == len(direct) == 1 and direct[0].get("source_type") == "standalone_inventory_entry"
+                   and matches_snapshot(location, item, direct[0], certificate))
     # A historical adoption cannot override ANY current negative evidence.
     for row in (location, item, *receipts):
-        # No financially pending/novel valuation state is authorized for sale.
-        # Legacy approved contracts have no such marker; never infer approval
-        # from a client-provided positive valuation flag.
-        if _text(row.get("valuation_status")):
+        # Only the exact standalone lot reconstructed from owner-approved evidence.
+        if _text(row.get("valuation_status")) and not (
+            operational and row is not location and row.get("valuation_status") == "PENDING_FINANCIAL_VALUATION"
+        ):
             return "inventory_valuation_reconciliation_required"
         if row.get("receipt_confirmed") is False:
             return "receipt_unconfirmed"
@@ -353,6 +361,8 @@ def _inventory_eligibility(location: dict, item: dict, evidence: dict) -> str | 
     current = direct[0] if direct else None
     receipt = adoptions[0] if adoptions else current
     source = receipt.get("source_type")
+    if operational:
+        return None
     if source not in {"purchase_invoice", "stock_preparation_order", "opening_inventory", "inventory_adjustment"}:
         return "receipt_source_unproven"
     if source == "inventory_adjustment":

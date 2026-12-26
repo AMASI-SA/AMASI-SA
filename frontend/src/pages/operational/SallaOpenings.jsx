@@ -187,21 +187,15 @@ function Review({row:r,catalog,close,done}){
     {r.p.display_only&&<p>منتج غير نشط في ميزان. الكميات للعرض فقط ولا يمكن اعتمادها من هنا.</p>}
     {r.captured&&<small>تاريخ الالتقاط {r.captured.slice(0,10)}</small>}
     {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المحجوز {l.reserved??'—'}، الموقوف {l.held??'—'}، المتاح {l.available??'—'}
+      {l.fulfillment_eligible&&l.financially_pending>0&&l.available>0&&" · متاح تشغيليًا – بانتظار الترحيل المحاسبي"}
       {l.held>0&&l.availability_issues?.includes('inventory_valuation_reconciliation_required')&&' · بانتظار مطابقة التقييم المحاسبي'}</p>)}
     {r.approved&&<p>قيمة الافتتاحي التشغيلي المعتمد في ميزان {money(r.approved_total)} ر.س</p>}
     {r.valuationHold&&<p>القطع الموقوفة مسجلة بالفعل. راجع مطابقة التقييم المحاسبي قبل تنفيذ الطلبات ولا تضف الرصيد مرة أخرى.</p>}
-    {r.valuationHold&&catalog.valuation_review&&<p>
-      {catalog.valuation_review.writer==='legacy_active'?'الدفتر المحاسبي السابق نشط. ترحيل ميزان ٢ غير متاح.':
-        catalog.valuation_review.writer==='transition_blocked'?'الترحيل متوقف أثناء انتقال الدفتر المحاسبي.':
-        catalog.valuation_review.writer==='v2_active'?'دفتر ميزان ٢ نشط. يلزم التحقق من القيد والفترة قبل الترحيل.':
-        'تعذر التحقق من حالة الدفتر المحاسبي.'}
-      {!catalog.valuation_review.posting_granted&&' صلاحية ترحيل الأرصدة الافتتاحية غير ممنوحة.'}
-    </p>}
     {r.state===7&&<p>فرق الإتاحة بين سلة وميزان يساوي عدد القطع الموقوفة ({r.held}).</p>}
     {r.excluded&&<p>سبب الاستبعاد · {r.reason}</p>}
     <fieldset disabled={busy}>
       {stage==='review'&&<>
-        <p>اعتماد الرصيد يثبت الكمية والتكلفة التشغيلية. تبقى القطع موقوفة حتى مطابقة التقييم المحاسبي.</p>
+        <p>يثبت الاعتماد الكمية والتكلفة التشغيلية. تتاح القطع المطابقة بعد التحقق من الإيصال والمواصفات وسجل الصرف. يظل الترحيل المحاسبي مستقلًا.</p>
         <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.warehouse_name} · {l.name||l.code}</option>)}</select></label>
         <InventoryProductOptions product={r.p} config={config} onChange={configure}/>
         <label>تكلفة القطعة المعتمدة في ميزان (ر.س)<input inputMode="decimal" value={cost} onChange={e=>setCost(e.target.value)}/></label>
@@ -278,7 +272,7 @@ export default function SallaOpenings(){
             return map.set(key,(map.get(key)||0)+l.physical);
           },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.openingCost)}</td><td>{money(r.unit)}</td>
           <td>{r.approved?(r.approved_quantity??'—'):'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
-          <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span></td>
+          <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span>{r.lots.some(l=>l.fulfillment_eligible&&l.financially_pending>0&&l.available>0)&&<small>متاح تشغيليًا – بانتظار الترحيل المحاسبي</small>}</td>
           <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':'تصنيف كسلعة فعلية'}</button>}
           {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===7?'سبب الإيقاف':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
         </tr>)}</tbody></table></div>
@@ -290,3 +284,4 @@ export default function SallaOpenings(){
     </>}
   </div>;
 }
+
