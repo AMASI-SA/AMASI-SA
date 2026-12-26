@@ -49,7 +49,9 @@ class _SnapshotReads:
         self.db, self.session, self.cursor_wrapper = db, session, cursor_wrapper
 
     def __getitem__(self, name):
-        if name not in SOURCES | {"mezan_inventory_receipts_v2"}:
+        if name not in SOURCES | {"mezan_inventory_receipts_v2", "mz2_atomic_owners",
+                                  "mz2_opening_inventory_initializations", "mz2_standalone_inventory_entries_v1",
+                                  "mezan_salla_opening_reviews_v1", "mezan_bundle_definitions_v2"}:
             raise ValueError("inventory_projection_source_not_allowed")
         collection, session, wrap = self.db[name], self.session, self.cursor_wrapper
         class ReadCollection:
@@ -143,6 +145,9 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
                 record["_commercial_original_posted_at"] = original_posted_at(item, witnesses, now=observed_at)
             from operational_opening_inventory import projected_evidence
             record.update(projected_evidence(location, item, witnesses))
+            verified = evidence.get("verified_salla_openings", {}).get((location["id"], lot))
+            if verified and not blocked:
+                record.update(verified["amounts"], fulfillment_eligible=True)
             cost_id = resource_id if kind == "component" else product_id
             unit = costs.get((kind, cost_id, variant))
             if unit is not None:
