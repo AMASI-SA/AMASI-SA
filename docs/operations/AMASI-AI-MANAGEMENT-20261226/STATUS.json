@@ -761,7 +761,10 @@
       "source_tested": "c232ad9541017c77d39de5808678971488445f28",
       "XML_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
       "external_result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
-      "qualification": "Historical native200 evidence retained for unchanged source; new branch literals are separately checked by the fresh native51 scope run."
+      "qualification": "Historical native200 evidence retained for unchanged source; new branch literals are separately checked by the fresh native51 scope run.",
+      "result_document_preserved_at": "https://github.com/AMASI-SA/AMASI-SA/blob/12aa386413a84e13431d86d94a47ab21e7a605ae/docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+      "Git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+      "current_source_candidate_contains_result_document": false
     },
     "Git_mode_proof": "Native Git index/tree modes and blob identities; no Windows filesystem-mode validation claimed.",
     "R1_Git_merged": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
@@ -769,7 +772,9 @@
     "R2_source_frozen_or_candidate_or_PR_or_release_created": false,
     "worker_ads_authority_or_paid_activation": false,
     "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-r2-current-20261227/accounting_map",
-    "immutable_WIP_head_record": "Record exact committed HEAD/tree in external evidence and canonical continuation ledger; no self-referential commit SHA."
+    "immutable_WIP_head_record": "Record exact committed HEAD/tree in external evidence and canonical continuation ledger; no self-referential commit SHA.",
+    "final_net_diff_paths": 9,
+    "final_scope": "Seven code/test/CI paths plus README and STATUS; historical native200 result document retained remotely outside the new source candidate."
   },
   "R2_parallel_source_gate_authority": {
     "recorded_utc": "2026-12-26T22:23:46.229059+00:00",
@@ -789,5 +794,17 @@
       "paid models or services"
     ],
     "next_safe_action": "Independently review this docs-only checkpoint and exact lineage; freeze source SHA via Draft PR to current production; inspect all original source checks and retain artifacts. Do not create intent B before source gates pass."
+  },
+  "R2_source_scope_preflight": {
+    "recorded_utc": "2026-12-26T22:26:23.020390+00:00",
+    "reproduced_head": "678d9c82e1733fbe4bd642a6535d8dc4a7032f9d",
+    "original_CLI_RED_exit": 1,
+    "rejected_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+    "actual_git_diff_nul_sha256": "330091f0d8419541f9bed2c7c4931b9d21f0e99b2ab5ac4778dcf5f0c26e5d62",
+    "repair": "Exclude unnecessary evidence-document addition from final source; preserve identical Git bytes on the old remote R2 branch and canonical continuation branch.",
+    "prior_document": "https://github.com/AMASI-SA/AMASI-SA/blob/12aa386413a84e13431d86d94a47ab21e7a605ae/docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+    "prior_Git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+    "code_CI_profile_allowlist_legacy146_unchanged": true,
+    "required_before_PR": "Run original check-extra-paths on final committed actual Git diff (all9paths), original source resolver, independent final diff/remote review; no repeated51/200 needed for this docs-only change."
   }
 }
