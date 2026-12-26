@@ -442,3 +442,21 @@ async def test_pressure_change_finishes_current_invoice_but_defers_next_job(monk
     assert await jobs.run_once(db, executor=forbidden) is False
     assert (await jobs.read_job(db, user=OWNER, job_id=second["job"]["id"]))["job"]["status"] == "queued"
     forbidden.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("operation", ["retry", "send", "send_prepaid"])
+async def test_open_interruption_requires_dedicated_review_even_after_enqueue(operation):
+    db = await make_db()
+    hold = {"_id": "main:123", "status": "open", "code": "automatic_run_interrupted"}
+    await db.qoyod_manual_auto_quarantines.insert_one(hold)
+    with pytest.raises(jobs.HTTPException) as refused:
+        await jobs.enqueue(db, user=OWNER, order_number="123", operation=operation)
+    assert refused.value.status_code == 409
+    assert await db.qoyod_manual_send_jobs.count_documents({}) == 0
+    row = dict(actor_id="owner", generation="test", order_number="123",
+               orders_user_id="owner", operation=operation)
+    with pytest.raises(ManualSendRefused) as blocked:
+        await jobs.execute_send(db, row)
+    assert blocked.value.code == "manual_interruption_held"
+    assert await db.qoyod_manual_auto_quarantines.find_one({}) == hold
