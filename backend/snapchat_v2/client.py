@@ -479,6 +479,7 @@ class SnapchatV2Client:
                             for key in (
                                 "daily_budget_micro",
                                 "lifetime_spend_cap_micro",
+                                "lifetime_budget_micro",
                                 "start_time",
                                 "end_time",
                             )

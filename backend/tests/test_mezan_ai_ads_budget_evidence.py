@@ -102,7 +102,7 @@ async def test_collects_real_all_platform_spend_and_fx_but_does_not_mint_commitm
 @pytest.mark.asyncio
 async def test_nested_and_lifetime_budget_observations_are_never_summed_as_commitments(db):
     await sources(db)
-    await db[marketing.SNAP_ENTITIES].update_one({"entity_type": "campaign"}, {"$unset": {"raw.daily_budget_micro": ""}, "$set": {"raw.lifetime_budget_micro": 999000000000}})
+    await db[marketing.SNAP_ENTITIES].update_one({"entity_type": "campaign"}, {"$unset": {"raw.daily_budget_micro": ""}, "$set": {"raw.lifetime_spend_cap_micro": 999000000000}})
     # A child-level performance row must not be counted beside account spend.
     await db[marketing.SNAP_HOURS].insert_one({"user_id": OWNER, "ad_account_id": "snapchat-account", "entity_type": "ad_squad",
         "hour_start_utc": START, "spend_native": 900000, "currency": "SAR", "action_report_time": "conversion", "attribution_key": marketing.SNAP_ATTRIBUTION_KEY})

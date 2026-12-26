@@ -48,7 +48,8 @@ COLLECTION_PROJECTIONS = {
         "provisional", "updated_at"),
     SNAP_ENTITIES: _projection("user_id", "ad_account_id", "entity_type", "external_id",
         "campaign_id", "ad_squad_id", "active", "status", "updated_at", "last_seen_at",
-        "raw.daily_budget_micro", "raw.lifetime_budget_micro", "raw.start_time", "raw.end_time"),
+        "raw.daily_budget_micro", "raw.lifetime_spend_cap_micro", "raw.lifetime_budget_micro",
+        "raw.start_time", "raw.end_time"),
     META_CAMPAIGNS: _projection("user_id", "ad_account_id", "campaign_id", "date",
         "currency_native", "spend_native", "impressions", "clicks", "purchases",
         "purchase_value_native", "daily_budget_native", "lifetime_budget_native", "status",
@@ -175,13 +176,23 @@ async def _budget_observations(db, owner, accounts, settings, now, scopes):
             candidates = []
             for row in rows:
                 raw = row.get("raw") or {}
-                amount, mode = raw.get("daily_budget_micro"), "daily"
-                if amount is None:
-                    amount, mode = raw.get("lifetime_budget_micro"), "lifetime"
-                value = _number(amount)
-                candidates.append((str(row.get("external_id") or ""), row.get("entity_type"),
-                    value / Decimal(1000000) if value is not None else None, mode, row.get("status"),
-                    raw.get("start_time"), raw.get("end_time"), _source_time(row)))
+                level = row.get("entity_type")
+                lifetime = "lifetime_spend_cap_micro" if level == "campaign" else "lifetime_budget_micro"
+                # These are independent configured limits, never additive
+                # commitments. A campaign cap is not an Ad Squad budget.
+                limits = [(field, mode, _number(raw[field])) for field, mode in
+                    (("daily_budget_micro", "daily"), (lifetime, "lifetime"))
+                    if raw.get(field) is not None]
+                if not limits:
+                    limits = [(None, "unknown", None)]
+                for field, mode, value in limits:
+                    if value is None or value < 0:
+                        value = None
+                        missing.append({"platform": platform, "account_id": aid,
+                            "reason": "saved_native_budget_value_unproven"})
+                    candidates.append((str(row.get("external_id") or ""), level,
+                        value / Decimal(1000000) if value is not None else None, mode, row.get("status"),
+                        raw.get("start_time"), raw.get("end_time"), _source_time(row)))
         elif platform == "meta":
             rows = await _read(db, META_CAMPAIGNS, owner, {"ad_account_id": aid,
                 "date": {"$gte": (now.astimezone(RIYADH).date() - timedelta(days=2)).isoformat(),
@@ -219,6 +230,11 @@ async def _budget_observations(db, owner, accounts, settings, now, scopes):
                 "starts_at": _serialize_time(begins), "ends_at": _serialize_time(ends),
                 "observed_at": _serialize_time(observed),
                 "current": observed is not None and timedelta(0) <= now - observed <= timedelta(seconds=MAX_SOURCE_AGE)})
+            if platform == "snapchat":
+                observations[-1].update({"native_limit_field": "daily_budget_micro" if mode == "daily" else
+                    ("lifetime_spend_cap_micro" if level == "campaign" else "lifetime_budget_micro")
+                    if mode == "lifetime" else None,
+                    "configured_limit_only": True, "authority_eligible": False})
     return {"items": observations[:100], "complete": not missing and len(observations) <= 100,
             "gaps": missing, "aggregation": "individual_observations_nested_and_lifetime_limits_not_added"}
 
