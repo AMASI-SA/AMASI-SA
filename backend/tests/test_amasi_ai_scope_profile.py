@@ -31,7 +31,7 @@ def task_env():
         "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
         "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
         "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
-        "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r1-next-20261226",
+        "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r2-current-20261227",
         "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
     }
 
@@ -41,7 +41,8 @@ def task_env():
     ("PULL_REQUEST_HEAD_REPOSITORY", "fork/AMASI-SA"),
     ("PULL_REQUEST_BASE_REPOSITORY", "fork/AMASI-SA"),
     ("PULL_REQUEST_HEAD_REF", "codex/snapchat-settings"),
-    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r1-next-20261226-extra"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r2-current-20261227-extra"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r1-current-20261226"),
     ("PULL_REQUEST_BASE_REF", "main"),
     ("PULL_REQUEST_BASE_REF", "hotfix/prod-snap-meta-final-extra"),
 ])
@@ -103,10 +104,12 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/mezan_mcp/ai_executive.py",
         "backend/mezan_mcp/ads_order_cost_evidence.py",
         "backend/mezan_ai_ads_budget_evidence.py",
+        "backend/mezan_ai_ads_exposure_evidence.py",
         "backend/tests/test_mezan_mcp_ai_executive.py",
         "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
         "backend/tests/test_mezan_mcp_order_cost_components.py",
         "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
         "scripts/run_review_v2_acceptance.py",
         ".github/workflows/mezan-mcp-gateway-tests.yml",
         ".github/workflows/amasi-ai-management.yml",

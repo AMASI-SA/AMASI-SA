@@ -6,6 +6,7 @@ on:
     paths:
       - backend/mezan_mcp/**
       - backend/mezan_ai_team_runtime.py
+      - backend/mezan_ai_ads_exposure_evidence.py
       - backend/ai_management_routes.py
       - backend/operational_finance_native_export.py
       - backend/operational_order_charge_export.py
@@ -89,6 +90,7 @@ jobs:
           backend/tests/test_mezan_mcp_ads_order_cost_evidence.py
           backend/tests/test_mezan_mcp_order_cost_components.py
           backend/tests/test_mezan_ai_ads_budget_evidence.py
+          backend/tests/test_mezan_ai_ads_exposure_evidence.py
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
           backend/tests/test_mezan_mcp_ads_inventory.py
           backend/tests/test_mezan_mcp_ads_platforms.py
