@@ -148,7 +148,10 @@ def environment_preflight():
 
 def requirements(args):
     pins = {}
+    source_links = []
     for line in (ROOT/"backend/requirements.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("--find-links "):
+            source_links.append(line.strip())
         if "==" in line:
             name = line.split("==", 1)[0].strip().lower().replace("_", "-")
             if name in FOCUSED_PACKAGES:
@@ -156,7 +159,10 @@ def requirements(args):
     require(set(pins) == FOCUSED_PACKAGES, "focused dependency has no exact source pin")
     # Test-only packages use the repository's existing Review CI versions.
     pins.update({"pytest-asyncio": "pytest-asyncio==1.3.0", "mongomock-motor": "mongomock-motor==0.0.36"})
-    args.output.write_text("\n".join(pins[key] for key in sorted(pins)) + "\n", encoding="utf-8")
+    # Native local backport pins must keep their reviewed source locations.
+    # Dropping these silently turns a reproducible local pin into a PyPI lookup
+    # for a distribution which intentionally does not exist there.
+    args.output.write_text("\n".join([*dict.fromkeys(source_links), *(pins[key] for key in sorted(pins))]) + "\n", encoding="utf-8")
 
 
 def outcomes(xml_bytes):

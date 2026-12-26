@@ -1,0 +1,271 @@
+"""The task branch may add only its explicitly reviewed CI scope."""
+from hashlib import sha256
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import textwrap
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts/amasi_ai_scope_profile.py"
+WORKFLOW = ROOT / ".github/workflows/snapchat-settings-management-v2.yml"
+
+
+def load_profile():
+    spec = importlib.util.spec_from_file_location("amasi_ai_scope_profile", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def task_env():
+    return {
+        "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r1-current-20261226",
+        "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
+    }
+
+
+@pytest.mark.parametrize("changed_key,value", [
+    ("GITHUB_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_HEAD_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_BASE_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_HEAD_REF", "codex/snapchat-settings"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r1-current-20261226-extra"),
+    ("PULL_REQUEST_BASE_REF", "main"),
+    ("PULL_REQUEST_BASE_REF", "hotfix/prod-snap-meta-final-extra"),
+])
+def test_unrelated_or_fork_pr_keeps_original_profile(changed_key, value):
+    profile = load_profile()
+    env = task_env()
+    env[changed_key] = value
+    assert profile.select_profile(env) == "legacy"
+    with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+        profile.validate_extra_paths(["backend/mezan_mcp/ai_ads_authority.py"], env)
+
+
+@pytest.mark.parametrize("missing", list(task_env()))
+def test_incomplete_metadata_never_selects_task_profile(missing):
+    env = task_env()
+    env.pop(missing)
+    assert load_profile().select_profile(env) == "legacy"
+
+
+def test_task_profile_requires_all_exact_event_values():
+    profile = load_profile()
+    assert profile.select_profile(task_env()) == "amasi-ai-management-20261226"
+    assert profile.select_profile({}) == "legacy"
+
+
+def test_explicit_reviewed_task_surfaces_are_accepted():
+    paths = [
+        "backend/mezan_mcp/ads_decision_marketing.py",
+        "backend/mezan_mcp/ads_decision_profit.py",
+        "backend/mezan_mcp/ads_platforms.py",
+        "backend/mezan_mcp/ai_ads_authority.py",
+        "backend/mezan_mcp/google_ads.py",
+        "backend/mezan_mcp/ai_team.py",
+        "backend/operational_finance_native_export.py",
+        "backend/operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_supervision.py",
+        "backend/operational_inventory_projection.py",
+        "backend/operational_salla_release.py",
+        "backend/tests/test_operational_salla_release.py",
+        "backend/ai_management_routes.py",
+        "backend/mezan_ai_team_runtime.py",
+        "backend/tests/test_mezan_mcp_google_conversion_diagnostics.py",
+        "frontend/src/App.js",
+        "frontend/src/components/Sidebar.jsx",
+        "frontend/src/pages/AMASIManagement.jsx",
+        "frontend/src/pages/AMASIManagement.test.jsx",
+        "frontend/package.json",
+        "frontend/yarn.lock",
+        "backend/tests/test_mezan_mcp_ai_market_gateway.py",
+        "backend/background_worker_runner.py",
+        "backend/tests/test_mezan_ai_team_worker_hook.py",
+        "backend/tests/test_web_page_catalog_security.py",
+        "backend/tests/test_web_legacy_page_policy.py",
+        "backend/web_legacy_page_policy.py",
+        "backend/tests/test_review_acceptance_requirements.py",
+        "backend/mezan_mcp/ai_executive.py",
+        "backend/mezan_mcp/ads_order_cost_evidence.py",
+        "backend/mezan_ai_ads_budget_evidence.py",
+        "backend/tests/test_mezan_mcp_ai_executive.py",
+        "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
+        "backend/tests/test_mezan_mcp_order_cost_components.py",
+        "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+        "scripts/run_review_v2_acceptance.py",
+        ".github/workflows/mezan-mcp-gateway-tests.yml",
+        ".github/workflows/amasi-ai-management.yml",
+        "scripts/amasi_ai_scope_profile.py",
+        "backend/tests/test_amasi_ai_scope_profile.py",
+        "backend/tests/dashboard_runtime_fee_contract.py",
+        "backend/tests/test_dashboard_runtime_fee_contract.py",
+    ]
+    paths.extend(
+        "docs/operations/AMASI-AI-MANAGEMENT-20261226/" + name
+        for name in ("STATUS.json", "PROJECT-SPEC.ar.md", "README.md",
+                     "LIVE-READ-ACCEPTANCE.json", "REQUIREMENTS.md", "DEPENDENCIES.md", "CI-BASELINE.md")
+    )
+    assert load_profile().validate_extra_paths(paths, task_env()) == tuple(paths)
+
+
+@pytest.mark.parametrize("path", [
+    "backend/operational_balance_store.py",
+    "backend/orders_db.py",
+    "backend/invoice_routes.py",
+    "backend/integrations/qoyod/invoice_builder.py",
+    "backend/integrations/qoyod/live_send_gate.py",
+    "backend/integrations/qoyod/api_client.py",
+    "backend/integrations/qoyod_manual/send.py",
+    "backend/salla_orders.py",
+    "backend/salla_webhooks.py",
+    "backend/requirements.txt",
+    ".github/workflows/security-gate.yml",
+    "scripts/production_release_guard.py",
+    "release/release-intent-v5.json",
+    "backend/mezan_mcp/new_unreviewed_write.py",
+    "backend/mezan_mcp/*",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/unreviewed.md",
+])
+def test_unreviewed_financial_writes_dependencies_and_guards_stay_denied(path):
+    profile = load_profile()
+    with pytest.raises(profile.ScopeProfileError, match="outside the reviewed"):
+        profile.validate_extra_paths(["backend/mezan_mcp/ai_ads_authority.py", path], task_env())
+
+
+@pytest.mark.parametrize("path", [
+    "./backend/mezan_mcp/ai_ads_authority.py",
+    "backend/mezan_mcp/../mezan_mcp/ai_ads_authority.py",
+    "backend//mezan_mcp/ai_ads_authority.py",
+    "backend\\mezan_mcp\\ai_ads_authority.py",
+    "/backend/mezan_mcp/ai_ads_authority.py",
+    "backend/mezan_mcp/ai_ads_authority.py\n::notice::untrusted",
+    "backend/mezan_mcp/ai_ads_authority.py\r",
+    "backend/mezan_mcp/ai_ads_authority.py\x00",
+])
+def test_path_spelling_cannot_expand_the_reviewed_set(path):
+    profile = load_profile()
+    with pytest.raises(profile.ScopeProfileError):
+        profile.validate_extra_paths([path], task_env())
+
+
+def test_nul_parser_fails_closed_for_truncation_encoding_and_empty_paths():
+    profile = load_profile()
+    assert profile.read_paths_nul(b"") == ()
+    assert profile.read_paths_nul(b"backend/mezan_mcp/ai_ads_authority.py\0") == (
+        "backend/mezan_mcp/ai_ads_authority.py",
+    )
+    for raw in (b"no-terminator", b"\0", b"path\0\0", b"\xff\0"):
+        with pytest.raises(profile.ScopeProfileError):
+            profile.read_paths_nul(raw)
+
+
+def test_cli_rechecks_metadata_and_escapes_rejection_output(tmp_path):
+    paths = tmp_path / "changed.nul"
+    paths.write_bytes(b"backend/mezan_mcp/ai_ads_authority.py\0")
+    env = dict(os.environ, **task_env())
+    command = [sys.executable, str(SCRIPT), "check-extra-paths", "--paths-nul", str(paths)]
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert json.loads(result.stdout)["validated_paths"] == 1
+    env["PULL_REQUEST_HEAD_REPOSITORY"] = "fork/AMASI-SA"
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert result.returncode != 0
+    env.update(task_env())
+    paths.write_bytes(b"unreviewed\n::notice::injected\0")
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "\n::notice::" not in result.stdout + result.stderr
+
+
+def test_legacy_literal_scope_and_all_existing_snap_tests_are_unchanged():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    guard = text.split("          rejected=0", 1)[1].split('          if [[ "${rejected}"', 1)[0]
+    paths = re.findall(r"^\s*([^\s]+?)(?:\|\\|\))\s*$", guard, re.MULTILINE)
+    paths = [path for path in paths if path != "*"]
+    assert len(paths) == 146
+    assert sha256("\n".join(paths).encode()).hexdigest() == (
+        "69845f0309a058850d2e21135176dd44c168bb6cfcb5ed7b9ee3e0f829faffd4"
+    )
+    assert sha256(text[text.index("  backend-tests:"):].encode()).hexdigest() == (
+        "d4aa80f16fa71a8e27386208268afdd1b0640a47febe9294490e7ce2911101e5"
+    )
+
+
+def test_workflow_checks_complete_pr_and_exact_profile_before_applicability():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "--name-only -z --no-renames --diff-filter=ACDMRT" in text
+    assert '"${PULL_REQUEST_BASE_SHA}...${PULL_REQUEST_HEAD_SHA}"' in text
+    assert "scope_profile=" in text
+    assert text.index("scope_profile=") < text.index('if [[ "${owned_changed}" != "true" ]]')
+    assert "check-extra-paths" in text
+    assert "PULL_REQUEST_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}" in text
+    assert "PULL_REQUEST_BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}" in text
+    assert "PULL_REQUEST_HEAD_REF: ${{ github.event.pull_request.head.ref }}" in text
+    assert "PULL_REQUEST_BASE_REF: ${{ github.event.pull_request.base.ref }}" in text
+
+
+@pytest.mark.parametrize("changed,metadata,exit_code,run_tests", [
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/ai_ads_authority.py"], {}, 0, "true"),
+    (["backend/mezan_mcp/ai_ads_authority.py"], {}, 0, "true"),
+    (["backend/mezan_mcp/ai_ads_authority.py", "backend/integrations/qoyod/api_client.py"], {}, 1, None),
+    (["backend/mezan_mcp/gateway.py", "backend/orders_db.py"], {}, 1, None),
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/ai_ads_authority.py"],
+     {"PULL_REQUEST_HEAD_REF": "codex/other-task"}, 1, None),
+    (["backend/mezan_mcp/gateway.py"], {"PULL_REQUEST_HEAD_REF": "codex/other-task"}, 0, "true"),
+    (["backend/mezan_mcp/ai_ads_authority.py"], {"PULL_REQUEST_HEAD_REF": "codex/other-task"}, 0, "false"),
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/ai_ads_authority.py"],
+     {"PULL_REQUEST_HEAD_REPOSITORY": "fork/AMASI-SA"}, 1, None),
+])
+def test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr(
+    tmp_path, changed, metadata, exit_code, run_tests,
+):
+    # Execute the checked-in step with a read-only git test double. No fetch,
+    # checkout, database, or provider is used by this regression test.
+    bash = (Path("C:/Program Files/Git/bin/bash.exe") if os.name == "nt"
+            else Path(shutil.which("bash") or "/missing-bash"))
+    assert bash.is_file(), "The workflow regression requires the CI shell."
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    body = textwrap.dedent(workflow.split("        run: |\n", 1)[1].split("\n  backend-tests:", 1)[0])
+    python = shlex.quote(sys.executable.replace("\\", "/"))
+    prefix = f'''python() {{ {python} "$@"; }}
+git() {{
+  if [[ "$1" == "cat-file" ]]; then return 0; fi
+  if [[ "$1" == "diff" && "$2" == "--name-only" ]]; then
+    python -c 'import json, os, sys; sys.stdout.buffer.write(b"".join(p.encode()+b"\\0" for p in json.loads(os.environ["TEST_CHANGED_PATHS"])))'
+    return $?
+  fi
+  if [[ "$1" == "diff" && "$2" == "--stat" ]]; then printf 'test diff stat\\n'; return 0; fi
+  return 97
+}}
+'''
+    output_file = tmp_path / "output.txt"
+    env = dict(os.environ, **task_env())
+    env.update(metadata)
+    env.update({
+        "TEST_CHANGED_PATHS": json.dumps(changed),
+        "RUNNER_TEMP": tmp_path.as_posix(),
+        "GITHUB_OUTPUT": output_file.as_posix(),
+        "GITHUB_STEP_SUMMARY": (tmp_path / "summary.txt").as_posix(),
+        "PULL_REQUEST_BASE_SHA": "a" * 40,
+        "PULL_REQUEST_HEAD_SHA": "b" * 40,
+    })
+    shell_script = tmp_path / "scope-guard.sh"
+    shell_script.write_text(prefix + body, encoding="utf-8", newline="\n")
+    result = subprocess.run([str(bash), "--noprofile", "--norc", shell_script.as_posix()],
+                            cwd=ROOT, env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode == exit_code, result.stdout + result.stderr
+    output = output_file.read_text() if output_file.exists() else ""
+    assert output == (f"run_tests={run_tests}\n" if run_tests else "")
