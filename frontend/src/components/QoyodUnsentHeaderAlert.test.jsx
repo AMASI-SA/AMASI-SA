@@ -91,3 +91,17 @@ test('saved comparison labels the scope and never implies ready-to-send', async 
     expect(container.textContent).not.toContain('حسب الفواتير المحفوظة');
     expect(api.post).not.toHaveBeenCalled();
 });
+
+test('completion rereads the saved report and separates unverified references', async () => {
+    await render();
+    const next = payload(866);
+    Object.assign(next.data.local_summary, { source: 'reconciliation_snapshot',
+        confirmed_absent: 865, verification_required: 1 });
+    api.get.mockResolvedValue(next);
+    await act(async () => { window.dispatchEvent(new Event('qoyod-comparison-published')); });
+    expect(countText()).toBe((866).toLocaleString('ar-SA'));
+    expect(container.textContent).toContain((865).toLocaleString('ar-SA'));
+    expect(container.textContent).toContain('يحتاج تحققًا');
+    expect(api.get).toHaveBeenCalledTimes(2);
+    expect(api.post).not.toHaveBeenCalled();
+});

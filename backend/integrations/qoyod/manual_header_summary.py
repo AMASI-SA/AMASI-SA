@@ -22,6 +22,7 @@ async def _saved_comparison(db, tenant, owner):
     if scans is None:
         return None
     fields = ('generation', 'updated_at', 'orders_user_id', 'invoice_presence.count',
+              'invoice_presence.verification_required', 'report.counts.يحتاج إرسال Plan B',
               'invoice_presence.complete', 'invoice_presence.orders_user_id',
               'unsent_meta.from_date', 'unsent_meta.to_date', 'unsent_meta.scan_truncated')
     row = await scans.find_one(
@@ -45,7 +46,20 @@ async def _saved_comparison(db, tenant, owner):
     if (stamp.tzinfo is None or start != floor or start.isoformat() != meta['from_date']
             or end.isoformat() != meta['to_date']):
         return None
-    return {'source': 'reconciliation_snapshot', 'count': count,
+    unknown = proof.get('verification_required', 0)
+    counts = (saved.get('report') or {}).get('counts') or {}
+    # Same aggregate as the report card. Unknown references never become
+    # confirmed absence, and this display total never feeds a sender.
+    total = counts.get('يحتاج إرسال Plan B')
+    if type(unknown) is not int or unknown < 0:
+        return None
+    if total is None and not counts:
+        total = count + unknown
+    if type(total) is not int or total < 0:
+        return None
+    split = ({'confirmed_absent': count, 'verification_required': unknown}
+             if total == count + unknown else {'breakdown_unavailable': True})
+    return {'source': 'reconciliation_snapshot', 'count': total, **split,
             'updated_at': stamp.isoformat(), 'from_date': start.isoformat(),
             'to_date': end.isoformat()}
 

@@ -97,3 +97,26 @@ def test_rejected_wire_total_is_visible_and_stays_blocked():
     assert result['diagnosis_status'] == 'blocked' and result['read_only']
     assert result['difference'] == -0.02 and not result['within_tolerance']
     assert result['breakdown']['expected_qoyod_total'] == 99.98
+
+
+def test_same_day_unknown_is_visible_but_not_confirmed_absent():
+    proof = {'orders_user_id': 'owner', 'complete': True, 'count': 865,
+             'verification_required': 1}
+    saved = {'orders_user_id': 'owner', 'updated_at': '2026-12-21T20:41:11Z',
+             'generation': 'g', 'invoice_presence': proof,
+             'report': {'counts': {'يحتاج إرسال Plan B': 866}},
+             'unsent_meta': {'from_date': '2026-07-01', 'to_date': '2026-12-21',
+                             'scan_truncated': False}}
+    read = AsyncMock(return_value={'last_success': saved})
+    db = SimpleNamespace(qoyod_full_scans=SimpleNamespace(find_one=read))
+    for method in (header.read_manual_summary, header.refresh_manual_summary):
+        result = asyncio.run(method(db, tenant='main', owner='owner'))['local_summary']
+        assert result['count'] == 866
+        assert result['confirmed_absent'] == 865 and result['verification_required'] == 1
+        assert 'last_success.report.counts.يحتاج إرسال Plan B' in read.await_args.args[1]
+    proof['count'] = 864
+    result = asyncio.run(header._saved_comparison(db, 'main', 'owner'))
+    assert result['count'] == 866 and result['breakdown_unavailable']
+    assert 'confirmed_absent' not in result
+    proof['verification_required'] = True
+    assert asyncio.run(header._saved_comparison(db, 'main', 'owner')) is None
