@@ -3,22 +3,85 @@ from hashlib import sha256
 import json
 
 
+def _provider_id(value):
+    return str(value).strip() if type(value) in (str, int) else ''
+
+
+def _option_values(product):
+    raw = product.get('raw_salla')
+    raw = raw if isinstance(raw, dict) else {}
+    options = product.get('options') or raw.get('options') or []
+    owners, labels = {}, {}
+    for option in options if isinstance(options, list) else []:
+        if not isinstance(option, dict):
+            continue
+        oid = _provider_id(option.get('id'))
+        values = option.get('values', option.get('options', []))
+        for value in values if isinstance(values, list) else []:
+            if not isinstance(value, dict):
+                continue
+            vid = _provider_id(value.get('id'))
+            if not oid or not vid:
+                continue
+            owners.setdefault(vid, []).append(oid)
+            labels[(oid, vid)] = str(value.get('name') or value.get('label') or value.get('value') or '')
+    return owners, labels
+
+
+def provider_selections(row, owners):
+    """Resolve value identities by catalog membership, never array position."""
+    values = row.get('related_option_values')
+    if not isinstance(values, list) or not values:
+        return None
+    ids = [_provider_id(value) for value in values]
+    if any(not vid or len(owners.get(vid, [])) != 1 for vid in ids):
+        return None
+    pairs = [(owners[vid][0], vid) for vid in ids]
+    fields = {oid for oid, _ in pairs}
+    if len(fields) != len(pairs):
+        return None
+    if 'related_options' in row:
+        declared = row['related_options']
+        if (not isinstance(declared, list) or len(declared) != len(fields)
+                or {_provider_id(value) for value in declared} != fields):
+            return None
+    return [{'option_id': oid, 'value_id': vid} for oid, vid in pairs]
+
+
 def normalize_variants(product):
     variants = product.get('variants') or []
     if not isinstance(variants, list):
         return product
+    owners, _ = _option_values(product)
+    raw = product.get('raw_salla')
+    raw = raw if isinstance(raw, dict) else {}
+    # Detail normalization historically discarded related IDs. Recover only
+    # from provider rows with the exact same stable variant identity.
+    details = product.get('raw_salla_details')
+    details = details if isinstance(details, dict) else {}
+    sources = {}
+    for data in (raw, details):
+        rows = data.get('variants') or data.get('skus') or data.get('product_variants') or []
+        for item in rows if isinstance(rows, list) else []:
+            if isinstance(item, dict) and _provider_id(item.get('id')):
+                sources.setdefault(_provider_id(item['id']), []).append(item)
     normalized = []
     for row in variants:
-        if not isinstance(row, dict) or 'selections' in row:
+        if not isinstance(row, dict):
             normalized.append(row)
             continue
-        fields = row.get('related_options')
-        values = row.get('related_option_values')
-        if (isinstance(fields, list) and isinstance(values, list) and fields
-                and len(fields) == len(values) and row.get('id')):
-            row = {**row, 'id': str(row['id']), 'selections': [
-                {'option_id': str(field), 'value_id': str(value)}
-                for field, value in zip(fields, values)]}
+        vid = _provider_id(row.get('id'))
+        candidates = [row] if 'related_option_values' in row else sources.get(vid, [])
+        evidence = [provider_selections(item, owners) for item in candidates
+                    if 'related_option_values' in item]
+        if evidence:
+            first = evidence[0]
+            same = first and all(item is not None and
+                sorted((v['option_id'], v['value_id']) for v in item) ==
+                sorted((v['option_id'], v['value_id']) for v in first) for item in evidence)
+            row = {**row, 'selections': first if same else []}
+        if vid:
+            row = {**row, 'id': vid}
         normalized.append(row)
     return {**product, 'variants': normalized}
 
@@ -35,9 +98,7 @@ def cached_counts(product):
     options = product.get('options') or raw.get('options') or []
     if not isinstance(options, list):
         return []
-    labels = {(str(o.get('id')), str(v.get('id'))): str(v.get('name') or '')
-              for o in options if isinstance(o, dict) and isinstance(o.get('values'), list)
-              for v in o['values'] if isinstance(v, dict)}
+    _, labels = _option_values(product)
     shared = raw.get('customized_sku_quantity') is False
     if shared:
         variants = []
@@ -54,10 +115,12 @@ def cached_counts(product):
         selections = row.get('selections') if variants else []
         if not isinstance(selections, list):
             selections = []
-        pairs = [(str(s.get('option_id')), str(s.get('value_id')))
+        pairs = [(_provider_id(s.get('option_id')), _provider_id(s.get('value_id')))
                  for s in selections if isinstance(s, dict)]
-        names = [labels.get(pair) or str(s.get('value') or '') for pair, s in
-                 zip(pairs, (s for s in selections if isinstance(s, dict)))]
+        if (len(pairs) != len(selections) or len({oid for oid, _ in pairs}) != len(pairs)
+                or any(pair not in labels for pair in pairs)):
+            pairs = []
+        names = [labels[pair] for pair in pairs]
         label = (' / '.join(names) if names and all(names) else 'خيار ' + vid) if vid else 'إجمالي المنتج'
         quantity = row.get('stock_quantity', row.get('quantity')) if variants else product.get('quantity')
         unlimited = bool(row.get('unlimited_quantity') or row.get('is_infinite'))
@@ -145,7 +208,8 @@ def comparison(products, items):
 
 def service_candidate(product):
     """A local stock decision never changes the provider's product type."""
-    raw = product.get('raw_salla') or {}
+    raw = product.get('raw_salla')
+    raw = raw if isinstance(raw, dict) else {}
     kinds = [product.get('product_type'), product.get('type'), raw.get('type'), raw.get('product_type')]
     return (any(k == 'service' for k in kinds)
             and all(k in (None, '', 'service', 'product') for k in kinds)

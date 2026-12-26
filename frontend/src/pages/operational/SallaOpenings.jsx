@@ -160,6 +160,7 @@ function Review({row:r,catalog,close,done}){
       }
       if(stage==='review'){
         if(!location||!/^\d+(\.\d{1,2})?$/.test(cost)||+cost<=0)throw Error('اختر موقع التخزين وأدخل تكلفة موجبة.');
+        if(r.variant&&(!Object.keys(r.choices||{}).length||Object.entries(r.choices).some(([option_id,value_id])=>!config.selections.some(s=>s.option_id===option_id&&s.value_id===value_id))))throw Error('تعذر تأكيد مواصفات خيار سلة؛ حدّث بيانات المنتج.');
         validateInventoryConfiguration(r.p,config);
         const body={request_id:r.opening,lines:[{kind:'product',item_id:r.p.id,location_id:location,
           quantity:r.initial,unit_cost:cost,inventory_option_policy_revision:inventoryOptionPolicyRevision(r.p),purchase_configuration:config}]};
@@ -197,7 +198,7 @@ function Review({row:r,catalog,close,done}){
       {stage==='review'&&<>
         <p>يثبت الاعتماد الكمية والتكلفة التشغيلية. تتاح القطع المطابقة بعد التحقق من الإيصال والمواصفات وسجل الصرف. يظل الترحيل المحاسبي مستقلًا.</p>
         <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.warehouse_name} · {l.name||l.code}</option>)}</select></label>
-        <InventoryProductOptions product={r.p} config={config} onChange={configure}/>
+        <InventoryProductOptions product={r.p} config={config} onChange={configure} fixedChoices={r.choices||{}}/>
         <label>تكلفة القطعة المعتمدة في ميزان (ر.س)<input inputMode="decimal" value={cost} onChange={e=>setCost(e.target.value)}/></label>
         <p>تعديل التكلفة لا يغيّر سلة. إجمالي التكلفة {money(+cost*r.initial)} ر.س</p>
         {(catalog.writer_disabled||!catalog.locations.length)&&<Link to="/inventory-v2?tab=opening">راجع تفعيل الإدخال ومواقع التخزين</Link>}

@@ -217,3 +217,43 @@ def test_service_requires_local_owner_policy_per_product():
         assert not physical_allowed(dict(bag, type=kind), None, decision)
         assert not physical_allowed(dict(bag, raw_salla={'type': kind}), None, decision)
     assert not physical_allowed(dict(bag, archived=True), None, decision)
+
+def real_colors():
+    return product(name='Bracelet', variants_count=2, raw_salla={
+        'customized_sku_quantity': True,
+        'options': [{'id': 951533713, 'name': 'لون الاسواره', 'type': 'color', 'required': True,
+            'values': [{'id': 746273154, 'name': 'فضي'}, {'id': 2118146179, 'name': 'ذهبي'}]},
+            {'id': 1118185688, 'name': 'كرت إهداء', 'type': 'textarea', 'required': False, 'values': []}],
+        'skus': [{'id': 1667313558, 'related_option_values': [746273154]},
+                 {'id': 1028542103, 'related_option_values': [2118146179]}]},
+        variants=[{'id': '1667313558', 'selections': [], 'quantity': 41},
+                  {'id': '1028542103', 'selections': [], 'quantity': 44}])
+def test_real_color_variant_value_only_and_legacy_empty_selection():
+    p = real_colors()
+    silver, gold = cached_counts(p)
+    assert (silver['label'], silver['quantity'], silver['choices']) == ('فضي', 41, {'951533713': '746273154'})
+    assert (gold['label'], gold['quantity'], gold['choices']) == ('ذهبي', 44, {'951533713': '2118146179'})
+    assert p['variants'][0]['selections'] == []
+    p['raw_salla']['skus'][0]['related_options'] = [1118185688]
+    assert not cached_counts(p)[0]['choices']
+
+
+def test_stock_count_variant_metadata_keeps_gift_card_independent():
+    from operational_purchase_metadata import _products
+    p = real_colors()
+    row, = _products([p], opening_cached_options=True, salla_review=True)
+    assert row['options'][0]['stock_count_variant'] is True
+    assert not row['options'][1].get('stock_count_variant')
+    assert row['selection_combinations'] == [
+        [{'option_id': '951533713', 'value_id': '746273154'}],
+        [{'option_id': '951533713', 'value_id': '2118146179'}]]
+
+
+def test_value_ids_not_position_and_ambiguous_identity_not_selected():
+    p = colors(2, 1)
+    p['raw_salla']['options'].append({'id': 7, 'values': [{'id': 8, 'name': 'كبير'}]})
+    p['variants'][0].update(related_options=[7, 1], related_option_values=[2, 8])
+    row = cached_counts(p)[0]
+    assert row['label'] == 'ذهبي / كبير' and row['choices'] == {'1': '2', '7': '8'}
+    p['raw_salla']['options'][1]['values'].append({'id': 2, 'name': 'ملتبس'})
+    assert not cached_counts(p)[0]['choices']

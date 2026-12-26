@@ -447,6 +447,13 @@ def validate_insert(name, doc, *, source=SOURCE, batches=BATCHES):
         if 'unit' in doc:
             allowed.add('unit')
         allowed |= CONFIGURATION_FIELDS & doc.keys()
+        # Old immutable proofs omitted this field. New standalone receipts
+        # use their deterministic receipt ID, compatible with the existing
+        # unique (user_id, idempotency_key) index.
+        if 'idempotency_key' in doc:
+            if doc.get('idempotency_key') != doc.get('id') or not doc.get('id'):
+                return False
+            allowed.add('idempotency_key')
         return (valid_quantity(doc) and set(doc) == allowed and doc.get('source_type') == source and doc.get('schema_version') == SCHEMA
                 and valid_configuration_snapshot(doc) and doc.get('valuation_status') == PENDING and doc.get('financial_effect') == 'none' and doc.get('status') == 'posted')
     return name == 'warehouse_location_events' and set(doc) == {'_id','id','user_id','event_type','receipt_id','quantity','recorded_by','occurred_at'} and doc.get('event_type') == source
@@ -548,6 +555,8 @@ async def place_compiled(scoped, owner, compiled, timestamp, batch_id, *, source
             'operational_unit_cost': line['unit_cost'], 'operational_total_cost': line['total_cost'],
             'currency': 'SAR', 'recorded_by': owner, 'created_at': timestamp,
             **(configuration_snapshot(line) if 'deferred_option_ids' in line['purchase_configuration'] else {})}
+        if source == 'standalone_inventory_entry':
+            proof['idempotency_key'] = rid
         await scoped[RECEIPTS].insert_one(proof)
         item = {**identity, 'receipt_id': rid, 'lot_id': rid, 'source_type': source,
                 'source_id': batch_id, 'source_line_id': str(index), 'valuation_status': PENDING,

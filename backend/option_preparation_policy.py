@@ -17,6 +17,8 @@ def build_policy(options, payload):
         key = str(option.get("id") or "")
         name = normalize_specification_name(option.get("name"))
         rule = rules.get(key)
+        if option.get("stock_count_variant"):
+            rule = {"route": "direct_assembly", "physical": True}
         if (not key or not name or name in names or not isinstance(rule, dict)
                 or rule.get("route") not in ROUTES or type(rule.get("physical")) is not bool
                 or (option.get("stock_identity") and not rule["physical"])):
@@ -26,7 +28,7 @@ def build_policy(options, payload):
                   for v in option.get("values") or []]
         result.append(dict(id=key, name=name, route=rule["route"], physical=rule["physical"],
                            values=values))
-    if len({r["id"] for r in result}) != len(result) or len(result) != len(rules):
+    if len({r["id"] for r in result}) != len(result) or set(rules) - {r["id"] for r in result}:
         raise ValueError("catalog")
     return dict(default_route=payload["default_route"], options=result)
 
@@ -39,16 +41,37 @@ def _catalog(row):
         fail("preparation_catalog", "تعذر التحقق من خيارات المنتج.", 409)
     return products[0]
 
+def _matching_policy(saved, token, legacy_token, options):
+    """An unchanged, already-ready stock variant remains valid across the UI flag addition."""
+    if saved.get("token") == token:
+        return True
+    if not legacy_token or saved.get("token") != legacy_token:
+        return False
+    rules = {row["id"]: row for row in saved.get("options", [])}
+    return all(rules.get(option["id"], {}).get("route") == "direct_assembly"
+               and rules[option["id"]].get("physical") is True
+               for option in options if option.get("stock_count_variant"))
+
+
+def _policy_tokens(product_id, salla_id, options):
+    from operational_balance_store import digest
+    token = digest([product_id, salla_id, options])
+    if not any(option.get("stock_count_variant") for option in options):
+        return token, None
+    legacy = [{key: value for key, value in option.items() if key != "stock_count_variant"}
+              for option in options]
+    return token, digest([product_id, salla_id, legacy])
+
 
 async def policy(db, user, product_id, payload=None):
     from inventory_option_policy import _product, _selector, PRODUCTS
     from operational_opening_inventory import owner_actor
-    from operational_balance_store import digest, fail
+    from operational_balance_store import fail
 
     owner = (await owner_actor(db, user))["id"]
     row = await _product(db, owner, product_id)
     options = _catalog(row).get("options", [])
-    token = digest([product_id, row.get("salla_product_id"), options])
+    token, legacy_token = _policy_tokens(product_id, row.get("salla_product_id"), options)
     old = row.get(FIELD) or {}
     revision = old.get("revision", 0)
     if payload is not None:
@@ -68,11 +91,14 @@ async def policy(db, user, product_id, payload=None):
             fail("preparation_conflict", "تغيّر المنتج أثناء الحفظ. أعد فتح الإعدادات.", 409)
         return {"ok": True, "revision": saved["revision"]}
     await owner_actor(db, user, owner)
-    current = old if old.get("token") == token else {}
+    current = old if _matching_policy(old, token, legacy_token, options) else {}
+    rules = {r["id"]: dict(route=r["route"], physical=r["physical"])
+             for r in current.get("options", [])}
+    for option in options:
+        if option.get("stock_count_variant"):
+            rules[option["id"]] = {"route": "direct_assembly", "physical": True}
     return dict(options=options, token=token, revision=revision, stale=bool(old and not current),
-                default_route=current.get("default_route"),
-                rules={r["id"]: dict(route=r["route"], physical=r["physical"])
-                       for r in current.get("options", [])})
+                default_route=current.get("default_route"), rules=rules)
 
 
 def resolve(policy, specs, ids, quantity, stock):
@@ -171,12 +197,11 @@ def apply_route(state, result, order_number, item_id, quantity):
 
 async def current_policy(db, owner, product):
     from inventory_option_policy import _product
-    from operational_balance_store import digest
     row = await _product(db, owner, product["mezan_product_id"])
     saved = row.get(FIELD) or {}
-    token = digest([row["mezan_product_id"], row.get("salla_product_id"),
-                    _catalog(row).get("options", [])])
-    if saved.get("token") != token or row.get("salla_product_id") != product.get("salla_product_id"):
+    options = _catalog(row).get("options", [])
+    token, legacy_token = _policy_tokens(row["mezan_product_id"], row.get("salla_product_id"), options)
+    if not _matching_policy(saved, token, legacy_token, options) or row.get("salla_product_id") != product.get("salla_product_id"):
         raise ValueError("stale_catalog")
     return saved
 

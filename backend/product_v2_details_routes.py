@@ -173,7 +173,9 @@ def _details_patch(raw: dict[str, Any], *, user_id: str) -> dict[str, Any]:
             image_rows.append(record)
     images = _dedupe_images(image_rows, normalized.get("main_image"), normalized.get("name"))
     options = _normalize_options(raw.get("options") or raw.get("product_options"))
-    variants = _normalize_variants(raw.get("variants") or raw.get("skus") or raw.get("product_variants"))
+    from salla_stock_opening import normalize_variants
+    variants = normalize_variants({**normalized, "options": options,
+        "variants": _normalize_variants(raw.get("variants") or raw.get("skus") or raw.get("product_variants"))})["variants"]
     metadata = raw.get("metadata") if isinstance(raw.get("metadata"), dict) else {}
     seo = raw.get("seo") if isinstance(raw.get("seo"), dict) else {}
     patch = {

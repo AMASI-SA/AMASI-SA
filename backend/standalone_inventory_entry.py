@@ -112,6 +112,9 @@ async def save(db, user, payload):
 
 
 def validate_insert(name, doc):
+    from operational_opening_inventory import RECEIPTS
+    if name == RECEIPTS and (not doc.get('idempotency_key') or doc['idempotency_key'] != doc.get('id')):
+        return False
     return opening_insert(name, doc, source=SOURCE, batches=ENTRIES)
 
 
@@ -229,7 +232,10 @@ async def opening_review(db, user):
             'cost_price_from_salla': 1, 'quantity': 1, 'unlimited_quantity': 1,
             'variants': 1, 'variants_count': 1, 'options': 1, 'raw_salla.options': 1,
             'raw_salla.quantity': 1, 'raw_salla.customized_sku_quantity': 1,
-            'raw_salla.skus.id': 1, 'raw_salla.has_variants': 1, 'raw_salla.variants_count': 1,
+            'raw_salla.skus.id': 1, 'raw_salla.skus.related_options': 1, 'raw_salla.skus.related_option_values': 1,
+            'raw_salla.variants': 1, 'raw_salla.product_variants': 1,
+            'raw_salla_details.skus': 1, 'raw_salla_details.variants': 1, 'raw_salla_details.product_variants': 1,
+            'raw_salla.has_variants': 1, 'raw_salla.variants_count': 1,
             'last_synced_at': 1, 'archived': 1, 'deleted_at': 1}):
         pid = product.get('mezan_product_id')
         if pid not in products_by_id:
