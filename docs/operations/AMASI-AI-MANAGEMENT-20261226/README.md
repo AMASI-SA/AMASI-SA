@@ -4,7 +4,7 @@
 
 هذه إضافات إلى ميزان الحالي. لم تنشر هذه المهمة تغييرات إنتاجية ولم تُفعّل أي إنفاق أو خدمة نماذج مدفوعة. سجّل GitHub رفض إضافة تعليق إلى #1006 لأن عدد تعليقاته تجاوز 2500؛ المتابعة المستقلة #2563 مرتبطة به.
 
-مصدر المراجعة الحالي هو `19a4dbc21b48df3121d5941cf47aa3e0382065d0` على الفرع `codex/amasi-ai-management-r1-current-20261226` و[المسودة #2574](https://github.com/AMASI-SA/AMASI-SA/pull/2574)، من الإنتاج9263 مباشرة. يحفظ هذا الفرع تاريخ العمل والتقدم اللاحق بينما يبقى مصدرA ثابتًا لفحوصه وبنائه؛ لم تُنشأ نيةB أوlease أوعملية نشر.
+Current immutable source A3 is `19a4dbc21b48df3121d5941cf47aa3e0382065d0` (tree `b72ceec1241982b37a00a344c74e5942ef61bc10`); intent-only B is `dfecc31e357ff4033a08087cb9fde2aae2f78b65` (tree `ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570`) on `codex/amasi-ai-management-r1-current-20261226`, [Draft PR #2574](https://github.com/AMASI-SA/AMASI-SA/pull/2574). All 77 A3 source checks were terminal before B:74success+3 conditional skips. B changes only `release/release-intent-v5.json` and targets `rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09`. Original B clean-clone rehearsals on Host Node20/24 and security passed; remaining exact-B operational gates are under final review. This WIP branch preserves progress without modifying A3/B. No production merge, /app source mutation, lease, Preview or publish by this task.
 
 ## ما نُفّذ محليًا
 

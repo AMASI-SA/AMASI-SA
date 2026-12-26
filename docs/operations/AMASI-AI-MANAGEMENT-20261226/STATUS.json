@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_A3_NATIVE_G47_SECURITY_BUILD_VERIFIED;LAST_SOURCE_GATES_UNDER_FINAL_REVIEW",
+  "status": "WIP_SOURCE_A3_ALL_GATES_PASS;INTENT_ONLY_B_FROZEN;FINAL_B_CI_RUNNING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,14 +84,13 @@
       ]
     },
     "release": {
-      "state": "BLOCKED_NOT_PREPARED_NOT_PUBLISHED",
+      "state": "B_FROZEN_CI_IN_PROGRESS;NO_PRODUCTION_MERGE_LEASE_OR_PUBLICATION",
       "open": [
-        "newest checkpoint CI and review",
-        "production Git security changes merged and exact0701 backend/frontend security CI passed; subsequent source needs its own CI",
-        "native platform fence completeness and live data acceptance",
-        "source A and clean governed A/B build, intent-only B, exact required CI",
-        "separately authorized /app guard and publication, visible newer success and official verify3",
-        "live connector discovery and finance UI comparison"
+        "Finish original exact-B Operational Backend, stock eligibility and real-Mongo review gates",
+        "Independently archive B artifacts/identity and original conditional-skip rationale",
+        "Obtain separately authorized publication after concrete full B acceptance per AGENTS",
+        "On approved publication only: /app status inactive, governed rehearsal, prepare/prepublish, newer explicit success and official verify3",
+        "Postdeployment native export and all eight tools plus actual ChatGPT catalogue and financial screen acceptance"
       ]
     },
     "owner_center": {
@@ -134,10 +133,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish remaining exactA3 source gates and final rollup before freezing B; candidate is fully reviewed but remains outside repository. Once every required source gate is successful, fresh-fetch base9263,copy exact candidate bytes113881... into intent,commitB with only that path and parentA3,and run original B clean-clone/identity gates. If any source change is needed before B,create/rebuild new source;never reuse A2. Continue WIP/issue records;no /app/lease/publish/production writes before separate authorization and official verification.",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
+  "next_safe_action": "Finish required exactB CI, archive original B Node20/24 clean-clone and exact checkout/identity evidence, and verify full rollup with justified conditional skips only. Keep A3/B immutable; use this WIP branch and issue2563 for progress. Then obtain separately authorized publication of exact B/sourceA3 before any production merge, /app source change, lease, Preview or publish. Official verified publication must precede stateful native report/job acceptance and any production writes.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "48d47c300405dda3129ce6925c618803773941c2",
+  "last_remote_checkpoint": "d91b05ca42cb46a11dbc8a0feb940c6f82fc5598",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -297,7 +296,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "WIP_CONTINUITY_ONLY;ACTUAL_SOURCE_CANDIDATE493298_ON_SEPARATE_CURRENT_BRANCH",
+  "current_checkpoint": "CONTINUITY_ONLY;IMMUTABLE_SOURCE_A3_AND_INTENT_ONLY_B_ON_SEPARATE_REVIEW_BRANCH",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -345,23 +344,26 @@
   "new_clean_lineage": {
     "branch": "codex/amasi-ai-management-r1-current-20261226",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "state": "SOURCE_A3_COMMITTED_PUSHED_CLEAN;FRESH_CI_RUNNING",
+    "state": "SOURCE_A3_AND_INTENT_ONLY_B_FROZEN_PUSHED_CLEAN;B_FINAL_CI_RUNNING",
     "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
     "prior937_preserved": true,
-    "tracked_new_intent_or_lease": false,
     "assembled_source_tree_before_final_docs": "29ba3c37187a7ed8de26e76b3aec17db02df4259",
     "exact_scope_branch_changed": true,
     "earlier_scope_tests": "50passed0skips/6.37s; next exact assembled scope recheck includes newly reviewed Salla pair",
     "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained",
-    "head": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-    "tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
     "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
     "source_base_resolver_verified": true,
     "full_intent_history_between_base_and_A_empty": true,
     "working_tree_clean_at_push": true,
     "prior_source_preserved": "ebc2b29393d14d641699264b7d5d2061d500303d",
     "only_change_from493": "workflow adds five native PDF test dependency pins matching existing production requirements; runtime code/tests unchanged",
-    "only_change_from_A2": "seven reviewed guard/test/scope/task-doc paths; original intent and protected production files unchanged"
+    "source_head": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "source_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "tracked_new_intent": true,
+    "lease_created": false,
+    "source_A3_only_change_from_A2": "seven reviewed guard/test/scope/task-doc paths; original intent and protected production files unchanged"
   },
   "ci_9965": {
     "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
@@ -566,10 +568,12 @@
     "A2_still_clean": true,
     "tracked_intent_remains_production9263": true,
     "B_created": false,
-    "lease_or_publish": false
+    "lease_or_publish": false,
+    "historical_source": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "superseded_by": "reviewed_intent_B below; this is the stopped pre-A3 attempt, not current state"
   },
   "ci_19a4db": {
-    "state": "CORE_GATES_VERIFIED;FINAL_ROLLUP_NOT_YET_DECLARED_COMPLETE",
+    "state": "ALL_REQUIRED_SOURCE_GATES_SUCCESS_BEFORE_B",
     "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
     "tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -594,22 +598,22 @@
     },
     "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-19a4db-20261226",
     "previous_A2_artifact_reused": false,
-    "intentB_created": false,
+    "intentB_created": true,
     "production_changed": false,
     "rollup_snapshot": {
       "total": 77,
       "groups": {
-        "IN_PROGRESS:": 1,
-        "COMPLETED:SKIPPED": 3,
-        "COMPLETED:SUCCESS": 73
+        "COMPLETED:SUCCESS": 74,
+        "COMPLETED:SKIPPED": 3
       },
       "failed": [],
-      "remaining": [
-        {
-          "name": "Operational Balance Backend",
-          "status": "IN_PROGRESS"
-        }
-      ]
+      "remaining": [],
+      "conditional_skips": [
+        "reviewed-candidate",
+        "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "Emergent manual redeploy required"
+      ],
+      "prefreeze_guard_passed": true
     },
     "amasi_and_g47": {
       "state": "SUCCESS_EXACT_A3",
@@ -660,9 +664,28 @@
       "root_independent_review": "all original backend1753/control372 manifests and every frontend1503 Git blob/mode/byte/SHA record equal;ZIP/JSON match native artifact",
       "full_filesystem_validation": "original LinuxCI loader passed;Windows Git review does not bypass or replace modes",
       "root_review_sha256": "3cbeb21fd99a302c7621d751a0eb2e5aead5879012f4c68eb25bb430e6ca2672",
-      "tracked_B_created": false
+      "tracked_B_created": true
     },
-    "independent_transfer_review_sha256": "1fd5d244b267d9b37bcc02ace7dc79c41a893ef066d57423d0e6d6ddc7d3cf14"
+    "independent_transfer_review_sha256": "1fd5d244b267d9b37bcc02ace7dc79c41a893ef066d57423d0e6d6ddc7d3cf14",
+    "operational_and_eligibility": {
+      "state": "SUCCESS_EXACT_A3",
+      "operational_backend": 9596,
+      "operational_subtests": 151,
+      "demand_read": 113,
+      "shipping": 16,
+      "shipping_subtests": 18,
+      "frontend": 2014,
+      "worker": 4,
+      "eligibility": 7780,
+      "eligibility_classnames": 321,
+      "all_junit_failures_errors_skips": 0,
+      "performance_flags_all_true": true,
+      "runtime_records": 164,
+      "regression_cases": 742,
+      "regression_subtests": 48,
+      "root_readiness_note": "Backend completed inside unchanged original25min timeout before B; no test/rule waiver",
+      "report_sha256": "d5d0f4376ba5090307ffd277ef332aaf78021940d0537c5a77779344ad6ba439"
+    }
   },
   "inventory_projection_callers_review": {
     "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
@@ -673,5 +696,74 @@
     ],
     "review": "web/MCP consumers return/project the verified rows without separately adding reserved units;stocktake duplicate is removed;consumed movement ledger is a separate historical event view,not another reservation sum",
     "scope": "static direct-import caller audit only"
+  },
+  "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
+  "recorded_utc": "2026-12-26T20:03:29.818013+00:00",
+  "reviewed_intent_B": {
+    "state": "FROZEN_PUSHED;FINAL_EXACT_B_GATES_RUNNING",
+    "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+    "parent": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "source_git_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "source_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "only_diff_from_A": [
+      "release/release-intent-v5.json"
+    ],
+    "raw_intent_sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397",
+    "raw_git_blob": "70b45ef89bde6aed92adc39e9ccd78cb5105b672",
+    "raw_bytes": 1787250,
+    "runtime_release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
+    "frontend_artifact_tree_sha256": "a266ec4ae572b2a81df0acedb16c3dc12ea4ea7db68b338436c853e389459122",
+    "candidate_artifact": 17931456009,
+    "candidate_zip_sha256": "bc6ef7d76f519344c70ff33414112e845f01cb6cb1957bf34224ded7cc8a26fb",
+    "original_linux_candidate_validation_sha256": "813b8d047cc45c94523457414f7a0a818398bed232505e1fca0de4cafe4fd6f8",
+    "runs": {
+      "amasi": 51999765214,
+      "g47": 51999765805,
+      "codeql": 51999765488,
+      "security": 51999765807,
+      "readiness": 51999765677,
+      "dashboard": 51999765322,
+      "operational_web": 51999765836,
+      "stock_eligibility": 51999765858,
+      "real_mongo_review": 51999765447
+    },
+    "rollup_snapshot": {
+      "success": 73,
+      "conditional_skipped": 2,
+      "in_progress": 3,
+      "total": 78
+    },
+    "agent_observed_success": [
+      "amasi",
+      "g47",
+      "codeql",
+      "security",
+      "readiness",
+      "dashboard"
+    ],
+    "original_B_cleanclone_actual_execution": [
+      "HostNode20",
+      "HostNode24"
+    ],
+    "B_cleanclone_skipped": false,
+    "remaining_original_jobs": [
+      "Operational Balance Backend160776983624",
+      "Stock eligibility160776983124",
+      "real-mongo-review160776981795"
+    ],
+    "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-B-dfecc3-20261226",
+    "production_base_fresh_fetch": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "production_merge_or_app_or_lease_or_publish": false,
+    "previous_source_artifact_reused_for_B_tests": false
+  },
+  "postdeploy_acceptance_map": {
+    "state": "SOURCE_ONLY_NOT_LIVE_ACCEPTED",
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "markdown_sha256": "63937a763c5f956051601e1c4195029f1aa3c061e5a67f1df3db1837c8eb7a11",
+    "json_sha256": "58df36c7d37f36665e63d3537bb8894fe13d60a4b61ee02d5efc8f84a190c5ed",
+    "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "stateful_native_report_probe_deferred_until_verified_publish": true,
+    "AI_team_worker_not_required_for_first_financial_tools": true
   }
 }
