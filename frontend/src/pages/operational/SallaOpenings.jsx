@@ -35,9 +35,9 @@ export function reviewRows(products,items){
       c.quantity===available+held&&lots.every(l=>!l.held||(l.availability_issues?.length===1&&
         l.availability_issues[0]==='inventory_valuation_reconciliation_required'));
     const costs=new Set(lots.map(l=>l.unit_cost==null?null:money(l.unit_cost)));
-    const openingCosts=new Set(lots.map(l=>l.operational_unit_cost==null?null:money(l.operational_unit_cost)));
+
     rows.push({...c,p,lots,type,state:explained?7:state,valuationHold,image:p.image_url||lots.find(l=>l.image_url)?.image_url,physical,reserved,held,available,
-      openingCost:c.approved_cost??(openingCosts.size===1?lots[0].operational_unit_cost:null),
+      openingCost:c.approved?c.approved_cost:null,
       unit:costs.size===1?(lots[0].unit_cost??null):null});
   }
   for(const p of products){
@@ -180,7 +180,7 @@ function Review({row:r,catalog,close,done}){
   return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(!busy)close();}}>
     <div className="bar"><h2>{stage==='exclude'?'استبعاد من الافتتاحي':r.state===0?'مراجعة الرصيد الافتتاحي':'تفاصيل المخزون'}</h2><button disabled={busy} onClick={close}>إغلاق</button></div>
     <h3>{r.p.name} · {r.label}</h3>
-    <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {r.initial??'—'}　 •　 المتاح {r.available??'—'}</p>
+    <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {(r.approved?r.approved_quantity:r.initial)??'—'}　 •　 المتاح {r.available??'—'}</p>
     <p>تكلفة سلة {money(r.cost)}　 •　 افتتاحية ميزان {money(r.openingCost)}　 •　 متوسط التكلفة الحالي {money(r.unit)} ر.س</p>
     {r.p.classification?.physical&&<p>سلعة فعلية في ميزان · خدمة في سلة</p>}
     {r.p.salla_hidden&&<p>المنتج مخفي في سلة. اعتماد الرصيد والتكلفة في ميزان لا يغيّر ظهوره في المتجر.</p>}
@@ -188,7 +188,15 @@ function Review({row:r,catalog,close,done}){
     {r.captured&&<small>تاريخ الالتقاط {r.captured.slice(0,10)}</small>}
     {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المحجوز {l.reserved??'—'}، الموقوف {l.held??'—'}، المتاح {l.available??'—'}
       {l.held>0&&l.availability_issues?.includes('inventory_valuation_reconciliation_required')&&' · بانتظار مطابقة التقييم المحاسبي'}</p>)}
+    {r.approved&&<p>قيمة الافتتاحي التشغيلي المعتمد في ميزان {money(r.approved_total)} ر.س</p>}
     {r.valuationHold&&<p>القطع الموقوفة مسجلة بالفعل. راجع مطابقة التقييم المحاسبي قبل تنفيذ الطلبات ولا تضف الرصيد مرة أخرى.</p>}
+    {r.valuationHold&&catalog.valuation_review&&<p>
+      {catalog.valuation_review.writer==='legacy_active'?'الدفتر المحاسبي السابق نشط. ترحيل ميزان ٢ غير متاح.':
+        catalog.valuation_review.writer==='transition_blocked'?'الترحيل متوقف أثناء انتقال الدفتر المحاسبي.':
+        catalog.valuation_review.writer==='v2_active'?'دفتر ميزان ٢ نشط. يلزم التحقق من القيد والفترة قبل الترحيل.':
+        'تعذر التحقق من حالة الدفتر المحاسبي.'}
+      {!catalog.valuation_review.posting_granted&&' صلاحية ترحيل الأرصدة الافتتاحية غير ممنوحة.'}
+    </p>}
     {r.state===7&&<p>فرق الإتاحة بين سلة وميزان يساوي عدد القطع الموقوفة ({r.held}).</p>}
     {r.excluded&&<p>سبب الاستبعاد · {r.reason}</p>}
     <fieldset disabled={busy}>
@@ -269,7 +277,7 @@ export default function SallaOpenings(){
             const key=spec(l)||'دون خيارات';
             return map.set(key,(map.get(key)||0)+l.physical);
           },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.openingCost)}</td><td>{money(r.unit)}</td>
-          <td>{r.approved?r.initial:'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
+          <td>{r.approved?(r.approved_quantity??'—'):'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
           <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span></td>
           <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':'تصنيف كسلعة فعلية'}</button>}
           {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===7?'سبب الإيقاف':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
