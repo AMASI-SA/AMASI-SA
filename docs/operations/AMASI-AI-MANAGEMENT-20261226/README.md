@@ -1,5 +1,6 @@
 # إدارة أماسي بالذكاء الاصطناعي
 
+Second R2 slice: public task IDs now retain only validated native lowercase hex64 identity through output redaction, with final32KiB enforcement. Native RED1 became85 green combined; independent5 targeted checks passed. Generic sanitizer/auth/lookup and33 other runtime functions are unchanged. This WIP is separate from R1 source9feab/PR2576 on production14ff and is not a deployment candidate.
 R2 WIP: `codex/amasi-ai-management-r2-20261226` starts from historical reviewed B dfecc31. Native timeout retry65 tests, bounded Google diagnostic64+24 native client tests, and exact scope51 tests passed locally. This checkpoint is not a release candidate; R1 must first reconcile production14ff and obtain fresh governed source/intent/CI. No R2 code is included in that R1 reconciliation. Worker/campaign authority remain inactive. See STATUS.R2_verified_work and the remote continuation ledger #2563.
 فرع المراجعة الحالي: `codex/amasi-ai-management-r1-current-20261226`، مبني مباشرة على الإنتاج `9263e6b7e0badb1a23b01f172b1c6a97732de2c8`. حُفظ فرع العمل و[مسودته #2562](https://github.com/AMASI-SA/AMASI-SA/pull/2562)، والمتابعة في [#2563](https://github.com/AMASI-SA/AMASI-SA/issues/2563). ملف المواصفات `PROJECT-SPEC.ar.md` والحالة التنفيذية `STATUS.json`؛ هوية المصدر وطلب المراجعة وCI الأحدث محفوظة في سجل المتابعة.
 

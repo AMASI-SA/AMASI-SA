@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import os
+import re
 import time
 import uuid
 from zoneinfo import ZoneInfo
@@ -142,7 +143,15 @@ def public_task(row):
     result.update({"provider_writes": False, "paid_model_calls": False})
     if isinstance(row.get("result"), dict):
         result["result"] = safe_result(row["result"])
-    return safe_result(result)
+    result = safe_result(result)
+    task_id = row.get("task_id")
+    # Only the generated native lookup key is opaque; text in all other fields
+    # keeps the ordinary redaction contract, including copies of this key.
+    if isinstance(task_id, str) and re.fullmatch(r"[a-f0-9]{64}", task_id) and task_id == row.get("_id"):
+        result["task_id"] = task_id
+    if len(canonical(result).encode()) > 32768:
+        raise ValueError("task_result_capacity")
+    return result
 
 
 async def ensure_indexes(db):
