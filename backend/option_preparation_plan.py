@@ -64,13 +64,17 @@ def _line(line, pool):
     if not isinstance(line.get("physical_specifications"), dict) or specs != canonical_specifications(line["physical_specifications"]):
         return review
     parts = []
+    valuation_hold = False
     remaining = int(qty)
     for key, row in pool.items():
         if (row.get("preparation_state") != "ready_complete" or not row.get("warehouse_id")
-                or row.get("eligibility_reason") or not _units(row.get("remaining"))
                 or not row.get("partial_product_ids") or not ids.issuperset(row["partial_product_ids"])
                 or not isinstance(row.get("specifications"), dict)
                 or canonical_specifications(row["specifications"]) != specs):
+            continue
+        if row.get("eligibility_reason") == "inventory_valuation_reconciliation_required" and _units(row.get("on_hand")):
+            valuation_hold = True
+        if row.get("eligibility_reason") or not _units(row.get("remaining")):
             continue
         take = min(remaining, int(row["remaining"]))
         row["remaining"] -= take
@@ -80,6 +84,10 @@ def _line(line, pool):
         if not remaining:
             break
     if remaining:
+        if valuation_hold:
+            for part in parts:
+                pool[part["inventory_row_key"]]["remaining"] += part["quantity"]
+            return {**review, "reason": "inventory_valuation_reconciliation_required"}
         route = max(work + pending, key=ROUTES.index)
         if route == READY:
             route = "review_shortage"

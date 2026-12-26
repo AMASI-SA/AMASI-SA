@@ -9,12 +9,12 @@ import {inventoryOptionPolicyRevision} from '../../lib/inventoryOptionPolicy';
 import {OptionPreparationRules} from '../../components/inventory/suite/OptionPreparationRules';
 import './sallaOpenings.css';
 
-const states=['بانتظار الاعتماد','متطابق','مستبعد','غير محدود','فرق في الكمية','ميزان فقط','تحتاج مراجعة'];
+const states=['بانتظار الاعتماد','متطابق','مستبعد','غير محدود','فرق في الكمية','ميزان فقط','تحتاج مراجعة','موقوف للتقييم'];
 const tabs=['جميع الوحدات',states[0],'الأرصدة الافتتاحية','مستبعد من التأسيس','فروقات المخزون',states[5],states[3]];
 const types=['كل الأنواع','حسب الخيار','إجمالي المنتج','مخزون ميزان فقط'];
 const money=x=>x==null||x===''||!Number.isFinite(+x)?'—':Number(x).toFixed(2);
 const spec=x=>Object.entries(x.specifications||{}).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+' '+v).join(' · ');
-const belongs=(r,n)=>[true,r.state===0,r.approved,r.state===2,r.state===4,r.state===5,r.state===3][n];
+const belongs=(r,n)=>[true,r.state===0,r.approved,r.state===2,r.state===4||r.state===7,r.state===5,r.state===3][n];
 
 export function reviewRows(products,items){
   const catalog=new Map(products.map(p=>[String(p.id),p]));
@@ -29,9 +29,16 @@ export function reviewRows(products,items){
     const available=sum('available');
     const state=type===3?5:c.excluded?2:c.unlimited?3:p.display_only?6:c.quantity==null?6:
       available!=null?(available===c.quantity?1:4):lots.length||c.approved||!c.quantity||c.initial>c.quantity?6:0;
-    const costs=new Set(lots.map(l=>l.unit_cost));
-    rows.push({...c,p,lots,type,state,image:p.image_url||lots.find(l=>l.image_url)?.image_url,physical:sum('physical'),reserved:sum('reserved'),held:sum('held'),available,
-      unit:c.approved_cost??(costs.size===1?lots[0].unit_cost:null)});
+    const held=sum('held'),reserved=sum('reserved'),physical=sum('physical');
+    const valuationHold=lots.some(l=>l.held>0&&l.availability_issues?.includes('inventory_valuation_reconciliation_required'));
+    const explained=state===4&&valuationHold&&reserved!=null&&held>0&&physical===reserved+available+held&&
+      c.quantity===available+held&&lots.every(l=>!l.held||(l.availability_issues?.length===1&&
+        l.availability_issues[0]==='inventory_valuation_reconciliation_required'));
+    const costs=new Set(lots.map(l=>l.unit_cost==null?null:money(l.unit_cost)));
+    const openingCosts=new Set(lots.map(l=>l.operational_unit_cost==null?null:money(l.operational_unit_cost)));
+    rows.push({...c,p,lots,type,state:explained?7:state,valuationHold,image:p.image_url||lots.find(l=>l.image_url)?.image_url,physical,reserved,held,available,
+      openingCost:c.approved_cost??(openingCosts.size===1?lots[0].operational_unit_cost:null),
+      unit:costs.size===1?(lots[0].unit_cost??null):null});
   }
   for(const p of products){
     const lots=groups.get(String(p.id))||[];
@@ -174,15 +181,19 @@ function Review({row:r,catalog,close,done}){
     <div className="bar"><h2>{stage==='exclude'?'استبعاد من الافتتاحي':r.state===0?'مراجعة الرصيد الافتتاحي':'تفاصيل المخزون'}</h2><button disabled={busy} onClick={close}>إغلاق</button></div>
     <h3>{r.p.name} · {r.label}</h3>
     <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {r.initial??'—'}　 •　 المتاح {r.available??'—'}</p>
-    <p>تكلفة سلة {money(r.cost)}　 •　 تكلفة ميزان {money(r.unit)} ر.س</p>
+    <p>تكلفة سلة {money(r.cost)}　 •　 افتتاحية ميزان {money(r.openingCost)}　 •　 متوسط التكلفة الحالي {money(r.unit)} ر.س</p>
     {r.p.classification?.physical&&<p>سلعة فعلية في ميزان · خدمة في سلة</p>}
     {r.p.salla_hidden&&<p>المنتج مخفي في سلة. اعتماد الرصيد والتكلفة في ميزان لا يغيّر ظهوره في المتجر.</p>}
     {r.p.display_only&&<p>منتج غير نشط في ميزان. الكميات للعرض فقط ولا يمكن اعتمادها من هنا.</p>}
     {r.captured&&<small>تاريخ الالتقاط {r.captured.slice(0,10)}</small>}
-    {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المتاح {l.available??'—'}</p>)}
+    {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المحجوز {l.reserved??'—'}، الموقوف {l.held??'—'}، المتاح {l.available??'—'}
+      {l.held>0&&l.availability_issues?.includes('inventory_valuation_reconciliation_required')&&' · بانتظار مطابقة التقييم المحاسبي'}</p>)}
+    {r.valuationHold&&<p>القطع الموقوفة مسجلة بالفعل. راجع مطابقة التقييم المحاسبي قبل تنفيذ الطلبات ولا تضف الرصيد مرة أخرى.</p>}
+    {r.state===7&&<p>فرق الإتاحة بين سلة وميزان يساوي عدد القطع الموقوفة ({r.held}).</p>}
     {r.excluded&&<p>سبب الاستبعاد · {r.reason}</p>}
     <fieldset disabled={busy}>
       {stage==='review'&&<>
+        <p>اعتماد الرصيد يثبت الكمية والتكلفة التشغيلية. تبقى القطع موقوفة حتى مطابقة التقييم المحاسبي.</p>
         <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.warehouse_name} · {l.name||l.code}</option>)}</select></label>
         <InventoryProductOptions product={r.p} config={config} onChange={configure}/>
         <label>تكلفة القطعة المعتمدة في ميزان (ر.س)<input inputMode="decimal" value={cost} onChange={e=>setCost(e.target.value)}/></label>
@@ -249,7 +260,7 @@ export default function SallaOpenings(){
         <div className="bar filters"><div className="line"><input type="search" aria-label="بحث المخزون" placeholder="ابحث باسم المنتج أو رقمه أو الخيار" value={q} onChange={e=>search(e.target.value)}/>
         <select aria-label="نوع المخزون" value={type} onChange={e=>kind(+e.target.value)}>{types.map((t,i)=><option key={t} value={i}>{t}</option>)}</select>
         <select aria-label="حالة المخزون" value={status} onChange={e=>{go(0);filter(+e.target.value);}}><option value="-1">كل الحالات</option>{states.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></div><small>التكاليف بالريال للقطعة</small></div>
-        <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة الافتتاحي','متوسط تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
         <tbody>{found.slice(0,limit).map(r=><tr key={r.opening} className={r.p.salla_hidden?'salla-hidden':undefined}>
           <td><div className="name">
             <ProductThumb key={r.image||'empty'} src={r.image}/>
@@ -257,11 +268,11 @@ export default function SallaOpenings(){
           <td>{r.label}{r.type===2&&r.lots.some(l=>spec(l))&&<details><summary>تفصيل ميزان</summary>{Array.from(r.lots.reduce((map,l)=>{
             const key=spec(l)||'دون خيارات';
             return map.set(key,(map.get(key)||0)+l.physical);
-          },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.unit)}</td>
+          },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.openingCost)}</td><td>{money(r.unit)}</td>
           <td>{r.approved?r.initial:'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
           <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span></td>
           <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':'تصنيف كسلعة فعلية'}</button>}
-          {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
+          {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===7?'سبب الإيقاف':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
         </tr>)}</tbody></table></div>
         <footer className="bar"><span>عرض {Math.min(found.length,limit)} من {found.length}</span>{found.length>limit&&<button onClick={()=>more(limit+60)}>عرض المزيد</button>}<span>— رصيد غير مثبت　 •　 0 كمية مؤكدة تساوي صفرًا</span></footer>
       </section>
