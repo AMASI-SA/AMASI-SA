@@ -20,7 +20,7 @@ EXPECTED_EVENT_METADATA = {
     "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
-    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r1-next-20261226",
+    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r4-hourly-evidence-20261227",
     "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
 }
 
@@ -43,6 +43,9 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/background_worker_runner.py",
     "backend/demand_read_jobs.py",
     "backend/inventory_stocktake_service.py",
+    "backend/integrations_control_center/ads_platform_hourly.py",
+    "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+    "backend/integrations_control_center/meta_campaign_reporting.py",
     "backend/integrations_control_center/google_ads_management.py",
     "backend/integrations_control_center/meta_campaign_management.py",
     "backend/integrations_control_center/tiktok_campaign_management.py",
@@ -81,6 +84,9 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_mezan_ai_team_plans.py",
     "backend/tests/test_mezan_ai_team_runtime.py",
     "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "backend/tests/test_native_ads_hourly_evidence.py",
+    "backend/tests/test_tiktok_scheduler_hourly.py",
     "backend/tests/test_mezan_ai_team_worker_hook.py",
     "backend/tests/test_mezan_mcp_ads_decision.py",
     "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
