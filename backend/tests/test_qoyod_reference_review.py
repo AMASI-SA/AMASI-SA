@@ -153,3 +153,15 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
         selection.return_value = None
         with self.assertRaises(review.ReviewRequired):
             await review.reviewed_generation(db, "owner", "123")
+
+
+class QueueGateTest(unittest.IsolatedAsyncioTestCase):
+    async def test_busy_auto_cycle_does_not_consume_reference(self):
+        from integrations.qoyod_manual.send_jobs import _run_with_runner
+        claim = AsyncMock(return_value=None)
+        db = SimpleNamespace(
+            qoyod_manual_send_jobs=SimpleNamespace(find_one_and_update=claim),
+            qoyod_auto_cycles=SimpleNamespace(find_one=AsyncMock(return_value=None)))
+        self.assertFalse(await _run_with_runner(db, "test"))
+        claim.assert_awaited_once()
+        self.assertEqual(claim.await_args.args[0], {"status": "queued"})

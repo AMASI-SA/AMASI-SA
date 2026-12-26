@@ -302,6 +302,14 @@ async def _run_with_runner(db, token, *, executor=None):
             "started_at": at, "lease_until": at + timedelta(seconds=LEASE_SECONDS)}},
         sort=[("created_at", 1)], return_document=ReturnDocument.AFTER)
     if row is None:
+        # Never consume a pending reference during an automatic cycle.
+        # Recheck inside recover and immediately before financial writes too.
+        from .reference_review import require_idle, ReviewRequired
+        try:
+            await require_idle(db)
+        except ReviewRequired:
+            return False
+        at = utcnow()
         row = await db.qoyod_manual_send_jobs.find_one_and_update(
             {"status": "reference_queued", "operation": "review_reference"},
             {"$set": {"status": "running", "claim_token": token,

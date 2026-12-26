@@ -157,3 +157,33 @@ export async function sendQoyodManualBatch(orderNumbers, {
   if (signal?.aborted) throw abortError();
   return results;
 }
+
+// Only queue acknowledgements overlap. The leased worker serializes the
+// financial work, rechecks the live reference and never replays an attempt.
+export async function queueReferenceGroups(numbers, { signal, eligible, progress }) {
+  const scope = [...new Set(numbers)];
+  const allowed = new Set(eligible());
+  if (!scope.length || scope.length > 300 || scope.length !== numbers.length
+      || scope.some(n => typeof n !== "string" || !/^\d+$/.test(n) || !allowed.has(n))) {
+    throw new Error("نطاق المراجعة غير صالح");
+  }
+  let saved = 0;
+  for (let i = 0; i < scope.length; i += ACTIVE_BATCH_JOBS) {
+    if (signal.aborted) throw abortError();
+    const group = scope.slice(i, i + ACTIVE_BATCH_JOBS);
+    const current = new Set(eligible());
+    if (!group.every(n => current.has(n))) throw pendingFailure();
+    const acks = await Promise.allSettled(group.map(async n => {
+      const { data } = await api.post(
+        `${BASE}/send-prepaid/${n}/review-reference`, undefined,
+        { headers: { "Idempotency-Key": requestKey(n) }, signal, timeout: 15000 },
+      );
+      const job = checkedJob(data?.job);
+      if (data.ok !== true || job.operation !== "review_reference"
+          || job.order_number !== n || job.status !== "queued") throw pendingFailure();
+    }));
+    saved += acks.filter(a => a.status === "fulfilled").length;
+    progress(saved, scope.length);
+    if (acks.some(a => a.status !== "fulfilled")) throw pendingFailure();
+  }
+}
