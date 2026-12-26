@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R2_SOURCE_A26_GATES_PASS_NATIVE_CANDIDATE_ACCEPTED_FOR_B;R1_WORKSPACE502_LIVE_READONLY_PAGE_PASS;R3_CI_QUALIFICATION",
+  "status": "R1_CODE_RECOVERED_ORIGINAL_VERIFY_TLS_REFUSED;OWN_LEASE_ACTIVE;FULL_VERIFY_RETRY_REQUIRED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -10,7 +10,7 @@
     "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
     "observed_on": "2026-12-26",
     "protocol": 5,
-    "observed_server_time": "2026-12-26T16:44:55.007938+00:00",
+    "observed_server_time": "2026-12-26T19:44:55.007938+03:00",
     "task_candidate_deployed": false,
     "finance_ready": false,
     "inventory_ready": false,
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Create intent-only R2 B directly above frozenA163 from original accepted candidate873fe149 bytes; verify original Git binding, push and inspect all original B gates/Host20/24 actual rehearsals. Do not merge/publishR2/createlease without later ownerapproval and sharedR1lease resolution. Continue safe reconnect attempts for same sleeping/app workspace; inspect original verify1 output/process/status before anyretry. All8ChatGPTcatalogue and one selectedfacts page are confirmed; aggregatedbalances/nativeexport/all8data remain pending originalreport afterofficialgate. IndependentR3CIqualification and R4partialhourlyevidence reproduction/fix proceed in isolation.",
+  "next_safe_action": "R1 priority: original verification stdout is empty and native TLS EOF refusal preserved; actual native and wrapper pids empty. Same own lease confirmed active M8fc7/source9feab/rg5-dbcc. Run original verify again once with separate verify2 evidence, all3 probes unchanged, then exact native statusinactive. No new publish/prepare/sourcechange/financialstatefulreport. ParallelR2Bffcb CI and R3A150 PR2580/R4WIP remain independent.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "895f5c2482f161ff1a3c901cd9f93a691de61495",
+  "last_remote_checkpoint": "b9ceb0abc39c2c6f4b46ce8d5365f54284d0493b",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,9 +704,9 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T22:01:35.428528+00:00",
+  "recorded_utc": "2026-12-27T01:01:35.428528+03:00",
   "reviewed_intent_B": {
-    "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
+    "recorded_utc": "2026-12-27T00:07:52.710658+03:00",
     "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
     "head": "6c6613330906ceeaf68631d02439695115f66d60",
     "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
@@ -1013,7 +1013,7 @@
       "independent_review_sha256": "832234fb68e8f172443bfec007dd83f4b368cdee4431a9eaf633bc0770137403"
     },
     "B4_reconciliation": {
-      "recorded_utc": "2026-12-26T21:14:58.799402+00:00",
+      "recorded_utc": "2026-12-27T00:14:58.799402+03:00",
       "head": "c232ad9541017c77d39de5808678971488445f28",
       "tree": "df68e92431900dc9848753ac448b0c68819d4ee9",
       "parents": [
@@ -1093,7 +1093,7 @@
     "newer_existing_axios_preserved": true
   },
   "production_health_read_only_observation": {
-    "server_time": "2026-12-26T20:12:20.780311+00:00",
+    "server_time": "2026-12-26T23:12:20.780311+03:00",
     "ok": true,
     "service": "mezan-mcp-gateway",
     "access": "read-only",
@@ -1105,7 +1105,7 @@
     "owner_answer": "yes,merge,publish,verify",
     "requested_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-    "recorded_utc": "2026-12-26T20:28:25.690261+00:00",
+    "recorded_utc": "2026-12-26T23:28:25.690261+03:00",
     "production_advance_before_any_task_merge": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "current_action": "preserve existing stock display; build and verify new R1 source/intent on current production before any publication",
     "R2_not_part_of_publication": true,
@@ -1471,7 +1471,7 @@
   "production_git_changed": true,
   "live_application_changed_by_this_task": null,
   "production_git_merge": {
-    "recorded_utc": "2026-12-26T21:41:37.206063+00:00",
+    "recorded_utc": "2026-12-27T00:41:37.206063+03:00",
     "PR": 2576,
     "M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
     "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
@@ -1494,7 +1494,7 @@
     "durable_document": "R1-M-PRODUCTION-GIT-MERGE.json"
   },
   "app_preservation": {
-    "recorded_utc": "2026-12-26T21:47:26.103378+00:00",
+    "recorded_utc": "2026-12-27T00:47:26.103378+03:00",
     "HEAD": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
     "preservation_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
     "atomic_renames": [
@@ -1534,7 +1534,7 @@
     "release_outputs_not_yet_materialized": true
   },
   "native_app_rehearsal": {
-    "recorded_utc": "2026-12-26T21:53:34.224914+00:00",
+    "recorded_utc": "2026-12-27T00:53:34.224914+03:00",
     "state": "LOCAL_GOVERNED_REHEARSAL_SUCCESS_NOT_CLOUD_OR_PRODUCTION_PROOF",
     "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
     "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
@@ -1595,7 +1595,7 @@
     "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
     "protocol_version": 5,
-    "prepared_at": "2026-12-26T21:55:36.655955+00:00",
+    "prepared_at": "2026-12-27T00:55:36.655955+03:00",
     "native_prepare_exit": 0,
     "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
     "status_active": "last observed true; current status unknown after workspace502; do not abort/clear",
@@ -1650,7 +1650,7 @@
     "UI_current_published_version": "100th2c2281b"
   },
   "R2_current_source_A": {
-    "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+    "recorded_utc": "2026-12-27T01:31:03.666265+03:00",
     "state": "SOURCE_A_NATIVE_CHECKS_COMPLETE_ALL_EXPECTED_GATES_PASS",
     "A": "1631400758e74485c89ef5a46d3e11075ae65686",
     "tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
@@ -1704,7 +1704,7 @@
     "root_candidate_binding_document": "R2-A163-ROOT-CANDIDATE-BINDING.json"
   },
   "R1_public_catalogue": {
-    "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+    "recorded_utc": "2026-12-27T01:31:03.666265+03:00",
     "endpoint": "https://mezansalla.com/api/ai/mcp",
     "command": "python scripts/verify_amasi_ai_mcp.py https://mezansalla.com/api/ai/mcp --finance",
     "checkout": "mezan-amasi-r1-next-20261226/AMASI-SA at B4",
@@ -1731,7 +1731,7 @@
     "current_Codex_native_tool_inventory": "Existing55-tool inventory still has zero ofnew8; this is not proof of updated ChatGPT inventory/data acceptance.",
     "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials.",
     "ChatGPT_actual_UI_catalogue": {
-      "observed_utc": "2026-12-26T22:41:44.418550+00:00",
+      "observed_utc": "2026-12-27T01:41:44.41855+03:00",
       "dialog": "ميزان — Mezan",
       "visible_tool_names": 71,
       "new_finance8_visible": [
@@ -1751,7 +1751,7 @@
     }
   },
   "R1_official_verification_workspace": {
-    "recorded_utc": "2026-12-26T22:31:03.666265+00:00",
+    "recorded_utc": "2026-12-27T01:31:03.666265+03:00",
     "state": "PREVIEW_WORKSPACE_502_OFFICIAL_VERIFY_RESULT_UNKNOWN",
     "workspace_host": "vscode-f5e6b93a-68a2-4155-84ad-e55b4fa936d3.preview.emergentagent.com",
     "observed_UI": "Disconnected. Attempting to reconnect. Reload Window clicked once, then Cloudflare Bad gateway Error code502; Host Error; browser andCloudflareworking.",
@@ -1780,13 +1780,13 @@
     "official_verify_result": "UNKNOWN; no second invocation or lease abort/clear"
   },
   "R1_runtime_and_ChatGPT_discovery": {
-    "recorded_utc": "2026-12-26T22:41:44.418550+00:00",
+    "recorded_utc": "2026-12-27T01:41:44.41855+03:00",
     "native_gateway_health": {
       "ok": true,
       "environment": "production",
       "access": "read-only",
       "qoyod_network_access": false,
-      "server_time": "2026-12-26T22:38:07.403105+00:00"
+      "server_time": "2026-12-27T01:38:07.403105+03:00"
     },
     "native_finance_manifest": {
       "read_only": true,
@@ -1795,13 +1795,13 @@
       "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
       "protocol_version": 5,
       "verified_identity_available": true,
-      "boot_started_at": "2026-12-26T22:10:34.321192+00:00",
+      "boot_started_at": "2026-12-27T01:10:34.321192+03:00",
       "financial_coverage_complete": false,
       "balance_recalculated": false
     },
     "not_official_verify3_or_financial_accuracy_proof": true,
     "ChatGPT_discovery": {
-      "observed_utc": "2026-12-26T22:41:44.418550+00:00",
+      "observed_utc": "2026-12-27T01:41:44.41855+03:00",
       "dialog": "ميزان — Mezan",
       "visible_tool_names": 71,
       "new_finance8_visible": [
@@ -1856,7 +1856,7 @@
       "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
       "protocol_version": 5,
       "verified_identity_available": true,
-      "boot_started_at": "2026-12-26T22:10:34.321192+00:00"
+      "boot_started_at": "2026-12-27T01:10:34.321192+03:00"
     },
     "request": {
       "tool": "mezan_finance_records",
@@ -1890,7 +1890,7 @@
       "current_for_revision": false,
       "update_state": "failed",
       "last_error_code": "finance_mcp_capacity_exceeded",
-      "failed_at": "2026-12-26T22:12:41.958000+00:00",
+      "failed_at": "2026-12-27T01:12:41.958+03:00",
       "capacity_failure": {
         "reason": "paged_root_bytes",
         "actual": 199184983,
