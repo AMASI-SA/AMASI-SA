@@ -46,6 +46,15 @@ def test_salla_opening_before_cutover():
                             recorded_by=owner, recorded_at="now", financial_effect="none"))
     db["warehouse_locations_warehouses"].append(dict(id="w", user_id=owner))
     db["mezan_products_v2"].append(dict(mezan_product_id="p", salla_product_id="123", user_id=owner))
+    from operational_opening_inventory import stable_configuration_key
+    from option_preparation_policy import FIELD
+    config = dict(state="raw", inputs=[], selections=[], deferred_option_ids=["card"])
+    line.update(purchase_configuration=config, preparation_state="requires_preparation", purchase_option_labels=[],
+                deferred_option_labels=[dict(option_id="card", name="كرت إهداء")])
+    identity["configuration_key"] = stable_configuration_key("p", None, "test", config)
+    options = [{"id":"card","name":"كرت إهداء"}]
+    db["mezan_products_v2"][0][FIELD] = dict(revision=1,token=digest(["p","123",options]), updated_by=owner, default_route="direct_assembly",
+                                            options=[dict(id="card",name="كرت إهداء",physical=False,route="direct_assembly")])
     asyncio.run(place_compiled(db, owner, compiled, "now", batch, source=SOURCE))
     item = db["warehouse_locations"][0]
     rid = item["receipt_id"]
@@ -53,7 +62,8 @@ def test_salla_opening_before_cutover():
     evidence = {("l", rid): db[RECEIPTS]}
 
     def read():
-        evidence["verified_salla_openings"] = asyncio.run(releases(db, owner, [loc], evidence))
+        with patch("option_preparation_policy._catalog", return_value={"options":options}):
+            evidence["verified_salla_openings"] = asyncio.run(releases(db, owner, [loc], evidence))
         return _inventory_eligibility(loc, item, evidence)
 
     assert _inventory_eligibility(loc, item, evidence)
@@ -66,6 +76,12 @@ def test_salla_opening_before_cutover():
     db["mezan_salla_opening_reviews_v1"].append(dict(_id=physical_key(owner, product), user_id=owner,
         physical=True, revision=1, product="p", provider_id="123"))
     assert read() is None
+    with patch.dict(product[FIELD]["options"][0], physical=True):
+        assert read()
+    from option_preparation_policy import resolve
+    row = dict(item, key="receipt:"+rid, warehouse_id="w", partial_product_ids={"p"}, on_hand=41, remaining=41)
+    plan = resolve(product[FIELD], {"كرت إهداء":"ألف مبروك"}, {"mezan_product_id":"p"}, 1, [row])
+    assert plan["route"] == "direct_assembly"
     loc["inspection_status"] = "failed"
     assert read()
     del loc["inspection_status"]
