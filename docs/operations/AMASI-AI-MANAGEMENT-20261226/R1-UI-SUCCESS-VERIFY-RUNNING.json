@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-26T22:18:19.605638+00:00",
+  "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
+  "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "UI": {
+    "project": "salla-analytics",
+    "url": "https://mezansalla.com",
+    "own_tab": "766759434",
+    "explicit_notification_observed": "Deployment successful",
+    "new_finished_event": "Deployment finished Dec27 01:11 AM Asia/Riyadh",
+    "previous_finished_event": "Dec26 23:36 Asia/Riyadh",
+    "literal_Deployment_Succeeded_label_not_observed": true,
+    "overview_publish_number_stale_not_used_as_proof": "100th / 6de77dc"
+  },
+  "native_verify": {
+    "state": "one original invocation running; no result observed yet",
+    "command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "cwd": "/app",
+    "terminal": "Terminal1 on code-server tab766759393",
+    "stdout_path": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/verify-M8fc7-1.json",
+    "wrapper_captures_stdout_until_native_exit": true,
+    "expected_internal_probes": 3,
+    "reviewed_public_files_per_probe": 389,
+    "all_requests_and_original_timeouts_preserved": true,
+    "no_duplicate_verify_or_publish": true,
+    "lease_active_last_observed": true
+  },
+  "financial_stateful_reports_or_provider_writes_since_publish": false,
+  "Cloud_Build_argv_cwd_snapshot_order_not_observed": true,
+  "financial_and_ChatGPT_acceptance": "PENDING_OFFICIAL_VERIFY3_AND_INACTIVE_STATUS",
+  "next_safe_action": "Read result of already-running original verify. If exit0/checks3, verify exact prepared source/deployment/release/frontend and inactive status, then persist proof before native owner report/public catalogue/ChatGPT acceptance. If failure, diagnose original result; keep matching own lease and do not publish/abort/retry concurrently."
+}

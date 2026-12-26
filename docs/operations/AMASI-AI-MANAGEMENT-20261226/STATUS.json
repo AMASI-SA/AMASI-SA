@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_AUTHORIZED_PUBLISH_STARTED_PACKAGING;OWN_LEASE_ACTIVE;NO_SUCCESS_OR_VERIFY3_YET",
+  "status": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,7 +84,7 @@
       ]
     },
     "release": {
-      "state": "A4_FRESH_SOURCE_CI_RUNNING_AFTER_PRODUCTION14FF;NO_TASK_DEPLOYMENT",
+      "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
       "open": [
         "Separate production merge/publication approval per AGENTS",
         "Verify inactive shared /app guard and resolve visible preexisting Publishing state",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Monitor ONLY the already-started own Emergent publication on tab766759434. Do not click Republish/Publish changes again. Current observed stage Packaging/latest source snapshot; priorbaseline100th6de77dc. Require a newer explicit Deployment Succeeded before running original verify --url https://mezansalla.com (3internalprobes), matching prepared actor/M8fc7/source9feab/rg5-dbcc/critical6/frontendmeta, thenstatusinactive. Keep own lease; never abort anotherowner. If publication fails, diagnose and only abort own exactM+releaseID with originalguard as appropriate. No financial stateful reports/providerwrites before bothcompletionproofs. After gate, public catalogue verifier then existing-OAuth ChatGPT8tool/nativeexport/nineSKU acceptance. R2remains12aa separateWIP.",
+  "next_safe_action": "Read result of already-running original verify. If exit0/checks3, verify exact prepared source/deployment/release/frontend and inactive status, then persist proof before native owner report/public catalogue/ChatGPT acceptance. If failure, diagnose original result; keep matching own lease and do not publish/abort/retry concurrently.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "4a8a426eee29f23a319ccdfec654e6b9daa22b94",
+  "last_remote_checkpoint": "f34c5eeecdf03c7afaba724908b71833eefe3311",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1598,7 +1598,7 @@
     "prepared_at": "2026-12-26T21:55:36.655955+00:00",
     "native_prepare_exit": 0,
     "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
-    "status_active": true,
+    "status_active": "last observed true; pending native verify result",
     "publish_started": true,
     "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
     "critical_file_hashes": {
@@ -1611,14 +1611,14 @@
     },
     "durable_document": "R1-PREPARED-LEASE.json"
   },
-  "live_application_status": "rolling deployment requested; actual application state unverified",
+  "live_application_status": "UI explicit success; official verify3 still running; live identity and financial acceptance not yet confirmed",
   "production_deployment": {
-    "state": "PUBLISH_REQUESTED_PACKAGING_NOT_SUCCESS",
+    "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
     "project": "salla-analytics",
     "url": "https://mezansalla.com",
     "own_browser_tab": "766759434",
     "ui_started_local": "Dec27 12:59AM Asia/Riyadh",
-    "ui_latest_stage": "Packaging your latest changes... 1m9s; Workspace ready; Taking a snapshot of your latest code.",
+    "ui_latest_stage": "Deployment finished Dec27 01:11 AM Asia/Riyadh",
     "prior_ui_baseline": "100th publish6de77dc; Deployment finished Dec26 23:36",
     "actual_final_Publish_changes_clicks": 1,
     "initial_Republish_click": "opened confirmation panel only",
@@ -1639,10 +1639,13 @@
     },
     "own_prepared_lease_still_active_expected": true,
     "UI_new_explicit_Deployment_Succeeded": false,
-    "official_verify3_executed": false,
+    "official_verify3_executed": "RUNNING_ONE_INVOCATION_RESULT_PENDING",
     "financial_stateful_reports_or_provider_writes": false,
     "do_not_reclick_publish": true,
     "actual_Cloud_build_argv_cwd_or_package_snapshot_order_not_observed": true,
-    "durable_document": "R1-PUBLISH-STARTED.json"
+    "durable_document": "R1-PUBLISH-STARTED.json",
+    "UI_new_explicit_success": true,
+    "UI_explicit_success_literal": "Deployment successful",
+    "durable_latest_document": "R1-UI-SUCCESS-VERIFY-RUNNING.json"
   }
 }
