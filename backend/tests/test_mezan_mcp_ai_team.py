@@ -140,6 +140,20 @@ async def test_task_enqueue_cannot_request_paid_analysis_or_provider_execute(h):
 
 
 @pytest.mark.asyncio
+async def test_explicit_report_window_is_persisted_without_changing_legacy_task_requests(h):
+    await h.call("mezan_ai_task_enqueue", kind="saved_finance_review", idempotency_key="explicit-yesterday-task", period_mode="yesterday")
+    await h.call("mezan_ai_task_enqueue", kind="saved_finance_review", idempotency_key="legacy-today-task", days=2)
+    explicit = await h.db[runtime.TASKS].find_one({"_id": runtime.key(OWNER, "task:explicit-yesterday-task")})
+    legacy = await h.db[runtime.TASKS].find_one({"_id": runtime.key(OWNER, "task:legacy-today-task")})
+    assert explicit["parameters"] == {"days": 1, "period_mode": "yesterday"}
+    assert legacy["parameters"] == {"days": 2}
+    schedule = await h.call("mezan_ai_task_schedule", name="yesterday-seven", kind="saved_finance_review", cadence="daily", hour=7, period_mode="yesterday")
+    assert schedule["schedule"]["parameters"]["period_mode"] == "yesterday"
+    with pytest.raises(ValueError):
+        await h.call("mezan_ai_task_enqueue", kind="saved_finance_review", idempotency_key="bad-period-task", period_mode="refresh_provider")
+
+
+@pytest.mark.asyncio
 async def test_invalid_operator_filters_and_oversized_pages_are_rejected(h):
     for arguments in ({"product_id": {"$ne": "foreign"}}, {"limit": 26}, {"offset": -1}, {"platform": "unknown"}):
         with pytest.raises(ValueError):

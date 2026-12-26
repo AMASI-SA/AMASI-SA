@@ -16,6 +16,8 @@ TEAM_READ = {"mezan_ai_" + name for name in ("memory_search", "memory_get", "dec
 TEAM_WRITE = {"mezan_ai_" + name for name in ("memory_save", "task_enqueue", "task_schedule")}
 AUTHORITY_READ = {"mezan_ai_ads_authority_status"}
 AUTHORITY_WRITE = {"mezan_ai_ads_authority_prepare"}
+MARKET_READ = {"mezan_" + name for name in ("market_opportunities", "competitor_monitor", "product_candidates", "supplier_comparison", "product_development", "product_experiment_results", "creative_assets")}
+MARKET_WRITE = {"mezan_market_save", "mezan_creative_asset_register"}
 PROVIDERS = {provider: {f"mezan_{provider}_ads_{name}" for name in ("accounts", "workspace", "campaign")} for provider in ("meta", "tiktok")}
 
 
@@ -33,6 +35,10 @@ def contracts(options):
     if options.get("authority"):
         add(AUTHORITY_READ)
         add(AUTHORITY_WRITE, scopes=("mezan:read", "mezan:finance:read", "mezan:ai:memory:write"), write=True)
+    if options.get("market") or options.get("market_write"):
+        add(MARKET_READ)
+    if options.get("market_write"):
+        add(MARKET_WRITE, scopes=("mezan:read", "mezan:finance:read", "mezan:ai:memory:write"), write=True)
     for provider, names in PROVIDERS.items():
         if options.get(provider):
             add(names, scopes=("mezan:read", "mezan:finance:read", f"mezan:{provider}:read"))
@@ -84,6 +90,8 @@ def verify(endpoint, token, options, *, check_data=False, sku=None, from_date=No
         calls.append(("mezan_ai_team_activity", {"limit": 1}))
     if options.get("authority"):
         calls.append(("mezan_ai_ads_authority_status", {}))
+    if options.get("market") or options.get("market_write"):
+        calls.append(("mezan_product_candidates", {"limit": 1, "include_native_context": False}))
     for provider in PROVIDERS:
         if options.get(provider):
             calls.append((f"mezan_{provider}_ads_accounts", {"limit": 1}))
@@ -100,7 +108,7 @@ def verify(endpoint, token, options, *, check_data=False, sku=None, from_date=No
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("endpoint")
-    for name in ("finance", "team", "memory-write", "authority", "meta", "tiktok", "google-diagnostics"):
+    for name in ("finance", "team", "memory-write", "authority", "market", "market-write", "meta", "tiktok", "google-diagnostics"):
         parser.add_argument("--" + name, action="store_true")
     parser.add_argument("--check-data", action="store_true")
     parser.add_argument("--sku")

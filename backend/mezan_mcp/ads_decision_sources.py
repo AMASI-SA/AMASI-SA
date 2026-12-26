@@ -166,7 +166,7 @@ class DecisionCollection:
 
 
 ORDER_FIELDS = "user_id order_number order_id salla_order_id created_at_utc order_created_at source_created_at order_date order_status payment_method payment_status payment_verified payment_fee_status actual_payment_fee actual_refund_amount actual_partial_refund_amount pending_refund_amount shipping_company shipping_cost shipping_city customer_shipping_amount subtotal discount tax total_amount currency original_currency original_total_amount exchange_rate_to_sar total_amount_sar accounting_currency currency_conversion_status currency_conversion_source products items mezan_profit profit_facts profit updated_at last_salla_direct_sync_at g47_salla_snapshot".split()
-ORDER_PROJECTION = {"_id": 0, **{key: 1 for key in ORDER_FIELDS},
+ORDER_PROJECTION = {"_id": 0, **{key: 1 for key in ORDER_FIELDS}, "actual_payment_vat": 1,
     **{"raw_by_source.salla_direct." + key: 1 for key in (
         "id", "reference_id", "currency", "amounts.total", "amounts.tax", "amounts.shipping", "amounts.discount",
         "exchange_rate", "date", "created_at", "updated_at", "payment_method", "payment_status", "paid_amount", "remaining_amount")}}

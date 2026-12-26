@@ -29,7 +29,7 @@
     },
     "profitability_and_campaigns": {
       "state": "LOCAL_MCP_VERIFIED_READ_ONLY",
-      "tests": "root46 financial/marketing/inventory tests; root84 platform/Google diagnostic tests; independent63 financial regressions; no production financial match claimed",
+      "tests": "root63 financial/marketing/inventory tests after VAT and scoped margin integration; root84 platform/Google diagnostic tests; no production financial match claimed",
       "open": [
         "historical actual cost/direct expense coverage may be missing: profit and CPA remain null",
         "full nine-product financial-screen and real-order acceptance after approved publication"
@@ -45,11 +45,11 @@
       ]
     },
     "shared_memory_and_tasks": {
-      "state": "LOCAL_VERIFIED;DEFAULT_PLAN_AND_REAL_PERIOD_REVIEWS_IN_PROGRESS",
-      "tests": "19 memory/runtime tests; root23 memory/runtime/owner control tests",
+      "state": "DEFAULT_PLAN_AND_REAL_PERIOD_REVIEWS_LOCAL_VERIFIED_PENDING_OWNER_CONFIGURATION",
+      "tests": "root combined184passes with four legacy test import failures; corrected qualified import and all43 owner catalogue cases passed; bounded commit retry and lost acknowledgement cases passed; root85 worker/profile/native monitor cases passed (overlap exists)",
       "open": [
         "worker and writes disabled until native owner configuration/deployment",
-        "zero-cost schedule drafts/period review extensions in progress",
+        "seven pending zero-cost schedules and real period reviews implemented; first-control-collection transient commit race fixed and independently passed",
         "paid autonomous models not activated"
       ]
     },
@@ -63,10 +63,10 @@
       ]
     },
     "products_and_content": {
-      "state": "EXISTING_NATIVE_PRODUCT_TOOLS_REUSED;STRUCTURED_MARKET_ASSET_SUPPLEMENT_IN_PROGRESS",
-      "tests": "live saved-catalogue IDs observed; replacement AMS10011 gold/silver variants verified by Salla GET",
+      "state": "NINE_MARKET_ASSET_TOOLS_INTEGRATED_LOCAL_READ_AND_METADATA_WRITE_VERIFIED",
+      "tests": "38 market cases; 10 public MCP gateway cases; verifier/profile/worker cases passed in combined run; replacement AMS10011 gold/silver verified by Salla GET",
       "open": [
-        "new shared-memory market/content tools under separate default-off flags not yet integrated",
+        "new shared-memory market/content tools remain behind default-off finance/market flags; metadata saves also require memory write flag and scope",
         "storefront pages/advanced coupons/free-text mutation not implemented",
         "creative usage rights require owner evidence"
       ]
@@ -75,7 +75,7 @@
       "state": "BLOCKED_NOT_PREPARED_NOT_PUBLISHED",
       "open": [
         "newest checkpoint CI and review",
-        "baseline security audit: unpatched Pillow and existing frontend advisory set",
+        "production Git advanced with separate reviewed frontend security fixes and verified Pillow backport; merge and rerun exact-source security CI before any closure claim",
         "native platform fence completeness and live data acceptance",
         "source A and clean governed A/B build, intent-only B, exact required CI",
         "separately authorized /app guard and publication, visible newer success and official verify3",
@@ -85,7 +85,7 @@
     "owner_center": {
       "state": "LOCAL_IMPLEMENTED",
       "path": "/ai/amasi-management",
-      "tests": "14 frontend owner/page/sidebar/route tests; no exact candidate frontend build claimed yet"
+      "tests": "12 current page tests plus previous route/sidebar checks; root43 owner page policy and actual API denial cases passed; no exact candidate frontend build claimed yet"
     }
   },
   "reuse_evidence": [
@@ -114,16 +114,22 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Existing unchanged Pillow13.0.0 GHSA-rr9w-vmjp-9cg9 has no patched stable release at triage; no audit waiver or downgrade performed",
-    "Existing unchanged frontend axios/es-toolkit/postcss-selector-parser advisories; no dependency upgrade authorization inferred under dependency triage skill",
+    "Original Pillow13.0.0 advisory triage was superseded by verified native backport in production Git commit3070770bea; not yet integrated or verified as deployed by this task",
+    "User explicitly approved the three frontend security upgrades; production Git already merged them in420a17e78a, with newer locked Axios1.23.0 preserved instead of downgrading to proposed1.22.0",
+    "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact merged-source CI remains required",
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Commit/push tested WIP source and update issue2563; run fresh exact-source CI; continue independent bounded market/plans work. Do not declare release-ready, enable spending or publish.",
+  "next_safe_action": "Checkpoint verified frozen WIP, merge origin production c315097c4d preserving Qoyod/security changes, rerun exact-source CI; continue native historical shipping evidence and executive dashboard gaps. Do not enable spending or publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "ab0a8f174cd411e7029e185054ebc01457c6472a",
+  "last_remote_checkpoint": "976406632f13d8043f837712789a04a7fea18ec1",
   "current_checkpoint": "WIP_awaiting_integrated_CI_not_source_A_or_release_intent",
+  "production_git_update_observed": {
+    "head": "c315097c4d",
+    "preserve_changes": ["420a17e78a frontend security", "3070770bea verified Pillow backport", "4e2e30f212 Qoyod recovery"],
+    "deployment_checked": false
+  },
   "resolved_environment_blockers": [
     "User confirmed disk cleanup; C free increased from <200MiB to >2GiB",
     "Stopped task-owned Mongo cleanup was automatically rejected; no bypass performed"

@@ -9,10 +9,19 @@ const GOALS = [
     { key: "ramadan_selling_days", label: "أيام البيع الفعلي لرمضان", min: 1, max: 366, suffix: "يومًا" },
 ];
 const TASK_KINDS = { team_digest: "ملخص أعمال الفريق", saved_budget_review: "مراجعة سقف الإنفاق",
-    saved_finance_review: "مراجعة جاهزية البيانات المالية", saved_inventory_review: "مراجعة المخزون",
-    saved_campaign_review: "مراجعة حالة الحملات المحفوظة" };
+    saved_finance_review: "مراجعة الأرباح والتكاليف المحفوظة", saved_inventory_review: "مراجعة جاهزية المخزون",
+    saved_campaign_review: "مراجعة ربحية الحملات المحفوظة" };
 const TASK_STATES = { queued: "في الانتظار", running: "قيد المعالجة", retry_wait: "بانتظار إعادة المحاولة", failed: "تحتاج مراجعة", completed: "مكتملة" };
 const SCHEDULE_STATES = { pending_owner_activation: "بانتظار اعتماد المالك", active: "معتمد", paused: "متوقف" };
+const REVIEW_REASONS = {
+    external_research_and_cost_policy_require_owner_review: "المصادر الخارجية وأي تكلفة بحث إضافية تحتاج مراجعة.",
+    product_proposals_require_content_and_pricing_review: "تحتاج مقترحات المنتجات مراجعة المحتوى والتسعير.",
+    creative_rights_and_generation_costs_require_owner_review: "تحتاج حقوق المحتوى وتكاليف الإنشاء مراجعة.",
+    store_content_changes_require_separate_native_preview: "تعديلات المتجر تحتاج معاينة مستقلة قبل التنفيذ.",
+    experiments_require_separate_native_evidence_and_authority: "التجارب تحتاج أدلة وتفويضًا مستقلًا قبل التنفيذ.",
+    strategy_has_no_approved_deterministic_executor: "تحتاج خطة استراتيجية يراجعها المالك.",
+    accounting_close_requires_existing_accounting_workflow: "الإقفال يتم عبر إجراءات المحاسبة المعتمدة.",
+};
 const PROVIDERS = { snapchat: "Snapchat", tiktok: "TikTok", meta: "Meta", google: "Google Ads", google_ads: "Google Ads" };
 const TOOL_LABELS = {
     mezan_product_profitability: "ربحية المنتجات والخيارات", mezan_order_profitability: "ربحية الطلب وبنوده",
@@ -59,6 +68,13 @@ function Panel({ title, children, id, className = "" }) {
 }
 
 function errorText(error) {
+    const code = error?.response?.data?.detail?.code;
+    const specific = { plan_runtime_not_ready: "محرك المتابعة أو ربط البيانات المالية غير جاهز. أعد قراءة الحالة قبل الاعتماد.",
+        team_emergency_stop: "العمل متوقف بإيقاف الطوارئ؛ تعذّر تفعيل الجداول.",
+        plan_goal_policy_changed_prepare_again: "تغيّرت الأهداف المعتمدة. جهّز الخطة مجددًا وراجعها قبل التفعيل.",
+        plan_revision_changed: "تغيّرت نسخة الخطة أو أحد الجداول. حدّث الحالة وراجع الاختيارات مجددًا.",
+        plan_schedule_namespace_conflict: "تعارض جدول محفوظ مع الخطة. تحتاج الحالة مراجعة قبل تجهيزها." };
+    if (specific[code]) return specific[code];
     if (error?.response?.status === 409) return "تغيّرت البيانات أثناء العمل. حدّث الحالة ثم أعد المحاولة.";
     if (error?.response?.status === 403) return "الصلاحية أو إمكانية الحفظ غير متاحة حاليًا. راجع إعدادات المالك.";
     return "تعذّر تأكيد العملية. أعد المحاولة؛ يُحتفظ بمعرّف طلب الحفظ لمنع التكرار.";
@@ -67,6 +83,10 @@ function errorText(error) {
 export default function AMASIManagement() {
     const [status, setStatus] = useState(null);
     const [team, setTeam] = useState(null);
+    const [plan, setPlan] = useState(null);
+    const [planError, setPlanError] = useState(false);
+    const [selectedSchedules, setSelectedSchedules] = useState({});
+    const [eventCatchUp, setEventCatchUp] = useState(false);
     const [goals, setGoals] = useState({});
     const [loading, setLoading] = useState(true);
     const [statusError, setStatusError] = useState(false);
@@ -93,6 +113,11 @@ export default function AMASIManagement() {
             api.get("/ai-management/team", { signal }).then(({ data }) => {
                 if (mounted.current && version === loadVersion.current) { setTeam(data); setTeamError(false); }
             }, () => { if (mounted.current && version === loadVersion.current) setTeamError(true); }),
+            api.get("/ai-management/team/default-plan", { signal }).then(({ data }) => {
+                if (mounted.current && version === loadVersion.current) {
+                    setPlan(data); setPlanError(false); setSelectedSchedules({}); setEventCatchUp(false);
+                }
+            }, () => { if (mounted.current && version === loadVersion.current) setPlanError(true); }),
         ]);
         if (mounted.current && version === loadVersion.current) setLoading(false);
     }, []);
@@ -157,6 +182,7 @@ export default function AMASIManagement() {
             });
             if (!mounted.current) return;
             setTeam((previous) => ({ ...previous, schedules: (previous?.schedules || []).map((row) => row.schedule_id === schedule.schedule_id ? { ...row, ...data } : row) }));
+            if ((plan?.entries || []).some((entry) => entry.schedule_id === schedule.schedule_id)) await load();
             setNotice(data.state === "active" ? "اعتُمد الجدول. تنفيذه مرتبط بإتاحة محرك المتابعة." : "أُوقف الجدول.");
         });
     }
@@ -166,8 +192,44 @@ export default function AMASIManagement() {
             const { data } = await api.post("/ai-management/emergency-stop", {});
             if (!mounted.current) return;
             setStatus((previous) => previous ? { ...previous, emergency_stop: data.team?.emergency_stop === true } : previous);
+            if (data.team?.emergency_stop === true) {
+                setTeam((previous) => previous ? { ...previous, emergency_stop: true } : previous);
+                setSelectedSchedules({}); setEventCatchUp(false);
+            }
             setNotice(data.provider_ads_paused === true ? "توقف العمل الجديد؛ راجع حالة الحملات في المنصات." :
                 "توقف العمل الجديد للفريق. الإعلانات المنشورة تحتاج إجراءات الإيقاف المخصصة في منصاتها.");
+        });
+    }
+
+    function preparePlan() {
+        if (!writable || planError) return;
+        action("plan", async () => {
+            const { data } = await api.post("/ai-management/team/default-plan/prepare", {});
+            if (!mounted.current) return;
+            setPlan(data); setSelectedSchedules({}); setEventCatchUp(false);
+            setNotice("جُهّزت خطة المتابعة للمراجعة. اختر الجداول التي تريد اعتمادها؛ لم يبدأ تشغيل جديد.");
+            await load();
+        });
+    }
+
+    function selectPlanSchedule(entry, checked) {
+        setSelectedSchedules((previous) => ({ ...previous, [entry.schedule_id]: checked }));
+        if (!checked && ["finance_13", "inventory_12"].includes(entry.entry_id)) setEventCatchUp(false);
+    }
+
+    function activatePlan() {
+        if (!plan?.prepared || !writable || planError || stopped || !status?.team_worker_enabled || planGoalsChanged) return;
+        const entries = (plan.entries || []).filter((entry) => selectedSchedules[entry.schedule_id]);
+        if (!entries.length || entries.some((entry) => !Number.isInteger(entry.schedule_revision))) return;
+        const payload = { expected_plan_revision: plan.revision,
+            selections: entries.map((entry) => ({ schedule_id: entry.schedule_id, expected_revision: entry.schedule_revision })),
+            enable_event_catch_up: eventCatchUp };
+        action("plan", async () => {
+            const { data } = await api.post("/ai-management/team/default-plan/activate", payload);
+            if (!mounted.current) return;
+            setPlan(data); setSelectedSchedules({}); setEventCatchUp(false);
+            setNotice("اعتُمدت الجداول المختارة للمراجعات البرمجية من البيانات المحفوظة.");
+            await load();
         });
     }
 
@@ -175,6 +237,12 @@ export default function AMASIManagement() {
     const stopped = status?.emergency_stop === true || team?.emergency_stop === true;
     const tasks = Array.isArray(team?.tasks) ? team.tasks : [];
     const schedules = Array.isArray(team?.schedules) ? team.schedules : [];
+    const planEntries = Array.isArray(plan?.entries) ? plan.entries : [];
+    const planSchedules = new Set(planEntries.map((entry) => entry.schedule_id));
+    const extraSchedules = schedules.filter((schedule) => !planSchedules.has(schedule.schedule_id) && !schedule.name?.startsWith("amasi-plan-v1:"));
+    const selectedPlanCount = planEntries.filter((entry) => selectedSchedules[entry.schedule_id]).length;
+    const canSelectEvents = planEntries.some((entry) => selectedSchedules[entry.schedule_id] && ["finance_13", "inventory_12"].includes(entry.entry_id));
+    const planGoalsChanged = plan?.prepared && status?.goals && plan.goal_policy?.revision !== status.goals.revision;
     const financialTools = Array.isArray(status?.mcp_financial_tools) ? status.mcp_financial_tools : [];
     const teamTools = Array.isArray(status?.mcp_team_tools) ? status.mcp_team_tools : [];
     const authority = status?.ads_authority;
@@ -246,14 +314,65 @@ export default function AMASIManagement() {
             </Panel>
         </div>
 
-        <Panel id="amasi-tasks" title="المهام والجداول">
+        <Panel id="amasi-default-plan" title="خطة المتابعة المقترحة">
+            <p className="mb-3 text-sm leading-7 text-slate-600">جداول بتوقيت الرياض من وثيقة أماسي، للمراجعات البرمجية من البيانات المحفوظة. تجهيز الخطة يحفظها للمراجعة؛ اختيار الجداول واعتمادها خطوة مستقلة.</p>
+            {planError ? <p data-testid="amasi-plan-error" role="alert" className="rounded-lg bg-amber-50 p-3 text-sm">تعذّرت قراءة خطة المتابعة. حدّث الحالة قبل تجهيزها أو اعتمادها.</p> : !plan ? <p className="text-sm text-slate-500">جارٍ قراءة خطة المتابعة…</p> : <>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-slate-50 p-4">
+                    <div><p data-testid="amasi-plan-state" className="text-sm font-bold">{plan.prepared ? `خطة محفوظة للمراجعة — ${number(planEntries.filter((entry) => entry.state === "active").length)} من ${number(planEntries.length)} جداول معتمدة` : "الخطة لم تُجهّز بعد"}</p>
+                        {plan.prepared && <p className="mt-1 text-xs text-slate-500">آخر مراجعة: {dateLabel(plan.updated_at)}. حالات الجداول أدناه تعكس الاعتماد المسجل.</p>}
+                    </div>
+                    <button type="button" data-testid="amasi-plan-prepare" className={buttonClass} disabled={!writable || busy.plan || loading}
+                        onClick={preparePlan}>{busy.plan ? "جارٍ حفظ المراجعة…" : planGoalsChanged ? "تحديث مراجعة الأهداف" : plan.prepared ? "مراجعة الخطة المحفوظة" : "تجهيز خطة المتابعة"}</button>
+                </div>
+                {plan.prepared && <>
+                    {planGoalsChanged && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">تغيّرت الأهداف المعتمدة منذ إعداد الخطة. حدّث مراجعة الأهداف قبل اعتماد أي جدول.</p>}
+                    {!status?.team_worker_enabled && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">محرك المتابعة متوقف. يمكنك مراجعة الخطة؛ الاعتماد التشغيلي يتطلب إتاحته في الخادم.</p>}
+                    <fieldset className="mt-4 space-y-3" disabled={!writable || busy.plan || loading || stopped}>
+                        <legend className="mb-3 text-sm font-bold">اختر الجداول لاعتماد نسخها المعروضة</legend>
+                        {planEntries.map((entry) => <div key={entry.schedule_id} className="rounded-xl border p-4 text-sm" data-testid={`amasi-plan-row-${entry.entry_id}`}>
+                            <div className="flex flex-wrap items-start justify-between gap-3">
+                                <label className="flex min-w-0 items-start gap-3"><input type="checkbox" className="mt-1 h-4 w-4 accent-indigo-700" data-testid={`amasi-plan-select-${entry.entry_id}`}
+                                    checked={selectedSchedules[entry.schedule_id] === true} disabled={!Number.isInteger(entry.schedule_revision) || entry.state === "missing"}
+                                    onChange={(event) => selectPlanSchedule(entry, event.target.checked)} />
+                                    <span><strong>{entry.title}</strong><span className="mt-1 block text-xs text-slate-500">{clockLabel(entry.schedule)}</span></span>
+                                </label>
+                                <span className={`rounded-full px-3 py-1 text-xs font-bold ${entry.state === "active" ? "bg-emerald-50 text-emerald-900" : "bg-slate-100 text-slate-700"}`}>{SCHEDULE_STATES[entry.state] || "الجدول غير متاح"}</span>
+                            </div>
+                            <p className="mr-7 mt-2 text-xs leading-6 text-slate-600">{entry.kind === "saved_inventory_review" ? "النطاق الحالي: جاهزية نسخة المخزون وتاريخها. تفاصيل الكميات والتوريد متاحة من أداة المخزون." : entry.kind === "team_digest" ? "النطاق: حالات المهام المسجلة وقت التنفيذ." : `نطاق النتائج: ${entry.parameters?.period_mode === "yesterday" ? "اليوم السابق" : "اليوم"}.`}</p>
+                            {entry.state === "active" && <button type="button" className="mr-7 mt-2 text-xs font-bold text-red-800 underline" data-testid={`amasi-plan-pause-${entry.entry_id}`}
+                                disabled={busy[`schedule:${entry.schedule_id}`]} onClick={() => toggleSchedule({ ...entry, revision: entry.schedule_revision })}>إيقاف هذا الجدول</button>}
+                        </div>)}
+                    </fieldset>
+                    <label className="mt-4 flex items-start gap-3 rounded-xl border border-indigo-100 bg-indigo-50 p-4 text-sm">
+                        <input type="checkbox" data-testid="amasi-plan-events" className="mt-1 h-4 w-4 accent-indigo-700" checked={eventCatchUp}
+                            disabled={!writable || busy.plan || stopped || !canSelectEvents || loading} onChange={(event) => setEventCatchUp(event.target.checked)} />
+                        <span><strong>متابعة تغيّر المصادر المحلية أيضًا</strong><span className="mt-1 block text-xs leading-6 text-slate-600">اختيار إضافي لمراجعة مصدر الأرباح أو المخزون المختار عند تغيّره، بحد مراجعة واحدة لكل مصدر خلال 15 دقيقة. استخدم جداول الأرباح أو المخزون لتمكينه.</span></span>
+                    </label>
+                    <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" data-testid="amasi-plan-activate" className={buttonClass}
+                        disabled={!writable || busy.plan || stopped || loading || !status?.team_worker_enabled || !selectedPlanCount || planGoalsChanged}
+                        onClick={activatePlan}>{busy.plan ? "جارٍ الاعتماد…" : `اعتماد الجداول المختارة (${number(selectedPlanCount)})`}</button>
+                        {plan.paid_model_calls === false && <p className="text-xs text-slate-600">استدعاءات النماذج المدفوعة غير مفعّلة لهذه الخطة. تفويض الحملات مستقل عنها.</p>}
+                    </div>
+                    {plan.event_catch_up_enabled === true && <p className="mt-3 text-xs text-emerald-900">متابعة تغيّر المصادر المحلية معتمدة للجداول المختارة في آخر اعتماد.</p>}
+                    {Array.isArray(plan.owner_review_items) && plan.owner_review_items.length > 0 && <div className="mt-6 border-t pt-4">
+                        <h3 className="font-bold">أعمال تحتاج قرارًا وخطة مستقلة</h3><p className="mt-2 text-xs leading-6 text-slate-600">هذه البنود محفوظة للمراجعة، ولن تُدرج تلقائيًا في طابور التشغيل.</p>
+                        <ul data-testid="amasi-plan-owner-reviews" className="mt-3 grid gap-3 md:grid-cols-2">{plan.owner_review_items.map((item) => <li key={item.entry_id} className="rounded-xl border bg-amber-50/50 p-3 text-sm">
+                            <strong>{item.title}</strong><span className="mr-2 text-xs text-slate-500">{item.requested_time} — الرياض</span>
+                            <p className="mt-1 text-xs leading-6 text-slate-600">{REVIEW_REASONS[item.reason] || "تحتاج مراجعة المالك قبل تحديد أي تشغيل."}</p>
+                        </li>)}</ul>
+                    </div>}
+                </>}
+            </>}
+        </Panel>
+
+        <Panel id="amasi-tasks" title="المهام والجداول الإضافية">
             {teamError ? <p data-testid="amasi-team-error" role="alert" className="rounded-lg bg-amber-50 p-3 text-sm">تعذّرت قراءة المهام والجداول. أعد تحديث الحالة للحصول على آخر وضع مسجل.</p> : !team ? <p className="text-sm text-slate-500">جارٍ قراءة سجل الفريق…</p> : <div className="grid gap-6 lg:grid-cols-2">
                 <div><h3 className="mb-3 font-bold">المهام المسجلة</h3>{tasks.length ? <ul className="space-y-3">{tasks.map((task) => <li key={task.task_id} className="rounded-xl border p-4 text-sm">
                     <div className="flex flex-wrap justify-between gap-2"><strong>{TASK_KINDS[task.kind] || "مهمة متابعة محفوظة"}</strong><span>{TASK_STATES[task.status] || "حالة غير محسومة"}</span></div>
                     {task.next_attempt_at && task.status === "retry_wait" && <p className="mt-2 text-xs text-slate-500">المحاولة التالية: {dateLabel(task.next_attempt_at)}</p>}
                     {task.result?.complete === false && <p className="mt-2 text-xs text-amber-800">المراجعة محفوظة مع بيانات تحتاج استكمالًا.</p>}
                 </li>)}</ul> : <p className="text-sm text-slate-500">لا توجد مهام مسجلة في هذه القراءة.</p>}</div>
-                <div><h3 className="mb-3 font-bold">جداول المتابعة</h3>{schedules.length ? <ul className="space-y-3">{schedules.map((schedule) => <li key={schedule.schedule_id} className="rounded-xl border p-4 text-sm">
+                <div><h3 className="mb-3 font-bold">الجداول الإضافية</h3>{extraSchedules.length ? <ul className="space-y-3">{extraSchedules.map((schedule) => <li key={schedule.schedule_id} className="rounded-xl border p-4 text-sm">
                     <div className="flex flex-wrap justify-between gap-2"><strong>{schedule.name}</strong><span>{SCHEDULE_STATES[schedule.state] || "حالة غير محسومة"}</span></div>
                     <p className="mt-2 text-xs text-slate-500">{clockLabel(schedule.schedule)}</p>
                     <button type="button" data-testid={`amasi-schedule-${schedule.schedule_id}`} className={`${buttonClass} mt-3`} disabled={!writable || stopped || busy[`schedule:${schedule.schedule_id}`]}

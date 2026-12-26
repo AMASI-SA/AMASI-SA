@@ -2,6 +2,9 @@
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
+MARGIN_SCOPE = "native_order_margin_ex_explicit_sales_vat_before_unallocated_direct_and_shared_expenses"
+MARGIN_SOURCE = "order_profitability_summary:summarize_order_profitability"
+
 
 def number(value):
     if value is None or isinstance(value, bool):
@@ -66,20 +69,32 @@ def order_facts(order, costs, settings, configs, status_category):
     # historical charge. Only persisted order financial facts or actual fees
     # may support a historical contribution or acquisition ceiling.
     shipping = number(saved_ads.get("shipping_sar")) if bound_fact else None
-    fees = number(order.get("actual_payment_fee")) if order.get("payment_fee_status") == "actual" else (
-        number(saved_ads.get("fees_sar")) if bound_fact else None)
+    actual_fee = order.get("payment_fee_status") == "actual"
+    fee_net = number(order.get("actual_payment_fee")) if actual_fee else None
+    fee_vat = number(order.get("actual_payment_vat")) if actual_fee else None
+    # Native settlement imports store the net fee and its VAT separately in
+    # SAR. The existing dashboard fee authority requires both; absence is not
+    # an explicit zero and must not fall back to an older saved fee amount.
+    actual_fee_complete = (fee_net is not None and fee_net >= 0
+                           and fee_vat is not None and fee_vat >= 0)
+    fees = fee_net + fee_vat if actual_fee_complete else None
+    if not actual_fee:
+        fees = number(saved_ads.get("fees_sar")) if bound_fact else None
     if shipping is not None and shipping < 0:
         shipping = None
     if fees is not None and fees < 0:
         fees = None
     direct = {"shipping_cost_source": "saved_order_financial_fact" if shipping is not None else "historical_charge_unproven",
-        "payment_fee_source": "actual" if order.get("payment_fee_status") == "actual" and fees is not None else "saved_order_financial_fact" if fees is not None else "historical_charge_unproven"}
+        "payment_fee_source": "actual_statement_net_plus_explicit_vat" if actual_fee and fees is not None else "saved_order_financial_fact" if fees is not None else "historical_charge_unproven"}
     native_fact = next((value for value in (order.get("mezan_profit"), order.get("profit_facts"), order.get("profit"))
         if isinstance(value, dict) and (value.get("known") is True or value.get("profit_accounting_known") is True)
         and number(value.get("revenue_sar")) == number(revenue)), {})
     direct_opex = number(native_fact.get("direct_operating_expenses_sar")) if bound_fact and native_fact.get("direct_operating_expenses_complete") is True else None
     if direct_opex is not None and direct_opex < 0:
         direct_opex = None
+    expense_gaps = ["shared_operating_expenses_not_allocated"]
+    if direct_opex is None:
+        expense_gaps.insert(0, "direct_operating_expense_coverage_unproven")
     adjusted = status_category in {"cancelled", "refunded"} or any(
         (number(order.get(field)) or Decimal(0)) > 0 for field in
         ("actual_refund_amount", "actual_partial_refund_amount", "pending_refund_amount"))
@@ -101,6 +116,12 @@ def order_facts(order, costs, settings, configs, status_category):
         return allocate(value, weights) if allocation_known else [None] * len(items)
     revenues, taxes = allocated(revenue), allocated(tax)
     shipping_parts, fee_parts, ad_parts = allocated(shipping), allocated(fees), allocated(advertising)
+    fee_net_parts, fee_vat_parts = allocated(fee_net), allocated(fee_vat)
+    if actual_fee_complete and allocation_known:
+        # Allocate the explicit fee components independently, then add them.
+        # Allocating the gross fee a third time can disagree by one halala
+        # with the displayed net+VAT components on the same product line.
+        fee_parts = [money(number(net) + number(vat)) for net, vat in zip(fee_net_parts, fee_vat_parts)]
     opex_parts = allocated(direct_opex)
     customer_shipping = first_number(order, "raw_by_source.salla_direct.amounts.shipping", "customer_shipping_amount")
     customer_shipping = order_amount_to_sar(customer_shipping, order)
@@ -116,6 +137,10 @@ def order_facts(order, costs, settings, configs, status_category):
         cost_total = money(cost["line_total"]) if available else None
         line_net = _difference(revenues[index], taxes[index])
         line_execution = total([{"v": shipping_parts[index]}, {"v": fee_parts[index]}, {"v": opex_parts[index]}], "v")
+        native_execution = total([{"v": shipping_parts[index]}, {"v": fee_parts[index]}], "v")
+        native_margin = (money(number(line_net) - number(cost_total) - number(native_execution))
+                         if confirmed and actual_fee_complete and all(number(v) is not None for v in
+                             (line_net, cost_total, native_execution)) else None)
         profit = (money(number(line_net) - number(cost_total) - number(line_execution))
                   if confirmed and all(number(v) is not None for v in (line_net, cost_total, line_execution)) else None)
         q = number(item.get("quantity"))
@@ -135,8 +160,13 @@ def order_facts(order, costs, settings, configs, status_category):
             "historical_expected_product_cost_sar": money(cost.get("line_total")) if cost.get("historical_cost_verified") is True and cost.get("cost_stage") == "expected" else None,
             "direct_operating_expenses_sar": opex_parts[index],
             "customer_shipping_sar": shipping_paid_parts[index], "payment_fees_sar": fee_parts[index],
+            "payment_fee_net_sar": fee_net_parts[index], "payment_fee_vat_sar": fee_vat_parts[index],
             "discount_sar": discounts[index], "advertising_cost_sar": money(ad_parts[index]),
             "profit_before_ads_sar": profit, "profit_after_ads_sar": _difference(profit, ad_parts[index]),
+            "order_margin_before_shared_operating_expenses_sar": native_margin,
+            "native_order_margin_complete": native_margin is not None,
+            "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
+            "expense_coverage_gaps": list(expense_gaps),
             "cost_authority": cost.get("cost_authority"), "cost_stage": cost.get("cost_stage"),
             "historical_cost_verified": available, "confirmed": confirmed,
             "cost_components": _components(cost) if available else [],
@@ -146,6 +176,18 @@ def order_facts(order, costs, settings, configs, status_category):
     execution = total([{"v": shipping}, {"v": fees}, {"v": direct_opex}], "v")
     before = (money(number(ex_vat) - number(product_cost) - number(execution))
               if confirmed and all(number(v) is not None for v in (ex_vat, product_cost, execution)) else None)
+    # Reuse the canonical, pure order contribution reducer. Its scope covers
+    # goods, shipping and payment only, before shared expenses. Sales VAT is
+    # removed explicitly here because the native reducer uses order totals.
+    # This separately named metric never fills strict profit/CPA/scale fields.
+    from order_profitability_summary import summarize_order_profitability
+    native_lines = [{"line_total": row["product_cost_sar"],
+                     "mezan_cost_complete": row["product_cost_sar"] is not None,
+                     "missing_cost_reasons": row["missing_cost_reasons"]} for row in result]
+    native_summary = summarize_order_profitability(order, native_lines,
+        {"shipping_cost_sar": money(shipping), "payment_fees_sar": money(fees) if actual_fee_complete else None})
+    native_margin = (_difference(native_summary.get("profit_before_advertising_sar"), tax)
+                     if confirmed else None)
     reasons = {reason for row in result for reason in row["missing_cost_reasons"]}
     if tax is None:
         reasons.add("sales_vat_missing")
@@ -161,14 +203,33 @@ def order_facts(order, costs, settings, configs, status_category):
         reasons.add("refund_cost_reconciliation_required")
     if not confirmed:
         reasons.add("order_not_confirmed")
+    fee_vat_gaps = set()
+    if actual_fee and fee_vat is None:
+        fee_vat_gaps.add("actual_payment_fee_vat_missing")
+    elif actual_fee and fee_vat < 0:
+        fee_vat_gaps.add("actual_payment_fee_vat_invalid")
+    elif not actual_fee:
+        fee_vat_gaps.add("payment_fee_vat_coverage_unproven")
+    reasons.update(fee_vat_gaps)
+    common_margin_gaps = reasons - {"direct_operating_expense_coverage_unproven"} - {
+        reason for row in result for reason in row["missing_cost_reasons"]}
+    for row in result:
+        row["margin_missing_data"] = sorted(common_margin_gaps | set(row["missing_cost_reasons"]))
     return {"order_number": str(order.get("order_number") or ""), "order_key": _order_key(order),
         "status_category": status_category, "confirmed": confirmed,
         "revenue_sar": money(revenue), "revenue_ex_vat_sar": ex_vat, "sales_vat_sar": money(tax),
         "product_cost_sar": product_cost, "execution_cost_sar": execution,
         "shipping_cost_sar": money(shipping), "payment_fees_sar": money(fees),
+        "payment_fee_net_sar": money(fee_net), "payment_fee_vat_sar": money(fee_vat),
+        "payment_fee_allocation": "explicit_net_and_vat_separately_largest_remainder_halalas" if actual_fee_complete else None,
         "direct_operating_expenses_sar": money(direct_opex),
         "advertising_cost_sar": money(advertising), "profit_before_ads_sar": before,
         "profit_after_ads_sar": _difference(before, advertising), "products": result,
+        "order_margin_before_shared_operating_expenses_sar": native_margin,
+        "native_order_margin_complete": native_margin is not None,
+        "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
+        "margin_missing_data": sorted(reasons - {"direct_operating_expense_coverage_unproven"}),
+        "expense_coverage_gaps": expense_gaps,
         "complete": before is not None, "missing_data": sorted(reasons),
         "source_updated_at": order.get("updated_at") or order.get("last_salla_direct_sync_at"),
         "sources": {"sales": "unified_orders:order_total_sar:explicit_order_fx",
@@ -214,6 +275,7 @@ def product_summary(facts, arguments):
         count = len(orders)
         quantity = total(confirmed, "quantity")
         revenue, profit = total(confirmed, "revenue_ex_vat_sar"), total(confirmed, "profit_before_ads_sar")
+        native_margin = total(confirmed, "order_margin_before_shared_operating_expenses_sar") if confirmed else None
         before = profit if confirmed else None
         cpa = money(number(before) / count) if before is not None and count else None
         desired = money(number(revenue) * target_margin / 100 / count) if target_margin is not None and revenue is not None and count else target
@@ -225,9 +287,17 @@ def product_summary(facts, arguments):
             **{key: total(confirmed, key) if confirmed else None for key in ("revenue_sar", "revenue_ex_vat_sar", "supplier_cost_sar",
                 "product_resources_cost_sar", "customization_cost_sar", "packaging_cost_sar", "product_cost_sar", "shipping_cost_sar",
                 "customer_shipping_sar", "payment_fees_sar", "discount_sar", "advertising_cost_sar", "profit_after_ads_sar", "direct_operating_expenses_sar", "historical_expected_product_cost_sar")},
+            "payment_fee_net_sar": total(confirmed, "payment_fee_net_sar") if confirmed else None,
+            "payment_fee_vat_sar": total(confirmed, "payment_fee_vat_sar") if confirmed else None,
             "sale_price_after_tax_sar": _weighted_price(confirmed, "sale_price_after_tax_sar"),
             "sale_price_before_tax_sar": _weighted_price(confirmed, "sale_price_before_tax_sar"),
             "profit_before_ads_sar": before, "known_profit_before_ads_subtotal_sar": known_total(confirmed, "profit_before_ads_sar"),
+            "order_margin_before_shared_operating_expenses_sar": native_margin,
+            "known_order_margin_before_shared_operating_expenses_subtotal_sar": known_total(confirmed, "order_margin_before_shared_operating_expenses_sar"),
+            "native_order_margin_complete": bool(confirmed) and native_margin is not None,
+            "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
+            "margin_missing_data": sorted({reason for fact, row in entries for reason in row.get("margin_missing_data", [])}),
+            "expense_coverage_gaps": sorted({reason for fact, row in entries for reason in row.get("expense_coverage_gaps", [])}),
             "contribution_margin_percent": money(number(before) / number(revenue) * 100) if before is not None and revenue and revenue > 0 else None,
             "break_even_cpa_sar": cpa,
             "target_cpa_sar": money(max(Decimal(0), number(cpa) - desired)) if cpa is not None and desired is not None else None,

@@ -75,8 +75,16 @@ jobs:
           backend/tests/test_operational_preparation_cpu_budget.py
           backend/tests/test_operational_finance_native_export.py
           backend/tests/test_mezan_ai_team_runtime.py
+          backend/tests/test_mezan_ai_team_worker_hook.py
+          backend/tests/test_mezan_ai_team_plans.py
           backend/tests/test_mezan_mcp_ai_team.py
+          backend/tests/test_mezan_mcp_ai_market.py
+          backend/tests/test_mezan_mcp_ai_market_gateway.py
+          backend/tests/test_verify_amasi_ai_mcp.py
+          backend/tests/test_amasi_ai_scope_profile.py
+          backend/tests/test_operational_monitor_worker_service.py
           backend/tests/test_ai_management_routes.py
+          backend/tests/test_web_page_catalog_security.py
           backend/tests/test_mezan_mcp_ai_ads_authority.py
           backend/tests/test_mezan_ai_ads_native_hooks.py
       - uses: actions/upload-artifact@v4

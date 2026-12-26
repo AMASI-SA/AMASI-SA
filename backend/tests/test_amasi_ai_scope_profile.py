@@ -84,6 +84,12 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "frontend/src/components/Sidebar.jsx",
         "frontend/src/pages/AMASIManagement.jsx",
         "frontend/src/pages/AMASIManagement.test.jsx",
+        "frontend/package.json",
+        "frontend/yarn.lock",
+        "backend/tests/test_mezan_mcp_ai_market_gateway.py",
+        "backend/background_worker_runner.py",
+        "backend/tests/test_mezan_ai_team_worker_hook.py",
+        "backend/tests/test_web_page_catalog_security.py",
         ".github/workflows/mezan-mcp-gateway-tests.yml",
         ".github/workflows/amasi-ai-management.yml",
         "scripts/amasi_ai_scope_profile.py",
@@ -92,7 +98,7 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
     paths.extend(
         "docs/operations/AMASI-AI-MANAGEMENT-20261226/" + name
         for name in ("STATUS.json", "PROJECT-SPEC.ar.md", "README.md",
-                     "LIVE-READ-ACCEPTANCE.json", "REQUIREMENTS.md")
+                     "LIVE-READ-ACCEPTANCE.json", "REQUIREMENTS.md", "DEPENDENCIES.md")
     )
     assert load_profile().validate_extra_paths(paths, task_env()) == tuple(paths)
 
@@ -108,8 +114,6 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
     "backend/salla_orders.py",
     "backend/salla_webhooks.py",
     "backend/requirements.txt",
-    "frontend/package.json",
-    "frontend/yarn.lock",
     ".github/workflows/security-gate.yml",
     "scripts/production_release_guard.py",
     "release/release-intent-v5.json",

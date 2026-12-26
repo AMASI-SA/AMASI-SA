@@ -545,6 +545,7 @@ def _performance_summary(key, rows, account, period):
 
 
 async def campaign_profitability(db, owner, period, order_facts, *, arguments=None, scopes=frozenset()):
+    from .ads_decision_profit import MARGIN_SCOPE, MARGIN_SOURCE
     arguments = arguments or {}
     level = arguments.get("level", "campaign")
     if level not in {"campaign", "group", "ad"}:
@@ -615,6 +616,9 @@ async def campaign_profitability(db, owner, period, order_facts, *, arguments=No
         revenue = _sum_optional(_number(order.get("revenue_sar")) for order in confirmed) if confirmed else Decimal(0)
         ex_vat = _sum_optional(_number(order.get("revenue_ex_vat_sar")) for order in confirmed) if confirmed else Decimal(0)
         spend = _number(provider["spend_sar"])
+        margin_values = [_number(order.get("order_margin_before_shared_operating_expenses_sar")) for order in confirmed]
+        margin_complete = bool(confirmed) and all(order.get("native_order_margin_complete") is True for order in confirmed) and all(value is not None for value in margin_values)
+        native_margin = sum(margin_values, Decimal(0)) if margin_complete else None
         after = before - spend if before is not None and spend is not None else None
         product_cost = _sum_optional(_number(order.get("product_cost_sar")) for order in confirmed) if confirmed else Decimal(0)
         execution_cost = _sum_optional(_number(order.get("execution_cost_sar")) for order in confirmed) if confirmed else Decimal(0)
@@ -663,6 +667,12 @@ async def campaign_profitability(db, owner, period, order_facts, *, arguments=No
                 "source": LEDGER + ":attribution_only;current_mezan_order_cost_authority:financial_facts"},
             "advertised_products": advertised[:25], "purchased_products": list(purchased.values())[:25],
             "profit_before_advertising_sar": _money(before), "profit_after_advertising_sar": _money(after),
+            "order_margin_before_shared_operating_expenses_sar": _money(native_margin),
+            "known_order_margin_before_shared_operating_expenses_subtotal_sar": _money(sum((value for value in margin_values if value is not None), Decimal(0))) if any(value is not None for value in margin_values) else None,
+            "order_margin_after_ads_before_unallocated_expenses_sar": _money(native_margin - spend) if native_margin is not None and spend is not None else None,
+            "native_order_margin_complete": margin_complete, "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
+            "margin_missing_data": sorted({gap for order in confirmed for gap in order.get("margin_missing_data", [])}),
+            "expense_coverage_gaps": sorted({gap for order in confirmed for gap in order.get("expense_coverage_gaps", [])}),
             "cost_per_confirmed_order_sar": _money(spend / len(confirmed)) if spend is not None and confirmed else None,
             "customer_acquisition_cost_sar": None,
             "roas": float(ex_vat / spend) if ex_vat is not None and spend is not None and spend > 0 else None,

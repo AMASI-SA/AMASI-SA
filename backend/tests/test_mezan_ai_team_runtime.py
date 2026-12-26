@@ -140,3 +140,182 @@ def test_daily_schedule_runs_at_riyadh_clock():
     schedule = {"cadence": "daily", "hour": 7, "minute": 0}
     stamp = runtime.latest_slot(schedule, datetime(2026, 12, 26, 4, 1, tzinfo=timezone.utc))
     assert stamp.isoformat() == "2026-12-26T04:00:00+00:00"
+
+
+def test_report_periods_use_riyadh_days_and_preserve_legacy_idempotency_shape():
+    clock = datetime(2026, 12, 31, 21, 30, tzinfo=timezone.utc)  # Jan 1 in Riyadh.
+    assert runtime.parameters({}) == {"days": 1}
+    assert runtime.parameters({"days": 3}) == {"days": 3}
+    assert runtime.review_period({"days": 3}, clock=clock) == {"period": "custom", "from_date": "2026-12-30", "to_date": "2027-01-01"}
+    assert runtime.review_period({"period_mode": "yesterday"}, clock=clock)["from_date"] == "2026-12-31"
+    assert runtime.review_period({"period_mode": "today", "days": 3}, clock=clock)["from_date"] == "2027-01-01"
+    assert runtime.review_period({"period_mode": "rolling_completed_days", "days": 3}, clock=clock) == {
+        "period": "custom", "from_date": "2026-12-29", "to_date": "2026-12-31"}
+    assert runtime.review_period({"period_mode": "month_to_date"}, clock=clock)["from_date"] == "2027-01-01"
+    for mode in (None, {}, "refresh_provider"):
+        with pytest.raises(ValueError, match="task_parameters_invalid"):
+            runtime.parameters({"period_mode": mode})
+
+
+@pytest.mark.asyncio
+async def test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns(db, monkeypatch):
+    from types import SimpleNamespace
+    from mezan_mcp import ads_decision_read
+    import operational_finance_read_model as model
+    monkeypatch.setattr(model, "configured_identity", lambda: SimpleNamespace(tenant_id="owner-a"))
+    calls = []
+    async def actual_boundary(_db, name, _identity, args):
+        calls.append((name, args))
+        return {"generated_at": "2026-12-26T06:00:00+00:00", "complete": False,
+            "confirmed_sales_sar": 100, "net_profit_sar": None, "missing_data": ["historical_cost_missing"],
+            "source_gaps": ["scope_unknown"], "sources": [{"source": "unified_orders", "records_read": 1,
+                "last_source_update": None, "customer_email": "private@example.test"}], "read_budget": {"rows": 1},
+            "period": {"from": args["from_date"], "to": args["to_date"]}, "private_payload": "not-for-memory",
+            "items": [{"campaign_id": "campaign-1", "spend_sar": None, "profit_after_advertising_sar": None,
+                "complete": False, "gaps": ["spend_unknown"], "customer_email": "private@example.test",
+                "salla": {"confirmed_orders": 1, "revenue_sar": 100, "customer_name": "private"}}], "next_offset": 5}
+    monkeypatch.setattr(ads_decision_read, "invoke", actual_boundary)
+    for kind, tool in (("saved_finance_review", "mezan_business_profitability"), ("saved_campaign_review", "mezan_campaign_profitability")):
+        result = await runtime.default_handler(db, {"user_id": "owner-a", "kind": kind, "parameters": {"period_mode": "yesterday"}})
+        assert result["source"] == tool and result["complete"] is False
+        assert result["requested_period"]["to_date"] == (datetime.now(timezone.utc).astimezone(runtime.RIYADH).date() - timedelta(days=1)).isoformat()
+        assert result["sources"][0]["records_read"] == 1
+        assert "private" not in repr(result) and "not-for-memory" not in repr(result)
+        assert result["paid_model_calls"] is False and result["provider_writes"] is False
+        if kind == "saved_finance_review":
+            assert result["net_profit_sar"] is None and result["confirmed_sales_sar"] == 100
+        else:
+            assert result["items"][0]["spend_sar"] is None and result["next_offset"] == 5
+    assert [name for name, _ in calls] == ["mezan_business_profitability", "mezan_campaign_profitability"]
+    monkeypatch.setattr(model, "configured_identity", lambda: SimpleNamespace(tenant_id="owner-b"))
+    with pytest.raises(ValueError, match="owner_binding_mismatch"):
+        await runtime.default_handler(db, {"user_id": "owner-a", "kind": "saved_finance_review", "parameters": {}})
+    assert len(calls) == 2
+
+
+@pytest.mark.asyncio
+async def test_canonical_saved_review_reads_real_native_sources_without_writes(db, monkeypatch):
+    import json
+    from mezan_mcp import finance_read
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", "https://runtime.example.test/")
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps({"schema_version": 1, "issuer": "https://runtime.example.test/",
+        "subject": "runtime-subject", "tenant_id": "owner-a", "actor_id": "owner-a", "enabled": True}))
+    monkeypatch.setattr(finance_read, "release_identity", lambda: {"release_id": "rg5-" + "a" * 64, "source_git_sha": "b" * 40})
+    await db["settings"].insert_one({"user_id": "owner-a", "shipping_companies": [], "payment_methods": []})
+    before = sorted(await db.list_collection_names())
+    result = await runtime.default_handler(db, {"user_id": "owner-a", "kind": "saved_finance_review", "parameters": {"period_mode": "today"}})
+    assert result["source"] == "mezan_business_profitability" and result["net_profit_sar"] is None
+    assert result["complete"] is False and result["sources"]
+    assert sorted(await db.list_collection_names()) == before
+    assert await db["mezan_campaign_ai_shadow_jobs_v1"].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_stop_interleaved_at_activation_cas_cannot_leave_an_active_schedule(db, monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorCollection
+    actor = {"id": "owner-a", "role": "owner"}
+    schedule = await runtime.save_schedule(db, "owner-a", "stop-race", "team_digest", {"cadence": "interval", "interval_minutes": 15}, {})
+    stop_attempted = asyncio.Event()
+    stopping = []
+    update = AsyncIOMotorCollection.update_one
+    cas = AsyncIOMotorCollection.find_one_and_update
+    async def observe_stop(collection, query, change, **kwargs):
+        if collection.name == runtime.CONTROL and (change.get("$set") or {}).get("emergency_stop") is True:
+            stop_attempted.set()
+        return await update(collection, query, change, **kwargs)
+    async def stop_before_schedule_cas(collection, *args, **kwargs):
+        if collection.name == runtime.SCHEDULES and not stopping:
+            stop = asyncio.create_task(runtime.set_emergency_stop(db, actor, "owner-a", True))
+            stopping.append(stop)
+            await asyncio.wait_for(stop_attempted.wait(), timeout=3)
+            if kwargs.get("session") is None:
+                # A legacy nontransactional CAS admits a completed stop before
+                # its stale activation write. The new owner-control fence holds
+                # the stop until this transaction commits, then stop pauses it.
+                await stop
+        return await cas(collection, *args, **kwargs)
+    monkeypatch.setattr(AsyncIOMotorCollection, "update_one", observe_stop)
+    monkeypatch.setattr(AsyncIOMotorCollection, "find_one_and_update", stop_before_schedule_cas)
+    try:
+        await runtime.activate_schedule(db, actor, "owner-a", schedule["schedule_id"], 1, True)
+    except ValueError as error:
+        # If first-use namespace contention aborts activation, its fresh retry
+        # sees the committed stop and must reject rather than reactivate.
+        assert str(error) == "team_emergency_stop"
+    await asyncio.wait_for(stopping[0], timeout=5)
+    native = await db[runtime.SCHEDULES].find_one({"_id": schedule["schedule_id"]})
+    assert (native["state"], native["revision"]) in {("paused", 3), ("pending_owner_activation", 1)}
+    assert await runtime.emergency_stopped(db, "owner-a") is True
+    await runtime.set_emergency_stop(db, actor, "owner-a", False)
+    assert await runtime.enqueue_due(db, "owner-a", now=datetime.now(timezone.utc) + timedelta(hours=1)) == 0
+    assert await db[runtime.TASKS].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_aborted_first_namespace_commit_retries_same_task_identity(db, monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorClientSession
+    from pymongo.errors import OperationFailure
+    commit = AsyncIOMotorClientSession.commit_transaction
+    commits = []
+    assert runtime.CONTROL not in await db.list_collection_names()
+    async def first_namespace_conflict(session):
+        commits.append(session)
+        if len(commits) == 1:
+            await session.abort_transaction()
+            raise OperationFailure("synthetic first-namespace aborted commit", code=112,
+                details={"errorLabels": ["TransientTransactionError"]})
+        return await commit(session)
+    monkeypatch.setattr(AsyncIOMotorClientSession, "commit_transaction", first_namespace_conflict)
+    result = await runtime.enqueue(db, "owner-a", "team_digest", "first-namespace-retry", {})
+    assert len(commits) == 2
+    assert result["task_id"] == runtime.key("owner-a", "task:first-namespace-retry")
+    assert await db[runtime.TASKS].count_documents({}) == 1
+    assert await db[runtime.CONTROL].count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+async def test_lost_commit_ack_retries_same_transaction_without_replaying_callback(db, monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorClientSession
+    from pymongo.errors import OperationFailure
+    commit = AsyncIOMotorClientSession.commit_transaction
+    sessions = []
+    async def commit_then_lose_ack(session):
+        sessions.append(session)
+        result = await commit(session)
+        if len(sessions) == 1:
+            raise OperationFailure("synthetic lost commit acknowledgement", code=91,
+                details={"errorLabels": ["UnknownTransactionCommitResult"]})
+        return result
+    monkeypatch.setattr(AsyncIOMotorClientSession, "commit_transaction", commit_then_lose_ack)
+    callbacks = []
+    async def write(session):
+        callbacks.append(True)
+        await db["transaction_probe"].insert_one({"_id": "same-owner-decision", "user_id": "owner-a"}, session=session)
+        return {"saved": True}
+    assert await runtime.transaction(db, write) == {"saved": True}
+    assert len(callbacks) == 1 and len(sessions) == 2 and sessions[0] is sessions[1]
+    assert await db["transaction_probe"].count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+async def test_unknown_commit_exhaustion_never_replays_work_or_claims_failure(db, monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorClientSession
+    from pymongo.errors import OperationFailure
+    commit = AsyncIOMotorClientSession.commit_transaction
+    callbacks = []
+    commits = []
+    async def unknown_ack(session):
+        commits.append(session)
+        await commit(session)
+        raise OperationFailure("synthetic unresolved acknowledgement", code=91,
+            details={"errorLabels": ["UnknownTransactionCommitResult", "TransientTransactionError"]})
+    monkeypatch.setattr(AsyncIOMotorClientSession, "commit_transaction", unknown_ack)
+    async def write(session):
+        callbacks.append(True)
+        await db["transaction_probe"].insert_one({"_id": "committed-once"}, session=session)
+    with pytest.raises(OperationFailure) as captured:
+        await runtime.transaction(db, write)
+    assert captured.value.has_error_label("UnknownTransactionCommitResult")
+    assert len(callbacks) == 1 and len(commits) == 3 and len({id(session) for session in commits}) == 1
+    assert await db["transaction_probe"].count_documents({}) == 1

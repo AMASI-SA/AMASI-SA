@@ -74,6 +74,14 @@ async def record_worker_exit(db, done, jobs, monitors=()):
         ), timeout=2)
 
 
+async def add_team_review_task(db, tasks):
+    """Supervise the opt-in saved reviews in the existing dedicated process."""
+    from mezan_ai_team_runtime import start_worker
+    task = await start_worker(db)
+    if task is not None:
+        tasks.append(task)
+
+
 async def run():
     if os.environ.get('MEZAN_BACKGROUND_WORKER_PROCESS') != '1':
         raise RuntimeError('background_worker_requires_parent')
@@ -98,6 +106,7 @@ async def run():
         read_wake_event = asyncio.Event()
         tasks = await start_tasks(server.db, wake_event=wake_event, assembly_wake_event=assembly_wake_event,
                                  read_wake_event=read_wake_event)
+        await add_team_review_task(server.db, tasks)
         monitors = [asyncio.create_task(parent_closed(wake_event, assembly_wake_event, read_wake_event), name='parent-closed'),
                     asyncio.create_task(stop.wait(), name='stop-signal'),
                     asyncio.create_task(heartbeat(server.db, tasks), name='heartbeat')]

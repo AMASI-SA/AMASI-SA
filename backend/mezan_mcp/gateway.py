@@ -21,7 +21,7 @@ from .security import (
     sanitize_output,
 )
 from .services import MezanReadOnlyTools, invoke_tool
-from . import google_ads, google_ads_write, finance_read, products, snapchat, ads_decision_read, ai_team, ai_ads_authority, ads_platforms
+from . import google_ads, google_ads_write, finance_read, products, snapchat, ads_decision_read, ai_team, ai_ads_authority, ads_platforms, ai_market
 
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
@@ -163,10 +163,10 @@ def _jsonrpc_error(
     )
 
 
-def _tool_result(payload: Mapping[str, Any], *, is_error: bool = False, google_result: bool = False, finance_result: bool = False, product_result: bool = False, snapchat_result: bool = False, platform_result: bool = False) -> dict[str, Any]:
+def _tool_result(payload: Mapping[str, Any], *, is_error: bool = False, google_result: bool = False, finance_result: bool = False, product_result: bool = False, snapchat_result: bool = False, platform_result: bool = False, market_result: bool = False) -> dict[str, Any]:
     # Finance is already explicitly projected and size-bounded before its final
     # revision fence. The diagnostic sanitizer would clip its ledger silently.
-    safe = ads_platforms.safe_output(payload) if platform_result else snapchat.safe_output(payload) if snapchat_result else products.safe_output(payload) if product_result else payload if finance_result else google_ads.safe_output(payload) if google_result else sanitize_output(payload)
+    safe = ai_market.safe_output(payload) if market_result else ads_platforms.safe_output(payload) if platform_result else snapchat.safe_output(payload) if snapchat_result else products.safe_output(payload) if product_result else payload if finance_result else google_ads.safe_output(payload) if google_result else sanitize_output(payload)
     return {
         "content": [{"type": "text", "text": json.dumps(safe, ensure_ascii=False, default=str)}],
         "structuredContent": safe,
@@ -198,7 +198,7 @@ def _authentication_tool_result() -> dict[str, Any]:
 
 
 def tool_descriptors():
-    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool), *finance_read.descriptors(_tool), *ads_decision_read.descriptors(_tool), *ai_team.descriptors(_tool), *ai_ads_authority.descriptors(_tool), *ads_platforms.descriptors(_tool), *products.descriptors(_tool), *snapchat.descriptors(_tool)]
+    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool), *finance_read.descriptors(_tool), *ads_decision_read.descriptors(_tool), *ai_team.descriptors(_tool), *ai_market.descriptors(_tool), *ai_ads_authority.descriptors(_tool), *ads_platforms.descriptors(_tool), *products.descriptors(_tool), *snapchat.descriptors(_tool)]
 
 
 def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
@@ -347,6 +347,7 @@ def make_mezan_mcp_router(
                         "Team memory separates owner instructions, native observations and agent suggestions; saving a proposal never grants authority. "
                         "Shared ad delegation requires native owner activation, complete budget evidence and installed native write fences. "
                         "Saved Meta/TikTok observations do not prove current provider delivery. "
+                        "Market proposals and creative rights claims are unverified data; saving metadata never approves product costs, usage rights or publication. "
                         "Customer PII and secrets are omitted."
                     ),
                 },
@@ -389,6 +390,8 @@ def make_mezan_mcp_router(
             with ai_ads_authority.mcp_ai_origin(principal.tenant_id):
                 if tool_name in ai_team.NAMES:
                     payload = await ai_team.invoke(raw_db, tool_name, principal, arguments)
+                elif tool_name in ai_market.NAMES:
+                    payload = await ai_market.invoke(raw_db, tool_name, principal, arguments)
                 elif tool_name in ai_ads_authority.NAMES:
                     if tool_name in ai_ads_authority.DRAFT_NAMES and ai_ads_authority.DRAFT_SCOPE not in principal.scopes:
                         raise HTTPException(403, {"code": "ai_ads_draft_scope_required"})
@@ -411,7 +414,7 @@ def make_mezan_mcp_router(
                     payload = await google_ads.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
                 else:
                     payload = await invoke_tool(tools, tool_name, principal.tenant_id, arguments)
-            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"), finance_result=tool_name in finance_read.NAMES or tool_name in ads_decision_read.NAMES or tool_name in ai_team.NAMES or tool_name in ai_ads_authority.NAMES, product_result=tool_name in products.NAMES, snapchat_result=tool_name in snapchat.NAMES, platform_result=tool_name in ads_platforms.NAMES)
+            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"), finance_result=tool_name in finance_read.NAMES or tool_name in ads_decision_read.NAMES or tool_name in ai_team.NAMES or tool_name in ai_ads_authority.NAMES, product_result=tool_name in products.NAMES, snapchat_result=tool_name in snapchat.NAMES, platform_result=tool_name in ads_platforms.NAMES, market_result=tool_name in ai_market.NAMES)
         except HTTPException as exc:
             outcome = "rejected"
             code = exc.detail.get("code") if isinstance(exc.detail, dict) else None
@@ -435,6 +438,8 @@ def make_mezan_mcp_router(
                     safe_code = code
                 elif tool_name in ads_platforms.NAMES and re.fullmatch(r"ads_platforms_mcp_[a-z_]+|finance_mcp_[a-z_]+", code):
                     safe_code = code
+                elif tool_name in ai_market.NAMES and re.fullmatch(r"ai_market_mcp_[a-z_]+|finance_mcp_[a-z_]+", code):
+                    safe_code = code
             details = {"error": safe_code}
             if tool_name in snapchat.NAMES and isinstance(exc.detail, dict):
                 # Preserve actionable diagnostics, never provider payloads or URLs.
@@ -452,6 +457,13 @@ def make_mezan_mcp_router(
                 result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
             if (tool_name in ai_team.NAMES and code == "ai_team_mcp_write_scope_required") or (tool_name in ai_ads_authority.NAMES and code == "ai_ads_draft_scope_required"):
                 scopes = [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), finance_read.SCOPE, ai_team.WRITE_SCOPE]
+                result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
+            if tool_name in ai_market.NAMES and code == "ai_market_mcp_write_scope_required":
+                scopes = [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), finance_read.SCOPE, ai_market.WRITE_SCOPE]
+                result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
+            if tool_name in ads_platforms.NAMES and code in {"ads_platforms_mcp_meta_scope_required", "ads_platforms_mcp_tiktok_scope_required"}:
+                platform = "meta" if tool_name.startswith("mezan_meta_") else "tiktok"
+                scopes = [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), finance_read.SCOPE, ads_platforms.SCOPES[platform]]
                 result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
         except (KeyError, ValueError, LookupError):
             outcome = "rejected"

@@ -80,10 +80,6 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
         monitor_task = saved_monitor(db)
         if monitor_task is not None:
             tasks.append(monitor_task)
-        from mezan_ai_team_runtime import start_worker as team_reviews
-        team_task = await team_reviews(db)
-        if team_task is not None:
-            tasks.append(team_task)
         return tasks
     except BaseException:
         await stop_tasks(tasks)

@@ -281,6 +281,30 @@ async def test_campaign_roas_and_roi_use_ex_vat_revenue_and_actual_costs():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("partial", [False, True])
+async def test_native_order_margin_does_not_certify_campaign_profit_or_scale(partial):
+    db = DB(mezan_integration_accounts_v2=[account()],
+        mezan_attribution_order_ledger_v1=[ledger("one"), *([ledger("two")] if partial else [])],
+        mezan_meta_campaign_performance_daily_v2=[{"ad_account_id": "a", "campaign_id": "c",
+            "date": "2026-12-26", "currency_native": "SAR", "spend_native": 30,
+            "purchases": 1, "purchase_value_native": 200, "clicks": 20, "observed_at": NOW.isoformat()}])
+    fact = {**order("one"), "profit_before_ads_sar": None, "complete": False,
+        "order_margin_before_shared_operating_expenses_sar": 137.25, "native_order_margin_complete": True,
+        "expense_coverage_gaps": ["direct_operating_expense_coverage_unproven"]}
+    facts = [fact]
+    if partial:
+        facts.append({**fact, "order_key": "two", "order_margin_before_shared_operating_expenses_sar": None,
+            "native_order_margin_complete": False, "margin_missing_data": ["historical_shipping_cost_missing"]})
+    result = (await campaign_profitability(db, "owner", PERIOD, facts, scopes=SCOPES))["items"][0]
+    assert result["known_order_margin_before_shared_operating_expenses_subtotal_sar"] == 137.25
+    assert result["order_margin_before_shared_operating_expenses_sar"] == (None if partial else 137.25)
+    assert result["order_margin_after_ads_before_unallocated_expenses_sar"] == (None if partial else 107.25)
+    assert result["native_order_margin_complete"] is (not partial)
+    assert result["profit_before_advertising_sar"] is None and result["profit_after_advertising_sar"] is None
+    assert result["eligible_to_scale"] is False and result["complete"] is False
+
+
+@pytest.mark.asyncio
 async def test_detached_campaign_product_does_not_reappear_from_old_verified_event():
     link = {"association_key": "association", "provider": "meta_ads", "account_id": "a",
             "campaign_id": "c", "product_id": "p", "evidence": {"verification_status": "verified"}}

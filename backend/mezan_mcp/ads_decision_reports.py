@@ -2,7 +2,7 @@
 from collections import defaultdict
 from datetime import date
 
-from .ads_decision_profit import known_total, money, number, product_summary, total
+from .ads_decision_profit import MARGIN_SCOPE, MARGIN_SOURCE, known_total, money, number, product_summary, total
 from .ads_decision_sources import catalogue, fail
 
 
@@ -19,6 +19,10 @@ async def business_profitability(db, owner, period, facts, scopes):
     product_cost = total(confirmed, "product_cost_sar")
     gross = money(number(ex_vat) - number(product_cost)) if ex_vat is not None and product_cost is not None else None
     contribution = total(confirmed, "profit_before_ads_sar")
+    order_margin = total(confirmed, "order_margin_before_shared_operating_expenses_sar") if confirmed else None
+    margin_complete = bool(confirmed) and all(fact.get("native_order_margin_complete") is True for fact in confirmed) and order_margin is not None
+    if not margin_complete:
+        order_margin = None
     spend = ads.get("total_spend_sar")
     before_overhead = money(number(contribution) - number(spend)) if contribution is not None and spend is not None else None
     salaries = payroll.get("salaries_total")
@@ -45,6 +49,12 @@ async def business_profitability(db, owner, period, facts, scopes):
         "subscriptions_and_renewals_sar": recurring.get("renewals_total"), "recurring_expenses_by_type": recurring.get("by_type"),
         "fixed_expenses_sar": fixed, "variable_order_costs_sar": total(confirmed, "execution_cost_sar"),
         "operating_expenses_sar": fixed, "contribution_before_ads_sar": contribution,
+        "order_margin_before_shared_operating_expenses_sar": order_margin,
+        "known_order_margin_before_shared_operating_expenses_subtotal_sar": known_total(confirmed, "order_margin_before_shared_operating_expenses_sar"),
+        "native_order_margin_complete": margin_complete, "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
+        "order_margin_after_ads_before_unallocated_expenses_sar": money(number(order_margin) - number(spend)) if order_margin is not None and spend is not None else None,
+        "margin_missing_data": sorted({gap for fact in confirmed for gap in fact.get("margin_missing_data", [])}),
+        "expense_coverage_gaps": sorted({gap for fact in confirmed for gap in fact.get("expense_coverage_gaps", [])}),
         "contribution_after_ads_sar": before_overhead, "advertising_spend_sar": spend,
         "advertising": ads, "operating_profit_known_scope_sar": operating,
         "net_profit_sar": None, "complete": False,

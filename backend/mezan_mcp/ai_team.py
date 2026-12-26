@@ -118,6 +118,8 @@ def descriptors(factory):
              {"kind": {"type": "string", "enum": sorted(runtime.KINDS)},
               "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 160},
               "days": {"type": "integer", "minimum": 1, "maximum": 31, "default": 1},
+              "period_mode": {"type": "string", "enum": sorted(runtime.PERIOD_MODES),
+                  "description": "Optional explicit Riyadh report window. Omit to keep the legacy last-days-through-today window; rolling_completed_days uses days and excludes today."},
               "priority": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}}, ["kind", "idempotency_key"]),
             ("mezan_ai_task_schedule", "Propose a recurring free review",
              "Save a Riyadh schedule as pending_owner_activation. MCP cannot activate its own recurring work. "
@@ -128,7 +130,9 @@ def descriptors(factory):
               "interval_minutes": {"type": "integer", "minimum": 15, "maximum": 43200},
               "hour": {"type": "integer", "minimum": 0, "maximum": 23}, "minute": {"type": "integer", "minimum": 0, "maximum": 59},
               "weekday": {"type": "integer", "minimum": 0, "maximum": 6}, "monthday": {"type": "integer", "minimum": 1, "maximum": 31},
-              "days": {"type": "integer", "minimum": 1, "maximum": 31, "default": 1}}, ["name", "kind", "cadence"]),
+              "days": {"type": "integer", "minimum": 1, "maximum": 31, "default": 1},
+              "period_mode": {"type": "string", "enum": sorted(runtime.PERIOD_MODES),
+                  "description": "Optional explicit Riyadh report window; yesterday means the completed previous calendar day."}}, ["name", "kind", "cadence"]),
         ]
     tools = []
     for name, title, description, fields, required in specs:
@@ -340,16 +344,18 @@ async def invoke(db, name, principal, arguments):
             if arguments.get("state"):
                 query["state"] = arguments["state"]
             projection = {"_id": 0, **{key: 1 for key in ("schedule_id", "name", "kind", "schedule", "parameters", "revision", "state",
-                "created_at", "updated_at", "activated_at", "activation_source", "execution_authority")}}
+                "created_at", "updated_at", "activated_at", "activation_source", "execution_authority", "plan_context")}}
             rows, next_offset = await page(db, runtime.SCHEDULES, query, projection, arguments)
             result = {"schedules": sanitize_output(runtime.json_value(rows)), "next_offset": next_offset, "worker_enabled": runtime.worker_enabled(), "source": runtime.SCHEDULES}
         elif name == "mezan_ai_task_enqueue":
             result = {"task": await runtime.enqueue(db, owner, arguments["kind"], arguments["idempotency_key"],
-                {"days": arguments.get("days", 1)}, priority=arguments.get("priority", 5)), "worker_enabled": runtime.worker_enabled()}
+                {"days": arguments.get("days", 1), **({"period_mode": arguments["period_mode"]} if "period_mode" in arguments else {})},
+                priority=arguments.get("priority", 5)), "worker_enabled": runtime.worker_enabled()}
         else:
             schedule = {key: arguments[key] for key in ("cadence", "interval_minutes", "hour", "minute", "weekday", "monthday") if key in arguments}
             result = {"schedule": await runtime.save_schedule(db, owner, clean_text(arguments["name"], 100), arguments["kind"], schedule,
-                {"days": arguments.get("days", 1)}), "worker_enabled": runtime.worker_enabled(), "owner_activation_required": True}
+                {"days": arguments.get("days", 1), **({"period_mode": arguments["period_mode"]} if "period_mode" in arguments else {})}),
+                "worker_enabled": runtime.worker_enabled(), "owner_activation_required": True}
         await finance_read.authorize(db, principal, deadline=deadline)
         if finance_read.release_identity() != release:
             fail("release_changed", 409)

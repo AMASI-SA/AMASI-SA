@@ -25,13 +25,15 @@ EXPECTED_EVENT_METADATA = {
 }
 
 # Fixed literals only. Updating this list requires an explicit source review.
-# Dependency manifests, locks, security gates, and unowned accounting writers
-# are intentionally absent. Existing legacy entries remain in the workflow.
+# Security gates and unowned accounting writers are intentionally absent.
+# The two frontend dependency files cover the owner's explicit three-version
+# security upgrade request; they do not authorize backend dependency changes.
+# Existing legacy entries remain in the workflow.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
     "backend/ai_management_routes.py",
-    "backend/background_worker_runtime.py",
+    "backend/background_worker_runner.py",
     "backend/demand_read_jobs.py",
     "backend/integrations_control_center/google_ads_management.py",
     "backend/integrations_control_center/meta_campaign_management.py",
@@ -62,12 +64,14 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_mezan_ai_ads_native_hooks.py",
     "backend/tests/test_mezan_ai_team_plans.py",
     "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
     "backend/tests/test_mezan_mcp_ads_decision.py",
     "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
     "backend/tests/test_mezan_mcp_ads_inventory.py",
     "backend/tests/test_mezan_mcp_ads_platforms.py",
     "backend/tests/test_mezan_mcp_ai_ads_authority.py",
     "backend/tests/test_mezan_mcp_ai_market.py",
+    "backend/tests/test_mezan_mcp_ai_market_gateway.py",
     "backend/tests/test_mezan_mcp_ai_team.py",
     "backend/tests/test_mezan_mcp_finance_stream.py",
     "backend/tests/test_mezan_mcp_google_ads.py",
@@ -77,16 +81,20 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_finance_native_export.py",
     "backend/tests/test_operational_inventory_projection_eligibility.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
+    "backend/tests/test_web_page_catalog_security.py",
     "backend/tests/test_verify_amasi_ai_mcp.py",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/PROJECT-SPEC.ar.md",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/REQUIREMENTS.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/DEPENDENCIES.md",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
     "frontend/src/App.js",
     "frontend/src/components/Sidebar.jsx",
     "frontend/src/pages/AMASIManagement.jsx",
     "frontend/src/pages/AMASIManagement.test.jsx",
+    "frontend/package.json",
+    "frontend/yarn.lock",
     "scripts/amasi_ai_scope_profile.py",
     "scripts/verify_amasi_ai_mcp.py",
     "scripts/verify_mezan_mcp_gateway.py",

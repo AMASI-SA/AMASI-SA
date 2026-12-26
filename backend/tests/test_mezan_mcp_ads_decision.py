@@ -38,7 +38,7 @@ def source_order(**changes):
     return {"order_number": "sample-order", "order_id": "native-order", "order_status": "completed",
         "currency": "SAR", "original_currency": "SAR", "total_amount": 345,
         "total_amount_sar": 345, "tax": 45, "discount": 15,
-        "payment_fee_status": "actual", "actual_payment_fee": 6,
+        "payment_fee_status": "actual", "actual_payment_fee": 6, "actual_payment_vat": 0,
         "profit_facts": {"known": True, "revenue_sar": 345, "net_profit_sar": 147,
             "shipping_sar": 12, "fees_sar": 6, "direct_operating_expenses_complete": True,
             "direct_operating_expenses_sar": 0, "source_contract": "mezan_order_profit_fact"},
@@ -130,6 +130,86 @@ def test_unlinked_direct_operating_expense_cannot_be_silently_zero():
     assert product_summary([fact], {})[0]["break_even_cpa_sar"] is None
 
 
+def test_native_order_margin_exposes_actual_components_without_inventing_other_expenses():
+    order = source_order(actual_payment_vat=0.9)
+    order["profit_facts"].pop("direct_operating_expenses_complete")
+    order["profit_facts"].pop("direct_operating_expenses_sar")
+    fact = order_facts(order, costs(), {}, {}, "confirmed")
+    # 345 sales -45 explicit sales VAT -135 actual goods -12 shipping
+    # -6 imported fee -0.90 explicit fee VAT. Other expenses are not zeroed.
+    assert fact["order_margin_before_shared_operating_expenses_sar"] == 146.1
+    assert fact["native_order_margin_complete"] is True
+    assert fact["payment_fees_sar"] == 6.9
+    assert fact["payment_fee_net_sar"] == 6
+    assert fact["payment_fee_vat_sar"] == 0.9
+    assert fact["profit_before_ads_sar"] is None
+    assert fact["direct_operating_expenses_sar"] is None
+    assert fact["margin_scope"] == "native_order_margin_ex_explicit_sales_vat_before_unallocated_direct_and_shared_expenses"
+    assert fact["margin_source_contract"] == "order_profitability_summary:summarize_order_profitability"
+    assert fact["expense_coverage_gaps"] == ["direct_operating_expense_coverage_unproven", "shared_operating_expenses_not_allocated"]
+    assert sum(Decimal(str(row["order_margin_before_shared_operating_expenses_sar"])) for row in fact["products"]) == Decimal("146.1")
+    # The p1 two-piece line contributes 200 -90 -8 -4.60 =97.40.
+    row = product_summary([fact], {"sku": "AMS11509"})[0]
+    assert row["order_margin_before_shared_operating_expenses_sar"] == 97.4
+    assert row["native_order_margin_complete"] is True
+    assert row["profit_before_ads_sar"] is None and row["break_even_cpa_sar"] is None
+    assert row["target_cpa_sar"] is None and row["complete"] is False
+
+
+@pytest.mark.parametrize("vat,expected", [(0, 147), (0.9, 146.1), (None, None)])
+def test_imported_actual_fee_requires_explicit_vat_and_deducts_it_once(vat, expected):
+    fact = order_facts(source_order(actual_payment_vat=vat), costs(), {}, {}, "confirmed")
+    assert fact["order_margin_before_shared_operating_expenses_sar"] == expected
+    assert fact["profit_before_ads_sar"] == expected
+    if vat is None:
+        assert fact["payment_fees_sar"] is None
+        assert not fact["native_order_margin_complete"]
+        assert "actual_payment_fee_vat_missing" in fact["margin_missing_data"]
+        assert product_summary([fact], {})[0]["break_even_cpa_sar"] is None
+
+
+def test_empty_order_and_explicit_complete_zero_margin_are_different():
+    empty = order_facts(source_order(products=[]), [], {}, {}, "confirmed")
+    assert empty["order_margin_before_shared_operating_expenses_sar"] is None
+    assert empty["native_order_margin_complete"] is False
+    assert product_summary([empty], {}) == []
+    order = source_order(total_amount=153, total_amount_sar=153, tax=0)
+    order["profit_facts"]["revenue_sar"] = 153
+    fact = order_facts(order, costs(), {}, {}, "confirmed")
+    assert fact["order_margin_before_shared_operating_expenses_sar"] == 0
+    assert fact["native_order_margin_complete"] is True
+
+
+@pytest.mark.parametrize("changed", ["missing_sales_vat", "missing_actual_fee_vat", "missing_shipping", "expected_product", "pending", "refund"])
+def test_narrow_margin_keeps_each_required_native_component_unknown(changed):
+    order, lines, category = source_order(), costs(), "confirmed"
+    if changed == "missing_sales_vat": order["tax"] = None
+    elif changed == "missing_actual_fee_vat": order.pop("actual_payment_vat")
+    elif changed == "missing_shipping": order["profit_facts"].pop("shipping_sar")
+    elif changed == "expected_product": lines[0]["cost_stage"] = "expected"
+    elif changed == "pending": category = "pending"
+    else: order["actual_partial_refund_amount"] = 10
+    fact = order_facts(order, lines, {}, {}, category)
+    assert fact["order_margin_before_shared_operating_expenses_sar"] is None
+    assert fact["native_order_margin_complete"] is False
+    assert fact["profit_before_ads_sar"] is None
+
+
+def test_order_projection_retains_native_actual_fee_vat():
+    from mezan_mcp.ads_decision_sources import ORDER_PROJECTION
+    assert ORDER_PROJECTION["actual_payment_vat"] == 1
+
+
+def test_actual_fee_net_and_vat_reconcile_on_each_line_at_halalla_precision():
+    fact = order_facts(source_order(actual_payment_fee=0.01, actual_payment_vat=0.01), costs(), {}, {}, "confirmed")
+    assert fact["payment_fees_sar"] == 0.02
+    assert sum(Decimal(str(row["payment_fees_sar"])) for row in fact["products"]) == Decimal(".02")
+    for row in fact["products"]:
+        assert Decimal(str(row["payment_fees_sar"])) == Decimal(str(row["payment_fee_net_sar"])) + Decimal(str(row["payment_fee_vat_sar"]))
+    assert sum(Decimal(str(row["order_margin_before_shared_operating_expenses_sar"])) for row in fact["products"]) == Decimal("152.98")
+    assert fact["order_margin_before_shared_operating_expenses_sar"] == 152.98
+
+
 def test_scale_candidates_require_all_account_and_variant_stock_proof():
     from mezan_mcp.ads_decision_reports import scale_readiness
     campaigns = {"complete": True, "items": [{"complete": True, "eligible_to_scale": True, "campaign_id": "c",
@@ -214,3 +294,30 @@ async def test_read_database_rejects_mutation_cross_tenant_and_write_pipelines(h
     with pytest.raises(HTTPException) as overflow:
         await db["operating_rentals"].find({"user_id": h.identity.tenant_id}).to_list(2)
     assert overflow.value.detail["code"] == "finance_mcp_decision_native_source_rows_truncated"
+
+
+@pytest.mark.asyncio
+async def test_business_exposes_native_order_margin_without_promoting_unknown_final_profit(h, monkeypatch):
+    from mezan_mcp import ads_decision_marketing
+    from mezan_mcp.ads_decision_reports import business_profitability
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    from tests.test_mezan_mcp_finance_read import records
+    order = source_order()
+    order["profit_facts"].pop("direct_operating_expenses_complete")
+    order["profit_facts"].pop("direct_operating_expenses_sar")
+    fact = order_facts(order, costs(), {}, {}, "confirmed")
+    async def saved_spend(db, owner, period, **kwargs):
+        return {"total_spend_sar": 30, "complete": True}
+    monkeypatch.setattr(ads_decision_marketing, "spend_for_period", saved_spend)
+    before = await records(h.db)
+    result = await business_profitability(DecisionDatabase(h.db, h.identity.tenant_id), h.identity.tenant_id,
+        decision.period_for({"from_date": "2026-12-01", "to_date": "2026-12-03"}), [fact], h.identity.scopes)
+    # 345 -45 VAT -135 actual products -12 historical shipping -6 fee =147.
+    assert result["order_margin_before_shared_operating_expenses_sar"] == 147
+    assert result["order_margin_after_ads_before_unallocated_expenses_sar"] == 117
+    assert result["native_order_margin_complete"] is True
+    assert result["contribution_before_ads_sar"] is None
+    assert result["net_profit_sar"] is None and result["complete"] is False
+    assert result["daily_break_even_sales_before_ads_sar"] is None
+    assert result["expense_coverage_gaps"]
+    assert await records(h.db) == before

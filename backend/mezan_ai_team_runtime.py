@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import os
+import time
 import uuid
 from zoneinfo import ZoneInfo
 
@@ -24,6 +25,7 @@ MEMORY = "mezan_ai_team_memory_v1"
 SCHEDULES = "mezan_ai_team_schedules_v1"
 CONTROL = "mezan_ai_team_control_v1"
 KINDS = frozenset({"team_digest", "saved_budget_review", "saved_finance_review", "saved_inventory_review", "saved_campaign_review"})
+PERIOD_MODES = frozenset({"today", "yesterday", "rolling_completed_days", "month_to_date"})
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 RIYADH = ZoneInfo("Asia/Riyadh")
@@ -50,12 +52,27 @@ def worker_enabled():
 
 
 def parameters(value):
-    if not isinstance(value, dict) or set(value) - {"days"}:
+    if not isinstance(value, dict) or set(value) - {"days", "period_mode"}:
         raise ValueError("task_parameters_invalid")
     days = value.get("days", 1)
     if type(days) is not int or not 1 <= days <= 31:
         raise ValueError("task_parameters_invalid")
-    return {"days": days}
+    result = {"days": days}
+    if "period_mode" in value:
+        if not isinstance(value["period_mode"], str) or value["period_mode"] not in PERIOD_MODES:
+            raise ValueError("task_parameters_invalid")
+        result["period_mode"] = value["period_mode"]
+    # Do not add an implicit key: saved {days} idempotency hashes stay stable.
+    return result
+
+
+def review_period(args, *, clock=None):
+    args = parameters(args)
+    today = aware(clock or now()).astimezone(RIYADH).date()
+    mode = args.get("period_mode")
+    last = today - timedelta(days=1) if mode in {"yesterday", "rolling_completed_days"} else today
+    first = last.replace(day=1) if mode == "month_to_date" else last - timedelta(days=args["days"] - 1) if mode in {None, "rolling_completed_days"} else last
+    return {"period": "custom", "from_date": first.isoformat(), "to_date": last.isoformat()}
 
 
 def safe_result(value):
@@ -66,6 +83,44 @@ def safe_result(value):
     if len(canonical(result).encode()) > 32768:
         raise ValueError("task_result_capacity")
     return result
+
+
+async def transaction(db, callback):
+    """Bound full native transactions, including commit-time namespace races.
+
+Motor 3.7 commits from its transaction context exit before with_transaction's
+explicit commit retry loop. Keep commit explicit here. Unknown acknowledgements
+retry only the same transaction, never the callback or a new transaction.
+"""
+    deadline = time.monotonic() + 5
+    for attempt in range(10):
+        try:
+            async with await db.client.start_session() as session:
+                session.start_transaction(read_concern=ReadConcern("snapshot"),
+                    write_concern=WriteConcern("majority", j=True), max_commit_time_ms=2000)
+                try:
+                    result = await callback(session)
+                    for commit_attempt in range(3):
+                        try:
+                            await session.commit_transaction()
+                            return result
+                        except PyMongoError as error:
+                            if (error.has_error_label("UnknownTransactionCommitResult") and commit_attempt < 2
+                                    and time.monotonic() < deadline):
+                                await asyncio.sleep(0)
+                                continue
+                            raise
+                except BaseException:
+                    if session.in_transaction:
+                        await session.abort_transaction()
+                    raise
+        except PyMongoError as error:
+            if (error.has_error_label("UnknownTransactionCommitResult")
+                    or not error.has_error_label("TransientTransactionError") or attempt == 9 or time.monotonic() >= deadline):
+                raise
+            # Yield real time to the lock holder; immediate retries can exhaust
+            # admission while the first seven-schedule plan is still committing.
+            await asyncio.sleep(min(0.5, 0.05 * 2 ** attempt, max(0, deadline - time.monotonic())))
 
 
 def json_value(value):
@@ -80,7 +135,7 @@ def json_value(value):
 
 def public_task(row):
     result = {k: row.get(k) for k in ("task_id", "kind", "status", "attempts", "priority", "created_at", "started_at",
-        "finished_at", "next_attempt_at", "error_code", "schedule_id", "source_observation_id", "attempt_history")}
+        "finished_at", "next_attempt_at", "error_code", "schedule_id", "schedule_revision", "parameters", "plan_context", "source_observation_id", "attempt_history")}
     result.update({"provider_writes": False, "paid_model_calls": False})
     if isinstance(row.get("result"), dict):
         result["result"] = safe_result(row["result"])
@@ -130,10 +185,16 @@ async def enqueue(db, owner, kind, idempotency_key, args, *, priority=5, schedul
             if existing.get("request_hash") != request_hash:
                 raise ValueError("task_idempotency_conflict")
             return public_task(existing)
+        if schedule_id:
+            schedule = await db[SCHEDULES].find_one({"_id": schedule_id, "user_id": owner,
+                "revision": schedule_revision, "state": "active"}, {"plan_context": 1}, session=session)
+            if not schedule:
+                raise ValueError("schedule_revision_changed")
+            if isinstance(schedule.get("plan_context"), dict):
+                row["plan_context"] = safe_result(schedule["plan_context"])
         await db[TASKS].insert_one(row, session=session)
         return public_task(row)
-    async with await db.client.start_session() as session:
-        return await session.with_transaction(save, read_concern=ReadConcern("snapshot"), write_concern=WriteConcern("majority", j=True))
+    return await transaction(db, save)
 
 
 async def task_get(db, owner, task_id):
@@ -167,6 +228,8 @@ async def checkpoint(db, row, value):
 
 
 async def complete(db, row, result):
+    if isinstance(row.get("plan_context"), dict):
+        result = {**result, "plan_context": row["plan_context"]}
     result = safe_result(result)
     record_id = key(row["user_id"], "task-observation:" + row["task_id"])
     async def finish(session):
@@ -186,8 +249,7 @@ async def complete(db, row, result):
             "source": "mezan_ai_team_runtime:" + row["kind"], "task_id": row["task_id"], "created_at": now(),
             "execution_authority": False, "approval_status": "not_applicable"}}, upsert=True, session=session)
         return True
-    async with await db.client.start_session() as session:
-        return await session.with_transaction(finish, read_concern=ReadConcern("snapshot"), write_concern=WriteConcern("majority", j=True))
+    return await transaction(db, finish)
 
 
 async def fail_claim(db, row, retryable):
@@ -288,20 +350,34 @@ async def save_schedule(db, owner, name, kind, schedule, args):
     return {k: row[k] for k in ("schedule_id", "name", "kind", "schedule", "parameters", "revision", "state", "execution_authority")}
 
 
-async def activate_schedule(db, actor, owner, schedule_id, expected_revision, active):
+async def activate_schedule(db, actor, owner, schedule_id, expected_revision, active, *, session=None):
     # Called only from the owner's authenticated application route, never MCP.
-    if actor.get("id") != owner or actor.get("role") != "owner" or not await owner_available(db, owner):
+    if actor.get("id") != owner or actor.get("role") != "owner":
         raise ValueError("owner_required")
-    if type(active) is not bool or type(expected_revision) is not int:
+    if type(active) is not bool or type(expected_revision) is not int or expected_revision < 1 or not isinstance(schedule_id, str):
         raise ValueError("schedule_request_invalid")
-    if active and await emergency_stopped(db, owner):
-        raise ValueError("team_emergency_stop")
-    row = await db[SCHEDULES].find_one_and_update({"_id": schedule_id, "user_id": owner, "revision": expected_revision},
-        {"$set": {"state": "active" if active else "paused", "updated_at": now(), "activated_at": now() if active else None,
-                  "activation_source": "owner_application"}, "$inc": {"revision": 1}}, return_document=ReturnDocument.AFTER)
-    if not row:
-        raise ValueError("schedule_revision_changed")
-    return {k: row[k] for k in ("schedule_id", "state", "revision")}
+    async def apply(transaction):
+        if not await owner_available(db, owner, session=transaction):
+            raise ValueError("owner_required")
+        control = {"_id": key(owner, "control"), "user_id": owner}
+        if active:
+            control["emergency_stop"] = {"$ne": True}
+        try:
+            # Serialize with stop before the schedule CAS, in the same native
+            # transaction. A stale stop read alone permits write skew.
+            await db[CONTROL].update_one(control, {"$set": {"activation_checked_at": now()},
+                "$setOnInsert": {"emergency_stop": False}}, upsert=True, session=transaction)
+        except DuplicateKeyError:
+            raise ValueError("team_emergency_stop") from None
+        row = await db[SCHEDULES].find_one_and_update({"_id": schedule_id, "user_id": owner, "revision": expected_revision},
+            {"$set": {"state": "active" if active else "paused", "updated_at": now(), "activated_at": now() if active else None,
+                      "activation_source": "owner_application"}, "$inc": {"revision": 1}}, return_document=ReturnDocument.AFTER, session=transaction)
+        if not row:
+            raise ValueError("schedule_revision_changed")
+        return {k: row[k] for k in ("schedule_id", "state", "revision")}
+    if session is not None:
+        return await apply(session)
+    return await transaction(db, apply)
 
 
 async def enqueue_due(db, owner, *, now=None):
@@ -334,32 +410,58 @@ async def set_emergency_stop(db, actor, owner, stopped):
                 {"$set": {"status": "failed", "error_code": "owner_emergency_stop", "finished_at": now()},
                  "$unset": {"lease_token": "", "lease_until": ""}}, session=session)
         return {"emergency_stop": stopped, "automatic_schedule_resume": False, "provider_changed": False}
-    async with await db.client.start_session() as session:
-        return await session.with_transaction(apply, read_concern=ReadConcern("snapshot"), write_concern=WriteConcern("majority", j=True))
+    return await transaction(db, apply)
+
+
+def _pick(value, names):
+    return {name: value[name] for name in names if name in value}
+
+
+async def _saved_report(db, row):
+    from operational_finance_read_model import configured_identity
+    from mezan_mcp.ads_decision_read import invoke
+    identity = configured_identity()
+    if identity.tenant_id != row["user_id"]:
+        raise ValueError("task_owner_binding_mismatch")
+    kind = row["kind"]
+    tool = {"saved_budget_review": "mezan_ads_budget_monitor", "saved_finance_review": "mezan_business_profitability",
+        "saved_campaign_review": "mezan_campaign_profitability"}[kind]
+    arguments = {} if kind == "saved_budget_review" else review_period(row.get("parameters") or {})
+    if kind == "saved_campaign_review":
+        arguments["limit"] = 5
+    result = await invoke(db, tool, identity, arguments)
+    compact = {"source": tool, "observed_at": result.get("generated_at"), "requested_period": {k: v for k, v in arguments.items() if k != "limit"},
+        "provider_writes": False, "paid_model_calls": False, "balance_recalculated": False,
+        **_pick(result, ("period", "currency", "timezone", "day", "release", "source_consistency", "complete", "unknown_is_zero", "source_gaps", "gaps", "read_budget"))}
+    compact["sources"] = [_pick(source, ("source", "records_read", "last_source_update", "read_at", "freshness_basis", "consistency", "source_as_of", "observed_at", "scope"))
+        for source in (result.get("sources") or [])[:64] if isinstance(source, dict)]
+    if kind == "saved_budget_review":
+        compact.update(_pick(result, ("total_spend_sar", "known_subtotal_sar", "daily_cap_sar", "remaining_sar", "alerts", "forecast_end_of_day_sar", "forecast_method", "as_of", "source_contract")))
+    elif kind == "saved_finance_review":
+        compact.update(_pick(result, ("confirmed_orders", "pending_orders", "cancelled_orders", "refunded_orders", "confirmed_sales_sar", "sales_ex_vat_sar", "sales_vat_sar",
+            "cost_of_goods_sar", "gross_profit_sar", "shipping_cost_sar", "payment_fees_sar", "product_cost_includes_customization_packaging",
+            "salaries_sar", "rentals_sar", "subscriptions_and_renewals_sar", "fixed_expenses_sar", "variable_order_costs_sar", "operating_expenses_sar",
+            "contribution_before_ads_sar", "contribution_after_ads_sar", "advertising_spend_sar", "operating_profit_known_scope_sar", "net_profit_sar",
+            "daily_break_even_sales_before_ads_sar", "monthly_break_even_sales_before_ads_sar", "break_even_basis", "average_order_value_sar",
+            "average_profit_before_ads_per_order_sar", "known_confirmed_profit_subtotal_sar", "month_end_profit_forecast_sar", "available_experiment_budget_sar",
+            "expense_allocation", "revenue_basis", "missing_data")))
+    else:
+        compact.update(_pick(result, ("level", "total_entities", "next_offset", "attribution_coverage", "platform_vs_salla", "source_contract")))
+        compact["items"] = []
+        for campaign in (result.get("items") or [])[:5]:
+            item = _pick(campaign, ("platform", "account_id", "campaign_id", "group_id", "ad_id", "level", "spend_sar", "profit_before_advertising_sar",
+                "profit_after_advertising_sar", "cost_per_confirmed_order_sar", "customer_acquisition_cost_sar", "roas", "roi", "conversion_rate",
+                "conversion_rate_basis", "complete", "eligible_to_scale", "scale_eligibility_basis", "profitability_status", "gaps", "as_of"))
+            item["salla"] = _pick(campaign.get("salla") or {}, ("confirmed_orders", "pending_orders", "cancelled_orders", "refunded_orders", "revenue_sar", "revenue_ex_vat_sar", "product_cost_sar", "execution_cost_sar", "source"))
+            compact["items"].append(item)
+        compact["coverage"] = "bounded_campaign_page_follow_native_tool_next_offset_for_remaining_entities"
+    return safe_result(compact)
 
 
 async def default_handler(db, row):
     owner = row["user_id"]
-    if row["kind"] == "saved_budget_review":
-        from operational_finance_read_model import configured_identity
-        from mezan_mcp.ads_decision_read import invoke
-        identity = configured_identity()
-        if identity.tenant_id != owner:
-            raise ValueError("task_owner_binding_mismatch")
-        result = await invoke(db, "mezan_ads_budget_monitor", identity, {})
-        return {"source": "mezan_ads_budget_monitor", "observed_at": result.get("generated_at"),
-            **{k: result.get(k) for k in ("total_spend_sar", "known_subtotal_sar", "daily_cap_sar", "remaining_sar", "alerts", "complete")}}
-    if row["kind"] == "saved_campaign_review":
-        from campaign_ai_shadow_jobs import read_status
-        status = await read_status(db, owner)
-        return {"source": "campaign_ai_shadow_jobs", "observed_at": now().isoformat(), "job": status.get("job"),
-            "stale": status.get("stale"), "complete": False, "paid_analysis_started": False}
-    if row["kind"] == "saved_finance_review":
-        state = await db["operational_balance_states_v1"].find_one({"_id": owner, "owner_id": owner},
-            {"revision": 1, "status": 1, "engine.as_of": 1}, max_time_ms=1000) or {}
-        return {"source": "operational_balance_states_v1:header", "source_revision": state.get("revision"),
-            "source_as_of": (state.get("engine") or {}).get("as_of"), "source_status": state.get("status"),
-            "complete": False, "balance_recalculated": False}
+    if row["kind"] in {"saved_budget_review", "saved_campaign_review", "saved_finance_review"}:
+        return await _saved_report(db, row)
     if row["kind"] == "saved_inventory_review":
         from mezan_mcp import inventory_read
         native = await db[inventory_read.COLLECTION].find_one({"_id": owner, "owner_id": owner},
@@ -384,6 +486,8 @@ async def run(db):
         try:
             if await owner_available(db, owner):
                 await enqueue_due(db, owner)
+                from mezan_ai_team_plans import catch_up_operational_events
+                await catch_up_operational_events(db, owner)
                 row = await claim_next(db, owner)
                 if row:
                     await process_claim(db, row)
