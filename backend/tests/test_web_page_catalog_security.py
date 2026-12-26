@@ -32,6 +32,7 @@ OWNER_ONLY_SETTINGS = {
         "id": "settings.amasi_ai_management",
         "api_routes": (
             ("GET", "/api/ai-management/status"),
+            ("GET", "/api/ai-management/ads-authority/budget-evidence"),
             ("PUT", "/api/ai-management/goals"),
             ("POST", "/api/ai-management/emergency-stop"),
             ("POST", "/api/ai-management/ads-authority/configure"),

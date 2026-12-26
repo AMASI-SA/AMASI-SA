@@ -47,8 +47,8 @@
       ]
     },
     "shared_budget_and_delegation": {
-      "state": "INACTIVE_SAFETY_OVERLAY_LOCAL_TESTED",
-      "tests": "26 authority cases; 432 native gateway/transport/regression cases, overlapping suites; root68 MCP/Snap/Google writes passed before later catalogue count correction",
+      "state": "INACTIVE_SAFETY_OVERLAY_WITH_OWNER_READ_ONLY_DIAGNOSTIC_LOCAL_TESTED",
+      "tests": "97 current owner API/catalogue/collector cases passed;24 owner UI cases passed using existing compatible node_modules; earlier26 authority/432 native and68 MCP/Snap/Google cases overlap; fresh exact-head CI required",
       "open": [
         "all AI_ADS_AUTHORITY_FENCE_VERSION platform flags intentionally unset",
         "owner activation and trusted complete spend/commitment proof not enabled",
@@ -137,7 +137,46 @@
   "next_safe_action": "Checkpoint the verified actual-child supervisor, public MCP selected-cache path and typed margin memory integration, then run exact integrated CI. Prepare a separate clean source lineage only after review; no spending enablement or publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "0701c86bdca49645c67263cabf268a04f60d3954",
+  "last_remote_checkpoint": "9bd82e8bdfeac1482c08d037d9d44b61d1dc57c4",
+  "parallel_review_lineage": {
+    "branch": "codex/amasi-ai-management-r1-20261226",
+    "head": "937820fb612db597b3f896953d8a14eae59923e0",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2570",
+    "base": "c315097c4d90cc264ce9b4cf54062caa4e0e1800",
+    "intent_history_unchanged": true,
+    "source_base_resolver_verified": true,
+    "native_contracts": "634passed0skipped; exact937;run51978960272/job160710767907;101.811s",
+    "native_contracts_junit_sha256": "16b23ab29c09ca97bf2d874c3566aba6d06f92c6191cccee936b9b60a27bd9fc",
+    "governed_frontend_build": "SUCCESS run51978960370/job160710769385; candidate intent validated on Linux by original loader; no trackedB/lease/publication",
+    "security": "SUCCESS exact937;run51978960322/backend160710768421/frontend160710768749",
+    "local_candidate_loader": "Windows validation refused native0666 mode; no mode bypass; authoritative source/build validation executed in Linux CI",
+    "pending": "complete required CI and strict frozen-oracle extension repair before anyB; phase3 diagnostic and new structural test remain on WIP until reviewed"
+  },
+  "native_structural_capacity": {
+    "test": "test_ordinary_report_exports_86mib_report_roots_over_256_native_leaves_without_raising_limits",
+    "report_root_bytes": 90177990,
+    "report_native_leaves": 347,
+    "excluded_history_bytes": 0,
+    "stored_archive_bytes": 535984,
+    "stored_archive_documents": 356,
+    "result": "1passed0skipped;8.42s;real ordinary job and automatic native export,then actual MCP balances/parties",
+    "limits_and_source_unchanged": true,
+    "fixture_basis": "non-sensitive compressible padding in genuine report roots; original1000cash/25payable retained",
+    "live_financial_acceptance": false,
+    "large_order_throughput_benchmark": false
+  },
+  "owner_budget_diagnostic": {
+    "state": "LOCAL_VERIFIED_READ_ONLY_NOT_ACTIVATION",
+    "path": "/api/ai-management/ads-authority/budget-evidence",
+    "expected_policy_revision_required": true,
+    "principal": "existing configured native financial identity matching signed owner; original authorize/binding/release and final owner/policy checks",
+    "surface": "typed public diagnostics only; no account IDs/digests/producer names/BudgetEvidence",
+    "ui": "one explicit request, no polling; unknowns distinct from zero; Arabic blocker reasons; abort/discard stale result",
+    "tests": "97backend0skips +24Jest; reused compatible existing frontend tree, not a full new locked build",
+    "evidence_minted": false,
+    "policy_changed": false,
+    "production_changed": false
+  },
   "ci_0701c86": {
     "amasi_contracts": "SUCCESS587passed0skipped; exact-head checkout; run51975300289/job160699197793",
     "backend_security": "SUCCESS exact0701; strict136package audit and verified native Pillow backport",

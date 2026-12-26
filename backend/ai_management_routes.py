@@ -1,9 +1,11 @@
-"""Native signed-owner controls for AMASI team metadata; no provider/financial writes."""
+"""Native signed-owner controls and saved evidence; no provider/financial writes."""
+import asyncio
 from datetime import datetime, timezone
+import time
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from pymongo.errors import DuplicateKeyError
+from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from mezan_mcp import ai_ads_authority, ai_team
 import mezan_ai_team_runtime as runtime
@@ -13,6 +15,15 @@ DEFAULT_GOALS = {"daily_ads_cap_sar": 15000, "monthly_min_profit_sar": 0,
     "ramadan_sales_goal_sar": 2500000, "ramadan_selling_days": 18}
 ROLES = ["المدير التنفيذي", "المدير المالي", "مدير التسويق", "متخصص Snapchat", "متخصص TikTok", "متخصص Meta", "متخصص Google",
     "محلل السوق", "مطور المنتجات", "المدير الإبداعي", "مدير المتجر", "مدير المخزون", "محلل البيانات", "مراقب الجودة", "مدير خدمة العملاء"]
+BUDGET_DIAGNOSTIC_FIELDS = frozenset({
+    "status", "read_only", "day", "timezone", "collector_observed_at", "native_spend_as_of",
+    "policy_revision", "policy_present", "policy_daily_cap_sar", "expected_policy_revision",
+    "spend_coverage_complete", "spend_observation_fresh_for_admission", "actual_spend_sar",
+    "known_spend_subtotal_sar", "committed_remaining_sar", "reporting_lag_buffer_sar",
+    "commitments_complete", "reporting_lag_complete", "fx_complete", "blocked_reasons",
+    "activation_goal_complete", "provider_writes", "financial_writes", "paid_model_calls",
+    "refresh_queued", "hard_spend_cap_guaranteed", "execution_authority_granted",
+})
 
 
 class StrictBody(BaseModel):
@@ -71,6 +82,54 @@ def make_ai_management_router(db, *, auth_dependency=None):
             "mcp_financial_tools": sorted(FINANCIAL_TOOLS) if finance_read.enabled() else [],
             "mcp_team_tools": sorted(ai_team.NAMES - (set() if ai_team.write_enabled() else ai_team.WRITE_NAMES)) if ai_team.enabled() else [],
             "paid_model_calls_enabled": False, "generated_at": datetime.now(timezone.utc).isoformat()}
+
+    @router.get("/ads-authority/budget-evidence")
+    async def budget_evidence(request: Request, response: Response,
+            expected_policy_revision: int = Query(ge=0, le=2**63 - 2), actor=Depends(owner)):
+        """One explicit saved-source diagnostic; it cannot activate authority."""
+        from mezan_mcp import finance_read
+        from operational_finance_read_model import configured_identity
+        from mezan_ai_ads_budget_evidence import collect_budget_evidence
+
+        response.headers["Cache-Control"] = "no-store"
+        if (set(request.query_params) != {"expected_policy_revision"}
+                or len(request.query_params.getlist("expected_policy_revision")) != 1):
+            raise HTTPException(422, {"code": "ai_management_budget_query_invalid"}, headers={"Cache-Control": "no-store"})
+        try:
+            async with asyncio.timeout(15):
+                deadline = time.monotonic() + 15
+                owner_id = actor["id"]
+                identity = configured_identity()
+                if identity.tenant_id != owner_id:
+                    raise HTTPException(403, {"code": "ai_management_budget_owner_binding_mismatch"})
+                if await finance_read.authorize(db, identity, deadline=deadline) != owner_id:
+                    raise HTTPException(403, {"code": "ai_management_budget_owner_changed"})
+                release = finance_read.release_identity()
+                collected = await collect_budget_evidence(db, identity, expected_policy_revision=expected_policy_revision)
+                # The collector revalidates its snapshot. Recheck the signed
+                # session and tiny live boundaries before exposing its result.
+                policy = await finance_read.bounded_read(db[ai_ads_authority.CONTROLS],
+                    {"_id": ai_ads_authority._control_id(owner_id), "user_id": owner_id},
+                    {"revision": 1}, deadline=deadline)
+                revision = policy.get("revision") if policy is not None else 0
+                if type(revision) is not int or revision != expected_policy_revision:
+                    raise HTTPException(409, {"code": "ai_ads_budget_collector_policy_revision_changed"})
+                latest = await owner(request)
+                if latest["id"] != owner_id or configured_identity() != identity:
+                    raise HTTPException(403, {"code": "ai_management_budget_owner_changed"})
+                if await finance_read.authorize(db, identity, deadline=deadline) != owner_id:
+                    raise HTTPException(403, {"code": "ai_management_budget_owner_changed"})
+                diagnostics = collected.diagnostics
+                if finance_read.release_identity() != release or diagnostics.get("release") != release:
+                    raise HTTPException(409, {"code": "ai_ads_budget_collector_release_changed"})
+                # Exclude native producer names, source documents, account
+                # identifiers, digests and the internal BudgetEvidence type.
+                return {key: value for key, value in diagnostics.items() if key in BUDGET_DIAGNOSTIC_FIELDS}
+        except HTTPException as error:
+            raise HTTPException(error.status_code, error.detail, headers={"Cache-Control": "no-store"}) from None
+        except (TimeoutError, PyMongoError):
+            raise HTTPException(503, {"code": "ai_management_budget_evidence_unavailable"},
+                headers={"Cache-Control": "no-store"}) from None
 
     @router.put("/goals")
     async def save_goals(payload: Goals, actor=Depends(owner)):

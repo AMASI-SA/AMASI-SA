@@ -37,6 +37,25 @@ function teamStatus() {
             state: "pending_owner_activation", schedule: { cadence: "interval", interval_minutes: 15 } }] };
 }
 
+const BUDGET_PATH = "/ai-management/ads-authority/budget-evidence";
+function budgetDiagnostics(changes = {}) {
+    return { status: "blocked_native_commitment_and_lag_proof", read_only: true, day: "2026-12-26", timezone: "Asia/Riyadh",
+        expected_policy_revision: 0, policy_revision: null, actual_spend_sar: 4760, known_spend_subtotal_sar: 4760,
+        native_spend_as_of: "2026-12-26T14:00:00+00:00", spend_coverage_complete: true, spend_observation_fresh_for_admission: true,
+        committed_remaining_sar: null, reporting_lag_buffer_sar: null, hard_spend_cap_guaranteed: false, execution_authority_granted: false,
+        blocked_reasons: ["native_remaining_commitment_proof_absent", "native_monetary_reporting_lag_bound_absent"], ...changes };
+}
+
+function readsWithBudget(collect, revision = 0) {
+    const normal = api.get.getMockImplementation();
+    api.get.mockImplementation((url, options) => {
+        if (url === BUDGET_PATH) return collect(options);
+        if (url.endsWith("/status")) return Promise.resolve({ data: { ...sourceStatus(),
+            ads_authority: { ...sourceStatus().ads_authority, revision } } });
+        return normal(url, options);
+    });
+}
+
 function defaultPlanStatus(prepared = false) {
     const kinds = ["saved_budget_review", "saved_campaign_review", "saved_campaign_review", "saved_finance_review", "saved_inventory_review", "saved_finance_review", "team_digest"];
     const ids = ["budget_15m", "performance_hourly", "campaigns_2h", "yesterday_07", "inventory_12", "finance_13", "digest_23"];
@@ -264,3 +283,114 @@ test("plan conflicts and source read failures remain visible without implied act
         expect(container.querySelector('[name="daily_ads_cap_sar"]').value).toBe("15000");
     } finally { await cleanup(container, root); }
 });
+
+test("budget evidence starts only on explicit request, coalesces clicks and preserves the policy revision", async () => {
+    let finish;
+    readsWithBudget(() => new Promise((resolve) => { finish = resolve; }), 4);
+    const { container, root } = await renderPage();
+    try {
+        expect(api.get.mock.calls.filter(([url]) => url === BUDGET_PATH)).toHaveLength(0);
+        const button = container.querySelector('[data-testid="amasi-budget-check"]');
+        await act(async () => { button.click(); button.click(); });
+        const reads = api.get.mock.calls.filter(([url]) => url === BUDGET_PATH);
+        expect(reads).toHaveLength(1);
+        expect(reads[0][1].params).toEqual({ expected_policy_revision: 4 });
+        expect(reads[0][1].signal).toBeInstanceOf(AbortSignal);
+        expect(button.disabled).toBe(true);
+        expect(container.textContent).toContain("جارٍ قراءة أدلة الميزانية");
+        await act(async () => { finish({ data: budgetDiagnostics({ expected_policy_revision: 4, policy_revision: 4,
+            source_digest: "never-dump-internal-digest", platform_source_gaps: [{ existing_producers: ["never-dump-native-function"] }] }) }); });
+        expect(container.querySelector('[data-testid="amasi-budget-actual"]').textContent).toContain((4760).toLocaleString("ar-SA"));
+        expect(container.querySelector('[data-testid="amasi-budget-commitments"]').textContent).toBe("غير متاح");
+        expect(container.querySelector('[data-testid="amasi-budget-lag"]').textContent).toBe("غير متاح");
+        expect(container.querySelector('[data-testid="amasi-budget-reasons"]').textContent).toContain("الالتزامات الإعلانية المتبقية");
+        expect(container.querySelector('[data-testid="amasi-budget-reasons"]').textContent).toContain("تأخر تقارير الإنفاق");
+        expect(container.textContent).not.toContain("never-dump");
+        expect(container.textContent).toContain("التفويض المستمر غير مفعّل");
+        expect(api.post).not.toHaveBeenCalled();
+        expect(api.put).not.toHaveBeenCalled();
+        expect(api.get.mock.calls.filter(([url]) => url === BUDGET_PATH)).toHaveLength(1);
+    } finally { await cleanup(container, root); }
+});
+
+test.each([null, 0])("budget spending preserves an unknown total versus a genuine zero (%s)", async (total) => {
+    readsWithBudget(() => Promise.resolve({ data: budgetDiagnostics({ actual_spend_sar: total, known_spend_subtotal_sar: 2100,
+        spend_coverage_complete: total === 0, spend_observation_fresh_for_admission: total === 0,
+        blocked_reasons: ["combined_spend_coverage_incomplete", "native_fx_proof_not_current_or_complete", "never-dump-unknown-reason"] }) }));
+    const { container, root } = await renderPage();
+    try {
+        await act(async () => { container.querySelector('[data-testid="amasi-budget-check"]').click(); });
+        const actual = container.querySelector('[data-testid="amasi-budget-actual"]').textContent;
+        expect(actual).toBe(total === null ? "غير متاح" : `${(0).toLocaleString("ar-SA")} ريال`);
+        expect(container.querySelector('[data-testid="amasi-budget-subtotal"]').textContent).toContain((2100).toLocaleString("ar-SA"));
+        expect(container.querySelector('[data-testid="amasi-budget-commitments"]').textContent).toBe("غير متاح");
+        expect(container.querySelector('[data-testid="amasi-budget-lag"]').textContent).toBe("غير متاح");
+        expect(container.querySelector('[data-testid="amasi-budget-reasons"]').textContent).toContain("أسعار التحويل إلى الريال");
+        expect(container.querySelector('[data-testid="amasi-budget-reasons"]').textContent).toContain("توجد أدلة إضافية غير مكتملة");
+        expect(container.textContent).not.toContain("never-dump");
+        expect(api.post).not.toHaveBeenCalled();
+    } finally { await cleanup(container, root); }
+});
+
+test.each([
+    [403, "finance_mcp_owner_binding_required", "إعدادات القراءة المالية"],
+    [409, "ai_ads_budget_collector_policy_revision_changed", "تغيّرت سياسة التفويض"],
+    [409, "ai_ads_budget_collector_release_changed", "إصدار النظام"],
+    [503, "ai_ads_budget_collector_source_capacity", "تعذّرت قراءة أدلة الميزانية"],
+])("budget failure %s/%s remains local to its card", async (status, code, message) => {
+    readsWithBudget(() => Promise.reject({ response: { status, data: { detail: { code } } } }));
+    const { container, root } = await renderPage();
+    try {
+        await act(async () => { container.querySelector('[data-testid="amasi-budget-check"]').click(); });
+        expect(container.querySelector('[data-testid="amasi-budget-error"]').textContent).toContain(message);
+        expect(container.querySelector('[data-testid="amasi-budget-evidence"]')).toBeNull();
+        expect(container.querySelector('[name="daily_ads_cap_sar"]').value).toBe("15000");
+        expect(container.querySelector('[data-testid="amasi-goals-save"]').disabled).toBe(false);
+        expect(container.querySelector('[data-testid="amasi-budget-check"]').disabled).toBe(false);
+        expect(api.post).not.toHaveBeenCalled();
+        expect(api.put).not.toHaveBeenCalled();
+    } finally { await cleanup(container, root); }
+});
+
+test("a failed budget retry clears the previous observation instead of retaining old verified spending", async () => {
+    let reject = false;
+    readsWithBudget(() => reject ? Promise.reject({ response: { status: 409 } }) : Promise.resolve({ data: budgetDiagnostics() }));
+    const { container, root } = await renderPage();
+    try {
+        await act(async () => { container.querySelector('[data-testid="amasi-budget-check"]').click(); });
+        expect(container.querySelector('[data-testid="amasi-budget-evidence"]')).not.toBeNull();
+        reject = true;
+        await act(async () => { container.querySelector('[data-testid="amasi-budget-check"]').click(); });
+        expect(container.querySelector('[data-testid="amasi-budget-evidence"]')).toBeNull();
+        expect(container.querySelector('[data-testid="amasi-budget-error"]').textContent).toContain("تغيّرت بيانات الفحص");
+    } finally { await cleanup(container, root); }
+});
+
+test("refreshing owner status aborts and discards an older budget response without polling again", async () => {
+    let finish;
+    readsWithBudget(() => new Promise((resolve) => { finish = resolve; }));
+    const { container, root } = await renderPage();
+    try {
+        await act(async () => { container.querySelector('[data-testid="amasi-budget-check"]').click(); });
+        const [, request] = api.get.mock.calls.find(([url]) => url === BUDGET_PATH);
+        await act(async () => { Array.from(container.querySelectorAll("button")).find((button) => button.textContent === "تحديث الحالة").click(); });
+        expect(request.signal.aborted).toBe(true);
+        await act(async () => { finish({ data: budgetDiagnostics() }); });
+        expect(container.querySelector('[data-testid="amasi-budget-evidence"]')).toBeNull();
+        expect(api.get.mock.calls.filter(([url]) => url === BUDGET_PATH)).toHaveLength(1);
+        expect(container.querySelector('[name="daily_ads_cap_sar"]').value).toBe("15000");
+    } finally { await cleanup(container, root); }
+});
+
+test.each([{ hard_spend_cap_guaranteed: true }, { execution_authority_granted: true }, { expected_policy_revision: 1 }])(
+    "an unexpected budget contract cannot imply authority or a hard cap (%o)", async (changes) => {
+        readsWithBudget(() => Promise.resolve({ data: budgetDiagnostics(changes) }));
+        const { container, root } = await renderPage();
+        try {
+            await act(async () => { container.querySelector('[data-testid="amasi-budget-check"]').click(); });
+            expect(container.querySelector('[data-testid="amasi-budget-evidence"]')).toBeNull();
+            expect(container.querySelector('[data-testid="amasi-budget-error"]')).not.toBeNull();
+            expect(container.textContent).toContain("التفويض المستمر غير مفعّل");
+            expect(api.post).not.toHaveBeenCalled();
+        } finally { await cleanup(container, root); }
+    });

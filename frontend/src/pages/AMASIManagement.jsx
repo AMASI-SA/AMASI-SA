@@ -22,6 +22,17 @@ const REVIEW_REASONS = {
     strategy_has_no_approved_deterministic_executor: "تحتاج خطة استراتيجية يراجعها المالك.",
     accounting_close_requires_existing_accounting_workflow: "الإقفال يتم عبر إجراءات المحاسبة المعتمدة.",
 };
+const BUDGET_REASONS = {
+    native_remaining_commitment_proof_absent: "لم تُثبت الالتزامات الإعلانية المتبقية لجميع الحسابات.",
+    native_monetary_reporting_lag_bound_absent: "لم يُثبت احتياط مالي يغطي تأخر تقارير الإنفاق.",
+    native_account_set_unproven: "لم يُثبت اكتمال قائمة الحسابات المتصلة.",
+    combined_spend_coverage_incomplete: "بيانات الإنفاق لا تغطي جميع الحسابات والفترة المطلوبة.",
+    native_spend_observation_not_fresh_for_admission: "بيانات الإنفاق تحتاج ملاحظة أحدث قبل أي تفويض.",
+    native_fx_proof_not_current_or_complete: "أسعار التحويل إلى الريال غير مكتملة أو غير حديثة.",
+    native_policy_not_configured: "لم تُحفظ سياسة تفويض معتمدة.",
+    native_emergency_stop: "إيقاف الطوارئ يمنع القرارات الإعلانية الجديدة.",
+    native_policy_expired_or_expiry_unproven: "انتهت صلاحية سياسة التفويض أو تعذّر إثبات مدتها.",
+};
 const PROVIDERS = { snapchat: "Snapchat", tiktok: "TikTok", meta: "Meta", google: "Google Ads", google_ads: "Google Ads" };
 const TOOL_LABELS = {
     mezan_product_profitability: "ربحية المنتجات والخيارات", mezan_order_profitability: "ربحية الطلب وبنوده",
@@ -80,6 +91,36 @@ function errorText(error) {
     return "تعذّر تأكيد العملية. أعد المحاولة؛ يُحتفظ بمعرّف طلب الحفظ لمنع التكرار.";
 }
 
+function budgetErrorText(error) {
+    const code = error?.response?.data?.detail?.code;
+    if (["finance_mcp_owner_binding_required", "finance_mcp_scope_required", "finance_mcp_binding_revoked",
+        "ai_management_budget_owner_binding_mismatch"].includes(code)) return "فحص الميزانية غير متاح: إعدادات القراءة المالية وربط حساب المالك تحتاج مراجعة.";
+    if (code === "ai_ads_budget_collector_policy_revision_changed") return "تغيّرت سياسة التفويض أثناء الفحص. حدّث الحالة ثم اطلب الفحص مجددًا.";
+    if (["ai_ads_budget_collector_release_changed", "finance_mcp_release_unverified"].includes(code)) return "تعذّر التحقق من إصدار النظام. حدّث الحالة وأعد الفحص بعد جاهزية الإصدار.";
+    if (error?.response?.status === 403) return "لم يعد فحص الميزانية متاحًا لهذه الجلسة. حدّث الحالة أو أعد تسجيل الدخول.";
+    if (error?.response?.status === 409) return "تغيّرت بيانات الفحص أثناء قراءتها. حدّث الحالة ثم اطلب الفحص مجددًا.";
+    return "تعذّرت قراءة أدلة الميزانية الآن. يمكنك متابعة بقية المركز وإعادة الفحص لاحقًا.";
+}
+
+function BudgetEvidence({ evidence }) {
+    const reasons = [...new Set((Array.isArray(evidence.blocked_reasons) ? evidence.blocked_reasons : []).map((reason) =>
+        BUDGET_REASONS[reason] || "توجد أدلة إضافية غير مكتملة تحتاج مراجعة."))];
+    return <div data-testid="amasi-budget-evidence" className="mt-4 space-y-3 text-sm">
+        <p className="rounded-lg bg-amber-50 p-3 font-bold text-amber-950">أدلة حماية الميزانية غير مكتملة.</p>
+        <p className="text-xs leading-6 text-slate-600">يوم الإنفاق بتوقيت الرياض: {evidence.day || "غير متاح"}. وقت بيانات الإنفاق: {dateLabel(evidence.native_spend_as_of)}.</p>
+        <dl className="grid gap-3 sm:grid-cols-2">
+            {[["إنفاق اليوم المتحقق", evidence.actual_spend_sar, "actual"], ["المجموع المعلوم للبيانات المتاحة", evidence.known_spend_subtotal_sar, "subtotal"],
+                ["الالتزامات الإعلانية المتبقية", evidence.committed_remaining_sar, "commitments"], ["احتياط تأخر تقارير الإنفاق", evidence.reporting_lag_buffer_sar, "lag"]]
+                .map(([label, value, key]) => <div className="rounded-lg border border-slate-200 p-3" key={key}><dt className="text-xs text-slate-600">{label}</dt>
+                    <dd className="mt-1 font-bold" data-testid={`amasi-budget-${key}`}>{number(value)}{typeof value === "number" && Number.isFinite(value) ? " ريال" : ""}</dd></div>)}
+            <div><dt className="text-xs text-slate-600">تغطية الإنفاق لجميع الحسابات</dt><dd className="mt-1 font-bold">{evidence.spend_coverage_complete === true ? "مكتملة للمصدر المحفوظ" : "غير مكتملة"}</dd></div>
+            <div><dt className="text-xs text-slate-600">حداثة بيانات الإنفاق</dt><dd className="mt-1 font-bold">{evidence.spend_observation_fresh_for_admission === true ? "ضمن مهلة التحقق" : "تحتاج بيانات أحدث"}</dd></div>
+        </dl>
+        <ul data-testid="amasi-budget-reasons" className="list-inside list-disc space-y-2 leading-6 text-amber-950">{reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        <p className="text-xs leading-6 text-slate-600">المجموع المعلوم قد يغطي جزءًا من البيانات فقط. هذه ملاحظة محفوظة وقت الفحص، ولا تثبت ضمان سقف الإنفاق أو تمنح تفويضًا للتنفيذ.</p>
+    </div>;
+}
+
 export default function AMASIManagement() {
     const [status, setStatus] = useState(null);
     const [team, setTeam] = useState(null);
@@ -95,13 +136,21 @@ export default function AMASIManagement() {
     const [notice, setNotice] = useState("");
     const [busy, setBusy] = useState({});
     const [instruction, setInstruction] = useState({ title: "", body: "" });
+    const [budgetEvidence, setBudgetEvidence] = useState(null);
+    const [budgetError, setBudgetError] = useState("");
+    const [budgetLoading, setBudgetLoading] = useState(false);
     const mounted = useRef(true);
     const loadVersion = useRef(0);
+    const budgetVersion = useRef(0);
+    const budgetAbort = useRef(null);
     const inFlight = useRef(new Set());
     const instructionAttempt = useRef(null);
 
     const load = useCallback(async (signal) => {
         const version = ++loadVersion.current;
+        ++budgetVersion.current;
+        budgetAbort.current?.abort(); budgetAbort.current = null;
+        setBudgetEvidence(null); setBudgetError(""); setBudgetLoading(false);
         setLoading(true);
         await Promise.allSettled([
             api.get("/ai-management/status", { signal }).then(({ data }) => {
@@ -126,7 +175,7 @@ export default function AMASIManagement() {
         mounted.current = true;
         const controller = new AbortController();
         load(controller.signal);
-        return () => { mounted.current = false; controller.abort(); };
+        return () => { mounted.current = false; controller.abort(); ++budgetVersion.current; budgetAbort.current?.abort(); };
     }, [load]);
 
     async function action(key, work) {
@@ -139,6 +188,29 @@ export default function AMASIManagement() {
         finally {
             inFlight.current.delete(key);
             if (mounted.current) setBusy((previous) => ({ ...previous, [key]: false }));
+        }
+    }
+
+    async function checkBudgetEvidence() {
+        const revision = status?.ads_authority?.revision;
+        if (budgetAbort.current || loading || statusError || !Number.isSafeInteger(revision) || revision < 0) return;
+        const version = ++budgetVersion.current;
+        const viewVersion = loadVersion.current;
+        const controller = new AbortController();
+        budgetAbort.current = controller;
+        setBudgetEvidence(null); setBudgetError(""); setBudgetLoading(true);
+        try {
+            const { data } = await api.get("/ai-management/ads-authority/budget-evidence", {
+                params: { expected_policy_revision: revision }, signal: controller.signal,
+            });
+            if (!mounted.current || controller.signal.aborted || version !== budgetVersion.current || viewVersion !== loadVersion.current) return;
+            if (data?.read_only !== true || data.expected_policy_revision !== revision || data.status !== "blocked_native_commitment_and_lag_proof"
+                || data.hard_spend_cap_guaranteed !== false || data.execution_authority_granted !== false) throw new Error("budget_diagnostic_contract_changed");
+            setBudgetEvidence(data);
+        } catch (failure) {
+            if (mounted.current && !controller.signal.aborted && version === budgetVersion.current && viewVersion === loadVersion.current) setBudgetError(budgetErrorText(failure));
+        } finally {
+            if (mounted.current && version === budgetVersion.current) { budgetAbort.current = null; setBudgetLoading(false); }
         }
     }
 
@@ -308,6 +380,16 @@ export default function AMASIManagement() {
                     <div className="flex justify-between gap-3"><dt>صلاحية حفظ الذاكرة والمهام</dt><dd>{status ? writable ? "متاحة للمالك" : "غير مفعّلة" : "غير متاح"}</dd></div>
                 </dl>
                 <p className="mt-4 text-xs leading-7 text-slate-600">التفويض الفعلي مرتبط بسياسة المالك، وحدود الميزانية، وصلاحيات كل منصة والتحقق بعد التنفيذ. سقف الإنفاق لا يُعرض كضمان تقني مكتمل.</p>
+                <div className="mt-5 border-t border-slate-200 pt-4">
+                    <h3 className="font-bold text-slate-900">فحص أدلة الميزانية</h3>
+                    <p id="amasi-budget-description" className="mt-2 text-xs leading-6 text-slate-600">قراءة واحدة للإنفاق المحفوظ وتغطية الالتزامات، عند طلبك فقط. النتيجة لا تغيّر سياسة التفويض.</p>
+                    <button type="button" data-testid="amasi-budget-check" aria-describedby="amasi-budget-description" className={`${buttonClass} mt-3`}
+                        disabled={budgetLoading || loading || statusError || !Number.isSafeInteger(authority?.revision) || authority.revision < 0}
+                        onClick={checkBudgetEvidence}>{budgetLoading ? "جارٍ فحص الأدلة…" : "فحص الأدلة المحفوظة"}</button>
+                    {budgetLoading && <p role="status" className="mt-3 text-xs text-slate-600">جارٍ قراءة أدلة الميزانية…</p>}
+                    {budgetError && <p data-testid="amasi-budget-error" role="alert" className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{budgetError}</p>}
+                    {budgetEvidence && <BudgetEvidence evidence={budgetEvidence} />}
+                </div>
             </Panel>
             <Panel title="تخصصات الفريق">
                 {Array.isArray(status?.roles) && status.roles.length ? <><p className="mb-3 text-sm leading-7 text-slate-600">تخصصات لتوزيع المهام عند الحاجة. النشاط الفعلي يظهر في سجل المهام.</p><ul className="flex flex-wrap gap-2">{status.roles.map((role) => <li key={role} className="rounded-full border bg-slate-50 px-3 py-1 text-xs">{role}</li>)}</ul></> : <p className="text-sm text-slate-500">تخصصات الفريق غير متاحة حاليًا.</p>}

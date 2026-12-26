@@ -222,6 +222,114 @@ async def test_existing_native_demand_job_repairs_oversized_source_and_next_revi
 
 
 @pytest.mark.asyncio
+async def test_ordinary_report_exports_86mib_report_roots_over_256_native_leaves_without_raising_limits(h,monkeypatch,mongo_uri):
+    """Structural byte/page acceptance, not live finance or order throughput."""
+    from hashlib import sha256
+    import json
+    import time
+    from urllib.parse import urlsplit
+    from bson import BSON
+    import httpx
+    import operational_balance_store as source_store
+    import operational_state_pages as source_pages
+
+    assert urlsplit(mongo_uri).hostname=='127.0.0.1'
+    assert h.db.name.startswith('finance_mcp_test_')
+    monkeypatch.setenv('MEZAN_FINANCE_READ_MODEL_ENABLED','true')
+    limits=(reads.MAX_BYTES,reads.MAX_PAGES,reads.MAX_SECONDS,source_store.MAX_STATE_BYTES,
+        source_pages.CHUNK_BYTES,source_pages.FANOUT,model.MAX_RSS_GROWTH_BYTES,
+        model.MAX_BUILD_CPU_SECONDS,model.MAX_DOCUMENT_BYTES,jobs.MAX_JOB_SECONDS,jobs.POST_READY_SECONDS)
+    assert limits==(32*1024*1024,256,15,12*1024*1024,256*1024,64,128*1024*1024,3,8*1024*1024,180,8)
+    stamp='2026-12-03T12:00:00+03:00'
+    source=initial(OWNER)
+    source.update(revision=7,status='active',started_at=stamp)
+    source['openings']={'bank-one':{'id':'bank-one','party_id':'bank-one','party_type':'bank',
+        'name':'structural fixture bank','currency':'SAR','amount':'1000.00','direction':'for_us'}}
+    source['engine']={'as_of':stamp,'facts':{},'issues':[],'audit':[],
+        'obligations':{'fixture-payable':{'id':'fixture-payable','kind':'supplier','party_type':'supplier',
+            'party_id':'supplier-one','name':'structural fixture supplier','direction':'payable',
+            'currency':'SAR','confirmed':'25.00','expected':'0.00'}},
+        'provider_fee_inputs':{'orders':{},'average_profiles':[],'statement_events':[]}}
+    expected=model.build_snapshot(source,OWNER)
+    # Three genuine report roots, each below32MiB. The padding carries no
+    # financial meaning; only the original1000 cash/25 payable are asserted.
+    padding='x'*(28*1024*1024)
+    source['engine']['facts']['capacity_fixture_metadata']={'padding':'x'*(30*1024*1024)}
+    source['engine']['obligations']['fixture-payable']['capacity_fixture_padding']=padding
+    source['engine']['provider_fee_inputs']['capacity_fixture_padding']=padding
+    stored,pages=prepare(OWNER,initial(OWNER),initial(OWNER),source,source_store.MAX_STATE_BYTES)
+    refs=source_pages.metadata(OWNER,stored)['fields']
+    report={path:ref for path,ref in refs.items() if path not in {'requests','audit','engine.audit'}}
+    assert set(report)=={'engine.facts','engine.obligations','engine.provider_fee_inputs'}
+    report_bytes=sum(ref['size'] for ref in report.values())
+    report_leaves=sum(ref['leaves'] for ref in report.values())
+    assert 86*1024*1024<=report_bytes<87*1024*1024
+    assert reads.MAX_PAGES<report_leaves<=400
+    assert report_leaves==sum(page['kind']=='state_leaf_v1' and page['path'] in report for page in pages)
+    encoded_bytes=sum(len(BSON.encode(page)) for page in pages)
+    assert encoded_bytes<2*1024*1024
+    await h.db[reads.STATES].replace_one({'_id':OWNER},stored)
+    await h.db[reads.PAGES].insert_many(pages)
+    h.state=source
+    source_before=await h.db[reads.STATES].find_one({'_id':OWNER})
+    async def page_fingerprints():
+        rows=await h.db[reads.PAGES].find({'owner_id':OWNER}).sort('_id',1).to_list(len(pages)+1)
+        assert len(rows)==len(pages)
+        return {row['_id']:sha256(BSON.encode(row)).hexdigest() for row in rows}
+    pages_before=await page_fingerprints()
+    request=httpx.AsyncClient.request
+    async def local_only(client,*args,**kwargs):
+        assert isinstance(client._transport,httpx.ASGITransport),'Capacity fixture attempted external HTTP'
+        return await request(client,*args,**kwargs)
+    monkeypatch.setattr(httpx.AsyncClient,'request',local_only)
+    # The public manifest may return verified compact storage metadata; it
+    # explicitly does not claim to have hydrated this complete aggregate.
+    manifest=payload(await h.call('manifest'))
+    assert manifest['native_logical_state_verified'] is False
+    assert manifest['native_read_scope']['kind']=='storage_manifest'
+    assert manifest['native_read_scope']['complete_aggregate'] is False
+    # The unchanged whole-state preflight proves BOTH bounds are exceeded.
+    with pytest.raises(HTTPException) as failure:
+        reads.preflight(OWNER,stored)
+    measured=failure.value.detail['report_roots']
+    assert measured['paged_root_bytes']==report_bytes>reads.MAX_BYTES
+    assert measured['paged_leaf_count']==report_leaves>reads.MAX_PAGES
+    assert measured['excluded_history_bytes']==measured['excluded_history_leaves']==0
+    assert await h.db[model.COLLECTION].count_documents({})==0
+    async def authorized(db,value):
+        await reads.authorize(db,h.identity,deadline=time.monotonic()+5)
+        current=await db[reads.STATES].find_one({'_id':OWNER},{'revision':1})
+        return current['revision']==value['source_revision']['revision']
+    value=spec(h)
+    await demand.demand(h.db,value,'structural_native_report_consumer')
+    # This is the existing ordinary job and automatic post-ready publication;
+    # no manual capture, projector substitution, or export publisher is used.
+    assert await jobs.execute_once(h.db,builder=canonical_builder,authorize=authorized)
+    job=await h.db[demand.JOBS].find_one({'_id':demand.projection_key(value)})
+    assert job['status']=='ready'
+    saved=await h.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert saved['native_export_basis']=='completed_canonical_native_report'
+    assert saved['native_report_generation']==job['generation']
+    assert saved['snapshot']==expected
+    status=payload(await h.call('balances'))
+    assert status['current_for_revision'] and status['snapshot_revision']==status['source_revision']==7
+    assert status['financial_coverage_complete'] is False
+    parties=payload(await h.call('balances',section='parties',expected_revision=7))
+    bank=next(row for row in parties['records'] if row['party_type']=='bank')
+    supplier=next(row for row in parties['records'] if row['party_type']=='supplier')
+    assert bank['actual']=='1000.00' and supplier['outstanding_payable']=='25.00'
+    assert await h.db[reads.STATES].find_one({'_id':OWNER})==source_before
+    assert await page_fingerprints()==pages_before
+    assert limits==(reads.MAX_BYTES,reads.MAX_PAGES,reads.MAX_SECONDS,source_store.MAX_STATE_BYTES,
+        source_pages.CHUNK_BYTES,source_pages.FANOUT,model.MAX_RSS_GROWTH_BYTES,
+        model.MAX_BUILD_CPU_SECONDS,model.MAX_DOCUMENT_BYTES,jobs.MAX_JOB_SECONDS,jobs.POST_READY_SECONDS)
+    print('native_structural_capacity '+json.dumps({'report_root_bytes':report_bytes,
+        'report_native_leaves':report_leaves,'stored_archive_bytes':encoded_bytes,
+        'stored_archive_documents':len(pages),'source_revision':7,'source_unchanged':True,
+        'limits_unchanged':True,'live_financial_acceptance':False,'order_throughput_benchmark':False},sort_keys=True))
+
+
+@pytest.mark.asyncio
 async def test_failed_native_display_job_never_exports_its_early_capture(ready):
     async def broken(db,value,checkpoint):
         await canonical_builder(db,value,checkpoint)
