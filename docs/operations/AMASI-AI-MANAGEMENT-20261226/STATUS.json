@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_APP_FAST_FORWARDED_M_PRESERVED_AND_NATIVE_SOURCE_PREFLIGHT_PASS;REHEARSAL_NEXT_NO_LEASE",
+  "status": "R1_LOCAL_GOVERNED_REHEARSAL_PASS_READY_FOR_OWNER_AUTHORIZED_PREPARE;NO_LEASE_OR_PUBLISH_YET",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "From actual /app M8fc7, run dispatcher rehearsal with PYTHONDONTWRITEBYTECODE=1 and public REACT_APP_BACKEND_URL=https://mezansalla.com; retain sanitized log outside strict scopes under preservation root. No lease until exact built=true/protocol5/sourceA4/rg5-dbcc/proof/package matches and original native verification. Existing originals are preserved, never reused as release input. Then prepare actor AMASI-AI-MANAGEMENT-20261226-root, immediateprepublish, single authorized Republish on own Emergent tab766759434, newer explicit Deployment Succeeded and verify3/statusinactive. Mpush Readiness/Security already pass; CodeQLPython being watched by release_checks. Actual public catalogue +authenticated existing-OAuth financial/native export/nineSKU acceptance follows.",
+  "next_safe_action": "Verify saved local native result frontend tree3eabc and receipts, then run original prepare --actor AMASI-AI-MANAGEMENT-20261226-root from /app; capture exactM8fc7/source9feab/rg5-dbcc/critical hashes and own lease identity. Immediately before authorized Republish run prepublish; no local source changes between it and click. Require newer explicit Deployment Succeeded vs100th/6de77dc/Dec26 23:36, then officialverify3 closes matching lease/statusinactive. Actual public MCP catalogue and authenticated ChatGPT8tool/nineSKU/new native export acceptance afterward. Current liveapp still prior release.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "7185dae04e8c0b60b1a2faf3a500bfe4e212e4a8",
+  "last_remote_checkpoint": "5d4a57a149dcec5c538c9507c63bee27ad9f205f",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,7 +704,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:48:59.251908+00:00",
+  "recorded_utc": "2026-12-26T21:54:44.916029+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
     "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
@@ -1528,5 +1528,51 @@
     "guard_active": false,
     "old_ignored_identity_absence_before_build": "native status emitted FileNotFound diagnostic because old identity was preserved; full source preflight returnedsuccess; new ignored identity must be materialized by governedbuild beforeprepare",
     "release_outputs_not_yet_materialized": true
+  },
+  "native_app_rehearsal": {
+    "recorded_utc": "2026-12-26T21:53:34.224914+00:00",
+    "state": "LOCAL_GOVERNED_REHEARSAL_SUCCESS_NOT_CLOUD_OR_PRODUCTION_PROOF",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "built": true,
+    "protocol_version": 5,
+    "pipeline_exit": 0,
+    "yarn_seconds": 94.05,
+    "frontend_artifact_tree_sha256_observed": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+    "package_boundary_kind": "mezan_release_package_boundary_proof_v1",
+    "result_keys": [
+      "built",
+      "frontend_artifact_tree_sha256",
+      "package_boundary",
+      "protocol_version",
+      "release_id",
+      "source_git_sha"
+    ],
+    "log": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/rehearsal-M8fc7-1.log",
+    "log_sha256": "1afb1310c3a8fbbf3b99321e864f7c7499f08d3647c9a6566a13cbcf5264f379",
+    "frontend_build_meta_sha256": "4038d04e4bfd43c95e0298e141cacecb3d0bfe6fa005415e5ff13c290f74c532",
+    "proof_sha256": "882412bd3c6e7f0942e6d6e19d140afc25dda2cfc37d11e4ef6ccae8ab92c67f",
+    "backend_identity_sha256": "0c89d6d66e49f3b41d42e73b88dc3d730bc9bfd234b4f62bb853635a479f53d7",
+    "guard_active_after": false,
+    "tracked_clean": true,
+    "lease_created": false,
+    "publish_started": false,
+    "native_complete_result_path": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/REHEARSAL-RESULT.json",
+    "old_preserved_inputs_not_reused": true,
+    "Cloud_Build_argv_cwd_snapshot_order_not_observed": true,
+    "durable_document": "R1-APP-REHEARSAL-RESULT.json"
+  },
+  "M_push_CI": {
+    "runs": {
+      "readiness": 52012679091,
+      "security": 52012679120,
+      "codeql": 52012679053
+    },
+    "state": "ALL_THREE_SUCCESS_AGENT_REPORT_FINALIZING",
+    "actual_checkout": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "M_tree_equals_fully_tested_B4": true,
+    "AMASI_push_trigger": "not configured; no manual duplicate run",
+    "no_rerun_or_timeout_change": true
   }
 }

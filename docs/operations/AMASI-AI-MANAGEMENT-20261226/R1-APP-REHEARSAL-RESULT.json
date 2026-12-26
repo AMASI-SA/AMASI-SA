@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-26T21:53:34.224914+00:00",
+  "state": "LOCAL_GOVERNED_REHEARSAL_SUCCESS_NOT_CLOUD_OR_PRODUCTION_PROOF",
+  "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "built": true,
+  "protocol_version": 5,
+  "pipeline_exit": 0,
+  "yarn_seconds": 94.05,
+  "frontend_artifact_tree_sha256_observed": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+  "package_boundary_kind": "mezan_release_package_boundary_proof_v1",
+  "result_keys": [
+    "built",
+    "frontend_artifact_tree_sha256",
+    "package_boundary",
+    "protocol_version",
+    "release_id",
+    "source_git_sha"
+  ],
+  "log": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/rehearsal-M8fc7-1.log",
+  "log_sha256": "1afb1310c3a8fbbf3b99321e864f7c7499f08d3647c9a6566a13cbcf5264f379",
+  "frontend_build_meta_sha256": "4038d04e4bfd43c95e0298e141cacecb3d0bfe6fa005415e5ff13c290f74c532",
+  "proof_sha256": "882412bd3c6e7f0942e6d6e19d140afc25dda2cfc37d11e4ef6ccae8ab92c67f",
+  "backend_identity_sha256": "0c89d6d66e49f3b41d42e73b88dc3d730bc9bfd234b4f62bb853635a479f53d7",
+  "guard_active_after": false,
+  "tracked_clean": true,
+  "lease_created": false,
+  "publish_started": false,
+  "native_complete_result_path": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/REHEARSAL-RESULT.json",
+  "old_preserved_inputs_not_reused": true,
+  "Cloud_Build_argv_cwd_snapshot_order_not_observed": true
+}
