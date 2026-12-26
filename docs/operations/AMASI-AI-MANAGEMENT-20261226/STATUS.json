@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R2_B4_RECONCILED_WIP_NATIVE_200_PASS;NOT_RELEASE_CANDIDATE",
+  "status": "R2_INHERITS_R1_GIT_M;NATIVE_200_IDENTICAL_SOURCE_EVIDENCE;LIVE_R1_UNVERIFIED;NOT_RELEASE_CANDIDATE",
   "branch": "codex/amasi-ai-management-r2-20261226",
   "base_commit": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
   "production_changed": false,
@@ -132,10 +132,10 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Preserve this verified R2 WIP and obtain an independent source-boundary review. Lead completes R1 B4 original CI and approved publication/verify3/live financial acceptance; reconcile its actual production merge before any R2 freeze or candidate. No R2 publication, worker/ad authority/paid activation.",
+  "next_safe_action": "Preserve this R2 WIP with official R1 production Git merge M as ancestor. Lead must complete authorized R1 live publication and official verify3; no R2 source freeze, candidate, PR, release or worker/ad/paid activation before that. Reconfirm the actual current production source before a later R2 release contract.",
   "pull_request": null,
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "c232ad9541017c77d39de5808678971488445f28",
+  "last_remote_checkpoint": "563297bce1dc610075fa84181f3727e2b36646e4",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -523,7 +523,7 @@
     "B_created": false,
     "lease_or_publish": false
   },
-  "recorded_utc": "2026-12-26T21:18:23.374918+00:00",
+  "recorded_utc": "2026-12-26T21:45:30.374648+00:00",
   "source_port_14ff": {
     "from_source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
     "from_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
@@ -665,7 +665,7 @@
     "B4_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
     "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "pull_request": 2576,
-    "state": "B4_FROZEN_FRESH_ORIGINAL_CI_RUNNING",
+    "state": "R1_GIT_MERGED;LIVE_PUBLICATION_AND_VERIFY3_PENDING_AT_LEAD_HANDOFF",
     "R2_included": false
   },
   "R2_B4_reconciliation": {
@@ -697,5 +697,34 @@
     },
     "reconcile_final_R1_production_M_before_any_R2_freeze": true,
     "worker_or_ads_or_paid_activation": false
+  },
+  "R2_R1_production_merge_reconciliation": {
+    "R1_production_merge": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "R1_production_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "R1_production_tree_exact_B4": true,
+    "fresh_origin_verified_before_merge": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "R2_merge_checkpoint": "563297bce1dc610075fa84181f3727e2b36646e4",
+    "R2_merge_parents": [
+      "4ac6a873ccb9e6be6fbc0bc4db839cf716c120f6",
+      "8fc7e79a8c13e95d45b878a783f38c75696a30f6"
+    ],
+    "R2_entire_tree_before_and_after_merge": "a5cd30da73624038e17b64d6569fe63dc009fe1e",
+    "merge_content_diff_paths": [],
+    "source_conflicts": 0,
+    "R1_M_is_ancestor": true,
+    "R2_code_tests_intent_and_flags_changed": false,
+    "native_tests_reexecuted": 0,
+    "test_reuse_basis": "Entire merge tree is identical to pre-merge4ac; only this STATUS metadata is updated separately afterward.",
+    "prior_native_tests": 200,
+    "prior_native_failures_errors_skips": 0,
+    "prior_native_source_tested": "c232ad9541017c77d39de5808678971488445f28",
+    "prior_native_xml_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+    "prior_native_external_result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+    "independent_source_boundary_review_sha256": "95bc7945f863cb11bfc92bf8b024c3cabd181c7176029775c69331112faf1512",
+    "R1_live_state_at_lead_handoff": "NOT_PUBLISHED;OFFICIAL_VERIFY3_NOT_PERFORMED",
+    "R1_live_publication_or_verify3_observed_by_this_task": false,
+    "R2_candidate_or_PR_or_release_created": false,
+    "worker_ads_authority_or_paid_activation": false,
+    "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-r2-M-8fc7e7-20261226/accounting_map"
   }
 }
