@@ -3514,6 +3514,9 @@ async def create_snapchat_management_proposal(
         "qoyod_write_reached": False,
         "source_mode": SOURCE_MODE,
     }
+    from mezan_mcp.ai_ads_authority import request_is_ai
+    if request_is_ai(user_id):
+        row["server_ai_origin"] = True
     await _collection(db, PROPOSAL_COLLECTION).insert_one(row)
     if first_party_link_record:
         from first_party_attribution.core import LINK_COLLECTION
@@ -5548,7 +5551,7 @@ async def _execute_snapchat_management_proposal_under_lease(
                 failure=(exc.detail if isinstance(exc.detail, dict) else None),
             )
             raise
-    async def authorize_provider_write() -> None:
+    async def authorize_provider_write(*, shared_dispatch: bool = False) -> None:
         if row.get("action") == "creative.update":
             await _assert_creative_update_impact(client, row)
         if (row.get("publication_id")
@@ -5568,6 +5571,9 @@ async def _execute_snapchat_management_proposal_under_lease(
             )
         if final_settings_proof:
             _settings_proof_at_provider_write(final_settings_proof)
+        from mezan_mcp.ai_ads_authority import enforce_native_dispatch
+        await enforce_native_dispatch(db, user_id, platform="snapchat", proposal_id=proposal_id,
+            operation=operation, phase="dispatch" if shared_dispatch else "preflight")
 
     try:
         await authorize_provider_write()
@@ -5590,10 +5596,11 @@ async def _execute_snapchat_management_proposal_under_lease(
     try:
         if type(client) is SnapchatManagementProvider:
             provider_entity = await client.execute(
-                operation, final_authorizer=authorize_provider_write,
+                operation, final_authorizer=lambda: authorize_provider_write(shared_dispatch=True),
             )
         else:
             # Test/provider adapters retain the same outer authorization fence.
+            await authorize_provider_write(shared_dispatch=True)
             provider_entity = await client.execute(operation)
         provider_write_confirmed = True
         response_entity_id = _provider_created_entity_id(
@@ -6823,11 +6830,15 @@ async def _rollback_snapchat_management_proposal_under_lease(
                     await _assert_creative_update_impact(client, row)
                 if not snapchat_campaign_mutations_enabled():
                     raise HTTPException(status_code=409, detail={"code": "snapchat_campaign_mutations_disabled"})
+                from mezan_mcp.ai_ads_authority import enforce_native_dispatch
+                await enforce_native_dispatch(db, user_id, platform="snapchat", proposal_id=proposal_id,
+                    operation=rollback_operation)
 
             rollback_write_attempted = True
-            if type(client) is SnapchatManagementProvider and row.get("action") == "creative.update":
+            if type(client) is SnapchatManagementProvider:
                 provider_response = await client.execute(rollback_operation, final_authorizer=authorize_rollback_write)
             else:
+                await authorize_rollback_write()
                 provider_response = await client.execute(rollback_operation)
             _assert_provider_entity_identity(
                 provider_response,

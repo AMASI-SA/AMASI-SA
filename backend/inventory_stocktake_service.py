@@ -415,14 +415,7 @@ async def _post_lines(scoped, owner, context, doc):
         if live.get("reserved") is None or live.get("available") is None or number(live.get("held") or 0) > 0 or live.get("availability_issues"):
             fail("stocktake_lot_unavailable")
         reserved = number(live["reserved"])
-        # Product leaves in bundles have native holds outside product-order reservations.
-        if row["kind"] == "product":
-            units = await scoped.mezan_component_consumption_units_v1.find({"user_id": owner, "state": "reserved", "bundle_leaves": {"$exists": True}}).to_list(20001)
-            if len(units) > 20000: fail("stocktake_scope_limit")
-            for unit in units:
-                for allocation in unit.get("allocations") or []:
-                    if ((allocation.get("inventory_identity") or {}).get("item_type") == "product" and allocation.get("location_id") == row["location_id"]
-                            and allocation.get("lot_id") == (row["_item"].get("receipt_id") or row["_item"].get("lot_id"))): reserved += number(allocation["quantity"])
+        # The native projection already includes ordinary and bundle holds.
         if quantity(row["counted_quantity"], kind=row["kind"]) < reserved: fail("stocktake_reserved_quantity")
     return changed
 

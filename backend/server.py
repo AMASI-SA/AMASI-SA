@@ -3723,6 +3723,12 @@ api.include_router(make_account_drift_detail_router(db, current_user))
 api.include_router(make_endpoint_ledger_coverage_router(db, current_user))
 
 app.include_router(make_mezan_mcp_router(db))
+from ai_management_routes import make_ai_management_router
+api.include_router(make_ai_management_router(db))
+from mezan_mcp.ai_team import attach_owner_routes as attach_ai_team_owner_routes
+attach_ai_team_owner_routes(api, db)
+from mezan_ai_team_plans import make_team_plan_router
+api.include_router(make_team_plan_router(db))
 from operational_push import make_operational_push_router
 api.include_router(make_operational_push_router(db, current_user))
 from employee_finance_notification_routes import make_employee_finance_notification_router

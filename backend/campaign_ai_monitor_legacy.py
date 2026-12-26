@@ -2304,6 +2304,12 @@ async def _execute_snapchat_approval(
             db, user_id, idempotency_key, str(proposal["proposal_id"]),
             recommendation, target, payload,
         )
+    # Server-owned origin only classifies this as Campaign AI. It grants no
+    # permission and is not accepted by the native proposal's client schema.
+    await db["mezan_snapchat_campaign_proposals_v1"].update_one(
+        {"user_id": user_id, "proposal_id": str(proposal["proposal_id"])},
+        {"$set": {"ai_execution_origin": {"kind": "campaign_ai", "execution_id": idempotency_key}}},
+    )
     proposal_row = await db["mezan_snapchat_campaign_proposals_v1"].find_one(
         {
             "user_id": user_id,
@@ -2505,6 +2511,13 @@ async def _execute_meta_approval(
         before_compact = {
             key: before.get(key) for key in ("status", "effective_status", "daily_budget")
         }
+        # This is the saved Campaign AI execution path, including when its
+        # recommendation was manually reviewed. Never accept an agent identity
+        # from expected-outcome JSON or bypass a configured global owner stop.
+        from mezan_mcp.ai_ads_authority import enforce_native_dispatch, legacy_campaign_proposal_id
+        await enforce_native_dispatch(db, user_id, platform="meta",
+            proposal_id=legacy_campaign_proposal_id(snapshot_id, recommendation_id, snapshot_digest),
+            operation={"entity_id": entity_id, "mutation": mutation}, automated=True)
         try:
             write = await client.post(
                 f"{base}/{entity_id}",

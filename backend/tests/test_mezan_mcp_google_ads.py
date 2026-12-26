@@ -116,7 +116,7 @@ def payload(result):
 async def test_opt_in_catalog_metadata_and_revocation(h, monkeypatch):
     result = (await h.rpc("tools/list", authorization=False)).json()["result"]["tools"]
     google = [tool for tool in result if tool["name"].startswith("mezan_google_ads_")]
-    assert len(result) == 12 and len(google) == 4
+    assert len(result) == 13 and len(google) == 5
     for tool in google:
         assert tool["annotations"]["readOnlyHint"] is True
         assert GOOGLE_READ_SCOPE in tool["securitySchemes"][0]["scopes"]

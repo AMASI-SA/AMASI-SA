@@ -4,7 +4,9 @@ Only authentication is replaced. Quantities, costs, admission/owner fences,
 opening verification, periods and the sealed journal all remain real.
 """
 import asyncio
+from copy import deepcopy
 from datetime import datetime
+from decimal import Decimal
 import os
 from pathlib import Path
 import sys
@@ -87,6 +89,39 @@ class StocktakeMongoIntegration(unittest.IsolatedAsyncioTestCase):
     async def physical(self, location="location-product"):
         row = await self.db.warehouse_locations.find_one({"id": location})
         return row["occupancy"]["total_quantity"]
+
+    async def bundle_product_hold(self, quantity="2", location="location-product"):
+        from bundle_fulfillment_v2 import allocate_leaves, inventory_lots
+        from stock_component_consumption_service import _id
+
+        order_id, line_id = "stocktake-bundle-order", "stocktake-bundle-line"
+        unit_id = _id("component_unit", "owner", order_id, line_id, 1)
+        leaves, allocations = await allocate_leaves(self.db, "owner", [{
+            "leaf_id": "stocktake-product-leaf", "kind": "product", "product_id": "product-A",
+            "mezan_product_id": "product-A", "salla_product_id": "1001", "variant_id": "variant-A",
+            "quantity": str(quantity), "sourcing_mode": "stock", "customization": {},
+            "location_id": location,
+        }], await inventory_lots(self.db, "owner", [], pin=False), unit_id=unit_id)
+        allocation, = allocations
+        self.assertEqual(allocation["inventory_identity"], {
+            "item_type": "product", "product_id": "product-A", "salla_product_id": "1001", "variant_id": "variant-A"})
+        self.assertEqual(allocation["location_id"], location)
+        self.assertEqual(Decimal(allocation["quantity"]), Decimal(str(quantity)))
+        self.assertTrue(allocation["id"] and allocation["lot_id"] and allocation["bundle_leaf_id"])
+        bundle = {"bundle_leaves": leaves, "bundle_revision": 1}
+        unit = {"_id": unit_id, "user_id": "owner", "plan_id": _id("component_plan", "owner", order_id),
+            "order_id": order_id, "order_line_id": line_id, "unit_index": 1,
+            "product_id": "synthetic-bundle", "variant_id": None, "selected_context": [],
+            "resource_demands": [], "allocations": allocations, "prebuilt": None, "state": "reserved",
+            "consumption_id": _id("component_consumption", unit_id, [], bundle), **bundle}
+        await self.db.mezan_component_consumption_units_v1.insert_one(unit)
+        return deepcopy(unit)
+
+    async def inventory_authorities(self):
+        names = ("warehouse_locations", "mezan_inventory_receipts_v2", "mz2_inventory_cost_states",
+            "mezan_component_consumption_units_v1", "mezan_inventory_reservations_v2",
+            GROUPS_COLLECTION, "accounting_general_ledger_v2", "mz2_inventory_stocktakes")
+        return {name: await self.db[name].find({}).sort("_id", 1).to_list(None) for name in names}
 
     async def test_draft_partial_save_reload_has_no_physical_or_financial_effect(self):
         doc = await self.create()
@@ -192,12 +227,86 @@ class StocktakeMongoIntegration(unittest.IsolatedAsyncioTestCase):
 
     async def test_bundle_product_holds_remain_protected(self):
         doc = await self.approved({"product": "1"})
+        await self.bundle_product_hold()
+        self.assertEqual((await self.post(doc, 409))["detail"]["code"], "stocktake_reserved_quantity")
+        self.assertEqual(await self.physical(), 2)
+
+    async def test_bundle_product_hold_is_counted_once_for_positive_stocktake(self):
+        doc = await self.approved({"product": "3"})
+        unit = await self.bundle_product_hold()
+        groups_before = await self.db[GROUPS_COLLECTION].find({"user_id": "owner"}).sort("_id", 1).to_list(None)
+        legs_before = await self.db.accounting_general_ledger_v2.find({"user_id": "owner"}).sort("_id", 1).to_list(None)
+        cost_before = await self.db.mz2_inventory_cost_states.find_one({"inventory_identity.item_type": "product"})
+
+        posted = await self.post(doc)
+        self.assertEqual(posted["status"], "posted")
+        self.assertEqual(await self.physical(), 3)
+        self.assertEqual(await self.db.mezan_component_consumption_units_v1.find_one({"_id": unit["_id"]}), unit)
+        cost_after = await self.db.mz2_inventory_cost_states.find_one({"_id": cost_before["_id"]})
+        self.assertEqual(cost_after["average_cost"], cost_before["average_cost"])
+        self.assertEqual(Decimal(str(cost_after["average_cost"])), Decimal("10"))
+        self.assertEqual(cost_after["cost_policy_version"], cost_before["cost_policy_version"])
+        self.assertEqual(await self.db[GROUPS_COLLECTION].find({"_id": {"$in": [g["_id"] for g in groups_before]}}).sort("_id", 1).to_list(None), groups_before)
+        self.assertEqual(await self.db.accounting_general_ledger_v2.find({"_id": {"$in": [r["_id"] for r in legs_before]}}).sort("_id", 1).to_list(None), legs_before)
+        self.assertTrue((await verify_journal_v2(self.db, user_id="owner", txn_group_id=posted["txn_group_id"]))["verified"])
+        journal = await self.db[GROUPS_COLLECTION].find_one({"txn_group_id": posted["txn_group_id"]})
+        self.assertEqual((journal["debit_total_minor"], journal["credit_total_minor"]), (1000, 1000))
+        rows = [r for r in (await count_service._projection(self.db, "owner"))["items"] if r["kind"] == "product"]
+        self.assertEqual(tuple(sum(r[k] for r in rows) for k in ("physical", "reserved", "available")), (3, 2, 1))
+
+    async def test_mixed_direct_and_bundle_holds_are_counted_once(self):
+        location_id = "location-mixed-product"
+        await self.db.warehouse_locations.insert_one({"id": location_id, "user_id": "owner",
+            "warehouse_id": "warehouse", "purpose": "permanent_storage", "code": "MIXED",
+            "barcode_value": "LOC-MIXED", "state": "empty", "max_items": 10000,
+            "occupancy": {"items": [], "total_quantity": 0}})
+        payload = fixture.PurchaseApprovalMongoIntegration.payload(self)
+        payload.update(invoice_number="MIXED-" + uuid.uuid4().hex,
+            lines=[{**payload["lines"][1], "quantity": 4}])
+        invoice = await self.checked(self.client.post("/api/purchase-invoices", json=payload))
+        receiving = fixture.PurchaseApprovalMongoIntegration.request_for(self, invoice)
+        receiving["receipts"][0].update(location_id=location_id, scanned_location_barcode="LOC-MIXED")
+        await self.checked(self.client.post(f"/api/purchase-invoices/{invoice['id']}/approve-receive", json=receiving))
+        doc = await self.save(await self.create(location_ids=[location_id]), {"product": "3"})
+        doc = await self.action(await self.action(doc, "submit"), "approve")
+        location = await self.db.warehouse_locations.find_one({"id": location_id})
+        lot = location["occupancy"]["items"][0]["receipt_id"]
+        reservation = {"user_id": "owner", "id": "mixed-direct-hold", "order_number": "direct-order",
+            "status": "active", "allocations": [{"inventory_row_key": "receipt:" + lot,
+                "location_id": location_id, "quantity": 1}]}
+        await self.db.mezan_inventory_reservations_v2.insert_one(reservation)
+        unit = await self.bundle_product_hold(location=location_id)
+        cost_before = await self.db.mz2_inventory_cost_states.find_one({"inventory_identity.item_type": "product"})
+        groups_before = await self.db[GROUPS_COLLECTION].find({"user_id": "owner"}).sort("_id", 1).to_list(None)
+        rows = [r for r in (await count_service._projection(self.db, "owner"))["items"] if r["location_id"] == location_id]
+        self.assertEqual([(r["physical"], r["reserved"], r["available"]) for r in rows], [(4, 3, 1)])
+
+        posted = await self.post(doc)
+        self.assertEqual(posted["status"], "posted")
+        self.assertEqual(await self.physical(location_id), 3)
+        self.assertEqual(await self.physical(), 2)
+        self.assertEqual(await self.db.mezan_component_consumption_units_v1.find_one({"_id": unit["_id"]}), unit)
+        self.assertEqual(await self.db.mezan_inventory_reservations_v2.find_one({"_id": reservation["_id"]}), reservation)
+        cost_after = await self.db.mz2_inventory_cost_states.find_one({"_id": cost_before["_id"]})
+        self.assertEqual(cost_after["average_cost"], cost_before["average_cost"])
+        self.assertEqual(Decimal(str(cost_after["average_cost"])), Decimal("10"))
+        self.assertEqual(await self.db[GROUPS_COLLECTION].find({"_id": {"$in": [g["_id"] for g in groups_before]}}).sort("_id", 1).to_list(None), groups_before)
+        self.assertTrue((await verify_journal_v2(self.db, user_id="owner", txn_group_id=posted["txn_group_id"]))["verified"])
+        journal = await self.db[GROUPS_COLLECTION].find_one({"txn_group_id": posted["txn_group_id"]})
+        self.assertEqual((journal["debit_total_minor"], journal["credit_total_minor"]), (1000, 1000))
+        rows = [r for r in (await count_service._projection(self.db, "owner"))["items"] if r["location_id"] == location_id]
+        self.assertEqual([(r["physical"], r["reserved"], r["available"]) for r in rows], [(3, 3, 0)])
+
+    async def test_malformed_bundle_product_hold_is_unavailable_without_effects(self):
+        doc = await self.approved({"product": "1"})
         location = await self.db.warehouse_locations.find_one({"id": "location-product"})
         lot = location["occupancy"]["items"][0]["receipt_id"]
         await self.db.mezan_component_consumption_units_v1.insert_one({"user_id": "owner", "state": "reserved", "bundle_leaves": [], "allocations": [
             {"inventory_identity": {"item_type": "product"}, "location_id": "location-product", "lot_id": lot, "quantity": "2"}]})
-        self.assertEqual((await self.post(doc, 409))["detail"]["code"], "stocktake_reserved_quantity")
+        before = await self.inventory_authorities()
+        self.assertEqual((await self.post(doc, 409))["detail"]["code"], "stocktake_lot_unavailable")
         self.assertEqual(await self.physical(), 2)
+        self.assertEqual(await self.inventory_authorities(), before)
 
     async def test_component_reservations_and_held_lots_are_not_adjusted(self):
         doc = await self.approved({"component": "1"})

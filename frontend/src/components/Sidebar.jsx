@@ -36,6 +36,18 @@ function normalizeAr(s) {
 // is removed.
 const SECTIONS = [
     {
+        id: "amasi_ai_management",
+        label: "إدارة أماسي بالذكاء الاصطناعي",
+        icon: Lightning,
+        ownerOnly: true,
+        items: [{
+            to: "/ai/amasi-management",
+            label: "مركز إدارة أماسي",
+            icon: Lightning,
+            testid: "nav-amasi-ai-management",
+        }],
+    },
+    {
         id: "whatsapp_bank_review",
         label: "مراجعة حوالات واتساب",
         icon: Receipt,
