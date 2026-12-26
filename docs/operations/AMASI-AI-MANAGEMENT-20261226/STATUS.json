@@ -1,0 +1,218 @@
+{
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "status": "WIP_IMPLEMENTATION_NOT_A_RELEASE_CANDIDATE",
+  "branch": "codex/amasi-ai-management-r1-20261226",
+  "base_commit": "c315097c4d90cc264ce9b4cf54062caa4e0e1800",
+  "source_ported_without_intent_from": "9bd82e8bdfeac1482c08d037d9d44b61d1dc57c4",
+  "preserved_wip_branch": "codex/mezan-ads-readonly-20261226",
+  "review_lineage": "NEW_FROM_CURRENT_PRODUCTION;SOURCE_NOT_FROZEN;NO_INTENT_OR_LEASE_CREATED",
+  "latest_production_base_merged": "c315097c4d90cc264ce9b4cf54062caa4e0e1800",
+  "merged_source_checkpoint": "b9de659a134e554091fdaf1518c772474462904f",
+  "production_changed": false,
+  "production_evidence": {
+    "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
+    "observed_on": "2026-12-26",
+    "protocol": 5,
+    "observed_server_time": "2026-12-26T16:44:55.007938+00:00",
+    "task_candidate_deployed": false,
+    "finance_ready": false,
+    "inventory_ready": false,
+    "new_financial_tools_exposed": false,
+    "scope": "read_only_connector_status;not_an_official_release_guard_verification_or_task_publication"
+  },
+  "policy": {
+    "combined_daily_cap_sar": 15000,
+    "timezone": "Asia/Riyadh",
+    "monthly_minimum": "break_even_after_all_costs",
+    "ramadan_sales_goal_sar": 2500000,
+    "ramadan_selling_days": 18,
+    "new_paid_services_activated": false
+  },
+  "parallel_capacity_including_lead": 4,
+  "workstreams": {
+    "financial_capacity_and_inventory": {
+      "state": "LOCAL_VERIFIED_NATIVE_EXPORT_INTEGRATED",
+      "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
+      "open": [
+        "postdeploy exact live release and native-report export acceptance",
+        "large revisions wait for ordinary successful native report export; no heavy work enqueued by MCP",
+        "same-revision native export repair verified19 cases; per-order derived cache27, selected reader94, public MCP large-source2 and actual supervisor9 cases passed; integrated checkpoint CI next"
+      ]
+    },
+    "profitability_and_campaigns": {
+      "state": "NATIVE_ORDER_CHARGE_EXPORT_PUBLIC_MCP_AND_EXECUTIVE_LOCAL_VERIFIED",
+      "tests": "root165 order/financial/executive/native-proof/consumer cases; root43 marketing/budget-collector cases; earlier400 CI contracts on21, suites overlap; no live financial match claimed",
+      "open": [
+        "qualified native shipping, accepted statements and current-file fees used; legacy revenue-only charge facts never certify actual MCP costs",
+        "native roots above2MiB use compact per-order export from an ordinary successful native report; source28MiB passed actual MCP with<100kB total read and a generation-race invalidation; live-store acceptance remains pending",
+        "direct/shared expense coverage may be missing: strict profit and CPA remain null; separately named native order margin may be known",
+        "full nine-product financial-screen and real-order acceptance after approved publication"
+      ]
+    },
+    "shared_budget_and_delegation": {
+      "state": "INACTIVE_SAFETY_OVERLAY_LOCAL_TESTED",
+      "tests": "26 authority cases; 432 native gateway/transport/regression cases, overlapping suites; root68 MCP/Snap/Google writes passed before later catalogue count correction",
+      "open": [
+        "all AI_ADS_AUTHORITY_FENCE_VERSION platform flags intentionally unset",
+        "owner activation and trusted complete spend/commitment proof not enabled",
+        "real bounded collector passed21 cases but returns evidence=None: native commitment and monetary reporting-lag proof still absent",
+        "no guaranteed cap or actual campaign execution claimed"
+      ]
+    },
+    "shared_memory_and_tasks": {
+      "state": "DEFAULT_PLAN_AND_REAL_PERIOD_REVIEWS_LOCAL_VERIFIED_PENDING_OWNER_CONFIGURATION",
+      "tests": "current runtime/team/plans44passes0skips including6 genuine reducer-to-task-and-memory margin cases; earlier bounded commit retry/lost acknowledgement,85 worker/profile/native monitor and43 owner catalogue cases passed; suites overlap",
+      "open": [
+        "worker and writes disabled until native owner configuration/deployment",
+        "seven pending zero-cost schedules and real period reviews implemented; first-control-collection transient commit race fixed and independently passed",
+        "paid autonomous models not activated"
+      ]
+    },
+    "platform_completion": {
+      "state": "SIX_META_TIKTOK_READS_AND_GOOGLE_DIAGNOSTIC_LOCAL_VERIFIED",
+      "tests": "85 native/platform tests; 50 Google tests before root exact-catalog updates; root84 updated combined tests",
+      "open": [
+        "Meta saved campaign observations are not live full ad hierarchy",
+        "provider-specific opt-in scopes and flags required",
+        "Google/Salla discrepancy cause still unproven"
+      ]
+    },
+    "products_and_content": {
+      "state": "NINE_MARKET_ASSET_TOOLS_INTEGRATED_LOCAL_READ_AND_METADATA_WRITE_VERIFIED",
+      "tests": "38 market cases; 10 public MCP gateway cases; verifier/profile/worker cases passed in combined run; replacement AMS10011 gold/silver verified by Salla GET",
+      "open": [
+        "new shared-memory market/content tools remain behind default-off finance/market flags; metadata saves also require memory write flag and scope",
+        "storefront pages/advanced coupons/free-text mutation not implemented",
+        "creative usage rights require owner evidence"
+      ]
+    },
+    "release": {
+      "state": "BLOCKED_NOT_PREPARED_NOT_PUBLISHED",
+      "open": [
+        "newest checkpoint CI and review",
+        "production Git security changes merged and exact0701 backend/frontend security CI passed; subsequent source needs its own CI",
+        "native platform fence completeness and live data acceptance",
+        "source A and clean governed A/B build, intent-only B, exact required CI",
+        "separately authorized /app guard and publication, visible newer success and official verify3",
+        "live connector discovery and finance UI comparison"
+      ]
+    },
+    "owner_center": {
+      "state": "LOCAL_IMPLEMENTED",
+      "path": "/ai/amasi-management",
+      "tests": "12 current page tests plus previous route/sidebar checks; root43 owner page policy and actual API denial cases passed; exact0701 frozen-lock G47 build and241/336 test groups passed; no release candidate or deployment claimed"
+    }
+  },
+  "reuse_evidence": [
+    "mezan_mcp gateway/OAuth/owner binding",
+    "order_cost_authority frozen/actual/correction precedence",
+    "operational_inventory_projection physical authority",
+    "operational_profit_sources canonical payroll/recurring accounting",
+    "mezan_attribution_order_ledger_v1 attribution only",
+    "saved native hourly marketing evidence",
+    "native platform proposals and autonomy guards",
+    "native shadow jobs and monthly causal memory"
+  ],
+  "google_21040415473_check": {
+    "period": [
+      "2026-12-19",
+      "2026-12-25"
+    ],
+    "google_conversions": 0,
+    "google_campaign_spend_sar": "89.310293",
+    "campaign_currency": "SAR",
+    "account_timezone": "Asia/Riyadh",
+    "purchase_account_goal_biddable": true,
+    "salla_user_report_purchases": 22,
+    "salla_user_report_revenue_sar": "6539.66",
+    "cause": "UNVERIFIED",
+    "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
+  },
+  "blockers": [
+    "Original Pillow13.0.0 advisory triage was superseded by native backport in production Git commit3070770bea, merged and verified by exact0701 security CI; deployed identity not verified by this task",
+    "User explicitly approved the three frontend security upgrades; production Git already merged them in420a17e78a, with newer locked Axios1.23.0 preserved instead of downgrading to proposed1.22.0",
+    "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact0701 AMASI contracts passed587 cases, later integration requires fresh CI",
+    "Production supervisor3s cleanup corrected after real-child reproduction; finance+charge now share8s within unchanged180s job budget, with ready preservation and native EOF cleanup;9 CI-style local cases passed",
+    "Frozen dashboard metadata oracle differs on current production base too; one exact baseline case proved, no golden update or gate waiver",
+    "Production publication is not authorized by implementation request and release gates are not complete",
+    "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
+  ],
+  "next_safe_action": "Preserve and review the clean lineage from current production, verify unchanged runtime tree against tested9bd, open its draft PR and run exact-head CI/readiness. Do not freeze intent, activate spending or publish before all release prerequisites.",
+  "pull_request": null,
+  "preserved_wip_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
+  "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
+  "last_remote_checkpoint": "9bd82e8bdfeac1482c08d037d9d44b61d1dc57c4",
+  "last_remote_checkpoint_branch": "codex/mezan-ads-readonly-20261226",
+  "ci_9bd82e8": {
+    "contracts": "SUCCESS634passed0skipped; exact9bd checkout; run51977860244/job160707262609",
+    "linux_duration_seconds": 109.586,
+    "linux_junit_sha256": "a548290a06894c3b8fb8dde0d339bf787503266bd30ffa28db3371222da186e5",
+    "local_contracts": "SUCCESS634passed0skipped; same28workflowfiles;WindowsPython3.13;261.42s",
+    "scope_change_for_review_branch": "only exact branch literal in profile and matching task_env; remaining scoped paths/repositories/base/denials unchanged",
+    "scope_requires_new_head_ci": true,
+    "production_changed_by_this_task": false
+  },
+  "ci_0701c86": {
+    "amasi_contracts": "SUCCESS587passed0skipped; exact-head checkout; run51975300289/job160699197793",
+    "backend_security": "SUCCESS exact0701; strict136package audit and verified native Pillow backport",
+    "frontend_security": "SUCCESS exact0701;515suites5988tests; no advisory exceptions",
+    "ordinary_frozen_lock_frontend": "SUCCESS G47/job160699198253;241and336test groups;Vite8.2.6;7886modules",
+    "mcp_readonly_boundary": "SUCCESS38cases; synthetic merge92383e7a80a0c71f337106bd02721284fa7687a8 tree exactly equals0701",
+    "v5_readiness": "BLOCKED inherited intent-changing merge in WIP ancestry; a clean lineage from current production is required",
+    "frozen_dashboard": "FAILURE39cases1pass62deselected; one baseline case independently reproduced on immutablec315; no gate waiver",
+    "production_changed": false
+  },
+  "post_0701_integration": {
+    "state": "VERIFIED_ON9BD_634PASSED_LOCAL_AND_LINUX;NEW_REVIEW_LINEAGE_CI_PENDING",
+    "automatic_export": "capture loaded state without reload/copy; publish only after native job ready and exact finance generation publication; optional failures preserve ready",
+    "selected_reader": "94reader+37consumer=131passed; ordinary report generated cache;28MiB source read<50KiB without state reload",
+    "public_mcp": "2passed; real HTTP/Mongo/canonical job/automatic exporters; product margin39.95 vs strict profit/CPA null; generation race invalidates margin;total request<100kB",
+    "actual_child_supervisor": "9passed0skips using CI-style backend+root imports and local native Mongo; plus finance19/cache27 combined55passed; unchanged hard deadline/leases/EOF runner",
+    "shared_memory": "44passed0skips;6new canonical reducer-to-task/memory cases retain8 typed margin fields, unknown net/CPA and false scale; no private proof copy",
+    "scope": "50passed; one exact literal supervision test addition; no legacy scope/security/release gate relaxed",
+    "independent_review": "no concrete capture or supervisor defect found after frozen source hash comparison; test import/env issue caught and corrected before checkpoint",
+    "limitations": "local synthetic evidence only; actual deployed finance and inventory still report capacity gaps; source export has explicit CPU/row/byte limits"
+  },
+  "ci_21baa63": {
+    "amasi_contracts": "SUCCESS400passed0skipped; PR merge9d31b830d4197472ac69a9ff6a9265ebf6b04208 has the exact21 source tree",
+    "backend_security": "SUCCESS run51968700092/job160678366430",
+    "frontend_security_and_csp": "SUCCESS run51968700092/job160678366702",
+    "employee_compatibility": "SUCCESS run51968700371/job160678367282",
+    "deployment": "NOT_REQUESTED;WIP_not_source_A"
+  },
+  "executive_followup": {
+    "state": "LOCAL_REAL_MCP_VERIFIED",
+    "order_source": "one bounded query across coalesced today/yesterday/month/request/comparison periods; actual aware creation instants, missing/inferred/retained-index fallbacks",
+    "balances": "validated native decimal strings preserved without float conversion; large/negative/30-place values tested",
+    "unknown": ["final net profit", "running experiment linkage", "worker liveness", "uncertified/stale balance or inventory proof"],
+    "independent_review": "retained-index native producer case verified; precision regression corrected; no large-live-dataset acceptance claimed"
+  },
+  "ci_6d529472": {
+    "exact_head_frozen_lock_and_vite_build": "SUCCESS G47 job160676032356, Vite8.2.6,7886modules",
+    "backend_security": "SUCCESS job160676032960",
+    "frontend_security": "RUNNING",
+    "amasi_contracts": "371passed,24failed test setup using private FastAPI route nodes,2skipped missing TikTok isolated Mongo env; fixes now locally verified/pending exact CI",
+    "followup_local_checks": "95 source-pin/profile/owner-route tests passed;34 financial tests passed;44 authority/native-hook tests passed including both TikTok cases",
+    "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
+    "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
+  },
+  "current_checkpoint": "WIP_awaiting_integrated_CI_not_source_A_or_release_intent",
+  "production_git_update_observed": {
+    "head": "c315097c4d",
+    "preserve_changes": ["420a17e78a frontend security", "3070770bea verified Pillow backport", "4e2e30f212 Qoyod recovery"],
+    "deployment_checked": false
+  },
+  "resolved_environment_blockers": [
+    "User confirmed disk cleanup; C free increased from <200MiB to >2GiB",
+    "Stopped task-owned Mongo cleanup was automatically rejected; no bypass performed"
+  ],
+  "source_reuse_assessment": {
+    "basis": "initial inspected foundational interfaces, not project completion",
+    "estimate_percent": 80,
+    "authority_subscope": {
+      "reused_controls": 19,
+      "inspected_controls": 40,
+      "percent": 47.5
+    }
+  }
+}

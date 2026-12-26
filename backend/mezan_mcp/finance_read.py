@@ -130,9 +130,12 @@ def descriptors(factory):
                 "First obtain expected_revision from mezan_finance_manifest. Restart if revision changes. "
                 "Identifiers are stable tenant-scoped aliases; PII/free text omitted. Check projection omissions. "
                 "Large archives verify only selected roots within the same budget; inspect native_read_scope. "
-                "Follow next_offset until null. Never treat a page as the full ledger.",
+                "For oversized native roots follow next_cursor with the same revision and section; "
+                "their order is native storage order and total count stays unknown until the terminal page. "
+                "Otherwise follow next_offset until null. Never treat a page as the full ledger.",
                 {"section": {"type": "string", "enum": list(SECTIONS)},
                  "expected_revision": {"type": "integer", "minimum": 0},
+                 "cursor": {"type": "string", "minLength": 1, "maxLength": 1024},
                  "offset": {"type": "integer", "minimum": 0, "maximum": MAX_ROWS, "default": 0},
                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 25}},
                 ["section", "expected_revision"]),
@@ -194,6 +197,8 @@ async def invoke(db, name, principal, arguments):
         except TimeoutError:
             fail("read_timeout", 503)
     deadline = time.monotonic() + MAX_SECONDS
+    if name == 'mezan_finance_records' and arguments.get('cursor') is not None:
+        return await streamed_records(db,principal,arguments,deadline=deadline)
     try:
         async with consistent_state(db, principal, arguments.get("expected_revision"), deadline=deadline) as (state, owner, release):
             result = await prepare_in_thread(response, state, owner, release, name, arguments)
@@ -204,8 +209,36 @@ async def invoke(db, name, principal, arguments):
             raise
         from .finance_projection import SECTIONS
         selected = set() if name == 'mezan_finance_manifest' else {'.'.join(SECTIONS[arguments['section']])}
-        async with consistent_state(db, principal, arguments.get('expected_revision'), selected=selected, deadline=deadline) as (state, owner, release):
-            result = await prepare_in_thread(response, state, owner, release, name, arguments)
+        try:
+            async with consistent_state(db, principal, arguments.get('expected_revision'), selected=selected, deadline=deadline) as (state, owner, release):
+                result = await prepare_in_thread(response, state, owner, release, name, arguments)
+        except HTTPException as selected_error:
+            selected_capacity = safe_capacity(selected_error.detail)
+            if (name != 'mezan_finance_records' or not selected_capacity
+                    or selected_capacity['reason'] not in {'paged_root_bytes','paged_leaf_count'}):
+                raise
+            # Large roots are native immutable BSON. Read only the requested
+            # records through their verified leaf ranges, retaining the same
+            # admission/deadline/revision fence. This is never a whole-root or
+            # whole-state completeness claim.
+            result=await streamed_records(db,principal,arguments,deadline=deadline)
+    return result
+
+
+async def streamed_records(db,principal,arguments, *, deadline):
+    from .finance_stream import page as stream_page
+    from operational_balance_archive import ArchiveError
+    from operational_financial_activity_runtime import prepare_in_thread
+    async with consistent_state(db,principal,arguments.get('expected_revision'),selected=set(),deadline=deadline) as (state,owner,release):
+        result=await prepare_in_thread(response,state,owner,release,'mezan_finance_manifest',{})
+        result.pop('sections',None)
+        try:
+            result.update(await stream_page(NativeArchiveReads(db,owner,deadline),owner,state,
+                arguments['section'],arguments.get('offset'),arguments.get('limit',25),arguments.get('cursor')))
+        except ArchiveError:
+            fail('archive_record_page_invalid',503)
+        if len(json.dumps(result,ensure_ascii=False,allow_nan=False).encode())>1024*1024:
+            fail('response_capacity',503)
     return result
 
 
