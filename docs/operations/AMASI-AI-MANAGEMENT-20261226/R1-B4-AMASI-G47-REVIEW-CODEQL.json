@@ -1,0 +1,142 @@
+{
+  "observed_at": "2026-12-26T21:21:23.776740+00:00",
+  "status": "all_four_assigned_B4_runs_success_read_only_evidence_frozen",
+  "head": "6c6613330906ceeaf68631d02439695115f66d60",
+  "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+  "production_base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+  "pull_request": 2576,
+  "deployment_git_sha": "6c6613330906ceeaf68631d02439695115f66d60",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "source_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+  "target_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+  "B_intent_only_parent_binding": "B4-IDENTITY.json",
+  "runtime_source_binding": "RUNTIME-SOURCE-IDENTITY.json",
+  "source_manifest": {
+    "path": "SOURCE-MANIFEST.json",
+    "sha256": "fb2a044b07c1467a8a4bae5f2c7edc12bfade1a61108fc5757a71e83d8ed9d6a"
+  },
+  "lineage": {
+    "ahead_of_base_commits": 3,
+    "changed_paths": 94,
+    "production_intent_unchanged": false,
+    "intent_only_after_source": true,
+    "codeql_synthetic_merge_only": "af9f4f26d198b4369b34e64e756da2b108509839"
+  },
+  "runs": {
+    "amasi": {
+      "run_id": 52008841074,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 160806180872,
+          "name": "native-contracts",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "g47": {
+      "run_id": 52008841406,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 160806183883,
+          "name": "G47 purchase and receiving UI tests and build",
+          "conclusion": "success"
+        },
+        {
+          "id": 160806184195,
+          "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "codeql": {
+      "run_id": 52008841079,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 160806180964,
+          "name": "CodeQL (javascript-typescript)",
+          "conclusion": "success"
+        },
+        {
+          "id": 160806181344,
+          "name": "CodeQL (python)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "review": {
+      "run_id": 52008840693,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 160806180024,
+          "name": "real-mongo-review",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "amasi": {
+    "testcase_nodes": 826,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "original_rss_cases_zero_and_thousand_executed_and_passed": true,
+    "four_new_projection_cases_passed": true,
+    "projection_file_unfiltered": true,
+    "salla_cases": 56,
+    "native_projection_cases": 37
+  },
+  "g47": {
+    "testcase_nodes": 1245,
+    "passed_subtests": 225,
+    "native_original_plus_three": 68,
+    "four_stocktake_cases_present_passed": true,
+    "ui_json_cases": 241,
+    "inventory_ui_stdout_cases": 337,
+    "build_success": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "review": {
+    "retained_testcase_nodes": 1612,
+    "retained_passed_subtests": 728,
+    "additional_combined_assignment_cases": 70,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "retention_limitation": "The immutable workflow uploads five other XML files only. The sixth XML is unavailable in the sole run artifact; no XML was reconstructed."
+  },
+  "codeql": {
+    "current_head_coverage_complete": true,
+    "merge": "af9f4f26d198b4369b34e64e756da2b108509839",
+    "analysis_ids": [
+      2491696163,
+      2491673174
+    ],
+    "aggregate_check_id": 160807586814,
+    "aggregate_conclusion": "success",
+    "aggregate_annotations": 0,
+    "job_annotations": "Two workflow deprecation warnings per language (Node20 and CodeQLActionv3); full messages retained."
+  },
+  "reports": {
+    "AMASI-RESULT.json": "ab9770e06640ca6c953706ccadf9a651ea44a383f7511d3883898e9f170f79f5",
+    "AMASI-INVENTORY-SPLIT.json": "b27bf35843c265b5a7ed13ba3797b2b1be343e602854a7e2dcd4a623945499a6",
+    "G47-RESULT.json": "239641dae32e358b37ec8ec60e49ec91b21bc09be78f8098397699fa475286bd",
+    "G47-UI-RESULT.json": "b5c599847115fc2c081a243e2860da34e4bbb87db6e60d8e22ec8f97a352ffc6",
+    "REVIEW-COMPLETION-RESULT.json": "d1591d3534a849ca5cb39fdf3b48656da606eaba9fb51d20f564e2911f0a9e94",
+    "CODEQL-RESULT.json": "e286e3b04be1153bb343a8c39894710335e8916418a906bcb4fa0f9a625e9d2a"
+  },
+  "no_previous_source_CI_or_artifact_reused": true,
+  "no_source_git_workflow_rerun_cancel_timeout_paid_app_lease_publish_actions": true,
+  "data_errors": [],
+  "last_run_observation": "poll-20261226T212123440926Z.json"
+}
