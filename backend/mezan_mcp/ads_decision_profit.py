@@ -4,6 +4,47 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 MARGIN_SCOPE = "native_order_margin_ex_explicit_sales_vat_before_unallocated_direct_and_shared_expenses"
 MARGIN_SOURCE = "order_profitability_summary:summarize_order_profitability"
+NATIVE_COST_SCOPES = {
+    "operational_balance_engine:frozen_confirmed_shipping": "native_confirmed_order_shipping_aggregate",
+    "accounting_shipping_native:verified_unreversed_journal": "sealed_native_shipping_source_and_unreversed_journal",
+    "dashboard_operational_statement_fees:accepted_actual_events": "native_accepted_order_payment_capture_and_refund_events",
+    "settlements_import:consolidated_exact_current_file_rows": "last_native_import_file_matching_current_actual_fields;not_full_payment_timeline",
+}
+NATIVE_SHIPPING_SOURCES = ("operational_balance_engine:frozen_confirmed_shipping", "accounting_shipping_native:verified_unreversed_journal")
+NATIVE_PAYMENT_SOURCES = ("dashboard_operational_statement_fees:accepted_actual_events", "settlements_import:consolidated_exact_current_file_rows")
+# These codes are native reader outcomes, never provider text or source IDs.
+NATIVE_COST_GAPS = frozenset("""
+    historical_shipping_actual_unavailable legacy_posted_shipping_event_needs_separate_verified_journal_adapter
+    native_accepted_payment_fee_unavailable native_accepted_payment_fee_incomplete
+    native_cost_read_timeout native_cost_source_capacity native_cost_read_capacity native_cost_source_unavailable
+    native_cost_collection_denied native_cost_tenant_scope_denied native_cost_evidence_review_required
+    native_cost_source_revision_unproven native_shipping_evidence_invalid native_payment_evidence_invalid
+    native_shipping_complete_proof_missing native_payment_complete_proof_missing
+    native_state_header_unavailable native_state_revision_changed native_state_integrity_unavailable
+    native_state_manifest_capacity native_state_selected_roots_capacity native_state_packet_capacity
+    native_state_selected_pages_capacity native_state_shape_invalid native_state_entry_capacity
+    native_order_version_unproven native_order_version_changed native_order_authoritative_refresh_required
+    native_shipping_delivery_binding_incomplete native_shipping_source_review_required
+    native_shipping_confirmed_fee_mismatch native_shipping_component_set_not_certified
+    native_shipping_event_identity_ambiguous native_shipping_sealed_source_binding_invalid
+    native_shipping_order_amount_changed native_shipping_tax_components_invalid
+    native_zero_shipping_contract_journal_proof_unavailable native_shipping_journal_scope_invalid
+    native_shipping_journal_metadata_changed native_shipping_retained_rate_mismatch
+    native_shipping_journal_legs_mismatch native_shipping_multiple_accounting_authorities
+    native_shipping_journal_or_source_integrity_invalid native_payment_order_identity_changed
+    native_payment_refund_coverage_changed native_payment_pending_refund_coverage_unproven
+    native_payment_actual_statement_required native_payment_fee_vat_unverified
+    native_payment_current_order_binding_invalid native_imported_settlement_trace_missing_or_ambiguous
+    native_imported_settlement_source_or_currency_mismatch native_imported_settlement_application_binding_unproven
+    native_imported_settlement_amounts_or_identity_incomplete native_imported_settlement_economic_identity_ambiguous
+    native_imported_zero_vat_column_provenance_unavailable native_imported_settlement_gross_net_not_reconciled
+    native_imported_settlement_current_order_mismatch native_imported_settlement_refund_or_cancel_review_required
+    native_imported_settlement_trace_invalid provider_statement_fee_review_required
+    provider_statement_fee_provider_conflict provider_split_payment_review_required provider_statement_refund_alias_review
+    provider_statement_fee_currency_conflict provider_statement_fee_coverage_incomplete
+    provider_statement_fee_evidence_changed provider_statement_fee_amount_conflict provider_statement_fee_scope_limit
+    provider_statement_fee_source_invalid provider_statement_fee_source_future provider_statement_fee_order_ambiguous
+""".split())
 
 
 def number(value):
@@ -49,7 +90,81 @@ def _difference(left, right):
     return money(number(left) - number(right)) if number(left) is not None and number(right) is not None else None
 
 
-def order_facts(order, costs, settings, configs, status_category):
+def _native_gap_codes(values):
+    if not isinstance(values, (list, tuple)):
+        return ["native_cost_evidence_review_required"] if values else []
+    result = {value for value in values if isinstance(value, str) and value in NATIVE_COST_GAPS}
+    if any(not isinstance(value, str) or value not in NATIVE_COST_GAPS for value in values):
+        result.add("native_cost_evidence_review_required")
+    return sorted(result)
+
+
+def _native_cent(value):
+    # Reader financial leaves are scalar SAR values already at halala precision.
+    if isinstance(value, (dict, list, tuple)):
+        return None
+    value = number(value)
+    try:
+        return value if value is not None and value == value.quantize(Decimal(".01")) else None
+    except InvalidOperation:
+        return None
+
+
+def _native_cost_components(evidence):
+    """Consume an internal reader result; public output is an explicit allowlist.
+
+    The loader owns tenant/order/snapshot qualification. This pure consumer
+    cannot promote raw order actuals, saved revenue-only facts, or free text
+    into that proof. A component may remain usable when another native source
+    was unavailable; source coverage gaps remain separately disclosed.
+    """
+    evidence = evidence if isinstance(evidence, dict) else {}
+    revision = evidence.get("source_revision")
+    valid_revision = (isinstance(revision, dict) and type(revision.get("revision")) is int
+                      and revision["revision"] >= 0 and revision.get("status") == "active")
+    result = {"revision": revision["revision"] if valid_revision else None,
+              "source_coverage_gaps": _native_gap_codes(evidence.get("gaps")),
+              "scope": "native_historical_shipping_and_actual_payment_only"}
+    for name in ("shipping", "payment"):
+        raw = evidence.get(name)
+        raw = raw if isinstance(raw, dict) else {}
+        allowed = NATIVE_SHIPPING_SOURCES if name == "shipping" else NATIVE_PAYMENT_SOURCES
+        source = raw.get("source") if raw.get("source") in allowed else None
+        gaps = set(_native_gap_codes(raw.get("gaps")))
+        if not valid_revision:
+            gaps.add("native_cost_source_revision_unproven")
+        value = _native_cent(raw.get("amount_sar"))
+        complete = raw.get("complete") is True and source is not None and valid_revision and not gaps and value is not None
+        details = {}
+        if name == "payment":
+            net, vat = _native_cent(raw.get("fee_net_sar")), _native_cent(raw.get("fee_vat_sar"))
+            complete = complete and net is not None and vat is not None and net + vat == value
+            details = {"fee_net_sar": money(net) if complete else None, "fee_vat_sar": money(vat) if complete else None,
+                "vat_treatment": ("native_actual_statement_net_plus_explicit_vat" if source == allowed[0]
+                    else "native_imported_positive_explicit_vat_reconciled_to_gross_net" if source else None)}
+        else:
+            expense, vat, gross = (_native_cent(raw.get(key)) for key in ("expense_net_sar", "input_vat_sar", "gross_payable_sar"))
+            if source == allowed[1]:
+                complete = complete and all(v is not None and v >= 0 for v in (expense, vat, gross)) and expense == value and expense + vat == gross
+                treatment = "native_sealed_separate_input_vat"
+            else:
+                complete = (complete and value >= 0 and gross == value
+                            and raw.get("expense_net_sar") is None and raw.get("input_vat_sar") is None)
+                treatment = "native_recorded_aggregate_fee_no_separate_input_vat_assertion" if source else None
+            details = {"expense_net_sar": money(expense) if complete else None,
+                "input_vat_sar": money(vat) if complete else None, "gross_payable_sar": money(gross) if complete else None,
+                "vat_treatment": treatment}
+        if not complete:
+            gaps.add("native_" + name + ("_evidence_invalid" if raw.get("complete") is True else "_complete_proof_missing"))
+        subtotal = _native_cent(raw.get("known_subtotal_sar"))
+        result[name] = {"amount_sar": money(value) if complete else None,
+            "known_subtotal_sar": money(subtotal) if source is not None and valid_revision else None,
+            "complete": bool(complete), "source": source,
+            "proof_scope": NATIVE_COST_SCOPES.get(source), **details, "gaps": sorted(gaps)}
+    return result
+
+
+def order_facts(order, costs, settings, configs, status_category, *, native_cost_evidence=None):
     from marketing_report_costs import allocate
     from order_cost_authority import order_items
     from order_currency import order_amount_to_sar, order_total_sar
@@ -84,12 +199,28 @@ def order_facts(order, costs, settings, configs, status_category):
         shipping = None
     if fees is not None and fees < 0:
         fees = None
+    qualified = _native_cost_components(native_cost_evidence) if native_cost_evidence is not None else None
+    if qualified is not None:
+        # Public loaders always provide the reader result (or an empty mapping).
+        # None preserves arithmetic compatibility for legacy internal callers.
+        shipping = number(qualified["shipping"]["amount_sar"])
+        fees = number(qualified["payment"]["amount_sar"])
+        fee_net = number(qualified["payment"]["fee_net_sar"])
+        fee_vat = number(qualified["payment"]["fee_vat_sar"])
+        actual_fee_complete = qualified["payment"]["complete"]
     direct = {"shipping_cost_source": "saved_order_financial_fact" if shipping is not None else "historical_charge_unproven",
         "payment_fee_source": "actual_statement_net_plus_explicit_vat" if actual_fee and fees is not None else "saved_order_financial_fact" if fees is not None else "historical_charge_unproven"}
+    if qualified is not None:
+        direct = {"shipping_cost_source": qualified["shipping"]["source"] if shipping is not None else "historical_charge_unproven",
+            "payment_fee_source": qualified["payment"]["source"] if fees is not None else "historical_charge_unproven"}
     native_fact = next((value for value in (order.get("mezan_profit"), order.get("profit_facts"), order.get("profit"))
         if isinstance(value, dict) and (value.get("known") is True or value.get("profit_accounting_known") is True)
         and number(value.get("revenue_sar")) == number(revenue)), {})
     direct_opex = number(native_fact.get("direct_operating_expenses_sar")) if bound_fact and native_fact.get("direct_operating_expenses_complete") is True else None
+    if qualified is not None:
+        # This reader certifies only historical shipping/payment components.
+        # Raw order fields do not establish other direct expense coverage.
+        direct_opex = None
     if direct_opex is not None and direct_opex < 0:
         direct_opex = None
     expense_gaps = ["shared_operating_expenses_not_allocated"]
@@ -204,7 +335,9 @@ def order_facts(order, costs, settings, configs, status_category):
     if not confirmed:
         reasons.add("order_not_confirmed")
     fee_vat_gaps = set()
-    if actual_fee and fee_vat is None:
+    if qualified is not None:
+        fee_vat_gaps.update(gap for name in ("shipping", "payment") for gap in qualified[name]["gaps"])
+    elif actual_fee and fee_vat is None:
         fee_vat_gaps.add("actual_payment_fee_vat_missing")
     elif actual_fee and fee_vat < 0:
         fee_vat_gaps.add("actual_payment_fee_vat_invalid")
@@ -231,6 +364,7 @@ def order_facts(order, costs, settings, configs, status_category):
         "margin_missing_data": sorted(reasons - {"direct_operating_expense_coverage_unproven"}),
         "expense_coverage_gaps": expense_gaps,
         "complete": before is not None, "missing_data": sorted(reasons),
+        **({"cost_component_provenance": qualified} if qualified is not None else {}),
         "source_updated_at": order.get("updated_at") or order.get("last_salla_direct_sync_at"),
         "sources": {"sales": "unified_orders:order_total_sar:explicit_order_fx",
             "product_cost": "order_cost_authority:historical_snapshots_or_verified_actual_or_approved_correction",

@@ -76,6 +76,8 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/mezan_mcp/google_ads.py",
         "backend/mezan_mcp/ai_team.py",
         "backend/operational_finance_native_export.py",
+        "backend/operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_export.py",
         "backend/operational_inventory_projection.py",
         "backend/ai_management_routes.py",
         "backend/mezan_ai_team_runtime.py",
@@ -91,6 +93,13 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/tests/test_mezan_ai_team_worker_hook.py",
         "backend/tests/test_web_page_catalog_security.py",
         "backend/tests/test_review_acceptance_requirements.py",
+        "backend/mezan_mcp/ai_executive.py",
+        "backend/mezan_mcp/ads_order_cost_evidence.py",
+        "backend/mezan_ai_ads_budget_evidence.py",
+        "backend/tests/test_mezan_mcp_ai_executive.py",
+        "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
+        "backend/tests/test_mezan_mcp_order_cost_components.py",
+        "backend/tests/test_mezan_ai_ads_budget_evidence.py",
         "scripts/run_review_v2_acceptance.py",
         ".github/workflows/mezan-mcp-gateway-tests.yml",
         ".github/workflows/amasi-ai-management.yml",
@@ -100,7 +109,7 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
     paths.extend(
         "docs/operations/AMASI-AI-MANAGEMENT-20261226/" + name
         for name in ("STATUS.json", "PROJECT-SPEC.ar.md", "README.md",
-                     "LIVE-READ-ACCEPTANCE.json", "REQUIREMENTS.md", "DEPENDENCIES.md")
+                     "LIVE-READ-ACCEPTANCE.json", "REQUIREMENTS.md", "DEPENDENCIES.md", "CI-BASELINE.md")
     )
     assert load_profile().validate_extra_paths(paths, task_env()) == tuple(paths)
 

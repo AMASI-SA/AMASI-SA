@@ -344,3 +344,45 @@ async def test_saved_hourly_native_mongo_projection_and_tenant_isolation():
     finally:
         await client.drop_database(name)
         client.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("missing", [False, True])
+async def test_fresh_older_hour_cannot_hide_a_stale_or_missing_current_observation(missing):
+    rows = hours()
+    if missing:
+        rows[-1].pop("observed_at")
+    else:
+        rows[-1]["observed_at"] = (NOW - timedelta(hours=1)).isoformat()
+    result = await budget_monitor(DB(mezan_integration_accounts_v2=[account()], mezan_ads_platform_hourly_v2=rows),
+        "owner", PERIOD, scopes=SCOPES)
+    assert result["total_spend_sar"] is None and result["remaining_sar"] is None
+    assert result["known_subtotal_sar"] == 700
+    assert "source_stale_or_timestamp_missing" in result["platforms"][2]["accounts"][0]["gaps"]
+
+
+@pytest.mark.asyncio
+async def test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts():
+    uri = os.environ.get("GOOGLE_ADS_TEST_MONGO_URI")
+    if not uri:
+        pytest.skip("disposable local Mongo replica set not configured")
+    assert "127.0.0.1" in uri or "localhost" in uri
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)
+    name = "mezan_ads_bson_hours_" + uuid4().hex
+    db = client[name]
+    try:
+        await db.mezan_integration_accounts_v2.insert_one(account("snapchat_ads"))
+        rows = [{**row, "provider": "snapchat_ads", "hour_start_utc": datetime.fromisoformat(row["hour_start_utc"]),
+            "observed_at": NOW, "updated_at": NOW, "currency": "SAR", "entity_type": "ad_account", "external_id": "a",
+            "action_report_time": "conversion", "attribution_key": SNAP_ATTRIBUTION_KEY,
+            "coverage": {"status": "complete"}} for row in hours()]
+        await db.mezan_snapchat_hourly_facts_v2.insert_many(rows)
+        before = await db.mezan_snapchat_hourly_facts_v2.find().sort("_id", 1).to_list(None)
+        result = await budget_monitor(DecisionDatabase(db, "owner"), "owner", PERIOD, scopes=SCOPES)
+        assert result["total_spend_sar"] == 700 and result["complete"] is True, result["platforms"][0]["accounts"]
+        assert await db.mezan_snapchat_hourly_facts_v2.find().sort("_id", 1).to_list(None) == before
+    finally:
+        await client.drop_database(name)
+        client.close()

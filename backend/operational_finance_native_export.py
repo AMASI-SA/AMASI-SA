@@ -97,7 +97,8 @@ async def publish_capture(db,capture):
 
     This transaction writes only the existing disposable finance model. A
     later financial revision is harmless: read_ready immediately marks this
-    tagged copy stale. A newer ready revision or post-capture generation wins.
+    tagged copy stale. A newer ready revision or post-capture producer wins.
+    The same revision may repair stale producer bindings/native generation.
     """
     from mezan_mcp import finance_read as reads
     import operational_finance_read_model as model
@@ -123,11 +124,23 @@ async def publish_capture(db,capture):
         if actual!=source:
             return 'source_changed'
         # Do not acquire or clear a finance build lease. A report begun before
-        # an existing successful publication cannot replace that generation.
+        # a later producer/publication cannot replace it, even after its lease
+        # expires. Native generation repair must not require a financial write.
+        ready_revision={'$ifNull':['$ready_revision',-1]}
+        same_revision_repair={'$and':[
+            {'$eq':[ready_revision,revision]},
+            {'$or':[
+                {'$ne':[{'$ifNull':['$schema',None]},model.SCHEMA]},
+                {'$ne':[{'$ifNull':['$producer_release_id',None]},capture.release['release_id']]},
+                {'$ne':[{'$ifNull':['$producer_source_sha',None]},capture.release['source_git_sha']]},
+                {'$ne':[{'$ifNull':['$native_report_generation',None]},capture.generation]},
+            ]},
+        ]}
         query={'_id':owner,'owner_id':owner,'$expr':{'$and':[
             {'$lte':[{'$ifNull':['$lease_until','$$NOW']},'$$NOW']},
             {'$lte':[{'$ifNull':['$updated_at',capture.started_at]},capture.started_at]},
-            {'$lt':[{'$ifNull':['$ready_revision',-1]},revision]},
+            {'$lte':[{'$ifNull':['$attempted_at',capture.started_at]},capture.started_at]},
+            {'$or':[{'$lt':[ready_revision,revision]},same_revision_repair]},
         ]}}
         existing=await db[model.COLLECTION].find_one({'_id':owner,'owner_id':owner},{'_id':1},session=session,max_time_ms=2000)
         if existing is None:

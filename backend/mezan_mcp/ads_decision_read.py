@@ -101,6 +101,12 @@ def public_period(period):
     return {"from": period["start"].isoformat(), "to_exclusive": period["end"].isoformat(), "timezone": "Asia/Riyadh"}
 
 
+def facts_in_period(facts, period):
+    # load_facts supplies the exact validated, timezone-aware creation instant.
+    return [fact for fact in facts if fact.get("order_created_at") and
+            period["start"] <= datetime.fromisoformat(fact["order_created_at"]) < period["end"]]
+
+
 def product_rows(facts, args, products):
     normalized = dict(args)
     aliases = {str(product[key]) for product in products for key in ("salla_product_id", "mezan_product_id", "id") if product.get(key)}
@@ -144,12 +150,16 @@ async def invoke(raw_db, name, principal, arguments):
     owner = await finance_read.authorize(raw_db, principal, deadline=deadline)
     release = finance_read.release_identity()
     period = period_for(arguments)
+    executive = name == "mezan_ai_executive_dashboard"
+    previous = (period_for({"period": "custom", "from_date": arguments["comparison_from_date"],
+        "to_date": arguments["comparison_to_date"]}) if arguments.get("comparison_from_date") and arguments.get("comparison_to_date")
+        else previous_period(period)) if arguments.get("compare_previous") else None
     from .ads_decision_marketing import budget_monitor, campaign_profitability
     from .ads_decision_reports import business_profitability, inventory_availability, dashboard
     async with asyncio.timeout(15):
         async with await raw_db.client.start_session() as session:
             async with session.start_transaction(read_concern=ReadConcern("snapshot")):
-                db = DecisionDatabase(raw_db, owner, session=session, deadline=deadline)
+                db = DecisionDatabase(raw_db, owner, session=session, deadline=deadline, release=release)
                 result = {"read_only": True, "currency": "SAR", "period": public_period(period), "release": release,
                     "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
                     "unknown_is_zero": False, "generated_at": datetime.now(timezone.utc).isoformat()}
@@ -160,7 +170,14 @@ async def invoke(raw_db, name, principal, arguments):
                     selected = await catalogue(db, owner, arguments) if product_tool else []
                     limit = arguments.get("limit", 10)
                     more, products = len(selected) > limit, selected[:limit]
-                    facts, issues = await load_facts(db, owner, period, arguments, products=products if product_tool else None)
+                    if executive:
+                        from .ai_executive import build as executive_summary, required_periods
+                        windows = [*required_periods(period["now"]).values(), period, *([previous] if previous else [])]
+                        union = {**period, "_source_windows": windows}
+                        all_facts, issues = await load_facts(db, owner, union)
+                        facts = facts_in_period(all_facts, period)
+                    else:
+                        facts, issues = await load_facts(db, owner, period, arguments, products=products if product_tool else None)
                     if name == "mezan_order_profitability":
                         if not facts:
                             fail("order_not_found", 404)
@@ -179,11 +196,16 @@ async def invoke(raw_db, name, principal, arguments):
                         result.update(await inventory_availability(raw_db, db, owner, principal, arguments, period, products, facts))
                         result["next_offset"] = arguments.get("offset", 0) + limit if more else None
                     else:
-                        result.update(await dashboard(raw_db, db, owner, principal, arguments, period, facts))
+                        selected_dashboard = await dashboard(raw_db, db, owner, principal, arguments, period, facts)
+                        result.update(selected_dashboard)
+                        if executive:
+                            result.update(await executive_summary(db, owner, principal, facts=all_facts, source_gaps=issues,
+                                clock=period["now"], release=release, selected_dashboard=selected_dashboard))
                     if arguments.get("compare_previous"):
-                        previous = period_for({"period": "custom", "from_date": arguments["comparison_from_date"],
-                            "to_date": arguments["comparison_to_date"]}) if arguments.get("comparison_from_date") and arguments.get("comparison_to_date") else previous_period(period)
-                        old, old_issues = await load_facts(db, owner, previous, arguments, products=products if product_tool else None)
+                        if executive:
+                            old, old_issues = facts_in_period(all_facts, previous), issues
+                        else:
+                            old, old_issues = await load_facts(db, owner, previous, arguments, products=products if product_tool else None)
                         result["comparison"] = {"period": public_period(previous), "confirmed_orders": sum(f["confirmed"] for f in old),
                             "confirmed_sales_sar": total([f for f in old if f["confirmed"]], "revenue_sar"),
                             "products": product_summary(old, arguments)[:limit] if product_tool or name == "mezan_ads_decision_dashboard" else [],

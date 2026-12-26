@@ -287,7 +287,8 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
                     closed_known += amount * rate
                     closed_hours += 1
             last = max(stamps) if stamps else None
-            if last is None or not timedelta(minutes=-5) <= now - last <= timedelta(seconds=MAX_SOURCE_AGE):
+            if len(stamps) != len(known) or not stamps or any(
+                    not timedelta(minutes=-5) <= now - stamp <= timedelta(seconds=MAX_SOURCE_AGE) for stamp in stamps):
                 gaps.append("source_stale_or_timestamp_missing")
             complete = bool(required) and not gaps
             part = {"platform": platform, "account_id": aid, "currency": account.get("currency"),
@@ -404,9 +405,10 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
         if (platform, aid) in duplicates:
             gaps.append("account_identity_ambiguous")
         latest = max(stamps) if stamps else None
-        if latest is None:
+        if latest is None or len(stamps) != len(required):
             gaps.append("source_timestamp_missing")
-        elif end >= now and not timedelta(minutes=-5) <= now - latest <= timedelta(seconds=MAX_SOURCE_AGE):
+        if any(stamp > now + timedelta(minutes=5) for stamp in stamps) or (end >= now and any(
+                not timedelta(minutes=-5) <= now - stamp <= timedelta(seconds=MAX_SOURCE_AGE) for stamp in stamps)):
             gaps.append("source_stale_or_timestamp_missing")
         complete = bool(required) and not gaps
         amount = _money(sum(known, Decimal(0))) if known else None
@@ -524,8 +526,10 @@ def _performance_summary(key, rows, account, period):
     spend_parts = [(_number(row.get("spend_native")) * row["_rate"]
                    if _number(row.get("spend_native")) is not None and row.get("_rate") is not None else None) for row in rows]
     spend = _sum_optional(spend_parts) if not gaps else None
-    last = max((stamp for row in rows if (stamp := _source_time(row)) is not None), default=None)
-    if min(end, now) == now and (last is None or now - last > timedelta(seconds=MAX_SOURCE_AGE)):
+    stamps = [_source_time(row) for row in rows]
+    last = max((stamp for stamp in stamps if stamp is not None), default=None)
+    if any(stamp is None or stamp > now + timedelta(minutes=5) or
+           (min(end, now) == now and now - stamp > timedelta(seconds=MAX_SOURCE_AGE)) for stamp in stamps) or not stamps:
         gaps.append("source_stale_or_timestamp_missing")
         spend = None
     def metric(field):

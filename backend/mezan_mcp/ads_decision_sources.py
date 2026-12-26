@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import time
 
 from bson import BSON
+from bson.codec_options import CodecOptions
 from fastapi import HTTPException
 
 MAX_BYTES = 16 * 1024 * 1024
@@ -32,8 +33,14 @@ def fail(code, status=503):
 
 class DecisionDatabase:
     """Positive collection and tenant allowlist, byte/row/time bounds and read stages only."""
-    def __init__(self, db, owner, *, session=None, deadline=None):
+    def __init__(self, db, owner, *, session=None, deadline=None, release=None):
+        options = getattr(db, "codec_options", None)
+        if isinstance(options, CodecOptions):
+            # BSON datetime values always encode UTC instants. Decode them as
+            # aware values while retaining strict checks on text/caller clocks.
+            db = db.with_options(codec_options=options.with_options(tz_aware=True, tzinfo=timezone.utc))
         self._db, self.owner, self.session = db, owner, session
+        self.release = deepcopy(release)
         self.deadline = deadline or time.monotonic() + MAX_SECONDS
         self.bytes = self.rows = 0
         self.evidence = {}
@@ -45,9 +52,10 @@ class DecisionDatabase:
 
     def __getitem__(self, name):
         from .ads_decision_marketing import COLLECTION_PROJECTIONS
-        if name not in NATIVE_COLLECTIONS and name not in COLLECTION_PROJECTIONS:
+        from .ai_executive import SAVED_PROJECTIONS
+        if name not in NATIVE_COLLECTIONS and name not in COLLECTION_PROJECTIONS and name not in SAVED_PROJECTIONS:
             fail("collection_denied", 403)
-        return DecisionCollection(self, name, COLLECTION_PROJECTIONS.get(name))
+        return DecisionCollection(self, name, SAVED_PROJECTIONS.get(name, COLLECTION_PROJECTIONS.get(name)))
 
     def remaining_ms(self):
         remaining = self.deadline - time.monotonic()
@@ -58,8 +66,7 @@ class DecisionDatabase:
     def consume(self, name, rows):
         self.rows += len(rows)
         self.bytes += sum(len(BSON.encode(row)) for row in rows)
-        if self.rows > MAX_ROWS or self.bytes > MAX_BYTES:
-            fail("source_capacity")
+        self.check_capacity(0, 0)
         evidence = self.evidence.setdefault(name, {"source": name, "records_read": 0,
             "last_source_update": None, "read_at": datetime.now(timezone.utc).isoformat(),
             "freshness_basis": "saved_native_evidence_not_live_provider"})
@@ -68,6 +75,12 @@ class DecisionDatabase:
                  ("updated_at", "observed_at", "last_synced_at", "source_updated_at") if row.get(field)]
         if dates:
             evidence["last_source_update"] = max([evidence["last_source_update"] or "", *dates])
+
+    def check_capacity(self, projected_bytes, projected_rows):
+        """Preflight a bounded child read without billing or reserving it."""
+        if (type(projected_bytes) is not int or projected_bytes < 0 or type(projected_rows) is not int or projected_rows < 0
+                or self.rows + projected_rows > MAX_ROWS or self.bytes + projected_bytes > MAX_BYTES):
+            fail("source_capacity")
 
 
 class DecisionCursor:
@@ -136,7 +149,12 @@ class DecisionCollection:
 
     def _query(self, query):
         # Internal callers cannot drop or replace the bound owner constraint.
-        if not isinstance(query, dict) or query.get("user_id") != self.parent.owner:
+        from .ai_executive import OWNER_DOCUMENTS
+        if self.name in OWNER_DOCUMENTS:
+            allowed = isinstance(query, dict) and query.get("_id") == self.parent.owner and query.get("owner_id") == self.parent.owner
+        else:
+            allowed = isinstance(query, dict) and query.get("user_id") == self.parent.owner
+        if not allowed:
             fail("tenant_query_denied", 403)
 
     def find(self, query, projection=None, **kwargs):
@@ -165,7 +183,7 @@ class DecisionCollection:
         return DecisionCursor(self.parent, self.name, cursor)
 
 
-ORDER_FIELDS = "user_id order_number order_id salla_order_id created_at_utc order_created_at source_created_at order_date order_status payment_method payment_status payment_verified payment_fee_status actual_payment_fee actual_refund_amount actual_partial_refund_amount pending_refund_amount shipping_company shipping_cost shipping_city customer_shipping_amount subtotal discount tax total_amount currency original_currency original_total_amount exchange_rate_to_sar total_amount_sar accounting_currency currency_conversion_status currency_conversion_source products items mezan_profit profit_facts profit updated_at last_salla_direct_sync_at g47_salla_snapshot".split()
+ORDER_FIELDS = "user_id order_number order_id salla_order_id created_at_utc order_created_at source_created_at order_date order_date_raw order_status payment_method payment_status payment_verified payment_fee_status actual_payment_fee actual_refund_amount actual_partial_refund_amount pending_refund_amount shipping_company shipping_cost shipping_city customer_shipping_amount subtotal discount tax total_amount currency original_currency original_total_amount exchange_rate_to_sar total_amount_sar accounting_currency currency_conversion_status currency_conversion_source products items mezan_profit profit_facts profit updated_at last_salla_direct_sync_at g47_salla_snapshot".split()
 ORDER_PROJECTION = {"_id": 0, **{key: 1 for key in ORDER_FIELDS}, "actual_payment_vat": 1,
     **{"raw_by_source.salla_direct." + key: 1 for key in (
         "id", "reference_id", "currency", "amounts.total", "amounts.tax", "amounts.shipping", "amounts.discount",
@@ -197,6 +215,8 @@ async def load_facts(db, owner, period, arguments=None, products=None):
     from awaiting_payment_eligibility import financial_cohort_eligibility
     from .ads_decision_profit import order_facts
     from operational_payment_evidence import _instant
+    from .ads_order_cost_evidence import IMPORT_ORDER_FIELDS, load_native_order_cost_evidence
+    from mezan_attribution_order_ledger import _order_key
 
     arguments = arguments or {}
     settings = await db["settings"].find_one({"user_id": owner}, {"_id": 0, "shipping_companies": 1, "payment_methods": 1}) or {}
@@ -207,8 +227,37 @@ async def load_facts(db, owner, period, arguments=None, products=None):
         name = str(row.get("name") or "").strip().strip("'\"")
         if name:
             configs[name] = configs[name.lower()] = row
-    query = {"user_id": owner, "order_date": {"$gte": (period["start"].date() - timedelta(days=1)).isoformat(),
-        "$lt": (period["end"].date() + timedelta(days=1)).isoformat()}}
+    bounds = sorted({(window["start"], window["end"]) for window in (period.get("_source_windows") or [period])})
+    merged = []
+    for start, end in bounds:
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    windows = [{"start": start, "end": end} for start, end in merged]
+    date_queries = [{"order_date": {"$gte": (window["start"].date() - timedelta(days=1)).isoformat(),
+        "$lt": (window["end"].date() + timedelta(days=1)).isoformat()}} for window in windows]
+    # First-writer merge rules can retain an older, well-formed index date
+    # after Salla supplies the actual creation instant. Query those timestamp
+    # candidates too, once; exact UTC filtering below remains authoritative.
+    for window in windows:
+        for field in ("created_at_utc", "order_created_at", "source_created_at", "order_date_raw",
+                      "raw_by_source.salla_direct.date", "raw_by_source.salla_direct.date.date",
+                      "raw_by_source.salla_direct.created_at", "raw_by_source.salla_direct.created_at.date"):
+            date_queries.extend([
+                {field: {"$gte": window["start"].astimezone(timezone.utc), "$lt": window["end"].astimezone(timezone.utc)}},
+                {field: {"$gte": (window["start"].date() - timedelta(days=1)).isoformat(),
+                         "$lt": (window["end"].date() + timedelta(days=1)).isoformat()}},
+            ])
+    # Native Salla normalization permits absent dates and marks guessed dates.
+    # Include those records under the same bounds, then use their authoritative
+    # creation instant below. Otherwise an empty indexed page can falsely prove
+    # zero sales while real completed orders have no usable index date.
+    date_queries.extend([
+        {"order_date": {"$not": {"$regex": r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}}},
+        {"order_date_inferred": True},
+    ])
+    query = {"user_id": owner, "$or": date_queries}
     if arguments.get("order_number"):
         query = {"user_id": owner, "order_number": arguments["order_number"]}
     if products is not None:
@@ -217,13 +266,19 @@ async def load_facts(db, owner, period, arguments=None, products=None):
         conditions = [{"products." + key: {"$in": sorted(identities)}} for key in ("product_id", "parent_product_id", "salla_product_id")]
         conditions += [{"products.sku": {"$in": sorted(skus)}}, {"items.sku": {"$in": sorted(skus)}}]
         conditions += [{"items." + key: {"$in": sorted(identities)}} for key in ("product_id", "parent_product_id", "salla_product_id")]
-        query["$or"] = conditions
-    cursor = db["unified_orders"].find(query, ORDER_PROJECTION).sort("order_number", 1)
+        if "$or" in query:
+            query["$and"] = [{"$or": query.pop("$or")}, {"$or": conditions}]
+        else:
+            query["$or"] = conditions
+    projection = {**ORDER_PROJECTION, **dict.fromkeys(IMPORT_ORDER_FIELDS, 1)}
+    cursor = db["unified_orders"].find(query, projection).sort("order_number", 1)
     facts, batch, issues, seen, created_instants = [], [], set(), set(), {}
     async def prepare(rows):
         # The currency hydrator intentionally discards raw input. Keep the
         # narrow original projection for VAT/shipping and payment eligibility.
         originals = {str(row.get("order_number") or ""): row for row in rows}
+        native_components = await load_native_order_cost_evidence(db._db, owner, rows, session=db.session,
+            expected_state=None, deadline=db.deadline, shared_budget=db)
         orders = hydrate_order_currency_fields(deepcopy(rows))
         for order in orders:
             original = originals[str(order.get("order_number") or "")]
@@ -241,12 +296,13 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             costs = [resolve_order_line_cost(item, order_number=number, product_id=item.get("parent_product_id") or item.get("product_id"),
                 catalog_cost={"historical_cost_verified": False, "calculation_cost_available": False,
                     "missing_cost_reasons": ["historical_cost_snapshot_missing"]}, authority=authority) for item in order_items(order)]
-            facts.append({**order_facts(order, costs, settings, configs, category),
+            evidence = native_components["orders"].get(_order_key(originals[number])) or {}
+            facts.append({**order_facts(order, costs, settings, configs, category, native_cost_evidence=evidence),
                 "order_created_at": created_instants.get(number)})
     async for order in cursor:
         raw = (order.get("raw_by_source") or {}).get("salla_direct") or {}
         instant = next((order.get(key) for key in ("created_at_utc", "order_created_at", "source_created_at") if order.get(key)), None)
-        instant = instant or raw.get("date") or raw.get("created_at")
+        instant = instant or raw.get("date") or raw.get("created_at") or order.get("order_date_raw")
         try:
             created = _instant(instant)
             if created is None:
@@ -256,7 +312,7 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             if arguments.get("order_number"):
                 batch.append(order)
             continue
-        if not arguments.get("order_number") and not period["start"] <= created < period["end"]:
+        if not arguments.get("order_number") and not any(window["start"] <= created < window["end"] for window in windows):
             continue
         created_instants[str(order.get("order_number") or "")] = created.isoformat()
         batch.append(order)

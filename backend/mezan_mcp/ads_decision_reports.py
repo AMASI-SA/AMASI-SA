@@ -223,6 +223,7 @@ async def inventory_availability(raw_db, db, owner, principal, arguments, period
 
 
 async def dashboard(raw_db, db, owner, principal, arguments, period, facts):
+    from fastapi import HTTPException
     from .ads_decision_marketing import budget_monitor, campaign_profitability
     rows = product_summary(facts, {})
     campaigns = await campaign_profitability(db, owner, period, facts, arguments=arguments, scopes=principal.scopes)
@@ -231,7 +232,18 @@ async def dashboard(raw_db, db, owner, principal, arguments, period, facts):
     wanted = sorted({row["product_id"] for row in best} | {product["product_id"] for row in campaigns.get("items", [])
         if row.get("eligible_to_scale") for product in row.get("purchased_products") or [] if product.get("product_id")})
     products = (await catalogue(db, owner, {"_product_ids": wanted, "limit": 25}))[:25] if wanted else []
-    inventory = await inventory_availability(raw_db, db, owner, principal, arguments, period, products, facts)
+    try:
+        inventory = await inventory_availability(raw_db, db, owner, principal, arguments, period, products, facts)
+    except HTTPException as error:
+        code = error.detail.get("code") if isinstance(error.detail, dict) else None
+        if not ((error.status_code == 403 and code == "finance_mcp_inventory_disabled") or (error.status_code in {409, 503} and code in {
+            "finance_mcp_inventory_snapshot_not_ready", "finance_mcp_inventory_generation_changed",
+            "finance_mcp_inventory_source_capacity", "finance_mcp_inventory_snapshot_capacity",
+            "finance_mcp_decision_inventory_page_capacity", "finance_mcp_decision_inventory_snapshot_incomplete",
+        })):
+            raise
+        inventory = {"read_only": True, "snapshot_complete": False, "complete": False,
+            "items": [], "availability_proven": False, "missing_data": [code]}
     budget = await budget_monitor(db, owner, period, scopes=principal.scopes)
     return {"most_profitable_products": best,
         "loss_making_products": sorted([r for r in known if r["profit_before_ads_sar"] < 0], key=lambda r: r["profit_before_ads_sar"])[:5],

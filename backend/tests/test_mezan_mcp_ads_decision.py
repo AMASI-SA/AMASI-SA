@@ -268,8 +268,10 @@ async def test_product_tool_real_cost_authority_and_no_source_writes(h):
     payload = response["result"]["structuredContent"]
     assert len(payload["items"]) == 1
     row = payload["items"][0]
-    assert row["profit_before_ads_sar"] == 98
-    assert row["break_even_cpa_sar"] == 98
+    assert row["product_cost_sar"] == 90
+    assert row["profit_before_ads_sar"] is None
+    assert row["break_even_cpa_sar"] is None
+    assert row["order_margin_before_shared_operating_expenses_sar"] is None
     assert payload["read_only"] is True and payload["source_consistency"].startswith("native_mongo_read_only_snapshot")
     assert "private person" not in str(payload) and "0551234567" not in str(payload)
     assert sorted(await h.db.list_collection_names()) == before
@@ -335,4 +337,135 @@ async def test_validated_raw_salla_creation_time_survives_hydration_for_period_p
         decision.period_for({"from_date": "2026-12-02", "to_date": "2026-12-02"}))
     assert len(facts) == 1 and not issues
     assert datetime.fromisoformat(facts[0]["order_created_at"]) == datetime(2026, 12, 2, 10, tzinfo=timezone.utc)
+    assert await records(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("inventory_enabled", [False, True])
+async def test_executive_public_tool_uses_one_order_scan_for_all_periods_and_keeps_stock_gaps(h, monkeypatch, inventory_enabled):
+    import httpx
+    from motor.motor_asyncio import AsyncIOMotorCollection
+    from tests.test_mezan_mcp_finance_read import records
+    owner = h.identity.tenant_id
+    clock = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+    period_for = decision.period_for
+    monkeypatch.setattr(decision, "period_for", lambda args, now=None: period_for(args, now or clock))
+    monkeypatch.setenv("MEZAN_MCP_INVENTORY_READ_ENABLED", str(inventory_enabled).lower())
+    await h.db.unified_orders.insert_many([
+        source_order(user_id=owner, order_number="today", order_id="native-today", order_date="2026-12-26", created_at_utc="2026-12-25T21:00:00Z"),
+        source_order(user_id=owner, order_number="yesterday", order_id="native-yesterday", order_date="2026-12-25", created_at_utc="2026-12-25T20:59:00Z", total_amount=230, total_amount_sar=230, tax=30),
+        source_order(user_id=owner, order_number="earlier", order_id="native-earlier", order_date="2026-12-01", created_at_utc="2026-12-01T10:00:00Z", total_amount=115, total_amount_sar=115, tax=15),
+        source_order(user_id=owner, order_number="outside", order_id="native-outside", order_date="2026-11-30", created_at_utc="2026-11-30T18:00:00Z", total_amount=999, total_amount_sar=999),
+    ])
+    before = await records(h.db)
+    find = AsyncIOMotorCollection.find
+    scans = []
+    def tracked_find(collection, *args, **kwargs):
+        if collection.name == "unified_orders" and collection.database.name == h.db.name:
+            scans.append(args[0])
+        return find(collection, *args, **kwargs)
+    monkeypatch.setattr(AsyncIOMotorCollection, "find", tracked_find)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as client:
+        result = (await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"}, json={
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                "name": "mezan_ai_executive_dashboard", "arguments": {},
+            },
+        })).json()["result"]
+    assert result["isError"] is False, result
+    payload = result["structuredContent"]
+    assert len(scans) == 1
+    assert payload["financials"]["today"]["confirmed_sales_sar"] == 345
+    assert payload["financials"]["yesterday"]["confirmed_sales_sar"] == 230
+    assert payload["financials"]["month_to_date"]["confirmed_sales_sar"] == 690
+    assert payload["financials"]["month_to_date"]["confirmed_orders"] == 3
+    assert payload["financials"]["month_to_date"]["net_profit_sar"] is None
+    assert payload["inventory"]["snapshot_complete"] is False
+    assert payload["scale_eligible_campaigns"] == []
+    assert payload["data_completeness"]["complete"] is False
+    assert payload["read_only"] is True and payload["provider_writes"] is False
+    monkeypatch.setattr(AsyncIOMotorCollection, "find", find)
+    assert await records(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("index_date", [{}, {"order_date": None}, {"order_date": "invalid"},
+    {"order_date": "2026-01-01", "order_date_inferred": True},
+    {"order_date": "2026-01-01", "order_date_inferred": False}])
+async def test_missing_or_guessed_index_date_cannot_certify_zero_sales(h, monkeypatch, index_date):
+    import httpx
+    from tests.test_mezan_mcp_finance_read import records
+    clock = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+    period_for = decision.period_for
+    monkeypatch.setattr(decision, "period_for", lambda args, now=None: period_for(args, now or clock))
+    await h.db.unified_orders.insert_one(source_order(user_id=h.identity.tenant_id,
+        created_at_utc="2026-12-26T10:00:00Z", **index_date))
+    before = await records(h.db)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as client:
+        result = (await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"}, json={
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                "name": "mezan_ai_executive_dashboard", "arguments": {},
+            },
+        })).json()["result"]
+    assert result["isError"] is False, result
+    today = result["structuredContent"]["financials"]["today"]
+    assert today["confirmed_sales_sar"] == 345 and today["confirmed_orders"] == 1
+    assert today["cohort_complete"] is True
+    assert await records(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("created", [datetime(2026, 12, 26, 10, tzinfo=timezone.utc),
+    {"date": "2026-12-26 13:00:00", "timezone": "Asia/Riyadh"}])
+async def test_native_bson_and_salla_timezone_creation_find_orders_with_older_index_date(h, created):
+    from mezan_mcp.ads_decision_sources import DecisionDatabase, load_facts
+    owner = h.identity.tenant_id
+    native_time = created if isinstance(created, datetime) else None
+    await h.db.unified_orders.insert_one(source_order(user_id=owner, order_date="2026-01-01",
+        created_at_utc=native_time, raw_by_source={"salla_direct": {"date": created}}))
+    facts, issues = await load_facts(DecisionDatabase(h.db, owner), owner,
+        decision.period_for({"from_date": "2026-12-26", "to_date": "2026-12-26"}))
+    assert len(facts) == 1 and not issues
+    assert datetime.fromisoformat(facts[0]["order_created_at"]) == datetime(2026, 12, 26, 10, tzinfo=timezone.utc)
+
+
+@pytest.mark.asyncio
+async def test_public_order_margin_uses_native_confirmed_shipping_and_accepted_fee_proof(h, monkeypatch):
+    import json
+    import httpx
+    from copy import deepcopy
+    from mezan_mcp.security import Principal
+    from order_cost_authority import line_fingerprint
+    from tests.test_mezan_mcp_ads_order_cost_evidence import native_state, current_order
+    from tests.test_mezan_mcp_finance_read import records
+    state = native_state()
+    owner = state["owner_id"]
+    await h.db.users.insert_one({"id": owner, "role": "owner"})
+    await h.db.operational_balance_states_v1.insert_one(state)
+    binding = {**h.binding, "tenant_id": owner, "actor_id": owner}
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps(binding))
+    h.identity = Principal(h.identity.subject, owner, h.identity.scopes)
+    order = current_order()
+    order.update(payment_status="paid", paid_amount=100, remaining_amount=0, payment_verified=True,
+        products=[{"id": "native-line", "product_id": "p1", "sku": "AMS10011", "quantity": 1, "total_price": 100}])
+    await h.db.unified_orders.insert_one(deepcopy(order))
+    item = order["products"][0]
+    cost = {**costs()[0], "line_total": 40, "base_total": 40, "product_components_total": 0, "selected_options_total": 0}
+    await h.db.mezan_order_item_cost_snapshots_v2.insert_one({"user_id": owner, "order_number": order["order_number"],
+        "order_item_id": item["id"], "product_id": item["product_id"], "quantity": 1,
+        "line_fingerprint": line_fingerprint(item), "cost": cost})
+    before = await records(h.db)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as client:
+        result = (await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"}, json={
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                "name": "mezan_order_profitability", "arguments": {"order_number": order["order_number"]},
+            },
+        })).json()["result"]
+    assert result["isError"] is False, result
+    payload = result["structuredContent"]
+    assert payload["shipping_cost_sar"] == 12
+    assert payload["payment_fee_net_sar"] == 7 and payload["payment_fee_vat_sar"] == 1.05
+    assert payload["payment_fees_sar"] == 8.05
+    assert payload["order_margin_before_shared_operating_expenses_sar"] == 39.95
+    assert payload["profit_before_ads_sar"] is None and payload["complete"] is False
+    assert payload["products"][0]["native_order_margin_complete"] is True
     assert await records(h.db) == before

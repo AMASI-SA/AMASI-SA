@@ -26,14 +26,17 @@
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
         "postdeploy exact live release and native-report export acceptance",
-        "large revisions wait for ordinary successful native report export; no heavy work enqueued by MCP"
+        "large revisions wait for ordinary successful native report export; no heavy work enqueued by MCP",
+        "same-revision native export repair verified19 cases; per-order derived cache25 cases verified, actual capture/publish/reader bridge next"
       ]
     },
     "profitability_and_campaigns": {
-      "state": "LOCAL_MCP_VERIFIED_READ_ONLY",
-      "tests": "root63 financial/marketing/inventory tests after VAT and scoped margin integration; root84 platform/Google diagnostic tests; no production financial match claimed",
+      "state": "NATIVE_ORDER_CHARGE_PROOF_AND_EXECUTIVE_LOCAL_VERIFIED;LARGE_ORDER_EXPORT_IN_PROGRESS",
+      "tests": "root165 order/financial/executive/native-proof/consumer cases; root43 marketing/budget-collector cases; earlier400 CI contracts on21, suites overlap; no live financial match claimed",
       "open": [
-        "historical actual cost/direct expense coverage may be missing: profit and CPA remain null",
+        "qualified native shipping, accepted statements and current-file fees used; legacy revenue-only charge facts never certify actual MCP costs",
+        "native roots above2MiB need compact per-order export from ordinary successful native report; exporter25 tests verified, integration bridge next",
+        "direct/shared expense coverage may be missing: strict profit and CPA remain null; separately named native order margin may be known",
         "full nine-product financial-screen and real-order acceptance after approved publication"
       ]
     },
@@ -43,6 +46,7 @@
       "open": [
         "all AI_ADS_AUTHORITY_FENCE_VERSION platform flags intentionally unset",
         "owner activation and trusted complete spend/commitment proof not enabled",
+        "real bounded collector passed21 cases but returns evidence=None: native commitment and monetary reporting-lag proof still absent",
         "no guaranteed cap or actual campaign execution claimed"
       ]
     },
@@ -122,10 +126,24 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Push merged WIP checkpoint and run exact-source CI including frozen-lock frontend build/security. Continue bounded native historical shipping evidence and executive dashboard gaps. Do not enable spending or publish.",
+  "next_safe_action": "Checkpoint native charge and executive integration; complete/publish derived order-charge cache only after ordinary native report ready, then wire selected-page fallback with caller release and shared budgets. Continue exact CI; no spending enablement or publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "6d529472b5f3293143b7c8b46e6c0effe30dbf96",
+  "last_remote_checkpoint": "21baa63cbb14df56ebefdbec31d1511164ecfd69",
+  "ci_21baa63": {
+    "amasi_contracts": "SUCCESS400passed0skipped; PR merge9d31b830d4197472ac69a9ff6a9265ebf6b04208 has the exact21 source tree",
+    "backend_security": "SUCCESS run51968700092/job160678366430",
+    "frontend_security_and_csp": "SUCCESS run51968700092/job160678366702",
+    "employee_compatibility": "SUCCESS run51968700371/job160678367282",
+    "deployment": "NOT_REQUESTED;WIP_not_source_A"
+  },
+  "executive_followup": {
+    "state": "LOCAL_REAL_MCP_VERIFIED",
+    "order_source": "one bounded query across coalesced today/yesterday/month/request/comparison periods; actual aware creation instants, missing/inferred/retained-index fallbacks",
+    "balances": "validated native decimal strings preserved without float conversion; large/negative/30-place values tested",
+    "unknown": ["final net profit", "running experiment linkage", "worker liveness", "uncertified/stale balance or inventory proof"],
+    "independent_review": "retained-index native producer case verified; precision regression corrected; no large-live-dataset acceptance claimed"
+  },
   "ci_6d529472": {
     "exact_head_frozen_lock_and_vite_build": "SUCCESS G47 job160676032356, Vite8.2.6,7886modules",
     "backend_security": "SUCCESS job160676032960",

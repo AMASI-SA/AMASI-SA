@@ -112,6 +112,70 @@ async def test_existing_producer_or_newer_ready_generation_wins(ready,protection
     assert await ready.db[model.COLLECTION].find_one({'_id':OWNER})==before
 
 
+async def saved_predecessor(ready,value,**changes):
+    previous=value.started_at-timedelta(seconds=10)
+    row={'_id':OWNER,'owner_id':OWNER,'schema':model.SCHEMA,
+        'ready_revision':value.source['revision'],'producer_release_id':value.release['release_id'],
+        'producer_source_sha':value.release['source_git_sha'],'native_report_generation':'b'*32,
+        'updated_at':previous,'attempted_at':previous,'lease_until':previous,
+        'update_state':'ready','snapshot':{'sentinel':'prior-publication'}}
+    row.update(changes)
+    await ready.db[model.COLLECTION].insert_one(row)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('predecessor',['old_release','old_source','automatic','older_native_generation'])
+async def test_completed_native_report_repairs_same_revision_predecessor(ready,predecessor):
+    value=await captured(ready)
+    changes={'producer_release_id':'rg5-'+'e'*64,'native_report_generation':value.generation} if predecessor=='old_release' else (
+        {'producer_source_sha':'e'*40,'native_report_generation':value.generation} if predecessor=='old_source' else {})
+    await saved_predecessor(ready,value,**changes)
+    if predecessor=='automatic':
+        await ready.db[model.COLLECTION].update_one({'_id':OWNER},{'$unset':{'native_report_generation':''}})
+    before=await ready.db[reads.STATES].find_one({'_id':OWNER})
+    assert await export.publish_capture(ready.db,value)=='updated'
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert saved['ready_revision']==value.source['revision']
+    assert saved['producer_release_id']==value.release['release_id']
+    assert saved['producer_source_sha']==value.release['source_git_sha']
+    assert saved['native_report_generation']==value.generation and saved['snapshot']==value.snapshot
+    assert await ready.db[reads.STATES].find_one({'_id':OWNER})==before
+
+
+@pytest.mark.asyncio
+async def test_same_native_generation_publication_is_idempotent(ready):
+    value=await captured(ready)
+    await saved_predecessor(ready,value,native_report_generation=value.generation,snapshot=value.snapshot)
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert await export.publish_capture(ready.db,value)=='newer_or_leased'
+    assert await ready.db[model.COLLECTION].find_one({'_id':OWNER})==saved
+
+
+@pytest.mark.asyncio
+async def test_old_capture_cannot_replace_a_later_started_producer_after_lease_expiry(ready):
+    value=await captured(ready)
+    value.started_at-=timedelta(seconds=20)
+    await saved_predecessor(ready,value,producer_release_id='rg5-'+'e'*64,
+        attempted_at=value.started_at+timedelta(seconds=1),
+        lease_until=datetime.now(timezone.utc)-timedelta(seconds=1),
+        update_state='building',build_token='newer-producer')
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert await export.publish_capture(ready.db,value)=='newer_or_leased'
+    assert await ready.db[model.COLLECTION].find_one({'_id':OWNER})==saved
+
+
+@pytest.mark.asyncio
+async def test_old_job_cannot_overwrite_a_new_native_generation_at_same_revision(ready):
+    old=await captured(ready)
+    old.started_at-=timedelta(seconds=20)
+    new=await captured(ready)
+    new.generation='d'*32
+    assert await export.publish_capture(ready.db,new)=='updated'
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert await export.publish_capture(ready.db,old)=='newer_or_leased'
+    assert await ready.db[model.COLLECTION].find_one({'_id':OWNER})==saved
+
+
 async def canonical_builder(db,value,checkpoint):
     await checkpoint()
     state=await read_financial_position_state(db,value['owner_id'])
