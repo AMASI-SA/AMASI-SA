@@ -140,7 +140,9 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
         await self.run_recovery()
         self.assertEqual(self.read.await_count, 2)
         self.assertNotIn("qoyod_user_id", self.read.await_args_list[0].kwargs)
-        self.assertTrue(self.read.await_args.kwargs["preflight_fn"].keywords["allow_verified_salla_recovery"])
+        flags = self.read.await_args.kwargs["preflight_fn"].keywords
+        self.assertTrue(flags["allow_verified_salla_recovery"])
+        self.assertTrue(flags["reviewed_prepaid"])
         self.assertEqual(self.sender.await_args.kwargs["reviewed_salla_snapshot"], review.stable_snapshot(self.snapshot))
 
     async def test_changed_or_unconfirmed_live_data_never_posted(self):
@@ -245,6 +247,24 @@ class InterruptedTest(unittest.IsolatedAsyncioTestCase):
                              message="تعذر التأكد من مرجع الفاتورة في قيود (0)",
                              detail=dict(endpoint="GET /invoices", status_code=0)))
 
+    def test_preview_reasons_cannot_release_a_hold(self):
+        audit = dict(actor="auto-plan-b", status="interrupted", run_id=self.hold["run_id"],
+                     finished_at=datetime.now(timezone.utc), order_numbers=["123"],
+                     results=[dict(order_number="123", outcome="manual_review",
+                                   code="automatic_run_interrupted",
+                                   detail={"provider_outcome_unconfirmed": True})])
+        def reason(lock, run=audit, job=False):
+            return review.interruption_blocker(self.hold, lock, "123", run, job)
+        self.assertIsNone(reason(self.lock))
+        self.assertEqual(reason(self.lock, job=True), "prior_job")
+        self.assertEqual(reason(None), "missing_start_evidence")
+        self.assertEqual(reason(dict(self.lock, status="in_progress")), "open_lock")
+        self.assertEqual(reason(dict(self.lock, actor="other")), "lock_evidence")
+        self.assertEqual(reason(self.lock, None), "run_evidence")
+        self.assertEqual(reason(self.lock, dict(audit, active_order_number="123")), "run_evidence")
+        with patch.dict(self.hold, attempt_count=2):
+            self.assertEqual(reason(self.lock), "lock_evidence")
+
     def test_only_read_failure_is_admissible(self):
         proof = review.interruption_evidence(self.hold, self.lock, "123")
         self.assertEqual(proof["lock_id"], "x")
@@ -311,3 +331,26 @@ class AdmissionTest(unittest.IsolatedAsyncioTestCase):
                     await jobs.enqueue_reference_group(None, user={}, numbers=numbers,
                                                        scope=scope, request_id="unique")
             enqueue.assert_not_awaited()
+
+
+class PrepaidPrecisionTest(unittest.TestCase):
+    def test_preserves_product_net_without_accepting_real_difference(self):
+        from integrations.qoyod_manual.send import (
+            ManualSendRefused, _preflight_qoyod_invoice_payload)
+
+        def simulate(total, count):
+            lines = [dict(unit_price=10.004, quantity=10, discount=1,
+                          discount_type="amount", tax_percent=15)]
+            result = _preflight_qoyod_invoice_payload(
+                {"invoice": {"line_items": lines}},
+                salla_total=total, prepaid_products=count)
+            return result, lines
+
+        result, lines = simulate(113.90, 1)
+        self.assertEqual(result["difference"], 0)
+        self.assertEqual(lines[0]["discount"], 0.96)
+        self.assertEqual(lines[0]["unit_price"], 10)
+        with self.assertRaises(ManualSendRefused):
+            simulate(113.90, 0)
+        with self.assertRaises(ManualSendRefused):
+            simulate(120, 1)

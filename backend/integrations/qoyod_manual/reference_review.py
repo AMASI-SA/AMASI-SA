@@ -91,12 +91,29 @@ def confirmed_run(audit, proof, number):
             and not results[0].get("invoice_id") and not results[0].get("payment_id"))
 
 
-async def interruption_candidates(db, requested):
+def interruption_blocker(hold, lock, number, audit, has_job):
+    """Explain a refusal without authorizing a retry or inferring absent evidence."""
+    if has_job:
+        return "prior_job"
+    if not hold:
+        return "missing_hold"
+    if lock and lock.get("status") == "in_progress":
+        return "open_lock"
+    try:
+        proof = interruption_evidence(hold, lock, number)
+    except ReviewRequired:
+        return "lock_evidence" if lock else "missing_start_evidence"
+    if not confirmed_run(audit, proof, number):
+        return "run_evidence"
+    return None
+
+
+async def interruption_candidates(db, requested, *, reasons=None):
     """Read-only preview. Admission and execution repeat the evidence checks."""
     await require_idle(db)
     holds = await db.qoyod_manual_auto_quarantines.find({
         "user_id": "main", "code": "automatic_run_interrupted", "status": "open",
-        "attempt_count": 1, "order_number": {"$in": requested}}).limit(1001).to_list(length=1001)
+        "order_number": {"$in": requested}}).limit(1001).to_list(length=1001)
     if len(holds) > 1000:
         raise ReviewRequired()
     numbers = [h["order_number"] for h in holds]
@@ -107,17 +124,16 @@ async def interruption_candidates(db, requested):
         {"run_id": {"$in": [h.get("run_id") for h in holds]}},
         {"run_id": 1, "actor": 1, "status": 1, "finished_at": 1,
          "active_order_number": 1, "order_numbers": 1, "results": 1})}
+    holds_by_number = {h["order_number"]: h for h in holds}
     ready = []
-    for hold in holds:
-        n = hold["order_number"]
-        if n in jobs:
-            continue
-        try:
-            proof = interruption_evidence(hold, locks.get(n), n)
-            if confirmed_run(runs.get(proof["run_id"]), proof, n):
-                ready.append(n)
-        except ReviewRequired:
-            continue
+    for n in dict.fromkeys(requested):
+        hold = holds_by_number.get(n)
+        reason = interruption_blocker(hold, locks.get(n), n,
+                                      runs.get((hold or {}).get("run_id")), n in jobs)
+        if reason is None:
+            ready.append(n)
+        elif reasons is not None:
+            reasons[n] = reason
     return ready
 
 
@@ -308,7 +324,7 @@ async def recover(db, row, actor):
     from functools import partial
     current = await recheck_payment_read_only(
         db, orders_user_id=owner, order_number=number, qoyod_user_id="main",
-        preflight_fn=partial(diagnose_totals, allow_verified_salla_recovery=True))
+        preflight_fn=partial(diagnose_totals, allow_verified_salla_recovery=True, reviewed_prepaid=True))
     if settled_facts(current, number) != facts:
         raise ReviewRequired()
     preview = current.get("qoyod_preflight") or {}

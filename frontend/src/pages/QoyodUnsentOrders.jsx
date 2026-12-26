@@ -196,7 +196,7 @@ export default function QoyodUnsentOrders() {
       const { data: preview } = await api.post(
         `${QOYOD_BASE}/manual/review-interruptions-preview`, interruptions);
       if (preview?.read_only !== true || !Array.isArray(preview.numbers)) throw new Error();
-      setInterruptionPreview({ source: data, numbers: preview.numbers });
+      setInterruptionPreview({ source: data, numbers: preview.numbers, blocked: preview.blocked || {} });
     } catch {
       setError("تعذرت مراجعة الانقطاعات. تحقق من حالة الدورة وصلاحية المطابقة.");
     }
@@ -507,6 +507,20 @@ export default function QoyodUnsentOrders() {
           {interrupted ? "العودة لمراجعة 404" : "فحص الانقطاعات دون إرسال"}
         </button>
         {interrupted && <p>اجتاز فحص السجل {references.length} من {interruptions.length}. تبقى الحجوزات الأخرى دون معالجة.</p>}
+        {interrupted && Object.entries({
+          prior_job: "توجد مهمة سابقة للطلب",
+          missing_hold: "سجل الحجز غير متاح أو تغيّر",
+          open_lock: "القفل ما زال قيد التنفيذ",
+          lock_evidence: "سجل القفل لا يثبت توقف الإرسال قبل الكتابة",
+          missing_start_evidence: "لا يوجد إثبات كافٍ أن المحاولة لم تبدأ",
+          run_evidence: "سجل الدورة لا يؤكد نتيجة المحاولة",
+        }).map(([reason, label]) => {
+          const numbers = interruptions.filter(n => interruptionPreview.blocked?.[n] === reason);
+          return numbers.length ? <details key={reason}>
+            <summary>{label} ({numbers.length})</summary>
+            <p dir="ltr">{numbers.join(" ")}</p>
+          </details> : null;
+        })}
       </div>}
       {prepaidOnly && references.length > 0 && <section className="rounded-lg border p-4 space-y-2">
         <h2 className="font-bold">{interrupted ? "انقطاعات ثبت توقفها قبل الكتابة" : "مراجعة فشل البحث عن مرجع الفاتورة (404)"}</h2>
