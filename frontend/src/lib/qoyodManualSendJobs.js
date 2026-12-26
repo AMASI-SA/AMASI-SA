@@ -157,3 +157,34 @@ export async function sendQoyodManualBatch(orderNumbers, {
   if (signal?.aborted) throw abortError();
   return results;
 }
+
+// Submit bounded groups sequentially. The leased worker serializes the
+// financial work, rechecks the live reference and never replays an attempt.
+export async function queueReferenceGroups(numbers, { signal, eligible, progress, interrupted = false }) {
+  const scope = [...new Set(numbers)];
+  const allowed = new Set(eligible());
+  if (!scope.length || scope.length > 300 || scope.length !== numbers.length
+      || scope.some(n => typeof n !== "string" || !/^\d+$/.test(n) || !allowed.has(n))) {
+    throw new Error("نطاق المراجعة غير صالح");
+  }
+  let saved = 0;
+  for (let i = 0; i < scope.length; i += 10) {
+    if (signal.aborted) throw abortError();
+    const group = scope.slice(i, i + 10);
+    const current = new Set(eligible());
+    if (!group.every(n => current.has(n))) throw pendingFailure();
+    const { data } = await api.post(
+      `${BASE}/send-prepaid/review-group/${interrupted ? "interrupted" : "lookup"}`, group,
+      { headers: { "Idempotency-Key": requestKey(group[0]) }, signal, timeout: 30000 },
+    );
+    if (data?.ok !== true || !Array.isArray(data.jobs) || data.jobs.length !== group.length)
+      throw pendingFailure();
+    data.jobs.forEach((ack, j) => {
+      const job = checkedJob(ack);
+      if (job.operation !== "review_reference" || job.order_number !== group[j]
+          || job.status !== "queued") throw pendingFailure();
+    });
+    saved += group.length;
+    progress(saved, scope.length);
+  }
+}

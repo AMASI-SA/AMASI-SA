@@ -1037,7 +1037,8 @@ def _to_int(v: Any) -> Optional[int]:
 
 
 async def _acquire_lock(db, *, user_id: str, order_number: str,
-                        actor: str, expected_failed_lock: Optional[str] = None) -> str:
+                        actor: str, expected_failed_lock: Optional[str] = None,
+                        require_new_lock: bool = False) -> str:
     """G1 — atomic idempotency lock.
 
     Uses `findOneAndUpdate` with $setOnInsert so only ONE concurrent
@@ -1056,6 +1057,8 @@ async def _acquire_lock(db, *, user_id: str, order_number: str,
     now = datetime.now(timezone.utc)
     existing = await coll.find_one(
         {"order_number": order_number, "user_id": user_id})
+    if require_new_lock and existing is not None:
+        raise ManualSendRefused("recovery_live_facts_changed", "ظهر قفل جديد للطلب")
     if expected_failed_lock is not None and (
             not existing or not expected_failed_lock
             or existing.get("lock_id") != expected_failed_lock
@@ -2606,6 +2609,7 @@ async def manual_send_one(
     allow_historical_positive_total: bool = False,
     recovery_expected_total: Optional[str] = None,
     expected_failed_lock: Optional[str] = None,
+    require_new_lock: bool = False,
 ) -> dict:
     """Push a single Salla order to Qoyod using the 4-step manual path.
 
@@ -2789,6 +2793,8 @@ async def manual_send_one(
     if expected_failed_lock is not None and (
             not prepaid_only or recovery_expected_total is None or manual_pay_id_existing):
         raise ManualSendRefused("recovery_live_facts_changed", "يلزم التحقق من سجل السداد")
+    if require_new_lock and (not prepaid_only or recovery_expected_total is None or manual_pay_id_existing):
+        raise ManualSendRefused("recovery_live_facts_changed", "تغيرت بيانات المحاولة")
     if recovery_expected_total is not None:
         if (manual_inv_id_existing or is_cod_family(payment_method)
                 or _money_decimal(recovery_expected_total) != _money_decimal(salla_total)):
@@ -2923,6 +2929,7 @@ async def manual_send_one(
     # ── Guard G1b — atomic idempotency lock ────────────────────────
     lock_id = await _acquire_lock(
         db, user_id=user_id, order_number=str(order_number), actor=actor,
+        **({"require_new_lock": True} if require_new_lock else {}),
         **({"expected_failed_lock": expected_failed_lock} if expected_failed_lock is not None else {}))
 
     # ── Payment-only retry branch (2026-07-09) ─────────────────────
