@@ -16,7 +16,8 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
         self.lock = dict(lock_id="l", actor="auto-plan-b:qoyod-auto-test", status="failed",
                          last_error=error, finished_at=now, user_id="main", order_number="123")
         self.payment = dict(ok=True, read_only=True, order_number="123", outcome="ready",
-                            total_amount="11.25", payment_method="mada")
+                            total_amount="11.25", payment_method="mada", paid_amount="11.25",
+                            remaining_amount=0, currency="SAR")
 
     def test_paired_evidence(self):
         proof = review.evidence(self.hold, self.lock, "123")
@@ -65,7 +66,7 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
             await review.check_hold(db, review.evidence(self.hold, self.lock, "123"))
 
     async def run_recovery(self, *, payment_id=19, saved_payment="19", previous=None,
-                           method="mada", refresh=True, matched=1):
+                           method="mada", refresh=True, matched=1, current=None, snapshot=None):
         proof = review.evidence(self.hold, self.lock, "123")
         self.sender = AsyncMock(return_value=dict(ok=True, order_number="123",
                                                  invoice_id=18, payment_id=payment_id))
@@ -83,13 +84,24 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
                 raise Refused()
 
         prefix = review.__package__ + "."
+        preview = dict(ok=True, diagnosis_status="pass", order_number="123", salla_total="11.25")
+        second = dict(self.payment, payment_method=method, qoyod_preflight=preview)
+        second.update(current or {})
+        self.read = AsyncMock(side_effect=[dict(self.payment, payment_method=method), second])
+        self.snapshot = dict(items=[{"sku": "A"}], total_amount="11.25",
+                             payment_method="mada", currency="SAR")
+        self.snapshot.update(snapshot or {})
+        self.refresh = AsyncMock(return_value=(refresh, {"after": {
+            "user_id": "owner", "order_number": "123"}}))
         modules = {
+            prefix + "diagnose": SimpleNamespace(diagnose_totals=AsyncMock()),
             prefix + "send": SimpleNamespace(
-                manual_send_one=self.sender, ManualSendRefused=Refused, _check_prepaid_scope=scope),
+                manual_send_one=self.sender, ManualSendRefused=Refused, _check_prepaid_scope=scope,
+                _find_unified_salla_accounting_canon=AsyncMock(return_value=self.snapshot)),
             prefix + "auto_send": SimpleNamespace(
-                _refresh_and_verify_salla_status=AsyncMock(return_value=(refresh, {}))),
+                _refresh_and_verify_salla_status=self.refresh),
             prefix + "payment_recheck": SimpleNamespace(
-                recheck_payment_read_only=AsyncMock(return_value=dict(self.payment, payment_method=method))),
+                recheck_payment_read_only=self.read),
         }
         with patch.dict("sys.modules", modules), patch.object(
                 review, "inspect_failure", AsyncMock(side_effect=[proof, previous or proof])):
@@ -123,6 +135,59 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
             with self.subTest(options=options), self.assertRaises(review.ReviewRequired):
                 await self.run_recovery(**options)
             self.update.assert_not_awaited()
+
+    async def test_exact_snapshot_reaches_sender_after_refresh(self):
+        await self.run_recovery()
+        self.assertEqual(self.read.await_count, 2)
+        self.assertNotIn("qoyod_user_id", self.read.await_args_list[0].kwargs)
+        self.assertTrue(self.read.await_args.kwargs["preflight_fn"].keywords["allow_verified_salla_recovery"])
+        self.assertEqual(self.sender.await_args.kwargs["reviewed_salla_snapshot"], review.stable_snapshot(self.snapshot))
+
+    async def test_changed_or_unconfirmed_live_data_never_posted(self):
+        for key, cases in (
+            ("current", [dict(paid_amount="11.26"), dict(remaining_amount=1),
+                         dict(payment_method="cod"), dict(outcome="review"),
+                         dict(qoyod_preflight={}), dict(currency="KWD"),
+                         dict(qoyod_preflight=dict(ok=True, diagnosis_status="blocked",
+                                                  order_number="123", salla_total="11.25"))]),
+            ("snapshot", [dict(items=[]), dict(currency="KWD"), dict(total_amount="11"),
+                          dict(payment_method="cod")]),
+        ):
+            for case in cases:
+                with self.subTest(case=case), self.assertRaises(review.ReviewRequired):
+                    await self.run_recovery(**{key: case})
+                self.sender.assert_not_awaited()
+                self.update.assert_not_awaited()
+
+    async def test_unsettled_excluded_before_refresh(self):
+        for paid in (None, "NaN", "Infinity", "10", "12"):
+            with patch.dict(self.payment, paid_amount=paid), self.assertRaises(review.ReviewRequired):
+                await self.run_recovery()
+            self.refresh.assert_not_awaited()
+            self.sender.assert_not_awaited()
+
+    def test_only_normalizer_timestamp_is_volatile(self):
+        first = dict(items=[{"sku": "A"}], metadata=dict(received_at="old", salla_id=1))
+        second = dict(first, metadata=dict(received_at="now", salla_id=1))
+        self.assertEqual(review.stable_snapshot(first), review.stable_snapshot(second))
+        for changed in (dict(items=[]), dict(metadata=dict(salla_id=2)), dict(total_amount=11)):
+            self.assertNotEqual(review.stable_snapshot(first), review.stable_snapshot({**second, **changed}))
+        self.assertTrue(review.same_method("bank", "bank_transfer"))
+        self.assertFalse(review.same_method("bank", "cod"))
+
+    async def test_new_phase_requires_same_active_lock(self):
+        update = AsyncMock(return_value=SimpleNamespace(matched_count=1))
+        db = SimpleNamespace(qoyod_manual_send_locks=SimpleNamespace(update_one=update))
+        await review.mark_reference_phase(db, "main", "123", "actor", "lock", before_lookup=True)
+        self.assertEqual(update.await_args.args[1]["$set"]["reference_phase"]["stage"], "lookup")
+        update.return_value.matched_count = 0
+        with self.assertRaises(review.ReviewRequired):
+            await review.mark_reference_phase(db, "main", "123", "actor", "lock", before_lookup=False)
+        selector, change = update.await_args.args
+        self.assertEqual(selector["reference_phase.lock_id"], "lock")
+        self.assertEqual(selector["reference_phase.stage"], "lookup")
+        self.assertEqual(selector["status"], "in_progress")
+        self.assertEqual(change["$set"]["reference_phase"]["stage"], "write_possible")
 
     async def test_resolution_race_is_not_success(self):
         with self.assertRaises(review.ReviewRequired):
