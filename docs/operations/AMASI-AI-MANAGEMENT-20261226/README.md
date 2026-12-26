@@ -1,5 +1,6 @@
 # إدارة أماسي بالذكاء الاصطناعي
 
+R2 WIP: `codex/amasi-ai-management-r2-20261226` starts from historical reviewed B dfecc31. Native timeout retry65 tests, bounded Google diagnostic64+24 native client tests, and exact scope51 tests passed locally. This checkpoint is not a release candidate; R1 must first reconcile production14ff and obtain fresh governed source/intent/CI. No R2 code is included in that R1 reconciliation. Worker/campaign authority remain inactive. See STATUS.R2_verified_work and the remote continuation ledger #2563.
 فرع المراجعة الحالي: `codex/amasi-ai-management-r1-current-20261226`، مبني مباشرة على الإنتاج `9263e6b7e0badb1a23b01f172b1c6a97732de2c8`. حُفظ فرع العمل و[مسودته #2562](https://github.com/AMASI-SA/AMASI-SA/pull/2562)، والمتابعة في [#2563](https://github.com/AMASI-SA/AMASI-SA/issues/2563). ملف المواصفات `PROJECT-SPEC.ar.md` والحالة التنفيذية `STATUS.json`؛ هوية المصدر وطلب المراجعة وCI الأحدث محفوظة في سجل المتابعة.
 
 هذه إضافات إلى ميزان الحالي. لم تنشر هذه المهمة تغييرات إنتاجية ولم تُفعّل أي إنفاق أو خدمة نماذج مدفوعة. سجّل GitHub رفض إضافة تعليق إلى #1006 لأن عدد تعليقاته تجاوز 2500؛ المتابعة المستقلة #2563 مرتبطة به.

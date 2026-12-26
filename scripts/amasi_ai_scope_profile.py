@@ -20,7 +20,7 @@ EXPECTED_EVENT_METADATA = {
     "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
-    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r1-current-20261226",
+    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r2-20261226",
     "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
 }
 
@@ -36,6 +36,8 @@ EXPECTED_EVENT_METADATA = {
 # candidate/remainder/amount rules and all writers remain outside its change.
 # The reviewed stocktake pair consumes complete reservations once; permission,
 # pricing, transaction and sealed-journal bodies are unchanged.
+# The R2 exposure pair only reads bounded native Google lifetime media caps;
+# it grants no campaign authority and does not change the shared collector.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
@@ -49,6 +51,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/mezan_ai_team_plans.py",
     "backend/mezan_ai_team_runtime.py",
     "backend/mezan_ai_ads_budget_evidence.py",
+    "backend/mezan_ai_ads_exposure_evidence.py",
     "backend/mezan_mcp/ads_decision_marketing.py",
     "backend/mezan_mcp/ads_decision_profit.py",
     "backend/mezan_mcp/ads_decision_read.py",
@@ -81,6 +84,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_mezan_ai_team_plans.py",
     "backend/tests/test_mezan_ai_team_runtime.py",
     "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
     "backend/tests/test_mezan_ai_team_worker_hook.py",
     "backend/tests/test_mezan_mcp_ads_decision.py",
     "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 from calendar import monthrange
+from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -15,6 +16,7 @@ import time
 import uuid
 from zoneinfo import ZoneInfo
 
+from fastapi import HTTPException
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from pymongo.read_concern import ReadConcern
@@ -29,6 +31,7 @@ PERIOD_MODES = frozenset({"today", "yesterday", "rolling_completed_days", "month
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 RIYADH = ZoneInfo("Asia/Riyadh")
+NATIVE_READ_TIMEOUT_CODES = frozenset({"finance_mcp_read_timeout", "finance_mcp_decision_read_timeout"})
 
 
 def now():
@@ -261,6 +264,16 @@ async def fail_claim(db, row, retryable):
             "outcome": "retry_wait" if retry else "failed", "at": now()}}, "$unset": {"lease_token": "", "lease_until": ""}})
 
 
+def retryable_native_read_timeout(error):
+    """Only the two native deadline envelopes qualify for bounded retry."""
+    if type(error.status_code) is not int or error.status_code != 503:
+        return False
+    detail = error.detail
+    if not isinstance(detail, Mapping) or set(detail) != {"code"}:
+        return False
+    return isinstance(detail["code"], str) and detail["code"] in NATIVE_READ_TIMEOUT_CODES
+
+
 async def process_claim(db, row, *, handler=None):
     if not await owner_available(db, row["user_id"]) or await emergency_stopped(db, row["user_id"]):
         await fail_claim(db, row, False)
@@ -284,6 +297,8 @@ async def process_claim(db, row, *, handler=None):
         raise
     except (TimeoutError, PyMongoError):
         await fail_claim(db, row, True)
+    except HTTPException as error:
+        await fail_claim(db, row, retryable_native_read_timeout(error))
     except Exception:
         # No provider payload, traceback, credential or customer text is stored.
         await fail_claim(db, row, False)
