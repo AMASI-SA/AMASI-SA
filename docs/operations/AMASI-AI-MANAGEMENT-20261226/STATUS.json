@@ -136,7 +136,7 @@
   "next_safe_action": "Finish required exactB CI, archive original B Node20/24 clean-clone and exact checkout/identity evidence, and verify full rollup with justified conditional skips only. Keep A3/B immutable; use this WIP branch and issue2563 for progress. Then obtain separately authorized publication of exact B/sourceA3 before any production merge, /app source change, lease, Preview or publish. Official verified publication must precede stateful native report/job acceptance and any production writes.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "d91b05ca42cb46a11dbc8a0feb940c6f82fc5598",
+  "last_remote_checkpoint": "dd8b1bc393e4c3fb500d032fdf3c6d9394bf8cb1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -698,7 +698,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T20:03:29.818013+00:00",
+  "recorded_utc": "2026-12-26T20:10:04.613011+00:00",
   "reviewed_intent_B": {
     "state": "FROZEN_PUSHED;FINAL_EXACT_B_GATES_RUNNING",
     "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
@@ -729,9 +729,9 @@
       "real_mongo_review": 51999765447
     },
     "rollup_snapshot": {
-      "success": 73,
+      "success": 75,
       "conditional_skipped": 2,
-      "in_progress": 3,
+      "in_progress": 1,
       "total": 78
     },
     "agent_observed_success": [
@@ -740,7 +740,9 @@
       "codeql",
       "security",
       "readiness",
-      "dashboard"
+      "dashboard",
+      "stock_eligibility",
+      "real_mongo_review"
     ],
     "original_B_cleanclone_actual_execution": [
       "HostNode20",
@@ -748,14 +750,13 @@
     ],
     "B_cleanclone_skipped": false,
     "remaining_original_jobs": [
-      "Operational Balance Backend160776983624",
-      "Stock eligibility160776983124",
-      "real-mongo-review160776981795"
+      "Operational Balance Backend160776983624"
     ],
     "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-B-dfecc3-20261226",
     "production_base_fresh_fetch": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "production_merge_or_app_or_lease_or_publish": false,
-    "previous_source_artifact_reused_for_B_tests": false
+    "previous_source_artifact_reused_for_B_tests": false,
+    "proof_document": "CI-B-VERIFICATION.json"
   },
   "postdeploy_acceptance_map": {
     "state": "SOURCE_ONLY_NOT_LIVE_ACCEPTED",
@@ -764,6 +765,27 @@
     "json_sha256": "58df36c7d37f36665e63d3537bb8894fe13d60a4b61ee02d5efc8f84a190c5ed",
     "endpoint": "https://mezansalla.com/api/ai/mcp",
     "stateful_native_report_probe_deferred_until_verified_publish": true,
-    "AI_team_worker_not_required_for_first_financial_tools": true
+    "AI_team_worker_not_required_for_first_financial_tools": true,
+    "durable_document": "POST-DEPLOY-READ-ACCEPTANCE.md"
+  },
+  "release_handoff_document": "RELEASE-HANDOFF-B.md",
+  "shared_deployment_observation": {
+    "existing_shared_project": "salla-analytics",
+    "visible_status": "Publishing your website to cloud...",
+    "new_Deployment_Succeeded_seen": false,
+    "guard_status_queried": false,
+    "lease_owner_not_inferred_from_UI": true,
+    "remote_commands_executed": false
+  },
+  "R2_parallel_work": {
+    "branch": "codex/amasi-ai-management-r2-20261226",
+    "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
+    "state": "ISOLATED_READ_ONLY_GAP_AUDIT;EXACT_PATH_OWNERSHIP_REQUIRED_BEFORE_SOURCE_EDITS",
+    "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
+    "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
+    "source_changes_so_far": false,
+    "R1_A3_or_B_modified": false,
+    "production_activation": false
   }
 }

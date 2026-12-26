@@ -1,0 +1,1160 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-26T20:10:04.613011+00:00",
+  "source_git_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+  "source_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+  "deployment_candidate_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+  "B_tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+  "production_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+  "intent_only_B_parent_equals_A3": true,
+  "intent_sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397",
+  "runtime_release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
+  "required_B_checks_complete": false,
+  "snapshot_counts": {
+    "success": 75,
+    "conditional_skipped": 2,
+    "in_progress": 1,
+    "total": 78
+  },
+  "remaining_job": {
+    "name": "Operational Balance Backend",
+    "run": 51999765836,
+    "job": 160776983624,
+    "test_or_timeout_changes": false
+  },
+  "A3_all_checks_completed_before_B": {
+    "success": 74,
+    "conditional_skip": 3,
+    "total": 77
+  },
+  "checks": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "0001-01-01T00:00:00Z",
+      "conclusion": "",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765836/job/160776983624",
+      "name": "Operational Balance Backend",
+      "startedAt": "2026-12-26T19:54:54Z",
+      "status": "IN_PROGRESS",
+      "workflowName": "Operational Balance Web"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:50:37Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765781/job/160776984724",
+      "name": "reviewed-candidate",
+      "startedAt": "2026-12-26T19:50:37Z",
+      "status": "COMPLETED",
+      "workflowName": "TikTok Creator Release Candidate"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:08Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765214/job/160776980985",
+      "name": "native-contracts",
+      "startedAt": "2026-12-26T19:50:44Z",
+      "status": "COMPLETED",
+      "workflowName": "AMASI AI management contracts"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:33Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765338/job/160776981250",
+      "name": "trusted-device-contract",
+      "startedAt": "2026-12-26T19:50:42Z",
+      "status": "COMPLETED",
+      "workflowName": "Auth Passkey Security"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999766013/job/160776983531",
+      "name": "isolated-real-mongo",
+      "startedAt": "2026-12-26T19:52:46Z",
+      "status": "COMPLETED",
+      "workflowName": "Background workers and two-hour Qoyod cycles"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:59:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765488/job/160776981979",
+      "name": "CodeQL (python)",
+      "startedAt": "2026-12-26T19:50:42Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:47Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765322/job/160776981119",
+      "name": "frozen-reference-and-runtime",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "Dashboard runtime adoption gate"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:35Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765371/job/160776981681",
+      "name": "signed-source-and-bounded-mongo",
+      "startedAt": "2026-12-26T19:50:39Z",
+      "status": "COMPLETED",
+      "workflowName": "ERP authoritative financial source"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:47Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765652/job/160776983286",
+      "name": "verify",
+      "startedAt": "2026-12-26T19:53:05Z",
+      "status": "COMPLETED",
+      "workflowName": "ERP original-order source boundary"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765251/job/160776981243",
+      "name": "exact-server-mount-and-real-mongo",
+      "startedAt": "2026-12-26T19:50:39Z",
+      "status": "COMPLETED",
+      "workflowName": "ERP source server mount acceptance"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:50Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765655/job/160776982194",
+      "name": "backend-contract",
+      "startedAt": "2026-12-26T19:51:35Z",
+      "status": "COMPLETED",
+      "workflowName": "Employees V2 Foundation"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:18Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765777/job/160776982813",
+      "name": "backend-contract",
+      "startedAt": "2026-12-26T19:53:39Z",
+      "status": "COMPLETED",
+      "workflowName": "Fulfillment V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T20:00:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765805/job/160776983226",
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "startedAt": "2026-12-26T19:53:32Z",
+      "status": "COMPLETED",
+      "workflowName": "G47 Focused Integration"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:33Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765701/job/160776982228",
+      "name": "backend",
+      "startedAt": "2026-12-26T19:51:46Z",
+      "status": "COMPLETED",
+      "workflowName": "Google Ads full management"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:16Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765222/job/160776981295",
+      "name": "employee-contract",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "MZ2 Employee Salary and Password"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765876/job/160776983001",
+      "name": "native-contract",
+      "startedAt": "2026-12-26T19:52:14Z",
+      "status": "COMPLETED",
+      "workflowName": "MZ2 advertising V2 native accounting"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765849/job/160776983257",
+      "name": "products-boundary",
+      "startedAt": "2026-12-26T19:53:53Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan MCP Gateway security tests"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:17Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160776982490",
+      "name": "Backend preflight",
+      "startedAt": "2026-12-26T19:52:56Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765706/job/160776983049",
+      "name": "real-mongo-tracking",
+      "startedAt": "2026-12-26T19:50:44Z",
+      "status": "COMPLETED",
+      "workflowName": "Mobile Order Tracking"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765613/job/160776981975",
+      "name": "linux-acceptance",
+      "startedAt": "2026-12-26T19:50:39Z",
+      "status": "COMPLETED",
+      "workflowName": "Observability Phase1 isolated acceptance"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T20:06:02Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765858/job/160776983124",
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "startedAt": "2026-12-26T19:53:10Z",
+      "status": "COMPLETED",
+      "workflowName": "Operational Stock Eligibility"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:40Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765833/job/160776982568",
+      "name": "source-contract",
+      "startedAt": "2026-12-26T19:51:11Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Campaign AI Snapchat Source V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:52:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765809/job/160776982746",
+      "name": "worker-contract",
+      "startedAt": "2026-12-26T19:52:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Campaign AI Subprocess Worker V1"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:12Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765190/job/160776981253",
+      "name": "backend-contract",
+      "startedAt": "2026-12-26T19:50:39Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Dashboard V2 Ad FX And Payment Fees"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:34Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999766024/job/160776984284",
+      "name": "backend-contract",
+      "startedAt": "2026-12-26T19:54:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Dashboard V2 Salla Ads Executive"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765597/job/160776982022",
+      "name": "backend-contract",
+      "startedAt": "2026-12-26T19:51:14Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Mezan2 Ad Cost Settings"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:49Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765898/job/160776983682",
+      "name": "native-reporting-contract",
+      "startedAt": "2026-12-26T19:54:28Z",
+      "status": "COMPLETED",
+      "workflowName": "Production TikTok Native Hierarchy"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765237/job/160776981135",
+      "name": "backend-unit",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "Qoyod Payment Freshness"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T20:02:50Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765447/job/160776981795",
+      "name": "real-mongo-review",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "Review Completion Resumable"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765754/job/160776982734",
+      "name": "backend-runtime-contract",
+      "startedAt": "2026-12-26T19:51:33Z",
+      "status": "COMPLETED",
+      "workflowName": "Runtime Stability"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:50:57Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765548/job/160776982233",
+      "name": "local-contracts",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "Salla Order Revision P0 contracts"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765830/job/160776983692",
+      "name": "replica-set-acceptance",
+      "startedAt": "2026-12-26T19:54:32Z",
+      "status": "COMPLETED",
+      "workflowName": "Salla Orders V3 acceptance"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:33Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765806/job/160776982680",
+      "name": "Offline payload + consent + replay tests",
+      "startedAt": "2026-12-26T19:54:06Z",
+      "status": "COMPLETED",
+      "workflowName": "Salla assisted order (synthetic only)"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:55Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765807/job/160776983773",
+      "name": "Backend security contracts",
+      "startedAt": "2026-12-26T19:54:43Z",
+      "status": "COMPLETED",
+      "workflowName": "Security Gate"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:17Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765894/job/160776983547",
+      "name": "Delegation, real Mongo races and final transport revocation",
+      "startedAt": "2026-12-26T19:54:20Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat AI Autonomy V1"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:52:10Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765832/job/160776983148",
+      "name": "scope",
+      "startedAt": "2026-12-26T19:51:56Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Direct Active Publication"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:02Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765837/job/160776983170",
+      "name": "Snapchat native backend tests",
+      "startedAt": "2026-12-26T19:52:11Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Integrations V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765219/job/160776981162",
+      "name": "backend",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat MCP native management"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:36Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765778/job/160776983142",
+      "name": "Fail-closed settings and multi-account scope guard",
+      "startedAt": "2026-12-26T19:53:23Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Settings Management V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:08Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765215/job/160776981461",
+      "name": "receipt-heavy-monthly-reports",
+      "startedAt": "2026-12-26T19:50:42Z",
+      "status": "COMPLETED",
+      "workflowName": "Supplier cost report performance"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:52:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765638/job/160776982903",
+      "name": "Cabinet archive atomic contracts",
+      "startedAt": "2026-12-26T19:51:28Z",
+      "status": "COMPLETED",
+      "workflowName": "Warehouse Cabinet Archive"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:58Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765758/job/160776982743",
+      "name": "backend",
+      "startedAt": "2026-12-26T19:53:14Z",
+      "status": "COMPLETED",
+      "workflowName": "WhatsApp Outreach Budget"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:52:11Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765780/job/160776982477",
+      "name": "offline",
+      "startedAt": "2026-12-26T19:51:38Z",
+      "status": "COMPLETED",
+      "workflowName": "WhatsApp product commercial facts offline"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:31Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765834/job/160776982992",
+      "name": "verify",
+      "startedAt": "2026-12-26T19:53:54Z",
+      "status": "COMPLETED",
+      "workflowName": "WhatsApp verified order-stage boundary checks"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:12Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765488/job/160776981510",
+      "name": "CodeQL (javascript-typescript)",
+      "startedAt": "2026-12-26T19:50:43Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:18Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999766013/job/160776983402",
+      "name": "manual-job-ui",
+      "startedAt": "2026-12-26T19:54:10Z",
+      "status": "COMPLETED",
+      "workflowName": "Background workers and two-hour Qoyod cycles"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:52:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765655/job/160776982434",
+      "name": "frontend-test-and-build",
+      "startedAt": "2026-12-26T19:51:41Z",
+      "status": "COMPLETED",
+      "workflowName": "Employees V2 Foundation"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765777/job/160776982563",
+      "name": "frontend-test-and-build",
+      "startedAt": "2026-12-26T19:51:51Z",
+      "status": "COMPLETED",
+      "workflowName": "Fulfillment V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:47Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765805/job/160776983482",
+      "name": "G47 purchase and receiving UI tests and build",
+      "startedAt": "2026-12-26T19:54:42Z",
+      "status": "COMPLETED",
+      "workflowName": "G47 Focused Integration"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:25Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765701/job/160776982556",
+      "name": "frontend",
+      "startedAt": "2026-12-26T19:51:27Z",
+      "status": "COMPLETED",
+      "workflowName": "Google Ads full management"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765849/job/160776983185",
+      "name": "read-only-boundary",
+      "startedAt": "2026-12-26T19:54:02Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan MCP Gateway security tests"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160776982944",
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "startedAt": "2026-12-26T19:54:45Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:52Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765836/job/160776983787",
+      "name": "Operational Balance Frontend",
+      "startedAt": "2026-12-26T19:54:14Z",
+      "status": "COMPLETED",
+      "workflowName": "Operational Balance Web"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:45Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765190/job/160776980950",
+      "name": "frontend-test-and-build",
+      "startedAt": "2026-12-26T19:50:39Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Dashboard V2 Ad FX And Payment Fees"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:18Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999766024/job/160776983793",
+      "name": "frontend-test-and-build",
+      "startedAt": "2026-12-26T19:53:25Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Dashboard V2 Salla Ads Executive"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:52:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765597/job/160776982375",
+      "name": "frontend-test-and-build",
+      "startedAt": "2026-12-26T19:51:21Z",
+      "status": "COMPLETED",
+      "workflowName": "Production Mezan2 Ad Cost Settings"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:12Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765898/job/160776983391",
+      "name": "native-workspace-contract",
+      "startedAt": "2026-12-26T19:52:13Z",
+      "status": "COMPLETED",
+      "workflowName": "Production TikTok Native Hierarchy"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:55Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765754/job/160776982932",
+      "name": "frontend-auth-recovery",
+      "startedAt": "2026-12-26T19:53:17Z",
+      "status": "COMPLETED",
+      "workflowName": "Runtime Stability"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:52Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765806/job/160776982459",
+      "name": "Production bank review and navigation",
+      "startedAt": "2026-12-26T19:53:09Z",
+      "status": "COMPLETED",
+      "workflowName": "Salla assisted order (synthetic only)"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:58:26Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765807/job/160776984275",
+      "name": "Frontend dependency and CSP checks",
+      "startedAt": "2026-12-26T19:54:59Z",
+      "status": "COMPLETED",
+      "workflowName": "Security Gate"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:35Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765894/job/160776983082",
+      "name": "Owner delegation UI and exact native amounts",
+      "startedAt": "2026-12-26T19:53:38Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat AI Autonomy V1"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765832/job/160777568511",
+      "name": "Publication backend and existing write guards",
+      "startedAt": "2026-12-26T19:54:23Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Direct Active Publication"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:56:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765837/job/160777889896",
+      "name": "Snapchat frontend test and build",
+      "startedAt": "2026-12-26T19:55:06Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Integrations V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765219/job/160776981454",
+      "name": "frontend",
+      "startedAt": "2026-12-26T19:50:42Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat MCP native management"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765778/job/160778097921",
+      "name": "Backend settings and zero-write regressions",
+      "startedAt": "2026-12-26T19:55:22Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Settings Management V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:51:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765638/job/160776982569",
+      "name": "Cabinet archive interface contracts",
+      "startedAt": "2026-12-26T19:50:42Z",
+      "status": "COMPLETED",
+      "workflowName": "Warehouse Cabinet Archive"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765758/job/160776982511",
+      "name": "frontend",
+      "startedAt": "2026-12-26T19:52:07Z",
+      "status": "COMPLETED",
+      "workflowName": "WhatsApp Outreach Budget"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:11Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160776982810",
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "startedAt": "2026-12-26T19:53:59Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765849/job/160776983289",
+      "name": "google-read-write-boundary",
+      "startedAt": "2026-12-26T19:53:09Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan MCP Gateway security tests"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:25Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160776982780",
+      "name": "Frontend build",
+      "startedAt": "2026-12-26T19:53:30Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:49Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765836/job/160776983359",
+      "name": "Canonical worker excludes operational balance jobs",
+      "startedAt": "2026-12-26T19:54:25Z",
+      "status": "COMPLETED",
+      "workflowName": "Operational Balance Web"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:54:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765832/job/160777568491",
+      "name": "Publication frontend and existing media flow",
+      "startedAt": "2026-12-26T19:54:09Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Direct Active Publication"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:55:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765778/job/160778097836",
+      "name": "Frontend Snapchat settings tests and build",
+      "startedAt": "2026-12-26T19:54:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Snapchat Settings Management V2"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:56:26Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160778395307",
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "startedAt": "2026-12-26T19:54:39Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765836/job/160776983686",
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "startedAt": "2026-12-26T19:51:04Z",
+      "status": "COMPLETED",
+      "workflowName": "Operational Balance Web"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:56:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160778395292",
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "startedAt": "2026-12-26T19:54:48Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:56:28Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765677/job/160779151723",
+      "name": "Emergent manual redeploy required",
+      "startedAt": "2026-12-26T19:56:29Z",
+      "status": "COMPLETED",
+      "workflowName": "Mezan Production Release"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T19:53:06Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/runs/160777899014",
+      "name": "CodeQL",
+      "startedAt": "2026-12-26T19:53:04Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ],
+  "assigned_evidence": {
+    "accounting_map": {
+      "summary_sha256": "3e65a4fda0c111d4082d4ac287444c97b510c6e7920c1e339e17a656d630fe8e",
+      "job_totals": {
+        "success": 8,
+        "skipped": 1,
+        "failed": 0,
+        "cancelled": 0,
+        "pending": 0
+      },
+      "counts": {
+        "backend_preflight_unittest": 157,
+        "readiness_governed_frontend_node_tests": 57,
+        "host_engine_dispatcher_tests_each": 10,
+        "backend_security_groups": [
+          {
+            "passed": 88,
+            "deselected": 1,
+            "note": "Original -k not test_success_cache_survives_fresh_database_client; workflow unchanged from A3"
+          },
+          {
+            "unittest_passed": 26
+          },
+          {
+            "passed": 83
+          },
+          {
+            "passed": 216,
+            "subtests_passed": 29
+          },
+          {
+            "passed": 57
+          }
+        ],
+        "frontend_security_node_contracts": 210,
+        "unmodified_released_braces_suite_passing": 764,
+        "frontend_regression_suites": 515,
+        "frontend_regression_tests": 6000,
+        "strict_backend_audit_packages": 136,
+        "strict_frontend_audit_dependencies": 406,
+        "frontend_audit_severity_counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "frontend_audit_exceptions": "NONE",
+        "production_frontend_modules_per_build": 7886
+      },
+      "original_linux_checks": {
+        "clean_tracked_clone": true,
+        "generated_inputs_absent_before_adapter": true,
+        "git_hidden_for_cloud_checkout_simulation": true,
+        "real_host_20_and_24_adapter_executed_without_skips": true,
+        "native_bootstrap_and_reviewed_ready_intent": true,
+        "isolated_backend_health_and_source_summaries": true,
+        "build_meta_exact_JSON_before_SPA_fallback": true,
+        "worktree_and_generated_files_untracked_checks": true,
+        "proof_source": "Original successful native CI steps and logs; separately retained current B artifact bytes"
+      },
+      "generated_file_hashes": {
+        "frontend/build/build-meta.json": {
+          "bytes": 611292,
+          "sha256": "afd0fe38f905829f712e35e40fc2eb399982b050523f45ca75e261d97cecda5e"
+        },
+        "frontend/.release/reproducible-build.json": {
+          "bytes": 1521,
+          "sha256": "52726752e1db7960d94e24b06fc689cbe4f55df3b0e4eebd6a24e75e94bb189d"
+        },
+        "backend/release_identity.json": {
+          "bytes": 616007,
+          "sha256": "1338616edc927c51b26cb08ed9dfc46e653cc52ff1951791e33a48158d4de077"
+        },
+        "release/release-intent-v5.json": {
+          "bytes": 1787250,
+          "sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397"
+        }
+      }
+    },
+    "shared_memory": {
+      "result_sha256": "08e2acf24afea444f70002671ca87737d2794196af54eb32fad6df3eff0487cf",
+      "AMASI": {
+        "passed": 822,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "rss": [
+          {
+            "name": "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[0]",
+            "classname": "backend.tests.test_operational_balance_inventory_projection",
+            "junit": "artifacts/amasi-17932046663/amasi-native-inventory.xml",
+            "passed": true
+          },
+          {
+            "name": "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[1000]",
+            "classname": "backend.tests.test_operational_balance_inventory_projection",
+            "junit": "artifacts/amasi-17932046663/amasi-native-inventory.xml",
+            "passed": true
+          }
+        ],
+        "salla_passed": 56
+      },
+      "G47": {
+        "backend_testcase_executions": 1245,
+        "native_inventory_passed": 68,
+        "stocktake_cases": [
+          {
+            "name": "test_bundle_product_hold_is_counted_once_for_positive_stocktake",
+            "classname": "tests.test_inventory_stocktake_integration.StocktakeMongoIntegration",
+            "junit": "artifacts/g47-17932164600/native-inventory.xml",
+            "passed": true
+          },
+          {
+            "name": "test_bundle_product_holds_remain_protected",
+            "classname": "tests.test_inventory_stocktake_integration.StocktakeMongoIntegration",
+            "junit": "artifacts/g47-17932164600/native-inventory.xml",
+            "passed": true
+          },
+          {
+            "name": "test_malformed_bundle_product_hold_is_unavailable_without_effects",
+            "classname": "tests.test_inventory_stocktake_integration.StocktakeMongoIntegration",
+            "junit": "artifacts/g47-17932164600/native-inventory.xml",
+            "passed": true
+          },
+          {
+            "name": "test_mixed_direct_and_bundle_holds_are_counted_once",
+            "classname": "tests.test_inventory_stocktake_integration.StocktakeMongoIntegration",
+            "junit": "artifacts/g47-17932164600/native-inventory.xml",
+            "passed": true
+          }
+        ],
+        "frontend_json": {
+          "file": "artifacts/g47-17931304109/g47-frontend.json",
+          "passed": 241,
+          "failed": 0,
+          "pending": 0,
+          "todo": 0
+        },
+        "integrated_frontend_log_only": {
+          "passed": 336,
+          "total": 336,
+          "no_separate_JUnit_artifact_emitted": true
+        }
+      },
+      "real_mongo_review": {
+        "passed": 1612,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "reports": [
+          {
+            "file": "artifacts/review-17932362208/android-operations.xml",
+            "name": "android-operations.xml",
+            "testcases": 356,
+            "passed": 356,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          {
+            "file": "artifacts/review-17932362208/preparation-refresh-recovery.xml",
+            "name": "preparation-refresh-recovery.xml",
+            "testcases": 35,
+            "passed": 35,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          {
+            "file": "artifacts/review-17932362208/review-acceptance-guard.xml",
+            "name": "review-acceptance-guard.xml",
+            "testcases": 1,
+            "passed": 1,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          {
+            "file": "artifacts/review-17932362208/review-completion.xml",
+            "name": "review-completion.xml",
+            "testcases": 1082,
+            "passed": 1082,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          {
+            "file": "artifacts/review-17932362208/source-snapshot.xml",
+            "name": "source-snapshot.xml",
+            "testcases": 138,
+            "passed": 138,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          }
+        ]
+      },
+      "CodeQL": {
+        "current_PR_head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+        "actual_analysis_merge_sha": "e311c88de1e597e75dd279df52c746f386f18234",
+        "analyses": [
+          {
+            "id": 2491449007,
+            "commit_sha": "e311c88de1e597e75dd279df52c746f386f18234",
+            "category": "/language:python",
+            "error": "",
+            "warning": "",
+            "results_count": 0,
+            "created_at": "2026-12-26T19:59:29Z"
+          },
+          {
+            "id": 2491429753,
+            "commit_sha": "e311c88de1e597e75dd279df52c746f386f18234",
+            "category": "/language:javascript-typescript",
+            "error": "",
+            "warning": "",
+            "results_count": 0,
+            "created_at": "2026-12-26T19:53:04Z"
+          }
+        ],
+        "aggregate_check": {
+          "id": 160777899014,
+          "head_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "conclusion": "success",
+          "title": "No new alerts in code changed by this pull request",
+          "annotations_count": 0
+        },
+        "rollup": [
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-26T19:59:38Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765488/job/160776981979",
+            "name": "CodeQL (python)",
+            "startedAt": "2026-12-26T19:50:42Z",
+            "status": "COMPLETED",
+            "workflowName": "CodeQL"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-26T19:53:12Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765488/job/160776981510",
+            "name": "CodeQL (javascript-typescript)",
+            "startedAt": "2026-12-26T19:50:43Z",
+            "status": "COMPLETED",
+            "workflowName": "CodeQL"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-26T19:53:06Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/runs/160777899014",
+            "name": "CodeQL",
+            "startedAt": "2026-12-26T19:53:04Z",
+            "status": "COMPLETED",
+            "workflowName": ""
+          }
+        ],
+        "coverage_gap": false,
+        "whole_repository_security_clearance_claimed": false
+      },
+      "original_candidate": {
+        "original_run_id": 51996689270,
+        "original_job_id": 160767090701,
+        "actual_checkout_source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+        "job_conclusion": "success",
+        "native_validation_manifest_sha256": "813b8d047cc45c94523457414f7a0a818398bed232505e1fca0de4cafe4fd6f8",
+        "original_log_sha256": "82891ed28e5e486a9ea4d2035ce54a120b857b36a01b6d01bc337b71c7b7602b",
+        "original_native_loader_and_Git_manifest_assertions_verified": true,
+        "required_steps": {
+          "Install frontend dependencies": "success",
+          "Test governed frontend build contract": "success",
+          "Classify reviewed B or source candidate A": "success",
+          "Build production frontend twice and retain verified build B": "success",
+          "Verify retained frontend artifact and reproducibility proof": "success",
+          "Freeze a candidate reviewed intent from the source commit": "success",
+          "Retain the candidate reviewed intent": "success",
+          "Prove install and build leave the worktree clean": "success"
+        },
+        "governed_node": "22.23.2",
+        "governed_yarn": "1.22.22",
+        "original_not_B_verification": true,
+        "diagnostics": {
+          "lines": [
+            8647,
+            8648
+          ],
+          "text": "Original candidate log emits missing backend/release_identity.json diagnostics. The native candidate-loader/Git-manifest assertion step and the full original job completed successfully. This is not a deployed runtime verification claim."
+        }
+      }
+    },
+    "release_checks": {
+      "eligibility": {
+        "run": 51999765858,
+        "job": 160776983124,
+        "cases": 7780,
+        "classnames": 321,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "junit_sha256": "6c9757360dfeaf2c2dc058ee4b06b4bc4c493c219af43c9eb19107cba02d1129"
+      },
+      "dashboard": {
+        "run": 51999765322,
+        "job": 160776981119,
+        "reference_records": 164,
+        "baseline_records": 164,
+        "runtime_records": 164,
+        "regression_cases": 742,
+        "regression_subtests": 48,
+        "strict_read_audit": "PASS",
+        "runtime_wire_sha256": "13b33fc9973d1e45dfc88e664c28bcc9aeb1bab1f55b815a71893022b24527dc"
+      },
+      "final_report_pending": true
+    }
+  },
+  "conditional_workflow_skips": [
+    {
+      "name": "reviewed-candidate",
+      "reason": "Unchanged TikTok Creator workflow requires different literal branch codex/tiktok-content-ci-20261011",
+      "workflow_sha256": "4049f7e5eda908d1c7579b126bd3a97a4c74ec18bbf5895d0d433e77c75f9cc1"
+    },
+    {
+      "name": "Emergent manual redeploy required",
+      "reason": "Unchanged workflow requires push; this run event is pull_request",
+      "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    }
+  ],
+  "approved_dependency_versions": {
+    "axios_declaration": "^1.22.0",
+    "axios_locked": "1.23.0",
+    "es-toolkit": "1.53.1",
+    "postcss-selector-parser": "7.1.8",
+    "newer_existing_axios_preserved": true
+  },
+  "production_merge_or_app_or_lease_or_publish_by_task": false,
+  "new_financial_tools_live_accepted": false,
+  "browser_read_observation": {
+    "existing_shared_project": "salla-analytics",
+    "visible_status": "Publishing your website to cloud...",
+    "new_Deployment_Succeeded_seen": false,
+    "guard_status_queried": false,
+    "lease_owner_not_inferred_from_UI": true,
+    "remote_commands_executed": false
+  },
+  "next_safe_action": "Complete unchanged original Backend job, final root rollup and evidence, then separately authorize production merge/publication per AGENTS. Resolve shared deployment/lease state before any /app mutation or release rehearsal."
+}
