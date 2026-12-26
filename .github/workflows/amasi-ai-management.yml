@@ -63,6 +63,8 @@ jobs:
           --find-links ./backend/vendor/pillow_backport
           pillow==13.0.0+mezan.1 openai==1.99.9 openpyxl==3.1.5
           pandas==3.0.3 numpy==2.4.6
+          reportlab==4.5.1 PyMuPDF==1.28.2 qrcode==8.2
+          arabic-reshaper==3.0.1 python-bidi==0.6.10
           pytest==9.1.1 pytest-asyncio==1.4.0 mongomock-motor==0.0.36 jsonschema
       - name: Start an isolated native snapshot test replica
         shell: bash
