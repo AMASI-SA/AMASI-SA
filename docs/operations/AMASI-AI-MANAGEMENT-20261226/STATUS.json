@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_SOURCE_A3_ALL_GATES_PASS;INTENT_ONLY_B_FROZEN;FINAL_B_CI_RUNNING",
+  "status": "WIP_R1_REVIEWED_A3_B_ALL_REQUIRED_CI_PASS;SEPARATE_PUBLICATION_APPROVAL_REQUIRED;R2_INDEPENDENT_IMPLEMENTATION",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,13 +84,13 @@
       ]
     },
     "release": {
-      "state": "B_FROZEN_CI_IN_PROGRESS;NO_PRODUCTION_MERGE_LEASE_OR_PUBLICATION",
+      "state": "ALL_REQUIRED_R1_B_CHECKS_PASS;NOT_MERGED_OR_PREPARED_OR_PUBLISHED",
       "open": [
-        "Finish original exact-B Operational Backend, stock eligibility and real-Mongo review gates",
-        "Independently archive B artifacts/identity and original conditional-skip rationale",
-        "Obtain separately authorized publication after concrete full B acceptance per AGENTS",
-        "On approved publication only: /app status inactive, governed rehearsal, prepare/prepublish, newer explicit success and official verify3",
-        "Postdeployment native export and all eight tools plus actual ChatGPT catalogue and financial screen acceptance"
+        "Separate production merge/publication approval per AGENTS",
+        "Verify inactive shared /app guard and resolve visible preexisting Publishing state",
+        "Preserve exact A3/B and existing production work; merge commit must be tree-equivalent to B",
+        "Governed rehearsal before prepare/prepublish; newer explicit Deployment Succeeded and official verify3",
+        "All eight actual ChatGPT tool catalogue/data and native report-export/financial-screen acceptance"
       ]
     },
     "owner_center": {
@@ -130,13 +130,13 @@
     "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact0701 AMASI contracts passed587 cases, later integration requires fresh CI",
     "Production supervisor3s cleanup corrected after real-child reproduction; finance+charge now share8s within unchanged180s job budget, with ready preservation and native EOF cleanup;9 CI-style local cases passed",
     "Frozen dashboard gate repaired with independently reviewed additive native metadata oracle; exactf3 full164 runtime gate and exact9965 check pass, new source still requires fresh CI",
-    "Production publication is not authorized by implementation request and release gates are not complete",
+    "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish required exactB CI, archive original B Node20/24 clean-clone and exact checkout/identity evidence, and verify full rollup with justified conditional skips only. Keep A3/B immutable; use this WIP branch and issue2563 for progress. Then obtain separately authorized publication of exact B/sourceA3 before any production merge, /app source change, lease, Preview or publish. Official verified publication must precede stateful native report/job acceptance and any production writes.",
+  "next_safe_action": "Obtain separately authorized publication for exact reviewed B/sourceA3 per AGENTS. Inspect inactive shared /app guard and resolve current platform publishing state before any workspace mutation or rehearsal. No source edits to A3/B; R2 remains an independent WIP.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "dd8b1bc393e4c3fb500d032fdf3c6d9394bf8cb1",
+  "last_remote_checkpoint": "c902f7501363c509ec1407638395984d44b70639",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -698,9 +698,9 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T20:10:04.613011+00:00",
+  "recorded_utc": "2026-12-26T20:18:50.137679+00:00",
   "reviewed_intent_B": {
-    "state": "FROZEN_PUSHED;FINAL_EXACT_B_GATES_RUNNING",
+    "state": "FROZEN_PUSHED_CLEAN;ALL_78_REQUIRED_CHECKS_TERMINAL;SEPARATE_PUBLICATION_APPROVAL_PENDING",
     "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
     "parent": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
@@ -729,9 +729,9 @@
       "real_mongo_review": 51999765447
     },
     "rollup_snapshot": {
-      "success": 75,
+      "success": 76,
       "conditional_skipped": 2,
-      "in_progress": 1,
+      "in_progress": 0,
       "total": 78
     },
     "agent_observed_success": [
@@ -741,6 +741,7 @@
       "security",
       "readiness",
       "dashboard",
+      "operational_web",
       "stock_eligibility",
       "real_mongo_review"
     ],
@@ -749,14 +750,19 @@
       "HostNode24"
     ],
     "B_cleanclone_skipped": false,
-    "remaining_original_jobs": [
-      "Operational Balance Backend160776983624"
-    ],
+    "remaining_original_jobs": [],
     "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-B-dfecc3-20261226",
     "production_base_fresh_fetch": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "production_merge_or_app_or_lease_or_publish": false,
     "previous_source_artifact_reused_for_B_tests": false,
-    "proof_document": "CI-B-VERIFICATION.json"
+    "proof_document": "CI-B-VERIFICATION.json",
+    "proof_document_sha256": "066d2826bb63cb68631c210569b63dc06d94ddf114dfc389678493d608ea5315",
+    "root_final_rollup_sha256": "b27faef080eaf86894fc9f3bd967f8078b6982c8da5b2558378a41ffb8325cac",
+    "agent_summary_sha256": {
+      "accounting_map": "3e65a4fda0c111d4082d4ac287444c97b510c6e7920c1e339e17a656d630fe8e",
+      "shared_memory": "08e2acf24afea444f70002671ca87737d2794196af54eb32fad6df3eff0487cf",
+      "release_checks": "d7a69debaca693ac3f6307d47b4fe59f862fbe392cbb219c8544b6550e8aff60"
+    }
   },
   "postdeploy_acceptance_map": {
     "state": "SOURCE_ONLY_NOT_LIVE_ACCEPTED",
@@ -781,11 +787,56 @@
     "branch": "codex/amasi-ai-management-r2-20261226",
     "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
-    "state": "ISOLATED_READ_ONLY_GAP_AUDIT;EXACT_PATH_OWNERSHIP_REQUIRED_BEFORE_SOURCE_EDITS",
+    "state": "ISOLATED_WIP_IMPLEMENTATION;R1_IMMUTABLE;NO_PRODUCTION_ACTIVATION",
     "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
     "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
-    "source_changes_so_far": false,
+    "source_changes_so_far": true,
     "R1_A3_or_B_modified": false,
-    "production_activation": false
+    "production_activation": false,
+    "ownership": {
+      "shared_memory": [
+        "backend/mezan_ai_team_runtime.py",
+        "backend/tests/test_mezan_ai_team_runtime.py"
+      ],
+      "accounting_map": [
+        "backend/mezan_ai_ads_exposure_evidence.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+      ],
+      "lead": "scope/workflow integration,independent review,durable commits; no agent Git mutations"
+    },
+    "runtime_retry": {
+      "finding": "Native deadline HTTPException503 was terminal; only two exact native timeout codes are eligible for existing retry policy",
+      "red": "2 failed assertions with original native deadline code/status and genuine Mongo; unchanged runtime hash verified",
+      "focused_green": "18passed;22deselected for focused scope only",
+      "full_runtime_team_plans_worker": "64passed+1test-identity lookup failure under investigation; not green or ready yet",
+      "no_worker_activation": true
+    },
+    "google_exposure": {
+      "state": "missing-feature red then bounded native-client reader implementation",
+      "semantics": "billable_media_lifetime_upper_bound for qualified CUSTOM_PERIOD only; not daily delivery/tax/FX/global proof",
+      "authority_eligible": false,
+      "no_collector_hook_or_source_ledger_or_provider_write": true,
+      "no_atomic_provider_snapshot_or_external_write_fence_claim": true,
+      "source_docs": [
+        "https://support.google.com/google-ads/answer/10486938/about-campaign-total-budgets",
+        "https://developers.google.com/google-ads/api/docs/campaigns/budgets/create-budgets"
+      ]
+    }
+  },
+  "approved_frontend_dependency_upgrade": {
+    "axios_declaration": "^1.22.0",
+    "axios_locked": "1.23.0",
+    "es-toolkit": "1.53.1",
+    "postcss-selector-parser": "7.1.8",
+    "newer_existing_axios_preserved": true
+  },
+  "production_health_read_only_observation": {
+    "server_time": "2026-12-26T20:12:20.780311+00:00",
+    "ok": true,
+    "service": "mezan-mcp-gateway",
+    "access": "read-only",
+    "qoyod_network_access": false,
+    "release_identity_not_returned": true,
+    "official_release_verification": false
   }
 }

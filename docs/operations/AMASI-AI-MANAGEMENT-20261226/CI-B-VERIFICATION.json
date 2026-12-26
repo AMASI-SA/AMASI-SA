@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-26T20:10:04.613011+00:00",
+  "recorded_utc": "2026-12-26T20:18:50.137679+00:00",
   "source_git_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
   "source_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
   "deployment_candidate_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
@@ -9,35 +9,20 @@
   "intent_only_B_parent_equals_A3": true,
   "intent_sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397",
   "runtime_release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
-  "required_B_checks_complete": false,
+  "required_B_checks_complete": true,
   "snapshot_counts": {
-    "success": 75,
+    "success": 76,
     "conditional_skipped": 2,
-    "in_progress": 1,
+    "in_progress": 0,
     "total": 78
   },
-  "remaining_job": {
-    "name": "Operational Balance Backend",
-    "run": 51999765836,
-    "job": 160776983624,
-    "test_or_timeout_changes": false
-  },
+  "remaining_job": null,
   "A3_all_checks_completed_before_B": {
     "success": 74,
     "conditional_skip": 3,
     "total": 77
   },
   "checks": [
-    {
-      "__typename": "CheckRun",
-      "completedAt": "0001-01-01T00:00:00Z",
-      "conclusion": "",
-      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765836/job/160776983624",
-      "name": "Operational Balance Backend",
-      "startedAt": "2026-12-26T19:54:54Z",
-      "status": "IN_PROGRESS",
-      "workflowName": "Operational Balance Web"
-    },
     {
       "__typename": "CheckRun",
       "completedAt": "2026-12-26T19:50:37Z",
@@ -227,6 +212,16 @@
       "startedAt": "2026-12-26T19:50:39Z",
       "status": "COMPLETED",
       "workflowName": "Observability Phase1 isolated acceptance"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-26T20:15:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/51999765836/job/160776983624",
+      "name": "Operational Balance Backend",
+      "startedAt": "2026-12-26T19:54:54Z",
+      "status": "COMPLETED",
+      "workflowName": "Operational Balance Web"
     },
     {
       "__typename": "CheckRun",
@@ -1103,28 +1098,215 @@
       }
     },
     "release_checks": {
-      "eligibility": {
-        "run": 51999765858,
-        "job": 160776983124,
-        "cases": 7780,
-        "classnames": 321,
-        "failures": 0,
-        "errors": 0,
-        "skips": 0,
-        "junit_sha256": "6c9757360dfeaf2c2dc058ee4b06b4bc4c493c219af43c9eb19107cba02d1129"
+      "report_sha256": "d7a69debaca693ac3f6307d47b4fe59f862fbe392cbb219c8544b6550e8aff60",
+      "manifest_sha256": "e7a27619ddabb748b08674548e65aef8391e3c8d04c856b48aea6264dd04685f",
+      "all_assigned_runs_success": true,
+      "actual_checkout_proof": {
+        "job-160776981119": {
+          "actual_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "evidence": "job-160776981119.log"
+        },
+        "job-160776983124": {
+          "actual_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "evidence": "job-160776983124.log"
+        },
+        "job-160776983359": {
+          "actual_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "evidence": "job-160776983359.log"
+        },
+        "job-160776983624": {
+          "actual_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "evidence": "job-160776983624.log"
+        },
+        "job-160776983686": {
+          "actual_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "evidence": "job-160776983686.log"
+        },
+        "job-160776983787": {
+          "actual_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "evidence": "job-160776983787.log"
+        }
       },
       "dashboard": {
+        "tested_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+        "tested_checkout_tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+        "governed_source_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+        "release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
         "run": 51999765322,
         "job": 160776981119,
-        "reference_records": 164,
-        "baseline_records": 164,
-        "runtime_records": 164,
-        "regression_cases": 742,
+        "status": "success",
+        "junit": {
+          "reference": 40,
+          "production-read-baseline": 40,
+          "runtime": 40,
+          "regression": 742
+        },
+        "all_skips_failures_errors": 0,
+        "captured_response_records": {
+          "reference-responses": 164,
+          "production-read-baseline": 164,
+          "runtime-responses": 164
+        },
         "regression_subtests": 48,
-        "strict_read_audit": "PASS",
-        "runtime_wire_sha256": "13b33fc9973d1e45dfc88e664c28bcc9aeb1bab1f55b815a71893022b24527dc"
+        "runtime_wire_sha256": "13b33fc9973d1e45dfc88e664c28bcc9aeb1bab1f55b815a71893022b24527dc",
+        "strict_read_audit": "passed by actual runtime against frozen JSON and Mongo-read evidence step",
+        "identity": [
+          "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+          "05b159dc4183f14adc7c370bfbd8014d8858e6b8",
+          "118d9f146c4202eebda2fe906327f2f173ef7345",
+          "2a7740359451a538be8df373266c4c92ca1a57c8",
+          "cc79cd3ba511a4ad0d1f594098aa441d813753d0",
+          "Python 3.11.18",
+          "Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux",
+          "{\"version\":\"8.0.12\",\"setName\":\"performancepr1\"}"
+        ],
+        "verified_at": "2026-12-26T19:59:40.834994+00:00"
       },
-      "final_report_pending": true
+      "operational_web": {
+        "status": "success",
+        "backend": {
+          "tested_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "tested_checkout_tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+          "governed_source_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+          "status": "success",
+          "run": 51999765836,
+          "job": 160776983624,
+          "started_at": "2026-12-26T19:54:54Z",
+          "recorded_checkout_identity": [
+            "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+            "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570"
+          ],
+          "junit": {
+            "operational-backend.xml": {
+              "cases": 9596,
+              "skips": 0,
+              "failures": 0,
+              "errors": 0,
+              "sha256": "af8feab099c0a9cfc1c37b6fdcb011a8a5187f1c00070ce5044758278c25cb4f"
+            },
+            "operational-demand-read.xml": {
+              "cases": 113,
+              "skips": 0,
+              "failures": 0,
+              "errors": 0,
+              "sha256": "826aed02c7af6437b24950823897eb460a6389169c7cd3931eb24baaf6ca6edb"
+            }
+          },
+          "operational_subtests_passed": 151,
+          "shipping_contracts": {
+            "tests": 16,
+            "subtests": 18,
+            "evidence": "saved B job log and original shipping-contract step"
+          },
+          "benchmarks": {
+            "operational-demand-read-benchmark.json": {
+              "data_dimensions": {
+                "suppliers": 200,
+                "movements": 5000
+              },
+              "invariant_flags": {
+                "first_useful_target_met": true,
+                "ready_target_met": true,
+                "health_equivalent_target_met": true,
+                "staff_bootstrap_target_met": true
+              },
+              "all_flags_true": true,
+              "scalar_metrics": {
+                "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+                "cold_home_ms": 1706.3594019998618,
+                "cold_home_measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+                "child_lifecycle_ms": 1790.3521270000056,
+                "home_ready_p95_ms": 11.524867000161976,
+                "six_ready_reads_total_ms": 48.1202089999897,
+                "health_equivalent_max_ms": 1.3657239999247395,
+                "actual_staff_bootstrap_max_ms": 14.113363999967987,
+                "legacy_home_bytes": 86456,
+                "ready_home_bytes": 4124,
+                "legacy_resources": 222,
+                "ready_resources": 3,
+                "first_useful_target_met": true,
+                "ready_target_met": true,
+                "health_equivalent_target_met": true,
+                "staff_bootstrap_target_met": true
+              },
+              "sha256": "66c27d52034e45e66c2db9f4e9c5dcfee2f9a800bebecfdcfb96864087124625"
+            },
+            "operational-demand-register-benchmark.json": {
+              "data_dimensions": {
+                "suppliers": 200,
+                "movements": 5000,
+                "pages": 20,
+                "page_size": 8
+              },
+              "invariant_flags": {
+                "financial_results_equal": true,
+                "source_unchanged": true
+              },
+              "all_flags_true": true,
+              "scalar_metrics": {
+                "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing",
+                "report_reduction_fraction": 0.95,
+                "legacy_p95_ms": 417.33074800004033,
+                "ready_p95_ms": 14.658659999895463,
+                "cold_build_ms": 854.8576619998585,
+                "six_ready_reads_total_ms": 51.875800000061645,
+                "financial_results_equal": true,
+                "source_unchanged": true
+              },
+              "sha256": "f79a1fc9a0a0302e0543e876062105a388190c76e1e248707fbf0f14cf02b4a1"
+            }
+          }
+        },
+        "frontend": {
+          "tests": 2014,
+          "passed": 2014,
+          "failed": 0,
+          "pending": 0
+        },
+        "worker": {
+          "tests": 4,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0
+        },
+        "browser": {
+          "tested_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "tested_checkout_tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+          "governed_source_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+          "job": 160776983686,
+          "status": "success",
+          "source_manifest_files_by_artifact": {
+            "artifact-17931159246": 65,
+            "artifact-17932475671": 40,
+            "artifact-17932630427": 23
+          },
+          "unique_files_verified_against_exact_checkout": 120,
+          "verification": "Fresh B immutable Git blobs match every captured browser source-manifest SHA256",
+          "verified_at": "2026-12-26T20:00:13.555635+00:00"
+        }
+      },
+      "stock_eligibility": {
+        "tested_checkout_sha": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+        "tested_checkout_tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+        "governed_source_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+        "run": 51999765858,
+        "job": 160776983124,
+        "status": "success",
+        "recorded_checkout_identity": [
+          "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+          "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570"
+        ],
+        "cases": 7780,
+        "skips": 0,
+        "failures": 0,
+        "errors": 0,
+        "executed_suite_classnames": 321,
+        "require_no_skips_step": "success",
+        "junit_sha256": "6c9757360dfeaf2c2dc058ee4b06b4bc4c493c219af43c9eb19107cba02d1129",
+        "verified_at": "2026-12-26T20:07:50.165789+00:00"
+      },
+      "final_report_pending": false
     }
   },
   "conditional_workflow_skips": [
@@ -1156,5 +1338,8 @@
     "lease_owner_not_inferred_from_UI": true,
     "remote_commands_executed": false
   },
-  "next_safe_action": "Complete unchanged original Backend job, final root rollup and evidence, then separately authorize production merge/publication per AGENTS. Resolve shared deployment/lease state before any /app mutation or release rehearsal."
+  "next_safe_action": "Obtain separately authorized publication for exact reviewed B/sourceA3 per AGENTS. Inspect inactive shared /app guard and resolve current platform publishing state before any workspace mutation or rehearsal. No source edits to A3/B; R2 remains an independent WIP.",
+  "root_final_rollup_sha256": "b27faef080eaf86894fc9f3bd967f8078b6982c8da5b2558378a41ffb8325cac",
+  "root_final_verified_utc": "2026-12-26T20:16:57.709461+00:00",
+  "root_fresh_fetch_production_sha": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8"
 }
