@@ -219,7 +219,7 @@ async def load_facts(db, owner, period, arguments=None, products=None):
         conditions += [{"items." + key: {"$in": sorted(identities)}} for key in ("product_id", "parent_product_id", "salla_product_id")]
         query["$or"] = conditions
     cursor = db["unified_orders"].find(query, ORDER_PROJECTION).sort("order_number", 1)
-    facts, batch, issues, seen = [], [], set(), set()
+    facts, batch, issues, seen, created_instants = [], [], set(), set(), {}
     async def prepare(rows):
         # The currency hydrator intentionally discards raw input. Keep the
         # narrow original projection for VAT/shipping and payment eligibility.
@@ -242,13 +242,15 @@ async def load_facts(db, owner, period, arguments=None, products=None):
                 catalog_cost={"historical_cost_verified": False, "calculation_cost_available": False,
                     "missing_cost_reasons": ["historical_cost_snapshot_missing"]}, authority=authority) for item in order_items(order)]
             facts.append({**order_facts(order, costs, settings, configs, category),
-                "order_created_at": order.get("created_at_utc") or order.get("order_created_at") or order.get("source_created_at")})
+                "order_created_at": created_instants.get(number)})
     async for order in cursor:
         raw = (order.get("raw_by_source") or {}).get("salla_direct") or {}
         instant = next((order.get(key) for key in ("created_at_utc", "order_created_at", "source_created_at") if order.get(key)), None)
         instant = instant or raw.get("date") or raw.get("created_at")
         try:
             created = _instant(instant)
+            if created is None:
+                raise ValueError("Missing order instant")
         except (ValueError, TypeError):
             issues.add("order_created_instant_missing")
             if arguments.get("order_number"):
@@ -256,6 +258,7 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             continue
         if not arguments.get("order_number") and not period["start"] <= created < period["end"]:
             continue
+        created_instants[str(order.get("order_number") or "")] = created.isoformat()
         batch.append(order)
         if len(batch) >= 100:
             await prepare(batch)

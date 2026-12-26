@@ -82,6 +82,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_inventory_projection_eligibility.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
     "backend/tests/test_web_page_catalog_security.py",
+    "backend/tests/test_review_acceptance_requirements.py",
     "backend/tests/test_verify_amasi_ai_mcp.py",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json",
     "docs/operations/AMASI-AI-MANAGEMENT-20261226/PROJECT-SPEC.ar.md",
@@ -98,6 +99,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "scripts/amasi_ai_scope_profile.py",
     "scripts/verify_amasi_ai_mcp.py",
     "scripts/verify_mezan_mcp_gateway.py",
+    "scripts/run_review_v2_acceptance.py",
 })
 
 MAX_PATH_BYTES = 256 * 1024

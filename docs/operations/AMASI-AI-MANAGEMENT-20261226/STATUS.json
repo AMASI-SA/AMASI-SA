@@ -125,7 +125,16 @@
   "next_safe_action": "Push merged WIP checkpoint and run exact-source CI including frozen-lock frontend build/security. Continue bounded native historical shipping evidence and executive dashboard gaps. Do not enable spending or publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "b9de659a134e554091fdaf1518c772474462904f",
+  "last_remote_checkpoint": "6d529472b5f3293143b7c8b46e6c0effe30dbf96",
+  "ci_6d529472": {
+    "exact_head_frozen_lock_and_vite_build": "SUCCESS G47 job160676032356, Vite8.2.6,7886modules",
+    "backend_security": "SUCCESS job160676032960",
+    "frontend_security": "RUNNING",
+    "amasi_contracts": "371passed,24failed test setup using private FastAPI route nodes,2skipped missing TikTok isolated Mongo env; fixes now locally verified/pending exact CI",
+    "followup_local_checks": "95 source-pin/profile/owner-route tests passed;34 financial tests passed;44 authority/native-hook tests passed including both TikTok cases",
+    "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
+    "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
+  },
   "current_checkpoint": "WIP_awaiting_integrated_CI_not_source_A_or_release_intent",
   "production_git_update_observed": {
     "head": "c315097c4d",

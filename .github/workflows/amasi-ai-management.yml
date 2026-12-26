@@ -33,6 +33,7 @@ jobs:
       PYTHONPATH: backend:.
       GOOGLE_ADS_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
       OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
+      TEST_TIKTOK_MONGO_URL: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai
       JWT_SECRET: ci-only-amasi-ai-management-disposable-signing-secret
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +46,8 @@ jobs:
           motor==3.7.1 pymongo==4.18.3 httpx==0.28.1
           python-multipart==0.0.32 cryptography==50.0.0
           PyJWT==2.15.1 bcrypt==4.1.3 python-dotenv==1.2.4
-          pillow==13.0.0 openai==1.99.9 openpyxl==3.1.5
+          --find-links ./backend/vendor/pillow_backport
+          pillow==13.0.0+mezan.1 openai==1.99.9 openpyxl==3.1.5
           pandas==3.0.3 numpy==2.4.6
           pytest==9.1.1 pytest-asyncio==1.4.0 mongomock-motor==0.0.36 jsonschema
       - name: Start an isolated native snapshot test replica
@@ -85,6 +87,7 @@ jobs:
           backend/tests/test_operational_monitor_worker_service.py
           backend/tests/test_ai_management_routes.py
           backend/tests/test_web_page_catalog_security.py
+          backend/tests/test_review_acceptance_requirements.py
           backend/tests/test_mezan_mcp_ai_ads_authority.py
           backend/tests/test_mezan_ai_ads_native_hooks.py
       - uses: actions/upload-artifact@v4

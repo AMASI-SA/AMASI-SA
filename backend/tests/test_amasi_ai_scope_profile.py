@@ -90,6 +90,8 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/background_worker_runner.py",
         "backend/tests/test_mezan_ai_team_worker_hook.py",
         "backend/tests/test_web_page_catalog_security.py",
+        "backend/tests/test_review_acceptance_requirements.py",
+        "scripts/run_review_v2_acceptance.py",
         ".github/workflows/mezan-mcp-gateway-tests.yml",
         ".github/workflows/amasi-ai-management.yml",
         "scripts/amasi_ai_scope_profile.py",

@@ -206,9 +206,13 @@ async def test_amasi_owner_routes_cannot_be_delegated_or_reach_services(monkeypa
     ai_team.attach_owner_routes(router, store)
     router.include_router(plans.make_team_plan_router(store))
     declared = set(OWNER_ONLY_SETTINGS["/ai/amasi-management"]["api_routes"])
-    assert {(verb, "/api" + route.path) for route in router.routes for verb in route.methods} == declared
     app = FastAPI()
     app.include_router(router, prefix="/api")
+    # FastAPI0.140 retains nested include nodes instead of flattening routes.
+    # Its public schema proves all mounted operations without relying on those
+    # private node attributes; signed requests below still exercise each path.
+    assert {(verb.upper(), path) for path, operations in app.openapi()["paths"].items()
+            for verb in operations if verb in {"get", "post", "put", "patch", "delete", "head", "options", "trace"}} == declared
     calls = []
     async def unexpected_service(*args, **kwargs):
         calls.append(True)

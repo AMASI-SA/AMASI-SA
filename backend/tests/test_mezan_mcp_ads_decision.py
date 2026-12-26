@@ -321,3 +321,18 @@ async def test_business_exposes_native_order_margin_without_promoting_unknown_fi
     assert result["daily_break_even_sales_before_ads_sar"] is None
     assert result["expense_coverage_gaps"]
     assert await records(h.db) == before
+
+
+@pytest.mark.asyncio
+async def test_validated_raw_salla_creation_time_survives_hydration_for_period_partition(h):
+    from mezan_mcp.ads_decision_sources import DecisionDatabase, load_facts
+    from tests.test_mezan_mcp_finance_read import records
+    owner = h.identity.tenant_id
+    await h.db.unified_orders.insert_one(source_order(user_id=owner, order_date="2026-12-02",
+        raw_by_source={"salla_direct": {"date": "2026-12-02T10:00:00Z"}}))
+    before = await records(h.db)
+    facts, issues = await load_facts(DecisionDatabase(h.db, owner), owner,
+        decision.period_for({"from_date": "2026-12-02", "to_date": "2026-12-02"}))
+    assert len(facts) == 1 and not issues
+    assert datetime.fromisoformat(facts[0]["order_created_at"]) == datetime(2026, 12, 2, 10, tzinfo=timezone.utc)
+    assert await records(h.db) == before
