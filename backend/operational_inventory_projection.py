@@ -174,6 +174,7 @@ def _authoritative_costs(cost_states):
 
 
 def _project_rows(owner, data, products, resources, warehouses, locations, evidence, warnings, *, include_commercial_age=False, include_salla=False):
+    from purchase_receiving_service import same_identity
     preparation_checkpoint()
     costs = _authoritative_costs(data['mz2_inventory_cost_states'])
     result=[];internal=[]
@@ -220,24 +221,51 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
                 if not financially_pending:
                     record.update(unit_cost=format(unit,'f'),inventory_value=value,cost_basis=POLICY)
             if not lot:record['availability_issues'].append('هوية دفعة المخزون غير مثبتة؛ لا يمكن تأكيد الإتاحة')
-            result.append(record);internal.append({'record':record,'key':row_key,'lot':lot,'blocked':blocked or unknown,'quantity':q,'reserved':Decimal(0),'ambiguous':not bool(lot)})
+            result.append(record);internal.append({'record':record,'item':item,'key':row_key,'lot':lot,'blocked':blocked or unknown,'quantity':q,'reserved':Decimal(0),'ambiguous':not bool(lot)})
     duplicate_keys=Counter(r['key'] for r in internal)
     for row in checked_rows(internal):
         if duplicate_keys[row['key']]>1:row['ambiguous']=True
     seen_allocations=set()
-    product_rows, component_rows = {}, {}
+    product_rows, product_lots, component_rows = {}, {}, {}
     for row in checked_rows(internal):
         if row['record']['kind'] == 'product':
             product_rows.setdefault(row['key'], []).append(row)
+            product_lots.setdefault((row['record']['location_id'],row['lot']),[]).append(row)
         else:
             key = (row['record']['location_id'], row['lot'], row['record']['resource_id'])
             component_rows.setdefault(key, []).append(row)
-    def apply(allocation,component=False,unit_id=None):
+    # A physical product lot must be unique before any identity matching.
+    # Mark its rows once; subsequent holds cannot resolve or distribute it.
+    for located in checked_rows(product_lots.values()):
+        if len(located)>1:
+            for row in checked_rows(located):
+                if not row['ambiguous']:row['ambiguous']=True
+            warnings.append('حجز غير محسوم؛ لم يتم افتراض كمية متاحة')
+    def apply(allocation,component=False,unit_id=None,product_leaf=False):
         preparation_checkpoint()
         if not isinstance(allocation,dict):
             for row in checked_rows(internal):row['ambiguous']=True
             return
-        if component:
+        located=[]
+        if product_leaf:
+            # Native bundle product leaves carry a typed inventory_identity;
+            # resource_id is an opaque bundle stock key, not a component ID.
+            # Consumption uses this same matcher plus the exact physical lot.
+            key=(allocation.get('location_id'),allocation.get('lot_id'))
+            located=product_lots.get(key,[]) if all(isinstance(part,str) and part for part in key) else []
+            if len(located)>1:
+                if isinstance(allocation.get('id'),str):seen_allocations.add((unit_id,allocation['id']))
+                return
+            try:
+                wanted=allocation['inventory_identity']
+                if any(isinstance(wanted.get(field),bool) or not isinstance(wanted.get(field),(str,int))
+                        or not str(wanted[field]) for field in ('product_id','salla_product_id')):
+                    raise ValueError('product_hold_identity_incomplete')
+                candidates=[row for row in located if same_identity(row['item'],wanted)]
+            except (KeyError,TypeError,ValueError):
+                candidates=[]
+            allocation_id=(unit_id,allocation.get('id'))
+        elif component:
             key = (allocation.get('location_id'), allocation.get('lot_id'), allocation.get('resource_id'))
             candidates = component_rows.get(key, []) if all(isinstance(part,(str,type(None))) for part in key) else []
             allocation_id=(unit_id,allocation.get('id'))
@@ -245,11 +273,17 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
             key = allocation.get('inventory_row_key')
             candidates = product_rows.get(key, []) if isinstance(key,str) else []
             allocation_id=(unit_id,allocation.get('inventory_row_key'))
+            if len(candidates)>1:
+                # duplicate_keys already marked every direct-hold candidate.
+                warnings.append('حجز غير محسوم؛ لم يتم افتراض كمية متاحة')
+                seen_allocations.add(allocation_id)
+                return
             if len(candidates)==1 and allocation.get('location_id') and allocation['location_id']!=candidates[0]['record']['location_id']:candidates=[]
         q=number(allocation.get('quantity'))
-        if len(candidates)!=1 or q is None or q<=0 or allocation_id in seen_allocations:
-            affected=candidates or [r for r in checked_rows(internal) if (r['record']['kind']=='component')==component]
-            for row in affected:row['ambiguous']=True
+        if (len(candidates)!=1 or q is None or q<=0 or allocation_id in seen_allocations
+                or product_leaf and (not isinstance(allocation.get('id'),str) or not allocation['id'])):
+            affected=candidates or located or [r for r in checked_rows(internal) if (r['record']['kind']=='component')==component]
+            for row in checked_rows(affected):row['ambiguous']=True
             warnings.append('حجز غير محسوم؛ لم يتم افتراض كمية متاحة')
         else:candidates[0]['reserved']+=q
         seen_allocations.add(allocation_id)
@@ -260,7 +294,20 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
             for allocation in allocations:apply(allocation,unit_id=reservation.get('id') or reservation.get('order_number'))
     for unit in checked_rows(data['mezan_component_consumption_units_v1']):
         if unit.get('state')=='reserved':
-            for allocation in unit.get('allocations') or []:apply(allocation,True,str(unit.get('_id') or unit.get('id') or unit.get('order_line_id') or ''))
+            for allocation in unit.get('allocations') or []:
+                unit_id=str(unit.get('_id') or unit.get('id') or unit.get('order_line_id') or '')
+                allocation_identity=allocation.get('inventory_identity') if isinstance(allocation,dict) else None
+                if isinstance(allocation_identity,dict) and allocation_identity.get('item_type')=='product':
+                    apply(allocation,unit_id=unit_id,product_leaf=True)
+                elif isinstance(allocation,dict) and 'bundle_leaf_id' in allocation and not allocation_identity:
+                    # A native bundle allocation must retain its typed proof;
+                    # missing proof cannot turn it into a legacy component hold.
+                    apply(None)
+                elif allocation_identity and (not isinstance(allocation_identity,dict) or allocation_identity.get('item_type')!='stock_component'
+                        or allocation_identity.get('resource_id')!=allocation.get('resource_id')):
+                    apply(None)
+                else:
+                    apply(allocation,True,unit_id)
     for row in checked_rows(internal):
         record=row['record']
         if row['reserved']>row['quantity']:row['ambiguous']=True

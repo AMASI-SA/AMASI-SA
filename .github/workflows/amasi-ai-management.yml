@@ -27,6 +27,7 @@ on:
       - backend/tests/test_dashboard_runtime_fee_contract.py
       - backend/web_legacy_page_policy.py
       - backend/tests/test_web_legacy_page_policy.py
+      - backend/tests/test_operational_balance_inventory_projection.py
       - frontend/src/pages/AMASIManagement*
       - .github/workflows/amasi-ai-management.yml
 
@@ -120,6 +121,12 @@ jobs:
           python -m pytest --noconftest -q --junitxml=amasi-owner-navigation.xml
           backend/tests/test_web_legacy_page_policy.py
           backend/tests/test_web_page_access.py
+      - name: Verify native physical inventory and its original Linux resource checks
+        env:
+          PYTHONPATH: backend:backend/tests:.
+        run: >-
+          python -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml
+          backend/tests/test_operational_balance_inventory_projection.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -128,6 +135,7 @@ jobs:
             amasi-ai-contracts.xml
             amasi-fee-contracts.xml
             amasi-owner-navigation.xml
+            amasi-native-inventory.xml
       - name: Stop the disposable test replica
         if: always()
         run: docker stop --time 10 amasi-ai-mongo

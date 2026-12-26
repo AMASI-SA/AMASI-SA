@@ -76,6 +76,92 @@ def test_component_without_sku_exact_unit_reservations_no_service_or_legacy_fall
   assert len(result['items'])==3 and result['warnings']
  run(scenario)
 
+
+async def bundle_product_hold(db):
+    """Use the native bundle allocator's actual product-leaf wire contract."""
+    from bundle_fulfillment_v2 import inventory_lots, allocate_leaves
+    await setup(db)
+    await db.mezan_inventory_reservations_v2.delete_many({'user_id':'owner'})
+    await db.mezan_products_v2.update_one({'mezan_product_id':'product'}, {'$set':{'variants':[{'id':'v1'},{'id':'v2'}]}})
+    variant={'variant_id':'v1','salla_variant_id':'v1'}
+    await db.warehouse_locations.update_one({'id':'loc'}, {'$set':{f'occupancy.items.0.{key}':value for key,value in variant.items()}})
+    await db.mezan_inventory_receipts_v2.update_one({'id':'raw'}, {'$set':variant})
+    lots=await inventory_lots(db,'owner',[],pin=False)
+    leaves,allocations=await allocate_leaves(db,'owner',[{'leaf_id':'product-leaf','kind':'product',
+        'product_id':'product','mezan_product_id':'product','salla_product_id':'product','variant_id':'v1',
+        'sourcing_mode':'stock','quantity':'2','customization':{'اللون':'ذهبي'}}],lots,unit_id='bundle-unit')
+    assert len(allocations)==1 and allocations[0]['lot_id']=='raw'
+    await db.mezan_component_consumption_units_v1.insert_one({'_id':'bundle-unit','user_id':'owner',
+        'state':'reserved','bundle_leaves':leaves,'allocations':allocations})
+    await db.warehouse_locations.update_one({'id':'loc'},{'$push':{'occupancy.items':{
+        'item_type':'stock_component','resource_id':'component','receipt_id':'component-lot',
+        'quantity':4,'configuration_key':'component-config'}}})
+    await db.mezan_inventory_receipts_v2.insert_one({'id':'component-lot','user_id':'owner','location_id':'loc',
+        'warehouse_id':'wh','source_type':'purchase_invoice','source_id':'invoice','source_line_id':'component',
+        'status':'posted','item_type':'stock_component','resource_id':'component','quantity':4,'configuration_key':'component-config'})
+    await db.mezan_component_consumption_units_v1.insert_one({'_id':'component-unit','user_id':'owner','state':'reserved',
+        'allocations':[{'id':'component-allocation','location_id':'loc','lot_id':'component-lot','resource_id':'component','quantity':'1'}]})
+    return allocations[0]
+
+
+def test_bundle_product_hold_matches_native_consumer_and_preserves_component_holds_without_writes():
+    async def scenario(db):
+        from fulfillment_v2_routes import _inventory_rows, _load_inventory_evidence
+        allocation=await bundle_product_hold(db)
+        assert allocation['inventory_identity']['item_type']=='product' and allocation['resource_id'].startswith('bundle-product:')
+        before=await snapshot(db)
+        locations=await db.warehouse_locations.find({'user_id':'owner'}).to_list(10)
+        evidence=await _load_inventory_evidence(db,'owner',locations)
+        original=next(row for row in _inventory_rows(locations,evidence) if row['receipt_id']=='raw')
+        result=await projection(db,'owner')
+        raw,ready,component=result['items']
+        assert original['remaining']==8 and (raw['physical'],raw['reserved'],raw['available'])==(10,2,8)
+        assert raw['available']==original['remaining'] and raw['variant_id']=='v1'
+        assert (component['physical'],component['reserved'],component['available'])==(4,1,3)
+        assert ready['available']==100 and not result['warnings']
+        assert await snapshot(db)==before
+    run(scenario)
+
+
+@pytest.mark.parametrize('mismatch',['variant','product','missing_identity','receipt','location','configuration','duplicate','excess','invalid_quantity'])
+def test_bundle_product_hold_mismatch_never_proves_free_stock_or_changes_component_hold(mismatch):
+    async def scenario(db):
+        allocation=await bundle_product_hold(db)
+        changes={'variant':{'allocations.0.inventory_identity.variant_id':'v2'},
+            'product':{'allocations.0.inventory_identity.product_id':'other','allocations.0.inventory_identity.salla_product_id':'other'},
+            'missing_identity':{'allocations.0.inventory_identity.product_id':None,'allocations.0.inventory_identity.salla_product_id':None},
+            'receipt':{'allocations.0.lot_id':'missing'},'location':{'allocations.0.location_id':'missing'},
+            'excess':{'allocations.0.quantity':'11'},'invalid_quantity':{'allocations.0.quantity':'NaN'}}
+        if mismatch=='configuration':
+            await db.warehouse_locations.update_one({'id':'loc'},{'$set':{'occupancy.items.0.configuration_key':'changed-after-reservation'}})
+        elif mismatch=='duplicate':
+            await db.mezan_component_consumption_units_v1.update_one({'_id':'bundle-unit'},{'$push':{'allocations':allocation}})
+        else:
+            await db.mezan_component_consumption_units_v1.update_one({'_id':'bundle-unit'},{'$set':changes[mismatch]})
+        before=await snapshot(db)
+        rows=(await projection(db,'owner'))['items']
+        if mismatch=='configuration':
+            assert rows[0]['available']==0
+        else:
+            assert rows[0]['available'] is None
+        assert rows[0]['availability_issues']
+        component=next(row for row in rows if row['kind']=='component')
+        assert (component['physical'],component['reserved'],component['available'])==(4,1,3)
+        assert await snapshot(db)==before
+    run(scenario)
+
+
+def test_bundle_allocation_without_typed_identity_cannot_be_assumed_to_be_a_component():
+    async def scenario(db):
+        await bundle_product_hold(db)
+        await db.mezan_component_consumption_units_v1.update_one({'_id':'bundle-unit'},
+            {'$unset':{'allocations.0.inventory_identity':''}})
+        before=await snapshot(db)
+        rows=(await projection(db,'owner'))['items']
+        assert all(row['available'] is None and row['availability_issues'] for row in rows)
+        assert await snapshot(db)==before
+    run(scenario)
+
 @pytest.mark.parametrize('permissions,status',[([],403),([WRITE],403),([READ],403),([READ,WRITE],403)])
 def test_reports_permission(permissions,status):
  async def scenario(db):
@@ -265,3 +351,56 @@ def test_physical_reservation_projection_uses_linear_identity_joins(monkeypatch)
     assert len(result['items'])==count
     assert all((row['physical'],row['reserved'],row['available'])==(2,1,1) for row in result['items'])
     assert visits['rows'] < 12*count
+
+
+@pytest.mark.parametrize('duplicate_lot',[False,True],ids=['200-unique-lots','200-rows-200-holds-one-lot'])
+def test_bundle_product_join_operations_are_bounded_for_unique_and_ambiguous_lots(monkeypatch,duplicate_lot):
+    from collections import Counter
+    from bundle_fulfillment_v2 import identity, stock_key
+    import operational_inventory_projection as native
+    import purchase_receiving_service as receiving
+
+    count=200
+    lots=['shared-lot' if duplicate_lot else 'lot-'+str(index) for index in range(count)]
+    items=[{'item_type':'product','product_id':'product','quantity':2,'receipt_id':lot} for lot in lots]
+    items.append({'item_type':'stock_component','resource_id':'component','quantity':4,'receipt_id':'component-lot'})
+    leaf={'kind':'product','product_id':'product','variant_id':None}
+    data={name:[] for name in SOURCES}
+    data['mezan_inventory_reservations_v2']=[{'id':'direct-hold','status':'active','allocations':[
+        {'inventory_row_key':'receipt:'+lots[0],'location_id':'loc','quantity':1}]}]
+    data['mezan_component_consumption_units_v1']=[{'id':'bundle-unit-'+str(index),'state':'reserved','allocations':[
+        {'id':'allocation-'+str(index),'resource_id':stock_key(leaf),'inventory_identity':identity(leaf),
+         'location_id':'loc','lot_id':lot,'quantity':'1','bundle_leaf_id':'leaf'}]} for index,lot in enumerate(lots)]
+    data['mezan_component_consumption_units_v1'].append({'id':'component-unit','state':'reserved','allocations':[
+        {'id':'component-allocation','resource_id':'component','location_id':'loc','lot_id':'component-lot','quantity':'1'}]})
+    product={'mezan_product_id':'product','name':'Synthetic product'}
+    resource={'id':'component','name':'Synthetic component','track_inventory':True}
+    location={'id':'loc','warehouse_id':'wh','occupancy':{'items':items}}
+    operations=Counter()
+    native_match=receiving.same_identity
+    def counted_match(*args):
+        operations['matches']+=1
+        return native_match(*args)
+    def counted_rows(values):
+        for row in values:
+            operations['row_visits']+=1
+            yield row
+    monkeypatch.setattr(receiving,'same_identity',counted_match)
+    monkeypatch.setattr(native,'checked_rows',counted_rows)
+    # This unit measures joins; native receipt/eligibility is covered by the
+    # real Mongo and native-allocator cases above.
+    monkeypatch.setattr(native,'_inventory_eligibility',lambda *args:None)
+    result=native._project_rows('owner',data,{'product':product},{'component':resource},
+        {'wh':{'id':'wh'}},{'loc':location},{},[])
+    product_rows=[row for row in result['items'] if row['kind']=='product']
+    component=next(row for row in result['items'] if row['kind']=='component')
+    assert operations['matches']==(0 if duplicate_lot else count)
+    assert operations['row_visits']<=8*(len(items)+count+2)
+    if duplicate_lot:
+        assert all(row['available'] is None and row['reserved'] is None and row['availability_issues'] for row in product_rows)
+        assert result['warnings']
+    else:
+        assert (product_rows[0]['physical'],product_rows[0]['reserved'],product_rows[0]['available'])==(2,2,0)
+        assert all((row['physical'],row['reserved'],row['available'])==(2,1,1) for row in product_rows[1:])
+        assert not result['warnings']
+    assert (component['physical'],component['reserved'],component['available'])==(4,1,3)

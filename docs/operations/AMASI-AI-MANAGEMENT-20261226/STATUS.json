@@ -130,14 +130,14 @@
     "User explicitly approved the three frontend security upgrades; production Git already merged them in420a17e78a, with newer locked Axios1.23.0 preserved instead of downgrading to proposed1.22.0",
     "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact0701 AMASI contracts passed587 cases, later integration requires fresh CI",
     "Production supervisor3s cleanup corrected after real-child reproduction; finance+charge now share8s within unchanged180s job budget, with ready preservation and native EOF cleanup;9 CI-style local cases passed",
-    "Frozen dashboard metadata oracle differs on current production base too; one exact baseline case proved, no golden update or gate waiver",
+    "Frozen dashboard gate repaired with independently reviewed additive native metadata oracle; exactf3 full164 runtime gate and exact9965 check pass, new source still requires fresh CI",
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Checkpoint the independently reviewed strict fee-oracle extension and run the unchanged Linux164 gate; finish the separately owned cumulative financial cursor correction, then transfer reviewed deltas to the clean R1 lineage with its exact branch scope, and rebuild fresh sourceA. No intentB/lease/spending/publication.",
+  "next_safe_action": "Finish and independently review the narrow consumed-product-bundle release reader, then run original physical eligibility on owned27462/operationalphysical plus integrated projection tests. Preserve9263 image upload changes, checkpoint all reviewed fixes, transfer task delta excluding intent into the clean current-production lineage, update only exact branch/path scope, and run fresh full CI and governed candidate build. No /app/intentB/lease/spending/publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "f3e527a867c2536b9156be387359d90733b3e1ed",
+  "last_remote_checkpoint": "9965b5e04c5716a913f937927bbd704e9726ece1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -172,7 +172,10 @@
   },
   "strict_fee_oracle_extension": {
     "state": "VERIFIED_FULL_LINUX164_ON_F3E;NEXT_SOURCE_RECHECK_REQUIRED",
-    "files": ["backend/tests/dashboard_runtime_fee_contract.py", "backend/tests/test_dashboard_runtime_fee_contract.py"],
+    "files": [
+      "backend/tests/dashboard_runtime_fee_contract.py",
+      "backend/tests/test_dashboard_runtime_fee_contract.py"
+    ],
     "fixture_source": "05b159dc4183f14adc7c370bfbd8014d8858e6b8; unchanged native seeded cases",
     "additions": "authority pricing/observation metadata, submethod pricing/completeness metadata, and conditional known-fee visibility already present in productiond30",
     "focus": "275passed0skipped; root50scope and33fee-contract cases passed after CI import environment corrected",
@@ -194,11 +197,17 @@
     "owner": "3frozen source/test files; ready for merged-source CI; not inside937"
   },
   "product_leaf_bundle_hold": {
-    "state": "CONFIRMED_READ_PROJECTION_BUG;FIX_IN_PROGRESS",
+    "state": "LOCAL_VERIFIED_AND_INDEPENDENTLY_REVIEWED_PENDING_MERGED_SOURCE_CI",
     "reproduction": "synthetic physical10 and native product-leaf bundle hold2: canonical fulfillment remaining8,old projection available10/reserved0",
     "source_predates_cc98_merge": true,
     "native_writer_bypass_demonstrated": false,
-    "scope": "read-only allocation matching in operational_inventory_projection and its direct Mongo test; no writer/reservation/quantity mutation"
+    "scope": "read-only allocation matching in operational_inventory_projection and its direct Mongo test; no writer/reservation/quantity mutation",
+    "implementation": "Reuse native same_identity and exact typed product/location/lot; resource_id remains opaque; ambiguous product lots fail closed and are marked once",
+    "tests": "31passed0skipped,2Linux-only RSS cases deselected on Windows; unique200lots=>200matches;200duplicate-lot rows/holds=>0matches; direct and component reservations retained; all source records unchanged",
+    "source_sha256": "5371ef7c595f5eebc54e1267ad4040522172d8810f7b214d0828f77321d6feda",
+    "test_sha256": "6b2f985a2ebf8d2a06d13dd7fb46a5d0a48eea9f4d8b7099efbc99de12aa131c",
+    "independent_review": "accounting_map approved exact frozen hashes; duplicate-lot correction preserves unknown availability and unchanged cost/physical quantities",
+    "linux_resource_gate": "Explicit unfiltered original inventory test file added to native Linux CI; original resource tests are unchanged, not waived"
   },
   "parallel_review_lineage": {
     "branch": "codex/amasi-ai-management-r1-20261226",
@@ -271,7 +280,12 @@
     "state": "LOCAL_REAL_MCP_VERIFIED",
     "order_source": "one bounded query across coalesced today/yesterday/month/request/comparison periods; actual aware creation instants, missing/inferred/retained-index fallbacks",
     "balances": "validated native decimal strings preserved without float conversion; large/negative/30-place values tested",
-    "unknown": ["final net profit", "running experiment linkage", "worker liveness", "uncertified/stale balance or inventory proof"],
+    "unknown": [
+      "final net profit",
+      "running experiment linkage",
+      "worker liveness",
+      "uncertified/stale balance or inventory proof"
+    ],
     "independent_review": "retained-index native producer case verified; precision regression corrected; no large-live-dataset acceptance claimed"
   },
   "ci_6d529472": {
@@ -285,9 +299,16 @@
   },
   "current_checkpoint": "WIP_awaiting_integrated_CI_not_source_A_or_release_intent",
   "production_git_update_observed": {
-    "head": "c315097c4d",
-    "preserve_changes": ["420a17e78a frontend security", "3070770bea verified Pillow backport", "4e2e30f212 Qoyod recovery"],
-    "deployment_checked": false
+    "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "preserve_changes": [
+      "420a17e78a frontend security",
+      "3070770bea verified Pillow backport",
+      "4e2e30f212 Qoyod recovery",
+      "cc98b15bbf verified Salla availability/opening/consumed-history classification",
+      "9263e6b7e0 product image upload reliability"
+    ],
+    "deployment_checked": false,
+    "changed_by_this_task": false
   },
   "resolved_environment_blockers": [
     "User confirmed disk cleanup; C free increased from <200MiB to >2GiB",
@@ -301,5 +322,29 @@
       "inspected_controls": 40,
       "percent": 47.5
     }
+  },
+  "consumed_bundle_release_read": {
+    "state": "CONFIRMED_FAIL_CLOSED_READ_GAP_FIX_IN_PROGRESS",
+    "scope": "operational_salla_release.py and its direct test only; candidate/remainder/pricing/classification and all writers unchanged",
+    "reproduction": "Native product bundle consumption10=>8 with consumed typed allocation and no mirrored ordinary reservation currently fails valuation reconciliation; ordinary consumed reservation control succeeds",
+    "evidence": "checkpoints/amasi-salla-consumed-bundle-9965/PROOF.json;sha256=a32053487b9a9afe3b2a8574724c031854d5e1ebf49ee8ba3b83e5eda8dbd438",
+    "fix_owner": "release_checks; not part of this checkpoint until frozen and independently reviewed"
+  },
+  "new_clean_lineage": {
+    "branch": "codex/amasi-ai-management-r1-current-20261226",
+    "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "state": "BASE_CHECKOUT_CREATED_AND_ATTACHED;TASK_DELTA_NOT_APPLIED",
+    "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
+    "prior937_preserved": true,
+    "tracked_new_intent_or_lease": false
+  },
+  "ci_9965": {
+    "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
+    "operational_backend": "SUCCESS",
+    "stock_eligibility": "SUCCESS",
+    "frozen_reference_and_runtime": "SUCCESS",
+    "native_contracts": "SUCCESS",
+    "frontend_build": "FAILURE; exact job/source explanation under independent review; no gate waiver",
+    "deployment": "NOT_REQUESTED;WIP lineage remains unreleasable"
   }
 }
