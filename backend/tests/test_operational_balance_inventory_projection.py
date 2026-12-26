@@ -208,3 +208,60 @@ def test_mcp_inventory_source_byte_limit_preserves_originals(monkeypatch):
         assert error.value.detail["code"] == "finance_mcp_inventory_source_capacity"
         assert await snapshot(db) == before
     run(scenario)
+
+
+def test_mcp_inventory_budget_excludes_provider_payloads_and_closed_holds(monkeypatch):
+    from mezan_mcp import finance_read, inventory_read
+    import operational_inventory_projection as native
+
+    async def scenario(db):
+        await setup(db)
+        await db.mezan_products_v2.update_one({'mezan_product_id':'product'}, {'$set':{
+            'raw_salla':{'private_provider_payload':'x'*100000},
+            'description':'private catalogue text'*5000}})
+        await db.mezan_inventory_reservations_v2.insert_many([
+            {'user_id':'owner','status':'released','id':str(i),
+             'allocations':[{'private_history':'x'*10000}]} for i in range(12)])
+        await db.mezan_component_consumption_units_v1.insert_many([
+            {'user_id':'owner','state':'consumed','id':str(i),
+             'allocations':[{'private_history':'x'*10000}]} for i in range(12)])
+        await db.mezan_products_v2.insert_many([
+            {'user_id':'owner','mezan_product_id':'unstocked-'+str(i),'name':'Unused',
+             'raw_salla':{'private_provider_payload':'x'*10000}} for i in range(12)])
+        monkeypatch.setattr(finance_read,'MAX_BYTES',16384)
+        monkeypatch.setattr(native,'LIMIT',8)
+        source=await inventory_read.source_projection(db,'owner')
+        assert [(r['physical'],r['reserved'],r['available']) for r in source['items']] == [(10,1,9),(100,0,100)]
+        assert all(r['unit_cost']=='12.50' for r in source['items'])
+        # The native evidence remains intact; no cleanup is needed or allowed.
+        original=await db.mezan_products_v2.find_one({'mezan_product_id':'product'})
+        assert len(original['raw_salla']['private_provider_payload'])==100000
+        assert await db.mezan_inventory_reservations_v2.count_documents({'status':'released'})==12
+    run(scenario)
+
+
+def test_physical_reservation_projection_uses_linear_identity_joins(monkeypatch):
+    import operational_inventory_projection as native
+    from collections import defaultdict
+
+    count=1000
+    items=[{'product_id':'product','item_type':'product','quantity':2,'receipt_id':'lot-'+str(i)}
+           for i in range(count)]
+    data={name:[] for name in SOURCES}
+    data['mezan_inventory_reservations_v2']=[{'id':'hold-'+str(i),'status':'active',
+        'allocations':[{'inventory_row_key':'receipt:lot-'+str(i),'quantity':1}]} for i in range(count)]
+    product={'mezan_product_id':'product','name':'Synthetic','unit':'piece'}
+    warehouse={'id':'wh','name':'Synthetic'}
+    location={'id':'loc','warehouse_id':'wh','occupancy':{'items':items}}
+    visits=defaultdict(int)
+    def counted(values):
+        for row in values:
+            visits['rows']+=1
+            yield row
+    monkeypatch.setattr(native,'checked_rows',counted)
+    monkeypatch.setattr(native,'_inventory_eligibility',lambda *args:None)
+    result=native._project_rows('owner',data,{'product':product},{},{'wh':warehouse},
+        {'loc':location},{},[])
+    assert len(result['items'])==count
+    assert all((row['physical'],row['reserved'],row['available'])==(2,1,1) for row in result['items'])
+    assert visits['rows'] < 12*count

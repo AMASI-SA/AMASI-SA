@@ -14,9 +14,46 @@ SOURCES=frozenset({'warehouse_locations','warehouse_locations_warehouses','mezan
 LIMIT=20000
 POLICY='moving-weighted-average-v1'
 
-async def records(db,owner,collection):
+# Read the normalized physical authority, not catalogue provider snapshots,
+# descriptions, images or completed reservation histories. These projections
+# are internal to the read-only view; receipt proofs remain complete because
+# the original eligibility/compiler checks validate their exact schema.
+SOURCE_COLUMNS = {
+    'mezan_products_v2': dict.fromkeys(('mezan_product_id','salla_product_id','name','sku','unit',
+        'variants.id','archived','deleted_at','active'), 1),
+    'mezan_cost_resources_v2': dict.fromkeys(('id','name','kind','track_inventory','unit',
+        'archived','deleted_at','active'), 1),
+    'warehouse_locations_warehouses': dict.fromkeys(('id','name','status'), 1),
+    'warehouse_locations': dict.fromkeys(('id','warehouse_id','display_code','code','state',
+        'purpose','cabinet_archive','occupancy','valuation_status','receipt_confirmed',
+        'condition','quality_status','inspection_status','saleability_status'), 1),
+    'mezan_inventory_reservations_v2': dict.fromkeys(('id','order_number','status','allocations'), 1),
+    'mezan_component_consumption_units_v1': dict.fromkeys(('id','order_line_id','state','allocations'), 1),
+    'mz2_inventory_cost_states': dict.fromkeys(('inventory_identity','authoritative',
+        'cost_policy_version','average_cost'), 1),
+}
+ACTIVE_FILTERS = {'mezan_inventory_reservations_v2': {'status': 'active'},
+                  'mezan_component_consumption_units_v1': {'state': 'reserved'},
+                  'mz2_inventory_cost_states': {'authoritative':True,'cost_policy_version':POLICY}}
+IDENTITY_FIELDS={'mezan_products_v2':'mezan_product_id','mezan_cost_resources_v2':'id',
+                 'warehouse_locations_warehouses':'id'}
+SALLA_COLUMNS = dict.fromkeys(('variants','variants_count','options','quantity','unlimited_quantity',
+    'is_infinite','last_synced_at','salla_openings_v1','cost_price_from_salla',
+    'raw_salla.options','raw_salla.quantity','raw_salla.customized_sku_quantity',
+    'raw_salla.skus','raw_salla.variants_count','raw_salla.has_variants'), 1)
+
+async def records(db,owner,collection, *, include_salla=False, identities=None):
     if collection not in SOURCES:raise ValueError('inventory_projection_source_not_allowed')
-    result=await db[collection].find({'user_id':owner}).to_list(LIMIT+1)
+    columns = dict(SOURCE_COLUMNS[collection])
+    if include_salla and collection == 'mezan_products_v2':
+        columns.pop('variants.id', None)
+        columns.update(SALLA_COLUMNS)
+    query={'user_id':owner, **ACTIVE_FILTERS.get(collection,{})}
+    if identities is not None:
+        if collection not in IDENTITY_FIELDS:
+            raise ValueError('inventory_projection_identity_filter_not_allowed')
+        query[IDENTITY_FIELDS[collection]]={'$in':sorted(identities,key=lambda value:(type(value).__name__,str(value)))}
+    result=await db[collection].find(query, columns).to_list(LIMIT+1)
     if len(result)>LIMIT:fail('inventory_projection_incomplete','تجاوزت البيانات حد القراءة؛ لا يمكن إثبات الرصيد',409)
     return result
 
@@ -54,6 +91,11 @@ class _SnapshotReads:
         collection, session, wrap = self.db[name], self.session, self.cursor_wrapper
         class ReadCollection:
             def find(self, *args, **kwargs):
+                # _load_inventory_evidence performs its own exact receipt
+                # queries and a second bundle-hold read. Only the latter can
+                # discard the unused, potentially large bundle expansion.
+                if name == 'mezan_component_consumption_units_v1' and len(args) < 2 and 'projection' not in kwargs:
+                    kwargs['projection'] = SOURCE_COLUMNS[name]
                 cursor = collection.find(*args, **kwargs, session=session)
                 return wrap(cursor) if wrap else cursor
         return ReadCollection()
@@ -68,7 +110,28 @@ async def projection(db,owner, *, cursor_wrapper=None, include_commercial_age=Fa
 
 
 async def _projection(db,owner, *, include_commercial_age=False, include_salla=False):
-    data={name:await records(db,owner,name) for name in sorted(SOURCES)}
+    locations=await records(db,owner,'warehouse_locations')
+    catalog_ids={name:set() for name in IDENTITY_FIELDS}
+    for location in checked_rows(locations):
+        wid=location.get('warehouse_id')
+        if isinstance(wid,(str,int)) and not isinstance(wid,bool):catalog_ids['warehouse_locations_warehouses'].add(wid)
+        occupancy=location.get('occupancy')
+        items=occupancy.get('items') if isinstance(occupancy,dict) else None
+        for item in items if isinstance(items,list) else []:
+            if not isinstance(item,dict):continue
+            for key in ('mezan_product_id','product_id'):
+                value=item.get(key)
+                if isinstance(value,(str,int)) and not isinstance(value,bool):
+                    catalog_ids['mezan_products_v2'].add(str(value))
+            resource=item.get('resource_id')
+            if isinstance(resource,(str,int)) and not isinstance(resource,bool):catalog_ids['mezan_cost_resources_v2'].add(resource)
+    data={'warehouse_locations':locations}
+    for name in sorted(SOURCES-{'warehouse_locations'}):
+        # The optional Salla comparison intentionally covers the whole saved
+        # catalogue, including products without a physical lot. Native stock
+        # needs only exact identities referenced by owner-scoped occupancy.
+        identities=(None if include_salla and name=='mezan_products_v2' else catalog_ids.get(name))
+        data[name]=await records(db,owner,name,include_salla=include_salla,identities=identities)
     products, resources, warehouses, locations, warnings = await prepare_in_thread(_metadata, data)
     evidence=await _load_inventory_evidence(db,owner,list(locations.values()))
     return await prepare_in_thread(_project_rows, owner, data, products, resources,
@@ -157,16 +220,25 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
     for row in checked_rows(internal):
         if duplicate_keys[row['key']]>1:row['ambiguous']=True
     seen_allocations=set()
+    product_rows, component_rows = {}, {}
+    for row in checked_rows(internal):
+        if row['record']['kind'] == 'product':
+            product_rows.setdefault(row['key'], []).append(row)
+        else:
+            key = (row['record']['location_id'], row['lot'], row['record']['resource_id'])
+            component_rows.setdefault(key, []).append(row)
     def apply(allocation,component=False,unit_id=None):
         preparation_checkpoint()
         if not isinstance(allocation,dict):
             for row in checked_rows(internal):row['ambiguous']=True
             return
         if component:
-            candidates=[r for r in checked_rows(internal) if r['record']['kind']=='component' and r['record']['location_id']==allocation.get('location_id') and r['lot']==allocation.get('lot_id') and r['record']['resource_id']==allocation.get('resource_id')]
+            key = (allocation.get('location_id'), allocation.get('lot_id'), allocation.get('resource_id'))
+            candidates = component_rows.get(key, []) if all(isinstance(part,(str,type(None))) for part in key) else []
             allocation_id=(unit_id,allocation.get('id'))
         else:
-            candidates=[r for r in checked_rows(internal) if r['record']['kind']=='product' and r['key']==allocation.get('inventory_row_key')]
+            key = allocation.get('inventory_row_key')
+            candidates = product_rows.get(key, []) if isinstance(key,str) else []
             allocation_id=(unit_id,allocation.get('inventory_row_key'))
             if len(candidates)==1 and allocation.get('location_id') and allocation['location_id']!=candidates[0]['record']['location_id']:candidates=[]
         q=number(allocation.get('quantity'))

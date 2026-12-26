@@ -1,0 +1,23 @@
+{
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "status": "WIP_IMPLEMENTATION_NOT_A_RELEASE_CANDIDATE",
+  "branch": "codex/mezan-ads-readonly-20261226",
+  "base_commit": "b373a008ac",
+  "production_changed": false,
+  "production_evidence": {"source_git_sha": "c7545186ce10f8f221299f280667aaef278b5a73", "observed_on": "2026-12-26", "protocol": 5},
+  "policy": {"combined_daily_cap_sar": 15000, "timezone": "Asia/Riyadh", "monthly_minimum": "break_even_after_all_costs", "ramadan_sales_goal_sar": 2500000, "ramadan_selling_days": 18, "new_paid_services_activated": false},
+  "parallel_capacity_including_lead": 4,
+  "workstreams": {
+    "financial_capacity_and_inventory": {"state": "local_verified", "tests": "106 passed; 2 Linux-only benchmarks deselected; 74 native inventory tests passed", "open": ["legacy ready-balances full-state build still exceeds bounded reader; no unsafe accounting substitute"]},
+    "profitability_and_campaigns": {"state": "MCP_INTEGRATION_WIP", "tests": "14 product allocation/native Mongo/OAuth tests; 17 marketing tests, zero skips in fresh explicit Mongo runs", "open": ["business and inventory tool end-to-end acceptance", "historical shipping/fee provenance review", "order and executive tools", "full live product/accounting-screen comparison"]},
+    "shared_budget_and_delegation": {"state": "implementation_in_parallel", "open": ["native final-write integration and concurrent-agent tests", "owner activation UI", "no hard-cap guarantee yet"]},
+    "shared_memory_and_tasks": {"state": "implementation_in_parallel", "open": ["native source reuse", "durable zero-model-cost worker", "owner-approved schedule activation", "MCP and startup integration"]},
+    "platform_completion": {"state": "inventory_in_progress", "existing": ["native Google governed management", "native Snapchat governed management", "Meta and TikTok saved evidence/integrations"], "open": ["unified MCP Meta/TikTok coverage", "source permissions and provider gaps"]},
+    "products_and_content": {"state": "existing_source_to_extend", "existing": ["product native proposal/execute", "variants/options/offers", "ChatGPT file image transfer", "Snapchat video transfer"], "open": ["market opportunities/content library", "conditional fields/pages/store operations scope inventory"]},
+    "release": {"state": "NOT_PREPARED_NOT_PUBLISHED", "open": ["reviewed source A", "clean governed A/B build", "intent-only B", "required CI", "explicit production approval", "fresh inactive guard status in /app", "prepare/prepublish", "newer visible success and official verify3", "live MCP discovery and accounting acceptance"]}
+  },
+  "reuse_evidence": ["mezan_mcp gateway/OAuth/owner binding", "order_cost_authority frozen/actual/correction precedence", "operational_inventory_projection physical authority", "operational_profit_sources canonical payroll/recurring accounting", "mezan_attribution_order_ledger_v1 attribution only", "saved native hourly marketing evidence", "native platform proposals and autonomy guards", "native shadow jobs and monthly causal memory"],
+  "google_21040415473_check": {"period": ["2026-12-19", "2026-12-25"], "google_conversions": 0, "google_campaign_spend_sar": "89.310293", "campaign_currency": "SAR", "account_timezone": "Asia/Riyadh", "purchase_account_goal_biddable": true, "salla_user_report_purchases": 22, "salla_user_report_revenue_sar": "6539.66", "cause": "UNVERIFIED", "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."},
+  "blockers": ["C drive below 200MiB; automatic approval rejected cleanup of stopped task-owned disposable Mongo files; user asked to free at least 1GiB", "live new tools require reviewed publication and connector catalog rediscovery; no publication authorization inferred"],
+  "next_safe_action": "Complete and review read-only tools, native historical-cost parity and resource tests; preserve WIP remotely; continue independent memory/budget work. Do not deploy old intent or activate spending."
+}

@@ -159,30 +159,33 @@ def resource_sample():
 async def limited_build(operation):
     """Cooperative budget, with joined cancellation of decoder/report threads."""
     from mezan_mcp.finance_read import fail
-    from operational_financial_activity_runtime import join_task
+    from operational_financial_activity_runtime import (join_task,preparation_cpu_scope,account_preparation_cpu)
     baseline = resource_sample()
-    started, cpu = time.monotonic(), time.process_time()
+    started = time.monotonic()
     peak = baseline
-    task = asyncio.create_task(operation())
-    try:
-        while not task.done():
-            await asyncio.wait({task}, timeout=.25)
-            peak = max(peak, resource_sample())
-            if peak - baseline > MAX_RSS_GROWTH_BYTES:
-                fail("resource_pressure", 503)
-            if time.process_time() - cpu > MAX_BUILD_CPU_SECONDS:
-                fail("cpu_budget_exceeded", 503)
-        result = task.result()
-        return result, {"build_duration_ms": round((time.monotonic() - started) * 1000),
-                        "build_cpu_ms": round((time.process_time() - cpu) * 1000),
-                        "sampled_peak_rss_growth_bytes": max(0, peak - baseline)}
-    finally:
-        if not task.done():
-            task.cancel()
-            try:
-                await join_task(task)
-            except (asyncio.CancelledError, Exception):
-                pass
+    with preparation_cpu_scope() as cpu:
+        task = asyncio.create_task(account_preparation_cpu(operation(),cpu))
+        try:
+            while not task.done():
+                await asyncio.wait({task}, timeout=.25)
+                peak = max(peak, resource_sample())
+                if peak - baseline > MAX_RSS_GROWTH_BYTES:
+                    fail("resource_pressure", 503)
+                if cpu.seconds > MAX_BUILD_CPU_SECONDS:
+                    fail("cpu_budget_exceeded", 503)
+            result = task.result()
+            if cpu.seconds > MAX_BUILD_CPU_SECONDS:
+                fail("cpu_budget_exceeded",503)
+            return result, {"build_duration_ms": round((time.monotonic() - started) * 1000),
+                            "build_cpu_ms": round(cpu.seconds * 1000),
+                            "sampled_peak_rss_growth_bytes": max(0, peak - baseline)}
+        finally:
+            if not task.done():
+                task.cancel()
+                try:
+                    await join_task(task)
+                except (asyncio.CancelledError, Exception):
+                    pass
 
 
 async def build_once(db):
