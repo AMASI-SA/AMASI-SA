@@ -282,8 +282,10 @@ are enabled:
   stores a durable owner-scoped, idempotency-keyed receipt and never logs the
   signed download URL or the downloaded bytes.
 
-Upload files in the requested gallery order, giving the first photo
-`is_main=true` and subsequent photos `false`. Use a stable distinct
+Upload only the file by default: omit `is_main`, `sort`, and `alt`. They
+are sent only when explicitly supplied; an explicit sort must be 1–10.
+Salla selects its own default gallery metadata when these fields are absent.
+Use a stable distinct
 idempotency key for each file. Unknown upload results must not be retried with
 a new key because the provider could already have created the image. An exact
 receipt is the source of truth. The tool never edits prices, inventory or
@@ -345,8 +347,13 @@ attachment URL or response body.
 
 The initial provider image-ID snapshot and persisted receipt fence prevent
 reconciliation from attributing a previously existing image or replaying an
-ambiguous operation. This is not proof of total deduplication across different
-idempotency keys; clients must retain the original key.
+ambiguous operation. A different key for the same owner/product and exact file
+hash is also blocked while a prior receipt is unresolved. This is a check of
+prior recorded requests, not a cross-key concurrency guarantee; retain the
+original key. HTTP 422 is labeled `provider_validation_rejected` for new
+receipts but remains unknown/non-retryable until verified. Old receipts remain
+readable and fenced; legacy proven-not-sent requests retain their original
+valid metadata and zero sort is rejected before any provider write.
 
 ### Customer product link for sharing or advertising
 
