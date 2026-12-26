@@ -1,11 +1,11 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_B4_ALL_ORIGINAL_AND_READY_REVIEW_CI_PASS;OWNER_MERGE_PUBLISH_APPROVED;APP_SCAN_NEXT",
+  "status": "R1_PRODUCTION_GIT_M_MERGED_TREE_B_VERIFIED;APP_NOT_DEPLOYED;REHEARSAL_NEXT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
   "merged_source_checkpoint": "0cd4bf7b5b47932a0a274f14e1be73880b7674f6",
-  "production_changed": false,
+  "production_changed": true,
   "production_evidence": {
     "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
     "observed_on": "2026-12-26",
@@ -133,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Run read-only existing-extras classification in actual /app (B4 object exists), using pinned WIP script bytes and original source exceptions. Review/preserve necessary extra files outside strict scopes without deleting or touching env/data. Freshfetch production14ff and approved merge PR2576 with expectedhead6c; validate M tree9bd/ancestor9feab/diffonlyintent. Recheck official guard inactive before /app fast-forward and local governed rehearsal; no lease until matching success, then prepare/prepublish, single Republish, newer explicit Deployment Succeeded and officialverify3. Actual public catalogue and authenticated ChatGPT financial/native-export acceptance follow. R2 outside R1.",
+  "next_safe_action": "Recheck official /app status inactive. Fetch production and assert origin exactly M8fc7/treeB9bd/ancestorA4+B4/intent-only; preserve all untracked data and fast-forward /app to M only. Preserve the two original helper bytecode files/cache directory and any needed four known generated paths before dispatcher bootstrap; no delete/reset/guard weakening. Run native source preflight and full governed local rehearsal with public origin; no lease until exact success. Then prepare actor AMASI-AI-MANAGEMENT-20261226-root, immediateprepublish, single authorized Republish, newer explicit Deployment Succeeded and officialverify3/statusinactive. Actual public catalogue then existing-OAuth ChatGPT eight-tool/financial/native export acceptance; R2 independent.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "5dc925ac4ea375b14fc56f03996f963fb54ff2e5",
+  "last_remote_checkpoint": "ba6ceea42f04f6d4c8033ffe6481f47e226c5d09",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -704,10 +704,10 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-26T21:38:32.062719+00:00",
+  "recorded_utc": "2026-12-26T21:43:12.323796+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-26T21:07:52.710658+00:00",
-    "state": "ALL_B4_GATES_PASS_READY_NOT_MERGED",
+    "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
     "head": "6c6613330906ceeaf68631d02439695115f66d60",
     "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
     "parent": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
@@ -730,7 +730,7 @@
     "B_CI_completed": true,
     "actual_B_host20_and24_cleanclone_required": true,
     "source_modified_after_freeze": false,
-    "app_or_production_changed_by_this_task": false,
+    "app_or_production_changed_by_this_task": true,
     "proof_document": "R1-A4-B-INTENT-HANDOFF.json",
     "proof_document_sha256": "8ef2d933e97949d9c3c21eccec0d237438a931d7c504d6f19bbafab234ea28db",
     "runs": {
@@ -861,8 +861,12 @@
         "6c6613330906ceeaf68631d02439695115f66d60"
       ],
       "run_head_B4_not_claimed_as_actual_checkout": true,
-      "offline_fixtures_and_mock_transport": true
-    }
+      "offline_fixtures_and_mock_transport": true,
+      "supplemental_report_sha256": "3e6390a151d5cb3f8707dc14832eecf73c4fd8cd7bcfc6f9498b9de5067c82af",
+      "supplemental_manifest_sha256": "8343f0d6a7c7ed0b7fe084bc24c6b1b110607c85ac6e58855b0d5ba70e079004"
+    },
+    "production_merge": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "change_scope": "production Git branch only; application not yet deployed"
   },
   "postdeploy_acceptance_map": {
     "state": "A4_SOURCE_ONLY_NOT_LIVE_ACCEPTED",
@@ -922,7 +926,9 @@
     "own_emergent_handoff_tab": "766759434",
     "code_server_tab": "766759393",
     "metadata_fetch_only": true,
-    "other_chat_tab_not_claimed_or_modified": true
+    "other_chat_tab_not_claimed_or_modified": true,
+    "app_HEAD_before_task_update": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "metadata_checkpoint_fetch_only": true
   },
   "R2_parallel_work": {
     "branch": "codex/amasi-ai-management-r2-20261226",
@@ -1048,7 +1054,8 @@
           "normalization_only": true
         }
       }
-    }
+    },
+    "actual_M_reconciliation": "delegated exclusively to accounting_map; R1liveverify3 still pending"
   },
   "approved_frontend_dependency_upgrade": {
     "axios_declaration": "^1.22.0",
@@ -1074,7 +1081,9 @@
     "production_advance_before_any_task_merge": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "current_action": "preserve existing stock display; build and verify new R1 source/intent on current production before any publication",
     "R2_not_part_of_publication": true,
-    "no_production_merge_app_lease_preview_or_publish_by_task": true
+    "no_production_merge_app_lease_preview_or_publish_by_task": false,
+    "production_merge_completed": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "application_publish_not_started": true
   },
   "R1_next_source_reconciliation": {
     "branch": "codex/amasi-ai-management-r1-next-20261226",
@@ -1376,7 +1385,7 @@
     "no_actual_connection_refresh_or_permission_change": true
   },
   "prepublish_source_extras_scan": {
-    "state": "READ_ONLY_SCRIPT_REVIEWED_SAVED_NOT_EXECUTED_YET",
+    "state": "ACTUAL_READ_ONLY_SCAN_COMPLETED_BEFORE_APP_UPDATE",
     "document": "release-tools/classify_app_extras.py",
     "proof": {
       "external_original_sha256": "4eb7cfbac00e923c94dd3b58ec4f5b45cd1bb5a925e3959b4489ef8d9fcf4297",
@@ -1396,6 +1405,63 @@
       "backend/release_identity.json"
     ],
     "bytecode_and_unreviewed_extras_may_refuse_native_adapter": true,
-    "no_loosening_or_deletion": true
+    "no_loosening_or_deletion": true,
+    "guard_status_exit": 0,
+    "guard_active": false,
+    "metadata_checkpoint_fetch_exit": 0,
+    "counts": {
+      "outside_source_manifest_scope": 2792,
+      "source_bytecode_rejected_by_adapter": 3
+    },
+    "git_untracked_entries": 2795,
+    "hidden_env_entries_count": 1,
+    "additional_directory_markers": 1,
+    "source_files_changed": false,
+    "full_B4_source_validation": false,
+    "rows_requiring_preservation": [
+      {
+        "path": "backend/__pycache__",
+        "kind": "directory",
+        "directory_marker": true
+      },
+      {
+        "path": "backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+        "kind": "file",
+        "bytes": 39622
+      },
+      {
+        "path": "backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+        "kind": "file",
+        "bytes": 80941
+      }
+    ],
+    "all_other_existing_entries_outside_manifest_scopes": true,
+    "no_untracked_source_collisions_or_mode_or_symlink_rejections": true,
+    "only_metadata_read_env_omitted": true
+  },
+  "production_git_changed": true,
+  "live_application_changed_by_this_task": false,
+  "production_git_merge": {
+    "recorded_utc": "2026-12-26T21:41:37.206063+00:00",
+    "PR": 2576,
+    "M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "parents": [
+      "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "6c6613330906ceeaf68631d02439695115f66d60"
+    ],
+    "A4": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "M_tree_equals_B4": true,
+    "A4_and_B4_ancestors": true,
+    "diff_after_A4": [
+      "release/release-intent-v5.json"
+    ],
+    "fresh_origin_equals_M": true,
+    "production_Git_changed_by_task": true,
+    "application_deployed_by_task": false,
+    "lease_or_publish": false,
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "durable_document": "R1-M-PRODUCTION-GIT-MERGE.json"
   }
 }

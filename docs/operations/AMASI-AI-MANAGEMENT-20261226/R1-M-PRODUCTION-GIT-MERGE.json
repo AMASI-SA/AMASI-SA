@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-26T21:41:37.206063+00:00",
+  "PR": 2576,
+  "M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+  "parents": [
+    "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "6c6613330906ceeaf68631d02439695115f66d60"
+  ],
+  "A4": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "B4": "6c6613330906ceeaf68631d02439695115f66d60",
+  "M_tree_equals_B4": true,
+  "A4_and_B4_ancestors": true,
+  "diff_after_A4": [
+    "release/release-intent-v5.json"
+  ],
+  "fresh_origin_equals_M": true,
+  "production_Git_changed_by_task": true,
+  "application_deployed_by_task": false,
+  "lease_or_publish": false,
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332"
+}
