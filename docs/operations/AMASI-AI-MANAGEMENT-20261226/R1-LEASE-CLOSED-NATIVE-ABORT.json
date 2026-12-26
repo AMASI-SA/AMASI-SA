@@ -1,0 +1,51 @@
+{
+  "observed_utc": "2026-12-26T23:38:22.846698+00:00",
+  "observed_riyadh": "2026-12-27T02:38:22.846698+03:00",
+  "state": "OWN_LEASE_CLOSED_BY_ORIGINAL_NATIVE_ABORT;OFFICIAL_POSTDEPLOY_VERIFICATION_INCOMPLETE",
+  "fresh_Chrome_Code_tab": "766759514",
+  "dedicated_remote_terminal": 2,
+  "actor_confirmed_before_abort": "AMASI-AI-MANAGEMENT-20261226-root",
+  "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "protocol_version": 5,
+  "native_abort_command": "python -B scripts/production_release_guard.py abort --expected-sha 8fc7e79a8c13e95d45b878a783f38c75696a30f6 --expected-release-id rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+  "native_abort_exit": 0,
+  "native_abort_result": {
+    "aborted": true,
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5
+  },
+  "native_post_abort_status": {
+    "active": false,
+    "observed_utc": "2026-12-26T23:38:22.846698+00:00"
+  },
+  "proof_directory_remote": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+  "native_abort_stdout_file": "abort-M8fc7.json",
+  "native_abort_stdout_sha256": "63ee87053f32cd7d326a280e3e03af4efe191a3704c723c508e5b3056f8b156c",
+  "interrupted_record_file": "verify-M8fc7-2.interrupted.json",
+  "interrupted_record_sha256": "1003f5b80364ea0664941d142963708d24e9ccf3c7dc10cb34f8e31b19ff928d",
+  "post_abort_status_file": "post-abort-M8fc7-status.json",
+  "pre_abort_assertions": {
+    "original_status_active": true,
+    "actor_deployment_source_release_exact": true,
+    "native_verify_or_original_wrapper_processes": [],
+    "verify2_started_file_bytes": 499,
+    "verify2_started_file_sha256": "1ea3c693269240a71936da770557d327d83865dd21e903a7b75244191de3069b",
+    "verify2_stdout_exists": false,
+    "verify2_stderr_exists": false
+  },
+  "verification_truth": {
+    "original_verify1": "Native refusal TLS UNEXPECTED_EOF for frontend asset; original evidence retained",
+    "original_verify2": "Interrupted while Code disconnected and workspace slept; after recovery no process or final stdout/stderr existed",
+    "newer_UI_deployment_success_previously_observed": true,
+    "official_verified_true_checks3": false,
+    "lease_closure_is_not_deployment_verification": true
+  },
+  "republish_prepare_sourcechange_other_lease_clear_or_financial_advertising_write": false,
+  "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
+  "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
+}

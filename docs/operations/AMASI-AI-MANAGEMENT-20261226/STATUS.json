@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_VERIFY2_RESULT_UNKNOWN_CODE502;R2_AB_ALL28_GATES_PASS;R3_SOURCE_EXTRA_CI_REVIEWED;R4_5B1E_REVIEW_FINDING_FIX_IN_PROGRESS",
+  "status": "R1_OWN_LEASE_CLOSED_ABORT_VERIFY_INCOMPLETE;R2_AB_ALL28_GATES_PASS;R3_SOURCE_EXTRA_CI_REVIEWED;R4_5B1E_REVIEW_FINDING_FIX_IN_PROGRESS",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -84,12 +84,13 @@
       ]
     },
     "release": {
-      "state": "NATIVE_VERIFY2_RESULT_UNKNOWN_AFTER_CODE_DISCONNECTED_AND_502",
+      "state": "OWN_LEASE_CLOSED_BY_ORIGINAL_NATIVE_ABORT;OFFICIAL_POSTDEPLOY_VERIFICATION_INCOMPLETE",
       "open": [
-        "R1 merge/publication already authorized and performed once; do not republish",
-        "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease.",
-        "Ordinary native report/export and eight authenticated financial data acceptance still pending",
-        "After own lease closure allow waiting Qoyod/inventory releases; preserve their leases and reconcile future candidates with fresh origin"
+        "Official verify3 was not completed; retain failed/interrupted results without calling release verified",
+        "Our exact own lease was closed by native abort0; original post-status activefalse at23:38:22Z",
+        "Do not create a new lease; Qoyod/inventory may proceed under their own protocol",
+        "Ordinary report/export and actual financial data acceptance remain pending fully verified runtime",
+        "Future candidates must reconcile fresh origin; reviewed R2 pair is preserved but not authorized for merge/publish"
       ]
     },
     "owner_center": {
@@ -132,10 +133,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease.",
+  "next_safe_action": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "6e9cd507b664e3ffea22f4a73a04fcff018af263",
+  "last_remote_checkpoint": "74f127cdf9",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2029,6 +2030,59 @@
       "discovery_is_not_full_financial_acceptance": true
     },
     "republish_prepare_abort_source_change_or_irreversible_write": false,
-    "next": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease."
-  }
+    "next": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease.",
+    "superseded_by": "R1-LEASE-CLOSED-NATIVE-ABORT.json"
+  },
+  "R1_lease_closed_native_abort": {
+    "observed_utc": "2026-12-26T23:38:22.846698+00:00",
+    "observed_riyadh": "2026-12-27T02:38:22.846698+03:00",
+    "state": "OWN_LEASE_CLOSED_BY_ORIGINAL_NATIVE_ABORT;OFFICIAL_POSTDEPLOY_VERIFICATION_INCOMPLETE",
+    "fresh_Chrome_Code_tab": "766759514",
+    "dedicated_remote_terminal": 2,
+    "actor_confirmed_before_abort": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5,
+    "native_abort_command": "python -B scripts/production_release_guard.py abort --expected-sha 8fc7e79a8c13e95d45b878a783f38c75696a30f6 --expected-release-id rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "native_abort_exit": 0,
+    "native_abort_result": {
+      "aborted": true,
+      "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5
+    },
+    "native_post_abort_status": {
+      "active": false,
+      "observed_utc": "2026-12-26T23:38:22.846698+00:00"
+    },
+    "proof_directory_remote": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "native_abort_stdout_file": "abort-M8fc7.json",
+    "native_abort_stdout_sha256": "63ee87053f32cd7d326a280e3e03af4efe191a3704c723c508e5b3056f8b156c",
+    "interrupted_record_file": "verify-M8fc7-2.interrupted.json",
+    "interrupted_record_sha256": "1003f5b80364ea0664941d142963708d24e9ccf3c7dc10cb34f8e31b19ff928d",
+    "post_abort_status_file": "post-abort-M8fc7-status.json",
+    "pre_abort_assertions": {
+      "original_status_active": true,
+      "actor_deployment_source_release_exact": true,
+      "native_verify_or_original_wrapper_processes": [],
+      "verify2_started_file_bytes": 499,
+      "verify2_started_file_sha256": "1ea3c693269240a71936da770557d327d83865dd21e903a7b75244191de3069b",
+      "verify2_stdout_exists": false,
+      "verify2_stderr_exists": false
+    },
+    "verification_truth": {
+      "original_verify1": "Native refusal TLS UNEXPECTED_EOF for frontend asset; original evidence retained",
+      "original_verify2": "Interrupted while Code disconnected and workspace slept; after recovery no process or final stdout/stderr existed",
+      "newer_UI_deployment_success_previously_observed": true,
+      "official_verified_true_checks3": false,
+      "lease_closure_is_not_deployment_verification": true
+    },
+    "republish_prepare_sourcechange_other_lease_clear_or_financial_advertising_write": false,
+    "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
+    "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
+  },
+  "last_updated_utc": "2026-12-26T23:39:28.298845+00:00"
 }
