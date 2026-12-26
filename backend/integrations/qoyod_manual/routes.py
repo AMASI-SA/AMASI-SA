@@ -209,6 +209,26 @@ def make_qoyod_manual_router(db, current_user) -> APIRouter:
                     "traceback_tail":    tb_text.splitlines()[-15:],
                 })
 
+    @router.post("/review-interruptions-preview")
+    async def preview_interruptions(numbers: list[str], user=Depends(current_user)):
+        from security_sensitive_routes import require_qoyod_security_owner
+        from .reference_review import interruption_candidates, ReviewRequired
+        await require_qoyod_security_owner(db, user)
+        if not 0 < len(numbers) <= 300 or any(
+                not n.isascii() or not n.isdigit() or len(n) > 30 for n in numbers):
+            raise HTTPException(422, "invalid_interruption_review")
+        try:
+            return {"read_only": True, "numbers": await interruption_candidates(db, numbers)}
+        except ReviewRequired as exc:
+            raise HTTPException(409, "interruption_review_busy") from exc
+
+    @router.post("/send-prepaid/{order_number}/review-interruption", status_code=202)
+    async def review_interruption(order_number: str, request: Request, user=Depends(current_user)):
+        from .send_jobs import enqueue
+        return await enqueue(db, user=user, order_number=order_number, interrupted=True,
+                             operation="review_reference",
+                             request_id=request.headers.get("Idempotency-Key"))
+
     @router.post("/send-prepaid/{order_number}/review-reference", status_code=202)
     async def review_reference(order_number: str, request: Request, user=Depends(current_user)):
         from .send_jobs import enqueue

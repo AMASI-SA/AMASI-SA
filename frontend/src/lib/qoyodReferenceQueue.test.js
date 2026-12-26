@@ -37,3 +37,8 @@ test("wrong order in response stops admission", async () => {
   await expect(run()).rejects.toThrow();
   expect(api.post).toHaveBeenCalledTimes(3);
 });
+
+test("interrupted jobs never enter the ordinary retry route", async () => {
+  await run(["11"], { interrupted: true });
+  expect(api.post.mock.calls[0][0]).toBe("/integrations/qoyod/manual/send-prepaid/11/review-interruption");
+});

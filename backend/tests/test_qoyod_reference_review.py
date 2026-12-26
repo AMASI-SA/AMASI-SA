@@ -165,3 +165,61 @@ class QueueGateTest(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(await _run_with_runner(db, "test"))
         claim.assert_awaited_once()
         self.assertEqual(claim.await_args.args[0], {"status": "queued"})
+
+
+class InterruptedTest(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        now = datetime.now(timezone.utc)
+        self.hold = dict(_id="main:123", status="open", code="automatic_run_interrupted",
+                         user_id="main", order_number="123", attempt_count=1,
+                         last_seen_at=now, run_id="qoyod-auto-example",
+                         detail={"provider_outcome_unconfirmed": True})
+        self.lock = dict(user_id="main", order_number="123", lock_id="x", status="failed",
+                         actor="auto-plan-b:qoyod-auto-example", finished_at=now,
+                         last_error=dict(code="qoyod_http_error",
+                             message="تعذر التأكد من مرجع الفاتورة في قيود (0)",
+                             detail=dict(endpoint="GET /invoices", status_code=0)))
+
+    def test_only_read_failure_is_admissible(self):
+        proof = review.interruption_evidence(self.hold, self.lock, "123")
+        self.assertEqual(proof["lock_id"], "x")
+        self.assertEqual(review.same_hold(proof)["code"], "automatic_run_interrupted")
+        for change in [dict(status="in_progress"), dict(status="succeeded"),
+                       dict(manual_qoyod_payment_id="1"), dict(qoyod_invoice_id="7"),
+                       dict(actor="other"), dict(last_error={})]:
+            with self.assertRaises(review.ReviewRequired):
+                review.interruption_evidence(self.hold, {**self.lock, **change}, "123")
+        for field in ("last_manual_retry_at", "manual_retry_attempt_count", "resolved_at"):
+            with self.assertRaises(review.ReviewRequired):
+                review.interruption_evidence({**self.hold, field: 1}, self.lock, "123")
+        self.lock["last_error"]["detail"]["endpoint"] = "POST /invoices"
+        with self.assertRaises(review.ReviewRequired):
+            review.interruption_evidence(self.hold, self.lock, "123")
+
+    def test_no_lock_is_not_proof(self):
+        with self.assertRaises(review.ReviewRequired):
+            review.interruption_evidence(self.hold, None, "123")
+        self.hold["detail"]["provider_outcome_unconfirmed"] = False
+        proof = review.interruption_evidence(self.hold, None, "123")
+        self.assertIsNone(proof["lock_id"])
+        with self.assertRaises(review.ReviewRequired):
+            review.interruption_evidence(self.hold, self.lock, "123")
+        result = dict(order_number="123", outcome="manual_review",
+                      code=self.hold["code"], detail=self.hold["detail"])
+        audit = dict(status="interrupted", finished_at=self.hold["last_seen_at"],
+                     actor="auto-plan-b", run_id=self.hold["run_id"],
+                     order_numbers=["123"], results=[result])
+        self.assertTrue(review.confirmed_run(audit, proof, "123"))
+        for change in [dict(status="in_progress"), dict(results=[]), dict(results=[result, result]),
+                       dict(results=[dict(result, invoice_id="1")]), dict(active_order_number="123")]:
+            self.assertFalse(review.confirmed_run({**audit, **change}, proof, "123"))
+
+    async def test_new_lock_race_never_resets_other_attempt(self):
+        from integrations.qoyod_manual.send import _acquire_lock, ManualSendRefused
+        coll = AsyncMock()
+        coll.find_one.return_value = self.lock
+        with self.assertRaises(ManualSendRefused):
+            await _acquire_lock(SimpleNamespace(qoyod_manual_send_locks=coll),
+                                user_id="main", order_number="123", actor="x", require_new_lock=True)
+        coll.update_one.assert_not_awaited()
+        coll.insert_one.assert_not_awaited()

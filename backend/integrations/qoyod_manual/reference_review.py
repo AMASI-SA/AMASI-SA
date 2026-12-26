@@ -1,6 +1,6 @@
 """One owner-reviewed, prepaid-only recovery of a failed invoice GET.
 
-The quarantine stays open during execution. Never convert an interrupted
+The quarantine stays open during execution. Never convert an unproven
 attempt, product failure, partial payment or an old lock into authorization.
 """
 from datetime import datetime, timezone
@@ -40,7 +40,88 @@ def evidence(hold, lock, number):
             "lock_id": lock["lock_id"]}
 
 
-async def reviewed_generation(db, owner, number):
+def interruption_evidence(hold, lock, number):
+    """Prove the previous run stopped before writes. An aged lock proves nothing."""
+    run = hold.get("run_id")
+    detail = hold.get("detail") or {}
+    if not (isinstance(run, str) and run.startswith("qoyod-auto-")
+            and hold.get("_id") == f"main:{number}" and hold.get("status") == "open"
+            and hold.get("code") == "automatic_run_interrupted"
+            and isinstance(hold.get("last_seen_at"), datetime)
+            and hold.get("attempt_count") == 1 and isinstance(detail, dict)
+            and type(detail.get("provider_outcome_unconfirmed")) is bool):
+        raise ReviewRequired()
+    for item in (hold, lock) if lock is not None else (hold,):
+        if (item.get("user_id") != "main" or item.get("order_number") != number
+                or any(item.get(k) for k in (
+                    "last_manual_retry_at", "last_manual_retry_error", "manual_retry_attempt_count",
+                    "resolved_at", "manual_qoyod_invoice_id", "manual_qoyod_payment_id",
+                    "resolved_invoice_id", "resolved_payment_id", "qoyod_invoice_id", "qoyod_payment_id"))):
+            raise ReviewRequired()
+    started = detail["provider_outcome_unconfirmed"]
+    if started:
+        error = (lock or {}).get("last_error") or {}
+        provider = error.get("detail") or {}
+        if not (lock and lock.get("status") == "failed" and lock.get("lock_id")
+                and lock.get("actor") == f"auto-plan-b:{run}"
+                and isinstance(lock.get("finished_at"), datetime)
+                and error.get("code") == "qoyod_http_error"
+                and error.get("message") == "تعذر التأكد من مرجع الفاتورة في قيود (0)"
+                and provider.get("endpoint") == "GET /invoices"
+                and type(provider.get("status_code")) is int and provider["status_code"] == 0):
+            raise ReviewRequired()
+    elif lock is not None:
+        raise ReviewRequired()
+    return {"hold_id": hold["_id"], "run_id": run, "last_seen_at": hold["last_seen_at"],
+            "lock_id": lock["lock_id"] if lock else None, "interrupted": True,
+            "provider_started": started}
+
+
+def confirmed_run(audit, proof, number):
+    if not (audit and audit.get("actor") == "auto-plan-b"
+            and audit.get("status") in {"cancelled", "interrupted", "round_failed"}
+            and audit.get("run_id") == proof["run_id"]
+            and isinstance(audit.get("finished_at"), datetime)
+            and not audit.get("active_order_number") and number in (audit.get("order_numbers") or [])):
+        return False
+    results = [r for r in audit.get("results", []) if r.get("order_number") == number]
+    return (len(results) == 1 and results[0].get("outcome") == "manual_review"
+            and results[0].get("code") == "automatic_run_interrupted"
+            and (results[0].get("detail") or {}).get("provider_outcome_unconfirmed") is proof["provider_started"]
+            and not results[0].get("invoice_id") and not results[0].get("payment_id"))
+
+
+async def interruption_candidates(db, requested):
+    """Read-only preview. Admission and execution repeat the evidence checks."""
+    await require_idle(db)
+    holds = await db.qoyod_manual_auto_quarantines.find({
+        "user_id": "main", "code": "automatic_run_interrupted", "status": "open",
+        "attempt_count": 1, "order_number": {"$in": requested}}).limit(1001).to_list(length=1001)
+    if len(holds) > 1000:
+        raise ReviewRequired()
+    numbers = [h["order_number"] for h in holds]
+    match = {"order_number": {"$in": numbers}}
+    jobs = set(await db.qoyod_manual_send_jobs.distinct("order_number", match))
+    locks = {x["order_number"]: x async for x in db.qoyod_manual_send_locks.find(match)}
+    runs = {x["run_id"]: x async for x in db.qoyod_manual_auto_runs.find(
+        {"run_id": {"$in": [h.get("run_id") for h in holds]}},
+        {"run_id": 1, "actor": 1, "status": 1, "finished_at": 1,
+         "active_order_number": 1, "order_numbers": 1, "results": 1})}
+    ready = []
+    for hold in holds:
+        n = hold["order_number"]
+        if n in jobs:
+            continue
+        try:
+            proof = interruption_evidence(hold, locks.get(n), n)
+            if confirmed_run(runs.get(proof["run_id"]), proof, n):
+                ready.append(n)
+        except ReviewRequired:
+            continue
+    return ready
+
+
+async def reviewed_generation(db, owner, number, interrupted=False):
     # The display proof only limits selection. It never replaces the live GET.
     doc = await db.qoyod_full_scans.find_one(
         {"_id": "main", "status": "succeeded", "last_success.orders_user_id": str(owner)},
@@ -62,11 +143,13 @@ async def reviewed_generation(db, owner, number):
             or meta.get("scan_truncated") is not False or meta.get("truncated") is not False
             or number not in (meta.get("invoice_presence") or {}).get("order_numbers", [])):
         raise ReviewRequired()
+    cause = ({"failure_code": "automatic_run_interrupted"} if interrupted else {
+        "failure_code": "qoyod_http_error", "provider_failure.endpoint": "GET /invoices",
+        "provider_failure.status_code": 404})
     selected = await db.qoyod_scan_views.find_one({
         "tenant": "main", "generation": generation, "rows": {"$elemMatch": {
             "order_number": number, "status": "لم يُرسل", "retry_allowed": True,
-            "failure_source": "auto_quarantine", "failure_code": "qoyod_http_error",
-            "provider_failure.endpoint": "GET /invoices", "provider_failure.status_code": 404,
+            "failure_source": "auto_quarantine", **cause,
             "payment_eligibility": "eligible", "has_qoyod_reference_match": False,
             "payment_method": {"$in": ["mada", "credit_card", "bank", "bank_transfer",
                 "tamara_installment", "tabby_installment", "stc_pay", "apple_pay",
@@ -84,16 +167,32 @@ async def require_idle(db):
         raise ReviewRequired()
 
 
-async def inspect_failure(db, number):
+async def inspect_failure(db, number, *, interrupted=False):
     await require_idle(db)
     match = {"user_id": "main", "order_number": number}
     hold = await db.qoyod_manual_auto_quarantines.find_one(
         {**match, "_id": f"main:{number}"})
     lock = await db.qoyod_manual_send_locks.find_one(match)
+    if interrupted:
+        proof = interruption_evidence(hold or {}, lock, number)
+        audit = await db.qoyod_manual_auto_runs.find_one({"run_id": proof["run_id"]})
+        if not confirmed_run(audit, proof, number):
+            raise ReviewRequired()
+        return proof
     return evidence(hold, lock, number)
 
 
 def same_hold(proof):
+    if proof.get("interrupted"):
+        return {"_id": proof["hold_id"], "user_id": "main", "status": "open",
+                "run_id": proof["run_id"], "last_seen_at": proof["last_seen_at"],
+                "code": "automatic_run_interrupted", "attempt_count": 1,
+                "detail.provider_outcome_unconfirmed": proof["provider_started"],
+                "last_manual_retry_at": None, "last_manual_retry_error": None,
+                "manual_retry_attempt_count": {"$in": [0, None]}, "resolved_at": None,
+                "manual_qoyod_invoice_id": None, "manual_qoyod_payment_id": None,
+                "resolved_invoice_id": None, "resolved_payment_id": None,
+                "qoyod_invoice_id": None, "qoyod_payment_id": None}
     return {"_id": proof["hold_id"], "user_id": "main", "status": "open",
             "run_id": proof["run_id"], "last_seen_at": proof["last_seen_at"],
             "code": "qoyod_http_error", "detail.endpoint": "GET /invoices",
@@ -128,7 +227,7 @@ async def recover(db, row, actor):
 
     number, owner = row["order_number"], row["orders_user_id"]
     proof = row["reference_failure"]
-    if await inspect_failure(db, number) != proof:
+    if await inspect_failure(db, number, interrupted=bool(proof.get("interrupted"))) != proof:
         raise ReviewRequired()
     payment = await recheck_payment_read_only(
         db, orders_user_id=owner, order_number=number, qoyod_user_id="main")
@@ -137,13 +236,14 @@ async def recover(db, row, actor):
     _check_prepaid_scope(True, method, method)
     eligible, _ = await _refresh_and_verify_salla_status(
         db, orders_user_id=owner, order_number=number)
-    if not eligible or await inspect_failure(db, number) != proof:
+    if not eligible or await inspect_failure(db, number, interrupted=bool(proof.get("interrupted"))) != proof:
         raise ReviewRequired()
     try:
         result = await manual_send_one(
             db, user_id="main", orders_user_id=owner, order_number=number,
             actor=actor, prepaid_only=True, recovery_expected_total=total,
-            expected_failed_lock=proof["lock_id"])
+            expected_failed_lock=proof["lock_id"],
+            **({"require_new_lock": True} if proof.get("interrupted") and not proof["lock_id"] else {}))
     except ManualSendRefused as exc:
         # Even an existing invoice isn't a confirmed paid recovery.
         raise ReviewRequired() from exc

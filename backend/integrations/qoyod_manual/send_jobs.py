@@ -81,7 +81,7 @@ async def ensure_indexes(db):
         name="manual_send_jobs_order_fence")
 
 
-async def enqueue(db, *, user, order_number, operation="send", request_id=None):
+async def enqueue(db, *, user, order_number, operation="send", request_id=None, interrupted=False):
     actor = await require_qoyod_security_owner(db, user)
     order_number = str(order_number).strip()
     if not order_number or len(order_number) > 80:
@@ -105,8 +105,8 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None):
                 {"user_id": "main", "order_number": order_number}, {"_id": 1}):
             raise HTTPException(409, "review_existing_attempt")
         try:
-            row["review_generation"] = await reviewed_generation(db, actor["id"], order_number)
-            row["reference_failure"] = await inspect_failure(db, order_number)
+            row["review_generation"] = await reviewed_generation(db, actor["id"], order_number, interrupted=interrupted)
+            row["reference_failure"] = await inspect_failure(db, order_number, interrupted=interrupted)
             # Older workers treat an unknown operation as a generic send.
             # Their ordinary queued selector must never claim this job.
             row["status"] = "reference_queued"

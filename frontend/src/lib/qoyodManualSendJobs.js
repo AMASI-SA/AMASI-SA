@@ -160,7 +160,7 @@ export async function sendQoyodManualBatch(orderNumbers, {
 
 // Only queue acknowledgements overlap. The leased worker serializes the
 // financial work, rechecks the live reference and never replays an attempt.
-export async function queueReferenceGroups(numbers, { signal, eligible, progress }) {
+export async function queueReferenceGroups(numbers, { signal, eligible, progress, interrupted = false }) {
   const scope = [...new Set(numbers)];
   const allowed = new Set(eligible());
   if (!scope.length || scope.length > 300 || scope.length !== numbers.length
@@ -175,7 +175,7 @@ export async function queueReferenceGroups(numbers, { signal, eligible, progress
     if (!group.every(n => current.has(n))) throw pendingFailure();
     const acks = await Promise.allSettled(group.map(async n => {
       const { data } = await api.post(
-        `${BASE}/send-prepaid/${n}/review-reference`, undefined,
+        `${BASE}/send-prepaid/${n}/${interrupted ? "review-interruption" : "review-reference"}`, undefined,
         { headers: { "Idempotency-Key": requestKey(n) }, signal, timeout: 15000 },
       );
       const job = checkedJob(data?.job);

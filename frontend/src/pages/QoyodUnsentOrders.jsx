@@ -182,14 +182,32 @@ export default function QoyodUnsentOrders() {
     setPaymentCheckRunning(false);
   };
 
-  const references = prepaidOnly ? reviewReferences(data) : [];
+  const [interruptionPreview, setInterruptionPreview] = useState(null);
+  const interruptions = prepaidOnly ? reviewReferences(data, Date.now(), true) : [];
+  const interrupted = interruptionPreview?.source === data && !!data;
+  const currentReview = () => interrupted
+    ? reviewReferences(data, Date.now(), true).filter(n => interruptionPreview.numbers.includes(n))
+    : reviewReferences(data);
+  const references = prepaidOnly ? currentReview() : [];
+  const previewInterruptions = async () => {
+    setReviewInput("");
+    setReviewPlan(null);
+    try {
+      const { data: preview } = await api.post(
+        `${QOYOD_BASE}/manual/review-interruptions-preview`, interruptions);
+      if (preview?.read_only !== true || !Array.isArray(preview.numbers)) throw new Error();
+      setInterruptionPreview({ source: data, numbers: preview.numbers });
+    } catch {
+      setError("تعذرت مراجعة الانقطاعات. تحقق من حالة الدورة وصلاحية المطابقة.");
+    }
+  };
   const requested = [...new Set(reviewInput.trim().split(/[\s,،]+/).filter(Boolean))];
   const canReview = requested.length > 0 && requested.length <= 300
     && requested.every(n => references.includes(n) && !reviewed.current.has(n));
   const confirmReferences = async () => {
     if (!canReview || reviewPlan?.source !== data || !prepaidOnly
         || reviewPlan.numbers.join() !== requested.join()
-        || !requested.every(n => reviewReferences(data).includes(n))) return;
+        || !requested.every(n => currentReview().includes(n))) return;
     const controller = beginSendFlow();
     if (!controller) return;
     setRecoveryRunning(true);
@@ -197,10 +215,10 @@ export default function QoyodUnsentOrders() {
     setReviewInput("");
     requested.forEach(n => reviewed.current.add(n));
     try {
-      if (requested.length > 3) {
+      if (interrupted || requested.length > 3) {
         await queueReferenceGroups(requested, {
           signal: controller.signal,
-          eligible: () => reviewReferences(data),
+          eligible: currentReview, interrupted,
           progress: (saved, total) => setReviewLog(old => [...old,
             `حُفظ للمراجعة ${saved} من ${total} — تحقق من سجل المهام قبل أي إجراء آخر`]),
         });
@@ -481,15 +499,24 @@ export default function QoyodUnsentOrders() {
       {diagnosisOrder && <QoyodTotalsDiagnosis key={diagnosisOrder}
         orderNumber={diagnosisOrder} onClose={() => setDiagnosisOrder(null)} />}
 
+      {prepaidOnly && interruptions.length > 0 && <div className="border p-3">
+        <button type="button" disabled={sendFlowBusy || loading || paymentCheckRunning || interruptions.length > 300}
+          onClick={interrupted ? () => {
+            setInterruptionPreview(null); setReviewInput(""); setReviewPlan(null);
+          } : previewInterruptions}>
+          {interrupted ? "العودة لمراجعة 404" : "فحص الانقطاعات دون إرسال"}
+        </button>
+        {interrupted && <p>اجتاز فحص السجل {references.length} من {interruptions.length}. تبقى الحجوزات الأخرى دون معالجة.</p>}
+      </div>}
       {prepaidOnly && references.length > 0 && <section className="rounded-lg border p-4 space-y-2">
-        <h2 className="font-bold">مراجعة فشل البحث عن مرجع الفاتورة (404)</h2>
+        <h2 className="font-bold">{interrupted ? "انقطاعات ثبت توقفها قبل الكتابة" : "مراجعة فشل البحث عن مرجع الفاتورة (404)"}</h2>
         <p>مرشحة للمراجعة فقط ({references.length}). اختر حتى 300 رقم من المطابقة الحالية. عند اختيار أكثر من ثلاثة، تحفظ الطلبات على دفعات متتابعة في طابور المراجعة. الحفظ لا يؤكد الإرسال. اترك الصفحة مفتوحة حتى انتهاء الحفظ. سيُفحص الدفع والمرجع مباشرة لكل طلب، ويبقى الحجز حتى ثبوت الفاتورة والسداد.</p>
         <details><summary>عرض الأرقام</summary><p dir="ltr">{references.join(", ")}</p></details>
         <input dir="ltr" className="border p-2" aria-label="أرقام مراجعة المرجع" value={reviewInput}
           disabled={sendFlowBusy} onChange={event => { setReviewInput(event.target.value); setReviewPlan(null); }} />
         {reviewPlan?.source === data
           ? <button disabled={!canReview || sendFlowBusy || loading || paymentCheckRunning}
-              onClick={confirmReferences}>{requested.length > 3 ? `تأكيد جدولة فحص ${requested.length} طلبًا وإرسال المؤهل فقط` : `تأكيد فحص وإرسال المؤهل فقط من ${reviewPlan.numbers.join("، ")}`}</button>
+              onClick={confirmReferences}>{interrupted || requested.length > 3 ? `تأكيد جدولة فحص ${requested.length} طلبًا وإرسال المؤهل فقط` : `تأكيد فحص وإرسال المؤهل فقط من ${reviewPlan.numbers.join("، ")}`}</button>
           : <button disabled={!canReview || sendFlowBusy || loading || paymentCheckRunning}
               onClick={() => setReviewPlan({ source: data, numbers: requested })}>مراجعة الأرقام دون إرسال</button>}
       </section>}
