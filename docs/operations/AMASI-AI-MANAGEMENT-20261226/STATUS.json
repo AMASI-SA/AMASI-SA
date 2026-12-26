@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R2_CURRENT_CLEAN_LINEAGE_WIP_NATIVE_SCOPE_51_PASS;R1_LIVE_UNVERIFIED;NOT_RELEASE_CANDIDATE",
+  "status": "R2_CURRENT_SOURCE_PRE_REVIEW;ACTUAL_NET9_SCOPE_CHECK_REQUIRED;R1_ACCEPTANCE_TRACKED_SEPARATELY",
   "branch": "codex/amasi-ai-management-r2-current-20261227",
   "base_commit": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
   "production_changed": false,
@@ -132,7 +132,7 @@
     "Production publication is not authorized by implementation request and release gates are not complete",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Lead independently reviews this clean source-only R2 WIP from official R1 production Git merge M. Wait for authorized R1 live publication/official verify3 and reconfirm actual production before any R2 source freeze, intent, candidate, PR or release. No worker/ad authority/paid activation.",
+  "next_safe_action": "Run the original scope CLI on the final committed actual net9 Git diff, verify original source lineage and independent review, and open a Draft PR to freshly confirmed production M for all native source gates. Source review and automatic CI candidate generation may run during R1 live verification. Accept the candidate and create intent-only B only after all exact-source gates pass. R2 production publication needs a separately reviewed pair and owner authorization. No R2 lease, worker/ad authority or paid activation.",
   "pull_request": null,
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
@@ -295,7 +295,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "R2_B4_RECONCILIATION_WIP;FULL_SHA_IN_CONTINUATION_LEDGER",
+  "current_checkpoint": "R2_CURRENT_NET9_SOURCE_PRE_REVIEW;FULL_SHA_IN_CONTINUATION_LEDGER",
   "production_git_update_observed": {
     "head": "14ff3e48641983090b51736b68c5cfc74ced8454",
     "pull_request": 2573,
