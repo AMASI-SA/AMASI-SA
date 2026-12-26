@@ -438,3 +438,23 @@ async def run(db):
         # Already queued work needs no extra one-second idle interval. Yield
         # cooperatively while draining, retaining idle/error backoff.
         await asyncio.sleep(0 if worked else POLL_SECONDS)
+
+
+async def enqueue_reference_group(db, *, user, numbers, scope, request_id):
+    """Bound HTTP fanout. Never resubmit after a partial or uncertain response."""
+    if (scope not in ("lookup", "interrupted") or not 1 <= len(numbers) <= 10
+            or not request_id or not request_id.strip() or len(request_id) > 80
+            or len(set(numbers)) != len(numbers)
+            or any(not n.isascii() or not n.isdigit() or len(n) > 30 for n in numbers)):
+        raise HTTPException(422, "invalid_reference_group")
+    jobs = []
+    for number in numbers:
+        # Every number passes the same owner, generation, hold and attempt checks.
+        result = await enqueue(db, user=user, order_number=number, operation="review_reference",
+                               interrupted=scope == "interrupted", request_id=f"{request_id}:{number}")
+        job = result["job"]
+        if (job.get("order_number") != number or job.get("operation") != "review_reference"
+                or job.get("status") != "queued" or not job.get("id")):
+            raise HTTPException(409, "check_saved_review_jobs")
+        jobs.append(job)
+    return {"ok": True, "jobs": jobs}

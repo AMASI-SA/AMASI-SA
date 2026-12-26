@@ -158,7 +158,7 @@ export async function sendQoyodManualBatch(orderNumbers, {
   return results;
 }
 
-// Only queue acknowledgements overlap. The leased worker serializes the
+// Submit bounded groups sequentially. The leased worker serializes the
 // financial work, rechecks the live reference and never replays an attempt.
 export async function queueReferenceGroups(numbers, { signal, eligible, progress, interrupted = false }) {
   const scope = [...new Set(numbers)];
@@ -168,22 +168,23 @@ export async function queueReferenceGroups(numbers, { signal, eligible, progress
     throw new Error("نطاق المراجعة غير صالح");
   }
   let saved = 0;
-  for (let i = 0; i < scope.length; i += ACTIVE_BATCH_JOBS) {
+  for (let i = 0; i < scope.length; i += 10) {
     if (signal.aborted) throw abortError();
-    const group = scope.slice(i, i + ACTIVE_BATCH_JOBS);
+    const group = scope.slice(i, i + 10);
     const current = new Set(eligible());
     if (!group.every(n => current.has(n))) throw pendingFailure();
-    const acks = await Promise.allSettled(group.map(async n => {
-      const { data } = await api.post(
-        `${BASE}/send-prepaid/${n}/${interrupted ? "review-interruption" : "review-reference"}`, undefined,
-        { headers: { "Idempotency-Key": requestKey(n) }, signal, timeout: 15000 },
-      );
-      const job = checkedJob(data?.job);
-      if (data.ok !== true || job.operation !== "review_reference"
-          || job.order_number !== n || job.status !== "queued") throw pendingFailure();
-    }));
-    saved += acks.filter(a => a.status === "fulfilled").length;
+    const { data } = await api.post(
+      `${BASE}/send-prepaid/review-group/${interrupted ? "interrupted" : "lookup"}`, group,
+      { headers: { "Idempotency-Key": requestKey(group[0]) }, signal, timeout: 30000 },
+    );
+    if (data?.ok !== true || !Array.isArray(data.jobs) || data.jobs.length !== group.length)
+      throw pendingFailure();
+    data.jobs.forEach((ack, j) => {
+      const job = checkedJob(ack);
+      if (job.operation !== "review_reference" || job.order_number !== group[j]
+          || job.status !== "queued") throw pendingFailure();
+    });
+    saved += group.length;
     progress(saved, scope.length);
-    if (acks.some(a => a.status !== "fulfilled")) throw pendingFailure();
   }
 }

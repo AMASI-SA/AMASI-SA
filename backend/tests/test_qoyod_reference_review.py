@@ -223,3 +223,26 @@ class InterruptedTest(unittest.IsolatedAsyncioTestCase):
                                 user_id="main", order_number="123", actor="x", require_new_lock=True)
         coll.update_one.assert_not_awaited()
         coll.insert_one.assert_not_awaited()
+
+
+class AdmissionTest(unittest.IsolatedAsyncioTestCase):
+    async def test_stop_at_first_ambiguous_ack(self):
+        from integrations.qoyod_manual import send_jobs as jobs
+        ok = {"job": dict(id="a", operation="review_reference", order_number="11", status="queued")}
+        with patch.object(jobs, "enqueue", AsyncMock(side_effect=[ok, TimeoutError()])) as enqueue:
+            with self.assertRaises(TimeoutError):
+                await jobs.enqueue_reference_group(None, user={}, numbers=["11", "12", "13"],
+                                                   scope="interrupted", request_id="unique")
+            self.assertEqual(enqueue.await_count, 2)
+            self.assertTrue(enqueue.await_args.kwargs["interrupted"])
+            self.assertEqual(enqueue.await_args.kwargs["operation"], "review_reference")
+
+    async def test_reject_bad_scope_and_duplicates_before_enqueue(self):
+        from integrations.qoyod_manual import send_jobs as jobs
+        with patch.object(jobs, "enqueue", AsyncMock()) as enqueue:
+            for numbers, scope in [(["1"], "retry"), (["1", "1"], "lookup"),
+                                    (list(map(str, range(11))), "lookup"), (["x"], "interrupted")]:
+                with self.assertRaises(jobs.HTTPException):
+                    await jobs.enqueue_reference_group(None, user={}, numbers=numbers,
+                                                       scope=scope, request_id="unique")
+            enqueue.assert_not_awaited()
