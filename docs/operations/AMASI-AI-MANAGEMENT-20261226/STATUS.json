@@ -770,5 +770,24 @@
     "worker_ads_authority_or_paid_activation": false,
     "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-r2-current-20261227/accounting_map",
     "immutable_WIP_head_record": "Record exact committed HEAD/tree in external evidence and canonical continuation ledger; no self-referential commit SHA."
+  },
+  "R2_parallel_source_gate_authority": {
+    "recorded_utc": "2026-12-26T22:23:46.229059+00:00",
+    "state": "SOURCE_REVIEW_AND_DRAFT_PR_CI_ALLOWED_IN_PARALLEL;NO_R2_RELEASE_AUTHORITY",
+    "authority": "Owner explicitly requests parallel execution without waiting unless a real technical dependency exists",
+    "fresh_production_git": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "reviewed_clean_source": "7bf7871aecfd46997d273b174265de7590821c5b",
+    "documentation_correction": "a92de3c2ab49bf334799d55e705b28523f22f017",
+    "this_checkpoint_changes": "README execution sequence and this status metadata only; code, CI, intent, flags unchanged",
+    "source_candidate": "Original Mezan Release Readiness builds a source-A candidate automatically on PR; acceptance of that artifact and a later intent-only B require all exact-source gates",
+    "R1_verification": "UI success observed by lead; one original official verify command still running, tracked in canonical branch codex/mezan-ads-readonly-20261226; no duplicate invocation",
+    "not_authorized_by_source_CI": [
+      "R2 production merge/publication",
+      "R2 release lease",
+      "AI worker activation",
+      "advertising authority activation",
+      "paid models or services"
+    ],
+    "next_safe_action": "Independently review this docs-only checkpoint and exact lineage; freeze source SHA via Draft PR to current production; inspect all original source checks and retain artifacts. Do not create intent B before source gates pass."
   }
 }
