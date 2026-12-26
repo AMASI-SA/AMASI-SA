@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-26T22:57:20.108047+00:00",
+  "state": "PASS_ROOT_CI_PROFILE_AND_RUNTIME_PRESERVATION_REVIEW_READY_FOR_SOURCE_PR",
+  "A": "150d9a684a85569554acffbb8645ae4d29033a6c",
+  "tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+  "J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "branch": "codex/amasi-ai-management-r3-native-budget-20261227",
+  "CI_commit_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "runtime4_exact_reviewed988": true,
+  "profile_validation_functions_AST_exact": true,
+  "scope_new_literal_only": "backend/tests/test_snapchat_native_budget_observations.py",
+  "original_legacy146_unchanged": true,
+  "actual_paths7_NUL_sha256": "17dfb7d107e016bf65c4514ad64172a66889c5aa5c8f3edf47a154bf68cbd7bd",
+  "legacy_paths": [
+    "backend/snapchat_v2/client.py"
+  ],
+  "native_CLI_extra_paths6": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_snapchat_native_budget_observations.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "native_CLI_exit": 0,
+  "native_source_resolver": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "original_tests_not_removed": true,
+  "scope51": "50original+1newCIcoverage;0F/E/S from retained original execution",
+  "root_new_suite_executions": 0,
+  "CI_or_live_full_source_qualification": "PENDING_NEW_PR",
+  "production_lease_or_provider_actions": false
+}

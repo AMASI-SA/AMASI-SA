@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-12-26T22:54:47.061061+00:00",
+  "state": "INTENT_ONLY_B_FROZEN_NATIVE_GIT_BINDING_PASS_NOT_YET_PUSHED_OR_REVIEWED_B_CI",
+  "A": "1631400758e74485c89ef5a46d3e11075ae65686",
+  "A_tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+  "J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "B": "ffcb6cf17b1428030fa23dc4af84c9ada81ee157",
+  "B_tree": "a8c2428a79da26bd00e033a88b95e2466c97e4eb",
+  "B_sole_parent": "1631400758e74485c89ef5a46d3e11075ae65686",
+  "A_to_B_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "candidate_raw_bytes": 1787798,
+  "candidate_raw_sha256": "873fe14948383bb41bd3b24018de4b5792ebd6b6d8399281e259a9e4f5a7549d",
+  "intent_Git_blob": "8c4164e220a17deb69328fc4b50abb683f8e940b",
+  "runtime_release_id": "rg5-f2af16973ed1b80a1a539bc8db72032643fcffc985c2cfda17b35b828fe5a82b",
+  "frontend_artifact_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+  "native_verify_release_intent_git": "PASS original function, no override",
+  "prior_source_checks": {
+    "total": 26,
+    "success": 22,
+    "original_conditional_skips": 4
+  },
+  "local_filesystem_loader_or_mode_override": false,
+  "B_CI_rehearsals": "PENDING_AFTER_PUSH",
+  "lease_production_merge_or_publication": false
+}

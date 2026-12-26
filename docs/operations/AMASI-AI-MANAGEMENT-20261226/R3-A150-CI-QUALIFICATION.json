@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-12-26T22:54:55.102054+00:00",
+  "outcome": "CI/profile qualification verified and remotely recoverable WIP; awaiting root review, no PR/candidate/intent/release claim",
+  "branch": "codex/amasi-ai-management-r3-native-budget-20261227",
+  "HEAD": "150d9a684a85569554acffbb8645ae4d29033a6c",
+  "tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+  "parent_runtime_reviewed_WIP": "988f817f368647aacfc2b1ef5546fa0aa89b2b91",
+  "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "production_readonly_current": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "commit_only_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "net_paths_since_M": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/snapchat_v2/client.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_snapchat_native_budget_observations.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "net_path_count": 7,
+  "remote_verified": true,
+  "workingtree_clean": true,
+  "observed_behavior": [
+    "New native Snapchat roundtrip file explicitly triggers AMASI pull_request workflow and executes in its existing first pytest step/ReplicaSet.",
+    "Profile admits only exact same-repository R3 head/base metadata, with exactly one new literal test path.",
+    "Legacy146 and existing Snapchat test step fingerprints, profile validation functions, native ReplicaSet/timeouts, four runtime/test files stay unchanged."
+  ],
+  "RED_new_CI_contract": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "GREEN_full_scope": {
+    "tests": 51,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_baseline_cases": 50,
+  "new_CI_coverage_cases": 1,
+  "case_count_qualification": "ActualJUnit51=baseline50+new1. GREEN-scope52 filename was an early estimate; native XML count is authoritative. No original test function was removed.",
+  "native_actual_diff_scope": {
+    "NUL_path_count": 7,
+    "NUL_sha256": "17dfb7d107e016bf65c4514ad64172a66889c5aa5c8f3edf47a154bf68cbd7bd",
+    "original_legacy146_paths": [
+      "backend/snapchat_v2/client.py"
+    ],
+    "task_extra_path_count": 6,
+    "same_metadata_accept_exit": 0,
+    "near_miss_R2_and_fork_denial_exits": [
+      1,
+      1,
+      1
+    ],
+    "legacy146_sha256": "69845f0309a058850d2e21135176dd44c168bb6cfcb5ed7b9ee3e0f829faffd4"
+  },
+  "AST_profile_validation_functions_unchanged": true,
+  "APPROVED_EXTRA_PATHS_added_literals": [
+    "backend/tests/test_snapchat_native_budget_observations.py"
+  ],
+  "APPROVED_EXTRA_PATHS_removed_literals": [],
+  "workflow_exactly_two_literal_added_lines": true,
+  "runtime4_exact_reviewed988": true,
+  "no_runtime80_rerun": true,
+  "native25_and80_original_evidence_preserved_at": "../accounting_map/",
+  "no_new_README_STATUS_or_artifacts_in_source": true,
+  "no_PR_intent_lease_activation_app_or_provider_calls": true,
+  "Git_intent_history_untouched": true,
+  "Git_patch_sha256": "b72bcb0416ebaa6f44644c9ba4cb3a544c2de83941c43f2e0e6c73dd45c54aea",
+  "GREEN_XML_sha256": "e1419dbe30bf388ba0bfe40f071343f3ddfc62ad4d9d035a1fc54cf8a9ca1a43",
+  "GREEN_log_sha256": "c0d653a221ec6a20b109bfd58deb31d92ecdeb14e77af28cbbcb6c7271e69499",
+  "evidence_directory": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r3-native-budget-20261227\\shared_memory-ci-qualification"
+}
