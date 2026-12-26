@@ -288,6 +288,9 @@ def protected_resource_metadata() -> dict[str, Any]:
     from .finance_read import SCOPE as FINANCE_SCOPE, enabled as finance_enabled
     from .products import READ_SCOPE as PRODUCT_READ_SCOPE, WRITE_SCOPE as PRODUCT_WRITE_SCOPE, enabled as products_enabled, write_enabled as products_write_enabled
     from .snapchat import READ_SCOPE as SNAPCHAT_READ_SCOPE, WRITE_SCOPE as SNAPCHAT_WRITE_SCOPE, enabled as snapchat_enabled, write_enabled as snapchat_write_enabled
+    from .ai_team import WRITE_SCOPE as TEAM_WRITE_SCOPE, write_enabled as team_write_enabled
+    from .ai_ads_authority import enabled as authority_enabled
+    from .ads_platforms import SCOPES as PLATFORM_READ_SCOPES, enabled as platform_read_enabled
     issuer = (os.environ.get("MEZAN_MCP_OAUTH_ISSUER") or "").strip()
     resource = _oauth_https_url("resource", resource_url())
     data: dict[str, Any] = {
@@ -315,6 +318,11 @@ def protected_resource_metadata() -> dict[str, Any]:
         data["scopes_supported"].append(SNAPCHAT_READ_SCOPE)
     if snapchat_write_enabled():
         data["scopes_supported"].append(SNAPCHAT_WRITE_SCOPE)
+    if team_write_enabled() or authority_enabled():
+        data["scopes_supported"].append(TEAM_WRITE_SCOPE)
+    for provider, scope in PLATFORM_READ_SCOPES.items():
+        if platform_read_enabled(provider):
+            data["scopes_supported"].append(scope)
     return data
 
 

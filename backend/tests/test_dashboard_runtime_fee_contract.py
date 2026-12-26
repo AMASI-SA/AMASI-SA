@@ -60,6 +60,7 @@ def test_complete_sar_money_counts_and_ad_fees_are_exactly_preserved():
     authority = response.pop("payment_fee_authority")
     assert authority == {
         "basis": FEE_BASIS, "complete": True, "known_payment_fees_sar": 2.3,
+        "has_priced_orders": True, "observations": [], "observation_count": 0,
         "reason_codes": [], "incomplete_buckets": [], "electronic_complete": True,
         "electronic_before_filter_complete": True,
         "electronic_cash_basis_complete": True,
@@ -188,3 +189,96 @@ def test_mutation_fee_snapshot_is_independent_of_later_v2_zero_count():
     assert response["payment_fee_authority"]["known_payment_fees_sar"] == 2.3
     assert response["totals"]["total_orders"] == 0
     assert response["payment_breakdown"][0]["orders_count"] == 1
+
+
+@pytest.mark.parametrize("case,unknown_fx,empty,priced,numbers", [
+    ("current_month_mixed", True, False, True, ["1000010", "1000014"]),
+    ("payment_substring_case", False, False, True, ["1000014"]),
+    ("no_matching_filter", False, True, False, ["1000014"]),
+    ("empty_period", False, True, False, []),
+    ("prior_month", False, False, True, []),
+])
+def test_observations_are_exactly_bound_to_frozen_orders_and_types(case, unknown_fx, empty, priced, numbers):
+    response = response_fixture(unknown_fx=unknown_fx)
+    response["totals"]["sales_currency_conversion_complete"] = not unknown_fx
+    if empty:
+        response["payment_breakdown"] = response["payment_breakdown"][1:]
+    extend_frozen_fee_contract(response, fixture_case=fixture_key(case))
+    authority = response["payment_fee_authority"]
+    assert type(authority["has_priced_orders"]) is bool and authority["has_priced_orders"] is priced
+    assert list(authority)[:7] == ["basis", "complete", "known_payment_fees_sar", "has_priced_orders",
+                                  "observations", "observation_count", "reason_codes"]
+    assert type(authority["observation_count"]) is int and authority["observation_count"] == len(numbers)
+    assert [row["order_number"] for row in authority["observations"]] == numbers
+    for row in authority["observations"]:
+        assert list(row) == ["order_number", "method", "reason", "order_sar", "paid_sar",
+                             "difference_sar", "estimated_fee_sar", "actual_fee_sar"]
+        assert row["paid_sar"] is row["difference_sar"] is row["estimated_fee_sar"] is row["actual_fee_sar"] is None
+        if row["order_number"] == "1000010":
+            assert (row["method"], row["reason"], row["order_sar"]) == ("tamara", "payment_sales_currency_unverified", None)
+        else:
+            assert (row["method"], row["reason"], row["order_sar"]) == ("غير محدد", "payment_method_unconfigured", 100.0)
+            assert type(row["order_sar"]) is float
+
+
+def test_submethod_metadata_is_inserted_without_touching_money_or_ad_fees():
+    response = response_fixture(unknown_fx=True)
+    old_sub = deepcopy(response["payment_breakdown"][0]["sub_methods"][0])
+    old_ad = deepcopy(response["payment_breakdown"][1])
+    extend_frozen_fee_contract(response, fixture_case=fixture_key("current_month_mixed"))
+    sub = response["payment_breakdown"][0]["sub_methods"][0]
+    keys = list(sub)
+    assert keys[keys.index("orders_count") + 1:keys.index("orders_count") + 3] == ["fees_complete", "has_priced_orders"]
+    assert sub.pop("fees_complete") is False and sub.pop("has_priced_orders") is True
+    # Keep the already-reviewed unknown-FX fixed-fee correction exactly.
+    old_sub["known_fee_amount_sar"] = 48.82
+    assert sub == old_sub
+    assert response["payment_breakdown"][1] == old_ad
+
+
+def test_zero_fee_priced_order_exposes_only_its_known_subtotal_in_the_exact_position():
+    response = response_fixture()
+    response["totals"]["sales_currency_conversion_complete"] = True
+    row = response["payment_breakdown"][0]
+    row.update(key="bank_transfer", fee_amount=0.0, vat_amount=0.0,
+               sub_methods=[{"key": "bank_transfer", "fee_amount": 0.0, "orders_count": 1}])
+    old_ad = deepcopy(response["payment_breakdown"][1])
+    extend_frozen_fee_contract(response, fixture_case=fixture_key("rounding_and_known_fx"))
+    authority, totals = response["payment_fee_authority"], response["totals"]
+    assert authority["has_priced_orders"] is True and authority["complete"] is False
+    assert type(totals["known_gateway_fees_sar"]) is float and totals["known_gateway_fees_sar"] == 0.0
+    assert list(totals).index("known_gateway_fees_sar") == list(totals).index("product_cost_complete") + 1
+    assert "profit_before_missing_fees_sar" not in totals
+    assert totals["total_payment_fees"] is totals["net_profit"] is None
+    assert response["payment_breakdown"][1] == old_ad
+
+
+@pytest.mark.parametrize("field", ["fees_complete", "has_priced_orders", "known_gateway_fees_sar"])
+def test_preextended_metadata_cannot_replace_the_immutable_input(field):
+    response = response_fixture(unknown_fx=True)
+    if field == "known_gateway_fees_sar":
+        response["totals"][field] = 999.0
+    else:
+        response["payment_breakdown"][0]["sub_methods"][0][field] = True
+    with pytest.raises(AssertionError, match="already"):
+        extend_frozen_fee_contract(response, fixture_case=fixture_key("current_month_mixed"))
+
+
+@pytest.mark.parametrize("change", [{"key": "unreviewed"}, {"orders_count": True},
+                                   {"orders_count": 0}, {"orders_count": 1.0}])
+def test_new_pricing_metadata_rejects_unreviewed_submethod_shapes(change):
+    response = response_fixture()
+    response["payment_breakdown"][0]["sub_methods"] = [{"key": "mada", "orders_count": 1, "fee_amount": 2.3}]
+    response["payment_breakdown"][0]["sub_methods"][0].update(change)
+    with pytest.raises(AssertionError, match="Unreviewed"):
+        extend_frozen_fee_contract(response, fixture_case=fixture_key("prior_month"))
+
+
+@pytest.mark.parametrize("key", [
+    fixture_key("unreviewed"),
+    fixture_key("prior_month", "unreviewed_family"),
+    "tests/test_dashboard_b_index_cooperative_correctness.py::test_dashboard_mixed_permissions_and_tenants[prior_month]",
+])
+def test_additive_metadata_cannot_admit_a_new_case_or_request_shape(key):
+    with pytest.raises(AssertionError):
+        extend_frozen_fee_contract(response_fixture(), fixture_case=key)

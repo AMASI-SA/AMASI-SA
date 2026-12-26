@@ -1,0 +1,249 @@
+{
+  "read_only": true,
+  "production_changed": false,
+  "production_changed_by_this_task": false,
+  "latest_read_only_boundary": {
+    "server_time": "2026-12-26T16:44:55.007938+00:00",
+    "financial_revision": 18780,
+    "runtime_source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
+    "runtime_release_id": "rg5-b5e270795146aa9f93c1eb8bc534dbb78dc9ea6e54a493276099f45f43046952",
+    "protocol": 5,
+    "verified_identity_available": true,
+    "task_candidate_deployed": false,
+    "task_deployment_verified": false,
+    "finance_ready_for_revision": false,
+    "finance_error": "finance_mcp_capacity_exceeded",
+    "capacity_actual_bytes": 198157236,
+    "capacity_limit_bytes": 33554432,
+    "report_root_bytes": 85784554,
+    "report_root_leaves": 329,
+    "excluded_history_bytes": 112372682,
+    "inventory_observation_complete": false,
+    "inventory_error": "finance_mcp_inventory_source_capacity",
+    "new_eight_financial_tools_in_connector_inventory": false,
+    "scope": "native_manifest_finance_status_inventory_status_and_health_only;no_calculation_queue_refresh_or_provider_write",
+    "interpretation": "existing deployed native boundaries still report capacity gaps; local tests are not production financial acceptance"
+  },
+  "coverage": "saved_catalogue_identity_and_declared_quantity_only;not_physical_stock_or_actual_profit",
+  "products": [
+    {
+      "sku": "AMS10998",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:14:26.086514+00:00",
+      "items": [
+        {
+          "product_id": "458846001",
+          "currency": "SAR",
+          "price": 159,
+          "sale_price": 159,
+          "quantity": null,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-23T15:17:11.924000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS13367",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:14:39.995053+00:00",
+      "items": [
+        {
+          "product_id": "2111081193",
+          "currency": "SAR",
+          "price": 184.26,
+          "sale_price": 0,
+          "quantity": null,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-25T16:27:39.180000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS13324",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:14:41.398917+00:00",
+      "items": [
+        {
+          "product_id": "700752548",
+          "currency": "SAR",
+          "price": 249,
+          "sale_price": 159,
+          "quantity": null,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-24T21:27:15.501000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS11911",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:14:41.106280+00:00",
+      "items": [
+        {
+          "product_id": "857133413",
+          "currency": "SAR",
+          "price": 165.74,
+          "sale_price": 110,
+          "quantity": 109,
+          "unlimited_quantity": false,
+          "last_synced_at": "2026-12-23T15:16:03.868000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS11509",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:14:41.019869+00:00",
+      "items": [
+        {
+          "product_id": "669955132",
+          "currency": "SAR",
+          "price": 139.97,
+          "sale_price": 0,
+          "quantity": null,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-23T15:16:38.111000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS13326",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:51:56.651615+00:00",
+      "items": [
+        {
+          "product_id": "610263299",
+          "currency": "SAR",
+          "price": 209,
+          "sale_price": 209,
+          "quantity": null,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-23T15:15:27.399000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS13368",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:51:56.458914+00:00",
+      "items": [
+        {
+          "product_id": "1123310801",
+          "currency": "SAR",
+          "price": 349,
+          "sale_price": 349,
+          "quantity": null,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-23T15:15:37.956000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "AMS13354",
+      "matched": false,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:51:56.314040+00:00",
+      "items": [],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    },
+    {
+      "sku": "201",
+      "matched": true,
+      "source": "mezan_saved_catalogue",
+      "observed_at": "2026-12-26T14:51:57.175780+00:00",
+      "items": [
+        {
+          "product_id": "1824209322",
+          "currency": "SAR",
+          "price": 92.59,
+          "sale_price": 0,
+          "quantity": 0,
+          "unlimited_quantity": true,
+          "last_synced_at": "2026-12-25T16:27:39.180000"
+        }
+      ],
+      "actual_profitability_verified": false,
+      "original_finance_ui_matched": false
+    }
+  ],
+  "google_check": {
+    "account_id": "5052346701",
+    "campaign_id": "21040415473",
+    "period": [
+      "2026-12-19",
+      "2026-12-25"
+    ],
+    "google_campaign_spend_sar": "89.310293",
+    "google_conversions": "0",
+    "google_purchase_account_goal_biddable": true,
+    "salla_user_report_purchases": 22,
+    "salla_user_report_revenue_sar": "6539.66",
+    "salla_report_independently_verified": false,
+    "root_cause_proven": false,
+    "current_configuration_not_historical": true
+  },
+  "postdeploy_required": [
+    "official_release_verify_three_probes",
+    "live_new_mcp_tool_discovery_and_read_calls",
+    "nine_product_financial_screen_cost_and_variant_comparison",
+    "actual_safe_order_cases_and_return_reconciliation"
+  ],
+  "missing_product": {
+    "sku": "AMS13354",
+    "full_and_numeric_search_zero_matches": true,
+    "needs_current_product_identity": true,
+    "replacement_authorized_by_owner": true
+  },
+  "replacement": {
+    "sku": "AMS10011",
+    "product_id": "1526914315",
+    "source": "salla_live",
+    "observed_at": "2026-12-26T15:04:23.759345+00:00",
+    "complete": true,
+    "variants": [
+      {
+        "variant_id": "1667313558",
+        "label": "فضي",
+        "salla_stock_quantity": 41,
+        "unlimited_quantity": false,
+        "option_value_ids": [
+          746273154
+        ]
+      },
+      {
+        "variant_id": "1028542103",
+        "label": "ذهبي",
+        "salla_stock_quantity": 44,
+        "unlimited_quantity": false,
+        "option_value_ids": [
+          2118146179
+        ]
+      }
+    ],
+    "salla_quantities_are_not_mezan_physical_availability": true,
+    "financial_costs_verified": false,
+    "salla_zero_cost_not_used_as_financial_cost": true
+  }
+}

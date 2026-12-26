@@ -9,6 +9,14 @@ from salla_opening_adoption import amount_matches
 SOURCE = "standalone_inventory_entry"
 ENTRIES = "mz2_standalone_inventory_entries_v1"
 PENDING = "PENDING_FINANCIAL_VALUATION"
+CONSUMED_UNIT_LIMIT = 20000
+CONSUMED_UNIT_COLUMNS = dict.fromkeys((
+    "_id", "user_id", "state", "order_id", "consumption_id", "consumed_at",
+    "allocations.id", "allocations.bundle_leaf_id", "allocations.location_id",
+    "allocations.lot_id", "allocations.quantity", "allocations.inventory_identity.item_type",
+    "allocations.inventory_identity.product_id", "allocations.inventory_identity.salla_product_id",
+    "allocations.inventory_identity.variant_id",
+), 1)
 
 
 def units(value):
@@ -18,6 +26,66 @@ def units(value):
 def remainder_matches(original, remaining, consumed):
     return (units(original) and units(remaining) and type(consumed) is int
             and consumed >= 0 and remaining + consumed == original)
+
+
+def _add_consumed_product_units(history, owner, rows, ids, evidence, spent, seen):
+    """Credit only native consumed product allocations, never opaque resource keys."""
+    from fastapi import HTTPException
+    from purchase_receiving_service import same_identity
+    from stock_component_consumption_service import quantity_decimal
+
+    by_lot = {(loc.get("id"), item.get("receipt_id")): item for loc, item in rows}
+    unit_ids, consumption_ids, allocation_ids = set(), set(), set()
+    allocation_count = 0
+    for unit in history:
+        if (unit.get("user_id") != owner or unit.get("state") != "consumed"
+                or any(not isinstance(unit.get(k), str) or not unit[k].strip()
+                       for k in ("_id", "order_id", "consumption_id", "consumed_at"))
+                or unit["_id"] in unit_ids or unit["consumption_id"] in consumption_ids
+                or not isinstance(unit.get("allocations"), list)):
+            return False
+        unit_ids.add(unit["_id"])
+        consumption_ids.add(unit["consumption_id"])
+        allocation_count += len(unit["allocations"])
+        if allocation_count > CONSUMED_UNIT_LIMIT:
+            return False
+        for allocation in unit["allocations"]:
+            if not isinstance(allocation, dict) or not isinstance(allocation.get("lot_id"), str):
+                return False
+            rid = allocation["lot_id"]
+            if rid not in ids:
+                continue
+            identity = allocation.get("inventory_identity")
+            location_id = allocation.get("location_id")
+            if not isinstance(location_id, str):
+                seen[rid] += 1
+                continue
+            key = (location_id, rid)
+            item = by_lot.get(key)
+            valid = (isinstance(identity, dict) and identity.get("item_type") == "product"
+                and all(type(identity.get(k)) in (str, int) and str(identity[k]).strip()
+                        for k in ("product_id", "salla_product_id"))
+                and "variant_id" in identity
+                and (identity["variant_id"] is None or type(identity["variant_id"]) in (str, int))
+                and all(isinstance(allocation.get(k), str) and allocation[k].strip()
+                        for k in ("id", "bundle_leaf_id")))
+            if not valid or item is None or key not in evidence or not same_identity(item, identity):
+                seen[rid] += 1
+                continue
+            allocation_key = (unit["_id"], allocation["id"])
+            if allocation_key in allocation_ids:
+                return False
+            allocation_ids.add(allocation_key)
+            try:
+                quantity = quantity_decimal(allocation.get("quantity"), positive=True)
+            except HTTPException:
+                seen[rid] += 1
+                continue
+            if quantity != quantity.to_integral_value():
+                seen[rid] += 1
+            else:
+                spent[rid] += int(quantity)
+    return True
 
 
 def candidate(owner, location, item, proof, entry, product, spent):
@@ -83,8 +151,9 @@ async def releases(db, owner, locations, evidence):
             and item.get("item_type") == "product" and units(item.get("quantity"))]
     if not rows or len(rows) > 20000:
         return {}
-    async def read(name, query, limit=20000):
-        return await db[name].find(query).to_list(length=limit+1)
+    async def read(name, query, limit=20000, projection=None):
+        cursor = db[name].find(query) if projection is None else db[name].find(query, projection)
+        return await cursor.to_list(length=limit+1)
     writers = await read(COLLECTION, {"_id": owner}, 1)
     try:
         if len(writers) > 1 or _validate(owner, writers[0] if writers else None)["state"] != "legacy_active":
@@ -104,7 +173,13 @@ async def releases(db, owner, locations, evidence):
     costs = await read("mz2_inventory_cost_states", scope)
     history = await read("mezan_inventory_reservations_v2", {**scope, "status": "consumed",
                          "allocations.receipt_id": {"$in": list(ids)}})
+    # The native bundle writer records consumption in units, without creating
+    # an ordinary reservation. Do not reload frozen bundle expansions/costs.
+    consumed_units = await read("mezan_component_consumption_units_v1", {**scope, "state": "consumed",
+        "allocations.lot_id": {"$in": list(ids)}}, CONSUMED_UNIT_LIMIT, CONSUMED_UNIT_COLUMNS)
     if any(len(data) > 20000 for data in (entries, catalog, warehouses, costs, history)):
+        return {}
+    if len(consumed_units) > CONSUMED_UNIT_LIMIT:
         return {}
     from salla_stock_opening import physical_key, physical_allowed
     definitions = await read("mezan_bundle_definitions_v2", {**scope, "product_id": {"$in": list(products)}})
@@ -139,6 +214,8 @@ async def releases(db, owner, locations, evidence):
                 seen[rid] += 1
             else:
                 spent[rid] += int(a["quantity"])
+    if not _add_consumed_product_units(consumed_units, owner, rows, ids, evidence, spent, seen):
+        return {}
     result = {}
     for loc, item in rows:
         key = (loc.get("id"), item.get("receipt_id"))

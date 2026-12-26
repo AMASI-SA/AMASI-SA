@@ -129,6 +129,7 @@ const ShippingLedger = lazy(() => import("./pages/ShippingLedger"));
 const AdAccountForensic = lazy(() => import("./pages/AdAccountForensic"));
 const BalanceDriftDiagnostic = lazy(() => import("./pages/BalanceDriftDiagnostic"));
 const AIControlCenter = lazy(() => import("./pages/AIControlCenter"));
+const AMASIManagement = lazy(() => import("./pages/AMASIManagement"));
 import { Toaster } from "./components/ui/sonner";
 
 const ApprovedFinanceRoute = lazy(() => import("./pages/operational/ApprovedFinanceRoute"));
@@ -249,6 +250,10 @@ export function AppRoutes() {
                         </OwnerOnlyRoute>
                     </ProtectedRoute>
                 }
+            />
+            <Route
+                path="/ai/amasi-management"
+                element={<ProtectedRoute><OwnerOnlyRoute><Layout><AMASIManagement /></Layout></OwnerOnlyRoute></ProtectedRoute>}
             />
             <Route
                 path="/ai/control-center"

@@ -331,10 +331,10 @@ def _plan(payload, before):
 
 
 def _immutable(row):
-    return {key: row.get(key) for key in (
+    return {**{key: row.get(key) for key in (
         "action", "account_id", "currency", "campaign_id", "flow", "before", "planned",
         "reason", "financial_bound", "request_id", "auth_epoch", "created_at", "expires_at",
-    )}
+    )}, **({"server_ai_origin": True} if row.get("server_ai_origin") is True else {})}
 
 
 def _public(row):
@@ -459,6 +459,9 @@ async def preview_tiktok_campaign(db, user_id, payload, *, provider_factory=TikT
                "auth_epoch": epoch, "created_at": now.isoformat(), "expires_at": (now + PROPOSAL_TTL).isoformat(),
                "updated_at": now.isoformat(), "provider_write_reached": False, "verified": False,
                "events": [{"status": "previewed", "actor_id": user_id, "at": now.isoformat()}]}
+        from mezan_mcp.ai_ads_authority import request_is_ai
+        if request_is_ai(user_id):
+            row["server_ai_origin"] = True
         row["confirmation_digest"] = _digest(_immutable(row))
         if len(json.dumps(row, ensure_ascii=False).encode("utf-8")) > MAX_PROPOSAL_BYTES:
             raise _problem("tiktok_management_proposal_limit", "الاقتراح يتجاوز حد البيانات.", 422)
@@ -537,6 +540,9 @@ async def execute_tiktok_campaign(db, user_id, proposal_id, digest, *, provider_
             if claim.modified_count != 1:
                 raise _problem("tiktok_management_already_claimed", "سبق بدء تنفيذ الاقتراح.")
             claimed = True
+            from mezan_mcp.ai_ads_authority import enforce_native_dispatch
+            await enforce_native_dispatch(db, user_id, platform="tiktok", proposal_id=proposal_id,
+                operation=_immutable(row), automated=authorization_check is not None or row.get("server_ai_origin") is True, phase="preflight")
             if authorization_check is not None:
                 # A configured automatic policy can be revoked while native
                 # preflight is running. Recheck its exact immutable version at
@@ -547,6 +553,8 @@ async def execute_tiktok_campaign(db, user_id, proposal_id, digest, *, provider_
             submitted = True
             await _event(db, user_id, proposal_id, "submitted", provider_write_reached=True,
                 reconcile_after=(_now() + timedelta(minutes=5)).isoformat())
+            await enforce_native_dispatch(db, user_id, platform="tiktok", proposal_id=proposal_id,
+                operation=_immutable(row), automated=authorization_check is not None or row.get("server_ai_origin") is True)
             response = await client.write(row)
             campaign_id = row["campaign_id"]
             if row["action"] == "create":
