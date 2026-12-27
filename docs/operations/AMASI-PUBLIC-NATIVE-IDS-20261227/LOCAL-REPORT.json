@@ -1,0 +1,125 @@
+{
+  "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
+  "recorded_utc": "2026-12-27T20:49:14.594786+00:00",
+  "status": "LOCAL_VERIFIED_PENDING_DRAFT_PR_AND_FRESH_ORIGINAL_CI",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "tested_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "branch": "codex/amasi-public-native-ids-20261227",
+  "summary": "Preserve only proven native public plan, memory and schedule lookup slots after ordinary redaction; keep native owner/activation/authority boundaries.",
+  "native_environment": "Windows CPython3.13.15 existing immutable dependencies; reviewer-owned ephemeral loopback Mongo replica sets and UUID test databases; independent of shared27509.",
+  "all_affected_local": {
+    "exit": 0,
+    "cases": 256,
+    "passed": 256,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_stable": true
+  },
+  "local_phases": {
+    "RED-01": {
+      "exit": 1,
+      "cases": 3,
+      "passed": 0,
+      "failures": 3,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "GREEN-01": {
+      "exit": 0,
+      "cases": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "GREEN-02": {
+      "exit": 0,
+      "cases": 64,
+      "passed": 64,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "AFFECTED-01": {
+      "exit": 1,
+      "cases": 247,
+      "passed": 184,
+      "failures": 63,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "TYPE-RED-01": {
+      "exit": 1,
+      "cases": 2,
+      "passed": 0,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "TYPE-GREEN-01": {
+      "exit": 0,
+      "cases": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "BSON-RED-01": {
+      "exit": 1,
+      "cases": 7,
+      "passed": 4,
+      "failures": 3,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "BSON-GREEN-01": {
+      "exit": 0,
+      "cases": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "SCOPE-CONTROL-01": {
+      "exit": 0,
+      "cases": 63,
+      "passed": 63,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    },
+    "AFFECTED-02": {
+      "exit": 0,
+      "cases": 256,
+      "passed": 256,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_stable": true
+    }
+  },
+  "first_failure_retention": {
+    "AFFECTED-01": "184 passed plus63 environment FileNotFoundError cases because backend-only D dependency root omitted scope script/workflows. Exact source8454 four-file control copied into own D root without changing policy; SCOPE-CONTROL01 63P and AFFECTED02 full256P.",
+    "TYPE-RED-01": "2 failures during own new helper hardening for nonstring unhashable schedule kind/state. Fixed with type checks; not claimed baseline production defect.",
+    "BSON-RED-01": "7 cases:4P/3F for native Int64 revision plus BSON Code public key slots. Fixed typed native keys and valid nonbool integer revisions.",
+    "RED-01": "All3 intended baseline phone-redaction failures on native lookup/activation seams."
+  },
+  "fixture_limit": "Reuses existing R2 known synthetic native-row key vector, without hashing search or live/customer identifiers. Persisted row _id/public key/owner binding and real API lookup/activation exercised; no claim constructors generated that fixture in every namespace.",
+  "current_owner_affected": "NOT_VERIFIED",
+  "production_changed": false,
+  "merge_intent_lease_provider_paid_liveconfig_actions": false,
+  "other_work_preserved": "Every other existing base path unchanged; this is a source-only candidate, not release B or host approval.",
+  "github_native_CI": "PENDING fresh final source head; local passes must not be presented as CI",
+  "canonical_ledger": "Issue1006 returns403 at2500-comment cap; exact first error retained. Owned status/docs plus project issue2563 used; final PR and handoff pending.",
+  "next_safe_action": "Commit local verified evidence/docs without changing four tested blobs; create Draft PR and collect fresh original CI and independent delta review before readiness claim."
+}

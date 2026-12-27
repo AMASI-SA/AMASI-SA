@@ -1,6 +1,6 @@
 {
   "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
-  "status": "WIP_HARDENED_NATIVE_STRING_KEYS_BSON_LONG_AND_SCOPE_ENVIRONMENT_VERIFIED",
+  "status": "LOCAL_VERIFIED_256P_PENDING_DRAFT_PR_FRESH_CI",
   "recorded_utc": "2026-12-27T20:43:42.661689+00:00",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "branch": "codex/amasi-public-native-ids-20261227",
@@ -20,7 +20,7 @@
     "existing relevant test files"
   ],
   "RED_zip_sha256": "8d10497f3c2b484993cff1904c5efe1488db9774b06e23bf126b11d5b3bf6dda",
-  "next": "Run all affected suites together after these typed-serialization corrections; then immutable final source,DraftPR,freshCI.",
+  "next": "Commit local verified evidence/docs without changing four tested blobs; create Draft PR and collect fresh original CI and independent delta review before readiness claim.",
   "production_changed": false,
   "merge_intent_lease_paid_provider_liveconfig_actions": false,
   "RED_commit": "ea8499176ef76863b5d0d89189bd81e4623db1d8",
@@ -77,5 +77,28 @@
     "next": "Run all affected suites together after these typed-serialization corrections; then immutable final source,DraftPR,freshCI.",
     "current_owner_impact_unverified": true
   },
-  "HARDENED_zip_sha256": "25570ba9372a25ab74683d622eec2d04cbf7515fc457aefd9b361bf7364c9687"
+  "HARDENED_zip_sha256": "25570ba9372a25ab74683d622eec2d04cbf7515fc457aefd9b361bf7364c9687",
+  "tested_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "local_freeze": {
+    "tested_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+    "archive": "AFFECTED-02.zip",
+    "bytes": 158762,
+    "sha256": "721fb8a2a407efb3f6053451b9c29f77a6747a2958dac02aa0a1b01e8ac564a6",
+    "members": 84,
+    "CRC_all_OK": true,
+    "all_listed_member_lengths_hashes_OK": true,
+    "report_sha256": "03b71fd3741edb64ead2e9c4fb58cabca5131fab340f46397eac7fb037f6ca1c",
+    "manifest_sha256": "20d6b9ba4de06fb53546f07dd8955f249d32328e68820055e9eb2798a85147d9",
+    "matrix_sha256": "02fe86e7f8727427020732abbdb7edaa99322634651af64cb5ce7d1970367a4c",
+    "source_proof_sha256": "bdcf520c0eb9092f849f4b43d493b82654b3858bd5e3cf3648dc21b9933bb763"
+  },
+  "local_all_affected": {
+    "exit": 0,
+    "cases": 256,
+    "passed": 256,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_stable": true
+  }
 }
