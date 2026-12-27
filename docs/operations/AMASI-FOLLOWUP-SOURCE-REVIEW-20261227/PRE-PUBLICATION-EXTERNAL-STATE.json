@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-27T20:44:19.438731+00:00",
+  "reviewed_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "review_baseline": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "fresh_production": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "production_drift_since_review_baseline": true,
+  "latest_PR_head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "latest_PR_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "latest_PR_draft": true,
+  "latest_PR_merged": false,
+  "review_remains_pinned_to_original_source_and_original_CI": true,
+  "any_future_reconciled_source_requires_fresh_review_CI_candidate": true,
+  "production_action": false
+}

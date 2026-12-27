@@ -1,0 +1,17 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "path": "FINAL-RAW-01.zip",
+  "raw_root": "D:\\CodexTaskEvidence\\AMASI\\FOLLOWUP_SOURCE_20261227\\r11_review",
+  "bytes": 7096017,
+  "SHA256": "a3da7e6ac82d49f97346c8c456f920f47040c8e4b3f49d142fee534958391e70",
+  "members": 326,
+  "CRC_valid": true,
+  "all_manifest_rows_byte_verified": true,
+  "manifest_SHA256": "c841ebfada461e279b928a5fa74c1e621fa3842f1e2b14a969af33bce45fcd98",
+  "report_SHA256": "754f00fd56f0544ccef9d29c1e5630050753dd26e6f4a7f2ac0026a91bca374e",
+  "risk_SHA256": "b3f8b281a4002617946e30e02e206068f40618742c785d8d9a9e3b07cd97291c",
+  "raw_Git_publication_pending": true,
+  "post_freeze_receipts": "This REF and future commit/ref/blob/ledger receipts are intentionally outside frozen archive."
+}

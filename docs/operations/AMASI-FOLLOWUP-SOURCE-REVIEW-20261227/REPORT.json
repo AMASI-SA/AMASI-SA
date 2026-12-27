@@ -1,0 +1,461 @@
+{
+  "recorded_utc": "2026-12-27T20:40:57.523315+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "direct_parent": "444f2262d263e4bbe6ffe797c98bfbd2ea7264f9",
+  "comparison_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "Draft_PR": 2596,
+  "verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_SOURCE_INTEGRATION_INPUT_AND_ORIGINAL_CI_ONLY",
+  "specification_verdict": "QUALIFIED_PASS_FOR_CURRENT_SOURCE_COMPOSITION_AND_BOUNDED_CONTRACTS_ONLY",
+  "engineering_quality_verdict": "QUALIFIED_PASS_NO_MATERIAL_INTEGRATION_FINDING",
+  "material_findings": [],
+  "composition_proof": {
+    "recorded_utc": "2026-12-27T20:21:54.823976+00:00",
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "parent": "444f2262d263e4bbe6ffe797c98bfbd2ea7264f9",
+    "comparison_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "inputs": [
+      {
+        "name": "R11",
+        "source": "425d938847a4f423515764f235ded44cc0a4a77d",
+        "input_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "paths": [
+          {
+            "path": ".github/workflows/amasi-ai-management.yml",
+            "record": "100644 blob c22c32e6ca4c22b64e0612c077e557e35ad10171",
+            "bytes": 8013,
+            "SHA256": "540cf24e1a7038be58fe3b8380c9e1a4599d0952866acecbda0c77ad89e3be8d",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+            "record": "100644 blob c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602",
+            "bytes": 117460,
+            "SHA256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/integrations_control_center/meta_management_readiness.py",
+            "record": "100644 blob 8d54c0c4efa8faa56d80efde5d0aae87ceddffde",
+            "bytes": 22828,
+            "SHA256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/integrations_control_center/tiktok_campaign_management.py",
+            "record": "100644 blob c181d905004b9604f92ca21841be129e2fb3d7f2",
+            "bytes": 49599,
+            "SHA256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+            "record": "100644 blob accfa5169ba416c1b11b4f6762778ff807a04cc9",
+            "bytes": 115787,
+            "SHA256": "fed4581692d6f991ed5c71e521e8130ab5a6115fae208704111d96650245fb4f",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/tests/test_meta_management_readiness.py",
+            "record": "100644 blob 5d1829ba8a82cd9d1514a7c442ef1cd95fc786df",
+            "bytes": 34148,
+            "SHA256": "4367f3249124d9b158d852ce61387b267dc4b0cd1c51cfc7599fc42fd7c1515a",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/tests/test_tiktok_campaign_management.py",
+            "record": "100644 blob 112f762498c26951b43b129416781bd1767b1855",
+            "bytes": 54471,
+            "SHA256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69",
+            "byte_equal_input_blob": true
+          }
+        ]
+      },
+      {
+        "name": "Snap",
+        "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+        "input_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+        "paths": [
+          {
+            "path": "backend/mezan_mcp/ads_decision_marketing.py",
+            "record": "100644 blob 221197310af0a9a3d01464206a16760a144c8cf5",
+            "bytes": 47991,
+            "SHA256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+            "record": "100644 blob 40fcbe79e357c370a774269706a518d43a044bd2",
+            "bytes": 34905,
+            "SHA256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4",
+            "byte_equal_input_blob": true
+          }
+        ]
+      },
+      {
+        "name": "charge",
+        "source": "5ae78b969f6f7faaee92c5a0462dbf877704cca4",
+        "input_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+        "paths": [
+          {
+            "path": "backend/demand_read_jobs.py",
+            "record": "100644 blob db59377d7bde395c515d8884de6b95166587a4cd",
+            "bytes": 22027,
+            "SHA256": "659f5d3537f102c679d3ab891b285509bab24abae0864b43157948d90065b063",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/operational_finance_read_model.py",
+            "record": "100644 blob 2dd60377e36c316e49b68d55762c9e79dbee00ce",
+            "bytes": 48351,
+            "SHA256": "a9f8983d4671508beaed18283969f3d2d60ce5071966740bbcb47db387921713",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/operational_order_charge_export.py",
+            "record": "100644 blob a7f8906b9441f2de180f9ec4fc1999f767438290",
+            "bytes": 23573,
+            "SHA256": "b6211b746db5fcb4e9b63cf9b09a5fed42ff7704d6d8d5559c52a1fa10b95d56",
+            "byte_equal_input_blob": true
+          },
+          {
+            "path": "backend/tests/test_operational_order_charge_export.py",
+            "record": "100644 blob 9d69d2f4a181af0771acd37f142de61cc244ad18",
+            "bytes": 50050,
+            "SHA256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934",
+            "byte_equal_input_blob": true
+          }
+        ]
+      }
+    ],
+    "changed_disjoint_paths": 13,
+    "all_other_records_unchanged": 7666,
+    "tree_records": 7679,
+    "source_tree_records_SHA256": "d2ebfc052695257088141682b6ebda1803b55e065bbf3a1970fc98153fbd9bfa",
+    "base_tree_records_SHA256": "e61740d3e6e0c596a9ddbc62229488cf68d464aa7b6a341d20daecb0f008eb90",
+    "inherited_intent_SHA256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+    "inherited_intent_unchanged": true,
+    "all12_changed_Python_files_compile": true,
+    "review_authorship": "Reviewer authored R11 port and Snap source; this is independent composition/custody review, not independent re-approval of those authored patches. R11 independent acceptance requires preserved shared_memory/metadata_capture_ff reviews.",
+    "F01_not_in_target": true,
+    "no_source_checkout_mutations": true
+  },
+  "independence_disclosure": "Reviewer authored R11 port and Snap source; this is independent composition/custody review, not independent re-approval of those authored patches. R11 independent acceptance requires preserved shared_memory/metadata_capture_ff reviews.",
+  "previous_R11_review_authentication": {
+    "recorded_utc": "2026-12-27T20:38:00.462278+00:00",
+    "original_root_Git_commit": "ad30440b69c12d3161031e78c415fbe17f557561",
+    "original_root_Git_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/POSTPUBLISH-PARTIAL-ACCEPTANCE/reviewed-sanitized-evidence.zip",
+    "original_packet_SHA256": "815ef694febbacbbf97912a08de380ee3679bc8a38da08e928f7d028b3a3d049",
+    "all23original_packet_rows_verified": true,
+    "selected_review_packet": {
+      "path": "R11-PREVIOUS-INDEPENDENT-REVIEWS.zip",
+      "SHA256": "512f2b4a5dc6b936a754f9b4ab36dd8f532ab0a0e5c719afc17540696dbfe1e8",
+      "bytes": 32258,
+      "selected_original_members": 10,
+      "CRC_valid": true
+    },
+    "reviewed_R11_source": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "source_review_verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_SOURCE_INPUT_REVIEW_ONLY",
+    "custody_review_verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_R11_SOURCE_INPUT_CUSTODY_AND_ORIGINAL_CI_ONLY",
+    "custody_report_source_path": "identity.source_A2",
+    "reviewer_disclosure": "Reviewer authored R11 port and Snap. Prior independent R11 source/custody acceptance is attributed to shared_memory and metadata_capture_ff reports authenticated from Git; not relabeled as this review independent implementation approval. Older CI is not6317 execution evidence."
+  },
+  "current_CI": {
+    "workflows": 22,
+    "workflow_success": 21,
+    "Creator_dispatch_only_skip": 1,
+    "attempts_all_one": true,
+    "event": "pull_request",
+    "jobs": 44,
+    "executed_success": 37,
+    "conditional_jobs_skipped": 7,
+    "checks": 45,
+    "checks_success": 38,
+    "checks_skipped": 7,
+    "required_four_success": true,
+    "raw_executed_checkout_bindings": {
+      "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629": 18,
+      "3a1f27093af8440ef3472b5b290db00e3f69f02c": 19
+    },
+    "all_executed_source_or_exact_tree_merge_bound": true,
+    "synthetic_merge": "3a1f27093af8440ef3472b5b290db00e3f69f02c",
+    "synthetic_parents": [
+      "8454a59ea284b5be14d2029e5420b48f522bea90",
+      "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629"
+    ],
+    "synthetic_tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "native_artifact_ZIPs": 18,
+    "all_API_digests_ZIP_CRC_exact_members_hashes_verified": true,
+    "native_XML_files": 20,
+    "original_failures": []
+  },
+  "cohorts": {
+    "AMASI_main_actual_XML_nodes": 1205,
+    "AMASI_FES": 0,
+    "Snap_actual_new_nodes": 19,
+    "Snap_whole_module": 41,
+    "Meta_actual_new_nodes": 104,
+    "Meta_whole_module": 106,
+    "Google_new_cases": 30,
+    "Google_whole_module": 90,
+    "Google_original_native_aggregate_passes": 167,
+    "TikTok_new_cases": 115,
+    "TikTok_native_wire_cases": 114,
+    "TikTok_environment_control": 1,
+    "TikTok_whole_module": 155,
+    "TikTok_original_native_aggregate_passes": 927,
+    "charge_whole_module_actual_XML": 71,
+    "Google_context_skips": 60,
+    "Security_offline_Meta_skips": 104,
+    "per_node_XML_Google_TikTok": "Not emitted; original whole-module/no-filter commands, source parameter matrix, native fixture env and zero-skip summaries establish inclusion. No fabricated per-node execution records.",
+    "no_global_unique_sum": true,
+    "resource_input": "Current charge tests declare explicit normal MemorySnapshot on every OS; refusal tests remain. Native real Mongo/caller behavior is exercised, actual cgroup budget is not certified."
+  },
+  "financial_isolated_XML": {
+    "operational-backend.xml": {
+      "run": 52164354635,
+      "artifact": 17998178869,
+      "member": "operational-backend.xml",
+      "SHA256": "a5a2885a97322a30adf7bba78ff06f0516d9f49d5fac695f1cb6ea6be29eaa09",
+      "suite_totals": {
+        "tests": 9792,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 9641,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    "operational-demand-read.xml": {
+      "run": 52164354635,
+      "artifact": 17998178869,
+      "member": "operational-demand-read.xml",
+      "SHA256": "81df6230bc52ac6d256449772cc6cd782f27c47bcb50b072bca8f8eb4471c7ed",
+      "suite_totals": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 115,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    "eligibility-backend.xml": {
+      "run": 52164354787,
+      "artifact": 17997758820,
+      "member": "eligibility-backend.xml",
+      "SHA256": "7f1a1441222df6c59ce97159ba663377853dec8be2cab3b0835557fb88f62a48",
+      "suite_totals": {
+        "tests": 7891,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 7794,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    }
+  },
+  "original_Operational_Backend": {
+    "job": 161304522921,
+    "wall_seconds": 1199.0,
+    "timeout_minutes_unchanged": 25
+  },
+  "candidate_input_only": {
+    "recorded_utc": "2026-12-27T20:28:23.379496+00:00",
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "run": 52164354667,
+    "artifact": 17997148586,
+    "ZIP_bytes": 510381,
+    "ZIP_SHA256": "bd7618acdc652d6da8e69ffa7ec0de51a766d4340125d1ede7f95e0d62060f93",
+    "candidate_bytes": 1788845,
+    "candidate_SHA256": "6595aef83c712166ecc8a697138fbef256478e6cd44654ef6a81a00e6f629ade",
+    "candidate_only_input": true,
+    "source_and_base_Git_objects_reconstructed": true,
+    "independent_canonical_Git_blob_hashes_checked": 5848,
+    "backend": {
+      "file_count": 1756,
+      "modified_count": 7,
+      "added_count": 0,
+      "deleted_count": 0,
+      "projection_tree_oid": "aa09de2a19c037f7838355fe6b425cb512ff9057",
+      "scope_tree_oid": "ac9c539715291d72167c4bee059f2529f3589951",
+      "tree_sha256": "9856df65e666db061de82227f9995901f989dd981443baeac096b2fb12c62be1",
+      "manifest_sha256": "0b29275b42bb5495546ea617bc6f5bca535793e2574cfea776b73e3e33180f5a",
+      "all_records_byte_hash_mode_blob_equal_canonical_Git": true
+    },
+    "release_control": {
+      "file_count": 372,
+      "modified_count": 1,
+      "added_count": 0,
+      "deleted_count": 0,
+      "projection_tree_oid": "cd7fcd2f78cf88c529f786683f4cb40fc26a1cb2",
+      "scope_tree_oid": "cd7fcd2f78cf88c529f786683f4cb40fc26a1cb2",
+      "tree_sha256": "13114a68134d15cc6bf8d8e7915d033ec36042570759be1e012dfeb929c6d429",
+      "manifest_sha256": "694931329bccdd2280b173b28a7aef660f60619e4be5cd94b68b11a34a464e34",
+      "all_records_byte_hash_mode_blob_equal_canonical_Git": true
+    },
+    "frontend": {
+      "file_count": 1503,
+      "git_tree_oid": "c2f7c215f511715696923b40de71d8890cfc460e",
+      "tree_sha256": "7847e30372cc9f55ea2fa450963e548e423e160a37ef665300c4f21f6f8cab38",
+      "all_records_equal_canonical_Git": true
+    },
+    "critical_hashes_equal_canonical_Git": {
+      "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+      "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3"
+    },
+    "toolchain": {
+      "node": "22.23.2",
+      "yarn": "1.22.22",
+      "vite": "8.2.6"
+    },
+    "client_environment": {
+      "REACT_APP_BACKEND_URL": {
+        "present": true,
+        "value": "https://mezansalla.com"
+      }
+    },
+    "environment": {
+      "mode": "production",
+      "effective": {
+        "NODE_ENV": "production",
+        "VITE_USER_NODE_ENV_present": false,
+        "VITE_prefixed_keys": []
+      },
+      "allowed_client_keys": [
+        "REACT_APP_BACKEND_URL"
+      ],
+      "values": {
+        "REACT_APP_BACKEND_URL": {
+          "present": true,
+          "sha256": "d2e055b74392bfdfcf1d64af1e88a91ab7029a49729a7ac53870bf48bfe4e5ff"
+        }
+      }
+    },
+    "runtime_release_id": "rg5-1262b456fb39e90a3113292ad55ddc00d4d813002e8f1b22a25d2423a2107e70",
+    "deterministic_runtime_identity_rederived": true,
+    "embedded_frontend_build_and_reproducibility_schema_consistent": true,
+    "two_matching_passes": [
+      {
+        "ordinal": 1,
+        "build_meta": {
+          "path": "build-meta.json",
+          "bytes": 611292,
+          "sha256": "c931f22e06811ea2c9db9a62399a8e38c8884bfed39bce9b7b652e10ee149587"
+        },
+        "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6"
+      },
+      {
+        "ordinal": 2,
+        "build_meta": {
+          "path": "build-meta.json",
+          "bytes": 611292,
+          "sha256": "c931f22e06811ea2c9db9a62399a8e38c8884bfed39bce9b7b652e10ee149587"
+        },
+        "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6"
+      }
+    ],
+    "proof_file": {
+      "path": "frontend/.release/reproducible-build.json",
+      "bytes": 1521,
+      "sha256": "1f209c72ecbb590a31eb0c8c85b8968fd05461663805686e4823b430177ce977"
+    },
+    "retained_pass": 2,
+    "qualification": "Read-only canonical Git/source-manifest and embedded-proof validation on existing Windows Python. No generated frontend artifacts or actual proof file are included by the candidate-only ZIP; their bytes, actual Host20/24 clean-clone/Gitless/package/JSON-MIME rehearsals and governed Linux full loader remain separate prerequisites. This is not B/intent freeze/package/publication acceptance.",
+    "actions": "Pure validation helpers only; no guard command, lease, source write, candidate/intent replacement, build/install, provider/API/production action."
+  },
+  "performance": {
+    "run": 52164354635,
+    "artifact": 17998178869,
+    "benchmark_SHA256": "417efd85db3619403486bc9a681566f9a5b589309655d317d6c892b058b2366d",
+    "original_goal_ms": 2000,
+    "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+    "cold_home_measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+    "cold_home_ms": 1629.9635519999356,
+    "first_useful_target_met": true,
+    "home_ready_p95_ms": 16.217590999985987,
+    "six_ready_reads_total_ms": 36.31055599998945,
+    "health_equivalent_max_ms": 1.6397480001160147,
+    "actual_staff_bootstrap_max_ms": 47.51729899999191,
+    "qualification": "One original isolated native ASGI sample only; no live/coldP95/browser paint/causal improvement claim; historical false targets retained."
+  },
+  "source_boundary_review": "AST-AND-CALLER-BOUNDARIES.json and UNCHANGED-CALLER-PROOF.json:12 relevant consumers unchanged. No new Meta/TikTok public callers/routes/tools, grant or flags. The native worker continues original canonical queue/backoff/cache300/3admissions; status remains readonly; actual profit remains unknown without trusted historical costs.",
+  "preserved_review_control_failures": [
+    {
+      "path": "CANDIDATE-AUDIT-01-ERROR.json",
+      "bytes": 498,
+      "SHA256": "26b3d45e0ab4fce0a33ef7d4d79bf7ad3b06d8f215a1cbd462c2622bb9e414d4",
+      "classification": "Reviewer expected raw string instead of actual reviewed presence/value capsule. Original source contract at production_release_guard._validated_reviewed_client_environment validates the capsule. Preserve V1 and use the correct schema plus exact origin/hash checks; candidate bytes/source/CI untouched.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-CALLER-PATH-ERROR.json",
+      "bytes": 376,
+      "SHA256": "42001ed809c90dc27760811d9c024ddb260bef304eb99a6ab968e0115847bb35",
+      "classification": "Reviewer used test-family name as module path before resolving canonical source names. No source/test/CI failure or mutation. Enumerate Git paths next.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-CANDIDATE-INSPECTION-ERROR.json",
+      "bytes": 345,
+      "SHA256": "3338d80ed3066657edbef8a5af300ff0c1aaacd853a25ffdc524aafd9d539223",
+      "classification": "Reviewer assumed runtime key name before listing actual schema. ZIP/digest check had succeeded; no candidate verdict, source mutation or CI action. Inspect actual keys next.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-PACKET-LOOKUP-ERROR.json",
+      "bytes": 297,
+      "SHA256": "d4f0168b6e6144048100e8af1631ce7df52e423ebff06bcb8ec4bbaa60860a1c",
+      "classification": "Before script execution; no source/CI/artifact mutation. Corrected metadata lookup only.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-R11-SCHEMA-LOOKUP-ERROR.json",
+      "bytes": 399,
+      "SHA256": "82bc41cf97e2d6a470a18efcd96407d5e691d0154f198bd2ff86a797af295b11",
+      "classification": "Reviewer assumed same schema across two authors. Actual custody pin is identity.source_A2; original packet23 rows and selected original review bytes all verified. No source/CI mutation or product failure.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-WIP-COMMIT-ERROR.json",
+      "bytes": 415,
+      "SHA256": "e33ee23b0ecb210e4b1f917c569aee537ac6c7909a73b67b9979f747d03c6791",
+      "classification": "New isolated D bare repo has no source-repo local author identity. No commit/ref/push occurred. Reuse existing configured identity via per-command author/committer environment, no global/shared configuration change.",
+      "source_CI_failure": false
+    }
+  ],
+  "raw_Snap_remote": {
+    "recorded_utc": "2026-12-27T20:28:52.492991+00:00",
+    "commit": "125a2256dbe9335ca65f2bf86321e3e89e94d304",
+    "branch": "refs/heads/codex/amasi-snap-read-windows-evidence-20261227",
+    "remote_ref_verified": true,
+    "remote_raw_blob": "15b3731950cde1cc1db26731aacd1d3ea1f6bf2d",
+    "remote_decoded_raw_bytes": 5710184,
+    "SHA256": "e061312810dabd2d295c22ce01897867c438a92c46b5f58fdd925c705f6a7db9",
+    "remote_decoded_bytes_equal_frozen_original": true,
+    "GitHub_path": "https://github.com/AMASI-SA/AMASI-SA/blob/125a2256dbe9335ca65f2bf86321e3e89e94d304/docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FINAL-CI-01.zip",
+    "original_sources_and_CI_unchanged": true
+  },
+  "source_snapshot_production_ref": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "storage": {
+    "raw_root": "D:\\CodexTaskEvidence\\AMASI\\FOLLOWUP_SOURCE_20261227\\r11_review",
+    "new_Git_objects_and_indexes": "Own D evidence-git.git with readonly existing C objects alternate; no shared/global config or unrelated cleanup.",
+    "current_raw": "Complete local original current source metadata/logs/nativeZIPs and verified member records; final archive is prepared for full remote push, not yet claimed remotely present by this frozen report.",
+    "exclusions": "Redundant extracted members are byte-recoverable from retained originalZIPs. Private continuity API material, local author identity, own Git object database and generated blob dump are excluded, none is current originalCI payload."
+  },
+  "actions": {
+    "source_or_test_mutations": false,
+    "CI_rerun_dispatch_cancel_waiver_or_env_limit_change": false,
+    "B_intent_freeze_merge_guard_lease_app_provider_ad_financial_paid_configuration_actions": false,
+    "source_evidence_branch_push_authorized": true,
+    "F01_included": false
+  },
+  "next_safe": "Root reviews this immutable source input and complete raw custody; any new F01 sourceSHA requires its own fresh sourceCI/candidate/merge proofs. Future B/package/native rehearsals and separately authorized publication stay separate."
+}

@@ -1,0 +1,50 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "failures": [
+    {
+      "path": "CANDIDATE-AUDIT-01-ERROR.json",
+      "bytes": 498,
+      "SHA256": "26b3d45e0ab4fce0a33ef7d4d79bf7ad3b06d8f215a1cbd462c2622bb9e414d4",
+      "classification": "Reviewer expected raw string instead of actual reviewed presence/value capsule. Original source contract at production_release_guard._validated_reviewed_client_environment validates the capsule. Preserve V1 and use the correct schema plus exact origin/hash checks; candidate bytes/source/CI untouched.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-CALLER-PATH-ERROR.json",
+      "bytes": 376,
+      "SHA256": "42001ed809c90dc27760811d9c024ddb260bef304eb99a6ab968e0115847bb35",
+      "classification": "Reviewer used test-family name as module path before resolving canonical source names. No source/test/CI failure or mutation. Enumerate Git paths next.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-CANDIDATE-INSPECTION-ERROR.json",
+      "bytes": 345,
+      "SHA256": "3338d80ed3066657edbef8a5af300ff0c1aaacd853a25ffdc524aafd9d539223",
+      "classification": "Reviewer assumed runtime key name before listing actual schema. ZIP/digest check had succeeded; no candidate verdict, source mutation or CI action. Inspect actual keys next.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-PACKET-LOOKUP-ERROR.json",
+      "bytes": 297,
+      "SHA256": "d4f0168b6e6144048100e8af1631ce7df52e423ebff06bcb8ec4bbaa60860a1c",
+      "classification": "Before script execution; no source/CI/artifact mutation. Corrected metadata lookup only.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-R11-SCHEMA-LOOKUP-ERROR.json",
+      "bytes": 399,
+      "SHA256": "82bc41cf97e2d6a470a18efcd96407d5e691d0154f198bd2ff86a797af295b11",
+      "classification": "Reviewer assumed same schema across two authors. Actual custody pin is identity.source_A2; original packet23 rows and selected original review bytes all verified. No source/CI mutation or product failure.",
+      "source_CI_failure": false
+    },
+    {
+      "path": "FIRST-WIP-COMMIT-ERROR.json",
+      "bytes": 415,
+      "SHA256": "e33ee23b0ecb210e4b1f917c569aee537ac6c7909a73b67b9979f747d03c6791",
+      "classification": "New isolated D bare repo has no source-repo local author identity. No commit/ref/push occurred. Reuse existing configured identity via per-command author/committer environment, no global/shared configuration change.",
+      "source_CI_failure": false
+    }
+  ],
+  "original_current_source_CI_failures": [],
+  "historical_charge_d72": "Root immutable Gitad304 records original AMASI52162659578/job161298980087:16FAIL+1064PASS0skip due undeclared finite Linux resource input. Corrected5ae changes test input/assertions only; runtime guards intact. This is not rerun/waiver or a current6317 failure. Raw historical original evidence belongs to its earlier task; not replaced by current1205PASS.",
+  "historical_scope": "Earlier Snap baseline3FAIL, fixture/import first errors, CodeQL neutral and transport errors remain inside unchanged complete237member raw archive, now remotely verified at125a2256. They are not relabeled current-source failures or erased."
+}

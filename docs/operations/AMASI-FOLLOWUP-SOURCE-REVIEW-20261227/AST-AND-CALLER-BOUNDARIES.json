@@ -1,0 +1,217 @@
+{
+  "recorded_utc": "2026-12-27T20:32:23.275328+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "runtime_files": [
+    {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "new_functions": [
+        "_finish_google_configuration_observation",
+        "_google_configuration_binding",
+        "_google_configuration_capsule",
+        "_google_configuration_time",
+        "_safe_google_configuration_observation"
+      ],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "_safe_summary",
+          "line": 541,
+          "signature_unchanged": true
+        },
+        {
+          "name": "_refresh_google",
+          "line": 1483,
+          "signature_unchanged": true
+        },
+        {
+          "name": "_safe_provider_run_status",
+          "line": 2694,
+          "signature_unchanged": true
+        },
+        {
+          "name": "auto_sync_status",
+          "line": 2829,
+          "signature_unchanged": true
+        }
+      ],
+      "signature_deltas": [],
+      "unchanged_existing_functions": 52
+    },
+    {
+      "path": "backend/integrations_control_center/meta_management_readiness.py",
+      "new_functions": [
+        "_meta_raw_binding",
+        "_meta_raw_fields",
+        "_meta_raw_now",
+        "_meta_raw_result",
+        "read_meta_account_cap_raw_observation"
+      ],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "_graph_get",
+          "line": 55,
+          "signature_unchanged": false
+        }
+      ],
+      "signature_deltas": [
+        {
+          "function": "_graph_get",
+          "old": "client: httpx.AsyncClient, access_token: str, path: str, *, fields: str, extra_params: dict[str, Any] | None=None",
+          "new": "client: httpx.AsyncClient, access_token: str, path: str, *, fields: str, extra_params: dict[str, Any] | None=None, max_response_bytes: int | None=None, read_budget: dict[str, int] | None=None"
+        }
+      ],
+      "unchanged_existing_functions": 7
+    },
+    {
+      "path": "backend/integrations_control_center/tiktok_campaign_management.py",
+      "new_functions": [
+        "_scaling_raw_binding",
+        "_scaling_raw_field",
+        "_scaling_raw_now",
+        "_scaling_raw_result",
+        "read_tiktok_smart_scaling_raw_observation"
+      ],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "TikTokCampaignProvider._request",
+          "line": 201,
+          "signature_unchanged": false
+        }
+      ],
+      "signature_deltas": [
+        {
+          "function": "TikTokCampaignProvider._request",
+          "old": "self, method, path, *, params=None, body=None",
+          "new": "self, method, path, *, params=None, body=None, strict_response=False"
+        }
+      ],
+      "unchanged_existing_functions": 32
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "new_functions": [],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "_performance",
+          "line": 515,
+          "signature_unchanged": true
+        }
+      ],
+      "signature_deltas": [],
+      "unchanged_existing_functions": 19
+    },
+    {
+      "path": "backend/demand_read_jobs.py",
+      "new_functions": [],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "execute_claim",
+          "line": 153,
+          "signature_unchanged": true
+        }
+      ],
+      "signature_deltas": [],
+      "unchanged_existing_functions": 16
+    },
+    {
+      "path": "backend/operational_finance_read_model.py",
+      "new_functions": [
+        "_charge_finance_query",
+        "_charge_scope",
+        "_charge_when",
+        "_maintain_current_charge_demand",
+        "_record_charge_outcome",
+        "charge_publication_status",
+        "publish_native_charge_outcome"
+      ],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "maintain_native_report_demand",
+          "line": 537,
+          "signature_unchanged": true
+        },
+        {
+          "name": "read_ready",
+          "line": 693,
+          "signature_unchanged": true
+        }
+      ],
+      "signature_deltas": [],
+      "unchanged_existing_functions": 12
+    },
+    {
+      "path": "backend/operational_order_charge_export.py",
+      "new_functions": [
+        "guard_completed_native_report"
+      ],
+      "removed_functions": [],
+      "changed_functions": [
+        {
+          "name": "_guard",
+          "line": 308,
+          "signature_unchanged": true
+        }
+      ],
+      "signature_deltas": [],
+      "unchanged_existing_functions": 20
+    }
+  ],
+  "review_authorship": "R11/Snap author; independent composition/custody only for authored groups, previous independent R11 reports separately authenticated.",
+  "cross_component_boundaries": [
+    {
+      "flow": "Public campaign/dashboard read -> DecisionDatabase -> Snap windows + historical charge reader",
+      "anchors": [
+        "backend/mezan_mcp/ads_decision_read.py:154",
+        "backend/mezan_mcp/ads_decision_read.py:165",
+        "backend/mezan_mcp/ads_decision_read.py:167",
+        "backend/mezan_mcp/ads_decision_sources.py:294",
+        "backend/mezan_mcp/ads_decision_marketing.py:515"
+      ],
+      "invariants": "One native readonly snapshot/session and globaldeadline/rows/bytes shared across marketing and native cost evidence; daily windows cannot reset them. Unknownhistoricalcost remains null."
+    },
+    {
+      "flow": "Ordinary native ready job -> finance export -> optional charge outcome/immutablepages",
+      "anchors": [
+        "backend/demand_read_jobs.py:221",
+        "backend/demand_read_jobs.py:238",
+        "backend/operational_finance_read_model.py:396",
+        "backend/operational_order_charge_export.py:313"
+      ],
+      "invariants": "Post-ready optional failure cannot downgrade finances; original8s/180s budgets and owner/R/G/job/SHA/RG publication fences remain. Accounting_active display invalidates native capture."
+    },
+    {
+      "flow": "Existing native finance worker -> maintenance -> canonical summary queue",
+      "anchors": [
+        "backend/operational_finance_read_model.py:416",
+        "backend/operational_finance_read_model.py:537",
+        "backend/operational_finance_read_model.py:620",
+        "backend/operational_workspace_read_builders.py:277"
+      ],
+      "invariants": "No public status enqueue or shadowqueue; native factory/backoff/cache300s/3admissions acrossG/source-resource refusal intact."
+    },
+    {
+      "flow": "Google ordinary sync -> bounded diagnostic observation -> safe cached status",
+      "anchors": [
+        "backend/integrations_control_center/ads_auto_sync_scheduler.py:1406",
+        "backend/integrations_control_center/ads_auto_sync_scheduler.py:2757"
+      ],
+      "invariants": "New configuration timestamp doesnotredatespend; source epoch/run CAS holds positive diagnostic; no trusted BudgetEvidence/actualremaining or15kSARauthority."
+    },
+    {
+      "flow": "Internal Meta/TikTok native raw diagnostic helpers",
+      "anchors": [
+        "backend/integrations_control_center/meta_management_readiness.py:209",
+        "backend/integrations_control_center/tiktok_campaign_management.py:403"
+      ],
+      "invariants": "No production caller/newpublictool found outside definitions; no route/scopegrant. Existing internal-owner caller contract and all authority/semantic qualifications remain false. This source doesnotclaim newlyexposed ChatGPT tools for these helpers."
+    }
+  ],
+  "static_findings": [],
+  "execution_status": "Current-source original CI collection still pending; static review alone is not finalPASS."
+}

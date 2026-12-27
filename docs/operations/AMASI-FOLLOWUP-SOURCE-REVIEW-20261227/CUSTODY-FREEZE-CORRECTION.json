@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-27T20:41:52.108096+00:00",
+  "first_archive": {
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "path": "FINAL-RAW-01.zip",
+    "raw_root": "D:\\CodexTaskEvidence\\AMASI\\FOLLOWUP_SOURCE_20261227\\r11_review",
+    "bytes": 7096017,
+    "SHA256": "a3da7e6ac82d49f97346c8c456f920f47040c8e4b3f49d142fee534958391e70",
+    "members": 326,
+    "CRC_valid": true,
+    "all_manifest_rows_byte_verified": true,
+    "manifest_SHA256": "c841ebfada461e279b928a5fa74c1e621fa3842f1e2b14a969af33bce45fcd98",
+    "report_SHA256": "754f00fd56f0544ccef9d29c1e5630050753dd26e6f4a7f2ac0026a91bca374e",
+    "risk_SHA256": "b3f8b281a4002617946e30e02e206068f40618742c785d8d9a9e3b07cd97291c",
+    "raw_Git_publication_pending": true,
+    "post_freeze_receipts": "This REF and future commit/ref/blob/ledger receipts are intentionally outside frozen archive."
+  },
+  "classification": "First complete CI archive also captured its reviewer finalizer stdout while the wrapper had opened it but had not yet written the completion summary. The frozen empty control placeholder was not a native joblog. All original current-source API/log/artifact inputs were already complete and byte-verified.",
+  "changed_control_only": [
+    {
+      "path": "FINALIZE-01.stdout",
+      "bytes_in_first_freeze": 0,
+      "SHA256_in_first_freeze": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completed_bytes": 1228,
+      "completed_SHA256": "adfba91987f01a0bd271cc2ec1e9ea95ba439d43b17af7075b368086e89f9421"
+    }
+  ],
+  "all_original_source_CI_inputs_unchanged": true,
+  "correction": "Keep archive01 immutable onD; authoritative archive02 contains stable completed finalizer controls and this note. No source/test/nativeCI rerun, candidate/B/intent or gate change.",
+  "historical01_retained": true
+}

@@ -1,0 +1,108 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "rows": [
+    {
+      "requirement": "Exact composition and unchanged intent",
+      "risk": "High",
+      "evidence": [
+        "COMPOSITION-PROOF.json",
+        "canonical source13 input records"
+      ],
+      "result": "PASS",
+      "limit": "No F01 or source outside6317 included."
+    },
+    {
+      "requirement": "Public Snap read uses same owner/snapshot/shared budget",
+      "risk": "High",
+      "evidence": [
+        "AST-AND-CALLER-BOUNDARIES.json",
+        "UNCHANGED-CALLER-PROOF.json",
+        "FRESH-CURRENT-COHORTS.json:Snap"
+      ],
+      "result": "PASS",
+      "limit": "Per-day>5000 or globalrows/bytes/deadline still fails closed; no live read acceptance."
+    },
+    {
+      "requirement": "Finance ready survives optional failure; metadata/recovery fenced",
+      "risk": "High",
+      "evidence": [
+        "Current native charge71 cases",
+        "same12 unchanged consumers",
+        "bound R/G/job/owner/SHA/RG/CAS source"
+      ],
+      "result": "QUALIFIED_PASS",
+      "limit": "Explicit MemorySnapshot input doesnotprove real cgroup/production resources. Old independent cutover checks are historical/runtime-byte-equality context, not fresh6317 extra cases."
+    },
+    {
+      "requirement": "R11 diagnostic-only native provider contract",
+      "risk": "High",
+      "evidence": [
+        "PREVIOUS-R11-REVIEW-AUTHENTICATION.json",
+        "13path byte equality",
+        "Current Google30/Meta104/TikTok115 cohorts"
+      ],
+      "result": "QUALIFIED_PASS",
+      "limit": "Reviewer authored R11 port. Independent R11 implementation acceptance is attributed to preserved shared_memory/metadata_capture_ff reviews, not this reviewer. No monetary semantics/all-account/15kSARauthority granted."
+    },
+    {
+      "requirement": "Original sourceCI execution and context exceptions",
+      "risk": "High",
+      "evidence": [
+        "37executed raw checkout bindings",
+        "18native ZIP API digests/CRC/memberhashes",
+        "actual Meta106/Snap41/charge71 XML; whole Google90/TikTok155 modules"
+      ],
+      "result": "PASS",
+      "limit": "Google60context skip executions, offline Meta104SKIP, conditional7jobs and Security deselection remain explicit; no global unique sum."
+    },
+    {
+      "requirement": "Candidate source/toolchain/origin/manifest/proof",
+      "risk": "High",
+      "evidence": [
+        "CANDIDATE-INPUT-REVIEW.json",
+        "native readiness17997148586"
+      ],
+      "result": "INPUT_ONLY_PASS",
+      "limit": "No actual generated artifacts/proof payload in candidateZIP; no full native Linux loader/B/package/Host20/24cleanclone/Gitless/JSON-MIME/publication acceptance."
+    },
+    {
+      "requirement": "Specification overall source integration",
+      "risk": "Medium",
+      "evidence": [
+        "Exact inputs/current original regressions/caller boundaries"
+      ],
+      "result": "QUALIFIED_PASS",
+      "limit": "Current source implements bounded readers/diagnostic/recovery scope. It doesnotcomplete live financial completeness, autonomous ad authority or missing product historical cost evidence."
+    },
+    {
+      "requirement": "Engineering quality and operability",
+      "risk": "Medium",
+      "evidence": [
+        "Current native failure/race/cache/strictunknown/resource tests",
+        "unchanged pricing and source authorities"
+      ],
+      "result": "QUALIFIED_PASS_NO_MATERIAL_FINDING",
+      "limit": "Medium-impact background admissions/CAS remain conservative; corrupted controls can require diagnosis rather than budget reset."
+    },
+    {
+      "requirement": "Performance evidence integrity",
+      "risk": "Medium",
+      "evidence": [
+        "Original current OpBalance benchmark",
+        "original Backend1199s under25min"
+      ],
+      "result": "ISOLATED_PASS",
+      "limit": "Single native ASGI cold sample, not causal repair, live/browser paint or coldP95. Historical2066.40ms and2.017s target-false samples remain false."
+    },
+    {
+      "requirement": "Raw durability",
+      "risk": "High",
+      "evidence": [
+        "SNAP-RAW-REMOTE-VERIFIED.json",
+        "current complete raw archive+manifest"
+      ],
+      "result": "LOCAL_COMPLETE_REMOTE_FINAL_PUSH_PENDING",
+      "limit": "Remote status is established only by subsequent exact ref/blob receipts, not by generating this report."
+    }
+  ]
+}

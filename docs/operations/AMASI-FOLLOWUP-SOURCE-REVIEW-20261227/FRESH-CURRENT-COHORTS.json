@@ -1,0 +1,1522 @@
+{
+  "recorded_utc": "2026-12-27T20:35:08.229833+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "AMASI_main_actual_nodes": 1205,
+  "AMASI_native_XML_FES": 0,
+  "Google30": {
+    "run": 52164354558,
+    "job": 161304406122,
+    "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "actual_checkout": "3a1f27093af8440ef3472b5b290db00e3f69f02c",
+    "raw_log": "runs/52164354558/logs/161304406122.log",
+    "raw_log_SHA256": "145dcd14e37523414439bf7361d7446593063dcf15e29e70b9164063839087fb",
+    "whole_module_command": {
+      "line": 363,
+      "text": "##[group]Run pytest -q tests/test_ads_auto_sync_scheduler_v2.py tests/test_ads_auto_sync_global_lease_mongo.py tests/test_ads_scheduler_completion_cadence.py tests/test_snapchat_background_responsiveness.py tests/test_snapchat_manual_spend_refresh.py tests/test_snapchat_account_hourly_refresh_v2.py tests/test_snapchat_dashboard_summary_v2.py tests/test_snapchat_native_data_sync_v2.py tests/test_snapchat_native_tracking_diagnostics_v2.py::test_optional_signal_readiness_403_is_partial_without_false_zero tests/test_snapchat_native_tracking_diagnostics_v2.py::test_required_pixel_401_raises_reauth_and_writes_no_tracking_facts tests/test_snapchat_refresh_token_rotation_race.py"
+    },
+    "summary": {
+      "line": 382,
+      "text": "167 passed in 15.10s"
+    },
+    "new_definition_count": 11,
+    "new_cases": 30,
+    "whole_module_cases": 90,
+    "native_aggregate_passes": 167,
+    "per_node_XML_emitted": false,
+    "fixture": "google_configuration_wire;ADS_LEASE_TEST_MONGO_PORT=27017",
+    "source_matrix": {
+      "test_google_sync_observes_new_native_configuration_without_relabelling_spend": {
+        "cases": 1,
+        "line": 2647,
+        "fixtures": [
+          "google_configuration_wire"
+        ]
+      },
+      "test_google_optional_configuration_failure_preserves_native_spend": {
+        "cases": 2,
+        "line": 2688,
+        "fixtures": [
+          "google_configuration_wire",
+          "invalid"
+        ]
+      },
+      "test_google_original_reporting_failure_does_not_read_configuration": {
+        "cases": 1,
+        "line": 2706,
+        "fixtures": [
+          "google_configuration_wire"
+        ]
+      },
+      "test_google_configuration_rechecks_native_owner_account_epoch_and_run": {
+        "cases": 12,
+        "line": 2720,
+        "fixtures": [
+          "google_configuration_wire",
+          "changed"
+        ]
+      },
+      "test_google_configuration_final_running_cas_cannot_reinsert_positive_capsule": {
+        "cases": 1,
+        "line": 2771,
+        "fixtures": [
+          "google_configuration_wire"
+        ]
+      },
+      "test_google_configuration_keeps_existing_native_read_bounds": {
+        "cases": 5,
+        "line": 2811,
+        "fixtures": [
+          "google_configuration_wire",
+          "invalid"
+        ]
+      },
+      "test_google_configuration_cancellation_propagates_and_closes_native_clients": {
+        "cases": 2,
+        "line": 2842,
+        "fixtures": [
+          "google_configuration_wire",
+          "outer_deadline"
+        ]
+      },
+      "test_google_configuration_optional_window_uses_original_run_expiry": {
+        "cases": 1,
+        "line": 2864,
+        "fixtures": [
+          "google_configuration_wire"
+        ]
+      },
+      "test_google_configuration_does_not_requalify_invalid_observation_clock": {
+        "cases": 2,
+        "line": 2880,
+        "fixtures": [
+          "google_configuration_wire",
+          "monkeypatch",
+          "clock"
+        ]
+      },
+      "test_google_configuration_safe_summary_and_status_never_echo_private_packet": {
+        "cases": 1,
+        "line": 2891,
+        "fixtures": [
+          "google_configuration_wire"
+        ]
+      },
+      "test_google_native_status_keeps_malformed_cached_reason_unavailable": {
+        "cases": 2,
+        "line": 2909,
+        "fixtures": [
+          "google_configuration_wire",
+          "malformed_reason"
+        ]
+      }
+    }
+  },
+  "TikTok115": {
+    "run": 52164354590,
+    "job": 161304406546,
+    "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "actual_checkout": "3a1f27093af8440ef3472b5b290db00e3f69f02c",
+    "raw_log": "runs/52164354590/logs/161304406546.log",
+    "raw_log_SHA256": "f041779b388de6bd06c2bcaa01d0b07315e196fbd8d8a4f2a50b80eea43e16c5",
+    "whole_module_command": {
+      "line": 242,
+      "text": "##[group]Run python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_tiktok_native_hierarchy.py tests/test_tiktok_native_attribution_mongo.py tests/test_tiktok_native_insights.py tests/test_tiktok_native_insights_routes.py tests/test_tiktok_campaign_products.py tests/test_amasi_storefront.py tests/test_tiktok_management_routes.py tests/test_tiktok_ad_builder.py tests/test_tiktok_child_management.py tests/test_tiktok_features.py tests/test_tiktok_spend_guard.py tests/test_campaign_ai_tiktok_periodic.py tests/test_tiktok_campaign_management.py tests/test_tiktok_creator_accounts.py tests/test_tiktok_content_routes.py tests/test_tiktok_content_publishing.py tests/test_tiktok_file_publishing.py tests/test_tiktok_post_copy.py tests/test_tiktok_comments_routes.py tests/test_tiktok_comments_ingress.py tests/test_tiktok_comment_replies.py tests/test_customer_intelligence_inbox.py tests/test_customer_intelligence_channel_gateway.py tests/test_customer_intelligence_reply_suggestions.py tests/test_mezan_attribution_ledger_sync.py tests/test_mezan_attribution_order_ledger.py tests/test_tiktok_hierarchy_mongo_performance.py tests/test_tiktok_native_reporting.py tests/test_tiktok_multi_advertiser.py tests/test_tiktok_binding_summary_review.py tests/test_dashboard_tiktok_source_proof_review.py tests/test_ad_daily_close_proof.py tests/test_operational_balance_tiktok_authority_quarantine.py tests/test_tiktok_integrations_v2.py tests/test_unified_ads_manager_phase1.py tests/test_ads_auto_sync_tiktok.py"
+    },
+    "summary": {
+      "line": 288,
+      "text": "927 passed, 3 warnings in 54.54s"
+    },
+    "new_definition_count": 22,
+    "new_cases": 115,
+    "native_wire_cases": 114,
+    "environment_control": 1,
+    "whole_module_cases": 155,
+    "native_aggregate_passes": 927,
+    "per_node_XML_emitted": false,
+    "source_matrix": {
+      "test_scaling_raw_observation_uses_native_account_provider_and_one_selected_get": {
+        "cases": 1,
+        "line": 497,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_original_account_and_read_control_keeps_legacy_field_mask": {
+        "cases": 1,
+        "line": 522,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning": {
+        "cases": 10,
+        "line": 552,
+        "fixtures": [
+          "scaling_wire",
+          "value",
+          "kind"
+        ]
+      },
+      "test_scaling_absent_field_does_not_use_legacy_or_changelog_alias": {
+        "cases": 2,
+        "line": 567,
+        "fixtures": [
+          "scaling_wire",
+          "alias"
+        ]
+      },
+      "test_scaling_native_source_must_bind_one_active_owner_and_account": {
+        "cases": 24,
+        "line": 585,
+        "fixtures": [
+          "scaling_wire",
+          "monkeypatch",
+          "case"
+        ]
+      },
+      "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at": {
+        "cases": 11,
+        "line": 647,
+        "fixtures": [
+          "scaling_wire",
+          "monkeypatch",
+          "case"
+        ]
+      },
+      "test_scaling_strict_response_requires_exact_native_zero_code": {
+        "cases": 8,
+        "line": 684,
+        "fixtures": [
+          "scaling_wire",
+          "code"
+        ]
+      },
+      "test_scaling_default_request_preserves_original_acknowledgement_compatibility": {
+        "cases": 2,
+        "line": 695,
+        "fixtures": [
+          "scaling_wire",
+          "code"
+        ]
+      },
+      "test_scaling_string_zero_acknowledgement_is_native_success_without_coercion": {
+        "cases": 1,
+        "line": 712,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed": {
+        "cases": 15,
+        "line": 727,
+        "fixtures": [
+          "scaling_wire",
+          "case"
+        ]
+      },
+      "test_scaling_actual_native_account_result_matches_fingerprinted_source": {
+        "cases": 6,
+        "line": 759,
+        "fixtures": [
+          "scaling_wire",
+          "race_at",
+          "changed"
+        ]
+      },
+      "test_scaling_native_factory_cannot_change_the_authorized_token": {
+        "cases": 1,
+        "line": 798,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry": {
+        "cases": 7,
+        "line": 812,
+        "fixtures": [
+          "scaling_wire",
+          "case"
+        ]
+      },
+      "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims": {
+        "cases": 10,
+        "line": 849,
+        "fixtures": [
+          "scaling_wire",
+          "case"
+        ]
+      },
+      "test_scaling_invalid_or_expired_deadline_never_starts_provider_read": {
+        "cases": 5,
+        "line": 880,
+        "fixtures": [
+          "scaling_wire",
+          "deadline"
+        ]
+      },
+      "test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock": {
+        "cases": 3,
+        "line": 892,
+        "fixtures": [
+          "scaling_wire",
+          "monkeypatch",
+          "clock"
+        ]
+      },
+      "test_scaling_caller_deadline_includes_native_http_and_closes_provider": {
+        "cases": 1,
+        "line": 907,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_long_caller_deadline_cannot_extend_native_fourteen_second_operation": {
+        "cases": 1,
+        "line": 921,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_external_cancellation_is_joined_and_closes_native_resources": {
+        "cases": 2,
+        "line": 935,
+        "fixtures": [
+          "scaling_wire",
+          "stage"
+        ]
+      },
+      "test_scaling_global_budget_and_cancellation_include_native_close_join": {
+        "cases": 2,
+        "line": 959,
+        "fixtures": [
+          "scaling_wire",
+          "case"
+        ]
+      },
+      "test_scaling_global_budget_cancels_original_account_mongo_read": {
+        "cases": 1,
+        "line": 993,
+        "fixtures": [
+          "scaling_wire"
+        ]
+      },
+      "test_scaling_opaque_field_never_enters_original_create_body_or_confirmation": {
+        "cases": 1,
+        "line": 1022,
+        "fixtures": [
+          "environment"
+        ]
+      }
+    }
+  },
+  "Snap": {
+    "run": 52164354607,
+    "job": 161304406830,
+    "artifact": 17997354568,
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "actual_checkout": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "XML": "runs\\52164354607\\artifacts\\17997354568\\members\\amasi-ai-contracts.xml",
+    "XML_SHA256": "d8d962084ca6dbdbdc2b634d03751913c892034de40200813d2c05625598a0a5",
+    "actual_case_nodes": 41,
+    "new_definition_count": 9,
+    "new_actual_nodes_vs_base": 19,
+    "legacy_actual_nodes": 22,
+    "FES": 0,
+    "all_definitions_represented_in_XML": true,
+    "whole_module_original_command": {
+      "line": 442,
+      "text": "##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+    },
+    "nodes": [
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_budget_riyadh_hourly_total_and_forecast",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_missing_account_spend_never_becomes_zero",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_missing_fx_does_not_use_fixed_usd_peg",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_native_account_fx_is_applied_to_actual_hourly_native_amount",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_duplicate_hour_and_missing_hour_are_incomplete",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_scope_missing_avoids_hourly_reads",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_campaign_pending_orders_excluded_and_ad_spend_once",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_duplicate_order_claimed_by_two_platforms_is_excluded_from_both",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_campaign_unknown_cost_has_no_complete_profit",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_daily_campaign_facts_do_not_cross_account_timezone_boundary",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_saved_period_spend_uses_exact_hours_and_account_fx",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_partial_period_boundary_is_not_allocated_by_guess",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_account_and_entity_hierarchy_never_double_count",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_current_source_age_does_not_prove_freshness_from_request_time",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_campaign_roas_and_roi_use_ex_vat_revenue_and_actual_costs",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_native_order_margin_does_not_certify_campaign_profit_or_scale[False]",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_native_order_margin_does_not_certify_campaign_profit_or_scale[True]",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_detached_campaign_product_does_not_reappear_from_old_verified_event",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+        "time": "0.117"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_fresh_older_hour_cannot_hide_a_stale_or_missing_current_observation[False]",
+        "time": "0.002"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_fresh_older_hour_cannot_hide_a_stale_or_missing_current_observation[True]",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+        "time": "0.118"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[campaign]",
+        "time": "0.394"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[group]",
+        "time": "0.220"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[ad]",
+        "time": "0.221"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+        "time": "0.044"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff0]",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff1]",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff2]",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[campaign-filters0]",
+        "time": "0.003"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[group-filters1]",
+        "time": "0.003"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[ad-filters2]",
+        "time": "0.003"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[duplicate-entity_fact_identity_ambiguous]",
+        "time": "0.002"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[missing-entity_period_coverage_incomplete]",
+        "time": "0.002"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[incomplete-entity_coverage_incomplete]",
+        "time": "0.002"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+        "time": "0.186"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[rows]",
+        "time": "0.715"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[bytes]",
+        "time": "0.035"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[time]",
+        "time": "0.022"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+        "name": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+        "time": "0.336"
+      }
+    ]
+  },
+  "Meta": {
+    "run": 52164354607,
+    "job": 161304406830,
+    "artifact": 17997354568,
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "actual_checkout": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "XML": "runs\\52164354607\\artifacts\\17997354568\\members\\amasi-ai-contracts.xml",
+    "XML_SHA256": "d8d962084ca6dbdbdc2b634d03751913c892034de40200813d2c05625598a0a5",
+    "actual_case_nodes": 106,
+    "new_definition_count": 17,
+    "new_actual_nodes_vs_base": 104,
+    "legacy_actual_nodes": 2,
+    "FES": 0,
+    "all_definitions_represented_in_XML": true,
+    "whole_module_original_command": {
+      "line": 442,
+      "text": "##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+    },
+    "nodes": [
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_readiness_proves_scope_and_account_task_without_provider_write",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_readiness_blocks_when_role_tasks_cannot_be_proven",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[0]",
+        "time": "0.134"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[0001.2500]",
+        "time": "0.126"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[NaN]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_original_meta_get_default_control_uses_native_credential_and_transport",
+        "time": "0.126"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_absent]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_disabled]",
+        "time": "0.131"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_inactive]",
+        "time": "0.130"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_deleted]",
+        "time": "0.129"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_staff]",
+        "time": "0.129"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_duplicate]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_absent]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_duplicate]",
+        "time": "0.129"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_reauth]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_manual]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_foreign]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_duplicate]",
+        "time": "0.129"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_unselected]",
+        "time": "0.129"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_reauth]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_manual]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_alias_mismatch]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_numeric_type]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_absent]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_duplicate]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_expired]",
+        "time": "0.143"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_invalid]",
+        "time": "0.160"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[permission_missing]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[permission_malformed]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[selection_over_limit]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[unsupported_api]",
+        "time": "0.126"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[invalid_api]",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_numeric_string_account_alias_is_selected_without_coercing_types",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-owner_disabled]",
+        "time": "0.137"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-connection_reauth]",
+        "time": "0.134"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-permission_epoch]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-selection_changed]",
+        "time": "0.135"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-selected_set_changed]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-integration_identity_changed]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_rotated]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_scope_changed]",
+        "time": "0.134"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_subject_changed]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-account_replaced]",
+        "time": "0.139"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_duplicate]",
+        "time": "0.138"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-api_changed]",
+        "time": "0.126"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-owner_disabled]",
+        "time": "0.137"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-connection_reauth]",
+        "time": "0.140"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-permission_epoch]",
+        "time": "0.140"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-selection_changed]",
+        "time": "0.138"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-selected_set_changed]",
+        "time": "0.137"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-integration_identity_changed]",
+        "time": "0.140"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_rotated]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_scope_changed]",
+        "time": "0.140"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_subject_changed]",
+        "time": "0.139"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-account_replaced]",
+        "time": "0.138"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_duplicate]",
+        "time": "0.148"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-api_changed]",
+        "time": "0.126"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[1]",
+        "time": "0.135"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[2]",
+        "time": "0.138"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[3]",
+        "time": "0.143"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[4]",
+        "time": "0.235"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-None]",
+        "time": "0.196"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-0]",
+        "time": "0.210"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-False]",
+        "time": "0.209"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-value3]",
+        "time": "0.216"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-value4]",
+        "time": "0.196"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-]",
+        "time": "0.212"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+        "time": "0.221"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-1\\n2]",
+        "time": "0.213"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[amount_spent-None]",
+        "time": "0.217"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[amount_spent-1.5]",
+        "time": "0.199"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-None]",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-sar]",
+        "time": "0.214"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-SARX]",
+        "time": "0.223"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[timezone_name-Unknown/Zone]",
+        "time": "0.200"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[timezone_name-False]",
+        "time": "0.219"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[id-act_99]",
+        "time": "0.213"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[id-1234567890]",
+        "time": "0.209"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[spend_cap]",
+        "time": "0.209"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[amount_spent]",
+        "time": "0.219"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[currency]",
+        "time": "0.217"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[timezone_name]",
+        "time": "0.214"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[forbidden]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[redirect]",
+        "time": "0.211"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[error]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[invalid_json]",
+        "time": "0.213"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[root_list]",
+        "time": "0.208"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[missing_field]",
+        "time": "0.210"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[single_overflow_lying_header]",
+        "time": "0.204"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[combined_overflow]",
+        "time": "0.198"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[combined_exact_limit]",
+        "time": "0.206"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[lying_large_header]",
+        "time": "0.183"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_original_meta_get_default_keeps_its_existing_unbounded_buffered_branch",
+        "time": "0.194"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[expired]",
+        "time": "0.193"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[bool]",
+        "time": "0.213"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[nan]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[infinite]",
+        "time": "0.212"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[naive]",
+        "time": "0.190"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[future]",
+        "time": "0.210"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[stale]",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[not_datetime]",
+        "time": "0.136"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_caller_deadline_limits_whole_native_operation_and_closes_client",
+        "time": "0.290"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_external_cancellation_propagates_and_closes_native_client[cancel]",
+        "time": "0.128"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_external_cancellation_propagates_and_closes_native_client[outer_timeout]",
+        "time": "0.226"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_cancellation_during_stream_closes_response_and_client",
+        "time": "0.127"
+      },
+      {
+        "classname": "backend.tests.test_meta_management_readiness",
+        "name": "test_raw_meta_total_deadline_also_bounds_original_credential_mongo_read",
+        "time": "0.226"
+      }
+    ]
+  },
+  "charge": {
+    "run": 52164354607,
+    "job": 161304406830,
+    "artifact": 17997354568,
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "actual_checkout": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "XML": "runs\\52164354607\\artifacts\\17997354568\\members\\amasi-ai-contracts.xml",
+    "XML_SHA256": "d8d962084ca6dbdbdc2b634d03751913c892034de40200813d2c05625598a0a5",
+    "actual_case_nodes": 71,
+    "new_definition_count": 21,
+    "new_actual_nodes_vs_base": 44,
+    "legacy_actual_nodes": 27,
+    "FES": 0,
+    "all_definitions_represented_in_XML": true,
+    "whole_module_original_command": {
+      "line": 442,
+      "text": "##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+    },
+    "nodes": [
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_pure_export_reuses_native_full_payment_and_frozen_shipping_without_mutation",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_large_loaded_state_is_projected_without_encoding_or_copying_unrelated_archive",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_source_report_owner_and_post_build_revision_conflicts_are_unavailable",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_oversize_row_is_explicitly_unavailable_without_partial_reference_proof",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_odd_merkle_paths_and_missing_or_false_shipping_component_flags_are_preserved",
+        "time": "0.001"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_full_native_statement_and_wallet_proof_survives_cache_without_trimming[shares0-None-3.45]",
+        "time": "0.007"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_full_native_statement_and_wallet_proof_survives_cache_without_trimming[shares1-40.00-2.00]",
+        "time": "0.007"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_full_native_statement_and_wallet_proof_survives_cache_without_trimming[shares2-20.00-5.00]",
+        "time": "0.012"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_real_partial_statement_keeps_false_coverage_and_unknown_full_order_fee",
+        "time": "0.006"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_only_post_success_native_job_publishes_and_selected_native_helpers_rebind",
+        "time": "0.202"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_guard_failures_before_publication_create_no_derived_rows[source]",
+        "time": "0.184"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_guard_failures_before_publication_create_no_derived_rows[finance_generation]",
+        "time": "0.190"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_guard_failures_before_publication_create_no_derived_rows[job]",
+        "time": "0.186"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_guard_failures_before_publication_create_no_derived_rows[owner]",
+        "time": "0.193"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_guard_failures_before_publication_create_no_derived_rows[release]",
+        "time": "0.187"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_race_after_page_write_aborts_pages_and_manifest_atomically[source]",
+        "time": "0.200"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_race_after_page_write_aborts_pages_and_manifest_atomically[job]",
+        "time": "0.194"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_race_after_page_write_aborts_pages_and_manifest_atomically[finance_generation]",
+        "time": "0.231"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_race_after_page_write_aborts_pages_and_manifest_atomically[owner]",
+        "time": "0.202"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_race_after_page_write_aborts_pages_and_manifest_atomically[release]",
+        "time": "0.199"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_tampered_payload_even_with_recomputed_self_hash_fails_merkle_inclusion",
+        "time": "0.210"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_cache_miss_source_release_and_current_order_mismatches_remain_unknown",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_existing_parent_and_child_read_budgets_are_charged_not_reset",
+        "time": "0.199"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_optional_cpu_or_publication_failure_never_changes_ready_native_report",
+        "time": "0.187"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_next_genuine_report_replaces_only_prior_owner_generation_and_old_capture_cannot_win",
+        "time": "0.257"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_real_automatic_post_ready_bridge_populates_charge_cache_without_manual_capture_or_publish[automatic]",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_automatic_optional_export_failure_leaves_real_native_job_and_report_ready[automatic_failure]",
+        "time": "0.193"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_optional_charge_failure_has_bound_safe_read_only_status[automatic_failure]",
+        "time": "0.191"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_current_finance_missing_charge_recovers_through_fresh_native_job[automatic_failure]",
+        "time": "0.277"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_published_charge_stops_maintenance_without_new_demand[automatic]",
+        "time": "0.199"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_legacy_native_generation_without_outcome_can_recover[automatic_failure]",
+        "time": "0.267"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_replicas_share_one_admission_and_native_key[automatic_failure]",
+        "time": "0.353"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_cooldown_and_ceiling_survive_new_generations_and_restart[automatic_failure]",
+        "time": "0.429"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[not_captured-automatic_failure]",
+        "time": "0.193"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[native_charge_export_source_capacity-automatic_failure]",
+        "time": "0.185"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[native_charge_export_cpu_capacity-automatic_failure]",
+        "time": "0.187"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[native_charge_export_generation_conflict-automatic_failure]",
+        "time": "0.188"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_keeps_original_resource_refusal[warning-True-resource_pressure-automatic_failure]",
+        "time": "0.194"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_keeps_original_resource_refusal[normal-False-resource_budget_unavailable-automatic_failure]",
+        "time": "0.189"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_rechecks_authority_source_and_job_after_admission[owner-automatic_failure]",
+        "time": "0.215"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_rechecks_authority_source_and_job_after_admission[revision-automatic_failure]",
+        "time": "0.209"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_rechecks_authority_source_and_job_after_admission[release-automatic_failure]",
+        "time": "0.200"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_rechecks_authority_source_and_job_after_admission[flags-automatic_failure]",
+        "time": "0.202"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_recovery_rechecks_authority_source_and_job_after_admission[job-automatic_failure]",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[owner-automatic_failure]",
+        "time": "0.196"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[revision-automatic_failure]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[release-automatic_failure]",
+        "time": "0.230"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[flags-automatic_failure]",
+        "time": "0.191"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[job-automatic_failure]",
+        "time": "0.190"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[job_start-automatic_failure]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_publication_retains_original_native_context_fences[job_source-automatic_failure]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job[finance_generation-automatic_failure]",
+        "time": "0.254"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job[job_generation-automatic_failure]",
+        "time": "0.198"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job[job_started_at-automatic_failure]",
+        "time": "0.200"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_duplicate_outcome_start_cannot_downgrade_success[automatic]",
+        "time": "0.216"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_null_charge_capture_is_blocked_metadata_not_zero_cost[automatic_failure]",
+        "time": "0.210"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[None-automatic_failure]",
+        "time": "0.185"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[bad1-automatic_failure]",
+        "time": "0.189"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[bad2-automatic_failure]",
+        "time": "0.187"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[bad3-automatic_failure]",
+        "time": "0.192"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_null_recovery_control_cannot_reset_admission_budget[automatic_failure]",
+        "time": "0.195"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_original_terminal_native_failure_is_not_force_requeued[automatic_failure]",
+        "time": "0.211"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_charge_timeout_retains_ready_finance_and_expiring_safe_outcome[automatic_failure]",
+        "time": "8.232"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[None-automatic_failure]",
+        "time": "0.209"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[2099-01-01T00:00:00+00:00-automatic_failure]",
+        "time": "0.205"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[until2-automatic_failure]",
+        "time": "0.207"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[until3-automatic_failure]",
+        "time": "0.213"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_guard_time_cannot_add_a_post_deadline_write[running-automatic_failure]",
+        "time": "0.247"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_outcome_guard_time_cannot_add_a_post_deadline_write[native_charge_export_unavailable-automatic_failure]",
+        "time": "0.248"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_last_admitted_job_still_renews_without_replenishing_ceiling[automatic_failure]",
+        "time": "0.278"
+      },
+      {
+        "classname": "backend.tests.test_operational_order_charge_export",
+        "name": "test_same_native_key_keeps_ready_cache_until_original_expiry_before_recovery[automatic_failure]",
+        "time": "0.319"
+      }
+    ],
+    "resource_input_qualification": "Original current-source charge_memory supplies explicit normal MemorySnapshot on every OS; native refusal tests still execute. This does not establish actual Linux cgroup availability, production resource budget, or historical charge completeness."
+  },
+  "Google_context_skips": [
+    {
+      "run": 52164354583,
+      "job": 161304406637,
+      "raw_log": "runs/52164354583/logs/161304406637.log",
+      "raw_log_SHA256": "fae9777fdd4dd55ecc5831ed99350a6741c9ec232b7c3d8c38ee59aca4f48f3c",
+      "summary": {
+        "line": 185,
+        "text": "96 passed, 30 skipped, 1 warning in 2.08s"
+      },
+      "new_Google_case_skips_inferred": 30,
+      "workflow_unchanged_base": true,
+      "per_node_XML_emitted": false,
+      "qualification": "Exact30fixture/source-count inference plus whole native context absent; remains SKIP in this execution."
+    },
+    {
+      "run": 52164354609,
+      "job": 161304406914,
+      "raw_log": "runs/52164354609/logs/161304406914.log",
+      "raw_log_SHA256": "df09730a95031d64ec7587198dad6eec527c8fd5e969c04cc07ce5778a0db5f0",
+      "summary": {
+        "line": 3413,
+        "text": "694 passed, 30 skipped, 5 warnings, 48 subtests passed in 22.02s"
+      },
+      "new_Google_case_skips_inferred": 30,
+      "workflow_unchanged_base": true,
+      "per_node_XML_emitted": false,
+      "qualification": "Exact30fixture/source-count inference plus whole native context absent; remains SKIP in this execution."
+    }
+  ],
+  "Security_offline_Meta104": {
+    "run": 52164354723,
+    "job": 161304446563,
+    "raw_log": "runs/52164354723/logs/161304446563.log",
+    "raw_log_SHA256": "6d50a6931710f3a353f7a7462491a24db9bf781daa1187f4e107834982378da0",
+    "summary": {
+      "line": 1016,
+      "text": "57 passed, 104 skipped in 1.52s"
+    },
+    "new_Meta_skips_inferred": 104,
+    "new_definitions": 17,
+    "per_node_skipXML_emitted": false,
+    "other_deselected_summaries": [
+      {
+        "line": 884,
+        "text": "88 passed, 1 deselected, 6 warnings in 6.90s"
+      }
+    ],
+    "qualification": "Fresh offline original stdout/source/fixture/env inference only; separate native106PASS never relabels these104SKIP or any deselection."
+  },
+  "Google_skip_execution_instances": 60,
+  "no_global_unique_sum": true,
+  "old_results_reused": false,
+  "all_native_execution_current_source_or_exact_tree_synthetic_merge": true,
+  "qualification": "Full requested native cohorts are proved in their original contexts; no provider/live acceptance, actual hardSAR15000cap, generated package/B or publication approval follows."
+}

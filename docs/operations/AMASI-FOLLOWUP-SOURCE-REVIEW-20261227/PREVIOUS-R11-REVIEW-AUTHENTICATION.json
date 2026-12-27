@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-27T20:38:00.462278+00:00",
+  "original_root_Git_commit": "ad30440b69c12d3161031e78c415fbe17f557561",
+  "original_root_Git_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/POSTPUBLISH-PARTIAL-ACCEPTANCE/reviewed-sanitized-evidence.zip",
+  "original_packet_SHA256": "815ef694febbacbbf97912a08de380ee3679bc8a38da08e928f7d028b3a3d049",
+  "all23original_packet_rows_verified": true,
+  "selected_review_packet": {
+    "path": "R11-PREVIOUS-INDEPENDENT-REVIEWS.zip",
+    "SHA256": "512f2b4a5dc6b936a754f9b4ab36dd8f532ab0a0e5c719afc17540696dbfe1e8",
+    "bytes": 32258,
+    "selected_original_members": 10,
+    "CRC_valid": true
+  },
+  "reviewed_R11_source": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "source_review_verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_SOURCE_INPUT_REVIEW_ONLY",
+  "custody_review_verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_R11_SOURCE_INPUT_CUSTODY_AND_ORIGINAL_CI_ONLY",
+  "custody_report_source_path": "identity.source_A2",
+  "reviewer_disclosure": "Reviewer authored R11 port and Snap. Prior independent R11 source/custody acceptance is attributed to shared_memory and metadata_capture_ff reports authenticated from Git; not relabeled as this review independent implementation approval. Older CI is not6317 execution evidence."
+}

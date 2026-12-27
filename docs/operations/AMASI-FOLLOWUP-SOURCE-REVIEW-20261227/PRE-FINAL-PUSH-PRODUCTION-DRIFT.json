@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-27T20:43:15.837216+00:00",
+  "expected_production_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "fresh_production": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "target_PR_head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "target_PR_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "target_PR_draft": true,
+  "target_PR_merged": false,
+  "evidence_remote_ref": "7d37b7e4c9f7ac34ed84fb917ce63e90da3326c2",
+  "classification": "Fresh production ref drift detected before evidence staging/commit/push. Review/source6317 remains frozen against explicit8454 baseline; no rebase, source rewrite, intent or production action. Report to root; retain new ref as external state, not as reviewed composition input."
+}

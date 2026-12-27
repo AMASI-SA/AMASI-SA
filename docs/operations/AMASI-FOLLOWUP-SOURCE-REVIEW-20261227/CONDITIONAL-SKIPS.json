@@ -1,0 +1,138 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "count": 7,
+  "workflows": [
+    {
+      "run": 52164354564,
+      "workflow": ".github/workflows/tiktok-content-release-candidate.yml",
+      "workflow_SHA256": "4049f7e5eda908d1c7579b126bd3a97a4c74ec18bbf5895d0d433e77c75f9cc1",
+      "jobs": [
+        {
+          "id": 161304407837,
+          "name": "reviewed-candidate",
+          "conclusion": "skipped"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 20,
+          "text": "if: github.head_ref == 'codex/tiktok-content-ci-20261011' && github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 71,
+          "text": "if: steps.classify.outputs.candidate == 'true'"
+        },
+        {
+          "line": 74,
+          "text": "if: steps.classify.outputs.candidate == 'true'"
+        },
+        {
+          "line": 77,
+          "text": "if: steps.classify.outputs.candidate == 'true'"
+        },
+        {
+          "line": 82,
+          "text": "if: steps.classify.outputs.candidate == 'true'"
+        },
+        {
+          "line": 91,
+          "text": "if: steps.classify.outputs.candidate == 'true'"
+        }
+      ]
+    },
+    {
+      "run": 52164354582,
+      "workflow": ".github/workflows/snapchat-campaign-publication.yml",
+      "workflow_SHA256": "8bbbc98b8d8a887c0fbf348fc3b7703fffd287d781fbfb496abd9fe8989a0e91",
+      "jobs": [
+        {
+          "id": 161305075562,
+          "name": "Publication frontend and existing media flow",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161305075903,
+          "name": "Publication backend and existing write guards",
+          "conclusion": "skipped"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 59,
+          "text": "if: needs.scope.outputs.applicable == 'true'"
+        },
+        {
+          "line": 100,
+          "text": "if: needs.scope.outputs.applicable == 'true'"
+        }
+      ]
+    },
+    {
+      "run": 52164354667,
+      "workflow": ".github/workflows/mezan-production-release.yml",
+      "workflow_SHA256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "jobs": [
+        {
+          "id": 161306203084,
+          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161306204339,
+          "name": "Emergent manual redeploy required",
+          "conclusion": "skipped"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 306,
+          "text": "if: steps.intent.outputs.reviewed == 'false'"
+        },
+        {
+          "line": 355,
+          "text": "if: steps.intent.outputs.reviewed == 'false'"
+        },
+        {
+          "line": 372,
+          "text": "if: needs.frontend-build.outputs.reviewed_intent == 'true'"
+        },
+        {
+          "line": 705,
+          "text": "if: always()"
+        },
+        {
+          "line": 719,
+          "text": "if: github.event_name == 'push'"
+        }
+      ]
+    },
+    {
+      "run": 52164354832,
+      "workflow": ".github/workflows/snapchat-settings-management-v2.yml",
+      "workflow_SHA256": "efa32e371a20f5930a1025b5641b53627a0c6dbdfc4fe3be4120463e9f49df13",
+      "jobs": [
+        {
+          "id": 161305365522,
+          "name": "Backend settings and zero-write regressions",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161305365637,
+          "name": "Frontend Snapchat settings tests and build",
+          "conclusion": "skipped"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 365,
+          "text": "if: needs.scope-guard.outputs.run_tests == 'true'"
+        },
+        {
+          "line": 419,
+          "text": "if: needs.scope-guard.outputs.run_tests == 'true'"
+        }
+      ]
+    }
+  ],
+  "qualification": "Creator dispatch-only; affected-scope Snapchat Settings/Direct jobs; source-A reviewed-B Host20/24 clean-clone rehearsals and push-only redeploy. All remain SKIP. No allowlist, gate, profile, timeout or threshold was weakened."
+}

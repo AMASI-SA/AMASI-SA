@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-12-27T20:31:09.149744+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "paths": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "line_count": 239,
+      "Git_blob": "93b5ac0d7826a84246f8e488156c2024c89a1516",
+      "SHA256": "d4bd521af3344806a960d1291962d93c7bf05dd9c04171207194793f3f02642e",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "line_count": 309,
+      "Git_blob": "307a54785c46fab717bbceccaaae32ace3fcdd88",
+      "SHA256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "line_count": 338,
+      "Git_blob": "1eb17a7ce7b5fea1d9b297ed56e817c0dc4e2d90",
+      "SHA256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_order_cost_evidence.py",
+      "line_count": 748,
+      "Git_blob": "b0009154f4fa08d9861801bc100d162e562f99a0",
+      "SHA256": "ff13e0b0be7ec31713aed9d4d1e185c224add362fda5d692684a70c936b75aee",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "line_count": 456,
+      "Git_blob": "92a7c6f09be61df386928219f73ac6355c5b363e",
+      "SHA256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "line_count": 304,
+      "Git_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "SHA256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "line_count": 481,
+      "Git_blob": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+      "SHA256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/operational_finance_native_export.py",
+      "line_count": 186,
+      "Git_blob": "beeb63ef863dd22647ef8b9eadb8d443334593ee",
+      "SHA256": "d3b02e7065fee30e7684a7017ac1e2c3d8102f4891800ad29f11faac8be359ba",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/operational_financial_report_read.py",
+      "line_count": 87,
+      "Git_blob": "d981aaf73a3c5fc6c9a24106612a7da22975512c",
+      "SHA256": "a5a7454e0264f26665ad57e5034f7095fca1cf39b7a48aae7cd35ebf4c5623d5",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/operational_workspace_read_builders.py",
+      "line_count": 778,
+      "Git_blob": "873edecf21d95aaaa2215fe9dcf1a5f15f5f5b87",
+      "SHA256": "42747f9efcac100089aad08856089f172e131f162bf0937f7b2afcb3dbd72c84",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/demand_read_store.py",
+      "line_count": 359,
+      "Git_blob": "ff6ace500cd96e53deb64003577fad2eed41b9b2",
+      "SHA256": "6bc7c9b21cdb9829df725b8f7e24f23b83b5f9c6e2a0f98dac584577373a0a56",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "backend/mezan_ai_ads_exposure_evidence.py",
+      "line_count": 234,
+      "Git_blob": "c057f570031b4085b85a283ef134cb79b17b3050",
+      "SHA256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520",
+      "unchanged_from_base": true
+    }
+  ],
+  "qualification": "Canonical byte equality is static boundary evidence. Current-source original native tests remain required for execution proof."
+}

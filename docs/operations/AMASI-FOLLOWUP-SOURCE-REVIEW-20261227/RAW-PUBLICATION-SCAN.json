@@ -1,0 +1,14 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "native_job_logs_scanned": 37,
+  "artifact_text_members_scanned": true,
+  "patterns": [
+    "GitHub_token",
+    "GitHub_fine_token",
+    "AWS_access_key",
+    "private_key"
+  ],
+  "hits": [],
+  "private_continuity_and_author_identity_excluded": true,
+  "qualification": "High-confidence pattern scan is not a proof of absence of all secrets. Original native fixture/CI payloads only; no live connector/UI/customer/financial raw files are included."
+}

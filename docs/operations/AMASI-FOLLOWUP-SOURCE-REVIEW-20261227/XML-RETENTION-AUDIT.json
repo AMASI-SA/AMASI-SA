@@ -1,0 +1,287 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "native_XML_files": 20,
+  "XML": [
+    {
+      "run": 52164354555,
+      "artifact": 17998287495,
+      "member": "review-completion.xml",
+      "SHA256": "044c725f70fa93f9d8d58e3859a0ab2e6d995106eb1301d1615e1eae0602c604",
+      "suite_totals": {
+        "tests": 1678,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 1082,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354555,
+      "artifact": 17998287495,
+      "member": "android-operations.xml",
+      "SHA256": "862efa67dc5d8530f9b225ee66de630cf6dbffff4e1b0b028d26820bbb6f2439",
+      "suite_totals": {
+        "tests": 415,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 356,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354555,
+      "artifact": 17998287495,
+      "member": "review-acceptance-guard.xml",
+      "SHA256": "39585823ebf90349276da9dc6cf82310d67c9b2310d9621fd473d83c149a961f",
+      "suite_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 1,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354555,
+      "artifact": 17998287495,
+      "member": "source-snapshot.xml",
+      "SHA256": "b736f9801099d8e4a3f199434b42f34b46026883511d5686d8c61f0a3743b38e",
+      "suite_totals": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 139,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354555,
+      "artifact": 17998287495,
+      "member": "preparation-refresh-recovery.xml",
+      "SHA256": "52c02517bd1be80cfc19c227e4faf1f9b0495e333d66438f02c1601d400808d1",
+      "suite_totals": {
+        "tests": 70,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 35,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354574,
+      "artifact": 17997694143,
+      "member": "salla-tests.xml",
+      "SHA256": "57deef7bb165a6d7687bc065e20c4a75ae56b35a93307151a060859a6be0506b",
+      "suite_totals": {
+        "tests": 123,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 113,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354574,
+      "artifact": 17997694143,
+      "member": "tests.xml",
+      "SHA256": "ecd922cbcea2869a48e359f4d93b8d0a45dfc431af42648f334ebc837070e9fc",
+      "suite_totals": {
+        "tests": 351,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 351,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354607,
+      "artifact": 17997354568,
+      "member": "amasi-ai-contracts.xml",
+      "SHA256": "d8d962084ca6dbdbdc2b634d03751913c892034de40200813d2c05625598a0a5",
+      "suite_totals": {
+        "tests": 1205,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 1205,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354607,
+      "artifact": 17997354568,
+      "member": "amasi-owner-navigation.xml",
+      "SHA256": "7bf106063122d71b889bde97a9c95a957914121f4231ac078bf086bf3bd2d6ba",
+      "suite_totals": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 20,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354607,
+      "artifact": 17997354568,
+      "member": "amasi-fee-contracts.xml",
+      "SHA256": "3094f22bf6039868967e2d4323d311cc84c6bac34f80382cf63655f1a2e498ae",
+      "suite_totals": {
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 33,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354607,
+      "artifact": 17997354568,
+      "member": "amasi-native-inventory.xml",
+      "SHA256": "0904df057cb5aa073d830902c7776e7e794c83bfe60b10cd4402350bc7e85241",
+      "suite_totals": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 93,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354635,
+      "artifact": 17998178869,
+      "member": "operational-demand-read.xml",
+      "SHA256": "81df6230bc52ac6d256449772cc6cd782f27c47bcb50b072bca8f8eb4471c7ed",
+      "suite_totals": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 115,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354635,
+      "artifact": 17998178869,
+      "member": "operational-backend.xml",
+      "SHA256": "a5a2885a97322a30adf7bba78ff06f0516d9f49d5fac695f1cb6ea6be29eaa09",
+      "suite_totals": {
+        "tests": 9792,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 9641,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354635,
+      "artifact": 17997918024,
+      "member": "operational-worker.xml",
+      "SHA256": "7bee16d9a8bbfeb3224124243ad97185a06da17138ec82eb9aee5883d592257a",
+      "suite_totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 4,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354722,
+      "artifact": 17998680823,
+      "member": "supplier-bundle.xml",
+      "SHA256": "ea711d4400c09a8d7eee0d04b897cae0252c50b31ceb557450d9e88af94e0712",
+      "suite_totals": {
+        "tests": 120,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 120,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354722,
+      "artifact": 17998666058,
+      "member": "native-inventory.xml",
+      "SHA256": "7425d61749a0b43a58f40dbb2019e56e8eeb937e76f3f141acacac7c94489999",
+      "suite_totals": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 68,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354722,
+      "artifact": 17998345693,
+      "member": "salla-products-projection.xml",
+      "SHA256": "80551cd5874862908a93215bf15e18ab23a4c5414aa3d2ab8400ea15380cbfe9",
+      "suite_totals": {
+        "tests": 389,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 291,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354722,
+      "artifact": 17998341344,
+      "member": "g47-order-cost.xml",
+      "SHA256": "ead3ad6449863a87fcbc1124cb12f2bfdb6d3cee06734a7a8cfdbfc2994266a5",
+      "suite_totals": {
+        "tests": 436,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 436,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354722,
+      "artifact": 17997784649,
+      "member": "g47-backend.xml",
+      "SHA256": "fd20c65316b3d7f5f8d6599417cdcca0ee182e545829194f150e84ccde5b3bb2",
+      "suite_totals": {
+        "tests": 486,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 359,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    },
+    {
+      "run": 52164354787,
+      "artifact": 17997758820,
+      "member": "eligibility-backend.xml",
+      "SHA256": "7f1a1441222df6c59ce97159ba663377853dec8be2cab3b0835557fb88f62a48",
+      "suite_totals": {
+        "tests": 7891,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_testcase_nodes": 7794,
+      "qualification": "Suite totals may include subtests; no unique sum across workflows or overlapping suites."
+    }
+  ],
+  "no_global_unique_sum": true
+}

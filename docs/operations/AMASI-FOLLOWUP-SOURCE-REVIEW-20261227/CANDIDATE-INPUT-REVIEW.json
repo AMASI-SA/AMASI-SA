@@ -1,0 +1,110 @@
+{
+  "recorded_utc": "2026-12-27T20:28:23.379496+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "run": 52164354667,
+  "artifact": 17997148586,
+  "ZIP_bytes": 510381,
+  "ZIP_SHA256": "bd7618acdc652d6da8e69ffa7ec0de51a766d4340125d1ede7f95e0d62060f93",
+  "candidate_bytes": 1788845,
+  "candidate_SHA256": "6595aef83c712166ecc8a697138fbef256478e6cd44654ef6a81a00e6f629ade",
+  "candidate_only_input": true,
+  "source_and_base_Git_objects_reconstructed": true,
+  "independent_canonical_Git_blob_hashes_checked": 5848,
+  "backend": {
+    "file_count": 1756,
+    "modified_count": 7,
+    "added_count": 0,
+    "deleted_count": 0,
+    "projection_tree_oid": "aa09de2a19c037f7838355fe6b425cb512ff9057",
+    "scope_tree_oid": "ac9c539715291d72167c4bee059f2529f3589951",
+    "tree_sha256": "9856df65e666db061de82227f9995901f989dd981443baeac096b2fb12c62be1",
+    "manifest_sha256": "0b29275b42bb5495546ea617bc6f5bca535793e2574cfea776b73e3e33180f5a",
+    "all_records_byte_hash_mode_blob_equal_canonical_Git": true
+  },
+  "release_control": {
+    "file_count": 372,
+    "modified_count": 1,
+    "added_count": 0,
+    "deleted_count": 0,
+    "projection_tree_oid": "cd7fcd2f78cf88c529f786683f4cb40fc26a1cb2",
+    "scope_tree_oid": "cd7fcd2f78cf88c529f786683f4cb40fc26a1cb2",
+    "tree_sha256": "13114a68134d15cc6bf8d8e7915d033ec36042570759be1e012dfeb929c6d429",
+    "manifest_sha256": "694931329bccdd2280b173b28a7aef660f60619e4be5cd94b68b11a34a464e34",
+    "all_records_byte_hash_mode_blob_equal_canonical_Git": true
+  },
+  "frontend": {
+    "file_count": 1503,
+    "git_tree_oid": "c2f7c215f511715696923b40de71d8890cfc460e",
+    "tree_sha256": "7847e30372cc9f55ea2fa450963e548e423e160a37ef665300c4f21f6f8cab38",
+    "all_records_equal_canonical_Git": true
+  },
+  "critical_hashes_equal_canonical_Git": {
+    "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307",
+    "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+    "release_protocol_v5.py": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+    "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3"
+  },
+  "toolchain": {
+    "node": "22.23.2",
+    "yarn": "1.22.22",
+    "vite": "8.2.6"
+  },
+  "client_environment": {
+    "REACT_APP_BACKEND_URL": {
+      "present": true,
+      "value": "https://mezansalla.com"
+    }
+  },
+  "environment": {
+    "mode": "production",
+    "effective": {
+      "NODE_ENV": "production",
+      "VITE_USER_NODE_ENV_present": false,
+      "VITE_prefixed_keys": []
+    },
+    "allowed_client_keys": [
+      "REACT_APP_BACKEND_URL"
+    ],
+    "values": {
+      "REACT_APP_BACKEND_URL": {
+        "present": true,
+        "sha256": "d2e055b74392bfdfcf1d64af1e88a91ab7029a49729a7ac53870bf48bfe4e5ff"
+      }
+    }
+  },
+  "runtime_release_id": "rg5-1262b456fb39e90a3113292ad55ddc00d4d813002e8f1b22a25d2423a2107e70",
+  "deterministic_runtime_identity_rederived": true,
+  "embedded_frontend_build_and_reproducibility_schema_consistent": true,
+  "two_matching_passes": [
+    {
+      "ordinal": 1,
+      "build_meta": {
+        "path": "build-meta.json",
+        "bytes": 611292,
+        "sha256": "c931f22e06811ea2c9db9a62399a8e38c8884bfed39bce9b7b652e10ee149587"
+      },
+      "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6"
+    },
+    {
+      "ordinal": 2,
+      "build_meta": {
+        "path": "build-meta.json",
+        "bytes": 611292,
+        "sha256": "c931f22e06811ea2c9db9a62399a8e38c8884bfed39bce9b7b652e10ee149587"
+      },
+      "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6"
+    }
+  ],
+  "proof_file": {
+    "path": "frontend/.release/reproducible-build.json",
+    "bytes": 1521,
+    "sha256": "1f209c72ecbb590a31eb0c8c85b8968fd05461663805686e4823b430177ce977"
+  },
+  "retained_pass": 2,
+  "qualification": "Read-only canonical Git/source-manifest and embedded-proof validation on existing Windows Python. No generated frontend artifacts or actual proof file are included by the candidate-only ZIP; their bytes, actual Host20/24 clean-clone/Gitless/package/JSON-MIME rehearsals and governed Linux full loader remain separate prerequisites. This is not B/intent freeze/package/publication acceptance.",
+  "actions": "Pure validation helpers only; no guard command, lease, source write, candidate/intent replacement, build/install, provider/API/production action."
+}
