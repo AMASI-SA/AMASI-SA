@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-27T19:59:16.330370+00:00",
+  "production_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "R11_parent": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "inputs": [
+    {
+      "name": "R11",
+      "commit": "425d938847a4f423515764f235ded44cc0a4a77d",
+      "paths": [
+        ".github/workflows/amasi-ai-management.yml",
+        "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+        "backend/integrations_control_center/meta_management_readiness.py",
+        "backend/integrations_control_center/tiktok_campaign_management.py",
+        "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+        "backend/tests/test_meta_management_readiness.py",
+        "backend/tests/test_tiktok_campaign_management.py"
+      ]
+    },
+    {
+      "name": "SNAP",
+      "commit": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "paths": [
+        "backend/mezan_mcp/ads_decision_marketing.py",
+        "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+      ]
+    },
+    {
+      "name": "CHARGE",
+      "commit": "d72f3ebc909303c5867dd7a4d62a67c76efb0a7d",
+      "paths": [
+        "backend/demand_read_jobs.py",
+        "backend/operational_finance_read_model.py",
+        "backend/operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_export.py"
+      ]
+    }
+  ],
+  "charge_chain": [
+    "2bf157c76b1ba290214723295d9b24d8cb1ee265",
+    "557cb21719260db230fccf00b600dd2ebf67b290",
+    "5630c6614e63b3be41e56ee311b4924413a1cffa",
+    "d72f3ebc909303c5867dd7a4d62a67c76efb0a7d"
+  ],
+  "disjoint_paths": 13,
+  "source_only_no_intent_freeze": true
+}

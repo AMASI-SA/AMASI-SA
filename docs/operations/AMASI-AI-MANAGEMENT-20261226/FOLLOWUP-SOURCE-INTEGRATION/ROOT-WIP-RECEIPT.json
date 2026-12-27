@@ -1,0 +1,86 @@
+{
+  "schema": "amasi-root-followup-source-milestone-v1",
+  "recorded_utc": "2026-12-27T20:09:08.597184+00:00",
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "state": "DRAFT_WIP_SOURCE_COMPOSED;FRESH_COMBINED_CI_AND_FINAL_REVIEW_PENDING",
+  "branch": "codex/amasi-ai-management-followup-source-20261227",
+  "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "Draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2596",
+  "prior_integration_WIP": "444f2262d263e4bbe6ffe797c98bfbd2ea7264f9",
+  "corrected_charge_source": "5ae78b969f6f7faaee92c5a0462dbf877704cca4",
+  "input_sources": [
+    "425d938847a4f423515764f235ded44cc0a4a77d",
+    "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "5ae78b969f6f7faaee92c5a0462dbf877704cca4"
+  ],
+  "changed_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "source_path_count": 13,
+  "input_blobs_and_modes_exact": true,
+  "all_other_base_records_exact": 7666,
+  "full_index_records": 7679,
+  "Python_compile_without_execution_count": 12,
+  "source_diff_check_exit": 0,
+  "current_Courier_intent_preserved": {
+    "bytes": 1788845,
+    "sha256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+    "new_intent_frozen": false
+  },
+  "sparse_bootstrap": {
+    "fresh_empty_no_checkout_index_initialized_with_read_tree_mu_HEAD": true,
+    "full7679_index_clean_before_inputs": true,
+    "original_or_other_worktree_modified": false
+  },
+  "component_evidence": {
+    "R11": "Two qualified independent input reviews and original source CI retained; source input only.",
+    "Snap": "209 local/native; independent68pass0skip; original12workflowsSUCCESS attempt1,25checksSUCCESS6conditionalSKIP. Full CI custody finalization in progress.",
+    "charge": "Earlier283 local native cases on d72; independent68+4 on5630 runtime. Runtime3 identical at d72/5ae, but latest tests not included in those older execution totals.",
+    "charge_original_Linux_failure": {
+      "head": "d72f3ebc909303c5867dd7a4d62a67c76efb0a7d",
+      "run": 52162659578,
+      "job": 161298980087,
+      "failed": 16,
+      "passed": 1064,
+      "skipped": 0,
+      "root_full_raw_authentication": "PENDING",
+      "failure_retained": true
+    },
+    "charge_test_correction": "5ae test-only11add6remove declares resource input for all platforms and strengthens reached-callback/status/code assertions; original guard/runtime/limits intact.",
+    "charge_post_correction_local": "71charge-modulePASS0FES; prior283 not a fresh aggregate for corrected head. Controlled resource inputs are not real cgroup or production performance proof.",
+    "independent_charge_review": "No runtime finding in reviewed scope; medium impact from native admissions/CAS. Two reviewer-oracle failures preserved; corrected extra4pass, no runtime patch."
+  },
+  "archive": {
+    "path": "composition-original.zip",
+    "bytes": 7331,
+    "sha256": "fcd6824e15de22548156b87851be0e2f66602a3f4c22a30aa9909051afe124c4",
+    "members": 20,
+    "CRC_and_every_original_byte_checked": true,
+    "JSON_reading_copies": "INPUTS/STEPS standalone files use LF; raw exact CLI/JSON source receipts remain inside opaque ZIP."
+  },
+  "memory_followup": {
+    "existing_engine_memory_and7plans": true,
+    "worker_global_flag_owner_configuration_schedule_activation_distinct": true,
+    "conditional_F01_public_key_redaction": "Isolated native RED/GREEN source repair authorized; current real owner impact unproven; no live activation."
+  },
+  "source_A_or_B_accepted": false,
+  "new_intent_frozen": false,
+  "merge_lease_or_publication": false,
+  "production_changed": false,
+  "financial_advertising_provider_or_paid_write": false,
+  "next_safe_action": "Finish exact6317 combined CI and independent final source/custody review, preserve original failures, reconcile any later production advance before source acceptance, then build a new reviewed A/B only from the accepted final source. Keep F01 isolated unless fully ready and independently verified."
+}
