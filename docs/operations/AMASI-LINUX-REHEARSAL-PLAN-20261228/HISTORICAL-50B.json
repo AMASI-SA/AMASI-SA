@@ -1,0 +1,15 @@
+{
+  "kind": "HISTORICAL_INPUT_ONLY_NOT_ACCEPTED_DEFAULT",
+  "A": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "J": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "RG": "rg5-114fd6bfd1158b51b231d7c291b9db2556ccfc39e0b40a8a9fe94391156c95b2",
+  "candidate_intent_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+  "candidate_bytes": 1788847,
+  "candidate_run": 52179659964,
+  "candidate_artifact": 18002494119,
+  "superseding_production_reported_by_root": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "superseding_production_reason": "PR2575 Qoyod changed frontend; source20 being recomposed, new candidate required",
+  "runner_default_inputs": null,
+  "root_instruction": "Use required explicit A/J/RG/candidate SHA/B parameters; never select historical50b automatically",
+  "previous_fixed_plan_locally_preserved": "historical-fixed-50b/; not the current runnable bundle"
+}

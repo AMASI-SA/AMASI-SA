@@ -1,0 +1,287 @@
+{
+  "source_A": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "production_J": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "main_original_guard_import_closure_unchanged_J_A": true,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "git_record": "100644 blob 0e0bbff4d9625f9323affae84b620a0cf12eb209\tAGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "anchors": []
+    },
+    {
+      "path": ".github/workflows/mezan-production-release.yml",
+      "git_record": "100644 blob 3214c4b301df9622c3e9a8c8e687e5c7415b4205\t.github/workflows/mezan-production-release.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "anchors": [
+        {
+          "line": 64,
+          "text": "host-node: [\"20.20.2\", \"24.19.0\"]"
+        },
+        {
+          "line": 369,
+          "text": "emergent-node20-rehearsal:"
+        },
+        {
+          "line": 378,
+          "text": "host-node: [\"20.20.2\", \"24.19.0\"]"
+        },
+        {
+          "line": 473,
+          "text": "- name: Emulate a Cloud Build checkout without Git metadata"
+        },
+        {
+          "line": 480,
+          "text": "- name: Invoke the Emergent package adapter under the selected Host Node"
+        },
+        {
+          "line": 487,
+          "text": "- name: Verify artifact, proof, identity, and package boundaries"
+        },
+        {
+          "line": 583,
+          "text": "- name: Prove the governed runtime returns build metadata as JSON"
+        }
+      ]
+    },
+    {
+      "path": "scripts/production_release_guard.py",
+      "git_record": "100644 blob bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252\tscripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "anchors": [
+        {
+          "line": 820,
+          "text": "def _release_operation_lock():"
+        },
+        {
+          "line": 978,
+          "text": "def status() -> dict[str, Any]:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/emergent_deployment_adapter.py",
+      "git_record": "100644 blob ffc6d15a6aae6db7024a1fde26f02de76889480e\tscripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "anchors": [
+        {
+          "line": 849,
+          "text": "def verify_release_intent_git("
+        },
+        {
+          "line": 911,
+          "text": "def cloud_build_evidence() -> dict[str, Any]:"
+        },
+        {
+          "line": 1049,
+          "text": "from release_identity import CRITICAL_FILES"
+        },
+        {
+          "line": 1350,
+          "text": "def _governed_build("
+        },
+        {
+          "line": 1538,
+          "text": "def verify_package_boundaries(intent: dict[str, Any]) -> dict[str, Any]:"
+        },
+        {
+          "line": 1617,
+          "text": "\".validateGovernedRuntimeArtifact()\""
+        },
+        {
+          "line": 1659,
+          "text": "\"from release_identity import read_release_identity, release_health_payload; \""
+        },
+        {
+          "line": 1755,
+          "text": "def build_cloud_release() -> dict[str, Any]:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/frontend_release_toolchain.py",
+      "git_record": "100644 blob 24ec1b60656aafe4bf1514df06592d8c108335e2\tscripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "anchors": []
+    },
+    {
+      "path": "scripts/verify_frontend_build.py",
+      "git_record": "100644 blob 8d9a5c31963aba825dc4a1d8edebf0db92c00601\tscripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "anchors": []
+    },
+    {
+      "path": "backend/frontend_build_identity.py",
+      "git_record": "100644 blob e7be1fa9a21e9312544f38b0e5f5b309cbdc165d\tbackend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "anchors": []
+    },
+    {
+      "path": "backend/release_protocol_v5.py",
+      "git_record": "100644 blob 513321a4199e03bcb0965aab7baeabf0ee2410e2\tbackend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "anchors": [
+        {
+          "line": 225,
+          "text": "permissions = stat.S_IMODE(mode)"
+        },
+        {
+          "line": 230,
+          "text": "or permissions & 0o022"
+        },
+        {
+          "line": 240,
+          "text": "permissions = stat.S_IMODE(mode)"
+        },
+        {
+          "line": 242,
+          "text": "permissions & 0o022"
+        },
+        {
+          "line": 258,
+          "text": "permissions = stat.S_IMODE(mode)"
+        },
+        {
+          "line": 262,
+          "text": "or permissions & 0o022"
+        },
+        {
+          "line": 276,
+          "text": "permissions = stat.S_IMODE(mode)"
+        },
+        {
+          "line": 280,
+          "text": "or permissions & 0o022"
+        }
+      ]
+    },
+    {
+      "path": "backend/release_identity.py",
+      "git_record": "100644 blob ee4d95f2808f114435dfccef38b77276875cbb0b\tbackend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "anchors": [
+        {
+          "line": 80,
+          "text": "def read_release_identity("
+        },
+        {
+          "line": 153,
+          "text": "def release_health_payload() -> dict[str, Any]:"
+        }
+      ]
+    },
+    {
+      "path": "frontend/package.json",
+      "git_record": "100644 blob 6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0\tfrontend/package.json",
+      "bytes": 4193,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "anchors": []
+    },
+    {
+      "path": "frontend/scripts/build-entry.cjs",
+      "git_record": "100644 blob 327ea41b20dc49c6ce3597969b77774deed6c0d3\tfrontend/scripts/build-entry.cjs",
+      "bytes": 4166,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "anchors": [
+        {
+          "line": 17,
+          "text": "function githubCurrentHead({"
+        },
+        {
+          "line": 27,
+          "text": "const markers = [\"GITHUB_ACTIONS\", \"GITHUB_SHA\", \"GITHUB_WORKSPACE\"];"
+        },
+        {
+          "line": 33,
+          "text": "if (environment.GITHUB_ACTIONS !== \"true\") {"
+        },
+        {
+          "line": 34,
+          "text": "throw new Error(\"GITHUB_ACTIONS must be exactly true when GitHub markers are present\");"
+        },
+        {
+          "line": 107,
+          "text": "mode: \"emergent_cloud_adapter\","
+        },
+        {
+          "line": 131,
+          "text": "if (require.main === module) {"
+        }
+      ]
+    },
+    {
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "git_record": "100644 blob 63704e2148fc2fe745376bae6dc3e6eab8c4c339\tfrontend/scripts/build-release-frontend.cjs",
+      "bytes": 4171,
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "anchors": []
+    },
+    {
+      "path": "frontend/scripts/build-frontend.cjs",
+      "git_record": "100644 blob 40dd60ebc8d56a4a9d55f5902304ad8da21aa5df\tfrontend/scripts/build-frontend.cjs",
+      "bytes": 1375,
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "anchors": [
+        {
+          "line": 25,
+          "text": "const result = spawnSync(process.execPath, [viteBin, \"build\", \"--mode\", \"production\"], {"
+        }
+      ]
+    },
+    {
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "git_record": "100644 blob 95f82a70ae264d256745b0b219e098b14dd1e446\tfrontend/scripts/start-governed-runtime.cjs",
+      "bytes": 11547,
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "anchors": [
+        {
+          "line": 126,
+          "text": "function validateGovernedRuntimeArtifact({ artifactRoot = buildRoot } = {}) {"
+        },
+        {
+          "line": 271,
+          "text": "\"0.0.0.0\","
+        },
+        {
+          "line": 272,
+          "text": "\"--port\","
+        },
+        {
+          "line": 325,
+          "text": "if (require.main === module) {"
+        }
+      ]
+    },
+    {
+      "path": "frontend/scripts/governed-preview.cjs",
+      "git_record": "100644 blob 606a98e1cbff3921019f912885b91fcd8b5895ce\tfrontend/scripts/governed-preview.cjs",
+      "bytes": 3087,
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "anchors": [
+        {
+          "line": 53,
+          "text": "configurePreviewServer(server) {"
+        }
+      ]
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "git_record": "100644 blob 904fdc99e7fa19ce78f6ae43865aebffcb5f1a36\tfrontend/vite.config.js",
+      "bytes": 3255,
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "anchors": []
+    }
+  ],
+  "native_or_import_execution_performed": false,
+  "qualification": "Historical50b entrypoint/source audit only. Current recomposed release A/J/RG/B/candidate are not supplied; never use this as its source or CI acceptance."
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "AUTHOR_STATIC_AST_CHECK_ONLY",
+  "exit": 1,
+  "raw_stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\nAssertionError\n",
+  "cause": "Author's checker rejected every qualified name ending in .system and falsely matched the read-only standard-library call platform.system().",
+  "classification": "CHECKER_FALSE_POSITIVE_NOT_RUNNER_OR_NATIVE_BUILD_FAILURE",
+  "correction": "Match os.system exactly; retain specific mode/delete mutator checks. Runner code was not changed for this checker result.",
+  "runner_or_helper_imported_or_executed": false,
+  "first_failure_preserved": true
+}

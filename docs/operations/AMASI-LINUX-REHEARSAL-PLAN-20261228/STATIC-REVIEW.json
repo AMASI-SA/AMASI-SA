@@ -1,0 +1,107 @@
+{
+  "review": "AUTHOR_STATIC_SOURCE_AST_CLI_ONLY",
+  "execution": "NOT_EXECUTED",
+  "checks": [
+    {
+      "file": "linux_rehearsal.py",
+      "bytes": 23575,
+      "sha256": "cb742602349eb00b383240647d8e5abf44d68de43d5e6355ce8732993ccd858e",
+      "AST_parse": "PASS",
+      "CLI_static_required_no_defaults": "PASS",
+      "CLI": [
+        {
+          "argument": "--source-sha",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--source-base-sha",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--deployment-sha",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--runtime-release-id",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--candidate-intent-sha256",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--expected-host-node",
+          "options": {
+            "required": true,
+            "choices": [
+              "20.20.2",
+              "24.19.0"
+            ]
+          }
+        }
+      ],
+      "mode_delete_shell_mutators": [],
+      "external_Popen_count": 1,
+      "all_external_Popen_owned_new_session": true
+    },
+    {
+      "file": "proof_check.py",
+      "bytes": 4331,
+      "sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429",
+      "AST_parse": "PASS",
+      "CLI_static_required_no_defaults": "PASS",
+      "CLI": [
+        {
+          "argument": "clone",
+          "options": {}
+        },
+        {
+          "argument": "--source-sha",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--source-base-sha",
+          "options": {
+            "required": true
+          }
+        },
+        {
+          "argument": "--runtime-release-id",
+          "options": {
+            "required": true
+          }
+        }
+      ],
+      "mode_delete_shell_mutators": [],
+      "external_Popen_count": 0,
+      "all_external_Popen_owned_new_session": true
+    }
+  ],
+  "historical_source_audit": "SOURCE-AUDIT.json",
+  "release_inputs": "NEW_A_J_RG_CANDIDATE_B_OUTSTANDING_NO_DEFAULTS",
+  "specification": "STATIC_PLAN_SCOPE_MATCH",
+  "quality": "STATIC_REVIEWED_RUNTIME_UNVERIFIED",
+  "first_checker_failure_retained": "STATIC-CHECK-01-FAIL.json",
+  "corrected_checker_exit": 0,
+  "manual_review": [
+    "main argv limited to read-only Git and original guard status",
+    "reviewed guard/import bytes before main original status; clone entrypoints before clone imports",
+    "no GitHub marker deletion/mode repair/Preview/backend startup/business writes",
+    "actual plain yarn build plus original verify-packages",
+    "only owned process groups signalled; no cleanup/lease/publish",
+    "no source/runner/helper import or native execution",
+    "historical50b fixture not release default"
+  ]
+}

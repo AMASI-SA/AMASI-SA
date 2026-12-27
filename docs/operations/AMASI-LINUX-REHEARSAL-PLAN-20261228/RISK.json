@@ -1,0 +1,73 @@
+{
+  "task": "AMASI-LINUX-REHEARSAL-PLAN-20261228",
+  "assessment": "AUTHOR_STATIC_REVIEW_ONLY_NOT_RUNTIME_ACCEPTANCE",
+  "risks": [
+    {
+      "risk": "Main lease or source drift",
+      "impact": "Conflict with another production operation",
+      "control": "Original status plus expected J/branch/tracked checks before clone, during commands and finally; owned subprocess termination only",
+      "residual": "Polling is not atomic exclusion and does not reserve production; later original release gates remain mandatory",
+      "evidence": "linux_rehearsal.py snapshot/command/finish; source guard status and operation-lock audit"
+    },
+    {
+      "risk": "Historical Windows permission failure hidden",
+      "impact": "False rehearsal acceptance",
+      "control": "Require actual Linux/native fcntl and architecture; unchanged original verifier; no chmod/chown/umask/POSIX emulation",
+      "residual": "This task has not executed the Linux runner; Windows0666 failure is retained as historical input",
+      "evidence": "Static AST and source mode validation anchors"
+    },
+    {
+      "risk": "Wrong B or intent/source lineage",
+      "impact": "Build of different release",
+      "control": "Mandatory explicit A/J/B/RG/candidate SHA, no release defaults; public clone; full-history/ancestry/intent-only checks; original adapter and reviewed entrypoint hashes",
+      "residual": "All new release pins are outstanding after production82 drift; historical50b remains input only",
+      "evidence": "Fixed source-A readiness input pin and planned git/original adapter argv"
+    },
+    {
+      "risk": "GitHub environment spoofing",
+      "impact": "Dispatcher bypass into current-HEAD source build",
+      "control": "Refuse inherited GitHub marker keys and conflicting overrides; never remove markers; actual plain yarn build",
+      "residual": "Native environment still needs real execution and may legitimately refuse",
+      "evidence": "environment_check and original build-entry audit"
+    },
+    {
+      "risk": "Preview port or application side effects",
+      "impact": "Shared runtime interference or business writes",
+      "control": "Exclude yarn start/Preview/HTTP probes; original package artifact validator imports but never starts runtime; identity-only backend imports",
+      "residual": "Dependency lifecycle scripts remain part of original frozen install; no independent supply-chain audit claimed",
+      "evidence": "Source import/startup audit and argv review"
+    },
+    {
+      "risk": "False HTTP/MIME or production acceptance",
+      "impact": "Publish decision based on insufficient layer",
+      "control": "Explicit build/package-only result label and no acceptance/lease authority",
+      "residual": "Exact HostB original CI and separately authorized later original production verification still required",
+      "evidence": "PLAN deliberate CI boundary and RESULT fields"
+    },
+    {
+      "risk": "Unowned data or process affected",
+      "impact": "Lost data or interrupted shared work",
+      "control": "Fresh private owned /tmp root; only own .git moved/restored; no wrapper deletion; child process groups owned by Popen start_new_session",
+      "residual": "Original adapter cleans generated/dependency paths only within the owned clone, as required",
+      "evidence": "AST absence of wrapper delete/mode mutators; reviewed original adapter cleanup"
+    },
+    {
+      "risk": "Resource exhaustion or network failure",
+      "impact": "Failed rehearsal without usable evidence",
+      "control": "45-minute watched build deadline, step timeouts, disk logs/manifests, no retry or broad cleanup",
+      "residual": "Short bounded main observations/final teardown can extend wall time; disk-full can prevent final artifact writes",
+      "evidence": "Timeout and retained-log design; not exercised"
+    },
+    {
+      "risk": "Evidence-only branch confused with source release",
+      "impact": "Wrong revision merged or published",
+      "control": "Docs-only prefix on separate historical evidence branch; no release defaults; old50b fixture explicitly input only; source/B unmodified",
+      "residual": "This evidence branch is based on historical50b, never the new recomposed release branch",
+      "evidence": "STATUS and remote checkpoint ledger"
+    }
+  ],
+  "specification": "STATIC_SCOPE_MATCH_NO_EXECUTION_CLAIM",
+  "engineering_quality": "STATIC_REVIEWED_RUNTIME_UNVERIFIED",
+  "publication_authority": false,
+  "production_drift": "Root reported82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f; original50b/candidate no longer current acceptance"
+}
