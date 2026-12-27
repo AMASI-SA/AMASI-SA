@@ -19,6 +19,16 @@ NOW = datetime(2026, 11, 15, 10, tzinfo=timezone.utc)
 OWNER = "hourly-owner"
 
 
+def _native_hour_packet(params, amount_hour):
+    return httpx.Response(200, json={"code": 0, "data": {
+        "list": [{"dimensions": {"advertiser_id": params["advertiser_id"],
+                    "stat_time_hour": params["start_date"] + f" {hour:02d}:00:00"},
+                  "metrics": {"spend": "5" if hour == amount_hour else "0"}}
+                 for hour in range(24)],
+        "page_info": {"page": 1, "total_page": 1, "total_number": 24},
+    }})
+
+
 @pytest.fixture
 def saved_daily(monkeypatch):
     async def no_network(*_args, **_kwargs):
@@ -193,10 +203,7 @@ async def test_real_saved_hourly_writer_feeds_riyadh_chart_with_synthetic_provid
         async def get(self, _url, *, headers, params):
             assert params["advertiser_id"] == "account"
             request_days.append(params["start_date"])
-            return httpx.Response(200, json={"code": 0, "data": {"list": [{
-                "dimensions": {"stat_time_hour": params["start_date"] + " 21:00:00"},
-                "metrics": {"spend": "5"},
-            }]}})
+            return _native_hour_packet(params, 21)
 
     monkeypatch.setattr(scheduler, "run_tiktok_reporting_sync", daily)
     monkeypatch.setattr(scheduler, "_refresh_tiktok_hourly", refresh._refresh_tiktok_hourly)
@@ -256,10 +263,7 @@ async def test_mixed_timezones_never_refresh_another_accounts_future_day(saved_d
 
         async def get(self, _url, *, headers, params):
             requests.append((params["advertiser_id"], params["start_date"]))
-            return httpx.Response(200, json={"code": 0, "data": {"list": [{
-                "dimensions": {"stat_time_hour": params["start_date"] + " 00:00:00"},
-                "metrics": {"spend": "5"},
-            }]}})
+            return _native_hour_packet(params, 0)
 
     monkeypatch.setattr(scheduler, "_refresh_tiktok_hourly", refresh._refresh_tiktok_hourly)
     monkeypatch.setattr(refresh, "tiktok_oauth_configured", lambda: True)

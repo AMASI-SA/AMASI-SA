@@ -44,6 +44,11 @@ def task_env():
     ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r2-current-20261227-extra"),
     ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r1-current-20261226"),
     ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r3-native-budget-20261227-extra"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r4-hourly-evidence-20261227-extra"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-next-20261227-extra"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r2-current-20261227"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r3-native-budget-20261227"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ai-management-r4-hourly-evidence-20261227"),
     ("PULL_REQUEST_BASE_REF", "main"),
     ("PULL_REQUEST_BASE_REF", "hotfix/prod-snap-meta-final-extra"),
 ])
@@ -112,6 +117,12 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/tests/test_mezan_ai_ads_budget_evidence.py",
         "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
         "backend/tests/test_snapchat_native_budget_observations.py",
+        "backend/integrations_control_center/ads_platform_hourly.py",
+        "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+        "backend/integrations_control_center/meta_campaign_reporting.py",
+        "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+        "backend/tests/test_native_ads_hourly_evidence.py",
+        "backend/tests/test_tiktok_scheduler_hourly.py",
         "scripts/run_review_v2_acceptance.py",
         ".github/workflows/mezan-mcp-gateway-tests.yml",
         ".github/workflows/amasi-ai-management.yml",
@@ -128,8 +139,11 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
     assert load_profile().validate_extra_paths(paths, task_env()) == tuple(paths)
 
 
-def test_r3_native_roundtrip_is_triggered_and_run_in_original_snapshot_job():
-    path = "backend/tests/test_snapchat_native_budget_observations.py"
+@pytest.mark.parametrize("path", [
+    "backend/tests/test_snapchat_native_budget_observations.py",
+    "backend/tests/test_native_ads_hourly_evidence.py",
+])
+def test_reviewed_native_roundtrips_are_triggered_and_run_in_original_snapshot_job(path):
     text = (ROOT / ".github/workflows/amasi-ai-management.yml").read_text(encoding="utf-8")
     triggers = text.split("    paths:\n", 1)[1].split("\npermissions:", 1)[0]
     assert re.search(r"^      - " + re.escape(path) + r"$", triggers, re.MULTILINE)
@@ -142,13 +156,17 @@ def test_r3_native_roundtrip_is_triggered_and_run_in_original_snapshot_job():
     assert not any(part.startswith(("-k", "--deselect", "--ignore")) for part in command)
     assert "GOOGLE_ADS_TEST_MONGO_URI: mongodb://127.0.0.1:27017/?replicaSet=amasi-ai" in text
     profile = load_profile()
-    assert task_env()["PULL_REQUEST_HEAD_REF"] == "codex/amasi-ai-management-r3-native-budget-20261227"
+    assert task_env()["PULL_REQUEST_HEAD_REF"] == "codex/amasi-ai-management-next-20261227"
     assert profile.EXPECTED_EVENT_METADATA == task_env()
     assert profile.validate_extra_paths([path], task_env()) == (path,)
     for branch in (
         "codex/amasi-ai-management-r1-next-20261226",
         "codex/amasi-ai-management-r2-current-20261227",
         "codex/amasi-ai-management-r3-native-budget-20261227-extra",
+        "codex/amasi-ai-management-r3-native-budget-20261227",
+        "codex/amasi-ai-management-r4-hourly-evidence-20261227",
+        "codex/amasi-ai-management-r4-hourly-evidence-20261227-extra",
+        "codex/amasi-ai-management-next-20261227-extra",
     ):
         env = dict(task_env(), PULL_REQUEST_HEAD_REF=branch)
         assert profile.select_profile(env) == "legacy"
