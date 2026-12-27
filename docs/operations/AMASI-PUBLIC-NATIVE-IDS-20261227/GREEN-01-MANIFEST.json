@@ -1,0 +1,45 @@
+{
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "files": [
+    {
+      "path": "GREEN-01-START.json",
+      "bytes": 2165,
+      "sha256": "68f4e7d9801f3001dcc944dead57b1c9665b443d56347d5c309d09cfbb585812"
+    },
+    {
+      "path": "GREEN-01-RESULT.json",
+      "bytes": 400,
+      "sha256": "72e1b56e6e4ac9e3eb526ca67d838e104061c7272ab1b0f989e4bf9a50197c8d"
+    },
+    {
+      "path": "GREEN-01.stdout",
+      "bytes": 586,
+      "sha256": "2c8b20783af6e2f75c557ad3b09d8789f00c5ff74027988d942ba713c5014847"
+    },
+    {
+      "path": "GREEN-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "GREEN-01.xml",
+      "bytes": 569,
+      "sha256": "29cac64ca66c5d8627950dcfee3f9369e7e48da5d1141c2efe31c22571f08992"
+    },
+    {
+      "path": "GREEN-01-MONGO-CLOSED.json",
+      "bytes": 134,
+      "sha256": "c615554e322b96b051a5f5a391d0933dcf98cf9f7d38d8daa042a6baac991656"
+    },
+    {
+      "path": "GREEN-01-SOURCE-PROOF.json",
+      "bytes": 524,
+      "sha256": "929247c1a09d5f951d07c029ab28a474b0e063d7573b6289ea4c52fcd35db198"
+    },
+    {
+      "path": "LEDGER-1006-FIRST-ERROR.json",
+      "bytes": 336,
+      "sha256": "6c7021adac5abe1de50decd1c46e8b1bc0261d2f6ffeecf137b17c1f33cae323"
+    }
+  ]
+}

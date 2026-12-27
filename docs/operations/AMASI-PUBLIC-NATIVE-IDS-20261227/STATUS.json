@@ -1,7 +1,7 @@
 {
   "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
-  "status": "WIP_RED_CONFIRMED_NO_PRODUCTION_PATCH_YET",
-  "recorded_utc": "2026-12-27T20:09:38.921364+00:00",
+  "status": "WIP_CORE_GREEN_PENDING_NEGATIVE_AND_BROAD_CHECKS",
+  "recorded_utc": "2026-12-27T20:16:27.330742+00:00",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "branch": "codex/amasi-public-native-ids-20261227",
   "worktree_index_complete": true,
@@ -20,7 +20,19 @@
     "existing relevant test files"
   ],
   "RED_zip_sha256": "8d10497f3c2b484993cff1904c5efe1488db9774b06e23bf126b11d5b3bf6dda",
-  "next": "Implement scoped typed/provenance-bound public identifier preservation, preserve other redaction and post-restore limits; fresh local checks then DraftPR/freshCI.",
+  "next": "Add malformed/foreign/unbound/privacy/capacity regressions; run affected native suites, then final source checkpoint DraftPR and freshCI.",
   "production_changed": false,
-  "merge_intent_lease_paid_provider_liveconfig_actions": false
+  "merge_intent_lease_paid_provider_liveconfig_actions": false,
+  "RED_commit": "ea8499176ef76863b5d0d89189bd81e4623db1d8",
+  "core_GREEN": {
+    "cases": 3,
+    "passed": 3,
+    "skipped": 0,
+    "actual_lookup_activation_and_restart": true
+  },
+  "GREEN_zip_sha256": "e3cb30dd15a4e3127fe76710d55bf6c3e70154be8a245379beb179089f0cec8b",
+  "canonical_ledger": {
+    "issue1006": "GitHub2500-comment cap403 preserved",
+    "project_ledger": 2563
+  }
 }

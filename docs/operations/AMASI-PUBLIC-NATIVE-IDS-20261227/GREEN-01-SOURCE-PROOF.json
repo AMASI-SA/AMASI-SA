@@ -1,0 +1,11 @@
+{
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "plan_only_existing_function_changed": "_public",
+  "all_other_plan_AST_identical": true,
+  "native_owner_writable_instruction_activation_emergency_routes_AST_identical": true,
+  "MCP_scope_and_argument_gate_AST_source_unchanged": true,
+  "post_authorization_release_and_256KiB_envelope_source_unchanged": true,
+  "runtime_security_worker_queue_flags_guard_intent_untouched": true,
+  "core_GREEN_cases": 3,
+  "negative_and_broader_checks_pending": true
+}
