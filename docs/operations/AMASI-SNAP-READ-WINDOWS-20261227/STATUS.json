@@ -1,0 +1,28 @@
+{
+  "task": "AMASI-SNAP-READ-WINDOWS-20261227",
+  "recorded_utc": "2026-12-27T19:19:06.830975+00:00",
+  "state": "WIP_BASELINE_REPRODUCED;SOURCE_NOT_PATCHED",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "base_MCP_equals_D": true,
+  "source_branch": "codex/amasi-snap-read-daily-windows-20261227",
+  "evidence_branch": "codex/amasi-snap-read-windows-evidence-20261227",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA",
+  "D_artifact_root": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard",
+  "baseline": {
+    "command": "Existing Python -B -m pytest --noconftest -q marketingmodule -k weekly_entity_read_preserves_all_daily_facts",
+    "exit": 1,
+    "cases": 3,
+    "failures": "3 intended ValueError ads_decision_source_scope_too_large;campaign/group/ad",
+    "errors": 0,
+    "synthetic_rows_week": 5040,
+    "synthetic_rows_day": 720,
+    "query_cap": 5000,
+    "before_implementation": true,
+    "archive": "BASELINE-01.zip",
+    "archive_sha256": "142aedadc35ea93aa5fbcfef35c34520806fcc2a8aadf25eea540e7b670cfe98",
+    "archive_bytes": 27478
+  },
+  "scope": "ads_decision_marketing.py + marketing tests only; no live/DB/provider/UI/production/B/intent/lease/merge actions. Synthetic fake database only.",
+  "storage": "C sparse MCP/single test/AGENTS; immutable backend dependencies and all raw/tmp on D; no frontend/docs checkout or new installs",
+  "next": "Implement bounded24h Snap-only queries through same DecisionDatabase; preserve perquery5000/global16MB20krows15s/session/owner/query filters/duplicates/trust gates; execute focused+affected tests."
+}

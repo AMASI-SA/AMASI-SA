@@ -1,0 +1,55 @@
+{
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 763,
+      "sha256": "db1fe0fdfc82cbff66dc57628b206f8ae780a548807e75c0fa007f9a501f445e"
+    },
+    {
+      "path": "FIRST-LOCAL-PREPARE-ERROR.json",
+      "bytes": 282,
+      "sha256": "8ec52e28a63118a611c7f872239c5d17db7e6bcc451b3e90f9edf4deab394fce"
+    },
+    {
+      "path": "BASELINE-01-START.json",
+      "bytes": 1026,
+      "sha256": "320b7dd061c144142d50b302c0405a4f1d5bb3c13f532ff440338df06199b5cb"
+    },
+    {
+      "path": "BASELINE-01-RESULT.json",
+      "bytes": 852,
+      "sha256": "3b02dfc43248aea5badbdb73b3ef481e20e9e34c850a0bd31c4650de684d2a5f"
+    },
+    {
+      "path": "BASELINE-01.stdout",
+      "bytes": 7720,
+      "sha256": "067c6a0d49fe2b75ded7c827e4dc733f17dad9b6e19eaff3197786bfbcfa3e7e"
+    },
+    {
+      "path": "BASELINE-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "BASELINE-01.xml",
+      "bytes": 7375,
+      "sha256": "67b7f79150bc1a9ae6b48b86f8cbbd10f075257e1f3887b6f2ae42acdfa0cf14"
+    },
+    {
+      "path": "baseline-source/ads_decision_marketing.py",
+      "bytes": 47459,
+      "sha256": "9dc9a67cba1aeb5f57c2f09571c73f72427eb841383e94da26fdfaf42ace8aff"
+    },
+    {
+      "path": "baseline-source/regression.patch",
+      "bytes": 12844,
+      "sha256": "116a45cf3f0bdffbf58eeb587ec8f9d0694cda0bd0d4780704c0c7a3b70b11a7"
+    },
+    {
+      "path": "baseline-source/test_mezan_mcp_ads_decision_marketing.py",
+      "bytes": 32912,
+      "sha256": "4398f977c9c0b4899480ae34e854c172adfbe20da6ef5fd1b3217a7068e071cc"
+    }
+  ]
+}
