@@ -1,0 +1,124 @@
+{
+  "synthetic": true,
+  "production_cutoff": null,
+  "erp_mode": "draft_only",
+  "read_path": "/api/operational-balances/inventory-purchases/55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db/receiving-context",
+  "before_credit": {
+    "receipt_recorded_at": "2026-12-27T15:55:31.091743+00:00",
+    "item_id": "product",
+    "purchase_configuration": {
+      "state": "ready",
+      "selections": [],
+      "inputs": []
+    },
+    "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+    "unit_price": "12.50",
+    "declared_return_cost_sar": "12.50",
+    "exit": {
+      "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+      "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+      "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+      "source_line_id": "0",
+      "original_quantity": 3,
+      "unit": "piece",
+      "warehouse_id": "warehouse",
+      "location_id": "shelf",
+      "supplier_id": "supplier",
+      "reference": "EXIT-01",
+      "quantity": 1,
+      "return_date": "2026-10-08",
+      "amounts": {
+        "net": "12.50",
+        "tax": "1.88",
+        "gross": "14.38"
+      },
+      "currency": "SAR",
+      "event_type": "standalone_inventory_purchase_return",
+      "source_type": "standalone_inventory_purchase_receipt",
+      "financial_effect": "none",
+      "financial_writer": "mezan_operational",
+      "id": "c8d18ab678765a43b32c2f83fd6b1bed3ebc94f3b131aa551a94deaac40c822f",
+      "recorded_by": "owner",
+      "occurred_at": "2026-12-27T15:55:31.533369+00:00",
+      "credit_id": null
+    },
+    "accepted_credit": null
+  },
+  "after_credit": {
+    "receipt_recorded_at": "2026-12-27T15:55:31.091743+00:00",
+    "item_id": "product",
+    "purchase_configuration": {
+      "state": "ready",
+      "selections": [],
+      "inputs": []
+    },
+    "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+    "unit_price": "12.50",
+    "declared_return_cost_sar": "12.50",
+    "exit": {
+      "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+      "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+      "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+      "source_line_id": "0",
+      "original_quantity": 3,
+      "unit": "piece",
+      "warehouse_id": "warehouse",
+      "location_id": "shelf",
+      "supplier_id": "supplier",
+      "reference": "EXIT-01",
+      "quantity": 1,
+      "return_date": "2026-10-08",
+      "amounts": {
+        "net": "12.50",
+        "tax": "1.88",
+        "gross": "14.38"
+      },
+      "currency": "SAR",
+      "event_type": "standalone_inventory_purchase_return",
+      "source_type": "standalone_inventory_purchase_receipt",
+      "financial_effect": "none",
+      "financial_writer": "mezan_operational",
+      "id": "c8d18ab678765a43b32c2f83fd6b1bed3ebc94f3b131aa551a94deaac40c822f",
+      "recorded_by": "owner",
+      "occurred_at": "2026-12-27T15:55:31.533369+00:00",
+      "credit_id": "21492df6e5610fcd1603fe459086ee4976adfdeb6a600d45989e55145e616d06"
+    },
+    "accepted_credit": {
+      "id": "21492df6e5610fcd1603fe459086ee4976adfdeb6a600d45989e55145e616d06",
+      "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "supplier_id": "supplier",
+      "kind": "return",
+      "reference": "CN-01",
+      "business_date": "2026-10-09",
+      "accepted": true,
+      "lines": [
+        {
+          "item_id": "product",
+          "kind": "product",
+          "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+          "quantity": 1,
+          "net": "12.50",
+          "tax": "1.88",
+          "gross": "14.38"
+        }
+      ],
+      "net": "12.50",
+      "tax": "1.88",
+      "gross": "14.38",
+      "actor_id": "owner",
+      "recorded_at": "2026-12-27T15:55:31.614633+00:00",
+      "source": "mezan2",
+      "note": "",
+      "physical_return_id": "c8d18ab678765a43b32c2f83fd6b1bed3ebc94f3b131aa551a94deaac40c822f",
+      "financial_writer": "mezan_operational",
+      "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+      "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+      "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+      "location_id": "shelf",
+      "warehouse_id": "warehouse",
+      "source_line_id": "0"
+    }
+  }
+}
