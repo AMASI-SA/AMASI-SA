@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED_APP_EXACT_CODE_RECOVERED;ORIGINAL_ADAPTER_REHEARSAL_RUNNING;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "AUTHORIZED_F702_MERGED_APP_MATCHED;APP_REHEARSAL_FAILED_BYTECODE;PRESERVING_AND_DIAGNOSING;NO_OWN_LEASE_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Read the original rehearsal result and exact materialized package/intent proof; do not prepare before success. Then fresh guard/production head and prepare/prepublish, one authorized publication, newer explicit success and originalverify3.",
+  "next_safe_action": "Read-only native cache inventory and independent preparation review; perform only evidence-backed safe workspace preparation, then a separately recorded new original rehearsal. Do not prepare/publish from CI artifacts or a failed app rehearsal.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2724,7 +2724,9 @@
     "actual_session_tool_metadata_document": "B-F702-SESSION-TOOL-METADATA-PREPARED.json",
     "adapter_rehearsal_document": "B-F702-ADAPTER-REHEARSAL-STARTED.json",
     "adapter_rehearsal_started": true,
-    "Code_access": "RECOVERED_AND_NATIVE_PROOF_READ"
+    "Code_access": "RECOVERED_AND_NATIVE_PROOF_READ",
+    "adapter_rehearsal_failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json",
+    "adapter_rehearsal_result": "FAIL_BYTECODE_PACKAGE_PRECONDITION"
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",

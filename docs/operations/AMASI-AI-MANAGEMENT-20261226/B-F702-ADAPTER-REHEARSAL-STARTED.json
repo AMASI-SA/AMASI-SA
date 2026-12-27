@@ -24,9 +24,10 @@
   "persistent_exit_record_expected": "/app/.amasi-f702-release-2364c618/adapter-rehearsal.exit",
   "capture": "Bash pipefail and tee preserve original build output, pipeline exit is saved and printed; no build command/argument/gate change",
   "initial_warning": "Missing ignored backend/release_identity.json observed at startup; outcome remains unverified until original adapter finishes",
-  "result": "RUNNING_NOT_ACCEPTED_YET",
+  "result": "FAILED_PIPELINE1_ADAPTER2;SEE_SEPARATE_FAILURE_RECORD",
   "own_lease_created": false,
   "publish_clicked": false,
   "live_financial_inventory_acceptance_started": false,
-  "next": "Read the original rehearsal result and exact materialized package/intent proof; do not prepare before success. Then fresh guard/production head and prepare/prepublish, one authorized publication, newer explicit success and originalverify3."
+  "next": "Read the original rehearsal result and exact materialized package/intent proof; do not prepare before success. Then fresh guard/production head and prepare/prepublish, one authorized publication, newer explicit success and originalverify3.",
+  "failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json"
 }
