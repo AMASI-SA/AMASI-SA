@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT_SOURCE_2F3_SOURCE_ONLY_REPLAY_LOCAL_AND_NATIVE_PREFLIGHT_PENDING",
+  "status": "CURRENT_SOURCE_WITH_VARIANT_READER_REPAIR_FULL_ORIGINAL_SOURCE_CI_PENDING",
   "branch": "codex/amasi-ai-management-current-source-20261227",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -134,7 +134,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Verify this exact new source with original native source-base/scope guards, local branch contracts and independent byte-preservation review, then push a new Draft PR and run original full source CI. Do not reuse the superseded A05 candidate or create a lease.",
+  "next_safe_action": "Run original native source-base and scope preflight on this final current-source commit, create a new Draft PR, and complete fresh original source CI. Preserve all current stock/inventory and financial safeguards. The old source05 CI/candidate remain historical only. Do not createB or a lease before reviewing the exact new candidate and full source results.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "c76d9548d1f5222308ec7535faaa05377ad4abd6",
@@ -2112,7 +2112,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T01:07:44.401734+00:00",
+  "last_updated_utc": "2026-12-27T01:28:17.113860+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2245,6 +2245,18 @@
     "production_advanced_paths_preserved": 16,
     "canonical_progress_branch": "codex/mezan-ads-readonly-20261226",
     "no_candidate_B_lease_merge_or_publish": true,
-    "this_record_is_creation_time_index_not_live_status": true
+    "this_record_is_creation_time_index_not_live_status": true,
+    "replayed_source_checkpoint": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
+    "selected_variant_component": "1d91525489d8fea96e4bc46a0cf35c81fd6ecdc0",
+    "selected_variant_paths": [
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ads_decision_reports.py",
+      "backend/tests/test_mezan_mcp_ads_inventory.py"
+    ],
+    "component_local_unique_passed": 119,
+    "component_independent_passed": 1,
+    "independent_component_review_sha256": "310fb65202d9b33e2423073aa70713cefaec9f00409d902f31e82d2b86477f15",
+    "new_total_source_delta_paths": 26,
+    "native_full_source_CI": "pending on final source commit"
   }
 }
