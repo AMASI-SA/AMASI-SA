@@ -326,12 +326,18 @@ def charge_publication_status(row, revision, release, generation):
             and isinstance(value.get("outcome"), str) and value["outcome"] in CHARGE_OUTCOMES):
         outcome = value["outcome"]
         until = _charge_when(value.get("until"))
-        if outcome == "running" and until is not None and until <= datetime.now(timezone.utc):
-            outcome = "native_charge_export_timeout"
-        result.update(outcome=outcome, job_id=value["job_id"], producer_source_sha=release["source_git_sha"],
-            producer_release_id=release["release_id"],
-            status="ready" if outcome in {"updated", "current"} else "running" if outcome == "running"
-                else "blocked" if outcome in CHARGE_PERMANENT else "failed")
+        if outcome == "running":
+            # A malformed phase cannot suspend recovery indefinitely or be
+            # presented as a trusted in-flight publication.
+            outcome = (None if until is None else "native_charge_export_timeout"
+                if until <= datetime.now(timezone.utc) else "running")
+        if outcome is None:
+            value = {}
+        else:
+            result.update(outcome=outcome, job_id=value["job_id"], producer_source_sha=release["source_git_sha"],
+                producer_release_id=release["release_id"],
+                status="ready" if outcome in {"updated", "current"} else "running" if outcome == "running"
+                    else "blocked" if outcome in CHARGE_PERMANENT else "failed")
         for key in ("attempted_at", "completed_at"):
             stamp = _charge_when(value.get(key))
             result[key] = stamp.isoformat() if stamp else None
@@ -339,6 +345,7 @@ def charge_publication_status(row, revision, release, generation):
     if control is None and "native_charge_recovery" not in row:
         result.update(recovery_attempts=0, recovery_exhausted=False)
     elif (isinstance(control, dict) and control.get("schema") == CHARGE_RECOVERY_SCHEMA
+            and isinstance(control.get("scope"), dict) and type(control["scope"].get("revision")) is int
             and control.get("scope") == _charge_scope(revision, release)
             and type(control.get("attempts")) is int and 0 <= control["attempts"] <= CHARGE_RECOVERY_MAX_ADMISSIONS):
         result.update(recovery_attempts=control["attempts"],
@@ -375,6 +382,11 @@ async def _record_charge_outcome(db, capture, outcome, *, deadline):
 
     async def record(session):
         await guard_completed_native_report(db, capture, capture.principal, session=session)
+        remaining_ms = int((deadline - time.monotonic()) * 1000)
+        if remaining_ms <= 0:
+            return False
+        if outcome == "running":
+            value["until"] = {"$add": ["$$NOW", remaining_ms]}
         changed = await db[COLLECTION].update_one(query, update, session=session)
         await guard_completed_native_report(db, capture, capture.principal)
         return changed.matched_count == 1
@@ -452,8 +464,6 @@ async def _maintain_current_charge_demand(db, identity, owner, source, release, 
             attempts = prior["attempts"]
             if _charge_when(prior["claim_until"]) > datetime.now(timezone.utc):
                 return None
-    if attempts >= CHARGE_RECOVERY_MAX_ADMISSIONS:
-        return None
     await accounting_inactive(db, owner)
     resource_sample()
     spec = await make_native_summary_spec(db, identity, deadline=deadline)
@@ -481,6 +491,8 @@ async def _maintain_current_charge_demand(db, identity, owner, source, release, 
                 "$expr": {"$gt": ["$ready_until", "$$NOW"]}}, {"_id": 1}, deadline=deadline)
             if fresh:
                 return None
+    if attempts >= CHARGE_RECOVERY_MAX_ADMISSIONS:
+        return None  # Renewal above is still allowed for the last admitted job.
     from mezan_ai_team_runtime import transaction
     token = uuid.uuid4().hex
     frame = _charge_finance_query(owner, expected, release, generation)
@@ -506,6 +518,14 @@ async def _maintain_current_charge_demand(db, identity, owner, source, release, 
     if configured_identity() != identity or reads.release_identity() != release or not enabled():
         reads.fail("revision_changed")
     status = await demand.demand(db, spec, consumer, refresh=False, retry=False)
+    await reads.authorize(db, identity, deadline=deadline)
+    checked_source = await reads.bounded_read(db[reads.STATES], query,
+        {"revision": 1, "status": 1, "started_at": 1, "engine.as_of": 1}, deadline=deadline)
+    checked_job = await reads.bounded_read(db[demand.JOBS], job_query, {"spec": 1}, deadline=deadline)
+    if (checked_source != source or configured_identity() != identity or reads.release_identity() != release
+            or not enabled() or not checked_job or not isinstance(checked_job.get("spec"), dict)
+            or demand.projection_key(checked_job["spec"]) != key):
+        reads.fail("revision_changed")
     state = status.get("status") if isinstance(status, dict) else None
     state = state if state in {"preparing", "ready", "failed"} else "failed"
     await db[COLLECTION].update_one({**_charge_finance_query(owner, expected, release, generation),
