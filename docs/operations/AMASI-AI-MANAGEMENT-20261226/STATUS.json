@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2589_HISTORICALLY_VERIFIED;LIVE_ACCEPTANCE_PARTIAL;SOURCE17_db6_WIP;ORIGINAL_READINESS_FAILURE_DIAGNOSED",
+  "status": "HISTORIC_PR2589_VERIFIED;LIVE_ACCEPTANCE_PARTIAL;CLEAN17_0f9653_WIP;EXECUTIVE_FINANCIAL_VIEW_IMPLEMENTING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,10 +144,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Replay exact17blob/mode on direct child of freshproduction without changingintent;fresh sourceCI. Preserve db6originalfailures. Review executivecapacity design before sourcepatch or finalA/B.",
+  "next_safe_action": "Fresh clean17 original CI and independent custody; implement/review opt-in financial_and_team view on a separate branch before final source/release decision.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
+  "last_remote_checkpoint": "b67b717aff63cf0d5657615937bd7474bf3876c0",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2985,6 +2985,59 @@
     "worker_liveness_or_continuous_operation_certified": false
   },
   "postpublication_source_integration": {
+    "state": "CLEAN17_SOURCE_WIP_FRESH_CI_PENDING",
+    "head": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+    "tree": "da89da89240da72a55f0213219065179944444ce",
+    "base": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "branch": "codex/amasi-clean-ancestry-source-20261228",
+    "Draft_PR": 2598,
+    "changed_paths": 17,
+    "other_base_records_preserved": 7662,
+    "input_sources": [
+      "425d938847a4f423515764f235ded44cc0a4a77d",
+      "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "5ae78b969f6f7faaee92c5a0462dbf877704cca4",
+      "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+    ],
+    "document": "FOLLOWUP-SOURCE17-RECONCILED/CLEAN-LINEAGE-ROOT-VERIFICATION.json",
+    "CI": "Fresh pending;db6 refusal retained",
+    "new_intent_or_merge_or_lease_or_publication": false,
+    "full_history_intent_changes": []
+  },
+  "shared_memory_F01_source_followup": {
+    "state": "CORRECTED_INPUT_REVIEWED_AND_INTEGRATED_SOURCE17_WIP",
+    "real_current_owner_affected": null,
+    "global_worker_flag": false,
+    "source_or_live_configuration_activated": false,
+    "source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
+    "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
+  },
+  "checkpoint_parent_sha": "b67b717aff63cf0d5657615937bd7474bf3876c0",
+  "checkpoint_recorded_utc": "2026-12-27T21:40:41.853384+00:00",
+  "executive_capacity_followup": {
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
+    "native_rows_at_row_refusal": 20017,
+    "native_bytes_at_byte_refusal": 16785973,
+    "weekly_campaign_rows": 14280,
+    "daily_campaign_rows": 2040,
+    "guard_correctly_refused": true,
+    "limits_changed": false,
+    "status": "OPT_IN_FINANCIAL_AND_TEAM_CONTRACT_APPROVED_SOURCE_PATCH_IN_PROGRESS",
+    "default_full_path_unchanged_required": true,
+    "unrequested_lists_null_required": true,
+    "patch_owner": "r11_port_after_guard",
+    "review_owner": "shared_memory",
+    "new_public_API_source_accepted": false
+  },
+  "bounded_daily_and_schedule_read_controls": {
+    "document": "FOLLOWUP-SOURCE17-RECONCILED/BOUNDED-DAILY-AND-SCHEDULE-CONTROLS.json",
+    "new_live_release_full_acceptance": false,
+    "financial_completeness_certified": false,
+    "worker_liveness_certified": false
+  },
+  "previous_source17_lineage_WIP": {
     "state": "WIP_NOT_ACCEPTED_A_OR_B",
     "head": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
     "tree": "da89da89240da72a55f0213219065179944444ce",
@@ -3014,33 +3067,5 @@
       "rerun_or_waiver": false
     },
     "new_intent_or_merge_or_lease_or_publication": false
-  },
-  "shared_memory_F01_source_followup": {
-    "state": "CORRECTED_INPUT_REVIEWED_AND_INTEGRATED_SOURCE17_WIP",
-    "real_current_owner_affected": null,
-    "global_worker_flag": false,
-    "source_or_live_configuration_activated": false,
-    "source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
-    "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
-    "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
-  },
-  "checkpoint_parent_sha": "ad30440b69c12d3161031e78c415fbe17f557561",
-  "checkpoint_recorded_utc": "2026-12-27T21:40:41.853384+00:00",
-  "executive_capacity_followup": {
-    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
-    "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
-    "native_rows_at_row_refusal": 20017,
-    "native_bytes_at_byte_refusal": 16785973,
-    "weekly_campaign_rows": 14280,
-    "daily_campaign_rows": 2040,
-    "guard_correctly_refused": true,
-    "limits_changed": false,
-    "status": "DESIGN_ONLY_NO_PATCH"
-  },
-  "bounded_daily_and_schedule_read_controls": {
-    "document": "FOLLOWUP-SOURCE17-RECONCILED/BOUNDED-DAILY-AND-SCHEDULE-CONTROLS.json",
-    "new_live_release_full_acceptance": false,
-    "financial_completeness_certified": false,
-    "worker_liveness_certified": false
   }
 }

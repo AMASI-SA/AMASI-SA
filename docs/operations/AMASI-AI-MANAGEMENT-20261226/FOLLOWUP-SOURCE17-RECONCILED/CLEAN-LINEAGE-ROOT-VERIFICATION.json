@@ -1,0 +1,22 @@
+{
+  "schema": "amasi-clean-source17-root-check-v1",
+  "verified_utc": "2026-12-27T21:50:35.354420+00:00",
+  "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "branch": "codex/amasi-clean-ancestry-source-20261228",
+  "Draft_PR": 2598,
+  "sole_parent": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "tree": "da89da89240da72a55f0213219065179944444ce",
+  "previous_WIP": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
+  "same_complete_tree_as_previous_WIP": true,
+  "17_changed_input_blob_modes_preserved": true,
+  "7662_other_base_entries_preserved": true,
+  "intent_bytes_unchanged": true,
+  "full_history_intent_changes": [],
+  "prior_production_exact_A_B_relation": true,
+  "diff_check_exit": 0,
+  "sourceCI": "FRESH_ORIGINAL_CI_PENDING;not_inherited_from_db6",
+  "new_A_B_accepted": false,
+  "production_changes": false,
+  "source_writes_by_root_verification": false,
+  "next": "Fresh clean17 original CI and independent custody; implement/review opt-in financial_and_team view on a separate branch before final source/release decision."
+}
