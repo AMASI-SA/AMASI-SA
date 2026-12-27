@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-root-20261227",
   "base_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
   "parent_continuity_checkpoint": "b5ba21cefe4e17dbf3f4fd6dc7c30a1947878ab6",
-  "state": "WIP: full G47 real-Mongo workflow and source readiness passed; two broader exact-source checks still running. Production unchanged.",
+  "state": "WIP: creation retention/full G47/source readiness verified. Operational Balance attempt1 failed one unchanged short-lease timing test; exact-source rerun planned. No overall acceptance or Production change.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -32,8 +32,8 @@
   "financial_write": false,
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
-  "verification_state": "G47 workflow52140117110 SUCCESS at exact ce452, including291-case Salla projection group/28 creation/1 public realMongo persistence/zero skips or failures.27 checks success/6 intentionally skipped; operational balance backend and stock eligibility are still running.",
-  "next_safe_action": "Finish exact-source CI and inspect all required failures. Keep source candidate ce452 unchanged while tests run; current authoritative metadata is on continuation branch. Reviewed candidate intent is private/notcommitted. No/app, release/lease or financial/data repair has started.",
+  "verification_state": "28 checks success/6 intentionally skipped/1 failed. Operational Balance attempt1:9640passed+151subtests,1failed,13warnings/1310.78s; no skips. Stock eligibility now SUCCESS. Creation suite and full G47 remain green.",
+  "next_safe_action": "Rerun only failed Operational Balance job161226863275 on unchanged source ce452; retain attempt1 evidence, then inspect exact-source result. No test weakening, unrelated runtime fix, B/app/lease/deploy/data or financial write.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -55,10 +55,23 @@
     "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block.",
     "verified_g47_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52140117110",
     "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-    "pending_runs": [
-      52140117111,
-      52140117123
-    ]
+    "pending_runs": [],
+    "failed_attempt": {
+      "run": 52140117111,
+      "attempt": 1,
+      "job": 161226863275,
+      "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+      "failed_test": "test_scheduled_source_phase_outlives_both_short_leases_without_checkpoints",
+      "error": "operational_automation_lease_lost",
+      "passed": 9640,
+      "failed": 1,
+      "subtests_passed": 151,
+      "seconds": 1310.78,
+      "artifact_id": 17988674519,
+      "xml_sha256": "2720b7a447f674ab40e7ee203609212b24efb0ac147e41a82f36ba0e904327e1"
+    },
+    "failure_diagnosis": "Unchanged test uses0.2s wall-clock fake serial lease,20ms renewals and0.6s async source; CI expired at test verify. Demand runtime and fixture Git blobs unchanged from J; no orders_db path in exercised fake operation. Wall-clock scheduling delay is suspected, not proven by isolated pass. All29 automation tests pass locally5.50s. Do not silently accept/reclassify the failed run.",
+    "rerun_command": "gh run rerun 52140117111 --repo AMASI-SA/AMASI-SA --job 161226863275"
   },
   "source_candidate_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
   "source_candidate_branch": "codex/courier-created-at-root-20261227",
