@@ -72,7 +72,7 @@ async def records(db, owner, invoice_ids):
     return result
 
 
-def decorate(view, receipts):
+def decorate(view, receipts, exits=()):
     result = deepcopy(view)
     enabled = tracked(result)
     if not enabled:
@@ -80,6 +80,37 @@ def decorate(view, receipts):
         # Missing old receipt evidence cannot mean zero units were received.
         return result
     relevant = [r for r in receipts if r['invoice_id'] == result['id']]
+    from operational_inventory_purchase_returns import check, public, receipt_line
+    returned, credited, used = {}, {}, {}
+    originals = { (batch['id'],line['invoice_line_id']): receipt_line(batch['user_id'],batch,i,line)
+        for batch in relevant for i,line in enumerate(batch['result']['lines']) }
+    linked = [a for a in result.get('adjustments',[]) if a.get('physical_return_id')]
+    credits = {a['physical_return_id']:a for a in linked}
+    check(len(credits) == len(linked))
+    result['return_history'] = []
+    for event in exits:
+        if event['invoice_id'] != result['id']:
+            continue
+        line = event['invoice_line_id']
+        orig = originals.get((event['receipt_id'],line))
+        check(orig and event['supplier_id'] == result['supplier_id']
+              and all(event.get(k) == v for k,v in orig.items()))
+        proof = event['proof_id']
+        used[proof] = used.get(proof,0) + event['quantity']
+        check(used[proof] <= event['original_quantity'])
+        returned[line] = returned.get(line,0) + event['quantity']
+        credit = credits.pop(event['id'],None)
+        if credit:
+            check(credit.get('kind') == 'return' and len(credit['lines']) == 1
+                and credit['lines'][0]['quantity'] == event['quantity']
+                and all(credit.get(k) == event[k] for k in ('invoice_id','receipt_id','invoice_line_id',
+                    'source_line_id','proof_id','location_id','warehouse_id','financial_writer'))
+                and all(credit['lines'][0].get(k) == v for k,v in event['amounts'].items())
+                and all(credit.get(k) == v for k,v in event['amounts'].items()))
+            credited[line] = credited.get(line,0) + event['quantity']
+        result['return_history'].append({**public(event),'credit_id':credit['id'] if credit else None})
+    check(not credits)
+    result['return_history'].sort(key=lambda row:row['occurred_at'],reverse=True)
     received = {}
     for record in relevant:
         for row in record['result']['lines']:
@@ -92,7 +123,11 @@ def decorate(view, receipts):
         amount = received.get(identity, 0)
         if amount > row['quantity']:
             fail('purchase_receipt_history_invalid', 'كمية الاستلام المسجلة تتجاوز الفاتورة', 409)
-        remaining = max(0, row.get('remaining_quantity', row['quantity']) - amount)
+        # A linked credit covers an actual return of received goods. Only unlinked
+        # cancellations reduce the outstanding inbound ceiling.
+        remaining = max(0, row.get('remaining_quantity', row['quantity']) + credited.get(identity,0) - amount)
+        row.update(physically_returned_quantity=returned.get(identity,0),
+                   net_received_quantity=amount-returned.get(identity,0))
         row.update(received_quantity=amount, pending_receipt_quantity=remaining,
                    physical_stock_status='received' if amount == row['quantity'] else 'partial' if amount else 'not_received')
     if set(received) - line_ids or relevant and not enabled:
@@ -108,6 +143,8 @@ def decorate(view, receipts):
     result['receipt_history'] = [{
         'id': r['id'], 'receipt_date': r['receipt_date'], 'recorded_at': r['recorded_at'], 'note': r['note'],
         'lines': [{'line_id': row['invoice_line_id'], 'name': row['name'], 'quantity': row['quantity'],
+                   **originals[(r['id'],row['invoice_line_id'])],
+                   'returnable_quantity':row['quantity'] - used.get(originals[(r['id'],row['invoice_line_id'])]['proof_id'],0),
                    'unit': row['unit'], 'location_id': row['location_id'], 'location_name': row['location_name']}
                   for row in r['result']['lines']],
     } for r in relevant]
@@ -117,12 +154,15 @@ def decorate(view, receipts):
 async def enrich_purchase(db, owner, view):
     if not tracked(view):
         return deepcopy(view)
-    return decorate(view, await records(db, owner, [view['id']]))
+    from operational_inventory_purchase_returns import events
+    return decorate(view, await records(db, owner, [view['id']]),await events(db,owner,[view['id']]))
 
 
 async def enrich_purchases(db, owner, result):
     history = await records(db, owner, [view['id'] for view in result['items'] if tracked(view)])
-    return {**result, 'items': [decorate(view, history) for view in result['items']]}
+    from operational_inventory_purchase_returns import events
+    exits = await events(db,owner,[v['id'] for v in result['items'] if tracked(v)])
+    return {**result, 'items': [decorate(view, history, exits) for view in result['items']]}
 
 
 async def find_invoice(db, owner, invoice_id, *, require_tracking=True):
@@ -150,7 +190,9 @@ async def context(db, user, invoice_id):
     owner = actor['id']
     state, invoice = await find_invoice(db, owner, invoice_id)
     view = await enrich_purchase(db, owner, purchase_view(state, invoice))
-    return {'invoice': view, 'locations': await eligible_locations(db, owner),
+    return {'return_contract':'standalone_purchase_return_v1','financial_writer':'mezan_operational',
+            'erp_mode':'draft_only','erp_payable_allowed':False,'erp_credit_allowed':False,
+            'invoice': view, 'locations': await eligible_locations(db, owner),
             'writer_disabled': standalone_writes_paused(await read_control(root_db(db), owner)),
             'operational_active': state['status'] == 'active',
             'financial_effect': 'none', 'fulfillment_eligible': False}
@@ -168,7 +210,8 @@ async def compile_receipt(db, owner, invoice_id, request):
     except (ValueError, TypeError):
         fail('purchase_receipt_date_invalid', 'تاريخ الاستلام يجب أن يكون من تاريخ الفاتورة إلى اليوم', 422)
     previous = await records(db, owner, [invoice_id])
-    view = decorate(purchase_view(state, invoice), previous)
+    from operational_inventory_purchase_returns import events
+    view = decorate(purchase_view(state, invoice), previous, await events(db,owner,[invoice_id]))
     available = {row['line_id']: row for row in view['lines']}
     requested = request['lines']
     if len({row['line_id'] for row in requested}) != len(requested):
@@ -243,7 +286,9 @@ async def save(db, user, invoice_id, payload):
             'invoice_id': invoice_id, 'receipt_date': request['receipt_date'], 'note': request['note'],
             'recorded_by': owner, 'recorded_at': timestamp, 'financial_effect': 'none', 'result': result}
         history = await records(scoped, owner, [invoice_id])
-        result['invoice'] = decorate(compiled['invoice'], [record, *history])
+        from operational_inventory_purchase_returns import events
+        result['invoice'] = decorate(compiled['invoice'], [record, *history], await events(scoped,owner,[invoice_id]))
+        result['invoice'].pop('return_history',None)
         # History is reconstructed from immutable receipt records on reads;
         # embedding all earlier history in each receipt would grow quadratically.
         result['invoice'].pop('receipt_history', None)
@@ -271,6 +316,9 @@ async def save(db, user, invoice_id, payload):
 
 
 def validate_insert(name, doc):
+    from operational_inventory_purchase_returns import EVENTS, RETURN, event_valid
+    if name == EVENTS and doc.get('event_type') == RETURN:
+        return event_valid(doc)
     if name != RECEIPTS:
         return opening_insert(name, doc, source=SOURCE)
     fields = {'_id', 'id', 'user_id', 'source_type', 'schema_version', 'request_hash', 'preview_hash',
@@ -294,4 +342,7 @@ async def validate_update(db, owner, name, query, update):
         {'user_id': owner, 'id': (location or {}).get('warehouse_id')})
     if not allows_standalone_entry(warehouse):
         return False
+    if set(update) == {'$set'} and set(update['$set']) == {'occupancy','state','updated_at'}:
+        from operational_inventory_purchase_returns import validate_release
+        return await validate_release(db,owner,query,update)
     return await opening_update(db, owner, name, query, update, source=SOURCE)

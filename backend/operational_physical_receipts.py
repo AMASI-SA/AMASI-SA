@@ -44,6 +44,8 @@ async def verified_pending(db, owner, location, item):
     if item.get("specifications") != proof.get("specifications") or item.get("preparation_state") != proof.get("preparation_state"):
         return False
     residual = p.number(proof["quantity"]) - p.number(proof.get("returned_quantity", 0)) - p.number(proof.get("adopted_quantity", 0))
+    if proof.get("supplier_custody"):
+        residual -= p.number(proof.get("issued_quantity", 0))
     return residual >= 0 and p.number(item.get("quantity")) == residual
 
 
@@ -62,16 +64,21 @@ async def receive(db, *, user, payload):
     return await admitted(db, context["merchant_id"], "physical_receive", lambda: _receive(db, user=user, payload=payload))
 
 
-async def _receive(db, *, user, payload):
+async def _receive(db, *, user, payload, supplier_custody=None):
     p = helpers()
     actor, context = await _context(db, user)
     owner = context["merchant_id"]
     allowed = {"supplier_id", "source_document_id", "source_line_id", "line", "location_id", "scanned_location_barcode", "preparation_state", "specifications", "unit", "operational_unit_cost"}
     if set(payload) - allowed or any(not isinstance(payload.get(k), str) or not payload[k].strip() for k in ("supplier_id", "source_document_id", "source_line_id", "unit")):
         p.fail("physical_receipt_source_required", 422)
+    linked = request_is_supplier_invoice(payload["source_document_id"])
+    if linked != (supplier_custody is not None):
+        p.fail("supplier_custody_invoice_route_required")
     request = deepcopy(payload)
     rid = p.stable_id("physical-receipt", owner, request["supplier_id"], request["source_document_id"], request["source_line_id"])
     fingerprint = p.stable_id("physical-payload", request)
+    if linked:
+        fingerprint = p.stable_id("physical-payload", request, supplier_custody)
     async def commit(scoped):
         current_actor, current = await _context(scoped, user)
         if current["merchant_id"] != owner:
@@ -105,6 +112,9 @@ async def _receive(db, *, user, payload):
         timestamp = p.now()
         proof = {"_id":rid,"id":rid,"receipt_id":rid,"user_id":owner,"schema_version":"physical-receipt-v1","source_type":SOURCE,"source_id":request["source_document_id"],"source_document_id":request["source_document_id"],"source_line_id":request["source_line_id"],"supplier_id":request["supplier_id"],"payload_fingerprint":fingerprint,"status":"posted","valuation_status":PENDING,"cutover_id":cutover["opening_active_txn_group_id"],"inventory_identity":identity,"quantity":float(quantity),"returned_quantity":0,"adopted_quantity":0,"unit":request["unit"],"operational_unit_cost":format(unit_cost,"f"),"operational_total_cost":format(unit_cost*quantity,"f"),"location_id":location["id"],"warehouse_id":location["warehouse_id"],"preparation_state":state,"specifications":specs,"occurred_at":timestamp,"recorded_by":current_actor["id"]}
         item = {**identity,"quantity":float(quantity),"receipt_id":rid,"lot_id":rid,"source_type":SOURCE,"source_id":request["source_document_id"],"source_line_id":request["source_line_id"],"valuation_status":PENDING,"preparation_state":state,"specifications":specs,"condition":"good","placed_at":timestamp}
+        if linked:
+            proof["supplier_custody"] = supplier_custody
+            item["saleability_status"] = "held_for_order"
         await scoped[RECEIPTS].insert_one(proof)
         await place_inventory_receipt(scoped,merchant_id=owner,location_id=location["id"],receipt_id=rid,inventory_item=item,quantity=float(quantity),scanned_barcode=barcode,occurred_at=timestamp)
         await scoped[EVENTS].insert_one({"_id":rid,"id":rid,"user_id":owner,"event_type":"physical_receipt","receipt_id":rid,"quantity":float(quantity),"occurred_at":timestamp,"recorded_by":current_actor["id"]})
@@ -120,11 +130,16 @@ async def return_pending(db, *, user, receipt_id, source_return_id, quantity):
                                                   source_return_id=source_return_id, quantity=quantity))
 
 
-async def _return_pending(db, *, user, receipt_id, source_return_id, quantity):
+def request_is_supplier_invoice(value):
+    return str(value).strip().lower().startswith("msiv2_")
+
+
+async def _return_pending(db, *, user, receipt_id, source_return_id, quantity, custody_action=None):
     p=helpers(); actor,context=await _context(db,user);owner=context["merchant_id"]
     q=p.number(quantity)
     if q<=0 or not isinstance(source_return_id,str) or not source_return_id.strip():p.fail("physical_return_invalid",422)
-    eid=p.stable_id("physical-return",owner,receipt_id,source_return_id)
+    issue = custody_action == "issue_to_order"
+    eid=p.stable_id("physical-issue" if issue else "physical-return",owner,receipt_id,source_return_id)
     async def commit(scoped):
         _,ctx=await _context(scoped,user)
         if ctx["merchant_id"]!=owner:p.fail("physical_owner_changed",403)
@@ -138,6 +153,8 @@ async def _return_pending(db, *, user, receipt_id, source_return_id, quantity):
             return {k:v for k,v in old.items() if k!="_id"}
         proof=await scoped[RECEIPTS].find_one({"_id":receipt_id,"user_id":owner})
         if not proof:p.fail("physical_receipt_missing",404)
+        if bool(proof.get("supplier_custody")) != (custody_action in {"issue_to_order", "supplier_return"}):
+            p.fail("supplier_custody_invoice_route_required")
         location=await scoped[LOCATIONS].find_one({"user_id":owner,"id":proof["location_id"]})
         from fulfillment_v2_routes import _warehouse_allowed
         if not location or not _warehouse_allowed(ctx,[location["warehouse_id"]]):
@@ -150,8 +167,14 @@ async def _return_pending(db, *, user, receipt_id, source_return_id, quantity):
         if item.get("item_type")=="product" and q!=q.to_integral_value():p.fail("product_quantity_must_be_integral",422)
         item["quantity"]=float(p.number(item["quantity"])-q)
         await scoped[LOCATIONS].update_one({"id":location["id"],"user_id":owner},{"$set":{"occupancy":{"items":items,"total_quantity":float(sum((p.number(x["quantity"]) for x in items),Decimal(0)))}}})
-        await scoped[RECEIPTS].update_one({"_id":receipt_id,"user_id":owner},{"$inc":{"returned_quantity":float(q)}})
+        field = "issued_quantity" if issue else "returned_quantity"
+        changed = await scoped[RECEIPTS].update_one({"_id":receipt_id,"user_id":owner},{"$inc":{field:float(q)}})
+        if changed.matched_count != 1:
+            p.fail("physical_receipt_changed")
         event={"_id":eid,"id":eid,"user_id":owner,"event_type":"physical_supplier_return","receipt_id":receipt_id,"quantity":float(q),"occurred_at":p.now(),"recorded_by":actor["id"]}
+        if custody_action:
+            event.update(event_type="physical_order_issue" if issue else "physical_supplier_return",
+                         source_operation_id=source_return_id)
         await scoped[EVENTS].insert_one(event)
         return {k:v for k,v in event.items() if k!="_id"}
     return await operational_owner(db,owner,commit,profile="physical_receipt")
@@ -162,6 +185,8 @@ async def adopt_pending(db, owner, receipt_id, location_id, identity, quantity, 
     p=helpers();proof=await db[RECEIPTS].find_one({"_id":receipt_id,"user_id":owner})
     location=await db[LOCATIONS].find_one({"user_id":owner,"id":location_id})
     if not proof or not location:p.fail("physical_receipt_missing")
+    if proof.get("supplier_custody") or request_is_supplier_invoice(proof.get("source_document_id")):
+        p.fail("supplier_invoice_already_posted")
     if proof.get("supplier_id")!=supplier_id or proof.get("source_document_id")!=source_document_id or proof.get("source_line_id")!=source_line_id:p.fail("physical_invoice_source_mismatch")
     items=deepcopy((location.get("occupancy") or {}).get("items") or [])
     rows=[x for x in items if x.get("receipt_id")==receipt_id]
@@ -186,17 +211,32 @@ async def adopt_pending(db, owner, receipt_id, location_id, identity, quantity, 
 
 def validate_insert(name, doc):
     if name == EVENTS:
+        if "source_operation_id" in doc:
+            return (set(doc) == {"_id","id","user_id","event_type","receipt_id","quantity","occurred_at","recorded_by","source_operation_id"}
+                    and doc["quantity"] == 1 and doc["event_type"] in {"physical_supplier_return", "physical_order_issue"}
+                    and doc["id"] == doc["_id"] == helpers().stable_id(
+                        "physical-issue" if doc["event_type"] == "physical_order_issue" else "physical-return",
+                        doc["user_id"], doc["receipt_id"], doc["source_operation_id"]))
         return set(doc) <= {"_id","id","user_id","event_type","receipt_id","quantity","occurred_at","recorded_by"} and doc.get("event_type") in {"physical_receipt","physical_supplier_return"}
+    if name == RECEIPTS and ("supplier_custody" in doc or request_is_supplier_invoice(doc.get("source_document_id"))):
+        from supplier_custody_evidence import valid_binding
+        if not valid_binding(doc):
+            return False
+        doc = {k:v for k,v in doc.items() if k != "supplier_custody"}
     return name == RECEIPTS and doc.get("source_type") == SOURCE and doc.get("schema_version") == "physical-receipt-v1" and doc.get("valuation_status") == PENDING and doc.get("status") == "posted" and doc.get("adopted_quantity") == 0 and doc.get("returned_quantity") == 0 and set(doc) <= {"_id","id","receipt_id","user_id","schema_version","source_type","source_id","source_document_id","source_line_id","supplier_id","payload_fingerprint","status","valuation_status","cutover_id","inventory_identity","quantity","returned_quantity","adopted_quantity","unit","operational_unit_cost","operational_total_cost","location_id","warehouse_id","preparation_state","specifications","occurred_at","recorded_by"}
 
 
 async def validate_update(db, owner, name, query, update):
     p=helpers()
     if name == RECEIPTS:
-        if set(update)!={"$inc"} or set(update["$inc"])!={"returned_quantity"}:return False
+        if set(update)!={"$inc"} or set(update["$inc"]) not in ({"returned_quantity"}, {"issued_quantity"}):
+            return False
         proof=await db[RECEIPTS].find_one(query)
-        delta=p.number(update["$inc"]["returned_quantity"])
-        return bool(proof) and delta>0 and p.number(proof.get("returned_quantity",0))+p.number(proof.get("adopted_quantity",0))+delta<=p.number(proof["quantity"])
+        if not proof or ("issued_quantity" in update["$inc"] and not proof.get("supplier_custody")):
+            return False
+        delta = p.number(next(iter(update["$inc"].values())))
+        used = sum(p.number(proof.get(k,0)) for k in ("returned_quantity","adopted_quantity","issued_quantity"))
+        return delta > 0 and used+delta <= p.number(proof["quantity"])
     if name != LOCATIONS:return False
     before=await db[LOCATIONS].find_one(query)
     if not before:
