@@ -1,0 +1,210 @@
+{
+  "recorded_utc": "2026-12-27 16:42:56 UTC",
+  "source": "Authenticated GitHub connector GETs; semantic snapshot, original full CI evidence remains in raw archive",
+  "production": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "task_ref_before_final_checkpoint": "9b96d1024b63f467c202f1255b17188482a0252b",
+  "PR": {
+    "number": 2589,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+    "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "mergeable": true
+  },
+  "checks": [
+    {
+      "id": 161204904439,
+      "name": "Emergent manual redeploy required",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161204713130,
+      "name": "CodeQL",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161204160196,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161204160133,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203810117,
+      "name": "Publication backend and existing write guards",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161203809016,
+      "name": "Publication frontend and existing media flow",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161203791739,
+      "name": "Backend settings and zero-write regressions",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161203791231,
+      "name": "Frontend Snapchat settings tests and build",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161203681787,
+      "name": "reviewed-candidate",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161203680767,
+      "name": "Frontend dependency and CSP checks",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680669,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680418,
+      "name": "Backend security contracts",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680306,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680264,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680219,
+      "name": "Operational Balance Backend",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680171,
+      "name": "Backend preflight",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680154,
+      "name": "Canonical worker excludes operational balance jobs",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680137,
+      "name": "Operational Balance Frontend",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680085,
+      "name": "G47 purchase and receiving UI tests and build",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680071,
+      "name": "Fail-closed settings and multi-account scope guard",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203680040,
+      "name": "CodeQL (python)",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203679948,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203679939,
+      "name": "scope",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203679882,
+      "name": "backend-unit",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203679878,
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203679838,
+      "name": "Frontend build",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161203679749,
+      "name": "CodeQL (javascript-typescript)",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "check_counts": {
+    "success": 21,
+    "skipped": 6
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source": "Exact original public mcp__cua_repl.js tool result, translated title: Capture original preservation metadata audit archive; zip_bytes6516 and pinned SHA256. Not the later corrupted parent transcription.",
+  "bytes": 6516,
+  "sha256": "af2b1a5d12d2f513f57408cb7e190d8daff4639ff44c732c1c5c61001b366419",
+  "ZIP_CRC": "PASS",
+  "members": 9,
+  "manifest_members_verified": 8,
+  "unknown_cache_payload_included": false,
+  "first_child_transcription_attempt": "PASS",
+  "native_actions_performed": false,
+  "code_or_tests_executed_from_archive": false,
+  "prior_parent_transfer_error": "Earlier parent manual base64 copy failed size/SHA assertion before file write. It was not used or repaired. Child copied the original public native result and matched on its first attempt.",
+  "unique_metadata_member_names_verified": [
+    "logs/inventory.stderr",
+    "logs/inventory.stdout",
+    "logs/preserve.stderr",
+    "logs/preserve.stdout",
+    "session/UNTRUSTED-DATA.txt",
+    "session/after.json",
+    "session/journal.jsonl",
+    "session/plan.json"
+  ]
+}

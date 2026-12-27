@@ -1,0 +1,116 @@
+{
+  "recorded_utc": "2026-12-27T16:42:16.889714+00:00",
+  "state": "ACTUAL_SINGLE_OPAQUE_PAIR_PRESERVATION_COMPLETE;DATA_ONLY;NEVER_REPLAY_PLAN",
+  "original_metadata_archive": {
+    "file": "original-native-metadata-audit.zip",
+    "bytes": 6516,
+    "sha256": "af2b1a5d12d2f513f57408cb7e190d8daff4639ff44c732c1c5c61001b366419",
+    "members": 9,
+    "CRC": "PASS",
+    "metadata_manifest_members": 8
+  },
+  "original_plan_sha256": "32c29efd1fc019835a66dd19c1739006689d0ef1de757b2ab5037533511b1484",
+  "original_plan_bytes": 3463,
+  "original_after_sha256": "a6deb3a04db869755a2c6f3d89c3ef970db21e9b5b9b6b535ac64b7176258355",
+  "original_journal_sha256": "3eae5f4e6f8b73fdab01412de387c0b38374158c93e04871d3dd13506802c823",
+  "independent_plan_review_archive": {
+    "file": "independent-exact-plan-review.zip",
+    "bytes": 2653,
+    "sha256": "c842ba3d663edbb4e658f2d9e168b3f8555674319a753787ebed8c1180981d5c",
+    "members": 2,
+    "CRC": "PASS"
+  },
+  "native_session": "exact-untrusted-38c905b1655b4bf4a14bbd37ec8afb88",
+  "destination": "/app/.amasi-f702-release-2364c618/exact-untrusted-38c905b1655b4bf4a14bbd37ec8afb88/untrusted-cache-data",
+  "root_native_UI_observation": "Single exact frozen-helper preserve invocation exited0;stderr0;fresh preserve prefix not created. Raw child stdout equals after.json. No second preserve invocation.",
+  "raw_receipt_checks": "Three expected journal events;before==plan.before==after;both originalsource-only guardstatus receipts exit0/inactive/freshprefixabsent;exact M/tree/productionbranch/3sourcepins;cache scan clean;no remaining cache paths.",
+  "saved_metadata": {
+    "directory": {
+      "device": 66338,
+      "gid": 0,
+      "inode": 616119,
+      "mode": 493,
+      "mtime_ns": 1798329328938030816,
+      "nlink": 2,
+      "size": 4096,
+      "uid": 0
+    },
+    "files": {
+      "frontend_build_identity.cpython-311.pyc": {
+        "device": 66338,
+        "gid": 0,
+        "inode": 616120,
+        "mode": 420,
+        "mtime_ns": 1798329328927030816,
+        "nlink": 1,
+        "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+        "size": 39622,
+        "uid": 0
+      },
+      "release_protocol_v5.cpython-311.pyc": {
+        "device": 66338,
+        "gid": 0,
+        "inode": 616121,
+        "mode": 420,
+        "mtime_ns": 1798329328938030816,
+        "nlink": 1,
+        "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d",
+        "size": 80941,
+        "uid": 0
+      }
+    }
+  },
+  "source_after": {
+    "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "branch": "hotfix/prod-snap-meta-final",
+    "source_only_original_status": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-status-source-s35fdakk/never-created-4b79ee5ba7bb4188adf9a84c508c9b4b",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "environment_or_service_changed": false,
+      "exit": 0,
+      "prefix_nonexistent_before_and_after": true,
+      "private_parent": "/tmp/amasi-status-source-s35fdakk",
+      "status": {
+        "active": false
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_proof": {
+      "backend/frontend_build_identity.py": {
+        "bytes": 27060,
+        "mode": "100644",
+        "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+      },
+      "backend/release_protocol_v5.py": {
+        "bytes": 60839,
+        "mode": "100644",
+        "sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef"
+      },
+      "scripts/production_release_guard.py": {
+        "bytes": 68995,
+        "mode": "100644",
+        "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+      }
+    },
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d"
+  },
+  "atime_ctime_preservation_claim": false,
+  "unknown_cache_payload_in_archive": false,
+  "cache_decoded_imported_or_executed": false,
+  "derivation_or_code_admission_asserted": false,
+  "helper_sha256": "2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697",
+  "metadata_v1_source_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+  "v1_classifier_eligible_or_used": false,
+  "transfer_history": "Root first manual base64 transfer failed size/SHA assertion before any file write. metadata_capture independently copied original public native tool result once and matched6516B/af2;root independently revalidatedCRC/all8metadata hashes and full receipt/journal. No failed transfer relabeled successful.",
+  "metadata_copy_command_uncertainty": "Later metadata-only exclusive-copy command was pasted/Return while Code disconnected;no shell echo/result confirmed. It may not have run. It cannot repeat preserve or move payload. Inspect existence on recovery rather than assuming execution. Correct original ZIP now recovered locally, so no repeat copy needed.",
+  "native_app_source_changed": false,
+  "native_financial_or_ad_write": false,
+  "lease_or_publish_performed": false,
+  "next": "Never replay this plan. On native recovery inspect existing session/journal and no cache recurrence;preserve unrelated files. This data-custody success does not replace source/B/live build/lease/publication/verify3/real tool acceptance."
+}

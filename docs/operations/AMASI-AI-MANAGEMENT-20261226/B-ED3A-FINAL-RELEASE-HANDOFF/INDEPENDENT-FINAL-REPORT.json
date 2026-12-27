@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-27T16:25:32.662319+00:00",
+  "verdict": "QUALIFIED_EXACT_B_TECHNICAL_REVIEW_PASS_WITH_UNMET_REPORTED_COLD_TARGET; PUBLICATION_NOT_AUTHORIZED_OR_PROVEN",
+  "reviewer": "/root/shared_memory",
+  "identity": {
+    "Draft_PR": 2589,
+    "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+    "B_tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+    "sole_parent_B_is_A": true,
+    "synthetic_merge": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+    "synthetic_merge_parents": "M+B",
+    "synthetic_merge_tree_equals_B": true,
+    "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+    "raw_intent_bytes": 1788845,
+    "intent_Git_mode": "100644",
+    "intent_Git_blob": "2f528b2b0a26970e3fabbc92c7a9a04498dba0d6",
+    "runtime_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "A_to_B_only_intent": true,
+    "all_7676_other_Git_records_preserved": true
+  },
+  "separate_review_stages": {
+    "phase01": "Structural preliminary was frozen before Linux proof and correctly said B not ready at that time.",
+    "phase02": "Fresh original Linux Readiness and actual Host20.20.2/24.19.0 proof reviewed and frozen independently; no global CI claim at that time.",
+    "phase03": "This final review adds the fresh terminal global B CI archive without rewriting those earlier judgments."
+  },
+  "authenticated_final_inputs": {
+    "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-ed3a153-20261227\\release_checks",
+    "report_sha256": "3e57e0a5ae9d501b5c2a2d8bef505ea98207ab572575bbaf0a11cfd871359f13",
+    "manifest_sha256": "1f80a939a2b6fcf2ba058fab9741becca12d6b5a8cb03798804ad40609af6eb2",
+    "members": 292,
+    "bytes": 44131816,
+    "all_member_hashes_verified": true,
+    "API_bound_artifact_ZIPs_with_CRC_and_member_byte_equality": 18
+  },
+  "original_CI": {
+    "attempt": 1,
+    "workflows": {
+      "success": 9,
+      "skipped": 1,
+      "failure": 0
+    },
+    "Actions_jobs": {
+      "success": 20,
+      "original_conditional_skipped": 6,
+      "failure": 0
+    },
+    "checks_including_CodeQL_aggregate": {
+      "success": 21,
+      "original_conditional_skipped": 6,
+      "failure": 0
+    },
+    "all_successful_jobs_native_checkout_verified_from_git_log": 20,
+    "actual_checkout_variants": "Exact B or current synthetic merge with B tree. Both are distinguished from governed source/runtime A.",
+    "required_four": [
+      {
+        "name": "Backend preflight",
+        "check_id": 161203680171,
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+      },
+      {
+        "name": "Backend security contracts",
+        "check_id": 161203680418,
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+      },
+      {
+        "name": "Frontend build",
+        "check_id": 161203679838,
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+      },
+      {
+        "name": "Frontend dependency and CSP checks",
+        "check_id": 161203680767,
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+      }
+    ],
+    "CodeQL": "Python and JavaScript original jobs succeeded on current synthetic merge; current aggregate161204713130 succeeded with0annotations. No claim about the contents of every historical security alert.",
+    "quiet_native_preflight": "163 tests across five original modules on LinuxCPython3.11.18; whole affected module has31 source-bound test methods. No individual per-node XML or verbose subtest result claim.",
+    "JUnit": "9 original XML files, all ordinary testcase nodes have0failure/error/skip. Counts remain per suite; suite attributes can include subtests and workflows can overlap.",
+    "original_XML_examples": {
+      "Operational_Backend": "9641 ordinary testcase nodes; suite declared9792 including151 subtests",
+      "Operational_Demand": 115,
+      "Eligibility": "7794 ordinary testcase nodes; suite declared7891 including97 subtests",
+      "native_inventory": 68
+    },
+    "other_exclusions": "One original Security deselection remains explicitly recorded; conditional jobs are not described as executed tests."
+  },
+  "Readiness_and_packages": {
+    "run": 52132896830,
+    "reviewed_intent_classified_true": true,
+    "native_Linux_loader_and_full_Git_verifier": "Original classifier succeeded at actual B/default repository root, without a mode or validator override.",
+    "actual_Host_20_job": 161204160196,
+    "actual_Host_24_job": 161204160133,
+    "actual_versions": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "regular_generated_files_per_Host": 395,
+    "all_395_file_bytes_and_modes_equal": true,
+    "raw_generated_TARs_and_original_checksum_members_verified": true,
+    "full_build_records_including_headers": 391,
+    "full_build_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+    "native_source_records": 3631,
+    "current_unique_Git_blobs": 3620,
+    "prior_candidate_3621_count": "A checker hashed the union of M+A projections. The extra old M protocol blob is outside the current projection; no source mismatch. Definition note and independent current-row count retained.",
+    "native_complete_package_counts": {
+      "frontend": 1895,
+      "backend": 1757
+    },
+    "native_Isolated_Gitless_health_and_JSON_MIME_steps": "Original substantive steps succeeded for both Hosts; API-bound logs and generated bytes authenticated. No reviewer HTTP request or raw per-response wire capture.",
+    "limits": "The original CI clean-clone/Gitless adapter boundary is proved. Actual Emergent argv, workspace snapshot timing and deployed public response behavior are not observed by this review."
+  },
+  "material_performance_qualification": {
+    "first_useful_target_met": false,
+    "cold_home_ms": 2017.235219999975,
+    "original_goal_ms": "<2000",
+    "ready_target_met": true,
+    "health_equivalent_target_met": true,
+    "staff_bootstrap_target_met": true,
+    "financial_results_equal": true,
+    "source_unchanged": true,
+    "report_reduction_fraction": 0.95,
+    "contract_finding": "The exact unchanged B/M test records cold<2000 as a Boolean. The unchanged original workflow requires that Boolean type, keeps False visible, and requires ready_target_met=True. It does not impose cold=True as a hard CI condition. The cold goal nevertheless remains unmet and is not waived or renamed as passed.",
+    "anchors": [
+      "backend/tests/test_operational_workspace_demand_http.py:396",
+      "backend/tests/test_operational_workspace_demand_http.py:402",
+      "backend/tests/test_operational_workspace_demand_http.py:403",
+      ".github/workflows/operational-balance-web.yml:343",
+      ".github/workflows/operational-balance-web.yml:344",
+      ".github/workflows/operational-balance-web.yml:350",
+      "docs/operations/OPERATIONAL-DEMAND-READS-20261122/STATUS.md:179"
+    ],
+    "scope": "Synthetic isolated loopback Mongo/ASGI measurement; first observed HTTP200 with250ms probes, not browser paint or production latency. No cause or regression attribution."
+  },
+  "preserved_failures": {
+    "original_Windows_loader": "FAIL stat0666 on frontend/.env remains preserved with stderrSHA09d69bba3f9fefa9c5d5b0a1476438bec0db7539569163a46156c3dd876a5db7. Separate Git verifier success did not substitute for it. Fresh Linux success is a distinct original result.",
+    "older_source_or_diagnostic_failures": "All earlier immutable reports keep their original outcomes. The current review does not relabel original175511, v1helper31 or any prior source CI.",
+    "reviewer_metadata_parsing": "Two prior-stage schema/path selection mistakes and one Windows stdout encoding failure are documented in this folder. They affected metadata review only; no native command or input evidence was changed."
+  },
+  "blocking_source_or_current_CI_findings": [],
+  "decision_scope": "The exact B now has sufficient independently authenticated technical inputs for root to present a concrete authorization request, with the unmet performance goal stated. This review grants no merge, publication, lease, cache-code admission or financial/advertising authority.",
+  "remaining_live_release_gates": [
+    "Root must freshly reconcile origin Production and the exact immutable A/B identity before integration and guard operations; the frozen16:15API snapshot alone is not perpetual freshness proof.",
+    "Preserve unrelated/untracked files and inactive/owned lease rules; any opaque cache preservation is a separate data-only operation and cannot admit code as derived.",
+    "The original final-workspace source/manifests and strictFalse build/dispatcher/rehearsal gates must succeed unchanged on the actual prepared workspace. No CI emulation substitutes for them.",
+    "Only after the authorized original prepare/prepublish sequence may the exact release be published; visible DeploymentSucceeded plus original three-pass verify for sourceA/RG/critical/backend/frontend JSON-MIME identity are required.",
+    "No production financial, advertising or irreversible writes until the original deployment proof is complete."
+  ],
+  "reviewer_actions": "Read and hash local immutable artifacts, CRC-check ZIPs, parse JSON/XML/TAR metadata and read immutable Git blobs. No target imports, tests, loader, build, HTTP/API/live request, CI mutation, source/ref/index/PR edit or production action was performed."
+}

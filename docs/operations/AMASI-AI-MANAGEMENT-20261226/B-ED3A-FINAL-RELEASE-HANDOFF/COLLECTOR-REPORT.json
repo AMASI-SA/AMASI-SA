@@ -1,0 +1,2140 @@
+{
+  "JUnit": [
+    {
+      "cases": 120,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896828\\artifacts\\17984809477\\members\\supplier-bundle.xml",
+      "sha256": "68881a6f44e79b4eaed3b13684c47360496061fc7e73ccf580423f15713ef544",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "120",
+          "time": "62.778",
+          "timestamp": "2026-12-27T15:54:45.861977+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 262,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896828\\artifacts\\17985318585\\members\\salla-products-projection.xml",
+      "sha256": "593a8573bfd8d94150e22dd78729deb60375e6493ceb35f7ddd9a862b97dc841",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "360",
+          "time": "47.454",
+          "timestamp": "2026-12-27T15:50:24.815258+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 68,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896828\\artifacts\\17985477457\\members\\native-inventory.xml",
+      "sha256": "37bc8fb7e7a04594b8994ce04470d835c393b264c21fa83336b5cbfbd68c6791",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "68",
+          "time": "26.859",
+          "timestamp": "2026-12-27T15:54:17.722822+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 436,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896828\\artifacts\\17985552329\\members\\g47-order-cost.xml",
+      "sha256": "8339caa0b2d2f6e19c69905e45108bb5fe1e1105a990e9205a1f20ffce86880e",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "436",
+          "time": "35.827",
+          "timestamp": "2026-12-27T15:55:53.070775+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 359,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896828\\artifacts\\17985905892\\members\\g47-backend.xml",
+      "sha256": "87131af66ceea57fd592d367345b385a41bea6e6c64bfb5e8a5c143d619fe2f3",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "486",
+          "time": "175.325",
+          "timestamp": "2026-12-27T15:51:16.423675+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 9641,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml",
+      "sha256": "7367a56fece1fa084e92fd686451198dc8aa58db453db810fb6efdfca5d4ffd0",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "9792",
+          "time": "1320.881",
+          "timestamp": "2026-12-27T15:50:23.841097+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 115,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read.xml",
+      "sha256": "104002d4b72f274eef742e1324e4dd78d1c58b83fdaf80c1ac78e0410f39b108",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "115",
+          "time": "77.957",
+          "timestamp": "2026-12-27T16:12:27.688504+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 4,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896833\\artifacts\\17985766642\\members\\operational-worker.xml",
+      "sha256": "36f3f9d8781a3c40fabc7d1e66bc673bc4b29bead03871c278209a781f178ceb",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmdxvd2",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "4",
+          "time": "23.840",
+          "timestamp": "2026-12-27T15:50:58.443813+00:00"
+        }
+      ]
+    },
+    {
+      "cases": 7794,
+      "errors": 0,
+      "failing_ids": [],
+      "failures": 0,
+      "path": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml",
+      "sha256": "7bac6f346836e7989d211317b395077907528faa026b3d20b76c310f4dc91733",
+      "skipped": 0,
+      "skipped_cases": [],
+      "suite_attributes": [
+        {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "runnervmee2he",
+          "name": "pytest",
+          "skipped": "0",
+          "tests": "7891",
+          "time": "792.942",
+          "timestamp": "2026-12-27T15:50:29.149212+00:00"
+        }
+      ]
+    }
+  ],
+  "Jest": [
+    {
+      "counts": {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 18,
+        "numPassedTests": 241,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 18,
+        "numTotalTests": 241,
+        "success": true
+      },
+      "path": "runs\\52132896828\\artifacts\\17984944926\\members\\g47-frontend.json",
+      "sha256": "01be3627bef4d3ca39cfd4dbef75ba1931fe3d9b0fbea6c8c7be3ee271583075"
+    },
+    {
+      "counts": {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 126,
+        "numPassedTests": 2016,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 126,
+        "numTotalTests": 2016,
+        "success": true
+      },
+      "path": "runs\\52132896833\\artifacts\\17985392487\\members\\operational-frontend.json",
+      "sha256": "4daa9ab73ee62f4d93c28fc4e840ebd3f927311bec48715fe324d4d4b07376b5"
+    }
+  ],
+  "PR": 2589,
+  "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
+  "Readiness_native_Linux_full_evidence": {
+    "Host_rows": [
+      {
+        "backend_package_files": 1757,
+        "frontend_package_files": 1895,
+        "full_build_tree": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+        "generated_regular_files": 395,
+        "host": "20.20.2",
+        "job": 161204160196
+      },
+      {
+        "backend_package_files": 1757,
+        "frontend_package_files": 1895,
+        "full_build_tree": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+        "generated_regular_files": 395,
+        "host": "24.19.0",
+        "job": 161204160133
+      }
+    ],
+    "all_generated_bytes_modes_equal": true,
+    "full_Git_source_record_count": 3631,
+    "manifest": "READINESS-TERMINAL-MANIFEST.json",
+    "manifest_sha256": "33178bce86e8ce60aeb8a853b999066d23523953305eb29401951de59d417045",
+    "native_Linux_loader": "Original classifier success at exactB/defaultroot/reviewedtrue; independent of Windows failure.",
+    "native_preflight": "163 complete-module tests/OK; no per-case successful XML supplied.",
+    "report": "READINESS-TERMINAL-REPORT.json",
+    "sha256": "c0b53322924d78b1a26788f988ee4e06671e6aad0cba5f137a8b5acb8130f6e2"
+  },
+  "actual_diff_nul_sha256": "43f23760928a938889c8dd3e0e2a2db60a47cd60f252df2a0e6462254e4e7074",
+  "archive": {
+    "all_artifact_API_ZIP_SHA256_and_CRC_verified": true,
+    "any_other_source_or_B_CI_evidence_reused": false,
+    "no_app_lease_publish_live_financial_or_provider_action": true,
+    "no_test_rerun_CI_dispatch_cancel_timeout_guard_source_or_Git_change": true,
+    "only_GET_requests": true,
+    "original_attempt": 1,
+    "raw_API_job_logs_JUnit_originals_retained": true
+  },
+  "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "benchmark_artifacts": [
+    {
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read-benchmark.json",
+      "qualification": "Original isolated Mongo/ASGI test evidence; not production/browser latency.",
+      "sha256": "5d9912f001aea1054141cb04b5dddd098678009fc82b357e62ad4447542c1ddc",
+      "values": {
+        "cold_home_ms": 2017.235219999975,
+        "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+        "first_useful_target_met": false,
+        "health_equivalent_target_met": true,
+        "home_ready_p95_ms": 12.066582999977982,
+        "ready_target_met": true,
+        "staff_bootstrap_target_met": true
+      }
+    },
+    {
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-register-benchmark.json",
+      "qualification": "Original isolated Mongo/ASGI test evidence; not production/browser latency.",
+      "sha256": "48624b73bffb1c66971a295635490b1d89831683beee81d2a13044a899ccdfdd",
+      "values": {
+        "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing",
+        "financial_results_equal": true,
+        "ready_p95_ms": 12.753046999932849,
+        "report_reduction_fraction": 0.95,
+        "source_unchanged": true
+      }
+    }
+  ],
+  "browser": {
+    "all_PASS_and_errors_empty": true,
+    "all_source_hashes_match": true,
+    "all_synthetic_only": true,
+    "details": "ANALYSIS-LATEST.json",
+    "manifest_entries": 128,
+    "scenario_counts": [
+      14,
+      14,
+      8
+    ],
+    "unique_exact_Git_source_files": 120
+  },
+  "failed_or_skipped_test_instances": [],
+  "final_global_check_snapshot": {
+    "CodeQL_aggregate": [
+      {
+        "check_id": 161204713130,
+        "count": 0,
+        "items": []
+      }
+    ],
+    "PR": 2589,
+    "all_ten_original_workflows_terminal": true,
+    "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "check_count": 27,
+    "check_counts": {
+      "cancelled": 0,
+      "failure": 0,
+      "skipped": 6,
+      "success": 21
+    },
+    "checks": [
+      {
+        "app": "github-actions",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161204904439",
+        "id": 161204904439,
+        "name": "Emergent manual redeploy required"
+      },
+      {
+        "app": "github-advanced-security",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/runs/161204713130",
+        "id": 161204713130,
+        "name": "CodeQL"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161204160196",
+        "id": 161204160196,
+        "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161204160133",
+        "id": 161204160133,
+        "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862/job/161203810117",
+        "id": 161203810117,
+        "name": "Publication backend and existing write guards"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862/job/161203809016",
+        "id": 161203809016,
+        "name": "Publication frontend and existing media flow"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885/job/161203791739",
+        "id": 161203791739,
+        "name": "Backend settings and zero-write regressions"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885/job/161203791231",
+        "id": 161203791231,
+        "name": "Frontend Snapchat settings tests and build"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896836/job/161203681787",
+        "id": 161203681787,
+        "name": "reviewed-candidate"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896856/job/161203680767",
+        "id": 161203680767,
+        "name": "Frontend dependency and CSP checks"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896828/job/161203680669",
+        "id": 161203680669,
+        "name": "G47 real Mongo purchase, payment, opening and component lifecycle"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896856/job/161203680418",
+        "id": 161203680418,
+        "name": "Backend security contracts"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203680306",
+        "id": 161203680306,
+        "name": "Host Node 20.20.2 engine and dispatcher contract"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203680264",
+        "id": 161203680264,
+        "name": "Host Node 24.19.0 engine and dispatcher contract"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203680219",
+        "id": 161203680219,
+        "name": "Operational Balance Backend"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203680171",
+        "id": 161203680171,
+        "name": "Backend preflight"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203680154",
+        "id": 161203680154,
+        "name": "Canonical worker excludes operational balance jobs"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203680137",
+        "id": 161203680137,
+        "name": "Operational Balance Frontend"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896828/job/161203680085",
+        "id": 161203680085,
+        "name": "G47 purchase and receiving UI tests and build"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885/job/161203680071",
+        "id": 161203680071,
+        "name": "Fail-closed settings and multi-account scope guard"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896823/job/161203680040",
+        "id": 161203680040,
+        "name": "CodeQL (python)"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896937/job/161203679948",
+        "id": 161203679948,
+        "name": "Stock eligibility, reservation and consumption on isolated Mongo"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862/job/161203679939",
+        "id": 161203679939,
+        "name": "scope"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896899/job/161203679882",
+        "id": 161203679882,
+        "name": "backend-unit"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203679878",
+        "id": 161203679878,
+        "name": "Operational balances browser, mobile and visibility acceptance"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203679838",
+        "id": 161203679838,
+        "name": "Frontend build"
+      },
+      {
+        "app": "github-actions",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896823/job/161203679749",
+        "id": 161203679749,
+        "name": "CodeQL (javascript-typescript)"
+      }
+    ],
+    "head_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+    "not_complete_admin_protection_or_publication_acceptance": true,
+    "only_GET_requests": true,
+    "original_attempt": 1,
+    "production_fresh_equals_M": true,
+    "recorded_at": "2026-12-27T16:15:03.531657+00:00",
+    "remote_B_and_tree_parent_match": true,
+    "required_four_success": true,
+    "snapshot_dir": "global\\20261227T161453136250Z",
+    "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "workflow_counts": {
+      "cancelled": 0,
+      "failure": 0,
+      "skipped": 1,
+      "success": 9
+    }
+  },
+  "first_transport_failures": {
+    "GET_only_resource_retrievals_recovered": "See immutable STATE snapshots and partial/error bytes. No original CI job was rerun or cancelled; CI25/45min limits unchanged.",
+    "first_receipt": "FIRST-TRANSPORT-FAILURES.json",
+    "original_errors_retained": true
+  },
+  "fresh_artifact_B_merge_identity_files": [
+    {
+      "exact_B_or_tree_equal_merge": true,
+      "path": "runs\\52132896833\\artifacts\\17985187706\\members\\git-source.txt",
+      "sha256": "35a8d1323f2ecdb8b89dc67674715bd1e5c2d5947c1d568eba370534aa9d82d1",
+      "values": [
+        "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+      ]
+    },
+    {
+      "exact_B_or_tree_equal_merge": true,
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-source-sha.txt",
+      "sha256": "6fe22aa1ebf78975303075f3cadf40cba4bbfda000c6d2e632c3cf984f510742",
+      "values": [
+        "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+      ]
+    },
+    {
+      "exact_B_or_tree_equal_merge": true,
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-source-tree.txt",
+      "sha256": "c7db918a7fb7c59bca9e211a79b31b6c8d9165313a5b3564b469d68ab4383d81",
+      "values": [
+        "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+      ]
+    },
+    {
+      "exact_B_or_tree_equal_merge": true,
+      "path": "runs\\52132896833\\artifacts\\17985766642\\members\\operational-worker-source.txt",
+      "sha256": "35a8d1323f2ecdb8b89dc67674715bd1e5c2d5947c1d568eba370534aa9d82d1",
+      "values": [
+        "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+      ]
+    }
+  ],
+  "fresh_lean_Backend_NumPy246_install_observed": {
+    "log": "runs\\52132896833\\logs\\161203680219.log",
+    "observed": true,
+    "qualification": "Original job installation log and both real cold-import child cases; no extra probe.",
+    "raw_log_sha256": "f5f7c213bb16c628c46f0706c85aa82c5c5cae767042e95c34bb6a21f1736bfd",
+    "source_pin": "numpy==2.4.6"
+  },
+  "full_report_binding_module_counts": {
+    "eligibility-backend.xml": 17,
+    "operational-backend.xml": 17
+  },
+  "full_report_binding_module_instances": [
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_configured_summary_is_exact_original_UI_spec_and_read_only",
+      "outcome": "pass",
+      "time": "0.126",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[disabled]",
+      "outcome": "pass",
+      "time": "0.126",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[staff_with_owner_flag]",
+      "outcome": "pass",
+      "time": "0.126",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[deleted]",
+      "outcome": "pass",
+      "time": "0.126",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[revoked_binding]",
+      "outcome": "pass",
+      "time": "0.131",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[inactive_source]",
+      "outcome": "pass",
+      "time": "0.125",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_start]",
+      "outcome": "pass",
+      "time": "0.124",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_asof]",
+      "outcome": "pass",
+      "time": "0.125",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[float_revision]",
+      "outcome": "pass",
+      "time": "0.128",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_unbound_and_exact_bound_http_views_share_one_actual_job_and_identical_money[summary]",
+      "outcome": "pass",
+      "time": "0.790",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_unbound_and_exact_bound_http_views_share_one_actual_job_and_identical_money[providers]",
+      "outcome": "pass",
+      "time": "0.773",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_unbound_and_exact_bound_http_views_share_one_actual_job_and_identical_money[couriers]",
+      "outcome": "pass",
+      "time": "1.169",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_partial_stale_and_foreign_anchors_reject_before_job_admission_and_forecast_stays_explicit",
+      "outcome": "pass",
+      "time": "0.762",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_distinct_views_owners_permissions_and_source_changes_cannot_reuse_ready_content",
+      "outcome": "pass",
+      "time": "1.262",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_incomplete_source_anchors_remain_unbound_without_invented_values[draft-None-None]",
+      "outcome": "pass",
+      "time": "0.713",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_incomplete_source_anchors_remain_unbound_without_invented_values[active-2030-04-01T00:00:00+00:00-None]",
+      "outcome": "pass",
+      "time": "0.686",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "backend.tests.test_operational_balance_report_demand_binding::test_all_report_views_keep_exact_scope_and_do_not_mutate_callers_filters",
+      "outcome": "pass",
+      "time": "0.135",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_configured_summary_is_exact_original_UI_spec_and_read_only",
+      "outcome": "pass",
+      "time": "0.119",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[disabled]",
+      "outcome": "pass",
+      "time": "0.121",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[staff_with_owner_flag]",
+      "outcome": "pass",
+      "time": "0.121",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[deleted]",
+      "outcome": "pass",
+      "time": "0.120",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[revoked_binding]",
+      "outcome": "pass",
+      "time": "0.132",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[inactive_source]",
+      "outcome": "pass",
+      "time": "0.120",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_start]",
+      "outcome": "pass",
+      "time": "0.120",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_asof]",
+      "outcome": "pass",
+      "time": "0.123",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[float_revision]",
+      "outcome": "pass",
+      "time": "0.120",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_unbound_and_exact_bound_http_views_share_one_actual_job_and_identical_money[summary]",
+      "outcome": "pass",
+      "time": "0.491",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_unbound_and_exact_bound_http_views_share_one_actual_job_and_identical_money[providers]",
+      "outcome": "pass",
+      "time": "0.494",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_unbound_and_exact_bound_http_views_share_one_actual_job_and_identical_money[couriers]",
+      "outcome": "pass",
+      "time": "0.988",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_partial_stale_and_foreign_anchors_reject_before_job_admission_and_forecast_stays_explicit",
+      "outcome": "pass",
+      "time": "0.462",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_distinct_views_owners_permissions_and_source_changes_cannot_reuse_ready_content",
+      "outcome": "pass",
+      "time": "1.052",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_incomplete_source_anchors_remain_unbound_without_invented_values[draft-None-None]",
+      "outcome": "pass",
+      "time": "0.437",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_incomplete_source_anchors_remain_unbound_without_invented_values[active-2030-04-01T00:00:00+00:00-None]",
+      "outcome": "pass",
+      "time": "0.427",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    },
+    {
+      "id": "tests.test_operational_balance_report_demand_binding::test_all_report_views_keep_exact_scope_and_do_not_mutate_callers_filters",
+      "outcome": "pass",
+      "time": "0.128",
+      "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+    }
+  ],
+  "git_blob_count_definitions": {
+    "A_candidate_batch_union_unique": 3621,
+    "A_current_manifest_rows": 3631,
+    "A_current_unique_blob_refs": 3620,
+    "B_current_unique_blob_refs": 3620,
+    "conclusion": "Different counting domains only. A checker hashes union of all frontend/backend/control projections at both M and A for delta verification (lines239-240), while B readiness checker hashes current source-record blobs only.",
+    "current_critical_protocol_blob_is_in_3620": true,
+    "current_refs_match_exact_A_intent": true,
+    "evidence": [
+      {
+        "lines": [
+          239,
+          240,
+          246
+        ],
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-guard-f8-candidate-byte-review-20261227\\release_checks\\review_candidate_bytes.py",
+        "sha256": "0b8001061cbbbaed154f3f84999f5680ce35705ee9fa18758fdecfeec843d4d8"
+      },
+      {
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-guard-f8-candidate-byte-review-20261227\\release_checks\\ALL-MANIFEST-RECORDS-VERIFIED.json",
+        "sha256": "769aaa10afa8768b4bf84b6b2394076a08dd4a50ce22542e29d723e440505403"
+      },
+      {
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-ed3a153-20261227\\release_checks\\analyze_readiness.py",
+        "sha256": "6bb5f74b139cf5bedfe9dea5c98578be6ff5d7e77ad9a99f8c27e7cff0d84041"
+      }
+    ],
+    "extra_M_only_blob": {
+      "bytes": 60839,
+      "copied_immutable_source_contract": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-283-candidate-byte-review-20261227\\release_checks\\native-contracts\\01-release_protocol_v5.py.txt",
+      "git_blob": "a68993d04a654c4fea62f0bf15b61620946b8080",
+      "native_contract_proof": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-283-candidate-byte-review-20261227\\release_checks\\NATIVE-SCHEMA-SOURCE-PROOF.json",
+      "path": "backend/release_protocol_v5.py",
+      "reason": "Only runtime-scope modified path in M\u2192f8; test_release_identity.py is excluded by the native backend projection. Frontend/control scopes unchanged.",
+      "sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef"
+    },
+    "not_the_inherited_financial_intent_blob": true,
+    "question": "A candidate batch3621 versus B current-source batch3620, both3631manifestrecords",
+    "scope": "Read existing artifact JSON and checker text only; no Git/network/test/loader/build/checker rerun and no modification to either frozen subset."
+  },
+  "global_vs_Actions_job_count_definition": "Global checks include the separate CodeQL aggregate; workflow-run job totals exclude that aggregate.",
+  "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "intent_raw_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "intent_unchanged_from_base": false,
+  "job_totals": {
+    "cancelled": 0,
+    "failure": 0,
+    "skipped": 6,
+    "success": 20,
+    "timed_out": 0
+  },
+  "limitations": [
+    "Conditional skipped jobs are not claimed as executed tests.",
+    "Counts are per original suite and can overlap across workflows; no invented global unique-case count.",
+    "Fresh B Linux CI does not rewrite the local Windows loader FAIL0666 or any older immutable source/CI evidence.",
+    "This report does not authorize candidate/intent creation, merge, deployment, or production writes.",
+    "Original first-useful performance target was missed at cold2017.23522ms; ready/health/staff targets passed. Do not relabel that target as met or infer a regression/cause from this observation alone."
+  ],
+  "native_test_deselections": [
+    {
+      "job": 161203680418,
+      "run": 52132896856,
+      "summary": "2026-12-27T15:51:01.4651896Z 88 passed, 1 deselected, 6 warnings in 8.48s"
+    }
+  ],
+  "net_changed_paths": 3,
+  "original_Windows_loader": {
+    "construction_report_sha256": "159763cb55a5942856d5b8a9c81a3f0fc11d1dc5ae3225a2d76eedceafe6cc0c",
+    "not_repeated": true,
+    "outcome": "FAIL_PRESERVED_NOT_WAIVED",
+    "reason": "Windows frontend/.env stat0666"
+  },
+  "original_conditional_skip_proof": {
+    "direct_publication": {
+      "actual_source_diff_paths": 3,
+      "native_predicate": "needs.scope.outputs.applicable == 'true'",
+      "watched_count": 13,
+      "watched_intersection": []
+    },
+    "settings": {
+      "native_predicate": "needs.scope-guard.outputs.run_tests == 'true'",
+      "source_profile_note": "The B release branch has no exact AMASI profile registration; no settings-owned file changed. Original scope job emitted the dedicated-suite-not-applicable message. Conditional jobs were not claimed as tested."
+    }
+  },
+  "original_gate_steps": [
+    {
+      "job": 161203680085,
+      "run": 52132896828,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:50:52Z",
+          "conclusion": "success",
+          "name": "Require executed UI tests with no skips",
+          "number": 8,
+          "started_at": "2026-12-27T15:50:52Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203680669,
+      "run": 52132896828,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:51:14Z",
+          "conclusion": "success",
+          "name": "Require Salla projection transactions to execute without skips",
+          "number": 8,
+          "started_at": "2026-12-27T15:51:14Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:54:17Z",
+          "conclusion": "success",
+          "name": "Run all G47 acceptance suites with real transactions",
+          "number": 10,
+          "started_at": "2026-12-27T15:51:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:55:49Z",
+          "conclusion": "success",
+          "name": "Require executed supplier bundle transactions without skips",
+          "number": 13,
+          "started_at": "2026-12-27T15:55:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:55:50Z",
+          "conclusion": "success",
+          "name": "Require native inventory transactions and permission tests without skips",
+          "number": 15,
+          "started_at": "2026-12-27T15:55:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:55:51Z",
+          "conclusion": "success",
+          "name": "Require executed passing tests with no skips",
+          "number": 17,
+          "started_at": "2026-12-27T15:55:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:56:29Z",
+          "conclusion": "success",
+          "name": "Run unified bundle cost and historical reporting acceptance",
+          "number": 19,
+          "started_at": "2026-12-27T15:55:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:56:29Z",
+          "conclusion": "success",
+          "name": "Require executed cost acceptance and real Mongo tests without skips",
+          "number": 20,
+          "started_at": "2026-12-27T15:56:29Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203679838,
+      "run": 52132896830,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:50:34Z",
+          "conclusion": "success",
+          "name": "Test governed frontend build contract",
+          "number": 7,
+          "started_at": "2026-12-27T15:50:32Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203680137,
+      "run": 52132896833,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:51:32Z",
+          "conclusion": "success",
+          "name": "Run operational Web contracts",
+          "number": 6,
+          "started_at": "2026-12-27T15:50:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:51:32Z",
+          "conclusion": "success",
+          "name": "Reject missing or skipped tests",
+          "number": 7,
+          "started_at": "2026-12-27T15:51:32Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203680219,
+      "run": 52132896833,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T16:12:27Z",
+          "conclusion": "success",
+          "name": "Run operational contracts",
+          "number": 7,
+          "started_at": "2026-12-27T15:50:22Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T16:13:46Z",
+          "conclusion": "success",
+          "name": "Run durable demand-read store, child, HTTP and builder contracts",
+          "number": 8,
+          "started_at": "2026-12-27T16:12:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T16:13:47Z",
+          "conclusion": "success",
+          "name": "Preserve shipping summary and calculator contracts",
+          "number": 9,
+          "started_at": "2026-12-27T16:13:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T16:13:47Z",
+          "conclusion": "success",
+          "name": "Reject missing or skipped tests",
+          "number": 10,
+          "started_at": "2026-12-27T16:13:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T16:13:47Z",
+          "conclusion": "success",
+          "name": "Reject missing, skipped or failed demand-read acceptance",
+          "number": 11,
+          "started_at": "2026-12-27T16:13:47Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203680418,
+      "run": 52132896856,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:51:03Z",
+          "conclusion": "success",
+          "name": "Verify governed frontend toolchain bootstrap contracts",
+          "number": 9,
+          "started_at": "2026-12-27T15:51:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:51:09Z",
+          "conclusion": "success",
+          "name": "Run security contracts",
+          "number": 10,
+          "started_at": "2026-12-27T15:51:03Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203680767,
+      "run": 52132896856,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:50:33Z",
+          "conclusion": "success",
+          "name": "Verify strict audit and local security backport contracts",
+          "number": 7,
+          "started_at": "2026-12-27T15:50:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:53:51Z",
+          "conclusion": "success",
+          "name": "Reject vulnerable spreadsheet runtime",
+          "number": 11,
+          "started_at": "2026-12-27T15:53:51Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203680071,
+      "run": 52132896885,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T15:50:02Z",
+          "conclusion": "success",
+          "name": "Reject changes outside the approved settings and multi-account surfaces",
+          "number": 3,
+          "started_at": "2026-12-27T15:50:02Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": 161203679948,
+      "run": 52132896937,
+      "steps": [
+        {
+          "completed_at": "2026-12-27T16:03:46Z",
+          "conclusion": "success",
+          "name": "Run all Eligibility acceptance suites with real transactions",
+          "number": 7,
+          "started_at": "2026-12-27T15:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T16:03:46Z",
+          "conclusion": "success",
+          "name": "Require executed passing tests with no skips",
+          "number": 8,
+          "started_at": "2026-12-27T16:03:46Z",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "performance_qualification": "Original CI hard gates succeeded; every target=false remains false. No threshold change, benchmark rerun or cause attribution.",
+  "performance_targets_missed": [
+    {
+      "cold_home_ms": 2017.235219999975,
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read-benchmark.json",
+      "target": "first_useful_target_met",
+      "value": false
+    }
+  ],
+  "recorded_utc": "2026-12-27T16:17:25.720106+00:00",
+  "runs": [
+    {
+      "artifacts": [],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+            "raw_log_bytes": 792079,
+            "raw_log_sha256": "9ad2fc63cd0a5405b4d6f139fed9a689384dcde0e75a7aec6be9e9529859b713",
+            "source_binding": "synthetic_merge_tree_equal",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:52:34Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896823/job/161203679749",
+          "id": 161203679749,
+          "name": "CodeQL (javascript-typescript)",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+            "raw_log_bytes": 938203,
+            "raw_log_sha256": "4aeb4f0738513e1ab52865c9b4dd90aaa5946f5819be2f02629f899a7eee7088",
+            "source_binding": "synthetic_merge_tree_equal",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:58:31Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896823/job/161203680040",
+          "id": 161203680040,
+          "name": "CodeQL (python)",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": []
+        }
+      ],
+      "role": "codeql",
+      "run_id": 52132896823,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896823"
+    },
+    {
+      "artifacts": [
+        {
+          "API_digest": "sha256:1fb8698f00b5f51c3e48c06c74a471b5ebd644ac7c39557998d50c2108a70851",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 8642,
+          "ZIP_sha256": "1fb8698f00b5f51c3e48c06c74a471b5ebd644ac7c39557998d50c2108a70851",
+          "id": 17985905892,
+          "member_count": 1,
+          "name": "g47-backend-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        },
+        {
+          "API_digest": "sha256:423c32a6a69f5a3fbedcb4a86e3922c9b944df2777e0dc631609a65f5df0fc2b",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 10022,
+          "ZIP_sha256": "423c32a6a69f5a3fbedcb4a86e3922c9b944df2777e0dc631609a65f5df0fc2b",
+          "id": 17985552329,
+          "member_count": 1,
+          "name": "g47-order-cost-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        },
+        {
+          "API_digest": "sha256:ebe149183ad7ff9151a327f2a6afb0f7c0afbf85bd7d96b085b3f3ce10c78d99",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 2190,
+          "ZIP_sha256": "ebe149183ad7ff9151a327f2a6afb0f7c0afbf85bd7d96b085b3f3ce10c78d99",
+          "id": 17985477457,
+          "member_count": 1,
+          "name": "native-inventory-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        },
+        {
+          "API_digest": "sha256:5e24b3d14a35812d6aa6f90a0262beaacc839e2c85928c2a23a7a64c61df591a",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 6270,
+          "ZIP_sha256": "5e24b3d14a35812d6aa6f90a0262beaacc839e2c85928c2a23a7a64c61df591a",
+          "id": 17985318585,
+          "member_count": 1,
+          "name": "salla-products-projection-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        },
+        {
+          "API_digest": "sha256:1c553122ce94c172f97710678ef1aa8951b69ddc7502fca0408d659d48bea03b",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 8287,
+          "ZIP_sha256": "1c553122ce94c172f97710678ef1aa8951b69ddc7502fca0408d659d48bea03b",
+          "id": 17984944926,
+          "member_count": 1,
+          "name": "g47-frontend-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        },
+        {
+          "API_digest": "sha256:7ae4a12bcc5f2efbb91e0b9f3c3a94efc9f81393683a9f607c49e294344bee51",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 2399,
+          "ZIP_sha256": "7ae4a12bcc5f2efbb91e0b9f3c3a94efc9f81393683a9f607c49e294344bee51",
+          "id": 17984809477,
+          "member_count": 1,
+          "name": "supplier-bundle-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        }
+      ],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 86092,
+            "raw_log_sha256": "9f04839f2c7a71948998557a56de8c0601947b08842f656f5bf4e20a6aecfdd3",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:51:22Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896828/job/161203680085",
+          "id": 161203680085,
+          "name": "G47 purchase and receiving UI tests and build",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:50:52.7419049Z Test Suites: 18 passed, 18 total",
+            "2026-12-27T15:50:52.7419730Z Tests:       241 passed, 241 total",
+            "2026-12-27T15:50:52.9228021Z G47 UI: 241 passed, zero skips",
+            "2026-12-27T15:51:12.1568354Z Test Suites: 22 passed, 22 total",
+            "2026-12-27T15:51:12.1568954Z Tests:       337 passed, 337 total"
+          ]
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 90493,
+            "raw_log_sha256": "57d2fab5167fa8944366fb5a649f524ceac206dca47e9387da5972c2ef02e602",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:56:33Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896828/job/161203680669",
+          "id": 161203680669,
+          "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:55Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:51:13.4193087Z 262 passed, 2 warnings, 98 subtests passed in 47.45s",
+            "2026-12-27T15:54:14.0805448Z 359 passed, 5 warnings, 127 subtests passed in 175.33s (0:02:55)",
+            "2026-12-27T15:54:44.9745995Z 68 passed in 26.86s",
+            "2026-12-27T15:55:49.0782436Z 120 passed, 74 warnings in 62.78s (0:01:02)",
+            "2026-12-27T15:56:29.3684799Z 436 passed, 7 warnings in 35.83s"
+          ]
+        }
+      ],
+      "role": "g47",
+      "run_id": 52132896828,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896828"
+    },
+    {
+      "artifacts": [
+        {
+          "API_digest": "sha256:6dd5ad8bf8cb0a6ddd8a22b111ae3dd04caa878fc9b524c7c6a5900424885e7b",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 65131,
+          "ZIP_sha256": "6dd5ad8bf8cb0a6ddd8a22b111ae3dd04caa878fc9b524c7c6a5900424885e7b",
+          "id": 17985795475,
+          "member_count": 4,
+          "name": "release-v5-clean-clone-evidence-host-24.19.0"
+        },
+        {
+          "API_digest": "sha256:c80ab9f8ed1700ecb7ba228c0723b1c726b8c9bf7066bf78ac322f380a68884e",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 65135,
+          "ZIP_sha256": "c80ab9f8ed1700ecb7ba228c0723b1c726b8c9bf7066bf78ac322f380a68884e",
+          "id": 17985256926,
+          "member_count": 4,
+          "name": "release-v5-clean-clone-evidence-host-20.20.2"
+        },
+        {
+          "API_digest": "sha256:92530c707e4046fc49382b9456c7365c9be18336dcf203cc2d7c909dec90293b",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 4092553,
+          "ZIP_sha256": "92530c707e4046fc49382b9456c7365c9be18336dcf203cc2d7c909dec90293b",
+          "id": 17985002559,
+          "member_count": 2,
+          "name": "release-v5-generated-outputs-host-20.20.2"
+        },
+        {
+          "API_digest": "sha256:7d84412764083dacefa1fceea2bbd87f4dc019fc70278f7ea0ca211a6cbda12a",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 4092969,
+          "ZIP_sha256": "7d84412764083dacefa1fceea2bbd87f4dc019fc70278f7ea0ca211a6cbda12a",
+          "id": 17984504121,
+          "member_count": 2,
+          "name": "release-v5-generated-outputs-host-24.19.0"
+        }
+      ],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 881356,
+            "raw_log_sha256": "a7eff3b72f21b01a32985ea4708e2584256f65863fe43a52601d3dc3efa4fd80",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:51:00Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203679838",
+          "id": 161203679838,
+          "name": "Frontend build",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:55Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 16792,
+            "raw_log_sha256": "6721f17d8ffd71353ed86d4e63c017d94caaea692a845b4d731e55d61fce46b8",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:50:17Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203680171",
+          "id": 161203680171,
+          "name": "Backend preflight",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 17954,
+            "raw_log_sha256": "a2704b96abd85d73d9076ec264742b08b5db7e2e3add4a68ebf9e7f8e9f20e27",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:50:10Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203680264",
+          "id": 161203680264,
+          "name": "Host Node 24.19.0 engine and dispatcher contract",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 20194,
+            "raw_log_sha256": "3d7fc7c8a3be233ffbd6feec7b7456b3f976058cc85818a9ff341ef5d07ce7e2",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:50:08Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161203680306",
+          "id": 161203680306,
+          "name": "Host Node 20.20.2 engine and dispatcher contract",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:55Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 1150443,
+            "raw_log_sha256": "dd72322d0e82bc82ba485570de1944f579cdec6ddbe33499417fb75be935166b",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:52:51Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161204160133",
+          "id": 161204160133,
+          "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:51:05Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 1150082,
+            "raw_log_sha256": "294d2eb5bd07c0848832a15c3164c761f8ca4f8a83d66542c4f73a94f98ab1ac",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:52:54Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161204160196",
+          "id": 161204160196,
+          "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:51:05Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "completed_at": "2026-12-27T15:52:54Z",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830/job/161204904439",
+          "id": 161204904439,
+          "name": "Emergent manual redeploy required",
+          "started_at": "2026-12-27T15:52:54Z",
+          "status": "completed"
+        }
+      ],
+      "role": "readiness",
+      "run_id": 52132896830,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896830"
+    },
+    {
+      "artifacts": [
+        {
+          "API_digest": "sha256:2090d17f01be0b29d0a0d53769447ebbaef19cf829216ff3bd35f377da956c93",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 1305364,
+          "ZIP_sha256": "2090d17f01be0b29d0a0d53769447ebbaef19cf829216ff3bd35f377da956c93",
+          "id": 17985850512,
+          "member_count": 12,
+          "name": "inventory-purchase-browser-results"
+        },
+        {
+          "API_digest": "sha256:d3f199f75676987b64287aacf465d24326b793f2434f12b31046900db7e9ae33",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 745,
+          "ZIP_sha256": "d3f199f75676987b64287aacf465d24326b793f2434f12b31046900db7e9ae33",
+          "id": 17985766642,
+          "member_count": 2,
+          "name": "operational-worker-results"
+        },
+        {
+          "API_digest": "sha256:0b847a18551af4c968d963a64c1c0ada341c41f78b53e4e8eb4e683aa7319f06",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 1200645,
+          "ZIP_sha256": "0b847a18551af4c968d963a64c1c0ada341c41f78b53e4e8eb4e683aa7319f06",
+          "id": 17985667127,
+          "member_count": 16,
+          "name": "simple-balances-browser-results"
+        },
+        {
+          "API_digest": "sha256:1bdb9aa5b0149497fb304ab1d3612edca95c7877f394e3680029a102a3c4a51b",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 177981,
+          "ZIP_sha256": "1bdb9aa5b0149497fb304ab1d3612edca95c7877f394e3680029a102a3c4a51b",
+          "id": 17985564183,
+          "member_count": 6,
+          "name": "operational-backend-results"
+        },
+        {
+          "API_digest": "sha256:7e2736d4dbec224b90bca20f3e59e6762c5137b8432fc7845ecaaee44517b3c9",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 64820,
+          "ZIP_sha256": "7e2736d4dbec224b90bca20f3e59e6762c5137b8432fc7845ecaaee44517b3c9",
+          "id": 17985392487,
+          "member_count": 1,
+          "name": "operational-frontend-results"
+        },
+        {
+          "API_digest": "sha256:47994753f26f6dfa9b6748c963f5cf33e8f98f07a71ec916ad16ac98ec4acfa4",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 752721,
+          "ZIP_sha256": "47994753f26f6dfa9b6748c963f5cf33e8f98f07a71ec916ad16ac98ec4acfa4",
+          "id": 17985187706,
+          "member_count": 12,
+          "name": "operational-balances-browser-results"
+        }
+      ],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 100077,
+            "raw_log_sha256": "005da693058c8442be264724aa7f094ca09ea940167fd5f869a5885ecb25dc1c",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:52:16Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203679878",
+          "id": 161203679878,
+          "name": "Operational balances browser, mobile and visibility acceptance",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:55Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 47309,
+            "raw_log_sha256": "3ce37fe9bafb8360aaf9e596b4386b35b6eeeadb7d6692c503352eedb59f1d30",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:51:35Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203680137",
+          "id": 161203680137,
+          "name": "Operational Balance Frontend",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:51:32.3071364Z Test Suites: 126 passed, 126 total",
+            "2026-12-27T15:51:32.3071774Z Tests:       2016 passed, 2016 total"
+          ]
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 109390,
+            "raw_log_sha256": "319b5bf833baf3599ef943d9653b2fa7259db3fc5f03e812e817eac9fb887733",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:51:25Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203680154",
+          "id": 161203680154,
+          "name": "Canonical worker excludes operational balance jobs",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:50Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:51:22.5323255Z 4 passed in 23.84s"
+          ]
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 108130,
+            "raw_log_sha256": "f5f7c213bb16c628c46f0706c85aa82c5c5cae767042e95c34bb6a21f1736bfd",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T16:13:50Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833/job/161203680219",
+          "id": 161203680219,
+          "name": "Operational Balance Backend",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T16:12:25.6006544Z 9641 passed, 13 warnings, 151 subtests passed in 1320.93s (0:22:00)",
+            "2026-12-27T16:13:45.8668186Z 115 passed, 5 warnings in 77.96s (0:01:17)",
+            "2026-12-27T16:13:47.5265202Z 16 passed, 18 subtests passed in 0.71s"
+          ]
+        }
+      ],
+      "role": "operational",
+      "run_id": 52132896833,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896833"
+    },
+    {
+      "artifacts": [],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "skipped",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "completed_at": "2026-12-27T15:49:48Z",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896836/job/161203681787",
+          "id": 161203681787,
+          "name": "reviewed-candidate",
+          "started_at": "2026-12-27T15:49:48Z",
+          "status": "completed"
+        }
+      ],
+      "role": "creator",
+      "run_id": 52132896836,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896836"
+    },
+    {
+      "artifacts": [],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 110359,
+            "raw_log_sha256": "1008ae70fff2e23be6a54254bdb3573872073293522e58bd20aadc26c09bc5fb",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:51:33Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896856/job/161203680418",
+          "id": 161203680418,
+          "name": "Backend security contracts",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:55Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:51:01.4651896Z 88 passed, 1 deselected, 6 warnings in 8.48s",
+            "2026-12-27T15:51:09.2584734Z 83 passed, 1 warning in 4.56s",
+            "2026-12-27T15:51:28.0488531Z 216 passed, 214 warnings, 29 subtests passed in 18.09s",
+            "2026-12-27T15:51:30.9634482Z 57 passed in 2.23s"
+          ]
+        },
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 872603,
+            "raw_log_sha256": "34f51b75f15020290c427523c1915435ddd5b9ae497ae16d4e9f218dcb5ea666",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:54:10Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896856/job/161203680767",
+          "id": 161203680767,
+          "name": "Frontend dependency and CSP checks",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:53:50.5309046Z Test Suites: 515 passed, 515 total",
+            "2026-12-27T15:53:50.5309659Z Tests:       6002 passed, 6002 total"
+          ]
+        }
+      ],
+      "role": "security",
+      "run_id": 52132896856,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896856"
+    },
+    {
+      "artifacts": [],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+            "raw_log_bytes": 485104,
+            "raw_log_sha256": "11267669146a2f2014cbe414d1f51c49760d051123fa188b8db9dae5d1095b41",
+            "source_binding": "synthetic_merge_tree_equal",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:50:07Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862/job/161203679939",
+          "id": 161203679939,
+          "name": "scope",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "completed_at": "2026-12-27T15:50:07Z",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862/job/161203809016",
+          "id": 161203809016,
+          "name": "Publication frontend and existing media flow",
+          "started_at": "2026-12-27T15:50:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:50:07Z",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862/job/161203810117",
+          "id": 161203810117,
+          "name": "Publication backend and existing write guards",
+          "started_at": "2026-12-27T15:50:08Z",
+          "status": "completed"
+        }
+      ],
+      "role": "direct_publication",
+      "run_id": 52132896862,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896862"
+    },
+    {
+      "artifacts": [],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+            "raw_log_bytes": 512426,
+            "raw_log_sha256": "0bf0578f7255c8df8952f81a7e9d82a1eca7e0e680bc6d440cba79ea7086b556",
+            "source_binding": "synthetic_merge_tree_equal",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:50:05Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885/job/161203680071",
+          "id": 161203680071,
+          "name": "Fail-closed settings and multi-account scope guard",
+          "original_skip_reason_lines": [
+            "2026-12-27T15:50:02.5685446Z   echo \"No Snapchat settings-management files changed; this dedicated suite is not applicable.\"",
+            "2026-12-27T15:50:02.6224678Z No Snapchat settings-management files changed; this dedicated suite is not applicable."
+          ],
+          "started_at": "2026-12-27T15:49:53Z",
+          "status": "completed",
+          "summary_lines": []
+        },
+        {
+          "completed_at": "2026-12-27T15:50:05Z",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885/job/161203791231",
+          "id": 161203791231,
+          "name": "Frontend Snapchat settings tests and build",
+          "started_at": "2026-12-27T15:50:05Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T15:50:05Z",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885/job/161203791739",
+          "id": 161203791739,
+          "name": "Backend settings and zero-write regressions",
+          "started_at": "2026-12-27T15:50:05Z",
+          "status": "completed"
+        }
+      ],
+      "role": "settings",
+      "run_id": 52132896885,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896885"
+    },
+    {
+      "artifacts": [
+        {
+          "API_digest": "sha256:108eec5d9b94011c1ee0bae4838b3f1b9f13cf0bb07143c30b6190a7a55dc3c1",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 595,
+          "ZIP_sha256": "108eec5d9b94011c1ee0bae4838b3f1b9f13cf0bb07143c30b6190a7a55dc3c1",
+          "id": 17985725425,
+          "member_count": 1,
+          "name": "qoyod-payment-freshness-log"
+        }
+      ],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+            "raw_log_bytes": 21396,
+            "raw_log_sha256": "97f013edf9841c2eea8c7b94ef2adede70f2d541ba8b07ca00825ac0e5152241",
+            "source_binding": "synthetic_merge_tree_equal",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T15:50:17Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896899/job/161203679882",
+          "id": 161203679882,
+          "name": "backend-unit",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:54Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T15:50:15.5579629Z 168 passed in 3.74s"
+          ]
+        }
+      ],
+      "role": "qoyod",
+      "run_id": 52132896899,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896899"
+    },
+    {
+      "artifacts": [
+        {
+          "API_digest": "sha256:80d65d05802b2e3885ccc0f5ba4907a65609517670249b551e0a2b6577c9a5f6",
+          "API_digest_verified": true,
+          "ZIP_CRC_verified": true,
+          "ZIP_bytes": 132244,
+          "ZIP_sha256": "80d65d05802b2e3885ccc0f5ba4907a65609517670249b551e0a2b6577c9a5f6",
+          "id": 17985593067,
+          "member_count": 1,
+          "name": "eligibility-backend-ed3a153165c37e3c2cb4b6812a8854880733bdee"
+        }
+      ],
+      "attempt": 1,
+      "collection_errors": [],
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+      "jobs": [
+        {
+          "checkout": {
+            "action_checkout_commit": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+            "raw_log_bytes": 65313,
+            "raw_log_sha256": "e91bc67ee90598121b416465f05d22855bacf6331a1ab2e73801b931c785f956",
+            "source_binding": "exact_source",
+            "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97"
+          },
+          "completed_at": "2026-12-27T16:03:49Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896937/job/161203679948",
+          "id": 161203679948,
+          "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+          "original_skip_reason_lines": [],
+          "started_at": "2026-12-27T15:49:53Z",
+          "status": "completed",
+          "summary_lines": [
+            "2026-12-27T16:03:44.1129382Z 7794 passed, 9 warnings, 97 subtests passed in 792.97s (0:13:12)"
+          ]
+        }
+      ],
+      "role": "eligibility",
+      "run_id": 52132896937,
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52132896937"
+    }
+  ],
+  "scope": "Ten original B workflows only; parent owns final B and publication acceptance. Independent Windows loader failure stays preserved.",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_to_B_only_intent": true,
+  "source_to_B_proof": "SOURCE-TO-B-PROOF.json",
+  "synthetic_merge": "93662d63c561d38741ee8ad53f0c96a5b4950500",
+  "synthetic_merge_parents": [
+    "2364c6186b9d7c78938e2db895b367c15964e496",
+    "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+  ],
+  "synthetic_merge_tree_equals_source": true,
+  "targeted_CI_fixture_dependency_regressions": {
+    "all_pass": true,
+    "cases": [
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_configured_summary_is_exact_original_UI_spec_and_read_only",
+        "outcome": "pass",
+        "time": "0.126",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[disabled]",
+        "outcome": "pass",
+        "time": "0.126",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[staff_with_owner_flag]",
+        "outcome": "pass",
+        "time": "0.126",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[deleted]",
+        "outcome": "pass",
+        "time": "0.126",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[revoked_binding]",
+        "outcome": "pass",
+        "time": "0.131",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[inactive_source]",
+        "outcome": "pass",
+        "time": "0.125",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_start]",
+        "outcome": "pass",
+        "time": "0.124",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_asof]",
+        "outcome": "pass",
+        "time": "0.125",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "backend.tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[float_revision]",
+        "outcome": "pass",
+        "time": "0.128",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml"
+      },
+      {
+        "contract": "two_cold_NumPy_cases",
+        "id": "backend.tests.test_demand_read_runner_lifecycle::test_cold_numpy_import_finishes_with_original_parent_pipe_open[main]",
+        "outcome": "pass",
+        "time": "0.221",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read.xml"
+      },
+      {
+        "contract": "two_cold_NumPy_cases",
+        "id": "backend.tests.test_demand_read_runner_lifecycle::test_cold_numpy_import_finishes_with_original_parent_pipe_open[thread]",
+        "outcome": "pass",
+        "time": "0.219",
+        "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_configured_summary_is_exact_original_UI_spec_and_read_only",
+        "outcome": "pass",
+        "time": "0.119",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[disabled]",
+        "outcome": "pass",
+        "time": "0.121",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[staff_with_owner_flag]",
+        "outcome": "pass",
+        "time": "0.121",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[deleted]",
+        "outcome": "pass",
+        "time": "0.120",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[revoked_binding]",
+        "outcome": "pass",
+        "time": "0.132",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[inactive_source]",
+        "outcome": "pass",
+        "time": "0.120",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_start]",
+        "outcome": "pass",
+        "time": "0.120",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[missing_asof]",
+        "outcome": "pass",
+        "time": "0.123",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      },
+      {
+        "contract": "nine_native_report_binding_cases",
+        "id": "tests.test_operational_balance_report_demand_binding::test_internal_summary_never_invents_owner_or_snapshot_grants[float_revision]",
+        "outcome": "pass",
+        "time": "0.120",
+        "xml": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml"
+      }
+    ],
+    "exact_expected_counts_match": true,
+    "summary": {
+      "nine_native_report_binding_cases": {
+        "instances": 18,
+        "outcomes": {
+          "error": 0,
+          "failure": 0,
+          "pass": 18,
+          "skipped": 0
+        }
+      },
+      "two_cold_NumPy_cases": {
+        "instances": 2,
+        "outcomes": {
+          "error": 0,
+          "failure": 0,
+          "pass": 2,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "two_exact_prior_Windows_baseline_cases_fresh_Linux": [
+    {
+      "id": "backend.tests.test_demand_read_store::test_immutable_ready_generation_survives_new_client_and_reads_one_indexed_page",
+      "outcome": "pass",
+      "time": "0.409",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read.xml"
+    },
+    {
+      "id": "backend.tests.test_demand_read_jobs::test_actual_assembly_child_reads_canonical_fixture_and_publishes_ready",
+      "outcome": "pass",
+      "time": "1.739",
+      "xml": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read.xml"
+    }
+  ],
+  "verdict": "QUALIFIED_ORIGINAL_B_CI_SUCCESS_WITH_PERFORMANCE_TARGET_MISS",
+  "workflow_totals": {
+    "cancelled": 0,
+    "failure": 0,
+    "skipped": 1,
+    "success": 9,
+    "timed_out": 0
+  }
+}

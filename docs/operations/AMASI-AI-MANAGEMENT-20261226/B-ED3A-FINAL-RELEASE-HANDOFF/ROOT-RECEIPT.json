@@ -1,0 +1,142 @@
+{
+  "recorded_utc": "2026-12-27T16:42:16.889714+00:00",
+  "state": "QUALIFIED_EXACT_B_TECHNICAL_ACCEPTANCE;READY_FOR_EXACT_OWNER_PUBLICATION_REQUEST_ONLY",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "head_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "tree_B": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
+  "PR_state": "Draft;open;unmerged",
+  "intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "runtime_identity": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "root_authenticated_original_CI": {
+    "members": 292,
+    "bytes": 44131816,
+    "manifest_sha256": "1f80a939a2b6fcf2ba058fab9741becca12d6b5a8cb03798804ad40609af6eb2"
+  },
+  "raw_CI_archive": {
+    "file": "original-complete-B-CI.zip",
+    "bytes": 31954001,
+    "sha256": "9a7b9f5bce906a10f5dfebb0c656d4c5c58078a5f37d78c3dfffedf3b8c27ed1",
+    "members": 293,
+    "CRC": "PASS"
+  },
+  "raw_independent_review_archive": {
+    "file": "independent-B-review-stages.zip",
+    "bytes": 98309,
+    "sha256": "994dded2fb1a98e36e097cba219cb7fca9044bcf6108923d508a46e2fe66847c",
+    "members": 21,
+    "CRC": "PASS"
+  },
+  "original_CI": "Attempt1 only:10workflows9SUCCESS+1originalconditionalSKIP;26Actionsjobs20SUCCESS+6originalconditionalSKIP;separateCodeQLaggregateSUCCESS=>27checks21SUCCESS+6SKIP;required4SUCCESS.",
+  "native_test_scope": "Original LinuxCPython3.11.18 Readiness163/5complete modules includes all31affected methods with0skips;nonverbose/no per-caseXML. Other suites overlap; parent/subtest and deselection qualifications retained.",
+  "root_independent_original_XML_parse": [
+    {
+      "path": "runs\\52132896828\\artifacts\\17984809477\\members\\supplier-bundle.xml",
+      "testcase_nodes": 120,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896828\\artifacts\\17985318585\\members\\salla-products-projection.xml",
+      "testcase_nodes": 262,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896828\\artifacts\\17985477457\\members\\native-inventory.xml",
+      "testcase_nodes": 68,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896828\\artifacts\\17985552329\\members\\g47-order-cost.xml",
+      "testcase_nodes": 436,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896828\\artifacts\\17985905892\\members\\g47-backend.xml",
+      "testcase_nodes": 359,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-backend.xml",
+      "testcase_nodes": 9641,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896833\\artifacts\\17985564183\\members\\operational-demand-read.xml",
+      "testcase_nodes": 115,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896833\\artifacts\\17985766642\\members\\operational-worker.xml",
+      "testcase_nodes": 4,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs\\52132896937\\artifacts\\17985593067\\members\\eligibility-backend.xml",
+      "testcase_nodes": 7794,
+      "outcomes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "unique_test_grand_total_computed": false,
+  "actual_B_package_proof": "Both actualHost20.20.2/24.19.0 clean-clone jobsSUCCESS, governedNode22.23.2/Yarn1.22.22.395raw generatedfiles perhost match bytes+modes;full391record frontendbuild and full1895frontend/1757backend package membership verified;nativeGitless backend/JSONMIME probesPASS. Not actualEmergentargv/snapshot/runtime proof.",
+  "preserved_Windows_failure": {
+    "construction_report_sha256": "159763cb55a5942856d5b8a9c81a3f0fc11d1dc5ae3225a2d76eedceafe6cc0c",
+    "not_repeated": true,
+    "outcome": "FAIL_PRESERVED_NOT_WAIVED",
+    "reason": "Windows frontend/.env stat0666"
+  },
+  "material_performance_qualification": {
+    "cold_home_ms": 2017.235219999975,
+    "first_useful_target_met": false,
+    "goal_ms": 2000,
+    "contract": "Original workflow requires ready_target_met=true;first_useful is a recorded bool, not a cold=true hard condition. This recorded goal remains unmet; no gate waiver, rerun, limit change or regression/cause attribution.",
+    "scope": "IsolatedMongo/ASGI firstHTTP200 with250ms probes;not browserpaint/production latency."
+  },
+  "independent_decision": "QUALIFIED_EXACT_B_TECHNICAL_REVIEW_PASS_WITH_UNMET_REPORTED_COLD_TARGET; PUBLICATION_NOT_AUTHORIZED_OR_PROVEN",
+  "fresh_GitHub_reconciliation_before_checkpoint": "Connector confirmed productionM2364;PR2589openDraft/unmerged/headed3/base2364/mergeabletrue. Observations do not reserve production.",
+  "live_Code_observation": "Actual Code host502 at16:30:27UTC. New Chrome tab16:39 directCode navigation timed out; official Emergent project link opened and displayed Booting up the preview. Code recovery not established.",
+  "publication_authorized_for_this_changed_B": false,
+  "old_2584_approval_reused": false,
+  "lease_prepared": false,
+  "merge_or_publish_performed": false,
+  "original_verify3_performed": false,
+  "real_ChatGPT_finance_inventory_acceptance_performed": false,
+  "production_changed_by_checkpoint": false,
+  "next": "Persist and authenticate this exact checkpoint;request one exact owner approval for PR2589/B/A, quoting AGENTS separately-authorized-publish rule and disclosing unmet cold target. Only after approval, fresh production/lease/code checks, preserve A/B ancestry during normal merge;live governed build/rehearsal then original prepare/prepublish;one publish;newerSucceeded+originalverify3/statusfalse;real financial/inventory MCP acceptance."
+}
