@@ -1,10 +1,10 @@
 {
   "task_id": "COURIER-CREATED-AT-20261227",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/courier-created-at-root-20261227",
-  "base_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
-  "parent_continuity_checkpoint": "b5ba21cefe4e17dbf3f4fd6dc7c30a1947878ab6",
-  "state": "WIP: creation retention verified; exact-source Operational Balance retry attempt2/job161237686632 is running. Attempt1 timing failure retained, no overall acceptance or Production change.",
+  "branch": "codex/courier-created-at-current-20261227",
+  "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
+  "state": "WIP: verified date patch applied unchanged above fresh Production source. Local 33 tests passed; fresh integrated-source CI is required. Production unchanged.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -32,14 +32,14 @@
   "financial_write": false,
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
-  "verification_state": "28 checks success/6 intentionally skipped/1 failed. Operational Balance attempt1:9640passed+151subtests,1failed,13warnings/1310.78s; no skips. Stock eligibility now SUCCESS. Creation suite and full G47 remain green.",
-  "next_safe_action": "Monitor existing52140117111 attempt2/job161237686632, no duplicate. After CI result, record it and keep publishing/rehearsal held until Cloud Code is restored, fresh official inactive status obtained, and this new release is separately authorized. Original A/intent and Live dates/money remain unchanged.",
+  "verification_state": "The prior source passed real Mongo and all 29 CI checks, including 9641 operational tests. Four runtime/test/workflow blobs are identical here. Those results do not replace fresh CI for this integrated source.",
+  "next_safe_action": "Monitor PR2592 exact source47bb on base3ade; reject skipped creation/Mongo cases and inspect any failures. Previous PR2591 is superseded. No Code/app, intentB rehearsal, deployment or date/money write until current gates and authorization.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
     "exit_code": 0,
     "passed": 33,
-    "seconds": 2.4
+    "seconds": 4.02
   },
   "adjacent_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -o asyncio_mode=auto --tb=short -q [eleven scoped Salla/source/retained-delivery suites]",
@@ -47,86 +47,61 @@
     "passed": 210,
     "skipped": 35,
     "seconds": 20.84,
-    "limitation": "Local real-Mongo fixture suites skipped because loopback-only test URI is absent. CI must execute them; these are not accepted as passes. Final focused run adds one negative regression after this adjacent run; runtime code unchanged.",
+    "limitation": "This adjacent result belongs to the prior source. Local Mongo skips are not passes. Prior-source real Mongo CI passed; this integrated source needs its own CI.",
     "initial_environment_failure": "Initial strict asyncio mode produced28 fixture-setup errors. Explicit auto mode matches existing async fixture declarations; failed module37passed and full scoped rerun210passed/35expected local Mongo skips."
   },
   "ci": {
     "workflow": "g47-focused-integration.yml",
     "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block.",
-    "verified_g47_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52140117110",
-    "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-    "pending_runs": [
-      52140117111
-    ],
-    "failed_attempt": {
-      "run": 52140117111,
-      "attempt": 1,
-      "job": 161226863275,
-      "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-      "failed_test": "test_scheduled_source_phase_outlives_both_short_leases_without_checkpoints",
-      "error": "operational_automation_lease_lost",
-      "passed": 9640,
-      "failed": 1,
-      "subtests_passed": 151,
-      "seconds": 1310.78,
-      "artifact_id": 17988674519,
-      "xml_sha256": "2720b7a447f674ab40e7ee203609212b24efb0ac147e41a82f36ba0e904327e1"
-    },
-    "failure_diagnosis": "Unchanged test uses0.2s wall-clock fake serial lease,20ms renewals and0.6s async source; CI expired at test verify. Demand runtime and fixture Git blobs unchanged from J; no orders_db path in exercised fake operation. Wall-clock scheduling delay is suspected, not proven by isolated pass. All29 automation tests pass locally5.50s. Do not silently accept/reclassify the failed run.",
-    "rerun_command": "gh run rerun 52140117111 --repo AMASI-SA/AMASI-SA --job 161226863275",
-    "rerun": {
-      "run": 52140117111,
-      "attempt": 2,
-      "job": 161237686632,
-      "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-      "started_at": "2026-12-27T17:15:33Z",
-      "state": "in_progress",
-      "command_exit_code": 0,
-      "source_or_test_modified": false
-    }
+    "state": "running",
+    "source_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "g47_run": 52146502614,
+    "readiness_run": 52146502625,
+    "operational_run": 52146502665,
+    "stock_run": 52146502607,
+    "whole_ci_complete": false
   },
-  "source_candidate_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-  "source_candidate_branch": "codex/courier-created-at-root-20261227",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2591",
-  "current_metadata_branch": "codex/courier-monthly-unified-20261219",
-  "real_mongo_evidence": {
-    "run": 52140117110,
+  "upstream_integration": {
+    "previous_base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "new_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "upstream_pr": 2589,
+    "upstream_scope": "Existing native filename-reference cache validation, tests and reviewed release intent retained unchanged.",
+    "orders_db_base_blob_unchanged": "938f53ac4d08ec4946fa91c76cf7d8e8c112cf72",
+    "date_patch_blobs_identical_to_previous_source": 4
+  },
+  "previous_verified_source": {
     "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-    "artifact_id": 17989025172,
-    "executed": 291,
-    "creation_cases": 28,
-    "real_mongo_creation_cases": 1,
+    "branch": "codex/courier-created-at-root-20261227",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2591",
+    "successful_checks": 29,
+    "intentionally_skipped_checks": 6,
+    "g47_run": 52140117110,
+    "salla_projection_executed": 291,
+    "new_creation_cases": 28,
+    "new_real_mongo_persistence_cases": 1,
+    "operational_run": 52140117111,
+    "successful_attempt": 2,
+    "successful_job": 161237686632,
+    "artifact_id": 17990781802,
+    "operational_passed": 9641,
+    "operational_subtests_passed": 151,
+    "demand_read_passed": 115,
+    "shipping_passed": 16,
+    "shipping_subtests_passed": 18,
     "failures_errors_skips": 0,
-    "xml_sha256": "5690ff1e190ca426007b5c20fe192e5d4dcb3efc8d29e53d62a7c43396053071",
-    "whole_workflow_complete": true
+    "operational_xml_sha256": "4045c8cf39bbe18750a2c0f42d6944d983f901cc37db27d638062b39726df875",
+    "demand_xml_sha256": "6d2a3c8a7ceff92a7b83b922cc1c7c900a9b965e401749bc81ad9dcd7e27822c",
+    "first_attempt": "Retained: 9640 passed and one unchanged 0.2-second wall-clock lease test failed. No code or test was altered for the successful retry."
   },
-  "governed_candidate": {
-    "run": 52140117152,
-    "source": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
-    "base": "2364c6186b9d7c78938e2db895b367c15964e496",
-    "runtime_id": "rg5-5ac94501c7aa05ea6b454379230b106888d9809cda8203f6b73a49c962d03a02",
-    "intent_sha256": "8cf11949047f10bbe7bfde9f1fd8ae9426e0f863cac058759fe1b71d3c81936b",
-    "artifact_id": 17988681353,
-    "intent_committed": false,
-    "lease_created": false,
-    "independent_git_manifest_review": {
-      "backend_runtime_files": 1756,
-      "release_control_files": 372,
-      "both_match_git_objects": true
-    },
-    "host_validation_limitation": "Read-only full candidate validation on Windows exited1: NTFS mode0666 for frontend/.env is rejected by original POSIX permission validator. No permission/source/validator change or bypass. Exact-source Linux candidate validator passed in52140117152; Windows result is not accepted as a full rehearsal."
-  },
-  "producer_scope": "Verified webhook intake, scheduled/manual sync and Order Engine refresh all call the same fenced orders_db.upsert_order/raw merge; this patch changes that common creation retention only.",
   "release_preparation_held": {
     "fresh_official_status_observed": false,
-    "cloud_ui": "Code5 original own terminal initially showed prior idle prompt; normal app reload and one fresh duplicate ended The editor failed to load. No current status result or exit code observed. Duplicate11 closed; original5 left open. No takeover pending.",
-    "prepared_intent_sha256": "8cf11949047f10bbe7bfde9f1fd8ae9426e0f863cac058759fe1b71d3c81936b",
-    "private_patch_sha256": "db927dd9d01480d137db843f901b375450b70fc6c5e41224a7a12e5f4bbf2e7a",
-    "local_preparation": "Exact CI intent was briefly staged then safely restored to HEAD after private artifact/patch hash verification. A remains clean and unchanged; no B committed/pushed.",
-    "rule": "Do not push intentB/start clean-clone release rehearsal until fresh official/app status active:false is observed. Do not substitute old inactive observation or UI Command Succeeded.",
-    "production_changed": false,
+    "reason": "Cloud Code editor failed to load after normal reload and one fresh duplicate. No actual status result observed; duplicate closed, original left open.",
+    "intent_b_created": false,
     "rehearsal_started": false,
-    "lease_created": false,
-    "publication_authorized_for_this_new_patch": false
-  }
+    "previous_candidate": "The previous intent is bound to the old base; preserve it but do not reuse it for this source.",
+    "source_sha_record": "Record the full new commit externally after commit to avoid a self-reference."
+  },
+  "source_candidate_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2592",
+  "current_metadata_branch": "codex/courier-monthly-unified-20261219"
 }
