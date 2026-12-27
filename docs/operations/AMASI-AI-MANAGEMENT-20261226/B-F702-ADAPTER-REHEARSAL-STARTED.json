@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-27T11:36:15.974467+00:00",
+  "observed_utc": "2026-12-27T11:34:36.117Z",
+  "state": "SAME_CODE_WORKSPACE_RECOVERED;ORIGINAL_GOVERNED_REHEARSAL_RUNNING",
+  "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "runtime_release_id_expected": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+  "native_guard_after_recovery": {
+    "active": false
+  },
+  "native_recovered_app_proof": {
+    "HEAD": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "tracked_status": "",
+    "original_untracked_count": 3596,
+    "original_untracked_path_set_sha256": "efd28f44f4d2758e0b25346fe3961b04635f0e681e90b2d61d0161232b596f20"
+  },
+  "original_entrypoint": "cd /app/frontend; REACT_APP_BACKEND_URL=https://mezansalla.com yarn build",
+  "actual_observed_start": [
+    "yarn run v1.22.22",
+    "$ node scripts/build-entry.cjs"
+  ],
+  "persistent_workspace_log": "/app/.amasi-f702-release-2364c618/adapter-rehearsal.log",
+  "persistent_exit_record_expected": "/app/.amasi-f702-release-2364c618/adapter-rehearsal.exit",
+  "capture": "Bash pipefail and tee preserve original build output, pipeline exit is saved and printed; no build command/argument/gate change",
+  "initial_warning": "Missing ignored backend/release_identity.json observed at startup; outcome remains unverified until original adapter finishes",
+  "result": "RUNNING_NOT_ACCEPTED_YET",
+  "own_lease_created": false,
+  "publish_clicked": false,
+  "live_financial_inventory_acceptance_started": false,
+  "next": "Read the original rehearsal result and exact materialized package/intent proof; do not prepare before success. Then fresh guard/production head and prepare/prepublish, one authorized publication, newer explicit success and originalverify3."
+}
