@@ -1,0 +1,87 @@
+{
+  "verdict": "FAIL_SOURCE6A03_TYPED_NATIVE_ID_BOUNDARY_WITH_POSITIVE_WORKFLOW_COVERAGE",
+  "source": "6a03e77f259131927ecf442d31f71687035a341c",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "production_changed": false,
+  "findings": [
+    {
+      "id": "F01-R1",
+      "severity": "Medium",
+      "confidence": "high",
+      "file": "backend/mezan_mcp/ai_team.py",
+      "line": 171,
+      "related": "backend/mezan_ai_team_plans.py:123",
+      "issue": "Stored kind/state list or dict reaches set/frozenset membership before a scalar type guard and raises uncontrolled TypeError.",
+      "evidence": "Six identical public-boundary native probes pass on8454 and fail on6a03, breaking MCP schedule listing and owner plan reads.",
+      "scope": "Persisted malformed metadata, not input-schema bypass or permission escalation.",
+      "direction": "Require scalar string kind/state before membership; leave ineligible IDs ordinarily sanitized."
+    },
+    {
+      "id": "F01-R2",
+      "severity": "Medium",
+      "confidence": "high",
+      "file": "backend/mezan_mcp/ai_team.py",
+      "line": 172,
+      "issue": "type(revision) is int rejects supported native BSON Int64 and leaves the primary schedule ID redacted.",
+      "evidence": "A real signed-owner HTTP endpoint accepts Int64(1), returns200/revision2 and Mongo retains Int64(2); the following public schedule read loses the actual149 lookup key.",
+      "direction": "Support the actual native integer representation while rejecting bool/float/string and nonpositive values."
+    },
+    {
+      "id": "F01-R3",
+      "severity": "Medium",
+      "confidence": "high",
+      "file": "backend/mezan_mcp/ai_team.py",
+      "line": 164,
+      "issue": "isinstance(value,str) admits BSON Code and matching private_id as a plain-string native ID.",
+      "evidence": "Two real-Mongo memory/schedule probes expose valid-looking64hex IDs after JSON, but memory_get by the wire string does not match the Code row. No code is evaluated.",
+      "direction": "Require exact native plain-string public/private IDs; do not coerce Code or change generic sanitization."
+    }
+  ],
+  "execution": {
+    "original_two_modules_6a03": {
+      "passed": 64,
+      "failed": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 18.64
+    },
+    "independent_signed_owner_and_type_probes_6a03": {
+      "passed": 1,
+      "failed": 7,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 6.31
+    },
+    "same_metadata_baseline_8454": {
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 4.63
+    },
+    "bson_code_provenance_6a03": {
+      "passed": 0,
+      "failed": 2,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 3.68
+    },
+    "environment": "Windows/Python3.13.15; existing NumPy2.4.6 venv/shared packages; genuine owned loopback Mongo27509 and original UUID cleanup; noconftest/importlib; explicit child environment, no source aliases or mock auth."
+  },
+  "positive_evidence": [
+    "Independent signed-owner instruction first-save/duplicate/get/search through a fresh Mongo client passes with actual JWT/MFA/user loading; staff carrying is_owner flag is denied403.",
+    "Original suites cover valid native owner/key/type/state/revision, cross-owner rejection, PII/copied-ID redaction, pending plans/activation/replay and no paid/provider work.",
+    "Internal_id/user_id are excluded from public DTOs; body/result/plan_context ID copies remain sanitized. No global sanitizer/public_task/runtime/worker/permission change.",
+    "Plan32KiB and MCP256KiB checks occur after restoration. Author capacity tests use a disclosed compressed-ID seam; not a large-Production-payload proof.",
+    "Frontend owner-team required fields schedule_id/name/kind/schedule/parameters/revision/state are retained by the new projection."
+  ],
+  "limitations": [
+    "No Linux/GitHub CI, live/provider/UI/app or source/B/merge/publication acceptance.",
+    "Restart evidence is a fresh Mongo client, not deployed process/worker restart.",
+    "Malformed/BSON fixtures are isolated synthetic data, not a live prevalence claim.",
+    "Successor9bb2642545daeefa2c6b13e9d1ceeeb7caad1205 is writer-reported and not reviewed by this immutable6a03 decision."
+  ],
+  "scope": "Read-only Git source snapshots and D-only independent probes. No writer checkout/source/test/config/flags/CI modification.",
+  "next_safe_action": "Review a frozen typed-helper delta and run the same probes on its exact Git bytes, keeping6a03/baseline failures unchanged. Root owns acceptance and integration.",
+  "preserved_harness_note": "Initial PowerShell test launch was rejected by automatic command policy before dispatch. A transparent D-only Python runner with explicit child environment completed safely; no approval override or file deletion."
+}

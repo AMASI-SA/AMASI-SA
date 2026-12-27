@@ -1,0 +1,43 @@
+{
+  "task": "AMASI-PUBLIC-NATIVE-IDS-REVIEW-20261227",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/public-native-ids-review-20261227",
+  "commit_binding": "This evidence-only commit; resolve the exact branch Git commit before continuing.",
+  "reviewed_source": "6a03e77f259131927ecf442d31f71687035a341c",
+  "baseline": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "scope": "Independent immutable F01 review; no source or fixture edits.",
+  "behavior": "Three typed native-ID defects proven; original valid workflows remain passing.",
+  "verification": {
+    "source_original": "64 passed",
+    "independent": "7 failed, 1 passed",
+    "baseline_same_metadata": "6 passed",
+    "bson_code_provenance": "2 failed",
+    "details": "Raw original commands, XML, stdout/stderr and bindings in REVIEW-6A03.zip."
+  },
+  "state": "FAIL_SOURCE6A03; not source acceptance, PR/CI/merge/Release Guard/deployment approval.",
+  "risks": "Windows only, fresh Mongo client rather than deployed process restart; isolated synthetic fixtures, no live prevalence claim.",
+  "unrelated_work": "Writer successor9bb and financial source5ae remain separate and unmodified.",
+  "next_safe_action": "Parent may assign independent review of a frozen typed-helper successor; preserve this6a03 failure and baseline evidence.",
+  "production_changed": "no",
+  "receipt": {
+    "report": {
+      "sha256": "c08c6a063e3edadb56a50f27d65e64a439ea38d1741f412cfdb00b8e3c6bab1b",
+      "bytes": 4822
+    },
+    "manifest": {
+      "path": "MANIFEST-6A03.json",
+      "bytes": 5416,
+      "sha256": "4ef15bb6e700193c8f9dc86eaffb80251991e6f019b5ff88f88349a2a651653f"
+    },
+    "archive": {
+      "path": "REVIEW-6A03.zip",
+      "bytes": 367617,
+      "sha256": "9c900171bc17efcb42299a0277b831265b397fa00b5451448372b035f185d97c",
+      "crc_pass": true
+    },
+    "at": "2026-12-27T20:53:42.739109+00:00",
+    "source": "6a03e77f259131927ecf442d31f71687035a341c",
+    "verdict": "FAIL_SOURCE6A03_TYPED_NATIVE_ID_BOUNDARY"
+  },
+  "at": "2026-12-27T20:54:34.199769+00:00"
+}

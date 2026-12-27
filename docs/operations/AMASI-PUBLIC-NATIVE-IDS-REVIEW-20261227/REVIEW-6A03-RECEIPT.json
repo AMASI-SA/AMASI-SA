@@ -1,0 +1,20 @@
+{
+  "report": {
+    "sha256": "c08c6a063e3edadb56a50f27d65e64a439ea38d1741f412cfdb00b8e3c6bab1b",
+    "bytes": 4822
+  },
+  "manifest": {
+    "path": "MANIFEST-6A03.json",
+    "bytes": 5416,
+    "sha256": "4ef15bb6e700193c8f9dc86eaffb80251991e6f019b5ff88f88349a2a651653f"
+  },
+  "archive": {
+    "path": "REVIEW-6A03.zip",
+    "bytes": 367617,
+    "sha256": "9c900171bc17efcb42299a0277b831265b397fa00b5451448372b035f185d97c",
+    "crc_pass": true
+  },
+  "at": "2026-12-27T20:53:42.739109+00:00",
+  "source": "6a03e77f259131927ecf442d31f71687035a341c",
+  "verdict": "FAIL_SOURCE6A03_TYPED_NATIVE_ID_BOUNDARY"
+}
