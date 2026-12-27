@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-27T20:50:10.655955+00:00",
+  "phase": "FINAL-RAW-PUSH-01",
+  "local_wrapper_exit": 1,
+  "exception": "subprocess.TimeoutExpired: git push own evidence branch timed out after120seconds",
+  "native_git_exit_unknown": true,
+  "evidence_commit": "de56d08985bb747ef9e75a82df0578f08b0ac0fd",
+  "remote_ref_read_after_timeout": "de56d08985bb747ef9e75a82df0578f08b0ac0fd",
+  "read_only_GET_exit": 0,
+  "classification": "Remote accepted the exact evidence ref although native push completion was not observed locally. Preserve timeout; do not push again. Require independent remote ref plus downloaded/decoded raw blob equality before declaring raw remotely available. No source/nativeCI/intent/production action."
+}
