@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "EXACT_B708_READY_AWAITING_USER_AUTH;R9_PARTIAL_AND_R10_WINDOWS_SOURCE_PUSHED;ISOLATED_NATIVE_INTEGRATION_STARTING",
+  "status": "B708_READY_AWAITING_USER_AUTH;FOLLOWUP_b48_NATIVE_FUNCTIONAL_PASS_BUT_SOURCE_CI_FAIL;TEST_INFRA_FIXES_UNDER_REVIEW",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep B708 pending actual separate user reply. Start separate integration from R10_7fb,cherry-pick R9_ab85,push WIP before long tests; preserve both originals and verify6source paths. Native real child/86MiB/slowinventory/15sTTLrenewal/snapshotgeneration must now pass on actual source and NumPy2.4.6,then full current integrated regressions. No preload/watch override/auth substitution/manual demand/capture/raised bounds or financial/provider writes. Linux/CI and publication remain separate;baselineWindowspeakRSSFAIL is preserved without waiver/zero.",
+  "next_safe_action": "Finish independent Mongo fixture review,combine only three reviewed test-infrastructure paths into a new source descendant of b48,push WIP then normal fast-forward PR2583 head and collect fresh original CI. Preserve all old46checks/candidate/local native proofs;no CI gate/skip/timeout/PYTHONPATH/auth/runtime changes. SourceB708/PR2582 still awaits actual separate publish approval; never infer from accepted prompt or native test success.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "247d5d15bdf13a993c7a5dfbfcd607bdf2a7d7ad",
+  "last_remote_checkpoint": "5f0da33da2b0f5880d98811d3d26a8882e8325c1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2536,5 +2536,51 @@
     "Linux_CI_or_release_acceptance": false,
     "pinned_new_venv": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
     "original_failed_attempts_preserved": true
+  },
+  "R9_integrated_native_verification": {
+    "document": "R9-NATIVE-INTEGRATION-LOCAL-VERIFICATION.json",
+    "source": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
+    "native_actual_path_passed_local_and_Linux": true,
+    "full_source_accepted": false,
+    "financial_coverage_complete": false,
+    "source_CI_document": "A-B48-SOURCE-CI-FAILED.json",
+    "draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583"
+  },
+  "followup_b48_CI": {
+    "state": "FAIL_SOURCE_A_b48;CANDIDATE_NOT_ACCEPTED_FOR_B",
+    "checks_success": 36,
+    "checks_failure": 3,
+    "checks_original_skip": 7,
+    "workflows": 22,
+    "candidate_accepted": false,
+    "source_will_remain_archived": true
+  },
+  "test_infrastructure_followup": {
+    "source_base": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
+    "state": "THREE_TEST_INFRASTRUCTURE_CORRECTIONS;NO_RUNTIME_OR_ASSERTION_CHANGES",
+    "HTTP_helper": {
+      "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r9-ci-import-fix-20261227\\AMASI-SA",
+      "raw_sha256": "af5346a8abd6053513c929baab9cc9ea44e1c3fe38c36ca67307321611d95386",
+      "review_sha256": "ee0d4ddc5a50985d7a601b38df91fb958f97b2348f10d31c215c1179c26887b5",
+      "current_4_native_green": true,
+      "flat_import_fixture_identity_passed": true,
+      "original_failed_absolute_only_attempt_preserved": true
+    },
+    "CI_numpy_existing_pin": {
+      "pin": "2.4.6",
+      "review_sha256": "7356d60b8a6bf11fa455e08e07476eff0a22c9c33d5261d307b307a2a57a9485",
+      "only_one_install_token_added": true,
+      "timeouts_commands_zero_skip_guards_unchanged": true
+    },
+    "native_Mongo_fixture": {
+      "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r9-ci-native-mongo-20261227\\AMASI-SA",
+      "raw_sha256": "1feaa9553c9226587f7c163c334341d7848aa1aa5b052df676cf8b2fd573c045",
+      "report_sha256": "27a333b47a533faa779662820fbaf037bd165fa004340dac186ce8c051aa14ce",
+      "original_native_guarded_fixture_alias": true,
+      "before": "8PASS+9SKIP",
+      "after": "17PASS/0F/E/S,OP_URI-only",
+      "independent_review_pending": true
+    },
+    "commit_or_PR_head_update_yet": false
   }
 }

@@ -1,0 +1,90 @@
+{
+  "recorded_utc": "2026-12-27T04:49:53.124507+00:00",
+  "state": "FAIL_SOURCE_A_b48;CANDIDATE_NOT_ACCEPTED_FOR_B",
+  "source": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
+  "tree": "db9effe546a6b55aa47a9afc21508fb4a13497f6",
+  "base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583",
+  "synthetic_merge": "3f01cfcf9905fcdb4e9ae01efdbe81e54f1ceb20",
+  "original_workflows": {
+    "success": 18,
+    "failure": 3,
+    "original_conditional_skip": 1,
+    "total": 22,
+    "all_attempt1": true
+  },
+  "original_check_runs": {
+    "success": 36,
+    "failure": 3,
+    "original_conditional_skips": 7,
+    "total": 46,
+    "all_terminal": true
+  },
+  "audited_evidence": {
+    "accounting_map": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-b48eaff-20261227\\accounting_map\\REPORT.json",
+      "report_sha256": "84c73a39d7c4dbc74c3f052c73430cde74453af41c6debb94bf42518d1d14b66",
+      "manifest_sha256": "fd1de6b8f6c77cff95a120d7a87db5335145279f6a6cf49749bb7f682fd26673",
+      "root_verified_members": 89,
+      "root_verified_bytes": 12648241
+    },
+    "release_checks": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-b48eaff-20261227\\release_checks\\REPORT.json",
+      "report_sha256": "8be05c2c4075d2ca7bcbaa41b1a15de892ad1026c0c670a9e7be2c6bcdaa1a1d",
+      "manifest_sha256": "cdc4659f5b2dfa3ae93f9f0eed0e386f83c337a39be99ef292d69fa47c37b28e",
+      "root_verified_members": 290,
+      "root_verified_bytes": 15968368
+    },
+    "shared_memory": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-b48eaff-20261227\\shared_memory\\REPORT.json",
+      "report_sha256": "f9e8570f8db61e7c2228e8f75a7b3edd6fde6b79fac1f2b86cf9e54b96cebd96",
+      "manifest_sha256": "1e3904528760f65fcf4b06190de27fb2d11e67f72d75a1f83cdefd1e66566e1c",
+      "root_verified_members": 48,
+      "root_verified_bytes": 5100765
+    },
+    "root": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-b48eaff-20261227\\root\\REPORT.json",
+      "report_sha256": "4e28aede43ca43c74c3231b2d7146fbcf09ac8050bb6d61bd61d8f60ade032f6",
+      "manifest_sha256": "d15a4fa197b5f501346fb740b60fe1d0cd34a343f46795800835ac90738fa54d",
+      "root_verified_members": 10,
+      "root_verified_bytes": 691044
+    }
+  },
+  "failures": [
+    {
+      "workflow": "AMASI AI management contracts",
+      "run": 52055502781,
+      "job": 160956248506,
+      "pytest_passed": 1033,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "cause": "New native-export tests lazily import legacy HTTP helper with bare Mongo fixture import under package CI context; ModuleNotFoundError:demand_read_mongo_fixture",
+      "downstream_fee_navigation_inventory_RSS_steps": "Not executed after original main failure"
+    },
+    {
+      "workflow": "Operational Stock Eligibility",
+      "run": 52055502728,
+      "job": 160956248899,
+      "pytest_passed": 7785,
+      "skipped": 9,
+      "failed_assertions": 0,
+      "cause": "Unchanged zero-skips guard rejects new report-binding fixtures depending on Google Mongo binary instead of existing Operational URI"
+    },
+    {
+      "workflow": "Operational Balance Backend",
+      "run": 52055502669,
+      "job": 160956249194,
+      "main_passed": 9632,
+      "main_skipped": 9,
+      "demand_passed": 113,
+      "demand_failed": 2,
+      "cause": "Same nine skips; new cold NumPy tests require the already-declared NumPy pin absent from lean test dependencies",
+      "original_25_minute_deadline_unchanged": true
+    }
+  ],
+  "CodeQL": "Both original analysis jobs and aggregateSUCCESS,0annotations/No new alerts in changed code;not a zero-existing-vulnerabilities claim",
+  "Readiness": "Original source bootstrap reviewed=falseSUCCESS,sourcecandidate artifact17954580370/rawintentbd92709fc7f10552b9f29ca0ffb8aff86a0a0f495e34bf20547d1e2602c056a8/runtimeRG5-bba20533218a41825a652d2f3ff9eb7b9c9ef172ff029f40d9eb56394f752caf preserved. Host compatibility only;clean-clone B rehearsal skipped. Must not create B from failed source.",
+  "next": "New immutable source descendant fixing test infrastructure,independent review,fresh original workflows/candidate;no source amend/rebase,CI skips/timeout/gate changes or artifact splice.",
+  "old_release_B708": "Still frozen/ready under PR2582,actual separate user response pending;no merge/app/lease/publish"
+}

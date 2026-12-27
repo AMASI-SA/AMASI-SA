@@ -1,0 +1,79 @@
+{
+  "recorded_utc": "2026-12-27T04:49:53.124507+00:00",
+  "state": "NATIVE_FUNCTIONAL_PATH_PASS;SOURCE_CI_FAILED_AND_RELEASE_NOT_ACCEPTED",
+  "source": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
+  "tree": "db9effe546a6b55aa47a9afc21508fb4a13497f6",
+  "parent_R10": "7fb48998ad6538ab781d3e3d7db64166976ddbba",
+  "original_R9_component": "ab85bb0c991b28d817b6a50fdbfd5ea42ca69d60",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583",
+  "local_archive": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-native-integration-20261227\\release_checks\\REPORT.json",
+    "report_sha256": "6ae7c2198d9c832f14a169cf38746726bb55519b45f0172fd720d3b99ef8d901",
+    "manifest_sha256": "ccc5c9b9773599391dd03e806373f88933cba5a9a4e8828263ff1e4e1b6582a5",
+    "root_verified_members": 22,
+    "root_verified_bytes": 218020
+  },
+  "native_original_case": {
+    "tests": 1,
+    "passed": 1,
+    "seconds": 47.78,
+    "repeated_inside_broad_214_not_extra_unique": true,
+    "observation_sha256": "75d95c477a5e3798e480dc68118a5a80cf0f7f4aa9faacb0d4b6f1d0e5d2d860",
+    "generation": "fa5dd85cddfc445bb7295c73d9b49cba",
+    "attempts": 1,
+    "report_marker_seconds": 35.673,
+    "stored_report_roots_bytes": 90177989,
+    "stored_report_leaf_count": 347,
+    "source_page_documents": 356,
+    "original_source_unchanged_assertions_passed": true,
+    "original_inventory_updated_within_30s_assertion_passed": true,
+    "inventory_fixture_scope": "Empty inventory publication/liveness case; not real-store SKU correctness or throughput proof",
+    "limits": {
+      "MCP_bytes": 33554432,
+      "MCP_pages": 256,
+      "MCP_seconds": 15,
+      "consumer_seconds": 30,
+      "native_absolute_seconds": 180,
+      "optional_postlude_seconds": 8,
+      "poll_seconds": 15
+    },
+    "MCP_current_source_and_snapshot_revision": 7,
+    "financial_coverage_complete": false,
+    "read_only": true,
+    "snapshot_checksum": "af75c943727573db7d2c94b776ca3b58251fe6c3c28e2f843fefca6b8c6c33e2"
+  },
+  "fixture_qualifiers": {
+    "release_health_identity": "Declared test a40/RG5b fixture;not signed b48 production health",
+    "latency_seconds": 34,
+    "original_resource_sample_fixture": "Local producer/resource fixture remains disclosed; not live host resource SLA",
+    "existing_queue_claim_child_authorization_calculation_export": "Original actual native paths,without observer business overrides",
+    "environment": "Isolated NumPy2.4.6 ownsite with explicit .pth reuse of other test dependencies; not a fresh full requirements install",
+    "invocation": "Original workflow native --noconftest; not conftest-enabled coverage",
+    "observer": "Read-only teardown metadata; NumPy observer import after yield,not child preload"
+  },
+  "full_local_integrated_batch": {
+    "unique_cases": 214,
+    "passed": 212,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "new_R9_cases_passed": 35,
+    "new_R10_cases_passed": 2,
+    "baseline": "Both failures reproduced on immutable63d9 under Windows; original strict Linux demand cases both PASS0.297s/1.613s. No waiver or codec/metric-zero replacement."
+  },
+  "native_Linux_original_AMASI_case": {
+    "passed": true,
+    "seconds": 39.437,
+    "source": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
+    "workflow_run": 52055502781,
+    "job": 160956248506,
+    "rest_of_AMASI_failed_test_imports": true
+  },
+  "independent_native_review": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-native-integration-20261227\\shared_memory\\native-milestone\\REPORT_NATIVE_MILESTONE_REVIEW.json",
+    "sha256": "31f928d1de1fe00235caa2ab762a6225f21ccf9958da8981941814ee75f4fdfa",
+    "scope": "Single native case evidence only,not full-source/release acceptance"
+  },
+  "charge_generation_or_full_actual_costs_proven": false,
+  "B708_or_production_changed": false
+}
