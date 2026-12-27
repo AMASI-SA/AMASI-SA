@@ -689,7 +689,9 @@ async def test_outcome_publication_retains_original_native_context_fences(h, mon
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
-async def test_outcome_CAS_cannot_overwrite_a_new_financial_generation(h, monkeypatch):
+@pytest.mark.parametrize("change", ["finance_generation", "job_generation", "job_started_at"])
+async def test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job(h, monkeypatch, change):
+    from datetime import timedelta
     db = h[0]
     capture = await actual_outcome_context(h)
     await db[finance_model.COLLECTION].update_one({"_id": OWNER}, {"$unset": {"native_charge_export": ""}})
@@ -700,12 +702,17 @@ async def test_outcome_CAS_cannot_overwrite_a_new_financial_generation(h, monkey
         await original(data, value, principal, session=session)
         if session is not None and not raced:
             raced = True
-            await db[finance_model.COLLECTION].update_one({"_id": OWNER}, {"$set": {"native_report_generation": "f" * 32}})
+            if change == "finance_generation":
+                await db[finance_model.COLLECTION].update_one({"_id": OWNER}, {"$set": {"native_report_generation": "f" * 32}})
+            else:
+                field, replacement = (("generation", "f" * 32) if change == "job_generation" else
+                    ("started_at", capture.started_at + timedelta(seconds=1)))
+                await db[store.JOBS].update_one({"_id": capture.job_id}, {"$set": {field: replacement}})
     monkeypatch.setattr(export, "guard_completed_native_report", guard)
     with pytest.raises(export.ExportUnavailable):
         await finance_model._record_charge_outcome(db, capture, "running", deadline=time.monotonic() + 8)
     ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
-    assert raced and ready["native_report_generation"] == "f" * 32
+    assert raced and ready["native_report_generation"] == ("f" * 32 if change == "finance_generation" else capture.generation)
     assert "native_charge_export" not in ready
 
 
@@ -856,4 +863,36 @@ async def test_last_admitted_job_still_renews_without_replenishing_ceiling(h, ch
     assert await run_recovery_report(db)
     ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
     assert ready["native_charge_recovery"]["attempts"] == finance_model.CHARGE_RECOVERY_MAX_ADMISSIONS
+    assert ready["native_charge_export"]["outcome"] == "updated"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
+async def test_same_native_key_keeps_ready_cache_until_original_expiry_before_recovery(h, charge_memory, monkeypatch):
+    db = h[0]
+    value = await recovery_spec(h)
+    key = store.projection_key(value)
+    # An ordinary owner UI demand uses this exact key; it consumes no recovery
+    # admission and keeps the canonical cache lifetime even if charge fails.
+    await store.demand(db, value, "native_original_UI_consumer")
+    async def unavailable(*args, **kwargs):
+        return "native_charge_export_unavailable"
+    with monkeypatch.context() as failed:
+        failed.setattr(export, "publish_capture", unavailable)
+        assert await run_recovery_report(db)
+    before = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    assert before["native_charge_export"]["job_id"] == key
+    with monkeypatch.context() as cached:
+        async def forbidden(*args, **kwargs):
+            pytest.fail("A ready canonical report must not be force-refreshed for charge recovery")
+        cached.setattr(store, "demand", forbidden)
+        assert await finance_model.maintain_native_report_demand(db) is None
+    assert await db[finance_model.COLLECTION].find_one({"_id": OWNER}) == before
+    await expire_recovery_window(db, key, cooldown=False)
+    admitted = await finance_model.maintain_native_report_demand(db)
+    assert admitted["key"] == key and admitted["status"] == "preparing"
+    assert await run_recovery_report(db)
+    ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    assert ready["native_report_generation"] != before["native_report_generation"]
+    assert ready["native_charge_recovery"]["attempts"] == 1
     assert ready["native_charge_export"]["outcome"] == "updated"
