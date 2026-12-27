@@ -448,8 +448,16 @@ async def test_optional_charge_failure_has_bound_safe_read_only_status(h, monkey
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
-async def test_current_finance_missing_charge_recovers_through_fresh_native_job(h):
+async def test_current_finance_missing_charge_recovers_through_fresh_native_job(h, monkeypatch):
     from operational_workspace_read_builders import make_native_summary_spec, build_projection, authorize_spec
+    import sys
+    if sys.platform == "win32":
+        # Windows has no native cgroup sample. Supply that input only; the
+        # original resource_sample refusal/threshold code remains in use.
+        from resource_governor import governor, MemorySnapshot
+        sample = MemorySnapshot(256 * 1024**2, 1024**3, 256 * 1024**2, {},
+                                50 * 1024**2, 50 * 1024**2, 50 * 1024**2, .25)
+        monkeypatch.setattr(governor, "peek", lambda: ("normal", sample))
 
     db, old_capture, principal = h
     before = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
