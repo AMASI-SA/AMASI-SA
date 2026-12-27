@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-27T01:55:51.707756+00:00",
+  "observed_owner_route": "/ai/amasi-management",
+  "read_only_UI": true,
+  "live_observation_utc_approx": "2026-12-27T01:36:00+00:00",
+  "native_policy_cap_sar": 15000,
+  "worker_running": false,
+  "memory_and_task_writes_enabled": false,
+  "continuous_delegation_enabled": false,
+  "active_grants": 0,
+  "paid_model_calls_enabled": false,
+  "budget_button": "فحص الأدلة المحفوظة",
+  "native_result": "تعذّرت قراءة أدلة الميزانية الآن. يمكنك متابعة بقية المركز وإعادة الفحص لاحقًا.",
+  "HTTP_status_and_cause": "UNKNOWN; do not infer a live capacity fault or HTTP500 from UI text",
+  "guaranteed_global_cap_or_provider_execution_proven": false,
+  "independent_R5_work": {
+    "branch": "codex/amasi-ai-google-exposure-sync-20261227",
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-google-exposure-sync-20261227\\AMASI-SA",
+    "base": "c311279b6ee93d13378e6caced17773065791c3c",
+    "state": "WIP implementation after3native RED failures +1original-spend control pass; not merged into frozen A",
+    "writer": "accounting_map",
+    "independent_reviewer": "shared_memory",
+    "owned_files": [
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/tests/test_ads_auto_sync_scheduler_v2.py"
+    ],
+    "contract": "Reuse native account_client and existing R2 helper for optional diagnostic-only current account settings observation within existing run. No upgrade of old spend freshness, no positive BudgetEvidence, no global completeness, no collector/ledger/endpoint/provider writes. Native bounds and cancellation remain. Final running CAS and account/epoch fences required.",
+    "tests_and_commit_acceptance": "PENDING; no WIP runtime claim before actual RED/GREEN and independent review"
+  },
+  "no_flags_activated_and_no_provider_or_financial_writes": true
+}

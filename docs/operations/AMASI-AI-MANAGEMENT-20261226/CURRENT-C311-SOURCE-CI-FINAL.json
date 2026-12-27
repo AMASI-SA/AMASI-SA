@@ -1,0 +1,282 @@
+{
+  "observed_utc": "2026-12-27T01:54:47.927527+00:00",
+  "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+  "production_base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": 2582,
+  "source_tree": "858ef12e1be02b8131304667be025f413b8a47c0",
+  "synthetic_PR_merge": "60f3d1df04c1b23379329d42ff7e62172cc0cf52",
+  "draft": true,
+  "checks": {
+    "success": 36,
+    "skipped": 5
+  },
+  "check_count": 41,
+  "original_skips": [
+    {
+      "id": 160901014893,
+      "name": "Emergent manual redeploy required",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176383/job/160901014893",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 160900956587,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176383/job/160900956587",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 160900599060,
+      "name": "Publication backend and existing write guards",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176318/job/160900599060",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 160900597866,
+      "name": "Publication frontend and existing media flow",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176318/job/160900597866",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 160900473181,
+      "name": "reviewed-candidate",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176338/job/160900473181",
+      "conclusion": "skipped"
+    }
+  ],
+  "original_workflows": [
+    {
+      "id": 52038176340,
+      "name": "Snapchat Reporting V2 Shadow",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176340"
+    },
+    {
+      "id": 52038176404,
+      "name": "Production TikTok Native Hierarchy",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176404"
+    },
+    {
+      "id": 52038176336,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176336"
+    },
+    {
+      "id": 52038176426,
+      "name": "Snapchat MCP native management",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176426"
+    },
+    {
+      "id": 52038176369,
+      "name": "Snapchat Integrations V2",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176369"
+    },
+    {
+      "id": 52038176413,
+      "name": "MZ2 advertising V2 native accounting",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176413"
+    },
+    {
+      "id": 52038176310,
+      "name": "Snapchat Settings Management V2",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176310"
+    },
+    {
+      "id": 52038176326,
+      "name": "Mezan MCP Gateway security tests",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176326"
+    },
+    {
+      "id": 52038176321,
+      "name": "AMASI AI management contracts",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176321"
+    },
+    {
+      "id": 52038176338,
+      "name": "TikTok Creator Release Candidate",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176338"
+    },
+    {
+      "id": 52038176318,
+      "name": "Snapchat Direct Active Publication",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176318"
+    },
+    {
+      "id": 52038176383,
+      "name": "Mezan Release Readiness",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176383"
+    },
+    {
+      "id": 52038176505,
+      "name": "Qoyod Payment Freshness",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176505"
+    },
+    {
+      "id": 52038176345,
+      "name": "Security Gate",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176345"
+    },
+    {
+      "id": 52038176409,
+      "name": "G47 Focused Integration",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176409"
+    },
+    {
+      "id": 52038176346,
+      "name": "CodeQL",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176346"
+    },
+    {
+      "id": 52038176446,
+      "name": "Operational Stock Eligibility",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176446"
+    },
+    {
+      "id": 52038176385,
+      "name": "Operational Balance Web",
+      "head_sha": "c311279b6ee93d13378e6caced17773065791c3c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176385"
+    }
+  ],
+  "candidate_raw_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+  "candidate_artifact": 17946973002,
+  "scope": "All original exact-source A check runs complete. Per-job raw logs, JUnit and artifact verification remain separately bound in agent reports; original skips are qualified there. Workflow success is not a claim of zero vulnerabilities.",
+  "reruns_dispatch_timeout_edits_waivers": false,
+  "B_lease_production_merge_or_publication": false,
+  "recorded_utc": "2026-12-27T01:55:51.707756+00:00",
+  "evidence": {
+    "root_final": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\ROOT-SOURCE-CI-FINAL.json",
+      "bytes": 7935,
+      "sha256": "fa19c05254c91df3ee856a3a2f528980ae533c1fabce1df05a3869a29c6c5982"
+    },
+    "release_checks": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\release_checks\\REPORT.json",
+      "bytes": 61053,
+      "sha256": "30d3e6741c82a9c04b611c6bf64493dff92708b64b42442a66075528aa6c00ef"
+    },
+    "release_checks_manifest": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\release_checks\\MANIFEST.json",
+      "bytes": 49673,
+      "sha256": "faef905d80637c05aa65594487409b0499ee0978dd6b5dffd7e13691ed58c9f4"
+    },
+    "accounting_map": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\accounting_map\\REPORT.json",
+      "bytes": 8851,
+      "sha256": "016535e02233dfd1c62227fe6ec221b3566651eda3274a14fd2ff2439a9a703f"
+    },
+    "shared_memory": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\shared_memory\\REPORT.json",
+      "bytes": 14615,
+      "sha256": "cb1c6a57d056eac91de05cc3b3223b8005ad866497cc59420e8f92a1d01f2d72"
+    },
+    "root_candidate_Git_binding": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\ROOT-CANDIDATE-BINDING.json",
+      "bytes": 1233,
+      "sha256": "84f297e2827ecb7cbd5ed7a68b9f1699953cddec95e6d81dc7b17f3a92920e33"
+    },
+    "candidate_metadata": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\shared_memory\\CANDIDATE-METADATA.json",
+      "bytes": 5581,
+      "sha256": "d25c4e4e1d9ae51b9c98c0dadde78ce08a5013f7db3bd72819e65be651b827d1"
+    }
+  },
+  "key_actual_results": {
+    "AMASI_contracts": {
+      "passed": 1126,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "variant_cases": 48
+    },
+    "Operational_Backend": {
+      "passed": 9632,
+      "subtests": 151,
+      "seconds": 1184.21,
+      "demand_separate_passed": 113,
+      "shipping_separate_passed": 16,
+      "shipping_subtests": 18,
+      "original_job_timeout_minutes": 25,
+      "actual_job_seconds": 1290
+    },
+    "StockEligibility": {
+      "passed": 7785,
+      "subtests": 97,
+      "seconds": 739.72
+    },
+    "Readiness": "Source compatibility checks on Host20/24 passed; actual clean-clone adapter rehearsal remains required on B, not claimed on A",
+    "Security_and_CodeQL": "Original workflows succeeded; no zero-vulnerability claim and original offline persistence deselection retained",
+    "qualifications": "Cross-suite totals overlap. 32 nativeGoogle/SallaRS configuration-related skips in accounting archive remain qualified. Five workflow conditional skips retained without editing."
+  },
+  "candidate_state": "Original Linux candidate and root Git bindings PASS; independent acceptance review pending; no B created yet",
+  "production_changed_by_this_milestone": false
+}

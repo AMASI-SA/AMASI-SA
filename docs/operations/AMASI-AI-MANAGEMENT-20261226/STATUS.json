@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "OWN_LEASE_CLOSED;FINANCE_READ_AND_RENEWAL_PARTIAL_PASS;SOURCE_C311_FROZEN_DRAFT2582_ORIGINAL_CI_RUNNING",
+  "status": "OWN_LEASE_CLOSED;FINANCE_READY_PARTIAL_EXPORT_BINDING_PENDING;SOURCE_C311_ALL_ORIGINAL_CI_PASS;CANDIDATE_REVIEW_BEFORE_B",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -33,7 +33,7 @@
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
         "NativeUI report/all97parties+4currencyrecords passed savedsnapshot transport andordinaryrenewal;financialcoverage remainspartial",
-        "Exactnativegeneration/export/job proof notcompletebecauseCodecommandneverexecuted",
+        "Exact native generation/export/job proof remains unconfirmed after actual metadata probe unavailable; local composition review in progress.",
         "Variantreader119+1passedandintegratedsourcec311;currentstoreacceptanceremainsafterverifiedpublication",
         "NativeMCPrawreceivable includesprepaidadcredit;positionUI separatesit;follow documentedbasis,neveraddprepaidtwice",
         "No sourcefinancial/stock/providerwrites orlegacyPOSTrefresh performed"
@@ -89,14 +89,13 @@
       ]
     },
     "release": {
-      "state": "OWN_R1_ABORT_CLOSED;SOURCE_C311_DRAFT2582_ORIGINAL_CI_RUNNING",
+      "state": "OWN_R1_ABORT_CLOSED;SOURCE_C311_ALL_GATES_PASS;EXACT_CANDIDATE_REVIEW_BEFORE_B",
       "open": [
-        "OriginalR1 abortedlease remains distinct from missing verify3",
-        "Inventory449 nativeverify3 originalresult read and rootfreshpublishedversion26c372c corroborated;live financialread workswithpartialcoverage",
-        "Sourcec311 preserveslatestproduction2f3 andvariantcomponent;18freshoriginalworkflows running,all source resultsmustbe reviewed",
-        "Exactnewcandidate then intent-only B and fullB CI/actualHost20+24 rehearsals required;no oldcandidate reuse",
-        "Code metadata path unavailable before commandexecution;exactexportgeneration binding remainsunconfirmed",
-        "No newlease, productionmerge or publication bythischat"
+        "Source c311 18 workflows/36success/5originalconditional skips fully archived; actual B/rehearsals remain",
+        "Own historical abort is not verify3 success; inventory449 original verification was independently read",
+        "Fresh Code native status activefalse at01:52:07Z is an observation only, not future lease authorization",
+        "Exact financial generation/export/job binding remains unconfirmed after sanitized probe unavailable",
+        "No new lease, production merge or publication by this milestone"
       ]
     },
     "owner_center": {
@@ -139,10 +138,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep c311 source andDraftPR2582 immutable while all18originalsourceworkflows run. Reviewactualhead/base/event/checkouttree,originallogs/XML/skips/artifacts;no rerun/timeoutraise/waiver. Acceptonlynewc311candidateafterallsourcegates;freshoriginreconcile,thenintent-onlyBsoleparentc311+nativeGitverifierandoriginalBfullCI/actualHost20+24cleanclones. No newlease/publishapproval yet. Inparallel useexistingownerstatus/budget-evidenceGETread-onlytoidentifyactualgapsafterverifyinglive449,withoutactivationorflagchanges. CodeprobeNOT_EXECUTED andexactnativegenerationproofstaypending;do notloopreload/Resumeorclearotherleases.",
+  "next_safe_action": "Review independent exact c311 candidate/Git/API/raw artifact binding and all source gates, fresh fetch production2f3, then create exact byte-preserving intent-only B soleparentc311 on the same PR2582 branch and native Git verifier. Push B and run original full B CI including actual Host20/24 clean-clone adapter rehearsals; no lease or production merge/publication until all concrete checks and separate exact publish authorization. Continue independent R5 RED/GREEN/review, and diagnose metadata probe with sanitized stage/class only; financial native generation/job remains unconfirmed.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "026370cbb5eedfeee34e9742f08076ed120838c8",
+  "last_remote_checkpoint": "167ef6c6c87167944f36d6ef589610f18c58435a",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -302,7 +301,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "IMMUTABLE_A4_AND_B4_PUSHED;B_GATES_AND_ACTUAL_HOST20_24_REHEARSALS_REQUIRED",
+  "current_checkpoint": "SOURCE_C311_ALL18ORIGINAL_WORKFLOWS_COMPLETE_36SUCCESS_5CONDITIONAL_SKIP;NO_B_OR_NEW_PUBLICATION",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -710,7 +709,7 @@
     "scope": "static direct-import caller audit only"
   },
   "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
-  "recorded_utc": "2026-12-27T01:01:35.428528+03:00",
+  "recorded_utc": "2026-12-27T01:55:51.707756+00:00",
   "reviewed_intent_B": {
     "recorded_utc": "2026-12-27T00:07:52.710658+03:00",
     "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
@@ -2117,7 +2116,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T01:33:30.819214+00:00",
+  "last_updated_utc": "2026-12-27T01:55:51.707756+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2268,42 +2267,25 @@
     "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
     "draft": true,
     "paths": 26,
-    "native_source_base_and_scope_preflight": "PASS26actualNULpaths/25approvedtaskextras/legacy146unchanged;actualPRhead/base confirmed;fullCIeventproofpending",
+    "native_source_base_and_scope_preflight": "PASS26actualNULpaths/25approvedextras/legacy146unchanged;actualPR/head/base/tree/event bound in new source CI",
     "component_tests_local_unique": 119,
     "component_independent": 1,
     "scope63_prior_unchanged_files": "Pass on3a;no repeated tests afterdocs-only finalcommit;actualnewCIwillrerun",
-    "state": "Frozen source;original18workflows started;noBintentleasepublish",
-    "CI_asof_utc": "2026-12-27T01:31:35.557683+00:00",
+    "state": "ALL_ORIGINAL_SOURCE_CI_PASS;EXACT_CANDIDATE_INDEPENDENT_REVIEW_PENDING;NO_B",
+    "CI_asof_utc": "2026-12-27T01:54:47.927527+00:00",
     "CI_check_counts_asof": {
-      "skipped": 5,
-      "in_progress": 11,
-      "success": 24
+      "success": 36,
+      "skipped": 5
     },
     "CodeQL": {
       "run": 52038176346,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "attempt": 1,
-      "jobs": [
-        {
-          "id": 160900471291,
-          "name": "CodeQL (javascript-typescript)",
-          "status": "in_progress",
-          "conclusion": null,
-          "started_at": "2026-12-27T01:29:14Z",
-          "completed_at": null
-        },
-        {
-          "id": 160900471514,
-          "name": "CodeQL (python)",
-          "status": "in_progress",
-          "conclusion": null,
-          "started_at": "2026-12-27T01:30:03Z",
-          "completed_at": null
-        }
-      ]
+      "qualification": "workflow completion, no zero-vulnerability claim"
     },
-    "no_source_edits_after_this_freeze": true
+    "no_source_edits_after_this_freeze": true,
+    "CI_document": "CURRENT-C311-SOURCE-CI-FINAL.json"
   },
   "financial_live_native_read": {
     "document": "R1-LIVE-NATIVE-FINANCIAL-READ-PASS.json",
@@ -2326,7 +2308,7 @@
     "capacity_failure": null,
     "financial_coverage_complete": false,
     "source_issue_count": 19208,
-    "native_report_export_generation_binding": "Exactgeneration/basis/job binding remainsunconfirmed: Code disconnected before commandinput;reviewed15sprobeNOT_EXECUTED",
+    "native_report_export_generation_binding": "Original reviewed probe executed after Code recovery and exact hash assertion, but sanitized result metadata_probe_unavailable; generation/export/job binding still unconfirmed. See R1-CODE-RECOVERY-METADATA-READ.json.",
     "legacy_POST_refresh_or_financial_write": false,
     "ordinary_UI_renewal": {
       "document": "R1-NATIVE-REPORT-RENEWAL-PARTIAL.json",
@@ -2357,5 +2339,26 @@
     "runtime_contract": "Exact scalar string/int64 ID lookup with owner/product/SKU conjunction;knownunique variant withoutphysicalproof yieldsnull;neverborrowaggregate/otherstock",
     "live_actual_storage_location": "Unproven top-levelvariants vsrawfallback;no new rawfallback projection;liveacceptanceonlyafterverifiedpublication",
     "not_deployed": true
+  },
+  "R1_Code_latest_read": {
+    "document": "R1-CODE-RECOVERY-METADATA-READ.json",
+    "active": false,
+    "observed_utc": "2026-12-27T01:52:07.569509+00:00",
+    "metadata_probe": "EXECUTED_UNAVAILABLE;binding_unconfirmed"
+  },
+  "R5_current_independent_work": {
+    "document": "R5-LIVE-OWNER-OBSERVATION-AND-WIP.json",
+    "branch": "codex/amasi-ai-google-exposure-sync-20261227",
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-google-exposure-sync-20261227\\AMASI-SA",
+    "base": "c311279b6ee93d13378e6caced17773065791c3c",
+    "state": "WIP implementation after3native RED failures +1original-spend control pass; not merged into frozen A",
+    "writer": "accounting_map",
+    "independent_reviewer": "shared_memory",
+    "owned_files": [
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/tests/test_ads_auto_sync_scheduler_v2.py"
+    ],
+    "contract": "Reuse native account_client and existing R2 helper for optional diagnostic-only current account settings observation within existing run. No upgrade of old spend freshness, no positive BudgetEvidence, no global completeness, no collector/ledger/endpoint/provider writes. Native bounds and cancellation remain. Final running CAS and account/epoch fences required.",
+    "tests_and_commit_acceptance": "PENDING; no WIP runtime claim before actual RED/GREEN and independent review"
   }
 }

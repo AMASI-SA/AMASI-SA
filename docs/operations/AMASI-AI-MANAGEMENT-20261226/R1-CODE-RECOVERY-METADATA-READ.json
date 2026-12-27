@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-27T01:55:51.707756+00:00",
+  "mode": "read_only_metadata_only",
+  "Chrome_Code_recovery": "Fresh tab from project Code link loaded VS Code and native Terminal1 prompt; no Resume/Republish/source update",
+  "native_status": {
+    "observed_utc": "2026-12-27T01:52:07.569509+00:00",
+    "exit": 0,
+    "active": false,
+    "native_verifier_pids": [],
+    "workspace_HEAD": "bfd79ec2e075a0bae1145deb75e97931dbfe372c"
+  },
+  "historical_own_lease_closure": "R1-LEASE-CLOSED-NATIVE-ABORT.json; native abort exit0/activefalse, distinct from unavailable verify3",
+  "metadata_probe": {
+    "script_sha256": "09aa3999f641c44cd4e5512832c0df3c4f70cd056823d3a560bf5c95fbe682a5",
+    "hash_assertion_passed": true,
+    "native_command_executed": true,
+    "result": {
+      "read_only": true,
+      "metadata_only": true,
+      "available": false,
+      "error_code": "metadata_probe_unavailable"
+    },
+    "exception_message_stack_env_or_customer_rows_retained": false,
+    "exact_generation_export_job_binding_proven": false,
+    "next": "Read-only local review of probe composition, then minimal stage/class-only diagnostic if reviewed; no broader lookup or authorization bypass"
+  },
+  "live_MCP_status_before_probe": {
+    "revision": 18825,
+    "snapshot_revision": 18825,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "updated_at": "2026-12-27T01:21:24.796000+00:00",
+    "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+    "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+    "capacity_failure": null,
+    "financial_coverage_complete": false
+  },
+  "native_status_not_a_new_lease_or_deployment": true
+}
