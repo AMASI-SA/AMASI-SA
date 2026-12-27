@@ -1,0 +1,119 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "classification": "D-only native design seam experiment; actual original helpers/DecisionDatabase/Mongo snapshot, not public partial-response implementation and not source17 acceptance.",
+  "tests": 2,
+  "pass": 2,
+  "fail": 0,
+  "errors": 0,
+  "skips": 0,
+  "pytest_exit": 0,
+  "source_changed": false,
+  "all3974_source_records_unchanged": true,
+  "all_UUID_documents_unchanged": true,
+  "results": [
+    {
+      "path": "native-07-evidence/bytes-day-design.json",
+      "SHA256": "3b4ff5f54b55fdaa251b8c8e21ae38d678b5500a89de487857d686c760e90cdd",
+      "scope": "day",
+      "core_budget": {
+        "rows": 7654,
+        "bytes": 12317812
+      },
+      "after_probes": {
+        "rows": 7659,
+        "bytes": 12319046
+      },
+      "projected_Snap_campaign_rows": 2040,
+      "projected_Snap_campaign_bytes": 1085280,
+      "probe_documents": 1,
+      "can_fit_by_lowerbound": true,
+      "small_legacy_domain_equal": true,
+      "final_budget": {
+        "rows": 9767,
+        "bytes": 13438770
+      },
+      "single_money_snapshot": true
+    },
+    {
+      "path": "native-07-evidence/bytes-week-design.json",
+      "SHA256": "4dbfae01262a94e3195f8a2bcd74c4817b598e50638bd2ffe450ba393dd97331",
+      "scope": "week",
+      "core_budget": {
+        "rows": 7654,
+        "bytes": 12317812
+      },
+      "after_probes": {
+        "rows": 7665,
+        "bytes": 12319238
+      },
+      "projected_Snap_campaign_rows": 14280,
+      "projected_Snap_campaign_bytes": 7596960,
+      "probe_documents": 7,
+      "can_fit_by_lowerbound": false,
+      "small_legacy_domain_equal": null,
+      "final_budget": {
+        "rows": 7665,
+        "bytes": 12319238
+      },
+      "single_money_snapshot": true
+    },
+    {
+      "path": "native-07-evidence/rows-day-design.json",
+      "SHA256": "455b3f61d68bf9f42534d68bfe49571ee049ff0f6d3ff1b7f1d7d84884e4773f",
+      "scope": "day",
+      "core_budget": {
+        "rows": 7654,
+        "bytes": 3567812
+      },
+      "after_probes": {
+        "rows": 7659,
+        "bytes": 3569046
+      },
+      "projected_Snap_campaign_rows": 2040,
+      "projected_Snap_campaign_bytes": 1085280,
+      "probe_documents": 1,
+      "can_fit_by_lowerbound": true,
+      "small_legacy_domain_equal": true,
+      "final_budget": {
+        "rows": 9767,
+        "bytes": 4688770
+      },
+      "single_money_snapshot": true
+    },
+    {
+      "path": "native-07-evidence/rows-week-design.json",
+      "SHA256": "4bf6b5238ba903ee1e184e86ec1d2626516c374ef0a44491b245fce58bd02bb9",
+      "scope": "week",
+      "core_budget": {
+        "rows": 7654,
+        "bytes": 3567812
+      },
+      "after_probes": {
+        "rows": 7665,
+        "bytes": 3569238
+      },
+      "projected_Snap_campaign_rows": 14280,
+      "projected_Snap_campaign_bytes": 7596960,
+      "probe_documents": 7,
+      "can_fit_by_lowerbound": false,
+      "small_legacy_domain_equal": null,
+      "final_budget": {
+        "rows": 7665,
+        "bytes": 3569238
+      },
+      "single_money_snapshot": true
+    }
+  ],
+  "raw_dependency": "Original Native04 successful public daily executive packets in FINAL-NATIVE-RAW-01.zip SHA2569b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff are the exact comparison baseline; both original public weekly availability RED failures remain unchanged.",
+  "no_partial_public_route_delivered": true,
+  "small_domain_comparison": "All original domain fields present in assembled existing-core+existing-dashboard result compared exactly; excluded generic transport metadata fields are explicit in test: read_only,currency,period,release,source_consistency,generated_at,sources,read_budget. Existing dispatcher controls these unchanged; this experiment does not implement them.",
+  "telemetry_truth": "Day adds5 actual metadata/context rows and1234B to original source counters:9762->9767; no counter reset or fake old telemetry.",
+  "not_proven": [
+    "Generic full-provider admission/tail bound",
+    "New partial API schema/consumer integration",
+    "Proposed-path5001/race/timeout refusals under a real sourcepatch",
+    "Current production/source17 behavior",
+    "LinuxCI/ColdP95/externalOAuth"
+  ]
+}

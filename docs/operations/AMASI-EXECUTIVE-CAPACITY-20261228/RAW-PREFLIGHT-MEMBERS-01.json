@@ -1,0 +1,140 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "records": [
+    {
+      "path": "DESIGN-PREFLIGHT-ADDENDUM-01.json",
+      "bytes": 5711,
+      "SHA256": "4d1c59459804855dcc9b20e1e6f7162a73292467dd486e968c5ad5fa8e432a20",
+      "CRC32": "bf020e8f"
+    },
+    {
+      "path": "RISK-PREFLIGHT-ADDENDUM-01.json",
+      "bytes": 1644,
+      "SHA256": "b37cf3f54583fbd0e8fc7e33b02e51d55d1954b35012f47a10b8506404a32f5d",
+      "CRC32": "f5c98c39"
+    },
+    {
+      "path": "PREFLIGHT-REPORT.md",
+      "bytes": 5452,
+      "SHA256": "1db85a37864f93b7881d1772c72a5b28a7d55a05743adfb6ef126abe5e3c050a",
+      "CRC32": "18e99035"
+    },
+    {
+      "path": "PREFLIGHT-NATIVE-RESULTS.json",
+      "bytes": 4272,
+      "SHA256": "921caf8df5100cf328221baa5333cd3df2659e01a63d15ff8044b6c6da0828d3",
+      "CRC32": "173737f6"
+    },
+    {
+      "path": "SOURCE-POST-PREFLIGHT-RECHECK.json",
+      "bytes": 253,
+      "SHA256": "d1cc078d103ed05a3e0f7151edb42f4d4dc28585e727fbb363a51b0a26026ae5",
+      "CRC32": "494e39f9"
+    },
+    {
+      "path": "NATIVE-PREFLIGHT-DESIGN-07-START.json",
+      "bytes": 879,
+      "SHA256": "f7cef084b99a6aa99d0db2a15ba246a2be0172681af0b5a84c4bb8e6e543c0db",
+      "CRC32": "e7fe53f9"
+    },
+    {
+      "path": "NATIVE-PREFLIGHT-DESIGN-07-RESULT.json",
+      "bytes": 104,
+      "SHA256": "d8f13e5a98592ff195e414e5c08c7ea39a7e5c9640dce3b97feec4e1655550ff",
+      "CRC32": "cce3cd70"
+    },
+    {
+      "path": "NATIVE-PREFLIGHT-DESIGN-07.stdout.txt",
+      "bytes": 1829,
+      "SHA256": "e72f92bc97998dab3b3365636bb4a3b9be52f485847b22ad9db22cf2572eb10e",
+      "CRC32": "d728182e"
+    },
+    {
+      "path": "NATIVE-PREFLIGHT-DESIGN-07.stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRC32": "00000000"
+    },
+    {
+      "path": "NATIVE-PREFLIGHT-DESIGN-07.xml",
+      "bytes": 566,
+      "SHA256": "0f931bbf2d325554bb681f57535735ef58b980af5fb8a0fb76e0e83c1568fd21",
+      "CRC32": "8cd3e625"
+    },
+    {
+      "path": "test_executive_capacity_preflight_design_v7.py",
+      "bytes": 16695,
+      "SHA256": "5a8cd3d68e965d94f6b677ffa3a1893c6d1162b70869197e3e5c4f5db8aa2ef8",
+      "CRC32": "b98b9b02"
+    },
+    {
+      "path": "run_native_07.py",
+      "bytes": 8490,
+      "SHA256": "067bd1301890af3aa6828a6ffa3fb29bbe352b9e609161f925055865c82c08bd",
+      "CRC32": "f11c3823"
+    },
+    {
+      "path": "WRITE_PREFLIGHT_ADDENDUM.py",
+      "bytes": 5764,
+      "SHA256": "1df908f38798bec1d2a9c3f4f6d7388909681725a5b27f5b588e744f9c055385",
+      "CRC32": "8d2436b8"
+    },
+    {
+      "path": "VERIFY_PREFLIGHT_AND_REPORT.py",
+      "bytes": 10859,
+      "SHA256": "7c2407312fddf3a93a3b2c46927d740b541fe7b2cabec7af0f2ea8bf3dfd6720",
+      "CRC32": "ff357806"
+    },
+    {
+      "path": "native-07-evidence/bytes-day-design.json",
+      "bytes": 775854,
+      "SHA256": "3b4ff5f54b55fdaa251b8c8e21ae38d678b5500a89de487857d686c760e90cdd",
+      "CRC32": "cdde6409"
+    },
+    {
+      "path": "native-07-evidence/bytes-readonly.json",
+      "bytes": 2145,
+      "SHA256": "fbacfe6dae92396d47aa4678ffc69186b2f4787d1d654148175e8cb8c6c7b6b5",
+      "CRC32": "15bfa640"
+    },
+    {
+      "path": "native-07-evidence/bytes-seed.json",
+      "bytes": 278,
+      "SHA256": "0d05bbcfac8615334c3c456a4c14e9b289c3627e14e90bc6d2e4d1d6b5eb6288",
+      "CRC32": "7e5c46a4"
+    },
+    {
+      "path": "native-07-evidence/bytes-week-design.json",
+      "bytes": 696895,
+      "SHA256": "4dbfae01262a94e3195f8a2bcd74c4817b598e50638bd2ffe450ba393dd97331",
+      "CRC32": "953a9a02"
+    },
+    {
+      "path": "native-07-evidence/rows-day-design.json",
+      "bytes": 774984,
+      "SHA256": "455b3f61d68bf9f42534d68bfe49571ee049ff0f6d3ff1b7f1d7d84884e4773f",
+      "CRC32": "09207169"
+    },
+    {
+      "path": "native-07-evidence/rows-readonly.json",
+      "bytes": 2145,
+      "SHA256": "58dfe8b68b9b07f51cabdff046def690e7be4f875de3ac0740eb681b864c6f63",
+      "CRC32": "4b2a62fb"
+    },
+    {
+      "path": "native-07-evidence/rows-seed.json",
+      "bytes": 275,
+      "SHA256": "1350b432bddb00e977eb673e6f91a5b283aa261a17327f9202b2c29d510b3dab",
+      "CRC32": "705b009b"
+    },
+    {
+      "path": "native-07-evidence/rows-week-design.json",
+      "bytes": 696153,
+      "SHA256": "4bf6b5238ba903ee1e184e86ec1d2626516c374ef0a44491b245fce58bd02bb9",
+      "CRC32": "0a06a0ca"
+    }
+  ],
+  "dependency_raw01": "Native04 public daily baseline comparison packets are in FINAL-NATIVE-RAW-01.zip SHA2569b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff, retained on same evidencebranch. Both raw payloads extracted into same taskroot reproduce relative references.",
+  "all_data": "Synthetic only; original backendsource not duplicated, bound by3974canonicalblobrecheck.",
+  "manifest_self": "Not self-indexed; externally counted and ZIP CRC verified."
+}

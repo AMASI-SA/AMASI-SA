@@ -1,0 +1,24 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "decision": "Root review required before any patch. Prefer the narrow composition-only precheck that preserves mandatory core and original accepted campaign path.",
+  "proven": [
+    "Same-snapshot original core helpers finish under original budgets for both synthetic fixtures.",
+    "Metadata alone detects shared-budget impossibility before campaign raw and before crossing counters.",
+    "Day original domain fields match existing public Native04 baseline in both cases; metadata work remains honestly counted."
+  ],
+  "must_keep": [
+    "No catch of post-overrun exceptions or reset/budget increase.",
+    "No narrowed campaigns before canonical full-cohort profit sort.",
+    "No raw-document packing to change row counter meaning.",
+    "No costs/unknown/financial authority weakening; no provider/financial writes.",
+    "Standalone campaign behavior and perday5000 remain unchanged."
+  ],
+  "remaining_contract_risks": [
+    "Availability fields and null total_entities plus dependent waste/scale coverage must be approved and tested in real public response.",
+    "Literal small-case read_budget/sources equality is incompatible with billed probes; business fields can be equal.",
+    "Snap-only lowerbound proves decline, not generic admission or post-campaign inventory-tail budget. Any later denial stays fatal.",
+    "Metadata failure is not evidence of size; no fallback for arbitrary auth/owner/release/source/schema/time/resource error.",
+    "All new proof binds6317 only; future17/db6 source requires fresh verification."
+  ],
+  "source_patch_authorized": false
+}

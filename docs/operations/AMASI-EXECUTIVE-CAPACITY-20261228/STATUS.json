@@ -1,15 +1,15 @@
 {
   "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
-  "phase": "READONLY_DIAGNOSTIC_COMPLETE_NATIVE_RED_DESIGN_AND_RAW_REMOTE_VERIFIED",
+  "phase": "READONLY_DIAGNOSTIC_AND_ROOT_PREFLIGHT_DESIGN_COMPLETE_REMOTE_RECEIPT_NEXT",
   "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
   "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
   "branch": "codex/amasi-executive-capacity-evidence-20261228",
   "raw_root": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard",
-  "native_RED": "CONFIRMED_SYNTHETIC_NATIVE_6317_ROW_AND_BYTE",
+  "native_RED": "Original public04 2F retained unchanged",
   "private_artifacts_policy": "No live values orIDs copied to public/Git evidence; synthetic inputs only.",
   "source_mutation": false,
   "production_changed": false,
-  "next_safe": "Root reviews PROBLEM/RED/RISK/DESIGN and chooses bounded contract before any source patch. No runtime/source/CI/intent/operational API action authorized by this diagnostic.",
+  "next_safe": "Root reviews exact optional-section contract, truthful added telemetry and generic-tail limits before authorizing any sourcepatch. No useraction required.",
   "raw_archive": {
     "recorded_utc": "2026-12-27T21:28:08.184881+00:00",
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
@@ -57,5 +57,21 @@
     "production_changed": false,
     "remote_payload_scope": "Native tests/scripts/packets/XML/classifications/manifest complete. Backend source tar intentionally local-only; Git/source pins and all3974byte recheck bind it."
   },
-  "canonical_ledger": "Issue2563 fallback, final entry next; Issue1006 knowncommentlimit preserved."
+  "canonical_ledger": "Issue2563 fallback, final entry next; Issue1006 knowncommentlimit preserved.",
+  "root_requested_direction": "Same-snapshot preflight; explicit embedded campaign unavailable while financial/team core preserved",
+  "latest_design": "DESIGN-PREFLIGHT-ADDENDUM-01.json",
+  "latest_report": "PREFLIGHT-REPORT.md",
+  "latest_native": "NATIVE07 Windows2P/0FES designseam only, no partial public API patch",
+  "new_raw": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\RAW-PREFLIGHT-01.zip",
+    "bytes": 110429,
+    "SHA256": "f70181043eddfd0c7efc7a8d37a22293da5d3910869fe0fa7dcced36f2bfeecf",
+    "members": 23,
+    "data_members_indexed": 22,
+    "manifest_SHA256": "6452ed7eb9e012a97db79afd6daa92cfdb0bb3714c727e8aa644481dd2f15676",
+    "all_members_locally_verified": true,
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629"
+  },
+  "source17_not_reviewed": "db6cb8954db2203ca8d77b8afc4b2384a4066480 remains root-owned WIP; no original6317 proof relabeled",
+  "source_patch_authorized": false
 }

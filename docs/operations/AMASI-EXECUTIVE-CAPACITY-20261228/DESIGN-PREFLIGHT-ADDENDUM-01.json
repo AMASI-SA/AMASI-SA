@@ -1,0 +1,54 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "scope": "Root-directed design study; no runtime/source patch or changes to6317/source17 db6cb8954db2203ca8d77b8afc4b2384a4066480.",
+  "verdict": "Feasible conservative precheck before embedded campaign reads, with explicit unavailable details. Subject to root contract review and fresh approved-source tests.",
+  "reuse": [
+    "ai_executive.build(...selected_dashboard=None) already computes canonical financials/balances/team/goals/authority independently of attaching the selected dashboard (ai_executive.py236-307).",
+    "Original _Budget.rows_for metadata pattern at ads_order_cost_evidence.py205-239: bound match/limit/originalprojection/count+BSONsize, metadata charged before raw payload, projected precheck is not a future bill.",
+    "Canonical campaign_profitability full cohort and items.sort by known-profit/platform/campaign before outputpage stays unchanged (marketing.py628-780)."
+  ],
+  "flow": [
+    "Original auth/release pin, unionfacts, one ownerbound snapshot/DecisionDatabase/deadline. Run canonical mandatory executivecore first via existing build(...selected_dashboard=None). Any mandatory failure remains original refusal.",
+    "Before campaignraw, metadata-only probes use exactly original owner/account/hierarchy/attribution/halfopen window predicates and positive projections: match, limit(originalcap+1), originalproject, group count+BSONsize. Same snapshot, remaining_ms, no diskspill. All actual metadata rows/bytes count; future raw docs retain original row/byte meaning.",
+    "Compare existing consumed+metadata+projected campaign rows/bytes against unchanged remaining20k/16MiB before transferring raw. No counter reset/reservation, no catch after capacity crossing. A lowerbound above remaining safely declines entire embedded campaign section.",
+    "Declined: complete=false,total_entities=null, explicit unavailable reason/detail-tool/exact approvedarguments. Empty items and derived scale/waste arrays must be labeled unavailable, never zero conclusions. Preserve financial/team core; no partial-money aggregation.",
+    "Otherwise run existing canonical campaign+selected dashboard path. All campaign source rows, costs, coverage and profit sort precede outputpage. Any unforeseen later links/inventory/time/owner/release/resource/capacity failure stays fatal; no post-overrun degradation.",
+    "Original final auth/release and512KiB response guards. Attach selected_period_decision consistently in old outer/nested locations. Standalone campaign tool unchanged."
+  ],
+  "partial_contract": {
+    "campaigns": {
+      "read_only": true,
+      "currency": "SAR",
+      "timezone": "Asia/Riyadh",
+      "level": "campaign",
+      "items": [],
+      "total_entities": null,
+      "next_offset": null,
+      "complete": false,
+      "unknown_is_zero": false,
+      "availability": "unavailable_composition_source_budget",
+      "detail_tool": "mezan_campaign_profitability",
+      "detail_arguments": "Exact same approved period/compare_previous/limit/offset, no narrower account/campaign added."
+    },
+    "coverage": "source_orders may retain actually known selected facts count; attribution ambiguous/unattributed/scope counts remain null if not read. No count, money, rank or completeness inferred from metadata.",
+    "dependent_arrays": "scale_eligible_campaigns/budget_wasting_campaigns require explicit unavailable coverage; no scaling authorization. Inventory for best native products may be shown separately, but campaign-linked stock coverage missing and no full completeness.",
+    "small_cases": "Preserve all legacy domain fields/values, financial/team summaries, selected dashboard, counts and globalsort. Added metadata truthfully changes read_budget/sources/timing; literal telemetry equality cannot be promised or faked."
+  },
+  "bounds_risks": [
+    "Preserve5000/day and original perqueryoverflow refusals. Composition fallback is only explicit positive metadata evidence of shared-budget shortage; arbitrary timeout/schema/auth/release errors are not shortage.",
+    "Snap-only lowerbound can prove rejection but cannot prove whole generic admission including Meta/TikTok, ledger, links or inventorytail. A full scanplan must share existing queryconstruction rather than duplicate it.",
+    "The existing inventory adapter uses a separate generation fence and consumes parentbudget; even precise campaigncost alone cannot guarantee its tail. Unexpected later refusal stays fatal.",
+    "Metadata aggregation is admission-only, never grouping away evidence for money/rank/coverage. Rawaccepted path still reads/counts every original projected document.",
+    "Same snapshot prevents metadata/payload TOCTOU; final native state fresh metadata fences and auth/release stay intact.",
+    "Metadata can stop only after proving whole section impossible, then returns no campaigntotal/ranking; this is not a truncated data report."
+  ],
+  "test_contract": [
+    "Retain original04 public2F. New dense cases must decline before campaignraw with mandatory financial/team core preserved, probes billed, counters never crossed/reset.",
+    "Former small cases keep every domainvalue and sort/count; telemetry must explicitly include probes.",
+    "5000/5001 perday, byte/row metadata boundaries, original standalone refusal, owner/release/revision/resource/time/probe failures and unforeseeninventorytail failure remain unchanged.",
+    "Source17/db6 and any later reconciled SHA require new exact-source tests/CI. No prior6317 proof is relabeled."
+  ],
+  "source_patch_authorized": false,
+  "written_utc": "2026-12-27T21:37:45.314646+00:00"
+}
