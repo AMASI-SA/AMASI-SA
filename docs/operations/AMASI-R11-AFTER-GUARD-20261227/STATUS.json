@@ -1,7 +1,7 @@
 {
   "task": "AMASI-R11-AFTER-GUARD-20261227",
-  "recorded_utc": "2026-12-27T18:09:32.496757+00:00",
-  "state": "EXACT_SOURCE_DRAFT;META106_NATIVE_PASS;14_CI_SUCCESS_2_PENDING",
+  "recorded_utc": "2026-12-27T18:17:44.915900+00:00",
+  "state": "EXACT_SOURCE_DRAFT;GOOGLE_META_TIKTOK_NATIVE_PASS;FINAL_CI_PENDING",
   "source_branch": "codex/amasi-r11-after-guard-source-20261227",
   "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
   "source_tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
@@ -13,7 +13,7 @@
   "evidence_branch": "codex/amasi-r11-after-guard-evidence-20261227",
   "evidence_branch_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "evidence_not_release_source": "Docs are on separate branch so exact seven-path source A2 remains immutable;never use this docs branch as candidate source.",
-  "fresh_checks": "Gitblobs/modes/allotherDrecords/intent/ASTcompile6/diffchecksPASS; original A2 PR CI17=14SUCCESS+2INPROGRESS+1SKIP; required4SUCCESS",
+  "fresh_checks": "Original A2 PR CI17=15SUCCESS+1INPROGRESS+CreatorSKIP; required4SUCCESS; no rerun",
   "local_runtime_check": {
     "python": "Existingnative-numpy246Python3.13;sharedbasepackages,notnewinstall",
     "command_scope": "Threewholemodules,--noconftest,explicitprivatebasetemp,allliveMongo/providerconfigremovedfromchildenv",
@@ -37,7 +37,7 @@
   "qualifications": [
     "Old283/7f3CIis historicalonly,nevercurrentA2proof",
     "Historicalfirst-usefulcoldgoal missesretaincauseinconclusive;newA2performancenotyetmeasured",
-    "Fresh A2 native Meta106=104new+2controls confirmed; Google30/TikTok115 wholemodule native logs still pending. All context skips retain SKIP.",
+    "Fresh current A2 Google30 and TikTok115 included in fullmodule/native zero-skip aggregates; Meta106 actualXML. Unprovisioned Google60executioninstances and offline Meta104skips remain SKIP.",
     "Rawconfigurationcaps donotestablishmonetaryunits/commitments/allaccountcoverage/combinedSAR15000hardcap orauthority"
   ],
   "R11_B_created": false,
@@ -45,7 +45,7 @@
   "production_source_or_runtime_changed_by_this_agent": false,
   "native_app_guard_or_provider_actions": false,
   "canonical_ledger": 2563,
-  "next": "Collect original17terminaljob/log/artifact bindings on approved new D storage; freeze small report/manifest remotely; source A2 immutable; no B/native/provider/production action.",
+  "next": "Collect remaining original terminal financial CI, operational cold measurement and all raw source bindings on approved D root; publish frozen report/manifest; no B/native/provider/production action.",
   "fresh_native_Meta": {
     "actual_XML_cases": 106,
     "new_cases": 104,
@@ -54,7 +54,7 @@
     "artifact_id": 17991816003,
     "ZIP_sha256": "c09984b44d91a1d3fc29b2059208ddbd2acd09ca9ee8062f8fc3a04c33a4b25d",
     "XML_sha256": "aef0f9c9438e8494e21420c92ad89e76016e27702330d8f053eba5a946c8fb57",
-    "source_binding": "Raw run/artifact API bound to exact A2; checkout logs pending."
+    "source_binding": "Actual original job161252515977 checkoutA2 verified in raw log and API; XML expansions match all19 current source testdefinitions."
   },
   "early_CI_archive": {
     "path": "EARLY-CI-01.zip",
@@ -64,7 +64,7 @@
     "members": 34,
     "CRC_valid": true
   },
-  "CI_snapshot": "20261227T180650005394Z",
+  "CI_snapshot": "20261227T181506986747Z",
   "CodeQL": "Original same-check neutral observation preserved; natural final SUCCESS without rerun.",
   "raw_storage": {
     "raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
@@ -80,5 +80,53 @@
     "raw_SHA256": "779a4fd4d48032052a0533a847706ddb1e650e2ecd9aad981a4acda5bbc44792",
     "bytes": 1788845,
     "not_accepted_for_B_or_publication": true
+  },
+  "fresh_provider_cohorts": {
+    "report": "FRESH-PROVIDER-COHORTS.json",
+    "Google_new_cases": 30,
+    "Google_full_module_cases": 90,
+    "Google_native_aggregate": "167 passed in 13.90s",
+    "Meta_actual_XML_cases": 106,
+    "Meta_new_cases": 104,
+    "Meta_controls": 2,
+    "TikTok_new_cases": 115,
+    "TikTok_native_wire_cases": 114,
+    "TikTok_new_environment_control": 1,
+    "TikTok_full_module_cases": 155,
+    "TikTok_native_aggregate": "927 passed, 3 warnings in 57.12s",
+    "all_executed_job_checkouts_bound_to_A2_or_exact_tree_merge": true,
+    "Google_TikTok_per_node_XML_emitted": false
+  },
+  "provider_raw_archive": {
+    "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "path": "PROVIDER-CI-01.zip",
+    "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
+    "bytes": 1092491,
+    "sha256": "dfdb53769c9b7cf3aab79386465f6a399cc9f240c9244fd713829e0decc7530b",
+    "manifest_sha256": "45332541c1ee7a7940f1e61372b901cebba91f65d39108950193d36630944ece",
+    "members": 53,
+    "CRC_valid": true,
+    "subset_only": "Only six native provider/skip-context runs; other large D raw payloads not yet published.",
+    "GitHub_artifact_references": [
+      {
+        "id": 17991816003,
+        "name": "amasi-ai-native-contracts",
+        "archive_download_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17991816003/zip",
+        "expires_at": "2027-03-27T17:53:11Z",
+        "digest": "sha256:c09984b44d91a1d3fc29b2059208ddbd2acd09ca9ee8062f8fc3a04c33a4b25d",
+        "size_in_bytes": 26311
+      }
+    ]
+  },
+  "preserved_context_skips": {
+    "Google": {
+      "unique_new_cases": 30,
+      "two_context_execution_instances": 60,
+      "Catalog": "96P/30SKIP",
+      "FourPlatform": "694P/30SKIP/48subtests"
+    },
+    "Security_Meta": "57P/104SKIP; separate native106PASS does not relabel skipped execution",
+    "Security_selection": "88P/1deselected, unchanged native command",
+    "qualification": "Source/fixture/env/aggregate inference without per-node skipXML; no global unique-case sum."
   }
 }

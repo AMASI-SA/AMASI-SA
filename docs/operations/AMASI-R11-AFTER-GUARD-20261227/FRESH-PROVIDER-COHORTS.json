@@ -1,0 +1,111 @@
+{
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "base_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "Google30": {
+    "run": 52148133979,
+    "job": 161252516471,
+    "head": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "actual_checkout": "4dade8e0f3c42df897937126598e284af6ea4afc",
+    "raw_log": "runs/52148133979/logs/161252516471.log",
+    "raw_log_SHA256": "8dff515071a4777a6525fd09702b4a0ade7c8cdc05e642fb24a4d77d21d5b153",
+    "whole_module_command": {
+      "line": 364,
+      "text": "##[group]Run pytest -q tests/test_ads_auto_sync_scheduler_v2.py tests/test_ads_auto_sync_global_lease_mongo.py tests/test_ads_scheduler_completion_cadence.py tests/test_snapchat_background_responsiveness.py tests/test_snapchat_manual_spend_refresh.py tests/test_snapchat_account_hourly_refresh_v2.py tests/test_snapchat_dashboard_summary_v2.py tests/test_snapchat_native_data_sync_v2.py tests/test_snapchat_native_tracking_diagnostics_v2.py::test_optional_signal_readiness_403_is_partial_without_false_zero tests/test_snapchat_native_tracking_diagnostics_v2.py::test_required_pixel_401_raises_reauth_and_writes_no_tracking_facts tests/test_snapchat_refresh_token_rotation_race.py"
+    },
+    "summary": {
+      "line": 383,
+      "text": "167 passed in 13.90s"
+    },
+    "per_node_XML_emitted": false,
+    "new_functions": 11,
+    "new_cases": 30,
+    "module_total": 90,
+    "native_fixture_env": "ADS_LEASE_TEST_MONGO_PORT=27017",
+    "proof": "Full90-case module included in native167P0skip aggregate; no per-node XML."
+  },
+  "Meta106": {
+    "run": 52148133982,
+    "job": 161252515977,
+    "artifact": 17991816003,
+    "raw_log": "runs/52148133982/logs/161252515977.log",
+    "raw_log_SHA256": "5d4557ceea0871dd434c3c23f26398fd1a800465a06d2e721304ac644ec3ce14",
+    "actual_checkout": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "XML": "runs\\52148133982\\artifacts\\17991816003\\members\\amasi-ai-contracts.xml",
+    "XML_SHA256": "aef0f9c9438e8494e21420c92ad89e76016e27702330d8f053eba5a946c8fb57",
+    "actual_nodes": 106,
+    "new_nodes": 104,
+    "old_controls": 2,
+    "failures_errors_skips": 0,
+    "all_definition_expansions_match_actual_XML": true
+  },
+  "TikTok115": {
+    "run": 52148134016,
+    "job": 161252516296,
+    "head": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "actual_checkout": "4dade8e0f3c42df897937126598e284af6ea4afc",
+    "raw_log": "runs/52148134016/logs/161252516296.log",
+    "raw_log_SHA256": "39f623410753182e0ef25e848a40afd4c517133767bd5993d8b560e872ee3c7d",
+    "whole_module_command": {
+      "line": 239,
+      "text": "##[group]Run python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_tiktok_native_hierarchy.py tests/test_tiktok_native_attribution_mongo.py tests/test_tiktok_native_insights.py tests/test_tiktok_native_insights_routes.py tests/test_tiktok_campaign_products.py tests/test_amasi_storefront.py tests/test_tiktok_management_routes.py tests/test_tiktok_ad_builder.py tests/test_tiktok_child_management.py tests/test_tiktok_features.py tests/test_tiktok_spend_guard.py tests/test_campaign_ai_tiktok_periodic.py tests/test_tiktok_campaign_management.py tests/test_tiktok_creator_accounts.py tests/test_tiktok_content_routes.py tests/test_tiktok_content_publishing.py tests/test_tiktok_file_publishing.py tests/test_tiktok_post_copy.py tests/test_tiktok_comments_routes.py tests/test_tiktok_comments_ingress.py tests/test_tiktok_comment_replies.py tests/test_customer_intelligence_inbox.py tests/test_customer_intelligence_channel_gateway.py tests/test_customer_intelligence_reply_suggestions.py tests/test_mezan_attribution_ledger_sync.py tests/test_mezan_attribution_order_ledger.py tests/test_tiktok_hierarchy_mongo_performance.py tests/test_tiktok_native_reporting.py tests/test_tiktok_multi_advertiser.py tests/test_tiktok_binding_summary_review.py tests/test_dashboard_tiktok_source_proof_review.py tests/test_ad_daily_close_proof.py tests/test_operational_balance_tiktok_authority_quarantine.py tests/test_tiktok_integrations_v2.py tests/test_unified_ads_manager_phase1.py tests/test_ads_auto_sync_tiktok.py"
+    },
+    "summary": {
+      "line": 285,
+      "text": "927 passed, 3 warnings in 57.12s"
+    },
+    "per_node_XML_emitted": false,
+    "new_functions": 22,
+    "new_cases": 115,
+    "new_scaling_wire_cases": 114,
+    "new_environment_controls": 1,
+    "old_cases": 40,
+    "module_total": 155,
+    "proof": "Full155-case module included in fresh Linux927P0skip aggregate; no per-node XML or old/Windows substitution."
+  },
+  "Google30_skip_contexts": [
+    {
+      "run": 52148134011,
+      "job": 161252515520,
+      "summary": {
+        "line": 185,
+        "text": "96 passed, 30 skipped, 1 warning in 1.95s"
+      },
+      "raw_log": "runs/52148134011/logs/161252515520.log",
+      "raw_log_SHA256": "0623fa8f06d8904d7c0bbbc3d37e521a4adb3b6ecdc652e0f7c558edb0463cb4",
+      "workflow_unchanged_D": true,
+      "new_fixture_env_not_provisioned": true
+    },
+    {
+      "run": 52148133956,
+      "job": 161252516160,
+      "summary": {
+        "line": 3407,
+        "text": "694 passed, 30 skipped, 5 warnings, 48 subtests passed in 13.20s"
+      },
+      "raw_log": "runs/52148133956/logs/161252516160.log",
+      "raw_log_SHA256": "6c72a6298191b97fdc12e9008680d1d3e21cccb17aa2f41fe0b814409f092804",
+      "workflow_unchanged_D": true,
+      "new_fixture_env_not_provisioned": true
+    }
+  ],
+  "Security_offline_Meta104": {
+    "run": 52148133995,
+    "job": 161252516287,
+    "raw_log": "runs/52148133995/logs/161252516287.log",
+    "raw_log_SHA256": "1b7a9866df1ca6d023f6d04837c68209b50fc2c4c6adf3a967a2c41bc13acfe7",
+    "summary": {
+      "line": 1016,
+      "text": "57 passed, 104 skipped in 1.46s"
+    },
+    "new_cases": 104,
+    "source_functions": 17,
+    "all_new_definitions_require_raw_meta_wire": true,
+    "env_unprovisioned": true,
+    "proof": "Native original offline phase summary + source/fixture/environment count inference; no per-node skipXML. Separate native106pass does not relabel these executions."
+  },
+  "skip_classification": "30unique new Google cases versus D skipped in2contexts=60executioninstances;104unique new Meta cases versus D skipped offline. Inferred from fresh stdout/source/fixture/env, not captured per-node skipXML and never called PASS.",
+  "no_global_unique_sum": "Cohorts include controls and repetitions across suites; no sum as unique behavior tests.",
+  "old_outcomes_reused": false,
+  "new_source_or_candidate_acceptance": false,
+  "authority_and_hard15000cap_established": false
+}

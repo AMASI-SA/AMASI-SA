@@ -1,0 +1,21 @@
+{
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "path": "PROVIDER-CI-01.zip",
+  "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
+  "bytes": 1092491,
+  "sha256": "dfdb53769c9b7cf3aab79386465f6a399cc9f240c9244fd713829e0decc7530b",
+  "manifest_sha256": "45332541c1ee7a7940f1e61372b901cebba91f65d39108950193d36630944ece",
+  "members": 53,
+  "CRC_valid": true,
+  "subset_only": "Only six native provider/skip-context runs; other large D raw payloads not yet published.",
+  "GitHub_artifact_references": [
+    {
+      "id": 17991816003,
+      "name": "amasi-ai-native-contracts",
+      "archive_download_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17991816003/zip",
+      "expires_at": "2027-03-27T17:53:11Z",
+      "digest": "sha256:c09984b44d91a1d3fc29b2059208ddbd2acd09ca9ee8062f8fc3a04c33a4b25d",
+      "size_in_bytes": 26311
+    }
+  ]
+}
