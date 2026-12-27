@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-27T05:59:56.250659+00:00",
+  "state": "SOURCE30E_FEATURE_COVERAGE_GAP;CANDIDATE_NOT_ACCEPTED;ISOLATED_CI_WIRING_FIX_UNDER_VERIFICATION",
+  "source": "30e2714c2290953af7eba32d938a592bc71b8109",
+  "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "observed": {
+    "recorded_utc": "2026-12-27T05:55:35.432624+00:00",
+    "state": "ORIGINAL_LINUX_META104_COVERAGE_GAP_CONFIRMED_BEFORE_CI_EDIT",
+    "source": "30e2714c2290953af7eba32d938a592bc71b8109",
+    "workflow": 52064209436,
+    "job": 160983964375,
+    "step_original_member": "Backend security contracts/12_Verify sensitive logging output (offline).txt",
+    "original_passed": 57,
+    "new_Meta_skipped": 104,
+    "ZIP_CRC_passed": true,
+    "ZIP_sha256": "f279afd9f32fd2657572bc61b27b5ca8737e4c14ad9e7613e094f821049b73a7",
+    "step_sha256": "943c4869b8f60a551dc00c055b2b884c0f3201e2198cc6150ce1b1c89cd8efbe",
+    "existing_native_Google_URI": true,
+    "native_Meta_target_missing": true,
+    "minimal_scope": "Register existing Meta runtime/test paths as native CI triggers and add full Meta test file to existing native AMASI command (three added lines). Keep all existing services/env/dependencies/limits/commands/assertions/guards otherwise.",
+    "no_runtime_or_source_financial_B_change": true
+  },
+  "independent_source_archive": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-30e2714-20261227\\shared_memory\\REPORT.json",
+    "sha256": "c53c49f9c498c3620a9bdedd784ea625f2de60276f0e5988f8cdf9aac7b4195a",
+    "manifest_sha256": "59aa7edb16e3ef798a9e01ea6188b78d91b07646f161fd70ccb50a91ba69dfff",
+    "members": 43,
+    "bytes": 5181921
+  },
+  "Meta_coverage": "17 new definitions yield104cases:102raw-behavior+2newnativecontrols;all require direct GOOGLE_ADS_TEST_MONGO_URI. Security57PASS+104SKIP and absence from all4AMASI XMLs prove no confirmed Linux execution. No per-nodeSecurityJUnit is claimed.",
+  "candidate": "New source30E artifact17958255388/rawdf59cb97461c231fd7dcc91f35068b39215a289007c74860f55545f199ea60e9 is retained but not accepted;no B may be created from this gap.",
+  "fix": {
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r11-meta-native-ci-20261227\\AMASI-SA",
+    "branch": "codex/amasi-r11-meta-native-ci-20261227",
+    "parent": "30e2714c2290953af7eba32d938a592bc71b8109",
+    "path": ".github/workflows/amasi-ai-management.yml",
+    "change": "Three additive lines:Meta runtime+test trigger paths,andfull existing Meta file in existing native AMASI command. Existing URI/Mongo service and original20min remain.",
+    "runtime_tests_assertions_env_services_permissions_timeouts_or_existing_exclusions_changed": false,
+    "local_verification": "Original whole106case file under originalAMASI --noconftest/explicit disposable URI;running,not acceptedyet",
+    "independent_review_pending": true,
+    "commit_or_PR_advance": false
+  },
+  "financial_B_f702_PR2584": "Frozen/independent;actualHost20+24 proofs passed and all originalB results stillbeingcollected;no merge/app/lease/publish",
+  "next": "Finish native106 and independent three-lineCI review;create/push new source descendant without amend/rebase. Preserve all old source30E original runs/candidate;do not cancel or rerun. Advance PR2585 only after originalruns terminate and freshP/sourcecheck. New source requires new originalCI/candidate.",
+  "production_changed": false
+}
