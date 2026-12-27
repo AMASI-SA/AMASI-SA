@@ -4,11 +4,13 @@
   "branch": "codex/courier-created-at-root-20261227",
   "base_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
   "parent_continuity_checkpoint": "b5ba21cefe4e17dbf3f4fd6dc7c30a1947878ab6",
-  "state": "WIP RED: sparse Salla raw snapshot drops original creation while normalized display date survives. Repair not implemented.",
+  "state": "WIP: original Salla creation/zone retention implemented; local focused and adjacent checks GREEN. Real Mongo public persistence CI is required before completion.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
     "backend/tests/test_salla_order_creation_preservation.py",
+    "backend/tests/test_salla_sync_component_snapshot.py",
+    ".github/workflows/g47-focused-integration.yml",
     "docs/operations/COURIER-CREATED-AT-20261227/STATUS.json"
   ],
   "reproduction": {
@@ -30,6 +32,26 @@
   "financial_write": false,
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
-  "verification_state": "Intentional RED reproduced; no GREEN, public storage/CI or Live acceptance yet.",
-  "next_safe_action": "Preserve only omitted original creation and its timezone metadata in fenced Salla raw snapshot merge, then run focused and adjacent intake/operational-source tests. No Live date edit or balance recalculation in this checkpoint."
+  "verification_state": "Local scope passed, syntax/YAML/diff checks passed. Public real Mongo and production acceptance are unverified.",
+  "next_safe_action": "Open Draft PR and inspect exact-head G47 CI, including actual Mongo creation retention/owner isolation and October-before-November cutoff regressions. Preserve correct current files/eligibility rules. No Live date edit or recalculation without current release gates.",
+  "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
+  "focused_verification": {
+    "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
+    "exit_code": 0,
+    "passed": 33,
+    "seconds": 2.4
+  },
+  "adjacent_verification": {
+    "command": "pytest --noconftest -p no:cacheprovider -o asyncio_mode=auto --tb=short -q [eleven scoped Salla/source/retained-delivery suites]",
+    "exit_code": 0,
+    "passed": 210,
+    "skipped": 35,
+    "seconds": 20.84,
+    "limitation": "Local real-Mongo fixture suites skipped because loopback-only test URI is absent. CI must execute them; these are not accepted as passes. Final focused run adds one negative regression after this adjacent run; runtime code unchanged.",
+    "initial_environment_failure": "Initial strict asyncio mode produced28 fixture-setup errors. Explicit auto mode matches existing async fixture declarations; failed module37passed and full scoped rerun210passed/35expected local Mongo skips."
+  },
+  "ci": {
+    "workflow": "g47-focused-integration.yml",
+    "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block."
+  }
 }

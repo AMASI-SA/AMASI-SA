@@ -109,3 +109,32 @@ def test_native_bson_creation_is_retained_without_replacing_it_with_now():
     created = datetime(2026, 11, 5, 5, 10, tzinfo=timezone.utc)
     merged = _merge_salla_raw_snapshot(source(created_at=created), source(status="delivered"))
     assert merged["created_at"] == created
+
+
+def test_repeated_light_updates_keep_creation_and_only_current_update_metadata():
+    original = source(date={"date": "2026-11-05 08:10:00", "timezone": "Asia/Riyadh",
+                            "updated": "2026-11-06T00:00:00Z"})
+    merged = original
+    for day in range(10, 20):
+        updated = f"2026-12-{day}T10:00:00Z"
+        merged = _merge_salla_raw_snapshot(merged, source(status="delivered", updated_at=updated))
+        assert _instant(merged["date"]) == _instant(CREATED)
+        assert merged["updated_at"] == updated
+        assert "updated" not in merged["date"]
+
+
+def test_a_new_zone_without_a_creation_clock_cannot_validate_an_old_ambiguous_clock():
+    previous = source(date={"date": "2026-11-05 08:10:00"})
+    incoming = source(date={"timezone": "UTC", "updated": "2026-12-26T10:00:00Z"})
+    merged = _merge_salla_raw_snapshot(previous, incoming)
+    with pytest.raises(ValueError, match="operational_delivery_timestamp_timezone_missing"):
+        _instant(merged["date"])
+
+
+def test_missing_original_creation_is_not_replaced_by_update_or_delivery_time():
+    previous = source(status="delivering", updated_at="2026-11-20T10:00:00Z")
+    incoming = source(status="delivered", updated_at="2026-12-08T10:00:00Z",
+                      delivered_at="2026-12-08T09:00:00Z")
+    merged = _merge_salla_raw_snapshot(previous, incoming)
+    with pytest.raises(ValueError, match="operational_delivery_timestamp_missing"):
+        created_after_start_delivery(merged, START, END)

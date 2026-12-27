@@ -260,11 +260,58 @@ def _merge_salla_item_snapshot(existing: dict, incoming: dict) -> dict:
     return merged
 
 
+def _same_salla_creation_identity(previous: dict, incoming: dict) -> bool:
+    shared = False
+    for before, after in (
+        (previous.get("id"), incoming.get("id")),
+        (previous.get("reference_id") or previous.get("order_number"),
+         incoming.get("reference_id") or incoming.get("order_number")),
+    ):
+        if before in (None, "") or after in (None, ""):
+            continue
+        if (isinstance(before, bool) or isinstance(after, bool)
+                or not isinstance(before, (str, int)) or not isinstance(after, (str, int))
+                or str(before).strip() != str(after).strip()):
+            return False
+        shared = True
+    return shared
+
+
+def _preserve_salla_creation(previous: dict, merged: dict) -> None:
+    """Keep original creation evidence when a light order event omits it."""
+    if not _same_salla_creation_identity(previous, merged):
+        return
+    for field in ("date", "created_at", "order_date"):
+        before, after = previous.get(field), merged.get(field)
+        before_clock = before.get("date") if isinstance(before, dict) else before
+        after_clock = after.get("date") if isinstance(after, dict) else after
+        if before_clock in (None, "", {}, []):
+            continue
+        if after_clock in (None, "", {}, []):
+            if isinstance(before, dict):
+                # An order's creation zone belongs to its original clock.
+                # Keep incoming observation metadata, never yesterday's updated.
+                packet = deepcopy(after) if isinstance(after, dict) else {}
+                for key in ("timezone", "timezone_type"):
+                    packet.pop(key, None)
+                packet.update({key: deepcopy(before[key]) for key in ("date", "timezone", "timezone_type")
+                               if key in before})
+                merged[field] = packet
+            else:
+                merged[field] = deepcopy(before)
+        elif isinstance(before, dict) and isinstance(after, dict) and before_clock == after_clock:
+            # A sparse packet may repeat the naive clock but omit its zone.
+            for key in ("timezone", "timezone_type"):
+                if after.get(key) in (None, "") and key in before:
+                    after[key] = deepcopy(before[key])
+
+
 def _merge_salla_raw_snapshot(existing: Any, incoming: Any) -> Any:
-    """Preserve rich order items without reviving unrelated stale raw facts."""
+    """Retain original creation/items without reviving other stale raw facts."""
     from salla_integration.order_items_snapshot import CompleteOrderItems
     previous = existing if isinstance(existing, dict) else {}
     merged = deepcopy(incoming) if isinstance(incoming, dict) else {}
+    _preserve_salla_creation(previous, merged)
     existing_items = previous.get("items")
     incoming_items = merged.get("items")
     # Only the internal complete-reader result can prove that an empty array
