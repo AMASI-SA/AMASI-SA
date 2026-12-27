@@ -13,6 +13,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 import sys
 import unicodedata
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from order_cost_authority import decimal, economic_item, item_dict, line_aliases, line_fingerprint, line_id, order_items
 
@@ -21,6 +22,9 @@ EVENTS = "mezan_supplier_receiving_events_v1"
 INVOICES = "mezan_supplier_invoices_v2"
 SUPPLIERS = "mezan_suppliers_v2"
 PRODUCTS = "mezan_products_v2"
+SALLA_INTEGRATIONS = "salla_integrations"
+SALLA_CAPTURES = "salla_webhook_event_captures"
+MAX_REVISION_CAPTURES = 2000
 CHUNK_SIZE = 250
 MAX_ROWS = 50000
 MAX_COST_UNITS = 10000
@@ -49,6 +53,9 @@ async def ensure_supplier_report_indexes(db: Any) -> None:
         [("user_id", 1), ("order_number", 1)], name="ix_preparation_piece_order_cost_v1")
     await db[INVOICES].create_index(
         [("user_id", 1), ("id", 1)], name="ix_supplier_invoice_identity_v2")
+    await db[SALLA_CAPTURES].create_index(
+        [("merchant_id", 1), ("order_sync.order_number", 1), ("event", 1)],
+        name="ix_supplier_revision_merchant_order_event_v1")
     await db[INVOICES].create_index(
         [("user_id", 1), ("status", 1), ("approved_at", -1), ("id", -1)],
         name="ix_supplier_report_latest_approval_v1")
@@ -261,14 +268,8 @@ def _choices(rows):
 
 def _selection_conflict(piece, item):
     """Compare only saved original choices; supplier PDF wording is editable."""
-    original = [*(piece.get("options_raw") or piece.get("selected_options") or piece.get("options") or []),
-        *(piece.get("custom_fields") or []),
-        *(piece.get("service_specifications_snapshot") or []),
-        *(row.get("condition") for row in piece.get("services") or [] if isinstance(row.get("condition"), dict)
-          and _text(row["condition"].get("value_id")) not in {"", "filled", "__option__"})]
-    current = economic_item(item)
-    current_rows = [*(current.get("options_raw") or []), *(current.get("custom_fields") or [])]
-    current_rows.extend({"name": name, "value": value} for name, value in (current.get("options_normalized") or {}).items())
+    original = _saved_choices(piece)
+    current_rows = _current_choices(item)
     saved_ids, saved_names, saved_id_names, saved_contexts = _choices(original)
     current_ids, current_names, current_id_names, current_contexts = _choices(current_rows)
     shared = saved_ids.keys() & current_ids.keys()
@@ -276,10 +277,190 @@ def _selection_conflict(piece, item):
         return True
     if any(saved_contexts[key] != current_contexts[key] for key in saved_contexts.keys() & current_contexts.keys()):
         return True
-    # A stable value ID permits a display-label rename. Do not let old names
-    # overrule that proof, and never treat checkout row IDs as option IDs.
+    # Stable IDs outrank editable display labels, never checkout row IDs.
     proven_names = set().union(*(saved_id_names[oid] | current_id_names[oid] for oid in shared)) if shared else set()
     return any(saved_names[name] != current_names[name] for name in saved_names.keys() & current_names.keys() - proven_names)
+
+
+def _saved_choices(piece):
+    return [*(piece.get("options_raw") or piece.get("selected_options") or piece.get("options") or []),
+        *(piece.get("custom_fields") or []),
+        *(piece.get("service_specifications_snapshot") or []),
+        *(row.get("condition") for row in piece.get("services") or [] if isinstance(row.get("condition"), dict)
+          and _text(row["condition"].get("value_id")) not in {"", "filled", "__option__"})]
+
+
+def _current_choices(item):
+    current = economic_item(item)
+    rows = [*(current.get("options_raw") or []), *(current.get("custom_fields") or [])]
+    rows.extend({"name": name, "value": value} for name, value in (current.get("options_normalized") or {}).items())
+    return rows
+
+
+def _strict_choice_coverage(saved, source):
+    """Require actual comparable evidence; absence is not agreement."""
+    left, right = _choices(saved), _choices(source)
+    if saved and not any(left[index] for index in (0, 1, 3)):
+        return False
+    return all(all(other.get(key) == values for key, values in mapping.items())
+               for mapping, other in ((left[0], right[0]), (left[1], right[1]), (left[3], right[3])))
+
+
+def _provider_updated_at(data):
+    date = data.get("updated_at")
+    if not isinstance(date, dict):
+        raise ValueError("provider_revision_time_missing")
+    stamp = datetime.fromisoformat(date["date"])
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=ZoneInfo(date["timezone"]))
+    return stamp.astimezone(timezone.utc)
+
+
+def _provider_revision_line(data, item, number):
+    """The provider's checkout row ID is not a product option ID."""
+    source_ids = {alias for alias in _aliases(item, number) if ":" not in alias}
+    rows = data.get("items")
+    if not isinstance(rows, list):
+        return None
+    matches = [row for row in rows if isinstance(row, dict) and _text(row.get("id")) in source_ids]
+    if len(matches) != 1 or len(source_ids) != 1:
+        return None
+    row = matches[0]
+    product = row.get("product")
+    if not isinstance(product, dict) or _text(product.get("id")) != _text(item.get("salla_product_id") or item.get("parent_product_id") or item.get("product_id")):
+        return None
+    # Variant mapping is not proven by this legacy source shape. Keep it closed.
+    if any(row.get(key) for key in ("variant_id", "salla_variant_id", "product_sku_id")) or any(item.get(key) for key in ("variant_id", "salla_variant_id")):
+        return None
+    if decimal(row.get("quantity")) != decimal(item.get("quantity", 1)) or not isinstance(row.get("options"), list):
+        return None
+    options = []
+    for option in row["options"]:
+        if not isinstance(option, dict) or not _text(option.get("product_option_id")):
+            return None
+        val = option.get("value")
+        normalized = {**option, "option_id": option["product_option_id"]}
+        if isinstance(val, dict):
+            normalized["value_id"] = val.get("id") or val.get("value_id")
+            normalized["value"] = val.get("name") or val.get("option_value") or val.get("value")
+        options.extend([option, normalized])
+    return {"options_raw": options, "custom_fields": row.get("custom_fields") or []}
+
+
+def _post_receipt_revision_proven(captures, *, order, item, piece, event, finalized, now):
+    """Only a same-line provider history straddling receipt proves later edits.
+
+    The last revision before receipt and first revision after receipt must
+    corroborate frozen selections. A strictly later authenticated revision
+    must corroborate current selections. Every intermediate capture must
+    retain identical provider order/line/product/quantity, not merely SKU.
+    """
+    try:
+        number = _text(order.get("order_number"))
+        revisions = []
+        identities = set()
+        hashes = set()
+        for capture in captures:
+            data = (capture.get("payload") or {}).get("data")
+            sync = capture.get("order_sync") or {}
+            if not isinstance(data, dict) or sync.get("synced") is not True or _text(sync.get("order_number")) != number:
+                return False
+            if _text(data.get("reference_id")) != number or not _text(data.get("id")):
+                return False
+            identities.add(_text(data["id"]))
+            if order.get("order_id") and _text(order["order_id"]) != _text(data["id"]):
+                return False
+            digest = _text(capture.get("event_hash"))
+            if not digest or digest in hashes:
+                return False
+            hashes.add(digest)
+            received = _instant(capture.get("first_received_at"))
+            updated = _provider_updated_at(data)
+            if updated > received or received > now:
+                return False
+            normalized = _provider_revision_line(data, item, number)
+            if normalized is None:
+                return False
+            revisions.append((updated, received, normalized))
+        if len(identities) != 1:
+            return False
+        revisions.sort(key=lambda value: (value[0], value[1]))
+        # No disagreeing observations at one source revision time.
+        for previous, current in zip(revisions, revisions[1:]):
+            if previous[0] == current[0] and _choices(_current_choices(previous[2])) != _choices(_current_choices(current[2])):
+                return False
+        before = [r for r in revisions if r[0] <= finalized and r[1] <= finalized]
+        after = [r for r in revisions if r[0] > finalized and r[1] > finalized]
+        if not before or len(after) < 2 or after[0][0] >= after[-1][0]:
+            return False
+        frozen = [_saved_choices(piece), _saved_choices(event)]
+        if not any(frozen) or not all(_strict_choice_coverage(rows, _current_choices(source[2]))
+                                     for rows in frozen for source in (before[-1], after[0])):
+            return False
+        current = _current_choices(item)
+        if not current or not _strict_choice_coverage(current, _current_choices(after[-1][2])):
+            return False
+        return bool(_receipt_selection_issues(piece, event, after[-1][2]))
+    except (ValueError, TypeError, KeyError, AttributeError, ZoneInfoNotFoundError):
+        return False
+
+
+def _identity_variants(value):
+    text = _text(value)
+    if not text:
+        return []
+    return [text, int(text)] if text.isascii() and text.isdigit() else [text]
+
+
+async def _read_revision_captures(db, user_id, numbers):
+    if not numbers:
+        return {}
+    # A stale installation can retain the same store_id under a different
+    # tenant. Require the connected, canonical merchant-binding owner, and
+    # refuse ambiguous ownership rather than reusing another tenant's events.
+    integrations = await _read(db, SALLA_INTEGRATIONS, {"user_id": user_id, "status": "connected"},
+        projection={"_id": 0, "store_id": 1, "merchant_binding_key": 1})
+    if len(integrations) != 1:
+        return {}
+    store = _text(integrations[0].get("store_id"))
+    if not store or _text(integrations[0].get("merchant_binding_key")) != store:
+        return {}
+    owners = await _read(db, SALLA_INTEGRATIONS, {"merchant_binding_key": {"$in": _identity_variants(store)},
+        "status": "connected"}, projection={"_id": 0, "user_id": 1, "store_id": 1})
+    if len(owners) != 1 or owners[0].get("user_id") != user_id or _text(owners[0].get("store_id")) != store:
+        return {}
+    query = {"merchant_id": {"$in": _identity_variants(store)},
+             "event": {"$in": ["order.created", "order.updated"]},
+             "order_sync.order_number": {"$in": [v for number in numbers for v in _identity_variants(number)]}}
+    projection = {"_id": 0, "merchant_id": 1, "event_hash": 1, "first_received_at": 1,
+                  "order_sync.order_number": 1, "order_sync.synced": 1,
+                  "payload.data.id": 1, "payload.data.reference_id": 1, "payload.data.updated_at": 1,
+                  "payload.data.items.id": 1, "payload.data.items.product.id": 1,
+                  "payload.data.items.quantity": 1, "payload.data.items.options": 1,
+                  "payload.data.items.custom_fields": 1, "payload.data.items.product_sku_id": 1,
+                  "payload.data.items.variant_id": 1, "payload.data.items.salla_variant_id": 1}
+    rows = await db[SALLA_CAPTURES].find(query, projection).to_list(length=MAX_REVISION_CAPTURES + 1)
+    if len(rows) > MAX_REVISION_CAPTURES:
+        return {}
+    result = defaultdict(list)
+    for row in rows:
+        if _text(row.get("merchant_id")) == store:
+            result[_text((row.get("order_sync") or {}).get("order_number"))].append(row)
+    return result
+
+
+def _receipt_selection_issues(piece, event, item):
+    """Distinguish the frozen source that conflicts, without exposing choices.
+
+    Keep the original fail-closed decision: a disagreement is not evidence
+    that an edit happened after physical receipt or that cost is reusable.
+    """
+    issues = []
+    if _selection_conflict(piece, item):
+        issues.append("supplier_receipt_piece_selection_mismatch")
+    if _selection_conflict(event, item):
+        issues.append("supplier_receipt_event_selection_mismatch")
+    return issues
 
 
 def _aliases(item, number):
@@ -399,6 +580,18 @@ async def load_supplier_invoice_reporting_costs(db: Any, user_id: str, orders: l
                   and row.get("bundle_supplier_reference") is None]
         events = [row for row in await _read(db, EVENTS, {**scope, "event_type": "supplier_piece_service_recorded"}, projection=EVENT_FIELDS)
                   if row.get("bundle_supplier_reference") is None]
+        revision_numbers = set()
+        for source in [*pieces, *events]:
+            candidates = aliases.get((_text(source.get("order_number")), _text(source.get("order_item_id"))), set())
+            if len(candidates) == 1:
+                candidate = next(iter(candidates))
+                try:
+                    if _selection_conflict(source, items[candidate]):
+                        revision_numbers.add(candidate[0])
+                except (ValueError, TypeError, AttributeError):
+                    # The original receipt-validation path will reject malformed evidence.
+                    continue
+        revision_captures = await _read_revision_captures(db, user_id, sorted(revision_numbers))
         piece_groups = defaultdict(list)
         for index, piece in enumerate(pieces):
             await _checkpoint(budget, index)
@@ -521,13 +714,24 @@ async def load_supplier_invoice_reporting_costs(db: Any, user_id: str, orders: l
                             or (event.get("supplier_context") or {}).get("id", invoice.get("supplier_id")) != invoice.get("supplier_id")
                             or not product_matches(piece.get("product_id"), item) or not product_matches(event.get("product_id"), item)
                             or any(invoice_line.get(name) and not product_matches(invoice_line[name], item) for name in ("product_id", "product_v2_id"))
-                            or _selection_conflict(piece, item) or _selection_conflict(event, item)
                             or len({_text(row.get("variant_id") or row.get("salla_variant_id")) for row in (item, piece, event, invoice_line)
                                     if row.get("variant_id") or row.get("salla_variant_id")}) > 1):
                         raise ValueError("supplier_receipt_source_mismatch")
                 except (ValueError, TypeError):
                     record["issues"].append("supplier_receipt_source_mismatch")
                     continue
+                try:
+                    selection_issues = _receipt_selection_issues(piece, event, item)
+                except (ValueError, TypeError):
+                    record["issues"].append("supplier_receipt_source_mismatch")
+                    continue
+                if selection_issues:
+                    if len(orders_by_number[key[0]]) != 1 or not _post_receipt_revision_proven(
+                            revision_captures.get(key[0], []), order=orders_by_number[key[0]][0],
+                            item=item, piece=piece, event=event, finalized=finalized, now=now):
+                        record["issues"].extend(["supplier_receipt_source_mismatch", *selection_issues])
+                        continue
+                    record["post_receipt_selection_revision_proven"] = True
                 accepted_events.add((identity, pid))
                 service_rows = invoice_line.get("services") or []
                 product_claim = (invoice_line.get("product_charge_eligible") is True or
@@ -719,7 +923,9 @@ def resolve_supplier_invoice_reporting_cost(item: Any, *, order_number: str, cat
         internal_keys = {cell.get("key") for cell in internal}
         cells = [deepcopy(cell) for cell in estimate.get("cost_detail_cells") or [] if cell.get("kind") != "component" and cell.get("key") not in internal_keys]
         cells.extend(deepcopy(internal))
-        if missing_internal:
+        if missing_internal or (evidence.get("post_receipt_selection_revision_proven")
+                and not (historical.get("historical_cost_verified")
+                         and historical.get("cost_authority") != "catalog_estimate")):
             cells = [cell for cell in cells if cell.get("kind") != "component"]
             cells.append({"key": "supplier:internal-evidence", "kind": "component", "label": "تفصيل تكلفة المكونات الداخلية غير متاح", "status": "unresolved", "unit_cost": None})
             unit_issues.append("supplier_invoice_material_evidence_missing")
@@ -803,3 +1009,4 @@ def resolve_supplier_invoice_reporting_cost(item: Any, *, order_number: str, cat
     # not present one unit's actual cost as an average for all the others.
     result["cost_detail_cells"] = entries[0]["cost_detail_cells"] if quantity == 1 else []
     return result
+
