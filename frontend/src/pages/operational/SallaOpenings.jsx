@@ -4,8 +4,9 @@ import {ArrowsClockwise,Cube,Clock,Check,WarningCircle} from '@phosphor-icons/re
 import {operationalApi as api,messageFor} from './api';
 import {syncProductsV2} from '../../services/mezanProductsV2';
 import {InventoryProductOptions} from '../../components/inventory/suite/InventoryProductFields';
-import {inventoryConfiguration,validateInventoryConfiguration} from '../../lib/inventoryProductConfiguration';
-import {inventoryOptionPolicyRevision} from '../../lib/inventoryOptionPolicy';
+import {inventoryConfiguration,pruneInventoryConfiguration,validateInventoryConfiguration} from '../../lib/inventoryProductConfiguration';
+import {applyInventoryOptionDefinition,inventoryOptionPolicyRevision} from '../../lib/inventoryOptionPolicy';
+import InventoryOptionRoles from '../../components/inventory/suite/InventoryOptionRoles';
 import {OptionPreparationRules} from '../../components/inventory/suite/OptionPreparationRules';
 import './sallaOpenings.css';
 
@@ -121,7 +122,7 @@ function Classification({row:r,close,done}){
     try{
       const result=await api.sallaDecision({product:r.p.id,provider_id,physical:!physical,revision});
       if(!result.ok||result.physical!==!physical)throw Error('تعذر تأكيد التصنيف. أعد قراءة المخزون.');
-      done(physical?'عاد التصنيف إلى خدمة في ميزان.':'تم التصنيف كسلعة فعلية. اختر مراجعة لاعتماد رصيد كل خيار.');
+      done(physical?'عاد التصنيف إلى خدمة في ميزان.':'تم التصنيف كسلعة فعلية. راجع موقع التخزين والكمية وتكلفة القطعة.', !physical&&r.state===0 ? r.opening : null);
     }catch(e){notify(e.response?messageFor(e):e.message);}
     finally{lock.current=false;working(false);}
   }
@@ -129,7 +130,7 @@ function Classification({row:r,close,done}){
     <h2>تصنيف المنتج في ميزان</h2>
     <h3>{r.p.name} · {r.p.sku}</h3>
     <p>التصنيف في سلة «خدمة». لن يتغير نوع المنتج أو ظهوره في سلة.</p>
-    <p>{physical?'الرجوع إلى تصنيف سلة يمنع اعتماد أرصدة افتتاحية جديدة لهذا المنتج. تبقى الأرصدة المسجلة كما هي.':'إذا كانت لديك قطع فعلية من هذا المنتج، يمكنك تصنيفه كسلعة فعلية لجميع خياراته. اعتماد الكميات والتكاليف خطوة منفصلة.'}</p>
+    <p>{physical?'الرجوع إلى تصنيف سلة يمنع اعتماد أرصدة افتتاحية جديدة لهذا المنتج. تبقى الأرصدة المسجلة كما هي.':'إذا كانت لديك قطع فعلية من هذا المنتج، يمكنك تصنيفه كسلعة فعلية لجميع خياراته. لن يُعتمد أي رصيد من هذا التصنيف؛ راجع الكمية والموقع والتكلفة في الخطوة التالية.'}</p>
     <div className="line">
       <button className="primary" disabled={busy} onClick={save}>{physical?'تأكيد الرجوع إلى خدمة':'تأكيد التصنيف كسلعة فعلية'}</button>
       <button disabled={busy} onClick={close}>إلغاء</button>
@@ -138,19 +139,35 @@ function Classification({row:r,close,done}){
   </dialog>;
 }
 
-function Review({row:r,catalog,close,done}){
+// A locally classified service can be stock that is not yet personalized.
+function reviewConfiguration(product,choices={}){
+  const base=inventoryConfiguration(product);
+  const selections=Object.entries(choices).map(([option_id,value_id])=>({option_id,value_id}));
+  const deferred=product.classification?.physical ? (product.options||[]).filter(o=>o.defer_allowed).map(o=>o.id)
+    : base.deferred_option_ids||[];
+  return pruneInventoryConfiguration(product,{...base,selections,deferred_option_ids:deferred.filter(id=>!(id in choices))});
+}
+
+function Review({row:r,catalog,close,done,onPolicy}){
   const ref=useRef(null),lock=useRef(false);
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[why,reason]=useState('');
   const [cost,setCost]=useState(Number(r.cost)>0?money(r.cost):''),[location,place]=useState('');
-  const [config,configure]=useState(()=>{
-    const base=inventoryConfiguration(r.p);
-    const selections=Object.entries(r.choices||{}).map(([option_id,value_id])=>({option_id,value_id}));
-    return {...base,selections,deferred_option_ids:(base.deferred_option_ids||[]).filter(id=>!(id in (r.choices||{})))};
-  });
+  const [product,setProduct]=useState(r.p);
+  const [config,configure]=useState(()=>reviewConfiguration(r.p,r.choices||{}));
+  const [policyBusy,setPolicyBusy]=useState(false),[policyOpen,setPolicyOpen]=useState(false);
+  const [policyNote,setPolicyNote]=useState('');
+  function applyPolicy(result){
+    const updated=applyInventoryOptionDefinition(product,result.product);
+    // Re-review the newly classified options instead of silently keeping
+    // old fixed values. Keep Salla's exact count identity and entered amounts.
+    setProduct(updated);configure(reviewConfiguration(updated,r.choices||{}));
+    preview(null);setError('');setPolicyNote('حُفظ التصنيف. راجع مواصفات القطعة من جديد؛ بقي الموقع والتكلفة كما هما.');
+    onPolicy(result);
+  }
   const [stage,change]=useState(r.excludeOnly?'exclude':r.state===0?'review':'details'),[command,preview]=useState(null);
   useEffect(()=>{const el=ref.current;el.showModal();return ()=>el.close();},[]);
   async function submit(){
-    if(lock.current)return;
+    if(lock.current||policyBusy||policyOpen)return;
     lock.current=true;setBusy(true);setError('');
     try{
       if(stage==='exclude'||r.excluded){
@@ -161,9 +178,9 @@ function Review({row:r,catalog,close,done}){
       if(stage==='review'){
         if(!location||!/^\d+(\.\d{1,2})?$/.test(cost)||+cost<=0)throw Error('اختر موقع التخزين وأدخل تكلفة موجبة.');
         if(r.variant&&(!Object.keys(r.choices||{}).length||Object.entries(r.choices).some(([option_id,value_id])=>!config.selections.some(s=>s.option_id===option_id&&s.value_id===value_id))))throw Error('تعذر تأكيد مواصفات خيار سلة؛ حدّث بيانات المنتج.');
-        validateInventoryConfiguration(r.p,config);
+        validateInventoryConfiguration(product,config);
         const body={request_id:r.opening,lines:[{kind:'product',item_id:r.p.id,location_id:location,
-          quantity:r.initial,unit_cost:cost,inventory_option_policy_revision:inventoryOptionPolicyRevision(r.p),purchase_configuration:config}]};
+          quantity:r.initial,unit_cost:cost,inventory_option_policy_revision:inventoryOptionPolicyRevision(product),purchase_configuration:config}]};
         const result=await api.previewStandaloneInventory(body);
         if(!result.preview_hash||result.writer_disabled||result.fulfillment_eligible!==false)throw Error('الإدخال متوقف أو تعذر إعداد المعاينة.');
         preview({...body,preview_hash:result.preview_hash});change('confirm');return;
@@ -178,8 +195,8 @@ function Review({row:r,catalog,close,done}){
     }catch(e){setError(e.response?messageFor(e):e.message);}
     finally{lock.current=false;setBusy(false);}
   }
-  return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(!busy)close();}}>
-    <div className="bar"><h2>{stage==='exclude'?'استبعاد من الافتتاحي':r.state===0?'مراجعة الرصيد الافتتاحي':'تفاصيل المخزون'}</h2><button disabled={busy} onClick={close}>إغلاق</button></div>
+  return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(!busy&&!policyBusy&&!policyOpen)close();}}>
+    <div className="bar"><h2>{stage==='exclude'?'استبعاد من الافتتاحي':r.state===0?'مراجعة الرصيد الافتتاحي':'تفاصيل المخزون'}</h2><button disabled={busy||policyBusy||policyOpen} onClick={close}>إغلاق</button></div>
     <h3>{r.p.name} · {r.label}</h3>
     <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {(r.approved?r.approved_quantity:r.initial)??'—'}　 •　 المتاح {r.available??'—'}</p>
     <p>تكلفة سلة {money(r.cost)}　 •　 افتتاحية ميزان {money(r.openingCost)}　 •　 متوسط التكلفة الحالي {money(r.unit)} ر.س</p>
@@ -198,11 +215,20 @@ function Review({row:r,catalog,close,done}){
       {stage==='review'&&<>
         <p>يثبت الاعتماد الكمية والتكلفة التشغيلية. تتاح القطع المطابقة بعد التحقق من الإيصال والمواصفات وسجل الصرف. يظل الترحيل المحاسبي مستقلًا.</p>
         <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.warehouse_name} · {l.name||l.code}</option>)}</select></label>
-        <InventoryProductOptions product={r.p} config={config} onChange={configure} fixedChoices={r.choices||{}}/>
+        {product.classification?.physical&&<p>افتراضيًا يُترك التخصيص الممكن لطلب العميل. حدّد فقط ما نُفِّذ فعليًا على القطع قبل الاعتماد.</p>}
+        {/* Salla's shared product quantity can have engraving, gifts or
+            notes which are not fixed physical variants. Reuse the existing
+            revision-checked owner policy, not a separate stock writer. */}
+        {!r.variant&&(!!product.options?.length||!!product.configuration_issues?.length)&&<InventoryOptionRoles
+          product={product} disabled={busy||catalog.writer_disabled}
+          loadPolicy={api.inventoryOptionRoles} savePolicy={api.saveInventoryOptionRoles}
+          onApply={applyPolicy} onBusyChange={setPolicyBusy} onEditingChange={setPolicyOpen}/>}
+        {policyNote&&<p role="status">{policyNote}</p>}
+        <InventoryProductOptions product={product} config={config} onChange={configure} fixedChoices={r.choices||{}} disabled={policyBusy||policyOpen}/>
         <label>تكلفة القطعة المعتمدة في ميزان (ر.س)<input inputMode="decimal" value={cost} onChange={e=>setCost(e.target.value)}/></label>
         <p>تعديل التكلفة لا يغيّر سلة. إجمالي التكلفة {money(+cost*r.initial)} ر.س</p>
         {(catalog.writer_disabled||!catalog.locations.length)&&<Link to="/inventory-v2?tab=opening">راجع تفعيل الإدخال ومواقع التخزين</Link>}
-        <div className="line"><button className="primary" disabled={catalog.writer_disabled||!catalog.locations.length} onClick={submit}>معاينة الاعتماد</button><button onClick={()=>change('exclude')}>استبعاد</button></div>
+        <div className="line"><button className="primary" disabled={policyBusy||policyOpen||catalog.writer_disabled||!catalog.locations.length} onClick={submit}>معاينة الاعتماد</button><button disabled={policyBusy||policyOpen} onClick={()=>change('exclude')}>استبعاد</button></div>
       </>}
       {stage==='confirm'&&<><p>تأكد أن القطع موجودة ولم تُسجل سابقًا. تثبيت {r.initial} × {cost} ر.س في {catalog.locations.filter(l=>l.id===location).map(l=>[l.warehouse_name,l.name||l.code].join(' · '))}. لا يُنشأ قيد مالي.</p>
         <button className="primary" onClick={submit}>تأكيد اعتماد الرصيد</button> <button onClick={()=>change('review')}>تعديل</button></>}
@@ -216,7 +242,7 @@ export default function SallaOpenings(){
   const [data,setData]=useState(null),[busy,working]=useState(true),[note,notify]=useState(''),[row,select]=useState(null);
   const [q,search]=useState(''),[tab,go]=useState(0),[type,kind]=useState(0),[status,filter]=useState(-1),[limit,more]=useState(60);
   const serial=useRef(0);
-  async function load(sync=false,message=''){
+  async function load(sync=false,message='',reviewOpening=null){
     const id=++serial.current;
     working(true);notify(sync?'جارٍ تحديث المنتجات من سلة…':message);
     try{
@@ -226,7 +252,16 @@ export default function SallaOpenings(){
       }
       const [catalog,stock]=await Promise.all([api.sallaReview(),api.inventoryAvailability()]);
       if(!Array.isArray(stock.items)||stock.source!=='warehouse_locations'||stock.read_only!==true)throw Error();
-      if(id===serial.current){setData({catalog,stock});notify(message);}
+      if(id===serial.current){
+        setData({catalog,stock});notify(message);
+        const next=reviewOpening&&reviewRows(catalog.products,stock.items).find(r=>r.opening===reviewOpening);
+        if(next?.state===0&&next.p.classification?.physical){
+          try{
+            const live=await api.sallaCheck({product:next.p.id,opening:next.opening});
+            if(id===serial.current)select({...next,initial:live.initial,cost:live.cost});
+          }catch(e){if(id===serial.current)notify(messageFor(e));}
+        }
+      }
     }catch(e){if(id===serial.current){setData(null);notify(messageFor(e));}}
     finally{if(id===serial.current)working(false);}
   }
@@ -274,14 +309,14 @@ export default function SallaOpenings(){
           },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.openingCost)}</td><td>{money(r.unit)}</td>
           <td>{r.approved?(r.approved_quantity??'—'):'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
           <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span>{r.lots.some(l=>l.fulfillment_eligible&&l.financially_pending>0&&l.available>0)&&<small>متاح تشغيليًا – بانتظار الترحيل المحاسبي</small>}</td>
-          <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':'تصنيف كسلعة فعلية'}</button>}
+          <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':r.state===0?'تصنيف كسلعة فعلية ومراجعة':'تصنيف كسلعة فعلية'}</button>}
           {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===7?'سبب الإيقاف':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
         </tr>)}</tbody></table></div>
         <footer className="bar"><span>عرض {Math.min(found.length,limit)} من {found.length}</span>{found.length>limit&&<button onClick={()=>more(limit+60)}>عرض المزيد</button>}<span>— رصيد غير مثبت　 •　 0 كمية مؤكدة تساوي صفرًا</span></footer>
       </section>
       {editing&&<Preparation product={editing} close={()=>edit(null)} done={()=>{edit(null);notify("حُفظت طريقة التجهيز في ميزان");}}/>}
-      {classifying&&<Classification row={classifying} close={()=>classify(null)} done={msg=>{classify(null);load(false,msg);}}/>}
-      {row&&<Review row={row} catalog={data.catalog} close={()=>select(null)} done={msg=>{select(null);load(false,msg);}}/>}
+      {classifying&&<Classification row={classifying} close={()=>classify(null)} done={(msg,opening)=>{classify(null);load(false,msg,opening);}}/>}
+      {row&&<Review row={row} catalog={data.catalog} close={()=>select(null)} onPolicy={result=>setData(current=>({...current,catalog:{...current.catalog,products:current.catalog.products.map(p=>p.id===result.product_id?applyInventoryOptionDefinition(p,result.product):p)}}))} done={msg=>{select(null);load(false,msg);}}/>}
     </>}
   </div>;
 }

@@ -21,7 +21,7 @@ from .security import (
     sanitize_output,
 )
 from .services import MezanReadOnlyTools, invoke_tool
-from . import google_ads, google_ads_write, finance_read, products, snapchat, ads_decision_read, ai_team, ai_ads_authority, ads_platforms, ai_market
+from . import google_ads, google_ads_write, finance_read, products, purchases, snapchat, ads_decision_read, ai_team, ai_ads_authority, ads_platforms, ai_market
 
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
@@ -198,7 +198,7 @@ def _authentication_tool_result() -> dict[str, Any]:
 
 
 def tool_descriptors():
-    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool), *finance_read.descriptors(_tool), *ads_decision_read.descriptors(_tool), *ai_team.descriptors(_tool), *ai_market.descriptors(_tool), *ai_ads_authority.descriptors(_tool), *ads_platforms.descriptors(_tool), *products.descriptors(_tool), *snapchat.descriptors(_tool)]
+    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool), *finance_read.descriptors(_tool), *ads_decision_read.descriptors(_tool), *ai_team.descriptors(_tool), *ai_market.descriptors(_tool), *ai_ads_authority.descriptors(_tool), *ads_platforms.descriptors(_tool), *products.descriptors(_tool), *purchases.descriptors(_tool), *snapchat.descriptors(_tool)]
 
 
 def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
@@ -406,6 +406,8 @@ def make_mezan_mcp_router(
                     payload = await snapchat.invoke(raw_db, tool_name, principal, arguments)
                 elif tool_name in products.NAMES:
                     payload = await products.invoke(raw_db, tool_name, principal, arguments)
+                elif tool_name in purchases.NAMES:
+                    payload = await purchases.invoke(raw_db, tool_name, principal, arguments)
                 elif tool_name in finance_read.NAMES:
                     payload = await finance_read.invoke(raw_db, tool_name, principal, arguments)
                 elif tool_name in google_ads_write.NAMES:
@@ -414,7 +416,7 @@ def make_mezan_mcp_router(
                     payload = await google_ads.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
                 else:
                     payload = await invoke_tool(tools, tool_name, principal.tenant_id, arguments)
-            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"), finance_result=tool_name in finance_read.NAMES or tool_name in ads_decision_read.NAMES or tool_name in ai_team.NAMES or tool_name in ai_ads_authority.NAMES, product_result=tool_name in products.NAMES, snapchat_result=tool_name in snapchat.NAMES, platform_result=tool_name in ads_platforms.NAMES, market_result=tool_name in ai_market.NAMES)
+            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"), finance_result=tool_name in finance_read.NAMES or tool_name in ads_decision_read.NAMES or tool_name in ai_team.NAMES or tool_name in ai_ads_authority.NAMES or tool_name in purchases.NAMES, product_result=tool_name in products.NAMES, snapchat_result=tool_name in snapchat.NAMES, platform_result=tool_name in ads_platforms.NAMES, market_result=tool_name in ai_market.NAMES)
         except HTTPException as exc:
             outcome = "rejected"
             code = exc.detail.get("code") if isinstance(exc.detail, dict) else None
@@ -423,12 +425,16 @@ def make_mezan_mcp_router(
                 safe_code = "snapchat_mcp_request_failed"
             elif tool_name in products.NAMES:
                 safe_code = "products_mcp_request_failed"
+            elif tool_name in purchases.NAMES:
+                safe_code = "purchases_mcp_request_failed"
             if isinstance(code, str):
                 if re.fullmatch(r"ai_ads_[a-z_]+", code) and (tool_name in snapchat.NAMES or tool_name in ai_ads_authority.NAMES or tool_name.startswith("mezan_google_ads_")):
                     safe_code = code
                 elif tool_name in snapchat.NAMES and re.fullmatch(r"snapchat_[a-z0-9_]+", code):
                     safe_code = code
                 elif tool_name in products.NAMES and re.fullmatch(r"products_mcp_[a-z_]+|product_[a-z_]+|salla_product_[a-z_]+|media_[a-z_]+|draft_[a-z_]+", code):
+                    safe_code = code
+                elif tool_name in purchases.NAMES and re.fullmatch(r"(?:purchases_mcp|inventory|operational|purchase|supplier|component)_[a-z0-9_]+", code):
                     safe_code = code
                 elif tool_name.startswith("mezan_google_ads_") and re.fullmatch(r"google_ads_[a-z_]+", code):
                     safe_code = code
@@ -455,6 +461,11 @@ def make_mezan_mcp_router(
                 if tool_name in products.WRITE_NAMES:
                     scopes.append(products.WRITE_SCOPE)
                 result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
+            if tool_name in purchases.NAMES and code in {"purchases_mcp_read_scope_required", "purchases_mcp_write_scope_required"}:
+                scopes = [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), purchases.READ_SCOPE]
+                if tool_name in purchases.WRITE_NAMES:
+                    scopes.append(purchases.WRITE_SCOPE)
+                result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
             if (tool_name in ai_team.NAMES and code == "ai_team_mcp_write_scope_required") or (tool_name in ai_ads_authority.NAMES and code == "ai_ads_draft_scope_required"):
                 scopes = [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), finance_read.SCOPE, ai_team.WRITE_SCOPE]
                 result["_meta"] = {"mcp/www_authenticate": [oauth_challenge(error="insufficient_scope", scopes=scopes)]}
@@ -468,12 +479,12 @@ def make_mezan_mcp_router(
         except (KeyError, ValueError, LookupError):
             outcome = "rejected"
             result = _tool_result(
-                {"error": "snapchat_mcp_invalid_arguments" if tool_name in snapchat.NAMES else "products_mcp_invalid_arguments" if tool_name in products.NAMES else "The read-only diagnostic tool failed"}, is_error=True
+                {"error": "snapchat_mcp_invalid_arguments" if tool_name in snapchat.NAMES else "products_mcp_invalid_arguments" if tool_name in products.NAMES else "purchases_mcp_invalid_arguments" if tool_name in purchases.NAMES else "The read-only diagnostic tool failed"}, is_error=True
             )
         except Exception:
             outcome = "failed"
             result = _tool_result(
-                {"error": "snapchat_mcp_request_failed" if tool_name in snapchat.NAMES else "products_mcp_request_failed" if tool_name in products.NAMES else "The read-only diagnostic tool failed"},
+                {"error": "snapchat_mcp_request_failed" if tool_name in snapchat.NAMES else "products_mcp_request_failed" if tool_name in products.NAMES else "purchases_mcp_request_failed" if tool_name in purchases.NAMES else "The read-only diagnostic tool failed"},
                 is_error=True,
             )
         finally:

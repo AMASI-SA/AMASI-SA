@@ -537,3 +537,12 @@ test("fresh server purchase capabilities keep a reader from opening writer or pa
     expect(byTest("pinv-save-draft")).toBeNull();
     expect(api.post).not.toHaveBeenCalled();expect(api.put).not.toHaveBeenCalled();
 });
+test("missing legacy mappings explain the block and point to operational purchases without creating accounts",async()=>{
+    api.get.mockImplementation(url=>Promise.resolve({data:url.includes("catalog")?{...catalog,supplier_identities:[],account_mappings:{inventory:[],supplier:[]}}:{items:[]}}));
+    await render(<PurchaseInvoices/>);
+    expect(byTest("pinv-new-btn").disabled).toBe(true);
+    expect(container.textContent).toContain("روابط الحسابات غير المكتملة");
+    expect(container.querySelector('a[href="/inventory-v2?tab=purchase"]')).not.toBeNull();
+    expect(api.post).not.toHaveBeenCalled();
+    expect(api.put).not.toHaveBeenCalled();
+});

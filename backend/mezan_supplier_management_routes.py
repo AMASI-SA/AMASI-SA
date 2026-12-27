@@ -277,6 +277,57 @@ async def _audit(
     })
 
 
+
+async def create_native_supplier(db, context, payload: MezanSupplierWriteRequest, *, authorize=None):
+    """Reuse the ordinary supplier creation, uniqueness and audit contract."""
+    _require_permission(context, SUPPLIERS_MANAGE_PERMISSION)
+    await ensure_mezan_supplier_indexes(db)
+    now = _now()
+    category_links, links = await supplier_category_selection(
+        db, user_id=context["merchant_id"],
+        category_ids=payload.category_ids, service_ids=payload.service_ids,
+    )
+    row = {
+        "id": f"msv2_{uuid.uuid4().hex}",
+        "user_id": context["merchant_id"],
+        "company_name": payload.company_name,
+        "_lc_company_name": _normalized(payload.company_name),
+        "contact_person": payload.contact_person,
+        "phone": payload.phone,
+        "email": payload.email,
+        "notes": payload.notes,
+        "status": payload.status,
+        "category_ids": payload.category_ids,
+        "category_links": category_links,
+        "service_ids": [link["service_id"] for link in links],
+        "service_links": links,
+        "created_by": context["actor_id"],
+        "updated_by": context["actor_id"],
+        "created_at": now,
+        "updated_at": now,
+        "legacy_dependency": False,
+        "accounting_linked": True,
+    }
+    if authorize is not None:
+        await authorize()
+    try:
+        await db[MEZAN_SUPPLIERS_V2].insert_one(dict(row))
+    except DuplicateKeyError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={"code": "supplier_company_name_exists"},
+        ) from exc
+    await _audit(
+        db,
+        user_id=context["merchant_id"],
+        supplier_id=row["id"],
+        actor_id=context["actor_id"],
+        event_type="mezan_supplier_created",
+        before=None,
+        after=row,
+    )
+    return {"ok": True, "supplier": _public_supplier(row)}
+
 def make_mezan_supplier_management_router(
     db: Any,
     current_user: Callable[..., Any],
@@ -388,50 +439,7 @@ def make_mezan_supplier_management_router(
     ) -> dict[str, Any]:
         context = await _actor_context(db, user)
         _require_permission(context, SUPPLIERS_MANAGE_PERMISSION)
-        await ensure_mezan_supplier_indexes(db)
-        now = _now()
-        category_links, links = await supplier_category_selection(
-            db, user_id=context["merchant_id"],
-            category_ids=payload.category_ids, service_ids=payload.service_ids,
-        )
-        row = {
-            "id": f"msv2_{uuid.uuid4().hex}",
-            "user_id": context["merchant_id"],
-            "company_name": payload.company_name,
-            "_lc_company_name": _normalized(payload.company_name),
-            "contact_person": payload.contact_person,
-            "phone": payload.phone,
-            "email": payload.email,
-            "notes": payload.notes,
-            "status": payload.status,
-            "category_ids": payload.category_ids,
-            "category_links": category_links,
-            "service_ids": [link["service_id"] for link in links],
-            "service_links": links,
-            "created_by": context["actor_id"],
-            "updated_by": context["actor_id"],
-            "created_at": now,
-            "updated_at": now,
-            "legacy_dependency": False,
-            "accounting_linked": True,
-        }
-        try:
-            await db[MEZAN_SUPPLIERS_V2].insert_one(dict(row))
-        except DuplicateKeyError as exc:
-            raise HTTPException(
-                status_code=409,
-                detail={"code": "supplier_company_name_exists"},
-            ) from exc
-        await _audit(
-            db,
-            user_id=context["merchant_id"],
-            supplier_id=row["id"],
-            actor_id=context["actor_id"],
-            event_type="mezan_supplier_created",
-            before=None,
-            after=row,
-        )
-        return {"ok": True, "supplier": _public_supplier(row)}
+        return await create_native_supplier(db, context, payload)
 
     @router.put("/{supplier_id}")
     async def update_supplier(

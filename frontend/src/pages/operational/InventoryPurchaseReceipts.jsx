@@ -14,7 +14,7 @@ export function PurchaseReceiptStatus({invoice}) {
 }
 export function PurchaseReceiptHistory({invoice}) {
   if (!invoice.receipt_history?.length) return null;
-  return <details className="mz-receipt-history"><summary>سجل الاستلام · {invoice.receipt_history.length} دفعات</summary>{invoice.receipt_history.map(receipt=><section key={receipt.id}><p><strong>{receipt.receipt_date}</strong>{receipt.note?' · '+receipt.note:''}</p><ul>{receipt.lines.map(line=><li key={line.line_id}>{line.name} · {line.quantity} {line.unit==='piece'?'قطعة':line.unit} · {line.location_name}</li>)}</ul></section>)}</details>;
+  return <details className="mz-receipt-history"><summary>سجل الاستلام · {invoice.receipt_history.length} دفعات</summary>{invoice.receipt_history.map(receipt=><section key={receipt.id}><p><strong>{receipt.receipt_date}</strong>{receipt.note?' · '+receipt.note:''}</p><ul>{receipt.lines.map(line=><li key={line.proof_id || line.line_id}>{line.name} · {line.quantity} {line.unit==='piece'?'قطعة':line.unit} · {line.location_name}</li>)}</ul></section>)}</details>;
 }
 
 export default function InventoryPurchaseReceipts({context,initialInvoiceId=''}) {

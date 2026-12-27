@@ -556,6 +556,11 @@ export default function PurchaseInvoices({accessMode=null}) {
     const [catalog, setCatalog] = useState(EMPTY_CATALOG);
     const canWrite=accessMode!=="read"&&catalog.can_write===true;
     const canPay=accessMode!=="read"&&catalog.can_pay===true;
+    const missingMappings = [
+      ...(!suppliers.length ? ["المورد"] : []),
+      ...(!(catalog.account_mappings?.inventory||[]).length ? ["حساب المخزون"] : []),
+      ...(!(catalog.account_mappings?.supplier||[]).length ? ["حساب ذمة المورد"] : []),
+    ];
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [dialog, setDialog] = useState(null);
@@ -593,12 +598,13 @@ export default function PurchaseInvoices({accessMode=null}) {
     };
     return <InventorySuiteFrame active="purchases"><div dir="rtl" className="space-y-5 mz-native-invoices" data-testid="purchase-invoices-page">
         <InventoryPageHeader title="المشتريات" description="احفظ مسودة، ثم راجع الاستلام والخانات. تظهر حالة كل فاتورة ومستحقات المورد في مكان واحد.">
-            <button className={buttonCls+" is-primary"} disabled={!canWrite || loading || !!error} onClick={() => setDialog({ invoice: null })} data-testid="pinv-new-btn"><Plus size={16} className="inline" /> مسودة شراء جديدة</button>
+            <button className={buttonCls+" is-primary"} disabled={!canWrite || loading || !!error || !!missingMappings.length} onClick={() => setDialog({ invoice: null })} data-testid="pinv-new-btn"><Plus size={16} className="inline" /> مسودة شراء جديدة</button>
         </InventoryPageHeader>
         <section className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm">
             <strong>شراء مخزون جديد أو بضاعة بالطريق (علي بابا)</strong>
             <p>استخدم مسار مشتريات المخزون التشغيلي لتسجيل المورد، تكلفة كل خيار، السداد والاستلام بصورة مستقلة. هذه الصفحة تخص الفواتير المحاسبية القديمة وتتطلب روابط حسابات معتمدة، ولن تنشئ حسابات تلقائيًا.</p>
             <Link to="/inventory-v2?tab=purchase" className="font-bold text-emerald-800 underline">فتح شراء المخزون</Link>
+            {!loading&&canWrite&&!!missingMappings.length&&<p role="status">روابط الحسابات غير المكتملة: {missingMappings.join("، ")}. هذا يمنع إنشاء فاتورة محاسبية هنا، ويمكن إدخال مشتريات المخزون من المسار أعلاه.</p>}
         </section>
         {!canWrite&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-amber-900">عرض المشتريات فقط؛ إنشاء المسودات والاستلام والسداد يتطلب صلاحية التعديل.</p>}
         <Link to="/inventory-receiving-v2" className="text-sm text-emerald-800 underline">متابعة الاستلام والمخزون</Link>
