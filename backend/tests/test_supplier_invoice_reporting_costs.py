@@ -392,6 +392,20 @@ async def test_original_stable_choice_mismatch_cannot_reuse_received_price(monke
     result = resolve(row, catalog(row, future_service=False), proof)
     assert result["calculation_cost_available"] is False
     assert "supplier_receipt_source_mismatch" in result["missing_cost_reasons"]
+    assert f"supplier_receipt_{source}_selection_mismatch" in result["missing_cost_reasons"]
+
+
+@pytest.mark.parametrize("piece_value,event_value,expected", [
+    ("yes", "yes", ["supplier_receipt_piece_selection_mismatch", "supplier_receipt_event_selection_mismatch"]),
+    ("yes", "no", ["supplier_receipt_piece_selection_mismatch"]),
+    ("no", "yes", ["supplier_receipt_event_selection_mismatch"]),
+    ("no", "no", []),
+])
+def test_receipt_selection_diagnostic_keeps_actual_conflicts_visible(piece_value, event_value, expected):
+    def options(value):
+        return {"options_raw": [{"option_id": "gift-wrap", "value_id": value}]}
+    current = {**options("no"), "price": 159, "quantity": 1}
+    assert reporting._receipt_selection_issues(options(piece_value), options(event_value), current) == expected
 
 
 @pytest.mark.asyncio

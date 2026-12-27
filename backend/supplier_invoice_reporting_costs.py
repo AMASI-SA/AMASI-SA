@@ -282,6 +282,20 @@ def _selection_conflict(piece, item):
     return any(saved_names[name] != current_names[name] for name in saved_names.keys() & current_names.keys() - proven_names)
 
 
+def _receipt_selection_issues(piece, event, item):
+    """Distinguish the frozen source that conflicts, without exposing choices.
+
+    Keep the original fail-closed decision: a disagreement is not evidence
+    that an edit happened after physical receipt or that cost is reusable.
+    """
+    issues = []
+    if _selection_conflict(piece, item):
+        issues.append("supplier_receipt_piece_selection_mismatch")
+    if _selection_conflict(event, item):
+        issues.append("supplier_receipt_event_selection_mismatch")
+    return issues
+
+
 def _aliases(item, number):
     result = set(line_aliases(item))
     prefix = "salla:" + number + ":"
@@ -521,12 +535,19 @@ async def load_supplier_invoice_reporting_costs(db: Any, user_id: str, orders: l
                             or (event.get("supplier_context") or {}).get("id", invoice.get("supplier_id")) != invoice.get("supplier_id")
                             or not product_matches(piece.get("product_id"), item) or not product_matches(event.get("product_id"), item)
                             or any(invoice_line.get(name) and not product_matches(invoice_line[name], item) for name in ("product_id", "product_v2_id"))
-                            or _selection_conflict(piece, item) or _selection_conflict(event, item)
                             or len({_text(row.get("variant_id") or row.get("salla_variant_id")) for row in (item, piece, event, invoice_line)
                                     if row.get("variant_id") or row.get("salla_variant_id")}) > 1):
                         raise ValueError("supplier_receipt_source_mismatch")
                 except (ValueError, TypeError):
                     record["issues"].append("supplier_receipt_source_mismatch")
+                    continue
+                try:
+                    selection_issues = _receipt_selection_issues(piece, event, item)
+                except (ValueError, TypeError):
+                    record["issues"].append("supplier_receipt_source_mismatch")
+                    continue
+                if selection_issues:
+                    record["issues"].extend(["supplier_receipt_source_mismatch", *selection_issues])
                     continue
                 accepted_events.add((identity, pid))
                 service_rows = invoice_line.get("services") or []
