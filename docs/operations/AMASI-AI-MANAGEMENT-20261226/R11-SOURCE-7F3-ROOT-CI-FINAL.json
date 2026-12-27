@@ -447,5 +447,16 @@
   "financial_B_f702_unchanged_and_not_superseded": true,
   "financial_B_actual_authorization": "PENDING_EXPLICIT_USER_RESPONSE",
   "production_changed": false,
-  "next_safe_action": "Independent exact-source candidate review, durable source-only checkpoint; do not add R11 to financialB or use it to supersede the pending financial release."
+  "next_safe_action": "Independent exact-source candidate review, durable source-only checkpoint; do not add R11 to financialB or use it to supersede the pending financial release.",
+  "independent_performance_and_skip_review_document": "R11-FIRST-USEFUL-AND-GOOGLE-SKIPS-REVIEW.json",
+  "new_Google_skips_in_two_other_contexts": {
+    "cases_per_context": 30,
+    "contexts": [
+      "FourPlatform",
+      "SnapCatalog"
+    ],
+    "new_tests_after_P": true,
+    "identity": "High-confidence source/fixture/environment/count inference; no per-node skip XML",
+    "positive_same_source_context": "AdsAutoSync167 passed/0skip includes all30; this does not turn the other skips into passes."
+  }
 }

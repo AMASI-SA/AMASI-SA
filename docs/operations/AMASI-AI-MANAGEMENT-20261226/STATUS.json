@@ -2657,7 +2657,11 @@
     "root_manifest_sha256": "941ceddda4bc8b13c0e83309875992481ab0110a55d9fdf899fa2fcf525d1f1a",
     "independent_candidate_review_pending": true,
     "candidate_reviewed_for_future_source_handoff_only": false,
-    "performance_target_met": false
+    "performance_target_met": false,
+    "performance_and_skip_identity_review_document": "R11-FIRST-USEFUL-AND-GOOGLE-SKIPS-REVIEW.json",
+    "performance_review_complete": true,
+    "performance_cause": "INCONCLUSIVE;single observations do not justify runtime change",
+    "Google30_in_other_contexts": "New R11 cases skipped in FourPlatform/Catalog, positively covered separately in same-sourceAdsAutoSync;not pre-existingPcases"
   },
   "followup_reviewed_B": {
     "document": "B-F702-FINAL-RELEASE-HANDOFF.json",

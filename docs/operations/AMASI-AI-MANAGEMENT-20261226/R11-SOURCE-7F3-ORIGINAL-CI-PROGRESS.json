@@ -226,5 +226,16 @@
   "root_final_document": "R11-SOURCE-7F3-ROOT-CI-FINAL.json",
   "root_report_sha256": "e751b575727a78dd9a4d861d4cf22435160934d5d4ccca37f1c9f73664a1f7c9",
   "root_manifest_sha256": "941ceddda4bc8b13c0e83309875992481ab0110a55d9fdf899fa2fcf525d1f1a",
-  "independent_candidate_review_pending": true
+  "independent_candidate_review_pending": true,
+  "independent_performance_and_skip_review_document": "R11-FIRST-USEFUL-AND-GOOGLE-SKIPS-REVIEW.json",
+  "new_Google_skips_in_two_other_contexts": {
+    "cases_per_context": 30,
+    "contexts": [
+      "FourPlatform",
+      "SnapCatalog"
+    ],
+    "new_tests_after_P": true,
+    "identity": "High-confidence source/fixture/environment/count inference; no per-node skip XML",
+    "positive_same_source_context": "AdsAutoSync167 passed/0skip includes all30; this does not turn the other skips into passes."
+  }
 }

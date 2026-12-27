@@ -1,0 +1,176 @@
+{
+  "recorded_utc": "2026-12-27T06:55:04.267077+00:00",
+  "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-first-useful-review-20261227\\release_checks\\REPORT.json",
+  "report_sha256": "ff5ced44ee0fb59c725e191ffb3973fc6c0015f783e71b3db54cf0cb2c32e4ee",
+  "manifest_sha256": "818de7ea78e6aa7d1f0f9d816365ee623bb24cbca3fbd423268efc9b35287ee9",
+  "root_authenticated_members": 29,
+  "root_authenticated_bytes": 1138551,
+  "state": "MEASURED_FIRST_USEFUL_GOAL_FAILED;CAUSAL_ATTRIBUTION_INCONCLUSIVE;30SKIP_ARE_NEW_R11_COHORT_BY_SOURCE_INFERENCE",
+  "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "goal": {
+    "definition": "Observed first successful home HTTP200 elapsed from before the initial home202 request. Strict cold_ms<2000.",
+    "observed_ms": 2066.4006879999306,
+    "over_goal_ms": 66.4006879999306,
+    "result": "FAIL_AS_MEASURED;not converted to success",
+    "target_met": false
+  },
+  "measurement": {
+    "first_200_observed_ms": 2066.4006879999306,
+    "fixture": "200suppliers/5000movements, fresh UUID loopback Mongo, minimal ASGI app, real subprocess; manual claim_next immediately after initial202.",
+    "last_202_observed_ms": 1798.2558129999688,
+    "not_measured": "Browser paint, real HTTP/DNS/TLS, production worker scheduling and production host load.",
+    "polling": "First due at t0+250ms; subsequent due=response_finished+250ms. Health and staff bootstrap are awaited each loop, then20ms sleep. This is not an exact250ms sample clock.",
+    "source": "backend/tests/test_operational_workspace_demand_http.py:293-403",
+    "timed_interval": "Initial GET202/admission, claim_next, task scheduling, subprocess startup/build/publication and observed poll response."
+  },
+  "single_observations_not_causal_controls": [
+    {
+      "label": "A46",
+      "head": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "run_id": 52060025567,
+      "job_id": 160970689839,
+      "cold_home_ms": 1701.3511319998997,
+      "first_useful_target_met": true,
+      "ready_p95_ms": 13.342239999929006,
+      "benchmark_SHA256": "2a9d7f4c2ecaf5ae80173e65f42adf17af3f9e31c164fd841965856e692280b6",
+      "child_metrics": {
+        "wall_ms": 903.066,
+        "build_ms": 849.372,
+        "startup_ms": 372.703,
+        "queue_ms": 21.0
+      }
+    },
+    {
+      "label": "Bf702",
+      "head": "f70296abc63f079f71953609988979cf058038f7",
+      "run_id": 52063784690,
+      "job_id": 160982619195,
+      "cold_home_ms": 1621.510576999981,
+      "first_useful_target_met": true,
+      "ready_p95_ms": 10.747325000011188,
+      "benchmark_SHA256": "7e3d609eb7f1da7972e17b84956e501086023d8e753aa447a696e48719c4d0a5",
+      "child_metrics": {
+        "wall_ms": 803.408,
+        "build_ms": 754.378,
+        "startup_ms": 389.647,
+        "queue_ms": 8.0
+      }
+    },
+    {
+      "label": "30E",
+      "head": "30e2714c2290953af7eba32d938a592bc71b8109",
+      "run_id": 52064209430,
+      "job_id": 160983964158,
+      "cold_home_ms": 1407.4159919998692,
+      "first_useful_target_met": true,
+      "ready_p95_ms": 10.435050000069168,
+      "benchmark_SHA256": "92c1f92eb15ef828d22e5221d233e24ab2f46bc3e9947a7a396466db294bb362",
+      "child_metrics": {
+        "wall_ms": 746.161,
+        "build_ms": 701.247,
+        "startup_ms": 315.806,
+        "queue_ms": 7.0
+      }
+    },
+    {
+      "label": "7f3",
+      "head": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+      "run_id": 52067321983,
+      "job_id": 160993854064,
+      "cold_home_ms": 2066.4006879999306,
+      "first_useful_target_met": false,
+      "ready_p95_ms": 18.39276200007589,
+      "benchmark_SHA256": "ae8b49c58d2e801c8fd87bb5ec0fe2aa747d8724173ee389ed424b33987f50fb",
+      "child_metrics": {
+        "wall_ms": 903.076,
+        "build_ms": 844.275,
+        "startup_ms": 402.61,
+        "queue_ms": 37.0
+      }
+    }
+  ],
+  "causal_attribution": {
+    "R11_provider_read_cause": "Not established. Inspected path is minimal operational home saved-ledger/local-catalog projection; native child starts no schedulers/providers. No trace establishes R11 configuration reads in this benchmark.",
+    "code_evidence": "Core benchmark/runner/store/builders/routes/catalog/reducer/workflow/requirements Git blobs are identical acrossA46/B/30E/7f3. R11 runtime was already present in30E, whose single cold sample1407.42ms was below goal;30E→7f3 changes only AMASI CI module selection.",
+    "environment_evidence": "Reported imageUbuntu26.04/20261214.36.1,runner2.338.2,CPython3.11.18 and48reported installed-version tokens are identical acrossfour runs. Actual CPU/IO/GC/scheduling/Mongo cache load is not recorded.",
+    "phase_evidence": "A46 childwall903.066ms vs7f3903.076ms and build849.372 vs844.275ms show no observed heavy-build increase in this comparison.7f3 startup/queue are higher and firstpollresponse is later; this does not partition the whole critical path.",
+    "uncertainty": "One cold observation per source, different executions/hosts, no paired controls or variance estimate. InitialGET and claim durations, poll start/duration and common-timeline publication are absent. Counters are nested/partial, not additive."
+  },
+  "risk": "A controlled cold first-result latency goal was missed by66.40ms. This does not establish a financial-result/authentication defect or production latency regression. Warm-ready/health/bootstrap gates passed; live UX is not measured here.",
+  "smallest_next_step_proposal_only": {
+    "action": "If separately authorized, add report-only timings around existing initialGET, claim_next, task scheduling, each existing poll start/end and existing metric receipt in this one original benchmark. Then one explicitly approved focused measurement can locate the missing phase.",
+    "preserve": "Same fixture, realchild, workload,250ms cadence,20ms loop sleep,2000ms goal, native deadlines, flags and all assertions; no extra DB/provider queries, preload or repeated-until-green retries.",
+    "production_fix": "No R11/runtime/package change or limit change is justified by the current evidence.",
+    "proposal_only": true
+  },
+  "Google30_skip_identity": {
+    "actual_skipping_contexts": [
+      {
+        "actual_summary": "2026-12-27T06:15:24.1349488Z 694 passed, 30 skipped, 5 warnings, 48 subtests passed in 19.06s",
+        "job": 160993855421,
+        "native_URI_or_port_not_in_published_workflow_or_step_log": true,
+        "new_cohort_identity_evidence": "Exact source cohort depends on the sole native-URI skip fixture; counts match30 and full target module is selected. High-confidence source/environment/aggregate inference, not captured per-node traces.",
+        "per_node_skip_XML_available": false,
+        "raw_log_sha256": "ed1924a78a45bbec83da03eb5257915c4a80ef2d0c6e6510e1bb00869c98b805",
+        "role": "FourPlatform",
+        "run": 52067322108,
+        "workflow_byte_identical_to_P": true
+      },
+      {
+        "actual_summary": "2026-12-27T06:14:33.8801067Z 96 passed, 30 skipped, 1 warning in 2.02s",
+        "job": 160993853596,
+        "native_URI_or_port_not_in_published_workflow_or_step_log": true,
+        "new_cohort_identity_evidence": "Exact source cohort depends on the sole native-URI skip fixture; counts match30 and full target module is selected. High-confidence source/environment/aggregate inference, not captured per-node traces.",
+        "per_node_skip_XML_available": false,
+        "raw_log_sha256": "e7e0334ddb6a287bbad77b5a887e7d61897618147253685cca01c8b1296c1406",
+        "role": "SnapCatalog",
+        "run": 52067321824,
+        "workflow_byte_identical_to_P": true
+      }
+    ],
+    "additional_A46_Four_baseline": {
+      "actual_summary": "2026-12-27T05:01:37.9361305Z 694 passed, 5 warnings, 48 subtests passed in 20.89s",
+      "qualification": "Actual A46 execution baseline, not a claimed P execution."
+    },
+    "all_new_functions_depend_on_native_fixture": true,
+    "baseline_P_and_A46": {
+      "A46": {
+        "Git_blob": "60d07e83f715756abd63a7a908601d4780f62fd8",
+        "new_cohort_names_present": [],
+        "pytest_skip_calls_in_this_module": []
+      },
+      "P": {
+        "Git_blob": "60d07e83f715756abd63a7a908601d4780f62fd8",
+        "new_cohort_names_present": [],
+        "pytest_skip_calls_in_this_module": []
+      }
+    },
+    "cohort": "11new R11 Google definitions/30parametrized cases in test_ads_auto_sync_scheduler_v2.py; exact expected IDs in inputs/GOOGLE-30-COHORT.json.",
+    "identity_conclusion": "High-confidence match to the same new R11 Google30 cohort without a supplied native fixture. These tests do not exist onP and must not be called pre-existing/oldP skipped cases. Workflow wiring is byte-identical toP; the tests and resulting skip observations are new.",
+    "new_fixture_skip_site": "backend/tests/test_ads_auto_sync_scheduler_v2.py:2569-2579;sole pytest.skip at2576",
+    "positive_separate_evidence": {
+      "actual_aggregate": "2026-12-27T06:15:23.5048510Z 167 passed in 15.08s",
+      "all30_aggregate_bound": true,
+      "job": 160993853769,
+      "native_fixture": {
+        "loopback_admission_in_source": true,
+        "native_wire_line": 2583,
+        "no_mongomock_fallback_in_wire": true,
+        "observed_env": "ADS_LEASE_TEST_MONGO_PORT=27017",
+        "source_line": 2569,
+        "uses_native_AsyncIOMotorClient": true
+      },
+      "not_a_waiver": "AdsAutoSync positive coverage does not make Four/Catalog skips into independent passes.",
+      "run": 52067322039,
+      "same_source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04"
+    },
+    "remaining_uncertainty": "No per-node skip XML or reasons were emitted by Four/Catalog. Individual skipped IDs are inferred from source/fixture/environment and exact aggregate count, not observed per-node. No P Catalog execution baseline is claimed."
+  },
+  "read_only_review_completed": true,
+  "tests_or_CI_rerun": false,
+  "runtime_or_limit_or_environment_override": false,
+  "root_reader_qualification": "The first local report display failed on a Unicode arrow in the Windows terminal encoding after integrity checks. ASCII-escaped JSON display succeeded; no source, environment setting, test or evidence was changed.",
+  "source_candidate_independent_review": "PENDING_SEPARATELY",
+  "financial_B_f702_unchanged": true,
+  "production_changed": false
+}
