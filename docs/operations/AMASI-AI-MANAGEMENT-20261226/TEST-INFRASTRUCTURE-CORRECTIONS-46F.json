@@ -1,0 +1,87 @@
+{
+  "recorded_utc": "2026-12-27T05:02:58.272603+00:00",
+  "state": "THREE_REVIEWED_TEST_INFRA_CORRECTIONS_COMMITTED_AND_PUSHED;FRESH_SOURCE_CI_RUNNING",
+  "source": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+  "sole_parent": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
+  "branch": "codex/amasi-r9-ci-import-fix-20261227",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583",
+  "changed_paths_and_literal_EOL_AST_bindings": {
+    "backend/tests/test_operational_workspace_demand_http.py": {
+      "raw_sha256": "af5346a8abd6053513c929baab9cc9ea44e1c3fe38c36ca67307321611d95386",
+      "GitLF_sha256": "9a19692ebf51096fd98147459c83017494e04acfdc9bdb8f69d43bc62af33265",
+      "literal_EOL_only": true,
+      "AST_matches_if_python": true,
+      "Git_blob": "323cd4285da1617fd92cb772816427622c7a3734",
+      "Git_mode": "100644",
+      "mode_qualification": "Git object mode only;not Windows POSIX-mode validation"
+    },
+    "backend/tests/test_operational_balance_report_demand_binding.py": {
+      "raw_sha256": "1feaa9553c9226587f7c163c334341d7848aa1aa5b052df676cf8b2fd573c045",
+      "GitLF_sha256": "f76c541eed03dec1db66c12e5454844bbe53ff50c186b91eceea874cd7f5b6b3",
+      "literal_EOL_only": true,
+      "AST_matches_if_python": true,
+      "Git_blob": "aa599ec39e743444ed4714746f0a52e73b052df0",
+      "Git_mode": "100644",
+      "mode_qualification": "Git object mode only;not Windows POSIX-mode validation"
+    },
+    ".github/workflows/operational-balance-web.yml": {
+      "raw_sha256": "c1df73ff3feab3c847f496a18789782efea18556072b97de738119333c88d161",
+      "GitLF_sha256": "da56b34527e4295edb86211643373afd150fa4c09e97be4e1e1922b3f42cde75",
+      "literal_EOL_only": true,
+      "AST_matches_if_python": true,
+      "Git_blob": "938d0dc5fe1e346ae50aa8909041f5ca5da788de",
+      "Git_mode": "100644",
+      "mode_qualification": "Git object mode only;not Windows POSIX-mode validation"
+    }
+  },
+  "audited_evidence": {
+    "source_save": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-ci-import-fix-20261227\\root\\source-save\\REPORT.json",
+      "report_sha256": "586512dff0529a342bf62a01cde5e5f6fe4c0219f67e559f28fd93f8d36352c8",
+      "manifest_sha256": "0f6c153597cdc30a9d2ec1aac2182b7af1bce528df518109a6137ed2308dd210",
+      "root_verified_members": 5,
+      "root_verified_bytes": 7807
+    },
+    "HTTP_independent": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-ci-import-fix-20261227\\accounting_map\\REPORT.json",
+      "report_sha256": "ee0d4ddc5a50985d7a601b38df91fb958f97b2348f10d31c215c1179c26887b5",
+      "manifest_sha256": "ca9861bc2e8cf084c190b1ce040f162988c61bd37e4a7bc65deebcebd9899a58",
+      "root_verified_members": 17,
+      "root_verified_bytes": 42037
+    },
+    "Mongo_author": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-ci-native-mongo-20261227\\shared_memory\\REPORT.json",
+      "report_sha256": "27a333b47a533faa779662820fbaf037bd165fa004340dac186ce8c051aa14ce",
+      "manifest_sha256": "b7f6dfb0c00e4d9b50e551a32a45e01e2f4a065551feccd0520c9e36fea3136b",
+      "root_verified_members": 19,
+      "root_verified_bytes": 77818
+    },
+    "Mongo_independent": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-ci-native-mongo-20261227\\accounting_map\\REPORT.json",
+      "report_sha256": "220981506c1353fec590d38b8a0f3f9b234190e921dcd03da0fa1bbeb5e7ad58",
+      "manifest_sha256": "fcb01cd82c84b6c7ef954f88b13923e0b7c549baf5a63cf72d84d6e0bbfb449c",
+      "root_verified_members": 13,
+      "root_verified_bytes": 37158
+    },
+    "CI_pin_independent": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-ci-import-fix-20261227\\release_checks\\ci-dependency-review\\REPORT.json",
+      "report_sha256": "7356d60b8a6bf11fa455e08e07476eff0a22c9c33d5261d307b307a2a57a9485",
+      "manifest_sha256": "f11892231bfbb1d6029e3d419036a647edd60df01cf50626954bba97d11de6d5",
+      "root_verified_members": 7,
+      "root_verified_bytes": 157112
+    }
+  },
+  "local_tests": {
+    "HTTP": "4PASS/0F/E/S under original CI package context;fresh flat import object identityPASS;independent case repeats inside4",
+    "report_binding": "Before8PASS+9original fixtureSKIP;after17PASS/0F/E/S with guarded OP_URI only;independent case repeats inside17",
+    "CI_pin": "Only NumPy2.4.6 install token added to lean OperationalCI;identical existing requirements pin;static independent review"
+  },
+  "runtime_assertions_commands_timeouts_guards_or_repo_dependency_version_changed": false,
+  "b48_source_failure_and_candidate_preserved": true,
+  "first_absolute_only_HTTP_import_attempt": "Failed fresh flat import;preserved and superseded by reviewed __package__ branch V2;never committed or used in CI",
+  "no_fresh_local_rerun_of_unchanged_passed_tests_after_commit": true,
+  "source_CI_accepted": false,
+  "new_B_or_release_intent_created": false,
+  "B708_or_production_changed": false
+}

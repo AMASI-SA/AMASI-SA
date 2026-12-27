@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B708_READY_AWAITING_USER_AUTH;FOLLOWUP_b48_NATIVE_FUNCTIONAL_PASS_BUT_SOURCE_CI_FAIL;TEST_INFRA_FIXES_UNDER_REVIEW",
+  "status": "B708_READY_AWAITING_USER_AUTH;FOLLOWUP46F_THREE_REVIEWED_TEST_INFRA_FIXES_PUSHED_AND22_FRESH_ORIGINAL_WORKFLOWS_RUNNING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish independent Mongo fixture review,combine only three reviewed test-infrastructure paths into a new source descendant of b48,push WIP then normal fast-forward PR2583 head and collect fresh original CI. Preserve all old46checks/candidate/local native proofs;no CI gate/skip/timeout/PYTHONPATH/auth/runtime changes. SourceB708/PR2582 still awaits actual separate publish approval; never infer from accepted prompt or native test success.",
+  "next_safe_action": "Collect original attempt1 Linux CI for frozen46f94ce with actual native logs/artifacts and source-specific candidate. Preserve failedb48 archive. If sourceCI succeeds, independent source acceptance then original A/B handoff only. B708 still awaits actual separate user authorization;no production merge/app/lease/publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "5f0da33da2b0f5880d98811d3d26a8882e8325c1",
+  "last_remote_checkpoint": "f9356f2350ce0d6ba0534cbc76ec1f75ac71c74d",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2397,9 +2397,9 @@
     "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
   },
   "current_blockers": [
-    "Awaiting explicit user response to exact B708/sourcec311 merge+publish+verify request; prompt accepted does not mean approved",
-    "Exact native financial generation/export/job proof and complete actual cost/stock coverage remain unconfirmed",
-    "Actual global provider spending cap and continuous write authority remain unqualified/inactive by this work; official budget contracts under review"
+    "Exact B708/sourcec311 merge+publish+verify request awaits explicit user response;accepted prompt is not approval",
+    "Followup46f94ce full-source originalCI still running;local and prior-source native proof is not this source acceptance or live production financial completeness",
+    "Actual global provider spending cap and continuous advertising write authority remain unqualified/inactive"
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -2557,7 +2557,7 @@
   },
   "test_infrastructure_followup": {
     "source_base": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
-    "state": "THREE_TEST_INFRASTRUCTURE_CORRECTIONS;NO_RUNTIME_OR_ASSERTION_CHANGES",
+    "state": "THREE_REVIEWED_TEST_INFRA_CORRECTIONS_COMMITTED_AND_PUSHED;FRESH_SOURCE_CI_RUNNING",
     "HTTP_helper": {
       "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r9-ci-import-fix-20261227\\AMASI-SA",
       "raw_sha256": "af5346a8abd6053513c929baab9cc9ea44e1c3fe38c36ca67307321611d95386",
@@ -2579,8 +2579,22 @@
       "original_native_guarded_fixture_alias": true,
       "before": "8PASS+9SKIP",
       "after": "17PASS/0F/E/S,OP_URI-only",
-      "independent_review_pending": true
+      "independent_review_pending": false,
+      "independent_review_sha256": "220981506c1353fec590d38b8a0f3f9b234190e921dcd03da0fa1bbeb5e7ad58"
     },
-    "commit_or_PR_head_update_yet": false
+    "commit_or_PR_head_update_yet": true,
+    "source": "46f94cef0a1730ac61417a4048691903a2a37e36",
+    "tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+    "document": "TEST-INFRASTRUCTURE-CORRECTIONS-46F.json"
+  },
+  "current_followup_source": {
+    "document": "A-46F-SOURCE-CI-PROGRESS.json",
+    "head": "46f94cef0a1730ac61417a4048691903a2a37e36",
+    "tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583",
+    "original_workflow_count": 22,
+    "CI_complete": false,
+    "source_accepted": false,
+    "oldb48_document": "A-B48-SOURCE-CI-FAILED.json"
   }
 }
