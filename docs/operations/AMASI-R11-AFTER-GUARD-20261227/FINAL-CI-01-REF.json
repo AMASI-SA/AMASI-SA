@@ -11,5 +11,7 @@
   "members": 241,
   "CRC_valid": true,
   "scope": "All original API metadata/rawlogs/native artifact ZIPs and verified member-hash records; redundant extracted member copies excluded.",
-  "remote_publication_evidence": "Requires confirmed evidence push and canonical Issue2563 entry; local generation alone is not remote publication."
+  "remote_publication_evidence": "Evidence branch push and exact remote ref84ec3 confirmed. This compact archive contains original raw logs/API/nativeZIPs; redundant extracted copies stay D and are recoverable from retained nativeZIPs.",
+  "remote_archive_retained_commit": "84ec3cff4cf4afe103e91cf3df15c13c200467c2",
+  "remote_archive_url": "https://github.com/AMASI-SA/AMASI-SA/blob/84ec3cff4cf4afe103e91cf3df15c13c200467c2/docs/operations/AMASI-R11-AFTER-GUARD-20261227/FINAL-CI-01.zip"
 }

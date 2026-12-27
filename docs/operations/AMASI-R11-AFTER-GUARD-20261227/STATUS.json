@@ -1,7 +1,7 @@
 {
   "task": "AMASI-R11-AFTER-GUARD-20261227",
-  "recorded_utc": "2026-12-27T18:26:53.230906+00:00",
-  "state": "SOURCE_PORT_AND_ORIGINAL_CI_ARCHIVE_COMPLETE;DRAFT_FOR_INDEPENDENT_REVIEW;NO_B_OR_PUBLICATION",
+  "recorded_utc": "2026-12-27T18:30:04.706872+00:00",
+  "state": "SOURCE_PORT_AND_SOURCE_CI_COMPLETE;DRAFT_AWAITS_INDEPENDENT_REVIEW;NO_B_OR_PUBLICATION",
   "source_branch": "codex/amasi-r11-after-guard-source-20261227",
   "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
   "source_tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
@@ -71,7 +71,7 @@
     "raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
     "authorization": "Parent approved new task-owned D storage; existing C artifacts kept; source worktree remains C.",
     "free_D_bytes": 361294155776,
-    "raw_payload_published_to_git": "See compact FINAL-CI-01.zip and confirmed evidence push; loose D extracted duplicates remain local.",
+    "raw_payload_published_to_git": "Compact original-payload archive confirmed at84ec3; loose D extracted duplicates are local and recoverable from nativeZIPs.",
     "no_deletion_or_move": true
   },
   "new_candidate_input_only": {
@@ -143,7 +143,9 @@
     "members": 241,
     "CRC_valid": true,
     "scope": "All original API metadata/rawlogs/native artifact ZIPs and verified member-hash records; redundant extracted member copies excluded.",
-    "remote_publication_evidence": "Requires confirmed evidence push and canonical Issue2563 entry; local generation alone is not remote publication."
+    "remote_publication_evidence": "Evidence branch push and exact remote ref84ec3 confirmed. This compact archive contains original raw logs/API/nativeZIPs; redundant extracted copies stay D and are recoverable from retained nativeZIPs.",
+    "remote_archive_retained_commit": "84ec3cff4cf4afe103e91cf3df15c13c200467c2",
+    "remote_archive_url": "https://github.com/AMASI-SA/AMASI-SA/blob/84ec3cff4cf4afe103e91cf3df15c13c200467c2/docs/operations/AMASI-R11-AFTER-GUARD-20261227/FINAL-CI-01.zip"
   },
   "final_report": "REPORT.json",
   "final_source_proof": "FINAL-SOURCE-PROOF.json",
@@ -181,5 +183,24 @@
     "Local finalizer writer nested-quote SyntaxError before file creation/execution; corrected literal writer; source/native/CI unchanged."
   ],
   "withdrawn_settings_scope_blocker": "Remains withdrawn: legacy R11 owned_changed=false=>run_tests=false before allowlist; branch-specific forced profile is different. No allowlist/gate weakening.",
-  "raw_evidence_scope": "D retains all raw/extracted files; compact FINAL-CI-01.zip includes original API/logs/artifactZIPs and memberhashes, excluding redundant extracted copies; remote retention requires confirmed evidence push."
+  "raw_evidence_scope": "Confirmed remote84ec3 retains FINAL-CI-01.zip with original raw logs/API/nativeZIPs and memberhashes; D also retains duplicate extracted member files. No manifest-only rawpayload claim.",
+  "final_payload_evidence_commit": "84ec3cff4cf4afe103e91cf3df15c13c200467c2",
+  "final_payload_remote_ref_confirmed": true,
+  "final_PR_verification": {
+    "recorded_utc": "2026-12-27T18:29:26.009067+00:00",
+    "PR": 2593,
+    "draft": true,
+    "merged": false,
+    "head": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "changed_files": 7,
+    "maintainer_can_modify": false,
+    "updated_body_actual_validation_and_limits": true,
+    "original_runs_still_17_attempt1_terminal": true,
+    "PR_raw_sha256": "baf9575373a2aca5c52935dfdae27834d07cd7ac9dddbad9f3c8ea6f56efc7a7",
+    "runs_raw_sha256": "e0b11185b7971b0842e9747f2a75799fa24bfbd82f3223b2e7d8a66c72af09e5",
+    "body_sha256": "2b78281ecee3a5efa6057fcac09531651ccca4ee43f3f1b71b803d45f00ac884",
+    "source_or_CI_mutated": false
+  },
+  "blockers_requiring_owner_intervention_now": []
 }

@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-27T18:29:26.009067+00:00",
+  "PR": 2593,
+  "draft": true,
+  "merged": false,
+  "head": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "changed_files": 7,
+  "maintainer_can_modify": false,
+  "updated_body_actual_validation_and_limits": true,
+  "original_runs_still_17_attempt1_terminal": true,
+  "PR_raw_sha256": "baf9575373a2aca5c52935dfdae27834d07cd7ac9dddbad9f3c8ea6f56efc7a7",
+  "runs_raw_sha256": "e0b11185b7971b0842e9747f2a75799fa24bfbd82f3223b2e7d8a66c72af09e5",
+  "body_sha256": "2b78281ecee3a5efa6057fcac09531651ccca4ee43f3f1b71b803d45f00ac884",
+  "source_or_CI_mutated": false
+}
