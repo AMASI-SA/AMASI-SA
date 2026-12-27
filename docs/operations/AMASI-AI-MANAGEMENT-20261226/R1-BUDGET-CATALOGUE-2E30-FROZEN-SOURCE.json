@@ -1,0 +1,106 @@
+{
+  "state": "FROZEN_WIP_awaiting_independent_review_not_release_candidate",
+  "branch": "codex/amasi-ai-budget-catalogue-20261227",
+  "head": "2e306a91424d677f4bf537af3f162ef36d90659a",
+  "tree": "017ad3e6db4fa9a03c7c4d1d3539ef63c0b40885",
+  "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "remote": "2e306a91424d677f4bf537af3f162ef36d90659a\trefs/heads/codex/amasi-ai-budget-catalogue-20261227",
+  "working_tree_clean": true,
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "Git_entry": "100644 blob 0eb6d8ea77c3a743bbdc3e796333cb981ce84beb\tbackend/mezan_mcp/ads_decision_marketing.py",
+      "Git_blob_sha256": "33656b188e847da7169d32ee2de7c83369a9a4f182bdb61b48902e5cbc8bb413",
+      "working_sha256": "9b5731ca0373059189192595d55bc2a85ee9d1b603132ecae0936b31ad140f18"
+    },
+    {
+      "path": "backend/tests/test_mezan_budget_catalogue_capacity.py",
+      "Git_entry": "100644 blob 0fa655f267ce0c6e3080c38b4a00c698e3a583ff\tbackend/tests/test_mezan_budget_catalogue_capacity.py",
+      "Git_blob_sha256": "c04994eb1a7faeb790c2b2972f44c3887ecc2d5849c9e21a74892958e7987cc2",
+      "working_sha256": "c04994eb1a7faeb790c2b2972f44c3887ecc2d5849c9e21a74892958e7987cc2"
+    }
+  ],
+  "changed_runtime_AST_only": [
+    "_budget_observations"
+  ],
+  "catalogue_query_AST_equal_M": {
+    "SNAP_ENTITIES": true,
+    "META_CAMPAIGNS": true
+  },
+  "owner_query_and_projection_AST_equal_shared_read": true,
+  "no_exception_handlers": true,
+  "critical_unchanged": {
+    "backend/mezan_mcp/gateway.py": {
+      "equal_M": true,
+      "sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd"
+    },
+    "backend/mezan_mcp/security.py": {
+      "equal_M": true,
+      "sha256": "bd7aa620bcdbe7426e45e9a0600bd248d8e4e9791c5a334762398c94fc4f5aea"
+    },
+    "backend/mezan_mcp/ads_decision_sources.py": {
+      "equal_M": true,
+      "sha256": "917dd131612a1f8feff4db33b99199a5fe273660cb894e82a99dcb0a6c1c664e"
+    },
+    "backend/mezan_mcp/ads_decision_read.py": {
+      "equal_M": true,
+      "sha256": "df5fcb55fb35bc7cb372c35dd3a8a6ff1d922708c6657982dc2f046b1a0b96c8"
+    },
+    "backend/mezan_mcp/ads_decision_reports.py": {
+      "equal_M": true,
+      "sha256": "23001a4ca7a067283c5ef9279f0d8c51a2bae9cc85e801e06c1afcd2b78b813a"
+    },
+    "backend/mezan_mcp/ai_executive.py": {
+      "equal_M": true,
+      "sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c"
+    },
+    "backend/mezan_mcp/ai_ads_authority.py": {
+      "equal_M": true,
+      "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+    },
+    "backend/tests/test_mezan_mcp_finance_read.py": {
+      "equal_M": true,
+      "sha256": "3e1f9d2fb20907f5792b6f47db51b0cf04ecbb50b3f349aa914c7c6ba74d0536"
+    }
+  },
+  "limits_unchanged": {
+    "catalogue_processing": 500,
+    "native_read_sentinel": 501,
+    "returned_observations": 100,
+    "source_bytes": 16777216,
+    "source_rows": 20000,
+    "source_seconds": 15
+  },
+  "intent_net_and_history_empty": true,
+  "verification": {
+    "tests": 81,
+    "passed": 81,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 44.27,
+    "once_on_final_HEAD": true,
+    "groups": {
+      "backend.tests.test_mezan_budget_catalogue_capacity": 20,
+      "backend.tests.test_mezan_mcp_ads_decision_marketing": 22,
+      "backend.tests.test_mezan_ai_ads_budget_evidence": 21,
+      "backend.tests.test_mezan_mcp_ai_executive": 18
+    },
+    "new_native_cases": 20,
+    "HTTP_calls": 6,
+    "HTTP_tools": [
+      "mezan_ads_budget_monitor",
+      "mezan_ads_decision_dashboard",
+      "mezan_ai_executive_dashboard"
+    ],
+    "native_command_audit": "4 passing500/501 known/unknown Meta/Snap cases assert exactlyone catalogue find,limit501,unchanged predicates/projection andactual returnedcount500/501",
+    "xml_sha256": "3dc6853a883ca41a6e1c32a107988ef0cb016923573a317ffd9bfb39a5f0cbc7",
+    "log_sha256": "a7733ea987943cdac2e6e6ee3d14e625774033c489f3070d793eb4334f5bfabd"
+  },
+  "source_patch_sha256": "62089bbe8c303c5113fab9ea49f9987e5707a83078f4095ef5a8a087361b8cdf",
+  "diffstat": " backend/mezan_mcp/ads_decision_marketing.py        |  18 +-\n .../tests/test_mezan_budget_catalogue_capacity.py  | 374 +++++++++++++++++++++\n 2 files changed, 388 insertions(+), 4 deletions(-)\n",
+  "production_cause_linkage": "not established;no live metadata or financial query performed",
+  "production_or_provider_changes": false,
+  "authority_changed_or_guaranteed": false,
+  "Windows_FS_mode_validation_claimed": false
+}

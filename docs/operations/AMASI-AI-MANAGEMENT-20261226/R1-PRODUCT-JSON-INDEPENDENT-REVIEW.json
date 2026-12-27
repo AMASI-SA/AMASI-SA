@@ -1,0 +1,281 @@
+{
+  "finalized_at": "2026-12-27T00:10:40.765988+00:00",
+  "target": {
+    "sha": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+    "tree": "8791ecce4a90b5236f9e2ae1184c4fc33f5247d6",
+    "sole_parent_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "remote": "0b61625803c1e3ff241bc8192ffe689800fb4f7e\trefs/heads/codex/amasi-ai-product-json-20261227",
+    "clean": true,
+    "paths": [
+      {
+        "path": "backend/mezan_mcp/ads_decision_read.py",
+        "Git_blob": "93b5ac0d7826a84246f8e488156c2024c89a1516",
+        "canonical_sha256": "d4bd521af3344806a960d1291962d93c7bf05dd9c04171207194793f3f02642e",
+        "working_sha256": "99c0a1c037861f809d3b776061e8f8591672438cfa8f300323b157dbce3875e7"
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_sources.py",
+        "Git_blob": "666a47950200ad8cb3e2333840fc4c292332974e",
+        "canonical_sha256": "b732f2213cc17545a7156e427d988b453451abd176c944036ae9936c370c6fc8",
+        "working_sha256": "feae3e743859087dca79227b6f0d6176e40eb6795a0f60c4dea49fe194a7f121"
+      },
+      {
+        "path": "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+        "Git_blob": "a10587eee75f7fed9d2cbacdfec61c3b807343ad",
+        "canonical_sha256": "d16793a48c1a2391cac3eaf9cd23339bcfe9fa8f7496242447bad21fb816fffd",
+        "working_sha256": "d16793a48c1a2391cac3eaf9cd23339bcfe9fa8f7496242447bad21fb816fffd"
+      }
+    ]
+  },
+  "verdict": "PASS for the reviewed three-path product-date JSON repair; no new material finding. Not a liveproduction/candidate/CI acceptance.",
+  "requirements": [
+    {
+      "criterion": "Public nativeBSON/no-order HTTP contract",
+      "result": "pass",
+      "evidence": "Byte-identical originaldiagnostic5e477… independently runs only native_datetime_empty onactual0b,HTTP200,isErrorFalse,oneJSONproductrow,unknowncost/profit and unchangedDB. OriginalM diagnosticHTTP500/TypeError isauthenticated andpreserved."
+    },
+    {
+      "criterion": "Financial/date scope",
+      "result": "pass",
+      "evidence": "AST normalization of the two exactdate substitutions/imports yields entireoriginalM modules. No money,cost,query,input,ordering,owner,release or permission rule changed. Existing financialprojector remainsbyte-identicalM; only DATE leaves areprojected,ownerNone cannot alias or clipfinancialvalues."
+    },
+    {
+      "criterion": "PII and completeJSON metadata",
+      "result": "pass_for_reviewed_contract",
+      "evidence": "Authenticated21-case public/source suite asserts textJSON==structuredContent, private/email/phone markers absent from entireHTTPresponse, malformed string/dict/list datesunknown, all fourtimestampmetadata fields neverstringified raw. Sourceinspection confirms only fixedDATE leaf/schema is used; no generic outputsanitizer applied.",
+      "limit": "The freshindependent case provesHTTPboundary only; broadprivate-data vector execution is attributedto the authenticatedowner21 tests, not rerunhere. No livePII exposure was asserted."
+    },
+    {
+      "criterion": "Import graph",
+      "result": "pass",
+      "evidence": "Fresh independentfinance_projection-firstprocess imports actual0bprojection,sources,reader with exactmodulepaths and exit0; publicMCPprobe exercises gatewayload order. Sourcefinance_read importsprojection lazily,avoidingcycle. Ownerthree-order evidence is preserved."
+    },
+    {
+      "criterion": "Read capacity and exactaccounting",
+      "result": "pass_for_invariants",
+      "evidence": "MAX_ROWS20000/MAX_BYTES16777216/MAX_SECONDS15 and BSONrow/byte charging precede metadata unchanged. Four fixedDATEfields yield<=80000 one-leafprojector visits below unchanged100000 limit; nativecursor batchesreduce actualtransientcounts. Ownerpuremetadata assertions verifyinputrowsunchanged andexactBSONbytes.",
+      "limit": "Parentreported20k/80kDATEleaves0.198s and20001typed503; no duplicateperformance benchmark wasrunbythisagent."
+    },
+    {
+      "criterion": "IndependentRED andregressionidentity",
+      "result": "pass",
+      "evidence": "Originaldiagnostic1F/2controls source snapshots equalM. InitialrepairRED1F and firstgreen14P/3F remainintact; laterGREEN21 workinghashes matchall3final0bfiles. Surrounding93 ranactualHEAD0b. EarlierMrunnerHEAD isexplicitlynot labeledclean0b. No114 rerun."
+    }
+  ],
+  "independent_execution": {
+    "test_file": "test_native_product_no_orders_diagnostic.py",
+    "byte_identical_sha256": "5e477ee5cbb9ec6c04afb27744a4a1ced1067844096e48b4cf472b9e66f2b7f0",
+    "case": "test_native_product_contract[native_datetime_empty]",
+    "args": [
+      "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "junit_family=xunit1",
+      "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-product-profitability-json-repair-20261227\\release_checks\\test_native_product_no_orders_diagnostic.py::test_native_product_contract[native_datetime_empty]",
+      "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-product-profitability-json-repair-20261227\\release_checks\\independent-native.xml",
+      "--tb=short"
+    ],
+    "cwd": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-product-json-20261227\\AMASI-SA\\backend",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "HTTP_properties": {
+      "case": "native_datetime_empty",
+      "http_status": "200",
+      "audit_outcome": "ok"
+    },
+    "XML_sha256": "4755bff3ddae63d60e5b2f8bf6e88abf1f50f6256ebb8d91c8469c34cae95de1",
+    "log_sha256": "d617a0e312d1a60f22e1a75f7f6e5536d06bf7fd7c66f8b9a2df0f00e1e3fb78",
+    "environment_collection_note": "Root tests package shadows backend/tests for external file collection when cwd=repo. ENV-COLLECTION preserves the initial import/collection error; no business test executed. This run uses the native backend package directory; no sys.path/modulealias/source change.",
+    "boundary": "Original syntheticOAuth/releasefixture and actualUUIDMongo/snapshot/nativequeries/publicASGI are unchanged. Testpackage selection uses normalbackendcwd; no sys.path/modulealias/source workaround.",
+    "full114_rerun": false
+  },
+  "source_integrity": {
+    "file": "SOURCE-PROOF.json",
+    "sha256": "2c4cb350b1264598bd19ece19ae6c0ed0bc6a052efa69e387c5eca6f28835da6",
+    "AST_leaf_only": true,
+    "critical_source_unchanged_M": [
+      {
+        "path": "backend/mezan_mcp/finance_projection.py",
+        "sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+        "equals_M": true
+      },
+      {
+        "path": "backend/mezan_mcp/finance_read.py",
+        "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+        "equals_M": true
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_profit.py",
+        "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+        "equals_M": true
+      },
+      {
+        "path": "backend/mezan_mcp/gateway.py",
+        "sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd",
+        "equals_M": true
+      },
+      {
+        "path": "backend/mezan_mcp/security.py",
+        "sha256": "bd7aa620bcdbe7426e45e9a0600bd248d8e4e9791c5a334762398c94fc4f5aea",
+        "equals_M": true
+      },
+      {
+        "path": "backend/mezan_mcp/ai_ads_authority.py",
+        "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89",
+        "equals_M": true
+      },
+      {
+        "path": "backend/operational_financial_activity_runtime.py",
+        "sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+        "equals_M": true
+      },
+      {
+        "path": "backend/product_v2_routes.py",
+        "sha256": "a6ccac50935816c4816c7f26f5e9224d0ed76dd97cd785e319f774adfabc20eb",
+        "equals_M": true
+      }
+    ],
+    "capacity_invariants": {
+      "original_source_rows": 20000,
+      "source_date_fields": 4,
+      "max_leaf_projector_visits_per_full_consume": 80000,
+      "unchanged_native_projector_visit_limit": 100000,
+      "consume_capacity_checked_before_metadata": true,
+      "row_byte_time_limits_unchanged": true,
+      "parent_capacity_timing": "Parentreported20k/80kDATEleaves0.198s and20001typed503; notindependentlyrepeatedhere"
+    }
+  },
+  "owner_evidence": {
+    "REPORT_sha256": "ea20dc25a6342d1bd8cba446839a6d7a2a85b00fbc4d08ac498afa11dff5661a",
+    "SHA256SUMS_sha256": "b596bdd5f57ef0294d5c3cda5696b240003d922a8a615b380acbed5f6e74628a",
+    "all33manifest_files_authenticated": true,
+    "phases": {
+      "red": {
+        "counts": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "XML_sha256": "3eec60e75155eaa2c45c1a1be441692ffd8b035873ca98d211d5d99511a3de15",
+        "log_sha256": "b88107a7fcf951681414e2684227d5f25b5d7a0803df073a22ec6d3f0a44c7a7",
+        "runner_head": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+        "failed_case_names": [
+          "test_native_bson_catalogue_datetime_without_orders_returns_http200_json"
+        ]
+      },
+      "green": {
+        "counts": {
+          "tests": 17,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "XML_sha256": "21d7118da742aa388b640c2130abb87336db05fd9d6d12f292635ec8b75a77bb",
+        "log_sha256": "f15ce59d353993d33202ddf731db7c455df3bdf986d69ce061fb51bb0631dd28",
+        "runner_head": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+        "failed_case_names": [
+          "test_catalogue_timestamp_keeps_native_date_policy_and_invalid_values_unknown[private.catalogue@example.test +966555555555-2026-12-25T10:00:00Z-None]",
+          "test_catalogue_timestamp_keeps_native_date_policy_and_invalid_values_unknown[last_synced10-None-None]",
+          "test_catalogue_timestamp_keeps_native_date_policy_and_invalid_values_unknown[last_synced11-None-None]"
+        ]
+      },
+      "green-final": {
+        "counts": {
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "XML_sha256": "c4fcabf64d03a6dc3628780e1b3c81c86ca17586e6b51940904e6daf389d7b87",
+        "log_sha256": "cc393e6128566f08aa4231388add68c6eca6b587ccaaf32636c2998f6fc7f3b6",
+        "runner_head": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+        "failed_case_names": []
+      },
+      "surrounding-final": {
+        "counts": {
+          "tests": 93,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "XML_sha256": "06c38fb05200a8d2398efd7cdaed3e45323d3f230d24c01ba2ed69acde6d3a07",
+        "log_sha256": "1fdd64a3e6389b80e27a84812752684f058bae31f27cb1ef3b3de9fce12f37e5",
+        "runner_head": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+        "failed_case_names": []
+      }
+    },
+    "green21_binding": "Precommit runnerHEAD=M, allfinal three workinghashes equalactual0b bytes; notmisrepresented asclean0b run",
+    "surrounding93_actualHEAD": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+    "original_diagnostic": {
+      "REPORT_sha256": "ff997be7ca3ab9b3d06eb4e3e47b7f49e5204387572cc5fca5785abb13d0db95",
+      "counts": {
+        "tests": 3,
+        "failures": 1,
+        "errors": 0,
+        "skips": 0
+      },
+      "source_snapshots_equal_M": true,
+      "original_file_sha256": "5e477ee5cbb9ec6c04afb27744a4a1ced1067844096e48b4cf472b9e66f2b7f0"
+    }
+  },
+  "full_JSON_PII_evidence_review": {
+    "source": "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+    "wire_assertions": [
+      "json.loads(content[0].text)==structuredContent",
+      "private marker absent in entire HTTPresponse text",
+      "phone marker absent in entire HTTPresponse text"
+    ],
+    "metadata_assertions": [
+      "invalid raw string/dict/list date values never echoed",
+      "four timestamp sourcefields preserve BSONrow/byte accounting",
+      "latest valid DATE survives a subsequent malformed timestamp"
+    ],
+    "limit": "Reviewed source and authenticated owner21-case execution; the independent fresh probe itself exercises only the native empty-order HTTPboundary."
+  },
+  "import_proof": {
+    "returncode": 0,
+    "stdout": {
+      "fresh_order": [
+        "mezan_mcp.finance_projection",
+        "mezan_mcp.ads_decision_sources",
+        "mezan_mcp.ads_decision_read"
+      ],
+      "files": [
+        "backend\\mezan_mcp\\finance_projection.py",
+        "backend\\mezan_mcp\\ads_decision_sources.py",
+        "backend\\mezan_mcp\\ads_decision_read.py"
+      ],
+      "DecisionDatabase_limits": {
+        "rows": 20000,
+        "bytes": 16777216,
+        "seconds": 15
+      }
+    },
+    "stderr_bytes": 0,
+    "static": "finance_projection importsfinance_read.fail; finance_read only lazilyimportsfinance_projection. New leafimports do not introduce a directcycle."
+  },
+  "residual_scope": {
+    "DATE_policy": "Existing supportedISOstrings,includingacceptednaiveISOstrings,retainthatpolicy; invalid/private timestamp shapes becomeunknown. No globaltimezone or datepolicy redefinition.",
+    "capacity_metadata": "Source last_source_update retains existingmax-on-validDATEstrings aggregation; thispatch does not establish a newchronologicalnormalizer or finalbilling/freshnessguarantee.",
+    "production_base": "Reviewedagainst immutableM8fc7. Rootreportednewproductionbfd79 and owns integration/reconciliation. No deployment/candidate acceptance isgrantedhere.",
+    "CI_qualification": "New regressionfilename is outside mezan_mcp_*/mezan_ai_* testpatterns; coordinator must explicitly register it in integrationtrigger/pytest/profile ifrequired. No CI/profileedit bythisreview."
+  },
+  "agent_actions": {
+    "source_test_config_or_Git_edits": 0,
+    "CI_or_profile_actions": 0,
+    "live_tool_provider_or_financial_calls": 0,
+    "app_UI_lease_or_release_actions": 0,
+    "full114_reruns": 0,
+    "independent_business_test_cases": 1
+  },
+  "next_safe_action": "Coordinatorcombines onlyindependentlyreviewed source patches oncurrentproductionbase and adds the exactregressionregistration; separatelyreview financialbudgetfix whenits immutableHEAD isready. Originaldiagnosis/14P3F evidence remainsfrozen."
+}

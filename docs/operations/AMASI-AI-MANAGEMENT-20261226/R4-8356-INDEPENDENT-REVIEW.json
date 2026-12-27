@@ -1,0 +1,332 @@
+{
+  "finalized_at": "2026-12-26T23:51:32.443879+00:00",
+  "target": {
+    "sha": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "tree": "20cbaacd9a0ef67b2510ead8157c8495b7a4f803",
+    "parent": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
+    "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "remote_matches": "8356351f1a95ba20a10de28cb24f5789c6e5a81e\trefs/heads/codex/amasi-ai-management-r4-hourly-evidence-20261227",
+    "clean_status": ""
+  },
+  "verdict": "PASS for the bounded R4 typed-paging fix; no new material finding in this delta. Whole-source/release acceptance is not granted: the separate unchanged static-import failure and R1 budgetcatalogue-capacity diagnosis remain recorded.",
+  "closed_finding": {
+    "id": "R4-META-NUMERIC-CONTINUATION",
+    "status": "independently_closed_on835",
+    "severity_of_original": "medium",
+    "old_5b_evidence": {
+      "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r4-hourly-evidence-20261227\\release_checks",
+      "REPORT_sha256": "553611acf0e4cf21a23b6ba75caca8e46c9d44f69973373b610bb042f4c38796",
+      "MANIFEST_sha256": "8549b86b969436e1d3cf89bc99e10e2c248bc673b9e3cf9d87dddecdc6b25f3e",
+      "JUnit_sha256": "586d6f79d07a9e79a2aa6a0fab1ad54d7d842ce4904991649be76a938d91a3fa",
+      "numeric_result": {
+        "input": "24 explicit account hours; paging.next numeric zero rather than a continuation URL",
+        "native_result": {
+          "provider": "meta_ads",
+          "status": "complete",
+          "hourly_rows_saved": 24,
+          "errors_count": 0,
+          "error_samples": []
+        },
+        "HTTP_calls": 1,
+        "budget_complete": true,
+        "budget_total_sar": 0.0,
+        "budget_remaining_sar": 15000.0,
+        "period_complete": true,
+        "hours_known": 24,
+        "coverage_complete_rows": 24,
+        "automatic_spend_enforcement": false
+      }
+    },
+    "new835_evidence": {
+      "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r4-hourly-evidence-20261227\\release_checks-835635",
+      "test_sha256": "25b10fc1b41c871f9fdcb4f3290046b28fce7c18d40c6b417d112b8fde888b5c",
+      "args": [
+        "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "--noconftest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r4-hourly-evidence-20261227\\release_checks-835635\\test_r4_independent_hourly_review.py::test_meta_numeric_continuation_cannot_certify_financial_completeness",
+        "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r4-hourly-evidence-20261227\\release_checks-835635\\independent-one.xml"
+      ],
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "JUnit_sha256": "60a46405dd44a9f859c450ae1574e6109187628a156b695aef30c40d75995547",
+      "log_sha256": "eb061ebb0166217fef2de043335b89c2967b7d5f8f68fb26f5c96a8adaa277a2",
+      "numeric_result": {
+        "input": "24 explicit account hours; paging.next numeric zero rather than a continuation URL",
+        "native_result": {
+          "provider": "meta_ads",
+          "status": "failed",
+          "hourly_rows_saved": 24,
+          "errors_count": 1,
+          "error_samples": [
+            {
+              "ad_account_id": "act_1001",
+              "code": "meta_hourly_insights_rows_or_paging_invalid",
+              "message": "Native account-hour evidence is incomplete."
+            }
+          ]
+        },
+        "HTTP_calls": 1,
+        "budget_complete": false,
+        "budget_total_sar": null,
+        "budget_remaining_sar": null,
+        "period_complete": false,
+        "hours_known": 0,
+        "coverage_complete_rows": 0,
+        "automatic_spend_enforcement": false
+      }
+    },
+    "independence": "This agent reran only the original independentlydiscovered numeric case in a new owned copy; authorcopy3PASS is not substituted for this execution. Original5b files were notmodified."
+  },
+  "requirements": [
+    {
+      "criterion": "Continuation/end-shape contract",
+      "result": "pass",
+      "evidence": "Hourly-only validator accepts absentpaging,emptydict or stringcursors withoutnext. Presentnext must be nonblankstring; null,bool,number,list/object/blank rejected. Presentcursors must be object and knownbefore/after string-typed."
+    },
+    {
+      "criterion": "Native pagination path",
+      "result": "pass_for_reviewed_contract",
+      "evidence": "A nonblanknext still uses the original endpoint and nonemptyopaqueafter cursor, samecycle/page/deadline/row checks. Missingafter andwhitespaceafter remain rejected by the originalpager. No continuationURL is fetched."
+    },
+    {
+      "criterion": "Independent failure closure",
+      "result": "pass",
+      "evidence": "Byte-identical originaltest25b10… failedon5b and independentlypassesonceon835. Actual HTTPMockTransport→nativewriter→UUIDMongo→actualreaders produces unknownspend/remaining and0qualifiedhours."
+    },
+    {
+      "criterion": "Regression preservation",
+      "result": "pass",
+      "evidence": "Immutable owner149XML0F/E/S preserves exact132IDs and adds14invalid+3supportedterminal cases. All17priornative definitions AST-identical5b;155oldassertions AST-identicalM. Ownerfull149not independentlyrerun."
+    },
+    {
+      "criterion": "Scope/defaults/amounts/CAS/future/TZ",
+      "result": "pass_with_prior_scope_limits",
+      "evidence": "After5bonly2paths changed;netM8. Optionalhourlyguard changes only; defaultMeta campaignpager/defaultwriterfields/protectedcallers/sourceDB/authority unchangedM. The5b amount/CAS/futurehour/TZ logic is byte-preserved on835. Existing limits remainper-account/bufferedresponse, not streaming/global/finalbilling guarantees."
+    },
+    {
+      "criterion": "Separate static-import baseline",
+      "result": "pre_existing_failure_unwaived",
+      "evidence": "OriginalM2-caseXML remains1failure/1pass. Test and scheduler are outside835delta and unchangedM. This review neither reruns norwaives it."
+    }
+  ],
+  "integrity": {
+    "target": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "parent": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
+    "diff_paths": [
+      "backend/integrations_control_center/meta_campaign_reporting.py",
+      "backend/tests/test_native_ads_hourly_evidence.py"
+    ],
+    "diff_sha256": "e88284cdee2902dda53994fb926f7f3a80e7fa09e63aeb794bf540966ad58c60",
+    "owner_freeze_sha256": "710a134ef55519667b62c8cc603754ea41b7a2f68874ff096290eeef3a7560ba",
+    "owner_manifest_sha256": "2b213e5bf9a046a3d343240e9df4c96f504dcfa073acc5d91db166b26254747d",
+    "all17_prior_native_definitions_AST_equal_5b": true,
+    "all132_old_test_ids_preserved": true,
+    "total149_XML_IDs_unique": true,
+    "new17_XML_IDs": [
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[after_boolean]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[after_list]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[after_number]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[before_number]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[cursors_list]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[cursors_null]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_empty]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_false]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_list]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_null]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_object]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_whitespace]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[next_zero]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_invalid_typed_paging_never_proves_complete_hours[paging_null]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_supported_terminal_shape_keeps_explicit_zero[empty_paging]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_supported_terminal_shape_keeps_explicit_zero[paging_absent]"
+      ],
+      [
+        "backend.tests.test_native_ads_hourly_evidence",
+        "test_meta_supported_terminal_shape_keeps_explicit_zero[typed_cursors_only]"
+      ]
+    ],
+    "new_negative_shapes": 14,
+    "new_supported_terminal_shapes": 3,
+    "owner149_XML_sha256": "3dc76365c4cea0d23d3b5e973c03922190e21a79d324c01a80d308da45ec4e97",
+    "new149_defect_counts": {
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "owner_manifest_schema": {
+      "type": "dict",
+      "keys": [
+        "files"
+      ]
+    }
+  },
+  "source_proof": {
+    "file": "SOURCE-PROOF.json",
+    "sha256": "17b6af3df2b7bb5289ce45843f099777b3989d976dcc6d21be0100178991cc68",
+    "scope": 8,
+    "old_assertions_unchanged": 155,
+    "default_campaign_AST_preserved": true,
+    "default_writer_AST_preserved": true
+  },
+  "owner_evidence": {
+    "freeze_sha256": "710a134ef55519667b62c8cc603754ea41b7a2f68874ff096290eeef3a7560ba",
+    "manifest_sha256": "2b213e5bf9a046a3d343240e9df4c96f504dcfa073acc5d91db166b26254747d",
+    "manifest_all_files_verified": 33,
+    "full149": {
+      "XML_sha256": "3dc76365c4cea0d23d3b5e973c03922190e21a79d324c01a80d308da45ec4e97",
+      "tests": 149,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "old132_preserved": true,
+      "new17": [
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[after_boolean]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[after_list]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[after_number]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[before_number]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[cursors_list]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[cursors_null]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_empty]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_false]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_list]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_null]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_object]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_whitespace]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[next_zero]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_invalid_typed_paging_never_proves_complete_hours[paging_null]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_supported_terminal_shape_keeps_explicit_zero[empty_paging]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_supported_terminal_shape_keeps_explicit_zero[paging_absent]"
+        ],
+        [
+          "backend.tests.test_native_ads_hourly_evidence",
+          "test_meta_supported_terminal_shape_keeps_explicit_zero[typed_cursors_only]"
+        ]
+      ],
+      "independently_rerun": false
+    }
+  },
+  "separate_open_items": {
+    "static_import_baseline": {
+      "tests": 2,
+      "failures": 1,
+      "XML_sha256": "af2a8bf2d76072f212bf021c0e921fa07ed420c3ea8a6c9a43f498e6de77c14c",
+      "waived": false
+    },
+    "R1_budget_capacity": {
+      "reference": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r1-budget-invalid-argument-20261227\\release_checks\\REPORT.json",
+      "status": "Separate confirmed501catalogue-source failure; livecause linkage unconfirmed. Not repaired by R4 and not partof thisdelta."
+    },
+    "native_spend_authority": "No hardcap,monetarycommitment,reportinglag,liveprovider or financialexecution authority established."
+  },
+  "agent_actions": {
+    "repository_source_test_config_edits": 0,
+    "Git_mutations": 0,
+    "full149_reruns": 0,
+    "independent_test_cases": 1,
+    "CI_profile_or_release_guard_actions": 0,
+    "app_UI_lease_or_live_provider_actions": 0
+  },
+  "next_safe_action": "Coordinator may integrate the independentlyreviewedR4 slice under its ordinary source protocol while separately handling knownbaseline/capacityissues. Any later financialbudgetfix must receive its own immutable review. No candidateintent/CI/deployment/authority action performedhere."
+}

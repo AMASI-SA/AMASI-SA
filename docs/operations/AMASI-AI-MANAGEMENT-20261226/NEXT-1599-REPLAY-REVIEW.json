@@ -1,0 +1,92 @@
+{
+  "observed_at": "2026-12-27T00:20:12.071051+00:00",
+  "verdict": "Partial",
+  "source_replay_static_result": "PASS",
+  "target": {
+    "sha": "1599e859abea1b0b71c0a358c2be53e05375e446",
+    "tree": "45c6517e04277fb78eba49956b91d87c299a622c",
+    "parents": [
+      "bfd79ec2e075a0bae1145deb75e97931dbfe372c"
+    ]
+  },
+  "base_J": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "compared_source": "19f9dd0ead4ff3d1142cc72564fd44f3e8489818",
+  "equivalence": {
+    "paths": 23,
+    "byte_identical": 21,
+    "changed_only": [
+      "scripts/amasi_ai_scope_profile.py",
+      "backend/tests/test_amasi_ai_scope_profile.py"
+    ],
+    "allowed_AST_changes_only": [
+      "Exact valid branch metadata oldnext -> next-source",
+      "Added rejection of oldnext and next-source near-miss in both negative check locations"
+    ],
+    "runtime_test_and_CI_job_content": "Otherwise byte-identical to19f9; no additional runtime/code union changes"
+  },
+  "J_preservation": {
+    "paths": 15,
+    "all_exact_bytes": true,
+    "intent_sha256": "eeed65b361e85cba047ddebe0cdd49667baecb2f8f8c206ecee39e61cb008fa0",
+    "release_adapter_and_guard_unchanged_J": true
+  },
+  "history": {
+    "single_parent": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "commits_introduced_beyond_J": [
+      "1599e859abea1b0b71c0a358c2be53e05375e446"
+    ],
+    "reason_intent_history_is_empty": "NEW has J as its sole immediate parent; NEW changes23 source paths and not the intent. Thus the J..NEW history has only this one non-intent-changing commit, without merged feature histories",
+    "parent_native_resolver_result": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "original_19f9_refusal_preserved": true,
+    "guard_or_base_override": false
+  },
+  "preflight": {
+    "executor": "root",
+    "native_resolver": "PASS",
+    "native_scope_CLI": "PASS",
+    "actual_NUL_paths": 23,
+    "native_extra_paths": 22,
+    "legacy_literal_paths": 146,
+    "actual_NUL_sha256": "e5a85db5f602f2de61ad3ebc9e592af83f84be005de4b62e1df1dbe0a23e569a",
+    "scope_of_metadata_proof": "Local supplied exact metadata only; no actual GitHub PR event qualification",
+    "not_reexecuted_by_reviewer": true
+  },
+  "frozen_refs": {
+    "original_fixed_commit_objects_still_present": true,
+    "no_feature_history_rewrite_needed_for_direct_replay": true,
+    "reviewer_ref_writes": 0,
+    "remote_branch_tip_unchanged_claim": "Not independently audited; root reported preserving frozen branches. This review verifies fixed objects and performs no ref mutations"
+  },
+  "excluded": [
+    "budgetfix2e306a91424d677f4bf537af3f162ef36d90659a is not integrated; no test result for it is attributed to1599",
+    "No native tests or fresh CI run by this reviewer; prior61 on ec9 and component suites are not current-head passes",
+    "Local source preflight is not final candidate/build/PR event acceptance; fresh final source gates remain required"
+  ],
+  "actions": {
+    "source_changes": 0,
+    "git_or_ref_mutations": 0,
+    "tests_or_guard_executions": 0,
+    "CI_actions": 0,
+    "live_calls": 0,
+    "leases": 0
+  },
+  "root_evidence": {
+    "PREFLIGHT-1599e859abea.json": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-next-integration-20261227\\PREFLIGHT-1599e859abea.json",
+      "sha256": "5fc666d29e68287e9b3014b279c5408ad7fecc45f6d8ef92c8c5291bb3614aa4"
+    },
+    "ORIGINAL-SOURCE-REFUSAL-19F9.json": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-next-integration-20261227\\ORIGINAL-SOURCE-REFUSAL-19F9.json",
+      "sha256": "dde357a07def00e83997b90dc4f570fc4eb2f5f552650cab06b2bffe2411f08b"
+    },
+    "original-source-refusal-19f9.stderr": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-next-integration-20261227\\original-source-refusal-19f9.stderr",
+      "sha256": "d1abf8f140060359603906a8e7eb721e980934496467aba0021dfaca425a3f0c"
+    },
+    "preflight_source1599.py": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-next-integration-20261227\\preflight_source1599.py",
+      "sha256": "438ccefef0fdec31056265042a11baf8c66fb7e9694d0e0e8e1ec2a6e9ade37a"
+    }
+  },
+  "candidate_pass": false
+}

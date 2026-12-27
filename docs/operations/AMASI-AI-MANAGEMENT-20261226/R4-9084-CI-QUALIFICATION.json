@@ -1,0 +1,285 @@
+{
+  "finalized_at": "2026-12-27T00:01:20.421678+00:00",
+  "status": "WIP qualification complete,committed,pushed; awaits coordinator review/current-production reconciliation,notPR/candidate",
+  "checkpoint": {
+    "head": "90840982f500574b7849a9f872dfe07826da26d4",
+    "tree": "bdfb2a73006681b25160cce0510aa52b8bb13107",
+    "sole_parent": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "branch": "codex/amasi-ai-management-r4-hourly-evidence-20261227",
+    "source_base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "commit_paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "net_M_paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/integrations_control_center/ads_platform_hourly.py",
+      "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+      "backend/integrations_control_center/meta_campaign_reporting.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_native_ads_hourly_evidence.py",
+      "backend/tests/test_tiktok_scheduler_hourly.py",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "NUL_sha256": "ef232ded1c5f849cf0942347a7f9eeb39a61c206587f7e89f63f4d01c7bfbe9e",
+    "committed_native_CLI": {
+      "returncode": 0,
+      "stdout": "{\"ok\": true, \"profile\": \"amasi-ai-management-20261226\", \"validated_paths\": 12}"
+    },
+    "commit_output": "[codex/amasi-ai-management-r4-hourly-evidence-20261227 90840982f5] WIP: qualify R4 native hourly evidence for CI\n 4 files changed, 54 insertions(+), 4 deletions(-)",
+    "scope": "New WIP commit; no amend/rebase,PR,intent,lease or release operation.",
+    "push": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "remote: \nremote: GitHub found 189 vulnerabilities on AMASI-SA/AMASI-SA's default branch (10 critical, 83 high, 62 moderate, 34 low). To find out more, visit:        \nremote:      https://github.com/AMASI-SA/AMASI-SA/security/dependabot        \nremote: \nTo https://github.com/AMASI-SA/AMASI-SA.git\n   8356351f1a..90840982f5  HEAD -> codex/amasi-ai-management-r4-hourly-evidence-20261227"
+    },
+    "remote": "90840982f500574b7849a9f872dfe07826da26d4\trefs/heads/codex/amasi-ai-management-r4-hourly-evidence-20261227",
+    "working_tree_clean": true
+  },
+  "approved_source_edit_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "net_M_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/integrations_control_center/ads_platform_hourly.py",
+    "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+    "backend/integrations_control_center/meta_campaign_reporting.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_native_ads_hourly_evidence.py",
+    "backend/tests/test_tiktok_scheduler_hourly.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "actual_committed_NUL_sha256": "ef232ded1c5f849cf0942347a7f9eeb39a61c206587f7e89f63f4d01c7bfbe9e",
+  "behavior": {
+    "baseline_static_test": "Only the failed literal import assertion was replaced by an AST check for the original module-body level1 relative import of _refresh_meta_hourly from dashboard_ads_platform_refresh;importast added. Remaining callassertion/test2 bytes preserved.",
+    "CI_registration": "Native hourly test is registered once in AMASI trigger and once in its original unfiltered snapshot pytest command. Permissions,dependencies,environment,replica,othersteps,timeouts unchanged.",
+    "scope": "Exact R4 branch literal under the same original five-field event metadata. Six literal missingpaths added. No patterns,predicate,limit,legacy146 or unrelatedpaths added."
+  },
+  "verification": {
+    "fresh_pre_edit_static": {
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "XML_sha256": "51719c91577b5fbd98af6257f1d7688e7d0b40cb0efbfc7c16695adf952a9d82",
+      "historical_M_failure_unchanged": true,
+      "M_XML_sha256": "af2a8bf2d76072f212bf021c0e921fa07ed420c3ea8a6c9a43f498e6de77c14c"
+    },
+    "fresh_post_edit": {
+      "tests": 53,
+      "groups": {
+        "backend.tests.test_meta_dashboard_hourly_canonical_sync": 2,
+        "backend.tests.test_amasi_ai_scope_profile": 51
+      },
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "args": [
+        "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "--noconftest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+        "backend/tests/test_amasi_ai_scope_profile.py",
+        "--junitxml=C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r4-hourly-evidence-20261227\\release_checks-ci-qualification\\AFTER-qualification.xml"
+      ],
+      "XML_sha256": "5f2485fc13bf5baecd45e37976061a40a60c8acc8e9ea280048865f27fec3c3b",
+      "log_sha256": "80fa9ca8d55ee238172d19498a9b8ad2c435040774c327bde0b269cae91bd1c0",
+      "tested_bytes_match_commit": true
+    },
+    "external_AST_metachecks": {
+      "cases": [
+        {
+          "case": "tuple",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "case": "single_line",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "case": "comment_only",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "case": "wrong_module",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "case": "wrong_helper",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "case": "nested_import",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "case": "wrong_relative_level",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "case": "absolute_import",
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "call_assertion_and_remaining_bytes_preserved": true,
+      "second_original_test_AST_unchanged": true
+    },
+    "native_CLI_actual_working_diff_and_negatives": [
+      {
+        "case": "actual_twelve_paths",
+        "returncode": 0,
+        "stdout": "{\"ok\": true, \"profile\": \"amasi-ai-management-20261226\", \"validated_paths\": 12}",
+        "stderr": ""
+      },
+      {
+        "case": "wrong_branch_codex/amasi-ai-management-r1-next-20261226",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"The exact approved same-repository task PR is required.\"}",
+        "stderr": ""
+      },
+      {
+        "case": "wrong_branch_codex/amasi-ai-management-r2-current-20261227",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"The exact approved same-repository task PR is required.\"}",
+        "stderr": ""
+      },
+      {
+        "case": "wrong_branch_codex/amasi-ai-management-r3-native-budget-20261227",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"The exact approved same-repository task PR is required.\"}",
+        "stderr": ""
+      },
+      {
+        "case": "wrong_branch_codex/amasi-ai-management-r4-hourly-evidence-20261227-extra",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"The exact approved same-repository task PR is required.\"}",
+        "stderr": ""
+      },
+      {
+        "case": "fork_head",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"The exact approved same-repository task PR is required.\"}",
+        "stderr": ""
+      },
+      {
+        "case": "unknown_backend/orders_db.py",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"Changed path is outside the reviewed AMASI task extension: \\\"backend/orders_db.py\\\"\"}",
+        "stderr": ""
+      },
+      {
+        "case": "unknown_backend/mezan_mcp/new_unreviewed_write.py",
+        "returncode": 1,
+        "stdout": "{\"ok\": false, \"error\": \"Changed path is outside the reviewed AMASI task extension: \\\"backend/mezan_mcp/new_unreviewed_write.py\\\"\"}",
+        "stderr": ""
+      }
+    ],
+    "native_CLI_committed_actual_diff": {
+      "returncode": 0,
+      "stdout": "{\"ok\": true, \"profile\": \"amasi-ai-management-20261226\", \"validated_paths\": 12}"
+    },
+    "actual_NUL_evidence": "COMMITTED-ACTUAL-CHANGED.nul",
+    "runtime149_rerun": false,
+    "runtime8_byte_equality_to835": [
+      {
+        "path": "backend/integrations_control_center/ads_platform_hourly.py",
+        "Git_blob_sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412",
+        "equals835": true
+      },
+      {
+        "path": "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+        "Git_blob_sha256": "cc7577a9dcabce36ed67f1dd86c97c05859325bddac059048ea57f1aca3baf30",
+        "equals835": true
+      },
+      {
+        "path": "backend/integrations_control_center/meta_campaign_reporting.py",
+        "Git_blob_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a",
+        "equals835": true
+      },
+      {
+        "path": "backend/mezan_mcp/ads_decision_marketing.py",
+        "Git_blob_sha256": "5cfde9877b9cbcbb7fff33b17b1d09390272d188805ca53bf45cedb8e6a8000f",
+        "equals835": true
+      },
+      {
+        "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+        "Git_blob_sha256": "e4e8d04450031d37f558792462a923bd36b9b7baa0f98dd781dfd1da5bb57758",
+        "equals835": true
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "Git_blob_sha256": "b95e6d125fba092b96b27a9eb3c1f02860cd6549dfea8e0cb8395234f669ee56",
+        "equals835": true
+      },
+      {
+        "path": "backend/tests/test_native_ads_hourly_evidence.py",
+        "Git_blob_sha256": "13490162a66ffcac55d7a660d989f4850f535def6c53712a07b9e4fbf781d0cf",
+        "equals835": true
+      },
+      {
+        "path": "backend/tests/test_tiktok_scheduler_hourly.py",
+        "Git_blob_sha256": "cf8820b8bdebac5fb2777320c80039a5c76014b427510e79182a3347cccdf86f",
+        "equals835": true
+      }
+    ],
+    "profile_functions_classes_predicates_AST_unchanged": true,
+    "profile_metadata_only_headref_changed": true,
+    "six_new_literal_paths": [
+      "backend/integrations_control_center/ads_platform_hourly.py",
+      "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+      "backend/integrations_control_center/meta_campaign_reporting.py",
+      "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "backend/tests/test_native_ads_hourly_evidence.py",
+      "backend/tests/test_tiktok_scheduler_hourly.py"
+    ],
+    "legacy146_sha256": "69845f0309a058850d2e21135176dd44c168bb6cfcb5ed7b9ee3e0f829faffd4",
+    "legacy_backend_tests_sha256": "d4aa80f16fa71a8e27386208268afdd1b0640a47febe9294490e7ce2911101e5",
+    "legacy_fullworkflow_git_sha256": "efa32e371a20f5930a1025b5641b53627a0c6dbdfc4fe3be4120463e9f49df13",
+    "git_diff_check_passed": true
+  },
+  "baseline_interpretation": "The actual historicalM/835 testformat failure is retained. Current2 originaltests nowpass via the explicitly authorized one-assertion AST repair; no runtimefix,waiver,skip or changedhourly-call assertion was used. Earlier frozen835review remains historicallyunchanged.",
+  "integration_notes": {
+    "source_base": "M8fc7 is the immutable qualification comparison only. Root reported newerproduction bfd79ec2e075a0bae1145deb75e97931dbfe372c/PR2578 and owns reconciliation. This WIP is not accepted against thatnewbase.",
+    "producer_trigger_paths": "The three producer runtimepaths were not added as triggers under this narrowinstruction; this fullR4 PR is already triggered by ads_decision_marketing and nativehourlytest changes. Coordinator may explicitly register producer-only futurechanges in integration.",
+    "other_test_paths": "Product-json and budgetcapacity regressionliterals belong to separate slices and coordinator integration; they were not addedhere.",
+    "branch_profile": "Only codex/amasi-ai-management-r4-hourly-evidence-20261227 selects this profile. No combinedR2/R3/R4 branch approval is implied."
+  },
+  "continuity": "Taskbranch is remotelyrecoverable at the exact checkpoint. Externalreport/manifest provide handoff; coordinator owns canonicalprojectSTATUS/Issue1006 record and any later sourcefreeze.",
+  "agent_actions": {
+    "source_files_edited": 4,
+    "new_commit": 1,
+    "normal_push": 1,
+    "amend_rebase": 0,
+    "runtime8_edits": 0,
+    "full149_reruns": 0,
+    "PR_or_intent": 0,
+    "lease_guard_UI_app_or_live_provider_actions": 0,
+    "production_changes_by_this_agent": 0
+  },
+  "next_safe_action": "Coordinator reviews qualification and reconciles immutable source with currentproduction before any candidateCI/PR/intent step. This agent can independentlyreview the separate product-json slice after freezing thisreport."
+}

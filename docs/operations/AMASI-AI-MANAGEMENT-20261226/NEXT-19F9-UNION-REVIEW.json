@@ -1,0 +1,135 @@
+{
+  "observed_at": "2026-12-27T00:15:02.317826+00:00",
+  "verdict": "Partial",
+  "scope": "Source-only independent review of fixed staged integration; not candidate/release approval",
+  "identities": {
+    "M": {
+      "sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+      "parents": [
+        "14ff3e48641983090b51736b68c5cfc74ced8454",
+        "6c6613330906ceeaf68631d02439695115f66d60"
+      ]
+    },
+    "J": {
+      "sha": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+      "tree": "0b4a782a3a4784349fb087aedfc79470a5e608e7",
+      "parents": [
+        "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+        "915dcebb58c880a8503d567ee6cde5deed8a6eaa"
+      ]
+    },
+    "target": {
+      "sha": "19f9dd0ead4ff3d1142cc72564fd44f3e8489818",
+      "tree": "2c2a370a5d0995a8415c4f58a0fca01f78a6e632",
+      "parents": [
+        "ec9e5501fc64a09cc9d84b36aa64c90ae516d56a"
+      ]
+    },
+    "R2_source_A": {
+      "sha": "1631400758e74485c89ef5a46d3e11075ae65686",
+      "tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+      "parents": [
+        "f88dda3febdfdc0b06a216e7d02565db7fb84aa4"
+      ]
+    },
+    "R3_source_A": {
+      "sha": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+      "parents": [
+        "988f817f368647aacfc2b1ef5546fa0aa89b2b91"
+      ]
+    },
+    "R4_qualified": {
+      "sha": "90840982f500574b7849a9f872dfe07826da26d4",
+      "tree": "bdfb2a73006681b25160cce0510aa52b8bb13107",
+      "parents": [
+        "8356351f1a95ba20a10de28cb24f5789c6e5a81e"
+      ]
+    },
+    "product": {
+      "sha": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+      "tree": "8791ecce4a90b5236f9e2ae1184c4fc33f5247d6",
+      "parents": [
+        "8fc7e79a8c13e95d45b878a783f38c75696a30f6"
+      ]
+    }
+  },
+  "target_working_tree_not_read": true,
+  "reviewed_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/integrations_control_center/ads_platform_hourly.py",
+    "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+    "backend/integrations_control_center/meta_campaign_reporting.py",
+    "backend/mezan_ai_ads_exposure_evidence.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/snapchat_v2/client.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+    "backend/tests/test_native_ads_hourly_evidence.py",
+    "backend/tests/test_snapchat_native_budget_observations.py",
+    "backend/tests/test_tiktok_scheduler_hourly.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "path_count_vs_J": 23,
+  "confirmed": [
+    "All18 non-overlapping source/test/doc files are byte-identical to their frozen component refs",
+    "Entire marketing AST equals R4 qualified module plus R3 _budget_observations and SNAP_ENTITIES projection",
+    "R3 native lifetime campaign fixture and R4 native hourly coverage/stale witness fixture both survive",
+    "All product3 files0b and team/exposure R2 code/tests survive byte-for-byte",
+    "One exact next-branch profile; approved paths equal the reviewed literal union plus product regression; all other profile AST/limits/guards unchanged_J",
+    "Legacy146 exactlist/hash/wholeworkflow and its oracle are unchanged_J",
+    "All15 J changes including exact release-intent bytes are preserved",
+    "Original native CI job body/RS/timeout/dependencies remain unchanged outside watch/test-list registration;4 added test files appear once and3 producer literals are watched"
+  ],
+  "limitations": [
+    "Budget catalogue capacity fix has not been integrated in this SHA; R3 _budget_observations still includes the original limit500 behavior",
+    "No tests, CI, provider/financial calls or runtime deployment verification executed by this reviewer",
+    "Parent-reported61 source/static passes belong to ec9e5501fc64a09cc9d84b36aa64c90ae516d56a before product registration, not this19f9 SHA; no result is reattributed",
+    "Source-level no-filter checks do not prove zero runtime skips; fresh exact-source JUnit must establish that",
+    "Zero additional order/inventory writer path changes and exact guarded file bytes are source evidence, not a runtime regression guarantee",
+    "R2 README/STATUS remain exact historical source copies and still need the final combined-source handoff context before release qualification"
+  ],
+  "source_A_adapter_gate": {
+    "verdict": "FAIL",
+    "executor": "root; not re-executed by this reviewer",
+    "call": "resolve_candidate_source_base(bfd79ec2e075a0bae1145deb75e97931dbfe372c,19f9dd0ead4ff3d1142cc72564fd44f3e8489818)",
+    "exception": "DeploymentAdapterError: source A must change governed source without changing intent",
+    "parent_reported_mechanism": "--full-history J..19f9 includes the merged M-based histories despite unchanged net J intent bytes",
+    "consequence": "This staged SHA is not an eligible SourceA candidate; code-union static confirmation cannot waive the native history gate",
+    "root_next_step": "Preserve staged WIP and original refs, replay only the reviewed source delta onto a fresh J-based source lineage; do not change guard or substitute base"
+  },
+  "findings": [
+    {
+      "classification": "native_source_A_gate_failure_reported_by_root",
+      "release_blocking": true,
+      "source_union_defect": false
+    }
+  ],
+  "candidate_pass": false,
+  "remaining": [
+    "Resolve SourceA lineage through root's new source-only replay without modifying original refs or native guard",
+    "Integrate the independently frozen/reviewed budget fix with R3 semantics retained",
+    "Reconcile final source documentation and run fresh exact final source scope/native/security/CI gates",
+    "Preserve inherited J intent until native candidate build; no previous candidate artifact qualifies this new source"
+  ],
+  "actions": {
+    "source_edits": 0,
+    "git_mutations": 0,
+    "tests_run": 0,
+    "ci_actions": 0,
+    "leases": 0,
+    "provider_calls": 0,
+    "production_writes": 0
+  }
+}

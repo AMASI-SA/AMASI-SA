@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-27T00:17:02.511288+00:00",
+  "state": "INTERIM_GIT_SOURCE_PREFLIGHT_PASS_NOT_A_RELEASE_CANDIDATE",
+  "base_J": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "head": "1599e859abea1b0b71c0a358c2be53e05375e446",
+  "native_candidate_source_base": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "source_intent_unchanged_base_J": true,
+  "actual_NUL_changed_paths": 23,
+  "actual_NUL_sha256": "e5a85db5f602f2de61ad3ebc9e592af83f84be005de4b62e1df1dbe0a23e569a",
+  "native_legacy_paths": 146,
+  "native_task_extra_paths": 22,
+  "native_scope_CLI": {
+    "ok": true,
+    "profile": "amasi-ai-management-20261226",
+    "validated_paths": 22
+  },
+  "metadata_proof": "Local preflight supplied exact reviewed metadata; actual GitHub PR event proof not claimed before PR creation",
+  "budget_fix_included": false,
+  "new_B_lease_or_publication": false,
+  "Windows_POSIX_mode_validation_or_override": false
+}

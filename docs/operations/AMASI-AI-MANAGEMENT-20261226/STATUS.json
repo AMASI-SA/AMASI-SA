@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "R1_OWN_LEASE_CLOSED_ABORT_VERIFY_INCOMPLETE;R1_FINANCIAL_SURFACE5_CONDITIONAL_READS;R2_AB28_PASS;R3_SOURCE_CI_REVIEWED;R4_8356_149PASS_REVIEW;FINANCIAL_TOOL_FIXES_ACTIVE",
+  "status": "OWN_R1_LEASE_CLOSED_ABORT;PRODUCT0B_114PASS_REVIEWED;BUDGET2E_81PASS_REVIEW_PENDING;R4_908_QUALIFIED;NEXT1599_SOURCE_PREFLIGHT_PASS_BUDGET_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -15,7 +15,8 @@
     "finance_ready": false,
     "inventory_ready": false,
     "new_financial_tools_exposed": false,
-    "scope": "read_only_connector_status;not_an_official_release_guard_verification_or_task_publication"
+    "scope": "read_only_connector_status;not_an_official_release_guard_verification_or_task_publication",
+    "historical_observation_only": true
   },
   "policy": {
     "combined_daily_cap_sar": 15000,
@@ -133,10 +134,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Our lease isclosed bynativeabort0/statusfalse; do nottakeanotherleaseorrepublish. PreservewaitingQoyod/inventoryreleases. Complete narrow productJSON and optionalbudgetcataloguecapacity fixes in twoisolatedM-basedworktrees, thenindependentreview. Finish R4 835 finalreview; allpriorfailedprobesretained. Nativeownerreport/exportfinancialacceptance stillneedsfullyverifiedruntime; reconcilefuture sourcewithfreshorigin afterotherownersadvance.",
+  "next_safe_action": "OwnR1leaseclosed nativeabort0/statusfalse23:38:22Z;neverrepublishorprepareforthisclosure. CurrentproductionGitbfdincludesinventoryPR2578;respectotherownersleases. WorkONLYinnewnext-sourcecheckout1599. DoNOTmergeMbranchancestryoruseoldR2B/R3candidate. Applybudget2e assource-onlypatch afterreview;preserveR3observations/R4coverage andadaptonlyitsMeta testwitnesscoherently. Exact24pathscope/nativeCIregistrations+integratedfreshverification,thennewdraftPR/sourceA/Bunderoriginalguards;nolegacy146/gate/limit changes. Ordinaryownerreport/exportfinancialacceptanceremainspendingfullyverifiedruntime.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "f2ec555332",
+  "last_remote_checkpoint": "c76d9548d1f5222308ec7535faaa05377ad4abd6",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -1955,7 +1956,9 @@
     "B_remaining_CI_report_sha256": "030a7bcc8a5700c495a86ae80be9b9320c31e01f2eb9e491a2e4af6e96abf473",
     "independent_pair_proof_sha256": "711bfa6a13f8588d035d1df42f2affadb7e51eac142a2af9975040d2f68ad369",
     "merge_publish_lease_or_activation": false,
-    "remaining": "Separate ownerpublishauthorization and freshproduction reconciliation afterQoyod/inventory updates; no newlease untilR1 closes."
+    "remaining": "Separate ownerpublishauthorization and freshproduction reconciliation afterQoyod/inventory updates; no newlease untilR1 closes.",
+    "superseded_for_next_publication_by_production_advance": true,
+    "preserved_immutable_A_B_checks28_not_reused_for_new_frontend_or_base": true
   },
   "R3_current_source_PR": {
     "A": "150d9a684a85569554acffbb8645ae4d29033a6c",
@@ -1978,13 +1981,15 @@
       "synthetic_checkout": "daa9a7f901c38675f436068beef501c8e04fc5a2",
       "tree_matches_source_A": true,
       "native_RS3_skipped_cases_not_counted_passed": true
-    }
+    },
+    "superseded_for_next_publication_by_production_advance": true,
+    "source_code_included_in_next_source_only_replay": true
   },
   "R4_hourly_evidence_WIP": {
     "branch": "codex/amasi-ai-management-r4-hourly-evidence-20261227",
     "head": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
     "tree": "20cbaacd9a0ef67b2510ead8157c8495b7a4f803",
-    "state": "Frozen8paths149PASS0F/E/S plus copy3PASS; independent numeric continuation probe1PASS, final independent report pending",
+    "state": "Runtime independentlyPASS;CIqualification53PASS+8AST+8CLI;all12paths exact;source component preserved",
     "baseline": "SeparatepreexistingstaticMetaimporttest1fail/1passonliteralMretained, notwaivedorcountedgreen",
     "lease_provider_or_production_actions": false,
     "source_freeze_sha256": "710a134ef55519667b62c8cc603754ea41b7a2f68874ff096290eeef3a7560ba",
@@ -2004,7 +2009,26 @@
     "manifest_sha256": "2b213e5bf9a046a3d343240e9df4c96f504dcfa073acc5d91db166b26254747d",
     "previous132cases_and155asserts_preserved": true,
     "baseline_static_test_still_unwaived": true,
-    "CI_profile_intent_or_production_activation": false
+    "CI_profile_intent_or_production_activation": false,
+    "independent_review": {
+      "source": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+      "report_sha256": "3cf8874c0e14780bb4ab9ac812e6a16217804f73cac958323f044834ef40b361",
+      "manifest_sha256": "e30597f9d545c72cdb0d18eb54ca544ec4600d03941f4a48f21c60af4456a66f",
+      "root_all14_files_verified": true,
+      "independent_native_probe": "1PASS0F/E/S;149notrerun"
+    },
+    "qualification_authorized": {
+      "writer": "release_checks",
+      "runtime8_unchanged_required": true,
+      "baseline_test_fix": "Only replace incorrect import substring assertion by exact native module-level AST import check; retain callsite assertion and all remaining assertions byte-identical",
+      "CI": "Exact currentbranch/profile/native-registration paths only; legacy146 and allguards/goldens/timeouts unchanged; present finalpathscope beforeCI edits",
+      "PR_intent_lease_or_publish": false
+    },
+    "qualified_head": "90840982f500574b7849a9f872dfe07826da26d4",
+    "qualified_tree": "bdfb2a73006681b25160cce0510aa52b8bb13107",
+    "qualified_parent": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "baseline_static_test": "OriginalM1fail1pass preserved; currenttest2PASS after replacing only incorrect import substring with exact AST native import",
+    "qualification_report_sha256": "f82fafa417202ba8e6677192c586760784e7dfcb21bd73bbe863139b61a1b10b"
   },
   "R1_verify2_recovery": {
     "observed_utc": "2026-12-26T23:34:47.842276+00:00",
@@ -2088,7 +2112,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-26T23:39:28.298845+00:00",
+  "last_updated_utc": "2026-12-27T00:22:13.904127+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2129,7 +2153,13 @@
         "backend/mezan_mcp/ads_decision_marketing.py",
         "backend/tests/test_mezan_budget_catalogue_capacity.py"
       ],
-      "limits_or_auth_raise_authorized": false
+      "limits_or_auth_raise_authorized": false,
+      "head": "2e306a91424d677f4bf537af3f162ef36d90659a",
+      "tree": "017ad3e6db4fa9a03c7c4d1d3539ef63c0b40885",
+      "state": "81localPASS;independentreviewinprogress;notintegratedorpublished",
+      "tests": "20new+61original;0F/E/S;6nativeHTTPcalls originalh forbudget/dashboard/executive",
+      "source_freeze_sha256": "063604316b0df881f1d15f9d89982b8ebb797b7b148eefa7e8460def3fdbe682",
+      "integration_dependency": "Meta hourlyknown testfixture fromM must gain coherent nativeR4 qualification metadata; preserve expected2400/12600/unknown and every assertion; no production gate weakening"
     },
     "product": {
       "confirmed_local_native_defect": "BSON timestamp in no-order fallback fails final JSONResponse encoding;1nativefailure+2controls",
@@ -2140,11 +2170,59 @@
       "base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
       "scope": [
         "backend/mezan_mcp/ads_decision_read.py",
+        "backend/mezan_mcp/ads_decision_sources.py",
         "backend/tests/test_mezan_product_profitability_catalogue_json.py"
       ],
-      "fix_contract": "Original finance projection on timestamp leaf only; preserve unknowns/numbers/order/guards"
+      "fix_contract": "Original finance projection on timestamp leaf only; preserve unknowns/numbers/order/guards",
+      "adjacent_validated_privacy_case": "Synthetic invalid timestamp PII string/dict/list survived via sources[].last_source_update before leaf;14pass3fail retained. Scope expanded narrowly to original DATE projection of that metadata leaf. No live leak claim.",
+      "head": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+      "tree": "8791ecce4a90b5236f9e2ae1184c4fc33f5247d6",
+      "state": "114localPASS plus independent originalHTTPcase1PASS;reviewed3paths;notpublished",
+      "tests": "21newGREENprecommit boundbyfinalhashes+93actualHEAD0b;0F/E/S",
+      "independent_review_sha256": "c37df1d531c90e217de940a082dfa68829d806c437827c4e7e33b222d5470872",
+      "root_native_capacity_probe": "20000rows/80000DATEleaves/1940000B in0.1983s;nextrow native503;pureconsume noMongo/provider/production;original15s/20k/16MiB unchanged"
     },
     "root_all_diagnostic_manifests_verified": true,
     "irreversible_production_write": false
+  },
+  "production_git_current": {
+    "head": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "subject": "Merge PR2578 inventory opening and counted variants",
+    "scope": "Git merge only; no assertion of live publication or official verification by this chat",
+    "new_source_base_for_next_candidate": "bfd79ec2e075a0bae1145deb75e97931dbfe372c"
+  },
+  "next_source_integration": {
+    "state": "SOURCE_ONLY_REPLAY_PREFLIGHT_PASS;BUDGET_PATCH_AND_FINAL_CI_PENDING",
+    "head": "1599e859abea1b0b71c0a358c2be53e05375e446",
+    "tree": "45c6517e04277fb78eba49956b91d87c299a622c",
+    "sole_parent": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "branch": "codex/amasi-ai-management-next-source-20261227",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-next-source-20261227\\AMASI-SA",
+    "pushed": true,
+    "source_components": {
+      "R2_source_A": "1631400758e74485c89ef5a46d3e11075ae65686",
+      "R3_source_A": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "R4_qualified": "90840982f500574b7849a9f872dfe07826da26d4",
+      "product": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+      "budget_pending": "2e306a91424d677f4bf537af3f162ef36d90659a"
+    },
+    "paths": 23,
+    "planned_with_budget": 24,
+    "production_paths15_intent_guard_legacy146_preserved": true,
+    "native_original_candidate_source_base": "PASS==bfd;originalresolvernotmodified",
+    "native_original_scope_cli": "PASS22extras fromactual23NUL;legacy146unchanged",
+    "metadata_proof": "Localexactmetadatafixture;actualGitHubPR/eventvalidationpending",
+    "independent_replay_equivalence": "PASS21filesexact19f9;2profiletestfilesonlynewbranchbindingandnegativecases",
+    "independent_review_sha256": "e7b8e3ad9f0d4526cc21325a0a2841a712fb156c543c5e6ad4df40138ae06958",
+    "older_integration_WIP": {
+      "head": "19f9dd0ead4ff3d1142cc72564fd44f3e8489818",
+      "branch": "codex/amasi-ai-management-next-20261227",
+      "pushed": true,
+      "native_source_gate": "FAILfullhistoryintentmergecommits;netintentunchangednotadequate",
+      "preserved_no_guard_override": true
+    },
+    "frozen_A_B_or_component_branches_rewritten": false,
+    "final_A_or_B_or_PR_or_lease_or_publication_created": false,
+    "verification_pending": "Applyreviewedbudgetsource-onlypatch,adaptonlytestfixtureMetaR4metadatawithnumericassertionsunchanged,registerbudgetnativeCI/profile,updateSourceSTATUS/READMEfromcanonical,runintegratedchecks,newdraftPR/fullfreshsourceCI,newexactA/Bfrontendbuildoninventorybase;reviewallresultsbeforeaskingpublishapproval"
   }
 }

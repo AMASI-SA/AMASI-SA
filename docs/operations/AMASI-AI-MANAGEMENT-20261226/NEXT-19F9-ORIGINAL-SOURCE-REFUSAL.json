@@ -1,0 +1,18 @@
+{
+  "source": "19f9dd0ead4ff3d1142cc72564fd44f3e8489818",
+  "production_head": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "native_refusal_exit": 1,
+  "native_refusal": "source A must change governed source without changing intent",
+  "stderr_sha256": "d1abf8f140060359603906a8e7eb721e980934496467aba0021dfaca425a3f0c",
+  "intent_net_diff_empty": true,
+  "full_history_intent_commits": [
+    "ec9e5501fc64a09cc9d84b36aa64c90ae516d56a",
+    "a10230d315de9b553f8e9a4b0b9ecbb3ad7cd700",
+    "8a9240c301e8e28c6e8fb990771aae589f1dec32",
+    "12c843c7bb4337241e53765746771c45a41c4fc7"
+  ],
+  "source_only_patch_sha256": "eecbd0f1b90ee5551709fcf231d05b71d0ff76ce52ad183a9e44d5b3f0fd0d4b",
+  "source_only_patch_bytes": 186027,
+  "guard_modified_or_ignored": false,
+  "next": "Preserve this WIP; apply exact source-only patch onto a new direct descendant ofproductionJ, then rerun original guard. Frozen A/B and component branches stay unchanged."
+}

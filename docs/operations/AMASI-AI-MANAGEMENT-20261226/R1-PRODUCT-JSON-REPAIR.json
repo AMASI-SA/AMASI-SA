@@ -1,0 +1,201 @@
+{
+  "observed_at": "2026-12-26T23:55:57.504770+00:00",
+  "status": "LOCAL_REPAIR_VERIFIED_AND_REMOTE_WIP_FROZEN;INDEPENDENT_REVIEW_AND_CI_PENDING",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/amasi-ai-product-json-20261227",
+  "head": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+  "tree": "8791ecce4a90b5236f9e2ae1184c4fc33f5247d6",
+  "parent_and_base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+  "remote_branch_exact": true,
+  "clean": true,
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "canonical_git_sha256": "d4bd521af3344806a960d1291962d93c7bf05dd9c04171207194793f3f02642e",
+      "worktree_sha256": "99c0a1c037861f809d3b776061e8f8591672438cfa8f300323b157dbce3875e7"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "canonical_git_sha256": "b732f2213cc17545a7156e427d988b453451abd176c944036ae9936c370c6fc8",
+      "worktree_sha256": "feae3e743859087dca79227b6f0d6176e40eb6795a0f60c4dea49fe194a7f121"
+    },
+    {
+      "path": "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+      "canonical_git_sha256": "d16793a48c1a2391cac3eaf9cd23339bcfe9fa8f7496242447bad21fb816fffd",
+      "worktree_sha256": "d16793a48c1a2391cac3eaf9cd23339bcfe9fa8f7496242447bad21fb816fffd"
+    }
+  ],
+  "scope": "Only catalogue fallback source_updated_at and source metadata last_source_update use the existing financial DATE projector; no generic output sanitizer",
+  "behavior": [
+    "Native BSON datetime reaches public product profitability as ISO JSON instead of HTTP500",
+    "Existing ISO strings and None retain the native DATE policy; malformed/private string/dict/list timestamps become unknown",
+    "Raw malformed timestamps are no longer stringified into source-update metadata",
+    "Text content parses to the same structuredContent, with no synthetic private data in the full response",
+    "No-order and matching-order missing costs, margins and CPA remain unknown; catalogue price remains explicitly non-actual",
+    "Catalogue order/pagination and tenant filtering remain unchanged"
+  ],
+  "verification": {
+    "red": {
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "groups": {
+        "backend.tests.test_mezan_product_profitability_catalogue_json": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "exit_code": 1,
+      "source_head_observed_by_runner": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "elapsed_seconds": 3.967,
+      "junit_sha256": "3eec60e75155eaa2c45c1a1be441692ffd8b035873ca98d211d5d99511a3de15",
+      "log_sha256": "b88107a7fcf951681414e2684227d5f25b5d7a0803df073a22ec6d3f0a44c7a7"
+    },
+    "green": {
+      "counts": {
+        "tests": 17,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "groups": {
+        "backend.tests.test_mezan_product_profitability_catalogue_json": {
+          "tests": 17,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "exit_code": 1,
+      "source_head_observed_by_runner": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "elapsed_seconds": 12.641,
+      "junit_sha256": "21d7118da742aa388b640c2130abb87336db05fd9d6d12f292635ec8b75a77bb",
+      "log_sha256": "f15ce59d353993d33202ddf731db7c455df3bdf986d69ce061fb51bb0631dd28"
+    },
+    "surrounding": {
+      "counts": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "groups": {
+        "backend.tests.test_mezan_mcp_ads_decision": {
+          "tests": 46,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "backend.tests.test_mezan_mcp_order_cost_components": {
+          "tests": 37,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "backend.tests.test_mezan_mcp_finance_read": {
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "exit_code": 0,
+      "source_head_observed_by_runner": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "elapsed_seconds": 23.08,
+      "junit_sha256": "1339a97a30d8aa310d3ba90e2c42c09b0e4b5f38744caa184423eac43a92be76",
+      "log_sha256": "41ccdd8a1c03ff04fffd2b37a692dad9879b8fc9d297e16e55d6d8878497a65e"
+    },
+    "green-final": {
+      "counts": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "groups": {
+        "backend.tests.test_mezan_product_profitability_catalogue_json": {
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "exit_code": 0,
+      "source_head_observed_by_runner": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "elapsed_seconds": 12.041,
+      "junit_sha256": "c4fcabf64d03a6dc3628780e1b3c81c86ca17586e6b51940904e6daf389d7b87",
+      "log_sha256": "cc393e6128566f08aa4231388add68c6eca6b587ccaaf32636c2998f6fc7f3b6"
+    },
+    "surrounding-final": {
+      "counts": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "groups": {
+        "backend.tests.test_mezan_mcp_ads_decision": {
+          "tests": 46,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "backend.tests.test_mezan_mcp_order_cost_components": {
+          "tests": 37,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "backend.tests.test_mezan_mcp_finance_read": {
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "exit_code": 0,
+      "source_head_observed_by_runner": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+      "elapsed_seconds": 22.07,
+      "junit_sha256": "06c38fb05200a8d2398efd7cdaed3e45323d3f230d24c01ba2ed69acde6d3a07",
+      "log_sha256": "1fdd64a3e6389b80e27a84812752684f058bae31f27cb1ef3b3de9fce12f37e5"
+    }
+  },
+  "final_unique_test_cases": 114,
+  "verification_identity_note": "GREEN21 ran before the commit with identical final three worktree hashes, proved here; original surrounding93 ran after commit at exact HEAD0b. Do not attribute the earlier runner HEAD=M as a clean committed0b checkout.",
+  "native_boundary": "Real product normalizer -> BSON/UUID disposable Mongo -> native DecisionDatabase and queries -> public MCP ASGI; only original synthetic OAuth/release harness boundaries substituted",
+  "read_only_assertions": "Local database records compare equal before/after each MCP read; original cost/source/owner/revocation guards passed",
+  "import_cycle": "Three fresh Python processes imported finance_projection, ads_decision_sources, ads_decision_read in distinct first-module orders; all exited0 with no output",
+  "preserved_red": {
+    "original_diagnostic_report_sha256": "ff997be7ca3ab9b3d06eb4e3e47b7f49e5204387572cc5fca5785abb13d0db95",
+    "initial_http200_contract": "red/",
+    "adjacent_metadata_discovery": "green/ (14 passed, 3 failed); retained unchanged"
+  },
+  "live_observations": {
+    "provided_by_parent_only": true,
+    "supporting_control": "Parent found a confirmed AMS10011 order outside the initial window; single-order and product/day read-only controls succeeded with unknown costs",
+    "limit": "No live raw BSON type or native traceback was inspected; no live data disclosure is claimed from synthetic malformed-date cases"
+  },
+  "unchanged": [
+    "financial amounts and historical cost authority",
+    "source allowlists and owner/release gates",
+    "row/byte/time/response budgets",
+    "source and catalogue ordering",
+    "gateway error mapping",
+    "worker flags and policy",
+    "existing tests and frozen goldens"
+  ],
+  "production_changed": false,
+  "live_calls": 0,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "pr_created": false,
+  "intent_created": false,
+  "lease_created": false,
+  "next_safe_action": "Root/independent reviewer inspect exact3-path commit and original RED/GREEN evidence; root owns CI qualification/candidate build and any later release authorization",
+  "handoff_ledger": "This external report and remote WIP are handed to root for the canonical shared continuation record; no unapproved documentation/Issue edit was made by this writer"
+}
