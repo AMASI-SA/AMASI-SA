@@ -1,7 +1,7 @@
 """Disposable ready balances derived AFTER committed operational revisions.
 
-Only this collection may be written. Polling observes committed state rather
-than changing or delaying any financial writer. MCP never queues/builds here.
+Only existing disposable read collections may be written. Polling observes
+committed state without delaying a financial writer. MCP never queues/builds.
 The runner lives in the existing background process, not the web request loop.
 """
 from __future__ import annotations
@@ -275,6 +275,67 @@ async def build_once(db):
         return "deferred" if deferred else "failed"
 
 
+async def maintain_native_report_demand(db):
+    """Control-only admission/renewal after an exact saved capacity diagnosis.
+
+    The original child owns calculation and export. A deterministic consumer
+    is shared across replicas; stopping one producer never withdraws another
+    producer's demand. Failed checks stop renewal through the original TTL.
+    """
+    from mezan_mcp import finance_read as reads
+    import demand_read_store as demand
+    from operational_workspace_read_builders import make_native_summary_spec
+
+    if not enabled() or not reads.enabled():
+        return None
+    async with asyncio.timeout(5):
+        deadline = time.monotonic() + 5
+        identity = configured_identity()
+        owner = await reads.authorize(db, identity, deadline=deadline)
+        release = reads.release_identity()
+        query = {"_id": owner, "owner_id": owner}
+        columns = {"revision": 1, "status": 1, "started_at": 1, "engine.as_of": 1}
+        source = await reads.bounded_read(db[reads.STATES], query, columns, deadline=deadline)
+        if source is None or source.get("status") != "active":
+            return None
+        revision = source.get("revision")
+        if type(revision) is not int or revision < 0:
+            reads.fail("state_invalid", 503)
+        previous = await reads.bounded_read(db[COLLECTION], query,
+            {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
+             "attempted_revision": 1, "last_capacity": 1, "capacity_diagnosis_release_id": 1}, deadline=deadline)
+        if (previous and previous.get("schema") == SCHEMA and previous.get("ready_revision") == revision
+                and previous.get("producer_release_id") == release["release_id"]):
+            return None
+        capacity = reads.safe_capacity({"capacity": previous.get("last_capacity")}) if previous else None
+        if (not capacity or capacity["reason"] not in {"paged_root_bytes", "paged_leaf_count"}
+                or previous.get("attempted_revision") != revision
+                or previous.get("capacity_diagnosis_release_id") != release["release_id"]):
+            return None
+        from operational_balance_service import accounting_inactive
+        await accounting_inactive(db, owner)  # Existing read-only cutover gate.
+        resource_sample()
+        spec = await make_native_summary_spec(db, identity, deadline=deadline)
+        expected = {"revision": revision, "status": source.get("status"),
+                    "started_at": source.get("started_at"), "as_of": source.get("engine", {}).get("as_of")}
+        if (spec["source_revision"] != expected or configured_identity() != identity
+                or reads.release_identity() != release or not enabled()):
+            reads.fail("revision_changed")
+        # Boot clocks differ between healthy replicas and never enter this id.
+        consumer = "finance_native_" + hashlib.sha256(json.dumps([
+            demand.projection_key(spec), release["release_id"], release["source_git_sha"]],
+            separators=(",", ":")).encode()).hexdigest()
+        status = await demand.demand(db, spec, consumer, refresh=False, retry=False)
+        # Admission is not an atomic revocation proof or a ready balance. The
+        # original child/export independently fence source, access and release.
+        await reads.authorize(db, identity, deadline=deadline)
+        current = await reads.bounded_read(db[reads.STATES], query, columns, deadline=deadline)
+        if (current != source or configured_identity() != identity
+                or reads.release_identity() != release or not enabled()):
+            reads.fail("revision_changed")
+        return status
+
+
 async def run(db):
     """Polling repairs missed notifications/restarts and cannot observe drafts.
 
@@ -282,21 +343,57 @@ async def run(db):
     or fails because of, this derived copy. All replicas share only a copy-build
     claim; they never acquire the operational financial refresh lease.
     """
+    from operational_financial_activity_runtime import join_task
+    next_control = time.monotonic()
+
+    async def control():
+        nonlocal next_control
+        try:
+            await maintain_native_report_demand(db)
+        except (Exception, TimeoutError):
+            pass  # Stop renewal; never reset a failed job or affect a writer.
+        finally:
+            # Preserve the existing monotonic15s cadence without catch-up bursts.
+            next_control += POLL_SECONDS
+            now = time.monotonic()
+            if next_control <= now:
+                next_control += (int((now - next_control) // POLL_SECONDS) + 1) * POLL_SECONDS
+
+    async def wait_operation(operation, *, seconds=None):
+        async def bounded():
+            if seconds is None:
+                return await operation()
+            async with asyncio.timeout(seconds):
+                return await operation()
+        task = asyncio.create_task(bounded())
+        try:
+            while not task.done():
+                if time.monotonic() >= next_control:
+                    await control()
+                if not task.done():
+                    await asyncio.wait((task,), timeout=max(0, next_control - time.monotonic()))
+            return task.result()
+        finally:
+            if not task.done():
+                task.cancel()
+            try:
+                await join_task(task)
+            except (asyncio.CancelledError, Exception):
+                pass
+
     while True:
         if enabled():
             try:
-                async with asyncio.timeout(30):
-                    await build_once(db)
+                await wait_operation(lambda: build_once(db), seconds=30)
             except (Exception, TimeoutError):
                 pass  # Failure detail, if admitted, belongs only to the copy.
         from mezan_mcp import inventory_read
         if inventory_read.enabled():
             try:
-                async with asyncio.timeout(30):
-                    await inventory_read.build_once(db)
+                await wait_operation(lambda: inventory_read.build_once(db), seconds=30)
             except (Exception, TimeoutError):
                 pass
-        await asyncio.sleep(POLL_SECONDS)
+        await wait_operation(lambda: asyncio.sleep(POLL_SECONDS))
 
 
 def start(db):

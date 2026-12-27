@@ -224,20 +224,10 @@ def spec_request(spec):
         yield principal
 
 
-async def make_spec(db, principal, request, family, *, filters=None, resource=None):
-    if family not in FAMILIES:
-        raise ValueError("demand_read_family_invalid")
-    actor, owner, policy = await load_context(db, principal)
-    if family == "operational_report" and not policy.owner_override:
-        fail("operational_workspace_route_required", "استخدم صفحة الأرصدة المخصصة لصلاحياتك", 403)
+def _projection_spec(actor, owner, policy, header, family, *, path, client_kind,
+                     filters=None, resource=None):
+    """One canonical descriptor for authenticated UI and configured-owner reads."""
     filters = filters or {}
-    if resource:
-        access = policy.resource(*resource)
-        allowed = (policy.can_reference(*resource) if family == "operational_selection" else
-                   access["balance"] if family == "operational_resource" else access["movements"] != "none")
-        if not allowed:
-            fail("operational_workspace_not_found", "الحساب غير متاح", 404)
-    header = await snapshot_header(db, owner)
     if family == "operational_report" and (filters.get("view") == "forecast" or any(
             filters.get(key) is not None for key in ("expected_revision", "expected_as_of", "expected_started_at"))):
         from operational_financial_position_state import require_snapshot_binding
@@ -253,8 +243,8 @@ async def make_spec(db, principal, request, family, *, filters=None, resource=No
                    "expected_as_of": header["engine"]["as_of"],
                    "expected_started_at": header["started_at"]}
     spec = {"schema": 1, "family": family, "owner_id": owner, "actor_id": actor["id"],
-        "client_kind": "mobile" if principal.get("_session_client") == "amasi_mobile" or principal.get("_mobile_actor_id") else "web",
-        "request": {"path": request.url.path, "method": "GET", "query": dict(filters)},
+        "client_kind": client_kind,
+        "request": {"path": path, "method": "GET", "query": dict(filters)},
         "permission_fingerprint": permission_fingerprint(actor, policy),
         "source_revision": source_revision(header), "resource": list(resource) if resource else None,
         "currency": filters.get("currency"), "period": {k: filters.get(k) for k in ("date_from", "date_to")},
@@ -263,6 +253,55 @@ async def make_spec(db, principal, request, family, *, filters=None, resource=No
     if family == "operational_history":
         spec["calendar_month"] = history_month()
     validate_spec(spec)
+    return spec
+
+
+async def make_spec(db, principal, request, family, *, filters=None, resource=None):
+    if family not in FAMILIES:
+        raise ValueError("demand_read_family_invalid")
+    actor, owner, policy = await load_context(db, principal)
+    if family == "operational_report" and not policy.owner_override:
+        fail("operational_workspace_route_required", "استخدم صفحة الأرصدة المخصصة لصلاحياتك", 403)
+    if resource:
+        access = policy.resource(*resource)
+        allowed = (policy.can_reference(*resource) if family == "operational_selection" else
+                   access["balance"] if family == "operational_resource" else access["movements"] != "none")
+        if not allowed:
+            fail("operational_workspace_not_found", "الحساب غير متاح", 404)
+    header = await snapshot_header(db, owner)
+    client_kind = "mobile" if principal.get("_session_client") == "amasi_mobile" or principal.get("_mobile_actor_id") else "web"
+    return _projection_spec(actor, owner, policy, header, family, path=request.url.path,
+                            client_kind=client_kind, filters=filters, resource=resource)
+
+
+async def make_native_summary_spec(db, identity, *, deadline):
+    """Internal configured-owner descriptor, never a fabricated HTTP session."""
+    from mezan_mcp import finance_read as reads
+    from operational_web_page_policy import enforce_operational_web_pages
+    from web_page_access import configured_page_modes
+
+    owner = await reads.authorize(db, identity, deadline=deadline)
+    principal = await reads.bounded_read(db["users"], {"id": owner}, {"_id": 0, "id": 1}, deadline=deadline)
+    if principal is None:
+        reads.fail("owner_inactive", 403)
+    actor, actual_owner, policy = await load_context(db, principal, expected_owner=owner)
+    if actual_owner != owner or actor.get("id") != owner or not policy.owner_override:
+        reads.fail("owner_inactive", 403)
+    header = await snapshot_header(db, owner)
+    if (header.get("status") != "active"
+            or any(not isinstance(value, str) or not value
+                   for value in (header.get("started_at"), header.get("engine", {}).get("as_of")))):
+        reads.fail("source_not_active")
+    path = "/api/operational-balances/workspace/report"
+    filters = {"view": "summary"}
+    enforce_operational_web_pages(configured_page_modes(actor), path, "GET", filters)
+    spec = _projection_spec(actor, owner, policy, header, "operational_report", path=path,
+                            client_kind="web", filters=filters)
+    # Reuse the native queued descriptor context and all current access/source
+    # checks. No caller constructs a Request, role or private session marker.
+    await authorize_spec(db, spec)
+    if await reads.authorize(db, identity, deadline=deadline) != owner:
+        reads.fail("owner_inactive", 403)
     return spec
 
 
