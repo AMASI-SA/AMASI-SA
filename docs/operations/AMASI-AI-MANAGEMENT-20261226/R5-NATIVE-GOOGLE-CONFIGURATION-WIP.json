@@ -1,0 +1,94 @@
+{
+  "recorded_utc": "2026-12-27T02:08:31.999758+00:00",
+  "state": "INDEPENDENT_COMPONENT_WIP_COMMITTED_PUSHED_NOT_IN_B_OR_PRODUCTION",
+  "head": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+  "tree": "a1d3a6b7396e6e3f82a005862e54bb71dac7627e",
+  "parent": "c311279b6ee93d13378e6caced17773065791c3c",
+  "branch": "codex/amasi-ai-google-exposure-sync-20261227",
+  "remote_head": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+  "worktree_clean": true,
+  "changed_paths": [
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py"
+  ],
+  "files": {
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py": {
+      "tested_raw_sha256": "d540f7c25388a7381fb5fcc62d8929fb0acbc920ca630157928129b9aa2be8e0",
+      "git_blob_sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+      "blob": "c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602",
+      "raw_to_git_lf_literal_equal": true,
+      "raw_to_git_ast_equal": true,
+      "tracked_git_mode": "100644"
+    },
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py": {
+      "tested_raw_sha256": "3acba1ed74d3bda1f540b85289272132574748bf72eca14a17bfdf4761f3e9c8",
+      "git_blob_sha256": "fed4581692d6f991ed5c71e521e8130ab5a6115fae208704111d96650245fb4f",
+      "blob": "accfa5169ba416c1b11b4f6762778ff807a04cc9",
+      "raw_to_git_lf_literal_equal": true,
+      "raw_to_git_ast_equal": true,
+      "tracked_git_mode": "100644"
+    }
+  },
+  "started_at_utc": "2026-12-27T02:04:57.045468+00:00",
+  "finished_at_utc": "2026-12-27T02:05:08.202963+00:00",
+  "mode_claim": "Git tracked mode only; not a Linux execution or POSIX filesystem validation.",
+  "no_intent_change": true,
+  "purpose": "Independent WIP only; no PR, merge/rebase, candidate, deployment, lease or provider call.",
+  "writer_report": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-google-exposure-sync-20261227\\accounting_map\\FINAL-REPORT.json",
+    "sha256": "95a656a6b8d2d6ed2e82b3bce0ed1eb5b5fe1f3166149eea7e9ee6e0abea0497",
+    "bytes": 7893
+  },
+  "commit_binding": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-google-exposure-sync-20261227\\accounting_map\\COMMIT-BINDING.json",
+    "sha256": "b3c865a2759b2cae7839289856f476d300d20f4dd737a6c200f26f12fc2227e0",
+    "bytes": 1724
+  },
+  "independent_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r5-google-exposure-review-20261227\\shared_memory\\REPORT.json",
+    "sha256": "45321b60d7beffa246b3c758f81bd437c0290d9ef8dfd6c17caef8b6ee65393b",
+    "bytes": 9260
+  },
+  "writer_manifest_sha256": "3acdd1d33a2bf0196f9bc466fc014e00da6e92c872be1076c1a8c396a702a52e",
+  "independent_manifest_sha256": "5bfa0fb583e14fc142245608bc37a82a1c144ec319750c23a8fc84c8a31f12f9",
+  "verification": {
+    "writer_final_passed": 235,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 45.95,
+    "independent_original_case_passed": 1,
+    "independent_case_is_already_in235_not_an_extra_unique_case": true,
+    "all233_previous_IDs_preserved_plus2": true,
+    "original_feature_RED": "3fail+1primary-spend control pass",
+    "review_finding_RED": "Original HTTP/Mongo status500 on malformed list/dict reason;2FAIL then narrow str guard and2GREEN",
+    "raw_CRLF_to_Git_LF_literal_and_AST_equal": true,
+    "Windows_proof_is_not_Linux_execution_or_POSIX_validation": true
+  },
+  "behavior": "Optional native Google account settings observation is stored in the existing run.summary after successful spend sync. Uses unchanged owner/account client/credential epoch/native R2 bounds, before/after fences and final running CAS; no spend timestamp upgrade. Invalid cached reasons return fixed unavailable instead of status500.",
+  "limits": {
+    "optional_global_seconds": 15,
+    "campaign_limit": "500+501sentinel",
+    "response_bytes": "2MiB",
+    "authority_eligible": false,
+    "global_budget_evidence_complete": false,
+    "all_account_completeness_proven": false,
+    "non_atomic": true,
+    "externally_mutable": true,
+    "bounds_independent": false,
+    "excluded_costs": [
+      "taxes",
+      "provider_or_payment_fees"
+    ]
+  },
+  "unchanged": [
+    "R2 helper",
+    "native client/factory",
+    "reporting and account selection",
+    "collector and authority",
+    "other platform runtime",
+    "release intent"
+  ],
+  "production_provider_financial_paid_or_permission_actions": false,
+  "next": "Keep independent WIP frozen. Reconcile source-only delta with fresh reviewed production after the current B release path; full new-source CI and any governed candidate/release remain separate. Never merge old intent ancestry into the next source."
+}

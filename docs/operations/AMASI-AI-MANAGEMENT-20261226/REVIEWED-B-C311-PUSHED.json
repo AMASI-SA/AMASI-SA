@@ -1,0 +1,105 @@
+{
+  "recorded_utc": "2026-12-27T02:05:18.413446+00:00",
+  "state": "B_PUSHED_CLEAN_DRAFT2582_ORIGINAL18WORKFLOWS_RUNNING",
+  "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+  "source_tree": "858ef12e1be02b8131304667be025f413b8a47c0",
+  "production_base_J": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "deployment_B": "70801dca017be2d2a0582b87ac0396add8412a50",
+  "B_tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
+  "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+  "changed_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "candidate_artifact": 17946973002,
+  "intent_raw_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+  "intent_raw_bytes": 1788845,
+  "runtime_release_id": "rg5-304d072a0556f0a90bb8cbe2b2c243b4ad62bd5e44ac57f52e68a3586ac21291",
+  "accepted_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\candidate-review\\REPORT.json",
+    "sha256": "69933924f2d60e15cd4786595786fb0222756585d6322458c6016f6003dfa93e"
+  },
+  "native_verify_release_intent_git_at_actual_HEAD_default_REPO_ROOT": "PASS",
+  "native_manifests": {
+    "backend_runtime_source": {
+      "file_count": 1756,
+      "manifest_sha256": "1417025934dd22af6dc1e8ad063f15bef895dbb47c10f1dad92ff34a3bb572a6"
+    },
+    "release_control_source": {
+      "file_count": 372,
+      "manifest_sha256": "8364971dc1d9547b3591289c6691472dd64e6eac1a1cca1b6c22005a69e1883c"
+    }
+  },
+  "source_CI": {
+    "checks": {
+      "success": 36,
+      "skipped": 5
+    },
+    "workflows": 18,
+    "attempt": 1
+  },
+  "Windows_filesystem_POSIX_validation_or_override": false,
+  "Linux_candidate_loader": "Original A current-head workflow proof retained; actual reviewed B loader/build/package/route/Host20+24 clean-clone rehearsals still required in original B CI",
+  "B_CI_complete": false,
+  "new_lease_production_merge_or_publish": false,
+  "recorded_pushed_utc": "2026-12-27T02:08:31.999758+00:00",
+  "B_branch": "codex/amasi-ai-management-current-source-20261227",
+  "pushed_remote_HEAD": "70801dca017be2d2a0582b87ac0396add8412a50",
+  "native_B_proof": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\REVIEWED-B-NATIVE-GIT.json",
+    "sha256": "97c4d948876d6b7bbb3c5be71d75b55b59101c569ec9df9744bbfddce6b14ed8",
+    "bytes": 1945
+  },
+  "independent_candidate_acceptance": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-c31127-20261227\\candidate-review\\REPORT.json",
+    "sha256": "69933924f2d60e15cd4786595786fb0222756585d6322458c6016f6003dfa93e",
+    "bytes": 12781
+  },
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
+  "draft": true,
+  "maintainer_can_modify": false,
+  "PR_synthetic_merge": "2a9c92d49b2dc8847b2243912bd3bbad205894d9",
+  "initial_B_CI_snapshot": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\root\\20261227T020722Z\\SUMMARY.json",
+    "sha256": "cdd536788a5629da86f6fe3ad096526feb3caa4b7855661bebe82ce5474fa785",
+    "bytes": 11742
+  },
+  "initial_B_CI_counts": {
+    "in_progress": 18,
+    "skipped": 3,
+    "success": 17
+  },
+  "initial_B_CI_asof": "2026-12-27T02:07:26.951714+00:00",
+  "B_original_workflow_IDs": {
+    "TikTok Creator Release Candidate": 52042022049,
+    "Operational Stock Eligibility": 52042021940,
+    "Production TikTok Native Hierarchy": 52042021963,
+    "AMASI AI management contracts": 52042021931,
+    "Security Gate": 52042021930,
+    "CodeQL": 52042021935,
+    "Snapchat Reporting V2 Shadow": 52042022156,
+    "Snapchat MCP native management": 52042022112,
+    "Mezan MCP Gateway security tests": 52042021969,
+    "Operational Balance Web": 52042022055,
+    "Qoyod Payment Freshness": 52042022028,
+    "Production Dashboard Four Platform Spend V1": 52042022057,
+    "Snapchat Settings Management V2": 52042022102,
+    "Mezan Release Readiness": 52042021934,
+    "Snapchat Direct Active Publication": 52042021975,
+    "MZ2 advertising V2 native accounting": 52042022023,
+    "Snapchat Integrations V2": 52042022061,
+    "G47 Focused Integration": 52042022021
+  },
+  "CI_ownership": {
+    "release_checks": "Operational/Eligibility/G47/FourPlatform/Settings/Qoyod/Direct",
+    "shared_memory": "AMASI/Readiness/Security including actual Host20+24 clean clones",
+    "accounting_map": "Reporting/SnapMCP/Gateway/Integrations/MZ2/TikTokHierarchy/Creator",
+    "root": "CodeQL, all-gates/identity/fresh-production/candidate integration"
+  },
+  "required_before_release_ready": [
+    "All applicable original exact-B workflows terminal with actual B or synthetic-merge tree proof and original skips qualified",
+    "Readiness reviewed=true and actual Host20.20.2+24.19.0 clean-clone adapter/package/identity/JSON-route proof, no candidate bootstrap",
+    "Fresh production ref reconciliation, no frozen A/B rewrite",
+    "Separate exact production merge/publish authorization and original global guard protocol after concrete final review"
+  ],
+  "new_lease_production_merge_or_publication": false
+}

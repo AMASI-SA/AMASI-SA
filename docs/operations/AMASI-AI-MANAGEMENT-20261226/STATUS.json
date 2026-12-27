@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "OWN_LEASE_CLOSED;FINANCE_READY_PARTIAL_EXPORT_BINDING_PENDING;SOURCE_C311_ALL_ORIGINAL_CI_PASS;CANDIDATE_REVIEW_BEFORE_B",
+  "status": "OWN_LEASE_CLOSED;B70801D_PUSHED_ORIGINAL18WORKFLOWS_RUNNING;R5_C818_PUSHED_INDEPENDENT_COMPONENT;FINANCE_READY_PARTIAL",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -59,7 +59,8 @@
         "no guaranteed cap or actual campaign execution claimed"
       ],
       "next_preparation_document": "R5-BUDGET-AUTHORITY-PREP.json",
-      "actual_global_cap_enforcement_proven": false
+      "actual_global_cap_enforcement_proven": false,
+      "independent_R5_document": "R5-NATIVE-GOOGLE-CONFIGURATION-WIP.json"
     },
     "shared_memory_and_tasks": {
       "state": "DEFAULT_PLAN_AND_REAL_PERIOD_REVIEWS_LOCAL_VERIFIED_PENDING_OWNER_CONFIGURATION",
@@ -89,13 +90,12 @@
       ]
     },
     "release": {
-      "state": "OWN_R1_ABORT_CLOSED;SOURCE_C311_ALL_GATES_PASS;EXACT_CANDIDATE_REVIEW_BEFORE_B",
+      "state": "OWN_R1_CLOSED;B70801D_NATIVE_GIT_PASS_PUSHED_ORIGINAL_B_CI_RUNNING",
       "open": [
-        "Source c311 18 workflows/36success/5originalconditional skips fully archived; actual B/rehearsals remain",
-        "Own historical abort is not verify3 success; inventory449 original verification was independently read",
-        "Fresh Code native status activefalse at01:52:07Z is an observation only, not future lease authorization",
-        "Exact financial generation/export/job binding remains unconfirmed after sanitized probe unavailable",
-        "No new lease, production merge or publication by this milestone"
+        "All applicable original exact-B workflows terminal with actual B or synthetic-merge tree proof and original skips qualified",
+        "Readiness reviewed=true and actual Host20.20.2+24.19.0 clean-clone adapter/package/identity/JSON-route proof, no candidate bootstrap",
+        "Fresh production ref reconciliation, no frozen A/B rewrite",
+        "Separate exact production merge/publish authorization and original global guard protocol after concrete final review"
       ]
     },
     "owner_center": {
@@ -138,10 +138,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish independent exact c311 candidate acceptance and fresh origin check, create byte-preserving intent-only B soleparentc311 on DraftPR2582 same branch, verify native Git contract and push. Original full B CI must execute actual Host20/24 clean-clone rehearsals. No new lease, production merge or publish until concrete final gates and separate exact publish authorization. Continue R5 narrow sanitizer fix after native HTTP500 RED then final tests and review. Code metadata probe stopped at native read-disabled flags before DB; keep exact export/job binding unconfirmed and do not change flags or broaden queries.",
+  "next_safe_action": "Keep A=c311 and B=70801d frozen. Follow all18 original B workflows and actual Host20/24 reviewed=true clean-clone package/identity/JSON-route rehearsals, using new B evidence only. Review original XML/logs/skips/artifacts and fresh production refs before final release acceptance. No source edits, rerun/dispatch/waivers, lease, production merge or publication now. R5 WIP c818 is independently tested/pushed separately and must not be merged into frozen B. Code read-disabled native gate remains a separate unresolved exact financial generation/job proof; do not bypass it.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "9cf87ab497c3fd4cb3e12064fe5d89eee8b7a382",
+  "last_remote_checkpoint": "cb2bb37e1a0908e04862b01584c7461119bbe74b",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -301,7 +301,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_C311_ALL18ORIGINAL_WORKFLOWS_COMPLETE_36SUCCESS_5CONDITIONAL_SKIP;NO_B_OR_NEW_PUBLICATION",
+  "current_checkpoint": "SOURCE_C311_ALL_ORIGINAL_GATES_PASS_CANDIDATE_ACCEPTED;EXACT_INTENT_B70801D_NATIVE_GIT_PASS_PUSHED;NO_NEW_LEASE_OR_PUBLICATION",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2116,7 +2116,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T02:01:12.062120+00:00",
+  "last_updated_utc": "2026-12-27T02:08:31.999758+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2271,7 +2271,7 @@
     "component_tests_local_unique": 119,
     "component_independent": 1,
     "scope63_prior_unchanged_files": "Pass on3a;no repeated tests afterdocs-only finalcommit;actualnewCIwillrerun",
-    "state": "ALL_ORIGINAL_SOURCE_CI_PASS;EXACT_CANDIDATE_INDEPENDENT_REVIEW_PENDING;NO_B",
+    "state": "SOURCE_A_ALL_GATES_PASS_CANDIDATE_ACCEPTED_B70801D_PUSHED",
     "CI_asof_utc": "2026-12-27T01:54:47.927527+00:00",
     "CI_check_counts_asof": {
       "success": 36,
@@ -2285,7 +2285,8 @@
       "qualification": "workflow completion, no zero-vulnerability claim"
     },
     "no_source_edits_after_this_freeze": true,
-    "CI_document": "CURRENT-C311-SOURCE-CI-FINAL.json"
+    "CI_document": "CURRENT-C311-SOURCE-CI-FINAL.json",
+    "reviewed_B_document": "REVIEWED-B-C311-PUSHED.json"
   },
   "financial_live_native_read": {
     "document": "R1-LIVE-NATIVE-FINANCIAL-READ-PASS.json",
@@ -2348,11 +2349,11 @@
     "diagnostic_document": "R1-METADATA-NATIVE-FLAGS-STOP.json"
   },
   "R5_current_independent_work": {
-    "document": "R5-LIVE-OWNER-OBSERVATION-AND-WIP.json",
+    "document": "R5-NATIVE-GOOGLE-CONFIGURATION-WIP.json",
     "branch": "codex/amasi-ai-google-exposure-sync-20261227",
     "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-google-exposure-sync-20261227\\AMASI-SA",
     "base": "c311279b6ee93d13378e6caced17773065791c3c",
-    "state": "WIP implementation after3native RED failures +1original-spend control pass; not merged into frozen A",
+    "state": "WIP_COMPONENT_REVIEWED_235P_AND_ORIGINAL1P_COMMITTED_PUSHED",
     "writer": "accounting_map",
     "independent_reviewer": "shared_memory",
     "owned_files": [
@@ -2360,6 +2361,32 @@
       "backend/tests/test_ads_auto_sync_scheduler_v2.py"
     ],
     "contract": "Reuse native account_client and existing R2 helper for optional diagnostic-only current account settings observation within existing run. No upgrade of old spend freshness, no positive BudgetEvidence, no global completeness, no collector/ledger/endpoint/provider writes. Native bounds and cancellation remain. Final running CAS and account/epoch fences required.",
-    "tests_and_commit_acceptance": "PENDING; no WIP runtime claim before actual RED/GREEN and independent review"
-  }
+    "tests_and_commit_acceptance": "Root component review accepted; raw/Git bindings and independent proof retained; new-source/integration/release not accepted",
+    "head": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+    "tree": "a1d3a6b7396e6e3f82a005862e54bb71dac7627e"
+  },
+  "current_reviewed_B": {
+    "document": "REVIEWED-B-C311-PUSHED.json",
+    "head": "70801dca017be2d2a0582b87ac0396add8412a50",
+    "tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
+    "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+    "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+    "raw_intent_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+    "native_Git_verification": "PASS",
+    "pushed": true,
+    "original_B_CI": {
+      "in_progress": 18,
+      "skipped": 3,
+      "success": 17
+    },
+    "CI_asof": "2026-12-27T02:07:26.951714+00:00",
+    "CI_complete": false,
+    "new_lease_or_publication": false
+  },
+  "current_blockers": [
+    "Original B CI including actual Node20/24 clean-clone release proof still running",
+    "Separately authorized exact production merge/publish remains required after final concrete review; no new lease now",
+    "Exact native financial generation/export/job binding unconfirmed because Code read flags stop before DB, while production financial model remains ready/partial",
+    "Actual global provider spending cap, continuous write authorization, full cost/physical inventory proof remain unqualified; do not enable or invent evidence"
+  ]
 }
