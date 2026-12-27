@@ -351,3 +351,245 @@ async def test_capture_requires_the_exact_owner_source_and_no_new_job(ready):
         await prepare_in_thread(build_financial_position,wrong,view='summary')
     assert value.invalid and value.snapshot is None
     assert await export.publish_capture(ready.db,value)=='not_captured'
+
+
+@pytest.mark.asyncio
+async def test_balances_exposes_native_producer_metadata_from_same_owner_read(ready,monkeypatch):
+    from tests.test_mezan_mcp_finance_read import records
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    before=await records(ready.db)
+    calls=[]
+    original=reads.bounded_read
+
+    async def observe(collection,query,projection=None,**kwargs):
+        calls.append((collection.name,deepcopy(query),deepcopy(projection)))
+        return await original(collection,query,projection,**kwargs)
+
+    monkeypatch.setattr(reads,'bounded_read',observe)
+    status=payload(await ready.call('balances'))
+    assert status['producer_source_sha']==value.release['source_git_sha']
+    assert status['native_report_generation']==value.generation
+    assert status['native_export_basis']=='completed_canonical_native_report'
+    assert status['current_for_revision'] is True and status['financial_coverage_complete'] is False
+    metadata_reads=[entry for entry in calls if entry[0]==model.COLLECTION]
+    assert len(metadata_reads)==1 and metadata_reads[0][1]=={'_id':OWNER,'owner_id':OWNER}
+    assert metadata_reads[0][2]['producer_source_sha']==1
+    assert metadata_reads[0][2]['native_report_generation']==1
+    assert metadata_reads[0][2]['native_export_basis']==1
+    assert 'snapshot.parties' not in metadata_reads[0][2]
+    calls.clear()
+    page=payload(await ready.call('balances',section='parties',expected_revision=7))
+    assert page['records'][0]['actual']=='1000.00'
+    assert page['native_report_generation']==saved['native_report_generation']
+    assert page['producer_source_sha']==saved['producer_source_sha']
+    metadata_reads=[entry for entry in calls if entry[0]==model.COLLECTION]
+    assert len(metadata_reads)==1 and metadata_reads[0][2]['snapshot.parties']=={'$slice':[0,25]}
+    assert await records(ready.db)==before
+
+
+@pytest.mark.asyncio
+async def test_successful_ordinary_replacement_clears_previous_native_metadata(ready):
+    from operational_balance_store import mutate
+    from tests.test_mezan_mcp_finance_snapshot import MOVEMENT
+    from tests.test_mezan_mcp_finance_read import records
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    original=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert original['native_report_generation']==value.generation
+
+    async def committed(state):
+        state['movements'].append(deepcopy(MOVEMENT))
+
+    await mutate(ready.db,OWNER,committed)
+    before=await records(ready.db)
+    assert await model.build_once(ready.db)=='updated'
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert saved['ready_revision']==8
+    assert 'native_report_generation' not in saved and 'native_export_basis' not in saved
+    page=payload(await ready.call('balances',section='parties',expected_revision=8))
+    assert page['records'][0]['actual']=='1050.00'
+    assert page['producer_source_sha']==value.release['source_git_sha']
+    assert page['native_report_generation'] is None and page['native_export_basis'] is None
+    after=await records(ready.db)
+    assert {key:rows for key,rows in after.items() if key!=model.COLLECTION}=={
+        key:rows for key,rows in before.items() if key!=model.COLLECTION}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('malformed_metrics',[['private-cache'],'private-cache'],ids=['list','string'])
+async def test_balances_malformed_build_metrics_are_unknown_not_a_read_failure(ready,malformed_metrics):
+    from tests.test_mezan_mcp_finance_read import records
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    await ready.db[model.COLLECTION].update_one({'_id':OWNER},{'$set':{'build_metrics':malformed_metrics}})
+    before=await records(ready.db)
+    page=payload(await ready.call('balances',section='parties',expected_revision=7))
+    assert page['records'][0]['actual']=='1000.00' and page['current_for_revision'] is True
+    assert page['build_metrics']=={}
+    assert page['native_report_generation'] is None and page['native_export_basis'] is None
+    assert 'private-cache' not in str(page)
+    assert await records(ready.db)==before
+
+
+@pytest.mark.asyncio
+async def test_ordinary_balance_value_control_has_no_native_generation(ready):
+    assert await model.build_once(ready.db)=='updated'
+    page=payload(await ready.call('balances',section='parties',expected_revision=7))
+    assert page['records'][0]['actual']=='1000.00' and page['current_for_revision'] is True
+    assert page['financial_coverage_complete'] is False
+    assert page.get('native_report_generation') is None and page.get('native_export_basis') is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',[
+    'sha_missing','sha_object','sha_uppercase','sha_mismatch',
+    'generation_missing','generation_list','generation_uppercase',
+    'basis_missing','basis_unknown','basis_list',
+    'metrics_missing','metrics_null','metrics_empty_list','metrics_bool',
+    'metrics_nonempty','metrics_unrecognized',
+])
+async def test_optional_native_metadata_is_typed_null_without_changing_balances(ready,case):
+    from tests.test_mezan_mcp_finance_read import records
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    changes={
+        'sha_missing':('producer_source_sha',None),'sha_object':('producer_source_sha',{}),
+        'sha_uppercase':('producer_source_sha','A'*40),'sha_mismatch':('producer_source_sha','d'*40),
+        'generation_missing':('native_report_generation',None),'generation_list':('native_report_generation',['c'*32]),
+        'generation_uppercase':('native_report_generation','C'*32),
+        'basis_missing':('native_export_basis',None),'basis_unknown':('native_export_basis','private-basis'),
+        'basis_list':('native_export_basis',['completed_canonical_native_report']),
+        'metrics_missing':('build_metrics',None),'metrics_null':('build_metrics',None),
+        'metrics_empty_list':('build_metrics',[]),'metrics_bool':('build_metrics',False),
+        'metrics_nonempty':('build_metrics',{'build_cpu_ms':0}),
+        'metrics_unrecognized':('build_metrics',{'private-metric':0}),
+    }
+    field,unknown=changes[case]
+    update={'$unset':{field:''}} if case.endswith('_missing') else {'$set':{field:unknown}}
+    await ready.db[model.COLLECTION].update_one({'_id':OWNER},update)
+    before=await records(ready.db)
+    page=payload(await ready.call('balances',section='parties',expected_revision=7))
+    assert page['current_for_revision'] is True and page['records'][0]['actual']=='1000.00'
+    assert page['financial_coverage_complete'] is False
+    assert page['native_report_generation'] is None and page['native_export_basis'] is None
+    expected_sha=('d'*40 if case=='sha_mismatch' else None if case.startswith('sha_') else value.release['source_git_sha'])
+    assert page['producer_source_sha']==expected_sha
+    assert 'private-basis' not in str(page) and 'private-metric' not in str(page)
+    assert await records(ready.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('stale',['revision','release','missing_release'])
+async def test_stale_native_producer_metadata_does_not_qualify_generation(ready,stale):
+    from tests.test_mezan_mcp_finance_read import records,error
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    update=({'$set':{'ready_revision':6}} if stale=='revision' else
+            {'$set':{'producer_release_id':'rg5-'+'e'*64}} if stale=='release' else
+            {'$unset':{'producer_release_id':''}})
+    await ready.db[model.COLLECTION].update_one({'_id':OWNER},update)
+    before=await records(ready.db)
+    status=payload(await ready.call('balances'))
+    assert status['current_for_revision'] is False
+    assert status['native_report_generation'] is None and status['native_export_basis'] is None
+    assert status['producer_source_sha']==value.release['source_git_sha']
+    assert error(await ready.call('balances',section='parties',expected_revision=7))=='finance_mcp_snapshot_not_current'
+    assert await records(ready.db)==before
+
+
+@pytest.mark.asyncio
+async def test_foreign_ready_model_does_not_supply_owned_producer_metadata(ready):
+    from tests.test_mezan_mcp_finance_read import records
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    row=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    await ready.db[model.COLLECTION].delete_one({'_id':OWNER})
+    row.update(_id='foreign-owner',owner_id='foreign-owner')
+    await ready.db[model.COLLECTION].insert_one(row)
+    before=await records(ready.db)
+    status=payload(await ready.call('balances'))
+    assert status['current_for_revision'] is False and status['snapshot_revision'] is None
+    assert status['producer_source_sha'] is None
+    assert status['native_report_generation'] is None and status['native_export_basis'] is None
+    assert await records(ready.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('outcome',['failed','deferred','claim_lost','busy'])
+async def test_unsuccessful_ordinary_build_preserves_prior_native_snapshot_and_metadata(ready,monkeypatch,outcome):
+    from operational_balance_store import mutate
+    from tests.test_mezan_mcp_finance_snapshot import MOVEMENT
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    original=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    preserved=('schema','snapshot','ready_revision','producer_release_id','producer_source_sha',
+               'native_report_generation','native_export_basis','updated_at','build_metrics')
+
+    async def committed(state):
+        state['movements'].append(deepcopy(MOVEMENT))
+
+    await mutate(ready.db,OWNER,committed)
+    source_before=await ready.db[reads.STATES].find_one({'_id':OWNER})
+    if outcome in {'failed','deferred'}:
+        def boundary_failure():
+            if outcome=='deferred':
+                reads.fail('resource_pressure',503)
+            raise RuntimeError('synthetic preparation boundary failure')
+        monkeypatch.setattr(model,'resource_sample',boundary_failure)
+    elif outcome=='claim_lost':
+        original_build=model.limited_build
+        async def competing_claim(operation):
+            result=await original_build(operation)
+            # The real preparation and source fences finish, then a real
+            # Mongo update wins before the ordinary final CAS is submitted.
+            changed=await ready.db[model.COLLECTION].update_one({'_id':OWNER,'owner_id':OWNER},
+                {'$set':{'build_token':'competing-producer'}})
+            assert changed.matched_count==1
+            return result
+        monkeypatch.setattr(model,'limited_build',competing_claim)
+    else:
+        assert await model.claim(ready.db,OWNER,8,'competing-producer')
+    assert await model.build_once(ready.db)==outcome
+    saved=await ready.db[model.COLLECTION].find_one({'_id':OWNER})
+    assert {key:saved.get(key) for key in preserved}=={key:original.get(key) for key in preserved}
+    assert await ready.db[reads.STATES].find_one({'_id':OWNER})==source_before
+    if outcome in {'claim_lost','busy'}:
+        assert saved['build_token']=='competing-producer'
+    status=payload(await ready.call('balances'))
+    assert status['snapshot_revision']==7 and status['source_revision']==8
+    assert status['current_for_revision'] is False
+    assert status['native_report_generation'] is None and status['native_export_basis'] is None
+
+
+@pytest.mark.asyncio
+async def test_legacy_retained_generation_is_not_attributed_to_ordinary_current_snapshot(ready):
+    from operational_balance_store import mutate
+    from tests.test_mezan_mcp_finance_snapshot import MOVEMENT
+    from tests.test_mezan_mcp_finance_read import records
+
+    value=await captured(ready)
+    assert await export.publish_capture(ready.db,value)=='updated'
+    async def committed(state):
+        state['movements'].append(deepcopy(MOVEMENT))
+    await mutate(ready.db,OWNER,committed)
+    assert await model.build_once(ready.db)=='updated'
+    # Recreate only the two retained header fields left by the old builder;
+    # the ordinary snapshot and its actual native metrics remain untouched.
+    await ready.db[model.COLLECTION].update_one({'_id':OWNER},{'$set':{
+        'native_report_generation':value.generation,'native_export_basis':'completed_canonical_native_report'}})
+    before=await records(ready.db)
+    page=payload(await ready.call('balances',section='parties',expected_revision=8))
+    assert page['current_for_revision'] is True and page['records'][0]['actual']=='1050.00'
+    assert page['producer_source_sha']==value.release['source_git_sha']
+    assert page['build_metrics']
+    assert page['native_report_generation'] is None and page['native_export_basis'] is None
+    assert await records(ready.db)==before

@@ -256,7 +256,7 @@ async def build_once(db):
                 "last_capacity": None, "last_capacity_report_roots": None, "last_report_groups": None,
                 "capacity_diagnosis_release_id": None,
                 "lease_until": "$$NOW", "build_metrics": {"$literal": metrics},
-            }}, {"$unset": "build_token"}])
+            }}, {"$unset": ["build_token", "native_report_generation", "native_export_basis"]}])
         return "updated" if changed.matched_count == 1 else "claim_lost"
     except Exception as exc:
         code = exc.detail.get("code") if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None
@@ -348,6 +348,7 @@ async def read_ready(db, principal, arguments):
             reads.fail("revision_changed")
         projection = {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
                       "producer_source_sha": 1, "update_state": 1, "attempted_revision": 1,
+                      "native_report_generation": 1, "native_export_basis": 1,
                       "updated_at": 1, "attempted_at": 1, "failed_at": 1, "last_error_code": 1,
                       "last_capacity": 1, "last_capacity_report_roots": 1, "last_report_groups": 1, "capacity_diagnosis_release_id": 1,
                       "lease_until": 1, "retry_after": 1,
@@ -411,10 +412,25 @@ async def read_ready(db, principal, arguments):
         result["capacity_report_roots"] = (reads.safe_report_roots({"report_roots": row.get("last_capacity_report_roots")})
                                            if diagnostic_current and result["capacity_failure"] is not None else None)
         result["report_paged_bytes_by_group"] = reads.safe_grouped_sizes(row.get("last_report_groups"), result["capacity_report_roots"])
-        result["build_metrics"] = {key: value for key, value in (row.get("build_metrics") or {}).items()
+        metrics = row.get("build_metrics")
+        result["build_metrics"] = {key: value for key, value in (metrics.items() if type(metrics) is dict else ())
             if key in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes"}
             and type(value) is int and value >= 0}
         result["snapshot_release_id"] = row.get("producer_release_id") if re.fullmatch(r"rg5-[0-9a-f]{64}", str(row.get("producer_release_id"))) else None
+        producer_sha = row.get("producer_source_sha")
+        result["producer_source_sha"] = (producer_sha if type(producer_sha) is str
+            and re.fullmatch(r"[0-9a-f]{40}", producer_sha) else None)
+        generation, basis = row.get("native_report_generation"), row.get("native_export_basis")
+        # Saved producer metadata only: never a job/charge or completeness
+        # proof. Exact native metrics distinguish a legacy retained G from an
+        # ordinary replacement; sanitized/missing metrics cannot qualify it.
+        native_metadata = (current and result["producer_source_sha"] is not None
+            and result["producer_source_sha"] == release["source_git_sha"]
+            and type(generation) is str and re.fullmatch(r"[0-9a-f]{32}", generation)
+            and type(basis) is str and basis == "completed_canonical_native_report"
+            and type(metrics) is dict and not metrics)
+        result["native_report_generation"] = generation if native_metadata else None
+        result["native_export_basis"] = basis if native_metadata else None
         if section != "status":
             if not current:
                 reads.fail("snapshot_not_current")
