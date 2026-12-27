@@ -419,3 +419,58 @@ async def test_automatic_optional_export_failure_leaves_real_native_job_and_repo
     assert ready["native_report_generation"] == capture.generation
     assert await db[export.MODELS].count_documents({}) == await db[export.PAGES].count_documents({}) == 0
     assert await db[finance_read.STATES].find_one({"_id": OWNER}) == h.before_source
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
+async def test_optional_charge_failure_has_bound_safe_read_only_status(h, monkeypatch):
+    db, capture, principal = h
+    assert h.failure_calls == [True]
+    assert await db[export.MODELS].count_documents({"owner_id": OWNER}) == 0
+
+    async def no_demand(*args, **kwargs):
+        pytest.fail("MCP ready status must not enqueue or renew native demand")
+
+    monkeypatch.setattr(store, "demand", no_demand)
+    status = await finance_model.read_ready(db, principal, {"section": "status"})
+    assert status["read_only"] is True and status["current_for_revision"] is True
+    observed = status.get("native_charge_export") or {}
+    assert observed.get("status") == "failed"
+    assert observed["outcome"] == "native_charge_export_unavailable"
+    assert observed["generation"] == capture.generation
+    assert observed["job_id"] == capture.job_id
+    assert observed["source_revision"] == capture.source["revision"]
+    assert observed["producer_source_sha"] == RELEASE["source_git_sha"]
+    assert observed["producer_release_id"] == RELEASE["release_id"]
+    assert "synthetic optional charge export failure" not in json.dumps(status)
+    assert await db[finance_read.STATES].find_one({"_id": OWNER}) == h.before_source
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
+async def test_current_finance_missing_charge_recovers_through_fresh_native_job(h):
+    from operational_workspace_read_builders import make_native_summary_spec, build_projection, authorize_spec
+
+    db, old_capture, principal = h
+    before = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    canonical = await make_native_summary_spec(db, principal, deadline=time.monotonic() + 5)
+    key = store.projection_key(canonical)
+    admitted = await finance_model.maintain_native_report_demand(db)
+    assert admitted is not None and admitted["status"] == "preparing"
+    assert admitted["key"] == key
+    still_ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    assert still_ready["snapshot"] == before["snapshot"]
+    assert still_ready["native_report_generation"] == old_capture.generation
+    assert await jobs.execute_once(db, builder=build_projection, authorize=authorize_spec)
+    ready = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    manifest = await db[export.MODELS].find_one({"_id": OWNER, "owner_id": OWNER})
+    job = await db[store.JOBS].find_one({"_id": key})
+    assert job["status"] == "ready"
+    assert ready["native_report_generation"] != old_capture.generation
+    assert manifest["generation"] == ready["native_report_generation"] == job["generation"]
+    assert manifest["job_id"] == key
+    assert ready["native_charge_recovery"]["attempts"] == 1
+    status = await finance_model.read_ready(db, principal, {"section": "status"})
+    assert status["native_charge_export"]["status"] == "ready"
+    assert await finance_model.maintain_native_report_demand(db) is None
+    assert await db[finance_read.STATES].find_one({"_id": OWNER}) == h.before_source
