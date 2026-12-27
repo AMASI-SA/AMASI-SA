@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: current published release includes the reviewed current-work and completed-history counter code. Staff98 and courier22 are installed. Same-time native/account/PDF acceptance remains pending: owned AVD cold boot hit Android SystemUI ANR under insufficient host memory; stopped gracefully without data loss.",
+  "state": "OPEN: actual staff98/courier22 current-work and completed-history displayed counts now match, and current customer remaining matches. Financial monthly source and canonical account remain unavailable; no final balance or PDF acceptance.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "After the resource reply, use authorized ADB on the preserved AVD with adequate host memory, verify current courier/staff UI and matching period/revision. Treat snapshot materialization failure separately from native account-source completeness. Read existing official receipt only when its workspace is available; never restart an obsolete verifier or clear any lease. No new financial/source adoption, refresh, receipt action or publication.",
+  "next_safe_action": "Read the existing owner financial-position view and bounded source-review previews only; no automatic/manual source refresh, recalculation, adoption, receipt decision or financial write. Identify exact source blockers, preserve all current source/cash evidence, then complete monthly-account and PDF acceptance after proven completeness. Do not redeploy an old identity or disturb another current lease.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -716,12 +716,14 @@
     "source_verification": "Count source is an ancestor of observed live source; live is ancestor of fresh origin. History-count/current-work/assignment-route Git blobs identical between live and current origin. This is source lineage, not fresh full official release proof.",
     "financial_read": "Manifest18849; balance snapshot18826 not current; automatic materialization failed capacity199883228bytes versus33554432limit. Do not accept a financial zero, complete balance or root completeness from these metadata reads.",
     "provider_read": "GET-only comparison of two privately identified screenshot orders confirms delivered status. Provider remaining amount absent; paid-zero match does not prove collection/remittance or zero debt. No provider persistence/token refresh.",
-    "native_read": "Owned preserved AMASI-R5-Isolated cold boot1536MiB; package22/98 confirmed. AndroidSystemUI ANR with hostfree0.59GiB. ADB graceful emu kill succeeded; no devices or owned processes remained; hostfree4.03GiB afterward. UI comparison not accepted.",
+    "native_read": "User restarted preserved AVD and completed normal staff98 login. Actual current-work identities/customer amount match courier22; actual staff completed-history count matches courier report record count. Staff source-review notice retains old contradictory assignment. Driver month returns incomplete-financial-source; courier canonical account unavailable. Initial host-memory/SystemUI issue is superseded by healthy user restart. Later WebView package update stopped staff process; normal reauthentication completed, no security change.",
     "official_receipt": "Old count verifier result not re-read: current code-server tab rendered editor startup failure. No new verifier, guard/status, prepare, abort, publish or app change.",
     "production_changed": false,
     "financial_write": false,
     "lease_modified": false,
-    "pending": "Await user memory for emulator or owner phone comparison. Do not re-publish old frozen identities or assume an old lease is current."
+    "pending": "Read financial-source gaps through owner readonly position view. User input for resource/login is complete. Leave staff process alive; no more cold start needed.",
+    "native_package_proof": "Rehashed installed APKs through ordinary ADB: staff98 8dd7cdc5cac2b228cc8093fb91c81ac22f8868a2d0ca1299bb8806cbee2ac9d3; courier22 a7b37d14a4941eea530522ed51ea9603c80d7af3a68eb32a70dd9a31c498469d. Original packages/data retained. No new build/install.",
+    "display_acceptance": "Current and historical displayed-count comparison passed on actual authenticated apps. Native money/PDF acceptance is explicitly OPEN; report cumulative cash and fee figures are not net custody/due."
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
 }
