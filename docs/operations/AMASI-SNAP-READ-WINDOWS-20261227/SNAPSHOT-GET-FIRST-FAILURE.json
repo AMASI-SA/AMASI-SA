@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-27T19:50:28.566674+00:00",
+  "command": "SNAPSHOT.py GET-only source CI metadata",
+  "exit": 1,
+  "endpoint": "commits/5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6/check-runs?per_page=100",
+  "raw_stderr": "Get https://api.github.com/repos/AMASI-SA/AMASI-SA/commits/5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6/check-runs?per_page=100: dial tcp 140.82.121.6:443: connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.",
+  "classification": "Pre-HTTP TCP transport failure; current native CI unchanged; partial successful raw PR/runs snapshot preserved; no rerun/auth/TLS/source change",
+  "last_completed_snapshot": "20261227T193838254806Z"
+}

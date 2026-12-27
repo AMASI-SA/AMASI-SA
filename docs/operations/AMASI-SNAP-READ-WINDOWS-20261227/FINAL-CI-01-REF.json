@@ -1,0 +1,17 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "tree": "1773890746184be0de72d963d9684d0bfba31922",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "Draft_PR": 2594,
+  "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard",
+  "path": "FINAL-CI-01.zip",
+  "bytes": 5710184,
+  "SHA256": "e061312810dabd2d295c22ce01897867c438a92c46b5f58fdd925c705f6a7db9",
+  "members": 237,
+  "CRC_valid": true,
+  "manifest_SHA256": "54ff1549a352130b5f8c994a2738d53259441d2e27a92b506b546d0003c3a5fe",
+  "report_SHA256": "b22dbf1f3d18c2305a02799bbdc7367174030dc843f8ef0155eba4e955e67ef5",
+  "raw_archive_Git_published": false,
+  "small_index_publication": "Requires confirmed evidence branch push and canonical2563 entry; raw archive remains localD.",
+  "post_freeze_control_files": "This REF plus publication/ledger receipts are intentionally outside frozen archive."
+}

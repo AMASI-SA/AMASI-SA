@@ -1,0 +1,97 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "count": 6,
+  "workflows": [
+    {
+      "workflow": ".github/workflows/snapchat-campaign-publication.yml",
+      "run": 52160521825,
+      "SHA256": "8bbbc98b8d8a887c0fbf348fc3b7703fffd287d781fbfb496abd9fe8989a0e91",
+      "saved": "workflow-source/snapchat-campaign-publication.yml",
+      "jobs": [
+        {
+          "id": 161292351679,
+          "name": "Publication frontend and existing media flow"
+        },
+        {
+          "id": 161292351697,
+          "name": "Publication backend and existing write guards"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 59,
+          "text": "if: needs.scope.outputs.applicable == 'true'"
+        },
+        {
+          "line": 100,
+          "text": "if: needs.scope.outputs.applicable == 'true'"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/mezan-production-release.yml",
+      "run": 52160521840,
+      "SHA256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "saved": "workflow-source/mezan-production-release.yml",
+      "jobs": [
+        {
+          "id": 161292754924,
+          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
+        },
+        {
+          "id": 161292756003,
+          "name": "Emergent manual redeploy required"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 306,
+          "text": "if: steps.intent.outputs.reviewed == 'false'"
+        },
+        {
+          "line": 355,
+          "text": "if: steps.intent.outputs.reviewed == 'false'"
+        },
+        {
+          "line": 372,
+          "text": "if: needs.frontend-build.outputs.reviewed_intent == 'true'"
+        },
+        {
+          "line": 705,
+          "text": "if: always()"
+        },
+        {
+          "line": 719,
+          "text": "if: github.event_name == 'push'"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/snapchat-settings-management-v2.yml",
+      "run": 52160521878,
+      "SHA256": "efa32e371a20f5930a1025b5641b53627a0c6dbdfc4fe3be4120463e9f49df13",
+      "saved": "workflow-source/snapchat-settings-management-v2.yml",
+      "jobs": [
+        {
+          "id": 161292227847,
+          "name": "Backend settings and zero-write regressions"
+        },
+        {
+          "id": 161292227975,
+          "name": "Frontend Snapchat settings tests and build"
+        }
+      ],
+      "if_conditions": [
+        {
+          "line": 365,
+          "text": "if: needs.scope-guard.outputs.run_tests == 'true'"
+        },
+        {
+          "line": 419,
+          "text": "if: needs.scope-guard.outputs.run_tests == 'true'"
+        }
+      ]
+    }
+  ],
+  "qualification": "Original conditional affected-scope Snapchat Settings/Direct jobs, deferred reviewed-B clean-clone Host20/24 rehearsals and push-only redeploy. Skips stay skips; future B proof and deployment authorization remain separate."
+}

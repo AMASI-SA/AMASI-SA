@@ -1,0 +1,16 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "tree": "1773890746184be0de72d963d9684d0bfba31922",
+  "sole_parent": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "changed_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+  ],
+  "other_records_identical": 7677,
+  "total_records": 7679,
+  "source_ls_tree_SHA256": "85ef5813b5975c56fb8db8bf47b8b69e449b88424ddf2e950d14e25296f81923",
+  "base_ls_tree_SHA256": "e61740d3e6e0c596a9ddbc62229488cf68d464aa7b6a341d20daecb0f008eb90",
+  "inherited_intent_SHA256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+  "intent_unchanged": true,
+  "source_worktree_clean": true
+}

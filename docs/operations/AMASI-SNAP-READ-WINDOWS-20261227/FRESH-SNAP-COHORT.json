@@ -1,0 +1,125 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "run": 52160521848,
+  "job": 161292122739,
+  "artifact": 17996222262,
+  "XML": "runs\\52160521848\\artifacts\\17996222262\\members\\amasi-ai-contracts.xml",
+  "XML_SHA256": "8dd236fa84038dd99597215c2aaac065c33cce787e0e7bdda7c6795aaeaa9c65",
+  "native_XML_main_case_nodes": 1055,
+  "whole_marketing_module_nodes": 41,
+  "legacy_marketing_nodes": 22,
+  "new_definition_names": [
+    "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+    "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+    "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline",
+    "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+    "test_snapchat_weekly_entity_read_preserves_all_daily_facts",
+    "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+    "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates",
+    "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution",
+    "test_snapchat_windows_are_half_open_and_stop_at_now_or_end"
+  ],
+  "actual_new_XML_cases": 19,
+  "new_nodes": [
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[campaign]",
+      "time": "0.264"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[group]",
+      "time": "0.376"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[ad]",
+      "time": "0.265"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+      "time": "0.056"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+      "time": "0.072"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff0]",
+      "time": "0.001"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff1]",
+      "time": "0.001"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff2]",
+      "time": "0.001"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[campaign-filters0]",
+      "time": "0.003"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[group-filters1]",
+      "time": "0.003"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[ad-filters2]",
+      "time": "0.003"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[duplicate-entity_fact_identity_ambiguous]",
+      "time": "0.003"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[missing-entity_period_coverage_incomplete]",
+      "time": "0.002"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[incomplete-entity_coverage_incomplete]",
+      "time": "0.002"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+      "time": "0.341"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[rows]",
+      "time": "0.888"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[bytes]",
+      "time": "0.050"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[time]",
+      "time": "0.029"
+    },
+    {
+      "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+      "name": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+      "time": "0.541"
+    }
+  ],
+  "failures_errors_skips": 0,
+  "same_actual_new_nodes_as_local": true,
+  "snapshot_native_case_executed_not_skipped": true,
+  "qualification": "Original Linux pull_request attempt1 result for this source/tree, not Windows/local or older-source substitution. Global-budget fixtures use deterministic cursor/clock seams; real Mongo snapshot concurrency is one actual native case. No live acceptance or unique cross-suite sum."
+}

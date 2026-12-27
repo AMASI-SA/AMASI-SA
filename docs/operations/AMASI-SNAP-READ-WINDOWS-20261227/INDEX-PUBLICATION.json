@@ -1,0 +1,158 @@
+{
+  "recorded_utc": "2026-12-27T20:11:31.455687+00:00",
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "normalization": "Text docs are LF for repository checks; original small raw CRLF indexes/REPORT/manifest bytes preserved exactly in PINNED-INDEXES-RAW.zip. This does not publish the large sourceCI raw archive/logs/native payload ZIPs onD.",
+  "raw_index_packet": {
+    "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/PINNED-INDEXES-RAW.zip",
+    "bytes": 46070,
+    "SHA256": "c3733d552addb1d7439056b57821c81b3a879a88958398e92e30f0c3fc711cec",
+    "members": 14,
+    "CRC_valid": true
+  },
+  "text_files": [
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/ARTIFACT-INDEX.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\ARTIFACT-INDEX.json",
+      "local_raw_SHA256": "cd6dec77166f893c528ce5449f37f14b119ad343d6dc02aa8aa871d212c40a6d",
+      "Git_LF_SHA256": "ea54216c54d6c182b002c061ded54dd7e8ba17cc14fd6b27ed686687f9578593",
+      "raw_bytes": 28928,
+      "Git_LF_bytes": 28227,
+      "raw_member_in_pinned_packet": "ARTIFACT-INDEX.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/CONDITIONAL-SKIPS.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\CONDITIONAL-SKIPS.json",
+      "local_raw_SHA256": "0eb0119c95536dbeb88d1e1a8a0ffdba9584de30f8487fec6a577f83cec398e8",
+      "Git_LF_SHA256": "78e1d257a63ec2f13ef67a2303d16cd6165844b4709f88cebd17449d00540572",
+      "raw_bytes": 3060,
+      "Git_LF_bytes": 2963,
+      "raw_member_in_pinned_packet": "CONDITIONAL-SKIPS.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/EVIDENCE-PUBLISH-FAILURES.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\EVIDENCE-PUBLISH-FAILURES.json",
+      "local_raw_SHA256": "4a618206631ce039aa9c2f8142ae15ac6a87edfb0872a6a4bd1da3631486600f",
+      "Git_LF_SHA256": "b0c4b82b24c6e7c522e72f60f0e68f42ced248ce35ea62ef4a47f05081116fa4",
+      "raw_bytes": 1148,
+      "Git_LF_bytes": 1127,
+      "raw_member_in_pinned_packet": "EVIDENCE-PUBLISH-FAILURES.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FINAL-CI-01-MANIFEST.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\FINAL-CI-01-MANIFEST.json",
+      "local_raw_SHA256": "54ff1549a352130b5f8c994a2738d53259441d2e27a92b506b546d0003c3a5fe",
+      "Git_LF_SHA256": "999bcf7483743a998621d80453eef3fab9c4a3208d092b2214b74f256b983f35",
+      "raw_bytes": 43390,
+      "Git_LF_bytes": 42190,
+      "raw_member_in_pinned_packet": "FINAL-CI-01-MANIFEST.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FINAL-CI-01-REF.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\FINAL-CI-01-REF.json",
+      "local_raw_SHA256": "3c3b36447bff47571183af8c1dd1e40f51fec7b3e89905f0b0df86e9c3c5e581",
+      "Git_LF_SHA256": "1fc60bc65857770ea0227ae0bb654d1c4326b773fa35319d3a468433f183ea03",
+      "raw_bytes": 927,
+      "Git_LF_bytes": 910,
+      "raw_member_in_pinned_packet": "FINAL-CI-01-REF.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FINAL-SOURCE-PROOF.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\FINAL-SOURCE-PROOF.json",
+      "local_raw_SHA256": "aa3fe8d0f4eedb24e9693c4647a5047c0ab3d573c3ac4600e7b98a00924697af",
+      "Git_LF_SHA256": "40f98d00bf6e21030171e9e7714fbcb69d43a3b8f06893b01171fcb1960e04a4",
+      "raw_bytes": 734,
+      "Git_LF_bytes": 718,
+      "raw_member_in_pinned_packet": "FINAL-SOURCE-PROOF.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FRESH-SNAP-COHORT.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\FRESH-SNAP-COHORT.json",
+      "local_raw_SHA256": "239d3b3132c8fcaf60ce78318d226b8d969bcc44dbbcfd3e05a96f300233a8b5",
+      "Git_LF_SHA256": "9da26b02da890c2537882d10f0fa85e0dd1b12c61f252732015d3445b9f0ff1c",
+      "raw_bytes": 5651,
+      "Git_LF_bytes": 5526,
+      "raw_member_in_pinned_packet": "FRESH-SNAP-COHORT.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/ORIGINAL-CI-JOBS.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\ORIGINAL-CI-JOBS.json",
+      "local_raw_SHA256": "87fcc0a065de47c59136879068121b667455fc278c24d89bf1dce4368190f3cb",
+      "Git_LF_SHA256": "f7ca366c82a084485ad49efb9b7dd455e16921308420d2c59e1b7cc3c1a7db2c",
+      "raw_bytes": 93402,
+      "Git_LF_bytes": 90817,
+      "raw_member_in_pinned_packet": "ORIGINAL-CI-JOBS.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/PRE-EVIDENCE-PUSH-REFS.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\PRE-EVIDENCE-PUSH-REFS.json",
+      "local_raw_SHA256": "e50289c72ce8731a8a8388e24e33299bf95155a331cfa5afa0a319c534d53464",
+      "Git_LF_SHA256": "167db3f0bd342a03f1c010883db52bf089e6f110f94cb429dcf374365e7edbd5",
+      "raw_bytes": 453,
+      "Git_LF_bytes": 445,
+      "raw_member_in_pinned_packet": "PRE-EVIDENCE-PUSH-REFS.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/REPORT.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\REPORT.json",
+      "local_raw_SHA256": "b22dbf1f3d18c2305a02799bbdc7367174030dc843f8ef0155eba4e955e67ef5",
+      "Git_LF_SHA256": "5c916dd6a3e0619b011132afe3ba2ade0feeb2c0231c039e4cc4c95184a94d4a",
+      "raw_bytes": 15573,
+      "Git_LF_bytes": 15214,
+      "raw_member_in_pinned_packet": "REPORT.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/REPORT.md",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\REPORT.md",
+      "local_raw_SHA256": "4db9ecdfa172139e640b9b0074c21cb99b3947eab3bdfbf2953ed9bf4578ae54",
+      "Git_LF_SHA256": "c0cd4acdb9fb7ac0575e813016f0856c2c7e84bb17a116ee473c2d7fb04a75de",
+      "raw_bytes": 2454,
+      "Git_LF_bytes": 2439,
+      "raw_member_in_pinned_packet": "REPORT.md"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/SNAPSHOT-GET-FIRST-FAILURE.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\SNAPSHOT-GET-FIRST-FAILURE.json",
+      "local_raw_SHA256": "b64d813140acaca75e14f31639a86bf0ce781ed49cedec51d9d33df10b81eecf",
+      "Git_LF_SHA256": "e86dc4b992aa8e24c294ba492f571309245f0a5b26261e82819f5d4973c65289",
+      "raw_bytes": 813,
+      "Git_LF_bytes": 804,
+      "raw_member_in_pinned_packet": "SNAPSHOT-GET-FIRST-FAILURE.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/STATUS.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\EVIDENCE-STATUS-FINAL.json",
+      "local_raw_SHA256": "b64601a1933bb71e165e9328adf187f1c41386c19321119e784d2467bb559823",
+      "Git_LF_SHA256": "fbda6e2a8a1c87907330aee062543de059b0d08991f947d461512c06bce56d2a",
+      "raw_bytes": 8778,
+      "Git_LF_bytes": 8634,
+      "raw_member_in_pinned_packet": "STATUS.json"
+    },
+    {
+      "path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/XML-RETENTION-AUDIT.json",
+      "local_raw_path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\XML-RETENTION-AUDIT.json",
+      "local_raw_SHA256": "17438572393cc5e94a273ebc41717d02cbdb9b8b3c0d2d470b8bd941dd78f414",
+      "Git_LF_SHA256": "79270dc620424645f34173972c9230fd1557d029d83b729aeb373f8f1ea0dbe8",
+      "raw_bytes": 6185,
+      "Git_LF_bytes": 5996,
+      "raw_member_in_pinned_packet": "XML-RETENTION-AUDIT.json"
+    }
+  ],
+  "large_raw_CI_archive": {
+    "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "tree": "1773890746184be0de72d963d9684d0bfba31922",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "Draft_PR": 2594,
+    "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard",
+    "path": "FINAL-CI-01.zip",
+    "bytes": 5710184,
+    "SHA256": "e061312810dabd2d295c22ce01897867c438a92c46b5f58fdd925c705f6a7db9",
+    "members": 237,
+    "CRC_valid": true,
+    "manifest_SHA256": "54ff1549a352130b5f8c994a2738d53259441d2e27a92b506b546d0003c3a5fe",
+    "report_SHA256": "b22dbf1f3d18c2305a02799bbdc7367174030dc843f8ef0155eba4e955e67ef5",
+    "raw_archive_Git_published": false,
+    "small_index_publication": "Requires confirmed evidence branch push and canonical2563 entry; raw archive remains localD.",
+    "post_freeze_control_files": "This REF plus publication/ledger receipts are intentionally outside frozen archive."
+  },
+  "large_raw_payload_Git_published": false
+}

@@ -1,6 +1,6 @@
 {
   "task": "AMASI-SNAP-READ-WINDOWS-20261227",
-  "recorded_utc": "2026-12-27T19:37:19.644693+00:00",
+  "recorded_utc": "2026-12-27T20:10:01.160965+00:00",
   "state": "SOURCE_FROZEN_LOCAL209P;DRAFT2594;ORIGINAL_CI_PENDING",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "base_MCP_equals_D": true,
@@ -107,5 +107,38 @@
     "Windows local209P is not originalLinuxCI proof; wait native sourceCI",
     "No live IDs/amounts; all data synthetic/testUUIDs",
     "Source only; no production/B/intent/merge/lease/provider/UI/financial actions"
-  ]
+  ],
+  "phase": "FROZEN_SOURCE_AND_ORIGINAL_CI_COMPLETE_AWAITING_INDEPENDENT_REVIEW",
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "sole_parent": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "Draft_PR": 2594,
+  "original_CI": {
+    "workflows": "12SUCCESS",
+    "checks": "25SUCCESS+6conditionalSKIP",
+    "executed_jobs_bound": 24,
+    "attempt": 1,
+    "new_actual_native_case_nodes": 19,
+    "whole_marketing_native_case_nodes": 41,
+    "main_native_XML_case_nodes": 1055,
+    "all_FES": 0
+  },
+  "final_archive": {
+    "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "tree": "1773890746184be0de72d963d9684d0bfba31922",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "Draft_PR": 2594,
+    "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard",
+    "path": "FINAL-CI-01.zip",
+    "bytes": 5710184,
+    "SHA256": "e061312810dabd2d295c22ce01897867c438a92c46b5f58fdd925c705f6a7db9",
+    "members": 237,
+    "CRC_valid": true,
+    "manifest_SHA256": "54ff1549a352130b5f8c994a2738d53259441d2e27a92b506b546d0003c3a5fe",
+    "report_SHA256": "b22dbf1f3d18c2305a02799bbdc7367174030dc843f8ef0155eba4e955e67ef5",
+    "raw_archive_Git_published": false,
+    "small_index_publication": "Requires confirmed evidence branch push and canonical2563 entry; raw archive remains localD.",
+    "post_freeze_control_files": "This REF plus publication/ledger receipts are intentionally outside frozen archive."
+  },
+  "raw_payload_Git_published": false,
+  "next_safe": "Independent immutable source/PR2594 review. Root owns any subsequent B/native review/intent/guard/merge/publication. No exact publication approval is requested by this checkpoint."
 }

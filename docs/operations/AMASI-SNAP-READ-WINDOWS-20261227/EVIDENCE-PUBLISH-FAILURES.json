@@ -1,0 +1,21 @@
+{
+  "post_freeze_control_failures": [
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\EVIDENCE-FINAL-COMMIT-01-ERROR.json",
+      "bytes": 495,
+      "SHA256": "6199bbb48f790ab4b54368a9ac9eb344fd32ee8a8ddde97821ead8ecccc92128",
+      "exit": 1,
+      "classification": "Pre-commit assertion used not-yet-populated alternate evidence index for source cleanliness and correctly refused; ordinary source index/worktree was clean. No commit/ref update/push ran.",
+      "commit_ref_push_occurred": false
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\EVIDENCE-FINAL-COMMIT-02-ERROR.json",
+      "bytes": 775426,
+      "SHA256": "75a78295abdd4bc83115a986430add93eb78f05751edf5031a68bff9923866d2",
+      "exit": 2,
+      "classification": "Raw docs had Windows CRLF and git diff --check refused. Preserve raw originals; publish LF text copies and exact raw small indexes ZIP. No source/native/CI change or gate weakening.",
+      "commit_ref_push_occurred": false
+    }
+  ],
+  "raw_source_CI_archive_unchanged": true
+}

@@ -1,0 +1,189 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "native_XML_files": 13,
+  "XML": [
+    {
+      "run": 52160521780,
+      "artifact": 17997170052,
+      "member": "g47-backend.xml",
+      "SHA256": "5b624ee0bd82c977b8d2ccd3e6ac8c72f607f691f8ed0a19274730982cdfcc20",
+      "suite_totals": {
+        "tests": 486,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 359,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521780,
+      "artifact": 17996946364,
+      "member": "g47-order-cost.xml",
+      "SHA256": "bcf7444ba1a928b289cba66ad196d9fe6e1f7d8c6786d3e3921b49e5d853051c",
+      "suite_totals": {
+        "tests": 436,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 436,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521780,
+      "artifact": 17996895740,
+      "member": "native-inventory.xml",
+      "SHA256": "babcb07c88cf1836bc850d8b42ad8cb015a5a2d9f6af051170f659e00738deec",
+      "suite_totals": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 68,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521780,
+      "artifact": 17996578092,
+      "member": "supplier-bundle.xml",
+      "SHA256": "26833d5c8c4a50c8eee7625dd93c1acb55f4c4b24187d492edfffd72bf7c0c22",
+      "suite_totals": {
+        "tests": 120,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 120,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521780,
+      "artifact": 17995887545,
+      "member": "salla-products-projection.xml",
+      "SHA256": "d01c789bd30f591350751625ec2e1bb8bb6bc5fa7598490d10d7df94359e36e9",
+      "suite_totals": {
+        "tests": 389,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 291,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521818,
+      "artifact": 17996910338,
+      "member": "operational-worker.xml",
+      "SHA256": "746c402e458cdc95f56eb3c0408a9bf602136ee92036ca37cbafd4c93dce38ac",
+      "suite_totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 4,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521818,
+      "artifact": 17995974475,
+      "member": "operational-backend.xml",
+      "SHA256": "d1923b84098e6520b407e980e1ba4e72eab3e92ddca6f7173b5b6359c541270f",
+      "suite_totals": {
+        "tests": 9792,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 9641,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521818,
+      "artifact": 17995974475,
+      "member": "operational-demand-read.xml",
+      "SHA256": "d1cc4c6c051ea1fc77704e10a0ec1050e425276e49f684b9c34d862b37f178c5",
+      "suite_totals": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 115,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521830,
+      "artifact": 17997226445,
+      "member": "eligibility-backend.xml",
+      "SHA256": "f1dcce7565689998b000ecfcf443336e84c7233eaa0e61c3d28d41bc93458b42",
+      "suite_totals": {
+        "tests": 7891,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 7794,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521848,
+      "artifact": 17996222262,
+      "member": "amasi-ai-contracts.xml",
+      "SHA256": "8dd236fa84038dd99597215c2aaac065c33cce787e0e7bdda7c6795aaeaa9c65",
+      "suite_totals": {
+        "tests": 1055,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 1055,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521848,
+      "artifact": 17996222262,
+      "member": "amasi-fee-contracts.xml",
+      "SHA256": "9c8f79c6111c3a0912ceb1b37621bb550f482ca87828ecb980abfe4c90718b62",
+      "suite_totals": {
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 33,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521848,
+      "artifact": 17996222262,
+      "member": "amasi-owner-navigation.xml",
+      "SHA256": "452bb5786d0408cdc8b0a9760f323d31cfe50de64871cf853d5a3951ef3bf36c",
+      "suite_totals": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 20,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    },
+    {
+      "run": 52160521848,
+      "artifact": 17996222262,
+      "member": "amasi-native-inventory.xml",
+      "SHA256": "5097e8e421b01c7743dcfc8a9edfabaf7ef18408c7da1b6ac016bcc7b3b106bf",
+      "suite_totals": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 93,
+      "qualification": "No unique-test sum across repeated workflows; suite totals may include subtests."
+    }
+  ],
+  "no_global_unique_sum": true
+}

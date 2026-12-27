@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-12-27T20:09:27.714464+00:00",
+  "exit": 0,
+  "stdout": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6\trefs/heads/codex/amasi-snap-read-daily-windows-20261227\n4c4ec287ebbfa911c16c67a4bc6bc86c2b738c76\trefs/heads/codex/amasi-snap-read-windows-evidence-20261227\n8454a59ea284b5be14d2029e5420b48f522bea90\trefs/heads/hotfix/prod-snap-meta-final\n",
+  "stderr": "",
+  "C_free_bytes": 69976064,
+  "D_free_bytes": 332519849984
+}

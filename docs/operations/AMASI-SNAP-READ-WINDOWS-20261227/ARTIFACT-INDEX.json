@@ -1,0 +1,701 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "raw_root": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard",
+  "count": 16,
+  "artifacts": [
+    {
+      "run": 52160521780,
+      "id": 17997170052,
+      "name": "g47-backend-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521780/artifacts/17997170052/artifact.zip",
+      "ZIP_bytes": 8636,
+      "ZIP_SHA256": "2c8090d5713b19cfafeb7bdb588324fdb54dc7850f196736e2dde9c8b8cb4b6f",
+      "API_digest": "sha256:2c8090d5713b19cfafeb7bdb588324fdb54dc7850f196736e2dde9c8b8cb4b6f",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17997170052/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17997170052",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "g47-backend.xml",
+          "bytes": 56271,
+          "sha256": "5b624ee0bd82c977b8d2ccd3e6ac8c72f607f691f8ed0a19274730982cdfcc20",
+          "CRC32": "18d0c1fd"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521780,
+      "id": 17996946364,
+      "name": "g47-order-cost-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521780/artifacts/17996946364/artifact.zip",
+      "ZIP_bytes": 9962,
+      "ZIP_SHA256": "259475e50501916ec87fdddc6935fe1be7958cc984809889265ca932bfb07f62",
+      "API_digest": "sha256:259475e50501916ec87fdddc6935fe1be7958cc984809889265ca932bfb07f62",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996946364/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996946364",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "g47-order-cost.xml",
+          "bytes": 68361,
+          "sha256": "bcf7444ba1a928b289cba66ad196d9fe6e1f7d8c6786d3e3921b49e5d853051c",
+          "CRC32": "18b34ca5"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521780,
+      "id": 17996895740,
+      "name": "native-inventory-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521780/artifacts/17996895740/artifact.zip",
+      "ZIP_bytes": 2187,
+      "ZIP_SHA256": "499308a9e08918d8e19e544d0795095b676453ee1ba430e922024c580f5282e6",
+      "API_digest": "sha256:499308a9e08918d8e19e544d0795095b676453ee1ba430e922024c580f5282e6",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996895740/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996895740",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "native-inventory.xml",
+          "bytes": 11467,
+          "sha256": "babcb07c88cf1836bc850d8b42ad8cb015a5a2d9f6af051170f659e00738deec",
+          "CRC32": "356c0802"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521780,
+      "id": 17996578092,
+      "name": "supplier-bundle-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521780/artifacts/17996578092/artifact.zip",
+      "ZIP_bytes": 2481,
+      "ZIP_SHA256": "48375dfd7cb807575fd49a7a1cbd05aadb98d9c22465f589429e5a2518afee65",
+      "API_digest": "sha256:48375dfd7cb807575fd49a7a1cbd05aadb98d9c22465f589429e5a2518afee65",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996578092/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996578092",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "supplier-bundle.xml",
+          "bytes": 18549,
+          "sha256": "26833d5c8c4a50c8eee7625dd93c1acb55f4c4b24187d492edfffd72bf7c0c22",
+          "CRC32": "3572579d"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521780,
+      "id": 17995887545,
+      "name": "salla-products-projection-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521780/artifacts/17995887545/artifact.zip",
+      "ZIP_bytes": 6767,
+      "ZIP_SHA256": "541b9ac0da7c0bf5f013ea9445680158b6fa2003df94b94c5bc9a2d56b3d9c8c",
+      "API_digest": "sha256:541b9ac0da7c0bf5f013ea9445680158b6fa2003df94b94c5bc9a2d56b3d9c8c",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995887545/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995887545",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "salla-products-projection.xml",
+          "bytes": 46871,
+          "sha256": "d01c789bd30f591350751625ec2e1bb8bb6bc5fa7598490d10d7df94359e36e9",
+          "CRC32": "2eb8f0cd"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521780,
+      "id": 17995673463,
+      "name": "g47-frontend-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521780/artifacts/17995673463/artifact.zip",
+      "ZIP_bytes": 8285,
+      "ZIP_SHA256": "5a93c67b6056aa8c931d8333bfdb9c628b4199facc0e4cb6f2abc6ea8c55c46a",
+      "API_digest": "sha256:5a93c67b6056aa8c931d8333bfdb9c628b4199facc0e4cb6f2abc6ea8c55c46a",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995673463/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995673463",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "g47-frontend.json",
+          "bytes": 68575,
+          "sha256": "add1ac71d4ad38907006cc63241cd89bc475f3225a630569a46d04d08f1a4b9f",
+          "CRC32": "415becf3"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521805,
+      "id": 17996117572,
+      "name": "qoyod-payment-freshness-log",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521805/artifacts/17996117572/artifact.zip",
+      "ZIP_bytes": 595,
+      "ZIP_SHA256": "292355eb6719a03e75df0abd58449306a188d0f94f24ceb074fd7456c192d97b",
+      "API_digest": "sha256:292355eb6719a03e75df0abd58449306a188d0f94f24ceb074fd7456c192d97b",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996117572/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996117572",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "qoyod-payment-freshness.log",
+          "bytes": 965,
+          "sha256": "52943c2514e68271c2a750f4d86d8132f35bd206435d0a33ad4798dc6c338ef3",
+          "CRC32": "3a8a95b3"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521818,
+      "id": 17996910338,
+      "name": "operational-worker-results",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521818/artifacts/17996910338/artifact.zip",
+      "ZIP_bytes": 747,
+      "ZIP_SHA256": "6d63b7f3cd741464b74e360931952b552a4366e42ddc0c36399409298213b536",
+      "API_digest": "sha256:6d63b7f3cd741464b74e360931952b552a4366e42ddc0c36399409298213b536",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996910338/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996910338",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "operational-worker-source.txt",
+          "bytes": 82,
+          "sha256": "b754bdc02a18c6115f8d3e62c8c53ff7f9336cada3173774d5f57e1a791f3074",
+          "CRC32": "4b612079"
+        },
+        {
+          "name": "operational-worker.xml",
+          "bytes": 864,
+          "sha256": "746c402e458cdc95f56eb3c0408a9bf602136ee92036ca37cbafd4c93dce38ac",
+          "CRC32": "f8d032a9"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521818,
+      "id": 17996477427,
+      "name": "operational-frontend-results",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521818/artifacts/17996477427/artifact.zip",
+      "ZIP_bytes": 64815,
+      "ZIP_SHA256": "8f10f0e3e84ecfb23bbcc894b19977aefc0af9d5aed3ab2d609d5e35f24c0b65",
+      "API_digest": "sha256:8f10f0e3e84ecfb23bbcc894b19977aefc0af9d5aed3ab2d609d5e35f24c0b65",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996477427/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996477427",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "operational-frontend.json",
+          "bytes": 560151,
+          "sha256": "0d13039112ed77c5661ab77982db09cf2fe530ef329f249ed38a225e3833c447",
+          "CRC32": "907a1f24"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521818,
+      "id": 17996412990,
+      "name": "simple-balances-browser-results",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521818/artifacts/17996412990/artifact.zip",
+      "ZIP_bytes": 1200649,
+      "ZIP_SHA256": "028ce46e94531f73da66b9a9fb852c530f9ecff1c4daf500d3a7489eddf9183a",
+      "API_digest": "sha256:028ce46e94531f73da66b9a9fb852c530f9ecff1c4daf500d3a7489eddf9183a",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996412990/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996412990",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "access-mobile.png",
+          "bytes": 338285,
+          "sha256": "a05b3a70530ca5ee614624af814204bb651d286ee175654ec2118910c5f985b3",
+          "CRC32": "50be35c3"
+        },
+        {
+          "name": "access-desktop.png",
+          "bytes": 250459,
+          "sha256": "9f34e2d65554eced63b2babc4175c8af9b6027215ffb24e02e0ca95e31e50fb5",
+          "CRC32": "e87de79b"
+        },
+        {
+          "name": "balance-warning-hidden-mobile.png",
+          "bytes": 45949,
+          "sha256": "ffb7f9cccb9572dfd900259af7098fe6ae28de80fea19da15c3fd09168b350ee",
+          "CRC32": "a3427246"
+        },
+        {
+          "name": "browser-evidence.json",
+          "bytes": 39190,
+          "sha256": "571c5e02123ceeacfa807f2ebd0b9dd1a14582f1ccfa07c4a9d3b0735c4b6da0",
+          "CRC32": "ecd8bc43"
+        },
+        {
+          "name": "external-form-desktop.png",
+          "bytes": 77189,
+          "sha256": "2fe5f1a96d6f6b5e5c9510f71556dcec8278619f4515753a343bd7bf1acba06c",
+          "CRC32": "f55f0f36"
+        },
+        {
+          "name": "external-form-mobile.png",
+          "bytes": 63783,
+          "sha256": "403964c4748a83eb71388b4b49594766fa39431533c0be0639c6f01157bc436b",
+          "CRC32": "63de37a6"
+        },
+        {
+          "name": "ledger-desktop.png",
+          "bytes": 54699,
+          "sha256": "346fbd3eb830389cf69b53a54624e2dd5657b09fe03cb71c97800fb056ebff01",
+          "CRC32": "325ba2bf"
+        },
+        {
+          "name": "ledger-mobile.png",
+          "bytes": 45665,
+          "sha256": "cea5627dc7ebcd932c06dcd00ad46d7fb3d82d918e6f6b4a278d00d4ead33e2a",
+          "CRC32": "e4a303ab"
+        },
+        {
+          "name": "refund-desktop.png",
+          "bytes": 120052,
+          "sha256": "8a156ff7c6c8eee5254ddfa02a3f95e757b59899e82f88fbed233a4511d96e2e",
+          "CRC32": "b934da20"
+        },
+        {
+          "name": "refund-mobile.png",
+          "bytes": 103427,
+          "sha256": "24a7797f606ee6223f6f1bb3ef69a03db42b1605e639fac4df1cf2391583a32a",
+          "CRC32": "6a3bb1f5"
+        },
+        {
+          "name": "reviews-approved-mobile.png",
+          "bytes": 34827,
+          "sha256": "a4c0fcd9f52b7d33b700601027399933ec35134c3a90e1b0145c42f96fca17ea",
+          "CRC32": "5869973a"
+        },
+        {
+          "name": "salary-compact-mobile.png",
+          "bytes": 37911,
+          "sha256": "f9c26c6720ad2e1db4fc7ec8f930d3b78cea281e29c09c8137333a5cb0250856",
+          "CRC32": "57a250ff"
+        },
+        {
+          "name": "salary-history-mobile.png",
+          "bytes": 35300,
+          "sha256": "016b09e35c58f6e4e19be876540d9b457f3ca0c0d14ac6e7dd4829949f1e59ac",
+          "CRC32": "ef8304f0"
+        },
+        {
+          "name": "short-accounting-navigation.png",
+          "bytes": 38731,
+          "sha256": "aa3a51d58ebacb58b104adf9ac3f8f8ff02d5f71bf3859d803d17d03d289592c",
+          "CRC32": "ccb8b523"
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 5075,
+          "sha256": "c74393a560b7da177924e41f22aab781ae99ff00afc3cbe340fa186b5ba31f1f",
+          "CRC32": "1e255337"
+        },
+        {
+          "name": "statement-mobile.png",
+          "bytes": 83551,
+          "sha256": "9b0d3710343dfe73d68f5c7244b35515dd7d64dd68ae2be23e3355addb627cda",
+          "CRC32": "536c7d9d"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521818,
+      "id": 17995974475,
+      "name": "operational-backend-results",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521818/artifacts/17995974475/artifact.zip",
+      "ZIP_bytes": 176307,
+      "ZIP_SHA256": "6e13429d65f80cb410df2ed0a571457672d61b44792b69a4e5f6084ceec19967",
+      "API_digest": "sha256:6e13429d65f80cb410df2ed0a571457672d61b44792b69a4e5f6084ceec19967",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995974475/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995974475",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "operational-backend.xml",
+          "bytes": 1748320,
+          "sha256": "d1923b84098e6520b407e980e1ba4e72eab3e92ddca6f7173b5b6359c541270f",
+          "CRC32": "f56fccad"
+        },
+        {
+          "name": "operational-demand-read-benchmark.json",
+          "bytes": 13109,
+          "sha256": "01361a304709c68c26afb3d3a3b0fb7d5d2b01fa4d567e389c1875b0dd66ea38",
+          "CRC32": "23286753"
+        },
+        {
+          "name": "operational-demand-read.xml",
+          "bytes": 19639,
+          "sha256": "d1cc4c6c051ea1fc77704e10a0ec1050e425276e49f684b9c34d862b37f178c5",
+          "CRC32": "8e6fc87a"
+        },
+        {
+          "name": "operational-demand-register-benchmark.json",
+          "bytes": 1772,
+          "sha256": "8bdf1ad3de49ed2f51e36551cbdbcf6074fe8b7007f802db374c5c68aaf2df4d",
+          "CRC32": "70b88a39"
+        },
+        {
+          "name": "operational-source-sha.txt",
+          "bytes": 41,
+          "sha256": "46cc1d8fa015b428da1bd540d405c343e80e734999f6f986d5cf47f48fe48bc9",
+          "CRC32": "b232b7a7"
+        },
+        {
+          "name": "operational-source-tree.txt",
+          "bytes": 41,
+          "sha256": "c4c8159c3fce9cd9f62828c65ecbd1bdff75bd760078f8928c8f7d066938a36c",
+          "CRC32": "e63a14ba"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521818,
+      "id": 17995803291,
+      "name": "operational-balances-browser-results",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521818/artifacts/17995803291/artifact.zip",
+      "ZIP_bytes": 752714,
+      "ZIP_SHA256": "3602a7f21f5b5d5a701f028a05b49e6330b5572721aa6b314fe8e26dd2957d36",
+      "API_digest": "sha256:3602a7f21f5b5d5a701f028a05b49e6330b5572721aa6b314fe8e26dd2957d36",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995803291/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995803291",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "git-source.txt",
+          "bytes": 82,
+          "sha256": "b754bdc02a18c6115f8d3e62c8c53ff7f9336cada3173774d5f57e1a791f3074",
+          "CRC32": "4b612079"
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 2813,
+          "sha256": "6255fe220dcf00101c13110bfb0a2c016fe999e46381c745d69ef5916d5930c0",
+          "CRC32": "2f1fedcb"
+        },
+        {
+          "name": "browser-evidence.json",
+          "bytes": 18200,
+          "sha256": "909672d851cb1932608de8b0d6e4aad8cd4caa4389677b5dd8d27821aefa4e2c",
+          "CRC32": "21d387d3"
+        },
+        {
+          "name": "pending-orders-desktop.png",
+          "bytes": 164762,
+          "sha256": "f255167e1cf42f0d5dc8ff5be2afe25a3307882e70148fdfc6135697618838a4",
+          "CRC32": "e4e2f7f0"
+        },
+        {
+          "name": "pending-orders-mobile.png",
+          "bytes": 57722,
+          "sha256": "a8e0b19c084a91b7c1090e54bca9bdb8ab9212aa6e31721dbf5adb7cf7a67c4b",
+          "CRC32": "624302b0"
+        },
+        {
+          "name": "manual-confirmation-desktop.png",
+          "bytes": 163234,
+          "sha256": "a46a772fcde13ae7c2226e643a8d59e24bc3d6acaecb4623a7a2548d9b4ccfe4",
+          "CRC32": "f3e55e1e"
+        },
+        {
+          "name": "manual-confirmation-pending.png",
+          "bytes": 160360,
+          "sha256": "1370c8c19ed4e15f643d14b4d173f381640813c65ef3173548d9a27f3c6be879",
+          "CRC32": "79a16a4c"
+        },
+        {
+          "name": "financial-summary-desktop.png",
+          "bytes": 146377,
+          "sha256": "f98a04f6d0fa9ab393347fdda0f6f0e0f0118b2fe3bc9a52475ecc061822d57a",
+          "CRC32": "a80a6ebf"
+        },
+        {
+          "name": "financial-sidebar-mobile.png",
+          "bytes": 46928,
+          "sha256": "e3608d6bfff0c442e80372c36d9fadb951b00c9776d7c40661e592240eff6ac4",
+          "CRC32": "ecc176b2"
+        },
+        {
+          "name": "financial-page-report.xlsx",
+          "bytes": 13102,
+          "sha256": "7cbea437281d01772307998023de719d234daa7f14f8c0e31383a9b9eff136af",
+          "CRC32": "a18e96f7"
+        },
+        {
+          "name": "financial-full-report.xlsx",
+          "bytes": 27981,
+          "sha256": "f69905785961848583038d966942ecc001bc15c78dc7fd7a84949f9e62cdb854",
+          "CRC32": "e1290f1e"
+        },
+        {
+          "name": "fixture-manifest.json",
+          "bytes": 952,
+          "sha256": "e137bfb1675ad590ccb813277d8f891feda62d82b84c0d9948e3fad10b4da3bd",
+          "CRC32": "af9cc53d"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521818,
+      "id": 17995803290,
+      "name": "inventory-purchase-browser-results",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521818/artifacts/17995803290/artifact.zip",
+      "ZIP_bytes": 1305335,
+      "ZIP_SHA256": "1a1dca84e2baed74663303c29472fcbc648e49d7f948380f440484c7755a6c8a",
+      "API_digest": "sha256:1a1dca84e2baed74663303c29472fcbc648e49d7f948380f440484c7755a6c8a",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995803290/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17995803290",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "browser-evidence.json",
+          "bytes": 19929,
+          "sha256": "30730c415eda97a5b97b49838b911525f9e759661d08b90da0e1af4dd4f7ecf7",
+          "CRC32": "7494f66f"
+        },
+        {
+          "name": "draft-mobile.png",
+          "bytes": 117708,
+          "sha256": "76d183bef60b809bd658b394d23b00584d4b4dc0b18cf62465856b2d83ba4d4c",
+          "CRC32": "cff7ad64"
+        },
+        {
+          "name": "draft-desktop.png",
+          "bytes": 137373,
+          "sha256": "63273fc9f61c537c5de831201afaa4fda2d4d2da4d413d014c8f7a876c3989ea",
+          "CRC32": "ba1c0edf"
+        },
+        {
+          "name": "editor-mobile.png",
+          "bytes": 154023,
+          "sha256": "2f072b615e777e014f084553904522cb00c6c4ab22058807a7bffe5422e5feb5",
+          "CRC32": "e1df449a"
+        },
+        {
+          "name": "invoice-review-mobile.png",
+          "bytes": 132480,
+          "sha256": "df5bd741bfa3b543f7166e2916ebdef466b2ff2f2c8c5704e2e58661f7385759",
+          "CRC32": "a0166521"
+        },
+        {
+          "name": "option-roles-desktop.png",
+          "bytes": 211801,
+          "sha256": "eb4786a0f5b463762f6075febb2b45296828fa49070201da0b753955260cd23b",
+          "CRC32": "c223e518"
+        },
+        {
+          "name": "option-roles-mobile.png",
+          "bytes": 190870,
+          "sha256": "c9854f96aeaa28a8c544e30e91fb352a573c8275f7bdb5a4becb07917f1178af",
+          "CRC32": "c54e49c1"
+        },
+        {
+          "name": "purchase-desktop.png",
+          "bytes": 118719,
+          "sha256": "f0142545cc6dc8b4c5f9c81cbb53e9a341dc6f2f03b41e37c2308b986403a1e4",
+          "CRC32": "25d6354a"
+        },
+        {
+          "name": "receipt-partial-desktop.png",
+          "bytes": 115118,
+          "sha256": "601f7489b070fdf1971e2324936f687dc2caf5f2e85b0136987f7a98ec619872",
+          "CRC32": "99e2e4ba"
+        },
+        {
+          "name": "receipt-partial-mobile.png",
+          "bytes": 101051,
+          "sha256": "78ed3c2021187e3ba4a6148422d81b3404c6a0aab1334211a33c77aeb48b18ee",
+          "CRC32": "5becd479"
+        },
+        {
+          "name": "side-options-mobile.png",
+          "bytes": 131072,
+          "sha256": "1ebeb846e0a3c4005e5e8cc84e4d4aef2fa14f199e171645dd5ca5e9abfd7f8f",
+          "CRC32": "d7abcd85"
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 8216,
+          "sha256": "1900e8f6b5314f3ba0d76dddc7b1d0ad81f7e8057d2483dfd30eaa0345b717c3",
+          "CRC32": "93dc7a75"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521830,
+      "id": 17997226445,
+      "name": "eligibility-backend-5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521830/artifacts/17997226445/artifact.zip",
+      "ZIP_bytes": 132209,
+      "ZIP_SHA256": "74e19400911514a6d120ce7040fab4a1a52aa01f88a488a64e582cef793299c1",
+      "API_digest": "sha256:74e19400911514a6d120ce7040fab4a1a52aa01f88a488a64e582cef793299c1",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17997226445/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17997226445",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "eligibility-backend.xml",
+          "bytes": 1362241,
+          "sha256": "f1dcce7565689998b000ecfcf443336e84c7233eaa0e61c3d28d41bc93458b42",
+          "CRC32": "53c4de87"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521840,
+      "id": 17996198511,
+      "name": "release-v5-reviewed-intent-candidate",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521840/artifacts/17996198511/artifact.zip",
+      "ZIP_bytes": 510347,
+      "ZIP_SHA256": "665a931693091436b52ee008769bfa57935367e1991b214b6d83c0487f22109b",
+      "API_digest": "sha256:665a931693091436b52ee008769bfa57935367e1991b214b6d83c0487f22109b",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996198511/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996198511",
+      "expires_at": "2026-12-29T19:36:01Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "release-intent-v5.json",
+          "bytes": 1788845,
+          "sha256": "d3991902a5a1a9188e5fdefc55856397812133d06b7c13e1bccd3784ea6f9e95",
+          "CRC32": "440b0b5f"
+        }
+      ],
+      "raw_payload_Git_published": false
+    },
+    {
+      "run": 52160521848,
+      "id": 17996222262,
+      "name": "amasi-ai-native-contracts",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "attempt": 1,
+      "ZIP_path": "runs/52160521848/artifacts/17996222262/artifact.zip",
+      "ZIP_bytes": 25723,
+      "ZIP_SHA256": "31f3b80ef842906ddefb93f4f7d15e9cbe3028905fdfc594c232bf38cb5d7829",
+      "API_digest": "sha256:31f3b80ef842906ddefb93f4f7d15e9cbe3028905fdfc594c232bf38cb5d7829",
+      "API_digest_verified": true,
+      "CRC_valid": true,
+      "provider_archive_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996222262/zip",
+      "provider_metadata_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17996222262",
+      "expires_at": "2027-03-27T19:34:26Z",
+      "expired_at_collection": false,
+      "members": [
+        {
+          "name": "amasi-ai-contracts.xml",
+          "bytes": 180227,
+          "sha256": "8dd236fa84038dd99597215c2aaac065c33cce787e0e7bdda7c6795aaeaa9c65",
+          "CRC32": "599b33b4"
+        },
+        {
+          "name": "amasi-fee-contracts.xml",
+          "bytes": 6439,
+          "sha256": "9c8f79c6111c3a0912ceb1b37621bb550f482ca87828ecb980abfe4c90718b62",
+          "CRC32": "1d05993f"
+        },
+        {
+          "name": "amasi-owner-navigation.xml",
+          "bytes": 3290,
+          "sha256": "452bb5786d0408cdc8b0a9760f323d31cfe50de64871cf853d5a3951ef3bf36c",
+          "CRC32": "f069619d"
+        },
+        {
+          "name": "amasi-native-inventory.xml",
+          "bytes": 16648,
+          "sha256": "5097e8e421b01c7743dcfc8a9edfabaf7ef18408c7da1b6ac016bcc7b3b106bf",
+          "CRC32": "acd3f790"
+        }
+      ],
+      "raw_payload_Git_published": false
+    }
+  ],
+  "raw_payload_Git_published": false,
+  "storage": "Retained original authenticated native ZIPs onD; redundant extracted files are recoverable from ZIP bytes. Exact API URL/expiry and all CRC/member hashes retained; signed redirect URLs not saved."
+}
