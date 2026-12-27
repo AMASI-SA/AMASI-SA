@@ -1,0 +1,128 @@
+{
+  "schema": "amasi-evidence-manifest-v1",
+  "members": [
+    {
+      "path": "BYTE-AUDIT-01.stderr.txt",
+      "bytes": 575,
+      "sha256": "eb41c8fc179270c908546c6d66b9dfce29a36f056f40526879979731d305b505"
+    },
+    {
+      "path": "BYTE-AUDIT-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "BYTE-AUDIT-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "BYTE-AUDIT-02.stdout.txt",
+      "bytes": 366,
+      "sha256": "d292421f157fdaed35be29f708285e4272592390665b0531b0a6fab08ea2a1d7"
+    },
+    {
+      "path": "BYTE-AUDIT-RESULT.json",
+      "bytes": 6223,
+      "sha256": "c5d538e4b571fefe54e778e13163f41b1b0b75656c54e31aa537693efd7e2d71"
+    },
+    {
+      "path": "EXECUTION-CUSTODY-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "EXECUTION-CUSTODY-01.stdout.txt",
+      "bytes": 232,
+      "sha256": "0733ea55001d0e45f19c6d74196758017ae3e9db2ce107a3c63c67b78b0c93a9"
+    },
+    {
+      "path": "EXECUTION-CUSTODY-RESULT.json",
+      "bytes": 1974,
+      "sha256": "e3fd8f6fc42647255ac24670dfd6f9a26741c1ad18abcbbdb0990efe94033339"
+    },
+    {
+      "path": "freeze_review.py",
+      "bytes": 9004,
+      "sha256": "0c5f14c45b22e78ed1b3ca7b9e3b05f16f7b98dc3cf249d335d8cc9b970cf330"
+    },
+    {
+      "path": "raw/adapter-original.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "raw/ARTIFACT-API.json",
+      "bytes": 739,
+      "sha256": "901c9d42bcbb4be1aff0230b9b37b5859f4a3e81e0a0bc6e672f6fb26bb5743d"
+    },
+    {
+      "path": "raw/canonical-linux-REPORT.json",
+      "bytes": 3938,
+      "sha256": "7c0f092dd9707bbe3df93414b10fb92531538de4fb2396fb5478886241f05742"
+    },
+    {
+      "path": "raw/canonical-loader-source.txt",
+      "bytes": 1743,
+      "sha256": "8e639a913f991b70323b175909e78681e03d160e0b4f4c91192a7d8873a77a9c"
+    },
+    {
+      "path": "raw/original-artifact-18002494119.zip",
+      "bytes": 510375,
+      "sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340"
+    },
+    {
+      "path": "raw/ORIGINAL-FREEZE-VALIDATE-EXCERPT.txt",
+      "bytes": 4979,
+      "sha256": "b6cf163706e5b044efa768af2179d0d21b649096ec6203db55fb596150c6d499"
+    },
+    {
+      "path": "raw/original-Frontend-job-161353827979.log",
+      "bytes": 895014,
+      "sha256": "2b8267e9ed976c15d0ebcc2a8c7d5ae687507ecda6d7d50ad6981ff321fff640"
+    },
+    {
+      "path": "raw/ORIGINAL-JOBS.json",
+      "bytes": 13263,
+      "sha256": "26a29e8565499fed5b13f0a8de0cb38e83388a0ac6bb6159d10489f06cac4ffb"
+    },
+    {
+      "path": "raw/WINDOWS-CANONICAL-ATTEMPT01-QUALIFICATION.json",
+      "bytes": 1074,
+      "sha256": "642bf20563d3adacd0b903bb2b8fdc2cd908cc44da293aee7e26702cc63bb470"
+    },
+    {
+      "path": "raw/workflow-original.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 6872,
+      "sha256": "30007e3f02b3ca81787db92541c0827460c4d0315d2ba20a2b5e98634a42af32"
+    },
+    {
+      "path": "review_candidate_bytes.py",
+      "bytes": 15297,
+      "sha256": "cdf97bf461b30d193d1ad009a196c72ac7e96d3f5f909d7d12b4b45934cf3e1d"
+    },
+    {
+      "path": "review_candidate_bytes_ATTEMPT01.py",
+      "bytes": 15205,
+      "sha256": "e851e0f37102d4f5dd26562680881fdf94826546a751e84caa92fb616d04d2cb"
+    },
+    {
+      "path": "review_execution_custody.py",
+      "bytes": 3608,
+      "sha256": "fc36e79acde4b1f0bc526730b9060414bb032317094b0781cd51eae4c0a8d139"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 1321,
+      "sha256": "5df8e985ef4ae47489a3a90cb676e8528cf627b892d2d45f819d11d974e609fe"
+    }
+  ],
+  "file_count": 24,
+  "total_bytes": 1601689,
+  "scope": "Independent source50b candidate-input review only"
+}
