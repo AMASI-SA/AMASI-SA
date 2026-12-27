@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-27T16:54:45.517193+00:00",
+  "state": "OWNER_APPROVED_EXACT_PR2589_MERGE_PUBLISH_VERIFY",
+  "source": "Direct user reply to exact request_user_input_async call_46216da20dc94f51a2f3fd63990308a3/question0",
+  "owner_answer_Arabic": "أوافق على دمج ونشر #2589 والتحقق",
+  "PR": 2589,
+  "head_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "scope": "Merge/publish exact B after Code returns and original release gates pass;original verify internal3consecutive probes and real ChatGPTfinancial/inventory acceptance.",
+  "performance_disclosed_in_request": "Original isolatedcold2017.23522ms againstgoalbelow2000ms;goalfalse staysfalse;ownerapprovaldoesnotwaiveanyhardgate.",
+  "material_guard_change_disclosed": "13runtime lines plus253test lines since formerlyapproved2584;separatelyauthorizedpublish perAGENTS.",
+  "old_approval_reused": false,
+  "new_approval_required_for_same_unchanged_scope": false,
+  "Code_terminal_recovered": false,
+  "fresh_native_guard_status_available": false,
+  "merge_publish_lease_verify3_or_financial_ad_write_performed": false,
+  "next": "Recover native Code/terminal;fresh immutable B/production/checks and originalguardstatus;normal protected merge preservingA/Bancestry and exact Btree onlywhen live prerequisites hold;FF source safely;actual governedbuild/rehearsal;prepare/prepublish;onepublish;newerSucceeded+originalverify3/statusinactive;realtools. Preserve other leases and untracked data. Never replay cache custody plan."
+}

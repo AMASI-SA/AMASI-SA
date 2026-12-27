@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Persist and authenticate this exact checkpoint;request one exact owner approval for PR2589/B/A, quoting AGENTS separately-authorized-publish rule and disclosing unmet cold target. Only after approval, fresh production/lease/code checks, preserve A/B ancestry during normal merge;live governed build/rehearsal then original prepare/prepublish;one publish;newerSucceeded+originalverify3/statusfalse;real financial/inventory MCP acceptance.",
+  "next_safe_action": "Recover native Code/terminal;fresh immutable B/production/checks and originalguardstatus;normal protected merge preservingA/Bancestry and exact Btree onlywhen live prerequisites hold;FF source safely;actual governedbuild/rehearsal;prepare/prepublish;onepublish;newerSucceeded+originalverify3/statusinactive;realtools. Preserve other leases and untracked data. Never replay cache custody plan.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2859,7 +2859,7 @@
     "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
     "CI": "ORIGINAL_COMPLETE:10workflows9SUCCESS+CreatorconditionalSKIP;27checks21SUCCESS+6conditionalSKIP;required4SUCCESS;both actualHost20/24 package proofSUCCESS",
     "B_accepted": "QUALIFIED_TECHNICAL_INPUTS_ONLY",
-    "new_publication_authorized": false,
+    "new_publication_authorized": true,
     "independent_final_review": "PASS_WITH_UNMET_REPORTED_COLD_TARGET",
     "first_useful_target_met": false,
     "cold_home_ms": 2017.235219999975,
@@ -2867,9 +2867,10 @@
     "published": false,
     "publication_request_prepared": "B-ED3A-FINAL-RELEASE-HANDOFF/PUBLISH-REQUEST-READY.json",
     "remote_evidence_checkpoint": "6c7e28dea0e6835118fd821369f7d8f38a6fccb8",
-    "owner_response_received": false,
-    "owner_approval_request": "SUBMITTED_EXACT_2589_B_ed3_A_f8;RESPONSE_PENDING",
-    "latest_Code_result": "B-ED3A-FINAL-RELEASE-HANDOFF/CODE-RECOVERY-NATIVE-IDE-RESULT.json"
+    "owner_response_received": true,
+    "owner_approval_request": "APPROVED_EXACT_2589_B_ed3_A_f8;nativeCode_and_original_gates_still_required",
+    "latest_Code_result": "B-ED3A-FINAL-RELEASE-HANDOFF/CODE-RECOVERY-NATIVE-IDE-RESULT.json",
+    "owner_authorization_receipt": "B-ED3A-FINAL-RELEASE-HANDOFF/OWNER-AUTHORIZATION.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
