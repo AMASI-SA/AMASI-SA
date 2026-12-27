@@ -1,0 +1,142 @@
+{
+  "state": "CODE_FROZEN_LOCAL_VERIFIED_PRESERVATION_ONLY_FOR_INDEPENDENT_REVIEW",
+  "recorded_at_utc": "2026-12-27T12:53:20.749870+00:00",
+  "wrapper_sha256": "2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697",
+  "wrapper_bytes": 12737,
+  "tests_sha256": "4a1207c0b6e124a57af0c00723db378cc33f8940bfcf518ab1c228832265980f",
+  "probe_sha256": "1b5a43eb852a097bdf358b0cb4b5974b189f6b0f7bdcf00f18f6af096c327eef",
+  "v1_sha256_unchanged": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+  "v1_state": "Native pure31FAIL16P15E retained;not fixed or treated as data/coded-derivation approval",
+  "fixed_scope": {
+    "root": "/app",
+    "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "branch": "hotfix/prod-snap-meta-final",
+    "cache": "backend/__pycache__",
+    "pins_SHA256_and_size": {
+      "frontend_build_identity.cpython-311.pyc": {
+        "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+        "bytes": 39622
+      },
+      "release_protocol_v5.cpython-311.pyc": {
+        "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d",
+        "bytes": 80941
+      }
+    },
+    "source_SHA256": {
+      "backend/frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "backend/release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "scripts/production_release_guard.py": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    }
+  },
+  "purpose": "PRESERVE_EXACT_PAIR_AS_UNTRUSTED_DATA_NOT_DERIVATION_OR_SOURCE_ACCEPTANCE",
+  "policy_difference": "Custody of the exact two explicitly authorized opaque byte files by SHA+size. No claim that either payload is derived,valid,safe to execute or accepted by any source/package validator.",
+  "primitives_reuse": "Load only SHA-authenticated v1source bytes as library;reuse metadata/hash/realroot/namespace/write_new functions. No monkeypatch. Never call its gate,scan or validate_derived. Actual/cache bytes are never imported,unmarshalled or executed.",
+  "source_only_status": {
+    "official_references": [
+      {
+        "title": "Python3.11.18 command line and environment",
+        "url": "https://docs.python.org/3.11/using/cmdline.html#cmdoption-X",
+        "accessed_utc": "2026-12-27T12:53:20.749870+00:00",
+        "paraphrase": "-B suppresses bytecode-cache writes. The pycache_prefix command option selects a separate cache tree for that child. No service settings must change."
+      },
+      {
+        "title": "Python3.11.18 sys.pycache_prefix",
+        "url": "https://docs.python.org/3.11/library/sys.html#sys.pycache_prefix",
+        "accessed_utc": "2026-12-27T12:53:20.749870+00:00",
+        "paraphrase": "A configured prefix controls both cache reads and writes;normal source-tree __pycache__ locations are ignored. The command-line setting takes precedence over the environment."
+      }
+    ],
+    "local_probe": {
+      "result": "PASS",
+      "Python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "control_B_alone_reads_fixture_cache_marker": true,
+      "B_X_fresh_prefix_reads_source_without_marker_or_prefix_writes": true,
+      "original_fixture_source_cache_unchanged": true,
+      "stdout_SHA256": "c4ffb099f5e4d070309da356d7bf51662d8df4a2ecccfb02ad2d111b78e47823"
+    },
+    "native_311_observation": "Parent reports unchanged probePASS and originalsource-onlystatus0/activefalse,prefixabsent;raw references preserved inROOT-REPORTED-NATIVE-CONTEXT.json",
+    "isolation_scope": "Standard CPython source-module cache lookup in this one child,not a sandbox and not backend replica/environment or package acceptance proof"
+  },
+  "ordering_and_fences": [
+    "Authenticate frozen v1source only;assert productionCLI target Linux CPython3.11.18",
+    "Verify canonical real root/owned parents/M/treeB/productionbranch/trackedclean with --no-optional-locks readonlyGit",
+    "Verify rawsource bytes andactualGitmode of originalguard andbothcompanions against pinnedM/Git",
+    "Original status child uses -B -X fresh prefix within a new private/tmp parent;require inactive and prefixstillabsent before wrapper appwrites",
+    "Four-scope no-symlink cache/loose inventory;require exactly fixedpair with literalSHA+size and safe owner/modes",
+    "New private UUID session outsideall4roots,CONTROL ownership/no022,samefilesystem,reviewedplanSHA,destinationabsent,completebeforemanifest",
+    "Write-aheadjournal then one directoryos.rename;verify stablemetadata/SHA,source-onlyrecheck,detectrecurrence;nodelete/copyover/automaticrollback"
+  ],
+  "data_time_semantics": {
+    "stable_preservation": [
+      "bytes/SHA256",
+      "size",
+      "mode",
+      "mtime_ns",
+      "inode",
+      "device",
+      "uid",
+      "gid",
+      "nlink"
+    ],
+    "observations_only_not_literal_restore_promise": [
+      "atime_ns",
+      "ctime_ns"
+    ]
+  },
+  "tests": {
+    "frozen_source_local": {
+      "argv": [
+        "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_exact_cache_preservation",
+        "-p",
+        "test_exact_cache_preservation.py",
+        "-v"
+      ],
+      "finished_utc": "2026-12-27T12:51:42.767831+00:00",
+      "exit": 0,
+      "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "stderr_sha256": "af507f9a41555b91f4c3c772b127166aeae0a3479aa5b80a81fbcf047fced298",
+      "wrapper_sha256": "2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697",
+      "tests_sha256": "4a1207c0b6e124a57af0c00723db378cc33f8940bfcf518ab1c228832265980f",
+      "total": 12,
+      "passed": 12,
+      "failure_or_skip_hidden": false,
+      "actual_app_or_guard_or_cache_executed": false
+    },
+    "count": 12,
+    "passed": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "WRAPPER-LOCAL-FROZEN.stderr.log",
+    "actual_filesystem": "Real opaque-data inventory,one atomic directory rename,stablemetadata+bytes,wrongpins/unknown/collisions/changedplan refusals,partial andregeneratedcache retained",
+    "source_status_builder": "Synthetic guard/module only:existingfixturepoisoncache ignored by actual -B-X argument builder;no actualMguard executed locally",
+    "fixtures": "Owned temporary data;testcore uses syntheticSHA+size/context parameters,not a claim that productionpins/Mauth were exercised",
+    "native_Linux_pure12": "Pending parent execution/independentreview as of thisfreeze;thecode/tests are alreadyfrozen for that purpose",
+    "not_tested": "Actualappinventory/preservation/originalfullbuild/guard on actualproduction context bythisagent"
+  },
+  "remaining_risks": [
+    "No defense against malicious same-UID writer in private namespace is claimed;otherUID write permissions are refused",
+    "Services may regenerate cache;newdata is kept andcache_scan_clean remainsfalse,requiring stop/review",
+    "Actualpair must still match bothSHA+size andfullplan metadata atinventoryandpreserve;anythingelse isrefused,not generalized",
+    "Originalfullsource/package/build andsubsequentreleasegates remainunchanged andmandatory;thishelper doesnot accept code or publish",
+    "Nativecontext/prefix/status facts areparent-reported evidence,clearlyseparate fromourWindows execution;nativewrapper12stillpending"
+  ],
+  "operation_examples_after_separate_review": [
+    "python -B preserve_exact_cache_pair.py --v1 <exact-frozen-v1.py> inventory",
+    "Review actual returned plan metadata,UNTRUSTED label,andrawplanSHA beforeanypreserve",
+    "python -B preserve_exact_cache_pair.py --v1 <same-frozen-v1.py> preserve --plan <actual-plan.json> --plan-sha256 <reviewed-SHA>",
+    "Onlyif originalchecks permit,root runs originalfull yarnbuild/manifests unchanged;no helperflagisforwardedtoit"
+  ],
+  "no_live_actions_by_this_agent": true,
+  "no_source_guard_classifier_flags_environment_services_Git_or_permissions_changed": true,
+  "no_B_lease_publish_or_provider_financial_authority": true,
+  "verdict": "READY_FOR_INDEPENDENT_REVIEW_OF_EXACT_DATA_PRESERVATION_ONLY;NOT_CODE_DERIVATION_OR_PACKAGE_OR_RELEASE_ACCEPTANCE"
+}

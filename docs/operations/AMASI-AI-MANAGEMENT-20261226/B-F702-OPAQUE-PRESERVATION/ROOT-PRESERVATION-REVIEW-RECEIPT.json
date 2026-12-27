@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-27T13:15:54.973042+00:00",
+  "root_read_author_and_independent_reports": true,
+  "archives": [
+    {
+      "archive": "release_checks_exact_cache_preservation",
+      "manifest_sha256": "828e041116850e4fd46c8d1fe45a0d60de9abdfb5fc55aba40b92832cbf6e485",
+      "report_sha256": "5a47569d7e88e87106503fca4749c971c9047be8a06d775a68a47432de8767d4",
+      "member_count": 20,
+      "total_bytes": 65656,
+      "all_member_bytes_authenticated": true
+    },
+    {
+      "archive": "shared_memory_exact_cache_preservation_review",
+      "manifest_sha256": "953d4b036f904e1bfe5231ec47792546f251ef38acda566ae62e819bb53463a0",
+      "report_sha256": "fc57b2103729c20f126b4ad72ac63fec1eff3bedc99981d1b3d4da2eabab7d53",
+      "member_count": 5,
+      "total_bytes": 51447,
+      "all_member_bytes_authenticated": true
+    }
+  ],
+  "decision": "STATIC_REVIEW_ACCEPTED_FOR_FIXED_OPAQUE_DATA_CUSTODY_PURPOSE_ONLY;NO_LIVE_OPERATION_ACCEPTED",
+  "pending": [
+    "Frozen pure12 Linux CPython3.11.18 execution",
+    "Fresh actual source-only original inactive status and inventory",
+    "Root actual full plan and raw plan SHA review before preserve",
+    "Original full build/source/package/runtime/release gates unchanged"
+  ],
+  "original_native31_failure_retained": true,
+  "original_M_positive_control_pending": true,
+  "actual_cache_import_unmarshal_move": false,
+  "own_lease_or_publish": false
+}

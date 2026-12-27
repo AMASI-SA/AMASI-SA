@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-27T13:16:58.749236+00:00",
+  "state": "OFFICIAL_RESUME_STARTED;CODE_STILL_DISCONNECTED;NO_APP_MUTATION",
+  "surface": "Chrome3 original selected salla-analytics project tab766759373",
+  "observed": [
+    "Closed existing VS Code Link modal to expose Preview view Resume button",
+    "Clicked official Resume once; button became disabled Resuming...",
+    "After waiting independently, project still Resuming and Code615 showed reconnect countdown",
+    "Clicked visible Reconnect Now once; Code still Disconnected.Attempting to reconnect"
+  ],
+  "Code_terminals_or_unsaved_editor_preserved": true,
+  "cache_pair_still_in_original_place": "Last actual inventory unchanged;no move attempted",
+  "original_M_control_and_pure12_native": "NOT_EXECUTED;pending restored Code or separately reviewed isolated GitHub Linux probe",
+  "source_only_status_last_actual_UTC": "2026-12-27T12:41:38.626Z",
+  "source_only_status_last_actual_active": false,
+  "status_not_a_reservation": true,
+  "prepare_prepublish_publish_verify3_or_Mezan_acceptance_this_recovery": false,
+  "parallel": "Independent GitHub Linux ARM311.18 test-only workflow proposal under author and independent review;no push/CI trigger yet"
+}

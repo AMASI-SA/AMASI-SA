@@ -1,0 +1,198 @@
+{
+  "recorded_utc": "2026-12-27T13:00:24.672405+00:00",
+  "verdict": "QUALIFIED_STATIC_POLICY_AND_EXACT_UNTRUSTED_DATA_PRESERVATION_REVIEW_PASS_ONLY;NATIVE12_AND_FRESH_REVIEWED_PLAN_REQUIRED",
+  "material_preservation_findings_within_documented_cooperating_writer_model": [],
+  "reviewed_bytes": {
+    "preserve_exact_cache_pair.py": "2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697",
+    "test_exact_cache_preservation.py": "4a1207c0b6e124a57af0c00723db378cc33f8940bfcf518ab1c228832265980f",
+    "probe_cache_prefix.py": "1b5a43eb852a097bdf358b0cb4b5974b189f6b0f7bdcf00f18f6af096c327eef",
+    "REPORT.json": "5a47569d7e88e87106503fca4749c971c9047be8a06d775a68a47432de8767d4",
+    "MANIFEST.json": "828e041116850e4fd46c8d1fe45a0d60de9abdfb5fc55aba40b92832cbf6e485"
+  },
+  "authenticated_writer_archive": {
+    "members": 20,
+    "bytes": 65656,
+    "allhashes_match": true
+  },
+  "fixed_target": {
+    "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "TREE": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "V1_SHA": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+    "CACHE": "backend/__pycache__",
+    "CONTROL": ".amasi-f702-release-2364c618",
+    "PURPOSE": "PRESERVE_EXACT_PAIR_AS_UNTRUSTED_DATA_NOT_DERIVATION_OR_SOURCE_ACCEPTANCE",
+    "PINS": {
+      "frontend_build_identity.cpython-311.pyc": {
+        "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+        "bytes": 39622
+      },
+      "release_protocol_v5.cpython-311.pyc": {
+        "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d",
+        "bytes": 80941
+      }
+    },
+    "SOURCES": {
+      "backend/frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "backend/release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "scripts/production_release_guard.py": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    }
+  },
+  "actual_M_source_pin_independent_checks": [
+    {
+      "path": "backend/frontend_build_identity.py",
+      "M_Git_bytes_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "bytes": 27060
+    },
+    {
+      "path": "backend/release_protocol_v5.py",
+      "M_Git_bytes_sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "bytes": 60839
+    },
+    {
+      "path": "scripts/production_release_guard.py",
+      "M_Git_bytes_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "bytes": 68995
+    }
+  ],
+  "checks": [
+    {
+      "topic": "Purpose change",
+      "verdict": "PASS_STATIC_WITH_EXACT_DATA_SCOPE",
+      "reason": "Explicitly preserve fixed SHA+size pair as opaque UNTRUSTED DATA. A hash is data identity only, never evidence of derivation or executable safety. v1 refusal and native31FAIL stay intact; original source/package/runtime validators unchanged."
+    },
+    {
+      "topic": "Trusted library versus unknown payload",
+      "verdict": "PASS_STATIC",
+      "reason": "The only exec compiles a reviewed v1 .py source buffer after matching full18570SHA; __name__ prevents itsCLI. Cached data are only metadata/streamed hashes. No calls to v1gate/scan/validate_derived or import/unmarshal/exec of the cached pair. Reuse is limited to unchanged primitives; no namespace mutation."
+    },
+    {
+      "topic": "Source-only originalstatus",
+      "verdict": "PASS_STATIC_NATIVE_OBSERVATIONS_QUALIFIED",
+      "reason": "Fresh private temporary parent, nonexistent UUID prefix, argvarray sys.executable,-B,-X,pycache_prefix=... before unchanged originalscript,status. Exact exit0/typed{active:false}; prefix must remain absent. Original predicate not rewritten, global environment/services untouched. This isolates source-modulecachelookup in onechild, not a sandbox/fullruntimevalidation or productionenvironmentproof."
+    },
+    {
+      "topic": "Ordering/sourceM",
+      "verdict": "PASS_STATIC",
+      "reason": "Before /app writes: real owned root/backend/scripts, exactM/tree/branch/trackedclean, --no-optional-locks Git reads, three pinned source rawSHA/bytes and index/executablemode, then originalstatus source-only. Fullsourcepackageacceptance is not asserted."
+    },
+    {
+      "topic": "Pins/paths",
+      "verdict": "PASS_STATIC_PENDING_ACTUAL_INVENTORY",
+      "reason": "Hardcoded LinuxCPython3.11.18 CLI and two literal names/SHA/sizes39622+80941. No root/pins/allowunknown/testmode CLI. Four-scope scan refuses symlinks and loose pyc/pyo; cache exactlyone directory/two regularfiles. Owned/no022 source/cache/control checks and private session0700; samefs and hash-reviewed plan/current metadata."
+    },
+    {
+      "topic": "Move/journal/recurrence",
+      "verdict": "PASS_WITH_DOCUMENTED_WRITER_MODEL",
+      "reason": "One directoryos.rename, preflightcollision checks/write-aheadfsyncedjournal, exact before/afterstablemetadata/hash, freshsource-onlyrecheck, no delete/copyfallback/overwriteintent/rollback. Regenerated data remain and resultisnotclean. POSIXrename isnot kernelno-replace againstmalicioussameUID; powerlossdirectorydurabilitynotproven."
+    },
+    {
+      "topic": "Metadata/restoration",
+      "verdict": "PASS_STATIC",
+      "reason": "mtime/mode/uid/gid/inode/device/nlink/size/SHA are stable comparisons; atime/ctime observations only. Unknown saveddata never restored/imported without separate review; no automaticrestore; originalfullbuild/manifests/gates stillmandatory."
+    },
+    {
+      "topic": "Verification scope",
+      "verdict": "LOCAL12_PASS_ONLY_NATIVE12_PENDING",
+      "reason": "Read frozen local12P0F/E/S at exactsource/testSHA; real UUIDdata moves/negativecases/source-onlyownedpoisonfixture. No actualMCLI/gate/pins tested by those unitfixtures; nativeLinux12andactualinventory stillneeded. Reviewer ran no tests."
+    }
+  ],
+  "test_evidence": {
+    "frozen_source_local": {
+      "argv": [
+        "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_exact_cache_preservation",
+        "-p",
+        "test_exact_cache_preservation.py",
+        "-v"
+      ],
+      "finished_utc": "2026-12-27T12:51:42.767831+00:00",
+      "exit": 0,
+      "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "stderr_sha256": "af507f9a41555b91f4c3c772b127166aeae0a3479aa5b80a81fbcf047fced298",
+      "wrapper_sha256": "2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697",
+      "tests_sha256": "4a1207c0b6e124a57af0c00723db378cc33f8940bfcf518ab1c228832265980f",
+      "total": 12,
+      "passed": 12,
+      "failure_or_skip_hidden": false,
+      "actual_app_or_guard_or_cache_executed": false
+    },
+    "count": 12,
+    "passed": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "WRAPPER-LOCAL-FROZEN.stderr.log",
+    "actual_filesystem": "Real opaque-data inventory,one atomic directory rename,stablemetadata+bytes,wrongpins/unknown/collisions/changedplan refusals,partial andregeneratedcache retained",
+    "source_status_builder": "Synthetic guard/module only:existingfixturepoisoncache ignored by actual -B-X argument builder;no actualMguard executed locally",
+    "fixtures": "Owned temporary data;testcore uses syntheticSHA+size/context parameters,not a claim that productionpins/Mauth were exercised",
+    "native_Linux_pure12": "Pending parent execution/independentreview as of thisfreeze;thecode/tests are alreadyfrozen for that purpose",
+    "not_tested": "Actualappinventory/preservation/originalfullbuild/guard on actualproduction context bythisagent"
+  },
+  "root_reported_native_context": {
+    "provenance": "Root messages/originalUI observations only; not raw native-byte authentication by this reviewer",
+    "v1_linux311": {
+      "total": 31,
+      "passed": 16,
+      "errors": 15,
+      "failures": 0,
+      "skips": 0,
+      "exit": 1,
+      "log_reported_bytes": 27100,
+      "log_reported_sha256": "01a62dec8ab020b2e7a77d7236a94511a7d6fe61aafe9fce6f703393b89d06cf",
+      "state": "NOT_ACCEPTED;no baseline/cause inference"
+    },
+    "native_prefix_probe": {
+      "probe_source_SHA256": "1b5a43eb852a097bdf358b0cb4b5974b189f6b0f7bdcf00f18f6af096c327eef",
+      "reported_pass": true,
+      "stdout_reported_bytes": 1619,
+      "stdout_reported_sha256": "e73914d87b386842c095efd2ce0a7d39e2f6eed28bc6a681e5975e41c06f45e1",
+      "stderr_reported_bytes": 0
+    },
+    "original_source_only_status": {
+      "reported_exit": 0,
+      "reported_result": {
+        "active": false
+      },
+      "prefix_reported_not_created": true,
+      "root_M_tree_clean_POSIX755dirs644files_samefs_reported": true
+    },
+    "native_wrapper12_result_received_by_this_review": false,
+    "actual_unknown_pair_raw_bytes_imported_unmarshalled_or_authenticated_locally": false
+  },
+  "requirements_before_actual_operation": [
+    "Unchanged frozenwrapper/tests nativeLinuxCPython3.11.18 pure12=12PASS0F/E/S; no assumptions fromWindows",
+    "Root accepts the limited data-custody purpose; it never approves code or changesv1/nativevalidators",
+    "Fresh actualowned/realpath/mode/M/tree/clean and source-only originalinactive status must pass insideCLI before appmetadatawrites",
+    "Inventory only first; root reviews actual pairmetadata/pins/fullbefore/sourcecontext/UNTRUSTEDlabel/rawplanSHA before separatepreserve",
+    "Sameexactdata+sourcecontext beforemove, preserved old/new data on anyfailure/recurrence; no automaticrollbackorcleanup",
+    "Originalfullbuild/manifests/runtime/releaseguards remainunchanged andmustpass; ongoing311validatorrisk is not settled or waived by thiswrapper"
+  ],
+  "separation_of_authority": {
+    "fixed_data_custody_may_be_reviewed_separately_from_derivation_failure": true,
+    "no_general_unknown_pyc_acceptance": true,
+    "no_B_source_intent_guard_flags_permissions_services_orfinancial_adwrite_authority": true,
+    "no_live_or_publication_acceptance": true
+  },
+  "limits": [
+    "Prefixlookupbehaviorin3.11supportedherebyrootreportednativeprobe,notindependentnewliveexecution",
+    "Originalstatuschildisnotasandboxorfullsourcevalidator; onlyalready-reviewedMsourcepathsandcachelookupisolationareclaimed",
+    "No malicioussameUIDnamespaceprotectionoratomicRENAME_NOREPLACEclaim; cooperatingwriters/privateUUIDonly",
+    "Filefsync/journaldoesnotprovepowerlossparentdirectorydurability",
+    "Actualpair/currentPOSIXfacts/actualplan notreviewedfromrawlocalappdata",
+    "CodeandCI/sourceinputreviewsdonotresolvetheoriginal311runtimevalidatorissue"
+  ],
+  "actions": {
+    "wrapper_v1_probe_or_tests_executed_by_reviewer": 0,
+    "new_native_or_local_test_runs": 0,
+    "app_network_live_tools_provider_DB_orfinancial_calls": 0,
+    "data_moved_or_unknown_pyc_imported_or_unmarshalled": 0,
+    "source_helper_test_guard_flag_mode_service_B_intent_orcoord_changes": 0,
+    "lease_or_publish_actions": 0,
+    "new_external_review_only": true
+  }
+}

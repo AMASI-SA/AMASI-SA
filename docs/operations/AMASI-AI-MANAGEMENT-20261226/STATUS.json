@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED;CODE_RECOVERED;NATIVE_CACHE_PREDICATE_AND_LINUX31_FAILED;RUNTIME_RISK_UNRESOLVED;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "AUTHORIZED_F702_MERGED;CODE_WAKE_IN_PROGRESS_DISCONNECTED;NATIVE31_FAILURE_RETAINED;OPAQUE_STATIC_REVIEW_ONLY;NO_OWN_LEASE_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Review frozen exact-pair data-preservation wrapper and its native tests separately. Resolve original311 runtime risk before publishing; original full build/manifests/native release gates remain unchanged.",
+  "next_safe_action": "Recover Code;run unchanged frozen original M positive-control and opaque pure12 in Linux311.18;separate GitHub-only CI proposal being reviewed. No live cache move before native12 and actual reviewed plan. All original build/runtime/release gates remain mandatory.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2762,12 +2762,12 @@
     "actual_session_tool_metadata_document": "B-F702-SESSION-TOOL-METADATA-PREPARED.json",
     "adapter_rehearsal_document": "B-F702-ADAPTER-REHEARSAL-STARTED.json",
     "adapter_rehearsal_started": true,
-    "Code_access": "RECOVERED_AND_NATIVE_PWD_M_TREE_CLEAN_OBSERVED",
+    "Code_access": "DISCONNECTED;OFFICIAL_RESUME_STARTED_STILL_RESUMING",
     "adapter_rehearsal_failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json",
     "adapter_rehearsal_result": "FAIL_BYTECODE_PACKAGE_PRECONDITION",
     "independent_M_artifact_review": "B-F702-CONTINUATION-REVIEWS/MERGE-ARTIFACT-REVIEW.json",
     "bytecode_preparation": "B-F702-BYTECODE-PREPARATION-PENDING.json",
-    "latest_Code_recovery_document": "B-F702-CODE-RESUME-FAILED-BEFORE-PREPARATION.json",
+    "latest_Code_recovery_document": "B-F702-CODE-WAKE-IN-PROGRESS-20261227.json",
     "bytecode_helper": {
       "document": "B-F702-BYTECODE-HELPER/CONTINUATION.md",
       "helper_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
@@ -2780,7 +2780,10 @@
     },
     "latest_native_preparation_document": "B-F702-NATIVE-LINUX-FAILURE/REPORT.json",
     "native_source_only_status": "B-F702-OPAQUE-PRESERVATION/NATIVE-PROBE-AND-STATUS-ROOT-RECEIPT.json",
-    "last_original_status_active": false
+    "last_original_status_active": false,
+    "opaque_data_preservation_review": "B-F702-OPAQUE-PRESERVATION/ROOT-PRESERVATION-REVIEW-RECEIPT.json",
+    "opaque_data_preservation_native12_passed": false,
+    "original_M_py311_positive_control": "PENDING;frozen175511;not established by helper31FAIL"
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
