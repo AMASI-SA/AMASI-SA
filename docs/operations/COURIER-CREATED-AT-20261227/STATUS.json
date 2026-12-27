@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "Source47bb fully verified; exact intent-only Bc92 pushed and reviewed-pair CI is running. No/app,lease,publish,date or money change. Separate publication authorization remains required.",
+  "state": "SOURCE AND REVIEWED PACKAGE VERIFIED: frozen A47/Bc92 all31 checks SUCCESS/6 conditional SKIP, both actual adapter rehearsals verified. Awaiting separate owner authorization for merge/publication. No Production change.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -32,8 +32,8 @@
   "financial_write": false,
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
-  "verification_state": "Current source:33 focused passed;291 Salla projection cases including28creation/1realMongo persistence,zero skips/failures. Source readiness passed; independent Git-object manifests match1756backend/372control files. Broader CI pending.",
-  "next_safe_action": "Monitor PR2592 exact Bc92 including both actual clean-clone adapter rehearsals. Do not rebase/squash A47/Bc92. After green record receipts and request separate publication authorization; no/app mutation,prepare or publish before it.",
+  "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
+  "next_safe_action": "Request owner authorization to merge/publish this exact reviewed repair. After approval recheck fresh origin and official/app inactive status, preserve files, follow actual configured rehearsal then prepare/prepublish/single publish/officialverify3/statusfalse. Never rebase/squash frozenA/B. No date backfill/recalculation/financial write in this scope.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -107,13 +107,15 @@
       "no_lease_created": true
     },
     "intent_b_created": true,
-    "rehearsal_started": false,
     "holds": [
-      "B exact-head CI and clean-clone adapter rehearsals pending",
-      "New publication not separately authorized"
+      "Separate owner authorization for merge and publication",
+      "Fresh official status and actual shared-workspace preservation/rehearsal after authorization"
     ],
     "app_changed": false,
-    "lease_created": false
+    "lease_created": false,
+    "ci_rehearsals_complete": true,
+    "cloud_configured_adapter_rehearsal_started": false,
+    "publication_authorization_received": false
   },
   "source_candidate_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2592",
@@ -190,12 +192,128 @@
     "publication_started": false
   },
   "reviewed_pair_ci": {
-    "state": "running",
+    "state": "success",
     "deployment_sha": "c92ceec83084567dc315876d29dd52204d1c1919",
     "readiness_run": 52149508202,
     "g47_run": 52149508005,
     "operational_run": 52149507965,
     "stock_run": 52149508106,
-    "actual_clean_clone_adapter_rehearsals_required": true
-  }
+    "actual_clean_clone_adapter_rehearsals_required": true,
+    "checks_success": 31,
+    "checks_skipped": 6,
+    "adapter_jobs": [
+      {
+        "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52149508202/job/161258096643",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52149508202/job/161258096657",
+        "result": "SUCCESS"
+      }
+    ],
+    "whole_ci_complete": true
+  },
+  "reviewed_pair_operational_evidence": {
+    "run": 52149507965,
+    "attempt": 1,
+    "deployment_sha": "c92ceec83084567dc315876d29dd52204d1c1919",
+    "source_a": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "artifact_id": 17992363742,
+    "xml": {
+      "operational-backend.xml": {
+        "executed": 9641,
+        "failures_errors_skips": 0,
+        "sha256": "bde5a5e1bad34a92f8fc50879b6f7374326911c9f8e3d862d1091db56ebf3eb6"
+      },
+      "operational-demand-read.xml": {
+        "executed": 115,
+        "failures_errors_skips": 0,
+        "sha256": "04ea6152c6881da383a52a281ff21f2b4b7ebc977e868e4979acf4abfc85baf3"
+      }
+    },
+    "backend_passed": 9641,
+    "backend_subtests": 151,
+    "backend_seconds": 1031.86,
+    "demand_passed": 115,
+    "demand_seconds": 56.39,
+    "shipping_passed": 16,
+    "shipping_subtests": 18
+  },
+  "reviewed_pair_salla_evidence": {
+    "run": 52149508005,
+    "deployment_sha": "c92ceec83084567dc315876d29dd52204d1c1919",
+    "artifact_id": 17992515143,
+    "executed": 291,
+    "creation_cases": 28,
+    "real_mongo_creation_cases": 1,
+    "failures_errors_skips": 0,
+    "xml_sha256": "ad14b8728925cde8a8b6afd0bc3cd507d12a207a0f503f08051f33e080ce32bb"
+  },
+  "reviewed_pair_package_evidence": {
+    "hosts": [
+      {
+        "host": "20.20.2",
+        "generated_artifact_id": 17992059487,
+        "tar_sha256": "84e38b26b7bcfb2fe0a3643a3938d7723287cc253ee383c0b0cf07db573d0612",
+        "outputs": {
+          "build-meta.json": "a8032055d9460028e1839e4274aace5703e77217c847a55815c649bd6363350d",
+          "reproducible-build.json": "0950b3cc6b5c3a10e96310deb839d6e1e07ff328074c27152c3563114c60299b",
+          "release_identity.json": "a0c323b257a951f1b8c6cf8d7edee2c5846d60d11a583a4bb0e10a5183114bca",
+          "release-intent-v5.json": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d"
+        },
+        "package_boundaries_match": true,
+        "identity_and_proof_match_reviewed_intent": true
+      },
+      {
+        "host": "24.19.0",
+        "generated_artifact_id": 17991089674,
+        "tar_sha256": "00271009e716ce66125a0c4016fd0191b4e50976e30d9552365bf7164a685f6a",
+        "outputs": {
+          "build-meta.json": "a8032055d9460028e1839e4274aace5703e77217c847a55815c649bd6363350d",
+          "reproducible-build.json": "0950b3cc6b5c3a10e96310deb839d6e1e07ff328074c27152c3563114c60299b",
+          "release_identity.json": "a0c323b257a951f1b8c6cf8d7edee2c5846d60d11a583a4bb0e10a5183114bca",
+          "release-intent-v5.json": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d"
+        },
+        "package_boundaries_match": true,
+        "identity_and_proof_match_reviewed_intent": true
+      }
+    ],
+    "identical_json_outputs": true,
+    "source_a": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "deployment_b": "c92ceec83084567dc315876d29dd52204d1c1919",
+    "production_changed": false
+  },
+  "reviewed_pair_boundary_evidence": {
+    "run": 52149508202,
+    "source_a": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "deployment_b": "c92ceec83084567dc315876d29dd52204d1c1919",
+    "hosts": [
+      {
+        "host": "20.20.2",
+        "host_node": "v20.20.2",
+        "host_yarn": "1.22.22",
+        "backend_no_git_or_frontend_verified": true,
+        "frontend_metadata_json_contract_verified": true,
+        "boundary_sha256": "7b684b65c52c960e397e8abee36e8eb4090f0ff96037392972cf5b4c2350f5c6",
+        "backend_package_tree_sha256": "6a0a98f2c57fdc2d27fb0bfacd1abfd37628ca0fac27226ea57e930a0025eb5e",
+        "frontend_package_tree_sha256": "9653504aa87d06740c7552721a6ae8eec9a27608e69b3bff95dbfa936f4eb420",
+        "frontend_artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6"
+      },
+      {
+        "host": "24.19.0",
+        "host_node": "v24.19.0",
+        "host_yarn": "1.22.22",
+        "backend_no_git_or_frontend_verified": true,
+        "frontend_metadata_json_contract_verified": true,
+        "boundary_sha256": "7b684b65c52c960e397e8abee36e8eb4090f0ff96037392972cf5b4c2350f5c6",
+        "backend_package_tree_sha256": "6a0a98f2c57fdc2d27fb0bfacd1abfd37628ca0fac27226ea57e930a0025eb5e",
+        "frontend_package_tree_sha256": "9653504aa87d06740c7552721a6ae8eec9a27608e69b3bff95dbfa936f4eb420",
+        "frontend_artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6"
+      }
+    ],
+    "production_changed": false
+  },
+  "artifact_format_note": "Generated-output ZIP contains tar.gz plus its checksum, not direct JSON. Reviewed reproducibility adds proof_file to raw proof: compare raw fields and descriptor SHA. Four JSON outputs and package trees match across hosts; tar encoding checksums differ and both are verified."
 }
