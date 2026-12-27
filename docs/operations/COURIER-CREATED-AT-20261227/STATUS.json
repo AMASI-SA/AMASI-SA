@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "PLATFORM_FINAL_GREEN_FINISHED: new version8fe5a1e; full official verification next, financial acceptance OPEN.",
+  "state": "FULL_OFFICIAL_VERIFIER_RUNNING: PID107332/parent107330, exact owned A47/M8454/RGc8af; no timeout/cut.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "Same e6c450aa-bfc1-50fe-9425-5d2a2065a68d changed from Started to GREEN Deployment finished Dec27,10:38PM Riyadh. New current published version8fe5a1e, predecessor011b98b now previous. Exact observed wording is Deployment finished, not an invented literal Succeeded; current platform UI did not expose that literal. Available current-version ViewLogs loaded100runtime entries/Error0/Warning0; no Cloud adapter command marker observed in displayed scope, no complete CloudBuild argv/transcript claimed. One final click only; own A47/M8454/RGc8af lease retained, full official verifier not yet launched.",
+  "deploy_state": "Platform exact newer final GREEN finished22:38Riyadh/current8fe5a1e/e6c, wording preserved (literal Succeeded not shown). Actual original official verify launched19:42:01.789622Z PID107332, parent107330, own Code5 Terminal6. Fresh official status asserted active/exact actor/M8454/RGc8af before launch. No global timeout. Parent waits naturally then saves full receipt/stderr/hash, runs status ONLY after child exits, and writes completion. Marker official-verify-running.json under own preserved baseline directory; full official-verify-full.json and official-verify-completed.json pending. No concurrent guard, abort, repeat publish, app or financial work.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Run original python -B scripts/production_release_guard.py verify --url https://mezansalla.com ONCE on this exact owned lease, no global timeout/cut or concurrent guard. Save running PID marker, complete stdout/stderr/exit/hash then actual official status. Require all3 exact A47/M8454/RGc8af and flags/JSON/MIME before release proof. Do not claim literal UI Succeeded wording or accepted balances/PDF; no source or financial work.",
+  "next_safe_action": "Leave PID107332/parent107330 and Terminal6 untouched. Monitor running/complete marker or process IO from own idle Terminal3 ONLY; no concurrent guard/status while verifier runs. On natural exit read full stdout/summary, all3 exact identity/flags/JSON MIME and actual post-verify inactive status. Preserve final evidence in both STATUS/owned ledger. No accepted financial balance or PDF inferred.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -570,7 +570,26 @@
         "official_verification_started": false
       },
       "recorded_at_utc": "2026-12-27T19:40:55.274536+00:00"
+    },
+    {
+      "phase": "official-verify-running",
+      "state": "FULL_OFFICIAL_VERIFIER_RUNNING: PID107332/parent107330, exact owned A47/M8454/RGc8af; no timeout/cut.",
+      "summary": "Platform exact newer final GREEN finished22:38Riyadh/current8fe5a1e/e6c, wording preserved (literal Succeeded not shown). Actual original official verify launched19:42:01.789622Z PID107332, parent107330, own Code5 Terminal6. Fresh official status asserted active/exact actor/M8454/RGc8af before launch. No global timeout. Parent waits naturally then saves full receipt/stderr/hash, runs status ONLY after child exits, and writes completion. Marker official-verify-running.json under own preserved baseline directory; full official-verify-full.json and official-verify-completed.json pending. No concurrent guard, abort, repeat publish, app or financial work.",
+      "next": "Leave PID107332/parent107330 and Terminal6 untouched. Monitor running/complete marker or process IO from own idle Terminal3 ONLY; no concurrent guard/status while verifier runs. On natural exit read full stdout/summary, all3 exact identity/flags/JSON MIME and actual post-verify inactive status. Preserve final evidence in both STATUS/owned ledger. No accepted financial balance or PDF inferred.",
+      "live_state": "New platform8fe5a1e/e6c GREEN finished. Official matching verify3/inactive PENDING; literal UI Succeeded label not exposed. Own lease in use by original verifier. No financial/backfill/recalculation/sending write.",
+      "details": {
+        "verify_pid": 107332,
+        "parent_pid": 107330,
+        "started_at": "2026-12-27T19:42:01.789622+00:00",
+        "running_marker": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01/official-verify-running.json",
+        "full_receipt": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01/official-verify-full.json",
+        "completion_receipt": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01/official-verify-completed.json",
+        "global_cut_timeout": false,
+        "concurrent_guard_started": false,
+        "verification_completed": false
+      },
+      "recorded_at_utc": "2026-12-27T19:42:29.287574+00:00"
     }
   ],
-  "latest_publication_phase": "platform-finished"
+  "latest_publication_phase": "official-verify-running"
 }

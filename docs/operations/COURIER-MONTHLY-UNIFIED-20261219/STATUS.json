@@ -1041,9 +1041,28 @@
             "official_verification_started": false
           },
           "recorded_at_utc": "2026-12-27T19:40:55.274536+00:00"
+        },
+        {
+          "phase": "official-verify-running",
+          "state": "FULL_OFFICIAL_VERIFIER_RUNNING: PID107332/parent107330, exact owned A47/M8454/RGc8af; no timeout/cut.",
+          "summary": "Platform exact newer final GREEN finished22:38Riyadh/current8fe5a1e/e6c, wording preserved (literal Succeeded not shown). Actual original official verify launched19:42:01.789622Z PID107332, parent107330, own Code5 Terminal6. Fresh official status asserted active/exact actor/M8454/RGc8af before launch. No global timeout. Parent waits naturally then saves full receipt/stderr/hash, runs status ONLY after child exits, and writes completion. Marker official-verify-running.json under own preserved baseline directory; full official-verify-full.json and official-verify-completed.json pending. No concurrent guard, abort, repeat publish, app or financial work.",
+          "next": "Leave PID107332/parent107330 and Terminal6 untouched. Monitor running/complete marker or process IO from own idle Terminal3 ONLY; no concurrent guard/status while verifier runs. On natural exit read full stdout/summary, all3 exact identity/flags/JSON MIME and actual post-verify inactive status. Preserve final evidence in both STATUS/owned ledger. No accepted financial balance or PDF inferred.",
+          "live_state": "New platform8fe5a1e/e6c GREEN finished. Official matching verify3/inactive PENDING; literal UI Succeeded label not exposed. Own lease in use by original verifier. No financial/backfill/recalculation/sending write.",
+          "details": {
+            "verify_pid": 107332,
+            "parent_pid": 107330,
+            "started_at": "2026-12-27T19:42:01.789622+00:00",
+            "running_marker": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01/official-verify-running.json",
+            "full_receipt": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01/official-verify-full.json",
+            "completion_receipt": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01/official-verify-completed.json",
+            "global_cut_timeout": false,
+            "concurrent_guard_started": false,
+            "verification_completed": false
+          },
+          "recorded_at_utc": "2026-12-27T19:42:29.287574+00:00"
         }
       ],
-      "latest_publication_phase": "platform-finished"
+      "latest_publication_phase": "official-verify-running"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
