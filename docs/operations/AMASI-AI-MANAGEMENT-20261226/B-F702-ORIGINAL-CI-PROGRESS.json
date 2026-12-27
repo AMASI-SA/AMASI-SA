@@ -1,0 +1,177 @@
+{
+  "recorded_utc": "2026-12-27T05:39:25.595496+00:00",
+  "state": "FROZEN_B_F702;22_NEW_ORIGINAL_WORKFLOWS_RUNNING;NO_RELEASE_ACCEPTANCE",
+  "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+  "B_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "production_base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "synthetic_merge": "1bdd672c43ba54ab9b6f2360dfb95f552fca7043",
+  "workflows": [
+    {
+      "id": 52063784623,
+      "name": "Mezan MCP Gateway security tests",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784628,
+      "name": "AMASI AI management contracts",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784631,
+      "name": "MZ2 advertising V2 native accounting",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784632,
+      "name": "Snapchat MCP native management",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784633,
+      "name": "Snapchat Reporting V2 Shadow",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784639,
+      "name": "Operational Stock Eligibility",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784644,
+      "name": "G47 Focused Integration",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784645,
+      "name": "Security Gate",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784646,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784648,
+      "name": "CodeQL",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784650,
+      "name": "Mezan Release Readiness",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784651,
+      "name": "Production TikTok Native Hierarchy",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784653,
+      "name": "TikTok Creator Release Candidate",
+      "attempt": 1,
+      "status_asof_initial": "completed",
+      "conclusion_asof_initial": "skipped"
+    },
+    {
+      "id": 52063784654,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784673,
+      "name": "Snapchat Direct Active Publication",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784676,
+      "name": "MZ2 Employee Salary and Password",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784680,
+      "name": "Mobile Order Tracking",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784685,
+      "name": "Qoyod Payment Freshness",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784689,
+      "name": "Snapchat Settings Management V2",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784690,
+      "name": "Operational Balance Web",
+      "attempt": 1,
+      "status_asof_initial": "queued",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784699,
+      "name": "Review Completion Resumable",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    },
+    {
+      "id": 52063784715,
+      "name": "Snapchat Integrations V2",
+      "attempt": 1,
+      "status_asof_initial": "in_progress",
+      "conclusion_asof_initial": null
+    }
+  ],
+  "owners": {
+    "release_checks": 8,
+    "accounting_map": 9,
+    "shared_memory": 3,
+    "root": 2
+  },
+  "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-f70296a-20261227",
+  "B_CI_complete": false,
+  "source_A_compatibility_or_old_B708_not_a_rehearsal_for_this_B": true,
+  "new_lease_or_production_action": false
+}

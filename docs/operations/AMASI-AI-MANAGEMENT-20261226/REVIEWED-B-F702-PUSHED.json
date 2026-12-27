@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-12-27T05:36:16.382955+00:00",
+  "state": "REVIEWED_INTENT_ONLY_B_PUSHED;FRESH_ORIGINAL_B_CI_RUNNING",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+  "production_base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+  "B_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "sole_parent": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "branch": "codex/amasi-ai-native-finance-release-20261227",
+  "changed_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "candidate_artifact": 17955943558,
+  "intent_raw_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+  "intent_raw_bytes": 1788847,
+  "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+  "accepted_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-46-source-review-20261227\\accounting_map\\REPORT.json",
+    "sha256": "57f13a0780befd48d04253b49ef1e75d1e7e2853b9d4be0273de85c5d0a72d8a"
+  },
+  "native_verify_release_intent_git_at_actual_HEAD_default_REPO_ROOT": "PASS",
+  "native_manifests": {
+    "backend_runtime_source": {
+      "file_count": 1756,
+      "manifest_sha256": "166488699fdaa51030c4ff4afefc9af21206d7da485a2ac6d9f15192ffa58f30"
+    },
+    "release_control_source": {
+      "file_count": 372,
+      "manifest_sha256": "195186c055986aac5aa0b799ddd49ac4465d13e39df7b3a795a78ddd224aca15"
+    }
+  },
+  "source_CI": {
+    "checks": {
+      "success": 39,
+      "skipped": 7
+    },
+    "workflows": 22,
+    "attempt": 1
+  },
+  "Windows_filesystem_POSIX_validation_or_override": false,
+  "Linux_B_loader_Host20_24_Gitless_packages_JSON_MIME": "Required on new original B CI;source-A compatibility is not this proof",
+  "B_CI_complete": false,
+  "new_lease_production_merge_or_publish": false,
+  "pushed": true,
+  "clean": true,
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "draft": true,
+  "maintainer_can_modify": false,
+  "synthetic_merge": "1bdd672c43ba54ab9b6f2360dfb95f552fca7043",
+  "P_to_B_changed_paths": 35,
+  "native_proof": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-46-20261227\\root\\REVIEWED-B-NATIVE-GIT.json",
+    "sha256": "1715374dbec1118a2ce97712fad28c7fb5f929fc5fc26daf0137780d08d9729f"
+  },
+  "frozen_creation_evidence": {
+    "manifest": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-46-20261227\\root\\MANIFEST.json",
+    "manifest_sha256": "d170cca7adf39616ad1a4ae23a7798699415782dc6135137b665c49d68ba11b5",
+    "members": 11,
+    "bytes": 306819
+  },
+  "B_CI_document": "B-F702-ORIGINAL-CI-PROGRESS.json",
+  "original_B_CI_required": "Actual B Linux reviewed=true/full loader/both Host20+24 clean-clone/Gitless/package/exactJSON-MIME plus all other original workflows;no A46/B708/b48 result or artifact reuse",
+  "source_A_PR2583_B708_R11_or_production_changed": false
+}
