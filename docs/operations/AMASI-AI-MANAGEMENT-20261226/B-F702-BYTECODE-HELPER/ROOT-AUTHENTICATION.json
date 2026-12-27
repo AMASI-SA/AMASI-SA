@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-12-27T12:05:43.504116+00:00",
+  "state": "FROZEN_HELPER_AUTHENTICATED;NO_NATIVE_EXECUTION_OR_MOVE",
+  "members": 169,
+  "bytes": 318210,
+  "all_members_verified": true,
+  "helper_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+  "test_sha256": "0f4b63729fb45632e46d7a06931b11c5bf31e736233450f23f2b2d095ca3fa70",
+  "report_sha256": "e8917de64b3b89fbc279188b1d0e523e8229752393125971ce22cbe930d3464f",
+  "manifest_sha256": "68a6c5bbc80dfdd236f022e6d7494325d1257cfb6384ab4b00abb085e5204d85",
+  "root_review": "Complete initial helper/tests and final delta read; narrow two-file move with no deletion, exact Git bytes/mode/source derivation, original inactive status, journal, cache-only outcome; no release acceptance",
+  "Windows_evidence": {
+    "total": 31,
+    "passed": 27,
+    "failed": 0,
+    "errors": 4,
+    "skipped": 0,
+    "errors_are": "WinError1314 while creating symlinks before rejection assertions"
+  },
+  "Linux_CPython311_pure31": "NOT_EXECUTED;CODE_UNAVAILABLE",
+  "native_preflight_required": "Read-only lstat root/backend/cache/two.py/two.pyc/CONTROL, ownership/modes/symlinks/free space; no inferred native properties from Windows",
+  "actual_payloads_derived": null,
+  "native_inventory_or_move_performed": false,
+  "original_rehearsal2_started": false,
+  "own_lease_or_publish": false,
+  "next": "Independent final review, actual LinuxCPython311 pure31 with0F/E/S, then reviewed native inventory plan before any quarantine; original build/full manifests and release gates remain mandatory."
+}

@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Recover the same Code workspace, then refresh original native status and exactM/tree/clean source. Review final helper/nativeLinux tests and new full inventory before any narrow preservation. Retain the original failed rehearsal and run any second original build with new log/exit paths. No lease or publish from a failed rehearsal or unavailable native state.",
+  "next_safe_action": "Restore the same Code workspace; apply the frozen helper continuation only after actual POSIX/CPython311 tests and root-reviewed live inventory. No native status,move,rehearsal2,lease,publish or ChatGPT acceptance is currently established. Parallel exact283 original source CI and independent byte/final reviews continue without production changes.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2697,7 +2697,7 @@
         "financial_app_and_lease_untouched_by_R11": true,
         "old_CI_not_transferred_as_current_proof": true
       },
-      "own_original_CI_state": "AUTOMATIC_CI_PENDING_COLLECTION;NO_PASS_YET_CLAIMED",
+      "own_original_CI_state": "WIP_17WORKFLOWS_14SUCCESS_1CONDITIONALSKIP_2RUNNING;ROOT_API_SNAPSHOT_NOT_FINAL_ACCEPTANCE",
       "open_qualifications": [
         "PERF-1 historical7f3 cold2066.40ms against unchanged<2000msgoal; cause inconclusive; no new283measurement",
         "Prior newGoogle30case skips in2contexts retain qualification; new283CI must independently establish outcomes",
@@ -2705,7 +2705,9 @@
       ],
       "B_created": false,
       "production_merge_or_publish_authorized_by_this_document": false,
-      "next": "Collect exact283 original source CI, actual checkouts/logs/artifacts and cohorts; do not delay financial M publication or reuse oldcandidate."
+      "next": "Collect exact283 original source CI, actual checkouts/logs/artifacts and cohorts; do not delay financial M publication or reuse oldcandidate.",
+      "root_original_CI_snapshot": "R11-283-ROOT-WIP-0.json",
+      "root_check_snapshot": "R11-283-ROOT-WIP-1.json"
     }
   },
   "followup_reviewed_B": {
@@ -2764,7 +2766,16 @@
     "adapter_rehearsal_result": "FAIL_BYTECODE_PACKAGE_PRECONDITION",
     "independent_M_artifact_review": "B-F702-CONTINUATION-REVIEWS/MERGE-ARTIFACT-REVIEW.json",
     "bytecode_preparation": "B-F702-BYTECODE-PREPARATION-PENDING.json",
-    "latest_Code_recovery_document": "B-F702-CODE-RESUME-FAILED-BEFORE-PREPARATION.json"
+    "latest_Code_recovery_document": "B-F702-CODE-RESUME-FAILED-BEFORE-PREPARATION.json",
+    "bytecode_helper": {
+      "document": "B-F702-BYTECODE-HELPER/CONTINUATION.md",
+      "helper_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+      "root_authentication": "B-F702-BYTECODE-HELPER/ROOT-AUTHENTICATION.json",
+      "independent_review": "B-F702-BYTECODE-HELPER/INDEPENDENT-REVIEW-ROOT-RECEIPT.json",
+      "native_CPython311_31_passed": false,
+      "actual_payload_classification": null,
+      "move_or_rehearsal2_performed": false
+    }
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",

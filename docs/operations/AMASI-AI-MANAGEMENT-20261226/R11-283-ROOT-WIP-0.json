@@ -1,0 +1,110 @@
+{
+  "observed_utc": "2026-12-27T12:05:20.451Z",
+  "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "kind": "original-pull-request-workflows",
+  "total": 17,
+  "rows": [
+    {
+      "id": 52104306327,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306395,
+      "name": "TikTok Creator Release Candidate",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52104306368,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306513,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306317,
+      "name": "Google credential refresh CAS",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306294,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306325,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306290,
+      "name": "Operational Balance Web",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52104306287,
+      "name": "Production TikTok Native Hierarchy",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306365,
+      "name": "Operational Stock Eligibility",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 52104306301,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306410,
+      "name": "Mezan Release Readiness",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306321,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306318,
+      "name": "Security Gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306472,
+      "name": "AMASI AI management contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306383,
+      "name": "G47 Focused Integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52104306320,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

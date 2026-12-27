@@ -1,0 +1,294 @@
+[
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-2cc6a0d8073c44399f9b97622ef5bf46",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-2cc6a0d8073c44399f9b97622ef5bf46\\.amasi-f702-release-2364c618\\bytecode-7ca0cbd4373244d0b649ae73993569bd\\plan.json",
+    "plan_sha256": "5bab7ac76cdadac3d075b53255d9264fed6319a350e9479a74cbeceb3167dadb"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-ee9ca476a63a46e0a24d6b2ba8ab195f",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-ee9ca476a63a46e0a24d6b2ba8ab195f\\.amasi-f702-release-2364c618\\bytecode-01b8b101ce644988901aecdab7de921e\\plan.json",
+    "plan_sha256": "e0e65031b4845ad372384628e3836bdc27d528fd332ca4092abcf1d310368d9f"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-c830e82d18da4156a30e3d8f928fc62f",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-c830e82d18da4156a30e3d8f928fc62f\\.amasi-f702-release-2364c618\\bytecode-c43cf0dea7a342da9fe043005b6414aa\\plan.json",
+    "plan_sha256": "5860eeab55b67dd2f1c25c47d0c3f2623d22f869a7c677b06ef943aba6afdc0e"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-649f0e54ca5c4940ac4e7ada5402f3c7",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-649f0e54ca5c4940ac4e7ada5402f3c7\\.amasi-f702-release-2364c618\\bytecode-9470be2145b84210aff85a42bfd2706e\\plan.json",
+    "plan_sha256": "af18691bb9f3720df44ee44e6d49f41e95f83a63efc0431e68d508e37ec71af0",
+    "after": {
+      "automatic_rollback": false,
+      "destination_exists": true,
+      "error": "owned synthetic verification failure",
+      "error_type": "OSError",
+      "moved": true,
+      "outcome": "PARTIAL_FAILURE_PRESERVED",
+      "source_cache_recreated": false,
+      "source_exists": false
+    },
+    "journal_sha256": "20ee5516dce8585a12e39b6cb89474584897d2a4ccd2a19dc0923552fa910227"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-5bed2979819d4d98ac74410d28ef5915",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-5bed2979819d4d98ac74410d28ef5915\\.amasi-f702-release-2364c618\\bytecode-932403f362c44bbdbb82a96c923cbffb\\plan.json",
+    "plan_sha256": "4c80f0c853231ed2cf15f2ef3248b56bbf6f8ee6b6804efdd0943c4733901032",
+    "after": {
+      "automatic_rollback": false,
+      "destination_exists": false,
+      "error": "owned synthetic rename failure",
+      "error_type": "OSError",
+      "moved": false,
+      "outcome": "PARTIAL_FAILURE_PRESERVED",
+      "source_cache_recreated": false,
+      "source_exists": true
+    },
+    "journal_sha256": "4ab56903979c4e570df03560bd3385920bc456dce9eba5bb65acb1cbaa39664b"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-5b76c115de9545e98183f64622ab8864",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-5b76c115de9545e98183f64622ab8864\\.amasi-f702-release-2364c618\\bytecode-d6143be83b96444f935bc7d3d7c55414\\plan.json",
+    "plan_sha256": "4e7325a0a7bfc35842f60dcfd5989bcfb912a4aa629e2bf8afa5da231950d7c0",
+    "after": {
+      "automatic_rollback": false,
+      "destination_exists": true,
+      "error": "owned fixture gate changed",
+      "error_type": "Refusal",
+      "moved": true,
+      "outcome": "PARTIAL_FAILURE_PRESERVED",
+      "source_cache_recreated": false,
+      "source_exists": false
+    },
+    "journal_sha256": "b21de87eaba305e9fcfdd508ff0f822c6263b3354b42b9c4e950ed63e1b4e07f"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-7459bae11df54399a90deba5672bb8df",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-7459bae11df54399a90deba5672bb8df\\.amasi-f702-release-2364c618\\bytecode-927d422a809c41268c6e78bfb0f273b3\\plan.json",
+    "plan_sha256": "f3f8edba5a899c780cb6ff2e1e8c0e3f0422c4edfb0ebf325c4cf065dff57753"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-1fe96eb0593748c2a1551ffe6e38e5f9",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-1fe96eb0593748c2a1551ffe6e38e5f9\\.amasi-f702-release-2364c618\\bytecode-71861a3aed6045b2ae44a27ad5c3a6a6\\plan.json",
+    "plan_sha256": "13aa2ba8c307b4e4867860584439d9e4544e5adbf5edba1331b6d66a24376620",
+    "after": {
+      "after": {
+        "directory": {
+          "device": 5808130791470797456,
+          "gid": 0,
+          "inode": 562949957966208,
+          "mode": 511,
+          "mtime_ns": 1798372814754805200,
+          "nlink": 1,
+          "size": 4096,
+          "uid": 0
+        },
+        "files": {
+          "frontend_build_identity.cpython-313.pyc": {
+            "device": 5808130791470797456,
+            "gid": 0,
+            "inode": 562949957966209,
+            "mode": 438,
+            "mtime_ns": 1700000000000000100,
+            "nlink": 1,
+            "sha256": "24cedb471bda572f82fdc05eb33204134e356232dcb0ec604ecdefe4fe34fbcf",
+            "size": 225,
+            "uid": 0
+          },
+          "release_protocol_v5.cpython-313.pyc": {
+            "device": 5808130791470797456,
+            "gid": 0,
+            "inode": 562949957966210,
+            "mode": 438,
+            "mtime_ns": 1700000000000000100,
+            "nlink": 1,
+            "sha256": "2d2cbe1c40f1e3335b1531a91bc696b1cff2b66241a5ebf973f43ea1b376b86c",
+            "size": 221,
+            "uid": 0
+          }
+        }
+      },
+      "atime_ctime_observations_after_validation": {
+        "directory": {
+          "atime_ns": 1798372814793452700,
+          "ctime_ns": 1798372814748804200
+        },
+        "files": {
+          "frontend_build_identity.cpython-313.pyc": {
+            "atime_ns": 1798372814793452700,
+            "ctime_ns": 1798372814749804600
+          },
+          "release_protocol_v5.cpython-313.pyc": {
+            "atime_ns": 1798372814794453900,
+            "ctime_ns": 1798372814752803600
+          }
+        }
+      },
+      "atime_ctime_preservation_claim": false,
+      "cache_scan_clean": true,
+      "destination": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-1fe96eb0593748c2a1551ffe6e38e5f9\\.amasi-f702-release-2364c618\\bytecode-71861a3aed6045b2ae44a27ad5c3a6a6\\saved-cache",
+      "full_source_package_acceptance": "not assessed; original yarn build/full manifests still required",
+      "moved": true,
+      "outcome": "SAVED_AND_CACHE_SCAN_CLEAN",
+      "source_cache_recreated": false,
+      "stable_metadata_and_hashes_preserved": true
+    },
+    "journal_sha256": "1d239dd571c209f83a8f73af429ec9f7488e900f9744dc1bdeec0dc4ff96334b"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-c287d84303274ff3ba75a7b85bd9590e",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-c287d84303274ff3ba75a7b85bd9590e\\.amasi-f702-release-2364c618\\bytecode-8e2a1a8a569e429e9c3c1743a5220fa3\\plan.json",
+    "plan_sha256": "ecb06981c7c2277e5b40f69cd24133076fb1f926424ca6148710b65012a33f24"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-3619a61a3a3e472ca0736b9eba6e2fd6",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-3619a61a3a3e472ca0736b9eba6e2fd6\\.amasi-f702-release-2364c618\\bytecode-74d4c8f86d2244d88dadcfaa03d8fabf\\plan.json",
+    "plan_sha256": "030730887ae3e15980ec46e3f8b5608a9651a659f403aa38251120b43903c130"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-d75b25c574fc4582b31e8829888c436c",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-d75b25c574fc4582b31e8829888c436c\\.amasi-f702-release-2364c618\\bytecode-6395db447a474bacaed869f1b2e47f24\\plan.json",
+    "plan_sha256": "0171247f364e0db409c704b4c5b02fad90a26cf166bd7a6da4113f1b71822e3e",
+    "after": {
+      "after": {
+        "directory": {
+          "device": 5808130791470797456,
+          "gid": 0,
+          "inode": 562949957966285,
+          "mode": 511,
+          "mtime_ns": 1798372814906340300,
+          "nlink": 1,
+          "size": 4096,
+          "uid": 0
+        },
+        "files": {
+          "frontend_build_identity.cpython-313.pyc": {
+            "device": 5808130791470797456,
+            "gid": 0,
+            "inode": 562949957966286,
+            "mode": 438,
+            "mtime_ns": 1700000000000000100,
+            "nlink": 1,
+            "sha256": "7d74daab0ba6c9b2eb6ff82bcba1c60b0b594883d9fff03235231195e6cea4e1",
+            "size": 225,
+            "uid": 0
+          },
+          "release_protocol_v5.cpython-313.pyc": {
+            "device": 5808130791470797456,
+            "gid": 0,
+            "inode": 562949957966287,
+            "mode": 438,
+            "mtime_ns": 1700000000000000100,
+            "nlink": 1,
+            "sha256": "11f286c15ff21cc14b20dba40e25ad77ceb7fe481f7cd55d3806917a5c22deaf",
+            "size": 221,
+            "uid": 0
+          }
+        }
+      },
+      "atime_ctime_observations_after_validation": {
+        "directory": {
+          "atime_ns": 1798372814938246200,
+          "ctime_ns": 1798372814901819500
+        },
+        "files": {
+          "frontend_build_identity.cpython-313.pyc": {
+            "atime_ns": 1798372814938246200,
+            "ctime_ns": 1798372814903818800
+          },
+          "release_protocol_v5.cpython-313.pyc": {
+            "atime_ns": 1798372814938246200,
+            "ctime_ns": 1798372814905825200
+          }
+        }
+      },
+      "atime_ctime_preservation_claim": false,
+      "cache_scan_clean": true,
+      "destination": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-d75b25c574fc4582b31e8829888c436c\\.amasi-f702-release-2364c618\\bytecode-6395db447a474bacaed869f1b2e47f24\\saved-cache",
+      "full_source_package_acceptance": "not assessed; original yarn build/full manifests still required",
+      "moved": true,
+      "outcome": "SAVED_AND_CACHE_SCAN_CLEAN",
+      "source_cache_recreated": false,
+      "stable_metadata_and_hashes_preserved": true
+    },
+    "journal_sha256": "d3de7a2a29978741fc949df8a9951ea601dd98aaf37ffa5cc1837c2dd39a50db"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-a0ce8499e164483c831765274df78a0c",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-a0ce8499e164483c831765274df78a0c\\.amasi-f702-release-2364c618\\bytecode-b502fed7f06743468723ce880fabf7bf\\plan.json",
+    "plan_sha256": "604a74cb6d861083a5bed81f0af1320ec786b124b3ba8df0262ac9757b0eb4c5",
+    "after": {
+      "after": {
+        "directory": {
+          "device": 5808130791470797456,
+          "gid": 0,
+          "inode": 562949957966301,
+          "mode": 511,
+          "mtime_ns": 1798372814957291600,
+          "nlink": 1,
+          "size": 4096,
+          "uid": 0
+        },
+        "files": {
+          "frontend_build_identity.cpython-313.pyc": {
+            "device": 5808130791470797456,
+            "gid": 0,
+            "inode": 562949957966302,
+            "mode": 438,
+            "mtime_ns": 1700000000000000100,
+            "nlink": 1,
+            "sha256": "89be569432b1690273a20c435fe923b0b50087838f3b96bdbf1f0ea2c1ccaf25",
+            "size": 225,
+            "uid": 0
+          },
+          "release_protocol_v5.cpython-313.pyc": {
+            "device": 5808130791470797456,
+            "gid": 0,
+            "inode": 562949957966303,
+            "mode": 438,
+            "mtime_ns": 1700000000000000100,
+            "nlink": 1,
+            "sha256": "eece8869733d9f01c38b688aeee6cf4f741758c6d06505dc6aa91780feebe2ad",
+            "size": 221,
+            "uid": 0
+          }
+        }
+      },
+      "atime_ctime_observations_after_validation": {
+        "directory": {
+          "atime_ns": 1798372814990107100,
+          "ctime_ns": 1798372814951759500
+        },
+        "files": {
+          "frontend_build_identity.cpython-313.pyc": {
+            "atime_ns": 1798372814991105900,
+            "ctime_ns": 1798372814952765800
+          },
+          "release_protocol_v5.cpython-313.pyc": {
+            "atime_ns": 1798372814991105900,
+            "ctime_ns": 1798372814955760200
+          }
+        }
+      },
+      "atime_ctime_preservation_claim": false,
+      "cache_scan_clean": false,
+      "destination": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-a0ce8499e164483c831765274df78a0c\\.amasi-f702-release-2364c618\\bytecode-b502fed7f06743468723ce880fabf7bf\\saved-cache",
+      "full_source_package_acceptance": "not assessed; original yarn build/full manifests still required",
+      "moved": true,
+      "outcome": "SAVED_CACHE_RECREATED_NOT_CLEAN",
+      "source_cache_recreated": true,
+      "stable_metadata_and_hashes_preserved": true
+    },
+    "journal_sha256": "8718be60b4ebf89f4ee19c1427d466488610650f4ea03308972f091a8af9727f"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-f31d5019344e4f0681b805945c4a9715",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-f31d5019344e4f0681b805945c4a9715\\.amasi-f702-release-2364c618\\bytecode-125e725f8a5e439eae592b87c08c6aee\\plan.json",
+    "plan_sha256": "c024ad9cd1269daa764cea4b8d66ea62717340f6fbc7a9253f81c9625c83bd80"
+  },
+  {
+    "root": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-75130d0625d64291b548605c0f0ca517",
+    "plan": "C:\\Users\\amasi\\AppData\\Local\\Temp\\amasi-bc-75130d0625d64291b548605c0f0ca517\\.amasi-f702-release-2364c618\\bytecode-a36ed224ebfe499789d8dbd3a48ff63f\\plan.json",
+    "plan_sha256": "06d68de02868e0e217c758b2d310a5987be477f3d18193120933f1fcc38e29bc"
+  }
+]

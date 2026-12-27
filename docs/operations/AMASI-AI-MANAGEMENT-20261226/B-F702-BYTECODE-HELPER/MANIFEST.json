@@ -1,0 +1,853 @@
+{
+  "state": "FROZEN_LOCAL_REVIEW_ONLY",
+  "members": [
+    {
+      "path": "bytecode_quarantine.py",
+      "bytes": 16142,
+      "sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/.amasi-f702-release-2364c618/bytecode-7333949a05c74c3c936e49d4ae18453b/after.json",
+      "bytes": 556,
+      "sha256": "64d15cef9fd6eec0eef89f4af6e741b0825666812366164319d374e2a7563341"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/.amasi-f702-release-2364c618/bytecode-7333949a05c74c3c936e49d4ae18453b/journal.jsonl",
+      "bytes": 1698,
+      "sha256": "7c23ea1f404934aa4d7ebff38d4999147c284331a0ff728d38955d0a0818c7c4"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/.amasi-f702-release-2364c618/bytecode-7333949a05c74c3c936e49d4ae18453b/plan.json",
+      "bytes": 1633,
+      "sha256": "e2ae3f986dfaecaefb89066f950b9bd0159732ee2787cd1ac70e7d9216cdc3b1"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/.amasi-f702-release-2364c618/bytecode-7333949a05c74c3c936e49d4ae18453b/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/.amasi-f702-release-2364c618/bytecode-7333949a05c74c3c936e49d4ae18453b/saved-cache/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/0a956473258f4f9781cd768a2c9ef2f9/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/0ad37c2b0e9d44f6bd93fe0e5729da42/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/0ad37c2b0e9d44f6bd93fe0e5729da42/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/0ad37c2b0e9d44f6bd93fe0e5729da42/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/0ad37c2b0e9d44f6bd93fe0e5729da42/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/159dd3f934e849e89892d547f9c5cfde/.amasi-f702-release-2364c618/bytecode-ced713b2dd634d97ab8529381eb718f4/plan.json",
+      "bytes": 1633,
+      "sha256": "c73134c7e61534e92ba88a2992a2ea97aaf65429dfdb4bfcd7367c8a6000d788"
+    },
+    {
+      "path": "fixtures/159dd3f934e849e89892d547f9c5cfde/.amasi-f702-release-2364c618/bytecode-ced713b2dd634d97ab8529381eb718f4/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/159dd3f934e849e89892d547f9c5cfde/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/159dd3f934e849e89892d547f9c5cfde/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/159dd3f934e849e89892d547f9c5cfde/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/159dd3f934e849e89892d547f9c5cfde/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/16ffc18c3de747d188c54dc05b2fbf63/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/16ffc18c3de747d188c54dc05b2fbf63/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/16ffc18c3de747d188c54dc05b2fbf63/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/16ffc18c3de747d188c54dc05b2fbf63/original-cache-file",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/16ffc18c3de747d188c54dc05b2fbf63/outside-target",
+      "bytes": 20,
+      "sha256": "057959a4db11651d539f33a1eee0c80d87198239f767e7ee6b3f07c06af9f5bb"
+    },
+    {
+      "path": "fixtures/3b43d1fca8a54b298459f296419ed5e2/.amasi-f702-release-2364c618/bytecode-3389c79089834ffda199088ecf801e9f/plan.json",
+      "bytes": 1633,
+      "sha256": "95ab4350ed39b7a9857878b2f3b84c160a510cd10f6ffe58da34d7f82d2e33af"
+    },
+    {
+      "path": "fixtures/3b43d1fca8a54b298459f296419ed5e2/.amasi-f702-release-2364c618/bytecode-3389c79089834ffda199088ecf801e9f/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/3b43d1fca8a54b298459f296419ed5e2/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/3b43d1fca8a54b298459f296419ed5e2/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/3b43d1fca8a54b298459f296419ed5e2/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/3b43d1fca8a54b298459f296419ed5e2/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/4243af707c7e44a4bb854d622c6fbb48/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/4243af707c7e44a4bb854d622c6fbb48/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/4243af707c7e44a4bb854d622c6fbb48/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/4243af707c7e44a4bb854d622c6fbb48/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/469766200f47496aa7eb8431567bf26e/.amasi-f702-release-2364c618/bytecode-c482230fdbb0416e9d09e976774266d8/plan.json",
+      "bytes": 1633,
+      "sha256": "e6027e4c46f757ea2ffe9d6af4f131a301d27ea05c9271416cb50e079a4195bb"
+    },
+    {
+      "path": "fixtures/469766200f47496aa7eb8431567bf26e/.amasi-f702-release-2364c618/bytecode-c482230fdbb0416e9d09e976774266d8/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/469766200f47496aa7eb8431567bf26e/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/469766200f47496aa7eb8431567bf26e/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/469766200f47496aa7eb8431567bf26e/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/469766200f47496aa7eb8431567bf26e/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/5cabcaad8a8946d3b4b33be7516628ae/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/5cabcaad8a8946d3b4b33be7516628ae/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/5cabcaad8a8946d3b4b33be7516628ae/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/5cabcaad8a8946d3b4b33be7516628ae/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/5cabcaad8a8946d3b4b33be7516628ae/scripts/loose.pyc",
+      "bytes": 7,
+      "sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc"
+    },
+    {
+      "path": "fixtures/7c2355950c5444adb9c64b10083048bf/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/7c2355950c5444adb9c64b10083048bf/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/7c2355950c5444adb9c64b10083048bf/backend/__pycache__/unknown.bin",
+      "bytes": 11,
+      "sha256": "609b122e808510f31f7cec50490e9ea7bd8d9ebd5f04998b2ff1759e93a7c24c"
+    },
+    {
+      "path": "fixtures/7c2355950c5444adb9c64b10083048bf/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/7c2355950c5444adb9c64b10083048bf/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/7f5322e131bb4b9e9cc24dba10c21769/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/7f5322e131bb4b9e9cc24dba10c21769/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/7f5322e131bb4b9e9cc24dba10c21769/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/7f5322e131bb4b9e9cc24dba10c21769/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/.amasi-f702-release-2364c618/bytecode-f6bb17bc42e64dd9b2cc46514bd7f9e1/after.json",
+      "bytes": 227,
+      "sha256": "bae5490b070c4313d13e415fd4f4be80d7d03bb2c8714b8d3db0ecad45621fa8"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/.amasi-f702-release-2364c618/bytecode-f6bb17bc42e64dd9b2cc46514bd7f9e1/journal.jsonl",
+      "bytes": 1369,
+      "sha256": "02cc4c95d4aac6cf30bf20597095041c651f122bf9662734ba82189cf575ae21"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/.amasi-f702-release-2364c618/bytecode-f6bb17bc42e64dd9b2cc46514bd7f9e1/plan.json",
+      "bytes": 1633,
+      "sha256": "dff9387c370f81dc8bb3386c720b9240d5515f32440c0c5a55e4d278feabd8a1"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/.amasi-f702-release-2364c618/bytecode-f6bb17bc42e64dd9b2cc46514bd7f9e1/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/.amasi-f702-release-2364c618/bytecode-f6bb17bc42e64dd9b2cc46514bd7f9e1/saved-cache/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/86d299e75d8640919833cbb20ec246bb/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/94b3efeb777b4737b30c6ea30f5abbd1/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/94b3efeb777b4737b30c6ea30f5abbd1/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/94b3efeb777b4737b30c6ea30f5abbd1/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/94b3efeb777b4737b30c6ea30f5abbd1/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/a2ac30c14c1946e98be70a2513242b98/.amasi-f702-release-2364c618/bytecode-fac5f138f27c48fc9b83491c5c1d28da/plan.json",
+      "bytes": 1312,
+      "sha256": "03bd09ac3aae79a76ee6261bce859ff0c8e5e8d2bc929ebd957da5a9a66331ba"
+    },
+    {
+      "path": "fixtures/a2ac30c14c1946e98be70a2513242b98/.amasi-f702-release-2364c618/bytecode-fac5f138f27c48fc9b83491c5c1d28da/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/a2ac30c14c1946e98be70a2513242b98/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/a2ac30c14c1946e98be70a2513242b98/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/a2ac30c14c1946e98be70a2513242b98/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/a2ac30c14c1946e98be70a2513242b98/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/.amasi-f702-release-2364c618/bytecode-de012a87af4e47d8979bdb1f9db66dab/after.json",
+      "bytes": 556,
+      "sha256": "cc3b1318441b2a00a197fad63b75414dd82de123aac8e7f02f958befb0e7a0b7"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/.amasi-f702-release-2364c618/bytecode-de012a87af4e47d8979bdb1f9db66dab/journal.jsonl",
+      "bytes": 1698,
+      "sha256": "d99d6a9c070986967163c1f0075a7fb62d3f2f18cda8d3db56a409345783fa98"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/.amasi-f702-release-2364c618/bytecode-de012a87af4e47d8979bdb1f9db66dab/plan.json",
+      "bytes": 1633,
+      "sha256": "ad13ac568575dd1e58b0491ac682f6ed4b554bfa87651c46c3f3dd243168dfa7"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/.amasi-f702-release-2364c618/bytecode-de012a87af4e47d8979bdb1f9db66dab/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/.amasi-f702-release-2364c618/bytecode-de012a87af4e47d8979bdb1f9db66dab/saved-cache/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/b4303e3c3e5b41a58582c4a2e3961f64/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/b512e7f8f1914d28ad6d3834cc1622ef/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/b512e7f8f1914d28ad6d3834cc1622ef/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/b512e7f8f1914d28ad6d3834cc1622ef/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/b512e7f8f1914d28ad6d3834cc1622ef/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/.amasi-f702-release-2364c618/bytecode-37e05103ff094459842aca39d089bb80/plan.json",
+      "bytes": 1633,
+      "sha256": "10818d2e3b0108cb90787b697d06e4d73c7916bac2e59873d0a2bb6e3a9e03c0"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/.amasi-f702-release-2364c618/bytecode-37e05103ff094459842aca39d089bb80/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/baa25c59cc1543298ec90a08f55ac825/foreign-plan.json",
+      "bytes": 1633,
+      "sha256": "10818d2e3b0108cb90787b697d06e4d73c7916bac2e59873d0a2bb6e3a9e03c0"
+    },
+    {
+      "path": "fixtures/bc06790888f146bcbdd9c95359e69e4a/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/bc06790888f146bcbdd9c95359e69e4a/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/bc06790888f146bcbdd9c95359e69e4a/real-cache/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/bc06790888f146bcbdd9c95359e69e4a/real-cache/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/bf27111e59ea4972a51d40520bdbef50/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/bf27111e59ea4972a51d40520bdbef50/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/bf27111e59ea4972a51d40520bdbef50/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/bf27111e59ea4972a51d40520bdbef50/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/de2e55305e494389bbde2613e1d4e673/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/de2e55305e494389bbde2613e1d4e673/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/de2e55305e494389bbde2613e1d4e673/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/de2e55305e494389bbde2613e1d4e673/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/.amasi-f702-release-2364c618/bytecode-0815e6b5d9744406b4fe73b10accb20b/plan.json",
+      "bytes": 1633,
+      "sha256": "dc3b8996c6ca4f13ffa65ad145b24ac45ff788a12f10cf312d7063a78e88de06"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/.amasi-f702-release-2364c618/bytecode-0815e6b5d9744406b4fe73b10accb20b/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/.amasi-f702-release-2364c618/bytecode-0815e6b5d9744406b4fe73b10accb20b/saved-cache/keep",
+      "bytes": 15,
+      "sha256": "0f13906b568ac5e408a51c706d6deeaf868882bec2ef9de4851ebeb89a8265cc"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/dfb50eb0a6094436a659b603471f503a/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/.amasi-f702-release-2364c618/bytecode-f98c4759df1b45be9ab6d227d32782cd/after.json",
+      "bytes": 556,
+      "sha256": "749890a3f1f274b29bad187c53669793648ad68a2a204bc43def4e44eb5c05ac"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/.amasi-f702-release-2364c618/bytecode-f98c4759df1b45be9ab6d227d32782cd/journal.jsonl",
+      "bytes": 1698,
+      "sha256": "20ea51be9adcc07d59f8bfa12ce02d99eaa370d6da82b35afc3c88e98dd9ff02"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/.amasi-f702-release-2364c618/bytecode-f98c4759df1b45be9ab6d227d32782cd/plan.json",
+      "bytes": 1633,
+      "sha256": "0c08da3de1c8d6345533da25cf81ac417078d8128cf8cdc0c31a46a1ad23a9d7"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/.amasi-f702-release-2364c618/bytecode-f98c4759df1b45be9ab6d227d32782cd/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/.amasi-f702-release-2364c618/bytecode-f98c4759df1b45be9ab6d227d32782cd/saved-cache/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/e8fee17ac7a04e2bbcc8e1fa689fee4b/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/.amasi-f702-release-2364c618/bytecode-8a929937f78c42e3add2bbab9024e5b9/after.json",
+      "bytes": 222,
+      "sha256": "d035090dc500355b75437ac8f3126c4667008faff806fa38eac2df9f25e86174"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/.amasi-f702-release-2364c618/bytecode-8a929937f78c42e3add2bbab9024e5b9/journal.jsonl",
+      "bytes": 1344,
+      "sha256": "1f143eca85629f704ba48a588098be6abf4e658ef90a6a2989ced6ebf3686f81"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/.amasi-f702-release-2364c618/bytecode-8a929937f78c42e3add2bbab9024e5b9/plan.json",
+      "bytes": 1633,
+      "sha256": "63e7460c535d487035ee302ce56a638cd29776712820a61c3745c940ee0a2082"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/.amasi-f702-release-2364c618/bytecode-8a929937f78c42e3add2bbab9024e5b9/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/ef94f34d55834ddca8c244246bbccc43/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/.amasi-f702-release-2364c618/bytecode-874b0431e6fe413690ae5d1fa91d5b7e/after.json",
+      "bytes": 556,
+      "sha256": "65a8559494c5a5a5b4887b971614cc302427b537a06635174b7647cac966c63f"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/.amasi-f702-release-2364c618/bytecode-874b0431e6fe413690ae5d1fa91d5b7e/journal.jsonl",
+      "bytes": 1698,
+      "sha256": "e68bf6038b9144fedcea5131306b079b45adf2a40fca341ecce9aadf311fc61e"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/.amasi-f702-release-2364c618/bytecode-874b0431e6fe413690ae5d1fa91d5b7e/plan.json",
+      "bytes": 1633,
+      "sha256": "5c35fb2958a6d1b6de32ba2b151141a576b6cc56add38e042ea9032706bedad4"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/.amasi-f702-release-2364c618/bytecode-874b0431e6fe413690ae5d1fa91d5b7e/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/.amasi-f702-release-2364c618/bytecode-874b0431e6fe413690ae5d1fa91d5b7e/saved-cache/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/efd0c065bb4045288d254da5ffaed9ea/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/f0846439e23d404c9e4e3a452e44bb4f/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/f0846439e23d404c9e4e3a452e44bb4f/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/f0846439e23d404c9e4e3a452e44bb4f/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/f0846439e23d404c9e4e3a452e44bb4f/frontend_build_identity.cpython-311.pyc",
+      "bytes": 296,
+      "sha256": "c340c424ecdd9a193076508feaa993151f8172b19016f70216ca67b6fcd568f8"
+    },
+    {
+      "path": "fixtures/fa5251bf60b24eeebd885165f0389392/.amasi-f702-release-2364c618/bytecode-2458f2e71b9d4a8ebe1455ea61c1a942/plan.json",
+      "bytes": 1636,
+      "sha256": "45024368afe9efe5e874c3ddc1e899d36438aab5d3e6dc651d1eb0f638d4c8bc"
+    },
+    {
+      "path": "fixtures/fa5251bf60b24eeebd885165f0389392/.amasi-f702-release-2364c618/bytecode-2458f2e71b9d4a8ebe1455ea61c1a942/RESTORE.txt",
+      "bytes": 496,
+      "sha256": "b0e74d362017de2ffc0f62497ba626105e7682ec25a076bb4b7092bb9c7b1110"
+    },
+    {
+      "path": "fixtures/fa5251bf60b24eeebd885165f0389392/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+      "bytes": 26,
+      "sha256": "0fedab33fd6b273f88c63f0db4a4c773c913f236de4838d88e39a615c3fc7cc7"
+    },
+    {
+      "path": "fixtures/fa5251bf60b24eeebd885165f0389392/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+      "bytes": 293,
+      "sha256": "302b02123456a89c9bd0b77a286c17ff395bea491b2589ae07f635eb1a2488a1"
+    },
+    {
+      "path": "fixtures/fa5251bf60b24eeebd885165f0389392/backend/frontend_build_identity.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "fixtures/fa5251bf60b24eeebd885165f0389392/backend/release_protocol_v5.py",
+      "bytes": 26,
+      "sha256": "10dabe025886029ca1d40ffcb64fbef73a61125057680b0e20b75393e5b9c6b5"
+    },
+    {
+      "path": "freeze_report.py",
+      "bytes": 15422,
+      "sha256": "f7c2f80212ab1b5e2e78e8316d15328a72066cd215bd46b1d4d4cde79e5f2802"
+    },
+    {
+      "path": "historical/LOCAL-TEST-1-bytecode_quarantine.py",
+      "bytes": 12211,
+      "sha256": "f11da8e16d01fd7dbdb43e37b34173c6a2732cefc6ec45d0e9abdd524a706846"
+    },
+    {
+      "path": "historical/LOCAL-TEST-1-test_bytecode_quarantine.py",
+      "bytes": 13584,
+      "sha256": "99255a129e280642d6a81fd87c7fadcd236ab742c59e6c9fddd4acbf65fbbc9c"
+    },
+    {
+      "path": "historical/LOCAL-TEST-3-bytecode_quarantine.py",
+      "bytes": 14143,
+      "sha256": "ca8cecf0fffcc16fe65138dce10cbf983a9419c4bd441784b3a23b24fa2a2fb8"
+    },
+    {
+      "path": "historical/LOCAL-TEST-3-test_bytecode_quarantine.py",
+      "bytes": 17153,
+      "sha256": "999bdeedba5e827d2fa1592b689f35e7c82a9f7b0dd1ffcf5f353790d753deb4"
+    },
+    {
+      "path": "historical/PRE-DERIVED-bytecode_quarantine.py",
+      "bytes": 12211,
+      "sha256": "f11da8e16d01fd7dbdb43e37b34173c6a2732cefc6ec45d0e9abdd524a706846"
+    },
+    {
+      "path": "historical/PRE-DERIVED-test_bytecode_quarantine.py",
+      "bytes": 13696,
+      "sha256": "0bc682a8bf05d4a24ac5b1851038bdb27b93e85f664b7ee87ee249f0a2752095"
+    },
+    {
+      "path": "LOCAL-TEST-1-PATH-LENGTH-DIAGNOSIS.json",
+      "bytes": 2350,
+      "sha256": "341bb7f50e873ad6757c7946d695077d80f3dad9e4499728c8ab4a787dd8813e"
+    },
+    {
+      "path": "LOCAL-TEST-1-SOURCE-BINDING.json",
+      "bytes": 657,
+      "sha256": "7a9bf8f04d3cdfef9902aa4638aef5fb623c96ced4befb685e505c3d03a7b9b8"
+    },
+    {
+      "path": "LOCAL-TEST-1.json",
+      "bytes": 1165,
+      "sha256": "da493373333dd754e70687005dacf7603fb5a48919f213268a2e079ec3e2dfba"
+    },
+    {
+      "path": "LOCAL-TEST-1.stderr.log",
+      "bytes": 11903,
+      "sha256": "bf918c38034111a82bca5bbc8615b5abb0cfd7e7e23c198c33e6f865ba8acee5"
+    },
+    {
+      "path": "LOCAL-TEST-1.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "LOCAL-TEST-2.json",
+      "bytes": 10973,
+      "sha256": "a50640e354829c31731492db1fa0dee218025ff634f5bfbbd83c0f72ed91ffa7"
+    },
+    {
+      "path": "LOCAL-TEST-2.log",
+      "bytes": 7398,
+      "sha256": "030062799f65264dabc5fee91bacb6fef28f7e499d6a7c9ffe34ead63e1da2af"
+    },
+    {
+      "path": "LOCAL-TEST-2.xml",
+      "bytes": 6140,
+      "sha256": "5a6f05ca32a3c5b459635f7359d380955a43e0fc3505db3d2da635183edd2d34"
+    },
+    {
+      "path": "LOCAL-TEST-3-SOURCE-BINDING.json",
+      "bytes": 657,
+      "sha256": "7b57ff2134e7bd5cc14650f16c6e728563d4ebe6b7eafe0ecc8479cd2b2b6971"
+    },
+    {
+      "path": "LOCAL-TEST-3.json",
+      "bytes": 12849,
+      "sha256": "b7574fcbfc45a2052eb1f6121b643a5da5bf253a9f45d9905cab70282cb3fe9e"
+    },
+    {
+      "path": "LOCAL-TEST-3.log",
+      "bytes": 8418,
+      "sha256": "c053a95b767c6484f6874fecce39e2dcefd9841bc0333325629b8ce773587615"
+    },
+    {
+      "path": "LOCAL-TEST-3.xml",
+      "bytes": 7021,
+      "sha256": "b57a40db3d7351e58af401642e4eff62e935d4a6ca578c46d07474fb55078601"
+    },
+    {
+      "path": "LOCAL-TEST-4-FIXTURE-RECEIPTS.json",
+      "bytes": 13558,
+      "sha256": "7ffa296595293482665f865aa084e096201b4177558e77f7efb58a8a4b1cf565"
+    },
+    {
+      "path": "LOCAL-TEST-4.json",
+      "bytes": 12846,
+      "sha256": "e409359edf566cf208fcf6d8262a72fa4190edb67b5afb9694ee2242a1072b4a"
+    },
+    {
+      "path": "LOCAL-TEST-4.log",
+      "bytes": 8418,
+      "sha256": "0c7bc6510e5b0ef66ad9e1c526c501944eb8545ea7149567d2a9824160ce4789"
+    },
+    {
+      "path": "LOCAL-TEST-4.xml",
+      "bytes": 7018,
+      "sha256": "4cbdbdcf8c2ef8278aeff6c597f27edc5d99cceb2c1a2e452b71fab5b05e0e92"
+    },
+    {
+      "path": "NATIVE-DERIVATION-CONTRACT.txt",
+      "bytes": 2485,
+      "sha256": "88b398f8f42f6220f669994c8b38c93e02fdc1bfe638fea551afb947fc4293fb"
+    },
+    {
+      "path": "PRE-DERIVED-SOURCE-BINDING.json",
+      "bytes": 655,
+      "sha256": "4dab597650b9e4d238ba9fc8d3b9bbb90d0a2f817f9fd32205b131845000eeb5"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 7587,
+      "sha256": "e8917de64b3b89fbc279188b1d0e523e8229752393125971ce22cbe930d3464f"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 3513,
+      "sha256": "3c0363c01167b947f8722f81e3704c23f79efc24b610bec4686fc375899bac2c"
+    },
+    {
+      "path": "ROOT-PROVIDED-INVENTORY-METADATA.json",
+      "bytes": 679,
+      "sha256": "e65094354136aab06956b4bef495d578d636182755ba614e4752af9aaa98600a"
+    },
+    {
+      "path": "run_local_tests.py",
+      "bytes": 3318,
+      "sha256": "c91fd2f6d9e8dfa788e7c5381309a34373e5061a7fd50a37ea92a6a7d953b714"
+    },
+    {
+      "path": "test_bytecode_quarantine.py",
+      "bytes": 18542,
+      "sha256": "0f4b63729fb45632e46d7a06931b11c5bf31e736233450f23f2b2d095ca3fa70"
+    }
+  ],
+  "member_count": 169,
+  "total_bytes": 318210,
+  "fixture_note": "First-run owned fixtures included;later TempUUID artifacts represented by receipts and runner paths;no production data included"
+}

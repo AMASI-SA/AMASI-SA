@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-27T12:07:33.638935+00:00",
+  "state": "CONDITIONAL_PREPARATION_REVIEW_COMPLETE;LINUX_AND_NATIVE_PLAN_UNRESOLVED;NOT_ELIGIBLE_FOR_LIVE_MOVE",
+  "report_sha256": "485e73e48106ad899ec31fe3fa593a2338d93beb7235e8aaa669766b4665fc0f",
+  "manifest_sha256": "26251add3b7194960ca5d20f06774a3ff99625bef8d399e76596430df13557dd",
+  "all_review_members_authenticated": 6,
+  "review_bytes": 92986,
+  "helper_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+  "no_material_move_finding_remaining_within_documented_cooperating_UID_model": true,
+  "remaining_requirements": [
+    "Actual limited POSIX lstat/path/ownership/mode/source preflight",
+    "Actual Linux CPython311 pure31 with0F/E/S",
+    "Fresh original inactive guard and exactM/tree/clean source",
+    "Actual complete new inventory and current-source timestamp bytecode classification",
+    "Root-reviewed raw plan SHA and restoration journal before one rename",
+    "Original full yarn build manifests/package proof,then original release gates"
+  ],
+  "no_native_move_or_lease_or_publish": true
+}

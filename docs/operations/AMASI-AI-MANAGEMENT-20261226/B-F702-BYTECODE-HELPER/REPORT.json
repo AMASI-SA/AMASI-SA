@@ -1,0 +1,124 @@
+{
+  "state": "FROZEN_FOR_INDEPENDENT_REVIEW_LOCAL_WINDOWS_PARTIAL_NOT_LIVE_ACCEPTANCE",
+  "recorded_at_utc": "2026-12-27T12:02:08.728366+00:00",
+  "helper_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+  "helper_bytes": 16142,
+  "test_sha256": "0f4b63729fb45632e46d7a06931b11c5bf31e736233450f23f2b2d095ca3fa70",
+  "test_bytes": 18542,
+  "scope": "One backend/__pycache__ directory and the exact two reported CPython311 filenames only",
+  "target_identity": {
+    "root": "/app",
+    "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "branch": "hotfix/prod-snap-meta-final"
+  },
+  "CLI": {
+    "inventory": "python -B <reviewed-helper-path> inventory",
+    "quarantine": "python -B <same-reviewed-helper-path> quarantine --plan <actual-plan.json> --plan-sha256 <root-reviewed-raw-SHA256>",
+    "no_root_identity_or_test_mode_override": true,
+    "separate_review_required_before_quarantine": true
+  },
+  "admission": [
+    "Real canonical root and exact Git root/HEAD/tree/branch; tracked-clean",
+    "Both companion.py regular Git-tracked mode; actual bytes compared with raw git show HEAD:path and actual Gitmode from lstat",
+    "Exact current-source timestamp-pyc bytes and native cache-tag match before original status; no cached marshal loads/imports during classification",
+    "Original status through diagnostic python-B child must be the exact typed object active:false; it may import only the already-classified code",
+    "No unexpected cache directories, entries, loose case-insensitive pyc/pyo or symlinks in four scopes",
+    "Fresh private UUID session, CONTROL owned and not group/other-writable on POSIX, same filesystem, reviewed plan hash, complete preflight and no existing destination/journal"
+  ],
+  "derivation": {
+    "method": "compile trusted source bytes with absolute resolved filename,exec,dont_inherit=True,optimize=0;_code_to_timestamp_pyc(int(source.mtime),len(source_bytes));exact every-byte equality",
+    "native_source_path": "backend/release_protocol_v5.py",
+    "native_commit": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "native_git_blob": "a68993d04a654c4fea62f0bf15b61620946b8080",
+    "native_file_sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "native_function_lines": [
+      723,
+      780
+    ],
+    "equivalence_scope": "Native payload-derivation byte contract for the exact two non-optimized names; not a replacement full release/package validator",
+    "cache_payload_execution_or_unmarshal_during_classification": false,
+    "actual_app_payloads_known_derived": null
+  },
+  "movement": {
+    "operation": "one os.rename of entire reviewed directory",
+    "copies_deletes_automatic_rollbacks": 0,
+    "journal": "write-ahead move_intended+full manifest flushed/fsynced, moved/outcome or failure; inspect paths after an interrupted final record",
+    "before_after_stable_fields": [
+      "device",
+      "inode",
+      "size",
+      "mode",
+      "mtime_ns",
+      "uid",
+      "gid",
+      "nlink",
+      "fileSHA256"
+    ],
+    "observed_only_not_promised_preserved_or_restored": [
+      "atime_ns",
+      "ctime_ns"
+    ],
+    "recurrence": "Nonzero/incomplete result, keep new source cache and saved old bytes; no automatic deletion/merge/restore",
+    "success_scope": "CACHE_SCAN_CLEAN only; original yarn build/full manifests must still establish source/package acceptance"
+  },
+  "tests": {
+    "command": "python -B run_local_tests.py 4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "total": 31,
+    "success": 27,
+    "failure": 0,
+    "error": 4,
+    "skipped": 0,
+    "duration_seconds": 0.8803453000145964,
+    "positive_real_filesystem": "Inventory no-move;one real directory rename;bytes,size,mode,mtime,inode,etc preserved;explicit restore only into absent original destination;source cache recurrence retained;partial failure before and after real rename honestly journaled",
+    "negative_proof": "Unknown/extra/missing/loose/untracked/source-mode-or-bytes mismatch,hash mismatch,wrong path,parent escape,collision,stale/hash-pyc/wrong filename/wrong tag,guard/revision errors all tested;fixture compile did not execute side effects",
+    "gate_boundary_doubles": "Git/guard outputs substituted only in unit gate case; no actual repo/production original guard executed",
+    "fixture_cache_tag": "Pure tests adapt only the two fixture names to the local interpreter tag(cpython313);production CLI filenames stay hardcoded311, so actual311 Linux execution remains required",
+    "unverified_symlink_cases": [
+      "test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_directory_refused",
+      "test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_file_refused_without_following_target",
+      "test_bytecode_quarantine.LocalCacheTests.test_symlink_root_refused",
+      "test_bytecode_quarantine.LocalCacheTests.test_symlink_scope_refused"
+    ],
+    "error_reason": "Windows could not create symlinks:WinError1314,not hidden/ignored/skipped;Linux pure execution required",
+    "XML": "LOCAL-TEST-4.xml",
+    "log": "LOCAL-TEST-4.log",
+    "case_receipts": "LOCAL-TEST-4-FIXTURE-RECEIPTS.json"
+  },
+  "historical_attempts": [
+    {
+      "run": "LOCAL-TEST-1",
+      "outcome": "25=17P+2F+6E;four symlink environment errors plus moved fixture Windows path261causing read failures;both original bytes independently retained in5moved fixtures",
+      "diagnosis": "LOCAL-TEST-1-PATH-LENGTH-DIAGNOSIS.json",
+      "action": "Shorten owned test fixture path only;no helper workaround"
+    },
+    {
+      "run": "LOCAL-TEST-2",
+      "outcome": "25=21P+4symlink environment errors;pre-derived-contract version,not final"
+    },
+    {
+      "run": "LOCAL-TEST-3",
+      "outcome": "31=27P+4symlink environment errors;before final source-byte/time/name/CONTROL review corrections",
+      "historical_helper": "historical/LOCAL-TEST-3-bytecode_quarantine.py",
+      "historical_test": "historical/LOCAL-TEST-3-test_bytecode_quarantine.py"
+    }
+  ],
+  "remaining_limits": [
+    "No defense is claimed against malicious concurrent same-UID writes in the private namespace;accidental destination collisions are refused",
+    "No stopping services;they may regenerate caches before/after final scan,so no lasting cache-clean guarantee",
+    "POSIX CONTROL ownership/modes and real symlink rejections have not executed on this Windows host",
+    "No full source validator added;non-cache source files are not moved/hidden or accepted here",
+    "Actual247byte native inventory raw bytes were not downloaded;only root report referenced",
+    "Actual stale/non-derived cache will be a blocker,never an automatic quarantine bypass"
+  ],
+  "not_executed": [
+    "/app or any live/provider/DB operation",
+    "Original guard on actual project",
+    "Build/CI rerun",
+    "Source/branch/PR/index/lease/flags/mode/service changes"
+  ],
+  "next_safe_action": "Root/shared_memory review final hashes;root may run unchanged pure31 tests in an owned Linux temporary namespace outside governed roots.Only after review/green and restored Code access may root execute inventory,review its actual plan/classification,and separately decide quarantine.",
+  "verdict": "READY_FOR_REVIEW_ONLY;NOT_READY_FOR_LIVE_QUARANTINE_UNTIL_LINUX_GAPS_AND_ACTUAL_INVENTORY_ARE_RESOLVED"
+}

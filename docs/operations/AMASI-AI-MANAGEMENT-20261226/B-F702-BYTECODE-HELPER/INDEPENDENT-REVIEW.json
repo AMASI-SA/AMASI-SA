@@ -1,0 +1,169 @@
+{
+  "recorded_utc": "2026-12-27T12:05:57.108690+00:00",
+  "verdict": "QUALIFIED_STATIC_REVIEW_PASS_ONLY;NOT_ELIGIBLE_FOR_LIVE_QUARANTINE_UNTIL_LINUX31_AND_FRESH_NATIVE_PLAN_REVIEW",
+  "reviewed_bytes": {
+    "bytecode_quarantine.py": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+    "test_bytecode_quarantine.py": "0f4b63729fb45632e46d7a06931b11c5bf31e736233450f23f2b2d095ca3fa70",
+    "REPORT.json": "e8917de64b3b89fbc279188b1d0e523e8229752393125971ce22cbe930d3464f",
+    "MANIFEST.json": "68a6c5bbc80dfdd236f022e6d7494325d1257cfb6384ab4b00abb085e5204d85"
+  },
+  "writer_manifest_authenticated": {
+    "members": 169,
+    "bytes": 318210,
+    "all_hashes_match": true
+  },
+  "root_scope_decision": "No parallel full source validator required in two-file preservation helper. Rename broad source_clean claim to cache_scan_clean, leave other files in place, and require all original build/source manifests afterwards.",
+  "material_move_blockers_under_documented_cooperating_writer_model": [],
+  "resolved_preliminary_findings": [
+    {
+      "old_source_sha256": "ca8cecf0fffcc16fe65138dce10cbf983a9419c4bd441784b3a23b24fa2a2fb8",
+      "findings": [
+        "overbroad SOURCE_CLEAN label",
+        "case-sensitive loose pyc check",
+        "status before derivation could read caches before classification",
+        "missing actual Git companion bytes/mode binding",
+        "pre-existing CONTROL ownership/write-mode check"
+      ],
+      "new_frozen_source_addresses_all": true
+    }
+  ],
+  "checks": [
+    {
+      "topic": "Fixed scope and CLI",
+      "status": "PASS_STATIC",
+      "evidence": "ROOT=/app, exact M2364/treeB/production branch; no CLI root, identity or test-mode override. CACHE fixed backend/__pycache__ and FILES fixed two CPython311 names."
+    },
+    {
+      "topic": "Git/guard order",
+      "status": "PASS_STATIC_CONDITIONAL_ON_ACTUAL_FS",
+      "evidence": "Gate compares raw Git HEAD bytes and Git executable-mode class of both companion .py files; current exact timestamp bytecode classification precedes original status. Guard must return exactly typed {active:false}. No production origin freshness or full source-package acceptance is claimed."
+    },
+    {
+      "topic": "Payload derivation",
+      "status": "PASS_STATIC",
+      "evidence": "compile trusted source with absolute resolved filename, dont_inherit=True,optimize0 and native _code_to_timestamp_pyc; exact every-byte equality; no cached payload import/exec/unmarshal in classifier. The later native status child may import only the already-classified modules; -B itself does not prevent cache reads."
+    },
+    {
+      "topic": "Paths and ownership",
+      "status": "PASS_STATIC_PENDING_POSIX_FACTS",
+      "evidence": "real canonical root/parents, no symlink cache members/scopes, exact plan/session path, safe_control real owned and no group/other write, new UUID session0700/euid on POSIX. Same filesystem enforced before move; native ownership/modes not established by Windows."
+    },
+    {
+      "topic": "Plan binding",
+      "status": "PASS_STATIC",
+      "evidence": "Raw plan SHA, exact identity/field set, current tracked_source, before directory/member metadata+SHA and derivation equality; no additional members, bytecode directories or case-insensitive loose pyc/pyo accepted. Private session must contain only plan.json/RESTORE.txt before journal."
+    },
+    {
+      "topic": "No overwrite/delete",
+      "status": "PASS_WITH_EXPLICIT_THREAT_MODEL",
+      "evidence": "Destination and session collision checks, one os.rename of the exact whole directory, no delete/copy fallback/replace/rollback. POSIX rename is not kernel-enforced RENAME_NOREPLACE; claim is cooperating writers in a private UUID namespace, not malicious concurrent same-UID protection."
+    },
+    {
+      "topic": "Journal and partial failure",
+      "status": "PASS_STATIC_WITH_DURABILITY_LIMIT",
+      "evidence": "Write-ahead full move_intended+plan hash before rename and file fsync; moved/result or honest failure; preserved old/new caches, no auto rollback. Interrupted final status requires inspecting journal/source/destination. Parent directory fsync/power-loss durability is not proven."
+    },
+    {
+      "topic": "Recurrence and result scope",
+      "status": "PASS_STATIC",
+      "evidence": "CACHE_SCAN_CLEAN/cache_scan_clean only. Recreated source cache retained and non-clean/partial failure returned; no auto-clean retry loop. Non-cache unknown source remains in place for original full manifests/build to reject."
+    },
+    {
+      "topic": "Metadata/restoration",
+      "status": "PASS_STATIC",
+      "evidence": "Stable mode/uid/gid/device/inode/nlink/size/mtime/hash compared; atime/ctime are observations outside equality and no preservation claim. Restoration is separate reviewed manual action into absent target, not automatic helper operation."
+    },
+    {
+      "topic": "Local tests",
+      "status": "PARTIAL_WINDOWS_ONLY",
+      "evidence": "31 pure UUID filesystem cases;27PASS,0FAIL,4ERROR Win1314 before symlink assertions,0SKIP. Gate Git/guard responses mocked in one unit case; fixture cache names adapted to CPython313; production filenames remain311. No live/native Linux or actual repository gate proof."
+    }
+  ],
+  "historical_root_inventory": {
+    "source": "root message based on original CUA/terminal observation only",
+    "remote_path": "/app/.amasi-f702-release-2364c618/bytecode-inventory-1.json",
+    "reported_bytes": 247,
+    "reported_sha256": "d4a013b414e46776ae49adece292baf94068cc1c6fdb350aa5b9a559c0c894b2",
+    "reported_scope": "one backend/__pycache__ directory and the two exact filenames in helper FILES",
+    "raw_bytes_downloaded_or_locally_authenticated": false,
+    "no_reconstructed_original_file": true,
+    "fresh_native_helper_plan_still_required": true
+  },
+  "prerequisites": [
+    {
+      "id": "linux31",
+      "required": "Root-run unchanged helper/tests on actual Linux CPython311 in owned temporary UUID filesystem outside governed roots, all31PASS and zeroF/E/S, exact source/test SHA bound. No CI/head/full-release qualification follows from this pure matrix.",
+      "observed_by_this_review": false
+    },
+    {
+      "id": "posix_preflight",
+      "required": "Before first actual CLI, root reads lstat/realpath for /app,backend,cache,the two .pyc and companion .py files,and CONTROL if present. Confirm no links/unsafe write ownership/modes, same-filesystem destination feasibility and no unknown cache members; do not assume Windows semantics.",
+      "observed_by_this_review": false
+    },
+    {
+      "id": "fresh_plan",
+      "required": "After Code recovery, unchanged helper inventory only, producing actual complete before metadata/hashes and source derivation. Root reviews the actual raw plan SHA and scope; old247B UI inventory is not that plan.",
+      "observed_by_this_review": false
+    },
+    {
+      "id": "separate_move",
+      "required": "Only after preceding evidence and explicit root direction may quarantine use exact new plan path/SHA. Any stale/non-derived payload, source/ref/guard change or collision blocks; no new A/B/guard/flags/modes/service edits.",
+      "observed_by_this_review": false
+    },
+    {
+      "id": "original_build",
+      "required": "After any successful cache move, original unchanged build/manifests/native gates still must validate all sources and package; cache_scan_clean grants no release/lease/publish acceptance.",
+      "observed_by_this_review": false
+    }
+  ],
+  "tests_reviewed_not_rerun": {
+    "XML": "LOCAL-TEST-4.xml",
+    "XML_sha256": "4cbdbdcf8c2ef8278aeff6c597f27edc5d99cceb2c1a2e452b71fab5b05e0e92",
+    "unique_methods_and_XML_cases": 31,
+    "passed": 27,
+    "failures": 0,
+    "errors": 4,
+    "skips": 0,
+    "errors_before_symlink_assertions": [
+      {
+        "case": "test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_directory_refused",
+        "kind": "error",
+        "WinError1314_before_symlink_assertions": true
+      },
+      {
+        "case": "test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_file_refused_without_following_target",
+        "kind": "error",
+        "WinError1314_before_symlink_assertions": true
+      },
+      {
+        "case": "test_bytecode_quarantine.LocalCacheTests.test_symlink_root_refused",
+        "kind": "error",
+        "WinError1314_before_symlink_assertions": true
+      },
+      {
+        "case": "test_bytecode_quarantine.LocalCacheTests.test_symlink_scope_refused",
+        "kind": "error",
+        "WinError1314_before_symlink_assertions": true
+      }
+    ],
+    "no_native_Linux_claim": true,
+    "test_gate_outputs_mocked_not_actual_app": true,
+    "fixture_names_adapt_to_local_cache_tag_not_production_filename_change": true
+  },
+  "limits": [
+    "POSIX parent/session ownership checks and four real symlink paths not executed by Windows evidence",
+    "No defense against malicious concurrent same-UID namespace modification; os.rename is not atomic no-replace",
+    "No lasting clean-state or watcher/service uptime guarantee; cooperating services may regenerate cache and original guards must reject it",
+    "File fsync/journal supports process-failure diagnosis; filesystem/power-loss parent-directory persistence not established",
+    "Actual source/cache ownership, mode, metadata, payload derivation and cache count are still unknown to this reviewer",
+    "Only root may make later /app, inventory, move, build or release decisions"
+  ],
+  "actions": {
+    "helper_or_tests_executed_by_reviewer": 0,
+    "new_test_runs": 0,
+    "network_app_provider_DB_or_live_tools_calls": 0,
+    "source_helper_test_flag_mode_service_or_repo_changes": 0,
+    "lease_actions": 0,
+    "new_external_review_evidence_only": true
+  }
+}

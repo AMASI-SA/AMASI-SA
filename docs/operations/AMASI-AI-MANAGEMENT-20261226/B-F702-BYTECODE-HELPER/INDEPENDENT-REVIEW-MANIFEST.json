@@ -1,0 +1,39 @@
+{
+  "frozen_utc": "2026-12-27T12:06:26.489991+00:00",
+  "state": "FROZEN_QUALIFIED_STATIC_REVIEW_WITH_UNMET_NATIVE_PREREQUISITES",
+  "members": [
+    {
+      "path": "AUTHENTICATED-INPUTS.json",
+      "bytes": 38167,
+      "sha256": "970a0e1d38f5949739db0220360b88a03e805e27bbad005fff7fb91c6f50740b"
+    },
+    {
+      "path": "build_review.py",
+      "bytes": 18011,
+      "sha256": "05cfb20d54f1040f06a77f77232d11e1a4bb114db790bf07f5532f7aa163841a"
+    },
+    {
+      "path": "LOCAL-TEST-EVIDENCE.json",
+      "bytes": 1160,
+      "sha256": "0d5d4f4afcc97c76aef9d71821462be3ec5165be8a46f0202c994f8553bab016"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 9771,
+      "sha256": "485e73e48106ad899ec31fe3fa593a2338d93beb7235e8aaa669766b4665fc0f"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4901,
+      "sha256": "ac884e02b5ece6d66119c8ace9fa985754e68bf8f2a051cbe8ecdc6316879102"
+    },
+    {
+      "path": "STATIC-CHECKS-AND-ANCHORS.json",
+      "bytes": 20976,
+      "sha256": "b200053a6d9be8fc59d7ea6e594956810ec6355d890a42da69d674b61f918088"
+    }
+  ],
+  "member_count": 6,
+  "total_bytes": 92986,
+  "manifest_self_excluded": true
+}

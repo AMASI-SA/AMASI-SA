@@ -1,0 +1,47 @@
+[
+  {
+    "after": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_bytecode_helper\\fixtures\\0a956473258f4f9781cd768a2c9ef2f9\\.amasi-f702-release-2364c618\\bytecode-7333949a05c74c3c936e49d4ae18453b\\after.json",
+    "normal_file_path_lengths": [
+      261,
+      257
+    ],
+    "both_original_file_hashes_preserved": true,
+    "verification": "read-only extended Windows path on owned fixture; not a helper change"
+  },
+  {
+    "after": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_bytecode_helper\\fixtures\\86d299e75d8640919833cbb20ec246bb\\.amasi-f702-release-2364c618\\bytecode-f6bb17bc42e64dd9b2cc46514bd7f9e1\\after.json",
+    "normal_file_path_lengths": [
+      261,
+      257
+    ],
+    "both_original_file_hashes_preserved": true,
+    "verification": "read-only extended Windows path on owned fixture; not a helper change"
+  },
+  {
+    "after": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_bytecode_helper\\fixtures\\b4303e3c3e5b41a58582c4a2e3961f64\\.amasi-f702-release-2364c618\\bytecode-de012a87af4e47d8979bdb1f9db66dab\\after.json",
+    "normal_file_path_lengths": [
+      261,
+      257
+    ],
+    "both_original_file_hashes_preserved": true,
+    "verification": "read-only extended Windows path on owned fixture; not a helper change"
+  },
+  {
+    "after": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_bytecode_helper\\fixtures\\e8fee17ac7a04e2bbcc8e1fa689fee4b\\.amasi-f702-release-2364c618\\bytecode-f98c4759df1b45be9ab6d227d32782cd\\after.json",
+    "normal_file_path_lengths": [
+      261,
+      257
+    ],
+    "both_original_file_hashes_preserved": true,
+    "verification": "read-only extended Windows path on owned fixture; not a helper change"
+  },
+  {
+    "after": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks_bytecode_helper\\fixtures\\efd0c065bb4045288d254da5ffaed9ea\\.amasi-f702-release-2364c618\\bytecode-874b0431e6fe413690ae5d1fa91d5b7e\\after.json",
+    "normal_file_path_lengths": [
+      261,
+      257
+    ],
+    "both_original_file_hashes_preserved": true,
+    "verification": "read-only extended Windows path on owned fixture; not a helper change"
+  }
+]
