@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: actual staff98/courier22 current-work and completed-history displayed counts now match, and current customer remaining matches. Financial monthly source and canonical account remain unavailable; no final balance or PDF acceptance.",
+  "state": "OPEN: actual staff/courier displayed current-work and completed-history parity passed. Owner source gaps and refused readonly executor preview identified; canonical financial/PDF acceptance remains blocked. Await finite missing original-executor facts without repeating prior cohort questions.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "Read the existing owner financial-position view and bounded source-review previews only; no automatic/manual source refresh, recalculation, adoption, receipt decision or financial write. Identify exact source blockers, preserve all current source/cash evidence, then complete monthly-account and PDF acceptance after proven completeness. Do not redeploy an old identity or disturb another current lease.",
+  "next_safe_action": "Await actual executor and COD custody facts for two additional orders, then review original source through the existing bounded owner flow. Normal financial/source writes still require applicable release proof and scope. No source refresh, recalculation, adoption, monetary decision, app mutation or lease action in this resume.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -701,7 +701,7 @@
   "staff98_current": {
     "branch": "codex/staff-monthly-98-20261221",
     "base": "9c179800679e35109ca4c64c1b4cbd6c2f2c9c52",
-    "state": "Prior preserved continuation installed exact98/1.0.83 APK8dd7cdc5cac2b228cc8093fb91c81ac22f8868a2d0ca1299bb8806cbee2ac9d3 through data-preserving ADB. Current read reconfirmed staff98 and courier22 packages and original first-install dates. Prior authenticated98 observation is historical; no new successful account/PDF UI comparison in this resume. No new build, installation, login, wipe or security change requested/performed.",
+    "state": "Exact signed98 already installed; normal user authentication completed and actual current/history comparison passed. Staff process left open. Monthly account remains source-incomplete; no accepted balance or PDF. No new build/install/security change.",
     "sha": "bd6ae56d29816b8ece380a6e22e6f6994e7ad445",
     "previous_failure": "c864 run50810544323 native compile ended cancelled after actual512MiB metaspace exhaustion; isolated runner memory corrected without waiving lint/signature/Firebase/source gates."
   },
@@ -721,9 +721,12 @@
     "production_changed": false,
     "financial_write": false,
     "lease_modified": false,
-    "pending": "Read financial-source gaps through owner readonly position view. User input for resource/login is complete. Leave staff process alive; no more cold start needed.",
+    "pending": "Await actual executor and COD custody facts for two additional orders, then review original source through the existing bounded owner flow. Normal financial/source writes still require applicable release proof and scope. No source refresh, recalculation, adoption, monetary decision, app mutation or lease action in this resume.",
     "native_package_proof": "Rehashed installed APKs through ordinary ADB: staff98 8dd7cdc5cac2b228cc8093fb91c81ac22f8868a2d0ca1299bb8806cbee2ac9d3; courier22 a7b37d14a4941eea530522ed51ea9603c80d7af3a68eb32a70dd9a31c498469d. Original packages/data retained. No new build/install.",
-    "display_acceptance": "Current and historical displayed-count comparison passed on actual authenticated apps. Native money/PDF acceptance is explicitly OPEN; report cumulative cash and fee figures are not net custody/due."
+    "display_acceptance": "Actual authenticated staff98/courier22 displayed current count/customer amount and completed count match. Canonical money and PDF acceptance remain OPEN.",
+    "owner_source_read": "Owner financial-position drivers report and all12 pending pages inspected. Saved source has unresolved executor/tariff/original-record gaps. All previously owner-confirmed finite delivery cohort remains pending. Two additional delivered orders require actual-executor facts. Exact customer/order/amount evidence kept private outsideGit.",
+    "preview_read": "One readonly external-executor correction preview rejected with generic source/assignment/evidence message. Specific guard branch not exposed by current UI; no confirmation/save/retry or evidence deletion.",
+    "monthly_blocker": "Current live completeness code marks each driver incomplete when the drivers table has unassigned order details. Owner drivers view has that populated; native monthly409 is reproducible. Do not weaken completeness or accept missing source aszero. Native canonical503 is separate and its exact branch remains unproved."
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
 }
