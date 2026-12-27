@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2589_NEW_UI_DEPLOYMENT_FINISHED_2130;ORIGINAL_FULL_VERIFY3_NEXT;OWN_LEASE_RETAINED",
+  "status": "PR2589_NEW_DEPLOYMENT_UI_FINISHED;ORIGINAL_FULL_VERIFY3_RUNNING;NO_RESULT_ASSUMED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Original guard verify exact prepared D/sourceA/RG with full frontend requests and raw stdout/stderr/exit; keep UI wording qualification and DB timeout observation. No second publish/financial/ad irreversible action; original status must be inactive after successful verification.",
+  "next_safe_action": "Observe original exit and complete stdout/stderr; success must have verified=true/checks3/exact sourceAf8/D3ade/RG4d4/full frontend proof and then original status inactive. No second publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2887,7 +2887,8 @@
     "publication_started_receipt": "B-ED3A-PUBLISH-STARTED/ROOT-RECEIPT.json",
     "postpublish_acceptance_preparation": "B-ED3A-POSTPUBLISH-ACCEPTANCE/ROOT-RECEIPT.json",
     "new_UI_finished_observation": "B-ED3A-PUBLISH-STARTED/UI-FINISHED-OBSERVATION.json",
-    "original_verify3": "NOT_STARTED"
+    "original_verify3": "RUNNING_ORIGINAL_UNMODIFIED_CLI",
+    "original_verify_launch": "B-ED3A-PUBLISH-STARTED/VERIFY-LAUNCHED.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",

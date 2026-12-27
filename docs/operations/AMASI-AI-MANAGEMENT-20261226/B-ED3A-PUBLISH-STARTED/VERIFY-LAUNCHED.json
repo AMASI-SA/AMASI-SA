@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-27T18:35:15.156545+00:00",
+  "state": "ORIGINAL_VERIFY_RUNNING;NO_RESULT_ASSUMED",
+  "runner_pid": 64492,
+  "original_guard_pid_observed": 64494,
+  "started_utc": "2026-12-27T18:34:07.207460+00:00",
+  "stage": "/tmp/amasi-pr2589-release-ykad5cnx",
+  "argv": [
+    "/usr/local/bin/python3",
+    "-B",
+    "-X",
+    "pycache_prefix=/tmp/amasi-pr2589-release-ykad5cnx/verify-never-created",
+    "scripts/production_release_guard.py",
+    "verify",
+    "--url",
+    "https://mezansalla.com"
+  ],
+  "cwd": "/app",
+  "wrapper_changes_original_behavior": false,
+  "wrapper_timeout": null,
+  "pre_status": {
+    "exit": 0,
+    "bytes": 789303,
+    "sha256": "e4636264edc14a9ba9df0fc8130bc17df44130b0d34e3a502ed993da44c1381c",
+    "own_actor_source_deployment_release_prepared_timestamp_matched": true
+  },
+  "source_pins_rechecked": true,
+  "latest_poll": {
+    "elapsed": "00:29",
+    "running": true,
+    "stdout_bytes": 0,
+    "stderr": "",
+    "runner_log": ""
+  },
+  "result": null,
+  "irreversible_financial_ad_writes": false,
+  "next": "Observe original exit and complete stdout/stderr; success must have verified=true/checks3/exact sourceAf8/D3ade/RG4d4/full frontend proof and then original status inactive. No second publication."
+}
