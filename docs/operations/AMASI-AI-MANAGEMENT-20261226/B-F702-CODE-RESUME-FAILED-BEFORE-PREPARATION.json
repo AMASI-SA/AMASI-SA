@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-12-27T12:02:40.283917+00:00",
+  "observed_utc": "2026-12-27T12:02:11.749Z",
+  "state": "CODE_DISCONNECTED;OFFICIAL_RESUME_RETURNED_TO_SLEEP;NO_NEW_NATIVE_GUARD_RESULT",
+  "production_Git_fresh_API": {
+    "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "protected": true
+  },
+  "original_project": "salla-analytics",
+  "observations": [
+    "Original recovered Code tab retained the actual prior inventory output and root-owned idle Terminal2; a pasted diagnostic was never echoed to the native Bash screen.",
+    "Exact-input safety check stopped before Enter. A subsequent focus check displayed Disconnected. Attempting to reconnect. The unsent textarea was cleared; no native status result is claimed.",
+    "New Chrome Code tab navigation timed out twice; after the same-workspace wake request a separate new Code navigation also timed out. No alternate workspace was created.",
+    "Same-workspace official wake page displayed Booting up the preview. No completed Code recovery was observed.",
+    "Original project subsequently exposed Agent is sleeping / Resume. Root clicked that observed Resume once; Resuming... was visible at12:00:06.106Z.",
+    "By12:02:11.749Z the same project returned to Agent is sleeping / Resume. The result is a failed restoration attempt, not successful access or a deployment."
+  ],
+  "fresh_native_shared_lease_state": "UNKNOWN_UNTIL_CODE_RECOVERS;PRIOR_INACTIVE_OBSERVATION_IS_NOT_A_RESERVATION",
+  "own_lease_created": false,
+  "cache_files_moved": false,
+  "original_rehearsal2_started": false,
+  "publish_clicked": false,
+  "new_Deployment_Succeeded_observed": false,
+  "postpublish_tool_acceptance_executed": false,
+  "production_runtime_changed_by_this_task": false,
+  "credits_banner": "Observed previously existing out-of-credits banner; no causal attribution or purchase/upgrade action.",
+  "independent_work_continues": "R11 Draft2586 original CI collection and narrow bytecode preservation helper/test/review. No original source/intent/guard/mode/service changes.",
+  "next": "Recover the same Code workspace, then refresh original native status and exactM/tree/clean source. Review final helper/nativeLinux tests and new full inventory before any narrow preservation. Retain the original failed rehearsal and run any second original build with new log/exit paths. No lease or publish from a failed rehearsal or unavailable native state."
+}

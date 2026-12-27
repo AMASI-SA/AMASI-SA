@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED_APP_MATCHED;APP_REHEARSAL_FAILED_BYTECODE;PRESERVING_AND_DIAGNOSING;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "AUTHORIZED_F702_MERGED;CODE_RESUME_FAILED;APP_REHEARSAL_BYTECODE_BLOCKER_PRESERVED;PARALLEL_WORK_ACTIVE;NO_OWN_LEASE_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Review and test the narrow helper, refresh native inactive guard, preserve only the known derived pair outside all package roots with before/after hashes and restoration journal; leave original validators active. Recurrence or unknown payload stops this preparation.",
+  "next_safe_action": "Recover the same Code workspace, then refresh original native status and exactM/tree/clean source. Review final helper/nativeLinux tests and new full inventory before any narrow preservation. Retain the original failed rehearsal and run any second original build with new log/exit paths. No lease or publish from a failed rehearsal or unavailable native state.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2759,11 +2759,12 @@
     "actual_session_tool_metadata_document": "B-F702-SESSION-TOOL-METADATA-PREPARED.json",
     "adapter_rehearsal_document": "B-F702-ADAPTER-REHEARSAL-STARTED.json",
     "adapter_rehearsal_started": true,
-    "Code_access": "RECOVERED_AND_NATIVE_PROOF_READ",
+    "Code_access": "CODE_DISCONNECTED;OFFICIAL_RESUME_RETURNED_TO_SLEEP;NO_NEW_NATIVE_GUARD_RESULT",
     "adapter_rehearsal_failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json",
     "adapter_rehearsal_result": "FAIL_BYTECODE_PACKAGE_PRECONDITION",
     "independent_M_artifact_review": "B-F702-CONTINUATION-REVIEWS/MERGE-ARTIFACT-REVIEW.json",
-    "bytecode_preparation": "B-F702-BYTECODE-PREPARATION-PENDING.json"
+    "bytecode_preparation": "B-F702-BYTECODE-PREPARATION-PENDING.json",
+    "latest_Code_recovery_document": "B-F702-CODE-RESUME-FAILED-BEFORE-PREPARATION.json"
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
