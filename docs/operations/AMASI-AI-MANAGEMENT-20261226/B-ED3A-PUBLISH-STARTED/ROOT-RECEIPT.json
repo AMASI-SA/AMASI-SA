@@ -1,0 +1,43 @@
+{
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "state": "AUTHORIZED_PUBLICATION_STARTED;NOT_VERIFIED",
+  "owner_authorization": "B-ED3A-FINAL-RELEASE-HANDOFF/OWNER-AUTHORIZATION.json",
+  "deployment_git_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "source_git_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+  "native_stage": "/tmp/amasi-pr2589-release-ykad5cnx",
+  "before_prepare": {"at_utc": "2026-12-27T18:15:50.248926+00:00", "active": false, "exit": 0, "raw_receipt_sha256": "ece270dab4a846450784ad9e519640ec326e074b25863522910abe2035d9e4b7"},
+  "prepare": {
+    "original_command": "python3 -B -X pycache_prefix=/tmp/amasi-pr2589-release-ykad5cnx/never-created scripts/production_release_guard.py prepare --actor AMASI-AI-MANAGEMENT-20261226-root",
+    "cwd": "/app",
+    "source_pins_validated": true,
+    "prefix_absent": true,
+    "exit": 0,
+    "prepared_at": "2026-12-27T18:16:59.197527+00:00",
+    "completed_at": "2026-12-27T18:17:00.678165+00:00",
+    "stdout": {"path": "/tmp/amasi-pr2589-release-ykad5cnx/prepare.stdout", "bytes": 789285, "sha256": "3b687f595cf0732e307dd0debc79a3ebe7979d21d96211017c94084b299d639e", "local_raw_acquisition": false},
+    "stderr": "",
+    "critical_file_hashes": {
+      "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+      "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3"
+    }
+  },
+  "prepublish": [
+    {"at_utc": "2026-12-27T18:17:39.216224+00:00", "exit": 0, "ready_to_publish": true, "stdout_bytes": 333, "stdout_sha256": "6b6e29ea780443e752f3d3eedde9a5fa492cfc539bec30f16b5aa92d70aaa649", "purpose": "Immediately before opening Republish confirmation"},
+    {"at_utc": "2026-12-27T18:18:08.612005+00:00", "exit": 0, "ready_to_publish": true, "stdout_bytes": 333, "stdout_sha256": "6b6e29ea780443e752f3d3eedde9a5fa492cfc539bec30f16b5aa92d70aaa649", "purpose": "Immediately before final Publish changes click"}
+  ],
+  "publish_UI": {"project": "salla-analytics", "domain": "mezansalla.com", "baseline_publish": 100, "baseline_revision": "26c372c", "final_click_observed": true, "single_publish_only": true, "state_after_click": "Publishing…", "deployment_started": "Dec 27, 09:18 PM", "timezone": "Asia/Riyadh", "visible_operation": "4dece53e-d560-525a-a250-88e323a81f3f", "latest_observed_stage": "Building Package"},
+  "production_runtime_changed": "NOT_YET_ESTABLISHED",
+  "deployment_succeeded_observed": false,
+  "original_verify3_performed": false,
+  "lease_state": "PREPARED_OWN_EXACT_LEASE;DO_NOT_CLEAR_OR_REPUBLISH",
+  "financial_advertising_irreversible_writes_performed": false,
+  "real_financial_inventory_acceptance_performed": false,
+  "next_safe_action": "Observe this single deployment; require newer explicit Deployment Succeeded, then run the original pinned guard verify --url https://mezansalla.com (three internal consecutive probes) and original status inactive. Do not start another deployment, change /app source, or abort another lease."
+}
