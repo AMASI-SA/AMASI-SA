@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-27T15:27:23.198553+00:00",
+  "scope": "Authenticated candidate input only; final source review pending; no B or publication acceptance",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2588",
+  "original_run": 52126242974,
+  "original_artifact": 17982957435,
+  "original_artifact_ZIP_sha256": "2d93667acaa74a9ba82f83884a01cb4855f2b421c7602493463df1eec05d3307",
+  "raw_intent_bytes": 1788845,
+  "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "source_runtime_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "authentication": {
+    "members": 34,
+    "bytes": 4801887,
+    "manifest_sha256": "31a6331eefd809894d9308de96e960a22643433787f54808c65920ea6f6803e0",
+    "report_sha256": "89a5a2428dfddc02f8cda1f2f8830f3a343f22f0306749915ef64edb8f011fe5"
+  },
+  "durable_archive": {
+    "file": "authenticated-candidate-inputs.zip",
+    "members": 35,
+    "bytes": 1650052,
+    "sha256": "d18a23321ec0e5a3fc6e5f9fc1e974b428d40455b481a39f66251c9f62665ca5",
+    "CRC": "PASS"
+  },
+  "Git_consistency": "Independent audit matched all3631 manifest records/3621 unique Git blobs and preserved all7675 other M paths. Root authenticated the complete audit archive and read the full report.",
+  "frontend_qualification": "Original candidate ZIP contains intent only. Native receipt metadata binds generated outputs; raw generated assets/build-meta/proof are absent. No independent generated-tree recomputation or public-subset replacement is claimed.",
+  "native_tests_qualification": "Original Readiness Backend preflight161182350936: Linux CPython3.11.18x64; five whole modules including affected module;163 tests/5.207s/OK/zero skips. Root independently statically counted31 affected test methods from exact A. This is not per-node XML or another root test execution.",
+  "CI_state": "All9 original workflows reported success; root freshly read Balance52126243048 completed/success/attempt1 at15:15:49Z. Collector final frozen source evidence and independent review remain pending. No reruns.",
+  "browser_observation": {
+    "mode": "Chrome preferred by user",
+    "result": "Browser3 briefly returned, createBrowserTab new Code request timed out30s and kernel reset; fresh inventory then omitted Chrome; getApp on current Chrome window failed AX capture. No observed Code access, app command, status, cache movement, lease or publish occurred in this attempt.",
+    "observation_type": "Operator tool result; no current production-state claim"
+  },
+  "production_changed_by_this_checkpoint": false,
+  "B_created": false,
+  "new_publication_authorized": false,
+  "next": "Accept exact source inputs only after final original source CI and independent review; freeze intent-only B and run fresh original B CI/actual Host20+24. New exact owner publication authorization and live Code release gates remain required."
+}

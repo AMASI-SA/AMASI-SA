@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T15:11:06.957888+00:00",
+  "verdict": "QUALIFIED_CANDIDATE_BYTE_CONSISTENCY_ONLY",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "sole_parent_and_base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "PR": 2588,
+  "actual_PR_head_ref": "codex/amasi-py311-cache-validator-fix-20261227",
+  "producer": {
+    "workflow": "Mezan Release Readiness",
+    "run": 52126242974,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52126242974",
+    "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "event": "pull_request",
+    "attempt": 1,
+    "conclusion": "success",
+    "frontend_job": 161182351284,
+    "frontend_actual_checkout": "Exact f8a from original joblog lines3289/3309-3310",
+    "job_states": [
+      {
+        "id": 161182350936,
+        "name": "Backend preflight",
+        "conclusion": "success"
+      },
+      {
+        "id": 161182351230,
+        "name": "Host Node 24.19.0 engine and dispatcher contract",
+        "conclusion": "success"
+      },
+      {
+        "id": 161182351284,
+        "name": "Frontend build",
+        "conclusion": "success"
+      },
+      {
+        "id": 161182351302,
+        "name": "Host Node 20.20.2 engine and dispatcher contract",
+        "conclusion": "success"
+      },
+      {
+        "id": 161182866194,
+        "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161182866281,
+        "name": "Emergent manual redeploy required",
+        "conclusion": "skipped"
+      }
+    ],
+    "producer9_actual_comparison": {
+      "snapshot_at": "2026-12-27T15:07:44.259Z",
+      "actual_runs": 9,
+      "same_head_and_original_attempt1": true,
+      "successes_at_snapshot": 7,
+      "in_progress_at_snapshot": 2,
+      "qualification": "Other original CI streams and full source acceptance are owned separately by accounting_map/root. This audit does not convert a snapshot into final source acceptance."
+    }
+  },
+  "candidate": {
+    "artifact_id": 17982957435,
+    "artifact_name": "release-v5-reviewed-intent-candidate",
+    "zip_bytes": 510341,
+    "api_and_download_zip_sha256": "2d93667acaa74a9ba82f83884a01cb4855f2b421c7602493463df1eec05d3307",
+    "zip_CRC_all_pass": true,
+    "members": [
+      {
+        "path": "release-intent-v5.json",
+        "bytes": 1788845,
+        "compressed_bytes": 510183,
+        "CRC32": "2bdf11f0",
+        "mode_octal": "0o100644",
+        "create_system": 3
+      }
+    ],
+    "raw_intent_bytes": 1788845,
+    "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+    "source_runtime_ID": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "deterministic_runtime_ID_independently_recomputed_from_native_core": true,
+    "archive_code_executed": false
+  },
+  "full_source_Git_consistency": {
+    "record_count": 3631,
+    "manifests": [
+      {
+        "scope": "frontend_source",
+        "file_count": 1503,
+        "tree_sha256": "7847e30372cc9f55ea2fa450963e548e423e160a37ef665300c4f21f6f8cab38",
+        "Git_tree_oid": "c2f7c215f511715696923b40de71d8890cfc460e",
+        "all_records_equal_Git": true
+      },
+      {
+        "scope": "backend_runtime_source",
+        "file_count": 1756,
+        "modified": 1,
+        "added": 0,
+        "deleted": 0,
+        "tree_sha256": "9aec7b0e5a03b4382539c694ea78a0af930bca5cd65f0f568db1fd2101b4d8de",
+        "projection_tree_oid": "cde7fc7a0d446ed683d18fb7316d8ffecf53355f",
+        "manifest_sha256": "0f7a2936f752dcf87bd96ef4622fc329e0e5d1fb091d7ab153e2403445fac43b",
+        "all_records_equal_Git": true,
+        "all_base_delta_bindings_equal_Git": true
+      },
+      {
+        "scope": "release_control_source",
+        "file_count": 372,
+        "modified": 0,
+        "added": 0,
+        "deleted": 0,
+        "tree_sha256": "7c622f0617157ad179083d5dea44509d98a15a4a1db36089327e748008741da1",
+        "projection_tree_oid": "3c7c6953ca874da00a1e7f3a94c2ea6a3801a0fd",
+        "manifest_sha256": "e828cd02f0dd4e9ac298c4beb7b13521edffb0326eda2939051f41391b06b121",
+        "all_records_equal_Git": true,
+        "all_base_delta_bindings_equal_Git": true
+      }
+    ],
+    "unique_Git_blobs_read_and_rehashed": 3621,
+    "all7675_unmodified_M_paths_modes_types_blobs_preserved": true,
+    "only_changed_paths": [
+      "backend/release_protocol_v5.py",
+      "backend/tests/test_release_identity.py"
+    ],
+    "financial_intent_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+    "financial_intent_bytes": 1788847,
+    "financial_intent_bytes_and_full_history_sinceM_untouched": true,
+    "critical_protocol_LF_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "critical_protocol_bytes": 61486,
+    "mode_authority": "Immutable Git modes only, no Windows filesystem POSIX claims/overrides",
+    "details": [
+      "FULL-SOURCE-PRESERVATION.json",
+      "FULL-MANIFEST-GIT-PROOF.json",
+      "ALL-MANIFEST-RECORDS-VERIFIED.json"
+    ]
+  },
+  "frontend_metadata": {
+    "source_records": 1503,
+    "public_metadata_records": 389,
+    "asset_metadata_records": 350,
+    "entrypoint_metadata_records": 2,
+    "declared_full_artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+    "build_meta_descriptor": {
+      "bytes": 611292,
+      "path": "build-meta.json",
+      "sha256": "4a76669094f1030736ec81a4f8e0517435beef4aa5d18cefec770ac4c0ad9471"
+    },
+    "proof_file_descriptor": {
+      "bytes": 1521,
+      "path": "frontend/.release/reproducible-build.json",
+      "sha256": "04f15f7f7ac169b9a8a26b52e5243fcff80c65cc5116a42c71893e6381c089f9"
+    },
+    "all_candidate_metadata_equal_original_native_verification_receipt": true,
+    "both_original_clean_passes_metadata_equal": true,
+    "raw_generated_assets_buildmeta_proof_present_in_candidateZIP": false,
+    "full_generated_tree_independently_recomputed": false,
+    "public_subset_digest_not_computed": true,
+    "limitation": "ZIP contains only intent JSON. Original native build/verification receipt metadata is authenticated; raw generated files including nonpublic_headers are absent. No reconstruction from publicsubset or byte retrieval of assets/build-meta/proof is claimed."
+  },
+  "native_diagnostics_preserved": [
+    {
+      "line": 3990,
+      "text": "2026-12-27T14:57:13.7025922Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+    },
+    {
+      "line": 4030,
+      "text": "2026-12-27T14:57:15.4045131Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/_temp/release-base-j/backend/release_identity.json'"
+    },
+    {
+      "line": 8680,
+      "text": "2026-12-27T14:57:35.1722968Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+    },
+    {
+      "line": 8681,
+      "text": "2026-12-27T14:57:36.1974731Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+    }
+  ],
+  "reviewer_code_and_parser": {
+    "checker": "review_candidate_bytes.py",
+    "checker_sha256": "0b8001061cbbbaed154f3f84999f5680ce35705ee9fa18758fdecfeec843d4d8",
+    "execution": "Pure JSON/ZIP/Git bytes only; native source read as AST/text, never imported or executed; no artifact code/loader/tests/CI/rebuild",
+    "first_current_check_exit": 0,
+    "current_checker_schema_parser_error": null,
+    "old_R11_checker_logic_reused": "Provenance recorded; all f8 source/run/artifact/RG/tree pins changed and verified independently. No R11 result or candidate reused.",
+    "public_subset_rederivation": "Removed from checker per requested boundary."
+  },
+  "transport": {
+    "metadata_read_TLS_handshake_timeout": "METADATA-READ-TRANSPORT-ERROR.json",
+    "preserved": true,
+    "recovery": "Existing byte-exact same-source/run/head/attempt API snapshots from this current task used for input05/06/07. ZIP/log GET completed normally without TLS/auth change. No test/CI retry."
+  },
+  "qualifications": [
+    "This authenticates bytes/metadata/source binding of the original candidate input only, not acceptance of sourceA, reviewedB, deployment package, execution authority or a publication approval.",
+    "All7675 unchanged M paths and financial intent are Git facts; no claim about current live/app filesystem modes or runtime data is made.",
+    "SourceA engine/dispatcher Host20/24 contracts succeeded, but clean-clone adapter rehearsals are the original SourceA conditionalSKIP and must run on a future reviewedB. Manual redeploy job is original nonpushSKIP.",
+    "Four native diagnostic lines say FileNotFoundError backend/release_identity.json in sourceA/baseJ workspaces and are preserved exactly. This review does not hide or reinterpret them as a complete packaged runtime verification.",
+    "The candidateZIP does not provide raw generated frontend assets,build-meta or reproducibility proof files. Full generated-tree digest is original producer metadata/receipt only, not rederived from its publicsubset.",
+    "Root must wait for all actual original sourceCI and independent review before accepting/creatingintent-onlyB; then B/Host20+24/currentbase/merge/publication/native verification and exact authorization remain separate.",
+    "R11source283 remains independent/Draft; no cherry-pick, feature integration or candidate substitution occurred.",
+    "No source/test/workflow/profile/flags/branch/ref/app/financial/provider/lease/production writes, B creation, rebuild, tests or CI rerun occurred. Only read-only evidence acquisition/computation and this external audit directory were written."
+  ],
+  "next": "Root and independent reviewer assess this frozen qualified candidate input alongside separately frozen full-sourceCI evidence. No B or deployment action is authorized by this report."
+}
