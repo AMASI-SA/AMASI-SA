@@ -151,6 +151,7 @@ async def recheck_payment_read_only(
         "payment_status": row.get("payment_status"),
         "payment_collection_status": row.get("payment_collection_status"),
         "is_pending_payment": row.get("is_pending_payment"),
+        "currency": row.get("currency"),
         "paid_amount": row.get("paid_amount"),
         "remaining_amount": row.get("remaining_amount"),
         "total_amount": row.get("total_amount"),

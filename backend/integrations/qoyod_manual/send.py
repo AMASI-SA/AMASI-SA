@@ -2608,6 +2608,7 @@ async def manual_send_one(
     allow_missing_salla_order_date: bool = False,
     allow_historical_positive_total: bool = False,
     recovery_expected_total: Optional[str] = None,
+    reviewed_salla_snapshot: Optional[dict] = None,
     expected_failed_lock: Optional[str] = None,
     require_new_lock: bool = False,
 ) -> dict:
@@ -2748,7 +2749,17 @@ async def manual_send_one(
     # Order Details refresh first. Prefer that exact-owner durable snapshot so
     # a copied status row cannot shadow current totals/SKUs. If it is absent,
     # the historical fallback remains limited to stripped/incomplete rows.
-    if allow_historical_positive_total:
+    if reviewed_salla_snapshot is not None:
+        from .reference_review import same_method, stable_snapshot
+        fresh = await _find_unified_salla_accounting_canon(
+            db, unified_owner_id=str(orders_user_id or ""), order_number=str(order_number))
+        if (not prepaid_only or recovery_expected_total is None or not fresh
+                or stable_snapshot(fresh) != reviewed_salla_snapshot
+                or (live_currencies and fresh.get("currency") not in live_currencies
+                    and (live_items is not None or (live_total is not None and live_total > 0)))):
+            raise ManualSendRefused("recovery_live_facts_changed", "تغيرت تفاصيل سلة بعد المراجعة")
+        canon = _replace_with_verified_salla_accounting(canon, fresh)
+    elif allow_historical_positive_total:
         historical_canon = await _find_historical_positive_canon(
             db,
             owner_ids=inbox_owner_ids,
@@ -2795,6 +2806,9 @@ async def manual_send_one(
         raise ManualSendRefused("recovery_live_facts_changed", "يلزم التحقق من سجل السداد")
     if require_new_lock and (not prepaid_only or recovery_expected_total is None or manual_pay_id_existing):
         raise ManualSendRefused("recovery_live_facts_changed", "تغيرت بيانات المحاولة")
+    if (reviewed_salla_snapshot is not None
+            and not same_method(payment_method, reviewed_salla_snapshot.get("payment_method"))):
+        raise ManualSendRefused("recovery_live_facts_changed", "تغيرت طريقة سداد الطلب")
     if recovery_expected_total is not None:
         if (manual_inv_id_existing or is_cod_family(payment_method)
                 or _money_decimal(recovery_expected_total) != _money_decimal(salla_total)):
@@ -2982,6 +2996,12 @@ async def manual_send_one(
     # A display/reconciliation snapshot is never permission to create.
     # Positive cached existence may block a write, but cached absence must be
     # revalidated for this guarded send (including automatic new orders).
+    record_phase = not is_cod and (reviewed_salla_snapshot is not None
+                                    or str(actor).startswith("auto-plan-b:"))
+    if record_phase:
+        from .reference_review import mark_reference_phase
+        await mark_reference_phase(db, user_id, str(order_number), actor, lock_id,
+                                   before_lookup=True)
     client.invalidate_invoice_absence(str(order_number))
     try:
         existing_inv = await client.find_invoice_by_reference(
@@ -3027,6 +3047,9 @@ async def manual_send_one(
             f"يوجد فاتورة قيود مسبقة بنفس رقم المرجع {order_number}",
             {"qoyod_invoice_id": eid})
 
+    if record_phase:
+        await mark_reference_phase(db, user_id, str(order_number), actor, lock_id,
+                                   before_lookup=False)
     # ── STEP 1 — customer find/create ──────────────────────────────
     try:
         send_result = await _run_all_steps(
