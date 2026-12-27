@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-27T17:26:01.805912+00:00",
+  "state": "EXACT_AUTHORIZED_NORMAL_MERGE_COMPLETED;RUNTIME_UNPUBLISHED",
+  "PR": 2589,
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "intent_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "deployment_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "tree_B_and_D": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "parents_in_order": [
+    "2364c6186b9d7c78938e2db895b367c15964e496",
+    "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+  ],
+  "merged_at": "2026-12-27T17:22:09Z",
+  "method": "Normal protected GitHub merge with expectedheadB;no force/admin/squash/rebase. Root authenticated freshcommit/productionref/PR.",
+  "premerge_GitHub": "ExactB/baseM/Ready/open/unmerged/mergeable;33terminalchecks23SUCCESS+10conditionalSKIP;required4SUCCESS/app15368;reviews[];normalservermergeallowed. Admin403 visibilitylimit remains.",
+  "native_premerge_status": "Original native301B receiptSHAab2191278923eea506d18e283c55377665fd48272d9ab68d8ba38649fa34738e,17:18:32.692711Z exit0/activefalse/stderr0/freshprefixabsent;exactM/tree/branch/clean/3sourcepins;durablypushed515eb8e426624b1e92799bdeebb657298ec12aea beforemerge. Point-in-time notlease.",
+  "source_branch_changed": true,
+  "production_runtime_changed": false,
+  "actual_app_source_at_record": "StillM;noFF/build/lease/prepare/prepublish/publish/verify3/realtoolacceptanceyet",
+  "owner_authorization": "ExactB/A ownerapproval persists under tree-equivalentD. ../B-ED3A-FINAL-RELEASE-HANDOFF/OWNER-AUTHORIZATION.json",
+  "independent_postmerge": "release_checks read-only matchesD/parents/tree/prod/merged and A..D intentonly;03bounded packet freezing. Three native postpushReadiness/Security/CodeQL runs headD/attempt1 inprogress, snapshot10checks5SUCCESS+5INPROGRESS,no failureobserved;not finalCI proof.",
+  "performance_limits": "Originalcold2017.23522ms targetfalse and Windows0666fail remain preserved.",
+  "next": "Freshoriginalstatus;preserveuntracked snapshot;freshfetch exactoriginD;FF-only with source/Aancestry/intentonydiff/tree/untracked checks;actualgoverned rehearsal(publicoriginhttps://mezansalla.com);requiredchecks beforelease;prepare/prepublish/onepublish,newerSucceeded+originalverify3/statusinactive,realChatGPTfinancial/inventoryacceptance. Never replay cache custody."
+}
