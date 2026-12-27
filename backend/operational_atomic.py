@@ -328,6 +328,14 @@ class _Collection:
                                 or not isinstance(query.get("user_id"), str)
                                 or not query["user_id"].strip()):
                             _reject(self.__state, "operational_owner_scope_conflict")
+                    elif self.__state["profile"] == "physical_receipt" and self.__collection.name == "mezan_role_assignments_v2":
+                        # Employee id is the subject, never the merchant. Only the two exact
+                        # find_role_assignment selectors are admitted, read-only.
+                        subject = query.get("user_id")
+                        if (method != "find_one" or not isinstance(subject, str) or not subject.strip()
+                                or query not in ({"owner_user_id": self.__owner, "user_id": subject},
+                                                 {"owner_user_id": None, "created_by": self.__owner, "user_id": subject})):
+                            _reject(self.__state, "operational_owner_scope_conflict")
                     elif self.__state["profile"] in {"employee_setup", "employee_lifecycle"} and self.__collection.name in {
                             "mezan_role_assignments_v2", "mezan_mobile_app_access_v1"}:
                         # Here user_id is the employee's login, not the tenant.
