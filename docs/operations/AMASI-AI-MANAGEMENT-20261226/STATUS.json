@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CODE_RECOVERED_LAST_NATIVE_GUARD_INACTIVE;FINANCIAL_F702_READY_OWNER_RESPONSE_PENDING;R11_QUALIFIED_SOURCE_INPUT_COMPLETE_PERF1_OPEN",
+  "status": "FINANCIAL_F702_OWNER_AUTHORIZED;FRESH_PREMERGE_AND_NATIVE_GUARD_PREFLIGHT_IN_PROGRESS;R11_SEPARATE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -90,11 +90,11 @@
       ]
     },
     "release": {
-      "state": "EXACT_B_F702_READY;EXPLICIT_USER_REPLY_PENDING;CODE_AVAILABLE;NATIVE_GUARD_INACTIVE",
+      "state": "EXACT_F702_OWNER_AUTHORIZED;FRESH_PREMERGE_AND_NATIVE_RELEASE_GATES_IN_PROGRESS",
       "open": [
-        "Exact f702 merge/publish request is pending an actual user answer; prior B708 question is superseded unanswered.",
-        "After approval, refresh exact source/base/PR and original /app idle guard before rehearsal, prepare/prepublish, one publish, newer success and native verify3.",
-        "Current read-only native status is active=false; no lease needs clearing."
+        "Fresh production/B/PR/CI and native idle guard required; no prior status is a lease reservation.",
+        "Preserve /app unrelated files, original rehearsal/prepare/prepublish/newer success/native verify3 and12tool acceptance are still mandatory.",
+        "R11 source input remains separate; no R11 B or advertising authority activation."
       ]
     },
     "owner_center": {
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Await actual exact f702/#2584 owner answer. After approval refresh P/B/PR and original /app guard, preserve other work, original rehearsal/prepare/prepublish then one publication with newerSuccess+originalverify3 and the frozen12tool acceptance sheet. R11 remains separate source-only with PERF1 open and needs later current-base reconciliation; no R11 B authorized.",
+  "next_safe_action": "Finish independent exactB/currentP premerge review and original /app guard status; normal tree-equivalent merge only, then original governed app rehearsal and publication protocol followed by financial/inventory acceptance. No checks waived.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2686,7 +2686,7 @@
     "native_Git_verification": "PASS",
     "source_CI_complete_and_independently_accepted": true,
     "B_CI_complete": true,
-    "new_exact_publication_authorized": false,
+    "new_exact_publication_authorized": true,
     "original_B_workflow_count": 22,
     "evidence_document": "B-F702-ORIGINAL-CI-PROGRESS.json",
     "CI_complete": true,
@@ -2702,9 +2702,11 @@
     "root_final_report_sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
     "readiness": "READY_FOR_EXACT_OWNER_REQUEST_ONLY",
     "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
-    "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE",
+    "authorization_state": "EXPLICIT_OWNER_RESPONSE_RECEIVED_FOR_PR2584;PREMERGE_AND_NATIVE_RELEASE_GATES_REQUIRED",
     "postpublication_acceptance_document": "B-F702-POSTPUBLISH-ACCEPTANCE-PREPARED.json",
-    "postpublication_acceptance_executed": false
+    "postpublication_acceptance_executed": false,
+    "owner_response_image_sha256": "13dbf7b1595783528c8fa5670828ce7e6389d01cb7b87ec151ce9364bef6c58b",
+    "merge_or_publication_complete": false
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
