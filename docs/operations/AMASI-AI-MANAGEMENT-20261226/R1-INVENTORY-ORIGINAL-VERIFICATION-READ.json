@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-27T00:54:19.620024+00:00",
+  "scope": "Read-only inspection of another release owner original verification output through fresh Chrome Code527/dedicated terminal4; not a second verifier or deployment",
+  "owner_actor": "codex-pr2578",
+  "PR": 2578,
+  "original_file": "/tmp/mezan-2578-verify.json",
+  "original_bytes": 44021,
+  "original_sha256": "9de93d3a5edaf9f8e207d19b400f442521c58ae0c90402b4ea2e2886bc67df80",
+  "original_stderr_bytes": 0,
+  "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "native_result": {
+    "verified": true,
+    "checks": 3,
+    "protocol_version": 5,
+    "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+    "deployment_git_sha": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "source_base_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+    "frontend_artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+    "boot_started_at_observations": [
+      "2026-12-27T00:08:07.263327+00:00",
+      "2026-12-27T00:07:37.469575+00:00"
+    ],
+    "backend_manifest_sha256": "965644bf556b5c64394d422fea4686bf82cf836802bab0795a107d51b149e425",
+    "control_manifest_sha256": "191e38d7505b7fb7854b4ef7acde71d77b5962d93d65b477ca5d0596af0da139"
+  },
+  "current_original_guard_status": {
+    "exit": 0,
+    "active": false,
+    "qualification": "Point-in-time read; no assertion about a later lease"
+  },
+  "UI_evidence": {
+    "owner_published_success_report": "https://github.com/AMASI-SA/AMASI-SA/pull/2578#issuecomment-8107351870",
+    "root_observed_history": "Deployment finished Dec27 03:08AM in existing project tab",
+    "root_observed_fresh_explicit_success_panel": false,
+    "next": "Fresh Emergent project tab536 loading; read current success panel before ordinary owner-report derived export acceptance"
+  },
+  "rerun_verify_abort_prepare_publish_or_other_lease_mutation": false,
+  "own_R1_abort_record_remains_separate": "R1-LEASE-CLOSED-NATIVE-ABORT.json"
+}

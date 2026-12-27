@@ -1,0 +1,150 @@
+{
+  "observed_utc": "2026-12-27T00:56:36.294522+00:00",
+  "state": "SOURCE_A_35SUCCESS_5ORIGINALSKIP_1PENDING;NO_B_ACCEPTANCE",
+  "source_A": "05b2b384afe1040b6a520e938b1fd704b613c55c",
+  "tree": "7d64f70e0b61e5541831c0c4dc12f8984fd40147",
+  "base_J": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2581",
+  "draft": true,
+  "global_original_check_counts": {
+    "skipped": 5,
+    "success": 35,
+    "in_progress": 1
+  },
+  "pending": [
+    {
+      "id": 160882308980,
+      "name": "Operational Balance Backend",
+      "status": "in_progress",
+      "conclusion": null,
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52032570567/job/160882308980",
+      "started_at": "2026-12-27T00:38:49Z",
+      "completed_at": null
+    }
+  ],
+  "CodeQL": {
+    "run": 52032570549,
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 160882308250,
+        "name": "CodeQL (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T00:37:40Z",
+        "completed_at": "2026-12-27T00:45:56Z"
+      },
+      {
+        "id": 160882308525,
+        "name": "CodeQL (javascript-typescript)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T00:37:40Z",
+        "completed_at": "2026-12-27T00:39:42Z"
+      }
+    ]
+  },
+  "review_reports": {
+    "shared_memory": {
+      "sha256": "fbb68285f007beb358ccbfc66d78b3d2d6470007eca91333c56f2f976a9c36f1",
+      "runs": {
+        "amasi": {
+          "id": 52032570723,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "run_attempt": 1
+        },
+        "readiness": {
+          "id": 52032570627,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "run_attempt": 1
+        },
+        "security": {
+          "id": 52032570657,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "pull_request",
+          "run_attempt": 1
+        }
+      },
+      "AMASI_passed": 1089,
+      "AMASI_failures_errors_skips": 0,
+      "security_frontend_passed": 6002,
+      "readiness_clean_clone_rehearsals": 0
+    },
+    "accounting_map": {
+      "sha256": "7b05f6c5b6884af895b614e2bc359350d2020de77b244c4f45b97953299dad62",
+      "runs": [
+        52032570565,
+        52032570556,
+        52032570586,
+        52032570837,
+        52032570739,
+        52032570552,
+        52032570614
+      ],
+      "jobs": {
+        "success": 12,
+        "skipped": 1
+      },
+      "pytest_execution_counts_not_unique": {
+        "passed": 2921,
+        "skipped": 32,
+        "failed": 0,
+        "errors": 0
+      },
+      "jest_execution_counts": {
+        "tests_passed": 713,
+        "suites_passed": 49
+      },
+      "original_fixture_skips": 32
+    },
+    "release_checks": {
+      "state": "Seven workflows reviewed; final OperationalBackend original job pending; aggregate frozen report pending",
+      "eligibility_passed": 7785,
+      "eligibility_subtests": 97,
+      "eligibility_failures_errors_skips": 0,
+      "browser_original_scenarios": 36,
+      "browser_original_manifest_Git_files": 120
+    }
+  },
+  "candidate": {
+    "artifact_id": 17945061820,
+    "run_id": 52032570627,
+    "source_linux_job": 160882309412,
+    "ZIP_API_digest": "sha256:0630f87f2ad740ede7620e39560752d3170fb4defb5eafb3156177840e2a7659",
+    "ZIP_sha256": "0630f87f2ad740ede7620e39560752d3170fb4defb5eafb3156177840e2a7659",
+    "raw_sha256": "06710ae7ae3f1781fd443e4fad10dcb121763726f0efcf48242453cf9ff8d71b",
+    "raw_bytes": 1787801,
+    "source_git_sha": "05b2b384afe1040b6a520e938b1fd704b613c55c",
+    "source_base_git_sha": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "protocol_version": 5,
+    "schema_version": 2,
+    "runtime_release_id": "rg5-5a1b00bcbd1a7b3d406b9068211ffabee2894805e32a91e850457e1d36446f07",
+    "frontend_artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+    "frontend_source_tree_sha256": "7847e30372cc9f55ea2fa450963e548e423e160a37ef665300c4f21f6f8cab38",
+    "frontend_source_git_tree": "c2f7c215f511715696923b40de71d8890cfc460e",
+    "frontend_reproducibility_proof_sha256": "e5584dcd0cc7a63bb5573c034775da5baf9c897f6405131b2d4f9e62ad746bc5",
+    "build_meta_sha256": "28efa0dfe595b68a3958d40d7c352d480f9f682ee4bfb44db82e903e6044d3f5",
+    "governed_toolchain": {
+      "node": "22.23.2",
+      "vite": "8.2.6",
+      "yarn": "1.22.22"
+    },
+    "two_identical_AB_passes": true,
+    "original_Linux_native_loader_and_Git_manifest_validation": "Executed successfully in original Freeze step; full log retained, no validation rerun by reviewer"
+  },
+  "interpretation": [
+    "Candidate belongs to inventory base J and current source A; old R2/R3 candidates remain superseded",
+    "SourceA Host20/24 executed compatibility contracts only, no clean-clone adapter rehearsals; those belong to B gates",
+    "Original skipped jobs/test slots remain skipped; no gate, limit, timeout, authorization or scanner bypass",
+    "CI execution counts overlap between groups and are not a deduplicated total",
+    "Full source acceptance and intent-only B must wait for original OperationalBackend and frozen aggregate evidence"
+  ],
+  "B_lease_merge_or_publish": false
+}

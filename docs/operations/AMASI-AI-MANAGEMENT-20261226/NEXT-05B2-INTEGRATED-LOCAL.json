@@ -1,0 +1,29 @@
+{
+  "source_A": "05b2b384afe1040b6a520e938b1fd704b613c55c",
+  "tree": "7d64f70e0b61e5541831c0c4dc12f8984fd40147",
+  "base_J": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "local_unique_passed": 515,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "duplicates": 0,
+  "groups": [
+    {
+      "owner": "accounting_map",
+      "cases": 171,
+      "xml_sha256": "a7d4591d2f48e1ffc2538ab392f5ec1f4dc7d21f7d0678fd0e1a27ae1efe603a"
+    },
+    {
+      "owner": "release_checks",
+      "cases": 167,
+      "xml_sha256": "1a2c9b69888e0f23a226e0174d4daec802343e9d39706fc3bb087c280a421e95"
+    },
+    {
+      "owner": "shared_memory",
+      "cases": 177,
+      "xml_sha256": "894005c03b091d4203a7617dfd532e7b510f007355a9ed7bff82a671f9af5435"
+    }
+  ],
+  "GitHub_Linux_source_candidate_full_gates": "pending",
+  "new_B_lease_or_publication": false
+}

@@ -1,0 +1,114 @@
+{
+  "outcome": "PASS independent review of exact M-based budget fix; no material finding",
+  "reviewed_at_UTC": "2026-12-27T00:26:44.386407+00:00",
+  "scope": {
+    "head": "2e306a91424d677f4bf537af3f162ef36d90659a",
+    "tree": "017ad3e6db4fa9a03c7c4d1d3539ef63c0b40885",
+    "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "net_paths": [
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/tests/test_mezan_budget_catalogue_capacity.py"
+    ],
+    "source_immutable": true
+  },
+  "result": [
+    "Only _budget_observations replaces two bounded optional-catalogue reads with explicit partial catalogue handling.",
+    "Owner predicates, account/date/active/entity filters, projection and native natural order remain unchanged.",
+    "All501 source rows still pass through scoped native snapshot read and are charged;only500 processed and100 returned.",
+    "Native403/503,shared rows/bytes/deadline,account201 cap and other exceptions are not swallowed or reclassified.",
+    "Actual saved daily/lifetime amounts retain0/null and original conversion rules; no budget summation or spend fabrication.",
+    "Incomplete catalogue gap is explicit and prevents scale readiness; absent actual hourly evidence staysNone.",
+    "Gateway/authorization/harness,core readers,financial and provider writes,automatic authority and hard-cap claims are unchanged."
+  ],
+  "author_evidence": {
+    "execution": "81 passed once on exactHEAD;0 failures/errors/skips;20 new identities including6 HTTP calls across three tools",
+    "verified_manifest_records": 21,
+    "tests": {
+      "testcases": 81,
+      "unique_ids": 81,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "groups": {
+        "backend.tests.test_mezan_budget_catalogue_capacity": 20,
+        "backend.tests.test_mezan_mcp_ads_decision_marketing": 22,
+        "backend.tests.test_mezan_ai_ads_budget_evidence": 21,
+        "backend.tests.test_mezan_mcp_ai_executive": 18
+      },
+      "sha256": "3dc6853a883ca41a6e1c32a107988ef0cb016923573a317ffd9bfb39a5f0cbc7"
+    },
+    "RED4": {
+      "testcases": 4,
+      "unique_ids": 4,
+      "failures": 4,
+      "errors": 0,
+      "skips": 0,
+      "groups": {
+        "backend.tests.test_mezan_budget_catalogue_capacity": 4
+      },
+      "sha256": "88d4c99aa25ca0a1b3aea87849a9d1eaa6d2e95a6eeefa6b11a6e681ed28f633"
+    },
+    "RED_assertions_preserved": "four original parameterized bodies remain AST-identical prefixes;only additional pure scale-readiness control appended",
+    "note": "Owner suite evidence authenticated,not counted as independent execution"
+  },
+  "independent_evidence": {
+    "execution": "One original-h public MCP HTTP probe with isolatedUUID nativeMongo snapshot",
+    "mongo": "mongodb://127.0.0.1:27426/?replicaSet=mezanAdsCapacity",
+    "tests": {
+      "testcases": 1,
+      "unique_ids": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "groups": {
+        "checkpoints.amasi-budget-catalogue-capacity-20261227.release_checks.test_budget_fix_independent": 1
+      },
+      "sha256": "37a9d1cce5b7ab5ecc4425de4ef1153a8133da77f86fc843dde32284223837c3"
+    },
+    "native_checks": [
+      "owner source filter/excluded foreign row",
+      "same projection",
+      "one find/limit501/no sort/maxTimeMS2000",
+      "session+transaction/autocommitfalse",
+      "501catalogue records charged",
+      "saved0/47.75/11.11/null retained",
+      "HTTP200/isErrorfalse",
+      "JSONtext equals structured",
+      "sample100/capacitygap/completefalse",
+      "actualspend/remaining/forecast unknown without hours",
+      "all collections unchanged"
+    ],
+    "test_sha256": "de05f9b8528eb7cbe2e5ed294fc77e508191069255818796c2e8d23eccd82abc",
+    "log_sha256": "0f2e614c394cd2fc8abaec6badbd08295dd43df55d7e71a5af48f5d98c78d93b"
+  },
+  "existing_limits": {
+    "catalogue_processing": 500,
+    "sentinel": 501,
+    "output": 100,
+    "shared_bytes": 16777216,
+    "shared_rows": 20000,
+    "shared_seconds": 15
+  },
+  "integration_dependency": {
+    "state": "Separate combined-R4 acceptance required;not accepted by this M-based review",
+    "reason": "M legacy Meta hourly-known fixture lacks native R4 coverage proof",
+    "permitted_next_test_only_action": "Qualify fixture metadata coherently with actual provider/account/hour/timezone/currency/observed_at before combined run",
+    "invariants": "Preserve original2400 actual-spend/12600 remaining assertions and all R4 gates;keep original81 evidence frozen",
+    "unknown_public_HTTP_cases": "Leave absent-hourly evidence unknown;do not fabricate proof or change assertions"
+  },
+  "limits_of_conclusion": [
+    "No production metadata/exception was inspected;live generic INVALID_ARGUMENT cause is not conclusively linked to catalogue501.",
+    "The501 observed_rows is bounded sentinel evidence,not total source cardinality.",
+    "No CI/sourcecandidate/deployment/guaranteed automatic cap authority is claimed.",
+    "Reviewed code is based on M;new production J integration and later acceptance need their own final source evidence."
+  ],
+  "actions": {
+    "source_edits": false,
+    "git_mutations": false,
+    "live_calls": false,
+    "CI_trigger_or_rerun": false,
+    "lease_or_UI": false,
+    "provider_or_financial_writes": false
+  },
+  "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-budget-catalogue-capacity-20261227\\release_checks"
+}
