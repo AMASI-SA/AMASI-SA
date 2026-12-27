@@ -1,0 +1,544 @@
+{
+  "phase": "WIP_PENDING_HOST_PAYLOADS_NOT_ACCEPTANCE",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "zip": "WIP-01-RAW.zip",
+  "bytes": 2313418,
+  "sha256": "9ed9016a60ce877c225a6934367c40c716c48d32d63a35da6135c28f55b03039",
+  "members": [
+    {
+      "path": "bind_git.py",
+      "bytes": 5161,
+      "CRC": 4028535121,
+      "sha256": "a684bc6545525dbf19019e586271dd3169b2dd6954406470e21aada4859f08d8"
+    },
+    {
+      "path": "capture_payloads.py",
+      "bytes": 7065,
+      "CRC": 3526964800,
+      "sha256": "46d39822acb1d276153086b138f7ead59594fdc3e2fedf27ff78e8f5b89366e7"
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 2473,
+      "CRC": 3909288194,
+      "sha256": "4a0a1526e417c21d8645ac2b2b3285e072756812bcc4b4184d72cfffd6c65a67"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A-B-ancestry.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A-B-ancestry.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A-B-intent-nonempty.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A-B-intent-nonempty.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A-B-only-intent.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A-B-only-intent.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A2-full-tree-records.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A2-full-tree-records.stdout",
+      "bytes": 826876,
+      "CRC": 740408945,
+      "sha256": "c116997f00eef43fdc2bfea7ed51c808e916714339708b76848e4865880f66ba"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A2-tree-sha.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A2-tree-sha.stdout",
+      "bytes": 41,
+      "CRC": 2557372469,
+      "sha256": "e62b26fe8d6566ce2b284f3445824f7dfe4a8caf17a50ffb8eaaf4f526605e5f"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/A2-TREE.json",
+      "bytes": 1387448,
+      "CRC": 950451875,
+      "sha256": "8a80ad9ecd5cf00453ca67b777ad95c2f593218f813f65ce62b07bf19c7ef814"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-commit.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-commit.stdout",
+      "bytes": 275,
+      "CRC": 3380154151,
+      "sha256": "0a6a8695793435157091cef7ecf243b5a1d06fcf43eaa42907b4d3fd970e5809"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-full-tree-records.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-full-tree-records.stdout",
+      "bytes": 826876,
+      "CRC": 3139624851,
+      "sha256": "3fa9840902d4f9523f5eee47a45306d1a6c01a202b257586d2e9118f6bd84e60"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-intent.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-intent.stdout",
+      "bytes": 1788847,
+      "CRC": 1139469257,
+      "sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-tree-sha.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-tree-sha.stdout",
+      "bytes": 41,
+      "CRC": 205122353,
+      "sha256": "11a6037b65463bd5bbb58ccc450944454187217a3119b52e669e1765400caef2"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-TREE.json",
+      "bytes": 1387448,
+      "CRC": 688772406,
+      "sha256": "2b4b9cc98313587a845f4592f1e3948b4689d220fa04a36dd69a916e9376aacc"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-tree.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-tree.stdout",
+      "bytes": 41,
+      "CRC": 205122353,
+      "sha256": "11a6037b65463bd5bbb58ccc450944454187217a3119b52e669e1765400caef2"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-workflow.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/B-workflow.stdout",
+      "bytes": 33985,
+      "CRC": 2446908783,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/BINDING.json",
+      "bytes": 1825,
+      "CRC": 13143250,
+      "sha256": "f5dd04967b5c24b664709a47f99a6e1a633e203c9c131f16c1b4290f170cb37d"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/COMMANDS.json",
+      "bytes": 15043,
+      "CRC": 702815743,
+      "sha256": "95969a752eb74a06735958371e1acc3f894c04bc7999f10d949b1ffcda406118"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/fetch-exact-B.stderr",
+      "bytes": 120,
+      "CRC": 3161429901,
+      "sha256": "2191dd81a6dea4b5c2e3f379118c10a3120ad3e4db8f659f8f16b63776788042"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/fetch-exact-B.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/initial-objects.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/initial-objects.stdout",
+      "bytes": 113,
+      "CRC": 1153081698,
+      "sha256": "e679f5d74694381357514c111c7911595cccf41a77f5e0d1356c123947140281"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-A-ancestry.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-A-ancestry.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-A-intent-unchanged.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-A-intent-unchanged.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-A-nonempty.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-A-nonempty.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-full-tree-records.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-full-tree-records.stdout",
+      "bytes": 826876,
+      "CRC": 3367077927,
+      "sha256": "b68f7ac28a8cf6efd5fdd8fcbc2e0212edbf4d631ad32ba604be9077bf806633"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-tree-sha.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-tree-sha.stdout",
+      "bytes": 41,
+      "CRC": 1137490032,
+      "sha256": "19562e7400b25745a8a4c81a7b7874df1ab64fe1c00a8857d3dd8c9dc8f77cf4"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/J-TREE.json",
+      "bytes": 1387448,
+      "CRC": 3621371218,
+      "sha256": "1c6568d3f33f55b524fada6d7e34be82e4cdd716075ec02b0b452a7a4f156078"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/no-intent-history-J-A.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/no-intent-history-J-A.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/own-filter-config.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/own-filter-config.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/own-promisor-config.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-binding/20261227T232728227763Z/own-promisor-config.stdout",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "LATEST-GIT-BINDING.json",
+      "bytes": 199,
+      "CRC": 3379612893,
+      "sha256": "cffe6a8d1a9aa4642bb1425da2809bd1b7b163b415dbc0412d095e580a7a5f52"
+    },
+    {
+      "path": "LATEST-SNAPSHOT.json",
+      "bytes": 253,
+      "CRC": 3580889734,
+      "sha256": "9d7be02bb8ed609f6fc7386cb4ed56488707d6d7163b32498f0a3592d3aef70c"
+    },
+    {
+      "path": "PIN.json",
+      "bytes": 431,
+      "CRC": 303890286,
+      "sha256": "a99fde79d65c73e9e7cc3320539caba5086fa7a4493c87971573bf1618c7e5c9"
+    },
+    {
+      "path": "snapshot_ci.py",
+      "bytes": 7097,
+      "CRC": 1932297904,
+      "sha256": "8a7008c8478d617f8b7e902098e7d7b74313571aabf4a00e005ddedaea9e40a5"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/CALLS.json",
+      "bytes": 3893,
+      "CRC": 2672014347,
+      "sha256": "ea4e641433b44b36e6d8cc159697d8187fbff310a3d766fe59be85a1d24edec7"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/pr.json",
+      "bytes": 17597,
+      "CRC": 3839686774,
+      "sha256": "f9068d4d9e9c442b7f9701672e336d7605fc7e3e9d8da8415f5d8958e270cef9"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/pr.json.receipt.json",
+      "bytes": 644,
+      "CRC": 3718629157,
+      "sha256": "48188bc1a9e701393efc4855b8deae601f4180cc7a7ee51305ce4a03f03cd211"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/pr.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-artifacts-page1.json",
+      "bytes": 32,
+      "CRC": 4173951456,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-artifacts-page1.json.receipt.json",
+      "bytes": 758,
+      "CRC": 2590237472,
+      "sha256": "dcddbfecb82dd842f835218dc0971ead99d94233afda52dcc951340458b65025"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-artifacts-page1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-attempt-1-jobs-page1.json",
+      "bytes": 3585,
+      "CRC": 2015753441,
+      "sha256": "c44a32540bb89d41a0871783c3f6511706507413bf9f896b0c17ae4f30bc9b18"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-attempt-1-jobs-page1.json.receipt.json",
+      "bytes": 777,
+      "CRC": 2664434660,
+      "sha256": "d68d11c2889514ec9eed2bfde936081ef5ed6a03bc99ad9d013bef05e188dc64"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-attempt-1-jobs-page1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-attempt-1.json",
+      "bytes": 12436,
+      "CRC": 3716335988,
+      "sha256": "fa6da893f6c6330dbeac2f5adc80380daf4dcb0ab983e6a36cb980e6ea428482"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-attempt-1.json.receipt.json",
+      "bytes": 717,
+      "CRC": 1883628594,
+      "sha256": "06b9ca99e9a592e36203ffc9131e95861b7cf6fa4a4762cc6de325ba4bf4d946"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/run-52187757505-attempt-1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/runs-page1.json",
+      "bytes": 273364,
+      "CRC": 667637921,
+      "sha256": "15b1f8ea74bbebdba190d791df0ac6107b46c6c942b955e300b60f05cf768f7e"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/runs-page1.json.receipt.json",
+      "bytes": 797,
+      "CRC": 3217437207,
+      "sha256": "7bbe2d51aea8f58d6af2ba08fc91e89b19cc03e7124a429799da6c5411e5d315"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/runs-page1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232628728591Z/SNAPSHOT.json",
+      "bytes": 397349,
+      "CRC": 2891570941,
+      "sha256": "397373b72ae49b664420b2f2b06b86f529b3802e18442cab44b347f156307df9"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/CALLS.json",
+      "bytes": 3893,
+      "CRC": 2416003602,
+      "sha256": "f31c3fac70bf9e4f75c5ca822145150923be707a212c4cc1c486a84ced1f25eb"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/pr.json",
+      "bytes": 17597,
+      "CRC": 1936310433,
+      "sha256": "93f7f75d984400e63288928ac36003c314d8a67139d51e54f537e87551cb1ec4"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/pr.json.receipt.json",
+      "bytes": 644,
+      "CRC": 665065886,
+      "sha256": "602fc6e13ff5e2aab8fb162157f99d5dd74bff170fb5bb9ddac16ece4d5bdbe7"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/pr.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-artifacts-page1.json",
+      "bytes": 32,
+      "CRC": 4173951456,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-artifacts-page1.json.receipt.json",
+      "bytes": 758,
+      "CRC": 446771425,
+      "sha256": "7b2d3343967721c6b5fb03848f39e09c5fcac3ea70cb14fd69455b389e008884"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-artifacts-page1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-attempt-1-jobs-page1.json",
+      "bytes": 3585,
+      "CRC": 2015753441,
+      "sha256": "c44a32540bb89d41a0871783c3f6511706507413bf9f896b0c17ae4f30bc9b18"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-attempt-1-jobs-page1.json.receipt.json",
+      "bytes": 777,
+      "CRC": 191629745,
+      "sha256": "ed2bda0a5fcd4889e98c8e11d2f6b42d60cca2d09a2348edc41d3072463572bb"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-attempt-1-jobs-page1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-attempt-1.json",
+      "bytes": 12436,
+      "CRC": 3716335988,
+      "sha256": "fa6da893f6c6330dbeac2f5adc80380daf4dcb0ab983e6a36cb980e6ea428482"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-attempt-1.json.receipt.json",
+      "bytes": 717,
+      "CRC": 754713973,
+      "sha256": "ed509471c57235c590996fb3ae42364fe8c069172b51fff1acdc2f9ce72b2270"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/run-52187757505-attempt-1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/runs-page1.json",
+      "bytes": 273407,
+      "CRC": 284159423,
+      "sha256": "24c7d62a361750f97228982186399ab777b1cb5c3c1f339db1a53126d5fb036c"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/runs-page1.json.receipt.json",
+      "bytes": 797,
+      "CRC": 2622779058,
+      "sha256": "bc5d69cdaa89d89bd387099808682d9c55513d8dcee772c81b8eb7d197be6e8a"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/runs-page1.json.stderr",
+      "bytes": 0,
+      "CRC": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "snapshots/20261227T232817318455Z/SNAPSHOT.json",
+      "bytes": 397392,
+      "CRC": 2240856817,
+      "sha256": "c5d4f979360d5931c3683cfd2417708e39ddc9fcdb0efdb82335ceed65b8f91b"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1749,
+      "CRC": 1373993476,
+      "sha256": "42f65eb8472bd91628666756b548dbaecb46196e7b3df6679645637b50c4d93e"
+    }
+  ],
+  "no_CI_rerun_or_local_build": true
+}

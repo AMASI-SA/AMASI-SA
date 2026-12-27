@@ -1,0 +1,22 @@
+{
+  "task": "AMASI-B-HOST-EVIDENCE-20261228",
+  "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "runtime_release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+  "candidate_JSON_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+  "candidate_artifact_id": 18004919684,
+  "candidate_acceptance_role": "INPUT_ONLY_SOURCE_CI_PENDING_SEPARATE_REVIEW",
+  "deployment_B": null,
+  "PR": null,
+  "execution_gate": "Do not start actual B collection until root supplies exact immutable B/PR. Do not edit source or intent. SourceCI may remain pending; B can be WIP only.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "workflow_path": ".github/workflows/mezan-production-release.yml",
+  "host_nodes": ["20.20.2", "24.19.0"],
+  "governed_toolchain": {"node": "22.23.2", "yarn": "1.22.22"},
+  "public_client_origin": "https://mezansalla.com",
+  "independent_git": "source.git; newly initialized, no alternate/object cache/shared checkout",
+  "required_evidence": ["Original exact-B workflow/attempt/job/step/API metadata with pagination", "Actual checkout/tree and source/intent-only binding", "Full original raw argv/job logs and artifact bytes, advertised digests/expiry/ZIP CRC/member SHA", "Generated tar member modes/hashes and exact B intent/candidate/proof/backend identity/frontend artifact binding", "Actual original Host20/24 toolchain/adapter/environment/package proof", "Original CI runtime HTTP/MIME/cache assertions and runtime logs, qualified by actual retention"],
+  "not_authorized": ["Cloud/UI/app/live business calls", "Lease/prepare/prepublish/verify/abort", "Local/native build or adapter invocation", "CI rerun/cancel/waiver or hiding original attempts", "Source/intent changes, merge or publication", "Unowned cleanup, mode/POSIX emulation, global Git changes"],
+  "limits": ["Original Linux CI evidence is not actual Emergent rehearsal or deployed acceptance", "Do not invent raw HTTP response bodies/headers if original workflow retained only assertion scripts, step success and runtime logs", "Do not claim per-command exit values absent from original logs; distinguish enclosing step exit/success", "Preserve failed/skipped/conditional/missing/expired artifacts and all original attempts", "A successful HostB layer does not make incomplete sourceCI or candidate review pass"]
+}
