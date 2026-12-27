@@ -2476,3 +2476,469 @@ async def test_cycle_renews_on_target_progress_but_not_indefinitely_on_a_wedged_
         assert result["succeeded"] == 4
         assert clock > scheduler.ACTIVE_JOB_TTL.total_seconds()
     assert not any(t.get_name().startswith("ads-auto-sync-") for t in asyncio.all_tasks())
+
+
+# These contracts replace HTTP transport only. Reporting, native account
+# authorization, the typed Google client, R2 and Mongo writes all remain real.
+GOOGLE_CONFIGURATION_KEY = "google_billable_media_configuration_observation"
+
+
+class _GoogleConfigurationWire:
+    account = "1234567890"
+    owner = "configuration-owner"
+
+    def __init__(self, db):
+        self.db = db
+        self.day = datetime.now(timezone.utc).date() - timedelta(days=1)
+        self.requests = []
+        self.clients = []
+        self.native_metadata_reads = 0
+        self.first_configuration_read = None
+        self.spend_observed_at = None
+        self.native_action = None
+        self.native_entered = asyncio.Event()
+        self.native_release = asyncio.Event()
+        self.block_native = False
+        self.spend_failure = False
+        self.next_page = None
+        self.unavailable_fields = set()
+        self.rows = [{
+            "customer": {"id": self.account, "currencyCode": "SAR", "timeZone": "Asia/Riyadh"},
+            "campaign": {"id": "101", "resourceName": f"customers/{self.account}/campaigns/101",
+                "status": "ENABLED", "campaignBudget": f"customers/{self.account}/campaignBudgets/201",
+                "startDateTime": "2026-12-01 00:00:00", "endDateTime": "2026-12-31 23:59:59"},
+            "campaignBudget": {"resourceName": f"customers/{self.account}/campaignBudgets/201",
+                "period": "CUSTOM_PERIOD", "totalAmountMicros": "133456789",
+                "explicitlyShared": False, "referenceCount": "1"},
+        }]
+
+    async def respond(self, request):
+        import json
+        import httpx
+
+        assert request.url.host == "googleads.googleapis.com"
+        assert request.method == "POST" and "mutate" not in request.url.path
+        body = json.loads(request.content)
+        query = body["query"]
+        self.requests.append((request.url.path, deepcopy(body)))
+        customer = {"id": self.account, "descriptiveName": "Synthetic native account",
+            "currencyCode": "SAR", "timeZone": "Asia/Riyadh", "manager": False}
+        if request.url.path.endswith("/googleAds:searchStream"):
+            if "metrics.cost_micros" in query:
+                if self.spend_failure:
+                    return httpx.Response(503, json={"error": {"message": "synthetic reporting unavailable"}})
+                return httpx.Response(200, json=[{"results": [{"customer": customer,
+                    "segments": {"date": self.day.isoformat(), "hour": 2},
+                    "metrics": {"costMicros": "10000000", "impressions": "100", "clicks": "4",
+                        "conversions": "1", "conversionsValue": "20"}}]}])
+            return httpx.Response(200, json=[{"results": [{"customer": customer}]}])
+        assert request.url.path.endswith(("/googleAds:search", "/googleAdsFields:search"))
+        if request.url.path.endswith("/googleAdsFields:search"):
+            names = query.split("WHERE name IN (", 1)[1].rstrip(")").split(",")
+            return httpx.Response(200, json={"results": [
+                {"name": name.strip().strip("'"), "selectable": name.strip().strip("'") not in self.unavailable_fields}
+                for name in names]})
+        if " FROM customer " in query:
+            self.native_metadata_reads += 1
+            if self.first_configuration_read is None:
+                self.first_configuration_read = datetime.now(timezone.utc)
+                account = await self.db.mezan_integration_accounts_v2.find_one({"user_id": self.owner})
+                self.spend_observed_at = account["last_observed_at"]
+            self.native_entered.set()
+            if self.block_native:
+                await self.native_release.wait()
+            if self.native_action:
+                await self.native_action("metadata", self.native_metadata_reads, customer)
+            return httpx.Response(200, json={"results": [{"customer": customer}], "totalResultsCount": "1"})
+        assert " FROM campaign " in query and "REMOVED" in query and "LIMIT 501" in query
+        assert "metrics." not in query
+        if self.native_action:
+            await self.native_action("campaign", 0, customer)
+        response = {"results": deepcopy(self.rows), "totalResultsCount": str(len(self.rows))}
+        if self.next_page is not None:
+            response["nextPageToken"] = self.next_page
+        return httpx.Response(200, json=response)
+
+    async def refresh(self, *, cycle_start=None):
+        return await scheduler._refresh_google(self.db, user_id=self.owner,
+            start_date=self.day, end_date=self.day,
+            now=cycle_start or datetime.now(timezone.utc))
+
+
+@pytest.fixture
+def google_configuration_mongo_uri():
+    import os
+
+    uri = os.environ.get("GOOGLE_ADS_TEST_MONGO_URI")
+    if not uri and os.environ.get("ADS_LEASE_TEST_MONGO_PORT"):
+        uri = f"mongodb://127.0.0.1:{int(os.environ['ADS_LEASE_TEST_MONGO_PORT'])}/?directConnection=true"
+    if not uri:
+        pytest.skip("set the existing loopback Google/ads-lease Mongo test setting")
+    if not uri.startswith(("mongodb://127.0.0.1:", "mongodb://localhost:")):
+        raise ValueError("Google configuration contracts require disposable loopback Mongo")
+    return uri
+
+
+@pytest.fixture
+def google_configuration_wire(monkeypatch, google_configuration_mongo_uri):
+    from contextlib import asynccontextmanager
+    from cryptography.fernet import Fernet
+    import httpx
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from uuid import uuid4
+    from integrations_control_center import google_oauth_security as oauth
+
+    monkeypatch.setenv("GOOGLE_TOKEN_ENC_KEY", Fernet.generate_key().decode("ascii"))
+    for name, value in {
+        "GOOGLE_OAUTH_CLIENT_ID": "synthetic-client", "GOOGLE_OAUTH_CLIENT_SECRET": "synthetic-secret",
+        "GOOGLE_OAUTH_REDIRECT_URI": "https://example.invalid/callback", "JWT_SECRET": "synthetic-jwt-secret",
+        "GOOGLE_ADS_DEVELOPER_TOKEN": "synthetic-developer", "GOOGLE_ADS_API_VERSION": "v25",
+        "GOOGLE_ADS_REPORTING_SYNC_ENABLED": "true",
+    }.items():
+        monkeypatch.setenv(name, value)
+    real_client = httpx.AsyncClient
+
+    @asynccontextmanager
+    async def opened():
+        mongo = AsyncIOMotorClient(google_configuration_mongo_uri, tz_aware=True, serverSelectionTimeoutMS=2000)
+        name = "synthetic_google_configuration_" + uuid4().hex
+        db = mongo[name]
+        wire = _GoogleConfigurationWire(db)
+        wire.http_client = real_client
+
+        def client(*args, **kwargs):
+            assert kwargs.get("transport") is None
+            kwargs["transport"] = httpx.MockTransport(wire.respond)
+            value = real_client(*args, **kwargs)
+            wire.clients.append(value)
+            return value
+
+        monkeypatch.setattr(httpx, "AsyncClient", client)
+        try:
+            await db.users.insert_one({"id": wire.owner, "role": "owner", "is_active": True})
+            await db.mezan_integrations_v2.insert_one({"user_id": wire.owner, "provider": "google_ads",
+                "connection_status": "connected", "connection_provenance": "api_connection",
+                "account_selection_configured": True, "selected_account_ids": [wire.account]})
+            await db.mezan_integration_accounts_v2.insert_many([
+                {"user_id": wire.owner, "provider": "google_ads", "ad_account_id": wire.account,
+                 "external_account_id": wire.account, "currency": "SAR", "timezone": "Asia/Riyadh",
+                 "connection_status": "connected", "connection_provenance": "api_connection", "mezan_selected": True},
+                {"user_id": "foreign-owner", "provider": "google_ads", "ad_account_id": wire.account,
+                 "external_account_id": wire.account, "currency": "USD", "timezone": "America/New_York",
+                 "connection_status": "connected", "connection_provenance": "api_connection", "mezan_selected": True},
+            ])
+            await db[oauth.GOOGLE_CREDENTIALS_COLLECTION].insert_one({"user_id": wire.owner,
+                "scope": ["https://www.googleapis.com/auth/adwords"], "google_subject": "synthetic-subject",
+                "access_token_ciphertext": oauth.encrypt_google_token("synthetic-access"),
+                "refresh_token_ciphertext": oauth.encrypt_google_token("synthetic-refresh"),
+                "expires_at": datetime.now(timezone.utc) + timedelta(hours=2)})
+            await db.synthetic_financial_guard.insert_one({"value": "unchanged"})
+            yield wire
+        finally:
+            for value in wire.clients:
+                await value.aclose()
+            await mongo.drop_database(name)
+            mongo.close()
+
+    return opened
+
+
+@pytest.mark.asyncio
+async def test_google_sync_observes_new_native_configuration_without_relabelling_spend(google_configuration_wire):
+    import json
+
+    async with google_configuration_wire() as wire:
+        cycle_start = datetime.now(timezone.utc) - timedelta(minutes=3)
+        result = await wire.refresh(cycle_start=cycle_start)
+        assert result["status"] == "complete" and result["provider_calls"] == 2
+        capsule = result[GOOGLE_CONFIGURATION_KEY]
+        assert capsule["status"] == "available"
+        assert capsule["observation_kind"] == "new_native_account_configuration_read"
+        assert capsule["scope"] == "billable_media_lifetime_upper_bound"
+        assert capsule["authority_eligible"] is False and capsule["global_budget_evidence_complete"] is False
+        assert capsule["all_account_completeness_proven"] is False
+        assert capsule["non_atomic"] is True and capsule["externally_mutable"] is True
+        assert capsule["bounds_are_independent"] is False and capsule["bounds_may_be_added_as_accounting_facts"] is False
+        assert capsule["excluded_costs"] == ["taxes", "provider_or_payment_fees"]
+        account, = capsule["accounts"]
+        assert account["account_id"] == wire.account and account["currency_native"] == "SAR"
+        assert account["billable_media_lifetime_upper_bound_native"] == "133.456789"
+        assert account["conservative_remaining_upper_bound_native"] == "133.456789"
+        assert account["conservative_reporting_lag_upper_bound_native"] == "133.456789"
+        observed = datetime.fromisoformat(account["observed_at"])
+        assert cycle_start < observed <= wire.first_configuration_read
+        saved_account = await wire.db.mezan_integration_accounts_v2.find_one({"user_id": wire.owner})
+        assert saved_account["last_observed_at"] == wire.spend_observed_at
+        assert wire.native_metadata_reads == 3 and len(wire.requests) == 7
+        run = await wire.db[scheduler.RUNS_COLLECTION].find_one({"run_id": result["run_id"]})
+        assert run["summary"][GOOGLE_CONFIGURATION_KEY] == capsule
+        status = await scheduler.auto_sync_status(wire.db, wire.owner)
+        assert status["providers"]["google_ads"]["summary"][GOOGLE_CONFIGURATION_KEY] == capsule
+        assert (await wire.db.synthetic_financial_guard.find_one({}))["value"] == "unchanged"
+        foreign = await wire.db.mezan_integration_accounts_v2.find_one({"user_id": "foreign-owner"})
+        assert "last_observed_at" not in foreign
+        assert all(value.is_closed for value in wire.clients)
+        encoded = json.dumps(result, allow_nan=False)
+        assert not any(value in encoded for value in ["synthetic-access", "synthetic-refresh", "synthetic-subject",
+            "refresh_token_ciphertext", "auth_epoch", "budget_partition"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("invalid", ["daily", "missing_total"])
+async def test_google_optional_configuration_failure_preserves_native_spend(google_configuration_wire, invalid):
+    async with google_configuration_wire() as wire:
+        if invalid == "daily":
+            wire.rows[0]["campaignBudget"].update(period="DAILY", amountMicros="30000000")
+            wire.rows[0]["campaignBudget"].pop("totalAmountMicros")
+        else:
+            wire.rows[0]["campaignBudget"].pop("totalAmountMicros")
+        result = await wire.refresh()
+        assert result["status"] == "complete" and result["errors_count"] == 0
+        capsule = result[GOOGLE_CONFIGURATION_KEY]
+        assert capsule["status"] == "unavailable" and capsule["accounts"] == []
+        assert capsule["authority_eligible"] is False
+        daily = await wire.db.mezan_google_ads_performance_daily_v2.find_one({"user_id": wire.owner})
+        assert daily["spend_native"] == 10 and daily["spend_sar"] == 10
+        assert all(value.is_closed for value in wire.clients)
+
+
+@pytest.mark.asyncio
+async def test_google_original_reporting_failure_does_not_read_configuration(google_configuration_wire):
+    async with google_configuration_wire() as wire:
+        wire.spend_failure = True
+        result = await wire.refresh()
+        assert result["status"] == "failed" and result["errors_count"] == 1
+        assert wire.native_metadata_reads == 0 and len(wire.requests) == 2
+        assert all(value.is_closed for value in wire.clients)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("changed", [
+    "credential", "credential_before_receipt", "owner", "connection", "account", "replacement",
+    "manager", "selection", "run_status", "run_date", "currency_before_r2", "timezone_after_r2",
+])
+async def test_google_configuration_rechecks_native_owner_account_epoch_and_run(google_configuration_wire, changed):
+    async with google_configuration_wire() as wire:
+        mutated = False
+
+        async def change(stage, number, customer):
+            nonlocal mutated
+            if changed == "currency_before_r2" and stage == "metadata" and number >= 2:
+                customer["currencyCode"] = "USD"
+                return
+            if changed == "timezone_after_r2" and stage == "metadata" and number == 3:
+                customer["timeZone"] = "UTC"
+                return
+            when = (stage == "metadata" and number == 1) if changed == "credential_before_receipt" else stage == "campaign"
+            if not when or mutated:
+                return
+            mutated = True
+            owner = {"user_id": wire.owner}
+            if changed in {"credential", "credential_before_receipt"}:
+                await wire.db.mezan_google_oauth_credentials_v2.update_one(owner, {"$set": {"google_subject": "relinked-subject"}})
+            elif changed == "owner":
+                await wire.db.users.update_one({"id": wire.owner}, {"$set": {"disabled": True}})
+            elif changed == "connection":
+                await wire.db.mezan_integrations_v2.update_one(owner, {"$set": {"connection_status": "disconnected"}})
+            elif changed == "account":
+                await wire.db.mezan_integration_accounts_v2.update_one(owner, {"$set": {"connection_status": "disconnected"}})
+            elif changed == "replacement":
+                row = await wire.db.mezan_integration_accounts_v2.find_one(owner)
+                await wire.db.mezan_integration_accounts_v2.delete_one({"_id": row.pop("_id")})
+                await wire.db.mezan_integration_accounts_v2.insert_one(row)
+            elif changed == "manager":
+                await wire.db.mezan_integration_accounts_v2.update_one(owner, {"$set": {"login_customer_id": "0987654321"}})
+            elif changed == "selection":
+                await wire.db.mezan_integrations_v2.update_one(owner, {"$set": {"selected_account_ids": []}})
+            elif changed == "run_status":
+                await wire.db[scheduler.RUNS_COLLECTION].update_one(owner, {"$set": {"status": "failed"}})
+            elif changed == "run_date":
+                await wire.db[scheduler.RUNS_COLLECTION].update_one(owner, {"$set": {"summary.date_to": "2020-01-01"}})
+
+        wire.native_action = change
+        result = await wire.refresh()
+        assert result["status"] == "complete" and result["errors_count"] == 0
+        assert result[GOOGLE_CONFIGURATION_KEY]["status"] == "unavailable"
+        assert result[GOOGLE_CONFIGURATION_KEY]["accounts"] == []
+        saved = await wire.db[scheduler.RUNS_COLLECTION].find_one({"run_id": result["run_id"]})
+        assert saved["summary"][GOOGLE_CONFIGURATION_KEY]["status"] == "unavailable"
+        daily = await wire.db.mezan_google_ads_performance_daily_v2.find_one({"user_id": wire.owner})
+        assert daily["spend_native"] == 10 and daily["spend_sar"] == 10
+        assert all(value.is_closed for value in wire.clients)
+
+
+@pytest.mark.asyncio
+async def test_google_configuration_final_running_cas_cannot_reinsert_positive_capsule(google_configuration_wire):
+    async with google_configuration_wire() as wire:
+        raw = wire.db
+        attempted = []
+
+        class RunCollection:
+            def __getattr__(self, key):
+                return getattr(raw[scheduler.RUNS_COLLECTION], key)
+
+            async def update_one(self, query, update, *args, **kwargs):
+                capsule = update.get("$set", {}).get("summary", {}).get(GOOGLE_CONFIGURATION_KEY)
+                if capsule and capsule["status"] == "available":
+                    attempted.append(deepcopy(query))
+                    # A real Mongo write wins immediately before the native CAS.
+                    await raw[scheduler.RUNS_COLLECTION].update_one({"run_id": query["run_id"]},
+                        {"$set": {"status": "failed"}})
+                return await raw[scheduler.RUNS_COLLECTION].update_one(query, update, *args, **kwargs)
+
+        class Database:
+            def __getitem__(self, name):
+                return RunCollection() if name == scheduler.RUNS_COLLECTION else raw[name]
+
+            def __getattr__(self, name):
+                return getattr(raw, name)
+
+        wire.db = Database()
+        result = await wire.refresh()
+        assert len(attempted) == 1 and attempted[0]["status"] == "running"
+        assert attempted[0]["user_id"] == wire.owner and "_id" in attempted[0]
+        assert attempted[0]["summary.date_from"] == wire.day.isoformat()
+        assert result["status"] == "complete"
+        assert result[GOOGLE_CONFIGURATION_KEY]["status"] == "unavailable"
+        assert result[GOOGLE_CONFIGURATION_KEY]["reason"] == "configuration_source_changed"
+        saved = await raw[scheduler.RUNS_COLLECTION].find_one({"run_id": result["run_id"]})
+        assert saved["summary"][GOOGLE_CONFIGURATION_KEY]["status"] == "unavailable"
+        assert all(value.is_closed for value in wire.clients)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("invalid", ["501", "pagination", "missing_required_field", "packet_size", "native_http"])
+async def test_google_configuration_keeps_existing_native_read_bounds(google_configuration_wire, invalid):
+    import httpx
+
+    async with google_configuration_wire() as wire:
+        if invalid == "501":
+            wire.rows = [deepcopy(wire.rows[0]) for _ in range(501)]
+        elif invalid == "pagination":
+            wire.next_page = "synthetic-next-page"
+        elif invalid == "missing_required_field":
+            wire.unavailable_fields = {"campaign_budget.period"}
+        elif invalid == "packet_size":
+            wire.rows[0]["campaign"]["name"] = "x" * (2 * 1024 * 1024)
+        else:
+            async def fail(stage, *_args):
+                if stage == "metadata":
+                    raise httpx.ReadTimeout("synthetic-private-provider-payload")
+            wire.native_action = fail
+        result = await wire.refresh()
+        assert result["status"] == "complete" and result["provider_calls"] == 2
+        assert result[GOOGLE_CONFIGURATION_KEY]["status"] == "unavailable"
+        assert result[GOOGLE_CONFIGURATION_KEY]["accounts"] == []
+        campaigns = [body for _path, body in wire.requests if " FROM campaign " in body["query"]]
+        assert len(campaigns) == (0 if invalid in {"missing_required_field", "native_http"} else 1)
+        assert all("LIMIT 501" in body["query"] for body in campaigns)
+        assert all("pageToken" not in body for _path, body in wire.requests)
+        assert all(value.is_closed for value in wire.clients)
+        assert "synthetic-private-provider-payload" not in repr(result)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("outer_deadline", [False, True])
+async def test_google_configuration_cancellation_propagates_and_closes_native_clients(google_configuration_wire, outer_deadline):
+    async with google_configuration_wire() as wire:
+        wire.block_native = True
+        task = asyncio.create_task(wire.refresh())
+        try:
+            await asyncio.wait_for(wire.native_entered.wait(), 5)
+            if outer_deadline:
+                with pytest.raises(TimeoutError):
+                    await asyncio.wait_for(task, .02)
+            else:
+                task.cancel()
+                with pytest.raises(asyncio.CancelledError):
+                    await task
+            assert all(value.is_closed for value in wire.clients)
+            run = await wire.db[scheduler.RUNS_COLLECTION].find_one({"user_id": wire.owner})
+            assert run["status"] == "running" and GOOGLE_CONFIGURATION_KEY not in run["summary"]
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+
+@pytest.mark.asyncio
+async def test_google_configuration_optional_window_uses_original_run_expiry(google_configuration_wire):
+    async with google_configuration_wire() as wire:
+        wire.block_native = True
+        started = datetime.now(timezone.utc) - scheduler.ACTIVE_JOB_TTL + timedelta(seconds=3)
+        # If setup consumes the remaining lease, refusing before HTTP is also
+        # valid. Ignoring expiry would instead block for the full 15s window.
+        result = await asyncio.wait_for(wire.refresh(cycle_start=started), 10)
+        assert result["status"] == "complete"
+        assert result[GOOGLE_CONFIGURATION_KEY]["reason"] == "configuration_window_expired"
+        run = await wire.db[scheduler.RUNS_COLLECTION].find_one({"run_id": result["run_id"]})
+        assert datetime.fromisoformat(run["lock_expires_at"]) == started + scheduler.ACTIVE_JOB_TTL
+        assert all(value.is_closed for value in wire.clients)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("clock", ["naive", "future"])
+async def test_google_configuration_does_not_requalify_invalid_observation_clock(google_configuration_wire, monkeypatch, clock):
+    async with google_configuration_wire() as wire:
+        actual = datetime.now(timezone.utc)
+        monkeypatch.setattr(scheduler, "_utcnow", lambda: actual.replace(tzinfo=None) if clock == "naive" else actual + timedelta(seconds=10))
+        result = await wire.refresh(cycle_start=actual)
+        assert result["status"] == "complete" and result[GOOGLE_CONFIGURATION_KEY]["status"] == "unavailable"
+        assert result[GOOGLE_CONFIGURATION_KEY]["accounts"] == []
+        assert all(value.is_closed for value in wire.clients)
+
+
+@pytest.mark.asyncio
+async def test_google_configuration_safe_summary_and_status_never_echo_private_packet(google_configuration_wire):
+    async with google_configuration_wire() as wire:
+        result = await wire.refresh()
+        capsule = result[GOOGLE_CONFIGURATION_KEY]
+        assert capsule["status"] == "available"
+        capsule["credential"] = "private-secret"
+        capsule["accounts"][0]["refresh_token_ciphertext"] = "private-secret"
+        safe = scheduler._safe_summary(result)[GOOGLE_CONFIGURATION_KEY]
+        assert "private-secret" not in repr(safe)
+        malicious = deepcopy(result)
+        malicious[GOOGLE_CONFIGURATION_KEY]["authority_eligible"] = True
+        refused = scheduler._safe_summary(malicious)[GOOGLE_CONFIGURATION_KEY]
+        assert refused["status"] == "unavailable" and refused["authority_eligible"] is False
+        assert refused["accounts"] == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("malformed_reason", [[], {}], ids=["list", "object"])
+async def test_google_native_status_keeps_malformed_cached_reason_unavailable(google_configuration_wire, malformed_reason):
+    import httpx
+    from fastapi import FastAPI
+
+    async with google_configuration_wire() as wire:
+        result = await wire.refresh()
+        await wire.db[scheduler.RUNS_COLLECTION].update_one({"run_id": result["run_id"]}, {"$set": {
+            "summary." + GOOGLE_CONFIGURATION_KEY: {"status": "unavailable", "reason": malformed_reason,
+                "private_payload": "synthetic-private-cache"},
+        }})
+        saved = await wire.db[scheduler.RUNS_COLLECTION].find_one({"run_id": result["run_id"]})
+        owner_checks = []
+
+        async def current_user():
+            return {"id": wire.owner, "role": "owner"}
+
+        def require_owner(user):
+            assert user["role"] == "owner"
+            owner_checks.append(user["id"])
+            return user
+
+        app, router = FastAPI(), APIRouter(prefix="/v2")
+        scheduler.attach_ads_auto_sync_scheduler(router, wire.db, current_user, require_owner)
+        app.include_router(router)
+        # No lifespan/startup worker runs. This is the existing owner-only GET.
+        async with wire.http_client(transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
+                                    base_url="http://test") as client:
+            response = await client.get("/v2/ads-auto-sync/status")
+        assert response.status_code == 200
+        assert owner_checks == [wire.owner]
+        capsule = response.json()["providers"]["google_ads"]["summary"][GOOGLE_CONFIGURATION_KEY]
+        assert capsule["status"] == "unavailable" and capsule["reason"] == "native_configuration_unavailable"
+        assert capsule["accounts"] == [] and capsule["authority_eligible"] is False
+        assert "synthetic-private-cache" not in response.text
+        assert await wire.db[scheduler.RUNS_COLLECTION].find_one({"run_id": result["run_id"]}) == saved
+        assert len(wire.requests) == 7
