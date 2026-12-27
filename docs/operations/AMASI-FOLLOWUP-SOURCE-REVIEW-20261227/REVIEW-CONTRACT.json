@@ -1,0 +1,41 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "scope": "Composition boundaries/callers/guards, original sourceCI custody, current candidate INPUT_ONLY, original Snap raw remote persistence",
+  "authorship": "Reviewer authored R11 port and Snap; original R11/source correctness independence rests on preserved shared_memory and metadata_capture_ff reports, authenticated as Git input. This review independently checks their unchanged composition/custody only.",
+  "requirements": [
+    {
+      "risk": "Composition completeness and nonoverlap",
+      "evidence": "Canonical Git records for13 reviewed input paths and7666 unchanged records",
+      "result": "PENDING"
+    },
+    {
+      "risk": "Caller/guard/unknown semantics",
+      "evidence": "Changed runtime + unchanged consumer source and current originalCI",
+      "result": "PENDING"
+    },
+    {
+      "risk": "Current19Snap/104Meta/30Google/115TikTok/71charge cases",
+      "evidence": "Original currentSHA native logs/XML/module/source matrices, explicit context skips",
+      "result": "PENDING"
+    },
+    {
+      "risk": "Candidate source/tree/origin/toolchain/full manifests/proof",
+      "evidence": "Original currentSHA readiness artifactZIP + actual embedded manifests/source hashes/proof",
+      "result": "PENDING"
+    },
+    {
+      "risk": "Historical failures and source independence",
+      "evidence": "Preserved prior failed d72 and original current attempts; no rerun/waiver",
+      "result": "PENDING"
+    },
+    {
+      "risk": "Remote durability",
+      "evidence": "Own D-backed evidenceGit; exact ZIP/manifest bytes pushed; canonical2563 receipt",
+      "result": "PENDING"
+    }
+  ],
+  "specification_verdict": "PENDING",
+  "engineering_quality_verdict": "PENDING",
+  "production_authorization": "None. No B/intent/lease/app/provider/ad/financial/paid/config action."
+}

@@ -1,0 +1,132 @@
+{
+  "recorded_utc": "2026-12-27T20:21:54.823976+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "parent": "444f2262d263e4bbe6ffe797c98bfbd2ea7264f9",
+  "comparison_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "inputs": [
+    {
+      "name": "R11",
+      "source": "425d938847a4f423515764f235ded44cc0a4a77d",
+      "input_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+      "paths": [
+        {
+          "path": ".github/workflows/amasi-ai-management.yml",
+          "record": "100644 blob c22c32e6ca4c22b64e0612c077e557e35ad10171",
+          "bytes": 8013,
+          "SHA256": "540cf24e1a7038be58fe3b8380c9e1a4599d0952866acecbda0c77ad89e3be8d",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+          "record": "100644 blob c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602",
+          "bytes": 117460,
+          "SHA256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/integrations_control_center/meta_management_readiness.py",
+          "record": "100644 blob 8d54c0c4efa8faa56d80efde5d0aae87ceddffde",
+          "bytes": 22828,
+          "SHA256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/integrations_control_center/tiktok_campaign_management.py",
+          "record": "100644 blob c181d905004b9604f92ca21841be129e2fb3d7f2",
+          "bytes": 49599,
+          "SHA256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+          "record": "100644 blob accfa5169ba416c1b11b4f6762778ff807a04cc9",
+          "bytes": 115787,
+          "SHA256": "fed4581692d6f991ed5c71e521e8130ab5a6115fae208704111d96650245fb4f",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/tests/test_meta_management_readiness.py",
+          "record": "100644 blob 5d1829ba8a82cd9d1514a7c442ef1cd95fc786df",
+          "bytes": 34148,
+          "SHA256": "4367f3249124d9b158d852ce61387b267dc4b0cd1c51cfc7599fc42fd7c1515a",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/tests/test_tiktok_campaign_management.py",
+          "record": "100644 blob 112f762498c26951b43b129416781bd1767b1855",
+          "bytes": 54471,
+          "SHA256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69",
+          "byte_equal_input_blob": true
+        }
+      ]
+    },
+    {
+      "name": "Snap",
+      "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+      "input_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+      "paths": [
+        {
+          "path": "backend/mezan_mcp/ads_decision_marketing.py",
+          "record": "100644 blob 221197310af0a9a3d01464206a16760a144c8cf5",
+          "bytes": 47991,
+          "SHA256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+          "record": "100644 blob 40fcbe79e357c370a774269706a518d43a044bd2",
+          "bytes": 34905,
+          "SHA256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4",
+          "byte_equal_input_blob": true
+        }
+      ]
+    },
+    {
+      "name": "charge",
+      "source": "5ae78b969f6f7faaee92c5a0462dbf877704cca4",
+      "input_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+      "paths": [
+        {
+          "path": "backend/demand_read_jobs.py",
+          "record": "100644 blob db59377d7bde395c515d8884de6b95166587a4cd",
+          "bytes": 22027,
+          "SHA256": "659f5d3537f102c679d3ab891b285509bab24abae0864b43157948d90065b063",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/operational_finance_read_model.py",
+          "record": "100644 blob 2dd60377e36c316e49b68d55762c9e79dbee00ce",
+          "bytes": 48351,
+          "SHA256": "a9f8983d4671508beaed18283969f3d2d60ce5071966740bbcb47db387921713",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/operational_order_charge_export.py",
+          "record": "100644 blob a7f8906b9441f2de180f9ec4fc1999f767438290",
+          "bytes": 23573,
+          "SHA256": "b6211b746db5fcb4e9b63cf9b09a5fed42ff7704d6d8d5559c52a1fa10b95d56",
+          "byte_equal_input_blob": true
+        },
+        {
+          "path": "backend/tests/test_operational_order_charge_export.py",
+          "record": "100644 blob 9d69d2f4a181af0771acd37f142de61cc244ad18",
+          "bytes": 50050,
+          "SHA256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934",
+          "byte_equal_input_blob": true
+        }
+      ]
+    }
+  ],
+  "changed_disjoint_paths": 13,
+  "all_other_records_unchanged": 7666,
+  "tree_records": 7679,
+  "source_tree_records_SHA256": "d2ebfc052695257088141682b6ebda1803b55e065bbf3a1970fc98153fbd9bfa",
+  "base_tree_records_SHA256": "e61740d3e6e0c596a9ddbc62229488cf68d464aa7b6a341d20daecb0f008eb90",
+  "inherited_intent_SHA256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+  "inherited_intent_unchanged": true,
+  "all12_changed_Python_files_compile": true,
+  "review_authorship": "Reviewer authored R11 port and Snap source; this is independent composition/custody review, not independent re-approval of those authored patches. R11 independent acceptance requires preserved shared_memory/metadata_capture_ff reviews.",
+  "F01_not_in_target": true,
+  "no_source_checkout_mutations": true
+}

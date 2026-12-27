@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-27T20:19:44.112151+00:00",
+  "actor": "/root/r11_port_after_guard",
+  "scope": "Read-only combined source review + originalCI archive; own D evidence repo and minimal C worktree only",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "source_worktree_readonly": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-followup-source-20261227\\AMASI-SA",
+  "evidence_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-followup-ci-evidence-20261227\\AMASI-SA",
+  "evidence_git": "D:\\CodexTaskEvidence\\AMASI\\FOLLOWUP_SOURCE_20261227\\r11_review\\evidence-git.git",
+  "object_storage": "All NEW objects/index/logs/artifacts onD; existing C object store is read-only alternate. No global or shared-repo config change.",
+  "read_only_alternate": "C:\\Users\\amasi\\OneDrive\\\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a\\ChatGPT\\\u0645\u064a\u0632\u0627\u0646\\.git\\objects",
+  "C_free": 16056320,
+  "D_free": 332298899456
+}

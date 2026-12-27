@@ -1,0 +1,312 @@
+{
+  "task": "AMASI-FOLLOWUP-SOURCE-REVIEW-20261227",
+  "phase": "WIP_COMPOSITION_VERIFIED_ORIGINAL_CI_COLLECTING",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "Draft_PR": 2596,
+  "branch": "codex/amasi-followup-ci-evidence-20261227",
+  "original_CI_snapshot": {
+    "recorded_utc": "2026-12-27T20:20:53.831530+00:00",
+    "snapshot": "20261227T202041078455Z",
+    "source_A": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "synthetic_merge": "3a1f27093af8440ef3472b5b290db00e3f69f02c",
+    "synthetic_tree_matches": true,
+    "same_repo_Draft": true,
+    "production": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "production_source_ref_changed_since_base": false,
+    "runs": [
+      {
+        "id": 52164354564,
+        "name": "TikTok Creator Release Candidate",
+        "path": ".github/workflows/tiktok-content-release-candidate.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 52164354583,
+        "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+        "path": ".github/workflows/prod-snapchat-campaign-catalog-refresh-v1.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354590,
+        "name": "Production TikTok Native Hierarchy",
+        "path": ".github/workflows/prod-tiktok-native-hierarchy.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354582,
+        "name": "Snapchat Direct Active Publication",
+        "path": ".github/workflows/snapchat-campaign-publication.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354708,
+        "name": "Qoyod Payment Freshness",
+        "path": ".github/workflows/qoyod-payment-freshness.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354651,
+        "name": "Google credential refresh CAS",
+        "path": ".github/workflows/google-credential-refresh-cas.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354888,
+        "name": "Snapchat MCP native management",
+        "path": ".github/workflows/snapchat-mcp-management.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354787,
+        "name": "Operational Stock Eligibility",
+        "path": ".github/workflows/operational-stock-eligibility.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52164354609,
+        "name": "Production Dashboard Four Platform Spend V1",
+        "path": ".github/workflows/prod-dashboard-four-platform-spend-v1.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354832,
+        "name": "Snapchat Settings Management V2",
+        "path": ".github/workflows/snapchat-settings-management-v2.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354558,
+        "name": "Ads Auto Sync 5 Minutes V2",
+        "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354667,
+        "name": "Mezan Release Readiness",
+        "path": ".github/workflows/mezan-production-release.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354620,
+        "name": "Mobile Order Tracking",
+        "path": ".github/workflows/mobile-order-tracking.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354555,
+        "name": "Review Completion Resumable",
+        "path": ".github/workflows/review-completion-resumable.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52164354635,
+        "name": "Operational Balance Web",
+        "path": ".github/workflows/operational-balance-web.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52164354597,
+        "name": "WhatsApp product commercial facts offline",
+        "path": ".github/workflows/whatsapp-product-commercial-facts.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354723,
+        "name": "Security Gate",
+        "path": ".github/workflows/security-gate.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354594,
+        "name": "Mezan MCP Gateway security tests",
+        "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354574,
+        "name": "Background workers and two-hour Qoyod cycles",
+        "path": ".github/workflows/background-workers-qoyod-two-hour.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354607,
+        "name": "AMASI AI management contracts",
+        "path": ".github/workflows/amasi-ai-management.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354722,
+        "name": "G47 Focused Integration",
+        "path": ".github/workflows/g47-focused-integration.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52164354569,
+        "name": "CodeQL",
+        "path": ".github/workflows/codeql.yml",
+        "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "workflow_count": 22,
+    "workflow_conclusions": {
+      "skipped": 1,
+      "success": 18,
+      "in_progress": 3
+    },
+    "check_count": 45,
+    "check_conclusions": {
+      "skipped": 7,
+      "success": 35,
+      "in_progress": 3
+    },
+    "required": [
+      {
+        "name": "Backend preflight",
+        "results": [
+          {
+            "id": 161304407742,
+            "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Backend security contracts",
+        "results": [
+          {
+            "id": 161304446563,
+            "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Frontend build",
+        "results": [
+          {
+            "id": 161304407910,
+            "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Frontend dependency and CSP checks",
+        "results": [
+          {
+            "id": 161304446225,
+            "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "all_original_workflows_terminal": false,
+    "all_required_success": true
+  },
+  "composition": "13 disjoint exact input records;7666 unchanged;current Courier intent unchanged",
+  "authorship": "Reviewer authored R11 port and Snap source; this is independent composition/custody review, not independent re-approval of those authored patches. R11 independent acceptance requires preserved shared_memory/metadata_capture_ff reviews.",
+  "raw_root": "D:\\CodexTaskEvidence\\AMASI\\FOLLOWUP_SOURCE_20261227\\r11_review",
+  "source_worktree_readonly": true,
+  "all_new_Git_objects_and_tmp_onD": true,
+  "production_changed": false,
+  "candidate": "17997148586 INPUT_ONLY, not downloaded/reviewed yet",
+  "next_safe": "Archive current-source original jobs/artifacts/candidate and independently map source callers/guards and actual new cohorts. No rerun/waiver/B/intent/lease/production."
+}
