@@ -3,18 +3,24 @@ from contextlib import asynccontextmanager
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import json
+import time
 from threading import Lock
 from uuid import uuid4
 
 from motor.motor_asyncio import AsyncIOMotorClient
+from fastapi import HTTPException
 from pymongo import monitoring
+from pymongo.errors import ExecutionTimeout
 from pymongo.read_concern import ReadConcern
 import pytest
 import pytest_asyncio
 
 from mezan_mcp import ads_decision_marketing as marketing
+from mezan_mcp import ads_decision_reports as reports, ai_executive as executive, ads_decision_sources as sources
 from mezan_mcp.ads_decision_read import period_for
 from mezan_mcp.ads_decision_sources import DecisionDatabase
+from mezan_mcp.gateway import _validate_tool_arguments
+from mezan_mcp.security import Principal
 from tests.test_google_ads_management import mongo_uri
 
 OWNER = "budget-capacity-owner"
@@ -184,3 +190,147 @@ async def test_native_500_control_501_partial_catalogue_preserves_spend(db, audi
                 "forecast_end_of_day_sar", "platforms", "alerts", "unknown_is_zero"):
         assert result[key] == control[key]
     assert json.loads(json.dumps(result, allow_nan=False))["budgets"]["complete"] is False
+    if hourly:
+        # Counterfactual pure gate control only, not returned native evidence.
+        campaigns = {"complete": True, "items": [{"complete": True, "eligible_to_scale": True,
+            "platform": platform, "campaign_id": "one", "purchased_products": [{"product_id": "p", "quantity": 1}]}]}
+        inventory = {"snapshot_complete": True, "items": [{"product_id": "p", "complete": True, "available": 2}]}
+        products = [{"id": "p"}]
+        complete_control = {**result, "budgets": {**result["budgets"], "complete": True}}
+        assert len(reports.scale_readiness(campaigns, inventory, complete_control, products)) == 1
+        assert reports.scale_readiness(campaigns, inventory, result, products) == []
+
+
+def test_budget_caller_schema_still_accepts_empty_arguments_only(monkeypatch):
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
+    assert _validate_tool_arguments("mezan_ads_budget_monitor", {}) is None
+    with pytest.raises(ValueError, match="Unsupported tool argument: limit"):
+        _validate_tool_arguments("mezan_ads_budget_monitor", {"limit": 2})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "snapchat"])
+async def test_native_decision_and_executive_renderers_keep_catalogue_gap_json(db, platform, monkeypatch):
+    await seed(db, platform, hourly=True, count=501)
+    # Exercise the original disabled-inventory predicate and its existing
+    # partial-dashboard path; no auth/release/reader function is overridden.
+    monkeypatch.delenv("MEZAN_MCP_INVENTORY_READ_ENABLED", raising=False)
+    monkeypatch.setenv("MEZAN_AI_ADS_AUTHORITY_ENABLED", "false")
+    principal = Principal("catalogue-subject", OWNER, SCOPES | frozenset({"mezan:read"}))
+    period = period_for({}, NOW)
+    before = await documents(db)
+    async with snapshot(db) as scoped:
+        decision = await reports.dashboard(db, scoped, OWNER, principal, {}, period, [])
+        result = await executive.build(scoped, OWNER, principal, facts=[], source_gaps=[], clock=NOW,
+            release={}, selected_dashboard=decision)
+    assert await documents(db) == before
+    assert decision["budget"]["total_spend_sar"] == 2400
+    assert decision["budget"]["budgets"]["complete"] is False
+    assert decision["scale_eligible_campaigns"] == [] and decision["complete"] is False
+    assert result["selected_period_decision"]["budget"] == decision["budget"]
+    assert result["advertising_authority"]["effective_enabled"] is False
+    assert result["advertising_authority"]["hard_spend_cap_guaranteed"] is False
+    assert result["provider_writes"] is False and result["financial_writes"] is False
+    assert result["paid_model_calls"] is False and result["unknown_is_zero"] is False
+    json.dumps(decision, allow_nan=False)
+    assert len(json.dumps(result, allow_nan=False).encode()) <= 512 * 1024
+
+
+@pytest.mark.asyncio
+async def test_noncatalogue_account_capacity_is_not_softened(db):
+    await db[marketing.ACCOUNTS].insert_many([{"user_id": OWNER, "provider": "meta_ads",
+        "external_account_id": str(i), "ad_account_id": str(i),
+        "connection_provenance": "api_connection", "connection_status": "connected"} for i in range(201)])
+    before = await documents(db)
+    async with snapshot(db) as scoped:
+        with pytest.raises(ValueError, match="^ads_decision_source_scope_too_large$"):
+            await marketing.budget_monitor(scoped, OWNER, period_for({}, NOW), scopes=SCOPES)
+    assert await documents(db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "snapchat"])
+@pytest.mark.parametrize("capacity", ["rows", "bytes"])
+async def test_shared_native_capacity_error_escapes_optional_catalogue(db, platform, capacity):
+    await seed(db, platform, count=501)
+    before = await documents(db)
+    async with snapshot(db) as scoped:
+        if capacity == "rows":
+            scoped.rows = sources.MAX_ROWS - 1
+        else:
+            scoped.bytes = sources.MAX_BYTES - 50000
+        with pytest.raises(HTTPException) as caught:
+            await marketing.budget_monitor(scoped, OWNER, period_for({}, NOW), scopes=SCOPES)
+    assert caught.value.status_code == 503
+    assert caught.value.detail == {"code": "finance_mcp_decision_source_capacity"}
+    assert sources.MAX_ROWS == 20000 and sources.MAX_BYTES == 16 * 1024 * 1024
+    assert sources.MAX_SECONDS == 15
+    assert await documents(db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("gate", ["owner", "deadline"])
+async def test_native_owner_and_deadline_gates_escape_catalogue(db, gate):
+    await seed(db, "meta", count=501)
+    before = await documents(db)
+    async with snapshot(db) as scoped:
+        accounts, settings, _ = await marketing._context(scoped, OWNER)
+        if gate == "owner":
+            scoped = DecisionDatabase(db, "foreign-owner", session=scoped.session)
+        else:
+            scoped.deadline = time.monotonic() - 1
+        with pytest.raises(HTTPException) as caught:
+            await marketing._budget_observations(scoped, OWNER, accounts, settings, NOW, SCOPES)
+    assert caught.value.status_code == (403 if gate == "owner" else 503)
+    assert caught.value.detail == {"code": "finance_mcp_decision_" +
+        ("tenant_query_denied" if gate == "owner" else "read_timeout")}
+    assert await documents(db) == before
+
+
+class FaultCursor:
+    """A failing source boundary: the real query/scope check still runs."""
+    def __init__(self, native, error):
+        self.native, self.error = native, error
+
+    def limit(self, value):
+        self.native.limit(value)
+        return self
+
+    async def to_list(self, length=None):
+        await self.native.cursor.close()
+        raise self.error
+
+
+class FaultCollection:
+    def __init__(self, native, error):
+        self.native, self.error = native, error
+
+    def find(self, *args, **kwargs):
+        return FaultCursor(self.native.find(*args, **kwargs), self.error)
+
+
+class FaultDatabase(DecisionDatabase):
+    def __init__(self, *args, fault, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fault = fault
+
+    def __getitem__(self, name):
+        native = super().__getitem__(name)
+        return FaultCollection(native, self.fault) if name == marketing.META_CAMPAIGNS else native
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["unrelated_value", "same_text_value", "permission", "query_timeout"])
+async def test_unrelated_source_exceptions_are_never_reclassified_as_catalogue_capacity(db, kind):
+    await seed(db, "meta", count=1)
+    error = {"unrelated_value": ValueError("unrelated_backend_shape"),
+             "same_text_value": ValueError("ads_decision_source_scope_too_large"),
+             "permission": HTTPException(403, {"code": "fixture_backend_permission"}),
+             "query_timeout": ExecutionTimeout("fixture_backend_timeout", code=50)}[kind]
+    before = await documents(db)
+    async with snapshot(db) as native:
+        scoped = FaultDatabase(db, OWNER, session=native.session, fault=error)
+        with pytest.raises(type(error)) as caught:
+            await marketing.budget_monitor(scoped, OWNER, period_for({}, NOW), scopes=SCOPES)
+    assert caught.value is error
+    assert await documents(db) == before
