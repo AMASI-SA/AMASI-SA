@@ -1,0 +1,593 @@
+{
+  "verdict": "PASS_QUALIFIED_ORIGINAL_SOURCE091_CI_INPUTS",
+  "recorded_at": "2026-12-27T23:51:06.197432+00:00",
+  "findings": [],
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "merge": "46336d3b89030491e7c3e0c9f61e24c8e0f754fe",
+  "base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "independent_original_API_results": {
+    "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "merge": "46336d3b89030491e7c3e0c9f61e24c8e0f754fe",
+    "base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "workflow_count": 22,
+    "workflow_conclusions": {
+      "success": 21,
+      "skipped": 1
+    },
+    "checks": {
+      "success": 38,
+      "skipped": 7
+    },
+    "check_count": 45,
+    "jobs": {
+      "success": 37,
+      "skipped": 7
+    },
+    "job_count": 44,
+    "checkout_count": 37,
+    "checkout_types": {
+      "SOURCE_TREE_EQUIVALENT_PR_MERGE": 19,
+      "SOURCE_A2": 18
+    },
+    "required": [
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228372/job/161375090623",
+        "name": "Backend security contracts",
+        "state": "SUCCESS",
+        "workflow": "Security Gate"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228372/job/161375089984",
+        "name": "Frontend dependency and CSP checks",
+        "state": "SUCCESS",
+        "workflow": "Security Gate"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228358/job/161375090680",
+        "name": "Backend preflight",
+        "state": "SUCCESS",
+        "workflow": "Mezan Production Release"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228358/job/161375090814",
+        "name": "Frontend build",
+        "state": "SUCCESS",
+        "workflow": "Mezan Production Release"
+      }
+    ],
+    "all_attempts_one": true,
+    "same_repo_PR": true,
+    "artifact_count": 18,
+    "JUnit_files": 20,
+    "any_JUnit_FES": false,
+    "CodeQL_aggregate": {
+      "id": 161376304554,
+      "state": "success",
+      "head": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "annotations": 0
+    },
+    "CodeQL_history": [
+      {
+        "snapshot": "20261227T231621778915Z",
+        "id": 161376304554,
+        "head": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+        "state": "neutral",
+        "status": "completed",
+        "annotations": 0
+      },
+      {
+        "snapshot": "20261227T232109806402Z",
+        "id": 161376304554,
+        "head": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+        "state": "success",
+        "status": "completed",
+        "annotations": 0
+      },
+      {
+        "snapshot": "20261227T232419695854Z",
+        "id": 161376304554,
+        "head": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+        "state": "success",
+        "status": "completed",
+        "annotations": 0
+      },
+      {
+        "snapshot": "20261227T233112722106Z",
+        "id": 161376304554,
+        "head": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+        "state": "success",
+        "status": "completed",
+        "annotations": 0
+      }
+    ],
+    "no_new_tests_or_CI_or_source_action": true
+  },
+  "archive_authentication": {
+    "peer_report_sha256": "f967ac6a48429e37d5afb602b9692bce40c265dd26d422e959912ac85eb85e3e",
+    "peer_manifest_sha256": "82c9023d8f3c96cde359f4fd172b48fe8fb72b9b541e732831ef88b3fb2be260",
+    "listed_archive_members_verified": 597,
+    "total_listed_bytes": 32694619,
+    "archive_bytes": 7949403,
+    "archive_sha256": "5ce538aaae3d52fa9cd57081fa3c4f54e60864d8c3ba8882c4685bf9ce624900",
+    "zip_members": 598,
+    "CRC": "PASS",
+    "all_present_loose_copies_equal_original_archive": true,
+    "archive_only_entries": [
+      "metadata/AUDIT_JUNIT_A2.py",
+      "metadata/BIND_CHECKOUTS_A2.py",
+      "metadata/CAPTURE_SOURCE_CANONICAL_A2.py",
+      "metadata/CHECKPOINT-LEDGER.json",
+      "metadata/CI-A2-REPORT.json",
+      "metadata/CI-A2-REQUIREMENT-MATRIX.json",
+      "metadata/CI-A2-STATUS.json",
+      "metadata/COLLECT_CI_A2.py",
+      "metadata/COLLECT_CI_DETAILS_A2.py",
+      "metadata/CONTRACT.json",
+      "metadata/EVIDENCE-REMOTE-VERIFIED.json",
+      "metadata/EVIDENCE-REMOTE.json",
+      "metadata/FINALIZE_CI_A2.py",
+      "metadata/FREEZE.json",
+      "metadata/JUNIT-COHORTS.json",
+      "metadata/PR-BODY.md",
+      "metadata/PR-CREATE.json",
+      "metadata/READ_EARLY_CANDIDATE_A2.py",
+      "metadata/SOURCE-A2-FROZEN.json",
+      "metadata/SOURCE-A2-PUSHED.json",
+      "metadata/WORKTREE-ATTACHMENT.json",
+      "metadata/WORKTREE-BASELINE.json",
+      "metadata/WORKTREE-FIRST-ERROR.json",
+      "metadata/WORKTREE-REGISTRATION-ALIAS.json"
+    ],
+    "extras": [
+      "MANIFEST.json"
+    ]
+  },
+  "affected_cohorts": {
+    "main_modules": {
+      "test_meta_management_readiness": 106,
+      "test_mezan_ai_team_plans": 17,
+      "test_mezan_mcp_ai_team": 57,
+      "test_operational_order_charge_export": 71,
+      "test_mezan_mcp_ai_executive": 45,
+      "test_amasi_ai_scope_profile": 65
+    },
+    "RSS_actual_cases": [
+      "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[0]",
+      "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[1000]"
+    ],
+    "native86MiB": [
+      "test_automatic_native_child_exports_86mib_while_slow_inventory_keeps_original_renewal"
+    ],
+    "stocktake4": [
+      "test_bundle_product_hold_is_counted_once_for_positive_stocktake",
+      "test_bundle_product_holds_remain_protected",
+      "test_malformed_bundle_product_hold_is_unavailable_without_effects",
+      "test_mixed_direct_and_bundle_holds_are_counted_once"
+    ],
+    "benchmark": {
+      "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+      "cold_home_ms": 1395.3401490000488,
+      "cold_home_measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+      "first_useful_target_met": true,
+      "ready_target_met": true,
+      "health_equivalent_target_met": true,
+      "staff_bootstrap_target_met": true
+    },
+    "register": {
+      "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing",
+      "report_reduction_fraction": 0.95,
+      "financial_results_equal": true,
+      "source_unchanged": true
+    }
+  },
+  "provider_cohort_static": [
+    {
+      "file": "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "new_functions": 11,
+      "static_new_cases": 30,
+      "unknown_axes": 0,
+      "entries": [
+        {
+          "name": "test_google_sync_observes_new_native_configuration_without_relabelling_spend",
+          "line": 2647,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_google_optional_configuration_failure_preserves_native_spend",
+          "line": 2688,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_google_original_reporting_failure_does_not_read_configuration",
+          "line": 2706,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run",
+          "line": 2720,
+          "parameter_axes": [
+            12
+          ],
+          "static_cases": 12
+        },
+        {
+          "name": "test_google_configuration_final_running_cas_cannot_reinsert_positive_capsule",
+          "line": 2771,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_google_configuration_keeps_existing_native_read_bounds",
+          "line": 2811,
+          "parameter_axes": [
+            5
+          ],
+          "static_cases": 5
+        },
+        {
+          "name": "test_google_configuration_cancellation_propagates_and_closes_native_clients",
+          "line": 2842,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_google_configuration_optional_window_uses_original_run_expiry",
+          "line": 2864,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_google_configuration_does_not_requalify_invalid_observation_clock",
+          "line": 2880,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_google_configuration_safe_summary_and_status_never_echo_private_packet",
+          "line": 2891,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_google_native_status_keeps_malformed_cached_reason_unavailable",
+          "line": 2909,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        }
+      ]
+    },
+    {
+      "file": "backend/tests/test_tiktok_campaign_management.py",
+      "new_functions": 22,
+      "static_new_cases": 115,
+      "unknown_axes": 0,
+      "entries": [
+        {
+          "name": "test_scaling_raw_observation_uses_native_account_provider_and_one_selected_get",
+          "line": 497,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_original_account_and_read_control_keeps_legacy_field_mask",
+          "line": 522,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning",
+          "line": 552,
+          "parameter_axes": [
+            10
+          ],
+          "static_cases": 10
+        },
+        {
+          "name": "test_scaling_absent_field_does_not_use_legacy_or_changelog_alias",
+          "line": 567,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account",
+          "line": 585,
+          "parameter_axes": [
+            24
+          ],
+          "static_cases": 24
+        },
+        {
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at",
+          "line": 647,
+          "parameter_axes": [
+            11
+          ],
+          "static_cases": 11
+        },
+        {
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code",
+          "line": 684,
+          "parameter_axes": [
+            8
+          ],
+          "static_cases": 8
+        },
+        {
+          "name": "test_scaling_default_request_preserves_original_acknowledgement_compatibility",
+          "line": 695,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_scaling_string_zero_acknowledgement_is_native_success_without_coercion",
+          "line": 712,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed",
+          "line": 727,
+          "parameter_axes": [
+            15
+          ],
+          "static_cases": 15
+        },
+        {
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source",
+          "line": 759,
+          "parameter_axes": [
+            2,
+            3
+          ],
+          "static_cases": 6
+        },
+        {
+          "name": "test_scaling_native_factory_cannot_change_the_authorized_token",
+          "line": 798,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry",
+          "line": 812,
+          "parameter_axes": [
+            7
+          ],
+          "static_cases": 7
+        },
+        {
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims",
+          "line": 849,
+          "parameter_axes": [
+            10
+          ],
+          "static_cases": 10
+        },
+        {
+          "name": "test_scaling_invalid_or_expired_deadline_never_starts_provider_read",
+          "line": 880,
+          "parameter_axes": [
+            5
+          ],
+          "static_cases": 5
+        },
+        {
+          "name": "test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock",
+          "line": 892,
+          "parameter_axes": [
+            3
+          ],
+          "static_cases": 3
+        },
+        {
+          "name": "test_scaling_caller_deadline_includes_native_http_and_closes_provider",
+          "line": 907,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_long_caller_deadline_cannot_extend_native_fourteen_second_operation",
+          "line": 921,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_external_cancellation_is_joined_and_closes_native_resources",
+          "line": 935,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_scaling_global_budget_and_cancellation_include_native_close_join",
+          "line": 959,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_scaling_global_budget_cancels_original_account_mongo_read",
+          "line": 993,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_scaling_opaque_field_never_enters_original_create_body_or_confirmation",
+          "line": 1022,
+          "parameter_axes": [],
+          "static_cases": 1
+        }
+      ]
+    },
+    {
+      "file": "backend/tests/test_meta_management_readiness.py",
+      "new_functions": 17,
+      "static_new_cases": 104,
+      "unknown_axes": 0,
+      "entries": [
+        {
+          "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation",
+          "line": 270,
+          "parameter_axes": [
+            3
+          ],
+          "static_cases": 3
+        },
+        {
+          "name": "test_original_meta_get_default_control_uses_native_credential_and_transport",
+          "line": 293,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential",
+          "line": 323,
+          "parameter_axes": [
+            26
+          ],
+          "static_cases": 26
+        },
+        {
+          "name": "test_raw_meta_native_numeric_string_account_alias_is_selected_without_coercing_types",
+          "line": 389,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence",
+          "line": 407,
+          "parameter_axes": [
+            12,
+            2
+          ],
+          "static_cases": 24
+        },
+        {
+          "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext",
+          "line": 453,
+          "parameter_axes": [
+            4
+          ],
+          "static_cases": 4
+        },
+        {
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed",
+          "line": 496,
+          "parameter_axes": [
+            17
+          ],
+          "static_cases": 17
+        },
+        {
+          "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time",
+          "line": 507,
+          "parameter_axes": [
+            4
+          ],
+          "static_cases": 4
+        },
+        {
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo",
+          "line": 521,
+          "parameter_axes": [
+            6
+          ],
+          "static_cases": 6
+        },
+        {
+          "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget",
+          "line": 549,
+          "parameter_axes": [
+            4
+          ],
+          "static_cases": 4
+        },
+        {
+          "name": "test_original_meta_get_default_keeps_its_existing_unbounded_buffered_branch",
+          "line": 573,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read",
+          "line": 590,
+          "parameter_axes": [
+            4
+          ],
+          "static_cases": 4
+        },
+        {
+          "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend",
+          "line": 602,
+          "parameter_axes": [
+            4
+          ],
+          "static_cases": 4
+        },
+        {
+          "name": "test_raw_meta_caller_deadline_limits_whole_native_operation_and_closes_client",
+          "line": 616,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_raw_meta_external_cancellation_propagates_and_closes_native_client",
+          "line": 633,
+          "parameter_axes": [
+            2
+          ],
+          "static_cases": 2
+        },
+        {
+          "name": "test_raw_meta_cancellation_during_stream_closes_response_and_client",
+          "line": 652,
+          "parameter_axes": [],
+          "static_cases": 1
+        },
+        {
+          "name": "test_raw_meta_total_deadline_also_bounds_original_credential_mongo_read",
+          "line": 670,
+          "parameter_axes": [],
+          "static_cases": 1
+        }
+      ]
+    }
+  ],
+  "coverage_qualifications": [
+    "20originalJUnit files all0F/E/S; parentnodes and header/log-proven passing-subtests are separate. Repeated suites are not summed into global unique tests.",
+    "Meta106 XML nodes; F01 modules17+57=74,charge71,executive45/scope65; original native86MiB,stocktake4 andRSS0/1000 executed.",
+    "New Google30 within native167batch andTikTok115 within927batch are source-bound whole-file execution, no retained per-nodeXML. Meta104new+2old has106actualXML nodes.",
+    "NewGoogle30 skipped in two offline jobs=60execution-skips; Security newMeta104 skipped withoutnativeURI. These remain explicit and are not relabelled oldM orPASS. Native covered cohorts separately established. Original Security88P/1deselected filter preserved.",
+    "Readiness163 actualLinux3.11.18 whole five modules includes31source methods; no per-nodeXML/verbose claim. SourceHost20/24compatibility10each is not B clean-clone rehearsal; source placeholder/manual conditional skips remain.",
+    "CodeQL samecheck161376304554 neutralmissingPython -> success after both original language uploads complete,0annotations; no rerun or initialneutral acceptance.",
+    "Current benchmark1395.340149ms targettrue is isolatedASGI first200, not browser/production. Register0.95 reduction/parity/sourceunchanged true. HistoricalPERF-1 not reclassified."
+  ],
+  "raw_recovery": {
+    "peer_evidence_commit": "8485f4785beb10e5f437546587a74805be7f8149",
+    "archive": "CI-A2-RAW.zip",
+    "sha256": "5ce538aaae3d52fa9cd57081fa3c4f54e60864d8c3ba8882c4685bf9ce624900"
+  },
+  "reviewer_oracle_notes": "Archive-only metadata caused firstloosefile oracle error; initial checkout parser also saw nextstep baselinefetchSHA. Both corrected only in reviewer data reader, original failed attempts retained; no SourceCI or source change.",
+  "limits": "Source-input only; B5887 fullCI/Hosts and originalguard/authorization/publication gates remain separate. No builds/tests/CI rerun,source/intent/flags/Cloud/lease/live/provider action."
+}

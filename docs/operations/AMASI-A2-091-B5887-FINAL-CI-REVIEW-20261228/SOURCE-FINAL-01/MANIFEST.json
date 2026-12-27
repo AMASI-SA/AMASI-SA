@@ -1,0 +1,231 @@
+{
+  "members": [
+    {
+      "path": "audit_source_api_xml.py",
+      "bytes": 7008,
+      "sha256": "28c05d78b52ddb5960054301f9f354e982638cf131505ac181167bb3c6ac83ce"
+    },
+    {
+      "path": "audit_source_api_xml_ATTEMPT01.py",
+      "bytes": 7014,
+      "sha256": "14fc13af721aa389bfd5ae8593f18c363b67db62613b99b955c99cb849dc999f"
+    },
+    {
+      "path": "INPUT-CI-A2-FREEZE.json",
+      "bytes": 1024,
+      "sha256": "3e371ab20229bfecf43612e38f2235e9f51ad59e3adfe150c7a209ad71403ed4"
+    },
+    {
+      "path": "INPUT-CI-A2-MANIFEST.json",
+      "bytes": 113214,
+      "sha256": "82c9023d8f3c96cde359f4fd172b48fe8fb72b9b541e732831ef88b3fb2be260"
+    },
+    {
+      "path": "INPUT-CI-A2-REPORT.json",
+      "bytes": 113428,
+      "sha256": "f967ac6a48429e37d5afb602b9692bce40c265dd26d422e959912ac85eb85e3e"
+    },
+    {
+      "path": "ORIGINAL-checks.json",
+      "bytes": 159587,
+      "sha256": "a4062db966ce35373945be55a9c40ad6842457088bee1939055d817c46fc6030"
+    },
+    {
+      "path": "ORIGINAL-FIRST-CODEQL-NEUTRAL.json",
+      "bytes": 159705,
+      "sha256": "64548693cc32a67978be6546e12758d9d9dde78920673cc9f6e558f5655abc2d"
+    },
+    {
+      "path": "ORIGINAL-pr.json",
+      "bytes": 16729,
+      "sha256": "16b85bd7e965ab04c71e4e19b44ee20be84389c1957ffdc8db1df3ef533342b1"
+    },
+    {
+      "path": "ORIGINAL-required.json",
+      "bytes": 759,
+      "sha256": "f6d0b7883f90703d7de7df0c0e3a0b27f299e49a30f0db0dc4c2284ca3cb4211"
+    },
+    {
+      "path": "ORIGINAL-runs.json",
+      "bytes": 272651,
+      "sha256": "264574b5994b89bc5302d00d3c7c748ef78f88aee8a72f96b0043e9f736dcf91"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 20345,
+      "sha256": "94623730e050ef308df0e58df3987015d1c094581862ae159661baa2e10afe18"
+    },
+    {
+      "path": "REVIEWER-CHECKOUT-ORACLE-01.json",
+      "bytes": 499,
+      "sha256": "7faee6691b7a9e3c4c81c551912ac0d3694481918f33943b1958754a08a490b7"
+    },
+    {
+      "path": "REVIEWER-PATH-ORACLE-01.json",
+      "bytes": 338,
+      "sha256": "2044c832b04d9c1ede5739b213dd8cab13c1fadb9dbb8b4bdc8cc738ccb0575a"
+    },
+    {
+      "path": "SOURCE-API-AND-CHECKOUT-DERIVED.json",
+      "bytes": 21566,
+      "sha256": "fd0eabc242fd2ff125056660d8cb5379a91d8d44e9c168d680cc59239197e896"
+    },
+    {
+      "path": "SOURCE-ARCHIVE-INTEGRITY.json",
+      "bytes": 1493,
+      "sha256": "d7c88cdb113442563636b1bd00847da99014d99c8105778248a9948911c86039"
+    },
+    {
+      "path": "SOURCE-AUDIT-01.stderr.txt",
+      "bytes": 469,
+      "sha256": "4440c6738c2f55c4c558c7ca1651dff19bb61d7efb811b6d4bb1b92e07512b7d"
+    },
+    {
+      "path": "SOURCE-AUDIT-01.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SOURCE-AUDIT-02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SOURCE-AUDIT-02.stdout.txt",
+      "bytes": 2265,
+      "sha256": "de59bc53c59b456f013ac1f353398bf97a119b4a69247dcff5c64f39252105a0"
+    },
+    {
+      "path": "SOURCE-EXTRA-COVERAGE.json",
+      "bytes": 1588,
+      "sha256": "f4e36d835d2b8b33afdc2ec6f3b84b4fbc81e1d0ecb377cd9c31d5bf7ed5d12c"
+    },
+    {
+      "path": "SOURCE-JUNIT-DERIVED.json",
+      "bytes": 196540,
+      "sha256": "0512299b5738e8b72dc325b35b78ba4ecc12fec5259d72e175194b7ef7690acf"
+    },
+    {
+      "path": "SOURCE-NATIVE-COVERAGE-QUALIFICATIONS.json",
+      "bytes": 4888,
+      "sha256": "b5ebdf6f65b096001641630e4b05985ed347f17bc40ae861b338acfdac0f7da9"
+    },
+    {
+      "path": "SOURCE-PROVIDER-STATIC-COHORTS.json",
+      "bytes": 10842,
+      "sha256": "1122d5eb9f8e6bd0762269f6b0e28c478845fad092b1a25264f9511a32c8010a"
+    },
+    {
+      "path": "SOURCE-SYNTHETIC-TREE-INDEPENDENT.json",
+      "bytes": 435,
+      "sha256": "70afa14496d4270ed6a1c2b8d05e6f2a64a26733da1c9543ca2b433bfa83151d"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 315,
+      "sha256": "c1e8426ee5f494f436bbd3d1624cca8234a728aa3b9047d33f8173db9f8de4d3"
+    },
+    {
+      "path": "XML/18005419436/g47-backend.xml",
+      "bytes": 56273,
+      "sha256": "d14f1d98ce47691da58537c6caf26108f562113601af90d67b878521b7ad07e9"
+    },
+    {
+      "path": "XML/18005569572/operational-backend.xml",
+      "bytes": 1748321,
+      "sha256": "e0c30ce0ca994b47e58502ef2d87fbf361e6aaca4f45b5b60d1899dca1f74878"
+    },
+    {
+      "path": "XML/18005569572/operational-demand-read.xml",
+      "bytes": 19641,
+      "sha256": "abc8c988d0d8d7b2af183add63dcd68aafff1af9f138c30e59fd90fca51a88d2"
+    },
+    {
+      "path": "XML/18006424409/eligibility-backend.xml",
+      "bytes": 1362241,
+      "sha256": "f5a953ba2ab238bbfa161803b06123673f607b4e3e5b60c0e37be217cde75bd2"
+    },
+    {
+      "path": "XML/18006528285/supplier-bundle.xml",
+      "bytes": 18551,
+      "sha256": "b2a0633d3218d1043e3a1ff894eab0a0f1b7b3d5058de0332bf7f4530a52d89d"
+    },
+    {
+      "path": "XML/18006557245/salla-tests.xml",
+      "bytes": 18590,
+      "sha256": "8feb80815f28818e870891c8c1de32f456dda9e1a6b66799101525543fe0d7cc"
+    },
+    {
+      "path": "XML/18006557245/tests.xml",
+      "bytes": 57320,
+      "sha256": "b584ea0dc965dd0d1bf07bd47d106de9ca1663babfd09f86d56fd6e4e737f2bd"
+    },
+    {
+      "path": "XML/18006971893/native-inventory.xml",
+      "bytes": 11469,
+      "sha256": "1ac07125ab8a73908aa2899eee5bffc1b77a661402bd5c75bb65770956aca8cc"
+    },
+    {
+      "path": "XML/18006995805/operational-worker.xml",
+      "bytes": 864,
+      "sha256": "5068d09c38c70be583bf832a67694bfddaa9f7e98db32c89392c5c94937fbd24"
+    },
+    {
+      "path": "XML/18007071073/amasi-ai-contracts.xml",
+      "bytes": 220694,
+      "sha256": "c64737161d3effaf03783e02c212988774025516f1214d616ccb6ca46fc00fad"
+    },
+    {
+      "path": "XML/18007071073/amasi-fee-contracts.xml",
+      "bytes": 6439,
+      "sha256": "967bd84fa1a17408d687995f8b7d6235139033e722afe38d7484fcd13f3d0690"
+    },
+    {
+      "path": "XML/18007071073/amasi-native-inventory.xml",
+      "bytes": 16648,
+      "sha256": "836291a506e332e082aa5d59325c3b6b489941745d478e98847ec9cc9fb52ae7"
+    },
+    {
+      "path": "XML/18007071073/amasi-owner-navigation.xml",
+      "bytes": 3290,
+      "sha256": "5d6ad54c7ace4b4573d1cd56eebcbbd54e88692166346f2cdec9b1f8436e4615"
+    },
+    {
+      "path": "XML/18007145914/g47-order-cost.xml",
+      "bytes": 68363,
+      "sha256": "f8ec46cf43376f66c8dc63d754ecabc43fa84133273ba4b08af6cbb6011af28b"
+    },
+    {
+      "path": "XML/18007165717/salla-products-projection.xml",
+      "bytes": 46873,
+      "sha256": "f6afda54d352c8d3b4d2fd48f1b9dfa2b23ad7775f7c69c5f746e7bcaab907eb"
+    },
+    {
+      "path": "XML/18007278092/android-operations.xml",
+      "bytes": 58510,
+      "sha256": "0ba1a21dbb7cd5b338cbcfbd03bea723602446740a5003c1553a1c0d07c59aaa"
+    },
+    {
+      "path": "XML/18007278092/preparation-refresh-recovery.xml",
+      "bytes": 6480,
+      "sha256": "79cd00eda479c371978ea4e67a97b326d06d0500197bbeb84daa9ace179a017b"
+    },
+    {
+      "path": "XML/18007278092/review-acceptance-guard.xml",
+      "bytes": 424,
+      "sha256": "739b0da366ecd0d67dcb2b2276ff0f834d42223f26c9594ceb4ab69ba81a7120"
+    },
+    {
+      "path": "XML/18007278092/review-completion.xml",
+      "bytes": 179048,
+      "sha256": "c7fa31dfcf64ac10e75492a34bc0c922823346c4ea773d25500a8d08e7ef4fd6"
+    },
+    {
+      "path": "XML/18007278092/source-snapshot.xml",
+      "bytes": 24430,
+      "sha256": "4c20b8ef3f6c6ae36df16608119415d16d77af5f5f2ec468be5a5ed0fa3a4597"
+    }
+  ],
+  "file_count": 45,
+  "total_bytes": 5037171
+}
