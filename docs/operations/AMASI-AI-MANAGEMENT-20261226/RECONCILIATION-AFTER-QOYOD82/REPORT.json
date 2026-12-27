@@ -1,0 +1,91 @@
+{
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "recorded_utc": "2026-12-27T23:04:07.710942+00:00",
+  "state": "SOURCE_RECONCILIATION_IN_PROGRESS_NO_NEW_B",
+  "inspection": {
+    "production": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "intent_keys": [
+      "backend_runtime_source",
+      "branch",
+      "client_environment",
+      "critical_file_hashes",
+      "frontend_build",
+      "frontend_reproducibility",
+      "frontend_source",
+      "kind",
+      "protocol_version",
+      "release_control_source",
+      "runtime_identity",
+      "schema_version",
+      "source_base_git_sha",
+      "source_git_sha"
+    ],
+    "intent_source": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "release_generation": null,
+    "changed_from_prior_production": [
+      "backend/integrations/qoyod_manual/diagnose.py",
+      "backend/integrations/qoyod_manual/payment_recheck.py",
+      "backend/integrations/qoyod_manual/reference_review.py",
+      "backend/integrations/qoyod_manual/routes.py",
+      "backend/integrations/qoyod_manual/send.py",
+      "backend/integrations/qoyod_manual/send_jobs.py",
+      "backend/tests/test_qoyod_manual_send_jobs.py",
+      "backend/tests/test_qoyod_reference_review.py",
+      "frontend/src/pages/QoyodUnsentOrders.jsx",
+      "release/release-intent-v5.json"
+    ],
+    "source_count": 20,
+    "overlap": [],
+    "tree_entries": 7679,
+    "agents_same": true,
+    "source50b_is_ancestor": false,
+    "intent_source_to_production_delta": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_source_ancestor": true
+  },
+  "remote_ref_check": {
+    "docs_branch_head": "a19919d46dfce99824c0211d8e4a4cd948e51e2c",
+    "production_head": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f"
+  },
+  "candidate_input_review": {
+    "state": "PASS_QUALIFIED_CANDIDATE_INPUT_ONLY",
+    "commit": "22f9bf2a94a930a8f21df18c4c3ef3cd8a001592",
+    "report_sha256": "30007e3f02b3ca81787db92541c0827460c4d0315d2ba20a2b5e98634a42af32",
+    "ledger_comment": 8132564571,
+    "records_compared": 3631,
+    "critical_files": 6,
+    "now_historical_input_only": true
+  },
+  "previous_docs_checkpoint_a199": "source50b candidate bytes, canonical native Linux provenance and Windows limitation preserved; no B created",
+  "integration_contract": {
+    "new_parent": "LATEST_PRODUCTION_RECHECK_BEFORE_COMMIT",
+    "source_input": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "exact_source_records": 20,
+    "old_source_docs_not_replayed": 5,
+    "all_other_production_entries_unchanged": true,
+    "inherited_intent_unchanged": true,
+    "full_history_intent_transitions_must_be_empty": true,
+    "fresh_CI_and_candidate_required": true,
+    "old50b_candidate_reusable_as_new_candidate": false,
+    "fresh_independent_git_store_required": true
+  },
+  "delegation": {
+    "document": "RECONCILIATION-AFTER-QOYOD82/REPORT.json",
+    "production_git": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "merge_PR": 2575,
+    "previous_production": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "production_changed_by_this_checkpoint": false,
+    "live_deployment_of82": "NOT_OBSERVED",
+    "new_source_A2": "IN_PROGRESS_ON_FRESH_NONSHARED_GIT_STORE",
+    "old_source50b": "QUALIFIED_FROZEN_INPUT_ONLY",
+    "intent_B_created": false,
+    "source_owner": "metadata_capture_ff",
+    "independent_integration_review_owner": "shared_memory",
+    "plan_only_rehearsal_runner_owner": "r11_port_after_guard",
+    "old_cache_warning": "old shared Git cache automatic maintenance reported an unavailable historical tree; preserve it, do not repair user repository; fresh A2 uses independent GitHub clone without alternates"
+  },
+  "production_changed_by_this_checkpoint": false,
+  "new_publication_authorized": false,
+  "next_safe_action": "Create new source A2 with sole parent latest production82 (recheck remote), replay exact20 source records from50b only, preserve all Qoyod and other production records and inherited intent; verify independently and obtain fresh original CI/candidate before any intent-only B."
+}

@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE50B_CI_AND_RUNTIME_REVIEW_PASS;CANDIDATE_INPUT_REVIEW_PENDING;NO_NEW_B_OR_PUBLICATION",
+  "status": "PRODUCTION82_QOYOD_ADVANCE_PRESERVED;NEW_DIRECT_PARENT_SOURCE20_IN_PROGRESS;NO_NEW_B_OR_PUBLICATION",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Complete independent candidate-input review; accept exactsource50b only for intent-only B construction if evidence supports it; build/review originalHost20/24 B and original isolatedEmergent rehearsal before exactpublicationrequest.",
+  "next_safe_action": "Create new source A2 with sole parent latest production82 (recheck remote), replay exact20 source records from50b only, preserve all Qoyod and other production records and inherited intent; verify independently and obtain fresh original CI/candidate before any intent-only B.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "EXACT_B_REQUEST_QUEUED_AFTER38SUCCESS4ORIGINAL_SKIP_AND_INDEPENDENT_REVIEW;NO_NEW_LEASE_OR_PUBLICATION",
+  "current_checkpoint": "PRODUCTION82_QOYOD_ADVANCE_PRESERVED;NEW_DIRECT_PARENT_SOURCE20_IN_PROGRESS;NO_NEW_B_OR_PUBLICATION",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T20:09:08.597184+00:00",
+  "last_updated_utc": "2026-12-27T23:04:07.710942+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2406,13 +2406,11 @@
     "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
   },
   "current_blockers": [
-    "Three original global campaign/dashboard reads fail; bounded source fix in progress.",
-    "Historical actual COGS, charge and physical valuation evidence incomplete; never fill from current catalogue estimates.",
-    "Native optional charge export recovery gap reproduced; root cause of current live absence unconfirmed.",
-    "Global trusted spend and commitment proof incomplete; no hard daily15000SAR cap or campaign execution authority.",
-    "Future changed source needs current production reconciliation, fresh independent verification/CI and a newly approved exact release.",
-    "Charge d72 original Linux AMASI16FAIL+1064PASS retained; portable test resource input corrected on5ae and integrated6317. Fresh exact combined CI and final review still required.",
-    "Continuous worker remains off. Conditional public plan/schedule/memory identifier F01 repair is isolated; no live owner configuration or schedule activation."
+    "Fresh combined source must preserve production82 Qoyod update; new source CI, candidate and B/package verification are pending. Prior50b CI/candidate are historical inputs only.",
+    "Historical actual COGS, direct expense, attribution, physical valuation and currency evidence remain incomplete; do not substitute catalogue estimates.",
+    "Global trusted spend and future commitment evidence remain incomplete; no verified hard15000SAR aggregate daily cap or live campaign execution authority.",
+    "Continuous worker and schedules remain inactive in last read-only observation; no signed owner activation or heartbeat has been proven.",
+    "New exact A/B publication requires separately authorized publish after concrete final CI/review/native rehearsal; no new B, merge, release lease, /app mutation or publication has occurred."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -3022,8 +3020,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
-  "checkpoint_recorded_utc": "2026-12-27T22:50:32.652385+00:00",
+  "checkpoint_parent_sha": "a19919d46dfce99824c0211d8e4a4cd948e51e2c",
+  "checkpoint_recorded_utc": "2026-12-27T23:04:07.710942+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3145,7 +3143,16 @@
     "original_Linux_canonical_pass": true,
     "Git_binding_only_pass": true,
     "no_override_or_POSIX_emulation": true,
-    "new_A_or_B_accepted": false
+    "new_A_or_B_accepted": false,
+    "independent_review": {
+      "state": "PASS_QUALIFIED_CANDIDATE_INPUT_ONLY",
+      "commit": "22f9bf2a94a930a8f21df18c4c3ef3cd8a001592",
+      "report_sha256": "30007e3f02b3ca81787db92541c0827460c4d0315d2ba20a2b5e98634a42af32",
+      "ledger_comment": 8132564571,
+      "records_compared": 3631,
+      "critical_files": 6,
+      "now_historical_input_only": true
+    }
   },
   "release_preparation": {
     "branch": "codex/amasi-ai-financial-view-release-20261228",
@@ -3154,6 +3161,22 @@
     "tracked_clean": true,
     "objects_and_source_storage_on_D": true,
     "intent_B_created": false,
-    "new_publication_authorized": false
+    "new_publication_authorized": false,
+    "state": "PRESERVED_50B_INPUT_ONLY_AFTER_PRODUCTION82_ADVANCE;DO_NOT_WRITE_OLD_CANDIDATE"
+  },
+  "production82_reconciliation": {
+    "document": "RECONCILIATION-AFTER-QOYOD82/REPORT.json",
+    "production_git": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "merge_PR": 2575,
+    "previous_production": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "production_changed_by_this_checkpoint": false,
+    "live_deployment_of82": "NOT_OBSERVED",
+    "new_source_A2": "IN_PROGRESS_ON_FRESH_NONSHARED_GIT_STORE",
+    "old_source50b": "QUALIFIED_FROZEN_INPUT_ONLY",
+    "intent_B_created": false,
+    "source_owner": "metadata_capture_ff",
+    "independent_integration_review_owner": "shared_memory",
+    "plan_only_rehearsal_runner_owner": "r11_port_after_guard",
+    "old_cache_warning": "old shared Git cache automatic maintenance reported an unavailable historical tree; preserve it, do not repair user repository; fresh A2 uses independent GitHub clone without alternates"
   }
 }
