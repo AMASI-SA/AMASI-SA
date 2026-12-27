@@ -1,0 +1,183 @@
+{
+  "schema": "amasi-A2-091045-independent-candidate-byte-review-v1",
+  "observed_at": "2026-12-27T23:22:58.995699+00:00",
+  "verdict": "PASS_QUALIFIED_A2_CANDIDATE_INPUT_ONLY",
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "runtime_release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+  "artifact": {
+    "id": 18004919684,
+    "run": 52186228358,
+    "attempt": 1,
+    "job": 161375090814,
+    "zip_bytes": 510367,
+    "zip_sha256": "6073bbc9ca757b9d15cf3f438e9f1b43d86f4f5619f638f2f0f6fcc890095c08",
+    "JSON_bytes": 1788847,
+    "JSON_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "sole_member": "release-intent-v5.json",
+    "CRC": "PASS"
+  },
+  "exact_Git_record_counts": {
+    "backend": 1756,
+    "control": 372,
+    "frontend": 1503,
+    "total": 3631,
+    "critical_hashes": 6
+  },
+  "manifest_summaries": {
+    "backend_runtime_source": {
+      "added_count": 0,
+      "deleted_count": 0,
+      "file_count": 1756,
+      "manifest_sha256": "d8266d4b130cb5a3898a4b6978d9d2d8752892aa8d1a7b6a3c62c9b4dbd01eb4",
+      "modified_count": 10,
+      "projection_tree_oid": "f20cd0d0a0dbb0fb60e8678b12fd4f4999637bda",
+      "scope": "backend_runtime_package_v1",
+      "scope_tree_oid": "0f20dbd991e877c313d0597e196e272238127ec8",
+      "source_base_git_sha": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "source_base_root_tree_oid": "0a6ef6ab20f4d3306c93f071aae6a6423d90382e",
+      "source_base_scope_tree_oid": "d87777fdd4cc46c23769a39012aed3ca217dc5a8",
+      "source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "source_root_tree_oid": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+      "tombstone_count": 0,
+      "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tree_sha256": "6240f5840fbfd3db8521cf96c81acc0b896a870c1408bba98e522fe50a95f6cc"
+    },
+    "release_control_source": {
+      "added_count": 0,
+      "deleted_count": 0,
+      "file_count": 372,
+      "manifest_sha256": "cb345cb9ab99254e3ca2b7c5ec4540dc48af0664f595bac3fa7920dda26f15f2",
+      "modified_count": 1,
+      "projection_tree_oid": "cd7fcd2f78cf88c529f786683f4cb40fc26a1cb2",
+      "scope": "release_control_source_v1",
+      "scope_tree_oid": "cd7fcd2f78cf88c529f786683f4cb40fc26a1cb2",
+      "source_base_git_sha": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "source_base_root_tree_oid": "0a6ef6ab20f4d3306c93f071aae6a6423d90382e",
+      "source_base_scope_tree_oid": "56b0844a71ea6e205c6497ad2569181c3884c7a1",
+      "source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "source_root_tree_oid": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+      "tombstone_count": 0,
+      "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tree_sha256": "13114a68134d15cc6bf8d8e7915d033ec36042570759be1e012dfeb929c6d429"
+    },
+    "frontend_source": {
+      "file_count": 1503,
+      "git_tree_oid": "be3e3ca361f451436c86c47fb23ea805823654c6",
+      "scope": "git_head_frontend_tree_v1",
+      "tree_sha256": "c0e288ae8edcc1e5f722adb26b14a99502728e6469fe8227bf18639697ac25e3"
+    }
+  },
+  "Linux_original_evidence": {
+    "actual_steps": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-27T23:12:31Z",
+        "completed_at": "2026-12-27T23:12:36Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-27T23:12:36Z",
+        "completed_at": "2026-12-27T23:12:37Z"
+      }
+    ],
+    "actual_checkout": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "loader_call_line_1based": 8708,
+    "custody": "same path freeze+unmasked canonical validation followed immediately by original upload; API/ZIP/member hash bound",
+    "JSON_hash_not_printed_by_original_step": true,
+    "original_freeze_stdout_redirected_not_retained": true,
+    "FileNotFound_warnings_for_ignored_generated_identity": 2
+  },
+  "check_count": 16724,
+  "all_checks_passed": true,
+  "check_categories": [
+    "exact original ZIP/API/CRC/member",
+    "immutable Git record bytes/modes/blobs, deltas, trees and summary digests",
+    "six critical hashes and deterministic native RG formula",
+    "original Linux execution and artifact custody",
+    "clean source, unchanged base intent and no intent changes in A history"
+  ],
+  "qualifications": [
+    "Byte/Git-only local audit; no canonical loader or POSIX simulation performed.",
+    "Known historical NTFS0666 limitation is not retried forA2; no loader, chmod, guard/mode override or waiver.",
+    "ZIP is intent-only: generated frontend assets/build-meta/proof bytes are absent, so no generated-byte or public-subset revalidation claim.",
+    "Two-clean-build receipts are candidate metadata, independently byte-bound to the original producer invocation, not a new build.",
+    "This is input-only; root may prepare a B WIP for original B CI after input acceptance, but complete sourceCI and all native B/release gates remain mandatory before release acceptance. Original B Linux loader, native Git proof, full Host20.20.2/24.19.0 clean-clone/Gitless/package/MIME rehearsals and deployment gates remain mandatory.",
+    "No fresh production-ref claim; root must reconcile Production freshness before handoff and publication."
+  ],
+  "actions": {
+    "adapter_loader_build_tests_executed": false,
+    "source_or_intent_changed": false,
+    "new_B_created": false,
+    "permissions_changed": false,
+    "CI_rerun_or_dispatch": false,
+    "live_app_MCP_provider_lease_publication_actions": false
+  },
+  "data_audit_source_anchors": {
+    "records_digest": "backend/release_protocol_v5.py:344",
+    "manifest_summary": "backend/release_protocol_v5.py:395",
+    "manifest_deltas": "backend/release_protocol_v5.py:655",
+    "runtime_RG": "backend/release_protocol_v5.py:1108",
+    "canonical_loader": "scripts/emergent_deployment_adapter.py:1250",
+    "original_freeze_and_upload": ".github/workflows/mezan-production-release.yml:305"
+  },
+  "findings": [],
+  "original_execution_custody": {
+    "scope": "Original recorded execution and custody, data-only independent inspection",
+    "conclusion": "PASS_ORIGINAL_UNMASKED_LINUX_CANONICAL_CALL_AND_UPLOAD_CUSTODY",
+    "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "run": 52186228358,
+    "attempt": 1,
+    "job": 161375090814,
+    "runner": "ubuntu-latest from immutable workflow; Ubuntu in original log; no Python version inference",
+    "actual_checkout_log_lines_1based": [
+      3340,
+      3341
+    ],
+    "workflow_step_line_1based": 305,
+    "api_steps": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-27T23:12:31Z",
+        "completed_at": "2026-12-27T23:12:36Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-27T23:12:36Z",
+        "completed_at": "2026-12-27T23:12:37Z"
+      }
+    ],
+    "module_body_loader_call": true,
+    "continue_on_error_absent": true,
+    "same_candidate_write_validate_adjacent_upload_path": true,
+    "canonical_loader_anchor": "scripts/emergent_deployment_adapter.py:1250-1299",
+    "canonical_loader_calls_full_native_validation": "_load_and_validate_release_intent(candidate_path, verify_deployment_git=False)",
+    "loader_explicit_Git_manifest_and_A_J_raises": true,
+    "original_warning_lines_1based": [
+      8737,
+      8738
+    ],
+    "original_upload_digest_line_1based": 8765,
+    "ZIP_digest": "6073bbc9ca757b9d15cf3f438e9f1b43d86f4f5619f638f2f0f6fcc890095c08",
+    "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "raw_log_sha256": "36d1d40f04b82dfeee34ee7d507c8ca32e28f3f0b3feef5ba9fc19f56cef3b4d",
+    "raw_JSON_hash_not_in_original_log": true,
+    "reconstructed_freeze_stdout": false,
+    "adapter_or_loader_or_tests_executed_by_reviewer": false
+  },
+  "canonical_call_raw_line": 8708,
+  "scope": "Input only. Root may prepare B WIP; release acceptance requires full sourceCI/reviews and actualB Git/Linuxloader/Host20+24. No Windows loader or mode override; intent-only ZIP, no generated-byte reproduction. No reviewer Cloud/lease/provider/live action."
+}

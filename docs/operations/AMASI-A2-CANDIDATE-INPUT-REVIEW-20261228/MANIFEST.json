@@ -1,0 +1,101 @@
+{
+  "members": [
+    {
+      "path": "BYTE-AUDIT-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "BYTE-AUDIT-01.stdout.txt",
+      "bytes": 366,
+      "sha256": "ec48c63a4559735d2c3baaddebb78666385cafd514cb02d9f06da54aea1c65c9"
+    },
+    {
+      "path": "BYTE-AUDIT-RESULT.json",
+      "bytes": 6341,
+      "sha256": "a63e547a290655f4968effd715432a3bfb57192ddf7644e42ca99bd3f8784b6d"
+    },
+    {
+      "path": "EXECUTION-CUSTODY-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "EXECUTION-CUSTODY-01.stdout.txt",
+      "bytes": 232,
+      "sha256": "0733ea55001d0e45f19c6d74196758017ae3e9db2ce107a3c63c67b78b0c93a9"
+    },
+    {
+      "path": "EXECUTION-CUSTODY-RESULT.json",
+      "bytes": 1974,
+      "sha256": "7d7b1264d332230b2453a2642372b58f92432babbd010229353a3345962a416e"
+    },
+    {
+      "path": "raw/adapter-original.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "raw/ARTIFACT-API.json",
+      "bytes": 838,
+      "sha256": "f52892805cc45fe6dd0a668142ed4e803f8988ff27eea3fd216b0714ce65650f"
+    },
+    {
+      "path": "raw/canonical-linux-REPORT.json",
+      "bytes": 2694,
+      "sha256": "4ef294763092d8dbb5de4fa58a5b24325a4ba13774b4fd590b131e03b03e1f5e"
+    },
+    {
+      "path": "raw/canonical-loader-source.txt",
+      "bytes": 1743,
+      "sha256": "8e639a913f991b70323b175909e78681e03d160e0b4f4c91192a7d8873a77a9c"
+    },
+    {
+      "path": "raw/original-artifact-18004919684.zip",
+      "bytes": 510367,
+      "sha256": "6073bbc9ca757b9d15cf3f438e9f1b43d86f4f5619f638f2f0f6fcc890095c08"
+    },
+    {
+      "path": "raw/ORIGINAL-FREEZE-VALIDATE-EXCERPT.txt",
+      "bytes": 4979,
+      "sha256": "84df44ef736b4fba9c3090fd8b2a71fcc6461dae46a4445084d4a38eacffd987"
+    },
+    {
+      "path": "raw/original-Frontend-job-161375090814.log",
+      "bytes": 895695,
+      "sha256": "36d1d40f04b82dfeee34ee7d507c8ca32e28f3f0b3feef5ba9fc19f56cef3b4d"
+    },
+    {
+      "path": "raw/ORIGINAL-JOBS.json",
+      "bytes": 13239,
+      "sha256": "6986821f6cddc43c6b62772b62f8121dd772a8582f17f968d62b7500cbbe6214"
+    },
+    {
+      "path": "raw/workflow-original.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 8904,
+      "sha256": "d33be4b0de809448854363e8fd9a7efffa9338067af5f718b37ee0b73950f67d"
+    },
+    {
+      "path": "review_A2_execution_custody.py",
+      "bytes": 3684,
+      "sha256": "75a4153d24acfb3bf590f8805c356a40d631a7e2c23f107d786146ca3387d849"
+    },
+    {
+      "path": "review_candidate_A2_bytes.py",
+      "bytes": 15488,
+      "sha256": "b823d75c7ae683be437cbdebc2542d5e75913947f0c0b6d68e88cbebc80f4dfa"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 297,
+      "sha256": "7b3f30b00c1ba4cc2b47b563eea35c8e06f653a54e7fcd536f523898a6af1b4e"
+    }
+  ],
+  "file_count": 19,
+  "total_bytes": 1576728
+}
