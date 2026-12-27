@@ -1,0 +1,112 @@
+{
+  "frozen_utc": "2026-12-27T11:39:26.715843+00:00",
+  "verdict": "ELIGIBLE_TO_PRESENT_DRAFT_SOURCE_ONLY_FOR_ITS_OWN_ORIGINAL_CI",
+  "blocking_findings": [],
+  "source_A_star": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "tree": "887455be7c6c68aff2b92f6ee31bce157e83b043",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "M_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "reviewed_source_7f3": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r11-post-finance-source-20261227\\AMASI-SA",
+  "branch": "codex/amasi-r11-post-finance-source-20261227",
+  "clean_before_after": true,
+  "origin_branch_and_GitHub_ref_match": true,
+  "fresh_production_still_M": true,
+  "four_cherry_picks_x": [
+    {
+      "new": "2774293148e4ec9c49dd7a1aa4b0cd3e3fa0122f",
+      "sole_parent": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "original": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+      "literal_x_trailer_present": true
+    },
+    {
+      "new": "a34f82ac1f3424335da28b06e5960e5f0b5191a2",
+      "sole_parent": "2774293148e4ec9c49dd7a1aa4b0cd3e3fa0122f",
+      "original": "e5c1d3e6fa2171e3acd62999ebceca9f321105b6",
+      "literal_x_trailer_present": true
+    },
+    {
+      "new": "28e746d881168f392cd318f8562eff8579fb55d1",
+      "sole_parent": "a34f82ac1f3424335da28b06e5960e5f0b5191a2",
+      "original": "e6a3ea19054df33799b10777c4afce4d9d8b01ff",
+      "literal_x_trailer_present": true
+    },
+    {
+      "new": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "sole_parent": "28e746d881168f392cd318f8562eff8579fb55d1",
+      "original": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+      "literal_x_trailer_present": true
+    }
+  ],
+  "actual_net_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "changed_paths": 7,
+  "provider_runtime_modules": 3,
+  "provider_test_modules": 3,
+  "workflow_paths": 1,
+  "all7Git_bytes_modes_blobs_equal_7f3": true,
+  "all6Python_AST_equal_7f3": true,
+  "all_remaining_M_paths_preserved": 7670,
+  "whole_tracked_path_count": 7677,
+  "other_M_finance_inventory_guard_security_permissions_limits_flags_dependencies_docs_preserved": true,
+  "source_base_proof": {
+    "M_is_ancestor": true,
+    "only_four_new_single_parent_commits": true,
+    "old7f3_not_ancestor": true,
+    "intent_net_diff_empty": true,
+    "intent_full_history_empty_after_M": true,
+    "raw_intent_bytes": 1788847,
+    "raw_intent_SHA256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+    "native_resolve_candidate_source_base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "native_selector_scope": "Existing Git-only metadata/source-transition selector; not a full native filesystem or candidate loader and not a Windows mode validation bypass."
+  },
+  "author_transfer_archive": {
+    "folder": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-post-finance-source-20261227\\release_checks",
+    "REPORT_SHA256": "714497fe221839d99d64cf56a9cec397eeed1a49abfe8c5f824d7ac11f5d2e28",
+    "MANIFEST_SHA256": "95a2c08448ecbcbdfdabf609c4ca3c1cf6c03fc42758733092a8b28f8722063b",
+    "member_count": 313,
+    "bytes": 7725586,
+    "all_members_match": true
+  },
+  "prior_7f3_review_authenticated_as_historical_only": {
+    "folder": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-7f3-source-review-20261227\\accounting_map",
+    "REPORT_SHA256": "35ba975a1feb2c94452d2637307207afd13cca6ddddc432a50b35fe9e74a57c6",
+    "MANIFEST_SHA256": "f3bb2e8e164ed995969879e44ee6fa00dc431b66a1032de35008052ddb9973ef",
+    "member_count": 34,
+    "bytes": 931239,
+    "all_members_match": true
+  },
+  "independence": "This reviewer authored original R5/R7/R8, whose separate independent component reviews remain bound in the prior source review. The current source porter is release_checks; this is an independent audit of that transfer via raw Git/source/remote metadata, not a new independent component implementation audit.",
+  "preserved_open_qualifications": [
+    "PERF-1 remains an open historical7f3 observation: cold2066.40ms against unchanged<2000msgoal, target=false and cause unresolved. It is not a new execution or measured result for A-star.",
+    "Google30skips in FourPlatform/SnapCatalog are new feature cases versus former P and also absent from financial M, with old source/fixture/environment/count inference and no per-node skipXML. Those historical60skip executions are not executions on A-star. Its own original CI must establish actual cohorts/outcomes.",
+    "Old Google30/Meta106/TikTok115 Linux and Windows610 evidence supplies source/component lineage only; no passing CI result is transferred to A-star.",
+    "No previous candidate artifact/runtime intent for7f3 is valid as a candidate for this new SHA/base. The carried a785intent is the unchanged financial-base intent, not a frozen release intent for A-star.",
+    "No B/package/readiness/publication acceptance is granted. Financial M/app/lease/officialverification remain root-owned and untouched.",
+    "New diagnostic authority/global-completeness flags stay false; monetary lag/commitment proof remains absent. No15,000SARhardcap or live complete-cost/stock guarantee follows."
+  ],
+  "checks_executed": [
+    "Read applicable AGENTS; immutable Git status/branch/HEAD/tree/ls-remote before and after",
+    "Whole7677path mode/blob comparison; literal bytes/SHA256 for7paths and AST comparison for6Pythonfiles",
+    "Four exact single-parent/x-trailer bindings and full-history intent rejection checks",
+    "Existing pure native source-base selector; author/historical-review manifests fully authenticated",
+    "GETonly fresh production/sourcecommit/taskbranch metadata"
+  ],
+  "not_executed": [
+    "pytest or test collection",
+    "build",
+    "CI dispatch/rerun/cancel/timeout change",
+    "PR creation/update",
+    "Git fetch/index/ref/worktree mutation",
+    "new candidate/intent/B",
+    "app/lease/provider or financial actions"
+  ],
+  "safe_next_scope": "Root may present this exact source-only Draft for its own original CI. This verdict does not create a PR or authorize any merge, B, publication or production action."
+}

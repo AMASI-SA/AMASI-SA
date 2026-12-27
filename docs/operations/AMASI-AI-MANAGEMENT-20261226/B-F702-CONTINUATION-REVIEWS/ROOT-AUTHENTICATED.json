@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-12-27T11:51:21.115944+00:00",
+  "state": "AUTHENTICATED_LOCAL_EVIDENCE_AND_FRESH_GIT_READS",
+  "reports": [
+    {
+      "folder": "amasi-f702-publication-20261227/shared_memory_bytecode_prep_review",
+      "report_sha256": "119b6cb472bf585b528df3f174dc3830014f5de49472b2401b6d14015bf49142",
+      "manifest_sha256": "0d89084873ae8bd22c83d1ffeadf95f166c40fdde897c82aa4282fdd6ae07a62",
+      "authenticated_members": 7,
+      "bytes": 127684
+    },
+    {
+      "folder": "amasi-f702-publication-20261227/shared_memory_merge_artifact_review",
+      "report_sha256": "a00b6e64a6f1e69e0bce460b2151bedfea6988d3e1ae2e7dbcd21779fe01ac9a",
+      "manifest_sha256": "6e67e31aa1c5f605c3a5b7426db3089287ed1cab288f0a8d289e027c80005108",
+      "authenticated_members": 13,
+      "bytes": 286356
+    },
+    {
+      "folder": "amasi-r11-post-finance-source-20261227/release_checks",
+      "report_sha256": "714497fe221839d99d64cf56a9cec397eeed1a49abfe8c5f824d7ac11f5d2e28",
+      "manifest_sha256": "95a2c08448ecbcbdfdabf609c4ca3c1cf6c03fc42758733092a8b28f8722063b",
+      "authenticated_members": 313,
+      "bytes": 7725586
+    },
+    {
+      "folder": "amasi-r11-post-finance-source-20261227/accounting_map_review",
+      "report_sha256": "ec6e98e45614fa57a89691cd6593e4d45e21a4f84ab39d4197d941405d17b8a9",
+      "manifest_sha256": "d51deef7a971115a7162f1260eebcf32aec5a8b57b1585950169b9f4630e2bfb",
+      "authenticated_members": 11,
+      "bytes": 160506
+    }
+  ],
+  "R11": {
+    "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+    "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/meta_management_readiness.py",
+      "backend/integrations_control_center/tiktok_campaign_management.py",
+      "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "backend/tests/test_meta_management_readiness.py",
+      "backend/tests/test_tiktok_campaign_management.py"
+    ],
+    "seven_bytes_modes_blobs_equal_historical_source": true,
+    "intent_unchanged_full_history": true,
+    "remote_exact": [
+      "283bb30e0d856ec955ee0b5827f243ec8d446762\trefs/heads/codex/amasi-r11-post-finance-source-20261227",
+      "2364c6186b9d7c78938e2db895b367c15964e496\trefs/heads/hotfix/prod-snap-meta-final"
+    ],
+    "own_CI_not_yet_accepted": true
+  },
+  "app_or_lease_or_source_mutations": false
+}

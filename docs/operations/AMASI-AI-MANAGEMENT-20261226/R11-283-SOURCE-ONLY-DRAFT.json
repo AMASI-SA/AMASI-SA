@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-27T11:52:23.841374+00:00",
+  "state": "EXACT_SOURCE_ONLY_DRAFT_OPENED_FOR_OWN_ORIGINAL_CI;NOT_B_OR_RELEASE",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2586",
+  "draft": true,
+  "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "tree": "887455be7c6c68aff2b92f6ee31bce157e83b043",
+  "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "branch": "codex/amasi-r11-post-finance-source-20261227",
+  "author_report_sha256": "714497fe221839d99d64cf56a9cec397eeed1a49abfe8c5f824d7ac11f5d2e28",
+  "author_manifest_sha256": "95a2c08448ecbcbdfdabf609c4ca3c1cf6c03fc42758733092a8b28f8722063b",
+  "independent_review": "R11-283-SOURCE-PORT/INDEPENDENT-PORT-REVIEW.json",
+  "root_authentication": "B-F702-CONTINUATION-REVIEWS/ROOT-AUTHENTICATED.json",
+  "root_fresh_Git_checks": [
+    "clean exact HEAD/tree and remote source/production refs",
+    "all7changed path bytes/modes/blobs equal historical7f3",
+    "raw inherited financial intent a785 unchanged including full history afterM",
+    "git diff --check0"
+  ],
+  "preserved": {
+    "other_M_paths": 7670,
+    "frozen_previous_PR": 2585,
+    "financial_app_and_lease_untouched_by_R11": true,
+    "old_CI_not_transferred_as_current_proof": true
+  },
+  "own_original_CI_state": "AUTOMATIC_CI_PENDING_COLLECTION;NO_PASS_YET_CLAIMED",
+  "open_qualifications": [
+    "PERF-1 historical7f3 cold2066.40ms against unchanged<2000msgoal; cause inconclusive; no new283measurement",
+    "Prior newGoogle30case skips in2contexts retain qualification; new283CI must independently establish outcomes",
+    "Raw provider monetary settings do not establish units/commitments or combinedSAR15000hardcap; diagnostic authority remainsfalse"
+  ],
+  "B_created": false,
+  "production_merge_or_publish_authorized_by_this_document": false,
+  "next": "Collect exact283 original source CI, actual checkouts/logs/artifacts and cohorts; do not delay financial M publication or reuse oldcandidate."
+}

@@ -1,0 +1,59 @@
+{
+  "recorded_utc": "2026-12-27T11:44:56.681023+00:00",
+  "verdict": "SOURCE_REVIEW_PASS_FOR_CONDITIONAL_LOSSLESS_BYTECODE_PREPARATION_PATTERN_ONLY;NATIVE_INVENTORY_AND_EXECUTION_NOT_ACCEPTED",
+  "identity": {
+    "merge_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree_equals_B": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+    "governed_source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+    "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+    "raw_intent_SHA256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a"
+  },
+  "reported_failure": {
+    "source": "parent supplied original rehearsal result; not re-executed or read from app by this reviewer",
+    "log_bytes_reported": 1652,
+    "log_sha256_reported": "5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973",
+    "pipeline_exit_reported": 1,
+    "adapter_status_reported": 2,
+    "literal_error": "EMERGENT_DEPLOYMENT_REFUSED: release source manifests are invalid: Backend runtime source contains prepackaged bytecode: __pycache__",
+    "host_reported": {
+      "system": "Linux",
+      "architecture": "aarch64",
+      "node": "24.19.0",
+      "python": "3.11.18"
+    },
+    "raw_log_not_independently_located_in_local_publication_folder": true,
+    "no_failure_reproduction_or_live_inspection": true
+  },
+  "source_corroborated_findings": {
+    "native_code_reason": "The source scan rejects a directory named exactly __pycache__ before reading its entries whenever allow_derived_bytecode=False; the adapter explicitly uses False.",
+    "empty_cache_directory_also_rejected": true,
+    "excluded_backend_tests_not_a_cache_refuge": "next_excluded is computed, but symlink/mode/bytecode checks and directory traversal happen before excluded files are skipped; tests/ is the only Backend excluded prefix.",
+    "loose_bytecode": "Regular files with suffix casefold .pyc or .pyo are rejected outside the __pycache__ special directory branch as well.",
+    "no_evidence_of_content_from_first_error": "The literal first directory rejection proves neither cache count nor payload derivation/safety; no actual app inventory exists in this review.",
+    "flags_already_present": "adapter sys.dont_write_bytecode=True line30; governed child PYTHONDONTWRITEBYTECODE=1 line1362. They do not remove existing caches or control independently running services.",
+    "derived_runtime_option_not_build_permission": "_validate_derived_bytecode_directory validates tag/optimization/source/timestamp-bytecode bytes under other explicitly allowed call paths. It does not make prepackaged cache acceptable in this adapter; do not set allow_derived_bytecode=True.",
+    "supported_platform": "Linux aarch64 is explicitly mapped to the pinned linux-arm64 toolchain in original source93..97. This failure is not an unsupported-platform error. Support declaration alone is not an observed successful actual platform build."
+  },
+  "tracked_M_cache_members": [],
+  "intent_manifest_cache_members": {
+    "backend": [],
+    "release-control": [],
+    "frontend": []
+  },
+  "safe_preparation_possible_without_source_change": "Conditional only: inventory, preserve exact reviewed-source-derived untracked cache debris outside package roots, keep original guards and restoration records. No actual inventory or move has been reviewed.",
+  "largest_material_limit": "Concurrent live processes and platform snapshot timing can recreate caches; a cleanup plan cannot guarantee success without further observed native facts. The existing guard must continue to refuse recurrence.",
+  "no_flags_or_architecture_fix_required_by_this_error": true,
+  "actions": {
+    "Git_show_and_static_AST_only": true,
+    "live_app_or_UI_or_Mezan_provider_calls": 0,
+    "clients_created": 0,
+    "actual_inventory_or_cache_moves": 0,
+    "native_helper_executions": 0,
+    "rehearsals_or_builds_or_tests": 0,
+    "source_modes_flags_services_B_intent_changed": false,
+    "lease_actions": 0,
+    "new_external_evidence_only": true
+  },
+  "next_evidence_from_root": "Native path/metadata/hash inventory only, enough to evaluate candidate members, source linkage, safe destination and race observations. No automatic preparation or retry is authorized by this report."
+}

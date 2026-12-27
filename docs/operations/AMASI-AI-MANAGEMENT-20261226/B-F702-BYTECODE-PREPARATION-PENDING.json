@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-27T11:52:23.841374+00:00",
+  "state": "ORIGINAL_FAILURE_PRESERVED;READ_ONLY_NATIVE_INVENTORY_DONE;NO_MOVE_OR_REHEARSAL2_YET",
+  "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "native_inventory": {
+    "path": "/app/.amasi-f702-release-2364c618/bytecode-inventory-1.json",
+    "bytes": 247,
+    "sha256": "d4a013b414e46776ae49adece292baf94068cc1c6fdb350aa5b9a559c0c894b2",
+    "cache_dirs": [
+      {
+        "path": "backend/__pycache__",
+        "symlink": false,
+        "entries": [
+          "frontend_build_identity.cpython-311.pyc",
+          "release_protocol_v5.cpython-311.pyc"
+        ]
+      }
+    ],
+    "loose_bytecode": []
+  },
+  "qualification": "Inventory establishes names/count only; full stat/hash/source-derived classification and independent helper review remain pending before any move.",
+  "review": "B-F702-CONTINUATION-REVIEWS/BYTECODE-PREP-REVIEW.json",
+  "contract": "B-F702-CONTINUATION-REVIEWS/BYTECODE-PREPARATION-CONTRACT.json",
+  "original_failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json",
+  "own_lease_created": false,
+  "publish_clicked": false,
+  "production_runtime_changed": false,
+  "next": "Review and test the narrow helper, refresh native inactive guard, preserve only the known derived pair outside all package roots with before/after hashes and restoration journal; leave original validators active. Recurrence or unknown payload stops this preparation."
+}

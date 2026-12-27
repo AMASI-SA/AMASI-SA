@@ -1,0 +1,85 @@
+{
+  "state": "CONDITIONAL_PREPARATION_PATTERN_PENDING_NATIVE_INVENTORY;NOT_EXECUTED_OR_APPROVED_BY_THIS_REVIEW",
+  "smallest_target": "Only exact inventoried untracked/derived bytecode debris blocking original governed source roots; never a broad cleanup of app or all ignored/untracked files.",
+  "inventory_only_first": {
+    "roots": [
+      "/app/backend (including tests and ignored subdirectories; no follow-symlinks)",
+      "/app/scripts",
+      "/app/.github/workflows",
+      "/app/.github/actions if present"
+    ],
+    "additional_root_checks": "Before selecting a destination, resolve /app/frontend and all actual declared package roots; do not sweep frontend dependencies or unrelated caches merely because they are present.",
+    "candidates": [
+      "exact __pycache__ directories, including empty ones",
+      "loose .pyc/.pyo files by case-insensitive suffix"
+    ],
+    "path_security": "lstat/no-follow for every component; reject symlink/reparse/mount surprises; canonical source and destination must stay within explicit allowed locations. A symlink/special file is not silently classified as cache.",
+    "facts_only": [
+      "relative/absolute path (no contents)",
+      "type, device, inode, nlink",
+      "size, mode, uid/gid",
+      "mtime_ns/atime_ns/ctime_ns and directory listing",
+      "SHA256 of approved regular cache payloads; fstat before/after to detect mutation",
+      "Git tracked/untracked/ignored state and collision with intent file/tombstone namespaces",
+      "count and total bytes, including empty dirs"
+    ],
+    "privacy": "Do not print/read .env, credentials, customer payloads or unrelated files. An unexpected non-bytecode file in a cache directory is a stop item; do not hash its content automatically.",
+    "classification": "Require reviewed source companions and unchanged source hashes/modes against original intent. The native derived-bytecode helper can be used only as an explicitly separate read-only classifier (compile source, no cached-code import/exec/marshal); its failure means stale/unproven cache, not permission to relax the build guard.",
+    "ready_to_move_only": "Every selected member must be identified and preserved; no tracked source, executable/source/config/data payload or unknown entry may be hidden by renaming an enclosing directory. Unknown/sourceless/mismatched payloads remain a blocker pending separate review, not auto-cleared."
+  },
+  "preservation_location": {
+    "candidate": "A new unique root-level /app/.release-preserved/<owned-actor-and-M>/bytecode-<inventory-id>/, only after native canonical-path and collision checks; or another verified persistent same-filesystem location outside all declared source/package/build roots.",
+    "not_allowed": [
+      "inside backend, including backend/tests",
+      "inside scripts or .github workflows/actions",
+      "inside frontend or frontend/.release (ordinary cleanup removes proof parent)",
+      "inside frontend/build, frontend/node_modules, backend/release_identity.json or any generated/manifest path"
+    ],
+    "source_rule": "No explicit literal .release-preserved rule is present in immutable M .gitignore. Do not claim it is ignored without a native observation, and do not edit .gitignore/exclude/source/modes to create a bypass. The proposed root-level destination is outside the scanner/package roots described by original source.",
+    "durability": "Verify persistence and free space before a move. A temporary directory inside a disposable rehearsal clone is not a sufficient preservation destination. Original clean_generated_state removes build/proof-parent/identity/node_modules, so the destination must be outside them."
+  },
+  "move_transaction": [
+    "Persist an exclusive restoration manifest and inventory hashes before any move. Record source M/tree/A46/RG5/raw-intent hash and every source-to-destination mapping with pending status.",
+    "Recheck selected paths, directory membership and per-file identity/size/mtime/hash. If changed, stop; do not move a current/new different tree using a stale manifest.",
+    "Prefer one same-filesystem rename per whole validated cache directory (or exact loose bytecode file) to a unique non-existing destination, without overwrite/merge. Verify same device and real parents. No rm/rmtree/unlink, no generic cross-filesystem move that silently copies then deletes.",
+    "After each move verify all destination members, bytes, hashes and original modes/ownership; verify that the original selected path is absent. Record after facts/status and persist the manifest. Failure or crash yields a per-item pending/moved/verified record; do not claim batch atomicity.",
+    "Preserve any newly created cache at the original path as a separate observation; never overwrite, delete or merge it to make validation pass.",
+    "Re-inventory native governed roots and confirm all tracked/manifest source bytes/modes and M/B/intent remain exact. A tracked-clean status alone does not rule out ignored/untracked source contamination.",
+    "Only root may later run the same original lease-free rehearsal under its existing authorization. Leave all original bytecode/source/permission checks active. This reviewer does not perform inventory, move, helper classification, rehearsal or lease creation."
+  ],
+  "restoration": {
+    "manifest_fields": [
+      "original source root and relative path",
+      "preserved absolute destination",
+      "file/dir type and complete listing",
+      "before/after device/inode/size/SHA256",
+      "original mode/uid/gid/mtime_ns/atime_ns; ACL/xattr observation if needed for real host",
+      "Git/intent scope classification",
+      "status and timestamps for each individual move",
+      "source M/tree/A46/RG5/raw intent identity",
+      "empty directory records"
+    ],
+    "collision_rule": "Restore only with explicit root direction, exact source binding and an absent non-symlink original target. If services recreated a target, preserve both and stop; no overwrite/merge.",
+    "trust_rule": "Do not restore an unproven cached payload to an import path or import/execute it. Known derived caches may be restored only for an explicitly abandoned preparation after checking exact source compatibility; restoration immediately before packaging would deliberately recreate the original refusal.",
+    "metadata_limit": "Same-filesystem rename preserves file payload and normal modes/ownership/xattrs, but directory/parent ctime and other filesystem bookkeeping may change and are not generally restorable. Record before/after; do not promise bit-identical filesystem metadata or silently chmod/chown source files."
+  },
+  "runtime_and_races": [
+    "The adapter flags do not govern a running backend/worker or another Code process; those processes can recreate caches between inventory, rename, scan and platform snapshot.",
+    "No service stop/restart, chmod-to-readonly, bind mount, global environment/worker flag or source hook change is part of this plan.",
+    "A rename does not issue a signal or change reviewed Python source, but actual watcher/reloader behavior and future imports have not been observed; uninterrupted service behavior cannot be promised from source inspection alone.",
+    "The original scanner and package copy revalidate caches/source; recurrence must fail closed. No infinite cleanup/retry loop or directory-name whitelist is acceptable.",
+    "Successful Code preparation does not prove the later CloudBuild snapshot is cache-free; actual original adapter/Cloud logs and official release gates remain necessary. Platform injection after snapshot is not solved by weakening source validation."
+  ],
+  "no_new_source_condition": "This can be workspace preparation without a new A/B only if nothing tracked or governed-source/mode/intent/identity changes and the original full native validators subsequently accept the original source. Any needed guard/code/ignore/mode/source change falls outside this plan and requires a new reviewed release, not an override.",
+  "stop_conditions": [
+    "actual cache inventory not yet supplied/verified",
+    "unknown source/config/data or special entry in candidate",
+    "tracked or intent-bound member selected",
+    "source or cache changed during capture",
+    "source/destination symlink or path escape",
+    "cross-device move without separately reviewed lossless preservation procedure",
+    "insufficient durable space/manifest persistence",
+    "existing destination or restoration collision",
+    "bytecode recurrence or any later original source/owner/ref/lease gate failure"
+  ]
+}
