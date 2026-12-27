@@ -1,0 +1,83 @@
+{
+  "recorded_utc": "2026-12-27T17:35:57.386295+00:00",
+  "source": "Exact original public mcp__cua_repl.js AMASI_FF_AUDIT result, copied once without modification or repair",
+  "first_transcription_attempt": "PASS",
+  "bytes": 2594,
+  "sha256": "4e5558e363d8afb3d8295654ca8b3a989fe41a3e44a28f3560107ce9040a0f39",
+  "ZIP_CRC": "PASS",
+  "members": 9,
+  "manifest_members_verified": 8,
+  "member_names": [
+    "original-status.json",
+    "fetch.stdout",
+    "fetch.stderr",
+    "ff.stdout",
+    "ff.stderr",
+    "post-ff-result.json",
+    "pre-ff-original-status.json",
+    "post-ff-original-status.json",
+    "MANIFEST.json"
+  ],
+  "unknown_pyc_payload_included": false,
+  "native_guard_receipts": {
+    "original-status.json": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-original-status-5kuy1gb1/never-created",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "at_utc": "2026-12-27T17:28:33.833431+00:00",
+      "exit": 0,
+      "prefix_absent": true,
+      "stderr": "",
+      "stdout": "{\n  \"active\": false\n}\n"
+    },
+    "pre-ff-original-status.json": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-original-status-e7rtpot7/never-created",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "at_utc": "2026-12-27T17:29:56.622194+00:00",
+      "exit": 0,
+      "prefix_absent": true,
+      "stderr": "",
+      "stdout": "{\n  \"active\": false\n}\n"
+    },
+    "post-ff-original-status.json": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-original-status-k8us_9ft/never-created",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "at_utc": "2026-12-27T17:32:28.618729+00:00",
+      "exit": 0,
+      "prefix_absent": true,
+      "stderr": "",
+      "stdout": "{\n  \"active\": false\n}\n"
+    }
+  },
+  "post_ff_result": {
+    "backend_cache_paths": [],
+    "diff_after_A": [
+      "release/release-intent-v5.json"
+    ],
+    "source_A_is_ancestor": true,
+    "untracked_count": 3603,
+    "untracked_metadata_equal": true,
+    "untracked_sha256": "72d7ede4ea9ef40e772420896956c564e284fed687f0b27638672e010c90ac75"
+  },
+  "git_ff_stdout": "Updating 2364c6186..3adeba027\nFast-forward\n backend/release_protocol_v5.py         |  13 ++\n backend/tests/test_release_identity.py | 253 +++++++++++++++++++++++++++++++++\n release/release-intent-v5.json         | 122 ++++++++--------\n 3 files changed, 327 insertions(+), 61 deletions(-)\n",
+  "ff_stderr_bytes": 0,
+  "native_test_build_guard_network_browser_Git_or_source_actions": false,
+  "archive_contents_executed": false
+}

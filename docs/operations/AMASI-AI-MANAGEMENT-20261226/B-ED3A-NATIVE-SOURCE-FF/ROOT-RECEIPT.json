@@ -1,0 +1,86 @@
+{
+  "recorded_utc": "2026-12-27T17:36:57.881614+00:00",
+  "state": "ACTUAL_APP_FF_AND_PRESERVATION_VERIFIED;REHEARSAL_NOT_STARTED",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "app_HEAD_and_fetched_origin": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "native_stage": "/tmp/amasi-original-status-5kuy1gb1",
+  "update": "Originalgitfetch exit0/exactoriginD;freshoriginalstatusbeforeFFinactive;gitmerge--ff-onlyD exit0/HeadD/treeB/trackedclean.Noreset/clean/force.",
+  "native_postFF_proof": {
+    "backend_cache_paths": [],
+    "diff_after_A": [
+      "release/release-intent-v5.json"
+    ],
+    "source_A_is_ancestor": true,
+    "untracked_count": 3603,
+    "untracked_metadata_equal": true,
+    "untracked_sha256": "72d7ede4ea9ef40e772420896956c564e284fed687f0b27638672e010c90ac75"
+  },
+  "original_native_status_receipts": {
+    "original-status.json": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-original-status-5kuy1gb1/never-created",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "at_utc": "2026-12-27T17:28:33.833431+00:00",
+      "exit": 0,
+      "prefix_absent": true,
+      "stderr": "",
+      "stdout": "{\n  \"active\": false\n}\n"
+    },
+    "pre-ff-original-status.json": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-original-status-e7rtpot7/never-created",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "at_utc": "2026-12-27T17:29:56.622194+00:00",
+      "exit": 0,
+      "prefix_absent": true,
+      "stderr": "",
+      "stdout": "{\n  \"active\": false\n}\n"
+    },
+    "post-ff-original-status.json": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-original-status-k8us_9ft/never-created",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "at_utc": "2026-12-27T17:32:28.618729+00:00",
+      "exit": 0,
+      "prefix_absent": true,
+      "stderr": "",
+      "stdout": "{\n  \"active\": false\n}\n"
+    }
+  },
+  "raw_native_audit": {
+    "file": "original-source-ff-audit.zip",
+    "bytes": 2594,
+    "sha256": "4e5558e363d8afb3d8295654ca8b3a989fe41a3e44a28f3560107ce9040a0f39",
+    "members": 9,
+    "manifest_members_verified": 8,
+    "CRC": "PASS",
+    "raw_bytes_transferred_from_original_public_tool_result": true,
+    "unknown_pyc_or_full_private_untracked_manifest_included": false
+  },
+  "actual_source_A_checks": "Nativehash/mode/canonicalowned/nonwritableproofoktrue;protocol61486B/54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69;frontendidentity27060B/7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87;guard68995B/4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a;all0644.",
+  "saved_opaque_data_current": "Bothsavedfilespresentwithunchanged39622B/489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b and80941B/c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d. Readonlyopaquehashes,noimport/derivation/codeadmission/custodyreplay.",
+  "independent_merge_archive": "9authenticatedmembers/102023B+manifest;DparentsM+B/treeB/A..Dintentonly/prodD/PRmerged. Historical CI incomplete atits timestamp stays historical.",
+  "current_D_checks_observation": "LaterrootGET11checks10SUCCESS+1CodeQLPythonIN_PROGRESS;required4+actualHost20/24SUCCESS;no failure;not allCI final.",
+  "owner_exact_approval_persists": true,
+  "production_source_and_app_changed": true,
+  "production_runtime_published": false,
+  "lease_prepared": false,
+  "next": "Aftercheckpointpush,refreshoriginalstatusandlaunchoriginalfrontendyarnbuildwithpublicoriginhttps://mezansalla.com;captureexit/log/fullintentproof.Noleaseuntilmatchingrehearsal+publishUIready;prepare/prepublish/onepublish/newerSucceeded+originalverify3/statusinactive/realfinancial-inventorytools."
+}

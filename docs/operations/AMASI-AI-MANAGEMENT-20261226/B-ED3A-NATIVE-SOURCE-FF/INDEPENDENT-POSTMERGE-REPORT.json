@@ -1,0 +1,202 @@
+{
+  "verdict": "PASS_POSTMERGE_GIT_BINDING_ONLY_CURRENT_CI_INCOMPLETE",
+  "recorded_at": "2026-12-27T17:27:14.617348+00:00",
+  "phase": "03-post-merge",
+  "snapshot_times": [
+    "2026-12-27T17:24:31.894Z",
+    "2026-12-27T17:24:31.894Z",
+    "2026-12-27T17:24:31.894Z",
+    "2026-12-27T17:24:31.894Z",
+    "2026-12-27T17:24:31.894Z",
+    "2026-12-27T17:24:31.894Z",
+    "2026-12-27T17:24:35.814Z"
+  ],
+  "PR": 2589,
+  "D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "approved_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "previous_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "production_ref_now": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "D_exact_parents": [
+    "2364c6186b9d7c78938e2db895b367c15964e496",
+    "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+  ],
+  "D_tree_equal_approved_B": true,
+  "A_ancestor_D": true,
+  "A_to_D_content_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "A_to_D_ancestor_comparison": {
+    "merge_base": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2
+  },
+  "immutable_intent_binding": {
+    "basis": "Exact D tree equals authenticated B tree, so approved raw intent and all governed source records are unchanged. No loader or build replayed.",
+    "sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+    "Git_blob": "2f528b2b0a26970e3fabbc92c7a9a04498dba0d6",
+    "bytes": 1788845,
+    "runtime_release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700"
+  },
+  "PR_merged_metadata": {
+    "merged": true,
+    "state": "closed",
+    "merged_at": "2026-12-27T17:22:09Z",
+    "merge_commit_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "head_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee"
+  },
+  "current_D_checks": {
+    "total": 10,
+    "states": {
+      "success": 5,
+      "in_progress": 5,
+      "queued": 0,
+      "skipped": 0,
+      "failure": 0,
+      "cancelled": 0,
+      "timed_out": 0,
+      "neutral": 0
+    },
+    "genuine_failures_observed": [],
+    "scope": "Point-in-time new D checks only. Original B CI was not recollected or substituted. Not all new postmerge gates are terminal.",
+    "rows": [
+      {
+        "id": 161240912888,
+        "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462/job/161240912888"
+      },
+      {
+        "id": 161240912860,
+        "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462/job/161240912860"
+      },
+      {
+        "id": 161240436135,
+        "name": "Frontend dependency and CSP checks",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377591/job/161240436135"
+      },
+      {
+        "id": 161240435790,
+        "name": "Backend security contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377591/job/161240435790"
+      },
+      {
+        "id": 161240435691,
+        "name": "Frontend build",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462/job/161240435691"
+      },
+      {
+        "id": 161240435643,
+        "name": "Backend preflight",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462/job/161240435643"
+      },
+      {
+        "id": 161240435579,
+        "name": "Host Node 20.20.2 engine and dispatcher contract",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462/job/161240435579"
+      },
+      {
+        "id": 161240435359,
+        "name": "Host Node 24.19.0 engine and dispatcher contract",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462/job/161240435359"
+      },
+      {
+        "id": 161240435209,
+        "name": "CodeQL (python)",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377554/job/161240435209"
+      },
+      {
+        "id": 161240434817,
+        "name": "CodeQL (javascript-typescript)",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377554/job/161240434817"
+      }
+    ]
+  },
+  "new_D_workflows": [
+    {
+      "id": 52144377591,
+      "name": "Security Gate",
+      "event": "push",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-27T17:22:12Z",
+      "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+      "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377591"
+    },
+    {
+      "id": 52144377554,
+      "name": "CodeQL",
+      "event": "push",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-27T17:22:11Z",
+      "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+      "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377554"
+    },
+    {
+      "id": 52144377462,
+      "name": "Mezan Release Readiness",
+      "event": "push",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-27T17:22:11Z",
+      "head_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+      "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52144377462"
+    }
+  ],
+  "native_context_root_reported_only": {
+    "status_at": "2026-12-27T17:18:32Z",
+    "app_at_that_time": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "guard_exit": 0,
+    "active": false,
+    "stderr_bytes": 0,
+    "receipt_bytes": 301,
+    "receipt_sha256": "ab2191278923eea506d18e283c55377665fd48272d9ab68d8ba38649fa34738e",
+    "coordination_checkpoint": "515eb8e426624b1e92799bdeebb657298ec12aea",
+    "source": "Root operator report, not independently fetched by this agent. This earlier appM status is not a claim of current appD/lease state.",
+    "helper_replay": "Root reports prior temporary helper vanished and was not replayed; this agent performed none."
+  },
+  "preserved_limits": [
+    "Original cold2017.23522ms/first_useful_target_met=false remains false. No benchmark or CI rerun.",
+    "Original local Windows loaderFAIL0666 remains preserved; Linux evidence separate.",
+    "Original administration403 remains preserved in phase01; complete branch review/restriction policy was not independently read.",
+    "GitHub production D does not prove /app fast-forward, native rehearsal, current guard/lease status, publishing or DeploymentSucceeded."
+  ],
+  "next_safe_scope": "Root owns current native sourceFF/rehearsal/guard/lease/publish and any required follow-up of D CI. This bounded verifier does not wait, trigger or mutate.",
+  "operations": "Read-only GitHub metadata and writes under03 only. No source/tests/Git/CI/PR/review/browser/guard/provider mutation; old archives unchanged."
+}

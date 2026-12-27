@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Freshoriginalstatus;preserveuntracked snapshot;freshfetch exactoriginD;FF-only with source/Aancestry/intentonydiff/tree/untracked checks;actualgoverned rehearsal(publicoriginhttps://mezansalla.com);requiredchecks beforelease;prepare/prepublish/onepublish,newerSucceeded+originalverify3/statusinactive,realChatGPTfinancial/inventoryacceptance. Never replay cache custody.",
+  "next_safe_action": "Aftercheckpointpush,refreshoriginalstatusandlaunchoriginalfrontendyarnbuildwithpublicoriginhttps://mezansalla.com;captureexit/log/fullintentproof.Noleaseuntilmatchingrehearsal+publishUIready;prepare/prepublish/onepublish/newerSucceeded+originalverify3/statusinactive/realfinancial-inventorytools.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2877,7 +2877,11 @@
     "native_premerge_gate": "B-ED3A-RECOVERED-NATIVE-GATE/ROOT-RECEIPT.json",
     "deployment_merge_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
     "merged_tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
-    "merge_receipt": "B-ED3A-MERGED-3ADE/ROOT-RECEIPT.json"
+    "merge_receipt": "B-ED3A-MERGED-3ADE/ROOT-RECEIPT.json",
+    "actual_app_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "native_source_FF": "B-ED3A-NATIVE-SOURCE-FF/ROOT-RECEIPT.json",
+    "actual_rehearsal": "NOT_STARTED",
+    "lease": "NOT_PREPARED"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
@@ -2889,5 +2893,5 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "RECOVERED:ownTerminal3actualprompt/stdout and screenshotwork. Originalstatus native2026-12-27T17:18:32.692711Zexit0/activefalse/stderr0/freshprefixabsent. Nolease/publish."
+  "latest_live_Code_state": "RECOVERED;ownTerminal3;actualappD/treeB/trackedclean;3603untrackedmetadataidentical;savedopaquehashesunchanged;sourceApinsmatch;originalpostFFguardinactive17:32:28.618729Z."
 }
