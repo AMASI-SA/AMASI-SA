@@ -1,0 +1,47 @@
+{
+  "schema": "amasi-original-raw-acquired-v1",
+  "recorded_utc": "2026-12-27T22:00:45.003724+00:00",
+  "archives": [
+    {
+      "archive": "original-verify-proof.zip",
+      "raw_bytes": 12038,
+      "raw_sha256": "9d9ee94014604293f7e48af71c0f418ddac9023540cf842c4e9ff130fd2e9a65",
+      "members": 12,
+      "verified_manifest_rows": 11,
+      "CRC": "PASS",
+      "verified": true,
+      "consecutive_checks": 3,
+      "source": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "deployment": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+      "release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+      "historical_guard_inactive": true,
+      "verify_finished_utc": "2026-12-27T18:51:07.429955+00:00",
+      "frontend_checked_requests": 786,
+      "original_stdout_sha256": "08063d315fde5b83ece22f0db487361bab1e663679d4a2171d8bf2efe094ef6f",
+      "aware_boot_observations": 1
+    },
+    {
+      "archive": "native-rehearsal-audit.zip",
+      "raw_bytes": 4377704,
+      "raw_sha256": "249e81d70f1721ed211dcccca6347607cdd5052e7ad34f6ceb374baf2fc94dbb",
+      "members": 399,
+      "verified_manifest_rows": 398,
+      "CRC": "PASS",
+      "original_B_intent_bytes_exact": true,
+      "original_B_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+      "runtime_identity_exact": true,
+      "reproducibility_contract_and_file_exact": true,
+      "complete_public_frontend_files_matched_to_B_intent": 390,
+      "nonpublic_headers_exact_source_A": 2,
+      "adapter_exit": 0
+    }
+  ],
+  "scope": "Historical PR2589 original bytes; no new verify, prepare, abort, app edit or publish",
+  "UI_success_qualification": "Newer green Deployment finished observed historically; literal Deployment Succeeded was not observed",
+  "production_changed_by_acquisition": false,
+  "local_verifier_corrections_retained": [
+    "Initial raw-proof JSON equality incorrectly included the wrapper proof_file field. Corrected by checking raw domain fields and exact bytes/hash separately.",
+    "Initial public frontend file-set equality omitted two nonpublic header outputs. Existing original source explicitly excludes them; both outputs now match original source-A bytes exactly."
+  ],
+  "original_files_changed_or_product_failure_waived": false
+}

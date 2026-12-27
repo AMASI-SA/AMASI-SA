@@ -1,0 +1,1598 @@
+[
+  {
+    "path": "logs/adapter-rehearsal.log",
+    "bytes": 221480
+  },
+  {
+    "path": "logs/adapter-rehearsal.exit",
+    "bytes": 2
+  },
+  {
+    "path": "logs/launch.json",
+    "bytes": 360
+  },
+  {
+    "path": "reviewed/release-intent-v5.json",
+    "bytes": 1788845
+  },
+  {
+    "path": "generated/backend/release_identity.json",
+    "bytes": 616783
+  },
+  {
+    "path": "generated/frontend/reproducible-build.json",
+    "bytes": 1521
+  },
+  {
+    "path": "generated/frontend/build/operational-notifications-sw.js",
+    "bytes": 1234
+  },
+  {
+    "path": "generated/frontend/build/sw.js",
+    "bytes": 574
+  },
+  {
+    "path": "generated/frontend/build/favicon.svg",
+    "bytes": 1049
+  },
+  {
+    "path": "generated/frontend/build/_headers",
+    "bytes": 1474
+  },
+  {
+    "path": "generated/frontend/build/amas-delivery-manifest.webmanifest",
+    "bytes": 539
+  },
+  {
+    "path": "generated/frontend/build/index.html",
+    "bytes": 3751
+  },
+  {
+    "path": "generated/frontend/build/service-worker.js",
+    "bytes": 574
+  },
+  {
+    "path": "generated/frontend/build/build-meta.json",
+    "bytes": 611292
+  },
+  {
+    "path": "generated/frontend/build/_headers.json",
+    "bytes": 1856
+  },
+  {
+    "path": "generated/frontend/build/assets/CopySimple.es-_-gic2ut.js",
+    "bytes": 1801
+  },
+  {
+    "path": "generated/frontend/build/assets/NotePencil.es-_AuQFiBP.js",
+    "bytes": 2830
+  },
+  {
+    "path": "generated/frontend/build/assets/EntityLedgerPage-sS2D6kDs.js",
+    "bytes": 8281
+  },
+  {
+    "path": "generated/frontend/build/assets/CampaignResearchStatus-B0hje95w.js",
+    "bytes": 971
+  },
+  {
+    "path": "generated/frontend/build/assets/DownloadSimple.es-Dh57XgQn.js",
+    "bytes": 2101
+  },
+  {
+    "path": "generated/frontend/build/assets/AddOperationalEntity-2t0IjtST.js",
+    "bytes": 2257
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedFinanceUI-DTpR1DP-.js",
+    "bytes": 10360
+  },
+  {
+    "path": "generated/frontend/build/assets/SupplierCreditPurchase-BY11kl6d.js",
+    "bytes": 7737
+  },
+  {
+    "path": "generated/frontend/build/assets/StocktakeWorkbench-CTAweAdQ.js",
+    "bytes": 37076
+  },
+  {
+    "path": "generated/frontend/build/assets/index-BnlgF4JK.css",
+    "bytes": 207563
+  },
+  {
+    "path": "generated/frontend/build/assets/AppsIntegrationsControlCenter-DYfy-3eX.css",
+    "bytes": 1602
+  },
+  {
+    "path": "generated/frontend/build/assets/CampaignRecommendations-3RxB3BCu.js",
+    "bytes": 53152
+  },
+  {
+    "path": "generated/frontend/build/assets/HandCoins.es-incM5J1k.js",
+    "bytes": 5075
+  },
+  {
+    "path": "generated/frontend/build/assets/Reports-B6kTPTvB.js",
+    "bytes": 48715
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreCourierMyShipments-C_MVZSbg.js",
+    "bytes": 14145
+  },
+  {
+    "path": "generated/frontend/build/assets/ImageBroken.es-DXncPk9Z.js",
+    "bytes": 4733
+  },
+  {
+    "path": "generated/frontend/build/assets/MigrationWizard-CU1w3AyW.js",
+    "bytes": 10267
+  },
+  {
+    "path": "generated/frontend/build/assets/BnplDiagnostics-asRY1ECO.js",
+    "bytes": 43266
+  },
+  {
+    "path": "generated/frontend/build/assets/History-gusVzzy-.js",
+    "bytes": 5704
+  },
+  {
+    "path": "generated/frontend/build/assets/ShoppingCart.es-CLbuo92U.js",
+    "bytes": 3358
+  },
+  {
+    "path": "generated/frontend/build/assets/CreditCard.es-BaAAcOmK.js",
+    "bytes": 2442
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedReports-DF06t7gN.css",
+    "bytes": 5878
+  },
+  {
+    "path": "generated/frontend/build/assets/FinancialInputHub-D99g7_-C.js",
+    "bytes": 71928
+  },
+  {
+    "path": "generated/frontend/build/assets/WhatsappLogo.es-ddIzWJ37.js",
+    "bytes": 4491
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedFinanceUI-CqYrPVhq.css",
+    "bytes": 1983
+  },
+  {
+    "path": "generated/frontend/build/assets/ReviewedOrders-_4s_YWgJ.js",
+    "bytes": 32095
+  },
+  {
+    "path": "generated/frontend/build/assets/simpleBalances-Djlzuuwr.css",
+    "bytes": 19189
+  },
+  {
+    "path": "generated/frontend/build/assets/react-to-print-DxdT4Lbz.js",
+    "bytes": 9366
+  },
+  {
+    "path": "generated/frontend/build/assets/rolldown-runtime-COiEfhsA.js",
+    "bytes": 1116
+  },
+  {
+    "path": "generated/frontend/build/assets/AccountDetails-BD_QEE7o.js",
+    "bytes": 19931
+  },
+  {
+    "path": "generated/frontend/build/assets/mezanV2CostLinks-BktwNvdM.js",
+    "bytes": 2338
+  },
+  {
+    "path": "generated/frontend/build/assets/ImageCatalog-BaC1JH0B.js",
+    "bytes": 16085
+  },
+  {
+    "path": "generated/frontend/build/assets/OrderCurrencyAmount-PmCxbxzn.js",
+    "bytes": 17538
+  },
+  {
+    "path": "generated/frontend/build/assets/storeDelivery-DzjdfVz5.js",
+    "bytes": 1401
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryReceivingWorkspace-CoQUQppV.js",
+    "bytes": 60893
+  },
+  {
+    "path": "generated/frontend/build/assets/SimpleBalanceReviews-xw1K67Q-.css",
+    "bytes": 2823
+  },
+  {
+    "path": "generated/frontend/build/assets/ExternalsLedger-BTxwQieQ.js",
+    "bytes": 709
+  },
+  {
+    "path": "generated/frontend/build/assets/TrendUp.es-9s08FvZ0.js",
+    "bytes": 1986
+  },
+  {
+    "path": "generated/frontend/build/assets/ProviderFeeSetup-BOX57Z7J.js",
+    "bytes": 28238
+  },
+  {
+    "path": "generated/frontend/build/assets/Orders-BTTK_CHI.js",
+    "bytes": 16296
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationalToolBack-C2DOUV_C.js",
+    "bytes": 531
+  },
+  {
+    "path": "generated/frontend/build/assets/accountingOnboarding-pETLIO0B.js",
+    "bytes": 11819
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeOrphanDiagnostic-HEco7boU.js",
+    "bytes": 24808
+  },
+  {
+    "path": "generated/frontend/build/assets/SnapchatCampaignManagementPanel-B94rv0IT.js",
+    "bytes": 135534
+  },
+  {
+    "path": "generated/frontend/build/assets/MarketingReports-Ogo07Vt8.css",
+    "bytes": 11013
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeLegacyRead-DWX7MG0_.js",
+    "bytes": 3547
+  },
+  {
+    "path": "generated/frontend/build/assets/UserCheck.es-CH7WvLJf.js",
+    "bytes": 2860
+  },
+  {
+    "path": "generated/frontend/build/assets/inventoryProjectionViews-BsN6fOHm.css",
+    "bytes": 15372
+  },
+  {
+    "path": "generated/frontend/build/assets/inventory-catalog-resources-C59ViZJL.css",
+    "bytes": 18307
+  },
+  {
+    "path": "generated/frontend/build/assets/Wrench.es-DUmMv9ye.js",
+    "bytes": 3829
+  },
+  {
+    "path": "generated/frontend/build/assets/BnplIntegrations-BlXb6y1b.js",
+    "bytes": 27287
+  },
+  {
+    "path": "generated/frontend/build/assets/AIControlCenter-C0_TcqG3.js",
+    "bytes": 24293
+  },
+  {
+    "path": "generated/frontend/build/assets/FinancialPosition-CPLXzMVV.js",
+    "bytes": 18418
+  },
+  {
+    "path": "generated/frontend/build/assets/SupplierReceivingWorkspace-pHaewOM6.js",
+    "bytes": 87456
+  },
+  {
+    "path": "generated/frontend/build/assets/operationalToolTheme-WaIsF-BM.css",
+    "bytes": 3049
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedFinanceRoute-DSEmJzhJ.js",
+    "bytes": 3154
+  },
+  {
+    "path": "generated/frontend/build/assets/SimpleBalanceStatement-BM_4fImI.js",
+    "bytes": 10521
+  },
+  {
+    "path": "generated/frontend/build/assets/googleAdsEvidence-D9xdzWpl.js",
+    "bytes": 1208
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedMonitoringCenter-B5Yc09Ow.css",
+    "bytes": 7398
+  },
+  {
+    "path": "generated/frontend/build/assets/MakeWebhook-Cv4h-stz.js",
+    "bytes": 21960
+  },
+  {
+    "path": "generated/frontend/build/assets/AdsReport-BsiKVSdS.js",
+    "bytes": 14523
+  },
+  {
+    "path": "generated/frontend/build/assets/ExcludedOrdersModal-B5MtbHjr.js",
+    "bytes": 5314
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationalBalances-BOlshJTG.js",
+    "bytes": 106816
+  },
+  {
+    "path": "generated/frontend/build/assets/AdvancedFilters-CqB1KYVL.js",
+    "bytes": 5019
+  },
+  {
+    "path": "generated/frontend/build/assets/ProductCosts-CkrG5sGw.js",
+    "bytes": 32280
+  },
+  {
+    "path": "generated/frontend/build/assets/ShippingLedgerStub-CPDfrBe8.js",
+    "bytes": 6630
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomAppIntegration-CZDhddzw.js",
+    "bytes": 35990
+  },
+  {
+    "path": "generated/frontend/build/assets/FileXls.es-BjH3kSe7.js",
+    "bytes": 6397
+  },
+  {
+    "path": "generated/frontend/build/assets/orderTrackingNotes-KWbYZzRp.js",
+    "bytes": 1330
+  },
+  {
+    "path": "generated/frontend/build/assets/CampaignAccountAnalysis-evQ7sYcR.js",
+    "bytes": 4334
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeOperationsReadPage-fiG9MMNs.js",
+    "bytes": 6071
+  },
+  {
+    "path": "generated/frontend/build/assets/demandRead-CdB1y2iL.js",
+    "bytes": 3286
+  },
+  {
+    "path": "generated/frontend/build/assets/FinancialMovementsListPage-B-iJmUiw.js",
+    "bytes": 11928
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryProductFields-BT5Zv1t7.js",
+    "bytes": 16806
+  },
+  {
+    "path": "generated/frontend/build/assets/PreparationFilesRegistry-CTzz1ZKc.js",
+    "bytes": 7517
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeCorrections-Grp_j4UV.js",
+    "bytes": 11862
+  },
+  {
+    "path": "generated/frontend/build/assets/PostMigrationAudit-CwbOvyaX.js",
+    "bytes": 13679
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerIntelligenceCenter-M7kJxBMm.js",
+    "bytes": 76081
+  },
+  {
+    "path": "generated/frontend/build/assets/BundleEditor-DYi9LheX.js",
+    "bytes": 59029
+  },
+  {
+    "path": "generated/frontend/build/assets/financialPositionPresentation-DsDe_ghB.js",
+    "bytes": 7489
+  },
+  {
+    "path": "generated/frontend/build/assets/AdvertisingExpensesReport-B7nqAsve.js",
+    "bytes": 6690
+  },
+  {
+    "path": "generated/frontend/build/assets/refresh-cw-CvM1S7gq.js",
+    "bytes": 311
+  },
+  {
+    "path": "generated/frontend/build/assets/CompletedShippingFeeReview-Dp2J-B6b.js",
+    "bytes": 9387
+  },
+  {
+    "path": "generated/frontend/build/assets/SimpleBalances-D_tiHroN.js",
+    "bytes": 48601
+  },
+  {
+    "path": "generated/frontend/build/assets/InventorySuiteFrame-D2T1uMfs.css",
+    "bytes": 8396
+  },
+  {
+    "path": "generated/frontend/build/assets/dates-CnmNS_0-.js",
+    "bytes": 248
+  },
+  {
+    "path": "generated/frontend/build/assets/tiktokIntegrationsV2-DEStZcKs.js",
+    "bytes": 2497
+  },
+  {
+    "path": "generated/frontend/build/assets/DeliveryTrackingOrders-wDrBLFKL.js",
+    "bytes": 5723
+  },
+  {
+    "path": "generated/frontend/build/assets/XCircle.es-eRBRPItp.js",
+    "bytes": 2535
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationalContextRoute-CuCMC9-A.js",
+    "bytes": 400
+  },
+  {
+    "path": "generated/frontend/build/assets/Download.es-BbIrQ9NR.js",
+    "bytes": 2908
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryWorkspace-TA5_R7uW.js",
+    "bytes": 52647
+  },
+  {
+    "path": "generated/frontend/build/assets/ShippingTransfers-CWO4cGPj.js",
+    "bytes": 10323
+  },
+  {
+    "path": "generated/frontend/build/assets/SuppliersReportPage-Ct_k5TcA.js",
+    "bytes": 8022
+  },
+  {
+    "path": "generated/frontend/build/assets/esm-A9XrQN5w.js",
+    "bytes": 435435
+  },
+  {
+    "path": "generated/frontend/build/assets/tzUtils-BdxHQ2m4.js",
+    "bytes": 984
+  },
+  {
+    "path": "generated/frontend/build/assets/api-BMXMU7F7.js",
+    "bytes": 9658
+  },
+  {
+    "path": "generated/frontend/build/assets/DailyProductCostModal-CvUjCijT.js",
+    "bytes": 9413
+  },
+  {
+    "path": "generated/frontend/build/assets/EntityLedgerByIdPage-Dww90knB.js",
+    "bytes": 2623
+  },
+  {
+    "path": "generated/frontend/build/assets/Paperclip.es-D197N1jz.js",
+    "bytes": 2591
+  },
+  {
+    "path": "generated/frontend/build/assets/label-B7AUl33q.js",
+    "bytes": 2121
+  },
+  {
+    "path": "generated/frontend/build/assets/ImportJobs-Bv_pJ_hw.js",
+    "bytes": 13355
+  },
+  {
+    "path": "generated/frontend/build/assets/BnplBalancesDiagnostic-KIH08xYC.js",
+    "bytes": 7112
+  },
+  {
+    "path": "generated/frontend/build/assets/BarChart-D6RIICna.js",
+    "bytes": 20565
+  },
+  {
+    "path": "generated/frontend/build/assets/BankTransferReview-BFf_O6cx.js",
+    "bytes": 28180
+  },
+  {
+    "path": "generated/frontend/build/assets/StocktakeWorkbench-BnXd-n6h.css",
+    "bytes": 13966
+  },
+  {
+    "path": "generated/frontend/build/assets/SoldProducts-BuX7rPdS.js",
+    "bytes": 29236
+  },
+  {
+    "path": "generated/frontend/build/assets/ProviderStatements-Cii8c8U5.js",
+    "bytes": 43038
+  },
+  {
+    "path": "generated/frontend/build/assets/CouriersLedger-B2FwTWOP.js",
+    "bytes": 730
+  },
+  {
+    "path": "generated/frontend/build/assets/Hourglass.es-BD0Blv99.js",
+    "bytes": 3102
+  },
+  {
+    "path": "generated/frontend/build/assets/Spinner.es-dOJgWdvZ.js",
+    "bytes": 3964
+  },
+  {
+    "path": "generated/frontend/build/assets/DeviceMobile.es-C5KcYzyO.js",
+    "bytes": 2079
+  },
+  {
+    "path": "generated/frontend/build/assets/FloppyDisk.es-IumdDO6S.js",
+    "bytes": 2999
+  },
+  {
+    "path": "generated/frontend/build/assets/AdAccountForensic-Bve0VzmG.js",
+    "bytes": 57873
+  },
+  {
+    "path": "generated/frontend/build/assets/index-C_IibUlh.js",
+    "bytes": 1042466
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryPurchases-C_sn3jSG.css",
+    "bytes": 9406
+  },
+  {
+    "path": "generated/frontend/build/assets/QoyodControlCenter-CRDostu-.js",
+    "bytes": 176231
+  },
+  {
+    "path": "generated/frontend/build/assets/Dashboard-F16m7_ce.js",
+    "bytes": 183
+  },
+  {
+    "path": "generated/frontend/build/assets/SalaryReversals-DtgwjHpk.js",
+    "bytes": 10099
+  },
+  {
+    "path": "generated/frontend/build/assets/DashboardPanel-DBJHa0B8.js",
+    "bytes": 995
+  },
+  {
+    "path": "generated/frontend/build/assets/Tag.es-Db5wllh3.js",
+    "bytes": 2559
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedSpecializedPage-CTFvBR0K.js",
+    "bytes": 89766
+  },
+  {
+    "path": "generated/frontend/build/assets/Calendar.es-D5G6RR8f.js",
+    "bytes": 3813
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeMarketingRead-D9OGz2rM.js",
+    "bytes": 6444
+  },
+  {
+    "path": "generated/frontend/build/assets/MapPin.es-DgoAI-OJ.js",
+    "bytes": 2988
+  },
+  {
+    "path": "generated/frontend/build/assets/PaymentSourceFields-Cn6yqtSv.js",
+    "bytes": 3834
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerCohortReport-Bx2OZjYV.js",
+    "bytes": 15956
+  },
+  {
+    "path": "generated/frontend/build/assets/FinancialMovementNewPage-C70ovGBs.js",
+    "bytes": 1405
+  },
+  {
+    "path": "generated/frontend/build/assets/ArrowCounterClockwise.es-CKOUrxEe.js",
+    "bytes": 2183
+  },
+  {
+    "path": "generated/frontend/build/assets/CompletedFulfillmentOrders-78V7VLdg.js",
+    "bytes": 16603
+  },
+  {
+    "path": "generated/frontend/build/assets/Ghost.es-eBs357b0.js",
+    "bytes": 3256
+  },
+  {
+    "path": "generated/frontend/build/assets/AdsCostSettingsV2-C0G8GlfG.js",
+    "bytes": 15120
+  },
+  {
+    "path": "generated/frontend/build/assets/PaginatedReportTable-D6QYLMiY.js",
+    "bytes": 1587
+  },
+  {
+    "path": "generated/frontend/build/assets/Lock.es-C5SvsJL0.js",
+    "bytes": 2251
+  },
+  {
+    "path": "generated/frontend/build/assets/paymentFeeRows-DLTIthEg.js",
+    "bytes": 18022
+  },
+  {
+    "path": "generated/frontend/build/assets/LedgerHealthDiagnostic-DMUxFnPy.js",
+    "bytes": 11519
+  },
+  {
+    "path": "generated/frontend/build/assets/AccountingShared-Bz4KsHQm.js",
+    "bytes": 16177
+  },
+  {
+    "path": "generated/frontend/build/assets/workspaceReadHooks-D1hpqHu6.js",
+    "bytes": 1156
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationalFinancialPosition-Dfvfj_1P.css",
+    "bytes": 741
+  },
+  {
+    "path": "generated/frontend/build/assets/financialPositionViews-CqUP38o3.js",
+    "bytes": 2195
+  },
+  {
+    "path": "generated/frontend/build/assets/SallaSettlements-LNRVzgJl.js",
+    "bytes": 10098
+  },
+  {
+    "path": "generated/frontend/build/assets/TeamManagement-BSY0iwgG.js",
+    "bytes": 13783
+  },
+  {
+    "path": "generated/frontend/build/assets/snapchatIntegrationsV2-DJGw01j4.js",
+    "bytes": 3025
+  },
+  {
+    "path": "generated/frontend/build/assets/ProductPreparation-Ru0qVdSg.js",
+    "bytes": 36906
+  },
+  {
+    "path": "generated/frontend/build/assets/ChartBar.es-CPPyLGvh.js",
+    "bytes": 1904
+  },
+  {
+    "path": "generated/frontend/build/assets/operational-DCLn7_GR.css",
+    "bytes": 8034
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedReports-Cn_Yjr-B.js",
+    "bytes": 21828
+  },
+  {
+    "path": "generated/frontend/build/assets/ShoppingBag.es-D75JtCGV.js",
+    "bytes": 2100
+  },
+  {
+    "path": "generated/frontend/build/assets/ReconciliationReport-BeQsqO0d.js",
+    "bytes": 19906
+  },
+  {
+    "path": "generated/frontend/build/assets/ExpenseReversals-BcLZ_2UN.js",
+    "bytes": 8908
+  },
+  {
+    "path": "generated/frontend/build/assets/MezanProducts-CDz83Gct.js",
+    "bytes": 137406
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedLedger-Cu5KdMXq.css",
+    "bytes": 966
+  },
+  {
+    "path": "generated/frontend/build/assets/Percent.es-DkNbakuk.js",
+    "bytes": 2737
+  },
+  {
+    "path": "generated/frontend/build/assets/SuppliersLedger-CLZqO9F9.js",
+    "bytes": 1597
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedOperations-BaEBo7Hx.js",
+    "bytes": 14669
+  },
+  {
+    "path": "generated/frontend/build/assets/FulfillmentV2-CtZ_T0Pu.css",
+    "bytes": 8480
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerServiceInstructionBanner-DYM8pnNW.js",
+    "bytes": 6127
+  },
+  {
+    "path": "generated/frontend/build/assets/IntegrationPlaceholder-D2LzC3K4.js",
+    "bytes": 8496
+  },
+  {
+    "path": "generated/frontend/build/assets/MezanComponents-C4ae91LK.js",
+    "bytes": 40389
+  },
+  {
+    "path": "generated/frontend/build/assets/SimpleBalanceReviews-CaR6xxqT.js",
+    "bytes": 19589
+  },
+  {
+    "path": "generated/frontend/build/assets/Warning.es-BR6A3kiB.js",
+    "bytes": 3419
+  },
+  {
+    "path": "generated/frontend/build/assets/DateInput-q7C-zCdO.js",
+    "bytes": 697
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationAccountBindings-BUwp9gDj.js",
+    "bytes": 10558
+  },
+  {
+    "path": "generated/frontend/build/assets/LedgerTransactionsPage-CqAxh99g.js",
+    "bytes": 9044
+  },
+  {
+    "path": "generated/frontend/build/assets/UserMinus.es-BDBfoTT3.js",
+    "bytes": 2628
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationsDashboard-CqKSQ3Ex.js",
+    "bytes": 7111
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedSpecializedPage-Duv8m1Ra.css",
+    "bytes": 36867
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryPurchases-CtFCVkLP.js",
+    "bytes": 95160
+  },
+  {
+    "path": "generated/frontend/build/assets/PreparationEmployeeReceivingWorkspace-D6upAa8u.js",
+    "bytes": 19967
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerReturns-STx530oj.js",
+    "bytes": 11886
+  },
+  {
+    "path": "generated/frontend/build/assets/WarehouseHierarchyWorkspace-C1xsBlxV.css",
+    "bytes": 16594
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerWalletBalance-3eKQXQLT.js",
+    "bytes": 16753
+  },
+  {
+    "path": "generated/frontend/build/assets/ProviderHistoryReview-BNO33OkH.js",
+    "bytes": 5622
+  },
+  {
+    "path": "generated/frontend/build/assets/tabs-D0vaxCeq.js",
+    "bytes": 16818
+  },
+  {
+    "path": "generated/frontend/build/assets/MarketingPlatformWorkspace-CKSyResU.js",
+    "bytes": 606154
+  },
+  {
+    "path": "generated/frontend/build/assets/Link.es-Cmfoznog.js",
+    "bytes": 4563
+  },
+  {
+    "path": "generated/frontend/build/assets/DotsThree.es-3dRCRb4_.js",
+    "bytes": 1761
+  },
+  {
+    "path": "generated/frontend/build/assets/CaretUp.es-B_KDb-3J.js",
+    "bytes": 1535
+  },
+  {
+    "path": "generated/frontend/build/assets/ImageSquare.es-qwh9ME9e.js",
+    "bytes": 2617
+  },
+  {
+    "path": "generated/frontend/build/assets/Advances-CvLf09bJ.js",
+    "bytes": 11239
+  },
+  {
+    "path": "generated/frontend/build/assets/SallaSourceComparison-C8Pzcs6H.js",
+    "bytes": 8816
+  },
+  {
+    "path": "generated/frontend/build/assets/Plus.es-BLrwkvb3.js",
+    "bytes": 1623
+  },
+  {
+    "path": "generated/frontend/build/assets/Coins.es-NBovmuNQ.js",
+    "bytes": 7238
+  },
+  {
+    "path": "generated/frontend/build/assets/api-m89M2uhF.js",
+    "bytes": 19014
+  },
+  {
+    "path": "generated/frontend/build/assets/ShippingCompanySettings-DduKnojf.js",
+    "bytes": 31821
+  },
+  {
+    "path": "generated/frontend/build/assets/ArrowUUpLeft.es-i8oy9C9A.js",
+    "bytes": 1934
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeAdditionalPage-CeoqoMzz.js",
+    "bytes": 3609
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreDeliveryCustomerService-DgqyVOQw.js",
+    "bytes": 7555
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedMonitoringCenter-CAtmqb3M.js",
+    "bytes": 44668
+  },
+  {
+    "path": "generated/frontend/build/assets/Stethoscope.es-CvLUQtxA.js",
+    "bytes": 3343
+  },
+  {
+    "path": "generated/frontend/build/assets/AMASIManagement-DYBG4WVP.js",
+    "bytes": 41275
+  },
+  {
+    "path": "generated/frontend/build/assets/orderActivity-Ct23-ytC.js",
+    "bytes": 775
+  },
+  {
+    "path": "generated/frontend/build/assets/SnapchatPeriodDiagnosticsPage-_2Ux6L_8.js",
+    "bytes": 5213
+  },
+  {
+    "path": "generated/frontend/build/assets/chart-column-mvK8vhYQ.js",
+    "bytes": 353
+  },
+  {
+    "path": "generated/frontend/build/assets/AnalysisResult-SdV3-kql.js",
+    "bytes": 10925
+  },
+  {
+    "path": "generated/frontend/build/assets/ShippingAccounts-BK5FPyRo.js",
+    "bytes": 13989
+  },
+  {
+    "path": "generated/frontend/build/assets/CartesianChart-DkzFlU5F.js",
+    "bytes": 338938
+  },
+  {
+    "path": "generated/frontend/build/assets/Counterparties-CNfTsfqp.js",
+    "bytes": 10954
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeBalanceCard-B_k4OgwX.js",
+    "bytes": 10574
+  },
+  {
+    "path": "generated/frontend/build/assets/DashboardPanel-DwJtN6un.css",
+    "bytes": 3040
+  },
+  {
+    "path": "generated/frontend/build/assets/storeCourierDispatch-ChtBMiy4.js",
+    "bytes": 4616
+  },
+  {
+    "path": "generated/frontend/build/assets/SuppliersPage-C1WzTygI.js",
+    "bytes": 33429
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedLedger-ZI66dock.js",
+    "bytes": 39492
+  },
+  {
+    "path": "generated/frontend/build/assets/metaIntegrationsV2-oqorV5Z6.js",
+    "bytes": 9685
+  },
+  {
+    "path": "generated/frontend/build/assets/WhatsAppBankReview-CGl5_kqd.js",
+    "bytes": 10470
+  },
+  {
+    "path": "generated/frontend/build/assets/ReadyToShipOrders-CyYNx7OT.js",
+    "bytes": 37322
+  },
+  {
+    "path": "generated/frontend/build/assets/Settlements-Bfg7F8Hd.js",
+    "bytes": 17630
+  },
+  {
+    "path": "generated/frontend/build/assets/Settings-DL_8sRf6.js",
+    "bytes": 92802
+  },
+  {
+    "path": "generated/frontend/build/assets/DotsThreeVertical.es-D0sItWjh.js",
+    "bytes": 1761
+  },
+  {
+    "path": "generated/frontend/build/assets/storeCourierLabelPrint-DlgAibbg.js",
+    "bytes": 4183
+  },
+  {
+    "path": "generated/frontend/build/assets/PaymentSettlements-CNfL3Ci2.js",
+    "bytes": 25539
+  },
+  {
+    "path": "generated/frontend/build/assets/ShippingBarcodeScanner-B0drBp-s.js",
+    "bytes": 6394
+  },
+  {
+    "path": "generated/frontend/build/assets/simpleBalancesModel-CnQj25QV.js",
+    "bytes": 8460
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedReviewPage-CUoHMzSP.js",
+    "bytes": 2726
+  },
+  {
+    "path": "generated/frontend/build/assets/ProductsPage-CWNlF62q.js",
+    "bytes": 16918
+  },
+  {
+    "path": "generated/frontend/build/assets/BalanceDriftDiagnostic-D5fO5ALO.js",
+    "bytes": 15810
+  },
+  {
+    "path": "generated/frontend/build/assets/SettlementDashboard-ULZqikN8.js",
+    "bytes": 41637
+  },
+  {
+    "path": "generated/frontend/build/assets/openCurrentCarrierLabel-Xcuojnfk.js",
+    "bytes": 2697
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedEntry-B0NLRpYN.js",
+    "bytes": 22766
+  },
+  {
+    "path": "generated/frontend/build/assets/DailyCosts-yYO9rgxC.js",
+    "bytes": 11395
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryWorkspace-CcQ62J05.css",
+    "bytes": 9158
+  },
+  {
+    "path": "generated/frontend/build/assets/OpeningBalances-CK9Me3qi.js",
+    "bytes": 13759
+  },
+  {
+    "path": "generated/frontend/build/assets/FilePdf.es-CkF_hlPi.js",
+    "bytes": 4237
+  },
+  {
+    "path": "generated/frontend/build/assets/OrderTrackingNotes-BmAy9Bx2.js",
+    "bytes": 29271
+  },
+  {
+    "path": "generated/frontend/build/assets/RefundAudit-OQJzzXEZ.js",
+    "bytes": 17292
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryReceivingWorkspace-BiukfTPH.css",
+    "bytes": 4988
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedOperations-C0iv7g8q.css",
+    "bytes": 795
+  },
+  {
+    "path": "generated/frontend/build/assets/OrderReview-ZEm0h04k.js",
+    "bytes": 40808
+  },
+  {
+    "path": "generated/frontend/build/assets/financialPositionDisplay-FWtsZwdn.js",
+    "bytes": 5079
+  },
+  {
+    "path": "generated/frontend/build/assets/AdDebtDiagnostic-C8m0SCKO.js",
+    "bytes": 9457
+  },
+  {
+    "path": "generated/frontend/build/assets/Funnel.es-D9ARf3zQ.js",
+    "bytes": 2647
+  },
+  {
+    "path": "generated/frontend/build/assets/ShippingLedger-BnzYRMOi.js",
+    "bytes": 18352
+  },
+  {
+    "path": "generated/frontend/build/assets/WorkspaceSnapshot-vzFE-Yqb.js",
+    "bytes": 729
+  },
+  {
+    "path": "generated/frontend/build/assets/AccountingCutoffs-BMu-Gno4.js",
+    "bytes": 5307
+  },
+  {
+    "path": "generated/frontend/build/assets/SallaIntegration-DYKMphri.js",
+    "bytes": 63743
+  },
+  {
+    "path": "generated/frontend/build/assets/AdsV2Settings-DrvnpJoL.js",
+    "bytes": 57874
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerAdjustmentReceipt-Cf8-k5ez.js",
+    "bytes": 3107
+  },
+  {
+    "path": "generated/frontend/build/assets/Scales.es-psfbf0ER.js",
+    "bytes": 4230
+  },
+  {
+    "path": "generated/frontend/build/assets/PaginatedReportTable-D1E2cggY.css",
+    "bytes": 1013
+  },
+  {
+    "path": "generated/frontend/build/assets/Receivables-7HICEVlj.js",
+    "bytes": 17339
+  },
+  {
+    "path": "generated/frontend/build/assets/financialPosition-9zYqx0hc.css",
+    "bytes": 17451
+  },
+  {
+    "path": "generated/frontend/build/assets/Phone.es-B8KMzdqh.js",
+    "bytes": 4627
+  },
+  {
+    "path": "generated/frontend/build/assets/ReconciliationDetail-Bp114VX8.js",
+    "bytes": 8197
+  },
+  {
+    "path": "generated/frontend/build/assets/BnplSettlements-DaGHPaBp.js",
+    "bytes": 30947
+  },
+  {
+    "path": "generated/frontend/build/assets/InventoryProductFields-Ct2F2Ccz.css",
+    "bytes": 10994
+  },
+  {
+    "path": "generated/frontend/build/assets/Reconciliation-aVOaLWAA.js",
+    "bytes": 9099
+  },
+  {
+    "path": "generated/frontend/build/assets/LinkBreak.es-CsZq0Pr9.js",
+    "bytes": 4324
+  },
+  {
+    "path": "generated/frontend/build/assets/axios-B51CBDg5.js",
+    "bytes": 62720
+  },
+  {
+    "path": "generated/frontend/build/assets/Legend-BkezoAW1.js",
+    "bytes": 14340
+  },
+  {
+    "path": "generated/frontend/build/assets/BnplSettlementsRegister-BbLalyvK.js",
+    "bytes": 38156
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeDetailPage-GXhTiPaw.js",
+    "bytes": 5003
+  },
+  {
+    "path": "generated/frontend/build/assets/SnapchatV2Page-CHfwbeX6.js",
+    "bytes": 63878
+  },
+  {
+    "path": "generated/frontend/build/assets/FileText.es-CmwQPXUr.js",
+    "bytes": 2703
+  },
+  {
+    "path": "generated/frontend/build/assets/PurchaseInvoices-DJJUDZNH.js",
+    "bytes": 42274
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeBalanceSpecialist-LLl4PaqV.js",
+    "bytes": 3375
+  },
+  {
+    "path": "generated/frontend/build/assets/AdvancedDashboard-Czxv1Bj7.js",
+    "bytes": 201580
+  },
+  {
+    "path": "generated/frontend/build/assets/PencilSimple.es-DX1Ybk-s.js",
+    "bytes": 2536
+  },
+  {
+    "path": "generated/frontend/build/assets/clsx-DB0hHKMi.js",
+    "bytes": 369
+  },
+  {
+    "path": "generated/frontend/build/assets/SimpleBalanceAccess-CNAVSp8w.js",
+    "bytes": 18001
+  },
+  {
+    "path": "generated/frontend/build/assets/fulfillmentV2-BZHbrEcY.js",
+    "bytes": 4551
+  },
+  {
+    "path": "generated/frontend/build/assets/RecurringObligations-CgSw34JT.js",
+    "bytes": 33812
+  },
+  {
+    "path": "generated/frontend/build/assets/mezanSuppliersV2-oj6K2kat.js",
+    "bytes": 5974
+  },
+  {
+    "path": "generated/frontend/build/assets/dashboardAdsSpend-BmrDwSKN.js",
+    "bytes": 12624
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeeMissingCosts-D1elJs9K.js",
+    "bytes": 2327
+  },
+  {
+    "path": "generated/frontend/build/assets/ProviderStatements-Cf04YQor.css",
+    "bytes": 3762
+  },
+  {
+    "path": "generated/frontend/build/assets/mezanProductsV2-nF0OK09j.js",
+    "bytes": 6913
+  },
+  {
+    "path": "generated/frontend/build/assets/AccountingShared-CUmo5ynU.css",
+    "bytes": 6866
+  },
+  {
+    "path": "generated/frontend/build/assets/simpleBalancesPending-BXBCq6j9.js",
+    "bytes": 7955
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreDeliverySettlements-ThyQqErE.js",
+    "bytes": 7038
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedMonitoringReviews-UXLN08c9.js",
+    "bytes": 8066
+  },
+  {
+    "path": "generated/frontend/build/assets/Key.es-BLCGPqR1.js",
+    "bytes": 4085
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreDrivers-av2umVwH.js",
+    "bytes": 14008
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedCustomerCollections-CJWiIkH0.js",
+    "bytes": 17794
+  },
+  {
+    "path": "generated/frontend/build/assets/ProductIntakeWorkspace-D_oxuNAW.js",
+    "bytes": 46943
+  },
+  {
+    "path": "generated/frontend/build/assets/orderCampaignAttribution-BoJ3fxEL.js",
+    "bytes": 13583
+  },
+  {
+    "path": "generated/frontend/build/assets/productBundles-CcHQiku8.js",
+    "bytes": 7307
+  },
+  {
+    "path": "generated/frontend/build/assets/chevron-down-m_Mkm8Zl.js",
+    "bytes": 118
+  },
+  {
+    "path": "generated/frontend/build/assets/Stack.es-nCKNNf17.js",
+    "bytes": 3075
+  },
+  {
+    "path": "generated/frontend/build/assets/AdsV2Report-d35fTaaZ.js",
+    "bytes": 25702
+  },
+  {
+    "path": "generated/frontend/build/assets/InstagramCustomerIntelligenceIntegration-DXVMTmXX.js",
+    "bytes": 17243
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationalReports-BpjOu1Rt.js",
+    "bytes": 13273
+  },
+  {
+    "path": "generated/frontend/build/assets/simpleBalancesHooks-BTJxaVNP.js",
+    "bytes": 6711
+  },
+  {
+    "path": "generated/frontend/build/assets/safeSpreadsheet-CsdRIASI.js",
+    "bytes": 930017
+  },
+  {
+    "path": "generated/frontend/build/assets/CODDiagnostic-rp9yayCF.js",
+    "bytes": 22342
+  },
+  {
+    "path": "generated/frontend/build/assets/customerIntelligence-4gpvbVaB.js",
+    "bytes": 19302
+  },
+  {
+    "path": "generated/frontend/build/assets/Profile-DeluF-Vg.js",
+    "bytes": 8884
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeesLedger-B7CCkc8X.js",
+    "bytes": 11776
+  },
+  {
+    "path": "generated/frontend/build/assets/InventorySuiteFrame-DVIJem4v.js",
+    "bytes": 9491
+  },
+  {
+    "path": "generated/frontend/build/assets/OperationalFinancialPosition-DY6KZiYI.js",
+    "bytes": 118023
+  },
+  {
+    "path": "generated/frontend/build/assets/SpinnerGap.es-C9vOVU6r.js",
+    "bytes": 3396
+  },
+  {
+    "path": "generated/frontend/build/assets/OrdersDiagnostics-BAKJLQI8.js",
+    "bytes": 19075
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedOrderIssues-G8SR5K8s.js",
+    "bytes": 12324
+  },
+  {
+    "path": "generated/frontend/build/assets/CaretRight.es-DHApy8oN.js",
+    "bytes": 1468
+  },
+  {
+    "path": "generated/frontend/build/assets/jsx-runtime-CItBDpmr.js",
+    "bytes": 7899
+  },
+  {
+    "path": "generated/frontend/build/assets/CaretLeft.es-CaYZuRS9.js",
+    "bytes": 1393
+  },
+  {
+    "path": "generated/frontend/build/assets/Users.es-BHoiPXfo.js",
+    "bytes": 3222
+  },
+  {
+    "path": "generated/frontend/build/assets/OrdersV2-Aw-vvSFg.js",
+    "bytes": 96992
+  },
+  {
+    "path": "generated/frontend/build/assets/FulfillmentV2-ajVmnAzb.js",
+    "bytes": 16292
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerExchanges-CS3vYfSo.js",
+    "bytes": 15137
+  },
+  {
+    "path": "generated/frontend/build/assets/SettlementsOverview-Ci7Dtn12.js",
+    "bytes": 8770
+  },
+  {
+    "path": "generated/frontend/build/assets/Calculator.es-DYTdiBC1.js",
+    "bytes": 3553
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreDeliveryPaymentReview-BsZXKimP.js",
+    "bytes": 27362
+  },
+  {
+    "path": "generated/frontend/build/assets/ArabicDateRangePicker-CtY_FIyo.js",
+    "bytes": 12133
+  },
+  {
+    "path": "generated/frontend/build/assets/PieChart-wscRwm0R.js",
+    "bytes": 17469
+  },
+  {
+    "path": "generated/frontend/build/assets/AlertsPage-B1VIXTqr.js",
+    "bytes": 8568
+  },
+  {
+    "path": "generated/frontend/build/assets/CustodyOpenBalances-Cx4-xBCH.js",
+    "bytes": 14844
+  },
+  {
+    "path": "generated/frontend/build/assets/MezanSuppliersV2-CZKvUF3p.js",
+    "bytes": 48336
+  },
+  {
+    "path": "generated/frontend/build/assets/Accounts-CDuJfpmh.js",
+    "bytes": 42044
+  },
+  {
+    "path": "generated/frontend/build/assets/CustomerAdjustments-lYxrhMPL.js",
+    "bytes": 5817
+  },
+  {
+    "path": "generated/frontend/build/assets/format-BmuT15Y2.js",
+    "bytes": 320
+  },
+  {
+    "path": "generated/frontend/build/assets/ProviderFeeSetup-CToFCsp2.css",
+    "bytes": 2685
+  },
+  {
+    "path": "generated/frontend/build/assets/ChatCircleDots.es-DJMnbTKv.js",
+    "bytes": 2976
+  },
+  {
+    "path": "generated/frontend/build/assets/MarketingReports-DvzyUiIh.js",
+    "bytes": 22104
+  },
+  {
+    "path": "generated/frontend/build/assets/inventory-catalog-resources-Bo8grXzc.js",
+    "bytes": 4120
+  },
+  {
+    "path": "generated/frontend/build/assets/Printer.es-BJUdjU4X.js",
+    "bytes": 3057
+  },
+  {
+    "path": "generated/frontend/build/assets/Dashboard-Bkv7xAVh.css",
+    "bytes": 120
+  },
+  {
+    "path": "generated/frontend/build/assets/PreparationWorkDashboard-CmSm1WwK.js",
+    "bytes": 107185
+  },
+  {
+    "path": "generated/frontend/build/assets/AdAccounts-Brjtek2l.js",
+    "bytes": 82406
+  },
+  {
+    "path": "generated/frontend/build/assets/LineChart-DPpnF6mb.js",
+    "bytes": 16876
+  },
+  {
+    "path": "generated/frontend/build/assets/ListChecks.es-CAbn5PdD.js",
+    "bytes": 3469
+  },
+  {
+    "path": "generated/frontend/build/assets/triangle-alert-EuilJzG9.js",
+    "bytes": 255
+  },
+  {
+    "path": "generated/frontend/build/assets/react-dom-D1rAn7IF.js",
+    "bytes": 3591
+  },
+  {
+    "path": "generated/frontend/build/assets/PaymentModeBadge-Caf4yZ48.js",
+    "bytes": 703
+  },
+  {
+    "path": "generated/frontend/build/assets/AdsManager-BOzueNIg.js",
+    "bytes": 32674
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreDriverHandover-DxErboMR.js",
+    "bytes": 10994
+  },
+  {
+    "path": "generated/frontend/build/assets/LegacyUsageReportPage-BI4F4znz.js",
+    "bytes": 6537
+  },
+  {
+    "path": "generated/frontend/build/assets/SupplierLedgerDetailPage-CjvRjUXZ.js",
+    "bytes": 44074
+  },
+  {
+    "path": "generated/frontend/build/assets/StoreCourierDispatchWorkspace-f1rzEfeH.js",
+    "bytes": 10853
+  },
+  {
+    "path": "generated/frontend/build/assets/OrderDetailsV2-DUn8YdxN.js",
+    "bytes": 121680
+  },
+  {
+    "path": "generated/frontend/build/assets/ListBullets.es-DBOUPz9D.js",
+    "bytes": 2528
+  },
+  {
+    "path": "generated/frontend/build/assets/FunnelSimple.es-D-TUBkIh.js",
+    "bytes": 1871
+  },
+  {
+    "path": "generated/frontend/build/assets/FinancialPositionLedger-BndxmVRY.js",
+    "bytes": 6603
+  },
+  {
+    "path": "generated/frontend/build/assets/ExpenseCategoryTreePage-CiEwnyhT.js",
+    "bytes": 19721
+  },
+  {
+    "path": "generated/frontend/build/assets/OperatingExpenses-Di0rYp_y.js",
+    "bytes": 40215
+  },
+  {
+    "path": "generated/frontend/build/assets/dist-BYlo765M.js",
+    "bytes": 26177
+  },
+  {
+    "path": "generated/frontend/build/assets/visibleOperationalRead-CzKiI5bJ.js",
+    "bytes": 13479
+  },
+  {
+    "path": "generated/frontend/build/assets/WarehouseHierarchyWorkspace-A14hBXK5.js",
+    "bytes": 42880
+  },
+  {
+    "path": "generated/frontend/build/assets/Transfers-yDPBrOSg.js",
+    "bytes": 15154
+  },
+  {
+    "path": "generated/frontend/build/assets/WhatsAppAutomationSettings-BGRgeRh9.js",
+    "bytes": 10522
+  },
+  {
+    "path": "generated/frontend/build/assets/EmployeesV2-DtnjqI7H.js",
+    "bytes": 143321
+  },
+  {
+    "path": "generated/frontend/build/assets/ApprovedRefund-D8mFBUVL.js",
+    "bytes": 8515
+  },
+  {
+    "path": "generated/frontend/build/assets/ChartDashboard-71tJhFDm.js",
+    "bytes": 20073
+  },
+  {
+    "path": "generated/frontend/build/assets/aiStoreOperations-CrCH_5GR.js",
+    "bytes": 1671
+  },
+  {
+    "path": "generated/frontend/build/assets/UploadExcel-DGH5F4Mn.js",
+    "bytes": 6008
+  },
+  {
+    "path": "generated/frontend/build/assets/UnifiedEntryScreen-gEBGyGHW.js",
+    "bytes": 111210
+  },
+  {
+    "path": "generated/frontend/build/assets/UserPlus.es-C7fEq-eA.js",
+    "bytes": 2938
+  },
+  {
+    "path": "generated/frontend/build/assets/ApiPermissionsDiagnostic-BoFekoJJ.js",
+    "bytes": 4369
+  },
+  {
+    "path": "generated/frontend/build/assets/SimpleOrderRefunds-t2teToEk.js",
+    "bytes": 29727
+  },
+  {
+    "path": "generated/frontend/build/assets/SallaWebhookRecovery-BDAaN_NF.js",
+    "bytes": 16351
+  },
+  {
+    "path": "generated/frontend/build/assets/AppsIntegrationsControlCenter-CLsuh0Jg.js",
+    "bytes": 506627
+  },
+  {
+    "path": "generated/frontend/build/.well-known/security.txt",
+    "bytes": 252
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/font-license.txt",
+    "bytes": 5208
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/kufi.woff2",
+    "bytes": 39120
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/icons-license.txt",
+    "bytes": 3208
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/arabic.woff2",
+    "bytes": 50868
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/icons.svg",
+    "bytes": 11006
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/aramex.png",
+    "bytes": 350
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/apple.png",
+    "bytes": 2468
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/enma.png",
+    "bytes": 1236
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/rajhi.png",
+    "bytes": 1473
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/tabby.png",
+    "bytes": 862
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/README.md",
+    "bytes": 1984
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/salla.png",
+    "bytes": 3021
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/mastercard.png",
+    "bytes": 1253
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/snap.png",
+    "bytes": 1313
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/google.png",
+    "bytes": 13639
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/visa.png",
+    "bytes": 1432
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/tamara.png",
+    "bytes": 5360
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/tiktok.png",
+    "bytes": 953
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/meta.png",
+    "bytes": 9522
+  },
+  {
+    "path": "generated/frontend/build/operational-ui/brands/paypal.png",
+    "bytes": 1367
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-3.ttf",
+    "bytes": 91724
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/LICENSE-tajawal.txt",
+    "bytes": 4371
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-7.ttf",
+    "bytes": 56284
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/LICENSE-cairo.txt",
+    "bytes": 4380
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-1.ttf",
+    "bytes": 91500
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-8.ttf",
+    "bytes": 55520
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-9.ttf",
+    "bytes": 55244
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/fonts.css",
+    "bytes": 1439
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-2.ttf",
+    "bytes": 91676
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-6.ttf",
+    "bytes": 55072
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-5.ttf",
+    "bytes": 91748
+  },
+  {
+    "path": "generated/frontend/build/inventory-fonts/mezan-font-4.ttf",
+    "bytes": 91664
+  },
+  {
+    "path": "MANIFEST.json",
+    "bytes": 71507
+  }
+]

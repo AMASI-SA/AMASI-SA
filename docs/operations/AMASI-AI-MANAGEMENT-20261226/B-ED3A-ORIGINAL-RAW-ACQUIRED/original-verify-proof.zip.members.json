@@ -1,0 +1,50 @@
+[
+  {
+    "path": "verify.stdout",
+    "bytes": 43981
+  },
+  {
+    "path": "verify.stderr",
+    "bytes": 0
+  },
+  {
+    "path": "verify.exit",
+    "bytes": 2
+  },
+  {
+    "path": "verify.receipt.json",
+    "bytes": 532
+  },
+  {
+    "path": "verify.launch.json",
+    "bytes": 502
+  },
+  {
+    "path": "post-status.stdout",
+    "bytes": 22
+  },
+  {
+    "path": "post-status.stderr",
+    "bytes": 0
+  },
+  {
+    "path": "post-status.receipt.json",
+    "bytes": 640
+  },
+  {
+    "path": "prepare.receipt.json",
+    "bytes": 416
+  },
+  {
+    "path": "prepublish.stdout",
+    "bytes": 333
+  },
+  {
+    "path": "prepublish-final.stdout",
+    "bytes": 333
+  },
+  {
+    "path": "MANIFEST.json",
+    "bytes": 1355
+  }
+]
