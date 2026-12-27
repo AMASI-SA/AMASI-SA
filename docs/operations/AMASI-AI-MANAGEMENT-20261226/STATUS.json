@@ -140,7 +140,7 @@
   "next_safe_action": "Collect original attempt1 Linux CI for frozen46f94ce with actual native logs/artifacts and source-specific candidate. Preserve failedb48 archive. If sourceCI succeeds, independent source acceptance then original A/B handoff only. B708 still awaits actual separate user authorization;no production merge/app/lease/publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "82da65037425c54a56dd740ef32e8cab322c3acb",
+  "last_remote_checkpoint": "da3f6fb2f7e6e85ca309229d8aa78ae5317fcecf",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2603,9 +2603,12 @@
     "head": "30e2714c2290953af7eba32d938a592bc71b8109",
     "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
     "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
-    "state": "WIP_EXACT_COMPONENT_INTEGRATION_PUSHED;FRESH_COMBINED_VERIFICATION_PENDING",
+    "state": "WIP_INTEGRATION610_NATIVE_PASS;INDEPENDENT_REVIEW_PENDING;NO_LINUX_OR_RELEASE_ACCEPTANCE",
     "new_source46_CI_or_B708_changed": false,
-    "combined_verification_pending": true,
-    "actual_global_budget_guarantee": false
+    "combined_verification_pending": false,
+    "actual_global_budget_guarantee": false,
+    "native_unique_tests_passed": 610,
+    "root_verification_report_sha256": "7281a9479e8cfc80419aa356c077acd2658d0d68f9c93f2696cb19eda3eceb99",
+    "independent_integration_review_pending": true
   }
 }

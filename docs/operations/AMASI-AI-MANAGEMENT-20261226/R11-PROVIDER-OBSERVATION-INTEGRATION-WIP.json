@@ -1,5 +1,5 @@
 {
-  "state": "WIP_EXACT_COMPONENT_INTEGRATION_PUSHED;FRESH_COMBINED_VERIFICATION_PENDING",
+  "state": "WIP_INTEGRATION610_NATIVE_PASS;INDEPENDENT_REVIEW_PENDING;NO_LINUX_OR_RELEASE_ACCEPTANCE",
   "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
   "head": "30e2714c2290953af7eba32d938a592bc71b8109",
   "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
@@ -53,7 +53,30 @@
   ],
   "new_logic_added_during_integration": false,
   "boundaries": "Native client factories/owner+account+credential fences/time+byte limits and all false authority/completeness claims retained. Meta/TikTok raw values have no qualified budget semantics. Google optional diagnostic observation does not restamp old spend freshness. No live provider request or actual budget assertion.",
-  "combined_test_execution": "Pending. Fresh original target and adjacent native factory/guard tests with existing guarded disposable Mongo and original conftest, no production environment fallback.",
-  "next_safe_action": "Verify integrated module/Git bytes and execute focused three-target plus adjacent native regressions. Independent combined review still required. No PR/source46 head advancement or new release candidate until required evidence.",
-  "production_changed": false
+  "combined_test_execution": {
+    "unique_tests": 610,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "pytest_stdout_seconds": 157.72,
+    "wall_seconds": 159.94302170001902,
+    "original_test_files": 16,
+    "original_conftest": true,
+    "loaded_actual_modules": 3,
+    "no_skip_selection_or_assertion_changes": true,
+    "environment_qualification": "Windows Python3.13.15 with isolated NumPy2.4.6 ownsite and explicit .pth reuse of old remaining dependencies;original conftest;existing disposable RS only;original UUID fixture DBs and mocked HTTP transports. Not a fresh full requirements install or real provider proof.",
+    "all_false_diagnostic_scope_qualification": "COMBINED-REPORT all_provider_authority_and_global_completeness_remain_false refers only to the new diagnostic observation contracts. It is not a statement about all pre-existing platform functions, real account capabilities or live Production state.",
+    "observer": "Read-only session-finish existing-loaded-module path/hash observer;no earlier import,fixture,calculation,authorization or collaborator override."
+  },
+  "next_safe_action": "Finish independent R11 integration review with optional original cases counted as repeats inside610. Preserve independent source46 original CI/candidate acceptance as the financial release priority. R11 is WIP only and needs full-source Linux acceptance before release handoff.",
+  "production_changed": false,
+  "root_verification": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\root\\FINAL-REPORT.json",
+    "sha256": "7281a9479e8cfc80419aa356c077acd2658d0d68f9c93f2696cb19eda3eceb99",
+    "manifest_sha256": "f23492e530dde7728558f2ac013ff6df912234a981334dd166d6e43dea1c2c1e",
+    "authenticated_members": 16,
+    "authenticated_bytes": 123002,
+    "original_XML_sha256": "2251ae5a2cfe373ab0a8804966a5e3a3b3953f70b013009e3a884ae85750363f"
+  },
+  "last_updated_utc": "2026-12-27T05:14:33.647373+00:00"
 }
