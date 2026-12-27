@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-27T05:02:58.272603+00:00",
-  "state": "SOURCE_FROZEN;22_FRESH_ORIGINAL_WORKFLOWS_RUNNING;NOT_RELEASE_ACCEPTED",
+  "state": "ALL22_ORIGINAL_WORKFLOWS_COMPLETE;SEE_A-46F-SOURCE-CI-FINAL.json",
   "source": "46f94cef0a1730ac61417a4048691903a2a37e36",
   "tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
   "base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
@@ -181,8 +181,18 @@
     "root": 2
   },
   "archive_policy": "Original run1/native source+merge tree/job/log/ZIP/JUnit evidence;preserve failures and conditional skips;no rerun/cancel/gate or timeout change. Candidate must belong to this exact source;failedb48 candidate and oldB708 hostproofs cannot be reused.",
-  "source_CI_accepted": false,
+  "source_CI_accepted": true,
   "source_candidate_accepted_for_B": false,
   "old_B708": "Exact authorization pending;no merge/app/releaselease/publish",
-  "no_new_B_intent_or_production_action": true
+  "no_new_B_intent_or_production_action": true,
+  "final_document": "A-46F-SOURCE-CI-FINAL.json",
+  "final_original_workflow_counts": {
+    "success": 21,
+    "original_creator_skip": 1
+  },
+  "final_original_check_counts": {
+    "success": 39,
+    "original_conditional_skips": 7
+  },
+  "initial_snapshots_are_historical": true
 }

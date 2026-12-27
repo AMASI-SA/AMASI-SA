@@ -1,0 +1,256 @@
+{
+  "recorded_utc": "2026-12-27T05:27:43.367814+00:00",
+  "state": "PASS_ALL_SOURCE_A_ORIGINAL_CI_AND_ROOT_CANDIDATE_BINDING;INDEPENDENT_ACCEPTANCE_FOR_B_PENDING",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+  "production_base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583",
+  "synthetic_merge": "2b993aea77d69f6f7154a0849cc5444c2e48592c",
+  "tree_equals_source": true,
+  "production_and_source_fresh_and_clean": true,
+  "original_workflows": [
+    {
+      "name": "Production Dashboard Four Platform Spend V1",
+      "id": 52060025371,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Review Completion Resumable",
+      "id": 52060025380,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Mezan MCP Gateway security tests",
+      "id": 52060025399,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Qoyod Payment Freshness",
+      "id": 52060025401,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Snapchat Reporting V2 Shadow",
+      "id": 52060025403,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Security Gate",
+      "id": 52060025424,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Mobile Order Tracking",
+      "id": 52060025431,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "G47 Focused Integration",
+      "id": 52060025470,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Snapchat Direct Active Publication",
+      "id": 52060025486,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "AMASI AI management contracts",
+      "id": 52060025513,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Operational Balance Web",
+      "id": 52060025567,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "TikTok Creator Release Candidate",
+      "id": 52060025577,
+      "attempt": 1,
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Production TikTok Native Hierarchy",
+      "id": 52060025604,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Snapchat MCP native management",
+      "id": 52060025627,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "MZ2 Employee Salary and Password",
+      "id": 52060025634,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Operational Stock Eligibility",
+      "id": 52060025640,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "CodeQL",
+      "id": 52060025646,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Background workers and two-hour Qoyod cycles",
+      "id": 52060025665,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "MZ2 advertising V2 native accounting",
+      "id": 52060025691,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Snapchat Integrations V2",
+      "id": 52060025704,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Mezan Release Readiness",
+      "id": 52060025790,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Snapchat Settings Management V2",
+      "id": 52060028671,
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  ],
+  "workflow_counts": {
+    "success": 21,
+    "original_creator_skip": 1
+  },
+  "checks": {
+    "success": 39,
+    "skipped": 7
+  },
+  "skip_qualification": "Original Creator1, source-A readiness clean-clone/manual2, outside-profile settings2 and direct-publication2;no new skips introduced.",
+  "audited_evidence": {
+    "release_checks": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-46f94ce-20261227\\release_checks\\REPORT.json",
+      "report_sha256": "f39f61b71da8a7dbd675cf75f181a64d970477e33b8eafa7246d00ffbf3d3363",
+      "manifest_sha256": "dde2bd95fdf89e0e2f367a883237b83aa5196ba96b412275ef79495b24e07611",
+      "authenticated_members": 469,
+      "authenticated_bytes": 18748738
+    },
+    "accounting_map": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-46f94ce-20261227\\accounting_map\\REPORT.json",
+      "report_sha256": "656843b1d9492f4746364a6e107369672032cde647f82407e8a9d3afc6cd0d1d",
+      "manifest_sha256": "d74366d9d35adea650eeea1a650d632d165c3cb33292aa3af0535a6d1d40b008",
+      "authenticated_members": 119,
+      "authenticated_bytes": 13244447
+    },
+    "shared_memory": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-46f94ce-20261227\\shared_memory\\REPORT.json",
+      "report_sha256": "0c37b17f272fa226472087772f99bce24c4c459169b343fde5cced7dbc2bf6bc",
+      "manifest_sha256": "7d151d66ef6754eb1596e60bbde3b6a5da872f5f657b81887e60d00e63a6f43e",
+      "authenticated_members": 95,
+      "authenticated_bytes": 5532019
+    },
+    "root": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-46f94ce-20261227\\root\\ci\\REPORT.json",
+      "report_sha256": "94bf8a9260a6562d22eda6f434d7c25d55d2fc9fa3c4056384896a9d149e50c4",
+      "manifest_sha256": "e0b05d944ae4c37a9611d8b3173b705aed9e75cabdc04539d16ceb543302039c",
+      "authenticated_members": 10,
+      "authenticated_bytes": 689960
+    }
+  },
+  "total_authenticated_members": 693,
+  "total_authenticated_bytes": 38215164,
+  "native_Key_results": {
+    "Operational_main": {
+      "passed": 9641,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "demand": {
+      "passed": 115,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "both_cold_NumPy_cases": "PASS;original lean install2.4.6"
+    },
+    "Eligibility": {
+      "passed": 7794,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "AMASI": {
+      "passed": 1182,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "four_original_commands": [
+        1036,
+        33,
+        20,
+        93
+      ],
+      "native86MiB_seconds": 39.369
+    },
+    "overlap": "Per-command counts only;the same17bindingcases repeat in main/Eligibility and other native tests overlap across workflows. Do not sum as globalunique.",
+    "Backend_wall": "23m16s within unchanged25min",
+    "CodeQL": "Both analyses and aggregate SUCCESS;zero new changed-code alerts,not zero existing vulnerabilities"
+  },
+  "candidate": {
+    "artifact": 17955943558,
+    "API_and_actual_ZIP_SHA256": "33cd78a49c93d519fbc9c61600ab7e5dfeb16829e16aef2d7f17d508c0ada730",
+    "root_ZIP_CRC_and_raw_member_equality": true,
+    "raw_intent_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+    "raw_bytes": 1788847,
+    "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+    "source_A_bootstrap_only": true,
+    "native_Linux_candidate_loader_success": true,
+    "full_Git_metadata_records": 3631,
+    "unique_Git_blobs": 3620,
+    "all_six_critical_Git_hashes_root_verified": true,
+    "source_branch_and_intent_history_unchanged": true,
+    "root_accepts_source_binding": true,
+    "independent_review_for_B_pending": true,
+    "actual_B_clean_clone_Host20_24_proofs": "Not yet;original source-A compatibility is not B rehearsal"
+  },
+  "historical_local_Windows": "b48 integrated214=212PASS2baselineFAIL preserved;both exact baseline cases PASS in originalLinux demand. No local214 source46claim,codec/metric workaround or failure waiver.",
+  "native_financial_scope": "Original synthetic86MiB native child/queue/export/generation + inventory liveness proof;not live cost/charge coverage. Financial coverage remainsfalse.",
+  "no_reruns_filters_timeouts_or_CI_gate_waivers": true,
+  "B708_R11_lease_app_production_or_provider_changed": false,
+  "new_B_created": false,
+  "next": "Independent exact-source/candidate acceptance,then fresh P/A/PR check and original intent-only B handoff;original B Linux loader/Host20+24 clean-clone/package/JSON-MIME proof required. Publication remains separate.",
+  "root_original_report": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-46f94ce-20261227\\root\\source-final\\ROOT-SOURCE-CI-FINAL.json",
+    "sha256": "6b518f6b5783ec382d09353f368def3cd84cc3f040fdc1514450adc8f18a5a62",
+    "manifest_sha256": "8f04106f108ce791b814e72f88ab6453cbda580a8430c74ef498f7a71496351b"
+  },
+  "original_native_exclusions_qualification": {
+    "accounting_nine_workflows": "32 original fixture skips and106subtests are recorded separately in their own archive;3641parentPASS,not a zero-skip claim for those commands.",
+    "Security": "One original explicit offline-persistence deselection retained and recorded.",
+    "no_new_exclusions": "No new skip,filter,deselection,gate waiver,rerun or timeout increase introduced to turn this source green;critical main9641/demand115/Eligibility7794/AMASI1182 have0F/E/S."
+  }
+}

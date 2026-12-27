@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B708_READY_AWAITING_USER_AUTH;FOLLOWUP46F_THREE_REVIEWED_TEST_INFRA_FIXES_PUSHED_AND22_FRESH_ORIGINAL_WORKFLOWS_RUNNING",
+  "status": "B708_AWAITS_USER_AUTH;FOLLOWUP46F_ALL_SOURCE_CI_PASS;EXACT_CANDIDATE_INDEPENDENT_B_ACCEPTANCE_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Collect original attempt1 Linux CI for frozen46f94ce with actual native logs/artifacts and source-specific candidate. Preserve failedb48 archive. If sourceCI succeeds, independent source acceptance then original A/B handoff only. B708 still awaits actual separate user authorization;no production merge/app/lease/publish.",
+  "next_safe_action": "Finish independent exact-source46/candidate review,then fresh P/A/PR check and original intent-onlyB handoff in a new isolated worktree. New original B CI/full loader/Host20+24 clean-clone/package/JSONMIME proof stillrequired. Keep frozen B708/source46/R11 histories;no /app/lease/publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "2d299caa97b0c608e38da14d7df3041e43ef5e29",
+  "last_remote_checkpoint": "92becb3926b1e5a4dccf92204d27329539acae58",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2397,8 +2397,9 @@
     "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
   },
   "current_blockers": [
-    "Exact B708/sourcec311 merge+publish+verify request awaits explicit user response;accepted prompt is not approval",
-    "Followup46f94ce full-source originalCI still running;local and prior-source native proof is not this source acceptance or live production financial completeness",
+    "Exact B708/sourcec311 merge+publish+verify request still awaits actual user response;no transfer of authorization to a newer candidate",
+    "Source46 full originalCI passed;independent exact-candidate B acceptance and then native intent-onlyB and original B Linux/rehearsal CI required before a new release can be presented",
+    "Actual complete financial costs and live native job/charge proof remain unconfirmed;native fixture proof is not Production coverage",
     "Actual global provider spending cap and continuous advertising write authority remain unqualified/inactive"
   ],
   "R6_current_independent_work": {
@@ -2557,7 +2558,7 @@
   },
   "test_infrastructure_followup": {
     "source_base": "b48eaffb98f6a1878203aed7ef2d2c9a83dc73cd",
-    "state": "THREE_REVIEWED_TEST_INFRA_CORRECTIONS_COMMITTED_AND_PUSHED;FRESH_SOURCE_CI_RUNNING",
+    "state": "THREE_REVIEWED_CORRECTIONS_PUSHED_AND_ALL_FRESH_ORIGINAL_SOURCE_CI_PASS",
     "HTTP_helper": {
       "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r9-ci-import-fix-20261227\\AMASI-SA",
       "raw_sha256": "af5346a8abd6053513c929baab9cc9ea44e1c3fe38c36ca67307321611d95386",
@@ -2588,14 +2589,21 @@
     "document": "TEST-INFRASTRUCTURE-CORRECTIONS-46F.json"
   },
   "current_followup_source": {
-    "document": "A-46F-SOURCE-CI-PROGRESS.json",
+    "document": "A-46F-SOURCE-CI-FINAL.json",
     "head": "46f94cef0a1730ac61417a4048691903a2a37e36",
     "tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
     "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2583",
     "original_workflow_count": 22,
-    "CI_complete": false,
+    "CI_complete": true,
     "source_accepted": false,
-    "oldb48_document": "A-B48-SOURCE-CI-FAILED.json"
+    "oldb48_document": "A-B48-SOURCE-CI-FAILED.json",
+    "source_CI_accepted": true,
+    "independent_candidate_acceptance_pending": true,
+    "original_checks": {
+      "success": 39,
+      "skipped": 7
+    },
+    "root_report_sha256": "6b518f6b5783ec382d09353f368def3cd84cc3f040fdc1514450adc8f18a5a62"
   },
   "R11_provider_observation_integration": {
     "document": "R11-PROVIDER-OBSERVATION-INTEGRATION-WIP.json",
