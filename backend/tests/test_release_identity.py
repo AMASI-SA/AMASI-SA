@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 import hashlib
+import importlib._bootstrap_external
 import json
 import os
+import py_compile
 import shutil
 import stat
 import subprocess
 import sys
 import tempfile
+import textwrap
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -42,6 +46,16 @@ from frontend_build_identity import (
 
 SOURCE_GIT_SHA = "a" * 40
 BRANCH = "hotfix/prod-snap-meta-final"
+DERIVED_CACHE_FIXTURE = b'''"""Own cache fixture docstring."""
+VALUE = 42
+assert VALUE == 42
+def nested(value):
+    try:
+        return value, 42
+    except TypeError:
+        return None
+raise RuntimeError("This fixture must never execute")
+'''
 
 
 class ReleaseIdentityTests(unittest.TestCase):
@@ -802,6 +816,245 @@ class ReleaseIdentityTests(unittest.TestCase):
 
                 with self.assertRaises(ReleaseProtocolV5Error):
                     validate_runtime_release_identity(payload, backend_root=root)
+
+    @staticmethod
+    def _timestamp_cache(source: Path, *, optimize: int = 0) -> Path:
+        cache = source.parent / "__pycache__"
+        cache.mkdir(mode=0o700, exist_ok=True)
+        suffix = f".opt-{optimize}" if optimize else ""
+        target = cache / f"{source.stem}.{sys.implementation.cache_tag}{suffix}.pyc"
+        if target.exists():
+            target.chmod(0o600)
+        py_compile.compile(
+            str(source), cfile=str(target), dfile=str(source.resolve()),
+            doraise=True, optimize=optimize,
+            invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP,
+        )
+        # Read-only is a safe native mode, also representable on Windows. The
+        # full parent-directory/POSIX mode properties have separate tests.
+        source.chmod(0o444)
+        target.chmod(0o444)
+        return target
+
+    def test_cold_timestamp_py_compile_cache_is_accepted_at_each_optimization(self):
+        fixtures = (
+            ("minimal-original", b"# local UUID fixture only\nVALUE = 42\n"),
+            ("rich-nested", DERIVED_CACHE_FIXTURE),
+        )
+        for fixture_name, fixture, optimize in (
+            (name, content, level) for name, content in fixtures for level in (0, 1, 2)
+        ):
+            with self.subTest(fixture=fixture_name, optimize=optimize), tempfile.TemporaryDirectory() as tmp:
+                temporary = Path(tmp)
+                trusted = temporary / "trusted-source"
+                trusted.mkdir()
+                module_root = Path(release_protocol_module.__file__).resolve().parent
+                for name in ("release_protocol_v5.py", "frontend_build_identity.py"):
+                    shutil.copy2(module_root / name, trusted / name)
+                source = temporary / "fixture" / "backend" / "business_logic.py"
+                source.parent.mkdir(parents=True)
+                source.write_bytes(fixture)
+                os.utime(source, ns=(1700000000000000000, 1700000000000000000))
+                prefix = temporary / "unused-prefix"
+                program = textwrap.dedent(f"""
+                    import hashlib,json,os,py_compile,sys
+                    from pathlib import Path
+                    sys.path.insert(0, {str(trusted)!r})
+                    import release_protocol_v5 as native
+                    source=Path({str(source)!r})
+                    cache=source.parent/'__pycache__'
+                    cache.mkdir(mode=0o700)
+                    suffix={f'.opt-{optimize}' if optimize else ''!r}
+                    target=cache/(source.stem+'.'+sys.implementation.cache_tag+suffix+'.pyc')
+                    py_compile.compile(str(source),cfile=str(target),dfile=str(source.resolve()),
+                        doraise=True,optimize={optimize},invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+                    source.chmod(0o444);target.chmod(0o444)
+                    before=(source.read_bytes(),target.read_bytes())
+                    native._validate_derived_bytecode_directory(cache,label='cold own fixture')
+                    assert before==(source.read_bytes(),target.read_bytes())
+                    assert not Path({str(prefix)!r}).exists()
+                    print(json.dumps({{'accepted':True,'optimize':{optimize},
+                        'module':native.__file__,'source_sha256':hashlib.sha256(before[0]).hexdigest()}}))
+                """)
+                result = subprocess.run(
+                    [sys.executable, "-I", "-S", "-B", "-X", f"pycache_prefix={prefix}", "-c", program],
+                    cwd=temporary, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                observed = json.loads(result.stdout)
+                self.assertTrue(observed["accepted"])
+                self.assertEqual(observed["optimize"], optimize)
+                self.assertEqual(Path(observed["module"]), trusted / "release_protocol_v5.py")
+                self.assertEqual(observed["source_sha256"], hashlib.sha256(fixture).hexdigest())
+
+    def test_cache_mismatch_serializes_same_trusted_code_once_more(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "fixture.py"
+            source.write_bytes(DERIVED_CACHE_FIXTURE)
+            target = self._timestamp_cache(source)
+            target.chmod(0o600)
+            target.write_bytes(target.read_bytes() + b"untrusted trailing data")
+            target.chmod(0o444)
+            serializer = importlib._bootstrap_external._code_to_timestamp_pyc
+            with patch.object(importlib._bootstrap_external, "_code_to_timestamp_pyc", wraps=serializer) as calls:
+                with self.assertRaisesRegex(ReleaseProtocolV5Error, "non-derived bytecode"):
+                    release_protocol_module._validate_derived_bytecode_directory(target.parent, label="own fixture")
+            self.assertEqual(calls.call_count, 2)
+            first, second = calls.call_args_list
+            self.assertIs(first.args[0], second.args[0])
+            self.assertEqual(first.args[1:], second.args[1:])
+
+    def test_cache_alternative_serialization_error_remains_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "fixture.py"
+            source.write_bytes(DERIVED_CACHE_FIXTURE)
+            target = self._timestamp_cache(source)
+            target.chmod(0o600)
+            target.write_bytes(target.read_bytes() + b"untrusted trailing data")
+            target.chmod(0o444)
+            serializer = importlib._bootstrap_external._code_to_timestamp_pyc
+            calls = []
+
+            def fail_second(code, *args):
+                calls.append(code)
+                if len(calls) == 2:
+                    raise ValueError("own fixture serialization failure")
+                return serializer(code, *args)
+
+            with patch.object(importlib._bootstrap_external, "_code_to_timestamp_pyc", side_effect=fail_second):
+                with self.assertRaisesRegex(ReleaseProtocolV5Error, "cannot validate derived bytecode"):
+                    release_protocol_module._validate_derived_bytecode_directory(target.parent, label="own fixture")
+            self.assertEqual(len(calls), 2)
+            self.assertIs(calls[0], calls[1])
+
+    def test_timestamp_cache_payload_header_and_name_mutations_fail_closed(self):
+        mutations = (
+            "code", "constant", "nested", "filename", "name", "qualname", "names", "locals",
+            "flags", "stacksize", "firstlineno", "linetable", "exceptiontable",
+            "magic", "invalidation", "mtime", "size", "trailing", "truncated", "hash-pyc",
+            "foreign-tag", "unknown-suffix", "wrong-optimize",
+        )
+        for mutation in mutations:
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as tmp:
+                source = Path(tmp) / "fixture.py"
+                source.write_bytes(DERIVED_CACHE_FIXTURE)
+                target = self._timestamp_cache(source)
+                native = release_protocol_module._validate_derived_bytecode_directory
+                native(target.parent, label="healthy own fixture")
+                original = target.read_bytes()
+                code = compile(source.read_bytes(), os.fspath(source.resolve()), "exec", dont_inherit=True, optimize=0)
+                changed = None
+                if mutation == "code":
+                    changed = code.replace(co_code=code.co_code[:-2] + b"\x09\x00")
+                elif mutation == "constant":
+                    changed = code.replace(co_consts=tuple(43 if type(v) is int and v == 42 else v for v in code.co_consts))
+                elif mutation == "nested":
+                    child = next(v for v in code.co_consts if type(v) is types.CodeType)
+                    nested = child.replace(co_consts=tuple(43 if type(v) is int and v == 42 else v for v in child.co_consts))
+                    changed = code.replace(co_consts=tuple(nested if v is child else v for v in code.co_consts))
+                elif mutation in {"filename", "name", "qualname", "names", "locals", "flags", "stacksize", "firstlineno", "linetable", "exceptiontable"}:
+                    replacements = {
+                        "filename": {"co_filename": str(source.with_name("different.py"))},
+                        "name": {"co_name": "different"}, "qualname": {"co_qualname": "different"},
+                        "names": {"co_names": code.co_names + ("different",)},
+                        "locals": {"co_varnames": ("different",), "co_nlocals": 1},
+                        "flags": {"co_flags": code.co_flags ^ 0x40},
+                        "stacksize": {"co_stacksize": code.co_stacksize + 1},
+                        "firstlineno": {"co_firstlineno": code.co_firstlineno + 1},
+                        "linetable": {"co_linetable": code.co_linetable + b"\x00"},
+                        "exceptiontable": {"co_exceptiontable": code.co_exceptiontable + b"\x00"},
+                    }
+                    changed = code.replace(**replacements[mutation])
+                if changed is not None:
+                    packet = bytes(importlib._bootstrap_external._code_to_timestamp_pyc(changed, int(source.stat().st_mtime), source.stat().st_size))
+                    self.assertEqual(packet[:16], original[:16])
+                elif mutation in {"magic", "invalidation", "mtime", "size"}:
+                    packet = bytearray(original)
+                    packet[{"magic": 0, "invalidation": 4, "mtime": 8, "size": 12}[mutation]] ^= 1
+                elif mutation == "trailing":
+                    packet = original + b"untrusted trailing data"
+                elif mutation == "truncated":
+                    packet = original[:-1]
+                elif mutation == "hash-pyc":
+                    packet = importlib._bootstrap_external._code_to_hash_pyc(code, b"12345678", checked=True)
+                else:
+                    packet = original
+                    name = {"foreign-tag": "fixture.foreign.pyc", "unknown-suffix": "fixture.pyc", "wrong-optimize": f"fixture.{sys.implementation.cache_tag}.opt-1.pyc"}[mutation]
+                    target = target.rename(target.with_name(name))
+                target.chmod(0o600)
+                target.write_bytes(packet)
+                target.chmod(0o444)
+                with self.assertRaises(ReleaseProtocolV5Error):
+                    native(target.parent, label="mutated own fixture")
+
+    def test_derived_cache_shape_and_native_permissions_remain_closed(self):
+        mutations = ("unknown-file", "directory", "fifo", "cache-symlink", "source-symlink", "missing-source", "cache-mode", "source-mode", "directory-mode")
+        for mutation in mutations:
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as tmp:
+                temporary = Path(tmp)
+                root = self._package_root(temporary)
+                source = root / "fixture.py"
+                source.write_bytes(DERIVED_CACHE_FIXTURE)
+                payload = self._identity(root)
+                target = self._timestamp_cache(source)
+                validate_runtime_release_identity(payload, backend_root=root)
+                if mutation == "unknown-file":
+                    (target.parent / "unknown").write_bytes(b"unknown")
+                elif mutation == "directory":
+                    (target.parent / "nested").mkdir()
+                elif mutation == "fifo":
+                    os.mkfifo(target.parent / "pipe")
+                elif mutation == "cache-symlink":
+                    outside = temporary / "outside.pyc"
+                    outside.write_bytes(target.read_bytes())
+                    target.chmod(0o600)
+                    target.unlink()
+                    target.symlink_to(outside)
+                elif mutation in {"source-symlink", "missing-source"}:
+                    source.chmod(0o600)
+                    source.unlink()
+                    if mutation == "source-symlink":
+                        outside = temporary / "outside.py"
+                        outside.write_bytes(DERIVED_CACHE_FIXTURE)
+                        source.symlink_to(outside)
+                else:
+                    path, mode = {"cache-mode": (target, 0o620), "source-mode": (source, 0o666), "directory-mode": (target.parent, 0o777)}[mutation]
+                    path.chmod(mode)
+                    self.assertEqual(stat.S_IMODE(path.stat().st_mode), mode)
+                with self.assertRaises(ReleaseProtocolV5Error):
+                    validate_runtime_release_identity(payload, backend_root=root)
+
+    def test_valid_cache_does_not_relax_source_binding_or_strict_package_gate(self):
+        for mutation in ("changed-source", "added-source", "strict", "strict-empty", "excluded-strict", "excluded-corrupt"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as tmp:
+                root = self._package_root(Path(tmp))
+                source = root / "fixture.py"
+                source.write_bytes(DERIVED_CACHE_FIXTURE)
+                payload = self._identity(root)
+                if mutation.startswith("excluded-"):
+                    source = root / "tests" / "test_excluded.py"
+                    source.parent.mkdir()
+                    source.write_bytes(DERIVED_CACHE_FIXTURE)
+                target = self._timestamp_cache(source)
+                validate_runtime_release_identity(payload, backend_root=root)
+                if mutation == "changed-source":
+                    source.chmod(0o600)
+                    source.write_bytes(DERIVED_CACHE_FIXTURE + b"\nEXTRA = 1\n")
+                    self._timestamp_cache(source)
+                elif mutation == "added-source":
+                    added = root / "unreviewed.py"
+                    added.write_bytes(b"VALUE = 1\n")
+                    self._timestamp_cache(added)
+                elif mutation == "strict-empty":
+                    target.chmod(0o600)
+                    target.unlink()
+                elif mutation == "excluded-corrupt":
+                    target.chmod(0o600)
+                    target.write_bytes(target.read_bytes() + b"untrusted trailing data")
+                    target.chmod(0o444)
+                strict = mutation in {"strict", "strict-empty", "excluded-strict"}
+                with self.assertRaises(ReleaseProtocolV5Error):
+                    validate_runtime_release_identity(payload, backend_root=root, allow_derived_bytecode=not strict)
 
     def test_critical_hash_keys_must_be_exact(self):
         with tempfile.TemporaryDirectory() as tmp:
