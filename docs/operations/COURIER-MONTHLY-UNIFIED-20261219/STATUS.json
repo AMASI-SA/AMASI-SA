@@ -933,9 +933,36 @@
             "publication_started": false
           },
           "recorded_at_utc": "2026-12-27T19:14:54.966766+00:00"
+        },
+        {
+          "phase": "rehearsal-passed",
+          "state": "ACTUAL_CONFIGURED_REHEARSAL_PASSED: exact M8454/A47/RGc8af outputs; own prepare next.",
+          "summary": "Actual configured frontend yarn build3 completed19:17:05.718842Z exit0/77.55s, logSHA bac725020d10794620be66ab99681041c67117d9bdb70fb11292b0f140aedc81. Independent19:18:48.148523Z proof: exact four reviewed JSON hashes (build-meta/reproducibility/Backendidentity/intent) match Host20/24 artifacts, raw Backendidentity equals reviewed runtime identity, HEADM8454. No validator/source/guard override. Post-adapter original audit3607:3606unchanged including2env; sole metadata descriptor27067to27088entries, same name set/add0/remove0/mode unchanged, current copy privately preserved. No lease/publish/financial write.",
+          "next": "Run official python -B scripts/production_release_guard.py prepare --actor codex-courier-created-at-2592-01a2940d from/app; save full private JSON/exit/hash and require exact A47/M8454/RGc8af. Then fresh prepublish immediately before single UI publish; explicit newer platform success/full official verify3/statusfalse. No data changes.",
+          "details": {
+            "adapter_3_exit": 0,
+            "adapter_3_completed_at": "2026-12-27T19:17:05.718842+00:00",
+            "adapter_3_seconds": 77.55,
+            "adapter_3_log_sha256": "bac725020d10794620be66ab99681041c67117d9bdb70fb11292b0f140aedc81",
+            "independent_four_output_hashes_match": true,
+            "raw_identity_equals_reviewed_runtime_identity": true,
+            "post_adapter_checked": 3607,
+            "post_adapter_unchanged": 3606,
+            "env_unchanged": true,
+            "post_adapter_audit_sha256": "aa0f7f0bcbb6bcb96d14ce43f7b2319da1c3a4fc1e62a166b684fbd037a7e95c",
+            "descriptor_old_entries": 27067,
+            "descriptor_new_entries": 27088,
+            "descriptor_same_name_set": true,
+            "descriptor_added_removed_names": 0,
+            "descriptor_current_sha256": "90276578992c72e5b6c755ba12acbc7b8c1eb06c9af71239c6d0e0bd067d8bb4",
+            "descriptor_classification_proof_sha256": "dfe1a6a7ac8220231b74b2a166cc7ab44b3714e5519293e490a151ab5a518db1",
+            "lease_created": false,
+            "publication_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:21:23.532156+00:00"
         }
       ],
-      "latest_publication_phase": "bytecode-invocation-corrected"
+      "latest_publication_phase": "rehearsal-passed"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."

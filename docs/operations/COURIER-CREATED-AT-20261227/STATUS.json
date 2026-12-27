@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "CLOUD_M8454: exact original guard now invoked with Python -B; adapter3 next.",
+  "state": "ACTUAL_CONFIGURED_REHEARSAL_PASSED: exact M8454/A47/RGc8af outputs; own prepare next.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "Adapter2 exited1 at19:13:55.175895Z, same retained logSHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Cause proved: plain Python guard status imports2Backend modules and regenerated pyc before adapter validation. Original adapter already sets sys.dont_write_bytecode=True. Corrected invocation only to python -B, guard/source unchanged. Regenerated2regularpyc/120900bytes preserved separately as backend-bytecode-2, hash/mode verified, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. Subsequent actual official status-B inactive and no cache reappeared. No lease/publish/financial write.",
+  "deploy_state": "Actual configured frontend yarn build3 completed19:17:05.718842Z exit0/77.55s, logSHA bac725020d10794620be66ab99681041c67117d9bdb70fb11292b0f140aedc81. Independent19:18:48.148523Z proof: exact four reviewed JSON hashes (build-meta/reproducibility/Backendidentity/intent) match Host20/24 artifacts, raw Backendidentity equals reviewed runtime identity, HEADM8454. No validator/source/guard override. Post-adapter original audit3607:3606unchanged including2env; sole metadata descriptor27067to27088entries, same name set/add0/remove0/mode unchanged, current copy privately preserved. No lease/publish/financial write.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Use python -B for ALL guard calls. Fresh inactive/exact M8454, actual configured frontend yarn build into adapter-3.log; verify exact reviewed package before own prepare/prepublish/single publish/full official verify3/statusfalse. Do not modify guard or frozen pair.",
+  "next_safe_action": "Run official python -B scripts/production_release_guard.py prepare --actor codex-courier-created-at-2592-01a2940d from/app; save full private JSON/exit/hash and require exact A47/M8454/RGc8af. Then fresh prepublish immediately before single UI publish; explicit newer platform success/full official verify3/statusfalse. No data changes.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -462,7 +462,34 @@
         "publication_started": false
       },
       "recorded_at_utc": "2026-12-27T19:14:54.966766+00:00"
+    },
+    {
+      "phase": "rehearsal-passed",
+      "state": "ACTUAL_CONFIGURED_REHEARSAL_PASSED: exact M8454/A47/RGc8af outputs; own prepare next.",
+      "summary": "Actual configured frontend yarn build3 completed19:17:05.718842Z exit0/77.55s, logSHA bac725020d10794620be66ab99681041c67117d9bdb70fb11292b0f140aedc81. Independent19:18:48.148523Z proof: exact four reviewed JSON hashes (build-meta/reproducibility/Backendidentity/intent) match Host20/24 artifacts, raw Backendidentity equals reviewed runtime identity, HEADM8454. No validator/source/guard override. Post-adapter original audit3607:3606unchanged including2env; sole metadata descriptor27067to27088entries, same name set/add0/remove0/mode unchanged, current copy privately preserved. No lease/publish/financial write.",
+      "next": "Run official python -B scripts/production_release_guard.py prepare --actor codex-courier-created-at-2592-01a2940d from/app; save full private JSON/exit/hash and require exact A47/M8454/RGc8af. Then fresh prepublish immediately before single UI publish; explicit newer platform success/full official verify3/statusfalse. No data changes.",
+      "details": {
+        "adapter_3_exit": 0,
+        "adapter_3_completed_at": "2026-12-27T19:17:05.718842+00:00",
+        "adapter_3_seconds": 77.55,
+        "adapter_3_log_sha256": "bac725020d10794620be66ab99681041c67117d9bdb70fb11292b0f140aedc81",
+        "independent_four_output_hashes_match": true,
+        "raw_identity_equals_reviewed_runtime_identity": true,
+        "post_adapter_checked": 3607,
+        "post_adapter_unchanged": 3606,
+        "env_unchanged": true,
+        "post_adapter_audit_sha256": "aa0f7f0bcbb6bcb96d14ce43f7b2319da1c3a4fc1e62a166b684fbd037a7e95c",
+        "descriptor_old_entries": 27067,
+        "descriptor_new_entries": 27088,
+        "descriptor_same_name_set": true,
+        "descriptor_added_removed_names": 0,
+        "descriptor_current_sha256": "90276578992c72e5b6c755ba12acbc7b8c1eb06c9af71239c6d0e0bd067d8bb4",
+        "descriptor_classification_proof_sha256": "dfe1a6a7ac8220231b74b2a166cc7ab44b3714e5519293e490a151ab5a518db1",
+        "lease_created": false,
+        "publication_started": false
+      },
+      "recorded_at_utc": "2026-12-27T19:21:23.532156+00:00"
     }
   ],
-  "latest_publication_phase": "bytecode-invocation-corrected"
+  "latest_publication_phase": "rehearsal-passed"
 }
