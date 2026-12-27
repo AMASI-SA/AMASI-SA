@@ -1,0 +1,14 @@
+{
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
+  "sole_parent_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "old_reviewed_source": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "changed_paths": 7,
+  "exact_old_modes_types_blobs": true,
+  "all_other_D_records_unchanged": 7670,
+  "A2_ls_tree_raw_sha256": "437807d86297513a722c2216366b5efb2b218a60152ecfffd87c6ec3a9c74aa6",
+  "D_ls_tree_raw_sha256": "afdeb0a0922b279d3aa27ca3c0b99083b967b87e61363d103e49a00515c3a101",
+  "inherited_intent_raw_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "source_worktree_clean": true,
+  "R11_B_created": false
+}

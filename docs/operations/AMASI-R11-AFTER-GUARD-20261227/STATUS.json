@@ -1,7 +1,7 @@
 {
   "task": "AMASI-R11-AFTER-GUARD-20261227",
-  "recorded_utc": "2026-12-27T18:17:44.915900+00:00",
-  "state": "EXACT_SOURCE_DRAFT;GOOGLE_META_TIKTOK_NATIVE_PASS;FINAL_CI_PENDING",
+  "recorded_utc": "2026-12-27T18:26:53.230906+00:00",
+  "state": "SOURCE_PORT_AND_ORIGINAL_CI_ARCHIVE_COMPLETE;DRAFT_FOR_INDEPENDENT_REVIEW;NO_B_OR_PUBLICATION",
   "source_branch": "codex/amasi-r11-after-guard-source-20261227",
   "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
   "source_tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
@@ -13,7 +13,7 @@
   "evidence_branch": "codex/amasi-r11-after-guard-evidence-20261227",
   "evidence_branch_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "evidence_not_release_source": "Docs are on separate branch so exact seven-path source A2 remains immutable;never use this docs branch as candidate source.",
-  "fresh_checks": "Original A2 PR CI17=15SUCCESS+1INPROGRESS+CreatorSKIP; required4SUCCESS; no rerun",
+  "fresh_checks": "Original A2 PR17attempt1workflows terminal16SUCCESS+CreatorSKIP;37checks30SUCCESS+7SKIP;36jobs29SUCCESS+7SKIP;required4SUCCESS;all29actualcheckoutsbound;17artifacts/API/CRC/memberhashesPASS;15nativeXMLretained",
   "local_runtime_check": {
     "python": "Existingnative-numpy246Python3.13;sharedbasepackages,notnewinstall",
     "command_scope": "Threewholemodules,--noconftest,explicitprivatebasetemp,allliveMongo/providerconfigremovedfromchildenv",
@@ -35,17 +35,18 @@
   },
   "preserved_failure": "OptionalLFwriteOSError22 retained;allworkingGitcanonicalbytes verified intact,narrowGitrestore fixed checkout. Not a product/CI failure.",
   "qualifications": [
-    "Old283/7f3CIis historicalonly,nevercurrentA2proof",
-    "Historicalfirst-usefulcoldgoal missesretaincauseinconclusive;newA2performancenotyetmeasured",
-    "Fresh current A2 Google30 and TikTok115 included in fullmodule/native zero-skip aggregates; Meta106 actualXML. Unprovisioned Google60executioninstances and offline Meta104skips remain SKIP.",
-    "Rawconfigurationcaps donotestablishmonetaryunits/commitments/allaccountcoverage/combinedSAR15000hardcap orauthority"
+    "Only freshA2original17CI is current proof; priorA283/7f3CIhistorical only.",
+    "Historicalcold2066.40ms and financial2.017s false targets retained; currentisolated1630.17ms/targettrue is no causal fix or production/browser-paint/coldP95 guarantee.",
+    "Google30 andTikTok115 source/full-module/nativezero-skip aggregates; Meta106actualXML=104new+2controls. Unprovisioned Google60executioninstances/offlineMeta104SKIP andSecurity1deselected remain explicit; no per-nodeGoogle/TikTok/skipXML or globalunique sum.",
+    "Diagnostic authority/atomicity/all-account coverage/monetary commitments/lag/combinedSAR15000hardcap remain unproved.",
+    "ConditionalsourceA Host20/24reviewedBcleanclone rehearsals remain SKIP; futureB needs its own actual nativehost proofs."
   ],
   "R11_B_created": false,
   "publication_authorized": false,
   "production_source_or_runtime_changed_by_this_agent": false,
   "native_app_guard_or_provider_actions": false,
   "canonical_ledger": 2563,
-  "next": "Collect remaining original terminal financial CI, operational cold measurement and all raw source bindings on approved D root; publish frozen report/manifest; no B/native/provider/production action.",
+  "next": "Independent source-input review of immutableA2/Draft2593 and finalarchive; no source rewrite, B/intent freeze, native/app/lease/provider/financial/production action. Future R11 exact A/B/native proofs and concrete owner approval remain separate; do not ask now.",
   "fresh_native_Meta": {
     "actual_XML_cases": 106,
     "new_cases": 104,
@@ -64,13 +65,13 @@
     "members": 34,
     "CRC_valid": true
   },
-  "CI_snapshot": "20261227T181506986747Z",
+  "CI_snapshot": "20261227T181942925938Z",
   "CodeQL": "Original same-check neutral observation preserved; natural final SUCCESS without rerun.",
   "raw_storage": {
     "raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
     "authorization": "Parent approved new task-owned D storage; existing C artifacts kept; source worktree remains C.",
     "free_D_bytes": 361294155776,
-    "raw_payload_published_to_git": false,
+    "raw_payload_published_to_git": "See compact FINAL-CI-01.zip and confirmed evidence push; loose D extracted duplicates remain local.",
     "no_deletion_or_move": true
   },
   "new_candidate_input_only": {
@@ -128,5 +129,57 @@
     "Security_Meta": "57P/104SKIP; separate native106PASS does not relabel skipped execution",
     "Security_selection": "88P/1deselected, unchanged native command",
     "qualification": "Source/fixture/env/aggregate inference without per-node skipXML; no global unique-case sum."
-  }
+  },
+  "final_CI_archive": {
+    "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
+    "base_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "path": "FINAL-CI-01.zip",
+    "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
+    "bytes": 6302326,
+    "sha256": "cfa437778caf7625dd8e7e77021b741f8f29adb5d940a669d8548c869c2a9a6f",
+    "manifest_sha256": "e8fcbd3ded6e58b2594bc9f4c3f6ed0e54ea9f63fa373fa7c51396d90dbb4b08",
+    "report_sha256": "4aae15adb1f7d1ef522b9d2cc1cfc27f6c37b2cc1b402e2741629373d94ac94c",
+    "members": 241,
+    "CRC_valid": true,
+    "scope": "All original API metadata/rawlogs/native artifact ZIPs and verified member-hash records; redundant extracted member copies excluded.",
+    "remote_publication_evidence": "Requires confirmed evidence push and canonical Issue2563 entry; local generation alone is not remote publication."
+  },
+  "final_report": "REPORT.json",
+  "final_source_proof": "FINAL-SOURCE-PROOF.json",
+  "performance": {
+    "current_A2": {
+      "run": 52148133949,
+      "artifact": 17991688688,
+      "benchmark_sha256": "a4a78b7bf7f6d89b0e207c65bbb8b258ed40750f52b23c02cd1ffc7f96a3b051",
+      "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+      "cold_home_measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+      "cold_home_ms": 1630.168779999849,
+      "first_useful_target_met": true,
+      "home_ready_p95_ms": 9.433256000193069,
+      "six_ready_reads_total_ms": 36.527140999851326,
+      "health_equivalent_max_ms": 1.757204999876194,
+      "actual_staff_bootstrap_max_ms": 44.360343000107605,
+      "original_goal_ms": 2000
+    },
+    "historical": "Earlier R11 cold2066.40ms/target=false and user-approved financial handoff2.017s/target=false remain separate historical limitations. Old A2831378.68ms is not A2 proof. Current1630.17ms passing isolated sample is not a causal fix, controlled baseline, production/browser-paint or general coldP95 guarantee; no retest or threshold edit."
+  },
+  "native_financial_results": {
+    "main_nodes": 9641,
+    "main_suite_tests_including_subtests": 9792,
+    "demand_nodes": 115,
+    "eligibility_nodes": 7794,
+    "eligibility_suite_tests": 7891,
+    "failures_errors_skips": 0,
+    "original_Backend_wall_seconds": 1365,
+    "original_Backend_timeout_minutes": 25,
+    "qualification": "Isolated/native structural software evidence; live complete finance and all-product stock acceptance remain separate."
+  },
+  "preserved_local_failures": [
+    "Optional WindowsLFwrite OSError22; intact Git canonical bytes; narrow Gitrestore.",
+    "First CodeQL rawlog GET pre-HTTP TCPwsarecv failure; same original GET recovered, first raw response kept.",
+    "Local finalizer writer nested-quote SyntaxError before file creation/execution; corrected literal writer; source/native/CI unchanged."
+  ],
+  "withdrawn_settings_scope_blocker": "Remains withdrawn: legacy R11 owned_changed=false=>run_tests=false before allowlist; branch-specific forced profile is different. No allowlist/gate weakening.",
+  "raw_evidence_scope": "D retains all raw/extracted files; compact FINAL-CI-01.zip includes original API/logs/artifactZIPs and memberhashes, excluding redundant extracted copies; remote retention requires confirmed evidence push."
 }

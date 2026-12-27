@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-12-27T18:23:46.344312+00:00",
+  "phase": "Local final collector script writer; before file creation or execution",
+  "error": "SyntaxError invalid syntax caused by nested triple-quoted writer text",
+  "scope": "No source/artifact/native/CI mutation; local writer only.",
+  "resolution": "Use literal PowerShell here-string to write script, then AST parse it before execution."
+}

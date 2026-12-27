@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-27T18:25:23.219358+00:00",
+  "command": "python -B FINALIZE.py",
+  "script_sha256": "3b7a0ce94ea5c012c822646fe7ad4dec4dbceebc6ea1ed1756e56a75b88bf7d1",
+  "exit": 0,
+  "stdout_bytes": 1354,
+  "stderr_bytes": 0,
+  "stdout_sha256": "7abd0db62044c8998c80403e878dfd297167e3eb58303abd68da5a520afa0074",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_or_native_CI_mutated": false
+}

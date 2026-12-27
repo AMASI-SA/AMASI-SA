@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-27T18:19:06.432473+00:00",
+  "script": "ARCHIVE.py",
+  "exit": 1,
+  "first_error": "runs\\52148134032\\logs\\161252516591.log.GET-ERROR-20261227T181020368774Z.json",
+  "first_error_sha256": "2badf4a73c5c1249eaa2e1f2d7518c86e552436d1caeeb16c3e6c6f96287c432",
+  "endpoint": "actions/jobs/161252516591/logs",
+  "classification": "Pending exact raw response inspection; original workflow remains unchanged; this is evidence transport, not a CI failure.",
+  "no_rerun_or_source_native_mutation": true,
+  "completed_runs_preserved": [
+    "52148133951",
+    "52148133956",
+    "52148133962",
+    "52148133979",
+    "52148133982",
+    "52148133985",
+    "52148133993",
+    "52148133995",
+    "52148134011",
+    "52148134014",
+    "52148134016"
+  ]
+}

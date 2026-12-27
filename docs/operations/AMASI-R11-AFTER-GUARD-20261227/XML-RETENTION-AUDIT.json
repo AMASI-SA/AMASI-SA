@@ -1,0 +1,219 @@
+{
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "native_XML_files": 15,
+  "XML": [
+    {
+      "run": 52148133949,
+      "artifact": 17992021228,
+      "member": "operational-worker.xml",
+      "sha256": "cf330675770e2c01c3012bdfb436278e59a9598ed13e40a40ff079e8f4d62954",
+      "suite_totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 4,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133949,
+      "artifact": 17991688688,
+      "member": "operational-demand-read.xml",
+      "sha256": "6adb88b9cbea5e022a679e3b4b5ad96d16f59f0e6f79a1e50f41394074aa9d1d",
+      "suite_totals": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 115,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133949,
+      "artifact": 17991688688,
+      "member": "operational-backend.xml",
+      "sha256": "70b62d169719b16ddb03b6f6ac0e6effa2072cdd79fb85b8f937a1b7a34f7eb2",
+      "suite_totals": {
+        "tests": 9792,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 9641,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133951,
+      "artifact": 17991772147,
+      "member": "salla-tests.xml",
+      "sha256": "0f34f38389f0978b5144bad8c71ad002faf20b7d708a69d0972d3eaa42d07507",
+      "suite_totals": {
+        "tests": 122,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 112,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133951,
+      "artifact": 17991772147,
+      "member": "tests.xml",
+      "sha256": "65a96c2721776602f75b41cf436903173180a6de5f2365f556c9fdd0c765b7d0",
+      "suite_totals": {
+        "tests": 351,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 351,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133982,
+      "artifact": 17991816003,
+      "member": "amasi-ai-contracts.xml",
+      "sha256": "aef0f9c9438e8494e21420c92ad89e76016e27702330d8f053eba5a946c8fb57",
+      "suite_totals": {
+        "tests": 1142,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 1142,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133982,
+      "artifact": 17991816003,
+      "member": "amasi-fee-contracts.xml",
+      "sha256": "a388fabb3bee99e756591c4aae33ab6cf93560c53aad1b4097487082db4628b0",
+      "suite_totals": {
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 33,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133982,
+      "artifact": 17991816003,
+      "member": "amasi-owner-navigation.xml",
+      "sha256": "2d300d1749b8a4552f0f9061f5733c9de88535f0412b6f69802db67ec51b927f",
+      "suite_totals": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 20,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133982,
+      "artifact": 17991816003,
+      "member": "amasi-native-inventory.xml",
+      "sha256": "4076e6ff4643000a4ac8267a6ba8543569c9b35e37ae471ae392b1d44989d2d9",
+      "suite_totals": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 93,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148133985,
+      "artifact": 17992711689,
+      "member": "eligibility-backend.xml",
+      "sha256": "d2e812e517750fe93dd766860803202b29895256287bb92857d0b25c34b3ec04",
+      "suite_totals": {
+        "tests": 7891,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 7794,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148134041,
+      "artifact": 17992145536,
+      "member": "g47-order-cost.xml",
+      "sha256": "f9c507a39c8c25325476968369641eaffdcc7ba639e0e3c3bf2a3daeebfb8c9a",
+      "suite_totals": {
+        "tests": 436,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 436,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148134041,
+      "artifact": 17991736501,
+      "member": "g47-backend.xml",
+      "sha256": "3eff2088ec6d317282a1666c36d1553139119973af269d03b1d632e3ea7f93bd",
+      "suite_totals": {
+        "tests": 486,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 359,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148134041,
+      "artifact": 17991339099,
+      "member": "salla-products-projection.xml",
+      "sha256": "cdb82d578a132d9f716f3714fcf22b92c264508b379e009a8a622e67927dc2db",
+      "suite_totals": {
+        "tests": 360,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 262,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148134041,
+      "artifact": 17991083237,
+      "member": "native-inventory.xml",
+      "sha256": "f1ff918ebc1ea2fa75a988b632bb635ac30e084986a0050cd3dc8d416b71bbf3",
+      "suite_totals": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 68,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    },
+    {
+      "run": 52148134041,
+      "artifact": 17990574555,
+      "member": "supplier-bundle.xml",
+      "sha256": "13b1eb983a13d12e438fc697a3e69a2da80f7d19793cb5a3faae604a0bdb43ab",
+      "suite_totals": {
+        "tests": 120,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcase_nodes": 120,
+      "qualification": "Suite totals can include subtests; repeated cross-workflow cases are not unique additions."
+    }
+  ],
+  "no_global_unique_sum": true,
+  "Google_TikTok_per_node_XML": "Not emitted by original workflows. Full-module/native fixture/zero-skip aggregate and source matrix bind coverage.",
+  "context_skips": "No per-node skipXML for Google60/Meta104; raw summary/source/fixture/env/count inference, never PASS."
+}

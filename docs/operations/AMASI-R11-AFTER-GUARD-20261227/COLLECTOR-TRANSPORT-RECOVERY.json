@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-27T18:25:20.824763+00:00",
+  "first": "COLLECTOR-FIRST-FAILURE.json",
+  "same_original_run": 52148134032,
+  "same_original_job": 161252516591,
+  "recovered_raw_log": "runs/52148134032/logs/161252516591.log",
+  "recovered_raw_log_sha256": "165fc73e0c76fed7e7f1c21e1a23d3427e03383f941b16f1dd8be2e46b107a29",
+  "actual_source_checkout": [
+    "4dade8e0f3c42df897937126598e284af6ea4afc"
+  ],
+  "classification": "New GET of same immutable original job recovered after pre-HTTP TCP wsarecv failure. No CI rerun, source, auth, TLS, deadline, threshold or app change."
+}

@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-27T18:19:28.309010+00:00",
+  "first": "COLLECTOR-FIRST-FAILURE.json",
+  "classification": "TCP wsarecv failure before HTTP response while downloading original CodeQL Python job log.",
+  "native_job": 161252516591,
+  "original_run": 52148134032,
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "recovery": "New GET of same immutable original job log/metadata; existing files kept. No CI rerun, source change, auth/TLS changes, timeout/threshold edit, app action or native state mutation."
+}

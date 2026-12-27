@@ -1,0 +1,15 @@
+{
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
+  "base_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "path": "FINAL-CI-01.zip",
+  "D_raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
+  "bytes": 6302326,
+  "sha256": "cfa437778caf7625dd8e7e77021b741f8f29adb5d940a669d8548c869c2a9a6f",
+  "manifest_sha256": "e8fcbd3ded6e58b2594bc9f4c3f6ed0e54ea9f63fa373fa7c51396d90dbb4b08",
+  "report_sha256": "4aae15adb1f7d1ef522b9d2cc1cfc27f6c37b2cc1b402e2741629373d94ac94c",
+  "members": 241,
+  "CRC_valid": true,
+  "scope": "All original API metadata/rawlogs/native artifact ZIPs and verified member-hash records; redundant extracted member copies excluded.",
+  "remote_publication_evidence": "Requires confirmed evidence push and canonical Issue2563 entry; local generation alone is not remote publication."
+}
