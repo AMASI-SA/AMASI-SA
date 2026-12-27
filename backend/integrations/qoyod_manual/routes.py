@@ -218,7 +218,9 @@ def make_qoyod_manual_router(db, current_user) -> APIRouter:
                 not n.isascii() or not n.isdigit() or len(n) > 30 for n in numbers):
             raise HTTPException(422, "invalid_interruption_review")
         try:
-            return {"read_only": True, "numbers": await interruption_candidates(db, numbers)}
+            reasons = {}
+            ready = await interruption_candidates(db, numbers, reasons=reasons)
+            return {"read_only": True, "numbers": ready, "blocked": reasons}
         except ReviewRequired as exc:
             raise HTTPException(409, "interruption_review_busy") from exc
 

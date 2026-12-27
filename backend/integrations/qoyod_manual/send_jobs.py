@@ -32,6 +32,7 @@ TERMINAL = frozenset({"succeeded", "refused", "needs_review"})
 # Refusal is retryable only when we can identify a pre-write business gate.
 # Provider errors, malformed create responses and partial payments are unknown.
 PRE_WRITE_REFUSALS = frozenset({
+    "manual_interruption_held",
     "prepaid_scope_changed", "manual_prewrite_salla_refresh_failed",
     "order_not_found", "not_qoyod_eligible_status", "no_salla_order_date",
     "before_floor_date", "not_completed", "zero_total_refused",
@@ -81,6 +82,13 @@ async def ensure_indexes(db):
         name="manual_send_jobs_order_fence")
 
 
+async def _interrupted_hold(db, number):
+    return await db.qoyod_manual_auto_quarantines.find_one({
+        "_id": f"main:{number}", "status": "open",
+        "code": "automatic_run_interrupted",
+    }, {"_id": 1}) is not None
+
+
 async def enqueue(db, *, user, order_number, operation="send", request_id=None, interrupted=False):
     actor = await require_qoyod_security_owner(db, user)
     order_number = str(order_number).strip()
@@ -88,6 +96,8 @@ async def enqueue(db, *, user, order_number, operation="send", request_id=None, 
         raise HTTPException(422, "invalid_order_number")
     if operation not in {"send", "retry", "send_prepaid", "review_reference"}:
         raise ValueError("invalid_manual_send_operation")
+    if operation != "review_reference" and await _interrupted_hold(db, order_number):
+        raise HTTPException(409, "يلزم فحص الانقطاع قبل الإرسال")
     request_id = str(request_id or "legacy").strip()
     if not request_id or len(request_id) > 128:
         raise HTTPException(422, "invalid_request_id")
@@ -192,6 +202,10 @@ async def execute_send(db, row):
         except ReviewRequired as exc:
             raise ManualSendRefused("reference_review_required",
                 "يلزم التحقق من الحجز والفاتورة والسداد دون إعادة الإرسال") from exc
+    # The hold may have appeared after the operator confirmed the job.
+    if await _interrupted_hold(db, row["order_number"]):
+        raise ManualSendRefused("manual_interruption_held",
+            "يلزم فحص الانقطاع قبل الإرسال")
     if row["operation"] == "retry":
         from integrations.qoyod_manual.failed_retry import retry_failed_order
         return await retry_failed_order(db, orders_user_id=row["orders_user_id"],
