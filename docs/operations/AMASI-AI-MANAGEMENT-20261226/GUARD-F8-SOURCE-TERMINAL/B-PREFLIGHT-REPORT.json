@@ -1,0 +1,81 @@
+{
+  "verdict": "PASS_READ_ONLY_PREFLIGHT_ONLY",
+  "construction_authorized": false,
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "source_base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "base_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "raw_intent_git_blob": "2f528b2b0a26970e3fabbc92c7a9a04498dba0d6",
+  "runtime_release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "proposed_branch": "codex/amasi-py311-cache-validator-release-20261227",
+  "proposed_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-py311-cache-validator-release-20261227\\AMASI-SA",
+  "github_facts": "FRESH-GITHUB-REFS.json: production M, proposed matching refs empty, proposed-head PR search empty; PR2588 remains draft source A. Reconcile again immediately before any authorized construction/push.",
+  "native_host_gate": {
+    "workflow": ".github/workflows/mezan-production-release.yml",
+    "job": "emergent-node20-rehearsal",
+    "condition": "needs.frontend-build.outputs.reviewed_intent == 'true'",
+    "exact_names": [
+      "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "Emergent Host Node 24.19.0 clean-clone adapter rehearsal"
+    ],
+    "host_node": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governed_node": "22.23.2",
+    "yarn": "1.22.22",
+    "timeout_minutes": 45,
+    "fail_fast": false,
+    "checkout": "actual PR head B; full history",
+    "essential_proof": [
+      "load_release_intent and verify_release_intent_git from the actual B checkout/default REPO_ROOT without overrides",
+      "M ancestor of A; A ancestor of B; source differs from M while exact inherited financial intent and full intent history stay unchanged through M..A",
+      "A..B only release/release-intent-v5.json; source and intent changes nonempty where required",
+      "PR base M, or staged source base accepted by the original ancestor predicate",
+      "fresh tracked-source clone, no generated identities/build/node_modules; then remove Git metadata before actual adapter",
+      "unmodified host yarn build dispatcher, pinned governed build, exact artifact/proof/identity/package checks and real loopback JSON bytes/MIME",
+      "separate actual results/evidence artifacts for both host matrix rows"
+    ]
+  },
+  "future_execution_steps_after_explicit_root_authorization": [
+    "Reconcile fresh production M, source A/tree/parent, accepted frozen source/peer reports, candidate raw pins, proposed remote/local ref absence and clean checkout. Stop on any divergence.",
+    "Check free disk; create the dedicated worktree/branch at exact A using process-local core.autocrlf=false for checkout, then attach the worktree to this chat. Do not alter original branches.",
+    "Read the reviewed raw candidate as bytes and write_bytes to release/release-intent-v5.json; do not parse/reserialize, use PowerShell text output or newline normalization.",
+    "Create exactly the raw blob with git hash-object --no-filters -w --stdin, verify SHA1 and SHA256, then stage only mode100644/blob/path using git update-index --cacheinfo. This avoids text clean filters.",
+    "Verify cached diff contains exactly the intent path, all other index records equal A, worktree intent bytes equal the staged blob, and no unrelated changes. Make one ordinary commit with sole parent A; do not amend/rebase or modify A/M.",
+    "Re-read git show B:release/release-intent-v5.json as bytes; prove raw SHA/size/blob/mode, sole parent A, exact one-path A..B diff, and all governed source Git records unchanged. Run the original native intent loader/verifier at actual B/default REPO_ROOT; preserve any failure without overrides.",
+    "Reconcile fresh remote base/ref facts, then push the task branch normally only. Root owns Draft PR creation and original workflow monitoring. Observe actual B checkout/tree and both original Host20/24 rehearsal rows; do not inherit SourceA engine-contract results."
+  ],
+  "required_classic_contexts_observed": [
+    "Backend preflight",
+    "Backend security contracts",
+    "Frontend build",
+    "Frontend dependency and CSP checks"
+  ],
+  "required_policy_limit": "Classic four contexts visible in branch metadata only; full protection endpoint previously403, so no claim of complete admin/rules policy. All applicable original gates and source/peer acceptance remain required.",
+  "static_expected_workflows": 10,
+  "source_CI_status_qualification": "Root reports all nine source workflows succeeded, Balance finished15:15:49Z; accounting_map archive and shared_memory review pending. This preflight does not independently qualify that final source archive.",
+  "risks": [
+    "Inherited core.autocrlf=true can change checkout/text roundtrip; source Git mode is100644 and JSON has0CRLF/noBOM. Pin raw bytes before index and after commit.",
+    "A candidate ZIP contains intent only, not raw generated frontend artifacts. New B builds and clean-clone proofs remain required.",
+    "Never replace source_git_sha A with B or deployment SHA in the raw intent.",
+    "No new source/docs/profile/branch-exception changes may accompany B. No squash/rebase of frozen A/B.",
+    "SourceA Node20/24 engine and dispatcher contracts are not actual clean-clone B adapter rehearsals.",
+    "Base advances or ref/PR conflicts require reconciliation and root decision, not force-push or gate changes."
+  ],
+  "performed": [
+    "Read immutable AGENTS and workflows/adapter source",
+    "Read GitHub production/proposed-ref/PR metadata",
+    "Nonwriting raw Git hash-object verification",
+    "Read local status/config/ref syntax",
+    "Wrote this external evidence only"
+  ],
+  "not_performed": [
+    "No worktree/ref/index/commit/Git-object mutation",
+    "No tests/build/CI rerun/dispatch",
+    "No B or PR created",
+    "No app/guard/lease/provider/financial/deployment action"
+  ],
+  "next_safe_action": "Wait for root acceptance of final source archive/independent review and explicit construction authorization."
+}

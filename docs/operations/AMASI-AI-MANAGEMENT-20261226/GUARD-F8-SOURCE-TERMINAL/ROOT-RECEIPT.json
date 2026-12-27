@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-27T15:34:11.263183+00:00",
+  "state": "ALL9_ORIGINAL_SOURCE_WORKFLOWS_SUCCESS;INDEPENDENT_FINAL_INPUT_REVIEW_PENDING;NO_B_OR_PUBLISH",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "PR": 2588,
+  "original_CI": {
+    "workflows_success": 9,
+    "attempt": 1,
+    "checks_success": 19,
+    "checks_original_conditional_skip": 6,
+    "required4_success": true,
+    "all_terminal": true,
+    "reruns": false
+  },
+  "native_affected_test_evidence": "Original Readiness Linux CPython3.11.18 x64; five whole modules including affected31-method module;163 tests5.207s/OK/zero skips. Root has the complete byte-authenticated original native log. No per-node XML or independent root test execution is claimed.",
+  "source_qualification": "Candidate source Git records, source preservation and native build metadata are authenticated. Full ancillary CI collector archives remain in progress, separately qualified and not claimed as read here.",
+  "archive_authentication": [
+    {
+      "name": "root_terminal",
+      "members": 7,
+      "bytes": 240975,
+      "manifest_sha256": "fb965579c57553466bd2af71861c305ac2e383e2aeeaef7f71236261bb870d94"
+    },
+    {
+      "name": "B_preflight",
+      "members": 7,
+      "bytes": 61316,
+      "manifest_sha256": "4f9ae72a0ec78d48faf4db3bc3df1831a9ee19c8edda18e9032ab1ea4999f575"
+    }
+  ],
+  "durable_raw_archive": {
+    "file": "terminal-source-and-B-preflight-inputs.zip",
+    "bytes": 36827,
+    "sha256": "b28319ed350cd835247fb38f23f8095c165b8a01f9132652d0ad2973b8d215f8",
+    "members": 16,
+    "CRC": "PASS"
+  },
+  "root_preflight_review": "Read full report and authenticated all7 members. SourceA/baseM/candidate0c3/RG4d4 and future ordinary intent-only B contract match. Initial root reader used wrong manifest key files; corrected to actual members on the same frozen bytes; no source, test or evidence changed.",
+  "proposed_B_branch": "codex/amasi-py311-cache-validator-release-20261227",
+  "B_created": false,
+  "publication_authorized_for_new_version": false,
+  "own_lease_or_publish": false,
+  "production_changed_by_this_checkpoint": false,
+  "next": "Finish independent final input review; accept exact source inputs for intent-only B creation only, then fresh B CI with actual Host20/24 clean-clone adapter rehearsals, independent B review and one exact publication approval. Code recovery/live guard/build/verify3/tool acceptance remain required."
+}

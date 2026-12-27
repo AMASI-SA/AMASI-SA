@@ -1,0 +1,112 @@
+{
+  "recorded_utc": "2026-12-27T15:29:36.036989+00:00",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "source_PR": 2588,
+  "original_workflow_runs": [
+    {
+      "id": 52126243052,
+      "name": "G47 Focused Integration",
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126242963,
+      "name": "CodeQL",
+      "path": ".github/workflows/codeql.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126242966,
+      "name": "Operational Stock Eligibility",
+      "path": ".github/workflows/operational-stock-eligibility.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126242983,
+      "name": "Snapchat Settings Management V2",
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126242996,
+      "name": "Snapchat Direct Active Publication",
+      "path": ".github/workflows/snapchat-campaign-publication.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126243118,
+      "name": "Qoyod Payment Freshness",
+      "path": ".github/workflows/qoyod-payment-freshness.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126242974,
+      "name": "Mezan Release Readiness",
+      "path": ".github/workflows/mezan-production-release.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126243040,
+      "name": "Security Gate",
+      "path": ".github/workflows/security-gate.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52126243048,
+      "name": "Operational Balance Web",
+      "path": ".github/workflows/operational-balance-web.yml",
+      "event": "pull_request",
+      "head_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "checks": {
+    "success": 19,
+    "skipped": 6
+  },
+  "four_required_success": [
+    "Backend preflight",
+    "Backend security contracts",
+    "Frontend build",
+    "Frontend dependency and CSP checks"
+  ],
+  "native_affected_result": "163 tests/5.207s/OK; Linux CPython3.11.18x64; complete5module command including31method affected module; no per-node XML",
+  "source_A_Host_contracts": "Engine/dispatcher20+24 only; clean-clone adapter rehearsal conditionalSKIP. Actual B rehearsals remain required.",
+  "scope": "Fresh original API snapshots plus byte-authenticated affected original native log. Full ancillary collector archives and independent final review remain separate. No CI rerun, source/Git/production writes or B creation.",
+  "acquisition": "mcp GitHub fetch returned API content persisted as UTF-8 JSON; no claim of raw HTTP response-byte identity."
+}
