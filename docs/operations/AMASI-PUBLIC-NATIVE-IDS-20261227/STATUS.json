@@ -1,104 +1,86 @@
 {
   "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
-  "status": "LOCAL_VERIFIED_256P_PENDING_DRAFT_PR_FRESH_CI",
-  "recorded_utc": "2026-12-27T20:43:42.661689+00:00",
-  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
-  "branch": "codex/amasi-public-native-ids-20261227",
-  "worktree_index_complete": true,
-  "native_local_RED": {
-    "cases": 3,
-    "expected_failures": 3,
-    "errors": 0,
-    "skips": 0,
-    "cause": "Phone redaction changes bound opaque native IDs in plan, memory and schedule serializers.",
-    "known_synthetic_fixture_only": true,
-    "original_sanitizer_and_key_generator_unmodified": true
-  },
-  "implementation_scope": [
-    "backend/mezan_ai_team_plans.py",
-    "backend/mezan_mcp/ai_team.py",
-    "existing relevant test files"
-  ],
-  "RED_zip_sha256": "8d10497f3c2b484993cff1904c5efe1488db9774b06e23bf126b11d5b3bf6dda",
-  "next": "Commit local verified evidence/docs without changing four tested blobs; create Draft PR and collect fresh original CI and independent delta review before readiness claim.",
-  "production_changed": false,
-  "merge_intent_lease_paid_provider_liveconfig_actions": false,
-  "RED_commit": "ea8499176ef76863b5d0d89189bd81e4623db1d8",
-  "core_GREEN": {
-    "cases": 3,
-    "passed": 3,
-    "skipped": 0,
-    "actual_lookup_activation_and_restart": true
-  },
-  "GREEN_zip_sha256": "e3cb30dd15a4e3127fe76710d55bf6c3e70154be8a245379beb179089f0cec8b",
-  "canonical_ledger": {
-    "issue1006": "GitHub2500-comment cap403 preserved",
-    "project_ledger": 2563
-  },
-  "target_GREEN": {
-    "cases": 64,
-    "passed": 64,
-    "errors": 0,
-    "skips": 0,
-    "post_restore_caps": [
-      "plan32KiB",
-      "memory256KiB",
-      "schedules256KiB"
-    ],
-    "first_save_idempotent_replay_then_get_search_after_fresh_client": true,
-    "no_extra_native_queries_or_scopes_added": true
-  },
-  "GREEN02_zip_sha256": "392686dcef609bf50f87a9ed6e76655f5b85cf634aa57069925fe5fa3b48337b",
-  "hardening": {
-    "stage": "HARDENED_WIP_PENDING_COMBINED_FRESH_NATIVE",
-    "earlier_native_affected": {
-      "cases": 247,
-      "passed": 184,
-      "scope_environment_failures": 63,
-      "first_failure_preserved": true
-    },
-    "immutable_scope_control_rerun": {
-      "cases": 63,
-      "passed": 63,
-      "source_policy_unchanged": true
-    },
-    "new_serializer_metadata_type_cases": {
-      "RED": 2,
-      "GREEN": 2
-    },
-    "native_BSON_and_key_shape_cases": {
-      "RED_cases": 7,
-      "RED_pass": 4,
-      "RED_expected_fail": 3,
-      "GREEN_pass": 7
-    },
-    "known_existing_native_key_vector_only": true,
-    "scope": "Two serializers and original appropriate tests only; nativeBSON Int64 integer revisions supported, bool rejected; Code string subclass IDs not exempt.",
-    "next": "Run all affected suites together after these typed-serialization corrections; then immutable final source,DraftPR,freshCI.",
-    "current_owner_impact_unverified": true
-  },
-  "HARDENED_zip_sha256": "25570ba9372a25ab74683d622eec2d04cbf7515fc457aefd9b361bf7364c9687",
-  "tested_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
-  "local_freeze": {
-    "tested_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
-    "archive": "AFFECTED-02.zip",
-    "bytes": 158762,
-    "sha256": "721fb8a2a407efb3f6053451b9c29f77a6747a2958dac02aa0a1b01e8ac564a6",
-    "members": 84,
-    "CRC_all_OK": true,
-    "all_listed_member_lengths_hashes_OK": true,
-    "report_sha256": "03b71fd3741edb64ead2e9c4fb58cabca5131fab340f46397eac7fb037f6ca1c",
-    "manifest_sha256": "20d6b9ba4de06fb53546f07dd8955f249d32328e68820055e9eb2798a85147d9",
-    "matrix_sha256": "02fe86e7f8727427020732abbdb7edaa99322634651af64cb5ce7d1970367a4c",
-    "source_proof_sha256": "bdcf520c0eb9092f849f4b43d493b82654b3858bd5e3cf3648dc21b9933bb763"
-  },
-  "local_all_affected": {
+  "status": "F01_FUNCTIONAL_SOURCE_INPUT_VERIFIED_RELEASE_CI_BLOCKED",
+  "source_branch": "codex/amasi-public-native-ids-20261227",
+  "source_A": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "tested_code_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2597",
+  "draft": true,
+  "local_affected": {
+    "command_receipt": "AFFECTED-02-START.json within AFFECTED-02.zip",
     "exit": 0,
     "cases": 256,
     "passed": 256,
     "failures": 0,
     "errors": 0,
     "skips": 0,
-    "source_stable": true
-  }
+    "source_hashes_stable": true,
+    "owned_UUID_replica_stopped": true,
+    "not_native_GitHub_CI": true
+  },
+  "native_F01_CI": {
+    "head_A": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "exact_checkout_A_for_native_contract_job": true,
+    "workflow_run": 52169589883,
+    "two_modified_test_files": {
+      "cases": 74,
+      "passed": 74,
+      "skips": 0,
+      "plans": 17,
+      "ai_team": 57
+    },
+    "whole_contract_suite": {
+      "cases": 1088,
+      "passed": 1088,
+      "skips": 0
+    },
+    "other_contract_XMLs": {
+      "fees": 33,
+      "owner_navigation": 20,
+      "native_inventory": 93
+    },
+    "workflow_conclusions": {
+      "success": 11,
+      "failure": 1
+    },
+    "required_check_conclusions": {
+      "SUCCESS": 3,
+      "FAILURE": 1
+    },
+    "attempts": 1,
+    "no_rerun": true,
+    "details": "CI-SUMMARY.json"
+  },
+  "release_readiness": "BLOCKED by current-base ancestry;3 required successes and1 failure retained. No rerun.",
+  "independent_new_delta_review": {
+    "verdict": "QUALIFIED_PASS_F01_TYPED_NATIVE_ID_SOURCE_DELTA",
+    "reviewed_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+    "four_33ca_blobs_equal_reviewed_source": true,
+    "independent_native_UUID_cases": 84,
+    "passed": 84,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "native_seconds": 24.38,
+    "evidence_commit": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
+    "report_sha256": "66d057f600c3064f8293fe3aea5599080320de5e4f0d5af2bfcb7563eacf6063",
+    "manifest_sha256": "0e573698ff2990cdce064cc434d17d0ab8981a0e800da2d541f736b88306fbb1",
+    "report_URL": "https://github.com/AMASI-SA/AMASI-SA/blob/5460aa7cef8c350954fb60c841eea1fffda39ac0/docs/operations/AMASI-PUBLIC-NATIVE-IDS-REVIEW-20261227/9BB/REPORT-9BB.json",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8130552642",
+    "limits": "Independent Windows/native UUID source-only review; no LinuxCI/current-base/integration/publish acceptance claimed by reviewer."
+  },
+  "evidence_branch": "codex/amasi-public-native-ids-evidence-20261227-33ca",
+  "final_documents": [
+    "FINAL-REPORT.json",
+    "FINAL-REQUIREMENT-MATRIX.json",
+    "CI-SUMMARY.json",
+    "FINAL-MANIFEST.json",
+    "FINAL-CI.zip",
+    "FINAL-FREEZE.json"
+  ],
+  "canonical_project_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8130287723",
+  "issue1006": "GitHub comment-count hard limit403 retained",
+  "production_changed": false,
+  "merge_intent_lease_paid_provider_liveconfig_actions": false,
+  "next_safe_action": "Read exact frozen source, final evidence and preserved independent delta acceptance; integrate four F01 blobs into root-authorized current-base candidate with fresh evidence. Do not merge/publish/activate from this Draft."
 }

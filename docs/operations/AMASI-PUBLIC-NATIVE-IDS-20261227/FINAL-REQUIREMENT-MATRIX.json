@@ -1,0 +1,117 @@
+{
+  "task": "F01_PUBLIC_NATIVE_IDS",
+  "source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "scope": "local native Mongo plus pure controls; not GitHub CI or current-owner/live evidence",
+  "rows": [
+    {
+      "id": "F01-PLAN",
+      "requirement": "Plan identity and schedule entries are native owner-bound lookup keys.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_public_native_id_roundtrip_plan_activation_after_restart",
+        "test_public_plan_does_not_restore_unbound_native_identifiers"
+      ],
+      "implementation": "_public restores plan only when owner/native _id/record_kind and _plan_id(owner) agree; schedule only when native id/kind matches original template."
+    },
+    {
+      "id": "F01-MEMORY",
+      "requirement": "Memory first save/replay/get/search survives a new Motor client.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_public_native_id_roundtrip_memory_lookup_after_restart",
+        "test_saved_memory_first_save_replay_get_search_after_restart",
+        "test_owner_instruction_first_save_replay_lookup_after_restart"
+      ],
+      "implementation": "Existing projections pass _id and user_id internally; serializers omit private fields and restore only record_id. Existing query/tenant scopes unchanged."
+    },
+    {
+      "id": "F01-SCHEDULE",
+      "requirement": "Public schedule identity supports real signed owner activation after a new client.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_public_native_id_roundtrip_schedule_activation_after_restart",
+        "test_owner_overview_native_schedule_key_supports_actual_activation"
+      ],
+      "implementation": "Both native BSON int32/int64 revisions exercise JSON gateway serialization and real activation; no tasks queued by exposure."
+    },
+    {
+      "id": "F01-PROVENANCE",
+      "requirement": "Malformed, foreign, unbound and non-native IDs remain normally sanitized.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_public_memory_identifier_requires_typed_native_owner_binding",
+        "test_public_schedule_identifier_requires_typed_native_owner_binding",
+        "test_public_native_memory_foreign_lookup_stays_tenant_bound"
+      ],
+      "implementation": "Exact native str/private str/lowercase64hex, owner and valid schema required. BSON Code excluded; bool/nonpositive revisions excluded; unhashable metadata fails closed."
+    },
+    {
+      "id": "F01-PRIVACY",
+      "requirement": "Free text, nested context, supersedes and other secretlike fields remain redacted.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_public_native_id_roundtrip_memory_lookup_after_restart",
+        "test_public_native_id_roundtrip_schedule_activation_after_restart",
+        "test_public_plan_does_not_restore_unbound_native_identifiers"
+      ],
+      "implementation": "Restoration is limited to required typed lookup slots after normal sanitation; no generic sanitizer or safe_result policy modification."
+    },
+    {
+      "id": "F01-CAPS",
+      "requirement": "Post-restore payloads obey plan32KiB and MCP256KiB limits.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_public_plan_final_capacity_after_native_identifier_restoration",
+        "test_native_memory_and_schedule_envelope_capacity_after_restoration"
+      ],
+      "implementation": "Exact boundary passes and plus one byte rejects. Final plan check added; final MCP cap unchanged."
+    },
+    {
+      "id": "F01-AUTHORITY",
+      "requirement": "Display identity confers no owner, scope or execution authority.",
+      "status": "PASS_LOCAL_AND_ORIGINAL_NATIVE_CI",
+      "evidence": [
+        "test_agents_cannot_promote_owner_instructions_or_native_facts",
+        "test_scope_required_before_memory_write",
+        "test_signed_owner_routes_activate_schedules_and_staff_cannot",
+        "test_plan_routes_require_actual_owner_and_reject_arbitrary_activation_fields"
+      ],
+      "implementation": "All original gates, separate worker flag, owner activation, routes and task public serializer are unchanged."
+    },
+    {
+      "id": "F01-SCOPE",
+      "requirement": "Only two public serializer modules and original appropriate tests change.",
+      "status": "PASS_LOCAL_STATIC",
+      "evidence": [
+        "LOCAL-SOURCE-PROOF.json"
+      ],
+      "implementation": "Full tree and AST/source boundary proof; all other existing records including release intent unchanged."
+    }
+  ],
+  "final_source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "native_CI": {
+    "workflow_run": 52169589883,
+    "exact_source_checkout": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "two_modified_test_file_cases": 74,
+    "passed": 74,
+    "skips": 0,
+    "whole_native_contract_suite": 1088,
+    "limit": "Whole1088 total is not1088 F01 cases. Both modified source test files executed all74 matching local cases."
+  },
+  "release_readiness": "BLOCKED:3 required successes plus1 ancestry/source-base failure; Independent9bb source delta qualified pass; current-base integration/publish acceptance remains outside that verdict.",
+  "additional_cross_interpreter_proof": {
+    "cases": 1,
+    "passed": 1,
+    "errors": 0,
+    "skips": 0,
+    "two_sequential_exited_interpreters": true,
+    "proof": "PROCESS-RESTART-01-PROOF.json",
+    "results": "PROCESS-RESTART-01-RESULT.json",
+    "scope": "Exact public keys emitted before the writer interpreter exited were consumed by a fresh reader interpreter against the same owned persistent UUID Mongo database; memory get/save-replay/owner-instruction replay/search, plan selection+activation+replay and schedule pause pass.",
+    "private_fixture_only": true,
+    "original_release_identity_fixture_seam_disclosed": true,
+    "not_deployed_service_restart_or_current_owner_evidence": true,
+    "source_or_original_test_files_changed": false,
+    "not_part_of_Linux_native_CI74_or_independent84_denominators": true
+  }
+}

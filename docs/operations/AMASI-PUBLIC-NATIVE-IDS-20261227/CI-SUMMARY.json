@@ -1,0 +1,1193 @@
+{
+  "source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "source_branch": "codex/amasi-public-native-ids-20261227",
+  "assigned_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "PR": 2597,
+  "PR_base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "original_workflow_runs": [
+    {
+      "id": 52169589736,
+      "name": "Snapchat MCP native management",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589789,
+      "name": "Mezan Release Readiness",
+      "status": "completed",
+      "conclusion": "failure",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589751,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589787,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589817,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589739,
+      "name": "Mezan MCP Gateway security tests",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589756,
+      "name": "Security Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589808,
+      "name": "G47 Focused Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589883,
+      "name": "AMASI AI management contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589742,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589791,
+      "name": "Operational Stock Eligibility",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    },
+    {
+      "id": 52169589731,
+      "name": "Operational Balance Web",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "head_branch": "codex/amasi-public-native-ids-20261227",
+      "event": "pull_request"
+    }
+  ],
+  "workflow_conclusions": {
+    "success": 11,
+    "failure": 1
+  },
+  "required_checks": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52169589756/job/161321325447",
+      "name": "Frontend dependency and CSP checks",
+      "state": "SUCCESS",
+      "workflow": "Security Gate"
+    },
+    {
+      "bucket": "fail",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52169589789/job/161321325106",
+      "name": "Frontend build",
+      "state": "FAILURE",
+      "workflow": "Mezan Production Release"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52169589756/job/161321325162",
+      "name": "Backend security contracts",
+      "state": "SUCCESS",
+      "workflow": "Security Gate"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52169589789/job/161321325532",
+      "name": "Backend preflight",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release"
+    }
+  ],
+  "required_check_conclusions": {
+    "SUCCESS": 3,
+    "FAILURE": 1
+  },
+  "original_run_attempts_all_one": true,
+  "manual_rerun": false,
+  "job_count": 30,
+  "executed_jobs": 24,
+  "skipped_jobs": [
+    {
+      "job_id": 161321751913,
+      "name": "Backend settings and zero-write regressions"
+    },
+    {
+      "job_id": 161321752413,
+      "name": "Frontend Snapchat settings tests and build"
+    },
+    {
+      "job_id": 161321703216,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
+    },
+    {
+      "job_id": 161321704082,
+      "name": "Emergent manual redeploy required"
+    },
+    {
+      "job_id": 161321469468,
+      "name": "Publication backend and existing write guards"
+    },
+    {
+      "job_id": 161321469805,
+      "name": "Publication frontend and existing media flow"
+    }
+  ],
+  "actual_checkout_bindings": [
+    {
+      "job_id": 161321324854,
+      "name": "Canonical worker excludes operational balance jobs",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 109394,
+      "log_sha256": "ff668d50cfb0ff4baa4953383603c00c869068df6f7de509bb5ec63497c17f06"
+    },
+    {
+      "job_id": 161321325238,
+      "name": "Operational Balance Frontend",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 47334,
+      "log_sha256": "53e8c8255be075bb7a5fc32214ec3b448262a78eea401ecb44dacdeeeaad2d88"
+    },
+    {
+      "job_id": 161321325314,
+      "name": "Operational Balance Backend",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 108245,
+      "log_sha256": "5f5afd7ff638d0ff29fca0a39b71ebbaebd680115729423a50ccf1c1e2baea8a"
+    },
+    {
+      "job_id": 161321325350,
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 100093,
+      "log_sha256": "e6eb3cc28b61e1c7752ab23bdf32d8a73e6882b35ba5b76a26a6a13d8e90f8ef"
+    },
+    {
+      "job_id": 161321324567,
+      "name": "backend",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 41843,
+      "log_sha256": "89f568693406162ffea8436b3429d1eb22718a41b6c2e2e1d64e28cb35f365ae"
+    },
+    {
+      "job_id": 161321324912,
+      "name": "frontend",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 26940,
+      "log_sha256": "47dce0502151bbc6c7480edcaa63057d6a06d29420db666283eae69b6188c997"
+    },
+    {
+      "job_id": 161321324420,
+      "name": "read-only-boundary",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 28244,
+      "log_sha256": "f81d6bdb190c78904f34df75208c4483e20f4f44bfedba8e721496b02bae895a"
+    },
+    {
+      "job_id": 161321324871,
+      "name": "google-read-write-boundary",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 3060943,
+      "log_sha256": "ae619a995c589d513fe7aaa1a26009bf12688b5756e91bf61cd2e0f8c9cd7186"
+    },
+    {
+      "job_id": 161321325045,
+      "name": "products-boundary",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 33504,
+      "log_sha256": "69d18053d3e7f437303bb313b1ab7f6fae41d4ed92c742c5ed58924f73c51de8"
+    },
+    {
+      "job_id": 161321324880,
+      "name": "CodeQL (python)",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 938960,
+      "log_sha256": "422770009e49638c1b32d66153834a8a63156d2a1cf4b2f6453f7e8c9fcc4414"
+    },
+    {
+      "job_id": 161321325013,
+      "name": "CodeQL (javascript-typescript)",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 792058,
+      "log_sha256": "d833744c288e43c4dccd974f6e831d080e4a807221a56f3b2e9b004d7a4b00f7"
+    },
+    {
+      "job_id": 161321324198,
+      "name": "backend-unit",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 21402,
+      "log_sha256": "b50aa00b6c62515efa8deead254ff1afbaf9f6f6a50c7b7086da450cbf32ad56"
+    },
+    {
+      "job_id": 161321325162,
+      "name": "Backend security contracts",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 110537,
+      "log_sha256": "9c15d470b582374aa858d68cb167fc3a03f043b175fbd5696af1c9fb2a9369e0"
+    },
+    {
+      "job_id": 161321325447,
+      "name": "Frontend dependency and CSP checks",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 872689,
+      "log_sha256": "c645fe8b7b5c509ec4ce632c676a8ab00aade57438d7986cd22c1989934ffc39"
+    },
+    {
+      "job_id": 161321326175,
+      "name": "Fail-closed settings and multi-account scope guard",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 514927,
+      "log_sha256": "abd0c100657f64d187be6f5e55936179d8c95d53cb3d527fadcc04a6ce02274a"
+    },
+    {
+      "job_id": 161321325106,
+      "name": "Frontend build",
+      "conclusion": "failure",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 539911,
+      "log_sha256": "ce577368059f5c7b8c26af176a1486fc11fd3765f56eb286620562c8ced34cd1"
+    },
+    {
+      "job_id": 161321325457,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 17978,
+      "log_sha256": "da67f6c3ec30608754b05c5cea28025840a318e217065af8f8b5f41283a1dc50"
+    },
+    {
+      "job_id": 161321325532,
+      "name": "Backend preflight",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 16815,
+      "log_sha256": "5700fc9ebcb8f340a136afb878acf471c0eab9e294c44bee7c30a834c712bf65"
+    },
+    {
+      "job_id": 161321325554,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 20223,
+      "log_sha256": "37399ca5f7fa255071507f0504de92d5fe2829ba31a65c51d74e4449f096a476"
+    },
+    {
+      "job_id": 161321325564,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 65418,
+      "log_sha256": "95214a403f47a5b8cdfcb67a392c7c66e134318f29d9e0eac7277c293137f2d9"
+    },
+    {
+      "job_id": 161321325568,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 91379,
+      "log_sha256": "722210f8669575c6f6a773d3e9b4c8372ce112ec0d902204d59f7e877b5f208d"
+    },
+    {
+      "job_id": 161321325733,
+      "name": "G47 purchase and receiving UI tests and build",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 86119,
+      "log_sha256": "e3dd9a123afb0f53e25a3f7957d35a926301c8ccb748623c078ebff7ca900904"
+    },
+    {
+      "job_id": 161321325438,
+      "name": "scope",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "cfae0800bd626dd7963f0c48486d7b8110327ad6"
+      ],
+      "binding": "PR_test_merge_with_exact_4_F01_blobs",
+      "log_bytes": 487612,
+      "log_sha256": "6b11901477fb6f65e8a6fc4b3ff4acc397f3835a08adf75051f416316d5fe094"
+    },
+    {
+      "job_id": 161321324866,
+      "name": "native-contracts",
+      "conclusion": "success",
+      "metadata_head_sha": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "actual_checkouts": [
+        "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+      ],
+      "binding": "direct_candidate_A",
+      "log_bytes": 61576,
+      "log_sha256": "279e496d9f5a31f6d087fab533a14f5208b740638b6be3dee0d7fd1b42a9f71e"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18000530107,
+      "name": "simple-balances-browser-results",
+      "bytes": 1200653,
+      "sha256": "726aba704e8e98e1d30cc06ddfe1eee78baaea70c2a96ec473dd0aa7f8546194",
+      "members": 16,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": []
+    },
+    {
+      "id": 18000424600,
+      "name": "operational-backend-results",
+      "bytes": 177144,
+      "sha256": "b00faac29919fe9a4da512ee7f432b390a01de7732a5a84d1ab5286752fa8ec4",
+      "members": 6,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "operational-backend.xml",
+          "sha256": "b0a1f25c93d2be153b448e38b9adedeac9797960f3127090ff49bd770729a6dd",
+          "cases": 9641,
+          "passed": 9641,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "operational-demand-read.xml",
+          "sha256": "a4f029ae74bb2018b5ef064772550fbc7a9bdb88bc4a69743a0ed98d65c4e399",
+          "cases": 115,
+          "passed": 115,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 17999966468,
+      "name": "operational-frontend-results",
+      "bytes": 64827,
+      "sha256": "5e493f9d06dbca64cd7a415c4a7a017a054b2fc4d1de5e54b54ea837a5c4cb82",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": []
+    },
+    {
+      "id": 17999826695,
+      "name": "operational-worker-results",
+      "bytes": 748,
+      "sha256": "59dd3028f2bdafc55021a978335fb57d80e61812290d2389f006fea0d7e63ec6",
+      "members": 2,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "operational-worker.xml",
+          "sha256": "d198736a567c0369a76050cb5f4e45b93e4792a26ef1d87f4437d5bda6febe4b",
+          "cases": 4,
+          "passed": 4,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 17999808403,
+      "name": "operational-balances-browser-results",
+      "bytes": 752709,
+      "sha256": "e0245b8d6ba835a6b0df5af29d205200906391ed08d9602104dbd021e321221a",
+      "members": 12,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": []
+    },
+    {
+      "id": 17999174307,
+      "name": "inventory-purchase-browser-results",
+      "bytes": 1305332,
+      "sha256": "114c49b44c23dfec833c45f1365020e59e33ecce1e5ad78ace6012a549234848",
+      "members": 12,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": []
+    },
+    {
+      "id": 18000315943,
+      "name": "qoyod-payment-freshness-log",
+      "bytes": 595,
+      "sha256": "ae8a52b40ad8e3f4dec14f60f7aff4fb355c9d54fce69d820725bea9f9ca02e7",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": []
+    },
+    {
+      "id": 18000307333,
+      "name": "eligibility-backend-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 132753,
+      "sha256": "592fb43da866a27caa2d4b24432b2f1c5237aa5a74e6a4108cff11c76d0a8c61",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "eligibility-backend.xml",
+          "sha256": "2862f0f73bc39b3035b98ba7b68f18f42a49d387b186d1fe7f132065cf465fbf",
+          "cases": 7794,
+          "passed": 7794,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 18000795007,
+      "name": "native-inventory-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 2182,
+      "sha256": "6a3987baa646e5c978c0b6481cadd26b19ec0e3521a5e55bbc8a84e1f8dc7531",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "native-inventory.xml",
+          "sha256": "aa428f757f878dc287f2dfdbbfea8bf890026505c653cb3144605f4096490427",
+          "cases": 68,
+          "passed": 68,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 18000725478,
+      "name": "supplier-bundle-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 2410,
+      "sha256": "369e7c1e02fdb7dd8ed9f8d129c8d2d082a0fad60b8bc6a024f7fda976fddee7",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "supplier-bundle.xml",
+          "sha256": "f048b87d5f877c39d741510ce598427f978c4d8b0002c225abc93e8685430ee9",
+          "cases": 120,
+          "passed": 120,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 18000327119,
+      "name": "g47-backend-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 8633,
+      "sha256": "38f0c93379f8dc74b8884a9409eff78d103d27f0a527abb5a54fe7ef6ee351e8",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "g47-backend.xml",
+          "sha256": "87358aa4f23e256b0b5a4710feb72031ef5e57225467a718f122d59fe910f18e",
+          "cases": 359,
+          "passed": 359,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 18000186727,
+      "name": "g47-frontend-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 8280,
+      "sha256": "d9e3bff88b76ec66289e25aa63b0c541ed6286555b68c32858e016cc7b10f163",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": []
+    },
+    {
+      "id": 18000037082,
+      "name": "g47-order-cost-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 9987,
+      "sha256": "a3405ebe5b9b690640f7bf58f289a1764dd1aeab0dabf2b554ebc6412af2114e",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "g47-order-cost.xml",
+          "sha256": "c563ab7be2f06d3819ada78af9eeb61a93979f18f7b47380be0a2771af21007b",
+          "cases": 436,
+          "passed": 436,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 17998999609,
+      "name": "salla-products-projection-33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+      "bytes": 6725,
+      "sha256": "dd257f8cfc9ca241cdb85aaa36f28c047ef0beb300de1589a1136a3c06ac0018",
+      "members": 1,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "salla-products-projection.xml",
+          "sha256": "f6f59c3cf5cf44cb4a2b723a332cfd33d10cf20128c4be72ba1bd23088ebd20c",
+          "cases": 291,
+          "passed": 291,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "id": 17999782252,
+      "name": "amasi-ai-native-contracts",
+      "bytes": 25420,
+      "sha256": "5246e296826f018ba852003daf09a1f32657e0f24a9593069d3a5ae1766a104c",
+      "members": 4,
+      "CRC_and_each_member_length_hash_OK": true,
+      "junit": [
+        {
+          "path": "amasi-ai-contracts.xml",
+          "sha256": "88dd5a0d86eacc5992df11304f7e34e37b9cc9fbe568da700a7097aac4f7d928",
+          "cases": 1088,
+          "passed": 1088,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "amasi-fee-contracts.xml",
+          "sha256": "1ddd00e0a97782c2af7d074cccd6cd5955e0d75825170848a2bca098df5109d7",
+          "cases": 33,
+          "passed": 33,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "amasi-owner-navigation.xml",
+          "sha256": "eb760adbcaa9a325f9ab1a787545b665b3f7dfb7aae9beb9edd2e67ad045d185",
+          "cases": 20,
+          "passed": 20,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "amasi-native-inventory.xml",
+          "sha256": "1473704a737548ba459902cf615b711d91b71648ea62134002cc5d404f90a36e",
+          "cases": 93,
+          "passed": 93,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ]
+    }
+  ],
+  "focused_F01_cohort": {
+    "source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "original_workflow_run": 52169589883,
+    "artifact_id": 17999782252,
+    "artifact_sha256": "5246e296826f018ba852003daf09a1f32657e0f24a9593069d3a5ae1766a104c",
+    "junit_member": "amasi-ai-contracts.xml",
+    "junit_member_sha256": "88dd5a0d86eacc5992df11304f7e34e37b9cc9fbe568da700a7097aac4f7d928",
+    "whole_native_contract_cases": 1088,
+    "whole_native_contract_passed": 1088,
+    "focused_two_target_file_cases": 74,
+    "focused_source_cases_exactly_match_local_affected_source_file_case_IDs": true,
+    "local_classname_shape": "Local pytest importlib JUnit classname is empty; mapped each unique exact function name to the frozen source AST. CI provides normal module classname.",
+    "counts_by_module": {
+      "test_mezan_ai_team_plans": 17,
+      "test_mezan_mcp_ai_team": 57
+    },
+    "focused_case_IDs": [
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_concurrent_event_checks_and_long_restart_do_not_backfill_old_executions",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_event_crash_replay_uses_native_task_once_and_keeps_later_source_change",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_exact_native_parameters_are_revalidated_and_task_context_survives_later_review",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_exact_selection_activation_is_atomic_and_retries_do_not_reactivate",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_operational_event_catch_up_is_coalesced_and_never_runs_for_unapproved_plans",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_plan_routes_require_actual_owner_and_reject_arbitrary_activation_fields",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_preparation_persists_only_seven_supported_pending_schedules_and_is_idempotent",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_public_native_id_roundtrip_plan_activation_after_restart",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_public_plan_does_not_restore_unbound_native_identifiers[foreign]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_public_plan_does_not_restore_unbound_native_identifiers[invalid_revision]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_public_plan_does_not_restore_unbound_native_identifiers[missing]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_public_plan_does_not_restore_unbound_native_identifiers[wrong_kind]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_public_plan_final_capacity_after_native_identifier_restoration",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_restart_and_repeated_due_checks_preserve_existing_native_task_identity",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_runtime_stop_policy_and_stale_revision_block_activation_without_partial_changes",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_target_changes_require_a_new_review_and_do_not_rewrite_running_context",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_ai_team_plans",
+        "case": "test_tenant_scope_and_stored_owner_revocation_block_all_plan_mutations",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_agents_cannot_promote_owner_instructions_or_native_facts",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_explicit_report_window_is_persisted_without_changing_legacy_task_requests",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_invalid_operator_filters_and_oversized_pages_are_rejected",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_memory_save_is_idempotent_safe_and_never_approved_authority",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_memory_get-record_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_schedules-schedule_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_owner_instruction_first_save_replay_lookup_after_restart",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_owner_instructions_remain_separate_from_agent_replacement_suggestions",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_owner_overview_native_schedule_key_supports_actual_activation",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_value]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[foreign_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[long]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_native_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_record_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[non_hex]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[non_string]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[secret_text]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[short]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[unbound_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[unknown_record_type]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[uppercase]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_memory_identifier_requires_typed_native_owner_binding[valid]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_native_id_roundtrip_memory_lookup_after_restart",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_native_id_roundtrip_schedule_activation_after_restart[False]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_native_id_roundtrip_schedule_activation_after_restart[True]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_native_memory_foreign_lookup_stays_tenant_bound",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[boolean_revision]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_value]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[foreign_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[long]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_native_id]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_hex]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_kind]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_state]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[short]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[unbound_owner]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_kind]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_state]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[uppercase]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[valid]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_public_schedule_identifier_requires_typed_native_owner_binding[zero_revision]",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_read_native_histories_without_creating_parallel_decision_or_execution_rows",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_saved_memory_first_save_replay_get_search_after_restart",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_scope_required_before_memory_write",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_signed_owner_routes_activate_schedules_and_staff_cannot",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_task_enqueue_cannot_request_paid_analysis_or_provider_execute",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_tenant_get_and_literal_search_never_show_other_owner",
+        "pass": true
+      },
+      {
+        "module": "test_mezan_mcp_ai_team",
+        "case": "test_write_tools_are_opt_in_and_scope_annotated",
+        "pass": true
+      }
+    ],
+    "cohort_limit": "Focused matches prove the original two modified files executed without skips.1088 is broader native suite total, not1088 F01 cases or a live-owner claim."
+  },
+  "PR_merge_source_identity": {
+    "candidate_A": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "PR_test_merge": "cfae0800bd626dd7963f0c48486d7b8110327ad6",
+    "merge_parents": [
+      "a373cd90900d804b16808aeb08518ad7617d712c",
+      "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
+    ],
+    "test_merge_tree": "dc975064eeaa70418d9f8be4155da12542748fbd",
+    "current_PR_base": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "PR_base_advance_since_assigned_base_changes": [
+      "backend/supplier_invoice_reporting_costs.py",
+      "backend/tests/test_supplier_invoice_reporting_costs.py",
+      "release/release-intent-v5.json"
+    ],
+    "overlap_with_four_F01_source_tests": false,
+    "merge_four_F01_source_test_blobs_identical_to_A_and_locally_tested_9bb": [
+      {
+        "path": "backend/mezan_ai_team_plans.py",
+        "merge_Git_blob": "c83a173241e286ae57520f1370d46b7cd929d12f",
+        "source_Git_blob": "c83a173241e286ae57520f1370d46b7cd929d12f",
+        "canonical_sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5",
+        "bytes": 23266,
+        "identical": true
+      },
+      {
+        "path": "backend/mezan_mcp/ai_team.py",
+        "merge_Git_blob": "dfc5b00a8902bf3e30457010a7af395746b06949",
+        "source_Git_blob": "dfc5b00a8902bf3e30457010a7af395746b06949",
+        "canonical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+        "bytes": 27312,
+        "identical": true
+      },
+      {
+        "path": "backend/tests/test_mezan_ai_team_plans.py",
+        "merge_Git_blob": "4cb174cda5ba8691119ebff31cc031d76b75b7a5",
+        "source_Git_blob": "4cb174cda5ba8691119ebff31cc031d76b75b7a5",
+        "canonical_sha256": "72a75405c3f19868a47a2940fe6450d7a994463f209fb6bb6298b7f0e4d3c8fe",
+        "bytes": 21883,
+        "identical": true
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_team.py",
+        "merge_Git_blob": "2c8638fa5dc80528a638a564009ec972cd9b2a18",
+        "source_Git_blob": "2c8638fa5dc80528a638a564009ec972cd9b2a18",
+        "canonical_sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7",
+        "bytes": 30214,
+        "identical": true
+      }
+    ],
+    "note": "CI head_sha metadata is A. Some workflows check out A directly; others check out the immutable GitHub PR test-merge M. Neither is a publish or HostB proof."
+  },
+  "local_256P_is_separate_from_native_CI": true,
+  "all_CI_green": false
+}

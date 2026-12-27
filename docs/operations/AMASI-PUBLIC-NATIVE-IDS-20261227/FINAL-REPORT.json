@@ -1,0 +1,125 @@
+{
+  "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
+  "recorded_UTC": "2026-12-27T21:18:25.717879+00:00",
+  "recorded_Riyadh": "2026-12-28T00:18:25.750599+03:00",
+  "status": "F01_FUNCTIONAL_SOURCE_INPUT_VERIFIED_RELEASE_CI_BLOCKED",
+  "source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "tested_code_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "source_tree": "17310e828c28975393c04a19bce5518d276032d6",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2597",
+  "draft": true,
+  "source_frozen": true,
+  "implementation": "Restore only typed persisted owner-bound native public plan/memory/schedule lookup keys after ordinary privacy sanitation; no arbitrary text or context ID exemptions.",
+  "owned_existing_paths": [
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ai_team.py"
+  ],
+  "other_existing_paths_and_release_intent_unchanged_vs_assigned_base": true,
+  "fullindex_AST_gate_source_proof": "LOCAL-SOURCE-PROOF.json",
+  "local_result": {
+    "command_receipt": "AFFECTED-02-START.json within AFFECTED-02.zip",
+    "exit": 0,
+    "cases": 256,
+    "passed": 256,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_hashes_stable": true,
+    "owned_UUID_replica_stopped": true,
+    "not_native_GitHub_CI": true
+  },
+  "original_native_CI": {
+    "head_A": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "exact_checkout_A_for_native_contract_job": true,
+    "workflow_run": 52169589883,
+    "two_modified_test_files": {
+      "cases": 74,
+      "passed": 74,
+      "skips": 0,
+      "plans": 17,
+      "ai_team": 57
+    },
+    "whole_contract_suite": {
+      "cases": 1088,
+      "passed": 1088,
+      "skips": 0
+    },
+    "other_contract_XMLs": {
+      "fees": 33,
+      "owner_navigation": 20,
+      "native_inventory": 93
+    },
+    "workflow_conclusions": {
+      "success": 11,
+      "failure": 1
+    },
+    "required_check_conclusions": {
+      "SUCCESS": 3,
+      "FAILURE": 1
+    },
+    "attempts": 1,
+    "no_rerun": true,
+    "details": "CI-SUMMARY.json"
+  },
+  "material_blocker": {
+    "gate": "Frontend build",
+    "run": 52169589789,
+    "job": 161321325106,
+    "first_failure_log_sha256": "ce577368059f5c7b8c26af176a1486fc11fd3765f56eb286620562c8ced34cd1",
+    "observed": "Current PR base a373 is not ancestor of candidate33ca based on assigned8454. Candidate-A source-base validation refuses; inherited intent also mismatches the intentionally changed backend module.",
+    "response": "Preserved failure; no release intent, guard, workflow, source rebase, merge or rerun performed. Root must coordinate a fresh integrated candidate against the current production base.",
+    "not_four_required_successes": true
+  },
+  "independent_review": {
+    "immutable_6a03": "Separate reviewer detected unhashable schedule metadata, BSON Long revision and BSON Code identity issues on6a03; that frozen verdict remains retained.",
+    "writer_delta": "9bb added string/type guards, nonbool integer revision support and exact native string ID types with explicit TYPE/BSON RED/GREEN.33ca changes docs only since9bb.",
+    "new_source_independent_delta_review": {
+      "verdict": "QUALIFIED_PASS_F01_TYPED_NATIVE_ID_SOURCE_DELTA",
+      "reviewed_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+      "four_33ca_blobs_equal_reviewed_source": true,
+      "independent_native_UUID_cases": 84,
+      "passed": 84,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "native_seconds": 24.38,
+      "evidence_commit": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
+      "report_sha256": "66d057f600c3064f8293fe3aea5599080320de5e4f0d5af2bfcb7563eacf6063",
+      "manifest_sha256": "0e573698ff2990cdce064cc434d17d0ab8981a0e800da2d541f736b88306fbb1",
+      "report_URL": "https://github.com/AMASI-SA/AMASI-SA/blob/5460aa7cef8c350954fb60c841eea1fffda39ac0/docs/operations/AMASI-PUBLIC-NATIVE-IDS-REVIEW-20261227/9BB/REPORT-9BB.json",
+      "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8130552642",
+      "limits": "Independent Windows/native UUID source-only review; no LinuxCI/current-base/integration/publish acceptance claimed by reviewer."
+    }
+  },
+  "first_failure_history": "LOCAL-REPORT.json and nested AFFECTED-02.zip retain baseline3RED, affected01 environment63 failures, TYPE2RED and BSON4P3RED with final256P. Metadata parser errors are preserved separately and are not product test failures.",
+  "privacy_and_authority": "Ordinary PII/secret/free-text/nested-context redaction and post-restore32/256KiB limits verified. General sanitizer/safe_result/public_task/owner/scopes/approval/worker/handlers/queue/flags/guard unchanged. Memory contents remain data, not execution grants.",
+  "native_MCP_gateway_anchor": "Unchanged backend/mezan_mcp/gateway.py dispatches ai_team.NAMES with finance_result=True; actual schedule regression covers the original gateway JSON envelope before signed owner activation.",
+  "fixture_limit": "Uses known existing R2 synthetic row-key vector and actual native persisted lookup/activation bindings, without hash searching, cursor/ID forgery or production identifiers.",
+  "current_owner_impact": "NOT_VERIFIED",
+  "source_only_no_B_HostB_or_publish_approval": true,
+  "production_changed_by_this_task": false,
+  "no_merge_intent_lease_provider_paid_liveconfig_actions": true,
+  "other_work_preserved": "Upstream base advance contains supplier reporting module/test plus release intent; no overlap with the four F01 source/test paths. PR test-merge source binding recorded separately from directA.",
+  "canonical_ledger": {
+    "issue1006": "403 comment-count hard limit first error preserved; no bypass or repeat.",
+    "project_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8130287723"
+  },
+  "safe_handoff": "Read exact frozen source, final evidence and preserved independent delta acceptance; integrate four F01 blobs into root-authorized current-base candidate with fresh evidence. Do not merge/publish/activate from this Draft.",
+  "additional_cross_process_durability": {
+    "cases": 1,
+    "passed": 1,
+    "errors": 0,
+    "skips": 0,
+    "two_sequential_exited_interpreters": true,
+    "proof": "PROCESS-RESTART-01-PROOF.json",
+    "results": "PROCESS-RESTART-01-RESULT.json",
+    "scope": "Exact public keys emitted before the writer interpreter exited were consumed by a fresh reader interpreter against the same owned persistent UUID Mongo database; memory get/save-replay/owner-instruction replay/search, plan selection+activation+replay and schedule pause pass.",
+    "private_fixture_only": true,
+    "original_release_identity_fixture_seam_disclosed": true,
+    "not_deployed_service_restart_or_current_owner_evidence": true,
+    "source_or_original_test_files_changed": false,
+    "not_part_of_Linux_native_CI74_or_independent84_denominators": true
+  }
+}
