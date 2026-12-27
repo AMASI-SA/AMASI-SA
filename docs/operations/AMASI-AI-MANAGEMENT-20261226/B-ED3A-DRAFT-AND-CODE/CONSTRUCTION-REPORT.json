@@ -1,0 +1,103 @@
+{
+  "verdict": "PUSHED_FOR_DRAFT_LINUX_CI_ONLY_NOT_READY",
+  "frozen_at": "2026-12-27T15:47:10.904156+00:00",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "B_tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "sole_parent": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "branch": "codex/amasi-py311-cache-validator-release-20261227",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-py311-cache-validator-release-20261227\\AMASI-SA",
+  "worktree_attached_to_chat": true,
+  "commit_url": "https://github.com/AMASI-SA/AMASI-SA/commit/ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "git_contract": {
+    "A_to_B_only_path": "release/release-intent-v5.json",
+    "all_other_mode_type_blob_records_equal_A": 7676,
+    "total_git_paths": 7677,
+    "M_to_B_paths": [
+      "backend/release_protocol_v5.py",
+      "backend/tests/test_release_identity.py",
+      "release/release-intent-v5.json"
+    ],
+    "source_intent_full_history_M_to_A_empty": true,
+    "B_source_records_and_runtime_logic_unchanged_from_A": true,
+    "clean": true
+  },
+  "raw_intent": {
+    "original_artifact_id": 17982957435,
+    "raw_file": "B-INTENT-GIT-BYTES.json",
+    "bytes": 1788845,
+    "sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+    "git_blob": "2f528b2b0a26970e3fabbc92c7a9a04498dba0d6",
+    "mode": "100644",
+    "runtime_release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "byte_copy_no_JSON_reserialization": true,
+    "LF_preserved_with_unfiltered_blob_and_update_index": true
+  },
+  "native_loader": {
+    "outcome": "FAIL_PRESERVED",
+    "exit_code": 1,
+    "attempts": 1,
+    "python": "CPython3.13.15 on Windows AMD64",
+    "actual_B_default_REPO_ROOT": true,
+    "Python_B": true,
+    "explicit_import_path": "backend;.",
+    "reason": "Original validated_source_git_mode refused frontend/.env with Windows stat permissions0666. Actual source bytes equal HEAD Git bytes/mode100644.",
+    "source_anchor": "backend/release_protocol_v5.py:233 and scripts/emergent_deployment_adapter.py:1005/1172",
+    "stderr_file": "ORIGINAL-LOADER.stderr",
+    "stderr_bytes": 1832,
+    "stderr_sha256": "09d69bba3f9fefa9c5d5b0a1476438bec0db7539569163a46156c3dd876a5db7",
+    "no_chmod_mode_override_or_predicate_substitution": true,
+    "not_Linux_loader_acceptance": true
+  },
+  "native_Git_verifier": {
+    "outcome": "PASS_SEPARATE_DIAGNOSTIC_ONLY",
+    "exit_code": 0,
+    "attempts": 1,
+    "function": "scripts.emergent_deployment_adapter.verify_release_intent_git",
+    "actual_B_default_REPO_ROOT": true,
+    "input": "Parsed exact tracked intent bytes; no native function or repo-root substitution. This direct function call does not replace the failed native loader.",
+    "backend_runtime_file_count": 1756,
+    "release_control_file_count": 372,
+    "stdout_file": "ORIGINAL-GIT-VERIFIER.stdout",
+    "stdout_sha256": "1f0e8501abfdf0b46beee3d3270d0e290b6845b819aa8fb35927a1c8b79c852a"
+  },
+  "authorization": {
+    "initial": "Root accepted frozen source/candidate inputs solely for intent-only B creation; no B/release acceptance.",
+    "after_loader_failure": "Root expressly authorized ordinary push of unchanged ed3a B for Draft original Linux CI only, retaining the Windows loader failure.",
+    "root_owns_Draft_PR_and_original_CI": true
+  },
+  "transport": {
+    "ordinary_push_attempts": 1,
+    "push_exit_code": 0,
+    "started_at": "2026-12-27T15:45:38.580285+00:00",
+    "finished_at": "2026-12-27T15:45:45.039606+00:00",
+    "refspec": "ed3a153165c37e3c2cb4b6812a8854880733bdee:refs/heads/codex/amasi-py311-cache-validator-release-20261227",
+    "no_force_or_amend_rebase_reset": true,
+    "process_local_http_low_speed_limit": 1,
+    "process_local_http_low_speed_time": 120,
+    "TLS_auth_and_persisted_Git_config_unchanged": true,
+    "remote_direct_ref_and_commit_API_match": true,
+    "fresh_production_after_push": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "remote_proof": "REMOTE-B-PROOF.json"
+  },
+  "next_required": [
+    "Root creates Draft PR for this exact B and documents the Windows-only failed loader limitation.",
+    "Original exact-B Linux load_release_intent and complete Git/source contract must pass.",
+    "Original Emergent Host Node20.20.2 and24.19.0 clean-clone adapter rehearsal must both pass; SourceA engine contracts are insufficient.",
+    "Collect all new B original workflows with actual source/checkout/tree and preserve original conditional skips/failures.",
+    "Fresh production reconciliation, exact publication approval and original app/release gates remain separate and mandatory."
+  ],
+  "not_performed": [
+    "No PR creation, intentional CI dispatch/rerun/cancel or test reruns",
+    "No R11/source/docs/workflow/profile modification",
+    "No production ref change, merge, app access, guard status/lease/rehearsal/publish or provider/financial/ad write"
+  ],
+  "context_limits": [
+    "This report records local construction and branch push only. It is not B/source/package/deployment acceptance.",
+    "Raw generated frontend assets were absent from the candidate ZIP; this B still needs original Linux artifact/package/reproducibility evidence.",
+    "Windows permission rejection remains a real original gate failure in this environment; it is not renamed PASS or waived.",
+    "Push stderr includes an existing default-branch dependency alert summary; no dependencies were changed or assessed in this task."
+  ]
+}

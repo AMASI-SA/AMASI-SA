@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-27T15:52:08.696431+00:00",
+  "state": "B_DRAFT_ORIGINAL_LINUX_CI_RUNNING;NOT_READY_OR_PUBLISH_AUTHORIZED",
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "sole_parent_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "branch": "codex/amasi-py311-cache-validator-release-20261227",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
+  "draft": true,
+  "root_Git_recheck": "Actual local B/tree/soleparent/A..B intent-only/raw1788845B SHA0c3e/blob2f528/mode100644/workingbytes/clean/all7676 other mode-type-blob records equalA independently confirmed; fresh GitHub branch ref confirmed B and prod M after construction.",
+  "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "runtime_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "local_original_loader": "FAIL preserved:WindowsCPython3.13.15 actualB/defaultroot frontend/.env stat0666; firstexit1/stderr1832B SHA09d69bba3f9fefa9c5d5b0a1476438bec0db7539569163a46156c3dd876a5db7. No chmod/override/retry; nativeLinuxload still required.",
+  "separate_original_Git_verifier": "ActualB/defaultroot original verify_release_intent_git exit0 diagnostic only; does not replace the failed loader.",
+  "durable_raw_archive": {
+    "file": "original-B-construction-records.zip",
+    "bytes": 1106993,
+    "sha256": "2cefa2e6e536f3f83306caaca256a5c41d1455d361b661a13ceb98beb8cfc1d2",
+    "members": 36,
+    "CRC": "PASS",
+    "construction_manifest_sha256": "a6204aff7dec5ff3255518851803339fad1adae87aeb80123b4fbf45a15f415f"
+  },
+  "original_B_CI": "Fresh DraftPR10originalpull_request runs,allheadB/attempt1 created15:49:47Z; Readiness52132896830. Initial collector snapshot:CreatorconditionalSKIP;Settings/Qoyod/DirectSUCCESS;othersrunning. Backendpreflight/engine20+24reportedSUCCESS;Frontend/actualcleancloneHostproofsstillpending. No reruns.",
+  "independent_B_review": "Assigned shared_memory separately; not yet final.",
+  "Code_observation": "ORIGINAL-CODE-STATUS-OBSERVATION.json; actualstatusactivefalse15:48:42UTC, no lease reservation.",
+  "production_changed_by_this_checkpoint": false,
+  "merge_or_publication_authorized": false,
+  "own_lease_or_publish": false,
+  "actual_financial_or_ad_write": false,
+  "next": "Finish original exactB Linux loader and all B CI, both actual Host20.20.2/24.19.0 clean-clone proofs and independent final B review. Preserve Windows first failure. After concrete B is ready, request one exact new-version publication approval. Use restored Code only within fresh original status/custody/source/build/release gates; no source fast-forward or publish before authorization."
+}

@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "F702_PUBLICATION_HOLD;GUARD_F8_INPUTS_ACCEPTED_FOR_NEW_INTENT_ONLY_B;B_CONSTRUCTION_AUTHORIZED;NO_PUBLISH",
+  "status": "F702_PUBLICATION_HOLD;NEW_B_ED3A_DRAFT2589_ORIGINAL_LINUX_CI_RUNNING;CODE_RESTORED_STATUS_IDLE;NO_NEW_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Capture exact B and its independent fresh original CI/actual Host20+24 proofs; preserve current source accepted inputs. Once concrete B is ready, request one exact owner publication approval. Code recovery/live status/custody/build/prepare/prepublish/newerSucceeded/verify3/real tool acceptance remain required.",
+  "next_safe_action": "Finish original exactB Linux loader and all B CI, both actual Host20.20.2/24.19.0 clean-clone proofs and independent final B review. Preserve Windows first failure. After concrete B is ready, request one exact new-version publication approval. Use restored Code only within fresh original status/custody/source/build/release gates; no source fast-forward or publish before authorization.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2822,10 +2822,10 @@
     "authorization_state": "SUPERSEDED_UNANSWERED_BY_F702_REQUEST;NO_APPROVAL_OR_PUBLICATION"
   },
   "latest_code_guard_observation": {
-    "document": "B-F702-OPAQUE-PRESERVATION/NATIVE-PROBE-AND-STATUS-ROOT-RECEIPT.json",
-    "observed_utc": "2026-12-27T12:41:38.626Z",
+    "document": "B-ED3A-DRAFT-AND-CODE/ORIGINAL-CODE-STATUS-OBSERVATION.json",
+    "observed_utc": "2026-12-27T15:48:42.185009+00:00",
     "active": false,
-    "mode": "Original verified script with per-process-B-Xfreshprefix;no lease reservation",
+    "mode": "Original verified script-B-Xfreshprefix;no lease reservation",
     "production_changed": false
   },
   "guard_fix_successor_source": {
@@ -2834,7 +2834,7 @@
     "tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
     "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2588",
     "sourceCI": "All9 original attempt1 SUCCESS;checks19S6originalconditionalSKIP;required4S;native163 covered complete affected31-method module",
-    "B_created": false,
+    "B_created": true,
     "publication_authorized_for_this_new_version": false,
     "candidate_input_receipt": "GUARD-F8-CANDIDATE/ROOT-INPUT-RECEIPT.json",
     "candidate_input_authenticated": true,
@@ -2844,10 +2844,20 @@
     "intent_only_B_construction_authorized": true
   },
   "latest_Code_control_attempt": {
-    "recorded_utc": "2026-12-27T15:27:23.198553+00:00",
-    "document": "GUARD-F8-CANDIDATE/ROOT-INPUT-RECEIPT.json",
-    "Code_access_confirmed": false,
-    "app_action": false,
+    "document": "B-ED3A-DRAFT-AND-CODE/ORIGINAL-CODE-STATUS-OBSERVATION.json",
+    "Code_access_confirmed": true,
+    "only_readonly_original_status": true,
     "own_lease_or_publish": false
+  },
+  "guard_fix_successor_B": {
+    "document": "B-ED3A-DRAFT-AND-CODE/ROOT-WIP-RECEIPT.json",
+    "head": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+    "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+    "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "branch": "codex/amasi-py311-cache-validator-release-20261227",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
+    "CI": "ORIGINAL10RUNNING;actualHost20/24andLinuxloaderpending",
+    "B_accepted": false,
+    "new_publication_authorized": false
   }
 }

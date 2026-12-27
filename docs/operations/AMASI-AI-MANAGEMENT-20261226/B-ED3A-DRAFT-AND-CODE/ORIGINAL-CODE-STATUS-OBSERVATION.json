@@ -1,0 +1,31 @@
+{
+  "observed_utc": "2026-12-27T15:48:42.185009+00:00",
+  "acquisition": "Structured process result read from our Terminal2 in restored Chrome Code tab766759733; copied as a semantic record, not represented as an independently downloaded raw terminal file.",
+  "Code_url": "https://vscode-f5e6b93a-68a2-4155-84ad-e55b4fa936d3.preview.emergentagent.com/?folder=/app",
+  "HEAD": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "source_proof": "An isolated standard-library-only -I -S -B process read the three files as data, verified regular/non-symlink and complete byte equality to Git HEAD M, then printed these exact hashes before the original guard was executed.",
+  "source_sha256": {
+    "scripts/production_release_guard.py": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "backend/release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "backend/frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+  },
+  "ownership_mode_proof": "Before invoking the original guard, /,/app,/app/scripts,/app/backend and the three source files passed non-symlink,uid0,no022 checks. No modes were changed.",
+  "argv": [
+    "/usr/local/bin/python3",
+    "-B",
+    "-X",
+    "pycache_prefix=/tmp/amasi-f8-original-status-0bc35128594c4e978e963cb40e5a5199",
+    "/app/scripts/production_release_guard.py",
+    "status"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"active\": false\n}\n",
+  "stderr": "",
+  "prefix_created": false,
+  "per_process_source_only_prefix": "The exact child prefix did not exist before or after. This avoids loading the opaque application bytecode; it neither classifies that bytecode nor changes any guard predicate.",
+  "active": false,
+  "own_lease_created_or_aborted": false,
+  "publish_or_app_cache_movement": false,
+  "scope_limit": "Point-in-time lease status only, not a reservation or a current full-app cleanliness/build/deployment proof. Fresh status/inventory/source checks remain required before actual workspace changes.",
+  "UI_preservation": "Opened a new own Terminal2; existing Terminal1 and Untitled-1 were preserved. Current own terminal is idle with no pending command; Code tab marked for continued work."
+}
