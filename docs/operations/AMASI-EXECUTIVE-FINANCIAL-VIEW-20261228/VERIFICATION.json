@@ -1,0 +1,64 @@
+{
+  "source_base": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "base_tree": "da89da89240da72a55f0213219065179944444ce",
+  "native_platform": "Windows3.13 existing environment; actual public ASGI MCP + original disposable MongoUUID fixtures on loopback27509. External JWT is the existing fixture seam, not revalidated here.",
+  "raw_root": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_FINANCIAL_VIEW_20261228\\r11_port_after_guard",
+  "initial_RED": {
+    "phase": "RED-01",
+    "exit": 1,
+    "failures": 4,
+    "reason": "Missing view descriptor and unsupported view in real public transport; original full-week row/byte capacity refusal, day success and unchanged DB preserved on exact unmodified clean17 runtime."
+  },
+  "initial_GREEN": {
+    "phase": "GREEN-01",
+    "exit": 0,
+    "passed": 4,
+    "scope": "First opt-in public/native cases before final contract guard suite."
+  },
+  "current_GREEN": {
+    "phase": "GREEN-02",
+    "command": [
+      "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "--basetemp=D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_FINANCIAL_VIEW_20261228\\r11_port_after_guard\\GREEN-02\\tmp\\pytest",
+      "--junitxml=D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_FINANCIAL_VIEW_20261228\\r11_port_after_guard\\GREEN-02\\pytest.xml",
+      "-q",
+      "backend/tests/test_mezan_mcp_ai_executive.py",
+      "backend/tests/test_amasi_ai_scope_profile.py"
+    ],
+    "exit": 0,
+    "passed": 110,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 73.11886470002355,
+    "coverage": [
+      "Executive-only enum/types and every other tool rejects view",
+      "Null unrequested sections, unchanged financial gaps, exact valid detail arguments",
+      "Full native dense week remains capacity refusal; day default/full domain and counters equal original clean17 baseline",
+      "Mandatory financial row/byte capacity failures remain fatal",
+      "Owner/scope and final owner/release fences",
+      "Comparison outside MTD, PII checks, original readonly DB fingerprints",
+      "Original exact task/legacy scope profile regressions, no allowlist change"
+    ]
+  },
+  "runtime_and_test_SHA256": {
+    "backend/mezan_mcp/ads_decision_read.py": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+    "backend/tests/test_mezan_mcp_ai_executive.py": "79943d66ceb61e930b9115dcd1302670dde9b57d3c55e1e0610fba898bceb87d",
+    "backend/tests/test_amasi_ai_scope_profile.py": "04634f96ad4dfe1f1ea76ee0cae548fbe43b85ed6dec7c14df7bb1d43079a9cf"
+  },
+  "no_new_preflight": true,
+  "limits_unchanged": {
+    "rows": 20000,
+    "BSON_bytes": 16777216,
+    "seconds": 15,
+    "marketing_per_read": 5000,
+    "response_bytes": 524288
+  },
+  "source17_ancestors_frozen": true,
+  "intent_or_production_changed": false,
+  "CI": "Fresh sourceCI pending this checkpoint push; no prior6317/source17 CI relabeled."
+}

@@ -289,6 +289,9 @@ def test_workflow_checks_complete_pr_and_exact_profile_before_applicability():
      {"PULL_REQUEST_HEAD_REF": "codex/other-task"}, 1, None),
     (["backend/mezan_mcp/gateway.py"], {"PULL_REQUEST_HEAD_REF": "codex/other-task"}, 0, "true"),
     (["backend/mezan_mcp/ai_ads_authority.py"], {"PULL_REQUEST_HEAD_REF": "codex/other-task"}, 0, "false"),
+    (["backend/mezan_mcp/ads_decision_read.py", "backend/tests/test_mezan_mcp_ai_executive.py"],
+     {"PULL_REQUEST_HEAD_REF": "codex/amasi-executive-financial-view-20261228"}, 0, "false"),
+    (["backend/mezan_mcp/ads_decision_read.py", "backend/tests/test_mezan_mcp_ai_executive.py"], {}, 0, "true"),
     (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/ai_ads_authority.py"],
      {"PULL_REQUEST_HEAD_REPOSITORY": "fork/AMASI-SA"}, 1, None),
 ])
