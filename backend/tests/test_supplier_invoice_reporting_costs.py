@@ -76,6 +76,9 @@ class ReadOnlyCollection:
     def find(self, query, projection):
         if self.collection.name == reporting.SALLA_CAPTURES:
             assert query.get("merchant_id") == {"$in": ["merchant"]}
+        elif self.collection.name == reporting.SALLA_INTEGRATIONS and "merchant_binding_key" in query:
+            assert query == {"merchant_binding_key": {"$in": ["merchant"]}, "status": "connected"}
+            assert projection == {"_id": 0, "user_id": 1, "store_id": 1}
         else:
             assert query.get("user_id") == OWNER
         self.reads.append(deepcopy(query))
@@ -108,7 +111,7 @@ async def authority(monkeypatch, row, *, invoices=None, pieces=None, events=None
     readonly = ReadOnlyDB(db)
     result = await reporting.load_supplier_invoice_reporting_costs(readonly, OWNER, orders or [{"order_number": "10", "items": [row]}])
     assert data == before
-    assert len(readonly.reads) <= 9
+    assert len(readonly.reads) <= 10
     return result
 
 
@@ -689,7 +692,7 @@ def _revision_capture(offset, value, *, merchant="merchant", row_id="line", quan
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("failure", [None, "merchant", "line", "quantity", "no_before", "no_original_after", "stale"])
+@pytest.mark.parametrize("failure", [None, "merchant", "line", "quantity", "no_before", "no_original_after", "stale", "ambiguous_owner", "disconnected_owner", "unbound_owner"])
 async def test_post_receipt_selection_revision_restores_only_proven_actual(monkeypatch, failure):
     row = item(selections=[{"option_id": "gift", "value_id": "no", "name": "Gift package", "value": "No"}])
     service = {"service_id": "embroidery", "unit_price_halalas": 1000, "quantity_per_piece": 1}
@@ -712,8 +715,16 @@ async def test_post_receipt_selection_revision_restores_only_proven_actual(monke
         captures.pop(1)
     elif failure == "stale":
         captures.append(_revision_capture(10, "Yes"))
+    links = [{"user_id": OWNER, "store_id": "merchant", "merchant_binding_key": "merchant", "status": "connected"},
+             {"user_id": "old-owner", "store_id": "merchant", "status": "needs_reauth"}]
+    if failure == "ambiguous_owner":
+        links.append({"user_id": "other", "store_id": "merchant", "merchant_binding_key": "merchant", "status": "connected"})
+    elif failure == "disconnected_owner":
+        links[0]["status"] = "needs_reauth"
+    elif failure == "unbound_owner":
+        links[0].pop("merchant_binding_key")
     proof = await authority(monkeypatch, row, invoices=[inv], pieces=[received], events=[receipt],
-        extra={reporting.SALLA_INTEGRATIONS: [{"user_id": OWNER, "store_id": "merchant"}],
+        extra={reporting.SALLA_INTEGRATIONS: links,
             reporting.SALLA_CAPTURES: captures},
         orders=[{"order_number": "10", "order_id": "provider-order", "items": [row]}])
     unit = proof["lines"][("10", "salla:10:line")]["units"][1]
