@@ -8,6 +8,8 @@ from bson import BSON
 from bson.codec_options import CodecOptions
 from fastapi import HTTPException
 
+from .finance_projection import project_record
+
 MAX_BYTES = 16 * 1024 * 1024
 MAX_ROWS = 20000
 MAX_SECONDS = 15
@@ -71,8 +73,10 @@ class DecisionDatabase:
             "last_source_update": None, "read_at": datetime.now(timezone.utc).isoformat(),
             "freshness_basis": "saved_native_evidence_not_live_provider"})
         evidence["records_read"] += len(rows)
-        dates = [str(row[field]) for row in rows for field in
-                 ("updated_at", "observed_at", "last_synced_at", "source_updated_at") if row.get(field)]
+        stats = {"visited": 0, "private_fields_omitted": 0, "unsupported_fields_omitted": 0, "redacted_values": 0}
+        dates = [stamp for row in rows for field in
+                 ("updated_at", "observed_at", "last_synced_at", "source_updated_at") if row.get(field)
+                 if (stamp := project_record(None, {"source_updated_at": row[field]}, stats).get("source_updated_at")) is not None]
         if dates:
             evidence["last_source_update"] = max([evidence["last_source_update"] or "", *dates])
 
@@ -200,7 +204,17 @@ async def catalogue(db, owner, arguments):
     if arguments.get("product_id"):
         selectors.append({"$or": [{key: arguments["product_id"]} for key in ("id", "salla_product_id", "mezan_product_id")]})
     if arguments.get("variant_id"):
-        selectors.append({"variants.id": arguments["variant_id"]})
+        variant = arguments["variant_id"]
+        native_ids = [variant]
+        digits = variant.removeprefix("-") if isinstance(variant, str) else ""
+        if digits.isascii() and digits.isdecimal() and len(digits) <= 19:
+            integer = int(variant)
+            if str(integer) == variant and -(2**63) <= integer < 2**63:
+                native_ids.append(integer)
+        # Mongo numeric equality also matches doubles/Decimal128. A native
+        # identity must be a scalar string or BSON integer, not an amount.
+        selectors.append({"variants": {"$elemMatch": {"id": {"$in": native_ids,
+            "$type": ["string", "int", "long"], "$not": {"$type": "array"}}}}})
     if selectors:
         query["$and"] = selectors
     projection = {"_id": 0, **{key: 1 for key in ("salla_product_id", "mezan_product_id", "id", "sku", "name", "price", "sale_price",

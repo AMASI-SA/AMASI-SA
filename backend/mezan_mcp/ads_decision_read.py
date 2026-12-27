@@ -11,6 +11,7 @@ from pymongo.read_concern import ReadConcern
 from . import finance_read
 from .ads_decision_profit import product_summary, total
 from .ads_decision_sources import DecisionDatabase, catalogue, fail, load_facts
+from .finance_projection import project_record
 
 RIYADH = ZoneInfo("Asia/Riyadh")
 NAMES = frozenset({"mezan_product_profitability", "mezan_business_profitability", "mezan_campaign_profitability",
@@ -131,12 +132,16 @@ def product_rows(facts, args, products):
         identity = str(product.get("salla_product_id") or product.get("mezan_product_id") or product.get("id") or "")
         aliases = {str(product[key]) for key in ("salla_product_id", "mezan_product_id", "id") if product.get(key)}
         if not present & aliases:
+            # Apply the existing financial date policy to this single leaf.
+            stamp = project_record(None, {
+                "source_updated_at": product.get("last_synced_at") or product.get("source_updated_at")},
+                {"visited": 0, "private_fields_omitted": 0, "unsupported_fields_omitted": 0, "redacted_values": 0})
             rows.append({"product_id": identity, "sku": product.get("sku"), "variant_id": args.get("variant_id"),
                 "confirmed_orders": 0, "profit_before_ads_sar": None, "profit_after_ads_sar": None,
                 "product_cost_sar": None, "complete": False, "missing_data": ["no_confirmed_order_cost_evidence_in_period"],
                 "catalogue_price_sar": product.get("sale_price") or product.get("price"),
                 "catalogue_price_is_actual_order_price": False,
-                "source_updated_at": product.get("last_synced_at") or product.get("source_updated_at")})
+                "source_updated_at": stamp.get("source_updated_at")})
     return rows
 
 
