@@ -20,7 +20,7 @@ EXPECTED_EVENT_METADATA = {
     "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
-    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r2-current-20261227",
+    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-next-20261227",
     "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
 }
 
@@ -108,6 +108,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_inventory_projection_eligibility.py",
     "backend/tests/test_operational_salla_release.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
+    "backend/tests/test_snapchat_native_budget_observations.py",
     "backend/tests/test_web_page_catalog_security.py",
     "backend/tests/test_web_legacy_page_policy.py",
     "backend/web_legacy_page_policy.py",

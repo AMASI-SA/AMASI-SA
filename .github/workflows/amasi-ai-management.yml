@@ -20,6 +20,7 @@ on:
       - backend/campaign_ai_monitor_legacy.py
       - backend/tests/test_mezan_mcp_*.py
       - backend/tests/test_mezan_ai_*.py
+      - backend/tests/test_snapchat_native_budget_observations.py
       - backend/tests/test_ai_management_routes.py
       - backend/tests/test_operational_finance_native_export.py
       - backend/tests/test_operational_order_charge_export.py
@@ -91,6 +92,7 @@ jobs:
           backend/tests/test_mezan_mcp_order_cost_components.py
           backend/tests/test_mezan_ai_ads_budget_evidence.py
           backend/tests/test_mezan_ai_ads_exposure_evidence.py
+          backend/tests/test_snapchat_native_budget_observations.py
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
           backend/tests/test_mezan_mcp_ads_inventory.py
           backend/tests/test_mezan_mcp_ads_platforms.py
