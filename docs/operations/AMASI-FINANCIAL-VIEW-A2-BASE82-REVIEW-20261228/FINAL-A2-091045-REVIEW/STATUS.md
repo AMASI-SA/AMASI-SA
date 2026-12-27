@@ -1,0 +1,1 @@
+A2 local source-input review only:20exact50b+7659exact82;9Qoyod+intent preserved;fullhistory empty. First original module25parentPASS+45subtestsPASS/0FES. Windows synthetic fixtures; no Mongo/provider/LinuxCI claim. New candidate/sourceCI/B/Host gates separate. No source/intent/Cloud/lease changes.

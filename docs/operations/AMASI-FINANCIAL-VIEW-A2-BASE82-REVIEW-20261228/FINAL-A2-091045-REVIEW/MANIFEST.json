@@ -1,0 +1,76 @@
+{
+  "members": [
+    {
+      "path": "A2-ACCEPTANCE-CONTRACT.json",
+      "bytes": 6568,
+      "sha256": "7c2ca7f05f0176bb9968263f398bec088cfc7aa9cf8d9ee225eb82a48756aae0"
+    },
+    {
+      "path": "check_A2_and_export.py",
+      "bytes": 4501,
+      "sha256": "20987ff3298eb60beaaf4ada4885af6f9c1289d4cb31fafd9d1107beeadb40f5"
+    },
+    {
+      "path": "COMPOSITION.json",
+      "bytes": 2103,
+      "sha256": "6549f89b44242ff2240ea0bd98e696b2f68c8cd24e725567bfc4dd398287c0a7"
+    },
+    {
+      "path": "ORIGINAL-QOYOD-01/pytest.xml",
+      "bytes": 3850,
+      "sha256": "834e543069c211b0ab2ecf340b07ba7080ac7d14316cff74dac99c1d1b35255e"
+    },
+    {
+      "path": "ORIGINAL-QOYOD-01/RESULT.json",
+      "bytes": 4724,
+      "sha256": "b47c3c867702cd5132257fb0a0068aced73b5426d6eb0d7ca1007f538e8f969b"
+    },
+    {
+      "path": "ORIGINAL-QOYOD-01/START.json",
+      "bytes": 2996,
+      "sha256": "303bbed6de2cffb7c323b148c1d02e4ffc1d10002b099f45832ed35aa594fb8e"
+    },
+    {
+      "path": "ORIGINAL-QOYOD-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ORIGINAL-QOYOD-01/stdout.txt",
+      "bytes": 547,
+      "sha256": "b0a8373cc9900f1e0a3083458dc36fcf621930aa4208d4e0d4d646f6451db49d"
+    },
+    {
+      "path": "original-test/test_qoyod_reference_review.py",
+      "bytes": 21452,
+      "sha256": "4573cb008108bde0a1130f4b41c116aa076f90b09d442404e3682868c8549baa"
+    },
+    {
+      "path": "PREPARATION-01.zip",
+      "bytes": 185595,
+      "sha256": "64c66e6150016501ac21061ad7ca8f203db1e83f8f42538bec7e730aa0861693"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4445,
+      "sha256": "d8d1b759a85c0c87df128d5b08690f6d5270c8ebaa20dd64eb7952660f59d2b2"
+    },
+    {
+      "path": "run_original_reference_A2.py",
+      "bytes": 3552,
+      "sha256": "31b9e0c0ab8f9b2c5f0744827271f93a0fc645a45754578411dabb5c0fb6877c"
+    },
+    {
+      "path": "SNAPSHOT-MANIFEST.json",
+      "bytes": 466821,
+      "sha256": "28a93145d146fa2299743973fc8e544db921bb1239e2054236c9c5ce8858f516"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 301,
+      "sha256": "fd2422043b0e6b4ba8fdc7b1f4ab644237883a66d6afa81be46ca3f53de3ab02"
+    }
+  ],
+  "file_count": 14,
+  "total_bytes": 707455
+}
