@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE_A2_FROZEN_DRAFT2603_ROOT_COMPOSITION_PASS;ORIGINAL_CI_PENDING;QOYOD_LEASE_ACTIVE_NO_CLOUD_WORK",
+  "status": "B5887_FROZEN_DRAFT2605_WIP;SOURCE_CI_AND_HOST_CI_IN_PARALLEL;QOYOD_GUARD_UNTOUCHED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish independent A2/native Qoyod reference review, freeze and review new candidate custody; intent-only B may be WIP to overlap Host20/24 CI with remaining sourceCI, never accepted/merged/published before all required evidence. No Cloud rehearsal until fresh original inactive status.",
+  "next_safe_action": "Finish all original source091 CI and independent candidate input review, original B5887 Host20/24 and other B CI in parallel. Verify final A/B and new original Linux isolated clone build/package proof only after fresh original guard inactive; never touch Qoyod lease. Request exact new publication only after final evidence.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_A2_FROZEN_DRAFT2603_ROOT_COMPOSITION_PASS;ORIGINAL_CI_PENDING;QOYOD_LEASE_ACTIVE_NO_CLOUD_WORK",
+  "current_checkpoint": "B5887_FROZEN_DRAFT2605_WIP;SOURCE_CI_AND_HOST_CI_IN_PARALLEL;QOYOD_GUARD_UNTOUCHED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T23:16:04.348922+00:00",
+  "last_updated_utc": "2026-12-27T23:26:05.075556+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2375,35 +2375,22 @@
     "tree": "a1d3a6b7396e6e3f82a005862e54bb71dac7627e"
   },
   "current_reviewed_B": {
-    "document": "B-F702-FINAL-RELEASE-HANDOFF.json",
-    "head": "f70296abc63f079f71953609988979cf058038f7",
-    "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
-    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
-    "sole_parent": "46f94cef0a1730ac61417a4048691903a2a37e36",
-    "branch": "codex/amasi-ai-native-finance-release-20261227",
-    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
-    "raw_intent_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
-    "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
-    "native_Git_verification": "PASS",
-    "source_CI_complete_and_independently_accepted": true,
-    "B_CI_complete": true,
-    "new_exact_publication_authorized": false,
-    "original_B_workflow_count": 22,
-    "evidence_document": "B-F702-ORIGINAL-CI-PROGRESS.json",
-    "CI_complete": true,
-    "original_B_CI": {
-      "success": 41,
-      "skipped": 6
-    },
-    "workflow_count": 22,
-    "check_count": 47,
-    "actual_Host20_24_rehearsals": "PASS,neworiginalB artifacts",
-    "independent_final_review_document": "B-F702-INDEPENDENT-FINAL-REVIEW.json",
-    "independent_final_review_sha256": "ec2b4153cd6f7cfce8823130e6b7a6a8f9084f2937401f37b7ee0e396f84fe18",
-    "root_final_report_sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
-    "readiness": "READY_FOR_EXACT_OWNER_REQUEST_ONLY",
-    "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
-    "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
+    "state": "WIP_NOT_RELEASE_ACCEPTED",
+    "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "tree": "6a14caaa447d7b1669381f73a323394612399129",
+    "PR": 2605,
+    "branch": "codex/amasi-ai-financial-view-qoyod82-release-20261228",
+    "intent_SHA256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+    "only_path_after_A": "release/release-intent-v5.json",
+    "original_verify_release_intent_git": "PASS",
+    "ordinary_push_remote_exact_and_clean": true,
+    "record": "B5887-SOURCE091-CANDIDATE-WIP/B-WIP-FROZEN-RECEIPT.json",
+    "qualified_input_manifest": "B5887-SOURCE091-CANDIDATE-WIP/MANIFEST.json",
+    "full_release_accepted": false,
+    "merge_or_publish_authorized": false
   },
   "current_blockers": [
     "Fresh combined source must preserve production82 Qoyod update; new source CI, candidate and B/package verification are pending. Prior50b CI/candidate are historical inputs only.",
@@ -3019,8 +3006,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "fc5a04be58670429d77a1f21778ea30f75608d38",
-  "checkpoint_recorded_utc": "2026-12-27T23:16:04.348922+00:00",
+  "checkpoint_parent_sha": "f5cdcf7873a6a9a229745ae576006dbfc7df1923",
+  "checkpoint_recorded_utc": "2026-12-27T23:26:05.075556+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3187,5 +3174,13 @@
     "new_source_CI": "22 original attempt1 runs;14SUCCESS+CreatorconditionalSKIP+7running at root observation",
     "candidate": "NEW_INPUT_PENDING_CUSTODY_NOT_OLD50B",
     "original_native_guard": "ACTIVE_OTHER_OWNER_CODEX_QOYOD_2575"
+  },
+  "release_preparation_A2": {
+    "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-financial-view-qoyod82-release-20261228/AMASI-SA",
+    "physical_checkout_on_C": true,
+    "objects_independent_on_D": true,
+    "worktree_attachment": "attached",
+    "PR_attachment": "attached",
+    "source_and_B_frozen": true
   }
 }

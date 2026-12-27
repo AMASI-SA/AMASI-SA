@@ -1,0 +1,123 @@
+{
+  "recorded_utc": "2026-12-27T23:26:05.075556+00:00",
+  "scope": "FROZEN_B_WIP_AND_QUALIFIED_CANDIDATE_INPUT_NOT_RELEASE_ACCEPTANCE",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "PR": 2605,
+  "archive": {
+    "path": "source091-input-originals.zip",
+    "bytes": 1247494,
+    "sha256": "e8baf91bcc7ac87643544182253b7832cf441d5d95046e7c088e7672a4df108f",
+    "members": 17,
+    "CRC": "PASS"
+  },
+  "original_members": [
+    {
+      "path": "inputs/source091/original-artifact-18004919684.zip",
+      "bytes": 510367,
+      "sha256": "6073bbc9ca757b9d15cf3f438e9f1b43d86f4f5619f638f2f0f6fcc890095c08"
+    },
+    {
+      "path": "inputs/source091/release-intent-v5.json",
+      "bytes": 1788847,
+      "sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858"
+    },
+    {
+      "path": "inputs/source091/ROOT-BINDER-ATTEMPT01-QUALIFICATION.json",
+      "bytes": 814,
+      "sha256": "4304c66b00fb0bde420950a91a37de22ce6aa51e5b2133034d44bed9348b3119"
+    },
+    {
+      "path": "inputs/source091/ROOT-BINDER-ATTEMPT02-RECEIPT.json",
+      "bytes": 1101,
+      "sha256": "2b4264fa997701554878e1627c62c0612738939772b88c0ec725a798cc4b3283"
+    },
+    {
+      "path": "inputs/source091/root-binder-attempt02.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/source091/root-binder-attempt02.stdout.log",
+      "bytes": 949,
+      "sha256": "ca292a4266262aa56984984f91e4bbc770cb4449967ee7743e1e94ef8110a2be"
+    },
+    {
+      "path": "inputs/source091/ROOT-GIT-BINDING-ONLY.json",
+      "bytes": 996,
+      "sha256": "d087cb21b680e533f1a2db5ff04f1fbca8e4dabbb4487b362698db10484466bb"
+    },
+    {
+      "path": "inputs/source091/native-linux/161375090814.log",
+      "bytes": 895695,
+      "sha256": "36d1d40f04b82dfeee34ee7d507c8ca32e28f3f0b3feef5ba9fc19f56cef3b4d"
+    },
+    {
+      "path": "inputs/source091/native-linux/adapter-original.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "inputs/source091/native-linux/ORIGINAL-FREEZE-VALIDATE-EXCERPT.txt",
+      "bytes": 4979,
+      "sha256": "84df44ef736b4fba9c3090fd8b2a71fcc6461dae46a4445084d4a38eacffd987"
+    },
+    {
+      "path": "inputs/source091/native-linux/ORIGINAL-READINESS-JOBS.json",
+      "bytes": 13239,
+      "sha256": "6986821f6cddc43c6b62772b62f8121dd772a8582f17f968d62b7500cbbe6214"
+    },
+    {
+      "path": "inputs/source091/native-linux/REPORT.json",
+      "bytes": 2694,
+      "sha256": "4ef294763092d8dbb5de4fa58a5b24325a4ba13774b4fd590b131e03b03e1f5e"
+    },
+    {
+      "path": "inputs/source091/native-linux/ROOT-LINUX-CUSTODY-REVIEW.json",
+      "bytes": 2246,
+      "sha256": "e688d167a922aae418675a249eb2b344824b6c9f7be6bdacea29d038a2b5a664"
+    },
+    {
+      "path": "inputs/source091/native-linux/SOURCE-ANCHORS.json",
+      "bytes": 1276,
+      "sha256": "2693c0881483dfbe953d895a6b9c51ef84ddf1da79cfd583bf189378ec22757c"
+    },
+    {
+      "path": "inputs/source091/native-linux/workflow-original.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "verify_candidate_git_input.py",
+      "bytes": 4479,
+      "sha256": "8afe929660529bc8bec1c6f0b2c87ca2878a87fd128857fecf781054ff377427"
+    },
+    {
+      "path": "verify_candidate_git_input_attempt01.py",
+      "bytes": 4454,
+      "sha256": "08c455ff9fd2e60788ec784fb1fd6b4f9aba0cc8a4e8dcbd66621a93b539e8bc"
+    }
+  ],
+  "failure_qualifications": [
+    "First root client-environment oracle assumed a string instead of the exact present/value wrapper; original checker and qualification retained; corrected complete wrapper matches original schema.",
+    "First root provenance assertion used Artifact ID <id> while original upload line says Artifact ID is <id>; native log and CI were unchanged.",
+    "Original Windows0666 POSIX limitation remains; current Windows loader not rerun or emulated.",
+    "Individual GitHub job endpoint unsupported; supported run/jobs collection directly verified the exact native job/steps."
+  ],
+  "root_input_git_binding": "PASS",
+  "original_Linux_canonical_same_path_custody": "PASS_QUALIFIED_INPUT_ONLY",
+  "sourceCI": "18SUCCESS+CreatorSKIP+3running at previous original snapshot",
+  "other_independent_candidate_review": "PENDING",
+  "B_Host20_24": "RUNNING_OR_PENDING_COLLECTION",
+  "Cloud_rehearsal": "NOT_RUN_QOYOD_LEASE_ACTIVE",
+  "publication_authorized": false,
+  "Production_changed_by_checkpoint": false,
+  "task_archive_tracking": {
+    "first_git_add_exit": 1,
+    "reason": "Task custody ZIP matches repository ignore rule; all non-ZIP paths were staged.",
+    "resolution": "git add --sparse -f only for the exact reviewed task custody ZIP; sparse rules and ignored runtime artifacts unchanged.",
+    "second_git_add_exit": 1,
+    "second_reason": "New task ZIP also lies outside the documentation worktree sparse pattern."
+  }
+}

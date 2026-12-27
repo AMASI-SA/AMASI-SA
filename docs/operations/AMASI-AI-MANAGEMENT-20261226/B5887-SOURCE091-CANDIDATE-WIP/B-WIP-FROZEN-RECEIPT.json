@@ -1,0 +1,31 @@
+{
+  "state": "INTENT_ONLY_B_WIP_PUSHED_NOT_RELEASE_ACCEPTED",
+  "recorded_utc": "2026-12-27T23:24:06.928607+00:00",
+  "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "B_tree": "6a14caaa447d7b1669381f73a323394612399129",
+  "branch": "codex/amasi-ai-financial-view-qoyod82-release-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-financial-view-qoyod82-release-20261228\\AMASI-SA",
+  "intent_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+  "runtime_release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+  "only_path_after_A": "release/release-intent-v5.json",
+  "B_sole_parent_A": true,
+  "tracked_intent_byte_exact_original_candidate": true,
+  "original_verify_release_intent_git": "PASS",
+  "original_Git_manifest_counts": {
+    "backend_runtime_source": 1756,
+    "release_control_source": 372
+  },
+  "source_unchanged": true,
+  "working_tree_clean": true,
+  "ordinary_push_exit": 0,
+  "remote_B_exact": true,
+  "production_ref_before_push": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "sourceCI": "18SUCCESS+CreatorSKIP+3running at prior snapshot;must_complete",
+  "independent_candidate_input_review": "PENDING_SEPARATE_REVIEW_NOT_WAIVED",
+  "Host20_24_original_B_CI": "NOT_YET_COLLECTED",
+  "native_Cloud_rehearsal": "NOT_RUN_QOYOD_LEASE_ACTIVE",
+  "new_publication_authorized": false,
+  "production_merged_or_published_by_root": false
+}

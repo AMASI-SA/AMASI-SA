@@ -1,0 +1,13 @@
+{
+  "classification": "ROOT_ORACLE_SCHEMA_ERROR_NOT_PRODUCT_OR_CANONICAL_FAILURE",
+  "first_exit": 1,
+  "original_script": "verify_candidate_git_input_attempt01.py",
+  "original_script_sha256": "08c455ff9fd2e60788ec784fb1fd6b4f9aba0cc8a4e8dcbd66621a93b539e8bc",
+  "failure_line": 52,
+  "incorrect_oracle_expected": "client_environment direct string value",
+  "actual_reviewed_schema": "client_environment REACT_APP_BACKEND_URL object with present=true and value=https://mezansalla.com",
+  "corrected_oracle": "exact complete documented wrapper, not a weaker check",
+  "source_candidate_guard_or_native_CI_changed": false,
+  "first_failure_evidence": "exec transcript d77234; raw CLI stream was not separately retained",
+  "fixed_script_sha256": "8afe929660529bc8bec1c6f0b2c87ca2878a87fd128857fecf781054ff377427"
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "QUALIFIED_ORIGINAL_LINUX_CANDIDATE_INPUT_PROVENANCE_ONLY",
+  "recorded_utc": "2026-12-27T23:22:48.548269+00:00",
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "source_base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "run": 52186228358,
+  "job": 161375090814,
+  "artifact": 18004919684,
+  "root_fresh_API_collection_observation": "run jobs collection exact job/head/steps11and12 success; individual job endpoint unsupported, not a product/gate failure",
+  "root_fresh_artifact_API_digest_head_size_exact": true,
+  "original_ubuntu_checkout_exact_source": true,
+  "original_canonical_loader_unmasked_under_set_euo_pipefail": true,
+  "steps11_and12_adjacent_same_path": [
+    {
+      "name": "Freeze a candidate reviewed intent from the source commit",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-27T23:12:31Z",
+      "completed_at": "2026-12-27T23:12:36Z"
+    },
+    {
+      "name": "Retain the candidate reviewed intent",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-27T23:12:36Z",
+      "completed_at": "2026-12-27T23:12:37Z"
+    }
+  ],
+  "original_log_bytes": 895695,
+  "original_log_sha256": "36d1d40f04b82dfeee34ee7d507c8ca32e28f3f0b3feef5ba9fc19f56cef3b4d",
+  "source_workflow_and_adapter_exact_Git_bytes": true,
+  "original_upload_ID_digest_and_size_match_download_API": true,
+  "JSON_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+  "freeze_stdout_retention_limitation": "Redirected RUNNER_TEMP freeze.log is not retained; success of unmasked original loader invocation and adjacent same-path upload custody are retained. JSON hash derives from sole ZIP member, not a literally printed freeze hash.",
+  "root_Windows_POSIX_canonical_pass": false,
+  "no_loader_reexecution_mode_emulation_override_or_waiver": true,
+  "root_first_provenance_assertion_qualification": "First transcript d6e355 exit1 expected Artifact ID <id> and size on same line; original log says Artifact ID is <id>. Corrected exact log grammar, original bytes and CI unchanged. Raw first wrapper stream not separately retained.",
+  "new_B_release_acceptance_or_publication": false
+}
