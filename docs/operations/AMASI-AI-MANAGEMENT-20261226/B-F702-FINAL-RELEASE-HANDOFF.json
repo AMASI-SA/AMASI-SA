@@ -1,0 +1,197 @@
+{
+  "recorded_utc": "2026-12-27T06:08:31.348119+00:00",
+  "state": "READY_FOR_EXACT_OWNER_MERGE_AND_PUBLISH_REQUEST;NOT_AUTHORIZED_OR_DEPLOYED",
+  "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+  "B_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+  "production_base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "synthetic_merge": "1bdd672c43ba54ab9b6f2360dfb95f552fca7043",
+  "sole_parent": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "only_A_to_B_path": "release/release-intent-v5.json",
+  "raw_intent_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+  "raw_intent_bytes": 1788847,
+  "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+  "original_workflows": {
+    "total": 22,
+    "success": 21,
+    "original_creator_skip": 1,
+    "all_attempt1": true
+  },
+  "original_checks": {
+    "total": 47,
+    "success": 41,
+    "original_conditional_skips": 6
+  },
+  "skip_qualification": "Creator1;Settings2 andDirectPublication2 outside their original profile;manual redeploy1 pull_request condition. Source-onlybootstrap2 are skippedsteps,not additional jobs.",
+  "audited_B_CI": [
+    {
+      "folder": "release_checks",
+      "report_sha256": "3000cb77ab64b34eed47054b07f6aa0a173023d6b51a3c91b16dfb484d6db1e3",
+      "manifest_sha256": "6acdc9d3c20a16e17e723cfb57753eb6477dc02c99608d8dd8b7e12bc2b4015d",
+      "members": 442,
+      "bytes": 18525708
+    },
+    {
+      "folder": "accounting_map",
+      "report_sha256": "1041dc8c5c8a06b5aa7764c148988db7d3bb634805c785454f5382a96c7ecf56",
+      "manifest_sha256": "443481cedd267cebffef68a957dfcdb600a5c7b4618a692b31e87ebaba6dfbe3",
+      "members": 98,
+      "bytes": 12878642
+    },
+    {
+      "folder": "shared_memory",
+      "report_sha256": "fa4e16e237cce84f3f80d722652b2228620ff535b20dbd616520434be780fc52",
+      "manifest_sha256": "786565c83c3bbc8716ac2b793d45824196e4e63dc04e6735488a7600f0e8d564",
+      "members": 121,
+      "bytes": 30426051
+    },
+    {
+      "folder": "root/ci",
+      "report_sha256": "bc21e0f11d300cdded77dfa1552d1a567f9dca7312010dc795c80a4ffbf4348b",
+      "manifest_sha256": "ec8bde2ca8b5ce814a6b686298e9a79f3f5fe0507f66ab64f922992913b7b8ee",
+      "members": 10,
+      "bytes": 695355
+    }
+  ],
+  "authenticated_members": 671,
+  "authenticated_bytes": 62525756,
+  "frozen_creation_manifest_sha256": "d170cca7adf39616ad1a4ae23a7798699415782dc6135137b665c49d68ba11b5",
+  "native_Git_proof_sha256": "1715374dbec1118a2ce97712fad28c7fb5f929fc5fc26daf0137780d08d9729f",
+  "two_actual_Host_proofs": [
+    {
+      "host_node": "20.20.2",
+      "job": 160983509192,
+      "all_original_steps": "SUCCESS",
+      "generated_artifact": 17958215630,
+      "generated_ZIP_sha256": "f07428e51a18b47c5a24b4f151135e08f4d57abab693e1b996d9b425e2110b73",
+      "evidence_artifact": 17957189408,
+      "evidence_ZIP_sha256": "589c931d2b937ae3ab19e86a19eda23ecac65a300b1a8f120a8b7db70b66a305",
+      "tar_checksum": "f58bd9ef8270fe01eeaf7c07f4ff88d7d6852aa6b7450701a134d5a2d57b1e38",
+      "regular_members_root_verified": 395,
+      "public_files_root_verified": 389,
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+      "package_boundary": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616784,
+            "path": "release_identity.json",
+            "sha256": "d7f46890d0aeb830936ef1e0ae40226947c94ea724f128e958ac8970e37be1cc"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "8476ce0e28ff6bf55865335cf2dba7789c5e8f16638ee6f95fbf0f31b58638ce",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "03cd4683b5d5f035beb299de9d8e6f66762ebbb0334e7ec150268ca64bc72197"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "e47b9a4b97f1ba9b3886bc2598591092c09b7dd8f724529858c30876a107c0d2",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+        "schema_version": 1,
+        "source_git_sha": "46f94cef0a1730ac61417a4048691903a2a37e36"
+      },
+      "not_a_digital_signature": "Tar .sha256 is a checksum;authenticity evidence also binds original native CI/source and fresh artifactAPI/ZIP/CRC."
+    },
+    {
+      "host_node": "24.19.0",
+      "job": 160983509188,
+      "all_original_steps": "SUCCESS",
+      "generated_artifact": 17957842221,
+      "generated_ZIP_sha256": "886a6c40a1015b6df21247b3903b0ce7d86f89a75a71c1f725b325e7ba40237e",
+      "evidence_artifact": 17957811759,
+      "evidence_ZIP_sha256": "d4d8418719a28e1c2507001c4fdf8201f47ef4f220b777ecdd2e143a7b6ca4cb",
+      "tar_checksum": "13904ba7030eec02f0913de561cf97f84a1de8a63979b6ef97bb883ec27a3926",
+      "regular_members_root_verified": 395,
+      "public_files_root_verified": 389,
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+      "package_boundary": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616784,
+            "path": "release_identity.json",
+            "sha256": "d7f46890d0aeb830936ef1e0ae40226947c94ea724f128e958ac8970e37be1cc"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "8476ce0e28ff6bf55865335cf2dba7789c5e8f16638ee6f95fbf0f31b58638ce",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "03cd4683b5d5f035beb299de9d8e6f66762ebbb0334e7ec150268ca64bc72197"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "e47b9a4b97f1ba9b3886bc2598591092c09b7dd8f724529858c30876a107c0d2",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+        "schema_version": 1,
+        "source_git_sha": "46f94cef0a1730ac61417a4048691903a2a37e36"
+      },
+      "not_a_digital_signature": "Tar .sha256 is a checksum;authenticity evidence also binds original native CI/source and fresh artifactAPI/ZIP/CRC."
+    }
+  ],
+  "root_semantic_tar_member_match": true,
+  "key_native_results": {
+    "main": 9641,
+    "demand": 115,
+    "eligibility": 7794,
+    "AMASI": 1182,
+    "all_four_groups_failures_errors_skips": 0,
+    "native86MiB_seconds": 37.933,
+    "cold_NumPy2.4.6_cases": "bothPASS",
+    "Backend_wall": "20m34s within original25min",
+    "inventory_RSS_fixture": "0/1000 rows,4 stock-display cases;not all real-store SKUs",
+    "financial_coverage_complete": false
+  },
+  "other_original_exclusions": "32 fixture skips/106subtests in the nine workflows and one explicitSecurity deselection preserved;no new exclusion or globalunique sum.",
+  "CodeQL": "Both new analysis jobs and aggregateSUCCESS,0changed-code annotations;not zeroexistingvulnerability claim",
+  "not_proven": [
+    "Actual Emergent Cloud Build snapshot order/runtime platform handoff",
+    "Live full actual cost/charge coverage",
+    "Global15000SAR hard ceiling or continuous advertising write authority"
+  ],
+  "no_B708_A_bootstrap_b48_artifact_or_result_reuse": true,
+  "no_reruns_timeout_or_CI_gate_waivers": true,
+  "independent_final_review_pending": false,
+  "separate_exact_publish_authorized": false,
+  "production_merge_app_lease_or_publication": false,
+  "next": "Independent final exactB readiness review,then present separatelyauthorized merge+publish+native3probe/MCP verification request. Fresh production/Code/lease/rehearsal gates stillrequired beforepublication;preserve all frozen A/B and other work.",
+  "recorded_ready_utc": "2026-12-27T06:19:11.378861+00:00",
+  "root_final_proof": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-f70296a-20261227\\root\\global-final\\ROOT-B-CI-FINAL.json",
+    "sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
+    "manifest_sha256": "6afb83e84438ed8ac9e22c544503fa6762f8ef710e53514158ea9c49dbd8aaee"
+  },
+  "independent_final_review_document": "B-F702-INDEPENDENT-FINAL-REVIEW.json",
+  "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
+  "R11_and_MetaCI_excluded": true
+}

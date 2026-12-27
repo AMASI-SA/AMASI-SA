@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-27T06:19:11.378861+00:00",
+  "verdict": "READY_TO_PRESENT_EXACT_FINANCIAL_B_MERGE_PUBLISH_AUTHORIZATION_REQUEST_ONLY;NO_AUTHORIZATION_OR_PUBLICATION_ACCEPTANCE",
+  "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "B_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+  "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-f702-final-review-20261227\\accounting_map\\REPORT.json",
+  "sha256": "ec2b4153cd6f7cfce8823130e6b7a6a8f9084f2937401f37b7ee0e396f84fe18",
+  "manifest_sha256": "f151cda2481ec042c5dd5b6b82f99e8feea64b3e03aad6eb639bd7007ca5bc44",
+  "root_authenticated_review_members": 23,
+  "root_authenticated_review_bytes": 772221,
+  "blocking_material_findings": [],
+  "scope": "Exact request presentation only;no approval or deployment/fullfinancial/globalbudget claim.",
+  "native_tests_rerun_by_reviewer": false
+}

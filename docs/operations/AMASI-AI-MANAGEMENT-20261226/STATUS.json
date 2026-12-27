@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B708_AWAITS_USER_AUTH;NEW_FINANCIAL_B_F702_FROZEN_PUSHED_DRAFT2584_WITH22_ORIGINAL_CI_RUNNING;NO_PRODUCTION_ACTION",
+  "status": "FINANCIAL_B_F702_ALL_ORIGINAL_CI_AND_FINAL_REVIEW_PASS;EXACT_REQUEST_READY;R11_META_CI_FIX_SEPARATE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Collect all22 new originalB-f702 attempt1 workflows including actual reviewed=true Linux loader and Host20+24 clean-clone/Gitless/package/exactJSON-MIME proofs;root-authenticate original artifacts/logs and obtain independent final readiness review. Only then present exactnewB for separate publication permission;no transfer from oldB708 request. No /app/lease/publish.",
+  "next_safe_action": "Submit exactnewf702/#2584 authorizationrequest citingAGENTS;recordacceptedpromptas pending,neverapproval. Continue independentR11source7f3 originalCI. After actualf702approval,freshP/B/nativeCodeidleguard and source/package rehearsal then normalgoverned release,exactnative3verify+newDeploymentSucceeded+MCPreadback. No productionactionbeforeactualapproval.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "31337b30a527450c5efa21a608f642b749e8000b",
+  "last_remote_checkpoint": "cfc158f104666b59ebf5ff94c240016511d03344",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2368,39 +2368,40 @@
     "tree": "a1d3a6b7396e6e3f82a005862e54bb71dac7627e"
   },
   "current_reviewed_B": {
-    "document": "B708-FINAL-RELEASE-HANDOFF.json",
-    "head": "70801dca017be2d2a0582b87ac0396add8412a50",
-    "tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
-    "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
-    "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
-    "raw_intent_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+    "document": "B-F702-FINAL-RELEASE-HANDOFF.json",
+    "head": "f70296abc63f079f71953609988979cf058038f7",
+    "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "sole_parent": "46f94cef0a1730ac61417a4048691903a2a37e36",
+    "branch": "codex/amasi-ai-native-finance-release-20261227",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+    "raw_intent_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+    "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
     "native_Git_verification": "PASS",
-    "pushed": true,
-    "original_B_CI": {
-      "skipped": 4,
-      "success": 38
-    },
-    "CI_asof": "2026-12-27T02:15:02.733660+00:00",
+    "source_CI_complete_and_independently_accepted": true,
+    "B_CI_complete": true,
+    "new_exact_publication_authorized": false,
+    "original_B_workflow_count": 22,
+    "evidence_document": "B-F702-ORIGINAL-CI-PROGRESS.json",
     "CI_complete": true,
-    "new_lease_or_publication": false,
-    "CI_document": "B708-ORIGINAL-CI-PROGRESS.json",
-    "actual_Host20_24_rehearsals": "PASS;original_new_B_artifacts",
-    "CodeQL": "SUCCESS",
-    "workflow_count": 18,
-    "check_count": 42,
-    "root_final_report_sha256": "4a608ac1b18b109a86483b67f05eb60b88303306977842baa5485134022e2285",
-    "separate_exact_publish_authorized": false,
-    "independent_final_review_document": "B708-INDEPENDENT-FINAL-REVIEW.json",
-    "independent_final_review_sha256": "d1a3f3ad62b69ce999f72b158c89b1f90211bec73ea9ad0dbc3b51eaa693f655",
-    "readiness": "PASS_FOR_CONCRETE_EXACT_REQUEST;NOT_AUTHORIZED_YET",
-    "authorization_document": "B708-PUBLISH-APPROVAL-PENDING.json",
-    "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
+    "original_B_CI": {
+      "success": 41,
+      "skipped": 6
+    },
+    "workflow_count": 22,
+    "check_count": 47,
+    "actual_Host20_24_rehearsals": "PASS,neworiginalB artifacts",
+    "independent_final_review_document": "B-F702-INDEPENDENT-FINAL-REVIEW.json",
+    "independent_final_review_sha256": "ec2b4153cd6f7cfce8823130e6b7a6a8f9084f2937401f37b7ee0e396f84fe18",
+    "root_final_report_sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
+    "readiness": "READY_FOR_EXACT_OWNER_REQUEST_ONLY",
+    "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
+    "authorization_state": "READY_TO_SUBMIT;NOT_AUTHORIZED"
   },
   "current_blockers": [
-    "Exact B708/sourcec311 merge+publish+verify request still awaits actual user response;no transfer of authorization to a newer candidate",
-    "New financialB-f702 is frozen/pushed asDraft2584;all fresh originalB CI and actual Host20+24 rehearsals are running and not accepted yet",
-    "Actual complete financial costs and live native job/charge proof remain unconfirmed;native fixture proof is not Production coverage",
-    "Actual global provider spending cap and continuous advertising write authority remain unqualified/inactive"
+    "Exact financial Bf702/#2584 merge+publish+verify owner request is ready tosubmit;no actual userresponse/approval forit exists. OlderB708proposal is superseded/unanswered.",
+    "Actualcomplete costs/live charge linkage and global15000SAR/providerexecutionauthority remainunconfirmed;release tests do not establish them.",
+    "R11 source30E/candidate notaccepted dueMeta104Linuxskipgap;separate reviewed3lineCI correction/native106PASS/newsource7f3CI underway. FinancialB doesnotincludeR11."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -2638,7 +2639,7 @@
     "isolated_CI_fix_branch": "codex/amasi-r11-meta-native-ci-20261227"
   },
   "followup_reviewed_B": {
-    "document": "REVIEWED-B-F702-PUSHED.json",
+    "document": "B-F702-FINAL-RELEASE-HANDOFF.json",
     "head": "f70296abc63f079f71953609988979cf058038f7",
     "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
     "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
@@ -2649,9 +2650,52 @@
     "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
     "native_Git_verification": "PASS",
     "source_CI_complete_and_independently_accepted": true,
-    "B_CI_complete": false,
+    "B_CI_complete": true,
     "new_exact_publication_authorized": false,
     "original_B_workflow_count": 22,
-    "evidence_document": "B-F702-ORIGINAL-CI-PROGRESS.json"
+    "evidence_document": "B-F702-ORIGINAL-CI-PROGRESS.json",
+    "CI_complete": true,
+    "original_B_CI": {
+      "success": 41,
+      "skipped": 6
+    },
+    "workflow_count": 22,
+    "check_count": 47,
+    "actual_Host20_24_rehearsals": "PASS,neworiginalB artifacts",
+    "independent_final_review_document": "B-F702-INDEPENDENT-FINAL-REVIEW.json",
+    "independent_final_review_sha256": "ec2b4153cd6f7cfce8823130e6b7a6a8f9084f2937401f37b7ee0e396f84fe18",
+    "root_final_report_sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
+    "readiness": "READY_FOR_EXACT_OWNER_REQUEST_ONLY",
+    "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
+    "authorization_state": "READY_TO_SUBMIT;NOT_AUTHORIZED"
+  },
+  "previous_reviewed_B708": {
+    "document": "B708-FINAL-RELEASE-HANDOFF.json",
+    "head": "70801dca017be2d2a0582b87ac0396add8412a50",
+    "tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
+    "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+    "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+    "raw_intent_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+    "native_Git_verification": "PASS",
+    "pushed": true,
+    "original_B_CI": {
+      "skipped": 4,
+      "success": 38
+    },
+    "CI_asof": "2026-12-27T02:15:02.733660+00:00",
+    "CI_complete": true,
+    "new_lease_or_publication": false,
+    "CI_document": "B708-ORIGINAL-CI-PROGRESS.json",
+    "actual_Host20_24_rehearsals": "PASS;original_new_B_artifacts",
+    "CodeQL": "SUCCESS",
+    "workflow_count": 18,
+    "check_count": 42,
+    "root_final_report_sha256": "4a608ac1b18b109a86483b67f05eb60b88303306977842baa5485134022e2285",
+    "separate_exact_publish_authorized": false,
+    "independent_final_review_document": "B708-INDEPENDENT-FINAL-REVIEW.json",
+    "independent_final_review_sha256": "d1a3f3ad62b69ce999f72b158c89b1f90211bec73ea9ad0dbc3b51eaa693f655",
+    "readiness": "PASS_FOR_CONCRETE_EXACT_REQUEST;NOT_AUTHORIZED_YET",
+    "authorization_document": "B708-PUBLISH-APPROVAL-PENDING.json",
+    "authorization_state": "SUPERSEDED_UNANSWERED_BY_F702_REQUEST;NO_APPROVAL_OR_PUBLICATION"
   }
 }

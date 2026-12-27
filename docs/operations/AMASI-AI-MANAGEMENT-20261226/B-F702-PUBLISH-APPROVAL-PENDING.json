@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-27T06:19:11.378861+00:00",
+  "state": "EXACT_NEW_B_REQUEST_READY_TO_SUBMIT;NO_USER_APPROVAL",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+  "requested_scope": "Merge exactf702/treeequivalent only,governed local/app rehearsal,prepare/prepublish/publish afterfreshP/nativeidlelease checks,originalverify3consecutiveprobes and MCPfinancial/inventorytool readback.",
+  "readiness_document": "B-F702-FINAL-RELEASE-HANDOFF.json",
+  "why_separate": "AGENTS.md: After a separately authorized publish. Older approvals do not authorize this exactnewB.",
+  "instruction_source": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/AGENTS.md",
+  "supersedes_old_unanswered_request": "B708/#2582 remainsfrozen;no authorization or publication inferred. Newfinancialf702 includes tested recovery followup.",
+  "publication_requires_both": "Newer visible Deployment Succeeded +originalnativeverify3matching probes;thenstatusfalse. No productionfinancial/adwrite beforeboth.",
+  "request_tool_submitted": false,
+  "user_response_received": false,
+  "production_changed": false
+}

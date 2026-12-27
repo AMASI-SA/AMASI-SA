@@ -17,5 +17,12 @@
   "tool_prompt_accepted": true,
   "user_approval_received": false,
   "new_lease_merge_app_update_or_publication": false,
-  "while_waiting": "Continue independent provider-version/field/bound contracts and separately scoped read-only components; never treat elapsed time or historical R1 response as approval"
+  "while_waiting": "Continue independent provider-version/field/bound contracts and separately scoped read-only components; never treat elapsed time or historical R1 response as approval",
+  "superseded_by": {
+    "recorded_utc": "2026-12-27T06:19:11.378861+00:00",
+    "state": "OLDER_UNANSWERED_PROPOSAL_SUPERSEDED_BY_READY_F702_REQUEST;NO_APPROVAL_INFERRED",
+    "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+    "new_authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json"
+  }
 }

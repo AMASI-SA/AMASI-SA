@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-27T05:39:25.595496+00:00",
-  "state": "FROZEN_B_F702;22_NEW_ORIGINAL_WORKFLOWS_RUNNING;NO_RELEASE_ACCEPTANCE",
+  "state": "ALL22_ORIGINAL_B_WORKFLOWS_COMPLETE;READY_FOR_EXACT_REQUEST_ONLY",
   "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
   "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
   "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
@@ -171,7 +171,18 @@
     "root": 2
   },
   "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-f70296a-20261227",
-  "B_CI_complete": false,
+  "B_CI_complete": true,
   "source_A_compatibility_or_old_B708_not_a_rehearsal_for_this_B": true,
-  "new_lease_or_production_action": false
+  "new_lease_or_production_action": false,
+  "final_workflow_counts": {
+    "success": 21,
+    "original_creator_skip": 1
+  },
+  "final_check_counts": {
+    "success": 41,
+    "original_conditional_skips": 6
+  },
+  "actual_Host20_24_rehearsals": "PASS;newB artifacts",
+  "final_document": "B-F702-FINAL-RELEASE-HANDOFF.json",
+  "initial_snapshots_are_historical": true
 }

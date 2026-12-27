@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-27T05:36:16.382955+00:00",
-  "state": "REVIEWED_INTENT_ONLY_B_PUSHED;FRESH_ORIGINAL_B_CI_RUNNING",
+  "state": "ALL_ORIGINAL_B_CI_AND_INDEPENDENT_FINAL_REVIEW_PASS;OWNER_REQUEST_READY_NOT_AUTHORIZED",
   "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
   "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
   "production_base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
@@ -40,7 +40,7 @@
   },
   "Windows_filesystem_POSIX_validation_or_override": false,
   "Linux_B_loader_Host20_24_Gitless_packages_JSON_MIME": "Required on new original B CI;source-A compatibility is not this proof",
-  "B_CI_complete": false,
+  "B_CI_complete": true,
   "new_lease_production_merge_or_publish": false,
   "pushed": true,
   "clean": true,
@@ -61,5 +61,9 @@
   },
   "B_CI_document": "B-F702-ORIGINAL-CI-PROGRESS.json",
   "original_B_CI_required": "Actual B Linux reviewed=true/full loader/both Host20+24 clean-clone/Gitless/package/exactJSON-MIME plus all other original workflows;no A46/B708/b48 result or artifact reuse",
-  "source_A_PR2583_B708_R11_or_production_changed": false
+  "source_A_PR2583_B708_R11_or_production_changed": false,
+  "final_document": "B-F702-FINAL-RELEASE-HANDOFF.json",
+  "root_final_report_sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
+  "independent_final_review_sha256": "ec2b4153cd6f7cfce8823130e6b7a6a8f9084f2937401f37b7ee0e396f84fe18",
+  "separate_exact_publish_authorized": false
 }
