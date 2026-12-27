@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
+  "state": "ISOLATED_RAW_ONLY_COMPONENT_IMPLEMENTING_NATIVE_EXTENDED_TESTS;NOT_FROZEN_OR_COMMITTED",
+  "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-meta-cap-observation-20261227\\AMASI-SA",
+  "branch": "codex/amasi-ai-meta-cap-observation-20261227",
+  "base": "c311279b6ee93d13378e6caced17773065791c3c",
+  "writer": "accounting_map",
+  "independent_reviewer": "shared_memory",
+  "owned_files": [
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/tests/test_meta_management_readiness.py"
+  ],
+  "typed_source": {
+    "official_SDK_release": "https://github.com/meta/facebook-python-business-sdk/releases/tag/25.0.0",
+    "SDK_commit": "39ca02c3b492222c26ba2fd08d5414af51d4f781",
+    "API_VERSION": "v25.0",
+    "addendum_path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-budget-provider-contracts-20261227\\release_checks-v25\\ADDENDUM-V25.json",
+    "addendum_sha256": "ec0df9fd4a759235d4f2398da0f865ec5889b5678286049f01202b71b19de0c4",
+    "qualification": "Declared SDK field types only, not live wire guarantee, monetary units or zero semantics"
+  },
+  "contract": {
+    "observation": "Internal single exact connected/selected Meta account raw strings through native credential and existing GET helper; no endpoint/hook/queue/cache/collector",
+    "total_two_GET_bytes": 131072,
+    "global_seconds": 15,
+    "legacy_GET_defaults_and_readiness_hierarchy_unchanged": true,
+    "fences": "Active owner/account/selection/connection/actual credential and returned-field fingerprints before/after; no updated_time-only receipt or old-spend restamp",
+    "amount_semantics": "Preserve exact raw strings; no int coercion, division, subtraction, FX, remaining/finite/uncapped classification. Raw0 is not zero remaining and not established unlimited.",
+    "unsupported_API_type_or_unit": "unknown; never borrowv27 proof forv25",
+    "authority_eligible": false,
+    "all_account_completeness_proven": false,
+    "global_budget_evidence_complete": false,
+    "units_qualified": false,
+    "zero_semantics_qualified": false,
+    "non_atomic": true,
+    "externally_mutable": true
+  },
+  "verification_as_reported_in_progress": "Native missing-feature RED3F+1original controlP retained, firstGREEN6P; extended nativeUUIDMongo/MockTransport auth/change/byte/cancel/default cases running. Not final component acceptance or release proof.",
+  "freeze_review_commit_required": true,
+  "B_R5_R6_or_live_actions_changed": false
+}

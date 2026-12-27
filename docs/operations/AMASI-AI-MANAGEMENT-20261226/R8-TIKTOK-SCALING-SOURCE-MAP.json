@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
+  "state": "SOURCE_ONLY_MAP_COMPLETE;NO_IMPLEMENTATION_AUTHORIZED",
+  "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-map-20261227\\release_checks\\REPORT.json",
+  "report_sha256": "6ad154f96831c74955040604b950b617d22805d2ca037d3777d0992f18393744",
+  "manifest_sha256": "b884245f8c11faebe9cf0a06b00451dbbd620eb7e8ca58d31a1d4d3213984c6b",
+  "candidate": "Independent raw-only TikTok campaign scaling observation in original campaign_management+test; not an edit to SMART_FIELDS or existing read/write/preview/hash",
+  "findings": [
+    "SMART_FIELDS reader rejects list/dict and feeds before/confirmation/spend_guard, so blindly adding structured settings could change existing writer behavior",
+    "TikTok action set has no clone_campaign; that symbol belongs to Meta. Existing create bodies are explicit.",
+    "Exact type/units/absence semantics of scale_budget_setting remain unqualified from accessiblev1.3 material",
+    "Official changelog spelling budget_auto_adjust_strateg must not be silently aliased to existing budget_auto_adjust_strategy"
+  ],
+  "no_source_tests_provider_actions": true
+}

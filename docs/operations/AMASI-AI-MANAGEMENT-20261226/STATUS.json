@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "EXACT_B708_READY_AWAITING_USER_MERGE_PUBLISH_AUTHORIZATION;INDEPENDENT_META_CONTRACT_WORK_CONTINUES",
+  "status": "EXACT_B708_READY_AWAITING_USER_AUTH;R7_META_RAW_NATIVE_TESTS_RUNNING;R9_FINANCIAL_AUTOREAD_FEASIBILITY",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Wait for the explicit answer to the exact PR2582/B708/sourcec311 merge+publish+verify request. Continue independent Meta selected-version contract research/scoped read preparation only. No merge, /app source update, lease, publication or permission activation while pending. If approved, first fresh-fetch origin and inspect original global guard; refuse drift and preserve unrelated files, use exact tree/ancestry, app rehearsal then prepare/prepublish/onepublish/explicitSuccess/verify3 and actual tools. R5/R6 remain outside frozen B.",
+  "next_safe_action": "Keep exactB708 publication pending explicit user response; no merge/app/lease/publish. Finish native extended R7 tests, freeze and independent original-case review before WIP commit/push. R9 audit may identify existing authorized automatic native-summary cache maintenance, without MCP enqueue or scope/limit expansion; no implementation yet. R8 remains a source map, not writer/SMART_FIELDS change. Preserve B/R5/R6 and partial financial proof.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "9ecb3d3f3f0cf5b78d26ee4a0820736a416936ab",
+  "last_remote_checkpoint": "c67a04fec047b477bdc9795275536f07e6f0be8b",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2115,7 +2115,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T02:44:31.338362+00:00",
+  "last_updated_utc": "2026-12-27T03:03:24.716563+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2440,5 +2440,72 @@
     "official_references": 24,
     "field_contracts": 21,
     "native_source_files": 27
+  },
+  "R7_meta_raw_observation": {
+    "document": "R7-META-RAW-OBSERVATION-WIP.json",
+    "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
+    "state": "ISOLATED_RAW_ONLY_COMPONENT_IMPLEMENTING_NATIVE_EXTENDED_TESTS;NOT_FROZEN_OR_COMMITTED",
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-meta-cap-observation-20261227\\AMASI-SA",
+    "branch": "codex/amasi-ai-meta-cap-observation-20261227",
+    "base": "c311279b6ee93d13378e6caced17773065791c3c",
+    "writer": "accounting_map",
+    "independent_reviewer": "shared_memory",
+    "owned_files": [
+      "backend/integrations_control_center/meta_management_readiness.py",
+      "backend/tests/test_meta_management_readiness.py"
+    ],
+    "typed_source": {
+      "official_SDK_release": "https://github.com/meta/facebook-python-business-sdk/releases/tag/25.0.0",
+      "SDK_commit": "39ca02c3b492222c26ba2fd08d5414af51d4f781",
+      "API_VERSION": "v25.0",
+      "addendum_path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-budget-provider-contracts-20261227\\release_checks-v25\\ADDENDUM-V25.json",
+      "addendum_sha256": "ec0df9fd4a759235d4f2398da0f865ec5889b5678286049f01202b71b19de0c4",
+      "qualification": "Declared SDK field types only, not live wire guarantee, monetary units or zero semantics"
+    },
+    "contract": {
+      "observation": "Internal single exact connected/selected Meta account raw strings through native credential and existing GET helper; no endpoint/hook/queue/cache/collector",
+      "total_two_GET_bytes": 131072,
+      "global_seconds": 15,
+      "legacy_GET_defaults_and_readiness_hierarchy_unchanged": true,
+      "fences": "Active owner/account/selection/connection/actual credential and returned-field fingerprints before/after; no updated_time-only receipt or old-spend restamp",
+      "amount_semantics": "Preserve exact raw strings; no int coercion, division, subtraction, FX, remaining/finite/uncapped classification. Raw0 is not zero remaining and not established unlimited.",
+      "unsupported_API_type_or_unit": "unknown; never borrowv27 proof forv25",
+      "authority_eligible": false,
+      "all_account_completeness_proven": false,
+      "global_budget_evidence_complete": false,
+      "units_qualified": false,
+      "zero_semantics_qualified": false,
+      "non_atomic": true,
+      "externally_mutable": true
+    },
+    "verification_as_reported_in_progress": "Native missing-feature RED3F+1original controlP retained, firstGREEN6P; extended nativeUUIDMongo/MockTransport auth/change/byte/cancel/default cases running. Not final component acceptance or release proof.",
+    "freeze_review_commit_required": true,
+    "B_R5_R6_or_live_actions_changed": false
+  },
+  "R8_tiktok_scaling_map": {
+    "document": "R8-TIKTOK-SCALING-SOURCE-MAP.json",
+    "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
+    "state": "SOURCE_ONLY_MAP_COMPLETE;NO_IMPLEMENTATION_AUTHORIZED",
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-map-20261227\\release_checks\\REPORT.json",
+    "report_sha256": "6ad154f96831c74955040604b950b617d22805d2ca037d3777d0992f18393744",
+    "manifest_sha256": "b884245f8c11faebe9cf0a06b00451dbbd620eb7e8ca58d31a1d4d3213984c6b",
+    "candidate": "Independent raw-only TikTok campaign scaling observation in original campaign_management+test; not an edit to SMART_FIELDS or existing read/write/preview/hash",
+    "findings": [
+      "SMART_FIELDS reader rejects list/dict and feeds before/confirmation/spend_guard, so blindly adding structured settings could change existing writer behavior",
+      "TikTok action set has no clone_campaign; that symbol belongs to Meta. Existing create bodies are explicit.",
+      "Exact type/units/absence semantics of scale_budget_setting remain unqualified from accessiblev1.3 material",
+      "Official changelog spelling budget_auto_adjust_strateg must not be silently aliased to existing budget_auto_adjust_strategy"
+    ],
+    "no_source_tests_provider_actions": true
+  },
+  "R9_auto_native_finance": {
+    "document": "R9-AUTO-NATIVE-FINANCE-FEASIBILITY-WIP.json",
+    "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
+    "state": "READ_ONLY_FEASIBILITY_AUDIT_IN_PROGRESS;NO_IMPLEMENTATION",
+    "reader": "release_checks",
+    "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-map-20261227\\release_checks",
+    "trigger": "Live large revision18826 hit32MiB MCP capacity and remained awaiting ordinary native summary report; one existing UI GET recovered current snapshot. Need determine reuse for automatic cache maintenance.",
+    "contract": "Inspect existing trigger/native demand queue/canonical default-summary spec first; preserve MCP read_ready as find_one-only. No fake principal, scope expansion, newqueue/index/heartbeat/service, source financial/provider/legacyPOST write, or raised limits. Require native configured-identity/active-owner authorization, dedup/cooldown/backpressure and source/release/cancellation fences. Identify smallest safe change or explicit authorization/resource blocker before implementation.",
+    "B_R5_R6_R7_or_actual_environment_changed": false
   }
 }
