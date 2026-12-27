@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED;CODE_WAKE_IN_PROGRESS_DISCONNECTED;NATIVE31_FAILURE_RETAINED;OPAQUE_STATIC_REVIEW_ONLY;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "AUTHORIZED_F702_MERGED;CODE_ASLEEP_DISCONNECTED;ORIGINAL_M311_FALSE_REJECTION_PROVED_IN_GITHUB_FIXTURE;SOURCE_FIX_DESIGN;NO_OWN_LEASE_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Recover Code;run unchanged frozen original M positive-control and opaque pure12 in Linux311.18;separate GitHub-only CI proposal being reviewed. No live cache move before native12 and actual reviewed plan. All original build/runtime/release gates remain mandatory.",
+  "next_safe_action": "Diagnose original311 false rejection with trusted fixtures only and review narrow source-fix design;retain failed evidence and CI157 counterevidence. Recover Code independently;no lease/publish or unknowncache import. Any source fix needs fresh A/B and original CI/Host20/24 then exact publication approval.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2708,7 +2708,8 @@
       "next": "Collect exact283 original source CI, actual checkouts/logs/artifacts and cohorts; do not delay financial M publication or reuse oldcandidate.",
       "root_original_CI_snapshot": "R11-283-ROOT-WIP-0.json",
       "root_check_snapshot": "R11-283-ROOT-WIP-1.json",
-      "final_inputs": "R11-283-FINAL-SOURCE-INPUTS/ROOT-RECEIPT.json"
+      "final_inputs": "R11-283-FINAL-SOURCE-INPUTS/ROOT-RECEIPT.json",
+      "root_source_acceptance": "QUALIFIED_SOURCE_INPUT_ACCEPTED;NO_B_OR_PUBLISH"
     }
   },
   "followup_reviewed_B": {
@@ -2762,7 +2763,7 @@
     "actual_session_tool_metadata_document": "B-F702-SESSION-TOOL-METADATA-PREPARED.json",
     "adapter_rehearsal_document": "B-F702-ADAPTER-REHEARSAL-STARTED.json",
     "adapter_rehearsal_started": true,
-    "Code_access": "DISCONNECTED;OFFICIAL_RESUME_STARTED_STILL_RESUMING",
+    "Code_access": "Agent sleeping after officialResume;Code615disconnected;newtab692502pagegenerated13:19:56UTC;no appoperation",
     "adapter_rehearsal_failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json",
     "adapter_rehearsal_result": "FAIL_BYTECODE_PACKAGE_PRECONDITION",
     "independent_M_artifact_review": "B-F702-CONTINUATION-REVIEWS/MERGE-ARTIFACT-REVIEW.json",
@@ -2783,7 +2784,11 @@
     "last_original_status_active": false,
     "opaque_data_preservation_review": "B-F702-OPAQUE-PRESERVATION/ROOT-PRESERVATION-REVIEW-RECEIPT.json",
     "opaque_data_preservation_native12_passed": false,
-    "original_M_py311_positive_control": "PENDING;frozen175511;not established by helper31FAIL"
+    "original_M_py311_positive_control": "FAIL;GitHubARM311.18 trustedpy_compilefixture rejected;cause pending;not all311/appcache proof",
+    "original_M_py311_failure_document": "B-F702-ORIGINAL-M311-FAILURE/ROOT-RECEIPT.json",
+    "publication_hold": "Original M validator rejects healthy native fixture;do not publish exact f702 until diagnosed and addressed under fresh reviewed source/release gates",
+    "opaque_data_preservation_GitHub_Linux12_passed": true,
+    "opaque_data_preservation_native12_qualification": "GitHubARM311.18 function/core UUID fixtures only;not Emergent-native productionCLI or live inventory approval"
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",

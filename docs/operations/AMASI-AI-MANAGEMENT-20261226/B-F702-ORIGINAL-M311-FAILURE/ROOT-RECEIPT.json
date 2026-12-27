@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-27T13:33:56.355181+00:00",
+  "state": "ORIGINAL_M311_TRUSTED_FIXTURE_REJECTED;EXACT_F702_PUBLICATION_ON_HOLD;CAUSE_DIAGNOSIS_REQUIRED",
+  "root_read_original_stdout_status_aggregate_environment_and_pure12_stderr": true,
+  "authenticated_execution_members": 63,
+  "authenticated_execution_bytes": 289519,
+  "execution_manifest_sha256": "0a120b77c358cbd27d525a538456fdf54c0556e41c45e2ce20f029911f4f4326",
+  "execution_report_sha256": "68013db2b3bb915ed5d659c47811d4d0a3c649675a913295ea6dc17f167d33cb",
+  "durable_raw_archive": {
+    "file": "original-execution-records-52115630895.zip",
+    "bytes": 133444,
+    "sha256": "cfec5e357c90171e040ff0a1be124ad12a407753ba63ba52b4aa36483d0231c7",
+    "member_count_including_manifest": 64,
+    "CRC": "PASS"
+  },
+  "run": {
+    "id": 52115630895,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52115630895",
+    "attempt": 1,
+    "event": "push",
+    "head": "3303909e1f0fcf7f019ce6745eab9f28ed90b8ae",
+    "conclusion": "failure",
+    "job": 161148462958
+  },
+  "subject": {
+    "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "Python": "CPython3.11.18",
+    "architecture": "aarch64",
+    "environment": "GitHub-hosted Linux;not Emergent-native"
+  },
+  "results": {
+    "pure12": "12PASS0F/E/S;function/core UUID fixtures only;not actual wrapper productionCLI",
+    "prefix_probe": "PASS;synthetic fixture only",
+    "original175511": "exit1;original M function rejected its own py_compile timestamp,opt0 fixture;not an infrastructure failure"
+  },
+  "qualifications": [
+    "Cause remains unproven;does not establish every311 cache fails",
+    "Original CI157 success including ordinary cached startup retained",
+    "Raw fixture.pyc221B itself is not in the artifact;script/header/size/SHA/result are preserved,not independent body-byte analysis",
+    "No link to actual opaque/app pair or production incident is established",
+    "Existing v1Linux31 failure retained;no rerun/waiver/source/gate changes",
+    "No own lease,publish,verify3,postpublish financial/inventory acceptance or actual cache movement"
+  ],
+  "root_disposition": "Do not publish exact f702 while the original validator false rejection is unresolved. Diagnose and review a narrow source fix without lowering safeguards;any material new source needs new reviewed A/B,original CI/rehearsals and exact publication authorization.",
+  "parallel": "accounting_map diagnoses/designs;shared_memory audits failed evidence;release_checks maps negative regression properties"
+}

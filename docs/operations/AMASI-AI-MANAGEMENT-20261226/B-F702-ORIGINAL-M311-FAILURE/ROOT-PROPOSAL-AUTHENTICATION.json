@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-27T13:26:37.099319+00:00",
+  "manifest_sha256": "9a952a97943222c4d2814ded8615c56bbc48366d921a6dca4d6664e6858eb771",
+  "members": 69,
+  "total_bytes": 454065,
+  "all_bytes_authenticated": true,
+  "root_read_full_workflow_and_author_report": true,
+  "workflow_sha256": "55fae33a8e767fa999f3d7f657ca348688a9a979c1f66f95a834f078978386e5",
+  "worktree_matches_frozen_bytes": true,
+  "independent_review": {
+    "report_sha256": "6aed0183d6cae902324591983b53f7e2277cb443dede143e23f775505fbd77f1",
+    "manifest_sha256": "7c0f1309a81da0ad3c2ee28c6b051ed4c3a09b9a1ee1423f5d023be07e1bee11",
+    "members": 8,
+    "total_bytes": 66768,
+    "all_bytes_authenticated": true,
+    "root_read_full_report": true
+  },
+  "push_authorized_by_root": false,
+  "CI_started": false,
+  "scope": "Three new frozen isolated Linux ARM311.18 probes only; no Emergent-native/package/production acceptance",
+  "local_authentication_script_setup_error_corrected": "First attempt expected members key; actual manifest schema files;no probe/test execution"
+}

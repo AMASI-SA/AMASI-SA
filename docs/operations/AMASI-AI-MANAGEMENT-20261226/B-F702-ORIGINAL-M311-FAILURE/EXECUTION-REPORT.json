@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T13:31:58.693232+00:00",
+  "verdict": "ORIGINAL_RUN_FAILED_NO_WAIVER",
+  "source": {
+    "workflow_head": "3303909e1f0fcf7f019ce6745eab9f28ed90b8ae",
+    "workflow_tree": "cefe56df8c49227984c759f3e382e4726e1886ff",
+    "sole_parent": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "subject_M_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "only_added_path": ".github/workflows/amasi-linux311-preparation-probes.yml",
+    "workflow_git_blob": "3ae08dfd6374d1ec9b94a502bb6ccb509b10621f",
+    "workflow_mode": "100644",
+    "workflow_sha256": "55fae33a8e767fa999f3d7f657ca348688a9a979c1f66f95a834f078978386e5",
+    "workflow_bytes": 9224,
+    "M_tracked_record_count": 7677,
+    "workflow_tracked_record_count": 7678,
+    "all_M_mode_type_blob_records_preserved": true,
+    "M_git_ls_tree_NUL_sha256": "b00769c3d132a378097ed1a0f0bfb9467e5485b7104f15001bb7d914dfafd3e5",
+    "workflow_git_ls_tree_NUL_sha256": "8096f03604261dc6df8c3cd48f95e1d00b5bbdce173745a7a04ae91d7f2d42f7",
+    "clean_worktree": true,
+    "fresh_remote_prod_main_and_branch": {
+      "refs/heads/codex/amasi-linux311-preparation-probes-20261227": "3303909e1f0fcf7f019ce6745eab9f28ed90b8ae",
+      "refs/heads/hotfix/prod-snap-meta-final": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "refs/heads/main": "f28553315c0aea9855d46e1a2a5b53677338a241"
+    }
+  },
+  "workflow_run": {
+    "id": 52115630895,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52115630895",
+    "event": "push",
+    "attempt": 1,
+    "head_sha": "3303909e1f0fcf7f019ce6745eab9f28ed90b8ae",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-27T13:28:24Z",
+    "updated_at": "2026-12-27T13:28:42Z"
+  },
+  "job": {
+    "id": 161148462958,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52115630895/job/161148462958",
+    "started_at": "2026-12-27T13:28:29Z",
+    "completed_at": "2026-12-27T13:28:41Z",
+    "labels": [
+      "ubuntu-24.04-arm"
+    ],
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Initialize isolated evidence outside the subject checkout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out the immutable M subject without persisted credentials",
+        "conclusion": "success"
+      },
+      {
+        "name": "Select exact CPython 3.11.18 ARM64",
+        "conclusion": "success"
+      },
+      {
+        "name": "Name the isolated local subject branch required by the frozen probe",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run all three frozen experiments and retain independent failures",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Archive original stdout stderr statuses and frozen input receipts",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Select exact CPython 3.11.18 ARM64",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Post Check out the immutable M subject without persisted credentials",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "environment": {
+    "scope": "GitHub-hosted ephemeral preparation probes; no Emergent-native or deployment acceptance claim",
+    "workflow_event_sha": "3303909e1f0fcf7f019ce6745eab9f28ed90b8ae",
+    "workflow_ref": "refs/heads/codex/amasi-linux311-preparation-probes-20261227",
+    "run_id": "52115630895",
+    "run_attempt": "1",
+    "python": "3.11.18 (main, Oct 26 2026, 02:49:04) [GCC 13.3.0]",
+    "executable": "/opt/hostedtoolcache/Python/3.11.18/arm64/bin/python",
+    "machine": "aarch64",
+    "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+    "subject_head": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "subject_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "subject_branch": "hotfix/prod-snap-meta-final",
+    "subject_tracked_status": ""
+  },
+  "artifact": {
+    "id": 17978392154,
+    "name": "amasi-linux311-preparation-52115630895-1",
+    "api_digest": "sha256:84b422160231902dc6cf00b519b6033a9c28f6c0df08009b0bdbe20f56269be3",
+    "download_sha256": "84b422160231902dc6cf00b519b6033a9c28f6c0df08009b0bdbe20f56269be3",
+    "zip_bytes": 24802,
+    "crc": "PASS",
+    "member_count": 17,
+    "all_member_hashes_verified": true,
+    "all_five_pinned_payloads_verified": true,
+    "integrity_record": "artifact-17978392154/INTEGRITY.json"
+  },
+  "experiments": {
+    "pure12": {
+      "returncode": 0,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unittest_seconds": 0.354,
+      "wall_seconds": 0.6044916310000303,
+      "all_expected_method_names_seen": true,
+      "scope": "UUID function/core tests only; no real wrapper production CLI admission or actual guard acceptance is established.",
+      "raw": {
+        "stdout.txt": {
+          "path": "artifact-17978392154/members/pure12/stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr.txt": {
+          "path": "artifact-17978392154/members/pure12/stderr.txt",
+          "bytes": 2103,
+          "sha256": "75d48785bab64a122226c4c0cc999995daa0bebceafe26d94aeb64cd65b64e3e"
+        },
+        "status.json": {
+          "path": "artifact-17978392154/members/pure12/status.json",
+          "bytes": 480,
+          "sha256": "e007927f6f3cad6b2a0e6de6b18489234440756dc9a1b49eb89bc7c07275efab"
+        }
+      }
+    },
+    "prefix-probe": {
+      "returncode": 0,
+      "outcome": "PASS_SYNTHETIC_SOURCE_ONLY_PREFIX",
+      "control_B_alone": "CACHE/marker created",
+      "B_X_fresh_prefix": "SOURCE/isolated marker absent/prefix remains absent",
+      "wall_seconds": 0.12225513399999954,
+      "scope": "Synthetic poison-cache marker only; actual application cache/guard is not touched.",
+      "raw": {
+        "stdout.txt": {
+          "path": "artifact-17978392154/members/prefix-probe/stdout.txt",
+          "bytes": 1686,
+          "sha256": "5839485888f9873c5c5be8ad51340f5bab6f41cc6b65c20866bbe1313b4e0607"
+        },
+        "stderr.txt": {
+          "path": "artifact-17978392154/members/prefix-probe/stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "status.json": {
+          "path": "artifact-17978392154/members/prefix-probe/status.json",
+          "bytes": 391,
+          "sha256": "d86c9996d3f9e8d9c85b2841ab6696ade0227d21c58e7c530e2eeab000974d92"
+        }
+      }
+    },
+    "original-M311": {
+      "returncode": 1,
+      "outcome": "FAIL_ORIGINAL_VALIDATOR_REJECTED_HEALTHY_NATIVE_FIXTURE",
+      "wall_seconds": 0.7172958809999841,
+      "original_validator_accepted_trusted_fixture": false,
+      "original_validator_error": {
+        "class": "ReleaseProtocolV5Error",
+        "message": "independent native M311 fixture contains non-derived bytecode: /tmp/amasi-original-M311-b379c139540d431395a2e1110d3e0cae/fixture/backend/__pycache__/frontend_build_identity.cpython-311.pyc"
+      },
+      "fixture_cache_bytes": 221,
+      "fixture_cache_sha256": "173d023f41a8af52d184ebbfc4a8f5430f228c7672a85c8c2c050730166a13cf",
+      "fixture_source_sha256": "6829d66210403ce032019debb3bee7a548f23f55534228d26dacaf7f71e01d40",
+      "raw": {
+        "stdout.txt": {
+          "path": "artifact-17978392154/members/original-M311/stdout.txt",
+          "bytes": 2270,
+          "sha256": "5ac10c2fbbb764a40576555edbd6be504150f84d03f0d4694b2d5425ab34fab9"
+        },
+        "stderr.txt": {
+          "path": "artifact-17978392154/members/original-M311/stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "status.json": {
+          "path": "artifact-17978392154/members/original-M311/status.json",
+          "bytes": 627,
+          "sha256": "1dd58f2c66942a63527e679bb48793b640ad43ba983867c3e1d0374e6ab4b1a9"
+        }
+      }
+    }
+  },
+  "commands_from_original_status_json": {
+    "pure12": {
+      "execution": "COMPLETED",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.11.18/arm64/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/frozen-inputs",
+        "-p",
+        "test_exact_cache_preservation.py",
+        "-v"
+      ],
+      "cwd": "/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/frozen-inputs",
+      "returncode": 0,
+      "elapsed_seconds": 0.6044916310000303
+    },
+    "prefix-probe": {
+      "execution": "COMPLETED",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.11.18/arm64/bin/python",
+        "-B",
+        "/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/frozen-inputs/probe_cache_prefix.py"
+      ],
+      "cwd": "/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/frozen-inputs",
+      "returncode": 0,
+      "elapsed_seconds": 0.12225513399999954
+    },
+    "original-M311": {
+      "execution": "COMPLETED",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.11.18/arm64/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/source-only-prefix-3a22f94c20ef45ae9f09e11bf6d53132",
+        "/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/frozen-inputs/original_M_py311_probe.py",
+        "--repo",
+        "/home/runner/work/AMASI-SA/AMASI-SA"
+      ],
+      "cwd": "/home/runner/work/_temp/amasi-linux311-17b8ebe465f24730a1894ad17e945b45/frozen-inputs",
+      "returncode": 1,
+      "elapsed_seconds": 0.7172958809999841
+    }
+  },
+  "log_proofs": "ORIGINAL-LOG-INTEGRITY.json",
+  "qualifications": [
+    "This is new original GitHub-hosted Linux ARM CPython3.11.18 evidence, not Emergent-native proof or source/package/deployment acceptance.",
+    "The failure is an executed original-validator rejection of the probe-generated fixture, not infrastructure NOT_STARTED. Its cause and its relationship to the historical application cache byte mismatch are not established by this run.",
+    "pure12 passes only the frozen wrapper/core data functions on UUID fixtures. The actual production CLI gating and actual app cache custody are not exercised.",
+    "No actual production guard/status/lease, app workspace, provider/financial/service/flag change, PR, dispatch, rerun, cancellation, threshold change or validator/source change occurred. Only the root-authorized one-path isolated branch was committed/pushed.",
+    "The known v1 native31 failure was not rerun, hidden or waived. No opaque application cache was imported/unmarshaled/executed; the synthetic prefix control intentionally executes only its harmless UUID fixture cache.",
+    "One setup-python post cleanup step was conditionally skipped after experiment failure; it is not a skipped test. All three experiments executed. No JUnit XML was produced or fabricated; original unittest stderr and raw JSON/status files are retained.",
+    "GitHub CLI initially refused to render terminal control bytes while retrieving logs. The documented raw-output read option was used solely to preserve raw bytes without terminal rendering; no test/workflow was retried."
+  ],
+  "next_action": "Root and independent reviewer assess the frozen failed evidence. No fix, retry, publication or gate change is authorized by this report."
+}

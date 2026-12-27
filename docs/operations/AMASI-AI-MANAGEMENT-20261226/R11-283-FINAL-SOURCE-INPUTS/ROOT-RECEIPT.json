@@ -37,5 +37,19 @@
   "original311_runtime_risk": "Separate unresolved financial release assessment applies;this source-input review does not resolve it",
   "B_created": false,
   "new_merge_or_publication_accepted": false,
-  "root_final_source_acceptance": "PENDING_ROOT_FINAL_READ_AND_FRESH_PROVIDER_METADATA;THIS_RECEIPT_AUTHENTICATES_INPUTS_ONLY"
+  "root_final_source_acceptance": "QUALIFIED_SOURCE_CI_AND_CANDIDATE_INPUT_ACCEPTED;NOT_B_OR_DEPLOYMENT_ACCEPTANCE",
+  "root_final_acceptance_utc": "2026-12-27T13:29:00+00:00",
+  "fresh_GitHub_reconciliation": {
+    "PR": 2586,
+    "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+    "base_and_production": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "draft": true,
+    "merged": false,
+    "check_runs_total": 37,
+    "success": 30,
+    "skipped": 7,
+    "nonterminal": 0
+  },
+  "PR_metadata_updated_after_original_CI": true,
+  "remaining_release_requirements": "Original311 runtime assessment; new reviewed intent/B and original B CI plus Host20/24; separate exact publication authorization and all original release gates"
 }
