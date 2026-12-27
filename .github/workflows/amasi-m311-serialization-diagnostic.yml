@@ -1,0 +1,146 @@
+name: AMASI M311 serialization observation
+
+on:
+  push:
+    branches:
+      - codex/amasi-m311-serialization-diagnostic-20261227
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-serialization-observation:
+    if: github.repository == 'AMASI-SA/AMASI-SA' && github.event_name == 'push' && github.ref == 'refs/heads/codex/amasi-m311-serialization-diagnostic-20261227'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Initialize private evidence outside the subject checkout
+        shell: bash
+        run: |
+          python3 -I -S -B - <<'PY'
+          import json, os, stat, uuid
+          from pathlib import Path
+          evidence = Path(os.environ['RUNNER_TEMP']).resolve(strict=True) / ('amasi-m311-' + uuid.uuid4().hex)
+          evidence.mkdir(mode=0o700)
+          assert stat.S_IMODE(evidence.lstat().st_mode) == 0o700
+          assert not evidence.is_relative_to(Path(os.environ['GITHUB_WORKSPACE']).resolve())
+          (evidence / 'stdout.txt').write_bytes(b'')
+          (evidence / 'stderr.txt').write_bytes(b'')
+          (evidence / 'status.json').write_text(json.dumps({
+              'execution': 'NOT_STARTED',
+              'reason': 'The probe step has not run; inspect the original job setup outcome.'
+          }, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('AMASI_PROBE_DIR=' + str(evidence) + '\n')
+          PY
+
+      - name: Check out immutable M without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          ref: 2364c6186b9d7c78938e2db895b367c15964e496
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Select exact CPython 3.11.18 ARM64
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+          architecture: arm64
+
+      - name: Run the one frozen own-fixture observation probe
+        shell: bash
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib, json, os, platform, stat, subprocess, sys, time, traceback, urllib.request, uuid
+          from pathlib import Path
+
+          evidence = Path(os.environ['AMASI_PROBE_DIR']).resolve(strict=True)
+          subject = Path(os.environ['GITHUB_WORKSPACE']).resolve(strict=True)
+          status = {'execution': 'NOT_STARTED'}
+          try:
+              assert not evidence.is_relative_to(subject)
+              assert stat.S_IMODE(evidence.lstat().st_mode) == 0o700
+              assert platform.python_implementation() == 'CPython' and sys.version_info[:3] == (3, 11, 18)
+              assert sys.platform == 'linux' and platform.machine() == 'aarch64'
+              commit = '7f31fb7964dd07346c5a05de356792c4977d5b37'
+              source_path = 'docs/operations/AMASI-AI-MANAGEMENT-20261226/B-F702-M311-SERIALIZATION-DIAG-PENDING/native_m311_marshal_reference_probe_v2.py'
+              expected_sha = '5e1c5f01a56b0c2aac1b1ca153e2457b3fe31ae627c0798a9945ae787f6e7fce'
+              url = 'https://raw.githubusercontent.com/AMASI-SA/AMASI-SA/' + commit + '/' + source_path
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  raw = response.read(9802)
+              assert len(raw) == 9801 and hashlib.sha256(raw).hexdigest() == expected_sha
+              probe = evidence / 'native_m311_marshal_reference_probe_v2.py'
+              with probe.open('xb') as output:
+                  output.write(raw)
+              (evidence / 'acquisition.json').write_text(json.dumps({
+                  'commit': commit, 'path': source_path, 'url': url,
+                  'sha256': expected_sha, 'bytes': len(raw)
+              }, indent=2) + '\n')
+
+              def git(*args):
+                  return subprocess.check_output(['git', '--no-optional-locks', '-C', str(subject), *args], text=True).strip()
+
+              environment = {
+                  'scope': 'GitHub-hosted own-fixture observation only; not Emergent-native or a validator fix acceptance',
+                  'workflow_event_sha': os.environ['GITHUB_SHA'], 'workflow_ref': os.environ['GITHUB_REF'],
+                  'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                  'python': sys.version, 'executable': sys.executable, 'platform': platform.platform(),
+                  'machine': platform.machine(), 'subject_head': git('rev-parse', 'HEAD'),
+                  'subject_tree': git('rev-parse', 'HEAD^{tree}'),
+                  'subject_tracked_status': git('status', '--porcelain=v1', '--untracked-files=no'),
+                  'evidence_mode': oct(stat.S_IMODE(evidence.lstat().st_mode)),
+              }
+              assert environment['subject_head'] == '2364c6186b9d7c78938e2db895b367c15964e496'
+              assert environment['subject_tree'] == '645a3fb1ba3eecf6e001738466a93023f0b87b7d'
+              assert environment['subject_tracked_status'] == ''
+              (evidence / 'environment.json').write_text(json.dumps(environment, indent=2) + '\n')
+              prefix = evidence / ('unused-prefix-' + uuid.uuid4().hex)
+              results = evidence / 'probe-results'
+              assert not prefix.exists() and not results.exists()
+              argv = [sys.executable, '-I', '-S', '-B', '-X', 'pycache_prefix=' + str(prefix), str(probe),
+                      '--repo', str(subject), '--output-directory', str(results)]
+              status = {'execution': 'STARTED', 'argv': argv, 'cwd': str(evidence)}
+              (evidence / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+              started = time.monotonic()
+              with (evidence / 'stdout.txt').open('wb') as stdout, (evidence / 'stderr.txt').open('wb') as stderr:
+                  done = subprocess.run(argv, cwd=evidence, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+              status.update(execution='COMPLETED', returncode=done.returncode, elapsed_seconds=time.monotonic() - started)
+              (evidence / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+              assert hashlib.sha256(probe.read_bytes()).hexdigest() == expected_sha
+              assert not prefix.exists()
+              assert not git('status', '--porcelain=v1', '--untracked-files=no')
+              inventory = []
+              if results.exists():
+                  assert results.is_dir() and not results.is_symlink() and results.resolve(strict=True) == results
+                  for directory, dirs, files in os.walk(results, followlinks=False):
+                      for name in sorted(dirs + files):
+                          entry = Path(directory) / name
+                          info = entry.lstat()
+                          assert not stat.S_ISLNK(info.st_mode)
+                          assert stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode)
+                          row = {'path': entry.relative_to(evidence).as_posix(), 'mode': oct(stat.S_IMODE(info.st_mode)),
+                                 'bytes': info.st_size, 'type': 'file' if stat.S_ISREG(info.st_mode) else 'directory'}
+                          if stat.S_ISREG(info.st_mode):
+                              row['sha256'] = hashlib.sha256(entry.read_bytes()).hexdigest()
+                          inventory.append(row)
+              (evidence / 'result-inventory.json').write_text(json.dumps(inventory, indent=2) + '\n')
+              status['outcome'] = 'OBSERVATION_ONLY_NOT_FIX_ACCEPTANCE' if done.returncode == 0 else 'PROBE_FAILED_OR_INCONCLUSIVE'
+              (evidence / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+              print(json.dumps(status), flush=True)
+          except Exception:
+              (evidence / 'preparation-or-postcheck-error.txt').write_text(traceback.format_exc())
+              status['orchestration_error'] = 'PREPARATION_OR_POSTCHECK_FAILED'
+              (evidence / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+              raise
+          raise SystemExit(done.returncode)
+          PY
+
+      - name: Archive all original outputs and own fixture data even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amasi-m311-serialization-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.AMASI_PROBE_DIR }}
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
