@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "F702_PUBLICATION_HOLD;NEW_B_ED3A_DRAFT2589_ORIGINAL_LINUX_CI_RUNNING;CODE_RESTORED_STATUS_IDLE;NO_NEW_PUBLISH",
+  "status": "PR2589_MERGED_D3ADE_NATIVE_REHEARSAL_PASS;AUTHORIZED_PUBLICATION_NEXT;NO_NEW_RUNTIME_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -90,7 +90,7 @@
       ]
     },
     "release": {
-      "state": "EXACT_M_MERGED_AND_APP_MATCHED;ORIGINAL_ADAPTER_REHEARSAL_NEXT",
+      "state": "EXACT_D3ADE_SOURCE_AND_NATIVE_GOVERNED_REHEARSAL_PASS;PREPARE_PREPUBLISH_PUBLICATION_NEXT",
       "open": [
         "Fresh production/B/PR/CI and native idle guard required; no prior status is a lease reservation.",
         "Preserve /app unrelated files, original rehearsal/prepare/prepublish/newer success/native verify3 and12tool acceptance are still mandatory.",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Aftercheckpointpush,refreshoriginalstatusandlaunchoriginalfrontendyarnbuildwithpublicoriginhttps://mezansalla.com;captureexit/log/fullintentproof.Noleaseuntilmatchingrehearsal+publishUIready;prepare/prepublish/onepublish/newerSucceeded+originalverify3/statusinactive/realfinancial-inventorytools.",
+  "next_safe_action": "Refresh native original guard/source state; original prepare for already authorized PR2589; original prepublish immediately before one Republish; newer explicit Deployment Succeeded plus original verify3/status inactive, then real financial/inventory MCP acceptance.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2880,8 +2880,9 @@
     "merge_receipt": "B-ED3A-MERGED-3ADE/ROOT-RECEIPT.json",
     "actual_app_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
     "native_source_FF": "B-ED3A-NATIVE-SOURCE-FF/ROOT-RECEIPT.json",
-    "actual_rehearsal": "NOT_STARTED",
-    "lease": "NOT_PREPARED"
+    "actual_rehearsal": "PASS_EXIT0_TWO_CLEAN_BUILDS_FULL_INTENT_MATCH",
+    "lease": "NOT_PREPARED",
+    "native_rehearsal_receipt": "B-ED3A-NATIVE-REHEARSAL/ROOT-RECEIPT.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
@@ -2893,5 +2894,12 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "RECOVERED;ownTerminal3;actualappD/treeB/trackedclean;3603untrackedmetadataidentical;savedopaquehashesunchanged;sourceApinsmatch;originalpostFFguardinactive17:32:28.618729Z."
+  "latest_live_Code_state": "RECOVERED;actual /app D3ade; original governed yarn build passed exit0 in95.02s on ARM64 hostNode24/governedNode22; publish UI ready, baseline100th; no lease or publish performed.",
+  "latest_native_rehearsal_checkpoint": {
+    "receipt": "B-ED3A-NATIVE-REHEARSAL/ROOT-RECEIPT.json",
+    "parent_remote_checkpoint": "d4a26d7b02fff05f1af66745ae3e63179e6b8fe3",
+    "updated_utc": "2026-12-27T18:14:20.434895+00:00",
+    "raw_native_archive_in_git": false,
+    "production_runtime_changed": false
+  }
 }

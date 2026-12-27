@@ -1,0 +1,42 @@
+{
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "result": "PASS_NATIVE_LOCAL_GOVERNED_ADAPTER_REHEARSAL",
+  "deployment_git_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "source_git_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "approved_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "runtime_release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "intent_raw_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "execution": {
+    "started_utc": "2026-12-27T17:41:04.433382+00:00",
+    "argv": ["yarn", "build"],
+    "cwd": "/app/frontend",
+    "public_origin": "https://mezansalla.com",
+    "exit_raw": "0\n",
+    "elapsed_seconds_reported": 95.02,
+    "host": {"system": "Linux", "architecture": "aarch64", "python": "3.11.18", "node": "v24.19.0", "yarn": "1.22.22"},
+    "governed": {"node": "22.23.2", "yarn": "1.22.22", "vite": "8.2.6", "clean_build_passes": 2},
+    "original_stdout_preserved": true,
+    "initial_cold_missing_identity_diagnostic": "Retained FileNotFoundError before adapter materialization; final original build exited 0 and verified the exact identity. This diagnostic is not relabeled PASS."
+  },
+  "actual_outputs": {
+    "generated_frontend_files": 392,
+    "governed_artifact_records": 391,
+    "frontend_artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+    "build_meta": {"bytes": 611292, "sha256": "4a76669094f1030736ec81a4f8e0517435beef4aa5d18cefec770ac4c0ad9471"},
+    "reproducibility_proof": {"bytes": 1521, "sha256": "04f15f7f7ac169b9a8a26b52e5243fcff80c65cc5116a42c71893e6381c089f9"},
+    "backend_identity": {"bytes": 616783, "sha256": "a24ef91684b2ad9a40130e2487e0f61d1a959f512f19ad9eb40f3f71ce7460b4"},
+    "isolated_backend": {"file_count": 1757, "tree_sha256": "4c8a6756f8c47bd42765a38b19969df4499873e834610dc6b6d7bc8303856914", "health_verified": true, "git_directory_present": false, "sibling_frontend_present": false},
+    "isolated_frontend": {"file_count": 1895, "tree_sha256": "29886906f788c041676cb5813d87cbd11c93a4f8f51594f2d7c951ca79796c77", "static_root": "frontend/build", "content_type_contract": "application/json", "runtime_artifact_verified": true}
+  },
+  "raw_evidence": {
+    "log": {"path": "/tmp/amasi-original-status-5kuy1gb1/adapter-rehearsal.log", "bytes": 221480, "sha256": "b367988193cbc239337d406af3410789ff8aa090e9d5af37d5226e236864545c"},
+    "archive": {"path": "/app/.amasi-3ade-rehearsal-audit-5kuy1gb1/native-rehearsal-audit.zip", "bytes": 4377704, "sha256": "249e81d70f1721ed211dcccca6347607cdd5052e7ad34f6ceb374baf2fc94dbb", "members": 399, "directory_mode": "0700", "file_mode": "0600", "downloaded_to_local_or_git": false},
+    "durable_receipt_only": true,
+    "raw_archive_custody_limitation": "Full native archive remains in the Emergent workspace; local/Git raw acquisition has not succeeded. This receipt is metadata and observed-output evidence, not a claim that raw bytes are in Git."
+  },
+  "native_original_status_latest_before_receipt": {"at_utc": "2026-12-27T17:50:24.837957+00:00", "active": false, "exit": 0, "receipt_sha256": "660e042046ba6f66b43423c7dcf2cb3d155ba1f761bdd91a88127582b89e468a", "reservation": false},
+  "merged_D_check_snapshot": {"total": 11, "success": 11, "in_progress": 0, "required_four": "SUCCESS", "host20_and_24_actual_rehearsals": "SUCCESS", "CodeQL_python_and_javascript": "SUCCESS"},
+  "publish_UI": {"project": "salla-analytics", "domain": "mezansalla.com", "republish_available": true, "baseline_publish": 100, "baseline_ui_revision": "26c372c", "baseline_display_age": "18 hr ago"},
+  "qualifications": {"outer_cloud_build_argv_observed": false, "platform_package_snapshot_order_observed": false, "production_runtime_changed_by_this_milestone": false, "prepare_performed": false, "prepublish_performed": false, "publish_clicked": false, "verify3_performed": false, "real_financial_inventory_acceptance_performed": false, "cold_first_useful_target_met": false},
+  "next_safe_action": "With original matching rehearsal and available publish UI, refresh native original status/source pins and run original prepare for the already authorized PR2589 actor; original prepublish immediately before one authorized republish; require newer explicit Deployment Succeeded and original verify3/status inactive before real MCP acceptance."
+}
