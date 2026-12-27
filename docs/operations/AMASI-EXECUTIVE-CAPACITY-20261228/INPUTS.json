@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-27T21:05:57.722245+00:00",
+  "target_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "target_tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "scope": "Readonly runtime review; synthetic tests/scripts/outputs and dependencies onD only. No source/checkout/CI/intent/operationalAPI/provider/live actions. Independent evidence branch authorized.",
+  "raw_root": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard",
+  "existing_D_evidence_git": "D:\\CodexTaskEvidence\\AMASI\\FOLLOWUP_SOURCE_20261227\\r11_review\\evidence-git.git",
+  "C_free_bytes": 2584576,
+  "D_free_bytes": 330834477056,
+  "private_live_input": "Owner-approved readonly private artifacts; no live values/IDs may enter Git; only explicitly synthetic reproduction inputs."
+}

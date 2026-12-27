@@ -1,0 +1,13 @@
+{
+  "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
+  "phase": "WIP_READONLY_CONTRACT_AND_NATIVE_REPRO_SETUP",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "branch": "codex/amasi-executive-capacity-evidence-20261228",
+  "raw_root": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard",
+  "native_RED": "PENDING",
+  "private_artifacts_policy": "No live values orIDs copied to public/Git evidence; synthetic inputs only.",
+  "source_mutation": false,
+  "production_changed": false,
+  "next_safe": "Run one native pytestprocess with UUIDfixtures and original publictools; retain first failures and classify before proposing bounded design."
+}

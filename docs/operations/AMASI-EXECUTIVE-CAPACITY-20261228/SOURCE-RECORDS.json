@@ -1,0 +1,43 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "archive_SHA256": "d52e9e6e2aac389d4d271d325200b5d3ff661d2e020391a03de32e4f227f1fed",
+  "records": [
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "bytes": 22828,
+      "SHA256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "canonical_Git_byte_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "bytes": 17147,
+      "SHA256": "d4bd521af3344806a960d1291962d93c7bf05dd9c04171207194793f3f02642e",
+      "canonical_Git_byte_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "bytes": 22448,
+      "SHA256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+      "canonical_Git_byte_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "bytes": 18973,
+      "SHA256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "canonical_Git_byte_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "bytes": 47991,
+      "SHA256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "canonical_Git_byte_equal": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "bytes": 15249,
+      "SHA256": "7a6210531098c39d5dd7c02e1a1e69a62956553cbcd64d36ebfd3d2e9e46478e",
+      "canonical_Git_byte_equal": true
+    }
+  ],
+  "no_source_mutation": true
+}

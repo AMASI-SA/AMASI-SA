@@ -1,0 +1,23 @@
+{
+  "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "hypothesis": "The existing public executive builds selected-period dashboard and mandatorytoday/yesterday/month_to_date under one cumulative DecisionDatabase. DailySnapwindows fix per-read5000 but dense composite may still exhaust unchanged20k/16MiB/15s. Not yet reproduced natively in this task.",
+  "static_anchors": [
+    "mezan_mcp/ads_decision_read.py:149-239",
+    "mezan_mcp/ai_executive.py:114-153",
+    "mezan_mcp/ads_decision_reports.py:9-74",
+    "mezan_mcp/ads_decision_marketing.py:401-504"
+  ],
+  "confirmed_contracts": [
+    "One owner-bound snapshot and one cumulative budget per publicinvoke.",
+    "Executive loads one order-fact union for selected and required periods.",
+    "Selected dashboard campaign response pagination occurs after full source aggregation.",
+    "Financial summaries call business_profitability and account-hour reads per period."
+  ],
+  "not_claimed": [
+    "Live merchant failure reproduced",
+    "Currentguard refusal itself is a bug",
+    "Page output limit reduces full source reads",
+    "Independent requests may be financially aggregated across snapshots"
+  ]
+}

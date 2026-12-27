@@ -1,0 +1,15 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "allowed": "Synthetic D-only tests/scripts/native UUIDfixture data, immutable source reads, independent evidence branch.",
+  "forbidden": "No source/test checkout/CI/intent edits, capraise/reset/truncation/guarddisable, live/provider/operationalAPI/paid/merge/lease, monetaryreducer duplication or persistentshadowcache.",
+  "native_boundary": "Public toolASGI gateway and original DecisionDatabase with MongoD27509; officialfixture auth seam, intactowner/scopes/releases/source budgets. One process, own UUIDdatabases only.",
+  "required_evidence": [
+    "Daily small control success",
+    "Weekly selected dashboard control",
+    "Composite executive native RED under same caps",
+    "Trace exactcollection/readcount/rows/bytes/exception and same native session without alteringoutputs",
+    "Existing sorting/pagination/unknown/globalcount contracts",
+    "Bounded PROBLEM/RED/RISK/DESIGN before sourcepatch."
+  ],
+  "source_patch_authorized": false
+}
