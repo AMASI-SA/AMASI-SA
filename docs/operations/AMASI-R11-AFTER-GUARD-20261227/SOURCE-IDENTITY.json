@@ -1,0 +1,88 @@
+{
+  "recorded_utc": "2026-12-27T17:51:31.836498+00:00",
+  "state": "SOURCE_ONLY_COMMIT_FROZEN_LOCAL;NOT_YET_PUSHED_OR_CI",
+  "base_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "old_source": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "seven_paths": [
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "mode": "100644",
+      "old_and_new_index_blob": "c22c32e6ca4c22b64e0612c077e557e35ad10171",
+      "Git_bytes": 8013,
+      "Git_sha256": "540cf24e1a7038be58fe3b8380c9e1a4599d0952866acecbda0c77ad89e3be8d",
+      "working_raw_bytes": 8175,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    },
+    {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "mode": "100644",
+      "old_and_new_index_blob": "c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602",
+      "Git_bytes": 117460,
+      "Git_sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+      "working_raw_bytes": 120461,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    },
+    {
+      "path": "backend/integrations_control_center/meta_management_readiness.py",
+      "mode": "100644",
+      "old_and_new_index_blob": "8d54c0c4efa8faa56d80efde5d0aae87ceddffde",
+      "Git_bytes": 22828,
+      "Git_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+      "working_raw_bytes": 23329,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    },
+    {
+      "path": "backend/integrations_control_center/tiktok_campaign_management.py",
+      "mode": "100644",
+      "old_and_new_index_blob": "c181d905004b9604f92ca21841be129e2fb3d7f2",
+      "Git_bytes": 49599,
+      "Git_sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+      "working_raw_bytes": 50449,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    },
+    {
+      "path": "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "mode": "100644",
+      "old_and_new_index_blob": "accfa5169ba416c1b11b4f6762778ff807a04cc9",
+      "Git_bytes": 115787,
+      "Git_sha256": "fed4581692d6f991ed5c71e521e8130ab5a6115fae208704111d96650245fb4f",
+      "working_raw_bytes": 118731,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    },
+    {
+      "path": "backend/tests/test_meta_management_readiness.py",
+      "mode": "100644",
+      "old_and_new_index_blob": "5d1829ba8a82cd9d1514a7c442ef1cd95fc786df",
+      "Git_bytes": 34148,
+      "Git_sha256": "4367f3249124d9b158d852ce61387b267dc4b0cd1c51cfc7599fc42fd7c1515a",
+      "working_raw_bytes": 34845,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    },
+    {
+      "path": "backend/tests/test_tiktok_campaign_management.py",
+      "mode": "100644",
+      "old_and_new_index_blob": "112f762498c26951b43b129416781bd1767b1855",
+      "Git_bytes": 54471,
+      "Git_sha256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69",
+      "working_raw_bytes": 55506,
+      "working_raw_equals_Git": false,
+      "working_clean_filter_equals_Git": true
+    }
+  ],
+  "D_records": 7677,
+  "other_D_records_unchanged": 7670,
+  "intent_raw_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "syntax_AST_and_compile_six_modules": "PASS;no bytecodewritten/noexecution",
+  "Git_diff_check": "PASS",
+  "local_working_EOL_qualification": "CanonicalGitbytes/modesexact;WindowscheckoutCRLFpreserved. First optionalLFwriteerrorrecorded separately.",
+  "production_changed": false,
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
+  "sole_parent": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8"
+}

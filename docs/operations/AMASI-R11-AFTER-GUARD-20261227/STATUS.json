@@ -1,0 +1,31 @@
+{
+  "task": "AMASI-R11-AFTER-GUARD-20261227",
+  "recorded_utc": "2026-12-27T17:55:32.040837+00:00",
+  "state": "SOURCE_ONLY_DRAFT;NEW_ORIGINAL_CI_QUEUED",
+  "source_branch": "codex/amasi-r11-after-guard-source-20261227",
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "source_tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
+  "source_parent_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2593",
+  "source_changed_paths": 7,
+  "other_D_records_preserved": 7670,
+  "inherited_intent_raw_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "evidence_branch": "codex/amasi-r11-after-guard-evidence-20261227",
+  "evidence_branch_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "evidence_not_release_source": "Docs are on separate branch so exact seven-path source A2 remains immutable;never use this docs branch as candidate source.",
+  "fresh_checks": "Gitblobs/modes/otherDrecords/intent/ASTcompile6/diffchecksPASS;originalnewA2CI17runs justlaunched,notterminal",
+  "local_runtime_check": "Existing full native-numpy246 Python3.13 venv found;bounded tests notyetexecuted;no new installs/Mongo allowed withC~274MiB",
+  "preserved_failure": "OptionalLFwriteOSError22 retained;allworkingGitcanonicalbytes verified intact,narrowGitrestore fixed checkout. Not a product/CI failure.",
+  "qualifications": [
+    "Old283/7f3CIis historicalonly,nevercurrentA2proof",
+    "Historicalfirst-usefulcoldgoal missesretaincauseinconclusive;newA2performancenotyetmeasured",
+    "NativeGoogle30+Meta104 andTikTok155 coverage require thissource nativeCI;contextskipsnotreclassifiedaspasses",
+    "Rawconfigurationcaps donotestablishmonetaryunits/commitments/allaccountcoverage/combinedSAR15000hardcap orauthority"
+  ],
+  "R11_B_created": false,
+  "publication_authorized": false,
+  "production_source_or_runtime_changed_by_this_agent": false,
+  "native_app_guard_or_provider_actions": false,
+  "canonical_ledger": 2563,
+  "next": "ReturncleanA2;runbounded local3modules with no liveMongo settings/sharedconftest;collect originalcurrentCIandrawcriticallogs/JUnit/artifacts with sourcebindings;report qualified sourceinputs only. Nointentfreeze/merge/publish."
+}

@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-12-27T17:51:26.992371+00:00",
+  "phase": "working_EOL_transcription",
+  "error": "First optional LF normalization p.write_bytes failed OSError22 opening tiktok_campaign_management.py;no tests/helper/provider operation involved.",
+  "observed_after_error": "All seven working files normalized CRLF->LF matched reviewed Git bytes;TikTok remained complete,nottruncated;index seven reviewed blobs remained intact. First three LF files appearedMM from checkout conversion.",
+  "resolution": "Use ordinary narrow gitrestore of the same authorized sevenpaths;validate Gitclean-filtered bytes/modes,not demand WindowsrawLF."
+}
