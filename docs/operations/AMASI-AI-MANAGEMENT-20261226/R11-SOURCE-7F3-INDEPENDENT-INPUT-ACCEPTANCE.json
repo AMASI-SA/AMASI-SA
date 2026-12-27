@@ -1,0 +1,253 @@
+{
+  "recorded_utc": "2026-12-27T07:03:25.195252+00:00",
+  "state": "QUALIFIED_SOURCE_INPUT_ACCEPTANCE_ONLY",
+  "acceptance_scope": "Exact source7f3 and its fresh candidate can serve as an independently authenticated source input for a later package, with the open cold-performance qualification below. No B creation, publication readiness, owner permission, deployment or live financial acceptance is granted.",
+  "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "source_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
+  "parent": "30e2714c2290953af7eba32d938a592bc71b8109",
+  "base_P_at_fresh_review": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-7f3-source-review-20261227\\accounting_map\\REPORT.json",
+  "report_sha256": "35ba975a1feb2c94452d2637307207afd13cca6ddddc432a50b35fe9e74a57c6",
+  "manifest_sha256": "f3bb2e8e164ed995969879e44ee6fa00dc431b66a1032de35008052ddb9973ef",
+  "root_authenticated_members": 34,
+  "root_authenticated_bytes": 931239,
+  "findings": [
+    {
+      "id": "PERF-1",
+      "severity": "low",
+      "confidence": "high",
+      "state": "OPEN_OBSERVED_GOAL_NOT_MET",
+      "impact": "The source cannot be described as meeting its first-useful <2000ms goal. The native CI job legitimately passes its unchanged enforced ready/health/bootstrap assertions.",
+      "causality": "Not established. No controlled P baseline/reproduction was executed; this is not labeled regression, flaky, pre-existing, or caused by any provider component.",
+      "scope": "One isolated first-HTTP200 observation with250ms readiness sampling, not live production/browser paint or cold-latency P95.",
+      "candidate_input_effect": "Disclosed performance qualification; source identity/protocol input eligibility is assessed separately. No blanket performance or release acceptance."
+    }
+  ],
+  "criterion_results": [
+    {
+      "check": "source_scope_lineage_and_artifact_identity",
+      "result": "PASS",
+      "evidence": "SOURCE-CANDIDATE-AUDIT.json"
+    },
+    {
+      "check": "native_original_CI_and_actual_checkouts",
+      "result": "PASS_WITH_ORIGINAL_SKIPS_QUALIFIED",
+      "evidence": "NATIVE-JOB-IDENTITIES.json"
+    },
+    {
+      "check": "Google_Meta_TikTok_new_feature_execution",
+      "result": "PASS_WITH_PROOF_GRANULARITY_AND_CONTROLS_QUALIFIED",
+      "evidence": "PROVIDER-NATIVE-COVERAGE.json"
+    },
+    {
+      "check": "integration_architecture_auth_bounds_old_behavior",
+      "result": "PASS_WITH_ORIGINAL_AUTHORSHIP_DISCLOSED",
+      "evidence": "ARCHITECTURE-BOUNDARIES.json"
+    },
+    {
+      "check": "native_Linux_candidate_loader_and_source_manifests",
+      "result": "PASS_FOR_SOURCE_A_ONLY",
+      "evidence": "LINUX-CANDIDATE-LOADER.json"
+    },
+    {
+      "check": "first_useful_cold_performance_goal",
+      "result": "NOT_MET",
+      "evidence": "PERFORMANCE-GOAL-OBSERVATION.json"
+    },
+    {
+      "check": "reviewed_B_clean_clone_packages_and_publication",
+      "result": "NOT_REQUESTED_NOT_PERFORMED_NOT_ACCEPTED"
+    }
+  ],
+  "original_CI": {
+    "attempt": 1,
+    "workflows": 25,
+    "workflow_success": 24,
+    "workflow_original_skip": 1,
+    "checks": 50,
+    "check_success": 43,
+    "check_original_skip": 7,
+    "workflow_jobs": 49,
+    "job_success": 42,
+    "job_original_skip": 7,
+    "all42_success_actual_checkout_and_tree_authenticated": true,
+    "actual_checkout_counts": {
+      "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04": 19,
+      "015b522f3c0f21153fda9e019b63c43f0db1ce2e": 23
+    },
+    "checks_vs_jobs": "The50th check is a separate successful CodeQL aggregate; it is not an extra workflow job or test.",
+    "original_creator_skip_and_conditional_profile_and_source_A_host_skips": "Kept as SKIP, not PASS. Source-A host engine20/24 compatibility runs passed; reviewed-B clean-clone adapter and push-only redeploy are conditionally absent.",
+    "current_source_native_zero_skip_suites": "The original current-source XML/aggregates include main9641, demand115, eligibility7794 and AMASI1142 with0failures/errors/skips. These overlap, include controls/subtests, and are not added as a unique count.",
+    "other_context_fixture_skips": "Auxiliary fixture/environment skips remain explicit, including the newly added Google30 skipped in each of two legacy workflow environments and offline Meta native prerequisites. Passing native cohorts elsewhere does not relabel those executions.",
+    "no_rerun_cancel_dispatch_timeout_change_waiver_or_local_test": true
+  },
+  "candidate": {
+    "id": 17957949912,
+    "run": 52067322973,
+    "ZIP_SHA256": "ce9905bb8dce596a42ba6c18b68ff9bdbbc0d2726ed282d1c4b6a292c7cefa50",
+    "ZIP_CRC_valid": true,
+    "raw_intent_SHA256": "ffa9a36e72489299650d45876cffd1a616b20a2b5ec87956368015634145c04b",
+    "raw_intent_bytes": 1788847,
+    "runtime_release_id": "rg5-e4ae87e2c442273173b65b585d6fac73e48f201e112f43cc1eeab8292d019179",
+    "schema_version": 2,
+    "protocol_version": 5,
+    "manifests": [
+      {
+        "name": "backend_runtime_source",
+        "records": 1756,
+        "tree_sha256": "c1a2125c8ab5c8c66c2775b0ef526cf1f18fd701d230e11d41c7430ede4f5bf9",
+        "total_bytes": 29267601
+      },
+      {
+        "name": "frontend_source",
+        "records": 1503,
+        "tree_sha256": "7847e30372cc9f55ea2fa450963e548e423e160a37ef665300c4f21f6f8cab38",
+        "total_bytes": 18123392
+      },
+      {
+        "name": "release_control_source",
+        "records": 372,
+        "tree_sha256": "0518c276e3130f0af1bb12405ac286b01450642e6a9fa52677b424b56c948544",
+        "total_bytes": 2299302
+      }
+    ],
+    "records": 3631,
+    "unique_Git_blobs": 3620,
+    "unique_blob_bytes_hashed": 49490623,
+    "all_Git_modes_paths_blobs_sizes_content_SHA256_match": true,
+    "six_critical_hashes_match": true,
+    "original_pure_identity_hash_matches": true
+  },
+  "feature_evidence": {
+    "Google": {
+      "new_cases": 30,
+      "new_definitions": 11,
+      "original_run": 52067322039,
+      "job": 160993853769,
+      "aggregate": "167 passed in15.08s;0skip",
+      "proof": "Unfiltered whole-module source/command/real-Mongo fixture/aggregate binding; no per-node native XML was emitted."
+    },
+    "Meta": {
+      "actual_module_cases": 106,
+      "new_cases": 104,
+      "old_controls": 2,
+      "new_raw_behavior": 102,
+      "new_default_controls": 2,
+      "original_run": 52067321957,
+      "job": 160993853224,
+      "artifact": 17959044021,
+      "proof": "Actual106XML nodes, all19definition expansions matched;0F/E/S.106must not be called106new."
+    },
+    "TikTok": {
+      "new_cases": 115,
+      "new_definitions": 22,
+      "old_cases": 40,
+      "module_total": 155,
+      "original_run": 52067321789,
+      "job": 160993853907,
+      "aggregate": "927 passed in61.62s;0skip",
+      "proof": "Exact7f3 Linux full unfiltered module/native fixture/aggregate binding.115within927, no per-node native XML and no Windows610 outcome reuse."
+    },
+    "not_a_unique_sum": "Cohorts include native controls and repeat within broader suites. No global sum of new unique behaviors or test cases is claimed."
+  },
+  "Google30_skip_correction": {
+    "classification": "New Google R5 tests versus P, already present in parent30E. The old workflow environments are unchanged; the skipped cases are not pre-existing on P.",
+    "FourPlatform": {
+      "run": 52067322108,
+      "job": 160993855421,
+      "aggregate": "694P/30SKIP plus48passed subtests"
+    },
+    "SnapCatalog": {
+      "run": 52067321824,
+      "job": 160993853596,
+      "aggregate": "96P/30SKIP"
+    },
+    "unique_cases": 30,
+    "skip_execution_instances_in_two_contexts": 60,
+    "basis": "11new definitions/30parameter cases all depend on the new real-Mongo fixture; single skip2576; definitions/fixture absent P; both workflows exactly equal P, missing both native fixture environment inputs. High-confidence source/fixture/command/environment/count inference, not per-node captured skip XML.",
+    "frozen_archives_not_edited": true
+  },
+  "component_authorship_and_separate_reviews": {
+    "disclosed": "This reviewer authored R5/R7/R8. This is an independent audit of root assembly, exact current-source execution and candidate binding, not a claim of new independent component authorship review.",
+    "separate_independent_original_reviews": [
+      {
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r5-google-exposure-review-20261227\\shared_memory\\REPORT.json",
+        "SHA256": "45321b60d7beffa246b3c758f81bd437c0290d9ef8dfd6c17caef8b6ee65393b"
+      },
+      {
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r7-meta-cap-review-20261227\\shared_memory\\REPORT.json",
+        "SHA256": "93e82ee372d47f570c790feb6372f9d5edc77c7b0951074b85c09b0f9f0728ca"
+      },
+      {
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-review-20261227\\shared_memory\\REPORT.json",
+        "SHA256": "ec8c8d83a94ae2a842f45a630b063fb6f5382688d23b673c84f1ec2d9eed0a4f"
+      }
+    ],
+    "accepted_source_A46_outcomes_not_used_as_current7f3_CI": "Current source has its own original runs, Linux candidate and all source hashes; prior reports supply requirement/component lineage only."
+  },
+  "root_checked_original_component_review_report_hashes": true,
+  "source_boundaries": {
+    "P_to_A_net_paths": 40,
+    "A46_to_30E_exact_reviewed_component_paths": 6,
+    "parent30E_to_7f3": "Only3AMASI workflow insertions:2Meta path triggers plus the whole native test module. Runtime and test bytes unchanged.",
+    "six_provider_files_exact_original_component_Git_blobs_modes_bytes": true,
+    "P_intent_net_and_full_history_unchanged": true,
+    "production_inventory_sources_and_guard_protocol_unchanged": true,
+    "no_gateway_security_scope_or_financial_cost_logic_change_relative_to_A46": true,
+    "source_Git_full_record_validation": {
+      "records": 3631,
+      "unique_blobs": 3620,
+      "unique_bytes_hashed": 49490623,
+      "backend_records": 1756,
+      "frontend_records": 1503,
+      "control_records": 372,
+      "critical_files": 6
+    }
+  },
+  "performance": {
+    "cold_home_ms": 2066.4006879999306,
+    "original_goal_ms": 2000,
+    "first_useful_target_met": false,
+    "over_goal_ms": 66.4006879999306,
+    "ready_home_p95_ms": 18.39276200007589,
+    "other_ready_health_staff_goals_met": true,
+    "original_threshold_and_assertions_unchanged": true,
+    "causality_unknown_no_baseline_flaky_or_regression_label": true,
+    "measurement": "Single isolated firstHTTP200/250msreadiness-sampling observation, not browser paint/live production/coldP95. The unchanged source records the cold goal but does not assert it; successful enforced gates do not establish this performance goal."
+  },
+  "functional_and_financial_limits": [
+    "New contracts are diagnostic/raw-only and non-authorizing. All new authority/global-complete flags remain false, and non-atomic/external mutability/provider exclusions remain explicit; this does not describe all legacy manual capabilities.",
+    "Google settings are a new observation, not prior spend receipt/freshness; no saved-spend subtraction, independent remaining+lag sum or global cap. Meta SDK25 declared strings and TikTok opaque scaling fields establish no monetary units, zero/uncapped/disabled semantics or hard cap.",
+    "collect_budget_evidence remains None. Complete native commitments and monetary reporting-lag evidence are absent;15,000SARhard-cap guarantee/ad authority/worker activation are not accepted.",
+    "Fresh native XML contains the ordinary86MiB/>256-leaf and automatic-child capacity cases plus both coldNumPy lifecycle cases. Synthetic padding is structural capacity evidence, not live complete costs, inventory liveness or thousands-of-orders performance.",
+    "Existing financial completeness/null and inventory physical_coverage_unproven conditions remain; no live full9product or full cost acceptance is inferred from CI.",
+    "Native Linux candidate loader/manifests and A/B frontend reproducibility passed for sourceA. A future reviewedB needs its own exact intent-only relation, fresh original B CI, actual Host20/24clean-clone/package/MIME/identity rehearsals and then separate owner release authorization/gates.",
+    "This artifact binds source7f3/baseP only. Any production advance, including eventual financialB merge, requires native current-base/lineage reconciliation and fresh candidate proof as appropriate; this is not permission to reuse the artifact across a changed source/base."
+  ],
+  "review_execution": {
+    "local_test_collection_or_suite_rerun": false,
+    "provider_live_or_financial_reads": false,
+    "source_Git_index_ref_PR_CI_app_lease_mutations": false,
+    "local_context": "Frozen A46 checkout used only for immutable7f3/P Git objects and pure metadata functions, not represented as a local7f3checkout. Full native filesystem/mode validation comes from the original Linux CI, never a Windows bypass.",
+    "review_parser_correction": "An initial AST parser treated Meta imported _credential as local and raised KeyError; first parser/error are preserved. Correction checks the unchanged import/native module. No source/test/CI change or rerun.",
+    "evidence_outputs_only_under": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-7f3-source-review-20261227\\accounting_map"
+  },
+  "fresh_context": {
+    "production": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "PR2585_head": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+    "PR2585_draft": true,
+    "PR2585_unmerged": true,
+    "PR2585_merge": "015b522f3c0f21153fda9e019b63c43f0db1ce2e",
+    "PR_body_update": "Earlier root/source-final snapshot preceded a description-only update. Fresh technical head/base/tree/Draft/same-repo identity remains exact; mutable prose is not used as identity evidence.",
+    "financial_B_head": "f70296abc63f079f71953609988979cf058038f7",
+    "financial_PR2584_draft_unmerged": true,
+    "financial_B_R11_and_old30E_evidence_folders_untouched": true
+  },
+  "new_B_created": false,
+  "B_creation_or_publication_accepted": false,
+  "financial_B_f702_unchanged": true,
+  "financial_owner_response": "PENDING_EXPLICIT_USER_RESPONSE",
+  "production_changed": false,
+  "next_safe_action": "Record exact source-input acceptance and open performance/skip qualifications only. No requested or approved B, PR/ref change, merge, deployment, financial/provider action or spending activation follows from this verdict."
+}

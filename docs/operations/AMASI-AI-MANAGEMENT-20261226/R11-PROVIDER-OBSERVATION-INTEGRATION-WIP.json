@@ -1,8 +1,8 @@
 {
-  "state": "NEW_SOURCE7F3_WITH_NATIVE_META106_LINUX_PASS;GLOBAL_ORIGINAL25CI_PENDING",
+  "state": "QUALIFIED_SOURCE7F3_INPUT_ACCEPTED;PERF1_OPEN;NO_B_OR_RELEASE",
   "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
-  "head": "30e2714c2290953af7eba32d938a592bc71b8109",
-  "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
+  "head": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
   "components": [
     {
       "original_component": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
@@ -45,7 +45,7 @@
   "evidence_preflight": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\root\\PREFLIGHT.json",
   "evidence_preflight_sha256": "6225cd7a7d0d1ac65d357f54cd7aadcad6906e06eab8ad96a90edbd6ffe58b6a",
   "branch": "codex/amasi-provider-observation-integration-20261227",
-  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-provider-observation-integration-20261227\\AMASI-SA",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r11-meta-native-ci-20261227\\AMASI-SA",
   "previous_reviewed_component_documents": [
     "R5-NATIVE-GOOGLE-CONFIGURATION-WIP.json",
     "R7-META-RAW-OBSERVATION-COMPONENT.json",
@@ -68,7 +68,7 @@
     "all_false_diagnostic_scope_qualification": "COMBINED-REPORT all_provider_authority_and_global_completeness_remain_false refers only to the new diagnostic observation contracts. It is not a statement about all pre-existing platform functions, real account capabilities or live Production state.",
     "observer": "Read-only session-finish existing-loaded-module path/hash observer;no earlier import,fixture,calculation,authorization or collaborator override."
   },
-  "next_safe_action": "Finish new25originalCI/candidate native evidence;no R11 B until fullsource acceptance and then-currentProduction reconciliation. FinancialBf702owner response remainsfirstpriority.",
+  "next_safe_action": "Financial f702/#2584 owner response retains priority. R11 source-input identity is qualified with PERF1 open; after financial release reconcile then-currentProduction and obtain fresh source-specific candidate/B/rehearsal/gates as appropriate. No candidate reuse across changed source/base.",
   "production_changed": false,
   "root_verification": {
     "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\root\\FINAL-REPORT.json",
@@ -78,8 +78,25 @@
     "authenticated_bytes": 123002,
     "original_XML_sha256": "2251ae5a2cfe373ab0a8804966a5e3a3b3953f70b013009e3a884ae85750363f"
   },
-  "last_updated_utc": "2026-12-27T05:19:46.814709+00:00",
+  "last_updated_utc": "2026-12-27T07:03:25.195252+00:00",
   "independent_review": {
+    "document": "R11-SOURCE-7F3-INDEPENDENT-INPUT-ACCEPTANCE.json",
+    "report_sha256": "35ba975a1feb2c94452d2637307207afd13cca6ddddc432a50b35fe9e74a57c6",
+    "scope": "Exact source7f3 and its fresh candidate can serve as an independently authenticated source input for a later package, with the open cold-performance qualification below. No B creation, publication readiness, owner permission, deployment or live financial acceptance is granted."
+  },
+  "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "CI_document": "R11-SOURCE-7F3-ORIGINAL-CI-PROGRESS.json",
+  "current_descendant_source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "current_descendant_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
+  "original30E_native610_and_component_history_preserved": true,
+  "historical_source30E": {
+    "head": "30e2714c2290953af7eba32d938a592bc71b8109",
+    "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-provider-observation-integration-20261227\\AMASI-SA",
+    "native610_and_original_root_review_are_historical_only": true,
+    "candidate17958255388_accepted": false
+  },
+  "historical_source30E_independent_integration_review": {
     "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\accounting_map\\REPORT.json",
     "sha256": "b52114ec8ffc95694ebd9e99c0bfcc2d9b90157a4c4fd179399833c29739ff96",
     "manifest_sha256": "a7c768dad0b52228c576f87662cf61cbdc2faead1e16bff7fee37e5da89605ce",
@@ -92,9 +109,9 @@
     "cases": "Google final-running CAS loss;Meta last credential token race;TikTok close-join deadline",
     "actual_global_collector": "Unchanged,evidence=None;no qualification of hard ceiling or execution authority."
   },
-  "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
-  "CI_document": "R11-SOURCE-7F3-ORIGINAL-CI-PROGRESS.json",
-  "current_descendant_source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
-  "current_descendant_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
-  "original30E_native610_and_component_history_preserved": true
+  "worktree_checked_out_branch": "codex/amasi-r11-meta-native-ci-20261227",
+  "current_source_input_review_document": "R11-SOURCE-7F3-INDEPENDENT-INPUT-ACCEPTANCE.json",
+  "source_CI_complete": true,
+  "qualified_source_input_accepted": true,
+  "B_creation_or_publication_accepted": false
 }

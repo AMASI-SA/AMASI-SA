@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-27T06:44:09.401721+00:00",
-  "state": "PASS_ORIGINAL25_SOURCE_CI_AND_EXACT_CANDIDATE_BINDING;INDEPENDENT_ACCEPTANCE_PENDING;PERFORMANCE_TARGET_PARTIAL",
+  "state": "COMPLETE_ORIGINAL_SOURCE_CI;QUALIFIED_SOURCE_INPUT_ACCEPTANCE_ONLY;PERF1_OPEN;NO_B_OR_PUBLICATION",
   "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
   "source_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
   "base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
@@ -407,7 +407,8 @@
     "critical_hashes_checked_by_root": 6,
     "actual_B_Host20_24_rehearsal": false,
     "Windows_full_loader_or_mode_override": false,
-    "independent_acceptance_pending": true
+    "independent_acceptance_pending": false,
+    "acceptance_scope": "Future source input only; no B creation or release acceptance"
   },
   "verification_matrix": [
     {
@@ -442,7 +443,7 @@
     "Synthetic native finance capacity does not prove complete live costs, charges, stock or attribution.",
     "Future release requires reconciliation with then-currentProduction after financialB, fresh source-specific A/B package and independent publication authorization."
   ],
-  "independent_exact_candidate_review": "PENDING",
+  "independent_exact_candidate_review": "COMPLETE_QUALIFIED_SOURCE_INPUT_ONLY",
   "new_B_created": false,
   "financial_B_f702_unchanged_and_not_superseded": true,
   "financial_B_actual_authorization": "PENDING_EXPLICIT_USER_RESPONSE",
@@ -458,5 +459,10 @@
     "new_tests_after_P": true,
     "identity": "High-confidence source/fixture/environment/count inference; no per-node skip XML",
     "positive_same_source_context": "AdsAutoSync167 passed/0skip includes all30; this does not turn the other skips into passes."
-  }
+  },
+  "independent_candidate_review_pending": false,
+  "independent_source_input_review_document": "R11-SOURCE-7F3-INDEPENDENT-INPUT-ACCEPTANCE.json",
+  "independent_source_input_report_sha256": "35ba975a1feb2c94452d2637307207afd13cca6ddddc432a50b35fe9e74a57c6",
+  "qualified_source_input_accepted": true,
+  "B_creation_or_publication_accepted": false
 }

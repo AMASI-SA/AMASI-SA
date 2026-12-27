@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-27T06:44:09.401721+00:00",
-  "state": "PASS_ORIGINAL25_SOURCE_CI_AND_EXACT_CANDIDATE_BINDING;INDEPENDENT_ACCEPTANCE_PENDING;PERFORMANCE_TARGET_PARTIAL",
+  "state": "COMPLETE_ORIGINAL_SOURCE_CI;QUALIFIED_SOURCE_INPUT_ACCEPTANCE_ONLY;PERF1_OPEN;NO_B_OR_PUBLICATION",
   "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
   "source_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
   "parent": "30e2714c2290953af7eba32d938a592bc71b8109",
@@ -194,7 +194,6 @@
   "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227",
   "Meta_native_proof_document": "R11-META-NATIVE-CI-CORRECTION.json",
   "source_CI_complete": true,
-  "source_candidate_or_new_B_accepted": false,
   "financial_release_f702_not_superseded": true,
   "future_publication": "Reconcilewiththen-currentProduction afterfinancialrelease;newsource-specificA/B/gates required.",
   "production_changed": false,
@@ -226,7 +225,7 @@
   "root_final_document": "R11-SOURCE-7F3-ROOT-CI-FINAL.json",
   "root_report_sha256": "e751b575727a78dd9a4d861d4cf22435160934d5d4ccca37f1c9f73664a1f7c9",
   "root_manifest_sha256": "941ceddda4bc8b13c0e83309875992481ab0110a55d9fdf899fa2fcf525d1f1a",
-  "independent_candidate_review_pending": true,
+  "independent_candidate_review_pending": false,
   "independent_performance_and_skip_review_document": "R11-FIRST-USEFUL-AND-GOOGLE-SKIPS-REVIEW.json",
   "new_Google_skips_in_two_other_contexts": {
     "cases_per_context": 30,
@@ -237,5 +236,10 @@
     "new_tests_after_P": true,
     "identity": "High-confidence source/fixture/environment/count inference; no per-node skip XML",
     "positive_same_source_context": "AdsAutoSync167 passed/0skip includes all30; this does not turn the other skips into passes."
-  }
+  },
+  "independent_source_input_review_document": "R11-SOURCE-7F3-INDEPENDENT-INPUT-ACCEPTANCE.json",
+  "independent_source_input_report_sha256": "35ba975a1feb2c94452d2637307207afd13cca6ddddc432a50b35fe9e74a57c6",
+  "qualified_source_input_accepted": true,
+  "new_B_created": false,
+  "B_creation_or_publication_accepted": false
 }
