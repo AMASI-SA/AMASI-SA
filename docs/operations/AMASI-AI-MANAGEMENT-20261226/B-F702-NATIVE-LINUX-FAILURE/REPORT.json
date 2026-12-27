@@ -1,0 +1,175 @@
+{
+  "recorded_utc": "2026-12-27T12:34:34.830502+00:00",
+  "observed_utc": "2026-12-27T12:32:07.883Z",
+  "state": "CODE_RECOVERED;NATIVE_EXACT_CACHE_CLASSIFICATION_AND_PURE31_FAILED;NO_APP_WRITE_OR_LEASE",
+  "Code_tab": "766759615",
+  "recovery": "New Chrome tab initially showed StartingIDE/editor-failed fallback. One reload then loaded Code. Root created its own new Terminal2 and actual pwd returned/app; Terminal1 and unsaved editor preserved. No cause inferred for the transient fallback.",
+  "native_source": {
+    "HEAD": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "tracked_clean": true,
+    "two_source_companion_bytes_equal_Git_HEAD": true,
+    "origin_API_still_M": true,
+    "root_app_branch_freshly_read": false
+  },
+  "native_platform": {
+    "Python": "3.11.18 (main, Dec19 2026,03:15:35),GCC12.2.0",
+    "cache_tag": "cpython-311",
+    "system": "Linux-6.12.114+-aarch64-with-glibc2.36"
+  },
+  "POSIX_lstat_observations": {
+    "euid": 0,
+    "real_paths_equal_requested": true,
+    "same_device": 66337,
+    "all_uids_gids": 0,
+    "directory_mode": "0755",
+    "regular_source_and_cache_file_modes": "0644",
+    "no_group_or_other_write": true,
+    "known_cache_entries_only": [
+      "frontend_build_identity.cpython-311.pyc",
+      "release_protocol_v5.cpython-311.pyc"
+    ],
+    "free_bytes_at_compact_snapshot": 1558757376,
+    "paths": [
+      {
+        "path": "/app",
+        "inode": 393217,
+        "size": 4096,
+        "nlink": 28
+      },
+      {
+        "path": "/app/backend",
+        "inode": 403318,
+        "size": 65536,
+        "nlink": 34
+      },
+      {
+        "path": "/app/backend/__pycache__",
+        "inode": 616119,
+        "size": 4096,
+        "nlink": 2
+      },
+      {
+        "path": "/app/backend/frontend_build_identity.py",
+        "inode": 433916,
+        "size": 27060,
+        "nlink": 1
+      },
+      {
+        "path": "/app/backend/release_protocol_v5.py",
+        "inode": 421192,
+        "size": 60839,
+        "nlink": 1
+      },
+      {
+        "path": "/app/backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+        "inode": 616120,
+        "size": 39622,
+        "nlink": 1
+      },
+      {
+        "path": "/app/backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+        "inode": 616121,
+        "size": 80941,
+        "nlink": 1
+      },
+      {
+        "path": "/app/.amasi-f702-release-2364c618",
+        "inode": 393589,
+        "size": 4096,
+        "nlink": 2
+      }
+    ]
+  },
+  "read_only_cache_diagnostics": {
+    "frontend_source_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "protocol_source_sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "frontend_actual_sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+    "frontend_expected_sha256": "9ec8f4107f68db760d338fed8338c774082905cbf5892df3e4fad6da2f148f50",
+    "frontend_actual_expected_sizes": [
+      39622,
+      39612
+    ],
+    "frontend_actual_expected_header_hex": "a70d0d0a00000000232b946ab4690000",
+    "frontend_header_fields": [
+      168627623,
+      0,
+      1788095267,
+      27060
+    ],
+    "frontend_body_sha256": "18629dc1f8257c9e4ab3b305ddcbb3017068e3d365bb2a0a9f569f36f6a1be44",
+    "frontend_complete_body_match": false,
+    "frontend_ASCII_filename_string": "/app/backend/frontend_build_identity.py",
+    "protocol_actual_expected_sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d",
+    "protocol_size": 80941,
+    "protocol_complete_match": true,
+    "method": "Isolated-B Python compiled exact Git-matching trusted.py bytes without executing them, compared full timestamp-pyc bytes; first comprehension and retained-code-variable comparison both refused frontend. Raw path-string/header reads did not import/unmarshal cached payload.",
+    "payloads_imported_or_unmarshalled": false,
+    "qualification": "Mismatch establishes failure of this exact-byte predicate, not malware or a known cause. No payload was modified to match it."
+  },
+  "native_pure31": {
+    "command": "python3 -B -m unittest -v test_bytecode_quarantine",
+    "directory": "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234",
+    "downloaded_from_exact_task_commit": "17103d4dbb366024c65f2203dc148c9cdb38d3df",
+    "helper_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+    "test_sha256": "0f4b63729fb45632e46d7a06931b11c5bf31e736233450f23f2b2d095ca3fa70",
+    "tests": 31,
+    "passed": 16,
+    "errors": 15,
+    "failed": 0,
+    "skipped": 0,
+    "exit": 1,
+    "duration_seconds": 0.029,
+    "log_bytes": 27100,
+    "log_sha256": "01a62dec8ab020b2e7a77d7236a94511a7d6fe61aafe9fce6f703393b89d06cf",
+    "error_boundary": "validate_derived refuses fixtures produced with py_compile.TIMESTAMP,optimize0 in the same suite; positive inventory/move/gate controls did not reach intended assertions. Negative green counts alone grant no acceptance.",
+    "symlink_four_executed_without_Windows_privilege_error": true,
+    "case_lines": [
+      "test_bytecode_compiled_with_wrong_absolute_filename_is_refused (test_bytecode_quarantine.LocalCacheTests.test_bytecode_compiled_with_wrong_absolute_filename_is_refused) ... ok",
+      "test_changed_source_hash_refused_before_any_move (test_bytecode_quarantine.LocalCacheTests.test_changed_source_hash_refused_before_any_move) ... ERROR",
+      "test_derived_validation_compiles_but_never_executes_source_or_cache (test_bytecode_quarantine.LocalCacheTests.test_derived_validation_compiles_but_never_executes_source_or_cache) ... ERROR",
+      "test_destination_collision_refused_before_move (test_bytecode_quarantine.LocalCacheTests.test_destination_collision_refused_before_move) ... ERROR",
+      "test_failure_after_real_rename_keeps_quarantine_without_rollback (test_bytecode_quarantine.LocalCacheTests.test_failure_after_real_rename_keeps_quarantine_without_rollback) ... ERROR",
+      "test_failure_before_rename_has_honest_journal_and_preserves_source (test_bytecode_quarantine.LocalCacheTests.test_failure_before_rename_has_honest_journal_and_preserves_source) ... ERROR",
+      "test_gate_uses_exact_original_status_and_rejects_each_bad_identity (test_bytecode_quarantine.LocalCacheTests.test_gate_uses_exact_original_status_and_rejects_each_bad_identity) ... ERROR",
+      "test_guard_recheck_failure_after_move_is_honest_and_preserved (test_bytecode_quarantine.LocalCacheTests.test_guard_recheck_failure_after_move_is_honest_and_preserved) ... ERROR",
+      "test_hash_based_bytecode_is_refused_by_exact_timestamp_contract (test_bytecode_quarantine.LocalCacheTests.test_hash_based_bytecode_is_refused_by_exact_timestamp_contract) ... ok",
+      "test_inventory_is_complete_and_does_not_move (test_bytecode_quarantine.LocalCacheTests.test_inventory_is_complete_and_does_not_move) ... ERROR",
+      "test_loose_bytecode_refused (test_bytecode_quarantine.LocalCacheTests.test_loose_bytecode_refused) ... ok",
+      "test_missing_expected_cache_file_refused (test_bytecode_quarantine.LocalCacheTests.test_missing_expected_cache_file_refused) ... ok",
+      "test_nonderived_payload_with_correct_name_and_source_is_refused (test_bytecode_quarantine.LocalCacheTests.test_nonderived_payload_with_correct_name_and_source_is_refused) ... ok",
+      "test_nonregular_source_tracking_mode_refused (test_bytecode_quarantine.LocalCacheTests.test_nonregular_source_tracking_mode_refused) ... ok",
+      "test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore (test_bytecode_quarantine.LocalCacheTests.test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore) ... ERROR",
+      "test_other_cache_directory_refused (test_bytecode_quarantine.LocalCacheTests.test_other_cache_directory_refused) ... ok",
+      "test_other_interpreter_cache_tag_refused (test_bytecode_quarantine.LocalCacheTests.test_other_interpreter_cache_tag_refused) ... ok",
+      "test_parent_traversal_root_refused (test_bytecode_quarantine.LocalCacheTests.test_parent_traversal_root_refused) ... ok",
+      "test_plan_hash_mismatch_refused (test_bytecode_quarantine.LocalCacheTests.test_plan_hash_mismatch_refused) ... ERROR",
+      "test_plan_outside_private_namespace_refused (test_bytecode_quarantine.LocalCacheTests.test_plan_outside_private_namespace_refused) ... ERROR",
+      "test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal (test_bytecode_quarantine.LocalCacheTests.test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal) ... ERROR",
+      "test_recreated_cache_is_detected_and_never_removed_or_overwritten (test_bytecode_quarantine.LocalCacheTests.test_recreated_cache_is_detected_and_never_removed_or_overwritten) ... ERROR",
+      "test_stale_source_timestamp_refused_without_moving_cache (test_bytecode_quarantine.LocalCacheTests.test_stale_source_timestamp_refused_without_moving_cache) ... ok",
+      "test_symlink_cache_directory_refused (test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_directory_refused) ... ok",
+      "test_symlink_cache_file_refused_without_following_target (test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_file_refused_without_following_target) ... ok",
+      "test_symlink_root_refused (test_bytecode_quarantine.LocalCacheTests.test_symlink_root_refused) ... ok",
+      "test_symlink_scope_refused (test_bytecode_quarantine.LocalCacheTests.test_symlink_scope_refused) ... ok",
+      "test_tampered_plan_parent_escape_refused_even_with_matching_new_hash (test_bytecode_quarantine.LocalCacheTests.test_tampered_plan_parent_escape_refused_even_with_matching_new_hash) ... ERROR",
+      "test_tracked_identity_change_refused (test_bytecode_quarantine.LocalCacheTests.test_tracked_identity_change_refused) ... ERROR",
+      "test_unknown_cache_file_refused_before_any_move (test_bytecode_quarantine.LocalCacheTests.test_unknown_cache_file_refused_before_any_move) ... ok",
+      "test_untracked_corresponding_python_source_refused (test_bytecode_quarantine.LocalCacheTests.test_untracked_corresponding_python_source_refused) ... ok"
+    ],
+    "log_transport": "Original full native log read through terminal as deterministic gzip/base64, decoded locally and exact native27100B/SHA verified; no reconstructed substitute log."
+  },
+  "v1_helper_eligibility": "FAILED_NATIVE_LINUX;DO_NOT_USE_FOR_LIVE_MOVE",
+  "new_path_under_review": "Separate preservation of the exact observed pair as opaque untrusted data with fixed hashes, no derived-code acceptance, no cached payload execution; original status through reviewed-source-only imports only if independently verified. No change or override to original release/build/runtime validation is authorized by this record.",
+  "runtime_risk_assessment": "Independent read-only assessment of the original311 validator/boot contract in progress; cause and deploy impact unresolved, no new A/B produced.",
+  "original_native_status_after_this_recovery": false,
+  "global_shared_lease_current": "UNOBSERVED;prior idle status is not a reservation",
+  "own_lease_created": false,
+  "app_files_or_cache_moved_or_changed": false,
+  "rehearsal2_started": false,
+  "publish_clicked": false,
+  "official_verify3_run": false,
+  "actual_ChatGPT_finance_inventory_acceptance": false,
+  "production_runtime_changed": false,
+  "next": "Keep first failure and v1 frozen. Resolve native classifier/runtime assessment and independently review any separately pinned data-preservation procedure; no source/guard weakening. Refresh original status before any app mutation. Original full build/prepare/prepublish/newerSuccess/verify3 remain required."
+}

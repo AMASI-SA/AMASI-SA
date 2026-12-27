@@ -1,0 +1,346 @@
+test_bytecode_compiled_with_wrong_absolute_filename_is_refused (test_bytecode_quarantine.LocalCacheTests.test_bytecode_compiled_with_wrong_absolute_filename_is_refused) ... ok
+test_changed_source_hash_refused_before_any_move (test_bytecode_quarantine.LocalCacheTests.test_changed_source_hash_refused_before_any_move) ... ERROR
+test_derived_validation_compiles_but_never_executes_source_or_cache (test_bytecode_quarantine.LocalCacheTests.test_derived_validation_compiles_but_never_executes_source_or_cache) ... ERROR
+test_destination_collision_refused_before_move (test_bytecode_quarantine.LocalCacheTests.test_destination_collision_refused_before_move) ... ERROR
+test_failure_after_real_rename_keeps_quarantine_without_rollback (test_bytecode_quarantine.LocalCacheTests.test_failure_after_real_rename_keeps_quarantine_without_rollback) ... ERROR
+test_failure_before_rename_has_honest_journal_and_preserves_source (test_bytecode_quarantine.LocalCacheTests.test_failure_before_rename_has_honest_journal_and_preserves_source) ... ERROR
+test_gate_uses_exact_original_status_and_rejects_each_bad_identity (test_bytecode_quarantine.LocalCacheTests.test_gate_uses_exact_original_status_and_rejects_each_bad_identity) ... ERROR
+test_guard_recheck_failure_after_move_is_honest_and_preserved (test_bytecode_quarantine.LocalCacheTests.test_guard_recheck_failure_after_move_is_honest_and_preserved) ... ERROR
+test_hash_based_bytecode_is_refused_by_exact_timestamp_contract (test_bytecode_quarantine.LocalCacheTests.test_hash_based_bytecode_is_refused_by_exact_timestamp_contract) ... ok
+test_inventory_is_complete_and_does_not_move (test_bytecode_quarantine.LocalCacheTests.test_inventory_is_complete_and_does_not_move) ... ERROR
+test_loose_bytecode_refused (test_bytecode_quarantine.LocalCacheTests.test_loose_bytecode_refused) ... ok
+test_missing_expected_cache_file_refused (test_bytecode_quarantine.LocalCacheTests.test_missing_expected_cache_file_refused) ... ok
+test_nonderived_payload_with_correct_name_and_source_is_refused (test_bytecode_quarantine.LocalCacheTests.test_nonderived_payload_with_correct_name_and_source_is_refused) ... ok
+test_nonregular_source_tracking_mode_refused (test_bytecode_quarantine.LocalCacheTests.test_nonregular_source_tracking_mode_refused) ... ok
+test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore (test_bytecode_quarantine.LocalCacheTests.test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore) ... ERROR
+test_other_cache_directory_refused (test_bytecode_quarantine.LocalCacheTests.test_other_cache_directory_refused) ... ok
+test_other_interpreter_cache_tag_refused (test_bytecode_quarantine.LocalCacheTests.test_other_interpreter_cache_tag_refused) ... ok
+test_parent_traversal_root_refused (test_bytecode_quarantine.LocalCacheTests.test_parent_traversal_root_refused) ... ok
+test_plan_hash_mismatch_refused (test_bytecode_quarantine.LocalCacheTests.test_plan_hash_mismatch_refused) ... ERROR
+test_plan_outside_private_namespace_refused (test_bytecode_quarantine.LocalCacheTests.test_plan_outside_private_namespace_refused) ... ERROR
+test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal (test_bytecode_quarantine.LocalCacheTests.test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal) ... ERROR
+test_recreated_cache_is_detected_and_never_removed_or_overwritten (test_bytecode_quarantine.LocalCacheTests.test_recreated_cache_is_detected_and_never_removed_or_overwritten) ... ERROR
+test_stale_source_timestamp_refused_without_moving_cache (test_bytecode_quarantine.LocalCacheTests.test_stale_source_timestamp_refused_without_moving_cache) ... ok
+test_symlink_cache_directory_refused (test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_directory_refused) ... ok
+test_symlink_cache_file_refused_without_following_target (test_bytecode_quarantine.LocalCacheTests.test_symlink_cache_file_refused_without_following_target) ... ok
+test_symlink_root_refused (test_bytecode_quarantine.LocalCacheTests.test_symlink_root_refused) ... ok
+test_symlink_scope_refused (test_bytecode_quarantine.LocalCacheTests.test_symlink_scope_refused) ... ok
+test_tampered_plan_parent_escape_refused_even_with_matching_new_hash (test_bytecode_quarantine.LocalCacheTests.test_tampered_plan_parent_escape_refused_even_with_matching_new_hash) ... ERROR
+test_tracked_identity_change_refused (test_bytecode_quarantine.LocalCacheTests.test_tracked_identity_change_refused) ... ERROR
+test_unknown_cache_file_refused_before_any_move (test_bytecode_quarantine.LocalCacheTests.test_unknown_cache_file_refused_before_any_move) ... ok
+test_untracked_corresponding_python_source_refused (test_bytecode_quarantine.LocalCacheTests.test_untracked_corresponding_python_source_refused) ... ok
+
+======================================================================
+ERROR: test_changed_source_hash_refused_before_any_move (test_bytecode_quarantine.LocalCacheTests.test_changed_source_hash_refused_before_any_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 266, in test_changed_source_hash_refused_before_any_move
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_derived_validation_compiles_but_never_executes_source_or_cache (test_bytecode_quarantine.LocalCacheTests.test_derived_validation_compiles_but_never_executes_source_or_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 170, in test_derived_validation_compiles_but_never_executes_source_or_cache
+    self.plan()
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_destination_collision_refused_before_move (test_bytecode_quarantine.LocalCacheTests.test_destination_collision_refused_before_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 255, in test_destination_collision_refused_before_move
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_failure_after_real_rename_keeps_quarantine_without_rollback (test_bytecode_quarantine.LocalCacheTests.test_failure_after_real_rename_keeps_quarantine_without_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 292, in test_failure_after_real_rename_keeps_quarantine_without_rollback
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_failure_before_rename_has_honest_journal_and_preserves_source (test_bytecode_quarantine.LocalCacheTests.test_failure_before_rename_has_honest_journal_and_preserves_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 282, in test_failure_before_rename_has_honest_journal_and_preserves_source
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_gate_uses_exact_original_status_and_rejects_each_bad_identity (test_bytecode_quarantine.LocalCacheTests.test_gate_uses_exact_original_status_and_rejects_each_bad_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 362, in test_gate_uses_exact_original_status_and_rejects_each_bad_identity
+    self.assertEqual(h.gate(self.root),self.tracked)
+                     ^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 187, in gate
+    scan(root, tracked)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_guard_recheck_failure_after_move_is_honest_and_preserved (test_bytecode_quarantine.LocalCacheTests.test_guard_recheck_failure_after_move_is_honest_and_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 324, in test_guard_recheck_failure_after_move_is_honest_and_preserved
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_inventory_is_complete_and_does_not_move (test_bytecode_quarantine.LocalCacheTests.test_inventory_is_complete_and_does_not_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 63, in test_inventory_is_complete_and_does_not_move
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore (test_bytecode_quarantine.LocalCacheTests.test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 79, in test_one_atomic_move_preserves_bytes_metadata_and_allows_nocollision_restore
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_plan_hash_mismatch_refused (test_bytecode_quarantine.LocalCacheTests.test_plan_hash_mismatch_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 249, in test_plan_hash_mismatch_refused
+    plan, _ = self.plan()
+              ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_plan_outside_private_namespace_refused (test_bytecode_quarantine.LocalCacheTests.test_plan_outside_private_namespace_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 231, in test_plan_outside_private_namespace_refused
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal (test_bytecode_quarantine.LocalCacheTests.test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 334, in test_quarantine_cannot_be_repeated_or_overwrite_a_prior_journal
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_recreated_cache_is_detected_and_never_removed_or_overwritten (test_bytecode_quarantine.LocalCacheTests.test_recreated_cache_is_detected_and_never_removed_or_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 310, in test_recreated_cache_is_detected_and_never_removed_or_overwritten
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_tampered_plan_parent_escape_refused_even_with_matching_new_hash (test_bytecode_quarantine.LocalCacheTests.test_tampered_plan_parent_escape_refused_even_with_matching_new_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 239, in test_tampered_plan_parent_escape_refused_even_with_matching_new_hash
+    plan, _ = self.plan()
+              ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+======================================================================
+ERROR: test_tracked_identity_change_refused (test_bytecode_quarantine.LocalCacheTests.test_tracked_identity_change_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 275, in test_tracked_identity_change_refused
+    plan, sha = self.plan()
+                ^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/test_bytecode_quarantine.py", line 50, in plan
+    p = h.inventory(self.root, self.tracked)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 205, in inventory
+    manifest = scan(root, tracked)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 150, in scan
+    validate_derived(root, root / CACHE)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 115, in validate_derived
+    require(actual == expected, 'stale or non-derived bytecode: ' + name)
+  File "/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/bytecode_quarantine.py", line 41, in require
+    raise Refusal(reason)
+bytecode_helper.Refusal: stale or non-derived bytecode: frontend_build_identity.cpython-311.pyc
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.029s
+
+FAILED (errors=15)

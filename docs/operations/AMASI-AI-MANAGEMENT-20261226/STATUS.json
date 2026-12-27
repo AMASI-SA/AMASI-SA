@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED;CODE_RESUME_FAILED;APP_REHEARSAL_BYTECODE_BLOCKER_PRESERVED;PARALLEL_WORK_ACTIVE;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "AUTHORIZED_F702_MERGED;CODE_RECOVERED;NATIVE_CACHE_PREDICATE_AND_LINUX31_FAILED;RUNTIME_RISK_UNRESOLVED;NO_OWN_LEASE_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Restore the same Code workspace; apply the frozen helper continuation only after actual POSIX/CPython311 tests and root-reviewed live inventory. No native status,move,rehearsal2,lease,publish or ChatGPT acceptance is currently established. Parallel exact283 original source CI and independent byte/final reviews continue without production changes.",
+  "next_safe_action": "Keep first failure and v1 frozen. Resolve native classifier/runtime assessment and independently review any separately pinned data-preservation procedure; no source/guard weakening. Refresh original status before any app mutation. Original full build/prepare/prepublish/newerSuccess/verify3 remain required.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2761,7 +2761,7 @@
     "actual_session_tool_metadata_document": "B-F702-SESSION-TOOL-METADATA-PREPARED.json",
     "adapter_rehearsal_document": "B-F702-ADAPTER-REHEARSAL-STARTED.json",
     "adapter_rehearsal_started": true,
-    "Code_access": "CODE_DISCONNECTED;OFFICIAL_RESUME_RETURNED_TO_SLEEP;NO_NEW_NATIVE_GUARD_RESULT",
+    "Code_access": "RECOVERED_AND_NATIVE_PWD_M_TREE_CLEAN_OBSERVED",
     "adapter_rehearsal_failure_document": "B-F702-APP-REHEARSAL-FAILED-BYTECODE.json",
     "adapter_rehearsal_result": "FAIL_BYTECODE_PACKAGE_PRECONDITION",
     "independent_M_artifact_review": "B-F702-CONTINUATION-REVIEWS/MERGE-ARTIFACT-REVIEW.json",
@@ -2773,9 +2773,11 @@
       "root_authentication": "B-F702-BYTECODE-HELPER/ROOT-AUTHENTICATION.json",
       "independent_review": "B-F702-BYTECODE-HELPER/INDEPENDENT-REVIEW-ROOT-RECEIPT.json",
       "native_CPython311_31_passed": false,
-      "actual_payload_classification": null,
-      "move_or_rehearsal2_performed": false
-    }
+      "actual_payload_classification": "frontend_exact_predicate_false;protocol_true;no_untrusted_payload_execution",
+      "move_or_rehearsal2_performed": false,
+      "native_result": "16PASS_15ERROR_0FAIL_SKIP;FIXTURE_DERIVATION_REJECTED;NO_LIVE_USE"
+    },
+    "latest_native_preparation_document": "B-F702-NATIVE-LINUX-FAILURE/REPORT.json"
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
