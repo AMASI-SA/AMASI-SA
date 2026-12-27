@@ -140,7 +140,7 @@
   "next_safe_action": "Keep B708 pending actual separate approval; never infer approval from accepted prompt. R7 is pushed reviewed raw-only WIP, outside B. Continue isolated R8 native raw diagnostic and R9 original automatic summary trigger, with bounded auth/queue/resource/consumer lifecycle and preserved serial heavy builds. Freeze+independent review before each WIP push. No app/lease/provider/source-financial write or authority activation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "6e15a7744de224e42ae1465f457bd8d1d7612f37",
+  "last_remote_checkpoint": "3f7c257acb9419666724a2102b668e65e8be3590",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2493,5 +2493,13 @@
     "report_sha256": "1d932b4c0e99e28833c6240de874ce80672269142bd2adf66cf3facdcddcd457",
     "manifest_sha256": "0efe2def6296598b9861ab0b574854729174e394005c4a30c46af438cbde07e2",
     "constraint": "Original native summary factory/owner authorization/queue;serial heavy finance+inventory with cooperative control-only renewals,15s poll and30s consumerTTL. No TTL/attempt/cache/queue/scope/limit change, no MCP writes or fake HTTP principal. Source limited to two runtime/two existing native test files. Native end-to-end tests and independent acceptance required."
+  },
+  "R8_R9_native_before_fix_proof": {
+    "document": "R8-R9-NATIVE-RED-DESIGN.json",
+    "recorded_utc": "2026-12-27T03:21:05.369752+00:00",
+    "R8": "1 native missing-feature FAIL +1 original controlPASS before runtime",
+    "R9": "1 native actual automatic-admission missing-trigger FAIL after86MiB source capacity before runtime; original fixture setup failure retained separately",
+    "runtime_state": "Designs accepted; implementation under way; no final component acceptance",
+    "no_B_or_live_mutation": true
   }
 }

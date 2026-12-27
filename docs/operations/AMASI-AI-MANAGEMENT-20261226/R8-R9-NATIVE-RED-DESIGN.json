@@ -1,0 +1,43 @@
+{
+  "R8": {
+    "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-observation-20261227\\accounting_map",
+    "design_sha256": "3574d34844b7b39027354f510b5d4804dc5926dcbeca6454a91de331bab750e7",
+    "native_before_fix_RED": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-observation-20261227\\accounting_map\\missing-feature-red.xml",
+      "sha256": "ec2a1c0bf841aa9f7e43dc941b7758cf33fff6160635086a8ec0fb15f56b09e5",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "test_scaling_raw_observation_uses_native_account_provider_and_one_selected_get",
+        "test_scaling_original_account_and_read_control_keeps_legacy_field_mask"
+      ]
+    },
+    "state": "DESIGN_ACCEPTED;ISOLATED_RUNTIME_IMPLEMENTATION_AND_NATIVE_FIXTURES_UNDER_WAY;NOT_FINAL_ACCEPTANCE"
+  },
+  "R9": {
+    "root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-20261227\\release_checks",
+    "design_sha256": "386c3d3217794f3a59e611c44edb2fd4f823023e6c422c869312051d47415c80",
+    "native_before_fix_RED": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-20261227\\release_checks\\RED-gap.xml",
+      "sha256": "6fc12c9eb3c5a147d899e8eaefdc9700983906e04f56469a19fc146fa00bb29e",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "test_automatic_finance_poll_admits_native_summary_after_real_capacity"
+      ]
+    },
+    "state": "DESIGN_ACCEPTED;ISOLATED_RUNTIME_IMPLEMENTATION_AND_NATIVE_FIXTURES_UNDER_WAY;NOT_FINAL_ACCEPTANCE"
+  },
+  "recorded_utc": "2026-12-27T03:21:05.369752+00:00",
+  "scope": "Before-fix REDs independently authenticated; neither RED is a current release failure. B708 remains unchanged with original CI PASS. No new source acceptance or deployment claimed.",
+  "R9_setup_error_disclosed": "Earlier RED.xml had fixture KeyError:name; preserved. Corrected RED-gap.xml demonstrates the actual missing trigger without runtime edits.",
+  "R9_contract": "Reuse actual configured binding/owner and shared canonical summary descriptor with native page checks/authorize_spec. Heavy finance+inventory remain serial,30s absolute per operation. Existing loop cooperatively renews control-only demand on15s monotonic cadence, shared deterministic exact-spec consumer,TTL30,no shared consumer deletion. refresh=False/retry=False,3-attempt/300s/cache/queue/resources/source fences preserved; no MCP enqueue or source write.",
+  "R8_contract": "One raw Smart+ campaign GET/native account+provider, opt-in strict response only, legacy defaults/masks/writers/digests unchanged. v1.3 scale field schema/units/absence unqualified; no alias/authority/global completeness. No provider/live call or route.",
+  "production_ref_fresh_read": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "B_ref_fresh_read": "70801dca017be2d2a0582b87ac0396add8412a50",
+  "publish_approval": "Actual reply pending; accepted prompt does not authorize merge/app/lease/publish."
+}
