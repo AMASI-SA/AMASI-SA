@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "SOURCE AND REVIEWED PACKAGE VERIFIED: frozen A47/Bc92 all31 checks SUCCESS/6 conditional SKIP, both actual adapter rehearsals verified. Awaiting separate owner authorization for merge/publication. No Production change.",
+  "state": "Owner explicitly authorized merge/publication. Frozen A47/Bc92 remains verified; fresh official status/workspace preflight pending. No merge/app/lease/publish/financial action yet.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -33,7 +33,7 @@
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Request owner authorization to merge/publish this exact reviewed repair. After approval recheck fresh origin and official/app inactive status, preserve files, follow actual configured rehearsal then prepare/prepublish/single publish/officialverify3/statusfalse. Never rebase/squash frozenA/B. No date backfill/recalculation/financial write in this scope.",
+  "next_safe_action": "Read current official/app status; only if inactive inspect/preserve actual workspace, merge exact reviewed pair normally, fresh-fetch and fast-forward only after preservation, actual configured adapter rehearsal, prepare/prepublish/single publish/official verify3/statusfalse. No unrelated data changes.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -108,14 +108,13 @@
     },
     "intent_b_created": true,
     "holds": [
-      "Separate owner authorization for merge and publication",
-      "Fresh official status and actual shared-workspace preservation/rehearsal after authorization"
+      "Fresh official inactive status, workspace preservation and actual configured rehearsal before prepare/publish"
     ],
     "app_changed": false,
     "lease_created": false,
     "ci_rehearsals_complete": true,
     "cloud_configured_adapter_rehearsal_started": false,
-    "publication_authorization_received": false
+    "publication_authorization_received": true
   },
   "source_candidate_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2592",
@@ -315,5 +314,12 @@
     ],
     "production_changed": false
   },
-  "artifact_format_note": "Generated-output ZIP contains tar.gz plus its checksum, not direct JSON. Reviewed reproducibility adds proof_file to raw proof: compare raw fields and descriptor SHA. Four JSON outputs and package trees match across hosts; tar encoding checksums differ and both are verified."
+  "artifact_format_note": "Generated-output ZIP contains tar.gz plus its checksum, not direct JSON. Reviewed reproducibility adds proof_file to raw proof: compare raw fields and descriptor SHA. Four JSON outputs and package trees match across hosts; tar encoding checksums differ and both are verified.",
+  "owner_publication_authorization": {
+    "approved": true,
+    "user_message": "نعم ادمج وانشر",
+    "recorded_at_utc": "2026-12-27T18:38:07.734193+00:00",
+    "scope": "Merge PR2592 and publish the reviewed original-creation retention repair; no historical date backfill, recalculation, money or messaging activation.",
+    "actor": "codex-courier-created-at-2592-01a2940d"
+  }
 }

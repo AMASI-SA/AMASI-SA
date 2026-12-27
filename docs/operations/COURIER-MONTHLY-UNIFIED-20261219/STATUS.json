@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN root financial/Live acceptance. Original-creation repair code and reviewed package are fully verified on frozenA47/Bc92; awaiting owner merge/publication authorization. No Production/date/money changes.",
+  "state": "OPEN root financial acceptance; owner authorized merge/publish of verified date-retention A47/Bc92. Official current status/workspace preflight pending; no Production or financial change yet.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -785,7 +785,14 @@
       "reviewed_pair_ci_success": 31,
       "reviewed_pair_ci_skipped": 6,
       "reviewed_package_verified": true,
-      "publication_authorization_received": false
+      "publication_authorization_received": true,
+      "owner_publication_authorization": {
+        "approved": true,
+        "user_message": "نعم ادمج وانشر",
+        "recorded_at_utc": "2026-12-27T18:38:07.734193+00:00",
+        "scope": "Merge PR2592 and publish the reviewed original-creation retention repair; no historical date backfill, recalculation, money or messaging activation.",
+        "actor": "codex-courier-created-at-2592-01a2940d"
+      }
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
