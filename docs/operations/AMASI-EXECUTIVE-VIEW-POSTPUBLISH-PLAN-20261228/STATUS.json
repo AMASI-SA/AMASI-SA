@@ -1,16 +1,23 @@
 {
   "task": "AMASI-EXECUTIVE-VIEW-POSTPUBLISH-PLAN-20261228",
-  "phase": "PLAN_ONLY_NEW_RELEASE_PINS_PENDING_ALL_RUNTIME_NOT_RUN",
-  "source_A": null,
-  "source_J": null,
-  "source_tree": null,
+  "phase": "PLAN_SOURCE_A2_STATIC_BOUND_NEW_RG_B_CANDIDATE_PENDING_NOT_RUN",
+  "source_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
   "B": null,
   "deployment_merge_SHA": null,
   "runtime_RG": null,
   "candidate_sha256": null,
   "production_last_reported_by_root": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
   "source50b_reference_status": "HISTORICAL_CONTRACT_ONLY_NOT_CURRENT_SOURCE_ACCEPTANCE",
-  "history": {"source": "50b116bceb435efd3903dae2b2359ed262599ff4", "tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591", "ads_decision_read_blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8", "ai_executive_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97", "executive_tests_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb", "scope_profile_tests_blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87"},
+  "history": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+    "ads_decision_read_blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+    "ai_executive_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+    "executive_tests_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+    "scope_profile_tests_blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87"
+  },
   "root_is_only_CUA_and_production_actor": true,
   "live_calls": 0,
   "source_changes": false,
@@ -22,7 +29,10 @@
   "private_raw_location": "Root-owned D evidence folder selected later; never publish live amounts/IDs/PII/raw responses",
   "local_plan_root": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_VIEW_POSTPUBLISH_PLAN_20261228\\r11_port_after_guard",
   "evidence_branch": "codex/amasi-executive-financial-view-evidence-20261228",
-  "evidence_parent": "0cc41dc0a2c5579c9ac4a7ec11f46c03c28daaee",
+  "evidence_parent": "1f1ddf63475e87ca2a058483d7cf26d7b597cd82",
   "remote_docs_prefix": "docs/operations/AMASI-EXECUTIVE-VIEW-POSTPUBLISH-PLAN-20261228/",
-  "next_safe": "Bind new immutable source/RG/candidate/B/CI and review contracts; root may execute only after separately authorized publication and original completion proof. No live calls until binding and gates."
+  "next_safe": "Bind new immutable source/RG/candidate/B/CI and review contracts; root may execute only after separately authorized publication and original completion proof. No live calls until binding and gates.",
+  "PR": 2603,
+  "source_binding": "SOURCE-A2-BINDING.json;4feature blobs and17entrypoint records match byte hashes; AGENTS and Host workflow unchanged; no CI/runtime acceptance",
+  "current_connector_schema": "Root observed prepublish schema lacks view; child made no live request. After authorized publication actual ChatGPT metadata must expose view and actual narrow call must succeed"
 }

@@ -4,8 +4,8 @@
   "checks": [
     {
       "file": "linux_rehearsal.py",
-      "bytes": 23575,
-      "sha256": "cb742602349eb00b383240647d8e5abf44d68de43d5e6355ce8732993ccd858e",
+      "bytes": 24200,
+      "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e",
       "AST_parse": "PASS",
       "CLI_static_required_no_defaults": "PASS",
       "CLI": [
@@ -103,5 +103,10 @@
     "only owned process groups signalled; no cleanup/lease/publish",
     "no source/runner/helper import or native execution",
     "historical50b fixture not release default"
-  ]
+  ],
+  "outer_install_environment_followup": {
+    "AST_exact_original_allowlist": true,
+    "old_plan_preserved_at": "0cc41dc0a2c5579c9ac4a7ec11f46c03c28daaee",
+    "no_runner_execution": true
+  }
 }

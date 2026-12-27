@@ -26,6 +26,11 @@ BRANCH = "hotfix/prod-snap-meta-final"
 MAIN = Path("/app")
 INTENT = "release/release-intent-v5.json"
 TOTAL_SECONDS, POLL_SECONDS = 2700, 10
+HOST_ENV_ALLOWLIST = (
+    "CI", "ALL_PROXY", "HTTPS_PROXY", "HTTP_PROXY", "LANG", "LC_ALL", "NO_PROXY", "PATH",
+    "SSL_CERT_DIR", "SSL_CERT_FILE", "TEMP", "TMP", "TMPDIR", "TZ", "XDG_CACHE_HOME",
+    "all_proxy", "https_proxy", "http_proxy", "no_proxy",
+)
 
 class Refusal(RuntimeError):
     pass
@@ -87,8 +92,13 @@ class Rehearsal:
         self.before = self.after = self.failure = None
         self.drift = self.git_removed = False
         self.result = "NOT_RUN"
-        self.env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-        self.main_env = self.env.copy()  # Retain actual main environment; remove no marker.
+        self.main_env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        # Same host-variable allowlist as the original adapter, also for outer
+        # dependency lifecycle scripts. Do not forward unrelated live secrets.
+        # environment_check already refused every GitHub marker before this;
+        # no existing marker is cleared to change the dispatcher's reality.
+        self.env = {key: os.environ[key] for key in HOST_ENV_ALLOWLIST if key in os.environ}
+        self.env["PYTHONDONTWRITEBYTECODE"] = "1"
         self.env.update({
             "REACT_APP_BACKEND_URL": ORIGIN, "HOME": str(self.root / "home"),
             "TMPDIR": str(self.root / "tmp"), "TMP": str(self.root / "tmp"), "TEMP": str(self.root / "tmp"),

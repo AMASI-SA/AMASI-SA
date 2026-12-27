@@ -1,6 +1,6 @@
 {
   "task": "AMASI-LINUX-REHEARSAL-PLAN-20261228",
-  "phase": "GENERIC_PLAN_STATIC_REVIEW_PENDING_NEW_RELEASE_PINS_NOT_EXECUTED",
+  "phase": "GENERIC_PLAN_STATIC_REVIEWED_NOT_EXECUTED_NEW_PINS_PENDING",
   "author": "/root/r11_port_after_guard",
   "execution_owner": "/root",
   "source_A": null,
@@ -12,7 +12,7 @@
   "reviewed_candidate_intent_sha256": null,
   "reviewed_candidate_intent_state": "NEW_CANDIDATE_REQUIRED_AFTER_PRODUCTION_DRIFT",
   "evidence_branch": "codex/amasi-executive-financial-view-evidence-20261228",
-  "evidence_parent": "453a042be8e76649f717dcca829ce334a605c17a",
+  "evidence_parent": "1f1ddf63475e87ca2a058483d7cf26d7b597cd82",
   "remote_docs_prefix": "docs/operations/AMASI-LINUX-REHEARSAL-PLAN-20261228/",
   "raw_local_root": "D:\\CodexTaskEvidence\\AMASI\\LINUX_REHEARSAL_PLAN_20261228\\r11_port_after_guard",
   "static_checks": "SOURCE-AUDIT.json and STATIC-REVIEW.json; only AST/source inspection, no runner/helper import or execution",
@@ -32,5 +32,17 @@
   "production_reported_by_root": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
   "historical_fixture": "HISTORICAL-50B.json",
   "runner_defaults": null,
-  "reviewed_entrypoints": "REVIEWED-ENTRYPOINTS.json; code-review hashes only, no historical release default"
+  "reviewed_entrypoints": "REVIEWED-ENTRYPOINTS.json; code-review hashes only, no historical release default",
+  "supersedes_runner_plan_commit": "0cc41dc0a2c5579c9ac4a7ec11f46c03c28daaee",
+  "outer_install_environment": "Exact original adapter HOST_ENV_ALLOWLIST plus owned paths/publicorigin; unrelated server environment not forwarded; real markers refused first",
+  "latest_pending_release_inputs": {
+    "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+    "PR": 2603,
+    "RG": null,
+    "B": null,
+    "candidate_sha256": null,
+    "code_binding": "SOURCE-A2-CODE-BINDING.json;no release defaults/no runtime claim"
+  }
 }

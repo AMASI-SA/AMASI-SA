@@ -40,6 +40,8 @@ Before the clone, after every watched command, every10 seconds while a long owne
 
 The run root is a new private `mkdtemp` under `/tmp`, outside `/app`; all clone, HOME, cache, temporary build and logs are task-owned. Public Git clone uses no inherited user credential helper and no terminal prompt. If the commit is not public/reachable, stop; no authenticated-source substitute is attempted.
 
+Outer install/build child processes receive the original adapter's literal HOST_ENV_ALLOWLIST (CI, proxy, locale, PATH, TLS, temp/timezone/cache), plus owned HOME/cache/temp and the reviewed public origin. Unrelated live server credentials are not forwarded to dependency lifecycle scripts. Main read-only status keeps its real environment. Every inherited GitHub marker was already refused before child-environment construction; no marker is removed to alter reality. This is an owned-child environment boundary, not a changed guard or source setting.
+
 1. Full public `git clone --no-checkout --no-hardlinks`, then detach the exact B in that own clone.
 2. Require an empty clone status and actual J/A/B commit objects. Prove J ancestor A, A ancestor B, nonempty J→A, **full-history no intent changes in J..A**, unchanged J→A intent, and **nonempty A→B intent-only diff**. Prove the exact reviewed intent SHA256 and A/J/RG. Call original `load_release_intent()` and `verify_release_intent_git()` through `PYTHONPATH=backend:.` in the clone only.
 3. Require actual native selected Host Node and Yarn1.22.22. Require absent backend identity, frontend build/proof and frontend node_modules.

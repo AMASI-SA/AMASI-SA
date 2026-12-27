@@ -10,5 +10,6 @@
   "source_reference": "Historical50b feature blob; no backend import/test/livecall in this plan",
   "specification": "STATIC_PLAN_MATCH",
   "quality": "STATIC_ONLY_RUNTIME_UNVERIFIED",
-  "exit": 0
+  "exit": 0,
+  "new_source_binding": "Git-only SOURCE-A2-BINDING.json; feature4 and entrypoint17 exact, AGENTS/Host workflow unchanged; fresh CI/runtime unverified"
 }

@@ -1,0 +1,177 @@
+{
+  "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "PR": 2603,
+  "feature_paths": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "new_blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+      "historical50b_blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+      "exact": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "new_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "historical50b_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "exact": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "new_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+      "historical50b_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+      "exact": true
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "new_blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87",
+      "historical50b_blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87",
+      "exact": true
+    }
+  ],
+  "entrypoint_paths": [
+    {
+      "section": "main_guard_import_paths",
+      "source": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "path": "scripts/production_release_guard.py",
+      "actual_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "reviewed_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "exact": true
+    },
+    {
+      "section": "main_guard_import_paths",
+      "source": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "path": "backend/frontend_build_identity.py",
+      "actual_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "reviewed_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "exact": true
+    },
+    {
+      "section": "main_guard_import_paths",
+      "source": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "path": "backend/release_protocol_v5.py",
+      "actual_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "reviewed_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "scripts/production_release_guard.py",
+      "actual_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "reviewed_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "actual_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "reviewed_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "scripts/frontend_release_toolchain.py",
+      "actual_sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "reviewed_sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "scripts/verify_frontend_build.py",
+      "actual_sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "reviewed_sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "backend/frontend_build_identity.py",
+      "actual_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "reviewed_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "backend/release_protocol_v5.py",
+      "actual_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "reviewed_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "backend/release_identity.py",
+      "actual_sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "reviewed_sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/package.json",
+      "actual_sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "reviewed_sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/scripts/build-entry.cjs",
+      "actual_sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "reviewed_sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "actual_sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "reviewed_sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "actual_sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "reviewed_sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "actual_sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "reviewed_sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "actual_sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "reviewed_sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "exact": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "path": "frontend/vite.config.js",
+      "actual_sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "reviewed_sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "exact": true
+    }
+  ],
+  "full_Host_workflow_unchanged_from_historical50b": true,
+  "RG": null,
+  "B": null,
+  "candidate_sha256": null,
+  "source_only_git_read": true,
+  "live_calls": 0,
+  "execution_acceptance": false
+}

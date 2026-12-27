@@ -1,28 +1,39 @@
 {
   "task": "AMASI-EXECUTIVE-VIEW-POSTPUBLISH-PLAN-20261228",
   "execution": "NOT_RUN",
-  "source_A": null,
+  "source_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
   "runtime_RG": null,
   "files": [
     {
       "path": "PLAN.md",
-      "bytes": 8019,
-      "sha256": "e1ef79cdbe85b6dc833644117c46b6ad37b7e204cfa12f400e7255d994dac294"
+      "bytes": 8880,
+      "sha256": "bdb3553b627eb5ddaa2939edfd701d401e24999fdbb5baf562b2462760cf67bf"
     },
     {
       "path": "CASES.json",
-      "bytes": 3894,
-      "sha256": "4d16ea02fb21626437519d140a02e9186e2fccd84624bb168dc3117d098f07d7"
+      "bytes": 5004,
+      "sha256": "983db6994143ce8a08236a719859b0008a34587a5c3516170088123d6d0a4298"
     },
     {
       "path": "STATUS.json",
-      "bytes": 1852,
-      "sha256": "1d2270b6d6860f2bd3d8abcf9063aa9dc530bb0193ccbe1d99c7958c6399875f"
+      "bytes": 2430,
+      "sha256": "931c6ddb417b043a2b50dd81ca8279259b4427b877bfafa1daadb02174243358"
     },
     {
       "path": "STATIC-REVIEW.json",
-      "bytes": 661,
-      "sha256": "f0d79cdeb8306a7dec5dcdb09e3ec763e8e6c4267e1142f76da37e466c783f45"
+      "bytes": 815,
+      "sha256": "b4526f93b4a7aed2c99509a98c7aa51edb98c562c06061452fcc18e69d66fb12"
+    },
+    {
+      "path": "SOURCE-A2-BINDING.json",
+      "bytes": 7843,
+      "sha256": "b0f37c78e13c5ca7228b13fa6e90b04698531eaefc8edd45a9ee2404bed4012a"
+    },
+    {
+      "path": "FETCH-A2-FIRST-RAW.json",
+      "bytes": 1763,
+      "sha256": "53c8a5e75f851882f43ef581eaeb6dafe65c1be924cd4051bfda898d1edb7619"
     }
-  ]
+  ],
+  "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f"
 }

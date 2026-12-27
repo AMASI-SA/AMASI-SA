@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "linux_rehearsal.py",
-      "bytes": 23575,
-      "sha256": "cb742602349eb00b383240647d8e5abf44d68de43d5e6355ce8732993ccd858e"
+      "bytes": 24200,
+      "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e"
     },
     {
       "path": "proof_check.py",
@@ -20,8 +20,8 @@
     },
     {
       "path": "PLAN.md",
-      "bytes": 11561,
-      "sha256": "d8565b722e5d4cf1ef7e2aceb30b73cfddb0adf4df663151a5926790e41fa6cf"
+      "bytes": 12117,
+      "sha256": "d0c428124ca464c1307ce4bf1347d5c1fda62b288ba2e17b0644d3294ce09e42"
     },
     {
       "path": "HISTORICAL-50B.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "STATIC-REVIEW.json",
-      "bytes": 3113,
-      "sha256": "efabebbc04edd52d60fe16482bd8e8ebbf3b7475795b0ee51742d04bee195e5a"
+      "bytes": 3312,
+      "sha256": "9fcc6c6f505bf726192fb94b9123572c37a51c6b1cbb62901c7849b0abf9fcbe"
     },
     {
       "path": "STATIC-CHECK-01-FAIL.json",
@@ -50,8 +50,13 @@
     },
     {
       "path": "STATUS.json",
-      "bytes": 1988,
-      "sha256": "f9148452211fc57bb0e1bde5fcf7576d0ac1430cdcf23b631101b8885bfe6713"
+      "bytes": 2619,
+      "sha256": "e66b93e944f805ae3d404a06f85b4fa4e3964be01d7dbcb851c54964cb1364e5"
+    },
+    {
+      "path": "SOURCE-A2-CODE-BINDING.json",
+      "bytes": 7843,
+      "sha256": "b0f37c78e13c5ca7228b13fa6e90b04698531eaefc8edd45a9ee2404bed4012a"
     }
   ]
 }
