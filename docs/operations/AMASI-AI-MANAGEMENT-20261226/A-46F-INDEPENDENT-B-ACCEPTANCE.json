@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-12-27T05:34:23.090013+00:00",
+  "state": "PASS_EXACT_SOURCE_A_AND_CANDIDATE_FOR_INTENT_ONLY_B_CREATION;NOT_PUBLICATION_OR_B_CI_ACCEPTANCE",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "source_tree": "8db6ba16d3812810b69364da4b0ddb60038a7bcb",
+  "production_base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "accepted_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-46-source-review-20261227\\accounting_map\\REPORT.json",
+    "sha256": "57f13a0780befd48d04253b49ef1e75d1e7e2853b9d4be0273de85c5d0a72d8a",
+    "manifest_sha256": "c4b75a7d135fa9ca6d9dfc3959bc0c339e666e348fc92c52e5b95ac31bb1024f",
+    "root_authenticated_members": 78,
+    "root_authenticated_bytes": 2970865
+  },
+  "root_source_CI_report_sha256": "6b518f6b5783ec382d09353f368def3cd84cc3f040fdc1514450adc8f18a5a62",
+  "candidate_artifact": 17955943558,
+  "raw_intent_sha256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+  "B_handoff_tool": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-46-20261227\\root\\create-reviewed-B.py",
+    "sha256": "710c72ed5f290d7ef51ea60dff1d552f87aacf3762006f730e4c820dace72235",
+    "preparation": "Adapted original create-reviewed-B procedure;syntax parsed only,not yet executed;original native verify_release_intent_git at actual B/defaultREPO_ROOT;no custom manifest verifier or POSIX mode override"
+  },
+  "conditions": "Fresh production/source/PR;new clean isolated codex branch at exactA;ordinary sole-parentB;only intent path and exact1788847raw bytes;then new original B Linux loader/Host20+24 clean clones/Gitless/package/JSON MIME before separate publication permission.",
+  "old_B708": "Frozen;its actual user-response approval is stillpending and is not transferred.",
+  "new_B_or_lease_app_or_publication": false
+}
