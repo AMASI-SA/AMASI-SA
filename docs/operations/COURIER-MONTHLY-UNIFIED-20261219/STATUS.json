@@ -1001,9 +1001,27 @@
             "official_verify_started": false
           },
           "recorded_at_utc": "2026-12-27T19:25:37.451795+00:00"
+        },
+        {
+          "phase": "platform-building",
+          "state": "PUBLISHING_SAME_EVENT: packaging complete, platform build ongoing; no final success yet.",
+          "summary": "Same event e6c450aa-bfc1-50fe-9425-5d2a2065a68d, one effective final click after prepublish19:24:38.640795Z. Portal12 shows Workspace ready, Changes packaged, Building your website at9m17s; Publishing controls disabled, prior011b98b card retained. No newer final platform success, no official verifier launched. Own prepared A47/M8454/RGc8af lease/app fixed; no extra click/abort/source/env/financial work. Continue waiting naturally.",
+          "next": "Follow same e6c event to explicit final platform success, inspect exact new version/label and retain available sanitized platform logs. Then original python -B official verify once without global cut timeout; preserve full receipt/checks3/exact A/M/RG and actual inactive. No repeated publish, guard override or data write.",
+          "live_state": "One new publication in progress; final live identity/success UNPROVED, official verification NOT started. Own exact prepared lease retained. No financial/backfill/recalculation/sending write.",
+          "details": {
+            "platform_event": "e6c450aa-bfc1-50fe-9425-5d2a2065a68d",
+            "ui_elapsed": "9m 17s",
+            "workspace_ready": true,
+            "changes_packaged": true,
+            "current_stage": "Building your website",
+            "effective_final_clicks": 1,
+            "newer_platform_success_observed": false,
+            "verification_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:34:47.143870+00:00"
         }
       ],
-      "latest_publication_phase": "publishing"
+      "latest_publication_phase": "platform-building"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."

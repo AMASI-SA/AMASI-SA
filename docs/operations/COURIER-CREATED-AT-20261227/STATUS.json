@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "PUBLISHING: one effective final click, new event e6c450aa; success/verify pending.",
+  "state": "PUBLISHING_SAME_EVENT: packaging complete, platform build ongoing; no final success yet.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "Fresh official prepublish2 exit0/ready=true at19:24:38.640795Z, exact A47/M8454/RGc8af; receipt prepublish-2.json SHA206d574ee75d53ea7bca6a28466ab95e1eed174886129578efa2f82303067768 (prepublish1 same SHA at19:23:50Z opened review only). One final Publish changes click confirmed Publishing. New event e6c450aa-bfc1-50fe-9425-5d2a2065a68d Deployment Started Dec27,10:24PM Riyadh; Workspace ready then Packaging your latest changes/Taking a snapshot. No repeat click, app update, abort or verifier. Not success yet.",
+  "deploy_state": "Same event e6c450aa-bfc1-50fe-9425-5d2a2065a68d, one effective final click after prepublish19:24:38.640795Z. Portal12 shows Workspace ready, Changes packaged, Building your website at9m17s; Publishing controls disabled, prior011b98b card retained. No newer final platform success, no official verifier launched. Own prepared A47/M8454/RGc8af lease/app fixed; no extra click/abort/source/env/financial work. Continue waiting naturally.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Follow ONLY evente6c450aa to explicit newer platform success, then run original python -B official verify against mezansalla.com once, no global cut timeout; preserve full receipt/exit/hash, verify all3 exact A/M/RG and actual inactive. Keep own lease/app fixed; no financial writes or publication retry while current event runs.",
+  "next_safe_action": "Follow same e6c event to explicit final platform success, inspect exact new version/label and retain available sanitized platform logs. Then original python -B official verify once without global cut timeout; preserve full receipt/checks3/exact A/M/RG and actual inactive. No repeated publish, guard override or data write.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -530,7 +530,25 @@
         "official_verify_started": false
       },
       "recorded_at_utc": "2026-12-27T19:25:37.451795+00:00"
+    },
+    {
+      "phase": "platform-building",
+      "state": "PUBLISHING_SAME_EVENT: packaging complete, platform build ongoing; no final success yet.",
+      "summary": "Same event e6c450aa-bfc1-50fe-9425-5d2a2065a68d, one effective final click after prepublish19:24:38.640795Z. Portal12 shows Workspace ready, Changes packaged, Building your website at9m17s; Publishing controls disabled, prior011b98b card retained. No newer final platform success, no official verifier launched. Own prepared A47/M8454/RGc8af lease/app fixed; no extra click/abort/source/env/financial work. Continue waiting naturally.",
+      "next": "Follow same e6c event to explicit final platform success, inspect exact new version/label and retain available sanitized platform logs. Then original python -B official verify once without global cut timeout; preserve full receipt/checks3/exact A/M/RG and actual inactive. No repeated publish, guard override or data write.",
+      "live_state": "One new publication in progress; final live identity/success UNPROVED, official verification NOT started. Own exact prepared lease retained. No financial/backfill/recalculation/sending write.",
+      "details": {
+        "platform_event": "e6c450aa-bfc1-50fe-9425-5d2a2065a68d",
+        "ui_elapsed": "9m 17s",
+        "workspace_ready": true,
+        "changes_packaged": true,
+        "current_stage": "Building your website",
+        "effective_final_clicks": 1,
+        "newer_platform_success_observed": false,
+        "verification_started": false
+      },
+      "recorded_at_utc": "2026-12-27T19:34:47.143870+00:00"
     }
   ],
-  "latest_publication_phase": "publishing"
+  "latest_publication_phase": "platform-building"
 }
