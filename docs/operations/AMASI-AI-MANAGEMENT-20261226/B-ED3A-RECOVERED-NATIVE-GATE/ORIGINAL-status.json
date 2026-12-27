@@ -1,0 +1,1 @@
+{"argv": ["/usr/local/bin/python3", "-B", "-X", "pycache_prefix=/tmp/amasi-original-status-kca0oy53/never-created", "scripts/production_release_guard.py", "status"], "at_utc": "2026-12-27T17:18:32.692711+00:00", "exit": 0, "prefix_absent": true, "stderr": "", "stdout": "{\n  \"active\": false\n}\n"}

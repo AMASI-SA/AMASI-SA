@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-27T17:20:27.928432+00:00",
+  "state": "NATIVE_TERMINAL_RECOVERED;ORIGINAL_STATUS_INACTIVE",
+  "original_receipt": {
+    "file": "ORIGINAL-status.json",
+    "bytes": 301,
+    "sha256": "ab2191278923eea506d18e283c55377665fd48272d9ab68d8ba38649fa34738e",
+    "native_path": "/tmp/amasi-original-status-kca0oy53/original-status.json",
+    "native_time": "2026-12-27T17:18:32.692711+00:00",
+    "acquisition": "Original native bytes base64-exported through actual Code Terminal3;exactlength/SHA verified before writing. Not reconstructed from semantic JSON."
+  },
+  "source_identity_observed": {
+    "root": "/app",
+    "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true
+  },
+  "source_hashes_observed": {
+    "backend/frontend_build_identity.py": {
+      "bytes": 27060,
+      "mode": 420,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+    },
+    "backend/release_protocol_v5.py": {
+      "bytes": 60839,
+      "mode": 420,
+      "sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef"
+    },
+    "scripts/production_release_guard.py": {
+      "bytes": 68995,
+      "mode": 420,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    }
+  },
+  "source_path_checks": "Root/backend/scripts/3sourcepaths canonical,owned currenteuid,no group/otherwrite;sourcefiles0644,regular. Native independent stdlib proofs returnedoktrue;no appsourcechange.",
+  "terminal_recovery": "Owner returnedmanualcontrol;actualscreenshotavailable. Own staleTerminal2closed through its contextmenu;newownTerminal3created,promptvisible. Playwright Enter plus awaited actual stdout nowproves execution;otherTerminal1 preserved.",
+  "prior_attempt_reconciliation": "Original /tmp/amasi-native-status-root-20261227-8125558470.json ABSENT proven by native read-only command. Frozen-helper recovered-wrapper attempt failed FileNotFound before helper execution because prior/tmp helper disappeared after workspace recovery;not a guard failure. No cache-preserve command was repeated.",
+  "original_status_execution": "After source proofs,recheckedHEAD M and trackedclean;createdfresh private/tmp parent and unusedprefix;ran original python-B-Xfreshprefix scripts/production_release_guard.py status;exit0,stdoutactivefalse,stderr0,prefixstillabsent.",
+  "scope": "Point-in-time originalstatus,not a lease reservation/build/prepare/prepublish/publication proof.",
+  "owner_approved_exact_PR": 2589,
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "merge_appFF_build_lease_publish_verify3_realtools_performed": false,
+  "next": "Fresh GitHub exactB/baseM/checks/reviews reconciliation,normal protected merge preservingA/B/treeB;prove mergeparents/tree;freshoriginalstatus before safe appFF;preserveuntracked;governed actualrehearsal;onlythenprepare/prepublish/onepublish/newerSucceeded+verify3/statusinactive/realtools."
+}
