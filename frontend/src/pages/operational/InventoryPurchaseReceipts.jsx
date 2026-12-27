@@ -6,6 +6,7 @@ import {purchaseToday} from './inventoryPurchaseWorkflow';
 import {visibleOperationalRead} from './visibleOperationalRead';
 import {readInventoryCommands,persistInventoryCommand,removeInventoryCommand} from './inventoryCommandStorage';
 import './inventoryPurchaseDraft.css';
+import PurchaseReturn from './PurchaseReturn';
 
 export const receiptLabels = {not_received:'بانتظار الاستلام',partial:'مستلمة جزئيًا',received:'مستلمة بالكامل',closed:'لا توجد كمية متبقية للاستلام',unproven:'الاستلام غير مثبت'};
 export function PurchaseReceiptStatus({invoice}) {
@@ -90,6 +91,9 @@ export default function InventoryPurchaseReceipts({context,initialInvoiceId=''})
       <Field label="ملاحظة الاستلام الاختيارية"><textarea rows="2" maxLength="1000" value={note} onChange={event=>setNote(event.target.value)}/></Field>
       <div className="mz-invoice-actions"><button type="button" className="op-primary" disabled={!detail.invoice.can_receive} onClick={save}>حفظ الاستلام وإضافة الكمية</button><button type="button" onClick={()=>setSelected('')}>إغلاق الفاتورة</button></div>
       <PurchaseReceiptHistory invoice={detail.invoice}/>
+      {detail.return_contract==='standalone_purchase_return_v1'&&<PurchaseReturn
+        key={scope+detail.invoice.id} scope={scope} invoice={detail.invoice}
+        refresh={text=>{setMessage(text);setRevision(value=>value+1);}}/>}
     </fieldset>}
     <div className="mz-receipt-filter">{[['waiting','بانتظار الاستلام'],['received','المستلمة'],['all','جميع الفواتير']].map(([value,label])=><button type="button" key={value} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{label}</button>)}</div>
     <Field label="بحث في فواتير الاستلام"><input value={search} onChange={event=>setSearch(event.target.value)}/></Field>

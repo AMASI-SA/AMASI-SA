@@ -555,7 +555,7 @@ async def place_compiled(scoped, owner, compiled, timestamp, batch_id, *, source
             'operational_unit_cost': line['unit_cost'], 'operational_total_cost': line['total_cost'],
             'currency': 'SAR', 'recorded_by': owner, 'created_at': timestamp,
             **(configuration_snapshot(line) if 'deferred_option_ids' in line['purchase_configuration'] else {})}
-        if source == 'standalone_inventory_entry':
+        if source in STANDALONE_SOURCES:
             proof['idempotency_key'] = rid
         await scoped[RECEIPTS].insert_one(proof)
         item = {**identity, 'receipt_id': rid, 'lot_id': rid, 'source_type': source,
