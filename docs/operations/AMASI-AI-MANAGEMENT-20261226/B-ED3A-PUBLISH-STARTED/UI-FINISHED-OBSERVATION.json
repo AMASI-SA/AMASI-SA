@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-12-27T18:33:08.961443+00:00",
+  "deployment_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "UI": {
+    "actual_visible_label": "Deployment finished",
+    "display_time": "Dec 27, 09:30 PM",
+    "timezone": "Asia/Riyadh",
+    "color": "green",
+    "previous_visible_label": "Deployment Started Dec27 09:18PM",
+    "baseline_version_revision": "26c372c",
+    "new_version_revision": "011b98b",
+    "new_version_age": "Few seconds ago",
+    "ordinal_label": "100th publish",
+    "ordinal_qualification": "The UI keeps the latest entry labeled100 and shifted prior100 to99; ordinal alone is not completion proof.",
+    "publish_button_enabled_again": true,
+    "literal_Deployment_Succeeded_wording_observed": false
+  },
+  "native_runtime_log_observation": {
+    "at_utc": "2026-12-27T18:31:08Z",
+    "integration_control_center_read": "pymongo.NetworkTimeout",
+    "executive_card_status": 503,
+    "health_status": 200,
+    "cause_or_regression_attribution": "UNPROVEN",
+    "no_production_action_by_this_chat_inferred_from_ambient_requests": true
+  },
+  "original_verify3_complete": false,
+  "financial_inventory_acceptance_complete": false,
+  "lease": "OWN_EXACT_PREPARED_LEASE_RETAINED",
+  "next": "Run original read-only verify with raw stdout/stderr/exit preserved. Do not label completion merely from publisher ordinal/button, or perform financial/ad irreversible writes. Resolve platform success wording honestly alongside original verification."
+}
