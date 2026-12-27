@@ -8,6 +8,7 @@ import {
     Package,
     Plus,
     Printer,
+    ShareNetwork,
     Trash,
     Warehouse,
     Wrench,
@@ -105,58 +106,11 @@ const EMPTY_CABINET = {
     max_items_per_location: "",
 };
 
-const CODE39 = {
-    "0": "nnnwwnwnn", "1": "wnnwnnnnw", "2": "nnwwnnnnw", "3": "wnwwnnnnn",
-    "4": "nnnwwnnnw", "5": "wnnwwnnnn", "6": "nnwwwnnnn", "7": "nnnwnnwnw",
-    "8": "wnnwnnwnn", "9": "nnwwnnwnn", A: "wnnnnwnnw", B: "nnwnnwnnw",
-    C: "wnwnnwnnn", D: "nnnnwwnnw", E: "wnnnwwnnn", F: "nnwnwwnnn",
-    G: "nnnnnwwnw", H: "wnnnnwwnn", I: "nnwnnwwnn", J: "nnnnwwwnn",
-    K: "wnnnnnnww", L: "nnwnnnnww", M: "wnwnnnnwn", N: "nnnnwnnww",
-    O: "wnnnwnnwn", P: "nnwnwnnwn", Q: "nnnnnnwww", R: "wnnnnnwwn",
-    S: "nnwnnnwwn", T: "nnnnwnwwn", U: "wwnnnnnnw", V: "nwwnnnnnw",
-    W: "wwwnnnnnn", X: "nwnnwnnnw", Y: "wwnnwnnnn", Z: "nwwnwnnnn",
-    "-": "nwnnnnwnw", ".": "wwnnnnwnn", " ": "nwwnnnwnn", "*": "nwnnwnwnn",
-};
-
 function Field({label,hint,children}) {
     return <label className="mz-wh-field"><span>{label}</span>{children}{hint&&<small>{hint}</small>}</label>;
 }
 function Input(props) {return <input {...props} className={"mz-wh-input "+(props.className||"")}/>;}
 function Select(props) {return <select {...props} className={"mz-wh-input "+(props.className||"")}/>;}
-
-function escapeHtml(value) {
-    return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-}
-
-function code39Svg(rawValue) {
-    const value = `*${String(rawValue || "").toUpperCase()}*`;
-    const narrow = 2;
-    const wide = 6;
-    const gap = 2;
-    const height = 84;
-    let x = 10;
-    const bars = [];
-    for (const char of value) {
-        const pattern = CODE39[char];
-        if (!pattern) continue;
-        pattern.split("").forEach((unit, index) => {
-            const width = unit === "w" ? wide : narrow;
-            if (index % 2 === 0) bars.push(`<rect x="${x}" y="4" width="${width}" height="${height}" />`);
-            x += width;
-        });
-        x += gap;
-    }
-    return `<svg class="barcode" viewBox="0 0 ${x + 10} 96" xmlns="http://www.w3.org/2000/svg"><g fill="#000">${bars.join("")}</g></svg>`;
-}
-
-function printablePage({ eyebrow, value, subtitle, code, barcode = false }) {
-    return `<section class="print-page"><div class="brand">MEZAN OS</div><div class="eyebrow">${escapeHtml(eyebrow)}</div><div class="big-value">${escapeHtml(value)}</div>${subtitle ? `<div class="subtitle">${escapeHtml(subtitle)}</div>` : ""}${barcode && code ? code39Svg(code) : ""}${code ? `<div class="code">${escapeHtml(code)}</div>` : ""}</section>`;
-}
 
 function locationCoordinates(cabinet, index, record) {
     const positive = value => Number.isInteger(Number(value)) && Number(value) > 0;
@@ -180,34 +134,33 @@ export function cabinetLocationLabel(cabinet, index, record) {
         : String(index + 1).padStart(3, "0");
 }
 
-function printCabinetPack(branch, section, cabinet, locations = []) {
-    if (!branch || !section || !cabinet) return;
-    const cabinetNumber = cabinet.cabinet_number || cabinet.code;
-    const total = Number(cabinet.total_locations || 0);
-    const compact = cabinet.location_numbering === "cabinet-row-slot";
-    const byNumber = new Map(locations.map(record => [Number(record.number), record]));
-    const columns = Number((compact ? cabinet.length : cabinet.width) || 0);
-    const baseCode = `${branch.code}-${cabinet.code}`;
-    const branchLabel = `${branch.name} — ${branch.city} — قسم ${section.section_number || section.room_number} — ${section.name}`;
-    const cover = printablePage({ eyebrow: "رقم الدولاب", value: cabinetNumber, subtitle: branchLabel, code: baseCode });
-    const columnPages = Array.from({ length: columns }, (_, index) => printablePage({
-        eyebrow: `الدولاب ${cabinetNumber}`,
-        value: `${compact ? "صف" : "عمود"} ${index + 1}`,
-        subtitle: branchLabel,
-        code: `${baseCode}-C${String(index + 1).padStart(2, "0")}`,
-    })).join("");
-    const locationPages = Array.from({ length: total }, (_, index) => {
-        const number = String(index + 1).padStart(3, "0");
-        const record = byNumber.get(index + 1);
-        // Keep the creation contract for delegates without occupancy access.
-        // Human labels never replace the full scanner value.
-        const code = record?.barcode_value || record?.code || `${baseCode}-${number}`;
-        return printablePage({ eyebrow: `الدولاب ${cabinetNumber} — الخانة`, value: cabinetLocationLabel(cabinet, index, record), subtitle: `${branchLabel} — امسح الباركود قبل وضع المنتج`, code, barcode: true });
-    }).join("");
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) return toast.error("اسمح بفتح النوافذ المنبثقة لطباعة الملصقات");
-    printWindow.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"/><title>${escapeHtml(branch.name)} — ${escapeHtml(String(cabinetNumber))}</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;color:#0f172a;background:#fff}.print-page{position:relative;width:210mm;height:297mm;page-break-after:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18mm;text-align:center;border:8mm solid #5b21b6}.print-page:last-child{page-break-after:auto}.brand{position:absolute;top:14mm;font-size:20pt;font-weight:900;letter-spacing:2px;color:#5b21b6}.eyebrow{font-size:26pt;font-weight:800;margin-bottom:8mm}.big-value{font-size:96pt;line-height:1;font-weight:900;direction:ltr}.subtitle{margin-top:10mm;font-size:18pt;font-weight:700;max-width:170mm}.code{margin-top:6mm;font:900 22pt monospace;direction:ltr;letter-spacing:1px}.barcode{width:165mm;height:34mm;margin-top:12mm}@media screen{body{background:#e2e8f0}.print-page{margin:10px auto;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.18)}}</style></head><body>${cover}${columnPages}${locationPages}<script>window.onload=()=>window.print();</script></body></html>`);
-    printWindow.document.close();
+async function cabinetPackFile(response, branch, cabinet) {
+    const blob=response.data;
+    if(!(blob instanceof Blob)||blob.type.split(";")[0]!=="application/pdf"||blob.size<5)throw new Error("invalid PDF");
+    // An HTML sign-in page must never be downloaded as a label pack.
+    const signature=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=reject;
+        reader.readAsText(blob.slice(0,5));
+    });
+    if(signature!=="%PDF-")throw new Error("invalid PDF signature");
+    const code=(String(branch.code)+"-"+String(cabinet.code)).replace(/[^A-Za-z0-9_-]/g,"-").slice(0,80);
+    return new File([blob], "warehouse-cabinet-"+code+".pdf", {type:"application/pdf"});
+}
+
+function downloadCabinetPack(file) {
+    const url=URL.createObjectURL(file);
+    try{
+        const anchor=document.createElement("a");
+        anchor.href=url;
+        anchor.download=file.name;
+        document.body.appendChild(anchor);
+        try{anchor.click();}finally{anchor.remove();}
+    }finally{
+        // Keep the URL alive while the browser starts writing the file.
+        window.setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }
 }
 
 function CapabilityPills({values,options}) {
@@ -244,6 +197,9 @@ export default function WarehouseHierarchyWorkspace({ accessMode = null }) {
     const [archivedCabinets,setArchivedCabinets]=useState([]);
     const [archiveLoading,setArchiveLoading]=useState(false),[archiveError,setArchiveError]=useState("");
     const archiveLane=useRef(0),lifecyclePending=useRef(false),mounted=useRef(true);
+    const labelLane=useRef(0);
+    const [labelPack,setLabelPack]=useState(null),[labelLoading,setLabelLoading]=useState(false);
+
     const sectionLane=useRef(0);
     const closeDialog=()=>{if(!loading&&!lifecyclePending.current){setDialog(null);setFormError("");setResetConfirmation("");setArchiveTarget(null);archiveLane.current+=1;setArchiveLoading(false);}};
     const openDialog=(value)=>{setFormError("");setDialog(value);};
@@ -251,6 +207,49 @@ export default function WarehouseHierarchyWorkspace({ accessMode = null }) {
     const selectedBranch = useMemo(() => branches.find((row) => row.id === branchId) || null, [branches, branchId]);
     const selectedSection = useMemo(() => sections.find((row) => row.id === sectionId) || null, [sections, sectionId]);
     const selectedCabinet = useMemo(() => selectedSection?.cabinets?.find((row) => row.id === cabinetId) || null, [selectedSection, cabinetId]);
+    const labelCabinetId=selectedCabinet?.id||"";
+    useEffect(()=>{
+        labelLane.current+=1;
+        setLabelPack(null);setLabelLoading(false);
+        return()=>{labelLane.current+=1;};
+    },[labelCabinetId]);
+
+    async function prepareCabinetPack(){
+        if(!selectedBranch||!selectedCabinet||labelLoading)return;
+        const lane=++labelLane.current;
+        setLabelLoading(true);setLabelPack(null);
+        try{
+            const response=await api.get("/warehouse-locations-v2/cabinets/"+encodeURIComponent(selectedCabinet.id)+"/labels.pdf",{responseType:"blob",timeout:120000});
+            const file=await cabinetPackFile(response,selectedBranch,selectedCabinet);
+            if(lane!==labelLane.current||!mounted.current)return;
+            setLabelPack({id:selectedCabinet.id,file});
+            downloadCabinetPack(file);
+        }catch(error){
+            if(lane===labelLane.current&&mounted.current)toast.error("تعذر تحميل ملف ملصقات الدولاب. أعد المحاولة.");
+        }finally{
+            if(lane===labelLane.current&&mounted.current)setLabelLoading(false);
+        }
+    }
+    async function shareCabinetPack(){
+        if(labelPack?.id!==labelCabinetId)return;
+        const file=labelPack.file;
+        try{
+            // Called only from an explicit click with a prepared File so
+            // transient activation is available for the native share sheet.
+            if(typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
+                await navigator.share({files:[file],title:"ملصقات الدولاب"});
+                return;
+            }
+        }catch(error){
+            if(error?.name==="AbortError")return;
+        }
+        try{
+            downloadCabinetPack(file);
+            toast.warning("تم تحميل الملف؛ أرفقه في واتساب يدويًا.");
+        }catch(error){
+            toast.error("تعذر إعادة تحميل ملف الملصقات.");
+        }
+    }
     const shortCoordinates = selectedCabinet?.location_numbering === "cabinet-column-row";
     const allCabinets = useMemo(() => sections.flatMap((row) => row.cabinets || []), [sections]);
     const totalLocations = useMemo(() => allCabinets.reduce((sum, row) => sum + Number(row.total_locations || 0), 0), [allCabinets]);
@@ -513,14 +512,14 @@ export default function WarehouseHierarchyWorkspace({ accessMode = null }) {
         });
     },[selectedCabinet,locations]);
     const needle=query.trim().toLocaleLowerCase('ar');
-    const matching=bins.filter(bin=>!needle||[bin.label,cabinetLocationLabel(selectedCabinet,bin.index,bin.record),bin.record?.code,bin.record?.barcode_value,...(bin.record?.occupancy?.items||[]).flatMap(item=>[item.product_name,item.name,item.sku])].join(' ').toLocaleLowerCase('ar').includes(needle));
+    const matching=bins.filter(bin=>!needle||[bin.label,cabinetLocationLabel(selectedCabinet,bin.index,bin.record),bin.record?.code,bin.record?.barcode_value,...(bin.record?.occupancy?.items||[]).flatMap(item=>[item.product_name,item.name,item.sku,...Object.entries(item.specifications||{}).flat()])].join(' ').toLocaleLowerCase('ar').includes(needle));
     const pageCount=Math.max(1,Math.ceil(matching.length/120)),safePage=Math.min(page,pageCount-1),visibleBins=matching.slice(safePage*120,(safePage+1)*120);
     const shelves=[...new Set(visibleBins.map(bin=>bin.row))],selectedBin=bins[binIndex]||bins[0];
     const selectedItems=selectedBin?.record?.occupancy?.items||[];
     const empty=(title,description,action,buttonLabel)=><div className="mz-wh-empty"><Warehouse size={43}/><h2>{title}</h2><p>{description}</p>{action&&canWrite&&<button type="button" className="mz-inventory-button is-primary" onClick={action}><Plus size={18}/>{buttonLabel}</button>}</div>;
     const mainContent=initialLoading?<p role="status" className="mz-wh-loading">جارٍ تحميل هيكل المستودعات…</p>:readError?<p className="mz-wh-loading">تعذر عرض الهيكل. أعد القراءة قبل إنشاء فرع أو قسم جديد.</p>:!selectedBranch?empty("ابدأ بإضافة فرع","فرع ثم قسم ثم دولاب، وتُنشأ الخانات بأكوادها تلقائيًا.",()=>openDialog("branch"),"إضافة أول فرع"):selectedCabinet&&selectedSection?<>
         <nav className="mz-wh-breadcrumb" aria-label="مسار المستودع"><button onClick={()=>{setSectionId("");setCabinetId("");}}>{selectedBranch.name}</button><CaretLeft size={13}/><button onClick={()=>setCabinetId("")}>{selectedSection.name}</button><CaretLeft size={13}/><strong>{"د"+selectedCabinet.cabinet_number}</strong></nav>
-        <div className="mz-wh-cabinet-header"><div><h2>{selectedCabinet.name||"دولاب "+selectedCabinet.cabinet_number}<span>{"د"+selectedCabinet.cabinet_number}</span></h2><p><MapPin size={15}/>{selectedBranch.city} · {PURPOSES.find(row=>row[0]===selectedCabinet.purpose)?.[1]||"غير محدد"}</p></div><div className="mz-wh-cabinet-actions"><button type="button" className="mz-inventory-button" disabled={loading} onClick={()=>printCabinetPack(selectedBranch,selectedSection,selectedCabinet,locations)}><Printer size={17}/>طباعة ملصقات الدولاب</button>{canManageCabinets&&<button type="button" className="mz-inventory-button" disabled={loading||initialLoading||!!readError} onClick={openArchiveConfirmation}><Archive size={17}/>أرشفة الدولاب</button>}</div></div>
+        <div className="mz-wh-cabinet-header"><div><h2>{selectedCabinet.name||"دولاب "+selectedCabinet.cabinet_number}<span>{"د"+selectedCabinet.cabinet_number}</span></h2><p><MapPin size={15}/>{selectedBranch.city} · {PURPOSES.find(row=>row[0]===selectedCabinet.purpose)?.[1]||"غير محدد"}</p></div><div className="mz-wh-cabinet-actions"><button type="button" className="mz-inventory-button" disabled={loading||labelLoading} onClick={prepareCabinetPack}><Printer size={17}/>{labelLoading?"جارٍ إعداد الملف…":"تحميل ملصقات الدولاب PDF"}</button><button type="button" className="mz-inventory-button" disabled={loading||labelLoading||labelPack?.id!==labelCabinetId} onClick={shareCabinetPack}><ShareNetwork size={17}/>مشاركة الملف</button>{canManageCabinets&&<button type="button" className="mz-inventory-button" disabled={loading||initialLoading||!!readError} onClick={openArchiveConfirmation}><Archive size={17}/>أرشفة الدولاب</button>}</div></div>
         <div className="mz-wh-stats"><div><strong>{selectedCabinet.total_locations}</strong><span>خانة</span></div><div><strong>{selectedCabinet.length}</strong><span>{shortCoordinates?"صفوف":"رفوف"}</span></div><div><strong>{selectedCabinet.width}</strong><span>{shortCoordinates?"أعمدة":"خانات لكل رف"}</span></div><div><strong>{accessMode?"—":locations.length}</strong><span>حالة مقروءة</span></div></div>
         <div className="mz-wh-map-toolbar"><label className="mz-wh-search"><MagnifyingGlass size={19}/><input aria-label="بحث خانات المستودع" value={query} onChange={event=>{setQuery(event.target.value);setPage(0);}} placeholder="رمز الخانة، الصنف أو الرقم المخزني…"/></label><div className="mz-wh-view-switch" aria-label="عرض الخانات"><button type="button" aria-pressed={mapView==="map"} onClick={()=>setMapView("map")}><SquaresFour size={17}/>خريطة</button><button type="button" aria-pressed={mapView==="list"} onClick={()=>setMapView("list")}><ListBullets size={17}/>قائمة</button></div></div>
         {locationLoading&&<p role="status" className="mz-wh-note">جارٍ قراءة إشغال الخانات…</p>}
@@ -529,7 +528,7 @@ export default function WarehouseHierarchyWorkspace({ accessMode = null }) {
         {!matching.length?empty("لا توجد خانات تطابق البحث","ابحث بالرمز أو باسم صنف ضمن بيانات الإشغال المقروءة."):mapView==="map"?<div className="mz-wh-shelves" aria-label={shortCoordinates?"خريطة الصفوف والأعمدة":"خريطة الرفوف والخانات"}>{shelves.map(shelf=><section className="mz-wh-shelf" key={shelf} aria-label={(shortCoordinates?"الصف ":"الرف ")+shelf}><span className="mz-wh-shelf-label">{(shortCoordinates?"ص":"ر")+shelf}</span><div className="mz-wh-bin-grid" style={{'--wh-columns':Math.min(Number(selectedCabinet.width)||1,6),'--wh-mobile-columns':Math.min(Number(selectedCabinet.width)||1,3)}}>{visibleBins.filter(bin=>bin.row===shelf).map(bin=><button type="button" key={bin.index} className={"mz-wh-bin "+(!bin.record?"is-unknown":bin.record.state==="disabled"?"is-disabled":bin.record.state==="empty"?"is-empty":"is-occupied")+(selectedBin?.index===bin.index?" is-selected":"")} aria-pressed={selectedBin?.index===bin.index} aria-label={bin.label+"، "+locationStateLabel(bin.record)} onClick={()=>setBinIndex(bin.index)}><strong>{selectedCabinet.location_numbering==="cabinet-row-slot"?"خ"+bin.slot:cabinetLocationLabel(selectedCabinet,bin.index,bin.record)}</strong><small>{locationStateLabel(bin.record)}</small></button>)}</div></section>)}</div>:<div className="mz-wh-bin-list">{visibleBins.map(bin=><button type="button" key={bin.index} className={selectedBin?.index===bin.index?"is-selected":""} onClick={()=>setBinIndex(bin.index)}><strong>{bin.label}</strong><span>{bin.record?.occupancy?.items?.map(item=>item.product_name||item.name||item.sku).filter(Boolean).join("، ")||locationStateLabel(bin.record)}</span><CaretLeft size={15}/></button>)}</div>}
         <div className="mz-wh-legend"><span><i className="is-empty"/>فارغة</span><span><i className="is-occupied"/>بها مخزون</span><span><i className="is-disabled"/>غير متاحة</span><span><i className="is-unknown"/>غير مقروءة</span></div>
         {pageCount>1&&<div className="mz-wh-pagination"><button type="button" disabled={safePage===0} onClick={()=>setPage(value=>value-1)}>السابق</button><span>{"صفحة "+(safePage+1)+" من "+pageCount+" · "+matching.length+" خانة"}</span><button type="button" disabled={safePage===pageCount-1} onClick={()=>setPage(value=>value+1)}>التالي</button></div>}
-        {selectedBin&&<section className="mz-wh-bin-details" aria-label="تفاصيل الخانة المحددة"><div className="mz-wh-bin-details-heading"><div><small>الخانة المحددة</small><h3>{selectedBin.label}</h3></div><span>{locationStateLabel(selectedBin.record)}</span></div>{selectedItems.length?<div className="mz-wh-occupancy">{selectedItems.map((item,index)=><article key={item.receipt_id||item.product_id||index}><Package size={22}/><div><strong>{item.product_name||item.name||item.sku||"صنف مخزني"}</strong><small>{item.sku}{item.preparation_state?" · "+({ready_complete:"جاهز",requires_preparation:"يحتاج تجهيزًا"}[item.preparation_state]||item.preparation_state):""}</small>{item.specifications&&<small>{Object.entries(item.specifications).map(([name,value])=>name+": "+value).join(" · ")}</small>}</div><span>{item.quantity==null?"—":item.quantity}{item.unit?" "+({piece:"قطعة",gram:"غرام",g:"غرام",kilogram:"كجم",kg:"كجم",meter:"متر",m:"متر",liter:"لتر",l:"لتر"}[item.unit]||item.unit):""}</span></article>)}</div>:<p>{selectedBin.record?.state==="empty"?"الخانة فارغة حسب آخر قراءة للمستودع.":selectedBin.record?"راجع حالة الخانة عند الاستلام قبل وضع أي صنف.":"الإشغال غير مثبت في هذا العرض؛ لا يعني ذلك أن الخانة فارغة."}</p>}<footer><span>{selectedBranch.name+" · "+selectedSection.name+" · "+selectedCabinet.name}</span>{selectedBin.record&&<bdi>{selectedBin.record.barcode_value||selectedBin.record.code}</bdi>}</footer></section>}
+        {selectedBin&&<section className="mz-wh-bin-details" aria-label="تفاصيل الخانة المحددة"><div className="mz-wh-bin-details-heading"><div><small>الخانة المحددة</small><h3>{selectedBin.label}</h3></div><span>{locationStateLabel(selectedBin.record)}</span></div>{selectedBin.record?.occupancy_known===true&&<p>المنتجات: {selectedBin.record.distinct_product_count} · القطع: {selectedBin.record.product_piece_count}</p>}{selectedItems.length?<div className="mz-wh-occupancy">{selectedItems.map((item,index)=><article key={item.receipt_id||((item.product_id||item.resource_id||"lot")+":"+index)}><Package size={22}/><div><strong>{item.product_name||item.name||item.sku||"صنف مخزني"}</strong><small>{item.sku}{item.preparation_state?" · "+({ready_complete:"جاهز",requires_preparation:"يحتاج تجهيزًا"}[item.preparation_state]||item.preparation_state):""}</small>{item.specifications&&<small>{Object.entries(item.specifications).map(([name,value])=>name+": "+value).join(" · ")}</small>}</div><span>{item.quantity==null?"—":item.quantity}{item.unit?" "+({piece:"قطعة",gram:"غرام",g:"غرام",kilogram:"كجم",kg:"كجم",meter:"متر",m:"متر",liter:"لتر",l:"لتر"}[item.unit]||item.unit):""}</span></article>)}</div>:<p>{selectedBin.record?.state==="empty"?"الخانة فارغة حسب آخر قراءة للمستودع.":selectedBin.record?"راجع حالة الخانة عند الاستلام قبل وضع أي صنف.":"الإشغال غير مثبت في هذا العرض؛ لا يعني ذلك أن الخانة فارغة."}</p>}<footer><span>{selectedBranch.name+" · "+selectedSection.name+" · "+selectedCabinet.name}</span>{selectedBin.record&&<bdi>{selectedBin.record.barcode_value||selectedBin.record.code}</bdi>}</footer></section>}
     </>:selectedSection?<><div className="mz-wh-section-heading"><div><h2>{selectedSection.name}</h2><CapabilityPills values={selectedSection.capabilities} options={capabilityOptions}/></div>{canWrite&&<button type="button" className="mz-inventory-button is-primary" onClick={()=>{setCabinetForm(EMPTY_CABINET);openDialog("cabinet");}}><Plus size={18}/>إضافة دولاب</button>}</div>{!selectedSection.cabinets?.length?empty("القسم جاهز لاستقبال الدواليب","حدد عدد الصفوف والأعمدة لإنشاء الخانات دفعة واحدة.",()=>openDialog("cabinet"),"إضافة أول دولاب"):<div className="mz-wh-cards">{selectedSection.cabinets.map(cabinet=><button type="button" key={cabinet.id} onClick={()=>setCabinetId(cabinet.id)}><Cube size={25}/><h3>{cabinet.name}</h3><strong>{"د"+cabinet.cabinet_number}</strong><small>{cabinet.total_locations+" خانة · "+cabinet.length+(cabinet.location_numbering==="cabinet-column-row"?" صفوف":" رفوف")}</small></button>)}</div>}</>:<><div className="mz-wh-section-heading"><div><h2>{selectedBranch.name}</h2><p>{address}</p></div>{canWrite&&<button type="button" className="mz-inventory-button is-primary" onClick={()=>openDialog("section")}><Plus size={18}/>إضافة قسم</button>}</div>{!sections.length?empty("أضف أول قسم","كل دولاب يرتبط بقسم؛ اختر قالبًا للتخزين أو التجهيز أو الشحن.",()=>openDialog("section"),"إضافة أول قسم"):<div className="mz-wh-cards">{sections.map(section=><button type="button" key={section.id} onClick={()=>chooseSection(section.id)}><Wrench size={25}/><h3>{section.name}</h3><small>{(section.cabinet_count||0)+" دواليب"}</small><CapabilityPills values={section.capabilities} options={capabilityOptions}/></button>)}</div>}</>;
     return <InventorySuiteFrame active="warehouses"><div className="mz-warehouse" data-testid="warehouse-hierarchy-workspace">
         <InventoryPageHeader title="المستودعات" description="كل صنف في مكانه. من الفرع إلى أصغر خانة."><button type="button" className="mz-inventory-button" disabled={initialLoading||loading} onClick={refreshHierarchy} aria-label="تحديث المستودعات"><ArrowClockwise size={18}/>تحديث</button>{canManageCabinets&&<button type="button" className="mz-inventory-button" disabled={initialLoading||loading||!branchId} onClick={openArchivedCabinets}><Archive size={18}/>الدواليب المؤرشفة</button>}{canWrite&&<button type="button" className="mz-inventory-button is-primary" disabled={loading||initialLoading||!!readError} onClick={()=>{if(selectedSection){setCabinetForm(EMPTY_CABINET);openDialog("cabinet");}else if(selectedBranch)openDialog("section");else openDialog("branch");}}><Plus size={18}/>{selectedSection?"إضافة دولاب":selectedBranch?"إضافة قسم":"إضافة فرع"}</button>}</InventoryPageHeader>

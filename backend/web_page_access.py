@@ -179,6 +179,7 @@ _CATALOG_ROUTES = (
     ("PUT", rf"{_COMPONENT}/(?:categories/{_RESOURCE}|groups/{_RESOURCE}|{_RESOURCE}/categories)", COMPONENTS_PAGE, True),
     ("GET", r"/api/warehouse-locations/warehouses", WAREHOUSES_PAGE, False),
     ("GET", rf"{_WAREHOUSE}/(?:catalog|section-capabilities|warehouses/{_RESOURCE}/sections)", WAREHOUSES_PAGE, False),
+    ("GET", rf"{_WAREHOUSE}/cabinets/{_RESOURCE}/labels\.pdf", WAREHOUSES_PAGE, False),
     ("POST", rf"{_WAREHOUSE}/(?:warehouses|sections|sections/{_RESOURCE}/cabinets)", WAREHOUSES_PAGE, True),
     ("GET", _PRODUCT, PRODUCTS_PAGE, False),
 )

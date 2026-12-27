@@ -10,18 +10,19 @@ from inventory_option_configuration import option_metadata, option_visibility
 TEXT={'text','string','textarea'}
 CHOICE={'select','radio','color','image'}
 
-async def locations(db,owner):
+async def locations(db,owner,*,with_occupancy=False):
     warehouses=await db.warehouse_locations_warehouses.find({'user_id':owner,'status':{'$ne':'disabled'}},{'_id':0}).to_list(20001)
     stored=await db.warehouse_locations.find({'user_id':owner,'state':{'$ne':'disabled'},'cabinet_archive':{'$exists':False}},{'_id':0}).to_list(20001)
-    return await prepare_in_thread(_locations, warehouses, stored)
+    return await prepare_in_thread(_locations, warehouses, stored, with_occupancy=with_occupancy)
 
 
-def _locations(warehouses, stored):
+def _locations(warehouses, stored, *, with_occupancy=False):
     preparation_checkpoint()
     if len(warehouses)>20000 or len(stored)>20000:fail('inventory_locations_incomplete','تعذر قراءة المواقع كاملة',409)
     if any(n>1 for n in Counter(w.get('id') for w in warehouses).values()) or any(n>1 for n in Counter(l.get('id') for l in stored).values()):fail('inventory_locations_ambiguous','هوية الموقع غير محسومة في ميزان 2',409)
     by_id={w['id']:w for w in warehouses if w.get('id')}
-    return [{'id':l['id'],'name':str(l.get('display_code') or l.get('name') or l.get('code') or l['id']),'code':str(l.get('code') or l['id']),'warehouse_id':l['warehouse_id'],'warehouse_name':str(by_id[l['warehouse_id']].get('name') or l['warehouse_id'])} for l in checked_rows(stored) if l.get('id') and l.get('warehouse_id') in by_id]
+    from inventory_bin_occupancy import occupancy_summary
+    return [{**(occupancy_summary(l) if with_occupancy else {}), 'id':l['id'],'name':str(l.get('display_code') or l.get('name') or l.get('code') or l['id']),'code':str(l.get('code') or l['id']),'warehouse_id':l['warehouse_id'],'warehouse_name':str(by_id[l['warehouse_id']].get('name') or l['warehouse_id'])} for l in checked_rows(stored) if l.get('id') and l.get('warehouse_id') in by_id]
 
 
 def option_contract(row):
@@ -102,7 +103,7 @@ def _products(stored, *, opening_cached_options=False, salla_review=False, inven
             row=opening_option_source(row)
         if opening_cached_options or inventory_purchase:
             from salla_stock_opening import normalize_variants, cached_counts
-            row=normalize_variants(row)
+            row=normalize_variants(row, stock_options=salla_review)
         options,issues=option_contract(row)
         if opening_cached_options:
             count_rows = cached_counts(row)

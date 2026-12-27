@@ -1,3 +1,4 @@
+import {inventoryLocationLabel} from './inventoryLocationLabel';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowsClockwise,Cube,Clock,Check,WarningCircle} from '@phosphor-icons/react';
@@ -214,7 +215,7 @@ function Review({row:r,catalog,close,done,onPolicy}){
     <fieldset disabled={busy}>
       {stage==='review'&&<>
         <p>يثبت الاعتماد الكمية والتكلفة التشغيلية. تتاح القطع المطابقة بعد التحقق من الإيصال والمواصفات وسجل الصرف. يظل الترحيل المحاسبي مستقلًا.</p>
-        <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.warehouse_name} · {l.name||l.code}</option>)}</select></label>
+        <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{inventoryLocationLabel(l)}</option>)}</select></label>
         {product.classification?.physical&&<p>افتراضيًا يُترك التخصيص الممكن لطلب العميل. حدّد فقط ما نُفِّذ فعليًا على القطع قبل الاعتماد.</p>}
         {/* Salla's shared product quantity can have engraving, gifts or
             notes which are not fixed physical variants. Reuse the existing

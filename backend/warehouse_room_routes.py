@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
@@ -291,6 +291,49 @@ def make_warehouse_room_router(db: Any, current_user: Callable[..., Any]) -> API
             section["cabinets"] = grouped.get(section["id"], [])
             section["cabinet_count"] = len(section["cabinets"])
         return {"items": sections, "total": len(sections)}
+
+    @router.get("/cabinets/{cabinet_id}/labels.pdf", response_class=Response)
+    async def cabinet_labels(cabinet_id: str, user: dict = Depends(current_user)) -> Response:
+        user_id = await delegated_page_owner(db, user, WAREHOUSES_PAGE)
+        if user_id is None:
+            user_id = _merchant_user_id(_require_manager(user))
+        query = {"id": cabinet_id, "user_id": user_id, "status": "active", "archive": {"$exists": False}}
+        cabinet = await db[CABINETS].find_one(query, {"_id": 0})
+        if not cabinet:
+            raise HTTPException(404, detail={"code": "cabinet_not_found"})
+        branch = await _get_branch(db, warehouse_id=cabinet["warehouse_id"], user_id=user_id)
+        section = await db[ROOMS].find_one(
+            {"id": cabinet.get("room_id"), "user_id": user_id, "warehouse_id": branch["id"], "status": "active"},
+            {"_id": 0},
+        )
+        if not section:
+            raise HTTPException(404, detail={"code": "section_not_found"})
+        # No occupancy, inventory movements, product data or writer access is
+        # needed to print the persisted labels. Read the entire cabinet instead
+        # of the paginated occupancy reader (also for read-only delegates).
+        locations = await db[LOCATIONS].find(
+            {"user_id": user_id, "warehouse_id": branch["id"], "cabinet_id": cabinet_id,
+             "cabinet_archive": {"$exists": False}},
+            {"_id": 0, "id": 1, "number": 1, "row": 1, "column": 1, "code": 1,
+             "barcode_value": 1, "display_code": 1},
+        ).sort("number", 1).to_list(length=5001)
+        from starlette.concurrency import run_in_threadpool
+        from warehouse_cabinet_label_pdf import render_cabinet_label_pack
+        try:
+            pdf = await run_in_threadpool(render_cabinet_label_pack, branch, section, cabinet, locations)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(409, detail={"code": "warehouse_label_pack_incomplete",
+                "message": "بيانات ملصقات هذا الدولاب غير مكتملة. أعد مراجعة أكواد الخانات قبل الطباعة."}) from exc
+        # Fail closed if the cabinet was archived while rendering.
+        if not await db[CABINETS].find_one(query, {"_id": 0, "id": 1}):
+            raise HTTPException(409, detail={"code": "cabinet_not_active"})
+        import re
+        safe_code = re.sub(r"[^A-Za-z0-9_-]", "-", str(branch["code"]) + "-" + str(cabinet["code"]))[:80]
+        return Response(pdf, media_type="application/pdf", headers={
+            "Content-Disposition": f'attachment; filename="warehouse-cabinet-{safe_code}.pdf"',
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        })
 
     @router.post("/sections/{section_id}/cabinets", status_code=status.HTTP_201_CREATED)
     @router.post("/rooms/{section_id}/cabinets", status_code=status.HTTP_201_CREATED, include_in_schema=False)

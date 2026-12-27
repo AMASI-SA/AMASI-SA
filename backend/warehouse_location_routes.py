@@ -352,8 +352,9 @@ def make_warehouse_location_router(db: Any, current_user: Callable[..., Any]) ->
             {"$match": query},
             {"$group": {"_id": "$state", "count": {"$sum": 1}}},
         ]).to_list(length=20)
+        from inventory_bin_occupancy import occupancy_summary
         return {
-            "items": items,
+            "items": [{**item, **occupancy_summary(item)} for item in items],
             "returned": len(items),
             "counts_by_state": {row["_id"]: row["count"] for row in grouped},
         }

@@ -281,7 +281,7 @@ def test_workflow_checks_complete_pr_and_exact_profile_before_applicability():
 
 
 def purchase_env():
-    return dict(task_env(), PULL_REQUEST_HEAD_REF="codex/alibaba-purchases-salla-stock-20261228-r3")
+    return dict(task_env(), PULL_REQUEST_HEAD_REF="codex/alibaba-purchases-salla-stock-20261228-r4")
 
 
 @pytest.mark.parametrize("changed_key,value", [
@@ -335,7 +335,7 @@ def test_purchase_profile_rejects_unreviewed_even_with_legacy_owned_file(path):
 def test_exact_purchase_allowlist_is_bounded_and_scopes_are_disjoint():
     profile = load_profile()
     paths = sorted(profile.PURCHASE_APPROVED_PATHS)
-    assert len(paths) == 34
+    assert len(paths) == 53
     assert profile.validate_purchase_paths(paths, purchase_env()) == tuple(paths)
     with pytest.raises(profile.ScopeProfileError):
         profile.validate_purchase_paths([], purchase_env())

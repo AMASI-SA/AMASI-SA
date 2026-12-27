@@ -681,7 +681,7 @@ def make_operational_balance_router(db, current_user):
             _, owner, _ = await scope(db, user, 'view')
             from operational_balance_inventory import catalog
             from operational_purchase_metadata import products, locations
-            return {'items':await catalog(db,owner,components_only=configured), 'products':await products(db,owner,inventory_purchase=configured), 'locations':await locations(db,owner)}
+            return {'items':await catalog(db,owner,components_only=configured), 'products':await products(db,owner,inventory_purchase=configured), 'locations':await locations(db,owner,with_occupancy=True)}
 
         return await run_visible_report_read(request, read_page)
 

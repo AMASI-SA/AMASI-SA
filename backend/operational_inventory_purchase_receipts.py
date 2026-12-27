@@ -144,7 +144,7 @@ async def eligible_locations(db, owner):
     if len(warehouses) > 20000:
         fail('inventory_locations_incomplete', 'تعذر قراءة المخازن كاملة', 409)
     ids = {row['id'] for row in warehouses if allows_standalone_entry(row)}
-    return [row for row in await locations(db, owner) if row['warehouse_id'] in ids]
+    return [row for row in await locations(db, owner, with_occupancy=True) if row['warehouse_id'] in ids]
 
 
 async def context(db, user, invoice_id):

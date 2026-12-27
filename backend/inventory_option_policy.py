@@ -40,8 +40,9 @@ def _fingerprint(row):
 def _catalog(row):
     from operational_opening_options import opening_option_source
     from operational_purchase_metadata import _products
+    from salla_stock_opening import normalize_variants
 
-    projected = _products([opening_option_source(row)])
+    projected = _products([normalize_variants(opening_option_source(row), stock_options=True)])
     if len(projected) != 1:
         fail('inventory_option_product_unavailable', 'المنتج غير متاح لتصنيف خيارات المخزون', 404)
     product = projected[0]
