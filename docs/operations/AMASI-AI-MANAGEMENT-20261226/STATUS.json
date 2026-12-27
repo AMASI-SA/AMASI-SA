@@ -2692,7 +2692,9 @@
     "root_final_report_sha256": "e0fb8d2b5cb8624159d8557457111e95321071729bf32c5fbafb037f83280fa9",
     "readiness": "READY_FOR_EXACT_OWNER_REQUEST_ONLY",
     "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
-    "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
+    "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE",
+    "postpublication_acceptance_document": "B-F702-POSTPUBLISH-ACCEPTANCE-PREPARED.json",
+    "postpublication_acceptance_executed": false
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",

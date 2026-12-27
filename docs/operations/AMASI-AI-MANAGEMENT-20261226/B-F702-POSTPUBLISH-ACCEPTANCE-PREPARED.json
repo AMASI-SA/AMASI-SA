@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-27T06:58:53.004794+00:00",
+  "state": "ROOT_REVIEWED_FROZEN_FUTURE_ACCEPTANCE_PLAN;NOT_EXECUTED_OR_AUTHORIZED",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
+  "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+  "original_report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-postpublish-acceptance-20261227\\shared_memory\\REPORT.json",
+  "original_report_sha256": "9579d837f0f20713c2fbaf0a1d4a66df8c91f209ac1aff91b287b7fd4210b839",
+  "original_manifest_sha256": "d455721f3bf13032b7ef6f02d57d3eb6d11cbe89977191182bb993c2cbea202c",
+  "original_freeze_sha256": "fdf7b090ef67a81aeaf4d5b8fbd6d6731144660651a06328f4c3eb823bbc0c3c",
+  "root_authenticated_members": 8,
+  "root_authenticated_bytes": 202520,
+  "durable_byte_identical_selected_copies": [
+    {
+      "path": "B-F702-POSTPUBLISH-ACCEPTANCE/ACCEPTANCE-SHEET.md",
+      "bytes": 19343,
+      "sha256": "86e5cbe80e5103f0d29cdacedf5eacc8ad1e1a5b2ff269bcbb7a1a8edff28d77"
+    },
+    {
+      "path": "B-F702-POSTPUBLISH-ACCEPTANCE/ACCEPTANCE-RECORD-TEMPLATE.json",
+      "bytes": 9958,
+      "sha256": "7744af29534e3f551b7bbd023622687c1d6394d23504f90592c6fcdc81c92137"
+    },
+    {
+      "path": "B-F702-POSTPUBLISH-ACCEPTANCE/TOOLS-AND-INPUTS.json",
+      "bytes": 6245,
+      "sha256": "41a014960499b66648d83695f02fb07bdf7229a676a8956c740c86f469933b4d"
+    },
+    {
+      "path": "B-F702-POSTPUBLISH-ACCEPTANCE/SOURCE-ANCHORS.json",
+      "bytes": 18015,
+      "sha256": "4d1a587d146af5c66b6a998459964e2bc9a642c1e893455234d2ecf0829a8abd"
+    }
+  ],
+  "root_review": {
+    "twelve_source_catalogue_names_and_minimal_inputs": true,
+    "actual_ChatGPT_availability_requires_live_observation": true,
+    "native_verify_once_with_three_internal_probes_and_newer_success_first": true,
+    "R_G_I_separate_and_producer_source_A_not_deployment_M": true,
+    "G_does_not_alone_prove_job_or_charge_binding": true,
+    "ordinary_owner_GET_may_admit_derived_demand_and_MCP_find_one_does_not": true,
+    "no_flags_or_fake_identity_or_legacy_POST_to_get_proof": true,
+    "nine_SKUs_include_authorized_AMS10011_replacement": true,
+    "historical_counts_and_product_identifiers_require_current_validation": true,
+    "raw_receivable_prepaid_not_added_twice": true,
+    "UI_VAT_margin_scope_distinguished_from_strict_net_profit": true,
+    "missing_costs_stock_and_commitment_remain_unknown": true
+  },
+  "plan_is_not_live_acceptance": true,
+  "actual_user_permission": "PENDING_EXPLICIT_USER_RESPONSE",
+  "production_changed": false
+}

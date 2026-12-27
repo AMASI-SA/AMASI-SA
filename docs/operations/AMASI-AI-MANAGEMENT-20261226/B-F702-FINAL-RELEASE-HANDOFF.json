@@ -184,7 +184,7 @@
   "independent_final_review_pending": false,
   "separate_exact_publish_authorized": false,
   "production_merge_app_lease_or_publication": false,
-  "next": "Independent final exactB readiness review,then present separatelyauthorized merge+publish+native3probe/MCP verification request. Fresh production/Code/lease/rehearsal gates stillrequired beforepublication;preserve all frozen A/B and other work.",
+  "next": "Exact f702/#2584 owner response is pending. After actual approval, refresh source/production/PR/native idle guard, original governed /app rehearsal and prepare/prepublish, one authorized publication, newer DeploymentSucceeded and originalverify3. Then execute the frozen postpublish acceptance sheet; retain all unknowns and separate R11.",
   "recorded_ready_utc": "2026-12-27T06:19:11.378861+00:00",
   "root_final_proof": {
     "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-f70296a-20261227\\root\\global-final\\ROOT-B-CI-FINAL.json",
@@ -193,5 +193,7 @@
   },
   "independent_final_review_document": "B-F702-INDEPENDENT-FINAL-REVIEW.json",
   "authorization_document": "B-F702-PUBLISH-APPROVAL-PENDING.json",
-  "R11_and_MetaCI_excluded": true
+  "R11_and_MetaCI_excluded": true,
+  "postpublication_acceptance_document": "B-F702-POSTPUBLISH-ACCEPTANCE-PREPARED.json",
+  "postpublication_acceptance_executed": false
 }

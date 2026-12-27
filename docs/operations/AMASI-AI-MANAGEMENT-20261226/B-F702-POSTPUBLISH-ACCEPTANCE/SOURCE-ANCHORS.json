@@ -1,0 +1,450 @@
+{
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "method": "git show immutable SHA + stdlib AST only; no runtime imports",
+  "anchors": [
+    {
+      "path": "AGENTS.md",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "sha256_git_bytes": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "bytes": 11119,
+      "line_count": 237,
+      "ranges": [
+        {
+          "first": 48,
+          "last": 73,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/AGENTS.md#L48"
+        },
+        {
+          "first": 144,
+          "last": 190,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/AGENTS.md#L144"
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+      "sha256_git_bytes": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "bytes": 25970,
+      "line_count": 481,
+      "ranges": [
+        {
+          "first": 19,
+          "last": 38,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/finance_read.py#L19"
+        },
+        {
+          "first": 105,
+          "last": 151,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/finance_read.py#L105"
+        },
+        {
+          "first": 154,
+          "last": 172,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/finance_read.py#L154"
+        },
+        {
+          "first": 186,
+          "last": 233,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/finance_read.py#L186"
+        },
+        {
+          "first": 259,
+          "last": 302,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/finance_read.py#L259"
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/finance_projection.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "2d13ddda158cf5a7a46259ae007b216955f34d03",
+      "sha256_git_bytes": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+      "bytes": 11216,
+      "line_count": 174,
+      "ranges": [
+        {
+          "first": 16,
+          "last": 33,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/finance_projection.py#L16"
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "dc4e9f14a1947e6be52b99475b72c2afe95cf6db",
+      "sha256_git_bytes": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214",
+      "bytes": 23915,
+      "line_count": 430,
+      "ranges": [
+        {
+          "first": 46,
+          "last": 60,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/inventory_read.py#L46"
+        },
+        {
+          "first": 334,
+          "last": 430,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/inventory_read.py#L334"
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "93b5ac0d7826a84246f8e488156c2024c89a1516",
+      "sha256_git_bytes": "d4bd521af3344806a960d1291962d93c7bf05dd9c04171207194793f3f02642e",
+      "bytes": 17147,
+      "line_count": 239,
+      "ranges": [
+        {
+          "first": 17,
+          "last": 75,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/ads_decision_read.py#L17"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_finance_read_model.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "6102795c6bb30fed440f028e17d6b7d6282352f2",
+      "sha256_git_bytes": "15427de7beab124d9d2dc023dd23dd3a602a42edb5b5b9c953bdc0d9aa4b1fa5",
+      "bytes": 30999,
+      "line_count": 553,
+      "ranges": [
+        {
+          "first": 34,
+          "last": 54,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_read_model.py#L34"
+        },
+        {
+          "first": 73,
+          "last": 132,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_read_model.py#L73"
+        },
+        {
+          "first": 245,
+          "last": 263,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_read_model.py#L245"
+        },
+        {
+          "first": 339,
+          "last": 360,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_read_model.py#L339"
+        },
+        {
+          "first": 425,
+          "last": 455,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_read_model.py#L425"
+        },
+        {
+          "first": 466,
+          "last": 553,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_read_model.py#L466"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_finance_native_export.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "beeb63ef863dd22647ef8b9eadb8d443334593ee",
+      "sha256_git_bytes": "d3b02e7065fee30e7684a7017ac1e2c3d8102f4891800ad29f11faac8be359ba",
+      "bytes": 9020,
+      "line_count": 186,
+      "ranges": [
+        {
+          "first": 22,
+          "last": 40,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_native_export.py#L22"
+        },
+        {
+          "first": 77,
+          "last": 111,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_native_export.py#L77"
+        },
+        {
+          "first": 115,
+          "last": 186,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_finance_native_export.py#L115"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_order_charge_export.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "465962b3b7af78c31ac1dee5d7a8b6bfd5ede5bf",
+      "sha256_git_bytes": "36cfdbbd91f310d14863598e194029d7264e778450f3d450d2c1abe51bb11464",
+      "bytes": 23091,
+      "line_count": 430,
+      "ranges": [
+        {
+          "first": 22,
+          "last": 41,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_order_charge_export.py#L22"
+        },
+        {
+          "first": 274,
+          "last": 295,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_order_charge_export.py#L274"
+        },
+        {
+          "first": 298,
+          "last": 332,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_order_charge_export.py#L298"
+        },
+        {
+          "first": 399,
+          "last": 430,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_order_charge_export.py#L399"
+        }
+      ]
+    },
+    {
+      "path": "backend/demand_read_jobs.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "e55ad2f3cecc9183a26c5821d15e2a24ccbdbc4b",
+      "sha256_git_bytes": "819e25b43fe0017a0441fcb81d694523368fcfc5978ca1ba8d7686294a2d119e",
+      "bytes": 21991,
+      "line_count": 483,
+      "ranges": [
+        {
+          "first": 221,
+          "last": 249,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/demand_read_jobs.py#L221"
+        }
+      ]
+    },
+    {
+      "path": "backend/demand_read_store.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "ff6ace500cd96e53deb64003577fad2eed41b9b2",
+      "sha256_git_bytes": "6bc7c9b21cdb9829df725b8f7e24f23b83b5f9c6e2a0f98dac584577373a0a56",
+      "bytes": 17711,
+      "line_count": 359,
+      "ranges": [
+        {
+          "first": 22,
+          "last": 43,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/demand_read_store.py#L22"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_workspace_read_builders.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "873edecf21d95aaaa2215fe9dcf1a5f15f5f5b87",
+      "sha256_git_bytes": "42747f9efcac100089aad08856089f172e131f162bf0937f7b2afcb3dbd72c84",
+      "bytes": 48221,
+      "line_count": 778,
+      "ranges": [
+        {
+          "first": 236,
+          "last": 255,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_workspace_read_builders.py#L236"
+        },
+        {
+          "first": 259,
+          "last": 310,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_workspace_read_builders.py#L259"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_workspace_demand_routes.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "14c7a19dba4d33bd87b7e87c417cb9b9c6455c50",
+      "sha256_git_bytes": "26fa716855b79f0203fcc98e15167ba39595a4dd186c4fe8a6552b058f767b91",
+      "bytes": 12041,
+      "line_count": 202,
+      "ranges": [
+        {
+          "first": 38,
+          "last": 79,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_workspace_demand_routes.py#L38"
+        },
+        {
+          "first": 111,
+          "last": 125,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_workspace_demand_routes.py#L111"
+        },
+        {
+          "first": 177,
+          "last": 190,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_workspace_demand_routes.py#L177"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_balance_service.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "4c47cd9a86450c3da9168068f948a7467fab7d7b",
+      "sha256_git_bytes": "e781e0f2303344e8f2ed1a2c7e4fb2e7a91986fe0e2256f80be7a0b99c68c5fc",
+      "bytes": 100777,
+      "line_count": 1493,
+      "ranges": [
+        {
+          "first": 1147,
+          "last": 1171,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_balance_service.py#L1147"
+        },
+        {
+          "first": 1371,
+          "last": 1389,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_balance_service.py#L1371"
+        }
+      ]
+    },
+    {
+      "path": "backend/operational_financial_position_core.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "a0b078f26065ba70b82023a6ed1446750c1e8fc5",
+      "sha256_git_bytes": "3ed924b6e51eb789558c418a5160827f59d52287c2ac19555620452699e849e6",
+      "bytes": 77262,
+      "line_count": 1028,
+      "ranges": [
+        {
+          "first": 248,
+          "last": 253,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_financial_position_core.py#L248"
+        },
+        {
+          "first": 939,
+          "last": 977,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/operational_financial_position_core.py#L939"
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "92a7c6f09be61df386928219f73ac6355c5b363e",
+      "sha256_git_bytes": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "bytes": 31525,
+      "line_count": 456,
+      "ranges": [
+        {
+          "first": 1,
+          "last": 12,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/ads_decision_profit.py#L1"
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "307a54785c46fab717bbceccaaae32ace3fcdd88",
+      "sha256_git_bytes": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+      "bytes": 22448,
+      "line_count": 309,
+      "ranges": [
+        {
+          "first": 17,
+          "last": 75,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/backend/mezan_mcp/ads_decision_reports.py#L17"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/App.js",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "ee6031526734fd2479bf8c3f3bd4ae1376a5630a",
+      "sha256_git_bytes": "52764dcf45d53c5f3fce6c71dfe0b3114cb223b5ea8145125c6133e99783c9c4",
+      "bytes": 38890,
+      "line_count": 516,
+      "ranges": [
+        {
+          "first": 157,
+          "last": 165,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/App.js#L157"
+        },
+        {
+          "first": 353,
+          "last": 366,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/App.js#L353"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/components/orders/OrderProfitabilityCard.jsx",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "f96921fefe348650d5bdf7b45be6cd316408cd39",
+      "sha256_git_bytes": "266ddac02d637ba106aa29e6b25414e19c4cfdaf9ddcba75fed88d424e809d17",
+      "bytes": 6070,
+      "line_count": 68,
+      "ranges": [
+        {
+          "first": 28,
+          "last": 39,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/components/orders/OrderProfitabilityCard.jsx#L28"
+        },
+        {
+          "first": 43,
+          "last": 65,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/components/orders/OrderProfitabilityCard.jsx#L43"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/api.js",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "1ab1b8c4ebdddfbfe8abd48a27636ab1f6410dd2",
+      "sha256_git_bytes": "4eb0be374238c0d3fdb6edb20a1b0540e14a13378327c1ac52d0fa507cebae9c",
+      "bytes": 12936,
+      "line_count": 121,
+      "ranges": [
+        {
+          "first": 100,
+          "last": 114,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/pages/operational/api.js#L100"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/InventoryWorkspace.jsx",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "462de178c20b5a5af610006173f186d345cc31ff",
+      "sha256_git_bytes": "3ff054a538987e38a8dafe345578ed67241205f9a07d93974be12b7b39a7d972",
+      "bytes": 9182,
+      "line_count": 104,
+      "ranges": [
+        {
+          "first": 33,
+          "last": 38,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/pages/InventoryWorkspace.jsx#L33"
+        },
+        {
+          "first": 65,
+          "last": 71,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/frontend/src/pages/InventoryWorkspace.jsx#L65"
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "a813c9ad6714ea4b3850cb2a5e8093528623afa0",
+      "sha256_git_bytes": "25ace204679c29393a95d5e7d8d2ddac30421a0e711bc5ff3bd88b22f509fef6",
+      "bytes": 1273,
+      "line_count": 8,
+      "ranges": [
+        {
+          "first": 1,
+          "last": 8,
+          "permalink": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md#L1"
+        }
+      ]
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/LIVE-READ-ACCEPTANCE.json",
+      "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+      "git_blob_id": "ff3beeb0cf6c57c2b04c3f823af769cd5070cb1d",
+      "sha256_git_bytes": "8a4eaf1e3153b9b4866dccbe0dd36d694ae8e86cf154c773519614ccdf85c648",
+      "bytes": 7666,
+      "line_count": 249,
+      "ranges": []
+    }
+  ]
+}

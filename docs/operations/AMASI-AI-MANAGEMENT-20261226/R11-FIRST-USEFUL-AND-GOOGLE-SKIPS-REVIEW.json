@@ -172,5 +172,6 @@
   "root_reader_qualification": "The first local report display failed on a Unicode arrow in the Windows terminal encoding after integrity checks. ASCII-escaped JSON display succeeded; no source, environment setting, test or evidence was changed.",
   "source_candidate_independent_review": "PENDING_SEPARATELY",
   "financial_B_f702_unchanged": true,
-  "production_changed": false
+  "production_changed": false,
+  "diagnostic_authorization_scope": "The reviewer was assigned read-only analysis and therefore proposed, rather than implemented, instrumentation. The parent retains the existing development/test authorization. No new owner approval is requested for a reversible isolated diagnostic; publication remains separately gated. Frozen source7f3 must not be changed."
 }

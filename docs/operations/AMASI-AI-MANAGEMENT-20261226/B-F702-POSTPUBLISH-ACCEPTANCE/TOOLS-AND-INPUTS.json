@@ -1,0 +1,184 @@
+{
+  "state": "NOT_EXECUTED_CONTRACTS",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "expected_names": [
+    "mezan_ads_budget_monitor",
+    "mezan_ads_decision_dashboard",
+    "mezan_ai_executive_dashboard",
+    "mezan_business_profitability",
+    "mezan_campaign_profitability",
+    "mezan_finance_balances",
+    "mezan_finance_manifest",
+    "mezan_finance_records",
+    "mezan_inventory_availability",
+    "mezan_inventory_snapshot",
+    "mezan_order_profitability",
+    "mezan_product_profitability"
+  ],
+  "scope": "mezan:finance:read plus configured base OAuth scope",
+  "finance_records_sections": [
+    "openings",
+    "movements",
+    "audit",
+    "obligations",
+    "facts",
+    "reconciliation_audit",
+    "provider_reports",
+    "courier_reports",
+    "provider_fees",
+    "salary_days",
+    "ad_days",
+    "ad_currency_basis",
+    "profit_snapshot",
+    "source_baselines",
+    "saved_balance_report"
+  ],
+  "period_contract": {
+    "default": "daily",
+    "date_basis": "inclusive Asia/Riyadh calendar days",
+    "custom_required": [
+      "from_date",
+      "to_date"
+    ]
+  },
+  "template_tokens_require_observed_values": [
+    "R",
+    "I",
+    "D0",
+    "D1",
+    "exact saved order number"
+  ],
+  "tools": [
+    {
+      "name": "mezan_finance_manifest",
+      "minimum_read_arguments": {},
+      "purpose_ar": "مراجعة الحالة الأصلية وحدود القراءة والهوية؛ ليست أرصدة محسوبة.",
+      "bindings": {},
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_finance_balances",
+      "minimum_read_arguments": {
+        "section": "status"
+      },
+      "purpose_ar": "حالة النسخة المالية الجاهزة وإثبات المنتج؛ للصفوف اربط expected_revision بمراجعة الحالة الحالية.",
+      "bindings": {
+        "parties_or_summaries": {
+          "section": "parties|summaries",
+          "expected_revision": "integer R = status.source_revision",
+          "limit": 1
+        }
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_finance_records",
+      "minimum_read_arguments": {
+        "section": "obligations",
+        "expected_revision": "<integer R from manifest.revision>",
+        "limit": 1
+      },
+      "purpose_ar": "صفحة دليل مالي محفوظ؛ قيمة R هنا معامل يجب استبداله بعد القراءة.",
+      "bindings": {
+        "cursor": "next_cursor with same section and expected_revision; omit offset",
+        "ordinary_pages": "follow next_offset until null",
+        "omissions": "preserve native_read_scope and projection omissions"
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_inventory_snapshot",
+      "minimum_read_arguments": {
+        "section": "status"
+      },
+      "purpose_ar": "ملاحظة المخزون الفيزيائي المنفصلة؛ ليست الجيل المالي.",
+      "bindings": {
+        "items": {
+          "section": "items",
+          "expected_generation": "<status.snapshot_generation>",
+          "limit": 1
+        }
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_order_profitability",
+      "minimum_read_arguments": {
+        "order_number": "<exact saved order number>"
+      },
+      "purpose_ar": "طلب محفوظ بعينه بخياراته/الباقة ورسومه التاريخية؛ ليس order_id.",
+      "bindings": {},
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_product_profitability",
+      "minimum_read_arguments": {
+        "sku": "AMS10011",
+        "limit": 5
+      },
+      "purpose_ar": "تكلفة وربحية المنتج/الخيار ضمن الفترة؛ كرر لكل SKU من القائمة التساعية.",
+      "bindings": {
+        "fixed_period": "merge period=custom, from_date=D0, to_date=D1 chosen from saved order dates",
+        "variant": "add verified product_id and variant_id conjunctively when needed"
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_business_profitability",
+      "minimum_read_arguments": {},
+      "purpose_ar": "ربحية نطاق اليوم افتراضيًا؛ للفحص المقارن استعمل الفترة P نفسها.",
+      "bindings": {
+        "fixed_period": "merge period=custom, from_date=D0, to_date=D1"
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_campaign_profitability",
+      "minimum_read_arguments": {
+        "limit": 2
+      },
+      "purpose_ar": "دليل الربحية والإسناد المحفوظين؛ المنصة/المعرفات مرشحات اختيارية، لا طلب مزود.",
+      "bindings": {
+        "fixed_period": "use P; platform optional snapchat|tiktok|meta|google"
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_inventory_availability",
+      "minimum_read_arguments": {
+        "sku": "AMS10011",
+        "limit": 5
+      },
+      "purpose_ar": "توفر المنتج/الخيار من دليل المخزون؛ كرر SKUs التسعة.",
+      "bindings": {
+        "variant": "add current verified product_id and variant_id together with sku; do not substitute aggregate or other variant"
+      },
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_ads_budget_monitor",
+      "minimum_read_arguments": {},
+      "purpose_ar": "مراقبة الإنفاق المحفوظ فقط؛ لا إثبات حد إنفاق مضمون أو سلطة تنفيذ.",
+      "bindings": {},
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_ads_decision_dashboard",
+      "minimum_read_arguments": {
+        "limit": 2
+      },
+      "purpose_ar": "ملخص القرار والفجوات المحفوظة، بالفترة نفسها عند المقارنة.",
+      "bindings": {},
+      "example_not_executed": true
+    },
+    {
+      "name": "mezan_ai_executive_dashboard",
+      "minimum_read_arguments": {
+        "limit": 2
+      },
+      "purpose_ar": "ملخص تنفيذي من مصادره مع فصل الأهداف عن صلاحيات التنفيذ.",
+      "bindings": {},
+      "example_not_executed": true
+    }
+  ]
+}
