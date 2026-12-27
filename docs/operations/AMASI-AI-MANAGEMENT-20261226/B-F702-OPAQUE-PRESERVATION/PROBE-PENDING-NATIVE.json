@@ -1,0 +1,9 @@
+{
+  "state": "SYNTHETIC_PROBE_ONLY_READY_FOR_NATIVE311;NOT_ACTUAL_GUARD_OR_MOVE_ACCEPTANCE",
+  "sha256": "1b5a43eb852a097bdf358b0cb4b5974b189f6b0f7bdcf00f18f6af096c327eef",
+  "root_review": "Read whole script; only fresh UUID synthetic SOURCE/CACHE marker comparison; no app/guard/network/env/service/delete",
+  "author_local_Python313_result": "PASS_REPORTED;NOT_LINUX_PROOF",
+  "native311_result": "PENDING",
+  "v1_native31": "FAILED16P15E;UNCHANGED",
+  "next": "Run this unchanged harmless probe on actual311 before any source-only original status or appwrite; wrapper and runtime risk assessments remain independent pending"
+}
