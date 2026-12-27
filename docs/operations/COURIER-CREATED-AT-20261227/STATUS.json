@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "MERGED/CLOUD_UPDATED: private originals verified, exact M8454/trackedclean; actual configured rehearsal next.",
+  "state": "CLOUD_M8454: initial actual adapter refused prepackaged bytecode; derived files privately preserved, retry pending.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "GitHub merge M8454 is tree-equivalent to reviewed B; cloud still J3ade. Inactive official status returned naturally/exit0. File preservation and actual configured rehearsal next, no lease/publish yet.",
+  "deploy_state": "Actual configured yarn build1 started19:10:48.201747Z PID87971, exited1 at19:10:52.387986Z. Full private log adapter-1.log SHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Refusal: prepackaged backend/__pycache__; original validators retained. Classified exactly2untracked regularpyc/120900bytes/no links; fresh official inactive then renamed entire derived directory into own private backend-bytecode-1. All hashes/modes rechecked, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. No deletion/source/env/guard change, lease or publish.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Fresh inactive status, actual configured frontend yarn build adapter using reviewed origin. Save full private log/exit/hash; verify reviewed package before own prepare, fresh prepublish, one publish, full official verify3/statusfalse. No financial or backfill writes.",
+  "next_safe_action": "Fresh inactive/exact M8454, rerun actual configured frontend yarn build into adapter-2.log with reviewed origin. Preserve full result; exact intent/package proof before own prepare, fresh prepublish, one publish, official full verify3/statusfalse.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -425,5 +425,26 @@
     "live_publication_verified": false,
     "metadata_privacy": "Raw archive/env/full manifest remain private; counts/hashes only in Git.",
     "terminal_note": "Own original shell closed while selecting clipped label after helper had completed its verified manifest. Receipt recovered from disk, helper no longer running; use remaining own Terminal3. No guard/lease was interrupted."
-  }
+  },
+  "publication_events": [
+    {
+      "phase": "bytecode-preserved",
+      "state": "CLOUD_M8454: initial actual adapter refused prepackaged bytecode; derived files privately preserved, retry pending.",
+      "summary": "Actual configured yarn build1 started19:10:48.201747Z PID87971, exited1 at19:10:52.387986Z. Full private log adapter-1.log SHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Refusal: prepackaged backend/__pycache__; original validators retained. Classified exactly2untracked regularpyc/120900bytes/no links; fresh official inactive then renamed entire derived directory into own private backend-bytecode-1. All hashes/modes rechecked, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. No deletion/source/env/guard change, lease or publish.",
+      "next": "Fresh inactive/exact M8454, rerun actual configured frontend yarn build into adapter-2.log with reviewed origin. Preserve full result; exact intent/package proof before own prepare, fresh prepublish, one publish, official full verify3/statusfalse.",
+      "details": {
+        "adapter_1_exit": 1,
+        "adapter_1_log_sha256": "5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973",
+        "bytecode_count": 2,
+        "bytecode_bytes": 120900,
+        "bytecode_manifest_sha256": "8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb",
+        "hashes_modes_rechecked": true,
+        "source_env_guard_changed": false,
+        "lease_created": false,
+        "publication_started": false
+      },
+      "recorded_at_utc": "2026-12-27T19:13:24.885342+00:00"
+    }
+  ],
+  "latest_publication_phase": "bytecode-preserved"
 }

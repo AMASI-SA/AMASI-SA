@@ -896,7 +896,28 @@
         "live_publication_verified": false,
         "metadata_privacy": "Raw archive/env/full manifest remain private; counts/hashes only in Git.",
         "terminal_note": "Own original shell closed while selecting clipped label after helper had completed its verified manifest. Receipt recovered from disk, helper no longer running; use remaining own Terminal3. No guard/lease was interrupted."
-      }
+      },
+      "publication_events": [
+        {
+          "phase": "bytecode-preserved",
+          "state": "CLOUD_M8454: initial actual adapter refused prepackaged bytecode; derived files privately preserved, retry pending.",
+          "summary": "Actual configured yarn build1 started19:10:48.201747Z PID87971, exited1 at19:10:52.387986Z. Full private log adapter-1.log SHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Refusal: prepackaged backend/__pycache__; original validators retained. Classified exactly2untracked regularpyc/120900bytes/no links; fresh official inactive then renamed entire derived directory into own private backend-bytecode-1. All hashes/modes rechecked, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. No deletion/source/env/guard change, lease or publish.",
+          "next": "Fresh inactive/exact M8454, rerun actual configured frontend yarn build into adapter-2.log with reviewed origin. Preserve full result; exact intent/package proof before own prepare, fresh prepublish, one publish, official full verify3/statusfalse.",
+          "details": {
+            "adapter_1_exit": 1,
+            "adapter_1_log_sha256": "5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973",
+            "bytecode_count": 2,
+            "bytecode_bytes": 120900,
+            "bytecode_manifest_sha256": "8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb",
+            "hashes_modes_rechecked": true,
+            "source_env_guard_changed": false,
+            "lease_created": false,
+            "publication_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:13:24.885342+00:00"
+        }
+      ],
+      "latest_publication_phase": "bytecode-preserved"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
