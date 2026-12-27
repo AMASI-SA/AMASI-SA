@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "EXACT_B708_READY_AWAITING_USER_AUTH;R7_R8_REVIEWED_RAW_COMPONENTS_PUSHED;R9_NATIVE_CHAIN_BLOCKED_UNDER_LOCAL_PIPE_DIAGNOSIS",
+  "status": "EXACT_B708_READY_AWAITING_USER_AUTH;R9_PARTIAL_AND_R10_WINDOWS_SOURCE_PUSHED;ISOLATED_NATIVE_INTEGRATION_STARTING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Continue independent R9 controls/backpressure/cancellation and diagnose original Windows native pipe/cold-extension wait. R10 ctypes candidate failed and was restored; no accepted runner change or end-to-end finance success. R8/R7 raw helpers pushed/reviewed outside B. ExactB708 still awaits actual separate user approval; never merge/app/lease/publish or activate authority without it. Preserve original financial/stock/provider/runtime limits.",
+  "next_safe_action": "Keep B708 pending actual separate user reply. Start separate integration from R10_7fb,cherry-pick R9_ab85,push WIP before long tests; preserve both originals and verify6source paths. Native real child/86MiB/slowinventory/15sTTLrenewal/snapshotgeneration must now pass on actual source and NumPy2.4.6,then full current integrated regressions. No preload/watch override/auth substitution/manual demand/capture/raised bounds or financial/provider writes. Linux/CI and publication remain separate;baselineWindowspeakRSSFAIL is preserved without waiver/zero.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "be7e8d1b04b6bd9629412ce6688e6ffa5e5e6b81",
+  "last_remote_checkpoint": "247d5d15bdf13a993c7a5dfbfcd607bdf2a7d7ad",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2481,7 +2481,7 @@
   "R9_auto_native_finance": {
     "document": "R9-AUTO-NATIVE-FINANCE-FEASIBILITY-WIP.json",
     "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
-    "state": "23_TESTS_PLUS44_UI_CONTRACT_COMPARISONS_PASS;NATIVE_CHILD_CHAIN_BLOCKED_BY_COLD_NUMPY_WITH_PARENT_WATCH_PIPE",
+    "state": "PARTIAL_WIP_SAVED;SOURCE_READY_FOR_ISOLATED_INTEGRATION_TEST_NOT_RELEASE",
     "reader": "release_checks",
     "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-map-20261227\\release_checks",
     "trigger": "Live large revision18826 hit32MiB MCP capacity and remained awaiting ordinary native summary report; one existing UI GET recovered current snapshot. Need determine reuse for automatic cache maintenance.",
@@ -2495,7 +2495,16 @@
     "constraint": "Original native summary factory/owner authorization/queue;serial heavy finance+inventory with cooperative control-only renewals,15s poll and30s consumerTTL. No TTL/attempt/cache/queue/scope/limit change, no MCP writes or fake HTTP principal. Source limited to two runtime/two existing native test files. Native end-to-end tests and independent acceptance required.",
     "diagnostic_document": "R9-R10-NATIVE-CHILD-DIAGNOSTIC-WIP.json",
     "native_chain_accepted": false,
-    "R10_dependency_accepted": false
+    "R10_dependency_accepted": false,
+    "component_document": "R9-AUTO-NATIVE-FINANCE-PARTIAL-COMPONENT.json",
+    "head": "ab85bb0c991b28d817b6a50fdbfd5ea42ca69d60",
+    "tree": "58eb2bc71dc2ce92be98702e5e37d131df031d8c",
+    "branch": "codex/amasi-r9-auto-native-finance-20261227",
+    "focused_phase_cases": 35,
+    "external_UI_comparisons_inside_one_case": 44,
+    "final_matrix_accepted": false,
+    "source_required_numpy": "2.4.6",
+    "old_phase_numpy": "2.5.5"
   },
   "R8_R9_native_before_fix_proof": {
     "document": "R8-R9-NATIVE-RED-DESIGN.json",
@@ -2514,5 +2523,18 @@
     "independent_case_is_repeat_within_255": true,
     "all_authority_and_schema_semantics_release_claims": false,
     "not_in_B708": true
+  },
+  "R10_windows_native_pipe": {
+    "document": "R10-WINDOWS-PIPE-COMPONENT.json",
+    "head": "7fb48998ad6538ab781d3e3d7db64166976ddbba",
+    "tree": "c67cef0bfa5ab6145f340203ebb46e5085cd5f79",
+    "branch": "codex/amasi-ai-windows-pipe-watch-20261227",
+    "native_lifecycle_passed": 5,
+    "independent_case_is_repeat_inside5": true,
+    "adjacent_jobs_passed": 13,
+    "adjacent_Windows_metric_assertion_failed_and_reproduced_baseline": 1,
+    "Linux_CI_or_release_acceptance": false,
+    "pinned_new_venv": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+    "original_failed_attempts_preserved": true
   }
 }

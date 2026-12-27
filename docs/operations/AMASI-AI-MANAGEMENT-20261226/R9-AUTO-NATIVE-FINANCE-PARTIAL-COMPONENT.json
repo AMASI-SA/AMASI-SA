@@ -1,0 +1,108 @@
+{
+  "recorded_utc": "2026-12-27T03:59:09.316981+00:00",
+  "state": "PARTIAL_WIP_ONLY_PUSHED;NATIVE_CHAIN_FULL_MATRIX_AND_RELEASE_NOT_ACCEPTED",
+  "source_record": {
+    "Git_literal_LF_and_AST_match": true,
+    "acceptance": {
+      "CI": false,
+      "WIP_preservation": true,
+      "component_runtime": false,
+      "deployment": false,
+      "full_regression": false,
+      "native_chain": false,
+      "release": false,
+      "source_candidate": false
+    },
+    "actions": {
+      "PR": false,
+      "commit": true,
+      "flags_live": false,
+      "intent": false,
+      "lease": false,
+      "manual_CI": false,
+      "merge": false,
+      "production": false,
+      "provider": false,
+      "push_task_branch": true,
+      "rebase": false
+    },
+    "base_tree": "eae141f56d8be42a422f93895531537e37f1b224",
+    "branch": "codex/amasi-r9-auto-native-finance-20261227",
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r9-auto-native-finance-20261227\\AMASI-SA",
+    "commit": "ab85bb0c991b28d817b6a50fdbfd5ea42ca69d60",
+    "evidence_summary": {
+      "R10_code_included": false,
+      "UI_descriptor_comparisons": 44,
+      "UI_descriptor_tests_in_35": 1,
+      "final_state_full_matrix": false,
+      "focused_unique_cases": 35,
+      "native_chain_attempt1": "FAILED fixture80s; native180s unchanged",
+      "native_chain_attempt2": "FAILED fixture80s; report_started, inventory updated22.72s, controls6ticks; no final native/export acceptance",
+      "new_tests_executed_for_preservation": 0,
+      "phases": 5,
+      "preserved_original_bodies": 72,
+      "runner_changed_from_63d9": false,
+      "source_required_numpy": "2.4.6",
+      "test_environment_numpy_observed": "2.5.5"
+    },
+    "freeze_sha256": "80451d096c9f548f4fd60965de6936db90d10fef10825550d0b919985f755d0e",
+    "frozen_manifest_members_verified": 41,
+    "frozen_manifest_sha256": "25727bf6b15e3c43e51bf3fc432b472b91ca2b8dbfb0aba5832f0ac038cb26f3",
+    "independent_partial_review_sha256": "fe48a2c8f18b263041b24ea6f3576cb888f235682cd3afbf22c149f6a6e2e0db",
+    "next_safe_action": "Preserve this original R9 branch. After reviewed R10 is saved, create a new integration checkout from R10 and cherry-pick this R9 WIP without rewriting frozen history. Verify Git blobs/AST, then run actual native chain and complete owned/affected regressions in the proper NumPy2.4.6 environment; no acceptance until that fresh evidence passes.",
+    "paths_exactly_four": true,
+    "raw_source_frozen_unchanged": true,
+    "remote_HEAD_and_GitHub_commit_tree_parent_match": true,
+    "repository": "AMASI-SA/AMASI-SA",
+    "schema": 1,
+    "sole_parent": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+    "source_hashes": [
+      {
+        "AST_equal": true,
+        "GitLF_sha256": "15427de7beab124d9d2dc023dd23dd3a602a42edb5b5b9c953bdc0d9aa4b1fa5",
+        "Git_index": "100644 6102795c6bb30fed440f028e17d6b7d6282352f2 0\tbackend/operational_finance_read_model.py",
+        "literal_only_LF_normalization": true,
+        "path": "backend/operational_finance_read_model.py",
+        "raw_sha256": "4248c547be4ad2adaee8a2c99a6dcc8fd7690b14bc6b3570549c53493981fc21"
+      },
+      {
+        "AST_equal": true,
+        "GitLF_sha256": "42747f9efcac100089aad08856089f172e131f162bf0937f7b2afcb3dbd72c84",
+        "Git_index": "100644 873edecf21d95aaaa2215fe9dcf1a5f15f5f5b87 0\tbackend/operational_workspace_read_builders.py",
+        "literal_only_LF_normalization": true,
+        "path": "backend/operational_workspace_read_builders.py",
+        "raw_sha256": "db4f9264e6d473b5403538a8496582f514b34e9c5ed88436c57c9688346607c0"
+      },
+      {
+        "AST_equal": true,
+        "GitLF_sha256": "9172c52096174cc1f9e817971c64a19c6628e31ab6ed9201e6caeab44185ff49",
+        "Git_index": "100644 820de4cfa2413438ab3563021d12ed84d29e312a 0\tbackend/tests/test_operational_finance_native_export.py",
+        "literal_only_LF_normalization": true,
+        "path": "backend/tests/test_operational_finance_native_export.py",
+        "raw_sha256": "0c8675af39747306508d8426ae2fd62f51e3962d90c09cbcf52be42595a40d34"
+      },
+      {
+        "AST_equal": true,
+        "GitLF_sha256": "9ed0bc1a4c18996a9381a53f2dcdb23070b86fb11ff2c51d5f7a0187331afc20",
+        "Git_index": "100644 55dd530eb017b878cdd67f43673d871140ced91c 0\tbackend/tests/test_operational_balance_report_demand_binding.py",
+        "literal_only_LF_normalization": true,
+        "path": "backend/tests/test_operational_balance_report_demand_binding.py",
+        "raw_sha256": "42396b82be27ec49f4e4ba3819e97846098f72e521543913bbfebf62bb9c1bde"
+      }
+    ],
+    "status": "PARTIAL_WIP_ONLY_REMOTE_SAVED_NOT_ACCEPTED",
+    "tree": "58eb2bc71dc2ce92be98702e5e37d131df031d8c",
+    "verified_utc": "2026-12-27T03:56:17.410551+00:00",
+    "working_tree_clean": true
+  },
+  "save_report_sha256": "5b2624aa0fbaf2c0752ae26644df10406d6b87dae483ce787b742d2089a010dd",
+  "save_manifest_root_authenticated": {
+    "members": 7,
+    "bytes": 16600,
+    "sha256": "28ff1bcffb95dbef3c7889a1045202fe4447172827383285969796bb4401953f"
+  },
+  "independent_partial_review": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-review-20261227\\shared_memory\\partial-wip\\REPORT_FROZEN_PARTIAL_REVIEW.json",
+  "independent_partial_review_sha256": "fe48a2c8f18b263041b24ea6f3576cb888f235682cd3afbf22c149f6a6e2e0db",
+  "root_proof": "Fresh clean HEAD/tree/sole parent/four paths/remote,LITERAL GitLF/AST bindings and all7save evidence members. No test rerun on unchanged source.35phase cases include1external44UI comparisons,not final current-source suite.",
+  "next": "New isolated integration on reviewed R10 with cherry-picked immutable R9,NumPy2.4.6 sourcepin;actual native chain then appropriate full regressions. Original branch unchanged."
+}

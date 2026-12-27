@@ -1,0 +1,68 @@
+{
+  "recorded_utc": "2026-12-27T03:59:09.316981+00:00",
+  "state": "REVIEWED_WIP_WINDOWS_COMPONENT_PUSHED;NOT_LINUX_CI_OR_RELEASE_ACCEPTANCE",
+  "source_record": {
+    "recorded_utc": "2026-12-27T03:56:55.296261+00:00",
+    "state": "REVIEWED_WIP_WINDOWS_COMPONENT_PUSHED;NOT_LINUX_CI_OR_RELEASE_ACCEPTANCE",
+    "head": "7fb48998ad6538ab781d3e3d7db64166976ddbba",
+    "tree": "c67cef0bfa5ab6145f340203ebb46e5085cd5f79",
+    "sole_parent": "654d40737b90fabb9d001dd84bb7aec387e59140",
+    "source_base": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+    "branch": "codex/amasi-ai-windows-pipe-watch-20261227",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-windows-pipe-watch-20261227\\AMASI-SA",
+    "paths": [
+      "backend/demand_read_runner.py",
+      "backend/tests/test_demand_read_runner_lifecycle.py"
+    ],
+    "clean_remote_matches": true,
+    "bindings": {
+      "backend/demand_read_runner.py": {
+        "raw_frozen_sha256": "b0ec5d50a75227bba73963926726cbd7751ce3e81cd3c5420158b45a645e576b",
+        "git_lf_sha256": "344c37e0a73418771a6a05c86e32318ab9c3824957525faba52b1fbff0e8e14e",
+        "git_blob": "1aea71f78a461f772712a1dc2642b25035a5ec8c",
+        "literal_CRLF_to_LF_and_AST_match": true,
+        "mode": "100644",
+        "mode_qualification": "Git object only; not Windows POSIX mode validation"
+      },
+      "backend/tests/test_demand_read_runner_lifecycle.py": {
+        "raw_frozen_sha256": "e864da5735cbbc415a78295c741466312c43b9812a544a9c61d26cb8cbad969b",
+        "git_lf_sha256": "ec5057639f31300966dc355b869981eafd89f4328d9c9d302ef1e9d560581d6f",
+        "git_blob": "a91e66c09bd03391e0069a0ac3153fb99c0e2cf4",
+        "literal_CRLF_to_LF_and_AST_match": true,
+        "mode": "100644",
+        "mode_qualification": "Git object only; not Windows POSIX mode validation"
+      }
+    },
+    "verification": {
+      "native_pinned_baseline": "2FAIL coldimports+3originalPASS",
+      "native_pinned_candidate": "5PASS/0FAIL/ERROR/SKIP",
+      "native_original_jobs": "13PASS+1Windows peak_rss_kib KeyError, same FAIL reproduced on immutable63d9 after native ready/items/ownpid; no waiver or metric zero",
+      "independent_original_cold_thread": "1PASS/0FAIL/ERROR/SKIP;repeat inside5,not extra unique case",
+      "unique_current_candidate_passed": 18,
+      "all_original_jobs_green": false,
+      "full_Linux_CI_passed": false,
+      "source_tests_rerun_after_commit": false,
+      "binding": "Tested frozen raw source unchanged; literal Git LF/AST equivalence proven"
+    },
+    "review": {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-windows-pipe-watch-20261227\\shared_memory\\REPORT.json",
+      "sha256": "5ef65b9a6ef77f175fcf62a83264d5308cda760b88f02156798926a4aa8006dd",
+      "verdict": "PASS_QUALIFIED_WINDOWS_PEEK_COMPONENT_FOR_WIP_SOURCE"
+    },
+    "freeze_sha256": "1b226bac38dd045d0b72a3348d92e7e59ba47a07d7f4289b110a2ad0df47fe79",
+    "original_frozen_manifest_sha256": "2c9b44311c59d86961648767889004cab2724306c974fdf6b193e727ab9e45f1",
+    "design": "Windows only fixed native PeekNamedPipe(handle,0) first tuple element available bytes. Read at most min(available,65536) only when positive; otherwise sleep50ms. Existing sole-stdin-reader contract,EOF/error exit2,daemon lifetime and POSIX path preserved. No preload/timeout/resource/auth/release/queue/provider changes. DLL/internal kernel mechanism not asserted.",
+    "R9_actual_chain_accepted": false,
+    "B708_or_production_changed": false,
+    "next": "Separate integration checkout on this exact component + immutable R9 WIP commit; run native real finance chain/owned regressions on pinned2.4.6 without authorization/preload/timeout bypass. Linux/exact-release CI and actual publish authorization remain separate."
+  },
+  "final_report_sha256": "5c93ddcedc3ec119a008aac365445dbcd2dac45982505f077e7227829bbb8fcd",
+  "final_manifest_root_authenticated": {
+    "members": 29,
+    "bytes": 101653,
+    "sha256": "6c6fc326915405880746dfb863c810324b77c1538821807f2f3bc09ce8ffc5fb"
+  },
+  "root_proof": "Fresh clean source SHA/tree/parent/two total paths/remote,all29evidence members and literal GitLF/AST bindings;source5nativePASS plus13adjacentPASS/1samebaselineWindowsmetricFAIL remain distinct. No source test rerun after commit.",
+  "qualification": "No Linux/CI/R9nativechain/deployment acceptance. New .pth-based isolated NumPy2.4.6 own-package overlay corrects testpin; shared2.5.5 environment unchanged. 2.4.6 also reproduces original deadlock; platform-source change is supported by pinned actual source tests and independent original-case review.",
+  "B708_or_production_environment_changed": false
+}
