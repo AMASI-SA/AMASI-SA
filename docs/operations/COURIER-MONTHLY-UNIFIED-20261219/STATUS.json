@@ -1019,9 +1019,31 @@
             "verification_started": false
           },
           "recorded_at_utc": "2026-12-27T19:34:47.143870+00:00"
+        },
+        {
+          "phase": "platform-finished",
+          "state": "PLATFORM_FINAL_GREEN_FINISHED: new version8fe5a1e; full official verification next, financial acceptance OPEN.",
+          "summary": "Same e6c450aa-bfc1-50fe-9425-5d2a2065a68d changed from Started to GREEN Deployment finished Dec27,10:38PM Riyadh. New current published version8fe5a1e, predecessor011b98b now previous. Exact observed wording is Deployment finished, not an invented literal Succeeded; current platform UI did not expose that literal. Available current-version ViewLogs loaded100runtime entries/Error0/Warning0; no Cloud adapter command marker observed in displayed scope, no complete CloudBuild argv/transcript claimed. One final click only; own A47/M8454/RGc8af lease retained, full official verifier not yet launched.",
+          "next": "Run original python -B scripts/production_release_guard.py verify --url https://mezansalla.com ONCE on this exact owned lease, no global timeout/cut or concurrent guard. Save running PID marker, complete stdout/stderr/exit/hash then actual official status. Require all3 exact A47/M8454/RGc8af and flags/JSON/MIME before release proof. Do not claim literal UI Succeeded wording or accepted balances/PDF; no source or financial work.",
+          "live_state": "One publication reached newer final GREEN finished/current8fe5a1e. Full matching officialverify3/inactive still PENDING; literal UI Succeeded label not exposed. Own lease retained. No financial/backfill/recalculation/sending write.",
+          "details": {
+            "platform_event": "e6c450aa-bfc1-50fe-9425-5d2a2065a68d",
+            "platform_final_label": "Deployment finished Dec 27, 10:38 PM",
+            "platform_label_color_green": true,
+            "new_current_platform_version": "8fe5a1e",
+            "previous_platform_version": "011b98b",
+            "literal_deployment_succeeded_shown": false,
+            "runtime_logs_displayed": 100,
+            "runtime_error_logs_displayed": 0,
+            "runtime_warning_logs_displayed": 0,
+            "cloud_adapter_marker_observed_in_displayed_logs": false,
+            "effective_final_clicks": 1,
+            "official_verification_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:40:55.274536+00:00"
         }
       ],
-      "latest_publication_phase": "platform-building"
+      "latest_publication_phase": "platform-finished"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
