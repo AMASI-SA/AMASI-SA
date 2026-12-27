@@ -1,0 +1,161 @@
+name: AMASI Linux311 preparation probes
+
+on:
+  push:
+    branches:
+      - codex/amasi-linux311-preparation-probes-20261227
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-preparation-probes:
+    if: github.repository == 'AMASI-SA/AMASI-SA' && github.event_name == 'push' && github.ref == 'refs/heads/codex/amasi-linux311-preparation-probes-20261227'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Initialize isolated evidence outside the subject checkout
+        shell: bash
+        run: |
+          python3 -I -S -B - <<'PY'
+          import json, os, uuid
+          from pathlib import Path
+          evidence = Path(os.environ['RUNNER_TEMP']) / ('amasi-linux311-' + uuid.uuid4().hex)
+          evidence.mkdir(mode=0o700)
+          for name in ('pure12', 'prefix-probe', 'original-M311'):
+              folder = evidence / name
+              folder.mkdir()
+              (folder / 'stdout.txt').write_bytes(b'')
+              (folder / 'stderr.txt').write_bytes(b'')
+              (folder / 'status.json').write_text(json.dumps({
+                  'execution': 'NOT_STARTED',
+                  'reason': 'The experiment step has not run; inspect the original job setup outcome.'
+              }, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write('AMASI_PROBE_DIR=' + str(evidence) + '\n')
+          PY
+
+      - name: Check out the immutable M subject without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          ref: 2364c6186b9d7c78938e2db895b367c15964e496
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Select exact CPython 3.11.18 ARM64
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+          architecture: arm64
+
+      - name: Name the isolated local subject branch required by the frozen probe
+        shell: bash
+        run: |
+          git switch -c hotfix/prod-snap-meta-final
+          test "$(git rev-parse HEAD)" = 2364c6186b9d7c78938e2db895b367c15964e496
+          test "$(git rev-parse 'HEAD^{tree}')" = 645a3fb1ba3eecf6e001738466a93023f0b87b7d
+          test -z "$(git status --porcelain=v1 --untracked-files=no)"
+
+      - name: Run all three frozen experiments and retain independent failures
+        shell: bash
+        run: |
+          python -I -S -B - <<'PY'
+          import hashlib, json, os, platform, subprocess, sys, time, traceback, urllib.request, uuid
+          from pathlib import Path
+
+          evidence = Path(os.environ['AMASI_PROBE_DIR']).resolve()
+          subject = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          results = []
+          try:
+              assert not evidence.is_relative_to(subject)
+              assert platform.python_implementation() == 'CPython'
+              assert sys.version_info[:3] == (3, 11, 18)
+              assert sys.platform == 'linux' and platform.machine() == 'aarch64'
+              payloads = evidence / 'frozen-inputs'
+              payloads.mkdir(mode=0o700)
+              commit = '9ee665b6212fb5d9b7c7f18abe00500d5f00dd67'
+              base = 'https://raw.githubusercontent.com/AMASI-SA/AMASI-SA/' + commit + '/docs/operations/AMASI-AI-MANAGEMENT-20261226/'
+              pins = {
+                  'preserve_exact_cache_pair.py': ('B-F702-OPAQUE-PRESERVATION/', '2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697', 12737),
+                  'test_exact_cache_preservation.py': ('B-F702-OPAQUE-PRESERVATION/', '4a1207c0b6e124a57af0c00723db378cc33f8940bfcf518ab1c228832265980f', 8767),
+                  'probe_cache_prefix.py': ('B-F702-OPAQUE-PRESERVATION/', '1b5a43eb852a097bdf358b0cb4b5974b189f6b0f7bdcf00f18f6af096c327eef', 3666),
+                  'original_M_py311_probe.py': ('B-F702-OPAQUE-PRESERVATION/', '1755116491679bf8a248e5854d022f3389db9de8161a95efa77563cdb35b40ea', 7147),
+                  'bytecode_quarantine.py': ('B-F702-BYTECODE-HELPER/', '18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a', 16142),
+              }
+              acquisition = []
+              for name, (folder, sha, size) in pins.items():
+                  url = base + folder + name
+                  with urllib.request.urlopen(url, timeout=30) as response:
+                      raw = response.read(size + 1)
+                  assert len(raw) == size and hashlib.sha256(raw).hexdigest() == sha, name
+                  with (payloads / name).open('xb') as output:
+                      output.write(raw)
+                  acquisition.append({'file': name, 'url': url, 'sha256': sha, 'bytes': size})
+                  (evidence / 'acquisition.json').write_text(json.dumps(acquisition, indent=2) + '\n')
+
+              def git(*args):
+                  return subprocess.check_output(['git', '-C', str(subject), *args], text=True).strip()
+
+              metadata = {
+                  'scope': 'GitHub-hosted ephemeral preparation probes; no Emergent-native or deployment acceptance claim',
+                  'workflow_event_sha': os.environ['GITHUB_SHA'],
+                  'workflow_ref': os.environ['GITHUB_REF'],
+                  'run_id': os.environ['GITHUB_RUN_ID'],
+                  'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                  'python': sys.version,
+                  'executable': sys.executable,
+                  'machine': platform.machine(),
+                  'platform': platform.platform(),
+                  'subject_head': git('rev-parse', 'HEAD'),
+                  'subject_tree': git('rev-parse', 'HEAD^{tree}'),
+                  'subject_branch': git('branch', '--show-current'),
+                  'subject_tracked_status': git('status', '--porcelain=v1', '--untracked-files=no'),
+              }
+              assert metadata['subject_head'] == '2364c6186b9d7c78938e2db895b367c15964e496'
+              assert metadata['subject_tree'] == '645a3fb1ba3eecf6e001738466a93023f0b87b7d'
+              assert metadata['subject_branch'] == 'hotfix/prod-snap-meta-final'
+              assert metadata['subject_tracked_status'] == ''
+              (evidence / 'environment-and-subject.json').write_text(json.dumps(metadata, indent=2) + '\n')
+              prefix = evidence / ('source-only-prefix-' + uuid.uuid4().hex)
+              assert not prefix.exists()
+              commands = [
+                  ('pure12', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', str(payloads), '-p', 'test_exact_cache_preservation.py', '-v']),
+                  ('prefix-probe', [sys.executable, '-B', str(payloads / 'probe_cache_prefix.py')]),
+                  ('original-M311', [sys.executable, '-I', '-S', '-B', '-X', 'pycache_prefix=' + str(prefix), str(payloads / 'original_M_py311_probe.py'), '--repo', str(subject)]),
+              ]
+              for name, argv in commands:
+                  folder = evidence / name
+                  status = {'execution': 'FAILED_TO_START', 'argv': argv, 'cwd': str(payloads)}
+                  started = time.monotonic()
+                  try:
+                      for filename, (_, sha, _) in pins.items():
+                          assert hashlib.sha256((payloads / filename).read_bytes()).hexdigest() == sha, filename
+                      with (folder / 'stdout.txt').open('wb') as stdout, (folder / 'stderr.txt').open('wb') as stderr:
+                          done = subprocess.run(argv, cwd=payloads, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+                      status.update(execution='COMPLETED', returncode=done.returncode)
+                  except Exception:
+                      (folder / 'stderr.txt').write_text(traceback.format_exc())
+                  status['elapsed_seconds'] = time.monotonic() - started
+                  (folder / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+                  results.append({'experiment': name, **status})
+                  print(json.dumps({'experiment': name, 'execution': status['execution'], 'returncode': status.get('returncode')}), flush=True)
+              for filename, (_, sha, _) in pins.items():
+                  assert hashlib.sha256((payloads / filename).read_bytes()).hexdigest() == sha, filename
+              assert not git('status', '--porcelain=v1', '--untracked-files=no')
+          except Exception:
+              (evidence / 'preparation-error.txt').write_text(traceback.format_exc())
+              (evidence / 'aggregate.json').write_text(json.dumps({'outcome': 'PREPARATION_OR_POSTCHECK_FAILED', 'experiments': results}, indent=2) + '\n')
+              raise
+          failed = any(r.get('returncode') != 0 or r['execution'] != 'COMPLETED' for r in results)
+          (evidence / 'aggregate.json').write_text(json.dumps({'outcome': 'FAIL' if failed else 'PASS', 'experiments': results}, indent=2) + '\n')
+          raise SystemExit(1 if failed else 0)
+          PY
+
+      - name: Archive original stdout stderr statuses and frozen input receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amasi-linux311-preparation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.AMASI_PROBE_DIR }}
+          retention-days: 7
+          if-no-files-found: error
