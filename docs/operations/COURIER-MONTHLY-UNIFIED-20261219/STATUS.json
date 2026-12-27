@@ -960,9 +960,29 @@
             "publication_started": false
           },
           "recorded_at_utc": "2026-12-27T19:21:23.532156+00:00"
+        },
+        {
+          "phase": "prepared",
+          "state": "PREPARED: owned protocol5 lease exact reviewed A47/M8454/RGc8af; no UI publish yet.",
+          "summary": "Official prepare exit0 at2026-12-27T19:22:15.563250Z; exact sourceA47/deploymentM8454/RGc8af/protocol5 and actor codex-courier-created-at-2592-01a2940d asserted. Full private receipt prepare-1.json SHA256c1329f719d07ccb60b4564f47a426964b5606ecaccb20efe0a0e3e0ee9fa2ae3, stderr separate. Prepared after actual matching adapter exit0; original A/B/M/guard/env unchanged. Own lease now prepared; no other lease cleared, no UI dispatch or financial write.",
+          "next": "Keep/app fixed. Run official python -B scripts/production_release_guard.py prepublish on this lease before Republish UI. Inspect review/current state; fresh prepublish immediately before final single publish. Follow new event to explicit platform success; full official verify3/statusfalse. No repeated prepare/abort or financial writes.",
+          "live_state": "Own exact v5 lease prepared; Live publish NOT started and no verify begun. No financial/backfill/recalculation/sending write. Preserve this owner/identity; never clear another lease.",
+          "details": {
+            "prepare_exit": 0,
+            "prepared_at": "2026-12-27T19:22:15.563250+00:00",
+            "actor": "codex-courier-created-at-2592-01a2940d",
+            "source_git_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+            "deployment_git_sha": "8454a59ea284b5be14d2029e5420b48f522bea90",
+            "release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+            "protocol_version": 5,
+            "prepare_receipt_sha256": "c1329f719d07ccb60b4564f47a426964b5606ecaccb20efe0a0e3e0ee9fa2ae3",
+            "publication_started": false,
+            "verification_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:22:48.921182+00:00"
         }
       ],
-      "latest_publication_phase": "rehearsal-passed"
+      "latest_publication_phase": "prepared"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
