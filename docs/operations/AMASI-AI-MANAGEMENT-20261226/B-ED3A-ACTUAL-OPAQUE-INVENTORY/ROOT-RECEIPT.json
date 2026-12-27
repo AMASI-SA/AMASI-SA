@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-27T16:05:01.695179+00:00",
+  "state": "ACTUAL_FIXED_PAIR_INVENTORY_SUCCESS;INDEPENDENT_PLAN_REVIEW_PENDING;NO_MOVE",
+  "native_plan_path": "/app/.amasi-f702-release-2364c618/exact-untrusted-38c905b1655b4bf4a14bbd37ec8afb88/plan.json",
+  "raw_plan_sha256": "32c29efd1fc019835a66dd19c1739006689d0ef1de757b2ab5037533511b1484",
+  "raw_plan_bytes": 3463,
+  "byte_capture": "Original native bytes via base64 UI export; decoded bytes matched exact SHA before persistence. Not reconstructed from semantic JSON.",
+  "native_fixed_helper": "LinuxCPython3.11.18 actualCLI -I-S-B-Xfresh; helper2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697 and metadata-only v1source18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a fetched from exactf218 Git and hash checked.",
+  "native_result": "inventory exit0/EXACT_UNTRUSTED_PAIR_INVENTORIED_NO_MOVE/stderr0/cacheprefixnotcreated. Fixed helper checked exactM/tree/branch/trackedclean/3Git-sourcepins/freshoriginalstatusinactive and exact cachelayout/pair before writing plan metadata.",
+  "root_review": "Full semantic plan read and complete raw3463B SHA verified; exacttwo pins/sizes/modes0644/nlink1/uidgid0 and directory0755/currentdevice66338 verified; originalinactive statusexit0/freshprefix/stderrhash match.",
+  "fresh_filesystem_note": "Current resumed device66338/inodes616119/616120/616121 differ from historical66337. These current plan records are authoritative; hash/size pins match historical known exactpair. No old inode equivalence/preservation is claimed.",
+  "app_writes_so_far": "Only private plan.json and UNTRUSTED-DATA.txt in a new fixed-helperUUID session; no cache movement/delete/sourcechange/lease/publish.",
+  "derivation_or_code_acceptance_asserted": false,
+  "actual_pair_moved": false,
+  "independent_plan_review": "Requested accounting_map; read-only exactplan/helper review only.",
+  "next": "After independent plan review, root may authorize the single frozen preserve operation for this exactrawplan SHA only. Its own fresh originalstatus/source/pair/namespace/samefilesystem recheck is mandatory; mismatches/recurrence stop. Data custody is separate from source/B/fullbuild/publication acceptance."
+}

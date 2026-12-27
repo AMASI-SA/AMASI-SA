@@ -1,0 +1,111 @@
+{
+  "recorded_utc": "2026-12-27T16:05:01.669752+00:00",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "PR": 2588,
+  "root_authentication": {
+    "members": 286,
+    "bytes": 20232525,
+    "manifest_sha256": "f0f3cca2ce38c28b9b25e84a2db3e474f0361323f7376bc90337da4cde79b4cc",
+    "full_report_read": true
+  },
+  "durable_raw_archive": {
+    "file": "original-complete-source-CI.zip",
+    "bytes": 10279198,
+    "sha256": "a8fcd119b513abf41871a2065530841387685fe701ccc1606345b578e8ba5de4",
+    "members": 287,
+    "CRC": "PASS"
+  },
+  "original_result": "9 workflows SUCCESS/attempt1;25checks19SUCCESS+6originalconditionalSKIP;required4SUCCESS;18executedjobs13exactf8+5exact-treec9ba",
+  "root_independent_XML_data_parse": [
+    {
+      "path": "runs/52126242966/artifacts/17983945533/members/eligibility-backend.xml",
+      "testcase_nodes": 7794,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243048/artifacts/17983248244/members/operational-backend.xml",
+      "testcase_nodes": 9641,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243048/artifacts/17983248244/members/operational-demand-read.xml",
+      "testcase_nodes": 115,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243048/artifacts/17983390179/members/operational-worker.xml",
+      "testcase_nodes": 4,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243052/artifacts/17982364880/members/salla-products-projection.xml",
+      "testcase_nodes": 262,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243052/artifacts/17982578219/members/native-inventory.xml",
+      "testcase_nodes": 68,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243052/artifacts/17982719130/members/supplier-bundle.xml",
+      "testcase_nodes": 120,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243052/artifacts/17982759178/members/g47-order-cost.xml",
+      "testcase_nodes": 436,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "runs/52126243052/artifacts/17983286559/members/g47-backend.xml",
+      "testcase_nodes": 359,
+      "results": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "unique_test_grand_total_computed": false,
+  "new_tests_executed": false,
+  "coverage": "Original native163/5modules includes entire31method affectedmodule, no per-nodeXML. Original other suites have overlap and parent/subtest count differences, retained in collector report.",
+  "artifact_scope": "Nine original runlogZIP CRC;14 archived artifactZIP API/digest/CRC and members. Intent candidate17982957435 is the separately authenticated34member byte review; no duplicate generated-asset proof from that intent-only ZIP.",
+  "historical_limit": "Earlier qualified input acceptance remains true at its time and is not rewritten as an earlier full ancillary review. This checkpoint authenticates the completed collection and independently parses9XML; it is not manual reexecution of every ancillary checker.",
+  "benchmark_scope": "Isolated ASGI firstHTTP200 cold1654.443979ms/targettrue; no browser/production guarantee.",
+  "transport": "Original first TLS GET failure preserved; same resource recovered GET-only; no CI reruns or source/gate changes.",
+  "production_changed_by_this_checkpoint": false,
+  "B_or_publication_acceptance": false
+}

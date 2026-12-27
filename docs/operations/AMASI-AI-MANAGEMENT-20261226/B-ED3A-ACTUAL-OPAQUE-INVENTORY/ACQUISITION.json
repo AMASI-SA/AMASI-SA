@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-12-27T16:00:47.978336+00:00",
+  "plan_native_path": "/app/.amasi-f702-release-2364c618/exact-untrusted-38c905b1655b4bf4a14bbd37ec8afb88/plan.json",
+  "plan_raw_bytes": 3463,
+  "plan_sha256": "32c29efd1fc019835a66dd19c1739006689d0ef1de757b2ab5037533511b1484",
+  "acquisition": "Exact original plan base64 from the UI of own Terminal2 in Chrome Code733; decoded without reserialization and SHA matched. Complete compact semantic plan was also read through native AX after Playwright/CDP read timeouts.",
+  "native_inventory_exit": 0,
+  "native_inventory_outcome": "EXACT_UNTRUSTED_PAIR_INVENTORIED_NO_MOVE",
+  "native_inventory_stderr": "",
+  "native_cache_prefix_created": false,
+  "helper_sha256": "2daea20844954485efef3368e2f72785bc839896a7abe4cedb56b53a8c42b697",
+  "metadata_v1_source_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a",
+  "purpose": "Opaque data preservation only; no decoding/import/execution/derivation or source admission of the actual cached pair.",
+  "actual_device": 66338,
+  "fresh_inode_note": "Current resumed filesystem device/inodes differ from historical66337; these fresh3463B plan records are the operation inputs. Hash/size pins remain exact. No historical inode preservation is claimed.",
+  "app_metadata_created": "Only private plan.json and UNTRUSTED-DATA.txt in a new fixed-helper UUID session; no cache movement or production source change.",
+  "actual_pair_moved": false,
+  "own_lease_or_publish": false,
+  "next": "Root and independent reviewer assess the complete exact raw plan; frozen helper must recheck original inactive status/HEAD/source/modes/full pair metadata immediately before any single preserve operation."
+}

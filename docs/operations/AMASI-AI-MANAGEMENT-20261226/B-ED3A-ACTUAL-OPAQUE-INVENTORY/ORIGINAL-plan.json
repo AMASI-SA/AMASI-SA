@@ -1,0 +1,111 @@
+{
+  "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "atime_ctime_observations": {
+    "directory": {
+      "atime_ns": 1798329333680030778,
+      "ctime_ns": 1798329328938030816
+    },
+    "files": {
+      "frontend_build_identity.cpython-311.pyc": {
+        "atime_ns": 1798329333621030779,
+        "ctime_ns": 1798329328927030816
+      },
+      "release_protocol_v5.cpython-311.pyc": {
+        "atime_ns": 1798329333625030779,
+        "ctime_ns": 1798329328938030816
+      }
+    }
+  },
+  "before": {
+    "directory": {
+      "device": 66338,
+      "gid": 0,
+      "inode": 616119,
+      "mode": 493,
+      "mtime_ns": 1798329328938030816,
+      "nlink": 2,
+      "size": 4096,
+      "uid": 0
+    },
+    "files": {
+      "frontend_build_identity.cpython-311.pyc": {
+        "device": 66338,
+        "gid": 0,
+        "inode": 616120,
+        "mode": 420,
+        "mtime_ns": 1798329328927030816,
+        "nlink": 1,
+        "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+        "size": 39622,
+        "uid": 0
+      },
+      "release_protocol_v5.cpython-311.pyc": {
+        "device": 66338,
+        "gid": 0,
+        "inode": 616121,
+        "mode": 420,
+        "mtime_ns": 1798329328938030816,
+        "nlink": 1,
+        "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d",
+        "size": 80941,
+        "uid": 0
+      }
+    }
+  },
+  "cache": "backend/__pycache__",
+  "context": {
+    "M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "branch": "hotfix/prod-snap-meta-final",
+    "source_only_original_status": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/tmp/amasi-status-source-034cgvrk/never-created-fad435c0342a4f6592f0303f7f03c339",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "environment_or_service_changed": false,
+      "exit": 0,
+      "prefix_nonexistent_before_and_after": true,
+      "private_parent": "/tmp/amasi-status-source-034cgvrk",
+      "status": {
+        "active": false
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_proof": {
+      "backend/frontend_build_identity.py": {
+        "bytes": 27060,
+        "mode": "100644",
+        "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+      },
+      "backend/release_protocol_v5.py": {
+        "bytes": 60839,
+        "mode": "100644",
+        "sha256": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef"
+      },
+      "scripts/production_release_guard.py": {
+        "bytes": 68995,
+        "mode": "100644",
+        "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+      }
+    },
+    "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d"
+  },
+  "pins": {
+    "frontend_build_identity.cpython-311.pyc": {
+      "bytes": 39622,
+      "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b"
+    },
+    "release_protocol_v5.cpython-311.pyc": {
+      "bytes": 80941,
+      "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d"
+    }
+  },
+  "purpose": "PRESERVE_EXACT_PAIR_AS_UNTRUSTED_DATA_NOT_DERIVATION_OR_SOURCE_ACCEPTANCE",
+  "root": "/app",
+  "session": "exact-untrusted-38c905b1655b4bf4a14bbd37ec8afb88",
+  "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "v1_sha256": "18570dd4f5022dbd74be83e919cee084c7ce12f41d835253a45496680d27aa7a"
+}

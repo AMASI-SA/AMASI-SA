@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish original exactB Linux loader and all B CI, both actual Host20.20.2/24.19.0 clean-clone proofs and independent final B review. Preserve Windows first failure. After concrete B is ready, request one exact new-version publication approval. Use restored Code only within fresh original status/custody/source/build/release gates; no source fast-forward or publish before authorization.",
+  "next_safe_action": "Finish independent actualplan review before any exactpreserve;complete originalBCI/actualHostbyteproof/independentBreview, then one concrete exactownerpublicationrequest. No appsourcefastforward/lease/publish before authorization; strictfullbuild/verify3/realtoolacceptance remain.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2841,7 +2841,8 @@
     "terminal_source_receipt": "GUARD-F8-SOURCE-TERMINAL/ROOT-RECEIPT.json",
     "independent_final_input_review": "QUALIFIED_INPUTS_ACCEPTED_FOR_ROOT_B_DECISION",
     "source_input_acceptance": "GUARD-F8-INPUTS-ACCEPTED/ROOT-ACCEPTANCE.json",
-    "intent_only_B_construction_authorized": true
+    "intent_only_B_construction_authorized": true,
+    "complete_original_CI_archive": "GUARD-F8-COMPLETE-CI/ROOT-RECEIPT.json"
   },
   "latest_Code_control_attempt": {
     "document": "B-ED3A-DRAFT-AND-CODE/ORIGINAL-CODE-STATUS-OBSERVATION.json",
@@ -2856,8 +2857,15 @@
     "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
     "branch": "codex/amasi-py311-cache-validator-release-20261227",
     "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
-    "CI": "ORIGINAL10RUNNING;actualHost20/24andLinuxloaderpending",
+    "CI": "Original10:8SUCCESS+CreatorSKIP+Operationalrunning at16:03:50Z;bothactualHost20/24SUCCESS;nativeReadiness/byteproofterminalsubsetreviewpending",
     "B_accepted": false,
     "new_publication_authorized": false
+  },
+  "actual_opaque_cache_inventory": {
+    "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
+    "raw_plan_sha256": "32c29efd1fc019835a66dd19c1739006689d0ef1de757b2ab5037533511b1484",
+    "native_inventory_succeeded": true,
+    "actual_pair_moved": false,
+    "independent_plan_review": "PENDING"
   }
 }
