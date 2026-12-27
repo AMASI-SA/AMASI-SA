@@ -1,0 +1,438 @@
+{
+  "status": "PREPARATION_COMPLETE;not implementation/release acceptance",
+  "created_UTC": "2026-12-27T01:29:50.491205+00:00",
+  "source": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
+  "tree": "ddcdafe06fa2d10556fdd66539e6d1c323925865",
+  "base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "scope": "Read-only preparationon3a;otherworktreevariantrepair not reviewed",
+  "findings": [
+    {
+      "id": "STRUCTURAL_NONE",
+      "evidence": "Onlysuccessfulcollectorreturn atline257 isBudgetCollection(evidence=None,...). No collect_trusted_evidence symbol exists inbackend/scripts.",
+      "implication": "None isintentional fail-closed behavior,not theprevious500/501capacitybug or atransportfailure."
+    },
+    {
+      "id": "TWO_MISSING_MONETARY_PROOFS",
+      "evidence": "Lines206,235-236,255-257 alwaysretain native_remaining_commitment_proof_absent andnative_monetary_reporting_lag_bound_absent.",
+      "implication": "Evencomplete actualspend/currentFX cannotmint BudgetEvidence."
+    },
+    {
+      "id": "ADMISSION_NOT_PROVIDER_DELIVERY_CAP",
+      "evidence": "Publicstatus explicitlyhard_spend_cap_guaranteed=False. ExistingCAS limitsmanagedAI admission;existingdelivery/manuallegacyflows retainoriginalnativeauthority.",
+      "implication": "Emergency stop blocksnewmanageddispatches;it doesnot itselfpausealready-runningproviderads."
+    },
+    {
+      "id": "UNWIRED_EXECUTION",
+      "evidence": "Currentownerrouter hasno /activate;production symbolsearchfinds reserve_native_action onlyatdefinition,andR2Googleboundreader onlyatdefinition.",
+      "implication": "ActualserverbuiltNativePermit/reservation/activation/readback wiringremainslaterwork;currentteamworker onlysavedevidencereviews."
+    },
+    {
+      "id": "LIVE_FACTS_UNKNOWN",
+      "evidence": "No liveaccount/principal/environment/providerdata queried inthispreparation.",
+      "implication": "Do not claim specificaccountsaremissingFX/TZ/spend;useexistingownerdiagnostic afterverifiedrelease."
+    }
+  ],
+  "required_data_matrix": [
+    {
+      "field": "actual_spend",
+      "available": "R4-qualified explicit Meta/TikTok hourly values;original Snap account hours andGoogle savedhours;unknown neverzero.",
+      "required": "Every actual connected APIaccount,current Riyadh-day requiredhours,no duplicate/future/unsupportedhour;all timestamps0<=age<90s foradmission.",
+      "gap": "Specific livecoverage/freshness not queried. Default300s producer cadence cannot guarantee90s freshness.",
+      "source": [
+        "hours",
+        "monitor",
+        "collector"
+      ]
+    },
+    {
+      "field": "remaining_commitment",
+      "available": "R3 correctly distinguishes campaignlifetimecap fromAdSquadlifetimebudget;2e keepsbounded savedsettings sample.",
+      "required": "Nativeaccount-wide cataloguegeneration,budgetownership,nonoverlapping parent/child/shared budgets andremaining liability throughRiyadh day end.",
+      "gap": "No current combined nativeproducer publishes this monetaryproof.500processed/501sentinel/100output isnot a full exposurecatalogue;cannot sum nestedceilings orsubtract displayedspend.",
+      "source": [
+        "budgets",
+        "collector"
+      ]
+    },
+    {
+      "field": "monetary_reporting_lag",
+      "available": "Timestamps andlimitedR2Google native total-cap diagnostic.",
+      "required": "A conservative monetarybound onbillablespend absentfromobservedactual,with charged-costscope andoverlap/independence documented.",
+      "gap": "No all-platform nativeproducer. Freshness90s,pollinterval,forecast andelapsedtime arenot monetaryceilings.",
+      "source": [
+        "collector",
+        "Google_bound"
+      ]
+    },
+    {
+      "field": "currency_FX",
+      "available": "SAR1 onlywhenrow/accountcurrency reallySAR;elseexplicitMezanaccountcostsettingrate>0.",
+      "required": "Verifiednativecurrency,accountboundmatchingFX,nonSAR FXtimestampfresh<90s,before/afterconsistency,exactnative decimalstrings thenexistinground-up halalas.",
+      "gap": "Actual liveaccountFX notread;no assumedUSDpeg orfallback1.",
+      "source": [
+        "FX",
+        "rate",
+        "collector"
+      ]
+    },
+    {
+      "field": "timezone_day",
+      "available": "GlobalAsia/Riyadhday;awareUTCnativehourproof;R4tiesaccount/provider/hour/currency/TZ/time;R2GooglevalidatesnativeIANAmetadata.",
+      "required": "Verifiednativeaccounttimezone matchingproof andsavedaccount;currenthour,UTC/Riyadh crossdate andDSTcoverage;naivecallerclock rejected.",
+      "gap": "Actual nativeaccount metadata notread. A displayfallback ormissing/futurehour cannot qualifyfinancialproof.",
+      "source": [
+        "hours",
+        "Google_bound",
+        "validate_budget"
+      ]
+    },
+    {
+      "field": "identity_consistency",
+      "available": "Collector readsoneboundedsnapshot andthenrevalidatesowner/release/policy/accountset/FX.",
+      "required": "AllconnectedAPIaccounts,notselectedsubset;duplicate/new/disconnectedaccount denies;proofnativegeneration bound;externalprovider mutationlimitations retained.",
+      "gap": "Localreceipt orsecondread isnot provideratomicity. Currentdigest fingerprints sampled budgets,not a complete monetaryattestation.",
+      "source": [
+        "accounts",
+        "collector",
+        "Google_bound"
+      ]
+    }
+  ],
+  "source_anchors": {
+    "collector": {
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "function": "collect_budget_evidence",
+      "line": 151,
+      "end_line": 257,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_ai_ads_budget_evidence.py#L151"
+    },
+    "FX": {
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "function": "_fx",
+      "line": 115,
+      "end_line": 130,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_ai_ads_budget_evidence.py#L115"
+    },
+    "BudgetEvidence": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "BudgetEvidence",
+      "line": 188,
+      "end_line": 200,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L188"
+    },
+    "validate_budget": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "_validate_budget",
+      "line": 225,
+      "end_line": 240,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L225"
+    },
+    "accounts": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "_current_accounts",
+      "line": 243,
+      "end_line": 258,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L243"
+    },
+    "configure": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "configure_from_draft",
+      "line": 457,
+      "end_line": 486,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L457"
+    },
+    "activate": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "activate",
+      "line": 489,
+      "end_line": 517,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L489"
+    },
+    "reserve": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "reserve_native_action",
+      "line": 599,
+      "end_line": 666,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L599"
+    },
+    "dispatch": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "require_native_write",
+      "line": 718,
+      "end_line": 757,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L718"
+    },
+    "reconcile": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "reconcile_reservation",
+      "line": 760,
+      "end_line": 800,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L760"
+    },
+    "status": {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "function": "read_status",
+      "line": 406,
+      "end_line": 427,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ai_ads_authority.py#L406"
+    },
+    "owner_GET": {
+      "path": "backend/ai_management_routes.py",
+      "function": "budget_evidence",
+      "line": 87,
+      "end_line": 132,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/ai_management_routes.py#L87"
+    },
+    "context": {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "function": "_context",
+      "line": 120,
+      "end_line": 143,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ads_decision_marketing.py#L120"
+    },
+    "rate": {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "function": "_rate",
+      "line": 146,
+      "end_line": 155,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ads_decision_marketing.py#L146"
+    },
+    "hours": {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "function": "_provider_hour_complete",
+      "line": 162,
+      "end_line": 183,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ads_decision_marketing.py#L162"
+    },
+    "budgets": {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "function": "_budget_observations",
+      "line": 195,
+      "end_line": 278,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ads_decision_marketing.py#L195"
+    },
+    "monitor": {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "function": "budget_monitor",
+      "line": 281,
+      "end_line": 398,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_mcp/ads_decision_marketing.py#L281"
+    },
+    "Google_bound": {
+      "path": "backend/mezan_ai_ads_exposure_evidence.py",
+      "function": "read_google_billable_media_lifetime_upper_bound",
+      "line": 181,
+      "end_line": 234,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_ai_ads_exposure_evidence.py#L181"
+    },
+    "saved_review": {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "function": "_saved_report",
+      "line": 455,
+      "end_line": 493,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_ai_team_runtime.py#L455"
+    },
+    "worker": {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "function": "default_handler",
+      "line": 496,
+      "end_line": 514,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_ai_team_runtime.py#L496"
+    },
+    "worker_loop": {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "function": "run",
+      "line": 517,
+      "end_line": 534,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/mezan_ai_team_runtime.py#L517"
+    },
+    "run_start": {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "function": "_start_run",
+      "line": 498,
+      "end_line": 535,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/integrations_control_center/ads_auto_sync_scheduler.py#L498"
+    },
+    "run_finish": {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "function": "_finish_run",
+      "line": 864,
+      "end_line": 884,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/integrations_control_center/ads_auto_sync_scheduler.py#L864"
+    },
+    "Google_cycle": {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "function": "_refresh_google",
+      "line": 1272,
+      "end_line": 1357,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/integrations_control_center/ads_auto_sync_scheduler.py#L1272"
+    },
+    "summary": {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "function": "_safe_summary",
+      "line": 538,
+      "end_line": 635,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/integrations_control_center/ads_auto_sync_scheduler.py#L538"
+    }
+  },
+  "existing_contract": {
+    "ceiling": "15000SAR=1500000halalas;policycanlowerneverraise",
+    "evidence": "InternalBudgetEvidence only;complete/commitments_complete/fx_complete exactlyTrue;threevalidnonnegative monetaryamounts;expected=currentconnectedaccounts;dayRiyadh;0<=age<90s;validdigest.",
+    "equation": "actual highwater + remainingcommitment + monetarylag + activeunresolvedreservations + proposedincrement <= dailycap",
+    "safety": "ExistingCAS/revision/operationdigest/serverpermit/one-shotdispatch/nativeverifiedreadback;unknownoutcomesretainreservation.",
+    "delegation": "Nativeownerconfiguration staysdisabled;activationneedsfullproof/fences/grants/expiry/ack. MCPcannotselfapprove;policyexpires<=30days;grantexpiry<=policy.",
+    "flags": "Sourceflagsareopt-in;actuallivevaluesnotread. Currentteamworker isread-onlyreviews,not providerexecutor."
+  },
+  "R2_R3_R4": "R2readretry/taskcontinuity+diagnosticGooglebound;R3correctnativeSnapbudgetfields;R4qualifiedactualhourlyproof. None suppliesmissingglobalremaining/monetarylag.",
+  "not_reusable_as_future_commitment": {
+    "snapchat_v2.committed_totals": "Atomicpublishedpastaccount-daysnapshot,not futurebillablecommitment.",
+    "tiktok_spend_guard": "Opt-indefensivePAUSEmonitoring;sourceexplicitlydeniesinstantguaranteeforfivehourpolling.",
+    "google_storage_readiness": "Storagediagnostic,not authoritygrant.",
+    "Google_R2": "Onefulltotal-cap envelope,non-atomic/notallaccountcomplete;remaining/lag notindependent;taxes/feesexcluded bysource."
+  },
+  "recommended_next_step": {
+    "zero_new_code_first": {
+      "when": "Afteraseparatelyverifiedcurrentrelease andexistingnativeowner/financebinding areavailable.",
+      "action": [
+        "SignedownerGET /api/ai-management/status provides ads_authority.revision.",
+        "ThenexistingGET /api/ai-management/ads-authority/budget-evidence?expected_policy_revision=<revision>.",
+        "Keepallowlistedblocked_reasons,coverage/freshness,FX,policyandunknowncommitment/lag metadata externally;no rawfinancialrows orIDs inGit."
+      ],
+      "why": "ExistingUI alreadyhas explicit saved-evidence check;nonewUI/collector/flag/activation isrequired justtoidentifyactualgaps."
+    },
+    "smallest_later_code_slice": {
+      "deliverable": "Optional non-authorizing Googleexposure-capability diagnostic in theexistingnativeGoogle sync cycle,usingR2readerunchanged.",
+      "expected_minimal_scope": [
+        "backend/integrations_control_center/ads_auto_sync_scheduler.py:boundedoptionalstage andsafe-summarycapsule",
+        "backend/tests/test_ads_auto_sync_scheduler_v2.py:originalnativeclientMockTransport/UUIDfixtureacceptance"
+      ],
+      "requirements": [
+        "GetactualGoogleAdsClient through existinggoogle_ads_management.account_client owner/accountauthorization;thelegacyreportingclient doesnot satisfyR2strictclienttype.",
+        "Useoriginalserverrun plus actualaccountsubreceipt boundbyvalidatednativeclientidentity. Provider-levelrun_id alone isnot anaccountreceipt;missing/stale/unboundreceipt remainsunknown.",
+        "Reuseoriginalrun_start/run_finish andsafe summaryprojection;onlyexistingdiagnosticcache fields. Nonewqueue,index,lease,heartbeat ormonetaryledger.",
+        "Preserveouterexistingcycledeadline andclientcall/bytecaps;R2stays500campaigns/501sentinel/2MiB/15s. No raisedlimits orforcedretry.",
+        "CUSTOM_PERIOD/exclusive/one-owner qualifyingrows mayyieldnative-string ceilingdiagnostics. DAILY/shared/mixed/partial/empty/overflow/unsupported staysunknown;donot changeproviderbudgettypes toqualify.",
+        "Keepnon_atomic=True,externally_mutable=True,all_account_completeness_proven=False,authority_eligible=False andglobal_budget_evidence_complete=False.",
+        "Do not addremaining+lagprojections asindependentaccountingfacts;theyreflectonefull-cap envelope andexcludeexplicitcostcategories.",
+        "Capabilityfailurecannotproducezero orcompleteexposure;preserveoriginalnormalspendrefresh/error semantics,separateoptionalcapabilitystatus.",
+        "CollectorcontinuesNone;noactivate,reserve,dispatch,flagorpaidactivation changes inthisslice."
+      ],
+      "benefit": "Wiresalreadyimplemented native readcapability intoexistingworkerobservability;no alternativeformula/ledger.",
+      "not_solved": "Not all-platformremaining/lag,externalmutationfences,nativeexecutionwiring orhardproviderdeliveryguarantees."
+    },
+    "before_future_positive_BudgetEvidence": [
+      "Realcompleteall-accountmonetarynativeproof mustexist forremainingandlag. No data-onlysmallpatch currentlyjustifiesboth.",
+      "Definecharged-costscope;GoogleR2explicitlyexcludestaxes/fees. Independentlyverifycurrentprovidercontracts in thelaterqualificationphase.",
+      "Bindownership,nonoverlap,generation,sourcefreshness,FXandRiyadhdaycoverage. Producercompleteflags,localreceipts andreadtwice areinsufficientforexternalmutationfencing.",
+      "UseexistingBudgetEvidence/sharedCAS/high-wateractual/reservations/nativeverifiedreadback. Do not createanotherledger,refundunknownoutcomes,orzero-fillmissingmoney.",
+      "Nativeowneractivation/serverpermit/reservation/executorreadback arelaterseparatelyreviewedimplementationandapprovalwork."
+    ]
+  },
+  "acceptance_tests_for_later": [
+    {
+      "case": "Complete4platformsavedspend/currentFX stillNone",
+      "existing": {
+        "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+        "function": "test_collects_real_all_platform_spend_and_fx_but_does_not_mint_commitment_proof",
+        "line": 91,
+        "end_line": 106,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_mezan_ai_ads_budget_evidence.py#L91"
+      },
+      "assert": "KeeporiginalNonecommitment/lagandfalseauthority/writeflags."
+    },
+    {
+      "case": "Zero/forgedcomplete/samplecapacity",
+      "existing": {
+        "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+        "function": "test_explicit_zero_spend_and_forged_complete_fields_still_do_not_supply_native_bounds",
+        "line": 185,
+        "end_line": 192,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_mezan_ai_ads_budget_evidence.py#L185"
+      },
+      "assert": "No0substitution,500/501/100sampleasglobalproof,or20k/16MiB/15slimitraise."
+    },
+    {
+      "case": "NativeGooglepositive",
+      "existing": {
+        "path": "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+        "function": "test_native_total_campaigns_supply_limited_lifetime_ceiling_without_authority",
+        "line": 102,
+        "end_line": 118,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_mezan_ai_ads_exposure_evidence.py#L102"
+      },
+      "assert": "Exactnativedecimalstring;includeREMOVEDstatuses;all-account/globalcomplete/authorityremainfalse."
+    },
+    {
+      "case": "Negativeproviderbudgets/metadata/paging",
+      "existing": {
+        "path": "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+        "function": "test_incomplete_or_nonexclusive_native_bounds_fail_closed",
+        "line": 130,
+        "end_line": 167,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_mezan_ai_ads_exposure_evidence.py#L130"
+      },
+      "assert": "DAILY/shared/refcount!=1/duplicate/foreign/missing/501/partial/badcurrency/TZ/sourcechange/unboundreceiptdeny;no fabricatedbound."
+    },
+    {
+      "case": "Originalcycle/accountreceipt andrestart",
+      "assert": "Realowner/accountfactory;originalrun/accountsubreceipt checkedbefore/after;generation/relink/failed/partialcyclecannotpublishqualifiedcapabilityforanothergeneration."
+    },
+    {
+      "case": "Cancellationandoriginalbounds",
+      "existing": {
+        "path": "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+        "function": "test_outer_deadline_cancels_native_read_without_retry",
+        "line": 276,
+        "end_line": 289,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_mezan_ai_ads_exposure_evidence.py#L276"
+      },
+      "assert": "Outerremainingdeadlineclampsstage;preserveclientcaps;read-endpointwhitelist(GoogleAds:search POST isa read),zero mutate-endpointcalls."
+    },
+    {
+      "case": "Noauthority/financial/providerwrites",
+      "assert": "Onlyexplicitlyallowedoriginalsync-run diagnosticcache maychangeinfuturestage. Authoritycontrols/reservations/grants/financialcollections/flags unchanged;secret/PII/rawrunIDsabsentfrompublicJSON."
+    },
+    {
+      "case": "PreserveCASandhardceiling",
+      "existing": {
+        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "function": "test_concurrent_distinct_platform_increases_share_one_global_cap",
+        "line": 130,
+        "end_line": 140,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_mezan_mcp_ai_ads_authority.py#L130"
+      },
+      "assert": "Ceiling15000,round-up,idempotency,unknownreservation,90s,accountset/day/policyrevisionfences unchanged;no realproviderexecution."
+    },
+    {
+      "case": "R4cross-date/futurehour",
+      "existing": {
+        "path": "backend/tests/test_native_ads_hourly_evidence.py",
+        "function": "test_riyadh_day_requires_both_native_utc_dates",
+        "line": 364,
+        "end_line": 375,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_native_ads_hourly_evidence.py#L364"
+      },
+      "assert": "Explicitactuals preserved;missing/future/hour-before-observation unknown;noassertion/goldenrelaxation."
+    },
+    {
+      "case": "ExistingownerHTTPboundary",
+      "existing": {
+        "path": "backend/tests/test_ai_management_routes.py",
+        "function": "test_budget_evidence_rechecks_after_collection_before_returning_any_diagnostic",
+        "line": 200,
+        "end_line": 222,
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/3a267c58f63242f3e9d6bc8159533c62d2d5a9d3/backend/tests/test_ai_management_routes.py#L200"
+      },
+      "assert": "Principal/revision/release/ownerrechecks,no-store andallowlist remain;nonewactivationpermission."
+    }
+  ],
+  "source_proof": {
+    "file": "SOURCE-PROOF.json",
+    "sha256": "b15c0f296fcf17023497329e0f1dc0ea7e652ae546f83a3eaf566c78c6275df5",
+    "files": 30,
+    "only_collector_success_return_None": true
+  },
+  "execution": "No test,CI,build,liveaccount,providerrequest,source/config/flag/PR change orauthority/financial/adwrite performed.",
+  "external_contract_limit": "Allprovider-capstatements describeauditedcode andexplicitlimitations;externalbillingguarantees not independentlyverified in thissource-preparationtask.",
+  "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-budget-authority-prep-3a267c-20261227\\release_checks"
+}

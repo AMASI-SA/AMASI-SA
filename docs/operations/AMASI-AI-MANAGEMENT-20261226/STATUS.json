@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "OWN_LEASE_CLOSED;LIVE_FINANCIAL_READ_READY_PARTIAL;SOURCE05_ALL_CI_PASS_HISTORICAL;CURRENT3A_WIP_VARIANT_FIX_PENDING",
+  "status": "OWN_LEASE_CLOSED;FINANCE_READ_AND_RENEWAL_PARTIAL_PASS;SOURCE_C311_FROZEN_DRAFT2582_ORIGINAL_CI_RUNNING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -32,11 +32,11 @@
       "state": "LIVE_FINANCIAL_MODEL_READY_REPORT_UI_AND_ALL97PARTIES_READ_PASS;COVERAGE_AND_VARIANTS_INCOMPLETE",
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
-        "Native report UI opened and compact model ready/current18825;all97parties+4currency summaries paged consistently without prior capacity failure",
-        "Financial data_complete remainsfalse and saved source coverage ispartial;no global profit completeness claim",
-        "Metadata native exportgeneration/basis and natural G0/G1 renewal remainpending",
-        "All9SKU inventory reads returnedunknown physicalcoverage;selectedAMS10011gold/silver returnedempty and narrow reader repair is inprogress",
-        "No quantities,costs,financialpostings,providerwrites orforcedrefresh performed"
+        "NativeUI report/all97parties+4currencyrecords passed savedsnapshot transport andordinaryrenewal;financialcoverage remainspartial",
+        "Exactnativegeneration/export/job proof notcompletebecauseCodecommandneverexecuted",
+        "Variantreader119+1passedandintegratedsourcec311;currentstoreacceptanceremainsafterverifiedpublication",
+        "NativeMCPrawreceivable includesprepaidadcredit;positionUI separatesit;follow documentedbasis,neveraddprepaidtwice",
+        "No sourcefinancial/stock/providerwrites orlegacyPOSTrefresh performed"
       ]
     },
     "profitability_and_campaigns": {
@@ -57,7 +57,9 @@
         "owner activation and trusted complete spend/commitment proof not enabled",
         "real bounded collector passed21 cases but returns evidence=None: native commitment and monetary reporting-lag proof still absent",
         "no guaranteed cap or actual campaign execution claimed"
-      ]
+      ],
+      "next_preparation_document": "R5-BUDGET-AUTHORITY-PREP.json",
+      "actual_global_cap_enforcement_proven": false
     },
     "shared_memory_and_tasks": {
       "state": "DEFAULT_PLAN_AND_REAL_PERIOD_REVIEWS_LOCAL_VERIFIED_PENDING_OWNER_CONFIGURATION",
@@ -87,13 +89,14 @@
       ]
     },
     "release": {
-      "state": "OWN_R1_ABORT_CLOSED;INVENTORY_ORIGINAL_VERIFY3_READ;SOURCE05_CI_SUCCESS_SUPERSEDED;CURRENT3A_WIP",
+      "state": "OWN_R1_ABORT_CLOSED;SOURCE_C311_DRAFT2582_ORIGINAL_CI_RUNNING",
       "open": [
-        "OwnR1 nativeabort closure remains distinct from failed/interrupted verify3",
-        "Inventory original verifiedtrue/checks3 and currentinactiveguard were read;freshUIcurrentversion26c372c/finished03:08 corroborates ownerexplicit successfuldeploy record",
-        "Origin advanced again to2f3 stock-order preparation;current source preserves it and earlier inventory changes",
-        "Current3aWIP has scope63 and nativeGitpreflightPASS;variant repair and new fullsourceCI required",
-        "No source05B, newlease, productionmerge or publication bythischat"
+        "OriginalR1 abortedlease remains distinct from missing verify3",
+        "Inventory449 nativeverify3 originalresult read and rootfreshpublishedversion26c372c corroborated;live financialread workswithpartialcoverage",
+        "Sourcec311 preserveslatestproduction2f3 andvariantcomponent;18freshoriginalworkflows running,all source resultsmustbe reviewed",
+        "Exactnewcandidate then intent-only B and fullB CI/actualHost20+24 rehearsals required;no oldcandidate reuse",
+        "Code metadata path unavailable before commandexecution;exactexportgeneration binding remainsunconfirmed",
+        "No newlease, productionmerge or publication bythischat"
       ]
     },
     "owner_center": {
@@ -136,10 +139,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "KeepSource3a andoldA05 remotecheckpoints immutable;finish isolated three-file selectedvariant repair with originalRED/GREEN, independentreview and preservationofowner/query/unknown fences. Integrate onlyreviewed source component onto current3a, register anynecessary originaltest trigger without changinglegacy146, runfreshnative preflight, createDraftPR oncurrentbranch and fullsourceCI. Do not reusecandidate06710/newB orpublishyet. Inparallel execute reviewed15s native metadata-only read afteroriginalauthorize, capture currentG0, thenordinaryReportGETretry afterTTL and captureG1;stop acceptanceifliveproducer changes. Never clear otherleases oruselegacyfinancialPOSTrefresh.",
+  "next_safe_action": "Keep c311 source andDraftPR2582 immutable while all18originalsourceworkflows run. Reviewactualhead/base/event/checkouttree,originallogs/XML/skips/artifacts;no rerun/timeoutraise/waiver. Acceptonlynewc311candidateafterallsourcegates;freshoriginreconcile,thenintent-onlyBsoleparentc311+nativeGitverifierandoriginalBfullCI/actualHost20+24cleanclones. No newlease/publishapproval yet. Inparallel useexistingownerstatus/budget-evidenceGETread-onlytoidentifyactualgapsafterverifyinglive449,withoutactivationorflagchanges. CodeprobeNOT_EXECUTED andexactnativegenerationproofstaypending;do notloopreload/Resumeorclearotherleases.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "a11dd8538fa45531e83fdcbf7ebd8571facbf76a",
+  "last_remote_checkpoint": "026370cbb5eedfeee34e9742f08076ed120838c8",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2114,7 +2117,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T01:16:31.816934+00:00",
+  "last_updated_utc": "2026-12-27T01:33:30.819214+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2255,16 +2258,52 @@
     "read_only": true
   },
   "current_source_integration": {
-    "document": "CURRENT-3A26-SOURCE-WIP.json",
-    "head": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
-    "tree": "ddcdafe06fa2d10556fdd66539e6d1c323925865",
+    "document": "CURRENT-C311-SOURCE-A.json",
+    "head": "c311279b6ee93d13378e6caced17773065791c3c",
+    "tree": "858ef12e1be02b8131304667be025f413b8a47c0",
     "branch": "codex/amasi-ai-management-current-source-20261227",
     "base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "parent": "1d91525489d8fea96e4bc46a0cf35c81fd6ecdc0",
     "pushed": true,
-    "PR": null,
-    "local_scope_tests": 63,
-    "native_source_base_and_scope_preflight": "PASS actual24paths/23extras/legacy146;localexactmetadataonly",
-    "state": "WIP before variant repair/final sourceCI;noBintentleasepublish"
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
+    "draft": true,
+    "paths": 26,
+    "native_source_base_and_scope_preflight": "PASS26actualNULpaths/25approvedtaskextras/legacy146unchanged;actualPRhead/base confirmed;fullCIeventproofpending",
+    "component_tests_local_unique": 119,
+    "component_independent": 1,
+    "scope63_prior_unchanged_files": "Pass on3a;no repeated tests afterdocs-only finalcommit;actualnewCIwillrerun",
+    "state": "Frozen source;original18workflows started;noBintentleasepublish",
+    "CI_asof_utc": "2026-12-27T01:31:35.557683+00:00",
+    "CI_check_counts_asof": {
+      "skipped": 5,
+      "in_progress": 11,
+      "success": 24
+    },
+    "CodeQL": {
+      "run": 52038176346,
+      "status": "in_progress",
+      "conclusion": null,
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 160900471291,
+          "name": "CodeQL (javascript-typescript)",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-12-27T01:29:14Z",
+          "completed_at": null
+        },
+        {
+          "id": 160900471514,
+          "name": "CodeQL (python)",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-12-27T01:30:03Z",
+          "completed_at": null
+        }
+      ]
+    },
+    "no_source_edits_after_this_freeze": true
   },
   "financial_live_native_read": {
     "document": "R1-LIVE-NATIVE-FINANCIAL-READ-PASS.json",
@@ -2287,7 +2326,36 @@
     "capacity_failure": null,
     "financial_coverage_complete": false,
     "source_issue_count": 19208,
-    "native_report_export_generation_binding": "Pending separate authorized boundedmetadata sample and actual natural renewal",
-    "legacy_POST_refresh_or_financial_write": false
+    "native_report_export_generation_binding": "Exactgeneration/basis/job binding remainsunconfirmed: Code disconnected before commandinput;reviewed15sprobeNOT_EXECUTED",
+    "legacy_POST_refresh_or_financial_write": false,
+    "ordinary_UI_renewal": {
+      "document": "R1-NATIVE-REPORT-RENEWAL-PARTIAL.json",
+      "ready_before_after": true,
+      "revision_unchanged": true,
+      "producer_unchanged": true,
+      "model_updated_before": "2026-12-27T01:00:26.052000+00:00",
+      "model_updated_after": "2026-12-27T01:21:24.796000+00:00",
+      "exact_G0_G1_proof": false,
+      "financial_source_write": false
+    },
+    "native_aggregate_basis_document": "FINANCE-RECEIVABLE-BASIS-NOTE.json"
+  },
+  "inventory_variant_reader_fix": {
+    "component": "1d91525489d8fea96e4bc46a0cf35c81fd6ecdc0",
+    "parent": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
+    "integrated_source": "c311279b6ee93d13378e6caced17773065791c3c",
+    "files3": [
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ads_decision_reports.py",
+      "backend/tests/test_mezan_mcp_ads_inventory.py"
+    ],
+    "local_passed": 119,
+    "independent_passed": 1,
+    "original_RED": "13F/2P retained before runtimechange",
+    "independent_review_sha256": "310fb65202d9b33e2423073aa70713cefaec9f00409d902f31e82d2b86477f15",
+    "tested_raw_vs_Git_EOL_binding_document": "CURRENT-C311-SOURCE-A.json",
+    "runtime_contract": "Exact scalar string/int64 ID lookup with owner/product/SKU conjunction;knownunique variant withoutphysicalproof yieldsnull;neverborrowaggregate/otherstock",
+    "live_actual_storage_location": "Unproven top-levelvariants vsrawfallback;no new rawfallback projection;liveacceptanceonlyafterverifiedpublication",
+    "not_deployed": true
   }
 }

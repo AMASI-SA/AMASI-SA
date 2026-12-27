@@ -1,0 +1,213 @@
+{
+  "state": "FROZEN_SOURCE_C311_DRAFT2582_ORIGINAL_CI_RUNNING",
+  "source": {
+    "observed_utc": "2026-12-27T01:28:24.149462+00:00",
+    "state": "FINAL_CURRENT_SOURCE_FROZEN_NATIVE_PREFLIGHT_AND_FRESH_CI_PENDING",
+    "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+    "tree": "858ef12e1be02b8131304667be025f413b8a47c0",
+    "parent": "1d91525489d8fea96e4bc46a0cf35c81fd6ecdc0",
+    "production_base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "source_only_WIP_parent_of_component": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
+    "branch": "codex/amasi-ai-management-current-source-20261227",
+    "paths": 26,
+    "component_paths3_reviewed_Git_binding": {
+      "backend/mezan_mcp/ads_decision_sources.py": {
+        "reviewed_Windows_raw_sha256": "10fb4e7f8ad57d52810973f09954661782d8a201c9fa5336de45d2181ecd149b",
+        "Git_blob_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+        "CRLF_to_LF_only": true,
+        "AST_equal": true,
+        "raw_bytes_identical": false
+      },
+      "backend/mezan_mcp/ads_decision_reports.py": {
+        "reviewed_Windows_raw_sha256": "41b19a3d65759084de8407ca1780347590565f5b4e8eaab142ad75d8ffb73308",
+        "Git_blob_sha256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+        "CRLF_to_LF_only": true,
+        "AST_equal": true,
+        "raw_bytes_identical": false
+      },
+      "backend/tests/test_mezan_mcp_ads_inventory.py": {
+        "reviewed_Windows_raw_sha256": "d4c62cdfa72ca8efad1aeb28efa78bd9c41ef660e0f4a97da590358cbda8c80c",
+        "Git_blob_sha256": "931b4d03725f3e31d237cd339f89935777458ce50c39ccf81a1e1c7016d2ee94",
+        "CRLF_to_LF_only": true,
+        "AST_equal": true,
+        "raw_bytes_identical": false
+      }
+    },
+    "production16_and_current_intent_preserved": true,
+    "component_local_passed": 119,
+    "independent_component_case_passed": 1,
+    "scope_profile_prior63pass": "Bound to unchanged profile/test literals from3a;fresh final source native scope and fullCI required",
+    "new_B_lease_production_merge_or_publication": false
+  },
+  "native_preflight": {
+    "observed_utc": "2026-12-27T01:28:44.669305+00:00",
+    "state": "INTERIM_GIT_SOURCE_PREFLIGHT_PASS_NOT_A_RELEASE_CANDIDATE",
+    "base_J": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "head": "c311279b6ee93d13378e6caced17773065791c3c",
+    "native_candidate_source_base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "source_intent_unchanged_base_J": true,
+    "actual_NUL_changed_paths": 26,
+    "actual_NUL_sha256": "4dff0b6970c9a7878214b0133a062b9a9f9f1eaca681655a3bc2461594def2ce",
+    "native_legacy_paths": 146,
+    "native_task_extra_paths": 25,
+    "native_scope_CLI": {
+      "ok": true,
+      "profile": "amasi-ai-management-20261226",
+      "validated_paths": 25
+    },
+    "metadata_proof": "Local preflight supplied exact reviewed metadata; actual GitHub PR event proof not claimed before PR creation",
+    "budget_fix_included": true,
+    "new_B_lease_or_publication": false,
+    "Windows_POSIX_mode_validation_or_override": false
+  },
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
+  "draft": true,
+  "pushed": true,
+  "actual_PR_creation_head_base_confirmed": true,
+  "CI_original_snapshot": {
+    "observed_utc": "2026-12-27T01:31:35.557683+00:00",
+    "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+    "PR": 2582,
+    "draft": true,
+    "PR_base_sha": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "PR_merge_commit_sha": "60f3d1df04c1b23379329d42ff7e62172cc0cf52",
+    "check_runs_total": 40,
+    "counts": {
+      "skipped": 5,
+      "in_progress": 11,
+      "success": 24
+    },
+    "pending": [
+      {
+        "id": 160900803280,
+        "name": "Frontend Snapchat settings tests and build",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176310/job/160900803280",
+        "started_at": "2026-12-27T01:30:38Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900472081,
+        "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176409/job/160900472081",
+        "started_at": "2026-12-27T01:30:15Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471755,
+        "name": "Frontend dependency and CSP checks",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176345/job/160900471755",
+        "started_at": "2026-12-27T01:29:12Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471716,
+        "name": "Operational Balance Backend",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176385/job/160900471716",
+        "started_at": "2026-12-27T01:30:10Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471714,
+        "name": "Operational Balance Frontend",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176385/job/160900471714",
+        "started_at": "2026-12-27T01:30:08Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471583,
+        "name": "google-read-write-boundary",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176326/job/160900471583",
+        "started_at": "2026-12-27T01:30:09Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471514,
+        "name": "CodeQL (python)",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176346/job/160900471514",
+        "started_at": "2026-12-27T01:30:03Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471435,
+        "name": "Operational balances browser, mobile and visibility acceptance",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176385/job/160900471435",
+        "started_at": "2026-12-27T01:29:14Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471334,
+        "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176446/job/160900471334",
+        "started_at": "2026-12-27T01:29:11Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900471291,
+        "name": "CodeQL (javascript-typescript)",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176346/job/160900471291",
+        "started_at": "2026-12-27T01:29:14Z",
+        "completed_at": null
+      },
+      {
+        "id": 160900470853,
+        "name": "native-contracts",
+        "status": "in_progress",
+        "conclusion": null,
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52038176321/job/160900470853",
+        "started_at": "2026-12-27T01:29:13Z",
+        "completed_at": null
+      }
+    ],
+    "failed_or_cancelled": [],
+    "CodeQL": {
+      "run": 52038176346,
+      "status": "in_progress",
+      "conclusion": null,
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 160900471291,
+          "name": "CodeQL (javascript-typescript)",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-12-27T01:29:14Z",
+          "completed_at": null
+        },
+        {
+          "id": 160900471514,
+          "name": "CodeQL (python)",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-12-27T01:30:03Z",
+          "completed_at": null
+        }
+      ]
+    },
+    "scope": "Read-only original APIs and raw CodeQL logs. Success is workflow completion, not a claim of zero vulnerabilities.",
+    "source_edits_reruns_dispatch_lease_or_publication": false
+  },
+  "old_PR2581": "Superseded title/comment;immutable A05 preserved",
+  "source_component_119local_plus1independent": "NativeHTTP/Mongo reader tests;WindowsCRLF/GitLF binding retained;not full native producer rebuild or live-store acceptance",
+  "current_source_full_Linux_CI_and_new_candidate": "Pending;no candidate from old source reused",
+  "B_lease_production_merge_or_publication": false
+}

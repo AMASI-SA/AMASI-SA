@@ -1,0 +1,80 @@
+{
+  "status": "SOURCE_BASIS_DIFFERENCE_CONFIRMED_LIVE_CAUSALITY_UNPROVEN",
+  "source": "05b2b384afe1040b6a520e938b1fd704b613c55c",
+  "observed_at": "2026-12-27T01:22:48.863083+00:00",
+  "findings": [
+    "The exporter faithfully projects the native aggregate; prepaid ad credit is included in native receivable by construction.",
+    "The UI position report intentionally excludes prepaid ad credit from collectible rights and displays it separately; the distinction is explicitly documented in native report notes.",
+    "These fields have different semantics despite similar labels. There is no evidence here of a new exporter arithmetic/classification defect.",
+    "A consumer must not add exported ad_wallet_balance to raw summaries.receivable a second time.",
+    "A clearer MCP field/basis explanation may be useful, but no change is in scope or made."
+  ],
+  "limitations": [
+    "No live request, snapshot, financial amount or stored record was accessed.",
+    "The root-reported matching difference does not prove the live samples share revision/generation/cutoff.",
+    "Native-generation metadata command was NOT_EXECUTED per parent report: paste failed, Code disconnected, no bootstrap/hash or DB read occurred.",
+    "The frozen metadata script and its hashes are unchanged."
+  ],
+  "anchors": [
+    [
+      "backend/operational_balance_service.py",
+      1151,
+      "ad_account prepaid/hybrid balances flow into outstanding_receivable by native report semantics."
+    ],
+    [
+      "backend/operational_balance_service.py",
+      1379,
+      "Native summaries.receivable sums outstanding_receivable for every party."
+    ],
+    [
+      "backend/operational_balance_completeness.py",
+      329,
+      "known_summaries starts as a native summary copy and recomputes available per-party known totals without excluding ad_account."
+    ],
+    [
+      "backend/operational_finance_read_model.py",
+      104,
+      "Exporter copies native known_summaries or summaries field whitelist; no financial reclassification."
+    ],
+    [
+      "backend/operational_financial_position_core.py",
+      946,
+      "Position collectible debt rows explicitly set ad_account receivable to zero."
+    ],
+    [
+      "backend/operational_financial_position_core.py",
+      962,
+      "Prepaid advertising balance is separately summed."
+    ],
+    [
+      "backend/operational_financial_position_core.py",
+      968,
+      "Displayed position adds prepaid and custody exactly once."
+    ],
+    [
+      "backend/operational_financial_position_core.py",
+      253,
+      "Native table documents that prepaid advertising credit is separate from cash/collectible debts."
+    ],
+    [
+      "backend/operational_financial_position_core.py",
+      1015,
+      "Native report notes document cash+collectible rights-liabilities and separate prepaid credit."
+    ],
+    [
+      "frontend/src/pages/operational/ApprovedReports.jsx",
+      229,
+      "Summary UI reads debt_totals.receivable, not raw native summaries.receivable."
+    ]
+  ],
+  "source_hashes": {
+    "backend/operational_balance_completeness.py": "9345009dbdc90d08f57599bff28a8964fbe589d8a41b668692b7b73bcf2596d9",
+    "backend/operational_balance_service.py": "e781e0f2303344e8f2ed1a2c7e4fb2e7a91986fe0e2256f80be7a0b99c68c5fc",
+    "backend/operational_finance_read_model.py": "5b8635a26899ba6137fe3b85a00aade1cee6f1018ed8688a7b157e38316eb293",
+    "backend/operational_financial_position_core.py": "3ed924b6e51eb789558c418a5160827f59d52287c2ac19555620452699e849e6",
+    "frontend/src/pages/operational/ApprovedReports.jsx": "10df0afb14b280e2d134f14d8e394a2687f31ab197c7b9ef13a4d1e122b14b8f"
+  },
+  "tests_run": 0,
+  "source_edits": 0,
+  "production_changed": false
+}

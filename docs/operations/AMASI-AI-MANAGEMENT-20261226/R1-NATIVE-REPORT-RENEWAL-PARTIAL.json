@@ -1,0 +1,55 @@
+{
+  "scope": "Ordinary native owner report retry through existing button after TTL; metadata only",
+  "before": {
+    "source_revision": 18825,
+    "snapshot_revision": 18825,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "updated_at": "2026-12-27T01:00:26.052000+00:00",
+    "release": {
+      "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+      "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-27T00:08:07.263327+00:00"
+    },
+    "snapshot_release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+    "data_complete": false,
+    "last_error_code": null,
+    "capacity_failure": null
+  },
+  "after": {
+    "source_revision": 18825,
+    "snapshot_revision": 18825,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "updated_at": "2026-12-27T01:21:24.796000+00:00",
+    "release": {
+      "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+      "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-27T00:08:07.263327+00:00"
+    },
+    "snapshot_release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+    "data_complete": false,
+    "last_error_code": null,
+    "capacity_failure": null
+  },
+  "native_UI_ready_before_and_after": true,
+  "ordinary_button": "إعادة قراءة التقرير",
+  "same_revision": true,
+  "same_live_identity": true,
+  "model_updated_at_advanced": true,
+  "seconds_between_model_commits": 1258.744,
+  "legacy_POST_refresh_or_financial_source_write": false,
+  "original_report_generation_G0_G1_proof_complete": false,
+  "exact_native_report_generation_and_export_basis": "Unconfirmed; remote metadata command was NOT executed",
+  "metadata_probe": {
+    "reviewed_script_sha256": "09aa3999f641c44cd4e5512832c0df3c4f70cd056823d3a560bf5c95fbe682a5",
+    "state": "NOT_EXECUTED",
+    "cause": "Chrome Code527 Disconnected before input; paste value empty, no command appeared; fresh Code548 remained blank after navigation timeouts. No Return/exec/import/Mongo operation was invoked.",
+    "no_reload_resume_prepare_verify_abort_or_publish": true
+  },
+  "interpretation": "Observed UI and read-model refresh success does not replace exact native generation/export/job binding proof"
+}
