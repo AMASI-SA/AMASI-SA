@@ -1,0 +1,225 @@
+{
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "base_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
+  "synthetic_merge": "4dade8e0f3c42df897937126598e284af6ea4afc",
+  "snapshot": "20261227T180650005394Z",
+  "workflows": {
+    "skipped": 1,
+    "in_progress": 2,
+    "success": 14
+  },
+  "checks": {
+    "success": 28,
+    "skipped": 7,
+    "in_progress": 2
+  },
+  "all_required_success": true,
+  "all_terminal": false,
+  "native_results": {
+    "source": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "results": [
+      {
+        "name": "AMASI",
+        "run": 52148133982,
+        "head": "425d938847a4f423515764f235ded44cc0a4a77d",
+        "status": "completed",
+        "conclusion": "success",
+        "artifacts": [
+          {
+            "id": 17991816003,
+            "name": "amasi-ai-native-contracts",
+            "API_digest": "sha256:c09984b44d91a1d3fc29b2059208ddbd2acd09ca9ee8062f8fc3a04c33a4b25d",
+            "ZIP_SHA256": "c09984b44d91a1d3fc29b2059208ddbd2acd09ca9ee8062f8fc3a04c33a4b25d",
+            "CRC_valid": true,
+            "members": [
+              {
+                "path": "amasi-ai-contracts.xml",
+                "bytes": 195947,
+                "sha256": "aef0f9c9438e8494e21420c92ad89e76016e27702330d8f053eba5a946c8fb57"
+              },
+              {
+                "path": "amasi-fee-contracts.xml",
+                "bytes": 6439,
+                "sha256": "a388fabb3bee99e756591c4aae33ab6cf93560c53aad1b4097487082db4628b0"
+              },
+              {
+                "path": "amasi-owner-navigation.xml",
+                "bytes": 3290,
+                "sha256": "2d300d1749b8a4552f0f9061f5733c9de88535f0412b6f69802db67ec51b927f"
+              },
+              {
+                "path": "amasi-native-inventory.xml",
+                "bytes": 16648,
+                "sha256": "4076e6ff4643000a4ac8267a6ba8543569c9b35e37ae471ae392b1d44989d2d9"
+              }
+            ],
+            "native_Meta_module": {
+              "actual_XML_nodes": 106,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "XML_SHA256": "aef0f9c9438e8494e21420c92ad89e76016e27702330d8f053eba5a946c8fb57",
+              "actual_node_names": [
+                "test_readiness_proves_scope_and_account_task_without_provider_write",
+                "test_readiness_blocks_when_role_tasks_cannot_be_proven",
+                "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[0]",
+                "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[0001.2500]",
+                "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[NaN]",
+                "test_original_meta_get_default_control_uses_native_credential_and_transport",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_absent]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_disabled]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_inactive]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_deleted]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_staff]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_duplicate]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_absent]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_duplicate]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_reauth]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_manual]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_foreign]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_duplicate]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_unselected]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_reauth]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_manual]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_alias_mismatch]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_numeric_type]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_absent]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_duplicate]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_expired]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_invalid]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[permission_missing]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[permission_malformed]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[selection_over_limit]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[unsupported_api]",
+                "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[invalid_api]",
+                "test_raw_meta_native_numeric_string_account_alias_is_selected_without_coercing_types",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-owner_disabled]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-connection_reauth]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-permission_epoch]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-selection_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-selected_set_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-integration_identity_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_rotated]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_scope_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_subject_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-account_replaced]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_duplicate]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-api_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-owner_disabled]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-connection_reauth]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-permission_epoch]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-selection_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-selected_set_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-integration_identity_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_rotated]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_scope_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_subject_changed]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-account_replaced]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_duplicate]",
+                "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-api_changed]",
+                "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[1]",
+                "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[2]",
+                "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[3]",
+                "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[4]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-None]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-0]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-False]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-value3]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-value4]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-1\\n2]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[amount_spent-None]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[amount_spent-1.5]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-None]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-sar]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-SARX]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[timezone_name-Unknown/Zone]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[timezone_name-False]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[id-act_99]",
+                "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[id-1234567890]",
+                "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[spend_cap]",
+                "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[amount_spent]",
+                "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[currency]",
+                "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[timezone_name]",
+                "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[forbidden]",
+                "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[redirect]",
+                "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[error]",
+                "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[invalid_json]",
+                "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[root_list]",
+                "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[missing_field]",
+                "test_raw_meta_two_reads_share_actual_128kib_stream_budget[single_overflow_lying_header]",
+                "test_raw_meta_two_reads_share_actual_128kib_stream_budget[combined_overflow]",
+                "test_raw_meta_two_reads_share_actual_128kib_stream_budget[combined_exact_limit]",
+                "test_raw_meta_two_reads_share_actual_128kib_stream_budget[lying_large_header]",
+                "test_original_meta_get_default_keeps_its_existing_unbounded_buffered_branch",
+                "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[expired]",
+                "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[bool]",
+                "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[nan]",
+                "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[infinite]",
+                "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[naive]",
+                "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[future]",
+                "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[stale]",
+                "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[not_datetime]",
+                "test_raw_meta_caller_deadline_limits_whole_native_operation_and_closes_client",
+                "test_raw_meta_external_cancellation_propagates_and_closes_native_client[cancel]",
+                "test_raw_meta_external_cancellation_propagates_and_closes_native_client[outer_timeout]",
+                "test_raw_meta_cancellation_during_stream_closes_response_and_client",
+                "test_raw_meta_total_deadline_also_bounds_original_credential_mongo_read"
+              ],
+              "qualification": "Fresh current-source native XML;106includes104new+2old controls, not106new behaviors."
+            }
+          }
+        ]
+      },
+      {
+        "name": "Readiness",
+        "run": 52148133962,
+        "head": "425d938847a4f423515764f235ded44cc0a4a77d",
+        "status": "completed",
+        "conclusion": "success",
+        "artifacts": [
+          {
+            "id": 17992010551,
+            "name": "release-v5-reviewed-intent-candidate",
+            "API_digest": "sha256:c552897c2eac52bbe9274fca3ce32796b24c83bad48bb7d269e969504c61aaab",
+            "ZIP_SHA256": "c552897c2eac52bbe9274fca3ce32796b24c83bad48bb7d269e969504c61aaab",
+            "CRC_valid": true,
+            "members": [
+              {
+                "path": "release-intent-v5.json",
+                "bytes": 1788845,
+                "sha256": "779a4fd4d48032052a0533a847706ddb1e650e2ecd9aad981a4acda5bbc44792"
+              }
+            ],
+            "new_candidate": {
+              "source": "425d938847a4f423515764f235ded44cc0a4a77d",
+              "base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+              "raw_SHA256": "779a4fd4d48032052a0533a847706ddb1e650e2ecd9aad981a4acda5bbc44792",
+              "bytes": 1788845,
+              "runtime_release_id": "rg5-3d6b8ebe547357c71ccdf514beb91f1d5e28bc9132afa4bf2a732ccd0dc9ddb3",
+              "backend_records": 1756,
+              "frontend_records": 1503,
+              "control_records": 372,
+              "status": "NEW_SOURCE_INPUT_ONLY_NOT_ACCEPTED_FOR_B_OR_PUBLICATION"
+            }
+          }
+        ]
+      }
+    ],
+    "only_native_artifact_reads": true,
+    "no_candidate_acceptance": true
+  },
+  "CodeQL": "First neutral metadata preserved; same aggregate check/workflow now success; no rerun or override.",
+  "source_binding_limit": "Artifact/run API head and authenticated synthetic tree are bound; raw checkout logs still pending collection.",
+  "candidate": "Source input only; no R11 B, acceptance or publication.",
+  "raw_storage": {
+    "raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
+    "authorization": "Parent approved new task-owned D storage; existing C artifacts kept; source worktree remains C.",
+    "free_D_bytes": 361294155776,
+    "raw_payload_published_to_git": false,
+    "no_deletion_or_move": true
+  },
+  "no_CI_or_production_mutation": true
+}

@@ -1,7 +1,7 @@
 {
   "task": "AMASI-R11-AFTER-GUARD-20261227",
-  "recorded_utc": "2026-12-27T18:00:19.446677+00:00",
-  "state": "EXACT_SOURCE_DRAFT;BOUNDED_LOCAL_PASS;NATIVE_CI_PENDING",
+  "recorded_utc": "2026-12-27T18:09:32.496757+00:00",
+  "state": "EXACT_SOURCE_DRAFT;META106_NATIVE_PASS;14_CI_SUCCESS_2_PENDING",
   "source_branch": "codex/amasi-r11-after-guard-source-20261227",
   "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
   "source_tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
@@ -13,7 +13,7 @@
   "evidence_branch": "codex/amasi-r11-after-guard-evidence-20261227",
   "evidence_branch_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "evidence_not_release_source": "Docs are on separate branch so exact seven-path source A2 remains immutable;never use this docs branch as candidate source.",
-  "fresh_checks": "Gitblobs/modes/otherDrecords/intent/ASTcompile6/diffchecksPASS;originalnewA2CI17runs justlaunched,notterminal",
+  "fresh_checks": "Gitblobs/modes/allotherDrecords/intent/ASTcompile6/diffchecksPASS; original A2 PR CI17=14SUCCESS+2INPROGRESS+1SKIP; required4SUCCESS",
   "local_runtime_check": {
     "python": "Existingnative-numpy246Python3.13;sharedbasepackages,notnewinstall",
     "command_scope": "Threewholemodules,--noconftest,explicitprivatebasetemp,allliveMongo/providerconfigremovedfromchildenv",
@@ -37,7 +37,7 @@
   "qualifications": [
     "Old283/7f3CIis historicalonly,nevercurrentA2proof",
     "Historicalfirst-usefulcoldgoal missesretaincauseinconclusive;newA2performancenotyetmeasured",
-    "NativeGoogle30+Meta104 andTikTok155 coverage require thissource nativeCI;contextskipsnotreclassifiedaspasses",
+    "Fresh A2 native Meta106=104new+2controls confirmed; Google30/TikTok115 wholemodule native logs still pending. All context skips retain SKIP.",
     "Rawconfigurationcaps donotestablishmonetaryunits/commitments/allaccountcoverage/combinedSAR15000hardcap orauthority"
   ],
   "R11_B_created": false,
@@ -45,5 +45,40 @@
   "production_source_or_runtime_changed_by_this_agent": false,
   "native_app_guard_or_provider_actions": false,
   "canonical_ledger": 2563,
-  "next": "Collect alloriginal17currentA2PRworkflow/check metadata andrawcriticalnativeJUnit/log/artifactbindings.NoinheritedoldCIasnewproof,norerun,sourceunchanged;diagnostic authority remainsfalse."
+  "next": "Collect original17terminaljob/log/artifact bindings on approved new D storage; freeze small report/manifest remotely; source A2 immutable; no B/native/provider/production action.",
+  "fresh_native_Meta": {
+    "actual_XML_cases": 106,
+    "new_cases": 104,
+    "controls": 2,
+    "failures_errors_skipped": 0,
+    "artifact_id": 17991816003,
+    "ZIP_sha256": "c09984b44d91a1d3fc29b2059208ddbd2acd09ca9ee8062f8fc3a04c33a4b25d",
+    "XML_sha256": "aef0f9c9438e8494e21420c92ad89e76016e27702330d8f053eba5a946c8fb57",
+    "source_binding": "Raw run/artifact API bound to exact A2; checkout logs pending."
+  },
+  "early_CI_archive": {
+    "path": "EARLY-CI-01.zip",
+    "bytes": 1151546,
+    "sha256": "8db5060967f1216c2151b49d74c6ee8563c07428d70eba94334afc2bfb8230c0",
+    "manifest_sha256": "edacfdb11b1299d39c65d475404cac3ed07bd9723a5c377c78655bd62558df18",
+    "members": 34,
+    "CRC_valid": true
+  },
+  "CI_snapshot": "20261227T180650005394Z",
+  "CodeQL": "Original same-check neutral observation preserved; natural final SUCCESS without rerun.",
+  "raw_storage": {
+    "raw_root": "D:\\CodexTaskEvidence\\AMASI\\R11_AFTER_GUARD_20261227\\r11_port_after_guard",
+    "authorization": "Parent approved new task-owned D storage; existing C artifacts kept; source worktree remains C.",
+    "free_D_bytes": 361294155776,
+    "raw_payload_published_to_git": false,
+    "no_deletion_or_move": true
+  },
+  "new_candidate_input_only": {
+    "artifact": 17992010551,
+    "source": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "raw_SHA256": "779a4fd4d48032052a0533a847706ddb1e650e2ecd9aad981a4acda5bbc44792",
+    "bytes": 1788845,
+    "not_accepted_for_B_or_publication": true
+  }
 }
