@@ -1,0 +1,1 @@
+PASS_QUALIFIED_STRUCTURAL_B_PAIR_ONLY. B5887 sole parentA091; intent only afterA,21paths afterJ82; exact reviewed rawJSON2f31 andRG0586209a. No source/B/intent edits or loader/tests rerun. Actual sourceCI/Bnative/Host gates and publication acceptance remain separate; activeQoyod lease untouched.

@@ -1,0 +1,31 @@
+{
+  "members": [
+    {
+      "path": "A-to-B-paths.txt",
+      "bytes": 32,
+      "sha256": "0172a3f06a35f97a27623d48897af567c7be0cfa4f41083ab71b59025214dbec"
+    },
+    {
+      "path": "J-to-B-paths.txt",
+      "bytes": 971,
+      "sha256": "f2a464bfd6b861f1574c859f92a6d2b9cdd2432751dfb75892d8e344c0f73437"
+    },
+    {
+      "path": "REMOTE-REF.txt",
+      "bytes": 108,
+      "sha256": "d8602bc3264ad782b3eb552435d4880458ca6c91cf407289bf026e7a3aee38f3"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 2326,
+      "sha256": "3ae223ffee953d6fdc07fce2ff39b99fafc29deb32d2b2a68931d920660d6ef6"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 298,
+      "sha256": "0f85003f3d9271006ecee022888b46ce0ebf79054bb1a1f6751cec9b445880f0"
+    }
+  ],
+  "file_count": 5,
+  "total_bytes": 3735
+}
