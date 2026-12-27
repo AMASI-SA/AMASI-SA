@@ -479,14 +479,13 @@ async def test_current_finance_missing_charge_recovers_through_fresh_native_job(
 
 @pytest.fixture
 def charge_memory(monkeypatch):
-    import sys
     from resource_governor import governor, MemorySnapshot
     sample = MemorySnapshot(256 * 1024**2, 1024**3, 256 * 1024**2, {},
                             50 * 1024**2, 50 * 1024**2, 50 * 1024**2, .25)
-    if sys.platform == "win32":
-        # Only the unavailable cgroup input is supplied. The native admission
-        # threshold/refusal code runs unchanged; Linux uses its actual sample.
-        monkeypatch.setattr(governor, "peek", lambda: ("normal", sample))
+    # A declared admission input is required on both local and hosted runners:
+    # neither platform guarantees a finite cgroup budget. The original policy
+    # and separate unavailable/pressure refusal cases remain unchanged.
+    monkeypatch.setattr(governor, "peek", lambda: ("normal", sample))
     return sample
 
 
@@ -625,9 +624,12 @@ async def test_recovery_rechecks_authority_source_and_job_after_admission(h, cha
     db = h[0]
     original = store.demand
     before = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
+    interleaving_reached = False
     async def interleaved(data, value, consumer, **kwargs):
+        nonlocal interleaving_reached
         assert kwargs == {"refresh": False, "retry": False}
         result = await original(data, value, consumer, **kwargs)
+        interleaving_reached = True
         if change == "owner":
             await db.users.update_one({"id": OWNER}, {"$set": {"disabled": True}})
         elif change == "revision":
@@ -640,8 +642,11 @@ async def test_recovery_rechecks_authority_source_and_job_after_admission(h, cha
             await db[store.JOBS].update_one({"_id": result["key"]}, {"$set": {"spec.actor_id": "foreign-owner"}})
         return result
     monkeypatch.setattr(store, "demand", interleaved)
-    with pytest.raises(HTTPException):
+    with pytest.raises(HTTPException) as error:
         await finance_model.maintain_native_report_demand(db)
+    assert interleaving_reached
+    assert error.value.status_code == (403 if change == "owner" else 409)
+    assert error.value.detail["code"] == ("finance_mcp_owner_inactive" if change == "owner" else "finance_mcp_revision_changed")
     after = await db[finance_model.COLLECTION].find_one({"_id": OWNER})
     assert after["snapshot"] == before["snapshot"]
     assert after["native_report_generation"] == before["native_report_generation"]
