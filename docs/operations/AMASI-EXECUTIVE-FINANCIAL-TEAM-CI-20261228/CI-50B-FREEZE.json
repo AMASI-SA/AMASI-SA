@@ -1,0 +1,18 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "archive": "CI-50B-RAW.zip",
+  "bytes": 8573949,
+  "sha256": "95affd1be7eaa52d8f4860fd42b8c233039e7e71288d18b4cf63e4a61c1c036e",
+  "members": 707,
+  "listed_members": 706,
+  "CRC_all_OK": true,
+  "all_listed_lengths_hashes_OK": true,
+  "report_sha256": "9dad77439f70ebf992b26b612e8e70323fd9af9af787fa2e7ea2dda79d0aa719",
+  "manifest_sha256": "c0f8e9fd07863efa870328197f5305d5b067d907c75f63e21eee36077a74ebd7",
+  "matrix_sha256": "2850503612812e3b437900e091362e4e4c668b468419afc935f9b09816a5d7d9",
+  "JUnit_cohorts_sha256": "760424a3fc56b76d1fe6930cc710fa13d96f0f2b79a99347767e9d0555a97b71",
+  "canonical_Linux_proof_sha256": "7c0f092dd9707bbe3df93414b10fb92531538de4fb2396fb5478886241f05742",
+  "candidate_outputs": "INPUT_ONLY",
+  "Readiness_original_artifact_ID": 18002494119
+}

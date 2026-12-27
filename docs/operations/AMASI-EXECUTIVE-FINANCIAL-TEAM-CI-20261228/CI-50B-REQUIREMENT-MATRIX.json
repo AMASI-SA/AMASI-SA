@@ -1,0 +1,71 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "scope": "CI/custody review only",
+  "rows": [
+    {
+      "requirement": "Exact source/clean17 ancestry,8 delta records,17 inherited records and unchanged full-history intent path",
+      "observed": "PASS",
+      "evidence": "source-bindings/REPORT.json and exact Git stdout receipts"
+    },
+    {
+      "requirement": "All original workflows terminal, exact event/head/repository and attempt1",
+      "observed": {
+        "success": 21,
+        "skipped": 1
+      },
+      "result": "PASS",
+      "evidence": "ci/snapshots/20261227T223517959364Z/runs.stdout"
+    },
+    {
+      "requirement": "Four required checks successful and actual checkout-bound",
+      "observed": 4,
+      "result": "PASS",
+      "evidence": "required_checks_bound_to_actual_logs"
+    },
+    {
+      "requirement": "Every executed actual checkout is source50b or whole-tree-equivalent original PR merge",
+      "observed": {
+        "WHOLE_TREE_EQUIVALENT_PR_MERGE": 19,
+        "SOURCE50B": 18
+      },
+      "result": "PASS",
+      "evidence": "37 exact original job logs and whole7684-tree Git comparison"
+    },
+    {
+      "requirement": "All original artifacts retain ID,producer,server digest,ZIP CRC/member bytes/hashes",
+      "observed": 18,
+      "result": "PASS",
+      "evidence": "artifact_records"
+    },
+    {
+      "requirement": "Test denominators/skips/subTests preserved without aggregate coverage claim",
+      "observed": {
+        "JUnit": 20,
+        "reconciled_subTest_headers": 9,
+        "affected_regular_cases": [
+          45,
+          65
+        ]
+      },
+      "result": "PASS",
+      "evidence": "JUNIT-COHORTS.json and raw logs"
+    },
+    {
+      "requirement": "Exact original source50b candidate, same early/full bytes, INPUT_ONLY",
+      "observed_original_id": 18002494119,
+      "result": "PASS",
+      "accepted_AB_HostB": false,
+      "evidence": "original_candidate_provenance"
+    },
+    {
+      "requirement": "Original Linux source-CI actually canonical-loads exact subsequently uploaded candidate",
+      "result": "PASS",
+      "evidence": "ci/canonical-linux/REPORT.json with original step11/12,source50b checkout,raw log/hash,API/artifact custody; reviewer does not execute loader"
+    },
+    {
+      "requirement": "Runtime behavior/current production/A-B/HostB/publication",
+      "result": "OUT_OF_SCOPE",
+      "evidence": "Separate reviews and later original procedures required"
+    }
+  ]
+}

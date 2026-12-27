@@ -1,0 +1,2710 @@
+{
+  "task": "AMASI-EXECUTIVE-FINANCIAL-TEAM-CI-20261228",
+  "recorded_UTC": "2026-12-27T22:41:45.991267+00:00",
+  "recorded_Riyadh": "2026-12-28T01:41:46.025445+03:00",
+  "scope": "Independent original50b CI/source-custody/candidate-input review; no new runtime execution or live acceptance",
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "source_direct_parents": [
+    "e2da3c2af3d46792c476921c4d40170a986e182c"
+  ],
+  "clean17_baseline": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "PR": 2600,
+  "source_branch": "codex/amasi-executive-financial-view-20261228",
+  "source_frozen": true,
+  "reviewer_independence": "Reviewer authored parent clean17 ancestry and prior F01 component; did not author the optional view runtime. Runtime implementation independently reviewed by shared_memory; this verdict is CI/custody only.",
+  "specification_verdict_for_CI_custody": "PASS",
+  "engineering_verdict_for_CI_custody": "PASS",
+  "material_findings_in_scope": [],
+  "runtime_review": "Separate independent shared_memory task; not replaced by this CI evidence review.",
+  "source_bindings": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+    "source_direct_parents": [
+      "e2da3c2af3d46792c476921c4d40170a986e182c"
+    ],
+    "clean17_baseline": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+    "clean17_is_ancestor": true,
+    "commits_above_clean17": [
+      "50b116bceb435efd3903dae2b2359ed262599ff4 e2da3c2af3d46792c476921c4d40170a986e182c",
+      "e2da3c2af3d46792c476921c4d40170a986e182c 0f96532899a66bd3a72dadb55f3de1c395e2bf02"
+    ],
+    "PR": 2600,
+    "PR_base_snapshot": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "fresh_production_ref": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "PR_test_merge": "14e7f35ba430373673e75c93e0e81bef6f2d1798",
+    "test_merge_parents": [
+      "a373cd90900d804b16808aeb08518ad7617d712c",
+      "50b116bceb435efd3903dae2b2359ed262599ff4"
+    ],
+    "test_merge_tree_equals_entire_source": true,
+    "full_source_entry_count": 7684,
+    "baseline_entry_count": 7679,
+    "delta_runtime": [
+      "backend/mezan_mcp/ads_decision_read.py"
+    ],
+    "delta_tests": [
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_mezan_mcp_ai_executive.py"
+    ],
+    "delta_docs": [
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/APPROVAL.json",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/CONTRACT.json",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/README.md",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/STATUS.json",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/VERIFICATION.json"
+    ],
+    "delta_records": {
+      "backend/mezan_mcp/ads_decision_read.py": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8"
+      },
+      "backend/tests/test_amasi_ai_scope_profile.py": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87"
+      },
+      "backend/tests/test_mezan_mcp_ai_executive.py": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cb6ffa7ad445442d4e5961171449cfce898996bb"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/APPROVAL.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "07e08939ebc7ded4f474c43e592f8249e89277a9"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/CONTRACT.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "965b676fd07799a4bbe3c21fa6656a035756cfa5"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0a8b1dd310524ec0e970596fc95d32c40e7e388d"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/STATUS.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e727c89fb73160f21c744929696840d8eabbbd39"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/VERIFICATION.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b5eed82771f63b5c75964f6b99a09b965a26b324"
+      }
+    },
+    "inherited17_all_records_exact": true,
+    "inherited17_paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/demand_read_jobs.py",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/meta_management_readiness.py",
+      "backend/integrations_control_center/tiktok_campaign_management.py",
+      "backend/mezan_ai_team_plans.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ai_team.py",
+      "backend/operational_finance_read_model.py",
+      "backend/operational_order_charge_export.py",
+      "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "backend/tests/test_meta_management_readiness.py",
+      "backend/tests/test_mezan_ai_team_plans.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ai_team.py",
+      "backend/tests/test_operational_order_charge_export.py",
+      "backend/tests/test_tiktok_campaign_management.py"
+    ],
+    "release_intent_full_history_empty": true,
+    "release_intent_record_unchanged": true,
+    "allowed_actual_checkout_IDs": [
+      "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+    ],
+    "applicable_instructions": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 11119,
+        "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+      }
+    ],
+    "private_git_store": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_FINANCIAL_TEAM_CI_20261228\\metadata_capture_ff\\source.git",
+    "no_source_worktree_or_index_changes": true,
+    "candidate_outputs": "INPUT_ONLY"
+  },
+  "original_new_head_runs": [
+    {
+      "id": 52179659785,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659853,
+      "name": "TikTok Creator Release Candidate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659748,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659769,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659845,
+      "name": "WhatsApp product commercial facts offline",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659751,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659880,
+      "name": "Snapchat MCP native management",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659794,
+      "name": "Mezan MCP Gateway security tests",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659964,
+      "name": "Mezan Release Readiness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659814,
+      "name": "Google credential refresh CAS",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659789,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659750,
+      "name": "Mobile Order Tracking",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659807,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659736,
+      "name": "Production TikTok Native Hierarchy",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659854,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659787,
+      "name": "Security Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659758,
+      "name": "AMASI AI management contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659902,
+      "name": "G47 Focused Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659882,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659754,
+      "name": "Review Completion Resumable",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659862,
+      "name": "Operational Stock Eligibility",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    },
+    {
+      "id": 52179659777,
+      "name": "Operational Balance Web",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "head_branch": "codex/amasi-executive-financial-view-20261228",
+      "event": "pull_request"
+    }
+  ],
+  "workflow_terminal_counts": {
+    "success": 21,
+    "skipped": 1
+  },
+  "required_checks_bound_to_actual_logs": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659964/job/161353828231",
+      "name": "Backend preflight",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release",
+      "run_id": 52179659964,
+      "job_id": 161353828231,
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ]
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659787/job/161353827450",
+      "name": "Frontend dependency and CSP checks",
+      "state": "SUCCESS",
+      "workflow": "Security Gate",
+      "run_id": 52179659787,
+      "job_id": 161353827450,
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ]
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659964/job/161353827979",
+      "name": "Frontend build",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release",
+      "run_id": 52179659964,
+      "job_id": 161353827979,
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ]
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659787/job/161353827694",
+      "name": "Backend security contracts",
+      "state": "SUCCESS",
+      "workflow": "Security Gate",
+      "run_id": 52179659787,
+      "job_id": 161353827694,
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ]
+    }
+  ],
+  "attempts_all_one": true,
+  "manual_CI_dispatch_or_rerun_invoked": false,
+  "jobs_total": 44,
+  "executed_jobs": 37,
+  "skipped_jobs": [
+    {
+      "job_id": 161353959312,
+      "run_id": 52179659785,
+      "name": "Publication backend and existing write guards",
+      "conclusion": "skipped"
+    },
+    {
+      "job_id": 161353959970,
+      "run_id": 52179659785,
+      "name": "Publication frontend and existing media flow",
+      "conclusion": "skipped"
+    },
+    {
+      "job_id": 161353829402,
+      "run_id": 52179659853,
+      "name": "reviewed-candidate",
+      "conclusion": "skipped"
+    },
+    {
+      "job_id": 161353969117,
+      "run_id": 52179659769,
+      "name": "Frontend Snapchat settings tests and build",
+      "conclusion": "skipped"
+    },
+    {
+      "job_id": 161353969633,
+      "run_id": 52179659769,
+      "name": "Backend settings and zero-write regressions",
+      "conclusion": "skipped"
+    },
+    {
+      "job_id": 161354314256,
+      "run_id": 52179659964,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "conclusion": "skipped"
+    },
+    {
+      "job_id": 161354725332,
+      "run_id": 52179659964,
+      "name": "Emergent manual redeploy required",
+      "conclusion": "skipped"
+    }
+  ],
+  "checkout_binding_counts": {
+    "WHOLE_TREE_EQUIVALENT_PR_MERGE": 19,
+    "SOURCE50B": 18
+  },
+  "actual_checkout_records": [
+    {
+      "job_id": 161353827416,
+      "run_id": 52179659785,
+      "name": "scope",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 488701,
+      "log_sha256": "ea92dbf3e9f7a4e05820ff51f9fee4f702006fddaaa4bab9d79a1cecd437eb44",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353826944,
+      "run_id": 52179659748,
+      "name": "backend-unit",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 21395,
+      "log_sha256": "881c8c54bbd66f47a4d2aaea5046963b4df8af71970beffc16f9e0f070fdc508",
+      "test_summary_lines": [
+        "2026-12-27T22:15:22.9167102Z 168 passed in 4.79s"
+      ]
+    },
+    {
+      "job_id": 161353827685,
+      "run_id": 52179659769,
+      "name": "Fail-closed settings and multi-account scope guard",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 516016,
+      "log_sha256": "17d77d76c8ca6d0b22cb38b5973195e455fe570b42e12b134c5de67de82166d1",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353827581,
+      "run_id": 52179659845,
+      "name": "offline",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 154759,
+      "log_sha256": "20b64633429997baeafb74473cf52faf5cecf4c62a9778e80a60cf964cbe82c8",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353827032,
+      "run_id": 52179659751,
+      "name": "backend-contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 1261591,
+      "log_sha256": "02008a28dfb2173908f32b86f1419c204460724a681e6315fadc44a869fbfe50",
+      "test_summary_lines": [
+        "2026-12-27T22:16:08.3585931Z 167 passed in 14.63s"
+      ]
+    },
+    {
+      "job_id": 161353827227,
+      "run_id": 52179659751,
+      "name": "frontend-manual-spend",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 25551,
+      "log_sha256": "41b77db8a7ad076d7fca892b2ed84ed5d65e51d4edd32bda7061b1ea3d509c47",
+      "test_summary_lines": [
+        "2026-12-27T22:16:21.5962932Z Test Suites: 8 passed, 8 total",
+        "2026-12-27T22:16:21.5963958Z Tests:       285 passed, 285 total"
+      ]
+    },
+    {
+      "job_id": 161353827362,
+      "run_id": 52179659880,
+      "name": "frontend",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 27025,
+      "log_sha256": "f65e1f3ecd794088e661bda84da5c61a42bba3b59e58b7bd0879afadb48ec634",
+      "test_summary_lines": [
+        "2026-12-27T22:15:37.2157383Z Test Suites: 7 passed, 7 total",
+        "2026-12-27T22:15:37.2157889Z Tests:       137 passed, 137 total"
+      ]
+    },
+    {
+      "job_id": 161353827885,
+      "run_id": 52179659880,
+      "name": "backend",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 41840,
+      "log_sha256": "058c84b95673cd20410eb82a5c4704c2aae4d19f8c604b17ff330352fd96b358",
+      "test_summary_lines": [
+        "2026-12-27T22:16:10.9901734Z 481 passed, 29 skipped, 6 warnings in 11.88s"
+      ]
+    },
+    {
+      "job_id": 161353827213,
+      "run_id": 52179659794,
+      "name": "google-read-write-boundary",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 3074894,
+      "log_sha256": "0f60d224202fa1e789b97cee4017cb1caca23d7bb69d6056f009e6cef379c306",
+      "test_summary_lines": [
+        "2026-12-27T22:15:59.0480042Z 226 passed in 20.72s"
+      ]
+    },
+    {
+      "job_id": 161353827505,
+      "run_id": 52179659794,
+      "name": "read-only-boundary",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 28314,
+      "log_sha256": "bf732f30a9815e693099308bab5eea9f134d94e93e478182a58d8732dbd9b282",
+      "test_summary_lines": [
+        "2026-12-27T22:15:26.9268893Z 38 passed in 0.88s"
+      ]
+    },
+    {
+      "job_id": 161353827516,
+      "run_id": 52179659794,
+      "name": "products-boundary",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 33510,
+      "log_sha256": "ddfdf34f1d7d2d20e457792bda93b5f8f025f5a52050f93513f15b9179c48288",
+      "test_summary_lines": [
+        "2026-12-27T22:17:11.0139030Z 334 passed in 6.60s"
+      ]
+    },
+    {
+      "job_id": 161353827979,
+      "run_id": 52179659964,
+      "name": "Frontend build",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 895014,
+      "log_sha256": "2b8267e9ed976c15d0ebcc2a8c7d5ae687507ecda6d7d50ad6981ff321fff640",
+      "test_summary_lines": [
+        "2026-12-27T22:15:42.4464392Z # pass 57",
+        "2026-12-27T22:15:42.4464710Z # fail 0",
+        "2026-12-27T22:15:42.4465394Z # skipped 0"
+      ]
+    },
+    {
+      "job_id": 161353828231,
+      "run_id": 52179659964,
+      "name": "Backend preflight",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 16797,
+      "log_sha256": "b48eff8f31ffda27853288994d34f93aa984e74eef7055e63f9e1b3d3175db08",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353828285,
+      "run_id": 52179659964,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 20205,
+      "log_sha256": "4da8f8a8c2071d0ebcc5a8f3c2854a141d553ba5aa81e3986a0eefd024e873bb",
+      "test_summary_lines": [
+        "2026-12-27T22:17:11.9661812Z # pass 10",
+        "2026-12-27T22:17:11.9662134Z # fail 0",
+        "2026-12-27T22:17:11.9685753Z # skipped 0"
+      ]
+    },
+    {
+      "job_id": 161353828355,
+      "run_id": 52179659964,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 17961,
+      "log_sha256": "d64f0e9bb8f3ca5d7ae7a46426886910feb17362635e1d92206075549065a1f8",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353827208,
+      "run_id": 52179659814,
+      "name": "credential-cas",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 43010,
+      "log_sha256": "d79421acfba097c9bbc510170805e96a3af4390fd3c4e155c09d6aee9a868f0a",
+      "test_summary_lines": [
+        "2026-12-27T22:16:23.2149096Z 69 passed in 5.62s",
+        "2026-12-27T22:16:39.6508267Z 93 passed in 15.55s"
+      ]
+    },
+    {
+      "job_id": 161353827291,
+      "run_id": 52179659789,
+      "name": "delivery-catalog-contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 20007,
+      "log_sha256": "01d616e94f731290088783283f32df113c32de2392681ec8d7a94a7e29365976",
+      "test_summary_lines": [
+        "2026-12-27T22:16:42.1105295Z 96 passed, 30 skipped, 1 warning in 2.09s"
+      ]
+    },
+    {
+      "job_id": 161353826945,
+      "run_id": 52179659750,
+      "name": "real-mongo-tracking",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 44277,
+      "log_sha256": "8005df76e7f53e86ae403c303fdca686ddd36929b1716ba79d7c6a206f7837fc",
+      "test_summary_lines": [
+        "2026-12-27T22:16:53.0516959Z 369 passed, 1 warning, 78 subtests passed in 79.47s (0:01:19)"
+      ]
+    },
+    {
+      "job_id": 161353827268,
+      "run_id": 52179659807,
+      "name": "backend-contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 502425,
+      "log_sha256": "979665ba3f152f64a35a782e3739e62c6dbd624c24fc9b09a5e83f411ca540f1",
+      "test_summary_lines": [
+        "2026-12-27T22:16:53.5785575Z 694 passed, 30 skipped, 5 warnings, 48 subtests passed in 24.94s"
+      ]
+    },
+    {
+      "job_id": 161353827536,
+      "run_id": 52179659807,
+      "name": "frontend-test-and-build",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 78621,
+      "log_sha256": "ab9206dc7583f054b110901c49a091c00c94334d521bdeaed45932c580190e2c",
+      "test_summary_lines": [
+        "2026-12-27T22:17:45.1826962Z Test Suites: 19 passed, 19 total",
+        "2026-12-27T22:17:45.1827369Z Tests:       786 passed, 786 total"
+      ]
+    },
+    {
+      "job_id": 161353826899,
+      "run_id": 52179659736,
+      "name": "native-workspace-contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 75497,
+      "log_sha256": "b075dc49b6e52001f13b878c03efd2e2077c8a8443501aed276482c663df3b8c",
+      "test_summary_lines": [
+        "2026-12-27T22:16:01.8271699Z Test Suites: 27 passed, 27 total",
+        "2026-12-27T22:16:01.8272266Z Tests:       169 passed, 169 total"
+      ]
+    },
+    {
+      "job_id": 161353827175,
+      "run_id": 52179659736,
+      "name": "native-reporting-contract",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 10263471,
+      "log_sha256": "1eb3d7c98a45c0582f01b2c76034df34684d1cbec9ba523674739c307a8395b3",
+      "test_summary_lines": [
+        "2026-12-27T22:18:13.2545625Z 927 passed, 3 warnings in 62.34s (0:01:02)"
+      ]
+    },
+    {
+      "job_id": 161353827329,
+      "run_id": 52179659854,
+      "name": "isolated-real-mongo",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 589582,
+      "log_sha256": "ab7d39560546ef420ac84ec422c9bbf1f7824efe90446428f4c84bd272d332a2",
+      "test_summary_lines": [
+        "2026-12-27T22:18:03.2868719Z 351 passed, 6 warnings in 78.76s (0:01:18)",
+        "2026-12-27T22:18:38.8841000Z 113 passed, 10 subtests passed in 33.84s"
+      ]
+    },
+    {
+      "job_id": 161353827642,
+      "run_id": 52179659854,
+      "name": "manual-job-ui",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 24544,
+      "log_sha256": "d426c07c0fa0905e24380ecc69603b8884b99d972ff5dc3b3a843143b72393db",
+      "test_summary_lines": [
+        "2026-12-27T22:17:18.1632318Z Test Suites: 5 passed, 5 total",
+        "2026-12-27T22:17:18.1632720Z Tests:       109 passed, 109 total"
+      ]
+    },
+    {
+      "job_id": 161353827450,
+      "run_id": 52179659787,
+      "name": "Frontend dependency and CSP checks",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 872508,
+      "log_sha256": "4580e2bbf0401d5ae59b7bfdec1775c7132b9d3d41a52430322a6e4caf12e376",
+      "test_summary_lines": [
+        "2026-12-27T22:15:41.2010545Z # pass 210",
+        "2026-12-27T22:15:41.2010835Z # fail 0",
+        "2026-12-27T22:15:41.2011547Z # skipped 0",
+        "2026-12-27T22:18:53.5812824Z Test Suites: 515 passed, 515 total",
+        "2026-12-27T22:18:53.5813390Z Tests:       6002 passed, 6002 total"
+      ]
+    },
+    {
+      "job_id": 161353827694,
+      "run_id": 52179659787,
+      "name": "Backend security contracts",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 110757,
+      "log_sha256": "1913cc035c15f892f4d18b91b09011bab9410e616833cfbace06e11ccacb5a22",
+      "test_summary_lines": [
+        "2026-12-27T22:16:16.9433250Z 88 passed, 1 deselected, 6 warnings in 8.50s",
+        "2026-12-27T22:16:23.6962855Z 83 passed, 1 warning in 4.45s",
+        "2026-12-27T22:16:42.4384237Z 216 passed, 214 warnings, 29 subtests passed in 18.04s",
+        "2026-12-27T22:16:45.5128202Z 57 passed, 104 skipped in 2.41s"
+      ]
+    },
+    {
+      "job_id": 161353827122,
+      "run_id": 52179659758,
+      "name": "native-contracts",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 61814,
+      "log_sha256": "3ac95174e75359fa21204831889809050567b13776d4dc70f5f28b34aa1e2058",
+      "test_summary_lines": [
+        "2026-12-27T22:21:59.3730785Z 1286 passed, 5 warnings in 293.02s (0:04:53)",
+        "2026-12-27T22:22:00.8580175Z 33 passed in 0.56s",
+        "2026-12-27T22:22:05.5685980Z 20 passed in 4.31s",
+        "2026-12-27T22:22:18.8500139Z 93 passed in 12.70s"
+      ]
+    },
+    {
+      "job_id": 161353828036,
+      "run_id": 52179659902,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 91361,
+      "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96",
+      "test_summary_lines": [
+        "2026-12-27T22:16:54.8492939Z 291 passed, 2 warnings, 98 subtests passed in 36.05s",
+        "2026-12-27T22:19:09.9359507Z 359 passed, 5 warnings, 127 subtests passed in 128.96s (0:02:08)",
+        "2026-12-27T22:19:33.1691568Z 68 passed in 18.30s",
+        "2026-12-27T22:20:24.2267282Z 120 passed, 74 warnings in 49.72s",
+        "2026-12-27T22:20:50.1435907Z 436 passed, 7 warnings in 21.71s"
+      ]
+    },
+    {
+      "job_id": 161353828345,
+      "run_id": 52179659902,
+      "name": "G47 purchase and receiving UI tests and build",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 86102,
+      "log_sha256": "a709dd034bbf1b4b66e5b2aef0669bf34153f78d8f829c6fd526e6a0cbbd008b",
+      "test_summary_lines": [
+        "2026-12-27T22:17:34.4824125Z Test Suites: 18 passed, 18 total",
+        "2026-12-27T22:17:34.4824625Z Tests:       241 passed, 241 total",
+        "2026-12-27T22:17:34.8081806Z G47 UI: 241 passed, zero skips",
+        "2026-12-27T22:17:50.2310981Z Test Suites: 22 passed, 22 total",
+        "2026-12-27T22:17:50.2311441Z Tests:       337 passed, 337 total"
+      ]
+    },
+    {
+      "job_id": 161353827883,
+      "run_id": 52179659882,
+      "name": "CodeQL (javascript-typescript)",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 791689,
+      "log_sha256": "f85e43f2d20d5bc061d9887b2c53e49120addb271e7df8946ed2a1a790e8b7e3",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353828167,
+      "run_id": 52179659882,
+      "name": "CodeQL (python)",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+      ],
+      "binding": "WHOLE_TREE_EQUIVALENT_PR_MERGE",
+      "log_bytes": 937785,
+      "log_sha256": "d85caf5663a274987a5cff755587f7d79a4f44295fcbc25babec69731abb8183",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353827494,
+      "run_id": 52179659754,
+      "name": "real-mongo-review",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 80530,
+      "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31",
+      "test_summary_lines": [
+        "2026-12-27T22:16:07.8839621Z 70 passed in 22.54s",
+        "2026-12-27T22:16:39.7249796Z 35 passed, 35 subtests passed in 29.66s",
+        "2026-12-27T22:17:13.0893207Z 356 passed, 5 warnings, 59 subtests passed in 31.52s",
+        "2026-12-27T22:23:37.1134848Z 1082 passed, 1 warning, 596 subtests passed in 380.81s (0:06:20)",
+        "2026-12-27T22:25:01.9618576Z 139 passed, 38 subtests passed in 81.11s (0:01:21)",
+        "2026-12-27T22:25:05.6163399Z 1 passed in 1.84s"
+      ]
+    },
+    {
+      "job_id": 161353827871,
+      "run_id": 52179659862,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 65323,
+      "log_sha256": "33818a9c352e896af8b2923e9be934dd8306ce61a6d7b740892672e595e29a60",
+      "test_summary_lines": [
+        "2026-12-27T22:31:43.3933818Z 7794 passed, 9 warnings, 97 subtests passed in 849.49s (0:14:09)"
+      ]
+    },
+    {
+      "job_id": 161353827435,
+      "run_id": 52179659777,
+      "name": "Canonical worker excludes operational balance jobs",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 109340,
+      "log_sha256": "967162906852f8dbbdcdf2270b42c123d99ec0d097f1d6f7447af2799d3df2a9",
+      "test_summary_lines": [
+        "2026-12-27T22:17:44.6171109Z 4 passed in 26.37s"
+      ]
+    },
+    {
+      "job_id": 161353827794,
+      "run_id": 52179659777,
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 100075,
+      "log_sha256": "4a083924869df40834933ea458259087ad508d0b8b7f4ce81b740ef7f759f19c",
+      "test_summary_lines": []
+    },
+    {
+      "job_id": 161353827820,
+      "run_id": 52179659777,
+      "name": "Operational Balance Backend",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 108127,
+      "log_sha256": "2c9bdeb5e5a64a19b8fec7519c901ae0efab6b8064293d0bfd9c9bed43fa4e03",
+      "test_summary_lines": [
+        "2026-12-27T22:32:21.5162188Z 9641 passed, 13 warnings, 151 subtests passed in 1005.29s (0:16:45)",
+        "2026-12-27T22:33:18.7488618Z 115 passed, 5 warnings in 54.50s",
+        "2026-12-27T22:33:20.0763238Z 16 passed, 18 subtests passed in 0.39s"
+      ]
+    },
+    {
+      "job_id": 161353827838,
+      "run_id": 52179659777,
+      "name": "Operational Balance Frontend",
+      "conclusion": "success",
+      "metadata_head": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "actual_checkout_IDs": [
+        "50b116bceb435efd3903dae2b2359ed262599ff4"
+      ],
+      "binding": "SOURCE50B",
+      "log_bytes": 47308,
+      "log_sha256": "16124b364f458cfe2929bd75c02656b22761581a1f4c88611eac7748a84f20ae",
+      "test_summary_lines": [
+        "2026-12-27T22:16:33.3122403Z Test Suites: 126 passed, 126 total",
+        "2026-12-27T22:16:33.3122873Z Tests:       2016 passed, 2016 total"
+      ]
+    }
+  ],
+  "artifact_count": 18,
+  "artifact_records": [
+    {
+      "artifact_id": 18003697437,
+      "name_original": "qoyod-payment-freshness-log",
+      "producer_run_id": 52179659748,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 595,
+      "sha256": "2f20718c92b641a33fae8235ea5244d246cbbf918c03b7c3e3ddcbf64afb6b56",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18002494119,
+      "name_original": "release-v5-reviewed-intent-candidate",
+      "producer_run_id": 52179659964,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 510375,
+      "sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003932548,
+      "name_original": "background-workers-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659854,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 13466,
+      "sha256": "41be0898ab6179a32bcf9c1080331e6791996a715738c5dba5c0f31a128fd9c3",
+      "server_digest_present_and_exact": true,
+      "members": 5,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "salla-tests.xml",
+          "sha256": "2d79524b3e7e845dbdc159f77cbd491224665472fe301d5feb5a14bce3f633ee",
+          "cases": 113,
+          "passed": 113,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "tests.xml",
+          "sha256": "dacbc611b43ea87c1c4f1051490f3cd5481df2493cfac7f9cb21a3b5ca7a6de9",
+          "cases": 351,
+          "passed": 351,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18004402153,
+      "name_original": "amasi-ai-native-contracts",
+      "producer_run_id": 52179659758,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 28605,
+      "sha256": "0dfdfdb1e1245fe4a3568883e04f5e54d2c8b9812a3e65b019f2aabb9bb2ac4c",
+      "server_digest_present_and_exact": true,
+      "members": 4,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "amasi-fee-contracts.xml",
+          "sha256": "d7469bd9b632d8465e3d8bd9771f70c2c41ffa344a9aac80cb36dc4d4a159a7f",
+          "cases": 33,
+          "passed": 33,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "amasi-ai-contracts.xml",
+          "sha256": "a2f7bfc3fc6f64af19eebd430bf1021e7ce04a4a1871b4d74e24b2bbe905e041",
+          "cases": 1286,
+          "passed": 1286,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "amasi-owner-navigation.xml",
+          "sha256": "8b6995a58effc79f1296ee9ca8225b5f5c297f824a055bd7ae2c5c0f5e6ec92c",
+          "cases": 20,
+          "passed": 20,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "amasi-native-inventory.xml",
+          "sha256": "e174fec01c2f46fcbcd6eb1cd04e89c9acf1dbdd3d7967381df6693d0f6e30ef",
+          "cases": 93,
+          "passed": 93,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18004081991,
+      "name_original": "salla-products-projection-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659902,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 6747,
+      "sha256": "0902abf670f2b56adce29bf5cd8800025457026e304b76020536967746a5d3ea",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "salla-products-projection.xml",
+          "sha256": "c8533f240de809a8139d1e00839c92492241903581ee68645de86e6f53f90909",
+          "cases": 291,
+          "passed": 291,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003882068,
+      "name_original": "g47-order-cost-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659902,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 9926,
+      "sha256": "9e685880597e7d1c04ec5138b90ecf634d9ded35d4cd0e6687c11cca3621aa6f",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "g47-order-cost.xml",
+          "sha256": "e823aa73483d9c98d570334ec0b9c1c9bb6f9b100b7b6f48dc64b114fea9c29f",
+          "cases": 436,
+          "passed": 436,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003183586,
+      "name_original": "native-inventory-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659902,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 2168,
+      "sha256": "bed8a24e242c535899781263d6370b5a99df6ade36e845f663a5324188441ce2",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "native-inventory.xml",
+          "sha256": "4a258e475757f8ee06424b26fa76edca9d6e29499f7c60bae19d1b0178af7b14",
+          "cases": 68,
+          "passed": 68,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003133473,
+      "name_original": "g47-frontend-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659902,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 8288,
+      "sha256": "6710da7c9b754e321e10de58cf2d3111d37a0688e57ad9f05dda843c9db9a0ef",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003073733,
+      "name_original": "supplier-bundle-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659902,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 2376,
+      "sha256": "c5ce6f0769fd7102a30167bf645f5243f3e7e4f08044cfc870e614bf54de2778",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "supplier-bundle.xml",
+          "sha256": "679663488dd87f2963932d16926436cbae6cdf6a769b64b077d71e3ccc9d3a77",
+          "cases": 120,
+          "passed": 120,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003058758,
+      "name_original": "g47-backend-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659902,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 8605,
+      "sha256": "9313e72bc4be995f3295d06b80d38c56932562443e15b268a3d249b36f91ce37",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "g47-backend.xml",
+          "sha256": "016a2bfdf744a261590bfd5c7c130f6510959e073dc8b57d97f9446288ed9372",
+          "cases": 359,
+          "passed": 359,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003194200,
+      "name_original": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659754,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 34364,
+      "sha256": "f4b11ad4b0d4b3bf60db87ef1f85ed73d166ab5f16623ec018d5327ceca29912",
+      "server_digest_present_and_exact": true,
+      "members": 5,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "review-completion.xml",
+          "sha256": "c0f6a75a92c36887fd26d3dd1afda2f0474e402ae5a3e7cb701b96a437b3c5f9",
+          "cases": 1082,
+          "passed": 1082,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "source-snapshot.xml",
+          "sha256": "a2c6b2575c195cd2b1c19bfaabb29cd10adde14ce75cf946e167579af4c24e9f",
+          "cases": 139,
+          "passed": 139,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "review-acceptance-guard.xml",
+          "sha256": "780ca0a8ea73e061ad583d91c04874d787f4a52086df71db1c1ce57b16d06da8",
+          "cases": 1,
+          "passed": 1,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "android-operations.xml",
+          "sha256": "6a666ddd83f3ed131b660ecb9824d22369109ae62ed438c352448ff9a58f2a3d",
+          "cases": 356,
+          "passed": 356,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "preparation-refresh-recovery.xml",
+          "sha256": "34cb477f038964a0ec43b0b1b4b9affe5b53b891683603c83536ec3a7b4d72fa",
+          "cases": 35,
+          "passed": 35,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18004428102,
+      "name_original": "eligibility-backend-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "producer_run_id": 52179659862,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 132066,
+      "sha256": "0d512198122f5c2f1cfcb642b3c528c9c56ba86eaace78956fd995d08c03a9b7",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "eligibility-backend.xml",
+          "sha256": "4ddaf9b464fdcda3fd87a7088c42c722ff44628e48992fa80d135152618ec121",
+          "cases": 7794,
+          "passed": 7794,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18004916303,
+      "name_original": "operational-backend-results",
+      "producer_run_id": 52179659777,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 176070,
+      "sha256": "4b77070de98f0aca9712e96710bfd07c620ecc12c4b2d9ff0e1f534b3e7dbbbb",
+      "server_digest_present_and_exact": true,
+      "members": 6,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "operational-backend.xml",
+          "sha256": "42424331600b35fc2bfd4b58d0ba8388c9476cbd11e45b7b63a42b108f320666",
+          "cases": 9641,
+          "passed": 9641,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        },
+        {
+          "path": "operational-demand-read.xml",
+          "sha256": "d0c09b9a3934eab52b1949d8a40c5562d2efe47109a84286dd3fce3bf7d8cfb4",
+          "cases": 115,
+          "passed": 115,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18004591253,
+      "name_original": "operational-balances-browser-results",
+      "producer_run_id": 52179659777,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 752699,
+      "sha256": "98584599282509c9e8927415a547de463d953c752ddbac4eb32a8f44d10256db",
+      "server_digest_present_and_exact": true,
+      "members": 12,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18004022540,
+      "name_original": "simple-balances-browser-results",
+      "producer_run_id": 52179659777,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 1201136,
+      "sha256": "292d1c7513ba98f898ab7bc8496ffa46ae4e49c3801d6d7daffd89fa6ca3a561",
+      "server_digest_present_and_exact": true,
+      "members": 16,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003499042,
+      "name_original": "inventory-purchase-browser-results",
+      "producer_run_id": 52179659777,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 1303449,
+      "sha256": "1c41e610deb44b8c89b328b692b41b00aedefd24a7bcb10c553de181eb432ac3",
+      "server_digest_present_and_exact": true,
+      "members": 12,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003462792,
+      "name_original": "operational-frontend-results",
+      "producer_run_id": 52179659777,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 64796,
+      "sha256": "848cd2c1b3fd522013a9671be02e8b88447f266bb4eb93198ec62e91ec3fba3c",
+      "server_digest_present_and_exact": true,
+      "members": 1,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    },
+    {
+      "artifact_id": 18003038700,
+      "name_original": "operational-worker-results",
+      "producer_run_id": 52179659777,
+      "producer_head_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "bytes": 745,
+      "sha256": "96101b6291905b4e209a3d9c2a30a433dacae887e8676cbcb90edd79a954b8c3",
+      "server_digest_present_and_exact": true,
+      "members": 2,
+      "ZIP_CRC_and_all_member_lengths_hashes_OK": true,
+      "original_JUnit_testcase_element_counts": [
+        {
+          "path": "operational-worker.xml",
+          "sha256": "2ee9c36157f4c4f2af5ca18b5bc94b67ebbc0bc1fe923f3f8f37dc75886065a6",
+          "cases": 4,
+          "passed": 4,
+          "failures": [],
+          "errors": [],
+          "skipped": []
+        }
+      ],
+      "acceptance_role": "INPUT_ONLY_CI_EVIDENCE_NO_AB_HOSTB_PUBLICATION_ACCEPTANCE"
+    }
+  ],
+  "JUnit_denominator_custody": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "scope": "Independent static parse of exact original CI artifacts/logs only; no tests executed",
+    "artifact_count_at_read": 18,
+    "per_original_JUnit": [
+      {
+        "artifact": 18003932548,
+        "producer_run": 52179659854,
+        "name": "background-workers-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "salla-tests.xml",
+        "raw_member_sha256": "2d79524b3e7e845dbdc159f77cbd491224665472fe301d5feb5a14bce3f633ee",
+        "regular_testcase_counts": {
+          "tests": 113,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 113,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 123,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 10,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827329,
+                "summary_exact": "2026-12-27T22:18:38.8841000Z 113 passed, 10 subtests passed in 33.84s",
+                "log_sha256": "ab7d39560546ef420ac84ec422c9bbf1f7824efe90446428f4c84bd272d332a2"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003932548,
+        "producer_run": 52179659854,
+        "name": "background-workers-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "tests.xml",
+        "raw_member_sha256": "dacbc611b43ea87c1c4f1051490f3cd5481df2493cfac7f9cb21a3b5ca7a6de9",
+        "regular_testcase_counts": {
+          "tests": 351,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 351,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 351,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004402153,
+        "producer_run": 52179659758,
+        "name": "amasi-ai-native-contracts",
+        "member": "amasi-fee-contracts.xml",
+        "raw_member_sha256": "d7469bd9b632d8465e3d8bd9771f70c2c41ffa344a9aac80cb36dc4d4a159a7f",
+        "regular_testcase_counts": {
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 33,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 33,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004402153,
+        "producer_run": 52179659758,
+        "name": "amasi-ai-native-contracts",
+        "member": "amasi-ai-contracts.xml",
+        "raw_member_sha256": "a2f7bfc3fc6f64af19eebd430bf1021e7ce04a4a1871b4d74e24b2bbe905e041",
+        "regular_testcase_counts": {
+          "tests": 1286,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 1286,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 1286,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {
+          "test_mezan_mcp_ai_executive": {
+            "cases": 45,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "test_amasi_ai_scope_profile": {
+            "cases": 65,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "test_mezan_ai_team_plans": {
+            "cases": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "test_mezan_mcp_ai_team": {
+            "cases": 57,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "test_mezan_mcp_ads_decision_marketing": {
+            "cases": 41,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        },
+        "optional_view_cases": [
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_descriptor_is_executive_only",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_public_native_null_sections_and_links",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved[row_budget]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved[byte_budget]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[unknown]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[None]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[True]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[0]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[value5]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[value6]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_ads_decision_dashboard]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_business_profitability]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_campaign_profitability]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_inventory_availability]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_product_profitability]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_order_profitability]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_ads_budget_monitor]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_has_no_detail_or_campaign_probe_reads",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged[mandatory_rows]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged[mandatory_bytes]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[disabled_owner]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[missing_scope]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[wrong_subject]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_final_fences_discard_result[owner_revocation]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_final_fences_discard_result[release_change]",
+            "result": "passed"
+          },
+          {
+            "classname": "backend.tests.test_mezan_mcp_ai_executive",
+            "name": "test_optional_financial_view_comparison_outside_month_and_exact_detail_dates",
+            "result": "passed"
+          }
+        ]
+      },
+      {
+        "artifact": 18004402153,
+        "producer_run": 52179659758,
+        "name": "amasi-ai-native-contracts",
+        "member": "amasi-owner-navigation.xml",
+        "raw_member_sha256": "8b6995a58effc79f1296ee9ca8225b5f5c297f824a055bd7ae2c5c0f5e6ec92c",
+        "regular_testcase_counts": {
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 20,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 20,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004402153,
+        "producer_run": 52179659758,
+        "name": "amasi-ai-native-contracts",
+        "member": "amasi-native-inventory.xml",
+        "raw_member_sha256": "e174fec01c2f46fcbcd6eb1cd04e89c9acf1dbdd3d7967381df6693d0f6e30ef",
+        "regular_testcase_counts": {
+          "tests": 93,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 93,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 93,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004081991,
+        "producer_run": 52179659902,
+        "name": "salla-products-projection-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "salla-products-projection.xml",
+        "raw_member_sha256": "c8533f240de809a8139d1e00839c92492241903581ee68645de86e6f53f90909",
+        "regular_testcase_counts": {
+          "tests": 291,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 291,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 389,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 98,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353828036,
+                "summary_exact": "2026-12-27T22:16:54.8492939Z 291 passed, 2 warnings, 98 subtests passed in 36.05s",
+                "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003882068,
+        "producer_run": 52179659902,
+        "name": "g47-order-cost-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "g47-order-cost.xml",
+        "raw_member_sha256": "e823aa73483d9c98d570334ec0b9c1c9bb6f9b100b7b6f48dc64b114fea9c29f",
+        "regular_testcase_counts": {
+          "tests": 436,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 436,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 436,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003183586,
+        "producer_run": 52179659902,
+        "name": "native-inventory-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "native-inventory.xml",
+        "raw_member_sha256": "4a258e475757f8ee06424b26fa76edca9d6e29499f7c60bae19d1b0178af7b14",
+        "regular_testcase_counts": {
+          "tests": 68,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 68,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 68,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003073733,
+        "producer_run": 52179659902,
+        "name": "supplier-bundle-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "supplier-bundle.xml",
+        "raw_member_sha256": "679663488dd87f2963932d16926436cbae6cdf6a769b64b077d71e3ccc9d3a77",
+        "regular_testcase_counts": {
+          "tests": 120,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 120,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 120,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003058758,
+        "producer_run": 52179659902,
+        "name": "g47-backend-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "g47-backend.xml",
+        "raw_member_sha256": "016a2bfdf744a261590bfd5c7c130f6510959e073dc8b57d97f9446288ed9372",
+        "regular_testcase_counts": {
+          "tests": 359,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 359,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 486,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 127,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353828036,
+                "summary_exact": "2026-12-27T22:19:09.9359507Z 359 passed, 5 warnings, 127 subtests passed in 128.96s (0:02:08)",
+                "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003194200,
+        "producer_run": 52179659754,
+        "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "review-completion.xml",
+        "raw_member_sha256": "c0f6a75a92c36887fd26d3dd1afda2f0474e402ae5a3e7cb701b96a437b3c5f9",
+        "regular_testcase_counts": {
+          "tests": 1082,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 1082,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 1678,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 596,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827494,
+                "summary_exact": "2026-12-27T22:23:37.1134848Z 1082 passed, 1 warning, 596 subtests passed in 380.81s (0:06:20)",
+                "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003194200,
+        "producer_run": 52179659754,
+        "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "source-snapshot.xml",
+        "raw_member_sha256": "a2c6b2575c195cd2b1c19bfaabb29cd10adde14ce75cf946e167579af4c24e9f",
+        "regular_testcase_counts": {
+          "tests": 139,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 139,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 177,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 38,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827494,
+                "summary_exact": "2026-12-27T22:25:01.9618576Z 139 passed, 38 subtests passed in 81.11s (0:01:21)",
+                "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003194200,
+        "producer_run": 52179659754,
+        "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "review-acceptance-guard.xml",
+        "raw_member_sha256": "780ca0a8ea73e061ad583d91c04874d787f4a52086df71db1c1ce57b16d06da8",
+        "regular_testcase_counts": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003194200,
+        "producer_run": 52179659754,
+        "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "android-operations.xml",
+        "raw_member_sha256": "6a666ddd83f3ed131b660ecb9824d22369109ae62ed438c352448ff9a58f2a3d",
+        "regular_testcase_counts": {
+          "tests": 356,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 356,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 415,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 59,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827494,
+                "summary_exact": "2026-12-27T22:17:13.0893207Z 356 passed, 5 warnings, 59 subtests passed in 31.52s",
+                "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003194200,
+        "producer_run": 52179659754,
+        "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "preparation-refresh-recovery.xml",
+        "raw_member_sha256": "34cb477f038964a0ec43b0b1b4b9affe5b53b891683603c83536ec3a7b4d72fa",
+        "regular_testcase_counts": {
+          "tests": 35,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 35,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 70,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 35,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827494,
+                "summary_exact": "2026-12-27T22:16:39.7249796Z 35 passed, 35 subtests passed in 29.66s",
+                "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004428102,
+        "producer_run": 52179659862,
+        "name": "eligibility-backend-50b116bceb435efd3903dae2b2359ed262599ff4",
+        "member": "eligibility-backend.xml",
+        "raw_member_sha256": "4ddaf9b464fdcda3fd87a7088c42c722ff44628e48992fa80d135152618ec121",
+        "regular_testcase_counts": {
+          "tests": 7794,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 7794,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 7891,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 97,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827871,
+                "summary_exact": "2026-12-27T22:31:43.3933818Z 7794 passed, 9 warnings, 97 subtests passed in 849.49s (0:14:09)",
+                "log_sha256": "33818a9c352e896af8b2923e9be934dd8306ce61a6d7b740892672e595e29a60"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004916303,
+        "producer_run": 52179659777,
+        "name": "operational-backend-results",
+        "member": "operational-backend.xml",
+        "raw_member_sha256": "42424331600b35fc2bfd4b58d0ba8388c9476cbd11e45b7b63a42b108f320666",
+        "regular_testcase_counts": {
+          "tests": 9641,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 9641,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 9792,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 151,
+            "subtest_log_proof": [
+              {
+                "job_id": 161353827820,
+                "summary_exact": "2026-12-27T22:32:21.5162188Z 9641 passed, 13 warnings, 151 subtests passed in 1005.29s (0:16:45)",
+                "log_sha256": "2c9bdeb5e5a64a19b8fec7519c901ae0efab6b8064293d0bfd9c9bed43fa4e03"
+              }
+            ]
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18004916303,
+        "producer_run": 52179659777,
+        "name": "operational-backend-results",
+        "member": "operational-demand-read.xml",
+        "raw_member_sha256": "d0c09b9a3934eab52b1949d8a40c5562d2efe47109a84286dd3fce3bf7d8cfb4",
+        "regular_testcase_counts": {
+          "tests": 115,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 115,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 115,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      },
+      {
+        "artifact": 18003038700,
+        "producer_run": 52179659777,
+        "name": "operational-worker-results",
+        "member": "operational-worker.xml",
+        "raw_member_sha256": "2ee9c36157f4c4f2af5ca18b5bc94b67ebbc0bc1fe923f3f8f37dc75886065a6",
+        "regular_testcase_counts": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "suites": [
+          {
+            "regular_testcase_elements": {
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "declared_testsuite": {
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "passing_subtests_in_header": 0,
+            "subtest_log_proof": []
+          }
+        ],
+        "affected_modules": {},
+        "optional_view_cases": []
+      }
+    ],
+    "subtest_reconciliations": [
+      {
+        "artifact": 18003932548,
+        "member": "salla-tests.xml",
+        "regular_testcase_elements": 113,
+        "passing_subtests": 10,
+        "declared_testsuite_total": 123,
+        "producer_run": 52179659854,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827329,
+            "summary_exact": "2026-12-27T22:18:38.8841000Z 113 passed, 10 subtests passed in 33.84s",
+            "log_sha256": "ab7d39560546ef420ac84ec422c9bbf1f7824efe90446428f4c84bd272d332a2"
+          }
+        ]
+      },
+      {
+        "artifact": 18004081991,
+        "member": "salla-products-projection.xml",
+        "regular_testcase_elements": 291,
+        "passing_subtests": 98,
+        "declared_testsuite_total": 389,
+        "producer_run": 52179659902,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353828036,
+            "summary_exact": "2026-12-27T22:16:54.8492939Z 291 passed, 2 warnings, 98 subtests passed in 36.05s",
+            "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+          }
+        ]
+      },
+      {
+        "artifact": 18003058758,
+        "member": "g47-backend.xml",
+        "regular_testcase_elements": 359,
+        "passing_subtests": 127,
+        "declared_testsuite_total": 486,
+        "producer_run": 52179659902,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353828036,
+            "summary_exact": "2026-12-27T22:19:09.9359507Z 359 passed, 5 warnings, 127 subtests passed in 128.96s (0:02:08)",
+            "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+          }
+        ]
+      },
+      {
+        "artifact": 18003194200,
+        "member": "review-completion.xml",
+        "regular_testcase_elements": 1082,
+        "passing_subtests": 596,
+        "declared_testsuite_total": 1678,
+        "producer_run": 52179659754,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827494,
+            "summary_exact": "2026-12-27T22:23:37.1134848Z 1082 passed, 1 warning, 596 subtests passed in 380.81s (0:06:20)",
+            "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+          }
+        ]
+      },
+      {
+        "artifact": 18003194200,
+        "member": "source-snapshot.xml",
+        "regular_testcase_elements": 139,
+        "passing_subtests": 38,
+        "declared_testsuite_total": 177,
+        "producer_run": 52179659754,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827494,
+            "summary_exact": "2026-12-27T22:25:01.9618576Z 139 passed, 38 subtests passed in 81.11s (0:01:21)",
+            "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+          }
+        ]
+      },
+      {
+        "artifact": 18003194200,
+        "member": "android-operations.xml",
+        "regular_testcase_elements": 356,
+        "passing_subtests": 59,
+        "declared_testsuite_total": 415,
+        "producer_run": 52179659754,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827494,
+            "summary_exact": "2026-12-27T22:17:13.0893207Z 356 passed, 5 warnings, 59 subtests passed in 31.52s",
+            "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+          }
+        ]
+      },
+      {
+        "artifact": 18003194200,
+        "member": "preparation-refresh-recovery.xml",
+        "regular_testcase_elements": 35,
+        "passing_subtests": 35,
+        "declared_testsuite_total": 70,
+        "producer_run": 52179659754,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827494,
+            "summary_exact": "2026-12-27T22:16:39.7249796Z 35 passed, 35 subtests passed in 29.66s",
+            "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+          }
+        ]
+      },
+      {
+        "artifact": 18004428102,
+        "member": "eligibility-backend.xml",
+        "regular_testcase_elements": 7794,
+        "passing_subtests": 97,
+        "declared_testsuite_total": 7891,
+        "producer_run": 52179659862,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827871,
+            "summary_exact": "2026-12-27T22:31:43.3933818Z 7794 passed, 9 warnings, 97 subtests passed in 849.49s (0:14:09)",
+            "log_sha256": "33818a9c352e896af8b2923e9be934dd8306ce61a6d7b740892672e595e29a60"
+          }
+        ]
+      },
+      {
+        "artifact": 18004916303,
+        "member": "operational-backend.xml",
+        "regular_testcase_elements": 9641,
+        "passing_subtests": 151,
+        "declared_testsuite_total": 9792,
+        "producer_run": 52179659777,
+        "same_producer_raw_log_proof": [
+          {
+            "job_id": 161353827820,
+            "summary_exact": "2026-12-27T22:32:21.5162188Z 9641 passed, 13 warnings, 151 subtests passed in 1005.29s (0:16:45)",
+            "log_sha256": "2c9bdeb5e5a64a19b8fec7519c901ae0efab6b8064293d0bfd9c9bed43fa4e03"
+          }
+        ]
+      }
+    ],
+    "all_headers_reconciled_to_actual_cases_plus_passing_subtests": true,
+    "do_not_sum_overlapping_cohorts": true,
+    "original_first_parser_error_preserved": "AUDIT_JUNIT_50B.py exit1 required header tests==case count. Diagnostic found7original headers count passing unittest subTests as additional tests. Same original producer raw logs prove each difference; no raw artifact or CI run changed."
+  },
+  "AMASI_original_run": 52179659758,
+  "AMASI_original_job": 161353827122,
+  "AMASI_original_artifact": 18004402153,
+  "AMASI_primary_cohort_regular_testcases": 1286,
+  "affected_executive_regular_cases": 45,
+  "affected_scope_profile_regular_cases": 65,
+  "affected_failures_errors_skips": 0,
+  "Readiness_original_run": 52179659964,
+  "Readiness_original_artifact": 18002494119,
+  "original_candidate_provenance": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+    "producer_run_id": 52179659964,
+    "artifact_id": 18002494119,
+    "original_artifact_name": "release-v5-reviewed-intent-candidate",
+    "archive_bytes": 510375,
+    "archive_sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340",
+    "server_digest_match": true,
+    "member": "release-intent-v5.json",
+    "member_bytes": 1788847,
+    "member_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+    "observed_source_git_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "observed_schema_version": 2,
+    "source_binding_exact": true,
+    "ZIP_CRC_OK": true,
+    "original_bytes_unmodified": true,
+    "acceptance_role": "INPUT_ONLY",
+    "canonical_validation_not_executed_by_reviewer": true,
+    "no_AB_HostB_or_publication_acceptance": true
+  },
+  "original_Linux_canonical_candidate_input_validation": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "source_base": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+    "review_scope": "Original Linux source-CI canonical candidate validation evidence; no new loader/build invocation",
+    "verdict": "PASS_ORIGINAL_LINUX_CANONICAL_INPUT_VALIDATION_CUSTODY",
+    "run_id": 52179659964,
+    "run_attempt": 1,
+    "job_id": 161353827979,
+    "job_name": "Frontend build",
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659964/job/161353827979",
+    "actual_checkout_ID": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "runner": "Ubuntu as observed in original log",
+    "steps_11_12": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-27T22:16:01Z",
+        "completed_at": "2026-12-27T22:16:06Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-27T22:16:06Z",
+        "completed_at": "2026-12-27T22:16:07Z"
+      }
+    ],
+    "workflow_path": ".github/workflows/mezan-production-release.yml",
+    "workflow_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+    "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "job_metadata_bytes_sha256": "26a29e8565499fed5b13f0a8de0cb38e83388a0ac6bb6159d10489f06cac4ffb",
+    "raw_job_log_bytes": 895014,
+    "raw_job_log_sha256": "2b8267e9ed976c15d0ebcc2a8c7d5ae687507ecda6d7d50ad6981ff321fff640",
+    "log_freeze_block_lines_1based": [
+      8678,
+      8734
+    ],
+    "canonical_call_line_1based": 8704,
+    "canonical_function_anchor": {
+      "path": "scripts/emergent_deployment_adapter.py",
+      "line": 1250,
+      "end_line": 1299,
+      "adapter_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "function_source_sha256": "fb37d2049b2e60e4aa2592cc88067d874ba7a4407eda3fd050b48803baf67119"
+    },
+    "observed_call": "load_candidate_release_intent(candidate_path, source_git_sha=SOURCE_GIT_SHA, source_base_git_sha=SOURCE_BASE_GIT_SHA)",
+    "assertions_after_load": [
+      "schema2",
+      "exact source/base identities",
+      "nonempty and exact Git-derived backend_runtime_source/release_control_source manifests"
+    ],
+    "unmasked_shell_error_handling": "set -euo pipefail and Bash -e -o pipefail; original Freeze step SUCCESS, no continue-on-error",
+    "candidate_path_relation": "Freeze writes RUNNER_TEMP/release-intent-v5.json; same step canonical-loads that path; immediately following successful upload uses that exact path; no intervening step mutates it.",
+    "artifact_id": 18002494119,
+    "original_zip_bytes": 510375,
+    "original_zip_sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340",
+    "original_upload_log_digest_matches_API_and_download": true,
+    "original_JSON_bytes": 1788847,
+    "original_JSON_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+    "JSON_hash_not_printed_by_original_step": true,
+    "JSON_binding_method": "Derived from sole original ZIP member. Upload-log ZIP digest/ID, API digest/source, local exact ZIP bytes, member CRC/hash and adjacent same-path steps establish custody; no invented literal JSON-hash log line.",
+    "original_freeze_stdout_file": "Redirected to RUNNER_TEMP/release-intent-v5.freeze.log and not part of the original retained artifact.",
+    "warning_observations": [
+      "Two FileNotFoundError log messages for ignored backend/release_identity.json retained in original Freeze block; step succeeds. No runtime identity availability is inferred."
+    ],
+    "acceptance_role": "INPUT_ONLY",
+    "reviewer_executed_adapter_or_loader": false,
+    "no_new_CI_or_tests_or_AB_or_HostB_or_production_acceptance": true
+  },
+  "candidate_acceptance": "INPUT_ONLY. No reviewed A/B,intent,HostB,merge,publication or live acceptance.",
+  "canonical_execution_rule": "Original Linux source-CI Freeze step11 directly invokes canonical loader under unmasked set-e; step12 uploads exact same candidate path and original digest/ID. Reviewer statically proves this custody; does not execute a new loader/build. JSON hash is derived from original sole artifact member, not claimed as a printed original log value.",
+  "test_denominator_rule": "Each artifact/JUnit and job cohort remains separate and may overlap. XML regular testcase elements and passing unittest subTests are separate. No combined unique coverage, aggregate financial truth, hard-cap or live-authority claim.",
+  "subtest_metadata_observation": "Nine original suite headers include passing unittest subTests without separate testcase XML elements; every difference reconciles to same-producer raw log and exact junit filename. Original first strict parser error is retained; no artifact or CI rerun.",
+  "evidence_acquisition_notes": [
+    "First oversized connector-save call rejected before dispatch; raw API capture used afterward.",
+    "First isolated bare commit-tree exited128 because author identity was unset; identical frozen staged documentation tree continued with private-repository identity from preceding own evidence commit. No source/CI change.",
+    "First JUnit parser expected header total==testcase elements. It failed on original subTest format; both parser versions and diagnostics retained. Updated parser uses direct original logs to account for subTests."
+  ],
+  "old0f_evidence": "Immutable and separate at fef69d0c124c2d9c256b620069e19ce014a415ec; no0f candidate/artifact relabelled here.",
+  "commands_and_results": [
+    {
+      "command": "COLLECT_CI_50B.py (read-only original GitHub GET metadata/checks)",
+      "exit": 0,
+      "result": "22 original attempt1 terminal; required4 SUCCESS; prior pending snapshots retained"
+    },
+    {
+      "command": "BIND_SOURCE_50B.py (private D Git fetch/source comparisons)",
+      "exit": 0,
+      "result": "Exact source8delta/inherited17/tree/whole-merge/full-history intent predicates"
+    },
+    {
+      "command": "COLLECT_CI_DETAILS_50B.py (read-only raw original GET logs/artifacts, two snapshots)",
+      "exit": 0,
+      "result": "37 logs,18 original server digests,CRC/member hashes"
+    },
+    {
+      "command": "READ_EARLY_CANDIDATE_50B.py (read-only original artifact fetch/parse)",
+      "exit": 0,
+      "result": "Original source50b input bytes, same as full collector"
+    },
+    {
+      "command": "AUDIT_JUNIT_50B.py",
+      "exit": 1,
+      "classification": "review parser expectation mismatch for original passing subTests; not CI failure"
+    },
+    {
+      "command": "DIAGNOSE_JUNIT_50B.py",
+      "exit": 0,
+      "result": "Preserved declared/testcase difference diagnostic"
+    },
+    {
+      "command": "AUDIT_JUNIT_50B_02.py, final original-artifact snapshot",
+      "exit": 0,
+      "result": "20 JUnit documents;9 subTest headers reconciled; affected45/65 regular cases zero F/E/S"
+    },
+    {
+      "command": "CHECKPOINT_50B.py",
+      "exit": 1,
+      "classification": "commit-tree128 missing private author identity before commit/ref/push"
+    },
+    {
+      "command": "CHECKPOINT_50B_CONTINUE.py",
+      "exit": 0,
+      "result": "Identical six-doc staged tree ordinary push and fresh remote exact"
+    },
+    {
+      "command": "PROVE_CANONICAL_LINUX_50B.py (static raw-log/API/source-artifact custody only)",
+      "exit": 0,
+      "result": "Original Linux checkout50b and Freeze11 canonical loader/adjacent upload12 prove exact candidate source/member custody"
+    }
+  ],
+  "limits": [
+    "Original GitHub Actions CI environments and synthetic fixtures; reviewer executes no new runtime tests or builds.",
+    "No current production/API/DB/provider/UI acceptance or financial aggregate completeness established.",
+    "No downstream canonical A/B/rehearsal/runtime/publication proof inferred.",
+    "Author native RED110P/adjacent evidence is separately published, not relabelled as original CI.",
+    "Original freeze stdout was redirected to RUNNER_TEMP/release-intent-v5.freeze.log and not uploaded; source-CI API step11 success plus unmasked logged command and adjacent original artifact custody are the evidence."
+  ],
+  "source_or_tests_edited": false,
+  "root_index_active_junction_app_provider_config_financial_state_unchanged": true,
+  "next_safe_action": "Root reviews immutable50b CI/custody and separate runtime review as inputs; any A/B/intent/rehearsal or publication remains a separate authorized procedure."
+}

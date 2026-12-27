@@ -1,0 +1,1028 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "scope": "Independent static parse of exact original CI artifacts/logs only; no tests executed",
+  "artifact_count_at_read": 18,
+  "per_original_JUnit": [
+    {
+      "artifact": 18003932548,
+      "producer_run": 52179659854,
+      "name": "background-workers-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "salla-tests.xml",
+      "raw_member_sha256": "2d79524b3e7e845dbdc159f77cbd491224665472fe301d5feb5a14bce3f633ee",
+      "regular_testcase_counts": {
+        "tests": 113,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 113,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 123,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 10,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827329,
+              "summary_exact": "2026-12-27T22:18:38.8841000Z 113 passed, 10 subtests passed in 33.84s",
+              "log_sha256": "ab7d39560546ef420ac84ec422c9bbf1f7824efe90446428f4c84bd272d332a2"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003932548,
+      "producer_run": 52179659854,
+      "name": "background-workers-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "tests.xml",
+      "raw_member_sha256": "dacbc611b43ea87c1c4f1051490f3cd5481df2493cfac7f9cb21a3b5ca7a6de9",
+      "regular_testcase_counts": {
+        "tests": 351,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 351,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 351,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004402153,
+      "producer_run": 52179659758,
+      "name": "amasi-ai-native-contracts",
+      "member": "amasi-fee-contracts.xml",
+      "raw_member_sha256": "d7469bd9b632d8465e3d8bd9771f70c2c41ffa344a9aac80cb36dc4d4a159a7f",
+      "regular_testcase_counts": {
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 33,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 33,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004402153,
+      "producer_run": 52179659758,
+      "name": "amasi-ai-native-contracts",
+      "member": "amasi-ai-contracts.xml",
+      "raw_member_sha256": "a2f7bfc3fc6f64af19eebd430bf1021e7ce04a4a1871b4d74e24b2bbe905e041",
+      "regular_testcase_counts": {
+        "tests": 1286,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 1286,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 1286,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {
+        "test_mezan_mcp_ai_executive": {
+          "cases": 45,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test_amasi_ai_scope_profile": {
+          "cases": 65,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test_mezan_ai_team_plans": {
+          "cases": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test_mezan_mcp_ai_team": {
+          "cases": 57,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test_mezan_mcp_ads_decision_marketing": {
+          "cases": 41,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "optional_view_cases": [
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_descriptor_is_executive_only",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_public_native_null_sections_and_links",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved[row_budget]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved[byte_budget]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[unknown]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[None]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[True]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[0]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[value5]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[value6]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_ads_decision_dashboard]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_business_profitability]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_campaign_profitability]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_inventory_availability]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_product_profitability]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_order_profitability]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_ads_budget_monitor]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_has_no_detail_or_campaign_probe_reads",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged[mandatory_rows]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged[mandatory_bytes]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[disabled_owner]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[missing_scope]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[wrong_subject]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_final_fences_discard_result[owner_revocation]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_final_fences_discard_result[release_change]",
+          "result": "passed"
+        },
+        {
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_comparison_outside_month_and_exact_detail_dates",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "artifact": 18004402153,
+      "producer_run": 52179659758,
+      "name": "amasi-ai-native-contracts",
+      "member": "amasi-owner-navigation.xml",
+      "raw_member_sha256": "8b6995a58effc79f1296ee9ca8225b5f5c297f824a055bd7ae2c5c0f5e6ec92c",
+      "regular_testcase_counts": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004402153,
+      "producer_run": 52179659758,
+      "name": "amasi-ai-native-contracts",
+      "member": "amasi-native-inventory.xml",
+      "raw_member_sha256": "e174fec01c2f46fcbcd6eb1cd04e89c9acf1dbdd3d7967381df6693d0f6e30ef",
+      "regular_testcase_counts": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 93,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 93,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004081991,
+      "producer_run": 52179659902,
+      "name": "salla-products-projection-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "salla-products-projection.xml",
+      "raw_member_sha256": "c8533f240de809a8139d1e00839c92492241903581ee68645de86e6f53f90909",
+      "regular_testcase_counts": {
+        "tests": 291,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 291,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 389,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 98,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353828036,
+              "summary_exact": "2026-12-27T22:16:54.8492939Z 291 passed, 2 warnings, 98 subtests passed in 36.05s",
+              "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003882068,
+      "producer_run": 52179659902,
+      "name": "g47-order-cost-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "g47-order-cost.xml",
+      "raw_member_sha256": "e823aa73483d9c98d570334ec0b9c1c9bb6f9b100b7b6f48dc64b114fea9c29f",
+      "regular_testcase_counts": {
+        "tests": 436,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 436,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 436,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003183586,
+      "producer_run": 52179659902,
+      "name": "native-inventory-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "native-inventory.xml",
+      "raw_member_sha256": "4a258e475757f8ee06424b26fa76edca9d6e29499f7c60bae19d1b0178af7b14",
+      "regular_testcase_counts": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 68,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 68,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003073733,
+      "producer_run": 52179659902,
+      "name": "supplier-bundle-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "supplier-bundle.xml",
+      "raw_member_sha256": "679663488dd87f2963932d16926436cbae6cdf6a769b64b077d71e3ccc9d3a77",
+      "regular_testcase_counts": {
+        "tests": 120,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 120,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 120,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003058758,
+      "producer_run": 52179659902,
+      "name": "g47-backend-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "g47-backend.xml",
+      "raw_member_sha256": "016a2bfdf744a261590bfd5c7c130f6510959e073dc8b57d97f9446288ed9372",
+      "regular_testcase_counts": {
+        "tests": 359,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 359,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 486,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 127,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353828036,
+              "summary_exact": "2026-12-27T22:19:09.9359507Z 359 passed, 5 warnings, 127 subtests passed in 128.96s (0:02:08)",
+              "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003194200,
+      "producer_run": 52179659754,
+      "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "review-completion.xml",
+      "raw_member_sha256": "c0f6a75a92c36887fd26d3dd1afda2f0474e402ae5a3e7cb701b96a437b3c5f9",
+      "regular_testcase_counts": {
+        "tests": 1082,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 1082,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 1678,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 596,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827494,
+              "summary_exact": "2026-12-27T22:23:37.1134848Z 1082 passed, 1 warning, 596 subtests passed in 380.81s (0:06:20)",
+              "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003194200,
+      "producer_run": 52179659754,
+      "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "source-snapshot.xml",
+      "raw_member_sha256": "a2c6b2575c195cd2b1c19bfaabb29cd10adde14ce75cf946e167579af4c24e9f",
+      "regular_testcase_counts": {
+        "tests": 139,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 139,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 177,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 38,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827494,
+              "summary_exact": "2026-12-27T22:25:01.9618576Z 139 passed, 38 subtests passed in 81.11s (0:01:21)",
+              "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003194200,
+      "producer_run": 52179659754,
+      "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "review-acceptance-guard.xml",
+      "raw_member_sha256": "780ca0a8ea73e061ad583d91c04874d787f4a52086df71db1c1ce57b16d06da8",
+      "regular_testcase_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003194200,
+      "producer_run": 52179659754,
+      "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "android-operations.xml",
+      "raw_member_sha256": "6a666ddd83f3ed131b660ecb9824d22369109ae62ed438c352448ff9a58f2a3d",
+      "regular_testcase_counts": {
+        "tests": 356,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 356,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 415,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 59,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827494,
+              "summary_exact": "2026-12-27T22:17:13.0893207Z 356 passed, 5 warnings, 59 subtests passed in 31.52s",
+              "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003194200,
+      "producer_run": 52179659754,
+      "name": "review-completion-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "preparation-refresh-recovery.xml",
+      "raw_member_sha256": "34cb477f038964a0ec43b0b1b4b9affe5b53b891683603c83536ec3a7b4d72fa",
+      "regular_testcase_counts": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 35,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 70,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 35,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827494,
+              "summary_exact": "2026-12-27T22:16:39.7249796Z 35 passed, 35 subtests passed in 29.66s",
+              "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004428102,
+      "producer_run": 52179659862,
+      "name": "eligibility-backend-50b116bceb435efd3903dae2b2359ed262599ff4",
+      "member": "eligibility-backend.xml",
+      "raw_member_sha256": "4ddaf9b464fdcda3fd87a7088c42c722ff44628e48992fa80d135152618ec121",
+      "regular_testcase_counts": {
+        "tests": 7794,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 7794,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 7891,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 97,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827871,
+              "summary_exact": "2026-12-27T22:31:43.3933818Z 7794 passed, 9 warnings, 97 subtests passed in 849.49s (0:14:09)",
+              "log_sha256": "33818a9c352e896af8b2923e9be934dd8306ce61a6d7b740892672e595e29a60"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004916303,
+      "producer_run": 52179659777,
+      "name": "operational-backend-results",
+      "member": "operational-backend.xml",
+      "raw_member_sha256": "42424331600b35fc2bfd4b58d0ba8388c9476cbd11e45b7b63a42b108f320666",
+      "regular_testcase_counts": {
+        "tests": 9641,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 9641,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 9792,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 151,
+          "subtest_log_proof": [
+            {
+              "job_id": 161353827820,
+              "summary_exact": "2026-12-27T22:32:21.5162188Z 9641 passed, 13 warnings, 151 subtests passed in 1005.29s (0:16:45)",
+              "log_sha256": "2c9bdeb5e5a64a19b8fec7519c901ae0efab6b8064293d0bfd9c9bed43fa4e03"
+            }
+          ]
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18004916303,
+      "producer_run": 52179659777,
+      "name": "operational-backend-results",
+      "member": "operational-demand-read.xml",
+      "raw_member_sha256": "d0c09b9a3934eab52b1949d8a40c5562d2efe47109a84286dd3fce3bf7d8cfb4",
+      "regular_testcase_counts": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 115,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 115,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    },
+    {
+      "artifact": 18003038700,
+      "producer_run": 52179659777,
+      "name": "operational-worker-results",
+      "member": "operational-worker.xml",
+      "raw_member_sha256": "2ee9c36157f4c4f2af5ca18b5bc94b67ebbc0bc1fe923f3f8f37dc75886065a6",
+      "regular_testcase_counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "regular_testcase_elements": {
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "declared_testsuite": {
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "passing_subtests_in_header": 0,
+          "subtest_log_proof": []
+        }
+      ],
+      "affected_modules": {},
+      "optional_view_cases": []
+    }
+  ],
+  "subtest_reconciliations": [
+    {
+      "artifact": 18003932548,
+      "member": "salla-tests.xml",
+      "regular_testcase_elements": 113,
+      "passing_subtests": 10,
+      "declared_testsuite_total": 123,
+      "producer_run": 52179659854,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827329,
+          "summary_exact": "2026-12-27T22:18:38.8841000Z 113 passed, 10 subtests passed in 33.84s",
+          "log_sha256": "ab7d39560546ef420ac84ec422c9bbf1f7824efe90446428f4c84bd272d332a2"
+        }
+      ]
+    },
+    {
+      "artifact": 18004081991,
+      "member": "salla-products-projection.xml",
+      "regular_testcase_elements": 291,
+      "passing_subtests": 98,
+      "declared_testsuite_total": 389,
+      "producer_run": 52179659902,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353828036,
+          "summary_exact": "2026-12-27T22:16:54.8492939Z 291 passed, 2 warnings, 98 subtests passed in 36.05s",
+          "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+        }
+      ]
+    },
+    {
+      "artifact": 18003058758,
+      "member": "g47-backend.xml",
+      "regular_testcase_elements": 359,
+      "passing_subtests": 127,
+      "declared_testsuite_total": 486,
+      "producer_run": 52179659902,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353828036,
+          "summary_exact": "2026-12-27T22:19:09.9359507Z 359 passed, 5 warnings, 127 subtests passed in 128.96s (0:02:08)",
+          "log_sha256": "5e700b48b35ce9c518f463fdab891f64ec9a5630cd5c91315184f1555b06de96"
+        }
+      ]
+    },
+    {
+      "artifact": 18003194200,
+      "member": "review-completion.xml",
+      "regular_testcase_elements": 1082,
+      "passing_subtests": 596,
+      "declared_testsuite_total": 1678,
+      "producer_run": 52179659754,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827494,
+          "summary_exact": "2026-12-27T22:23:37.1134848Z 1082 passed, 1 warning, 596 subtests passed in 380.81s (0:06:20)",
+          "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+        }
+      ]
+    },
+    {
+      "artifact": 18003194200,
+      "member": "source-snapshot.xml",
+      "regular_testcase_elements": 139,
+      "passing_subtests": 38,
+      "declared_testsuite_total": 177,
+      "producer_run": 52179659754,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827494,
+          "summary_exact": "2026-12-27T22:25:01.9618576Z 139 passed, 38 subtests passed in 81.11s (0:01:21)",
+          "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+        }
+      ]
+    },
+    {
+      "artifact": 18003194200,
+      "member": "android-operations.xml",
+      "regular_testcase_elements": 356,
+      "passing_subtests": 59,
+      "declared_testsuite_total": 415,
+      "producer_run": 52179659754,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827494,
+          "summary_exact": "2026-12-27T22:17:13.0893207Z 356 passed, 5 warnings, 59 subtests passed in 31.52s",
+          "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+        }
+      ]
+    },
+    {
+      "artifact": 18003194200,
+      "member": "preparation-refresh-recovery.xml",
+      "regular_testcase_elements": 35,
+      "passing_subtests": 35,
+      "declared_testsuite_total": 70,
+      "producer_run": 52179659754,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827494,
+          "summary_exact": "2026-12-27T22:16:39.7249796Z 35 passed, 35 subtests passed in 29.66s",
+          "log_sha256": "edf2330d342785ef151b1b44a160060de365f45255b7e77e5b1474aaa6d12c31"
+        }
+      ]
+    },
+    {
+      "artifact": 18004428102,
+      "member": "eligibility-backend.xml",
+      "regular_testcase_elements": 7794,
+      "passing_subtests": 97,
+      "declared_testsuite_total": 7891,
+      "producer_run": 52179659862,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827871,
+          "summary_exact": "2026-12-27T22:31:43.3933818Z 7794 passed, 9 warnings, 97 subtests passed in 849.49s (0:14:09)",
+          "log_sha256": "33818a9c352e896af8b2923e9be934dd8306ce61a6d7b740892672e595e29a60"
+        }
+      ]
+    },
+    {
+      "artifact": 18004916303,
+      "member": "operational-backend.xml",
+      "regular_testcase_elements": 9641,
+      "passing_subtests": 151,
+      "declared_testsuite_total": 9792,
+      "producer_run": 52179659777,
+      "same_producer_raw_log_proof": [
+        {
+          "job_id": 161353827820,
+          "summary_exact": "2026-12-27T22:32:21.5162188Z 9641 passed, 13 warnings, 151 subtests passed in 1005.29s (0:16:45)",
+          "log_sha256": "2c9bdeb5e5a64a19b8fec7519c901ae0efab6b8064293d0bfd9c9bed43fa4e03"
+        }
+      ]
+    }
+  ],
+  "all_headers_reconciled_to_actual_cases_plus_passing_subtests": true,
+  "do_not_sum_overlapping_cohorts": true,
+  "original_first_parser_error_preserved": "AUDIT_JUNIT_50B.py exit1 required header tests==case count. Diagnostic found7original headers count passing unittest subTests as additional tests. Same original producer raw logs prove each difference; no raw artifact or CI run changed."
+}

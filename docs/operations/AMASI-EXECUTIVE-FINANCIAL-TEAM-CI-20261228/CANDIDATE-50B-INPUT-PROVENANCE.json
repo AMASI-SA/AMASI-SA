@@ -1,0 +1,21 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "producer_run_id": 52179659964,
+  "artifact_id": 18002494119,
+  "original_artifact_name": "release-v5-reviewed-intent-candidate",
+  "archive_bytes": 510375,
+  "archive_sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340",
+  "server_digest_match": true,
+  "member": "release-intent-v5.json",
+  "member_bytes": 1788847,
+  "member_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+  "observed_source_git_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "observed_schema_version": 2,
+  "source_binding_exact": true,
+  "ZIP_CRC_OK": true,
+  "original_bytes_unmodified": true,
+  "acceptance_role": "INPUT_ONLY",
+  "canonical_validation_not_executed_by_reviewer": true,
+  "no_AB_HostB_or_publication_acceptance": true
+}
