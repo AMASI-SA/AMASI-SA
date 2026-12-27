@@ -238,3 +238,54 @@ async def test_exact_native_parameters_are_revalidated_and_task_context_survives
     observation = await db[runtime.MEMORY].find_one({"task_id": task["task_id"]})
     assert observation["result"]["plan_context"]["source_spec"] == plans.SOURCE_SPEC
     assert observation["result"]["plan_context"]["goal_policy"]["goals"]["daily_ads_cap_sar"] == 15000
+
+
+
+@pytest.mark.asyncio
+async def test_public_native_id_roundtrip_plan_activation_after_restart(db, monkeypatch, mongo_uri):
+    from mezan_mcp.security import sanitize_output
+    owner = "owner-a"
+    actor = {"id": owner, "role": "owner"}
+    await db.users.insert_one(actor)
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps({"schema_version": 1,
+        "issuer": "https://plan.example.test/", "subject": "plan-subject", "tenant_id": owner,
+        "actor_id": owner, "enabled": True}))
+    # The existing native task-ID regression vector is an opaque native row-key
+    # fixture for this serialization/activation seam, not a forged digest or a
+    # claim that the schedule constructor generated this particular fixture ID.
+    native_id = runtime.key(owner, "task:http-denial-" + uuid.UUID(int=149).hex)
+    assert sanitize_output(native_id) != native_id
+    schedule = runtime.validate_schedule({"cadence": "interval", "interval_minutes": 15})
+    args = {"days": 1, "period_mode": "today"}
+    await db[runtime.SCHEDULES].insert_one({"_id": native_id, "schedule_id": native_id,
+        "user_id": owner, "name": "Native row-key fixture", "kind": "saved_budget_review",
+        "schedule": schedule, "parameters": args, "revision": 1, "state": "pending_owner_activation",
+        "created_at": runtime.now(), "execution_authority": False})
+    plan_id = plans._plan_id(owner)
+    await db[plans.PLANS].insert_one({"_id": plan_id, "plan_id": plan_id, "user_id": owner,
+        "record_kind": "plan", "revision": 1, "template_version": 1,
+        "goal_policy": await plans._goal_policy(db, owner), "created_at": runtime.now(),
+        "updated_at": runtime.now(), "event_catch_up_enabled": False, "owner_review_items": [],
+        "entries": [{"entry_id": "budget_15m", "title": "buyer@example.test " + native_id,
+            "schedule_id": native_id, "kind": "saved_budget_review", "schedule": schedule,
+            "parameters": args, "coverage": "saved_native_evidence_only"}]})
+    public = await plans.read_default_plan(db, actor, owner)
+    chosen = public["entries"][0]
+    assert chosen["schedule_id"] == native_id, "owner plan must preserve its bound native activation key"
+    assert native_id not in chosen["title"] and "buyer@example.test" not in repr(public)
+    payload = plans.ActivatePlan.model_validate({"expected_plan_revision": public["revision"],
+        "selections": [{"schedule_id": chosen["schedule_id"], "expected_revision": chosen["schedule_revision"]}]})
+    client = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    try:
+        fresh = client[db.name]
+        result = await plans.activate_selected_plan(fresh, actor, owner,
+            expected_plan_revision=payload.expected_plan_revision,
+            selections={item.schedule_id: item.expected_revision for item in payload.selections})
+        replay = await plans.activate_selected_plan(fresh, actor, owner,
+            expected_plan_revision=payload.expected_plan_revision,
+            selections={item.schedule_id: item.expected_revision for item in payload.selections})
+        assert result["entries"][0]["schedule_id"] == replay["entries"][0]["schedule_id"] == native_id
+        assert replay["idempotent_replay"] is True
+        assert await fresh[runtime.TASKS].count_documents({}) == 0
+    finally:
+        client.close()

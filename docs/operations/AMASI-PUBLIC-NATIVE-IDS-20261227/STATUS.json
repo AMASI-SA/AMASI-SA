@@ -1,0 +1,26 @@
+{
+  "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
+  "status": "WIP_RED_CONFIRMED_NO_PRODUCTION_PATCH_YET",
+  "recorded_utc": "2026-12-27T20:09:38.921364+00:00",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "branch": "codex/amasi-public-native-ids-20261227",
+  "worktree_index_complete": true,
+  "native_local_RED": {
+    "cases": 3,
+    "expected_failures": 3,
+    "errors": 0,
+    "skips": 0,
+    "cause": "Phone redaction changes bound opaque native IDs in plan, memory and schedule serializers.",
+    "known_synthetic_fixture_only": true,
+    "original_sanitizer_and_key_generator_unmodified": true
+  },
+  "implementation_scope": [
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ai_team.py",
+    "existing relevant test files"
+  ],
+  "RED_zip_sha256": "8d10497f3c2b484993cff1904c5efe1488db9774b06e23bf126b11d5b3bf6dda",
+  "next": "Implement scoped typed/provenance-bound public identifier preservation, preserve other redaction and post-restore limits; fresh local checks then DraftPR/freshCI.",
+  "production_changed": false,
+  "merge_intent_lease_paid_provider_liveconfig_actions": false
+}
