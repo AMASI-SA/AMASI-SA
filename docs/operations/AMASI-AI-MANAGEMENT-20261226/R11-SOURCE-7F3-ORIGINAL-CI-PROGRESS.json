@@ -1,6 +1,6 @@
 {
-  "recorded_utc": "2026-12-27T06:40:35.377254+00:00",
-  "state": "ALL25_ORIGINAL_SOURCE7F3_CI_TERMINAL;ROOT_AND_INDEPENDENT_CANDIDATE_REVIEW_PENDING",
+  "recorded_utc": "2026-12-27T06:44:09.401721+00:00",
+  "state": "PASS_ORIGINAL25_SOURCE_CI_AND_EXACT_CANDIDATE_BINDING;INDEPENDENT_ACCEPTANCE_PENDING;PERFORMANCE_TARGET_PARTIAL",
   "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
   "source_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
   "parent": "30e2714c2290953af7eba32d938a592bc71b8109",
@@ -221,5 +221,10 @@
     "ready_target_met": true,
     "environment": "isolated loopback Mongo/ASGI; not production browser timing",
     "original_guard": "Unchanged; target false remains visible and is not reclassified as target success."
-  }
+  },
+  "root_global_CI_accepted": true,
+  "root_final_document": "R11-SOURCE-7F3-ROOT-CI-FINAL.json",
+  "root_report_sha256": "e751b575727a78dd9a4d861d4cf22435160934d5d4ccca37f1c9f73664a1f7c9",
+  "root_manifest_sha256": "941ceddda4bc8b13c0e83309875992481ab0110a55d9fdf899fa2fcf525d1f1a",
+  "independent_candidate_review_pending": true
 }

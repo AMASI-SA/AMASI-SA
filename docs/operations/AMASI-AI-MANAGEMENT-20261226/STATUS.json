@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CODE_RECOVERED_NATIVE_GUARD_INACTIVE;FINANCIAL_B_F702_OWNER_RESPONSE_PENDING;R11_25CI_COMPLETE_REVIEW_PENDING",
+  "status": "CODE_RECOVERED_GUARD_INACTIVE;FINANCIAL_B_F702_OWNER_RESPONSE_PENDING;R11_SOURCE7F3_ROOT_CI_PASS_INDEPENDENT_REVIEW_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Await actual f702/#2584 owner answer without transferring old approvals; independently authenticate completed R11 source7f3 CI and its candidate. No /app mutation, lease or publication while permission is pending.",
+  "next_safe_action": "Await actual f702/#2584 owner answer; independent R11 exact candidate acceptance and read-only first-useful performance review continue. No /app mutation, lease or publication before authorization.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2617,7 +2617,7 @@
     "head": "30e2714c2290953af7eba32d938a592bc71b8109",
     "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
     "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
-    "state": "ALL25_ORIGINAL_SOURCE7F3_CI_COMPLETE;ROOT_AND_INDEPENDENT_REVIEW_PENDING",
+    "state": "PASS_ORIGINAL25_SOURCE_CI_AND_EXACT_CANDIDATE_BINDING;INDEPENDENT_ACCEPTANCE_PENDING;PERFORMANCE_TARGET_PARTIAL",
     "new_source46_CI_or_B708_changed": false,
     "combined_verification_pending": false,
     "actual_global_budget_guarantee": false,
@@ -2650,7 +2650,14 @@
     "original_check_conclusions": {
       "success": 43,
       "skipped": 7
-    }
+    },
+    "root_global_CI_accepted": true,
+    "root_final_document": "R11-SOURCE-7F3-ROOT-CI-FINAL.json",
+    "root_report_sha256": "e751b575727a78dd9a4d861d4cf22435160934d5d4ccca37f1c9f73664a1f7c9",
+    "root_manifest_sha256": "941ceddda4bc8b13c0e83309875992481ab0110a55d9fdf899fa2fcf525d1f1a",
+    "independent_candidate_review_pending": true,
+    "candidate_reviewed_for_future_source_handoff_only": false,
+    "performance_target_met": false
   },
   "followup_reviewed_B": {
     "document": "B-F702-FINAL-RELEASE-HANDOFF.json",

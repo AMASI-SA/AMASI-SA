@@ -1,0 +1,451 @@
+{
+  "recorded_utc": "2026-12-27T06:44:09.401721+00:00",
+  "state": "PASS_ORIGINAL25_SOURCE_CI_AND_EXACT_CANDIDATE_BINDING;INDEPENDENT_ACCEPTANCE_PENDING;PERFORMANCE_TARGET_PARTIAL",
+  "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "source_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
+  "base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "synthetic_merge": "015b522f3c0f21153fda9e019b63c43f0db1ce2e",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "root_report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227\\root\\source-final\\ROOT-SOURCE-CI-FINAL.json",
+  "root_report_sha256": "e751b575727a78dd9a4d861d4cf22435160934d5d4ccca37f1c9f73664a1f7c9",
+  "root_manifest_sha256": "941ceddda4bc8b13c0e83309875992481ab0110a55d9fdf899fa2fcf525d1f1a",
+  "audited_evidence": {
+    "release_checks": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227\\release_checks\\REPORT.json",
+      "report_sha256": "398002f8add22b1d787385e6f9f464c27f0187550c4969a50cf10d2c50889c48",
+      "manifest_sha256": "92ead42f9f4ce35e0a9a09cd6d2e9daae830675d96ac04c89dba3cbfdfe95862",
+      "authenticated_members": 375,
+      "authenticated_bytes": 18652544,
+      "original_ZIP_CRC_audit": [
+        {
+          "path": "runs\\52067321799\\artifacts\\17958669093\\original.zip",
+          "sha256": "98f259920779572cd612e300cfa6ec4581b5a0afa98cbf73ea1462888d494c54",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321958\\artifacts\\17958364095\\original.zip",
+          "sha256": "5688fd5cdc15e7d152bb5053c664b385d09459934fee36c07702ab17aead144a",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321958\\artifacts\\17958577867\\original.zip",
+          "sha256": "916f8db5b37a80bc14baba475b4b54d8e27fd29b6e2cfef6fc4187c75546a55a",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321958\\artifacts\\17958583612\\original.zip",
+          "sha256": "d69147134e2cb1949d58d17649421f61e41a7f745c741b6791aed75a887c9488",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321958\\artifacts\\17958678300\\original.zip",
+          "sha256": "997954e01006728330e790d940b08c99d7a8f2cffae3a5676fe64fa10a15a5b6",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321958\\artifacts\\17958892065\\original.zip",
+          "sha256": "7f308a276c7c3024e8f56a3bfd4893e78cb0836d9001ec0ebb01131189e120d5",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321958\\artifacts\\17959191594\\original.zip",
+          "sha256": "17c1221979bb8f29329fb82e353504ee5c00c1a7fdc877ec8de1e76dafbe44ce",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321978\\artifacts\\17959013372\\original.zip",
+          "sha256": "74660d2e3adf6378fd2be7441e6f4853b9e0bf382f29b04a54de896904c639f5",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321983\\artifacts\\17958334031\\original.zip",
+          "sha256": "43b56feabbb558a167a497a5c38fd8b94a17170e373697a0e293768cb12a96d8",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321983\\artifacts\\17958583314\\original.zip",
+          "sha256": "afa1886c01d21300bf0008a7f63b3385679051c94477fe3dcf81ba3727a39cff",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321983\\artifacts\\17958732383\\original.zip",
+          "sha256": "7466fff61271e6a067c712648c1b2469c096244f3e8051bc075680e1fd828de0",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321983\\artifacts\\17958952562\\original.zip",
+          "sha256": "18175ebadde2ed4da6dac0a2e4769edf4af95d89f993ee07fc4062473fbba2e9",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321983\\artifacts\\17959505460\\original.zip",
+          "sha256": "84ff1c417b13c07ed18671624aff819e35ffc0a08f6479995ff89d3bfc26eafc",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321983\\artifacts\\17960580003\\original.zip",
+          "sha256": "3a1e5baab9d7a533e1e31870788b14101713f222b95a8af5d6574cd8e87c1f31",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321995\\artifacts\\17959101130\\original.zip",
+          "sha256": "5c3ca849059ff07bcba06a80426b91de8138c0d7301fa9008f078017cd813758",
+          "CRC": "PASS"
+        }
+      ]
+    },
+    "release_checks_extra": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227\\release_checks_extra\\REPORT.json",
+      "report_sha256": "5933eb4b2d1eea6106effbe90ddc84d0deb0163abe79b8a6e67bc974e2a738d4",
+      "manifest_sha256": "57e7efc9e8029da04b66749add28ed2608b1ef0822cacf1b3ecbf9c07a40a08c",
+      "authenticated_members": 257,
+      "authenticated_bytes": 12428011,
+      "original_ZIP_CRC_audit": [
+        {
+          "path": "runs\\52067321751\\run-archive\\original-attempt1.zip",
+          "sha256": "263099e870b1332089ca7d2b7ad8a628cce3557a04f0fa8d95df70b0e7610e31",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321824\\run-archive\\original-attempt1.zip",
+          "sha256": "fefae3176cad09f3a567ad7ee606665f3bfc2c21a23456305daa6cd91f101289",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067321842\\run-archive\\original-attempt1.zip",
+          "sha256": "03f85362304fa78c8713fcf0b582245bd310b1d41e3933c7186ea865f1dbb0d3",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067322019\\artifacts\\17959602076\\original.zip",
+          "sha256": "0da998d26948d0b96cc508ef754e340971730b1b9a814debb875f09e303d0762",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067322019\\run-archive\\original-attempt1.zip",
+          "sha256": "9bb4229e2030f5cbc684c3d9d1828bc3118dcb3f7864971603e55d85e74e88b6",
+          "CRC": "PASS"
+        },
+        {
+          "path": "runs\\52067322039\\run-archive\\original-attempt1.zip",
+          "sha256": "1dbe07dda52d45f5a887616eed43a4a64587c2de89e1c50dbc978e2c44b31db0",
+          "CRC": "PASS"
+        }
+      ]
+    },
+    "accounting_map": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227\\accounting_map\\REPORT.json",
+      "report_sha256": "893bd78685aa974c6dff67809c75c397630e369aaabd785eccb8b65432c99463",
+      "manifest_sha256": "ac562dcdb3f24f67359ad67bcd2bfe63fb3fcbeb610ef1ef32bb684f484ece26",
+      "authenticated_members": 95,
+      "authenticated_bytes": 15959636,
+      "original_ZIP_CRC_audit": [
+        {
+          "path": "artifacts/17958824026.zip",
+          "sha256": "49617c9c6c27b0d0e4d9af7ef7697177b1129513be7b3dc4bc1b82557db052e0",
+          "CRC": "PASS"
+        }
+      ]
+    },
+    "shared_memory": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227\\shared_memory\\REPORT.json",
+      "report_sha256": "b5d690f36175f9565a6125fde9435f79ceb1cc666a3d7333584d00182e8b44a8",
+      "manifest_sha256": "fc1ee4fbdae9e39ce935677d4b01a4818939cecc79dfc76f907a58a5f916b40d",
+      "authenticated_members": 56,
+      "authenticated_bytes": 5374749,
+      "original_ZIP_CRC_audit": [
+        {
+          "path": "artifacts/17957949912/artifact.zip",
+          "sha256": "ce9905bb8dce596a42ba6c18b68ff9bdbbc0d2726ed282d1c4b6a292c7cefa50",
+          "CRC": "PASS"
+        },
+        {
+          "path": "artifacts/17959044021/artifact.zip",
+          "sha256": "9b291eefb2cce4252eb330a73666bd3e431a3944e777c1da2df0308a6ec7a7ea",
+          "CRC": "PASS"
+        }
+      ]
+    }
+  },
+  "total_authenticated_members": 783,
+  "total_authenticated_bytes": 52414940,
+  "workflow_counts": {
+    "success": 24,
+    "original_creator_skip": 1
+  },
+  "check_counts": {
+    "success": 43,
+    "original_conditional_skip": 7
+  },
+  "original_workflows": [
+    {
+      "id": 52067321751,
+      "name": "Google credential refresh CAS",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321765,
+      "name": "TikTok Creator Release Candidate",
+      "attempt": 1,
+      "conclusion": "skipped"
+    },
+    {
+      "id": 52067321789,
+      "name": "Production TikTok Native Hierarchy",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321790,
+      "name": "Mobile Order Tracking",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321799,
+      "name": "Operational Stock Eligibility",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321824,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321826,
+      "name": "MZ2 Employee Salary and Password",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321839,
+      "name": "Snapchat Reporting V2 Shadow",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321842,
+      "name": "CodeQL",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321870,
+      "name": "Security Gate",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321878,
+      "name": "Snapchat Direct Active Publication",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321957,
+      "name": "AMASI AI management contracts",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321958,
+      "name": "G47 Focused Integration",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321978,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321979,
+      "name": "MZ2 advertising V2 native accounting",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321983,
+      "name": "Operational Balance Web",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321995,
+      "name": "Qoyod Payment Freshness",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321996,
+      "name": "Snapchat Settings Management V2",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067321999,
+      "name": "Snapchat MCP native management",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067322019,
+      "name": "Review Completion Resumable",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067322020,
+      "name": "Mezan MCP Gateway security tests",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067322039,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067322108,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067322166,
+      "name": "Snapchat Integrations V2",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 52067322973,
+      "name": "Mezan Release Readiness",
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  ],
+  "original_skip_qualification": "Creator1; source-A readiness B-only and manual2; Settings2 and DirectPublication2 outside their unchanged original scope. Separate offline Security104 remain explicitly skipped; native Meta106 is proven by AMASI XML.",
+  "provider_feature_proofs": {
+    "Google": {
+      "new_cases": 30,
+      "native_whole_module_run": 52067322039,
+      "job": 160993853769,
+      "whole_suite_passed": 167,
+      "per_node_XML": false,
+      "qualification": "New source7f3 command/output, exact-source top-level cohort, complete target module, positive aggregate and native fixture setting. No old30E/financialB/A result reused and no per-node XML invented."
+    },
+    "Meta": {
+      "actual_cases": 106,
+      "new_cases": 104,
+      "old_cases": 2,
+      "XML_sha256": "455a9edaecd2fcebd670d2ffb710942cb70cc6b32927f02d4878c699528d0894",
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "TikTok": {
+      "new_cases": 115,
+      "whole_suite_passed": 927,
+      "run": 52067321789,
+      "job": 160993853907,
+      "per_node_XML": false,
+      "qualification": "Original workflow emits aggregate quiet stdout, not per-node JUnit. Full explicit test-file command has no filters/deselection; all927 cases pass with0skips. Source AST counts155 module cases (40unchanged+115new), no feature skip/xfail decorators or ancestor collection filters. Thus115new cases are source/command-bound executions within927, not115extra or fabricated individual XML nodes."
+    }
+  },
+  "native_core_results": {
+    "main": "9641 PASS/0F/E/S",
+    "demand": "115 PASS/0F/E/S, both cold NumPy cases",
+    "eligibility": "7794 PASS/0F/E/S",
+    "AMASI": "1288 unique across its four XML only; no cross-workflow unique sum",
+    "Backend_wall": "23m20s within unchanged25min"
+  },
+  "performance_verdict": "PARTIAL_FIRST_USEFUL_TARGET_NOT_MET;NO_WAIVER_OR_TARGET_SUCCESS_CLAIM",
+  "actual_original_benchmarks": [
+    {
+      "path": "runs\\52067321983\\artifacts\\17960580003\\members\\operational-demand-read-benchmark.json",
+      "qualification": "Original isolated Mongo/ASGI test evidence; not production/browser latency.",
+      "sha256": "ae8b49c58d2e801c8fd87bb5ec0fe2aa747d8724173ee389ed424b33987f50fb",
+      "values": {
+        "cold_home_ms": 2066.4006879999306,
+        "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+        "first_useful_target_met": false,
+        "health_equivalent_target_met": true,
+        "home_ready_p95_ms": 18.39276200007589,
+        "ready_target_met": true,
+        "staff_bootstrap_target_met": true
+      }
+    },
+    {
+      "path": "runs\\52067321983\\artifacts\\17960580003\\members\\operational-demand-register-benchmark.json",
+      "qualification": "Original isolated Mongo/ASGI test evidence; not production/browser latency.",
+      "sha256": "f163255b642271d17554b3888808fb5bd290192d5a0f973ac0ced547036efc61",
+      "values": {
+        "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing",
+        "financial_results_equal": true,
+        "ready_p95_ms": 11.90379300010136,
+        "report_reduction_fraction": 0.95,
+        "source_unchanged": true
+      }
+    }
+  ],
+  "candidate": {
+    "artifact": 17957949912,
+    "raw_intent_sha256": "ffa9a36e72489299650d45876cffd1a616b20a2b5ec87956368015634145c04b",
+    "raw_bytes": 1788847,
+    "API_and_actual_ZIP_sha256": "ce9905bb8dce596a42ba6c18b68ff9bdbbc0d2726ed282d1c4b6a292c7cefa50",
+    "CRC_and_exact_member_equality": true,
+    "runtime_release_id": "rg5-e4ae87e2c442273173b65b585d6fac73e48f201e112f43cc1eeab8292d019179",
+    "source_A_bootstrap_only": true,
+    "native_Linux_full_loader_original_step": "SUCCESS at job160993858445; original log and API archived",
+    "full_manifest_records_checked_by_root": 3631,
+    "unique_Git_blobs_checked_by_root": 3620,
+    "critical_hashes_checked_by_root": 6,
+    "actual_B_Host20_24_rehearsal": false,
+    "Windows_full_loader_or_mode_override": false,
+    "independent_acceptance_pending": true
+  },
+  "verification_matrix": [
+    {
+      "requirement": "Exact fresh original CI and untouched gates",
+      "result": "PASS",
+      "evidence": "25 original attempt1 runs;50 checks and four authenticated original archives"
+    },
+    {
+      "requirement": "New provider-case positive execution",
+      "result": "PASS_WITH_STATED_SCOPE",
+      "evidence": "Google30/whole167 and TikTok115/whole927 bound to source/whole command, not per-node XML; Meta106 actual XML/104new"
+    },
+    {
+      "requirement": "Candidate binds source, modes and bytes",
+      "result": "PASS_ROOT;INDEPENDENT_REVIEW_PENDING",
+      "evidence": "3631 records/3620 Git blobs, six critical hashes, exact raw intent/API ZIP/CRC/native Linux loader"
+    },
+    {
+      "requirement": "First-useful performance target",
+      "result": "PARTIAL_TARGET_FALSE",
+      "evidence": "Original cold2066.40ms; readyP9518.39ms. No production browser timing or target success claim."
+    },
+    {
+      "requirement": "Actual cap/commitments, live costs/stock and publication",
+      "result": "UNPROVEN_AND_NOT_ACTIVATED",
+      "evidence": "Raw observations retain unknown semantics; evidence collectorNone; no B/lease/production action"
+    }
+  ],
+  "scope_limitations": [
+    "Raw provider observations do not establish monetary units, commitments, live all-account coverage or a guaranteed15000SAR daily cap.",
+    "Current collector still returns evidence=None; no advertising authority activation.",
+    "Synthetic native finance capacity does not prove complete live costs, charges, stock or attribution.",
+    "Future release requires reconciliation with then-currentProduction after financialB, fresh source-specific A/B package and independent publication authorization."
+  ],
+  "independent_exact_candidate_review": "PENDING",
+  "new_B_created": false,
+  "financial_B_f702_unchanged_and_not_superseded": true,
+  "financial_B_actual_authorization": "PENDING_EXPLICIT_USER_RESPONSE",
+  "production_changed": false,
+  "next_safe_action": "Independent exact-source candidate review, durable source-only checkpoint; do not add R11 to financialB or use it to supersede the pending financial release."
+}
