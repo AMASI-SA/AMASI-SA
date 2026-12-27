@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: verified creation-date patch applied unchanged above fresh Production3ade as47bb/PR2592; local33passed, integrated CI pending. Prior source29checks passed including9641 operational tests. Live/root financial acceptance remains open.",
+  "state": "OPEN root financial/Live acceptance. Date source47bb passed all29 source checks; intent-only Bc92 locally frozen, BCI/rehearsals pending. Cloud Code recovered and official status inactive/exit0 at18:02Z. No/app,money or publication change.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -758,7 +758,23 @@
       "production_changed": false,
       "current_real_mongo_passed": true,
       "current_readiness_passed": true,
-      "current_candidate_artifact": 17991390169
+      "current_candidate_artifact": 17991390169,
+      "source_ci_complete": true,
+      "reviewed_pair": {
+        "source_a": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+        "intent_b": "c92ceec83084567dc315876d29dd52204d1c1919",
+        "base_j": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "intent_sha256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+        "runtime_release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+        "intent_only_git_contract": true,
+        "source_manifests_match_git": true,
+        "pushed": false,
+        "app_changed": false,
+        "lease_created": false,
+        "publication_started": false
+      },
+      "fresh_official_guard_inactive": true,
+      "code_recovery_needed": false
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."

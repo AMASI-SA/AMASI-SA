@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "WIP: current integrated source47bb passed33 focused and291 realMongo projection tests plus reviewed candidate readiness. Broader exact-source CI is still running; no overall acceptance or Production change.",
+  "state": "Source47bb VERIFIED: all29 source checks passed/6 intentional skips, realMongo291 and operational9641 plus demand115. Exact intent-only B is committed locally; B CI/rehearsals and separate publication authorization remain pending. No Live change.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -33,7 +33,7 @@
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
   "verification_state": "Current source:33 focused passed;291 Salla projection cases including28creation/1realMongo persistence,zero skips/failures. Source readiness passed; independent Git-object manifests match1756backend/372control files. Broader CI pending.",
-  "next_safe_action": "Monitor PR2592 exact source47bb on base3ade; reject skipped creation/Mongo cases and inspect any failures. Previous PR2591 is superseded. No Code/app, intentB rehearsal, deployment or date/money write until current gates and authorization.",
+  "next_safe_action": "Push exactB c92ceec83084567dc315876d29dd52204d1c1919 then monitor PR2592 including actual adapter rehearsals. Do not rebase/squash A47/Bc92. No/app mutation,prepare,publish,date or money write before separate authorization and ordinary gates.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -53,13 +53,15 @@
   "ci": {
     "workflow": "g47-focused-integration.yml",
     "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block.",
-    "state": "running",
+    "state": "source_A_complete",
     "source_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
     "g47_run": 52146502614,
     "readiness_run": 52146502625,
     "operational_run": 52146502665,
     "stock_run": 52146502607,
-    "whole_ci_complete": false
+    "whole_ci_complete": true,
+    "checks_success": 29,
+    "checks_skipped": 6
   },
   "upstream_integration": {
     "previous_base": "2364c6186b9d7c78938e2db895b367c15964e496",
@@ -94,12 +96,24 @@
     "first_attempt": "Retained: 9640 passed and one unchanged 0.2-second wall-clock lease test failed. No code or test was altered for the successful retry."
   },
   "release_preparation_held": {
-    "fresh_official_status_observed": false,
-    "reason": "Cloud Code editor failed to load after normal reload and one fresh duplicate. No actual status result observed; duplicate closed, original left open.",
-    "intent_b_created": false,
+    "fresh_official_status_observed": true,
+    "official_status": {
+      "observed_at_utc": "2026-12-27T18:02:01Z",
+      "command": "python scripts/production_release_guard.py status",
+      "surface": "Cloud Code5 Terminal1 bash /app",
+      "active": false,
+      "status_exit_code": 0,
+      "no_app_change": true,
+      "no_lease_created": true
+    },
+    "intent_b_created": true,
     "rehearsal_started": false,
-    "previous_candidate": "The previous intent is bound to the old base; preserve it but do not reuse it for this source.",
-    "source_sha_record": "Record the full new commit externally after commit to avoid a self-reference."
+    "holds": [
+      "B exact-head CI and clean-clone adapter rehearsals pending",
+      "New publication not separately authorized"
+    ],
+    "app_changed": false,
+    "lease_created": false
   },
   "source_candidate_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2592",
@@ -136,5 +150,48 @@
       }
     },
     "full_candidate_validation": "Exact-source Linux producer succeeded. Windows POSIX permission limitation documented in prior checkpoint; no validator override."
+  },
+  "current_operational_evidence": {
+    "run": 52146502665,
+    "attempt": 1,
+    "artifact_id": 17991152562,
+    "source_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "xml": {
+      "operational-backend.xml": {
+        "executed": 9641,
+        "failures_errors_skips": 0,
+        "sha256": "99394ddfbbba2c1cb2c231f6be0c5a9a5943e487bb44758a82d0f89752e0044e"
+      },
+      "operational-demand-read.xml": {
+        "executed": 115,
+        "failures_errors_skips": 0,
+        "sha256": "4f7c5870ead5599f4e48c2f511a2089594aa66f57ae59ced2237b208f65c1544"
+      }
+    },
+    "backend_passed": 9641,
+    "backend_subtests": 151,
+    "backend_seconds": 953.78,
+    "demand_passed": 115,
+    "demand_seconds": 56.67,
+    "shipping_passed": 16,
+    "shipping_subtests": 18
+  },
+  "reviewed_pair": {
+    "source_a": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "intent_b": "c92ceec83084567dc315876d29dd52204d1c1919",
+    "base_j": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "intent_sha256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+    "runtime_release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+    "intent_only_git_contract": true,
+    "source_manifests_match_git": true,
+    "pushed": false,
+    "app_changed": false,
+    "lease_created": false,
+    "publication_started": false
+  },
+  "reviewed_pair_ci": {
+    "state": "not_started",
+    "deployment_sha": "c92ceec83084567dc315876d29dd52204d1c1919",
+    "actual_rehearsal_required": true
   }
 }
