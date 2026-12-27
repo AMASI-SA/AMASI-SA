@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "HISTORIC2589_RAW_VERIFIED;NATIVE_CURRENT_GUARD_IDLE_TRACKED_CLEAN;SOURCE20_VIEW50B_WIP",
+  "status": "SOURCE50B_CI_AND_RUNTIME_REVIEW_PASS;CANDIDATE_INPUT_REVIEW_PENDING;NO_NEW_B_OR_PUBLICATION",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,10 +144,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Complete independent view review and fresh exact50b CI/candidate custody before final source acceptance or intent-only B construction.",
+  "next_safe_action": "Complete independent candidate-input review; accept exactsource50b only for intent-only B construction if evidence supports it; build/review originalHost20/24 B and original isolatedEmergent rehearsal before exactpublicationrequest.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "9d98f0e409225f0cd98d8b4aad85e6caf61b9813",
+  "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2991,7 +2991,7 @@
     "worker_liveness_or_continuous_operation_certified": false
   },
   "postpublication_source_integration": {
-    "state": "SOURCE20_VIEW_WIP_INDEPENDENT_REVIEW_AND_FRESH_CI_PENDING",
+    "state": "SOURCE20_50B_ORIGINAL_CI_AND_INDEPENDENT_RUNTIME_REVIEW_PASS;INPUT_REVIEW_PENDING",
     "head": "50b116bceb435efd3903dae2b2359ed262599ff4",
     "tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
     "base": "a373cd90900d804b16808aeb08518ad7617d712c",
@@ -3007,7 +3007,11 @@
     "python_syntax_passes": 19,
     "full_history_intent_changes": [],
     "document": "FOLLOWUP-SOURCE17-RECONCILED/VIEW50B-ROOT-SOURCE-VERIFICATION.json",
-    "new_intent_or_merge_or_lease_or_publication": false
+    "new_intent_or_merge_or_lease_or_publication": false,
+    "CI_evidence_commit": "99754202a62f08f28c2f8704cd4c46e88efd27ea",
+    "CI": "22original workflows21SUCCESS+CreatorconditionalSKIP;required4SUCCESS;attempt1",
+    "independent_runtime_review": "f4f477451be2b2eb987493ab676b8eea93f711db",
+    "new_A_B_accepted": false
   },
   "shared_memory_F01_source_followup": {
     "state": "CORRECTED_INPUT_REVIEWED_AND_INTEGRATED_SOURCE17_WIP",
@@ -3018,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "9d98f0e409225f0cd98d8b4aad85e6caf61b9813",
-  "checkpoint_recorded_utc": "2026-12-27T22:19:58.116491+00:00",
+  "checkpoint_parent_sha": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
+  "checkpoint_recorded_utc": "2026-12-27T22:50:32.652385+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3132,5 +3136,24 @@
     "source_evidence_commit": "58f4ad5a710cfa75b9669474ddafaebceb197b14",
     "candidate_artifact": 18002526760,
     "candidate_scope": "INPUT_ONLY_NOT_FINAL50B_OR_B"
+  },
+  "source50b_candidate_input": {
+    "document": "50B-CANDIDATE-INPUTS/ROOT-INPUT-WIP-RECEIPT.json",
+    "artifact": 18002494119,
+    "JSON_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+    "Windows_canonical_pass": false,
+    "original_Linux_canonical_pass": true,
+    "Git_binding_only_pass": true,
+    "no_override_or_POSIX_emulation": true,
+    "new_A_or_B_accepted": false
+  },
+  "release_preparation": {
+    "branch": "codex/amasi-ai-financial-view-release-20261228",
+    "document": "50B-CANDIDATE-INPUTS/PREPARATION-ROOT-RECEIPT.json",
+    "source_WIP": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "tracked_clean": true,
+    "objects_and_source_storage_on_D": true,
+    "intent_B_created": false,
+    "new_publication_authorized": false
   }
 }

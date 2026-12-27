@@ -1,0 +1,16 @@
+{
+  "schema": "amasi-release-preparation-worktree-v1",
+  "recorded_utc": "2026-12-27T22:23:48.622750+00:00",
+  "source_WIP": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "branch": "codex/amasi-ai-financial-view-release-20261228",
+  "registered_path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-financial-view-release-20261228\\AMASI-SA",
+  "physical_path": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_20261228\\working-tree",
+  "full_index_entries": 7684,
+  "working_tree_clean": true,
+  "runtime_file_raw_equals_Git_LF": true,
+  "all_objects_index_outputs_on_D": true,
+  "new_intent_written": false,
+  "A_or_B_accepted": false,
+  "shared_app_or_guard_changed": false,
+  "source_review_and_CI_still_pending": true
+}

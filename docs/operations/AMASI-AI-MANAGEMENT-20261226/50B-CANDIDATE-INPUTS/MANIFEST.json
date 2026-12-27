@@ -1,0 +1,55 @@
+{
+  "schema": "sha256-files-v1",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "canonical-custody-original.zip",
+      "bytes": 2039,
+      "sha256": "208b79a5589bc6f27765adda44423d9460b81b5e1fcb0a89a6af5bcb8d217c09"
+    },
+    {
+      "path": "original-artifact-18002494119.zip",
+      "bytes": 510375,
+      "sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340"
+    },
+    {
+      "path": "ORIGINAL-LINUX-CANONICAL-CUSTODY.json",
+      "bytes": 3865,
+      "sha256": "88e95de9d2e1707af2fadec00be574c325c36c436fe8516c69c9df52a1e136eb"
+    },
+    {
+      "path": "PREPARATION-ROOT-RECEIPT.json",
+      "bytes": 734,
+      "sha256": "f85247e8fea09a79f0f4b6d836c94006bdec737073abbe658c574edfa5c82a89"
+    },
+    {
+      "path": "release-intent-v5.original.json",
+      "bytes": 1788847,
+      "sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174"
+    },
+    {
+      "path": "ROOT-GIT-BINDING-ONLY.json",
+      "bytes": 943,
+      "sha256": "2ae98505c03a772fd639054ba3001d00593e10e6b27513bb53c567bcc72ea458"
+    },
+    {
+      "path": "ROOT-INPUT-WIP-RECEIPT.json",
+      "bytes": 2771,
+      "sha256": "c6e88a639de34ba1a82ee474dba50969a700a78b830fed0ccb1046c2f12ea7f7"
+    },
+    {
+      "path": "validate-candidate-input-50b.py",
+      "bytes": 3974,
+      "sha256": "825084e9901fc4a47edbd3645ae7d32c0a2ab38d0e727394802910f3bebc9662"
+    },
+    {
+      "path": "WINDOWS-CANONICAL-ATTEMPT01-QUALIFICATION.json",
+      "bytes": 1074,
+      "sha256": "642bf20563d3adacd0b903bb2b8fdc2cd908cc44da293aee7e26702cc63bb470"
+    }
+  ]
+}

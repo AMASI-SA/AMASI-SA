@@ -1,0 +1,18 @@
+{
+  "schema": "amasi-source50b-candidate-Git-binding-only-v1",
+  "recorded_utc": "2026-12-27T22:42:50.762174+00:00",
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "source_base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "candidate_JSON_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+  "backend_manifest_exact_Git_records": 1756,
+  "control_manifest_exact_Git_records": 372,
+  "frontend_full_Git_files_modes_blobs_lengths_hashes_exact": 1503,
+  "critical_source_file_hashes_exact": 6,
+  "candidate_release_id": "rg5-114fd6bfd1158b51b231d7c291b9db2556ccfc39e0b40a8a9fe94391156c95b2",
+  "scope": "Immutable Git/content binding only;not canonical POSIX filesystem validation",
+  "canonical_Windows_pass": false,
+  "Windows_attempt01_failure_preserved": true,
+  "native_Linux_original_canonical_proof_required": true,
+  "new_A_B_or_lease_accepted": false,
+  "tracked_intent_or_source_changed": false
+}

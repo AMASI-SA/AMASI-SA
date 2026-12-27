@@ -1,0 +1,73 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "source_base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "review_scope": "Original Linux source-CI canonical candidate validation evidence; no new loader/build invocation",
+  "verdict": "PASS_ORIGINAL_LINUX_CANONICAL_INPUT_VALIDATION_CUSTODY",
+  "run_id": 52179659964,
+  "run_attempt": 1,
+  "job_id": 161353827979,
+  "job_name": "Frontend build",
+  "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659964/job/161353827979",
+  "actual_checkout_ID": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "runner": "Ubuntu as observed in original log",
+  "steps_11_12": [
+    {
+      "name": "Freeze a candidate reviewed intent from the source commit",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-27T22:16:01Z",
+      "completed_at": "2026-12-27T22:16:06Z"
+    },
+    {
+      "name": "Retain the candidate reviewed intent",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-27T22:16:06Z",
+      "completed_at": "2026-12-27T22:16:07Z"
+    }
+  ],
+  "workflow_path": ".github/workflows/mezan-production-release.yml",
+  "workflow_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+  "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+  "job_metadata_bytes_sha256": "26a29e8565499fed5b13f0a8de0cb38e83388a0ac6bb6159d10489f06cac4ffb",
+  "raw_job_log_bytes": 895014,
+  "raw_job_log_sha256": "2b8267e9ed976c15d0ebcc2a8c7d5ae687507ecda6d7d50ad6981ff321fff640",
+  "log_freeze_block_lines_1based": [
+    8678,
+    8734
+  ],
+  "canonical_call_line_1based": 8704,
+  "canonical_function_anchor": {
+    "path": "scripts/emergent_deployment_adapter.py",
+    "line": 1250,
+    "end_line": 1299,
+    "adapter_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+    "function_source_sha256": "fb37d2049b2e60e4aa2592cc88067d874ba7a4407eda3fd050b48803baf67119"
+  },
+  "observed_call": "load_candidate_release_intent(candidate_path, source_git_sha=SOURCE_GIT_SHA, source_base_git_sha=SOURCE_BASE_GIT_SHA)",
+  "assertions_after_load": [
+    "schema2",
+    "exact source/base identities",
+    "nonempty and exact Git-derived backend_runtime_source/release_control_source manifests"
+  ],
+  "unmasked_shell_error_handling": "set -euo pipefail and Bash -e -o pipefail; original Freeze step SUCCESS, no continue-on-error",
+  "candidate_path_relation": "Freeze writes RUNNER_TEMP/release-intent-v5.json; same step canonical-loads that path; immediately following successful upload uses that exact path; no intervening step mutates it.",
+  "artifact_id": 18002494119,
+  "original_zip_bytes": 510375,
+  "original_zip_sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340",
+  "original_upload_log_digest_matches_API_and_download": true,
+  "original_JSON_bytes": 1788847,
+  "original_JSON_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+  "JSON_hash_not_printed_by_original_step": true,
+  "JSON_binding_method": "Derived from sole original ZIP member. Upload-log ZIP digest/ID, API digest/source, local exact ZIP bytes, member CRC/hash and adjacent same-path steps establish custody; no invented literal JSON-hash log line.",
+  "original_freeze_stdout_file": "Redirected to RUNNER_TEMP/release-intent-v5.freeze.log and not part of the original retained artifact.",
+  "warning_observations": [
+    "Two FileNotFoundError log messages for ignored backend/release_identity.json retained in original Freeze block; step succeeds. No runtime identity availability is inferred."
+  ],
+  "acceptance_role": "INPUT_ONLY",
+  "reviewer_executed_adapter_or_loader": false,
+  "no_new_CI_or_tests_or_AB_or_HostB_or_production_acceptance": true
+}

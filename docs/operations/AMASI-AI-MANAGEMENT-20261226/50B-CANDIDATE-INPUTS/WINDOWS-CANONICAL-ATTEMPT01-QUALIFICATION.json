@@ -1,0 +1,20 @@
+{
+  "schema": "amasi-source50b-Windows-canonical-host-limitation-v1",
+  "recorded_utc": "2026-12-27T22:38:31.258444+00:00",
+  "attempt": 1,
+  "exec_chunk_id": "be2781",
+  "proof_type": "Observed tool transcript;not raw CLI byte archive",
+  "command": "python -B validate-candidate-input-50b.py",
+  "exit": 1,
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "candidate_JSON_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+  "loader": "load_candidate_release_intent",
+  "error": "frontend source has unsafe file permissions: .env: 0666",
+  "source_location": "backend/release_protocol_v5.py:233; scripts/emergent_deployment_adapter.py:1005-1011",
+  "canonical_Windows_pass": false,
+  "mode_or_guard_override": false,
+  "source_intent_or_permissions_changed": false,
+  "worktree_status": "",
+  "new_B_created": false,
+  "next": "Audit original same50b Linux canonical validation and preserve this Windows limitation. B subsequently requires real Host20/24 package evidence and original Emergent rehearsal;no POSIX emulation or waiver."
+}
