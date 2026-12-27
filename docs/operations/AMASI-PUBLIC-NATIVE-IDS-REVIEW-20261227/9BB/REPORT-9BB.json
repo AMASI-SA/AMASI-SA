@@ -1,0 +1,47 @@
+{
+  "verdict": "QUALIFIED_PASS_F01_TYPED_NATIVE_ID_SOURCE_DELTA",
+  "source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "source_tree": "974d97e5f288607b3d6ea11ef2b2ac6f4ef51de1",
+  "final_docs_only": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "previous_rejected_source": "6a03e77f259131927ecf442d31f71687035a341c",
+  "previous_evidence_commit": "51b81234246ba2bb7ed797fa535b8f4743291aec",
+  "scope": "Correction of F01-R1/R2/R3 only; no base reconciliation, source integration or production acceptance.",
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "F01-R1",
+      "native_proof": "The six byte-identical metadata probes now pass; list/dict kind/state no longer break MCP schedules or owner plan reads. Invalid metadata is ineligible for native-ID restoration."
+    },
+    {
+      "id": "F01-R2",
+      "native_proof": "The unchanged Int64 probe passes: actual signed-owner activation accepts persisted BSON Int64(1), Mongo increments to Int64(2), and public schedule lookup ID stays exact."
+    },
+    {
+      "id": "F01-R3",
+      "native_proof": "Both unchanged native BSON Code probes pass: Code public/private IDs remain ineligible for restoration and are never decoded or executed."
+    }
+  ],
+  "verification": {
+    "passed": 84,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "pytest_seconds": 24.38,
+    "original_two_modules": 74,
+    "independent_unchanged_probes": 10,
+    "signed_owner": "Actual JWT/MFA/stored-user first save, duplicate, reconnect/get/search, copied-ID and PII redaction pass; signed employee with is_owner flag stays403.",
+    "caps": "Three existing32KiB/256KiB boundary-and-plus-one cases pass after restoration. Their disclosed local ID-compression seam remains a capacity ordering test, not production payload/performance evidence."
+  },
+  "source_proof": "Only helper AST changes from6a03; all other production module code/constants and nine protected blobs unchanged. All3950 extracted Python files remain byte-identical after execution. Final33ca has four identical code/test blobs and docs-only delta.",
+  "authority_and_privacy": "Plain-string primary/native IDs require exact row binding and allowed kind/state/type; native Int64 supported while bool/float/nonpositive revisions stay ineligible. Owner authorization/scopes/stop/runtime/public_task/worker/32KiB/256KiB remain unchanged; only primary IDs are restored, PII/copied IDs and internal owner/private IDs remain redacted.",
+  "limitations": [
+    "Windows/Python3.13.15 only; no Linux/current CI acceptance.",
+    "Reconnect is a fresh Mongo client, not a deployed process restart.",
+    "Synthetic persisted malformed/BSON fixtures are not live prevalence or data repair claims.",
+    "Original test modules contain declared fixture release identity/auth seams; independent signed-owner HTTP controls use actual native auth.",
+    "No source integration, production-base reconciliation, B/intent/lease/publication approval; root owns then-current production reconciliation."
+  ],
+  "production_changed": false,
+  "writer_checkout_changed": false,
+  "next_safe_action": "Root may reconcile the independently reviewed source component with its selected source and current production, then run fresh appropriate CI. Preserve6a03FAIL and this correction proof separately."
+}

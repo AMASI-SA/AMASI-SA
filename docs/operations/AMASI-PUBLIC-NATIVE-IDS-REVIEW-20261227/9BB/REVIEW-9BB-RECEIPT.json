@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-27T21:09:12.089381+00:00",
+  "report": {
+    "path": "REPORT-9BB.json",
+    "bytes": 3304,
+    "sha256": "66d057f600c3064f8293fe3aea5599080320de5e4f0d5af2bfcb7563eacf6063"
+  },
+  "manifest": {
+    "path": "MANIFEST-9BB.json",
+    "bytes": 2819,
+    "sha256": "0e573698ff2990cdce064cc434d17d0ab8981a0e800da2d541f736b88306fbb1"
+  },
+  "archive": {
+    "path": "REVIEW-9BB.zip",
+    "bytes": 351026,
+    "sha256": "896a657b3765bdc31022e2f36633fca9400fb3c2d0a9ed2da04366b41febe311",
+    "crc_pass": true
+  },
+  "source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "verdict": "QUALIFIED_PASS_F01_TYPED_NATIVE_ID_SOURCE_DELTA"
+}

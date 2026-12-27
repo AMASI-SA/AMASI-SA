@@ -1,0 +1,39 @@
+{
+  "task": "AMASI-PUBLIC-NATIVE-IDS-REVIEW-20261227",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/public-native-ids-review-20261227",
+  "commit_binding": "This evidence-only commit; resolve full branch SHA before continuation.",
+  "reviewed_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "final_docs_only_source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "previous_rejected_source": "6a03e77f259131927ecf442d31f71687035a341c",
+  "previous_failure_evidence_commit": "51b81234246ba2bb7ed797fa535b8f4743291aec",
+  "scope": "Typed native ID helper correction only; original rejected evidence unchanged.",
+  "verification": "84 passed /0F/E/S:74 original cases+10 byte-identical independent native probes, including6metadata/Int64/Code2/actual signed-owner duplicate/reconnect/get/search/PII/staff403; three cap boundaries included.",
+  "state": "QUALIFIED_SOURCE_DELTA_PASS; no Linux/currentCI/base reconciliation or publication acceptance.",
+  "preserved_limits": "Windows/Python3.13.15, declared release fixture, fresh client not deployed restart; ID-compression capacity seam disclosed.",
+  "next_safe_action": "Root may reconcile the reviewed component with its selected source and current Production and run fresh appropriate CI; this task does not alter the base or integrate code.",
+  "production_changed": "no",
+  "source_checkout_changed": false,
+  "receipt": {
+    "at": "2026-12-27T21:09:12.089381+00:00",
+    "report": {
+      "path": "REPORT-9BB.json",
+      "bytes": 3304,
+      "sha256": "66d057f600c3064f8293fe3aea5599080320de5e4f0d5af2bfcb7563eacf6063"
+    },
+    "manifest": {
+      "path": "MANIFEST-9BB.json",
+      "bytes": 2819,
+      "sha256": "0e573698ff2990cdce064cc434d17d0ab8981a0e800da2d541f736b88306fbb1"
+    },
+    "archive": {
+      "path": "REVIEW-9BB.zip",
+      "bytes": 351026,
+      "sha256": "896a657b3765bdc31022e2f36633fca9400fb3c2d0a9ed2da04366b41febe311",
+      "crc_pass": true
+    },
+    "source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+    "verdict": "QUALIFIED_PASS_F01_TYPED_NATIVE_ID_SOURCE_DELTA"
+  },
+  "at": "2026-12-27T21:09:46.471047+00:00"
+}
