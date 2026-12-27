@@ -415,11 +415,20 @@ def _identity_variants(value):
 async def _read_revision_captures(db, user_id, numbers):
     if not numbers:
         return {}
-    integrations = await _read(db, SALLA_INTEGRATIONS, {"user_id": user_id}, projection={"_id": 0, "store_id": 1})
-    stores = {_text(row.get("store_id")) for row in integrations}
-    if len(stores) != 1 or not next(iter(stores)):
+    # A stale installation can retain the same store_id under a different
+    # tenant. Require the connected, canonical merchant-binding owner, and
+    # refuse ambiguous ownership rather than reusing another tenant's events.
+    integrations = await _read(db, SALLA_INTEGRATIONS, {"user_id": user_id, "status": "connected"},
+        projection={"_id": 0, "store_id": 1, "merchant_binding_key": 1})
+    if len(integrations) != 1:
         return {}
-    store = next(iter(stores))
+    store = _text(integrations[0].get("store_id"))
+    if not store or _text(integrations[0].get("merchant_binding_key")) != store:
+        return {}
+    owners = await _read(db, SALLA_INTEGRATIONS, {"merchant_binding_key": {"$in": _identity_variants(store)},
+        "status": "connected"}, projection={"_id": 0, "user_id": 1, "store_id": 1})
+    if len(owners) != 1 or owners[0].get("user_id") != user_id or _text(owners[0].get("store_id")) != store:
+        return {}
     query = {"merchant_id": {"$in": _identity_variants(store)},
              "event": {"$in": ["order.created", "order.updated"]},
              "order_sync.order_number": {"$in": [v for number in numbers for v in _identity_variants(number)]}}
