@@ -1,0 +1,59 @@
+{
+  "state": "WIP_EXACT_COMPONENT_INTEGRATION_PUSHED;FRESH_COMBINED_VERIFICATION_PENDING",
+  "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "head": "30e2714c2290953af7eba32d938a592bc71b8109",
+  "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
+  "components": [
+    {
+      "original_component": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+      "integrated_commit": "6b02a3b2b1e4f031d1f538b3cc1873d9d38b6b7f",
+      "paths": [
+        "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+        "backend/tests/test_ads_auto_sync_scheduler_v2.py"
+      ]
+    },
+    {
+      "original_component": "e5c1d3e6fa2171e3acd62999ebceca9f321105b6",
+      "integrated_commit": "65ee09b5e8ec3abb5bcea36678cfdc1438574cf7",
+      "paths": [
+        "backend/integrations_control_center/meta_management_readiness.py",
+        "backend/tests/test_meta_management_readiness.py"
+      ]
+    },
+    {
+      "original_component": "e6a3ea19054df33799b10777c4afce4d9d8b01ff",
+      "integrated_commit": "30e2714c2290953af7eba32d938a592bc71b8109",
+      "paths": [
+        "backend/integrations_control_center/tiktok_campaign_management.py",
+        "backend/tests/test_tiktok_campaign_management.py"
+      ]
+    }
+  ],
+  "net_paths": [
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "exact_component_Git_bytes_preserved": true,
+  "runtime_assertions_or_authority_changes_beyond_original_components": false,
+  "source46_branch_or_B708_or_production_changed": false,
+  "not_a_release_candidate": true,
+  "task": "R11_PROVIDER_OBSERVATION_INTEGRATION_WIP",
+  "evidence_preflight": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\root\\PREFLIGHT.json",
+  "evidence_preflight_sha256": "6225cd7a7d0d1ac65d357f54cd7aadcad6906e06eab8ad96a90edbd6ffe58b6a",
+  "branch": "codex/amasi-provider-observation-integration-20261227",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-provider-observation-integration-20261227\\AMASI-SA",
+  "previous_reviewed_component_documents": [
+    "R5-NATIVE-GOOGLE-CONFIGURATION-WIP.json",
+    "R7-META-RAW-OBSERVATION-COMPONENT.json",
+    "R8-TIKTOK-SCALING-OBSERVATION-COMPONENT.json"
+  ],
+  "new_logic_added_during_integration": false,
+  "boundaries": "Native client factories/owner+account+credential fences/time+byte limits and all false authority/completeness claims retained. Meta/TikTok raw values have no qualified budget semantics. Google optional diagnostic observation does not restamp old spend freshness. No live provider request or actual budget assertion.",
+  "combined_test_execution": "Pending. Fresh original target and adjacent native factory/guard tests with existing guarded disposable Mongo and original conftest, no production environment fallback.",
+  "next_safe_action": "Verify integrated module/Git bytes and execute focused three-target plus adjacent native regressions. Independent combined review still required. No PR/source46 head advancement or new release candidate until required evidence.",
+  "production_changed": false
+}
