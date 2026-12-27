@@ -75,10 +75,17 @@ def account(provider="meta_ads", key="a", currency="SAR"):
             "currency": currency, "timezone": "Asia/Riyadh"}
 
 
-def hours(key="a", platform="meta", value=100):
+def hours(key="a", platform="meta", value=100, currency="SAR"):
     return [{"user_id": "owner", "provider": platform, "ad_account_id": key,
              "hour_start_utc": (START + timedelta(hours=i)).isoformat(timespec="seconds"),
-             "currency_native": "SAR", "spend_native": value, "observed_at": NOW.isoformat()}
+             "account_timezone": "Asia/Riyadh", "currency_native": currency,
+             "spend_native": value, "observed_at": NOW.isoformat(),
+             "coverage": {"version": 1, "status": "complete", "complete_response": True,
+                 "explicit_spend_present": True, "provider_row_count": 1,
+                 "provider": platform, "ad_account_id": key,
+                 "hour_start_utc": (START + timedelta(hours=i)).isoformat(timespec="seconds"),
+                 "account_timezone": "Asia/Riyadh", "currency_native": currency,
+                 "observed_at": NOW.isoformat()}}
             for i in range(7)]
 
 
@@ -110,7 +117,7 @@ async def test_missing_account_spend_never_becomes_zero():
 
 @pytest.mark.asyncio
 async def test_missing_fx_does_not_use_fixed_usd_peg():
-    rows = [{**row, "currency_native": "USD"} for row in hours()]
+    rows = hours(currency="USD")
     db = DB(mezan_integration_accounts_v2=[account(currency="USD")],
             mezan_ads_platform_hourly_v2=rows)
     result = await budget_monitor(db, "owner", PERIOD, scopes=SCOPES)
@@ -124,8 +131,8 @@ async def test_native_account_fx_is_applied_to_actual_hourly_native_amount():
     db = DB(mezan_integration_accounts_v2=[account(currency="USD")],
             mezan_ad_account_cost_settings_v2=[{"mezan_integration_account_id": "native-a",
                 "native_currency": "USD", "exchange_rate_to_sar": 3.8, "updated_at": NOW.isoformat()}],
-            mezan_ads_platform_hourly_v2=[{**row, "currency_native": "USD",
-                                        "spend_sar": 1} for row in hours(value=100)])
+            mezan_ads_platform_hourly_v2=[{**row, "spend_sar": 1}
+                                        for row in hours(value=100, currency="USD")])
     result = await budget_monitor(db, "owner", PERIOD, scopes=SCOPES)
     assert result["total_spend_sar"] == 2660
 

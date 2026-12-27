@@ -9,6 +9,8 @@ from datetime import date, datetime, time, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from pymongo.errors import DuplicateKeyError
+
 PLATFORM_HOURLY_COLLECTION = "mezan_ads_platform_hourly_v2"
 PLATFORM_KEYS = ("meta", "tiktok", "google")
 INTEGRATION_PROVIDER_BY_KEY = {
@@ -67,7 +69,7 @@ async def upsert_platform_hour(
     hour_index: int,
     account_timezone: str | None,
     currency_native: str | None,
-    spend_native: float,
+    spend_native: float | None,
     fx_rate_to_sar: float | None,
     spend_sar: float | None,
     impressions: int = 0,
@@ -75,19 +77,18 @@ async def upsert_platform_hour(
     conversions: float = 0.0,
     source_mode: str,
     observed_at: str,
+    coverage: dict[str, Any] | None = None,
 ) -> None:
     if provider not in PLATFORM_KEYS:
         raise ValueError("unsupported_platform_hour_provider")
     hour_start = local_hour_start_utc(day, hour_index, account_timezone)
-    await db[PLATFORM_HOURLY_COLLECTION].update_one(
-        {
+    identity = {
             "user_id": user_id,
             "provider": provider,
             "ad_account_id": str(ad_account_id),
             "hour_start_utc": hour_start.isoformat(timespec="seconds"),
-        },
-        {
-            "$set": {
+    }
+    fields = {
                 "user_id": user_id,
                 "provider": provider,
                 "integration_provider": INTEGRATION_PROVIDER_BY_KEY[provider],
@@ -117,11 +118,45 @@ async def upsert_platform_hour(
                 "qoyod_write_reached": False,
                 "observed_at": observed_at,
                 "updated_at": observed_at,
-            },
-            "$setOnInsert": {"created_at": observed_at},
-        },
-        upsert=True,
-    )
+    }
+    update = {"$set": fields, "$setOnInsert": {"created_at": observed_at}}
+    if coverage is not None:
+        # Qualification belongs to this native response and exact stored hour.
+        # Failure metadata must not re-date or replace a previous actual amount.
+        proof = {**coverage, "provider": provider, "ad_account_id": str(ad_account_id),
+                 "hour_start_utc": identity["hour_start_utc"],
+                 "account_timezone": fields["account_timezone"],
+                 "currency_native": currency_native, "observed_at": observed_at}
+        fields.update(coverage=proof, last_attempt_at=observed_at)
+        identity["$and"] = [
+            {"$or": [{"last_attempt_at": {"$exists": False}},
+                     {"last_attempt_at": {"$lte": observed_at}}]},
+            {"$or": [{"observed_at": {"$exists": False}}, {"observed_at": None},
+                     {"observed_at": {"$lte": observed_at}}]},
+        ]
+        if spend_native is None or coverage.get("status") != "complete":
+            # Existing financial values keep their original source timestamp.
+            # The latest incomplete attempt still blocks qualified consumers.
+            initial = {key: value for key, value in fields.items()
+                       if key not in {"coverage", "last_attempt_at"}}
+            initial.update(spend_native=None, spend_sar=None, fx_rate_to_sar=None,
+                           observed_at=None, updated_at=None, created_at=observed_at)
+            update = {"$set": {"coverage": proof, "last_attempt_at": observed_at},
+                      "$setOnInsert": initial}
+            # Equal-timestamp actual provider rows take priority over a failure.
+            identity["$and"].append({"$or": [
+                {"last_attempt_at": {"$exists": False}},
+                {"last_attempt_at": {"$lt": observed_at}},
+                {"coverage.status": {"$ne": "complete"}},
+            ]})
+    try:
+        await db[PLATFORM_HOURLY_COLLECTION].update_one(identity, update, upsert=True)
+    except DuplicateKeyError as exc:
+        # A newer/equal actual observation won the unique-hour CAS. Do not
+        # overwrite it or turn an older failed request into a fresh observation.
+        expected = {"user_id": 1, "provider": 1, "ad_account_id": 1, "hour_start_utc": 1}
+        if coverage is None or (exc.details or {}).get("keyPattern") != expected:
+            raise
 
 
 __all__ = [
