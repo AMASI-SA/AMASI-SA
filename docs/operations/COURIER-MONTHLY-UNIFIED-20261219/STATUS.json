@@ -915,9 +915,27 @@
             "publication_started": false
           },
           "recorded_at_utc": "2026-12-27T19:13:24.885342+00:00"
+        },
+        {
+          "phase": "bytecode-invocation-corrected",
+          "state": "CLOUD_M8454: exact original guard now invoked with Python -B; adapter3 next.",
+          "summary": "Adapter2 exited1 at19:13:55.175895Z, same retained logSHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Cause proved: plain Python guard status imports2Backend modules and regenerated pyc before adapter validation. Original adapter already sets sys.dont_write_bytecode=True. Corrected invocation only to python -B, guard/source unchanged. Regenerated2regularpyc/120900bytes preserved separately as backend-bytecode-2, hash/mode verified, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. Subsequent actual official status-B inactive and no cache reappeared. No lease/publish/financial write.",
+          "next": "Use python -B for ALL guard calls. Fresh inactive/exact M8454, actual configured frontend yarn build into adapter-3.log; verify exact reviewed package before own prepare/prepublish/single publish/full official verify3/statusfalse. Do not modify guard or frozen pair.",
+          "details": {
+            "adapter_2_exit": 1,
+            "adapter_2_completed_at": "2026-12-27T19:13:55.175895+00:00",
+            "adapter_2_log_sha256": "5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973",
+            "guard_invocation": "python -B scripts/production_release_guard.py",
+            "status_after_quarantine_active": false,
+            "status_no_new_bytecode": true,
+            "source_env_guard_changed": false,
+            "lease_created": false,
+            "publication_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:14:54.966766+00:00"
         }
       ],
-      "latest_publication_phase": "bytecode-preserved"
+      "latest_publication_phase": "bytecode-invocation-corrected"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."

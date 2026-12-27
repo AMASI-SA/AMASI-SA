@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "CLOUD_M8454: initial actual adapter refused prepackaged bytecode; derived files privately preserved, retry pending.",
+  "state": "CLOUD_M8454: exact original guard now invoked with Python -B; adapter3 next.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "Actual configured yarn build1 started19:10:48.201747Z PID87971, exited1 at19:10:52.387986Z. Full private log adapter-1.log SHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Refusal: prepackaged backend/__pycache__; original validators retained. Classified exactly2untracked regularpyc/120900bytes/no links; fresh official inactive then renamed entire derived directory into own private backend-bytecode-1. All hashes/modes rechecked, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. No deletion/source/env/guard change, lease or publish.",
+  "deploy_state": "Adapter2 exited1 at19:13:55.175895Z, same retained logSHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Cause proved: plain Python guard status imports2Backend modules and regenerated pyc before adapter validation. Original adapter already sets sys.dont_write_bytecode=True. Corrected invocation only to python -B, guard/source unchanged. Regenerated2regularpyc/120900bytes preserved separately as backend-bytecode-2, hash/mode verified, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. Subsequent actual official status-B inactive and no cache reappeared. No lease/publish/financial write.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Fresh inactive/exact M8454, rerun actual configured frontend yarn build into adapter-2.log with reviewed origin. Preserve full result; exact intent/package proof before own prepare, fresh prepublish, one publish, official full verify3/statusfalse.",
+  "next_safe_action": "Use python -B for ALL guard calls. Fresh inactive/exact M8454, actual configured frontend yarn build into adapter-3.log; verify exact reviewed package before own prepare/prepublish/single publish/full official verify3/statusfalse. Do not modify guard or frozen pair.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -444,7 +444,25 @@
         "publication_started": false
       },
       "recorded_at_utc": "2026-12-27T19:13:24.885342+00:00"
+    },
+    {
+      "phase": "bytecode-invocation-corrected",
+      "state": "CLOUD_M8454: exact original guard now invoked with Python -B; adapter3 next.",
+      "summary": "Adapter2 exited1 at19:13:55.175895Z, same retained logSHA5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973. Cause proved: plain Python guard status imports2Backend modules and regenerated pyc before adapter validation. Original adapter already sets sys.dont_write_bytecode=True. Corrected invocation only to python -B, guard/source unchanged. Regenerated2regularpyc/120900bytes preserved separately as backend-bytecode-2, hash/mode verified, manifestSHA8db6478aa94641a64db22b15fb94ad8eae8324122b563be4cb1475d7513a9cbb. Subsequent actual official status-B inactive and no cache reappeared. No lease/publish/financial write.",
+      "next": "Use python -B for ALL guard calls. Fresh inactive/exact M8454, actual configured frontend yarn build into adapter-3.log; verify exact reviewed package before own prepare/prepublish/single publish/full official verify3/statusfalse. Do not modify guard or frozen pair.",
+      "details": {
+        "adapter_2_exit": 1,
+        "adapter_2_completed_at": "2026-12-27T19:13:55.175895+00:00",
+        "adapter_2_log_sha256": "5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973",
+        "guard_invocation": "python -B scripts/production_release_guard.py",
+        "status_after_quarantine_active": false,
+        "status_no_new_bytecode": true,
+        "source_env_guard_changed": false,
+        "lease_created": false,
+        "publication_started": false
+      },
+      "recorded_at_utc": "2026-12-27T19:14:54.966766+00:00"
     }
   ],
-  "latest_publication_phase": "bytecode-preserved"
+  "latest_publication_phase": "bytecode-invocation-corrected"
 }
