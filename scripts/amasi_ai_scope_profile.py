@@ -146,7 +146,7 @@ APPROVED_EXTRA_PATHS = frozenset({
 PURCHASE_PROFILE = "alibaba-purchases-salla-stock-20261228"
 PURCHASE_EVENT_METADATA = {
     **EXPECTED_EVENT_METADATA,
-    "PULL_REQUEST_HEAD_REF": "codex/alibaba-purchases-salla-stock-20261228",
+    "PULL_REQUEST_HEAD_REF": "codex/alibaba-purchases-salla-stock-20261228-r2",
 }
 PURCHASE_APPROVED_PATHS = frozenset({
     ".github/workflows/mezan-mcp-gateway-tests.yml",

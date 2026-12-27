@@ -281,7 +281,7 @@ def test_workflow_checks_complete_pr_and_exact_profile_before_applicability():
 
 
 def purchase_env():
-    return dict(task_env(), PULL_REQUEST_HEAD_REF="codex/alibaba-purchases-salla-stock-20261228")
+    return dict(task_env(), PULL_REQUEST_HEAD_REF="codex/alibaba-purchases-salla-stock-20261228-r2")
 
 
 @pytest.mark.parametrize("changed_key,value", [
