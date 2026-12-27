@@ -33,7 +33,7 @@
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
         "NativeUI report/all97parties+4currencyrecords passed savedsnapshot transport andordinaryrenewal;financialcoverage remainspartial",
-        "Exact native generation/export/job proof remains unconfirmed after actual metadata probe unavailable; local composition review in progress.",
+        "Exact generation/export/job binding unconfirmed because Code native read flags stop before DB; live financial tool remains ready. No configuration or authorization bypass.",
         "Variantreader119+1passedandintegratedsourcec311;currentstoreacceptanceremainsafterverifiedpublication",
         "NativeMCPrawreceivable includesprepaidadcredit;positionUI separatesit;follow documentedbasis,neveraddprepaidtwice",
         "No sourcefinancial/stock/providerwrites orlegacyPOSTrefresh performed"
@@ -138,10 +138,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Review independent exact c311 candidate/Git/API/raw artifact binding and all source gates, fresh fetch production2f3, then create exact byte-preserving intent-only B soleparentc311 on the same PR2582 branch and native Git verifier. Push B and run original full B CI including actual Host20/24 clean-clone adapter rehearsals; no lease or production merge/publication until all concrete checks and separate exact publish authorization. Continue independent R5 RED/GREEN/review, and diagnose metadata probe with sanitized stage/class only; financial native generation/job remains unconfirmed.",
+  "next_safe_action": "Finish independent exact c311 candidate acceptance and fresh origin check, create byte-preserving intent-only B soleparentc311 on DraftPR2582 same branch, verify native Git contract and push. Original full B CI must execute actual Host20/24 clean-clone rehearsals. No new lease, production merge or publish until concrete final gates and separate exact publish authorization. Continue R5 narrow sanitizer fix after native HTTP500 RED then final tests and review. Code metadata probe stopped at native read-disabled flags before DB; keep exact export/job binding unconfirmed and do not change flags or broaden queries.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "167ef6c6c87167944f36d6ef589610f18c58435a",
+  "last_remote_checkpoint": "9cf87ab497c3fd4cb3e12064fe5d89eee8b7a382",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2116,7 +2116,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T01:55:51.707756+00:00",
+  "last_updated_utc": "2026-12-27T02:01:12.062120+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2308,7 +2308,7 @@
     "capacity_failure": null,
     "financial_coverage_complete": false,
     "source_issue_count": 19208,
-    "native_report_export_generation_binding": "Original reviewed probe executed after Code recovery and exact hash assertion, but sanitized result metadata_probe_unavailable; generation/export/job binding still unconfirmed. See R1-CODE-RECOVERY-METADATA-READ.json.",
+    "native_report_export_generation_binding": "Unconfirmed: default Python lacks dotenv; existing project virtualenv reaches native read-disabled gate before DB. No flags changed. Live production MCP remains18825/449ready; Code configuration is separate. See R1-METADATA-NATIVE-FLAGS-STOP.json.",
     "legacy_POST_refresh_or_financial_write": false,
     "ordinary_UI_renewal": {
       "document": "R1-NATIVE-REPORT-RENEWAL-PARTIAL.json",
@@ -2344,7 +2344,8 @@
     "document": "R1-CODE-RECOVERY-METADATA-READ.json",
     "active": false,
     "observed_utc": "2026-12-27T01:52:07.569509+00:00",
-    "metadata_probe": "EXECUTED_UNAVAILABLE;binding_unconfirmed"
+    "metadata_probe": "EXECUTED_NATIVE_READ_DISABLED_STOP_BEFORE_DB_NO_BYPASS",
+    "diagnostic_document": "R1-METADATA-NATIVE-FLAGS-STOP.json"
   },
   "R5_current_independent_work": {
     "document": "R5-LIVE-OWNER-OBSERVATION-AND-WIP.json",

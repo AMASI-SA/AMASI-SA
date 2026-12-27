@@ -1,0 +1,52 @@
+{
+  "mode": "read_only_metadata_only",
+  "original_probe_script_sha256": "09aa3999f641c44cd4e5512832c0df3c4f70cd056823d3a560bf5c95fbe682a5",
+  "reviewed_diagnostic_script_sha256": "b93997559cce9dacde4fdfb143ab02d0759fdfe5c78c77dc6cdcbaa9e954c0a9",
+  "both_script_hash_assertions_passed_before_execution": true,
+  "original_probe": {
+    "read_only": true,
+    "metadata_only": true,
+    "available": false,
+    "error_code": "metadata_probe_unavailable"
+  },
+  "diagnostic_default_python": {
+    "read_only": true,
+    "metadata_only": true,
+    "available": false,
+    "error_code": "metadata_probe_unavailable",
+    "stage": "import_dotenv",
+    "exception_class": "ModuleNotFoundError"
+  },
+  "existing_project_virtualenv_discovered": "/root/.venv",
+  "diagnostic_existing_virtualenv": {
+    "read_only": true,
+    "metadata_only": true,
+    "available": false,
+    "error_code": "metadata_probe_read_disabled",
+    "stage": "check_read_flags",
+    "exception_class": "ProbeUnavailable"
+  },
+  "DB_queries_reached_by_these_diagnostics": false,
+  "stopped_at_native_flags_without_bypass": true,
+  "configuration_flags_credentials_or_permissions_changed": false,
+  "packages_installed_or_remote_files_written": false,
+  "live_production_connector_status_separate": {
+    "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+    "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+    "source_revision": 18825,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "financial_coverage_complete": false
+  },
+  "Code_configuration_is_not_claimed_to_equal_live_production": true,
+  "native_generation_export_job_binding_proven": false,
+  "exception_messages_stacks_env_values_owner_or_customer_data_retained": false,
+  "new_lease_or_republish": false,
+  "recorded_utc": "2026-12-27T02:01:12.062120+00:00",
+  "root_evidence_sha256": "a037c532fd74e9c11e47fa692e67337782ebffe884fb607c172b4cba09461baf",
+  "diagnostic_proposal_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-finance-native-metadata-diagnostic-20261227\\shared_memory\\RESULT.json",
+    "sha256": "2795f389ce2a198d6d7569e785dc4860fa4f517df5fb745728e861a41b04fc02",
+    "qualification": "Instrumentation only; removing it yields original AST; imports/order/auth/queries/limits unchanged. Actual native flags stop happened before database selection/read."
+  }
+}
