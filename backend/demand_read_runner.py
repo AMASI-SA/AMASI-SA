@@ -33,9 +33,30 @@ async def execute(key, token, generation, startup_started=None):
 def watch_parent_pipe():
     # A buffered stdin read would hold its lock during interpreter shutdown.
     parent_fd = sys.stdin.fileno()
+    if os.name == "nt":
+        import _winapi
+        import msvcrt
+        parent_handle = msvcrt.get_osfhandle(parent_fd)
+        peek_named_pipe = _winapi.PeekNamedPipe
+
     def parent_closed():
-        while os.read(parent_fd, 65536):
-            pass
+        if os.name == "nt":
+            # Blocking reads of Windows stdin can stall cold native imports.
+            # This runner is stdin's only reader: consume only bytes already
+            # available, keeping the same parent-pipe EOF protection.
+            try:
+                while True:
+                    available, _ = peek_named_pipe(parent_handle, 0)
+                    if available:
+                        if not os.read(parent_fd, min(available, 65536)):
+                            break
+                    else:
+                        time.sleep(.05)
+            except OSError:
+                pass  # A broken/invalid parent pipe must end this child.
+        else:
+            while os.read(parent_fd, 65536):
+                pass
         os._exit(2)
     threading.Thread(target=parent_closed, daemon=True).start()
 
