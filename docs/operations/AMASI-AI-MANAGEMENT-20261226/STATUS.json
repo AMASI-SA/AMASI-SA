@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2589_PRODUCTION_VERIFIED_ORIGINAL3_PASS;OWN_GUARD_INACTIVE;FINANCE_AND_INVENTORY_LIVE_READS_READY_PARTIAL_COVERAGE",
+  "status": "PR2589_PUBLISHED_ORIGINAL_VERIFY3_PASS_GUARD_CLOSED;LIVE_ACCEPTANCE_PARTIAL_9_VALID_TOOLS_3_GLOBAL_FAILURES;TWO_ISOLATED_SOURCE_FIXES_IN_PROGRESS",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -16,12 +16,14 @@
     "finance_ready": true,
     "inventory_ready": true,
     "new_financial_tools_declared": 12,
-    "actual_tools_tested_so_far": 3,
+    "actual_tools_tested_so_far": 12,
     "financial_coverage_complete": false,
     "data_complete": false,
-    "scope": "original_guard_verify3_and_original_inactive_status_plus_live_ChatGPT_read_only_status_manifest_inventory;not_full_profit_or_stock_valuation_coverage",
+    "scope": "Original verify3 and inactive guard plus actual ChatGPT financial/inventory/product/order reads; partial coverage and three global campaign/dashboard failures retained.",
     "historical_observation_only": false,
-    "receipt": "B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json"
+    "receipt": "B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json",
+    "actual_valid_tool_names": 9,
+    "actual_global_tool_failures": 3
   },
   "policy": {
     "combined_daily_cap_sar": 15000,
@@ -34,24 +36,24 @@
   "parallel_capacity_including_lead": 4,
   "workstreams": {
     "financial_capacity_and_inventory": {
-      "state": "LIVE_FINANCIAL_MODEL_READY_REPORT_UI_AND_ALL97PARTIES_READ_PASS;COVERAGE_AND_VARIANTS_INCOMPLETE",
+      "state": "LIVE_READS_PASS_97_PARTIES_4_SUMMARIES_BOUNDED_LARGE_ROOT_PAGES_9_SKUS_EXACT_VARIANTS;COVERAGE_STILL_PARTIAL",
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
-        "Revision18826 large199MB source recovered through existing native summary report; all97parties+4summary records samef3cdc2 snapshot read; coverage remains partial.",
-        "Exact generation/export/job binding unconfirmed because Code native read flags stop before DB; live financial tool remains ready. No configuration or authorization bypass.",
-        "Variantreader119+1passedandintegratedsourcec311;currentstoreacceptanceremainsafterverifiedpublication",
-        "NativeMCPrawreceivable includesprepaidadcredit;positionUI separatesit;follow documentedbasis,neveraddprepaidtwice",
-        "No sourcefinancial/stock/providerwrites orlegacyPOSTrefresh performed"
+        "Actual pages read under sameR18866/G/contentdigest/producer/runtime; closingstatusR18868 is distinct and never cross-aggregated.",
+        "Largest manifest-root113598731bytes permits verified selected-record pages; whole-root/fullaggregate/>100krecord walk not certified. Initial global_busy refusal retained; sequential opaque-cursor pass-through passed.",
+        "All9requestedSKUs and AMS10011 exactsilver/gold conjunctive controls read successfully; targetphysicalavailable/valuationcosts remainunknown. Three separately generation-bound savedphysicalrows readable.",
+        "Historical actual cost/charge proofs incomplete; native current-estimate UI cannot certify actual. Native charge outcome/recovery source fix in progress.",
+        "No production sourcefinancial/stock/providerwrites or legacyPOSTrefresh performed."
       ]
     },
     "profitability_and_campaigns": {
-      "state": "NATIVE_ORDER_CHARGE_EXPORT_PUBLIC_MCP_AND_EXECUTIVE_LOCAL_VERIFIED",
+      "state": "LIVE_PRODUCT_BUSINESS_ORDER_READS_VALID_PARTIAL;THREE_GLOBAL_CAMPAIGN_DASHBOARD_FAILURES_REPRODUCED",
       "tests": "root165 order/financial/executive/native-proof/consumer cases; root43 marketing/budget-collector cases; earlier400 CI contracts on21, suites overlap; no live financial match claimed",
       "open": [
-        "qualified native shipping, accepted statements and current-file fees used; legacy revenue-only charge facts never certify actual MCP costs",
-        "native roots above2MiB use compact per-order export from an ordinary successful native report; source28MiB passed actual MCP with<100kB total read and a generation-race invalidation; live-store acceptance remains pending",
-        "direct/shared expense coverage may be missing: strict profit and CPA remain null; separately named native order margin may be known",
-        "full nine-product financial-screen and real-order acceptance after approved publication"
+        "Product/business/order read-only tools returned valid results with strict historical cost/profit null where proof is incomplete. Nine null SKU aggregates do not establish all individual lines lack actual evidence.",
+        "Native completed-order UI is explicitly a VAT-inclusive current-cost estimate, unlike strict historical actual MCP. No proven COGS reader defect and no current catalogue substitution.",
+        "Global campaignprofitability/adsdecisiondashboard/AIexecutivedashboard fail; Meta/TikTok and boundedSnap scopes pass only as diagnostics. Original5000per-query cap reproduced by5040weeklysyntheticrows; boundedwindow source fix in progress, preserving globalbytes/deadlines/caps.",
+        "Real post-fix global ChatGPT acceptance requires a later separately approved exact publication; no repeat of verifiedPR2589."
       ]
     },
     "shared_budget_and_delegation": {
@@ -142,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Complete read-only all12 tools/nineSKU acceptance with R/G/I kept separate; save financial raw data privately onD and commit sanitized receipts. No repeated publication, no ad authority activation or financial write. R11 source input independently reviewed; futureB remains separate.",
+  "next_safe_action": "Finish both isolated fixes; inspect immutable source diffs and fresh native CI independently, reconcile R11/Courier/current production on a separate task branch, then fresh combined source verification before freezing any successor A/B or requesting exact publication approval.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2120,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T03:03:24.716563+00:00",
+  "last_updated_utc": "2026-12-27T19:33:10.267469+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2404,9 +2406,11 @@
     "authorization_state": "PENDING_EXPLICIT_USER_RESPONSE"
   },
   "current_blockers": [
-    "Exact newBf702/#2584 requestsubmitted;toolaccepted prompt only,actualuserresponse/approval pending. No productionmerge/app/lease/publish.",
-    "Actualcomplete costs/live charge linkage and global15000SAR/providerexecutionauthority remainunconfirmed;release tests do not establish them.",
-    "R11 old30E/candidate retainsMeta104coveragegap;new7f3 fixesregistration andactuallypassedMeta106Linux. Remainingnew25CI/candidate/globalacceptance and futureP reconciliation pending;R11notinfinancialB."
+    "Three original global campaign/dashboard reads fail; bounded source fix in progress.",
+    "Historical actual COGS, charge and physical valuation evidence incomplete; never fill from current catalogue estimates.",
+    "Native optional charge export recovery gap reproduced; root cause of current live absence unconfirmed.",
+    "Global trusted spend and commitment proof incomplete; no hard daily15000SAR cap or campaign execution authority.",
+    "Future changed source needs current production reconciliation, fresh independent verification/CI and a newly approved exact release."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -2913,5 +2917,41 @@
     "updated_utc": "2026-12-27T18:14:20.434895+00:00",
     "raw_native_archive_in_git": false,
     "production_runtime_changed": false
+  },
+  "live_postpublication_acceptance": {
+    "document": "POSTPUBLISH-PARTIAL-ACCEPTANCE/ROOT-RECEIPT.json",
+    "verdict": "PARTIAL_LIVE_ACCEPTANCE_9_VALID_TOOL_NAMES_3_GLOBAL_FAILURES_RETAINED",
+    "raw_financial_payloads_in_Git": false,
+    "financial_coverage_complete": false,
+    "combined_daily_cap_enforcement_proven": false,
+    "requested_SKUs_and_exact_replacement_variants_read": true,
+    "all97financial_parties_bound_pages_read": true,
+    "largest113598731reported_byte_root_bounded_pages_read": true,
+    "whole_root_full_aggregate_verified": false,
+    "native_estimate_compared_to_strict_MCP_actual_no_COGS_bug_proven": true
+  },
+  "R11_independently_reviewed_source_input": {
+    "latest_fetched_production_git": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "R11_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "R11_Draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2593",
+    "R11_state": "Two independent qualified immutable source-input reviews; no R11 B/merge/publish. Base D is older than current Courier merge; reconcile before any final combined source freeze.",
+    "campaign_fix": "Isolated source/tests in progress on current production base; synthetic weekly 5040 / daily720 reproduced original 5000 per-query failure at all3 hierarchy levels. Preserve per-query cap and global byte/deadline gates.",
+    "charge_fix": "Isolated native-Mongo source/tests in progress; behavioral RED2fail0error. Record charge outcome and bound automatic recovery without hiding finance-ready or changing monetary authority. Live missing-model cause is still unconfirmed.",
+    "new_B_merge_lease_or_publication_created_by_this_checkpoint": false,
+    "review_documents": [
+      "r11-source/REPORT.json",
+      "r11-custody/REPORT.json"
+    ]
+  },
+  "financial_charge_recovery_source_fix": {
+    "state": "IN_PROGRESS_NATIVE_RED2FAIL0ERROR;LIVE_CAUSE_UNCONFIRMED",
+    "branch": "codex/amasi-native-charge-recovery-20261227",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "last_WIP": "2bf157c76b1ba290214723295d9b24d8cb1ee265"
+  },
+  "campaign_read_capacity_source_fix": {
+    "state": "IN_PROGRESS_NATIVE_RED3FAIL0ERROR;NO_GATE_INCREASE",
+    "last_WIP": "2c19b185e083420ba4cc3981cd4de5f1afa712da",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90"
   }
 }

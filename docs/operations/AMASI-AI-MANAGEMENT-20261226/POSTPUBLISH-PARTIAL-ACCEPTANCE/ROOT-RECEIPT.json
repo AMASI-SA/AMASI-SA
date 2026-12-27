@@ -1,0 +1,214 @@
+{
+  "schema": "amasi-root-postpublish-partial-acceptance-v1",
+  "recorded_at_utc": "2026-12-27T19:33:10.267469+00:00",
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "verdict": "PARTIAL_LIVE_ACCEPTANCE_9_VALID_TOOL_NAMES_3_GLOBAL_FAILURES_RETAINED",
+  "production_release_already_verified": {
+    "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "deployment_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "runtime_release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "original_verify_exit": 0,
+    "original_consecutive_probes": 3,
+    "original_post_verify_status_active": false,
+    "proof_receipt": "../B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json",
+    "newer_UI_green_completion_observed": true,
+    "literal_Deployment_Succeeded_text_observed": false,
+    "actual_UI_wording": "Deployment finished",
+    "no_repeat_publication": true
+  },
+  "live_tools": {
+    "distinct_requested_tools_called": 12,
+    "valid_read_only": 9,
+    "global_failures": 3,
+    "success_names": [
+      "finance_manifest",
+      "finance_balances",
+      "finance_records",
+      "inventory_snapshot",
+      "inventory_availability",
+      "product_profitability",
+      "business_profitability",
+      "ads_budget_monitor",
+      "order_profitability"
+    ],
+    "failed_names": [
+      "campaign_profitability",
+      "ads_decision_dashboard",
+      "ai_executive_dashboard"
+    ],
+    "period": {
+      "from_date": "2026-12-19",
+      "to_date": "2026-12-25",
+      "timezone": "Asia/Riyadh"
+    },
+    "failure": "Original global valid-period calls returned read-only diagnostic failed / normalized INVALID_ARGUMENT; narrower platform/account/day success is diagnostic only."
+  },
+  "finance": {
+    "party_rows": 97,
+    "pages": [
+      50,
+      47
+    ],
+    "summary_currency_rows": 4,
+    "identity_key": [
+      "party_type",
+      "party_id_ref",
+      "currency"
+    ],
+    "opening_revision": 18866,
+    "closing_revision": 18868,
+    "old_pages_share_revision_generation_content_digest_producer_release": true,
+    "cross_revision_aggregation_performed": false,
+    "financial_coverage_complete": false,
+    "large_root_reported_bytes": 113598731,
+    "bounded_largest_root_projected_records": 2,
+    "native_reported_decoded_leaf_bytes": 352523,
+    "facts_first_of_declared_records": 65897,
+    "provider_fee_first_of_declared_dictionary_records": 8,
+    "whole_root_independently_reconstructed_or_rehashed": false,
+    "all_100000plus_records_or_full_aggregate_verified": false,
+    "original_busy_attempt_retained": true,
+    "sequential_same_opaque_cursor_pass_through_succeeded": true,
+    "cursor_decoded_modified_forged_or_logged": false,
+    "cursor_custody": "Root owns original calls; six result-only files do not independently contain request arguments."
+  },
+  "products_and_inventory": {
+    "requested_SKUs": [
+      "AMS10998",
+      "AMS13367",
+      "AMS13324",
+      "AMS11911",
+      "AMS11509",
+      "AMS13326",
+      "AMS13368",
+      "AMS10011",
+      "201"
+    ],
+    "deleted_SKU_replaced_under_owner_authorization": true,
+    "exact_silver_and_gold_product_SKU_variant_conjunctive_controls_passed": true,
+    "live_Salla_parent_and_complete_two_variant_page_read_only": true,
+    "target_available_to_promise_and_verified_valuation_known": false,
+    "saved_physical_rows_read": 3,
+    "financial_R_native_G_and_inventory_I_are_separate": true,
+    "catalogue_quantity_or_price_promoted_to_physical_or_historical_actual": false
+  },
+  "profitability_and_spend": {
+    "strict_historical_actual_cost_margin_and_net_profit_remain_unknown_where_evidence_missing": true,
+    "native_completed_order_UI_current_estimate_compared_to_exact_MCP_order": true,
+    "estimate_basis_and_actual_basis_are_different": true,
+    "COGS_reader_bug_proven": false,
+    "budget_coverage_complete": false,
+    "automatic_spend_enforcement": false,
+    "combined_daily_15000SAR_cap_certified": false,
+    "paid_resources_or_financial_or_advertising_writes": false
+  },
+  "followup_sources": {
+    "latest_fetched_production_git": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "R11_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+    "R11_Draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2593",
+    "R11_state": "Two independent qualified immutable source-input reviews; no R11 B/merge/publish. Base D is older than current Courier merge; reconcile before any final combined source freeze.",
+    "campaign_fix": "Isolated source/tests in progress on current production base; synthetic weekly 5040 / daily720 reproduced original 5000 per-query failure at all3 hierarchy levels. Preserve per-query cap and global byte/deadline gates.",
+    "charge_fix": "Isolated native-Mongo source/tests in progress; behavioral RED2fail0error. Record charge outcome and bound automatic recovery without hiding finance-ready or changing monetary authority. Live missing-model cause is still unconfirmed.",
+    "new_B_merge_lease_or_publication_created_by_this_checkpoint": false
+  },
+  "source_and_review_authentication": [
+    {
+      "group": "r11-source",
+      "report_sha256": "68e3ce18672b9373f33587d8a61881f87cea0b95efaf03d2214aa12507f8ef2b",
+      "manifest_sha256": "39a1d131a3d1f99ca29f4ff2a8e42821ab59bdcbe9c2879d3f6067be9af497ff",
+      "original_manifest_members_authenticated": 7,
+      "selected_packet_members": [
+        "CURRENT-ORIGINAL-CI-AUTHENTICATION.json",
+        "PROTECTED-AST-AND-WORKFLOW.json",
+        "REPORT.json",
+        "REQUIREMENT-AND-RISK-MATRIX.json",
+        "REVIEW.md",
+        "REVIEWER-SCHEMA-NOTE.json",
+        "SOURCE-SCOPE-AND-PORT.json",
+        "MANIFEST.json"
+      ],
+      "original_manifest_scope": "All original rows authenticated; packet selection may be a subset.",
+      "verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_SOURCE_INPUT_REVIEW_ONLY"
+    },
+    {
+      "group": "r11-custody",
+      "report_sha256": "fb7a78318ae7d2467c42607a4a6307b443f6d22f1f35cd925fde00230f4ffae1",
+      "manifest_sha256": "592c3383e469893700dffa977b9d1a5b8ccbb4ff415442c9bd14f070a5e8bc23",
+      "original_manifest_members_authenticated": 1,
+      "selected_packet_members": [
+        "REPORT.json",
+        "MANIFEST.json"
+      ],
+      "original_manifest_scope": "All original rows authenticated; packet selection may be a subset.",
+      "verdict": "QUALIFIED_PASS_FOR_IMMUTABLE_R11_SOURCE_INPUT_CUSTODY_AND_ORIGINAL_CI_ONLY"
+    },
+    {
+      "group": "charge-diagnosis",
+      "report_sha256": "e1f0945622452b81be68f1dc9b7aa99216b7ec86235c39176568a94986822c74",
+      "manifest_sha256": "abfcbf7ebe50d8c5fce99668a6a45db976d81b48274ac3b570fbdbc557a92010",
+      "original_manifest_members_authenticated": 3,
+      "selected_packet_members": [
+        "DIAGNOSIS.md",
+        "REPORT.json",
+        "SOURCE-HASHES.json",
+        "MANIFEST.json"
+      ],
+      "original_manifest_scope": "All original rows authenticated; packet selection may be a subset.",
+      "verdict": "CONFIRMED_OPTIONAL_EXPORT_AND_RECOVERY_GAP;LIVE_FAILURE_CAUSE_UNCONFIRMED"
+    },
+    {
+      "group": "cogs-diagnosis",
+      "report_sha256": "8c1be50c3823a73746de0b451a8f450f678d07cfc4b1bb5c41afd0683a97569f",
+      "manifest_sha256": "3a7ebfc860d5f537ba4d88aaaa140ce8bdca5a65d66b3c55f542c66dfafa7cb6",
+      "original_manifest_members_authenticated": 39,
+      "selected_packet_members": [
+        "REPORT.json",
+        "REPORT.md",
+        "MANIFEST.json"
+      ],
+      "original_manifest_scope": "All original rows authenticated; packet selection may be a subset.",
+      "verdict": "SOURCE_BASIS_AND_STRICT_AGGREGATION_EXPLAIN_NULLS;MERCHANT_ACTUAL_EVIDENCE_CLASSIFICATION_INCONCLUSIVE;NO_PROVEN_READER_DEFECT"
+    },
+    {
+      "group": "acceptance-52",
+      "report_sha256": "919439f50e72f925484967b7fb9a2099f82a432e333857122184125413303768",
+      "manifest_sha256": "4fd00d2a9cc7e4bede7e634d26b007aafd53e011bf776e02748e2bc38c8429cf",
+      "original_manifest_members_authenticated": 2,
+      "selected_packet_members": [
+        "REPORT.json",
+        "FROZEN-METADATA.json",
+        "MANIFEST.json"
+      ],
+      "original_manifest_scope": "All original rows authenticated; packet selection may be a subset.",
+      "verdict": "QUALIFIED_CORE_READ_ACCEPTANCE_WITH_THREE_RETAINED_GLOBAL_TOOL_FAILURES"
+    },
+    {
+      "group": "capacity-6",
+      "report_sha256": "86229f8c9d0c4632fe231fca5dffd33f4a4ad4aa7d289373a405841670145aa6",
+      "manifest_sha256": "6df607fc7e27100c689d111f8fb25c609e95df92d16525c27bf24f1e7fe47bdb",
+      "original_manifest_members_authenticated": 2,
+      "selected_packet_members": [
+        "REPORT.json",
+        "FROZEN-METADATA.json",
+        "MANIFEST.json"
+      ],
+      "original_manifest_scope": "All original rows authenticated; packet selection may be a subset.",
+      "verdict": "QUALIFIED_PASS_FOR_BOUNDED_PROJECTED_PAGES_WITH_ORIGINAL_BUSY_FAILURE_RETAINED"
+    }
+  ],
+  "packet": {
+    "path": "reviewed-sanitized-evidence.zip",
+    "bytes": 66696,
+    "sha256": "815ef694febbacbbf97912a08de380ee3679bc8a38da08e928f7d028b3a3d049",
+    "members": 24,
+    "CRC_and_every_selected_member_bytes_rechecked": true
+  },
+  "privacy": {
+    "raw_live_financial_payloads_in_Git": false,
+    "private_identifier_cursor_scan_candidates_checked": 107,
+    "raw_live_payloads_kept_private_on_D": true,
+    "raw_full_native_rehearsal_and_verify_archives_not_locally_acquired": true
+  },
+  "checkpoint_production_changed": false,
+  "next_safe_action": "Finish both isolated fixes; inspect immutable source diffs and fresh native CI independently, reconcile R11/Courier/current production on a separate task branch, then fresh combined source verification before freezing any successor A/B or requesting exact publication approval."
+}
