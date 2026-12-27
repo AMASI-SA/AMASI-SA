@@ -1,7 +1,7 @@
 {
   "task": "AMASI-SNAP-READ-WINDOWS-20261227",
-  "recorded_utc": "2026-12-27T19:27:12.657641+00:00",
-  "state": "WIP_IMPLEMENTED_FOCUSED_AND_NATIVE_SNAPSHOT_PROVED;AFFECTED_PENDING",
+  "recorded_utc": "2026-12-27T19:37:19.644693+00:00",
+  "state": "SOURCE_FROZEN_LOCAL209P;DRAFT2594;ORIGINAL_CI_PENDING",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "base_MCP_equals_D": true,
   "source_branch": "codex/amasi-snap-read-daily-windows-20261227",
@@ -24,7 +24,7 @@
   },
   "scope": "ads_decision_marketing.py + marketing tests only; no live/DB/provider/UI/production/B/intent/lease/merge actions. Synthetic fake database only.",
   "storage": "C sparse MCP/single test/AGENTS; immutable backend dependencies and all raw/tmp on D; no frontend/docs checkout or new installs",
-  "next": "Run affected full existing marketing/MCP modules on owned D-backed loopback replica27509, per-testUUID isolation; no live/prod/B/intent/provider actions.",
+  "next": "Freeze original source5fc CI results/logs/JUnit/artifact digests and actual checkout provenance; preserve first failures; independent source review; no same-head edits.",
   "implementation": "Only Snapchat _performance changes to sequential disjoint <=24h windows through same _read/db; caps/other functions untouched.",
   "focused": {
     "offline_final_phase": "FOCUSED-02",
@@ -37,5 +37,75 @@
     "archive_sha256": "726523a7089caa4f1c09de8f2035e1f7ab4b391c95006ea21d9b59d4f56a9be7",
     "archive_bytes": 43122
   },
-  "source_commit": "Not yet committed; exact working-source/test bytes and Git patch retained in archive; not merge/CI readiness."
+  "source_commit": "Not yet committed; exact working-source/test bytes and Git patch retained in archive; not merge/CI readiness.",
+  "source_A": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "source_tree": "1773890746184be0de72d963d9684d0bfba31922",
+  "source_parent": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2594",
+  "local_validation": {
+    "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "source_tree": "1773890746184be0de72d963d9684d0bfba31922",
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "only_source_function_changed": "_performance",
+    "all_other_functions_imports_constants_identical_AST": true,
+    "new_test_definitions": [
+      "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+      "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+      "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline",
+      "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+      "test_snapchat_weekly_entity_read_preserves_all_daily_facts",
+      "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+      "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates",
+      "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution",
+      "test_snapchat_windows_are_half_open_and_stop_at_now_or_end"
+    ],
+    "actual_new_case_nodes": 19,
+    "actual_new_cases_passed": 19,
+    "actual_new_node_names": [
+      "test_snapchat_weekly_entity_read_preserves_all_daily_facts[campaign]",
+      "test_snapchat_weekly_entity_read_preserves_all_daily_facts[group]",
+      "test_snapchat_weekly_entity_read_preserves_all_daily_facts[ad]",
+      "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+      "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+      "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff0]",
+      "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff1]",
+      "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff2]",
+      "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[campaign-filters0]",
+      "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[group-filters1]",
+      "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[ad-filters2]",
+      "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[duplicate-entity_fact_identity_ambiguous]",
+      "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[missing-entity_period_coverage_incomplete]",
+      "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[incomplete-entity_coverage_incomplete]",
+      "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+      "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[rows]",
+      "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[bytes]",
+      "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[time]",
+      "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows"
+    ],
+    "local_total_nodes": 209,
+    "local_total_passed": 209,
+    "native_snapshot_node": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+    "source_runtime_environment": "existing Python3.13 Windows, FastAPI0.110.1 etc in LOCAL-ENVIRONMENT.json; original LinuxCI pending",
+    "not_all_209_are_Mongo_cases": true
+  },
+  "local_archive": {
+    "path": "LOCAL-CHECKS.zip",
+    "bytes": 61985,
+    "sha256": "666ea7317a46a24601b53032760339802d5d425d065471b73aed0a16aa8b8438",
+    "manifest_sha256": "7c6eecafc0e0fc89a386747534a4682194eb0de6761df594fc55bccef62c5afc",
+    "CRC_valid": true
+  },
+  "original_CI_initial": {
+    "workflows": 12,
+    "all_attempt1_head_A": true,
+    "snapshot": "20261227T193450292434Z",
+    "conclusions": "1SUCCESS+10INPROGRESS+1QUEUED;requiredpending;nofailureobserved",
+    "rerun_dispatch_waiver_timeout_change": false
+  },
+  "limits": [
+    "Perwindow cap5000 and shared16MiB/20krows/15s unchanged; oversizedday/globalcapacity remainsfailclosed",
+    "Windows local209P is not originalLinuxCI proof; wait native sourceCI",
+    "No live IDs/amounts; all data synthetic/testUUIDs",
+    "Source only; no production/B/intent/merge/lease/provider/UI/financial actions"
+  ]
 }

@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-27T19:32:10.834454+00:00",
+  "source_A": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "tree": "1773890746184be0de72d963d9684d0bfba31922",
+  "sole_parent_base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "changed_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+  ],
+  "other_records_unchanged": 7677,
+  "records_total": 7679,
+  "intent_unchanged_sha256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+  "only_changed_function": "_performance",
+  "other_functions_and_constants_unchanged": true,
+  "source_worktree_clean": true,
+  "local_tests": {
+    "cases": 209,
+    "passed": 209,
+    "errors_failures_skips": 0,
+    "native_service": "owned D-backed loopback27509; UUIDfixtures only"
+  },
+  "baseline": "3 intended failures before source edit;5040week/720day",
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "blob": "221197310af0a9a3d01464206a16760a144c8cf5",
+      "Git_sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "working_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "blob": "40fcbe79e357c370a774269706a518d43a044bd2",
+      "Git_sha256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4",
+      "working_sha256": "15b79b9f9b91d40bf3b50b4be017018cd8841ea74166b747c30706c3c7e6ff70"
+    }
+  ],
+  "R11_unchanged": true,
+  "production_lease_B_intent_provider_financial_UI_actions": false
+}

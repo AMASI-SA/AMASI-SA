@@ -1,0 +1,251 @@
+{
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 763,
+      "sha256": "db1fe0fdfc82cbff66dc57628b206f8ae780a548807e75c0fa007f9a501f445e"
+    },
+    {
+      "path": "FIRST-LOCAL-PREPARE-ERROR.json",
+      "bytes": 282,
+      "sha256": "8ec52e28a63118a611c7f872239c5d17db7e6bcc451b3e90f9edf4deab394fce"
+    },
+    {
+      "path": "SOURCE-IDENTITY.json",
+      "bytes": 1676,
+      "sha256": "76952985c133a68d2b1939452c9c8a579f0e6e1612a439d67a981c4b96b89fd2"
+    },
+    {
+      "path": "SOURCE-PUSH.json",
+      "bytes": 325,
+      "sha256": "8dd7fd995cd1666a467fdf31897d1d8848cb3aaf0d7950f8c8c8bfb7fdffc417"
+    },
+    {
+      "path": "LOCAL-ENVIRONMENT.json",
+      "bytes": 282,
+      "sha256": "2250304467174c6dbc0d1117bdaeb3e5c57281a6619e90aee1984a313a565a8a"
+    },
+    {
+      "path": "LOCAL-VERIFICATION.json",
+      "bytes": 3082,
+      "sha256": "ff2a9451a7c220323d0a85895156cc7e4093c8c1ebabbc741163d97bc403ad13"
+    },
+    {
+      "path": "NATIVE-SERVICE-REF.json",
+      "bytes": 589,
+      "sha256": "f5ba4092161f65c619a9e70befc99b88d8481a012729de4e46137299f9735d5b"
+    },
+    {
+      "path": "ROOT-SCRIPT-DEPENDENCY.json",
+      "bytes": 323,
+      "sha256": "a97a8fd67c2ad98ce5329b365f2977b9a6fd824ac7bd5b67e42c21449e041376"
+    },
+    {
+      "path": "RUN_PYTEST.py",
+      "bytes": 2981,
+      "sha256": "d2ce010fc233c8791fd7471519be21ab8b67384fa92726818efd1d5c1e2702da"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01-CLASSIFICATION.json",
+      "bytes": 729,
+      "sha256": "ef33a797aa6a64f09140aecdaa468400f5a9438f33ed07407f654e4e004bb5f2"
+    },
+    {
+      "path": "NATIVE-AFFECTED-01-CLASSIFICATION.json",
+      "bytes": 514,
+      "sha256": "fa31cccc77bc9929a1cb7c7dd262a695e779ef59e53dfb35620a4da39b11883b"
+    },
+    {
+      "path": "source-final/ads_decision_marketing.py",
+      "bytes": 47991,
+      "sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743"
+    },
+    {
+      "path": "source-final/source.patch",
+      "bytes": 18303,
+      "sha256": "d0943e9329cba1fa3b21f2b696e183089838b29341a404b9f8346ed09474f5dd"
+    },
+    {
+      "path": "source-final/test_mezan_mcp_ads_decision_marketing.py",
+      "bytes": 34905,
+      "sha256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4"
+    },
+    {
+      "path": "BASELINE-01-START.json",
+      "bytes": 1026,
+      "sha256": "320b7dd061c144142d50b302c0405a4f1d5bb3c13f532ff440338df06199b5cb"
+    },
+    {
+      "path": "BASELINE-01-RESULT.json",
+      "bytes": 852,
+      "sha256": "3b02dfc43248aea5badbdb73b3ef481e20e9e34c850a0bd31c4650de684d2a5f"
+    },
+    {
+      "path": "BASELINE-01.stdout",
+      "bytes": 7720,
+      "sha256": "067c6a0d49fe2b75ded7c827e4dc733f17dad9b6e19eaff3197786bfbcfa3e7e"
+    },
+    {
+      "path": "BASELINE-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "BASELINE-01.xml",
+      "bytes": 7375,
+      "sha256": "67b7f79150bc1a9ae6b48b86f8cbbd10f075257e1f3887b6f2ae42acdfa0cf14"
+    },
+    {
+      "path": "FOCUSED-01-START.json",
+      "bytes": 1030,
+      "sha256": "59a010a3554f55d21563e3c7d991eaf700f057de671fc004c4192941137f7688"
+    },
+    {
+      "path": "FOCUSED-01-RESULT.json",
+      "bytes": 731,
+      "sha256": "eb61aa4ebb874d1f5a65e05d962eac5bdfee844bea5bd2bc5470e1768fcec479"
+    },
+    {
+      "path": "FOCUSED-01.stdout",
+      "bytes": 571,
+      "sha256": "4b30aca5d899c3d23d9ad7a6d1535f4a2275434da579c3902196d615ec40a96c"
+    },
+    {
+      "path": "FOCUSED-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "FOCUSED-01.xml",
+      "bytes": 7469,
+      "sha256": "9d823d107742ef398452f5d34ab1d6da04797fb1e7ad7b4e6f9d9365b6266f60"
+    },
+    {
+      "path": "FOCUSED-02-START.json",
+      "bytes": 1030,
+      "sha256": "8304727d05434fbf1ccb29e4a9a81d9b41bac1e23604737defafdedcae313d45"
+    },
+    {
+      "path": "FOCUSED-02-RESULT.json",
+      "bytes": 902,
+      "sha256": "e7864b35945bd352ba6ca095933c2f1ed6e087379e1a1b9de886a4cec3740ade"
+    },
+    {
+      "path": "FOCUSED-02.stdout",
+      "bytes": 570,
+      "sha256": "fc9bfcc410df5c7a604b449dd6d67f94a230423a81b354913b7c017488a2f5ba"
+    },
+    {
+      "path": "FOCUSED-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "FOCUSED-02.xml",
+      "bytes": 7935,
+      "sha256": "6c327e334ff0609090ae9af18d054113da3347ef37b948f73119499ad20c6723"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01-START.json",
+      "bytes": 1133,
+      "sha256": "4fd645463a18ee25aae4f2e69da280131f78714cbbb3b8fa8ff5aa69b113e726"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01-RESULT.json",
+      "bytes": 1062,
+      "sha256": "5c585715d8fd6351a2eb5a2da63ff344650e37ce794ab76665c9517a78fa22c0"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01.stdout",
+      "bytes": 5745,
+      "sha256": "b5ee7f44195bed5b27fe0259b1e477d51de266827e6a9c695380edf8f00b732e"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01.xml",
+      "bytes": 12439,
+      "sha256": "1280735d9d68972b559a63be109c4bf8793430d3618d9feaf13baf9bc0b8d44d"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02-START.json",
+      "bytes": 1207,
+      "sha256": "f75bf5e3a23f782f07512d1aa402f005e03eb256b2c672cb45eff5495502b7ba"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02-RESULT.json",
+      "bytes": 381,
+      "sha256": "6c8422c0118b060efb8de3dda9e6341fd4c835ec3ba5f78783196e1bd1a243cf"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02.stdout",
+      "bytes": 573,
+      "sha256": "654ad6b4501b8b988ccb2ba726ccaf4b7f5a971b76c928b3c42ba75644e4ae2d"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02.xml",
+      "bytes": 411,
+      "sha256": "52f48e74e78235572d0379b21549de4a37b8642c2166a92837cac99ad4bd6f33"
+    },
+    {
+      "path": "NATIVE-AFFECTED-01-START.json",
+      "bytes": 1979,
+      "sha256": "b57ef90a276db1e22120459fcec976cb0a7bb72925366694dba7765af0d01463"
+    },
+    {
+      "path": "NATIVE-AFFECTED-01-RESULT.json",
+      "bytes": 458,
+      "sha256": "864acf175867c00b5a7d79ac8aea03f80f554c55fc172d0562f850ac60d78c47"
+    },
+    {
+      "path": "NATIVE-AFFECTED-01.stdout",
+      "bytes": 1594,
+      "sha256": "664306675cd59e0f096a449923bca8868c56aab6d76e77d71901e5766b6f00e3"
+    },
+    {
+      "path": "NATIVE-AFFECTED-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NATIVE-AFFECTED-01.xml",
+      "bytes": 1133,
+      "sha256": "8783926cf7886f859180acbf1dda106af59580b9d1e5f464ebff18439e0e9e0c"
+    },
+    {
+      "path": "NATIVE-AFFECTED-02-START.json",
+      "bytes": 1979,
+      "sha256": "fcaefa4b90e3d9c31ae00e44b217934d98c6813531a97fd1414dbd717666fb3e"
+    },
+    {
+      "path": "NATIVE-AFFECTED-02-RESULT.json",
+      "bytes": 386,
+      "sha256": "d46feb55031d2938cb3bb0ee9400676e571526d469f56924143a5228dc7c4cca"
+    },
+    {
+      "path": "NATIVE-AFFECTED-02.stdout",
+      "bytes": 1914,
+      "sha256": "f62779fa0133129d187646cf680715103cf6b1b387474dd3e7123029830de3a7"
+    },
+    {
+      "path": "NATIVE-AFFECTED-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NATIVE-AFFECTED-02.xml",
+      "bytes": 26690,
+      "sha256": "2ecdf964ce2ae388213345fedff650fe7af150833f059600de41d6065ae8fc13"
+    }
+  ]
+}
