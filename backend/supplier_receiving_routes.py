@@ -355,7 +355,7 @@ def _supplier_invoice_filename(invoice: dict[str, Any]) -> str:
 
 def supplier_piece_product_charge_eligible(piece: dict[str, Any]) -> bool:
     """Charge the physical product once, even when services span suppliers."""
-    if piece.get("supplier_receiving_history"):
+    if piece.get("stock_service_only") or piece.get("supplier_receiving_history"):
         return False
     return not any(
         _service_is_complete(row) and _text(row.get("supplier_invoice_id"))
@@ -3587,7 +3587,7 @@ async def _recent_session_events(
                     "reference_product_base_unit_price_halalas": 0,
                     "reference_product_option_cost_halalas": 0,
                     "reference_product_price_complete": True,
-                    "reference_product_price_source": "previous_supplier_invoice",
+                    "reference_product_price_source": ("stock_service_only" if current_piece.get("stock_service_only") else "previous_supplier_invoice"),
                     "product_price_authority": "mezan_v2",
                     "salla_price_fallback_allowed": False,
                 })
@@ -5553,7 +5553,7 @@ def make_supplier_receiving_router(
                     product_reference.update({
                         "reference_product_unit_price_halalas": 0,
                         "reference_product_price_complete": True,
-                        "reference_product_price_source": "previous_supplier_invoice",
+                        "reference_product_price_source": ("stock_service_only" if original_piece.get("stock_service_only") else "previous_supplier_invoice"),
                     })
                 event.update(product_reference)
                 event.update(supplier_receipt_previous_piece_state(original_piece))

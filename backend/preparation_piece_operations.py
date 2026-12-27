@@ -409,6 +409,8 @@ def build_piece_documents(
             or {}
         )
         services = list(line_service_context.get("services") or [])
+        if line.get("stock_service_only") and not services:
+            raise HTTPException(409, detail={"code": "stock_service_link_required"})
         signature = "|".join(sorted(_text(row.get("service_id")) for row in services))
         duration_minutes = int(duration_by_signature.get(
             (employee_id, product_id, signature),
@@ -431,6 +433,8 @@ def build_piece_documents(
             )
             documents.append({
                 "id": piece_id,
+                **({"stock_service_only": True, "cabinet_number": line["cabinet_number"]}
+                   if line.get("stock_service_only") else {}),
                 "piece_id": piece_id,
                 "user_id": user_id,
                 "batch_id": batch_id,
@@ -1034,6 +1038,8 @@ async def _assigned_reconcile_order_stage(
             direct_coverage = await preparation_routing_coverage(db, user_id=user_id, order=order, workflow=workflow)
             if direct_coverage is None:
                 raise HTTPException(409, detail={"code": "direct_preparation_routing_not_proven"})
+            if workflow.get("stock_route") and not workflow.get("stock_file"):
+                return False, direct_coverage["remaining_quantity"]
             if direct_coverage["fully_routed"]:
                 confirmed = await reconcile_direct_preparation_after_review(db, user_id=user_id,
                     order_number=order_number, actor=actor, result={}, batch_id=batch_id)
@@ -3255,6 +3261,13 @@ async def _assembly_search(
             {"_id": 0, "order_number": 1},
         )
         if not matched_piece:
+            stock = await db[WORKFLOWS].find_one({"user_id": user_id,
+                "stock_file.units.piece_id": matched_piece_id}, {"order_number": 1, "stock_file.units": 1})
+            if stock:
+                matched_piece = stock
+                matched_piece_id = next(u["direct_piece_id"] for u in stock["stock_file"]["units"]
+                                        if u["piece_id"] == matched_piece_id)
+        if not matched_piece:
             raise HTTPException(
                 status_code=404,
                 detail={"code": "assembly_piece_not_found"},
@@ -3402,6 +3415,9 @@ async def _assembly_search(
             row["assembly_blocker_code"] = (
                 None if row["can_mark_ready"] else "assembly_salla_in_progress_required"
             )
+            if workflow.get("stock_route") and (not workflow.get("stock_file")
+                    or workflow.get("salla_status_sync_state") != "sent"):
+                row.update(can_mark_ready=False, assembly_blocker_code="stock_file_not_confirmed")
             row["can_receive_from_preparation"] = False
             row["preparation_employee_name_for_receipt"] = None
             continue
@@ -3846,6 +3862,9 @@ async def _mark_virtual_assembly_piece_ready(
         user_id=user_id,
         order_number=order_number,
     )
+    if workflow.get("stock_route") and (not workflow.get("stock_file")
+            or workflow.get("salla_status_sync_state") != "sent"):
+        raise HTTPException(409, detail={"code": "stock_file_not_confirmed"})
     virtual_pieces = _workflow_assembly_pieces(
         workflow,
         order_number=order_number,
@@ -4571,6 +4590,8 @@ def make_preparation_piece_operations_router(db: Any, current_user: Callable) ->
                 indexes_ready = True
     from assembly_mobile_settings import make_assembly_mobile_settings_router
     make_assembly_mobile_settings_router(db, current_user, router=router)
+    from stock_order_files import mount
+    mount(router, db, current_user)
 
     @router.get("/my-work")
     async def my_work(

@@ -61,6 +61,7 @@ MOBILE_ROUTE_PERMISSIONS: tuple[tuple[str, frozenset[str]], ...] = (
     ("/api/supplier-dispatch-v1", _permissions("app.page.my_products")),
     ("/api/supplier-receiving-v1", _permissions("app.page.my_products")),
     ("/api/preparation-work-v1/receiving", _permissions("app.page.preparation_receiving")),
+    ("/api/preparation-work-v1/stock-files", _permissions("app.page.assembly_shipping", "app.page.reviewed_preparation")),
     ("/api/preparation-work-v1/assembly", _permissions("app.page.assembly_shipping")),
     ("/api/preparation-work-v1/files", _permissions("app.page.my_products")),
     ("/api/fulfillment-v2/carrier-handoff", _permissions("app.page.carrier_handoff")),

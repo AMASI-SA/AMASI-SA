@@ -1,0 +1,409 @@
+"""Per-order stock preparation. Never create supplier receipts or inventory moves."""
+from __future__ import annotations
+
+import os
+import uuid
+from typing import Literal
+
+import httpx
+from fastapi import Depends, HTTPException, Query, Response
+from pydantic import BaseModel, ConfigDict, Field
+
+from preparation_piece_barcode import preparation_piece_id
+from review_gift_address import require_gift_address
+from product_fulfillment_rules import (_is_cod, order_is_active, payment_is_eligible,
+                                       shipping_address_is_complete)
+
+WORKFLOWS = "order_review_workflows"
+FILES = "stock_preparation_documents_v1"
+
+
+def enabled():
+    return os.getenv("MEZAN_STOCK_ORDER_FILES_V1") == "1"
+
+
+def conflict(code):
+    raise HTTPException(409, detail={"code": code})
+
+
+def manual_payment(order):
+    payment = order.payment
+    methods = " ".join(str(getattr(payment, key, "") or "").lower()
+                       for key in ("method", "method_native"))
+    return _is_cod(payment) or any(key in methods for key in
+        ("bank", "transfer", "تحويل", "بنكي", "إيصال", "ايصال", "استلام"))
+
+
+def positive(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 10000 or int(value) != value:
+        conflict("invalid_stock_quantity")
+    return int(value)
+
+
+async def locations(db, owner, number, line, decision):
+    from fulfillment_v2_routes import INVENTORY_RESERVATIONS
+    hold = await db[INVENTORY_RESERVATIONS].find_one({
+        "user_id": owner, "order_number": number, "line_key": line["order_item_id"],
+        "status": "active", "id": {"$in": decision.get("inventory_reservation_ids") or []}})
+    if (not hold or not line.get("inventory_available") or
+            hold.get("allocations") != line.get("inventory_allocations")):
+        conflict("stock_reservation_changed")
+    result = []
+    for allocation in hold["allocations"]:
+        location = await db["warehouse_locations"].find_one({
+            "user_id": owner, "id": allocation["location_id"],
+            "warehouse_id": allocation["warehouse_id"]}) or {}
+        cabinet = str(location.get("cabinet_number") or location.get("cabinet_code") or "").strip()
+        if not cabinet or location.get("active") is False:
+            conflict("stock_cabinet_missing")
+        result.extend([dict(cabinet_number=cabinet, warehouse_id=allocation["warehouse_id"],
+                            display_code=location.get("display_code") or location.get("code") or cabinet,
+                            location_id=allocation["location_id"])] * positive(allocation["quantity"]))
+    if len(result) != positive(hold["quantity"]) or len(result) != positive(line["quantity"]):
+        conflict("stock_allocation_incomplete")
+    return result
+
+
+async def classify(db, owner, order, decision, rows=None):
+    from review_direct_preparation_sync import _direct_identity
+    from order_review_completion import source_fingerprint
+    number = order.order_number
+    lines = decision.get("lines") or []
+    by_id = {
+        r.order_item_id: r for r in order.items}
+    automatic = rows is None
+    if automatic:
+        rows = [{"order_item_id": item.order_item_id, "quantity": item.quantity,
+                 "product_name": item.name, "sku": item.sku,
+                 "selected_image_url": getattr(item, "image_url", None)}
+                for item in order.items]
+    states = {r["order_item_id"]: r for r in rows}
+    if (not states or len(states) != len(rows) or len(by_id) != len(order.items)
+            or set(states) != set(by_id) or len(lines) != len(states)
+            or {line.get("order_item_id") for line in lines} != set(states)):
+        conflict("stock_identity_changed")
+    count = 0
+    for line in lines:
+        key = line["order_item_id"]
+        state = states[key]
+        if not line.get("requires_branch_inventory") or line.get("bundle"):
+            continue
+        if line.get("direct_prefix") or (state.get("option_plan") or {}).get("route") == "internal_preparation":
+            continue
+        direct = (line.get("resolved_type") == "instant" or line.get("preparation_satisfied_by_ready_stock"))
+        if state.get("route_source") not in (None, "", "product_default") and state.get("preparation_route") == "supplier_file":
+            direct = False
+        if not direct and state.get("preparation_route") == "direct_assembly":
+            continue
+        if not line.get("inventory_available"):
+            if direct:
+                conflict("stock_reservation_missing")
+            continue
+        if not direct and not (line.get("forcing_services") or
+                (state.get("option_plan") or {}).get("route") == "supplier_file"):
+            continue
+        places = await locations(db, owner, number, line, decision)
+        if len(places) != positive(state["quantity"]) or len(places) != positive(by_id[key].quantity):
+            conflict("stock_quantity_changed")
+        state["stock_locations"] = places
+        if not direct:
+            if automatic:
+                conflict("stock_service_requires_review")
+            state["stock_service_only"] = True
+            continue
+        state.update(stock_pick=True, preparation_route="direct_assembly", supplier_export=False,
+                     preparation_status="awaiting_assembly", assigned_employee_id=None,
+                     direct_assembly_piece_ids=[_direct_identity(number, key, i+1) for i in range(len(places))])
+        from reviewed_products_catalog import reviewed_customer_spec_fields
+        state["stock_specs"] = reviewed_customer_spec_fields(by_id[key].model_dump(mode="json"), state)
+        state["selected_image_url"] = state.get("selected_image_url") or by_id[key].image_url
+        if automatic:
+            state["specifications_snapshot"] = state["stock_specs"]
+        count += 1
+    if automatic and count != len(rows):
+        conflict("stock_auto_incomplete")
+    if not count:
+        return {}
+    source = await db.unified_orders.find_one({"user_id": owner, "order_number": number})
+    if not source or not (source.get("raw_by_source") or {}).get("salla_direct", {}).get("items"):
+        conflict("stock_source_missing")
+    require_gift_address(source)
+    return {"stock_route": "full" if count == len(rows) else "mixed",
+            "stock_created_at": order.created_at.isoformat(), "stock_carrier": order.shipping.company,
+            "stock_source": source_fingerprint(source), "stock_auto": automatic, "items": rows}
+
+
+def units(workflow):
+    result = []
+    for item in workflow["items"]:
+        if not item.get("stock_pick"):
+            continue
+        key = item["order_item_id"]
+        for i, place in enumerate(item["stock_locations"], 1):
+            result.append({**place, "order_item_id": key, "unit_index": i, "quantity": 1,
+                "direct_piece_id": item["direct_assembly_piece_ids"][i-1],
+                "piece_id": preparation_piece_id(user_id=workflow["user_id"],
+                    order_number=workflow["order_number"], order_item_id=key, unit_index=i),
+                "product_name": item.get("product_name"), "sku": item.get("sku"),
+                "image_url": item.get("selected_image_url") or item.get("image_url"),
+                "specifications": item.get("stock_specs") or []})
+    return result
+
+
+async def verify(db, workflow, order):
+    from order_review_completion import source_fingerprint
+    from review_local_policy import (
+        execution_status_allowed, load_local_assignment_workflows,
+        load_source_current_assignment_workflows, local_review_stage_eligible,
+    )
+    owner, number = workflow["user_id"], workflow["order_number"]
+    source = await db.unified_orders.find_one({"user_id": owner, "order_number": number})
+    if (not source or source_fingerprint(source) != workflow["stock_source"]
+            or not order_is_active(order) or not shipping_address_is_complete(order.shipping)
+            or not payment_is_eligible(order.payment) or workflow.get("claim_batch_id")):
+        conflict("stock_review_required")
+    require_gift_address(source)
+    if not execution_status_allowed(order.status, getattr(order, "status_native", None)):
+        conflict("stock_review_required")
+    if workflow.get("stock_auto"):
+        current = await load_source_current_assignment_workflows(db, user_id=owner, workflows=[workflow])
+        if number not in current:
+            conflict("stock_source_not_current")
+        if manual_payment(order) or workflow["stage"] not in ("ready_to_ship", "in_progress"):
+            conflict("stock_review_required")
+    else:
+        approved = await load_local_assignment_workflows(db, user_id=owner, workflows=[workflow])
+        if not local_review_stage_eligible(order, approved.get(number), {"reviewed", "in_progress"}):
+            conflict("stock_approval_changed")
+    current_items = {item.order_item_id: positive(item.quantity) for item in order.items}
+    if (len(order.items) != len(current_items) or len(current_items) != len(workflow["items"])
+            or current_items != {r["order_item_id"]: positive(r["quantity"]) for r in workflow["items"]}):
+        conflict("stock_quantity_changed")
+    decision = workflow["fulfillment_decision"]
+    lines = {row["order_item_id"]: row for row in decision["lines"]}
+    for item in workflow["items"]:
+        if item.get("stock_pick") and item["stock_locations"] != await locations(
+                db, owner, number, lines[item["order_item_id"]], decision):
+            conflict("stock_location_changed")
+
+
+class Upload(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    order_number: str = Field(min_length=1, max_length=100)
+    revision: int = Field(ge=0)
+    scope: Literal["full", "mixed"]
+    unit_ids: list[str] = Field(min_length=1, max_length=10000)
+    client_request_id: str = Field(min_length=1, max_length=128)
+
+
+def check_selection(w, request):
+    ids = {unit["piece_id"] for unit in units(w)}
+    if (len(ids) != len(units(w)) or request.scope != w["stock_route"] or request.revision != w["revision"]
+            or len(ids) != len(request.unit_ids) or ids != set(request.unit_ids)):
+        conflict("stock_file_requires_all_units")
+
+
+async def render(row, number, date):
+    from reviewed_preparation_batches import _download_card_image
+    from preparation_pdf import ProductLine
+    from stock_file_pdf import render_stock_pdf
+    from starlette.concurrency import run_in_threadpool
+    cache, cards = {}, []
+    async with httpx.AsyncClient(timeout=8) as client:
+        for i, unit in enumerate(row["units"]):
+            photo, mime = await _download_card_image(client, unit["image_url"], cache)
+            if not photo:
+                conflict("stock_product_image_unavailable")
+            cards.append(ProductLine(order_number=row["order_number"], order_date=row["order_created_at"],
+                product_name=None, customer_name=None, note=None, quantity=1, item_index=i,
+                total_products_in_order=len(row["units"]), image_bytes=photo, image_mime=mime,
+                shipping_company=row["shipping_company"], file_spec_fields=unit["specifications"],
+                barcode_payload="MEZAN-PIECE:"+unit["piece_id"]))
+    return await run_in_threadpool(render_stock_pdf, cards, [u["cabinet_number"] for u in row["units"]],
+                                   file_number=number, file_date=date)
+
+
+def visible(ctx, workflow):
+    from fulfillment_v2_routes import _warehouse_allowed
+    return _warehouse_allowed(ctx, [p["warehouse_id"] for item in workflow["items"]
+                                    if item.get("stock_pick") for p in item["stock_locations"]])
+
+
+def card(w):
+    saved = w.get("stock_file") or {}
+    picked = units(w)
+    ready = {key for row in w["items"] for key in row.get("assembly_ready_piece_ids") or []}
+    return {"order_number": w["order_number"], "revision": w["revision"],
+            "order_created_at": w.get("stock_created_at"), "shipping_company": w.get("stock_carrier"),
+            "total_count": len(picked), "ready_count": sum(u["direct_piece_id"] in ready for u in picked),
+            "file_number": saved.get("file_number"), "batch_id": saved.get("batch_id"),
+            "salla_sync": "sent" if w.get("salla_status_sync_state") == "sent" else "pending", "units": picked}
+
+
+async def instructions(scoped, w, actor, *, read_only=False):
+    from order_tracking_notes import active_stage_instructions, enforce_instruction_rows, enforce_stage_instructions
+    for item in w["items"]:
+        if not item.get("stock_pick"):
+            continue
+        query = dict(user_id=w["user_id"], order_number=w["order_number"],
+                     order_item_id=item["order_item_id"], stage="reviewed")
+        if read_only:
+            rows = await active_stage_instructions(scoped, **query)
+            enforce_instruction_rows(rows, stage="reviewed", actor_id=actor["id"],
+                                     order_item_id=item["order_item_id"])
+        else:
+            await enforce_stage_instructions(scoped, **query, actor_id=actor["id"])
+
+
+def mount(router, db, current_user):
+    from fulfillment_v2_routes import _actor_context, _require_permission, effective_operation_actor
+    from order_review_routes import _require_reviewer, _merchant_user_id
+    from order_engine.repository import MongoOrderRepository
+    from order_engine.service import get_order
+    from operational_atomic import operational_owner
+    from preparation_file_registry import _next_file_sequence, preparation_file_number
+    from review_direct_preparation_sync import reconcile_direct_preparation_after_review
+    from tz_utils import riyadh_now_aware
+
+    async def access(scoped, user, scope, write=False):
+        if user.get("_mobile_actor_id"):
+            page = "app.page.reviewed_preparation" if scope == "mixed" else "app.page.assembly_shipping"
+            if page not in (user.get("_mobile_app_permissions") or []):
+                raise HTTPException(403)
+        ctx = await _actor_context(scoped, user)
+        if scope == "mixed":
+            if _merchant_user_id(_require_reviewer(user)) != ctx["merchant_id"]:
+                raise HTTPException(403)
+        else:
+            _require_permission(ctx, "fulfillment.ready.read", responsibility="instant_ready")
+            if write:
+                _require_permission(ctx, "fulfillment.batch.claim", responsibility="instant_ready")
+        return ctx
+
+    @router.get("/stock-files/orders")
+    async def queue(scope: Literal["full", "mixed"], state: Literal["waiting", "working"]="waiting",
+                    offset: int=Query(0, ge=0), limit: int=Query(50, ge=1, le=100),
+                    query: str=Query("", max_length=100), user: dict=Depends(current_user)):
+        ctx = await access(db, user, scope)
+        counts = {"waiting": 0, "working": 0}
+        rows = []
+        selector = {"user_id": ctx["merchant_id"], "stock_route": scope,
+                    "stage": {"$in": ["ready_to_ship", "reviewed", "in_progress"]},
+                    "assembly_status": {"$ne": "completed"}}
+        async for w in db[WORKFLOWS].find(selector).sort([("stock_created_at", 1), ("order_number", 1)]):
+            if not visible(ctx, w) or query.strip().lstrip("#") not in w["order_number"]:
+                continue
+            bucket = "working" if w.get("stock_file") else "waiting"
+            if bucket == state and offset <= counts[bucket] < offset+limit:
+                rows.append(card(w))
+            counts[bucket] += 1
+        return {"items": rows, "routing_enabled": enabled(), "total": counts[state], "waiting_count": counts["waiting"],
+                "working_count": counts["working"]}
+
+    @router.post("/stock-files")
+    async def upload(payload: Upload, user: dict=Depends(current_user)):
+        ctx = await access(db, user, payload.scope, True)
+        owner, number = ctx["merchant_id"], payload.order_number
+        actor = effective_operation_actor(user, ctx)
+        selector = {"user_id": owner, "order_number": number, "stock_route": payload.scope}
+
+        async def authorize(scoped):
+            fresh = await access(scoped, user, payload.scope, True)
+            w = await scoped[WORKFLOWS].find_one(selector)
+            if not w or owner != fresh["merchant_id"] or not visible(fresh, w):
+                raise HTTPException(404)
+            return w
+
+        async def validate(scoped):
+            w = await authorize(scoped)
+            if w.get("stock_file"):
+                await instructions(scoped, w, actor)
+                if (w["stock_file"]["request"] != payload.model_dump() or
+                        w["stock_file"]["actor_id"] != actor["id"]):
+                    conflict("stock_file_already_issued")
+                return w
+            check_selection(w, payload)
+            order = await get_order(MongoOrderRepository(scoped), user_id=owner, order_number=number)
+            await verify(scoped, w, order)
+            await instructions(scoped, w, actor)
+            return w
+
+        initial = await validate(db)
+        saved = initial.get("stock_file")
+        if not saved:
+            now = riyadh_now_aware()
+            date = now.date().isoformat()
+            file_number = preparation_file_number(date, await _next_file_sequence(db, owner))
+            snapshot = card(initial)
+            data = await render(snapshot, file_number, date)
+            if len(data) > 15_000_000:
+                conflict("stock_pdf_too_large")
+            async def commit(scoped):
+                w = await validate(scoped)
+                if w.get("stock_file"):
+                    return w["stock_file"]
+                if card(w) != snapshot:
+                    conflict("stock_snapshot_changed")
+                # Fence concurrent source changes in the same owner transaction.
+                fence = await scoped.unified_orders.update_one({"user_id": owner, "order_number": number},
+                    {"$inc": {"preparation_assignment_fence": 1}})
+                if fence.matched_count != 1:
+                    conflict("stock_source_missing")
+                record = {"batch_id": uuid.uuid4().hex, "file_number": file_number,
+                          "units": snapshot["units"], "actor_id": actor["id"],
+                          "request": payload.model_dump(), "created_at": now.isoformat()}
+                updated = await scoped[WORKFLOWS].update_one({**selector, "revision": payload.revision,
+                    "stock_file": {"$exists": False}}, {"$set": {"stock_file": record}})
+                if updated.modified_count != 1:
+                    conflict("stock_file_already_issued")
+                await scoped[FILES].insert_one({**selector, "_id": record["batch_id"],
+                                                "pdf": data, "file_number": file_number})
+                return record
+            saved = await operational_owner(db, owner, commit)
+        result = await reconcile_direct_preparation_after_review(db, user_id=owner, order_number=number,
+            actor=actor, result={}, batch_id=saved["batch_id"], authorize=authorize)
+        return {"file_number": saved["file_number"], "batch_id": saved["batch_id"],
+                "salla_sync": result.get("preparation_status_sync", {}).get("state", "pending")}
+
+    @router.post("/stock-files/{batch_id}/confirm")
+    async def confirm(batch_id: str, user: dict=Depends(current_user)):
+        # Re-open only an existing file. Never issue a second provider POST
+        # after a dispatch was reserved, even if the response was lost.
+        owner = (await _actor_context(db, user))["merchant_id"]
+        selector = {"user_id": owner, "stock_file.batch_id": batch_id}
+
+        async def authorize(scoped):
+            w = await scoped[WORKFLOWS].find_one(selector)
+            if not w:
+                raise HTTPException(404)
+            ctx = await access(scoped, user, w["stock_route"], True)
+            if ctx["merchant_id"] != owner or not visible(ctx, w):
+                raise HTTPException(404)
+            await instructions(scoped, w, effective_operation_actor(user, ctx))
+            return w, ctx
+
+        w, ctx = await authorize(db)
+        if w.get("salla_status_sync_state") == "sent":
+            return {"salla_sync": "sent"}
+        result = await reconcile_direct_preparation_after_review(db, user_id=owner, order_number=w["order_number"],
+            actor=effective_operation_actor(user, ctx), result={}, batch_id=batch_id, authorize=authorize,
+            allow_dispatch="salla_status_sync_state" not in w)
+        status = result.get("preparation_status_sync") or {}
+        return {"salla_sync": status.get("state", "pending"),
+                "awaiting_pieces": status.get("reason") == "preparation_routing_incomplete"}
+
+    @router.get("/stock-files/{batch_id}/pdf")
+    async def pdf(batch_id: str, user: dict=Depends(current_user)):
+        ctx = await _actor_context(db, user)
+        owner = ctx["merchant_id"]
+        w = await db[WORKFLOWS].find_one({"user_id": owner, "stock_file.batch_id": batch_id})
+        if not w or not visible(ctx, w):
+            raise HTTPException(404)
+        await access(db, user, w["stock_route"])
+        order = await get_order(MongoOrderRepository(db), user_id=owner, order_number=w["order_number"])
+        await verify(db, w, order)
+        await instructions(db, w, effective_operation_actor(user, ctx), read_only=True)
+        document = await db[FILES].find_one({"user_id": owner, "_id": batch_id})
+        if not document:
+            raise HTTPException(404)
+        return Response(document["pdf"], media_type="application/pdf", headers={"Cache-Control": "no-store"})
