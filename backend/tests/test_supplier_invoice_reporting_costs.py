@@ -74,7 +74,10 @@ class ReadOnlyCollection:
         self.collection, self.reads = collection, reads
 
     def find(self, query, projection):
-        assert query.get("user_id") == OWNER
+        if self.collection.name == reporting.SALLA_CAPTURES:
+            assert query.get("merchant_id") == {"$in": ["merchant"]}
+        else:
+            assert query.get("user_id") == OWNER
         self.reads.append(deepcopy(query))
         return self.collection.find(query, projection)
 
@@ -105,7 +108,7 @@ async def authority(monkeypatch, row, *, invoices=None, pieces=None, events=None
     readonly = ReadOnlyDB(db)
     result = await reporting.load_supplier_invoice_reporting_costs(readonly, OWNER, orders or [{"order_number": "10", "items": [row]}])
     assert data == before
-    assert len(readonly.reads) <= 7
+    assert len(readonly.reads) <= 9
     return result
 
 
@@ -670,3 +673,57 @@ async def test_explicit_malformed_native_identity_cannot_disappear_as_legacy(mon
     # with legacy invoices; an explicit malformed ID is contradictory proof.
     proof = await authority(monkeypatch, row, invoices=[inv])
     assert resolve(row, catalog(row), proof)["calculation_cost_available"] is complete
+
+
+def _revision_capture(offset, value, *, merchant="merchant", row_id="line", quantity=1):
+    stamp = APPROVED + timedelta(hours=offset)
+    return {"merchant_id": merchant, "event": "order.updated", "event_hash": f"capture-{offset}",
+        "first_received_at": stamp + timedelta(minutes=1),
+        "order_sync": {"order_number": "10", "synced": True},
+        "payload": {"data": {"id": "provider-order", "reference_id": "10",
+            "updated_at": {"date": stamp.isoformat()},
+            "items": [{"id": row_id, "product": {"id": "product"}, "quantity": quantity,
+                "options": [{"id": "checkout-option", "name": "Gift package",
+                    "product_option_id": "gift", "type": "radio",
+                    "value": {"id": value.lower(), "name": value}}]}]}}}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", [None, "merchant", "line", "quantity", "no_before", "no_original_after", "stale"])
+async def test_post_receipt_selection_revision_restores_only_proven_actual(monkeypatch, failure):
+    row = item(selections=[{"option_id": "gift", "value_id": "no", "name": "Gift package", "value": "No"}])
+    service = {"service_id": "embroidery", "unit_price_halalas": 1000, "quantity_per_piece": 1}
+    inv = invoice(price=5000, services=[service])
+    received = piece(services=[{"service_id": "embroidery", "required_quantity": 1,
+        "completed_quantity": 1, "status": "completed", "supplier_invoice_id": "invoice"}])
+    received["options_raw"] = [{"option_id": "gift", "value_id": "yes", "name": "Gift package", "value": "Yes"}]
+    receipt = event(inv, received)
+    receipt["options_raw"] = deepcopy(received["options_raw"])
+    captures = [_revision_capture(-2, "Yes"), _revision_capture(2, "Yes"), _revision_capture(8, "No")]
+    if failure == "merchant":
+        captures = [_revision_capture(t, v, merchant="other") for t, v in [(-2, "Yes"), (2, "Yes"), (8, "No")]]
+    elif failure == "line":
+        captures[-1] = _revision_capture(8, "No", row_id="other")
+    elif failure == "quantity":
+        captures[-1] = _revision_capture(8, "No", quantity=2)
+    elif failure == "no_before":
+        captures = captures[1:]
+    elif failure == "no_original_after":
+        captures.pop(1)
+    elif failure == "stale":
+        captures.append(_revision_capture(10, "Yes"))
+    proof = await authority(monkeypatch, row, invoices=[inv], pieces=[received], events=[receipt],
+        extra={reporting.SALLA_INTEGRATIONS: [{"user_id": OWNER, "store_id": "merchant"}],
+            reporting.SALLA_CAPTURES: captures},
+        orders=[{"order_number": "10", "order_id": "provider-order", "items": [row]}])
+    unit = proof["lines"][("10", "salla:10:line")]["units"][1]
+    result = resolve(row, catalog(row, future_service=False), proof)
+    assert result["calculation_cost_available"] is False
+    if failure is None:
+        assert unit["post_receipt_selection_revision_proven"] is True
+        assert result["line_total"] == 60
+        assert "supplier_invoice_material_evidence_missing" in result["missing_cost_reasons"]
+        assert "supplier_receipt_source_mismatch" not in result["missing_cost_reasons"]
+    else:
+        assert not unit.get("post_receipt_selection_revision_proven")
+        assert "supplier_receipt_source_mismatch" in result["missing_cost_reasons"]
