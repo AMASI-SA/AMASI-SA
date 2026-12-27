@@ -1,0 +1,324 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "records": [
+    {
+      "path": "ADD_REQUIRED_GUARDS.py",
+      "bytes": 10364,
+      "SHA256": "83ddc2638643bbf0fd502e947b883cf446de23bff65baa21d7de592b1d19eeab",
+      "CRC32": "2853f53e"
+    },
+    {
+      "path": "ADJACENT-01/CLASSIFICATION.json",
+      "bytes": 459,
+      "SHA256": "8cf05cfd7944aad55ad218b413fd71be80b199c29c739db87bad22b758028756",
+      "CRC32": "d56d915e"
+    },
+    {
+      "path": "ADJACENT-01/pytest.xml",
+      "bytes": 1088,
+      "SHA256": "b8336e815f5102925ccb19ee6b5dd8dfebd61679fd20e57091f70592e32adc83",
+      "CRC32": "3504df17"
+    },
+    {
+      "path": "ADJACENT-01/RESULT.json",
+      "bytes": 94,
+      "SHA256": "a87583aef6ea2ea291631470690f212790fb88f18ba931d35926b795049b9b88",
+      "CRC32": "96ffbd41"
+    },
+    {
+      "path": "ADJACENT-01/START.json",
+      "bytes": 1245,
+      "SHA256": "6da6192cf12bc51e062dbc79629a11eead1f6684658d74e2508ff6ddc7930b71",
+      "CRC32": "be36f00e"
+    },
+    {
+      "path": "ADJACENT-01/stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRC32": "00000000"
+    },
+    {
+      "path": "ADJACENT-01/stdout.txt",
+      "bytes": 1552,
+      "SHA256": "6221c80caf8c0f4a7b04203c450ee108fee7a3f9806dfd068b307b8c09b11e25",
+      "CRC32": "50ae2832"
+    },
+    {
+      "path": "ADJACENT-02/pytest.xml",
+      "bytes": 35017,
+      "SHA256": "d13f0a9ed4a6744e4d1496e50ef20d366fa6be5476bfd62f6582ed4f9b8f8c2b",
+      "CRC32": "5f762e0b"
+    },
+    {
+      "path": "ADJACENT-02/RESULT.json",
+      "bytes": 93,
+      "SHA256": "88c2897e715dfbcd12e41aa752404284f1ab97315034744f25fbf29ec14a6866",
+      "CRC32": "f4ca1720"
+    },
+    {
+      "path": "ADJACENT-02/START.json",
+      "bytes": 1245,
+      "SHA256": "bf7734c285d7dc7fa23b3d566ed9e3b9a14d37451449deb02967c97fd59273a9",
+      "CRC32": "b08dec2d"
+    },
+    {
+      "path": "ADJACENT-02/stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRC32": "00000000"
+    },
+    {
+      "path": "ADJACENT-02/stdout.txt",
+      "bytes": 2006,
+      "SHA256": "cc5211f0ffcaf74651f285eff266899ee9dc54d4961918054008226e22af8985",
+      "CRC32": "a14612ba"
+    },
+    {
+      "path": "APPEND_RED_TESTS.py",
+      "bytes": 11473,
+      "SHA256": "9430d1fdd068bb2d0a7963a388abe7a1bcc96437207f711e661c8b856f0865a6",
+      "CRC32": "3fd4ecb7"
+    },
+    {
+      "path": "APPROVAL.json",
+      "bytes": 1756,
+      "SHA256": "87862da8bd96e7fb7954cbc66b7e9398fa3b96bf8c0ceebb04f5d310c51252ac",
+      "CRC32": "c670d7f8"
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 15609,
+      "SHA256": "f04f56272602459a58d6e99099ae3cd406096d84fb09ebb5b34d19990bda6ca8",
+      "CRC32": "2a61260f"
+    },
+    {
+      "path": "GREEN-01/packets/basic.json",
+      "bytes": 41439,
+      "SHA256": "6e595975ef917f7501c24b46a6e0ac3ed01d994aacfe5ace9eb4239213ce17a2",
+      "CRC32": "32b7e4c6"
+    },
+    {
+      "path": "GREEN-01/packets/dense-0.json",
+      "bytes": 140083,
+      "SHA256": "646ff040e14901071ae88428bb16c96fe4eebda2948de780970866c399ddaddd",
+      "CRC32": "c351e78d"
+    },
+    {
+      "path": "GREEN-01/packets/dense-3500.json",
+      "bytes": 140087,
+      "SHA256": "d5f939a036afb7a36574f5722d47e1d9e46c082afd2c2c9812645e1807c35013",
+      "CRC32": "ab0df202"
+    },
+    {
+      "path": "GREEN-01/pytest.xml",
+      "bytes": 879,
+      "SHA256": "d41defe041fe512824f0f95ce59432a2b2dc8a7535a34f3cf50d184bc30933ac",
+      "CRC32": "d5bf0c76"
+    },
+    {
+      "path": "GREEN-01/RESULT.json",
+      "bytes": 94,
+      "SHA256": "872c2956c0028263179f8af27a4a7822a3d578386581863de8d37f7952014e94",
+      "CRC32": "0117fb25"
+    },
+    {
+      "path": "GREEN-01/START.json",
+      "bytes": 937,
+      "SHA256": "fadf234ee734cf107b8fba09204135542828d5b502be43f352a80e66b41c403a",
+      "CRC32": "da28177d"
+    },
+    {
+      "path": "GREEN-01/stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRC32": "00000000"
+    },
+    {
+      "path": "GREEN-01/stdout.txt",
+      "bytes": 1829,
+      "SHA256": "b01190ca3c8d29254fe6ebc6f153c9fdaede0ce605233ebaae449d70d4d75b7a",
+      "CRC32": "f013643e"
+    },
+    {
+      "path": "GREEN-02/packets/basic.json",
+      "bytes": 41647,
+      "SHA256": "3512ba727ea8d71686ccaac4c3b653534f23ac026bd998935f6bfba7a2fbaef4",
+      "CRC32": "5749342a"
+    },
+    {
+      "path": "GREEN-02/packets/dense-0.json",
+      "bytes": 140291,
+      "SHA256": "476c70eaf5c6bdcd4005dfef3aef5c89b23af51e3403c639070793a2af01d6fd",
+      "CRC32": "97988f3c"
+    },
+    {
+      "path": "GREEN-02/packets/dense-3500.json",
+      "bytes": 140295,
+      "SHA256": "daa4ea25bfb08e9a05dcd2266c2975bd375a8f2ece4b2a81337d7f4caade61cb",
+      "CRC32": "a0cec478"
+    },
+    {
+      "path": "GREEN-02/packets/mandatory-0.json",
+      "bytes": 297,
+      "SHA256": "678ebf61331d83a513805805acfa4ce8aea5dd7b9bab86712d94cc6d7bb41421",
+      "CRC32": "8e0bcf71"
+    },
+    {
+      "path": "GREEN-02/packets/mandatory-6500.json",
+      "bytes": 297,
+      "SHA256": "678ebf61331d83a513805805acfa4ce8aea5dd7b9bab86712d94cc6d7bb41421",
+      "CRC32": "8e0bcf71"
+    },
+    {
+      "path": "GREEN-02/pytest.xml",
+      "bytes": 19800,
+      "SHA256": "4689f36ef7f590dfd5472bd56f090349f0358ba7812cf5c2b57bc92a4a8775e5",
+      "CRC32": "2602c346"
+    },
+    {
+      "path": "GREEN-02/RESULT.json",
+      "bytes": 93,
+      "SHA256": "411590482f7b9883107ba53c1ea434acc11ff8978992cc39b43ed832ada5c017",
+      "CRC32": "4b354b2d"
+    },
+    {
+      "path": "GREEN-02/START.json",
+      "bytes": 970,
+      "SHA256": "fdde8253504602eafb295646bbfd559105f698900ca31b55a817c2e4c4d7bb97",
+      "CRC32": "d3f37744"
+    },
+    {
+      "path": "GREEN-02/stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRC32": "00000000"
+    },
+    {
+      "path": "GREEN-02/stdout.txt",
+      "bytes": 1929,
+      "SHA256": "9c087471bce7276c3748f7db65fd96c21beb00105fea9946a0143d99dc9d5698",
+      "CRC32": "10f7b205"
+    },
+    {
+      "path": "IMPLEMENT_VIEW.py",
+      "bytes": 6200,
+      "SHA256": "7194b65d61a0f5feac3075d06f98a62f6a613ab469fe8645bc3baf85051baeb5",
+      "CRC32": "c746eac5"
+    },
+    {
+      "path": "NATIVE-REPORT.json",
+      "bytes": 1496,
+      "SHA256": "acba375a5b4359ffcf06e9dd26537c911a580c690a129f75e46d620ffd4af6d2",
+      "CRC32": "bf59e4ce"
+    },
+    {
+      "path": "PR-VERIFIED.json",
+      "bytes": 202,
+      "SHA256": "f14fb0e5c2521064f6b7a1ca4cf76ced475aa97ac41132f90db734fdfd2df874",
+      "CRC32": "ff398faf"
+    },
+    {
+      "path": "RED-01/packets/basic.json",
+      "bytes": 172,
+      "SHA256": "1c5aeba0b48a445ba10c4a4884422e819e014cad7e420e7f055ae60969c917cd",
+      "CRC32": "34c5637a"
+    },
+    {
+      "path": "RED-01/packets/dense-0.json",
+      "bytes": 90144,
+      "SHA256": "65488fca1f074c84811fcf0a9071650dde85c9268b5dede64ae2f86147a4f5d6",
+      "CRC32": "d9dfa056"
+    },
+    {
+      "path": "RED-01/packets/dense-3500.json",
+      "bytes": 90146,
+      "SHA256": "21c3662513f7a7bd77544c5e9e9dda448066299296b3f11095bb699768da6524",
+      "CRC32": "4abded91"
+    },
+    {
+      "path": "RED-01/pytest.xml",
+      "bytes": 9766,
+      "SHA256": "7b5e8ed60439a484601264f34176b0d4c68423c2c6ed57f2ef2a6b1f7f47461e",
+      "CRC32": "7a55d7f8"
+    },
+    {
+      "path": "RED-01/RESULT.json",
+      "bytes": 92,
+      "SHA256": "a7ee3c7ba0ed3d7dd6400307441752264467bcbaf9d8cc4cec1ccd03190cb324",
+      "CRC32": "c94a18d0"
+    },
+    {
+      "path": "RED-01/START.json",
+      "bytes": 1229,
+      "SHA256": "aae8f3a0af9221bc8fd087bfada3be85bb4afb68a057e84b8f4dc91838af4f45",
+      "CRC32": "e4916c9d"
+    },
+    {
+      "path": "RED-01/stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRC32": "00000000"
+    },
+    {
+      "path": "RED-01/stdout.txt",
+      "bytes": 9591,
+      "SHA256": "10a277eebba4ca600e85c69d1329cfdd8a1ddb31d721aa9269a7c6b6bf77d3e8",
+      "CRC32": "730255f5"
+    },
+    {
+      "path": "RUN_ADJACENT_01.py",
+      "bytes": 2272,
+      "SHA256": "e2de9221bcee9236108a337f471baa3de714c663edea4055104ca31ca073a6f2",
+      "CRC32": "3fe93ba6"
+    },
+    {
+      "path": "RUN_ADJACENT_02.py",
+      "bytes": 2299,
+      "SHA256": "5ce278e13e90cab3688786ae2d419d037113595f2fe57ddf511a77c9d5e2fc98",
+      "CRC32": "734d144a"
+    },
+    {
+      "path": "RUN_GREEN_01.py",
+      "bytes": 1982,
+      "SHA256": "ae351e044ff99ff7ceebcb5faf622ba6d8ba28abafdff4bc7cdba853f399841a",
+      "CRC32": "343b7bbe"
+    },
+    {
+      "path": "RUN_GREEN_02.py",
+      "bytes": 2020,
+      "SHA256": "eaf5c870c1530517a8e4b9407c961d48910f9864841f3e3ad786e97a63202b99",
+      "CRC32": "0f357a82"
+    },
+    {
+      "path": "RUN_RED_01.py",
+      "bytes": 2270,
+      "SHA256": "8d32aa30c59792a2057033bce8878c3f19ae5c41350a04a7f42976360be6ed11",
+      "CRC32": "1d38ccef"
+    },
+    {
+      "path": "SOURCE-GREEN-COMMIT.json",
+      "bytes": 2558,
+      "SHA256": "8f772ff9599687af5aa5c356e067669314e0184071186e4a55c1347a4ea28a37",
+      "CRC32": "36f594c6"
+    },
+    {
+      "path": "SOURCE-GREEN-PUSH.json",
+      "bytes": 3002,
+      "SHA256": "cb485734f08008fcd3ef2938107c5e0074449ea449a31bfd0b986c94a4788f47",
+      "CRC32": "629b7420"
+    },
+    {
+      "path": "STATUS-GREEN.json",
+      "bytes": 1449,
+      "SHA256": "8ecb60f56e13a3c42daa11240c3310b8c95b2d1e3ab3af38921a5c49a10bbac4",
+      "CRC32": "005288d7"
+    },
+    {
+      "path": "VERIFICATION.json",
+      "bytes": 2950,
+      "SHA256": "31900f8ee7c1596024c3d08b27aa2e0176dc305d4dced5d2774ca5118f663146",
+      "CRC32": "955f6633"
+    }
+  ],
+  "manifest_self": "Not self-indexed; ZIP allmembers independently read/CRC checked."
+}

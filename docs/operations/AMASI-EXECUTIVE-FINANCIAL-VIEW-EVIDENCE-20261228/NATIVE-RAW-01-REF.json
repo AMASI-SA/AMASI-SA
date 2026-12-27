@@ -1,0 +1,11 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_FINANCIAL_VIEW_20261228\\r11_port_after_guard\\NATIVE-RAW-01.zip",
+  "bytes": 137399,
+  "SHA256": "e1a52f5a8972bb7b883372e1c99c7977f4ab717d1631515a1202ce8930c6317a",
+  "members": 54,
+  "data_records": 53,
+  "manifest_SHA256": "a612edc2938c21d55106c540754e042ac5566a2363927642ddf0f392ea128075",
+  "all_sizes_SHA256_CRC_verified": true,
+  "synthetic_tests_only": true
+}

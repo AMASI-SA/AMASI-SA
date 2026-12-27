@@ -1,0 +1,54 @@
+{
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "base": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "PR": 2600,
+  "contexts_separate": [
+    {
+      "phase": "RED-01",
+      "exit": 1,
+      "cases": 4,
+      "failures": 4,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "phase": "GREEN-01",
+      "exit": 0,
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "phase": "GREEN-02",
+      "exit": 0,
+      "cases": 110,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "phase": "ADJACENT-01",
+      "exit": 2,
+      "cases": 1,
+      "failures": 0,
+      "errors": 1,
+      "skips": 0
+    },
+    {
+      "phase": "ADJACENT-02",
+      "exit": 0,
+      "cases": 203,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "scope": "Windows native actual public ASGI/MongoUUID and mixed unit/native adjacent suites. Existing fixture auth is not external OAuth/JWT or LinuxCI proof.",
+  "source_frozen": true,
+  "RED_retained": "Missingfeature4F on exactclean17; fullweekcap/daycontrol and DBunchanged preserved.",
+  "adjacent01_error": "Runner omitted backend/tests PYTHONPATH; collectionerror retained; runnerinput only corrected in02.",
+  "CI": "Independent complete sourceCI/candidate custody owned by metadata_capture_ff; childpartial CI omitted from this native packet.",
+  "production_or_intent_or_provider_financial_writes": false
+}
