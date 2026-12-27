@@ -6,6 +6,7 @@ on:
     paths:
       - backend/mezan_mcp/**
       - backend/mezan_ai_team_runtime.py
+      - backend/mezan_ai_ads_exposure_evidence.py
       - backend/ai_management_routes.py
       - backend/operational_finance_native_export.py
       - backend/operational_order_charge_export.py
@@ -17,8 +18,15 @@ on:
       - backend/integrations_control_center/*management.py
       - backend/integrations_control_center/snapchat_campaign_publication.py
       - backend/campaign_ai_monitor_legacy.py
+      - backend/integrations_control_center/ads_platform_hourly.py
+      - backend/integrations_control_center/dashboard_ads_platform_refresh.py
+      - backend/integrations_control_center/meta_campaign_reporting.py
       - backend/tests/test_mezan_mcp_*.py
       - backend/tests/test_mezan_ai_*.py
+      - backend/tests/test_snapchat_native_budget_observations.py
+      - backend/tests/test_native_ads_hourly_evidence.py
+      - backend/tests/test_mezan_product_profitability_catalogue_json.py
+      - backend/tests/test_mezan_budget_catalogue_capacity.py
       - backend/tests/test_ai_management_routes.py
       - backend/tests/test_operational_finance_native_export.py
       - backend/tests/test_operational_order_charge_export.py
@@ -89,7 +97,12 @@ jobs:
           backend/tests/test_mezan_mcp_ads_order_cost_evidence.py
           backend/tests/test_mezan_mcp_order_cost_components.py
           backend/tests/test_mezan_ai_ads_budget_evidence.py
+          backend/tests/test_mezan_ai_ads_exposure_evidence.py
+          backend/tests/test_snapchat_native_budget_observations.py
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
+          backend/tests/test_native_ads_hourly_evidence.py
+          backend/tests/test_mezan_product_profitability_catalogue_json.py
+          backend/tests/test_mezan_budget_catalogue_capacity.py
           backend/tests/test_mezan_mcp_ads_inventory.py
           backend/tests/test_mezan_mcp_ads_platforms.py
           backend/tests/test_mezan_mcp_google_conversion_diagnostics.py
