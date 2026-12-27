@@ -1,0 +1,98 @@
+{
+  "task_id": "COURIER-CREATED-AT-20261227",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-created-at-current-20261227",
+  "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
+  "state": "WIP: verified date patch applied unchanged above fresh Production source. Local 33 tests passed; fresh integrated-source CI is required. Production unchanged.",
+  "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
+  "scope": [
+    "backend/orders_db.py",
+    "backend/tests/test_salla_order_creation_preservation.py",
+    "backend/tests/test_salla_sync_component_snapshot.py",
+    ".github/workflows/g47-focused-integration.yml",
+    "docs/operations/COURIER-CREATED-AT-20261227/STATUS.json"
+  ],
+  "reproduction": {
+    "command": "python -m pytest backend/tests/test_salla_order_creation_preservation.py -q",
+    "exit_code": 1,
+    "failed": 22,
+    "passed": 3,
+    "seconds": 5.82,
+    "expected_failure": "operational_delivery_timestamp_missing / missing creation / dropped source timezone, after sparse raw merge; normalized date retained. Synthetic fixtures only."
+  },
+  "invariants": [
+    "Keep period/fee/COD/cash/opening rules unchanged.",
+    "Original native creation is retained for the same verified order identity when light updates omit it.",
+    "Do not copy creation across conflicting order identities.",
+    "Do not replay old update/status/shipping/payment evidence while preserving creation.",
+    "October-created orders remain outside November-start operating deliveries even when received/delivered later."
+  ],
+  "production_changed": false,
+  "financial_write": false,
+  "lease_created": false,
+  "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
+  "verification_state": "The prior source passed real Mongo and all 29 CI checks, including 9641 operational tests. Four runtime/test/workflow blobs are identical here. Those results do not replace fresh CI for this integrated source.",
+  "next_safe_action": "Push this isolated source and open a new Draft PR; inspect fresh exact-head CI. Preserve the previous candidate. No intent B rehearsal, publication, date repair or recalculation before fresh official inactive status and separate publication authorization.",
+  "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
+  "focused_verification": {
+    "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
+    "exit_code": 0,
+    "passed": 33,
+    "seconds": 4.02
+  },
+  "adjacent_verification": {
+    "command": "pytest --noconftest -p no:cacheprovider -o asyncio_mode=auto --tb=short -q [eleven scoped Salla/source/retained-delivery suites]",
+    "exit_code": 0,
+    "passed": 210,
+    "skipped": 35,
+    "seconds": 20.84,
+    "limitation": "This adjacent result belongs to the prior source. Local Mongo skips are not passes. Prior-source real Mongo CI passed; this integrated source needs its own CI.",
+    "initial_environment_failure": "Initial strict asyncio mode produced28 fixture-setup errors. Explicit auto mode matches existing async fixture declarations; failed module37passed and full scoped rerun210passed/35expected local Mongo skips."
+  },
+  "ci": {
+    "workflow": "g47-focused-integration.yml",
+    "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block.",
+    "state": "not_started_for_this_integrated_source"
+  },
+  "upstream_integration": {
+    "previous_base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "new_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "upstream_pr": 2589,
+    "upstream_scope": "Existing native filename-reference cache validation, tests and reviewed release intent retained unchanged.",
+    "orders_db_base_blob_unchanged": "938f53ac4d08ec4946fa91c76cf7d8e8c112cf72",
+    "date_patch_blobs_identical_to_previous_source": 4
+  },
+  "previous_verified_source": {
+    "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+    "branch": "codex/courier-created-at-root-20261227",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2591",
+    "successful_checks": 29,
+    "intentionally_skipped_checks": 6,
+    "g47_run": 52140117110,
+    "salla_projection_executed": 291,
+    "new_creation_cases": 28,
+    "new_real_mongo_persistence_cases": 1,
+    "operational_run": 52140117111,
+    "successful_attempt": 2,
+    "successful_job": 161237686632,
+    "artifact_id": 17990781802,
+    "operational_passed": 9641,
+    "operational_subtests_passed": 151,
+    "demand_read_passed": 115,
+    "shipping_passed": 16,
+    "shipping_subtests_passed": 18,
+    "failures_errors_skips": 0,
+    "operational_xml_sha256": "4045c8cf39bbe18750a2c0f42d6944d983f901cc37db27d638062b39726df875",
+    "demand_xml_sha256": "6d2a3c8a7ceff92a7b83b922cc1c7c900a9b965e401749bc81ad9dcd7e27822c",
+    "first_attempt": "Retained: 9640 passed and one unchanged 0.2-second wall-clock lease test failed. No code or test was altered for the successful retry."
+  },
+  "release_preparation_held": {
+    "fresh_official_status_observed": false,
+    "reason": "Cloud Code editor failed to load after normal reload and one fresh duplicate. No actual status result observed; duplicate closed, original left open.",
+    "intent_b_created": false,
+    "rehearsal_started": false,
+    "previous_candidate": "The previous intent is bound to the old base; preserve it but do not reuse it for this source.",
+    "source_sha_record": "Record the full new commit externally after commit to avoid a self-reference."
+  }
+}
