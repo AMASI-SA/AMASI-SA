@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-27T23:51:53.650705+00:00",
+  "reviewed_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+  "source_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "source_base_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+  "candidate_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+  "actual_host_node": "24.19.0",
+  "actual_host_yarn": "1.22.22",
+  "actual_Python": "3.11.18",
+  "files": {
+    "MANIFEST.json": {
+      "bytes": 1860,
+      "sha256": "5cec40850cdd9fbc55c206d46d9944b6cab51c592121de0512d5517ceb9612a5"
+    },
+    "linux_rehearsal.py": {
+      "bytes": 24200,
+      "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e"
+    },
+    "proof_check.py": {
+      "bytes": 4331,
+      "sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429"
+    },
+    "REVIEWED-ENTRYPOINTS.json": {
+      "bytes": 5345,
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    }
+  },
+  "Qoyod_original_result_observed": {
+    "exit": 0,
+    "verified": true,
+    "checks": 3,
+    "source": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "deployment": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "RG": "rg5-07cce7ec8b5099a0eb9a970ee10306d5caaeed051b934a0ecd7fcd384fe683a8",
+    "original_saved_status_active": false,
+    "finished_mtime_UTC": "2026-12-27T23:40:39+00:00"
+  },
+  "root_fresh_original_status": {
+    "active": false,
+    "terminal_date_UTC": "2026-12-27T23:50:06Z",
+    "main_HEAD": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_output_empty": true
+  },
+  "native_filesystems": {
+    "tmp_available_KiB": 255581468,
+    "app_available_KiB": 668884,
+    "all_new_rehearsal_writes_planned_under_own_tmp": true
+  },
+  "native_rehearsal_started": false,
+  "source_main_lease_or_publication_changed": false
+}
