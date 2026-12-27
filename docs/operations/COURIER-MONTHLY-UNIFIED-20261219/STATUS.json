@@ -711,7 +711,7 @@
   "current_resume_20261227": {
     "production_source": "449d3bff782540842c4c7fc8412384c4db47021e",
     "production_release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
-    "production_origin_head": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "production_origin_head": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
     "count_source": "8b4bed829ee0547a7da055629d7b496e136d6464",
     "source_verification": "Count source is an ancestor of observed live source; live is ancestor of fresh origin. History-count/current-work/assignment-route Git blobs identical between live and current origin. This is source lineage, not fresh full official release proof.",
     "financial_read": "Official Production DB Viewer established exact owner scope against original current native profile and saved state header revision18861/as_of2026-12-27T15:12:09.165283Z. Separate MCP balance materialization snapshot18851 is stale versus18861 and failed capacity200067215/33554432bytes. Neither proves native canonical503 cause or accepted net balance.",
@@ -755,7 +755,10 @@
         52146502607
       ],
       "release_preparation_held": true,
-      "production_changed": false
+      "production_changed": false,
+      "current_real_mongo_passed": true,
+      "current_readiness_passed": true,
+      "current_candidate_artifact": 17991390169
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."

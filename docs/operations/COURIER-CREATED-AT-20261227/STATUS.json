@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "WIP: verified date patch applied unchanged above fresh Production source. Local 33 tests passed; fresh integrated-source CI is required. Production unchanged.",
+  "state": "WIP: current integrated source47bb passed33 focused and291 realMongo projection tests plus reviewed candidate readiness. Broader exact-source CI is still running; no overall acceptance or Production change.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -32,7 +32,7 @@
   "financial_write": false,
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
-  "verification_state": "The prior source passed real Mongo and all 29 CI checks, including 9641 operational tests. Four runtime/test/workflow blobs are identical here. Those results do not replace fresh CI for this integrated source.",
+  "verification_state": "Current source:33 focused passed;291 Salla projection cases including28creation/1realMongo persistence,zero skips/failures. Source readiness passed; independent Git-object manifests match1756backend/372control files. Broader CI pending.",
   "next_safe_action": "Monitor PR2592 exact source47bb on base3ade; reject skipped creation/Mongo cases and inspect any failures. Previous PR2591 is superseded. No Code/app, intentB rehearsal, deployment or date/money write until current gates and authorization.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
@@ -103,5 +103,38 @@
   },
   "source_candidate_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2592",
-  "current_metadata_branch": "codex/courier-monthly-unified-20261219"
+  "current_metadata_branch": "codex/courier-monthly-unified-20261219",
+  "current_real_mongo_evidence": {
+    "run": 52146502614,
+    "artifact_id": 17990641907,
+    "source_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "executed": 291,
+    "creation_cases": 28,
+    "real_mongo_creation_cases": 1,
+    "failures_errors_skips": 0,
+    "xml_sha256": "15027d2662c084a2c58fe37a6bf01c0440f91e503eb2e1fbe24dd5daa6304cca"
+  },
+  "governed_candidate": {
+    "run": 52146502625,
+    "artifact_id": 17991390169,
+    "source_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "schema_version": 2,
+    "intent_sha256": "5cc745e7051c372a2bc29a7f51f8388e1014f8b97e9351491b8645bdf131b95d",
+    "runtime_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+    "intent_committed": false,
+    "rehearsal_started": false,
+    "production_changed": false,
+    "git_source_manifests": {
+      "backend_runtime_source": {
+        "matches_git_objects": true,
+        "file_count": 1756
+      },
+      "release_control_source": {
+        "matches_git_objects": true,
+        "file_count": 372
+      }
+    },
+    "full_candidate_validation": "Exact-source Linux producer succeeded. Windows POSIX permission limitation documented in prior checkpoint; no validator override."
+  }
 }
