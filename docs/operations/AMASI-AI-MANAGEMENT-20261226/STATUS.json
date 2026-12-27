@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2589_PUBLISHED_ORIGINAL_VERIFY3_PASS_GUARD_CLOSED;LIVE_ACCEPTANCE_PARTIAL_9_VALID_TOOLS_3_GLOBAL_FAILURES;TWO_ISOLATED_SOURCE_FIXES_IN_PROGRESS",
+  "status": "PR2589_HISTORICALLY_VERIFIED;LIVE_ACCEPTANCE_PARTIAL;SOURCE17_db6_WIP;ORIGINAL_READINESS_FAILURE_DIAGNOSED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish exact6317 combined CI and independent final source/custody review, preserve original failures, reconcile any later production advance before source acceptance, then build a new reviewed A/B only from the accepted final source. Keep F01 isolated unless fully ready and independently verified.",
+  "next_safe_action": "Replay exact17blob/mode on direct child of freshproduction without changingintent;fresh sourceCI. Preserve db6originalfailures. Review executivecapacity design before sourcepatch or finalA/B.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2946,7 +2946,7 @@
     ]
   },
   "financial_charge_recovery_source_fix": {
-    "state": "CORRECTED_TEST_INPUT_SOURCE;71_LOCAL_CHARGE_PASS;ORIGINAL_LINUX16FAIL_RETAINED;FRESH_CI_PENDING",
+    "state": "CORRECTED5AE_ORIGINAL15WORKFLOWS_SUCCESS;SOURCE17_FRESH_CI_UNDER_REVIEW",
     "branch": "codex/amasi-native-charge-recovery-20261227",
     "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
     "last_WIP": "5630c6614e63b3be41e56ee311b4924413a1cffa",
@@ -2956,7 +2956,7 @@
     "independent_runtime_review": "68+4passed on5630 runtime; native3 blobs exact corrected head; no fresh283 claim"
   },
   "campaign_read_capacity_source_fix": {
-    "state": "209_LOCAL_NATIVE_PLUS_INDEPENDENT68_PASS;ALL12_ORIGINAL_WORKFLOWS_SUCCESS;FULL_CI_CUSTODY_PENDING",
+    "state": "COMPONENT_AND_6317_ORIGINAL_CI_REVIEWED;EXECUTIVE_COMPOSITION_CAPACITY_REMAINS",
     "last_WIP": "2c19b185e083420ba4cc3981cd4de5f1afa712da",
     "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
     "head": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
@@ -2985,26 +2985,62 @@
     "worker_liveness_or_continuous_operation_certified": false
   },
   "postpublication_source_integration": {
-    "state": "DRAFT_WIP_SOURCE_COMPOSED;FRESH_COMBINED_CI_AND_FINAL_REVIEW_PENDING",
-    "head": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
-    "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "state": "WIP_NOT_ACCEPTED_A_OR_B",
+    "head": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
+    "tree": "da89da89240da72a55f0213219065179944444ce",
+    "base": "a373cd90900d804b16808aeb08518ad7617d712c",
     "branch": "codex/amasi-ai-management-followup-source-20261227",
-    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
     "Draft_PR": 2596,
+    "changed_paths": 17,
+    "other_base_records_preserved": 7662,
     "input_sources": [
       "425d938847a4f423515764f235ded44cc0a4a77d",
       "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
-      "5ae78b969f6f7faaee92c5a0462dbf877704cca4"
+      "5ae78b969f6f7faaee92c5a0462dbf877704cca4",
+      "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470"
     ],
-    "changed_paths": 13,
-    "other_base_records_preserved": 7666,
-    "document": "FOLLOWUP-SOURCE-INTEGRATION/ROOT-WIP-RECEIPT.json",
+    "document": "FOLLOWUP-SOURCE17-RECONCILED/ROOT-QUALIFICATION.json",
+    "CI": {
+      "workflows": 22,
+      "success": 19,
+      "conditional_skip": 1,
+      "in_progress": 1,
+      "failure": "full-history intent change at merge18380900049beb3fdfbe8fd028a9a67e9cd95b46;adapter681-695 exit1;build notexecuted",
+      "failed_run": 52173232033,
+      "failed_job": 161333011918,
+      "failed_step": "Classify reviewed B or source candidate A",
+      "raw_log_sha256": "2eea418222a9c09aba64a18aa8eab0f354665e0049970cb45210ec33a195ef84",
+      "all_gates_passed": false,
+      "rerun_or_waiver": false
+    },
     "new_intent_or_merge_or_lease_or_publication": false
   },
   "shared_memory_F01_source_followup": {
-    "state": "ISOLATED_NATIVE_RED_GREEN_AUTHORIZED",
+    "state": "CORRECTED_INPUT_REVIEWED_AND_INTEGRATED_SOURCE17_WIP",
     "real_current_owner_affected": null,
     "global_worker_flag": false,
-    "source_or_live_configuration_activated": false
+    "source_or_live_configuration_activated": false,
+    "source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+    "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
+    "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
+  },
+  "checkpoint_parent_sha": "ad30440b69c12d3161031e78c415fbe17f557561",
+  "checkpoint_recorded_utc": "2026-12-27T21:40:41.853384+00:00",
+  "executive_capacity_followup": {
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
+    "native_rows_at_row_refusal": 20017,
+    "native_bytes_at_byte_refusal": 16785973,
+    "weekly_campaign_rows": 14280,
+    "daily_campaign_rows": 2040,
+    "guard_correctly_refused": true,
+    "limits_changed": false,
+    "status": "DESIGN_ONLY_NO_PATCH"
+  },
+  "bounded_daily_and_schedule_read_controls": {
+    "document": "FOLLOWUP-SOURCE17-RECONCILED/BOUNDED-DAILY-AND-SCHEDULE-CONTROLS.json",
+    "new_live_release_full_acceptance": false,
+    "financial_completeness_certified": false,
+    "worker_liveness_certified": false
   }
 }

@@ -1,0 +1,68 @@
+{
+  "schema": "amasi-read-only-controls-v1",
+  "scope": "Daily diagnostics and schedule list;not substitutes for original3global failures",
+  "controls": [
+    {
+      "private_filename": "dashboard-scope-control/ads-dashboard-one-day-scope-control.json",
+      "raw_bytes": 210510,
+      "raw_sha256": "d1064af2506860f549551cfdd08d3a1ecca30699ce391413ade80c61a6e67c77",
+      "private_payload_in_Git": false,
+      "read_only": true,
+      "source_git_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+      "release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+      "read_budget": {
+        "bytes": 3148914,
+        "rows": 3718,
+        "maximum_bytes": 16777216
+      },
+      "period": {
+        "from": "2026-12-25T00:00:00+03:00",
+        "to_exclusive": "2026-12-26T00:00:00+03:00",
+        "timezone": "Asia/Riyadh"
+      },
+      "complete": false,
+      "unknown_is_zero": false,
+      "scale_eligible_count": 0
+    },
+    {
+      "private_filename": "dashboard-scope-control/executive-one-day-scope-control.json",
+      "raw_bytes": 456126,
+      "raw_sha256": "5bc99d90af89ad53f5e2eb8c8dfaf63259599f6e8d10c4ecf7143315ca8aa3bd",
+      "private_payload_in_Git": false,
+      "read_only": true,
+      "source_git_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+      "release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+      "read_budget": {
+        "bytes": 12393194,
+        "rows": 15105,
+        "maximum_bytes": 16777216
+      },
+      "period": {
+        "from": "2026-12-25T00:00:00+03:00",
+        "to_exclusive": "2026-12-26T00:00:00+03:00",
+        "timezone": "Asia/Riyadh"
+      },
+      "complete": false,
+      "unknown_is_zero": false,
+      "scale_eligible_count": 0
+    },
+    {
+      "private_filename": "team-read-only/team-schedules-current.json",
+      "raw_bytes": 1310,
+      "raw_sha256": "dba9ae9581be3b181cd17e70210e2e5385d30ef55a30b0571296413f5176218e",
+      "private_payload_in_Git": false,
+      "read_only": true,
+      "source_git_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+      "release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+      "schedule_count": 0,
+      "next_offset": null,
+      "worker_enabled": false,
+      "permission_changed": false,
+      "accounting_changed": false,
+      "provider_changed": false
+    }
+  ],
+  "cross_request_atomic_merge": false,
+  "complete_financial_or_budget_or_worker_readiness_claimed": false,
+  "production_writes": false
+}

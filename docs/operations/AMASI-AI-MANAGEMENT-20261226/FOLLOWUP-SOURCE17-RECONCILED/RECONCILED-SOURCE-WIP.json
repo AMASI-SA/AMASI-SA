@@ -1,0 +1,141 @@
+{
+  "schema": "amasi-reconciled-source-17-recovery-v1",
+  "recorded_utc": "2026-12-27T21:19:59.539731+00:00",
+  "state": "WIP_RECONCILED_17PATHS;FRESH_CI_AND_EXECUTIVE_CAPACITY_DIAG_PENDING",
+  "head": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
+  "tree": "da89da89240da72a55f0213219065179944444ce",
+  "base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "old_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "base_merge": "18380900049beb3fdfbe8fd028a9a67e9cd95b46",
+  "F01_source": "33ca1d2d6178c2e1884b0adf9b7a576fe53f8470",
+  "F01_4blobs_exact_9bb": true,
+  "source_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "source_path_count": 17,
+  "unchanged_base_records": 7662,
+  "full_index_records": 7679,
+  "all_input_blobs_modes_exact": true,
+  "Python_compile": [
+    {
+      "path": "backend/demand_read_jobs.py",
+      "sha256": "659f5d3537f102c679d3ab891b285509bab24abae0864b43157948d90065b063",
+      "bytes": 22027
+    },
+    {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+      "bytes": 117460
+    },
+    {
+      "path": "backend/integrations_control_center/meta_management_readiness.py",
+      "sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+      "bytes": 22828
+    },
+    {
+      "path": "backend/integrations_control_center/tiktok_campaign_management.py",
+      "sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+      "bytes": 49599
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5",
+      "bytes": 23266
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "bytes": 47991
+    },
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "bytes": 27312
+    },
+    {
+      "path": "backend/operational_finance_read_model.py",
+      "sha256": "a9f8983d4671508beaed18283969f3d2d60ce5071966740bbcb47db387921713",
+      "bytes": 48351
+    },
+    {
+      "path": "backend/operational_order_charge_export.py",
+      "sha256": "b6211b746db5fcb4e9b63cf9b09a5fed42ff7704d6d8d5559c52a1fa10b95d56",
+      "bytes": 23573
+    },
+    {
+      "path": "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "sha256": "fed4581692d6f991ed5c71e521e8130ab5a6115fae208704111d96650245fb4f",
+      "bytes": 115787
+    },
+    {
+      "path": "backend/tests/test_meta_management_readiness.py",
+      "sha256": "4367f3249124d9b158d852ce61387b267dc4b0cd1c51cfc7599fc42fd7c1515a",
+      "bytes": 34148
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_plans.py",
+      "sha256": "72a75405c3f19868a47a2940fe6450d7a994463f209fb6bb6298b7f0e4d3c8fe",
+      "bytes": 21883
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "sha256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4",
+      "bytes": 34905
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7",
+      "bytes": 30214
+    },
+    {
+      "path": "backend/tests/test_operational_order_charge_export.py",
+      "sha256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934",
+      "bytes": 50050
+    },
+    {
+      "path": "backend/tests/test_tiktok_campaign_management.py",
+      "sha256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69",
+      "bytes": 54471
+    }
+  ],
+  "current_intent_unchanged_sha256": "94ab7bf23ba28fe8dcc96593f3b53a09d72b70892ad6ba58c7400f3359ecff56",
+  "new_A_or_B_accepted": false,
+  "storage": {
+    "objects_index_source_writes_on_D": true,
+    "registered_worktree_still_under_C": true,
+    "directory_junction_to_owned_D_copy": true,
+    "old_C_copy_preserved": true,
+    "17copied_files_hash_checked": true,
+    "failed_apply_index_unchanged": true,
+    "only4_owned_failed_worktree_paths_restored": true,
+    "original_or_peer_workspaces_modified": false
+  },
+  "failure_evidence": {
+    "path": "FAILED-C-APPLY-WORKTREE.zip",
+    "bytes": 145815,
+    "sha256": "7577f071020a7cd97e479694a82b910ff6aec6303b2f71b737d4902208968de2",
+    "cause": "C filesystem full during working-copy write;not product failure"
+  },
+  "F01_review": "84PASS0FES independent corrected9bb;6a03FAIL retained;Linux74componentPASS;new integrated CI required",
+  "source13_prior_CI": "21SUCCESS+CreatorSKIP;not fresh17path evidence",
+  "executive_capacity": "Daily actual15105rows/12393194B;weekly global budget hypothesis under native diagnosis;no cap or contract change",
+  "production_changed": false,
+  "app_guard_lease_provider_financial_ad_paid_or_config_write": false,
+  "Draft_PR": 2596
+}
