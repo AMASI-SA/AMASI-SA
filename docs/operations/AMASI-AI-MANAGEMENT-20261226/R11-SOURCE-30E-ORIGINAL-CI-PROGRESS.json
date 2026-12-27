@@ -1,0 +1,205 @@
+{
+  "recorded_utc": "2026-12-27T05:43:46.456856+00:00",
+  "state": "SOURCE30E_FROZEN_DRAFT2585;25_NEW_ORIGINAL_WORKFLOWS_PENDING;NOT_RELEASE_ACCEPTED",
+  "source_A": "30e2714c2290953af7eba32d938a592bc71b8109",
+  "source_tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
+  "base_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "synthetic_merge": "dc0616beed2aa1cb33a00ee401de352addbb2736",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "changed_paths_from_P": 40,
+  "new_provider_paths_since_A46": 6,
+  "branch": "codex/amasi-provider-observation-integration-20261227",
+  "native_unique_tests": 610,
+  "independent_original_cases_repeat_inside610": 3,
+  "workflows": [
+    {
+      "id": 52064209411,
+      "name": "CodeQL",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209412,
+      "name": "Snapchat MCP native management",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209413,
+      "name": "TikTok Creator Release Candidate",
+      "attempt": 1,
+      "initial_status": "completed",
+      "initial_conclusion": "skipped"
+    },
+    {
+      "id": 52064209430,
+      "name": "Operational Balance Web",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209434,
+      "name": "Mobile Order Tracking",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209436,
+      "name": "Security Gate",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209439,
+      "name": "Snapchat Settings Management V2",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209441,
+      "name": "Snapchat Direct Active Publication",
+      "attempt": 1,
+      "initial_status": "completed",
+      "initial_conclusion": "success"
+    },
+    {
+      "id": 52064209450,
+      "name": "Snapchat Reporting V2 Shadow",
+      "attempt": 1,
+      "initial_status": "in_progress",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209454,
+      "name": "Mezan MCP Gateway security tests",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209455,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209457,
+      "name": "Review Completion Resumable",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209471,
+      "name": "AMASI AI management contracts",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209474,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "attempt": 1,
+      "initial_status": "in_progress",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209482,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209495,
+      "name": "Snapchat Integrations V2",
+      "attempt": 1,
+      "initial_status": "in_progress",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209501,
+      "name": "Operational Stock Eligibility",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209510,
+      "name": "MZ2 Employee Salary and Password",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209523,
+      "name": "MZ2 advertising V2 native accounting",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209558,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "attempt": 1,
+      "initial_status": "completed",
+      "initial_conclusion": "success"
+    },
+    {
+      "id": 52064209564,
+      "name": "Qoyod Payment Freshness",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209578,
+      "name": "Mezan Release Readiness",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209596,
+      "name": "Production TikTok Native Hierarchy",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209603,
+      "name": "Google credential refresh CAS",
+      "attempt": 1,
+      "initial_status": "in_progress",
+      "initial_conclusion": null
+    },
+    {
+      "id": 52064209622,
+      "name": "G47 Focused Integration",
+      "attempt": 1,
+      "initial_status": "queued",
+      "initial_conclusion": null
+    }
+  ],
+  "extra_original_workflows": [
+    "Ads Auto Sync 5 Minutes V2",
+    "Google credential refresh CAS",
+    "Production Snapchat Campaign and Ad Squad Catalog V2"
+  ],
+  "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-30e2714-20261227",
+  "collection_priority": "FinancialB-f702 #2584 remains highestpriority. Preserve/freeze each B archive and report its hashes first;then collect corresponding source30E groups in separate folders. Root owns2baseline+3extra source workflows.",
+  "feature_coverage_acceptance": "Report actual Linux native provider cases executed vs skipped;original workflowSUCCESS alone must not qualify newly skipped provider cases. Do not alter flags,fixtures,assertions,selectors or CI to hide coverage gaps.",
+  "original_B_f702_PR2584_unchanged": true,
+  "real_global_budget_collector": "evidence=None;no global cap or adwrite authority",
+  "source_CI_complete": false,
+  "source_candidate_or_B_accepted": false,
+  "future_release": "Source only. Reconcile with then-currentProduction and a fresh source-specific A/B handoff after the financial release;do not supersede or add these changes to frozenB-f702.",
+  "production_changed": false
+}

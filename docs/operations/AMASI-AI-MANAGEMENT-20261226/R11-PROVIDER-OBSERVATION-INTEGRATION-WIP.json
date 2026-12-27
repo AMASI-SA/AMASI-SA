@@ -1,5 +1,5 @@
 {
-  "state": "WIP_INTEGRATION610_NATIVE_PASS_AND_INDEPENDENT3_REPEAT_PASS;NOT_LINUX_FULL_SOURCE_OR_RELEASE_ACCEPTED",
+  "state": "NATIVE610_AND_INDEPENDENT3_REPEAT_PASS;DRAFT2585_WITH25_NEW_ORIGINAL_LINUX_WORKFLOWS_PENDING",
   "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
   "head": "30e2714c2290953af7eba32d938a592bc71b8109",
   "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
@@ -68,7 +68,7 @@
     "all_false_diagnostic_scope_qualification": "COMBINED-REPORT all_provider_authority_and_global_completeness_remain_false refers only to the new diagnostic observation contracts. It is not a statement about all pre-existing platform functions, real account capabilities or live Production state.",
     "observer": "Read-only session-finish existing-loaded-module path/hash observer;no earlier import,fixture,calculation,authorization or collaborator override."
   },
-  "next_safe_action": "Preserve independent source46 financial release as current priority. R11 is a reviewed native integration WIP for a later separately reconciled source and fresh full Linux CI;no advancement of frozen source46/B708 branches or reuse of their candidates.",
+  "next_safe_action": "Collect actual source30E Linux feature coverage and all25 original workflows after financial B archive priorities. No source/CI edits or new B;preserve any failed or skipped nativefeature evidence and diagnose separately.",
   "production_changed": false,
   "root_verification": {
     "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\root\\FINAL-REPORT.json",
@@ -91,5 +91,7 @@
     "pytest_seconds": 4.42,
     "cases": "Google final-running CAS loss;Meta last credential token race;TikTok close-join deadline",
     "actual_global_collector": "Unchanged,evidence=None;no qualification of hard ceiling or execution authority."
-  }
+  },
+  "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "CI_document": "R11-SOURCE-30E-ORIGINAL-CI-PROGRESS.json"
 }
