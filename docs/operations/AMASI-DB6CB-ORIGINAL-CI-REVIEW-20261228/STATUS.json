@@ -1,0 +1,38 @@
+{
+  "task": "AMASI-DB6CB-ORIGINAL-CI-REVIEW-20261228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/public-native-ids-review-20261227",
+  "commit_binding": "This evidence-only commit; resolve full Git SHA before continuation.",
+  "source": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
+  "base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "PR": 2596,
+  "scope": "Original source CI archival and lineage-failure diagnosis only; no source or CI mutation.",
+  "verification": "22original attempt1 workflows:20SUCCESS+1ReadinessFAIL+1CreatorSKIP;45checks37S1F7conditionalSKIP. AMASI1257P includesF0174/charge71/Meta106/Snap41; all20retainedXML0FES,17originalartifactAPI/ZIPdigests+CRC. Operational terminalSUCCESS.",
+  "failure": "Original adapter full-history guard rejects merge1838 in a373..db6 intent history despite exact net17 and unchangedintent. No candidate produced.",
+  "state": "FAILED_SOURCE_INPUT; no B/candidate/merge/publication acceptance.",
+  "preserved_work": "Original db6 failure and all first archive errors retained; previous6a03FAIL and9bbqualifiedPASS evidence unchanged.",
+  "limits": "Two ancillary original logs are connector-decoded after preserved CLI run-ZIP timeouts; provider167/927 are whole-command/source-bound aggregates, not per-node XML. No local test/build rerun or live actions.",
+  "next_safe_action": "Root owns fresh direct-parent source replay, original preflight and new source CI; do not rerun db6 or change guard/intent.",
+  "production_changed": "no",
+  "receipt": {
+    "at": "2026-12-27T21:53:02.798482+00:00",
+    "report": {
+      "path": "REPORT-DB6CB.json",
+      "bytes": 4802,
+      "sha256": "44f4a4c7b30a7d309622cedd0be113fdf133f57e7facfe74b5f16e1f60a49baf"
+    },
+    "manifest": {
+      "path": "MANIFEST-DB6CB.json",
+      "bytes": 35134,
+      "sha256": "b861935f1eb94b666a9af0036c40c33b3c74c9c6876052627eb50c5e6dc2a2f9"
+    },
+    "archive": {
+      "path": "REVIEW-DB6CB.zip",
+      "bytes": 8760676,
+      "sha256": "d7434aea27c19149715e8782421a85859a80f56c0947c53123c493a17d2a303e",
+      "crc": "PASS"
+    },
+    "verdict": "FAIL_ORIGINAL_READINESS_SOURCE_LINEAGE"
+  },
+  "at": "2026-12-27T21:54:20.571993+00:00"
+}

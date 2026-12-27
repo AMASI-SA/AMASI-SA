@@ -1,0 +1,91 @@
+{
+  "verdict": "FAIL_ORIGINAL_READINESS_SOURCE_LINEAGE_WITH_FRESH_NATIVE_CONTRACT_SUCCESS",
+  "source": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
+  "tree": "da89da89240da72a55f0213219065179944444ce",
+  "base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "PR": 2596,
+  "attempt": 1,
+  "global": {
+    "workflows": 22,
+    "success": 20,
+    "failure": 1,
+    "Creator_original_skip": 1,
+    "checks": 45,
+    "check_success": 37,
+    "check_failure": 1,
+    "original_conditional_skip": 7
+  },
+  "confirmed_failure": {
+    "source": "db6cb8954db2203ca8d77b8afc4b2384a4066480",
+    "base": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "run": 52173232033,
+    "attempt": 1,
+    "job": 161333011918,
+    "step": "Classify reviewed B or source candidate A",
+    "status": "CONFIRMED_SOURCE_LINEAGE_GATE_FAILURE",
+    "primary_failure": "DeploymentAdapterError: source A must change governed source without changing intent",
+    "source_anchor": "scripts/emergent_deployment_adapter.py:681-695, _assert_candidate_source_transition",
+    "native_trace_log_lines": "4047-4057",
+    "log_sha256": "2eea418222a9c09aba64a18aa8eab0f354665e0049970cb45210ec33a195ef84",
+    "preceding_expected_reviewed_probe_rejection": "The inherited old intent does not match demand_read_jobs.py; candidate fallback then independently hits the full-history intent guard.",
+    "net_intent_unchanged": true,
+    "full_history_intent_merge": "18380900049beb3fdfbe8fd028a9a67e9cd95b46",
+    "build_and_candidate_generation": "Skipped after classification failure; no new candidate artifact exists for this source.",
+    "smallest_proposed_action": "Parent may preserve this immutable WIP and construct a new direct-child source from then-fresh Production, copying only the17 reviewed blob/mode pairs and preserving every other record and exact inherited intent. Run original native preflight and fresh CI on that new SHA. Do not merge ancestry1838, alter the guard/intent or rerun this failed source.",
+    "implementation_performed": false,
+    "waiver": false
+  },
+  "fresh_native": {
+    "AMASI_main1257": {
+      "cases": 1257,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "F01": 74,
+    "charge": 71,
+    "Meta": 106,
+    "Snap_marketing": 41,
+    "fee": 33,
+    "navigation": 20,
+    "inventory": 93,
+    "original_RSS_cases": [
+      "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[0]",
+      "test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes[1000]"
+    ],
+    "R11_Google_native_batch": 167,
+    "R11_TikTok_native_batch": 927,
+    "provider_qualifier": "Whole-file native commands with source-bound aggregate; no individual new-provider-node XML retention.",
+    "Operational": "Original52173232077 terminalSUCCESS; original XML/artifacts retained.",
+    "all_archived_XML_FES": 0
+  },
+  "integrity": {
+    "artifacts": 17,
+    "all_API_digest_and_CRC_pass": true,
+    "raw_log_archives": 19,
+    "ancillary_decoded_log_fallbacks": 2,
+    "Readiness_candidate_artifacts": 0
+  },
+  "source_union": {
+    "net_paths": 17,
+    "component_blob_mode_pairs": 16,
+    "unchanged_base_records": 7662,
+    "intent_bytes_mode_unchanged": true,
+    "full_history_intent_merge": "18380900049beb3fdfbe8fd028a9a67e9cd95b46"
+  },
+  "minimal_proposal": "Preserve db6WIP; parent may replay only17 reviewed blob/mode pairs on a direct child of fresh Production, preserving every other record/intent, then original native preflight and fresh CI. No history merge1838 or guard/intent/threshold/timeout edits; no rerun of failed source.",
+  "limits": [
+    "Native successes do not satisfy the failed source gate. Candidate was not generated; no B/publication acceptance.",
+    "Host20/24 engine-dispatch contracts passed; classification failure prevented candidate build and B clean-clone/Gitless rehearsals.",
+    "Four CLI transport timeouts retained: affected artifact sets recovered with original connector/API digest/CRC; two unaffected ancillary logs retained decoded. No CI rerun.",
+    "Initial archive inventory assertion exposed two additional queued G47 artifacts after a timeout; both were obtained unchanged, and the initial gap record remains preserved.",
+    "Initial CLI terminal-escape refusal, connector endpoint rejection and two local PowerShell inspection parser errors were archival-only; source/fixtures/CI unchanged.",
+    "Current CodeQL aggregateSUCCESS/zeroannotations observed; no unobserved initialNEUTRAL claim."
+  ],
+  "production_changed": false,
+  "source_changed": false,
+  "local_tests_or_builds": false,
+  "CI_rerun_dispatch_cancel": false,
+  "lease_or_publication_action": false,
+  "next_safe_action": "Root owns ancestry repair and new source CI; preserve original failure and native successes independently."
+}

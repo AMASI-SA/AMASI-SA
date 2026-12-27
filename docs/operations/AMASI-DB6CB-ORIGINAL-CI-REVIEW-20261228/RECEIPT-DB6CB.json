@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-27T21:53:02.798482+00:00",
+  "report": {
+    "path": "REPORT-DB6CB.json",
+    "bytes": 4802,
+    "sha256": "44f4a4c7b30a7d309622cedd0be113fdf133f57e7facfe74b5f16e1f60a49baf"
+  },
+  "manifest": {
+    "path": "MANIFEST-DB6CB.json",
+    "bytes": 35134,
+    "sha256": "b861935f1eb94b666a9af0036c40c33b3c74c9c6876052627eb50c5e6dc2a2f9"
+  },
+  "archive": {
+    "path": "REVIEW-DB6CB.zip",
+    "bytes": 8760676,
+    "sha256": "d7434aea27c19149715e8782421a85859a80f56c0947c53123c493a17d2a303e",
+    "crc": "PASS"
+  },
+  "verdict": "FAIL_ORIGINAL_READINESS_SOURCE_LINEAGE"
+}
