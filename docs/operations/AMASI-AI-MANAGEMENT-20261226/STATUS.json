@@ -2867,7 +2867,9 @@
     "published": false,
     "publication_request_prepared": "B-ED3A-FINAL-RELEASE-HANDOFF/PUBLISH-REQUEST-READY.json",
     "remote_evidence_checkpoint": "6c7e28dea0e6835118fd821369f7d8f38a6fccb8",
-    "owner_response_received": false
+    "owner_response_received": false,
+    "owner_approval_request": "SUBMITTED_EXACT_2589_B_ed3_A_f8;RESPONSE_PENDING",
+    "latest_Code_result": "B-ED3A-FINAL-RELEASE-HANDOFF/CODE-RECOVERY-NATIVE-IDE-RESULT.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
@@ -2879,5 +2881,5 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "Own new Chrome project tab768:Resume requested once;stillResuming...disabled;directnewCodetab772502at2026-12-27T16:45:35Z. Currentguardstatusunobservable;no newlease/publish."
+  "latest_live_Code_state": "Built-infileviewRETURNED;ownfreshnativeIDEtab776StartingIDE=>editorfailedtoload;oneReloadsame;consolelogsAPIempty/noCSPcauseestablished;ownerrorclosed;projectportal768retained. Terminal/currentguardstatusstillunavailable;manualrestorationhandoffnext."
 }

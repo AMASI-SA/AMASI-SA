@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-12-27T16:53:59.441870+00:00",
+  "own_Chrome_portal_tab": "766759768",
+  "project": "Salla Analytics",
+  "new_observation": "Built-in Code file view returned;Resuming overlay disappeared. Original after.json visible. This is file-view recovery, not terminal/native-guard recovery.",
+  "Open_in_VS_Code_button": "Clicked once;no new tab appeared in inventory.",
+  "own_new_direct_IDE_tab": "766759776",
+  "IDE_observations": [
+    "Starting IDE;Initializing your development environment;10-15secondsAuto-refreshing",
+    "The editor failed to load;generic suggestion that proxy/extension/content filter might block scripts",
+    "One own-tab reload returned the same editor-failed-to-load state"
+  ],
+  "console_API_observation": "dev.logs limit20 returned empty;no actual CSP cause established.",
+  "other_browser_security_or_network_settings_changed": false,
+  "own_failed_IDE_tab_closed": true,
+  "native_terminal_available": false,
+  "new_original_guard_status_executed": false,
+  "current_lease_state": "UNKNOWN;cannot reuse historical inactive receipt as a live reservation",
+  "own_live_project_portal_retained": true,
+  "manual_takeover": "Not yet requested in this record;next root action is transfer the live own project tab to owner to restore actual Code/terminal access without publishing or clearing any lease.",
+  "owner_request": "ONE exact PR2589/B ed3a153165c37e3c2cb4b6812a8854880733bdee /A f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c merge/publication approval question submitted through request_user_input_async;no response received at this record.",
+  "immutable_final_evidence_checkpoint": "6c7e28dea0e6835118fd821369f7d8f38a6fccb8",
+  "canonical_prior_ledger_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8125474944",
+  "new_merge_publish_lease_source_change_financial_ad_write": false
+}
