@@ -1,0 +1,335 @@
+{
+  "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
+  "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "tree": "da89da89240da72a55f0213219065179944444ce",
+  "status": "APPROVED_FOR_IMPLEMENTATION_WITH_ROOT_NULL_AND_AUTHORITY_MODIFICATIONS",
+  "direction": "Opt-in financial_and_team only. No probes. Original preflight07 is unselected historical design evidence.",
+  "request_contract": {
+    "tool": "mezan_ai_executive_dashboard only",
+    "new_property": {
+      "view": {
+        "type": "string",
+        "enum": [
+          "full",
+          "financial_and_team"
+        ],
+        "default": "full"
+      }
+    },
+    "compatibility": "Omitted view and explicit full retain old flow, read order, fields, values and counters literally unchanged. No probes or automatic fallback. Only financial_and_team skips selected dashboard.",
+    "period_and_comparison": "Original period/page validation and executive compare_previous defaulttrue remain. Explicit false remainsfalse. required_periods + selected + previous unionfacts unchanged; preserve comparison and rising product quantity facts using the original common block."
+  },
+  "execution_contract": [
+    "Run original authorize/release, period/previous, one snapshot, one DecisionDatabase20krows/16MiB/15s and original sourcefield projections/whole requested unionfacts. Do not narrow financialorders or omit historicalcost/charge paths.",
+    "For financial_and_team only, bypass selected dashboard/campaign/inventory/budget-monitor detail computation. Call original executive_summary(...facts=all_facts,source_gaps=issues,clock=period.now,release=release,selected_dashboard=None). No probes, queues, cache or copied money reducers.",
+    "Preserve original post-branch comparison/sourcegaps/sources/read_budget, finalauth/release/nativecostfresh fences, JSON-value types and512KiBresponse gate. Any mandatory/late capacity, source, auth, resource, time or release failure remains original error, never caught into viewpartial.",
+    "Existing today/yesterday/month_to_date financials remain correctly labelled; requested selected period is not silently relabelled as MTD. Detail business tool carries exact selected period arguments.",
+    "No provider/financial/paid writes or advertisingauthority change. View is explicitly financial/team only, not campaign completion or scaling readiness."
+  ],
+  "response_fields": {
+    "view": "financial_and_team",
+    "preserve_from_canonical_core": [
+      "financials",
+      "operational_balances",
+      "team",
+      "integrations",
+      "planning_goals",
+      "advertising_authority",
+      "monthly_goal_progress",
+      "executive_observed_at",
+      "executive_source_consistency",
+      "detail_tools",
+      "provider_writes",
+      "financial_writes",
+      "paid_model_calls"
+    ],
+    "preserve_envelope_and_common": [
+      "read_only",
+      "currency",
+      "period",
+      "release",
+      "source_consistency",
+      "unknown_is_zero",
+      "generated_at",
+      "comparison when requested",
+      "rising_products when original comparison computes them",
+      "source_gaps when any",
+      "sources",
+      "read_budget"
+    ],
+    "selected_period_decision_example": {
+      "requested": false,
+      "status": "not_requested",
+      "complete": false,
+      "unknown_is_zero": false,
+      "detail_tool": "mezan_ads_decision_dashboard",
+      "detail_arguments": {
+        "period": "custom",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-25",
+        "compare_previous": false,
+        "limit": 2,
+        "offset": 0
+      },
+      "total_entities": null
+    },
+    "campaigns_example": {
+      "requested": false,
+      "status": "not_requested",
+      "complete": false,
+      "unknown_is_zero": false,
+      "detail_tool": "mezan_campaign_profitability",
+      "detail_arguments": {
+        "period": "custom",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-25",
+        "compare_previous": false,
+        "limit": 2,
+        "offset": 0
+      },
+      "currency": "SAR",
+      "timezone": "Asia/Riyadh",
+      "level": "campaign",
+      "items": null,
+      "total_entities": null,
+      "next_offset": null,
+      "page_complete": false,
+      "attribution_coverage": null
+    },
+    "inventory_example": {
+      "requested": false,
+      "status": "not_requested",
+      "complete": false,
+      "unknown_is_zero": false,
+      "detail_tool": "mezan_inventory_availability",
+      "detail_arguments": {
+        "period": "custom",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-25",
+        "compare_previous": false,
+        "limit": 2,
+        "offset": 0
+      },
+      "items": null,
+      "snapshot_complete": false,
+      "availability_proven": false,
+      "snapshot_generation": null
+    },
+    "budget_example": {
+      "requested": false,
+      "status": "not_requested",
+      "complete": false,
+      "unknown_is_zero": false,
+      "detail_tool": "mezan_ads_budget_monitor",
+      "detail_arguments": {},
+      "total_spend_sar": null,
+      "remaining_sar": null
+    },
+    "legacy_list_placeholders": {
+      "most_profitable_products": null,
+      "loss_making_products": null,
+      "scale_eligible_campaigns": null,
+      "budget_wasting_campaigns": null,
+      "missing_cost_products": null,
+      "profitability_opportunities": null
+    },
+    "list_placeholder_semantics": "All unrequested lists/items are null, never empty arrays. Counts/totals unknownnull. requested=false/status=not_requested explains sections; actual requested financial/comparison arrays retain their legitimate native values.",
+    "scale_gate": "Keep original explanatory scale_gate. New view scale_readiness.requested=false,status=not_requested,eligible_to_scale=null,authority_granted_by_this_view=false. Saved authority object unchanged.",
+    "complete": false,
+    "section_availability": {
+      "selected_period_decision": "requested=false,status=not_requested",
+      "campaigns": "requested=false,status=not_requested,globalranking not evaluated",
+      "inventory": "requested=false,status=not_requested",
+      "budget": "requested=false,status=not_requested; financial-period advertising expense inside canonical financials remains computed",
+      "product_rankings_and_cost_gap_lists": "requested=false,status=not_requested",
+      "campaign_scale_and_waste": "requested=false,status=not_requested"
+    },
+    "data_completeness": "Keep canonical financial/team cost/balance unknowns and existing sections. Explicitly record selected-decision/campaign/inventory details notrequested; do not turn requested-view status into globalcomplete=true or inventedpercentage.",
+    "new_view_consistency_labels": {
+      "source_consistency": "native_mongo_read_only_snapshot;campaign_inventory_details:not_requested",
+      "executive_source_consistency": "financial_and_saved_context:caller_owner_bound_snapshot;campaign_inventory_details:not_requested;no_live_provider_reads",
+      "rule": "Only newview labels change. Defaultfull original labels unchanged. Do not imply selectedinventory generation was read."
+    },
+    "detail_tool_arguments_example": {
+      "sales_and_profit": {
+        "period": "custom",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-25",
+        "compare_previous": false
+      },
+      "advertising": {
+        "period": "custom",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-25",
+        "compare_previous": false,
+        "limit": 2,
+        "offset": 0
+      },
+      "inventory": {
+        "period": "custom",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-25",
+        "compare_previous": false,
+        "limit": 2,
+        "offset": 0
+      },
+      "budget": {}
+    },
+    "source_gaps_rule": "Actual financial source_gaps only. not_requested section states are held in section_availability, never data-loss evidence.",
+    "detail_argument_whitelists": {
+      "mezan_ads_decision_dashboard": [
+        "period",
+        "from_date",
+        "to_date",
+        "compare_previous",
+        "comparison_from_date",
+        "comparison_to_date",
+        "limit",
+        "offset"
+      ],
+      "mezan_campaign_profitability": [
+        "period",
+        "from_date",
+        "to_date",
+        "compare_previous",
+        "comparison_from_date",
+        "comparison_to_date",
+        "limit",
+        "offset"
+      ],
+      "mezan_inventory_availability": [
+        "period",
+        "from_date",
+        "to_date",
+        "compare_previous",
+        "comparison_from_date",
+        "comparison_to_date",
+        "limit",
+        "offset"
+      ],
+      "mezan_business_profitability": [
+        "period",
+        "from_date",
+        "to_date",
+        "compare_previous",
+        "comparison_from_date",
+        "comparison_to_date"
+      ],
+      "mezan_ads_budget_monitor": [],
+      "rule": "Copy only fields accepted by the destination descriptor; strip view; omit limit/offset for business; budget accepts no period. Resolve exact explicit Riyadh dates in links; no narrower account/campaign filters and no implicit comparison expansion."
+    }
+  },
+  "detail_argument_whitelists": {
+    "mezan_ads_decision_dashboard": [
+      "period",
+      "from_date",
+      "to_date",
+      "compare_previous",
+      "comparison_from_date",
+      "comparison_to_date",
+      "limit",
+      "offset"
+    ],
+    "mezan_campaign_profitability": [
+      "period",
+      "from_date",
+      "to_date",
+      "compare_previous",
+      "comparison_from_date",
+      "comparison_to_date",
+      "limit",
+      "offset"
+    ],
+    "mezan_inventory_availability": [
+      "period",
+      "from_date",
+      "to_date",
+      "compare_previous",
+      "comparison_from_date",
+      "comparison_to_date",
+      "limit",
+      "offset"
+    ],
+    "mezan_business_profitability": [
+      "period",
+      "from_date",
+      "to_date",
+      "compare_previous",
+      "comparison_from_date",
+      "comparison_to_date"
+    ],
+    "mezan_ads_budget_monitor": [],
+    "rule": "Copy only fields accepted by the destination descriptor; strip view; omit limit/offset for business; budget accepts no period. Resolve exact explicit Riyadh dates in links; no narrower account/campaign filters and no implicit comparison expansion."
+  },
+  "scope_test_matrix": [
+    {
+      "id": "VIEW01",
+      "check": "Descriptor enum/default on executive only; view unsupported other tools; invalidenum/type rejected before dataread."
+    },
+    {
+      "id": "VIEW02",
+      "check": "Omitted/full legacy path equivalence, no extra probes or skipped campaign/stock; original weekly publicRED stayssameerror and original smallfields/counts/profit sorting preserved."
+    },
+    {
+      "id": "VIEW03",
+      "check": "New financial_and_team dense row/byte fixtures complete mandatory financial/team core with original7654core-row footprint, never call campaign/inventory/budget-monitor or metadata probes. Both original5000/read and global20k/16MiB/15s remain unchanged."
+    },
+    {
+      "id": "VIEW04",
+      "check": "Every notrequested section and derivative uses explicit requestedfalse/statusnot_requested,total_entitiesnull, unknowns and valid detailtoolargs. Empty placeholders cannot be used as zero counts or scaling proof; defaultfull output unaffected."
+    },
+    {
+      "id": "VIEW05",
+      "check": "Financials/team/balances/goals/authority equal original core domain data for small successful cases; COGS/actualfees/netprofit remainnull where unproven. No current-cost substitution. No nativeorder sourceprojection/costdata deletion."
+    },
+    {
+      "id": "VIEW06",
+      "check": "Explicit false, defaulttrue and custom comparison periods, including previous outside MTD: same unionfacts, original previousconfirmedcount/sales and risingquantity result, no rescan or different snapshot. Notselected financialperiods remainlabelled."
+    },
+    {
+      "id": "VIEW07",
+      "check": "All detailarguments pass real destination descriptors: removeview, business no pagefields, budget{}, exact same selected explicit dates; no hidden campaignfilter."
+    },
+    {
+      "id": "VIEW08",
+      "check": "Mandatory financialsources exceed original rows/bytes/time -> original failure. Nativeowner/release/revision/CAS/resource/forbiddenstage/missingevidence/response512KiB gates unchanged; no exception fallback."
+    },
+    {
+      "id": "VIEW09",
+      "check": "One owner snapshot/sharedcounter and original costreader external metadatafences, finalauthorize/release; no writes to UUIDDB or provider/ad/financial/queue. Code-path assertions show no probe and no source-counter reset."
+    },
+    {
+      "id": "VIEW10",
+      "check": "Fresh targetsource17/current cleanbase SHA tests plus affectedMCP/financial/executive suites and originalCI. No old6317 or Native07 result relabeled as new public API/source proof."
+    }
+  ],
+  "reusable_evidence_qualification": "Original Native04 publicfull2F and six successcontrols remain exact. Native07 core helpers used original same snapshot and returned7654rows with unchanged canonical financials/team for bothcases; its metadata alternative is unselected, not newviewpublicproof. No newview implementation exists.",
+  "source13_source17_unchanged": true,
+  "source_patch_authorized": true,
+  "root_contract_review_required": false,
+  "written_utc": "2026-12-28T00:43:36.414612+03:00",
+  "scope_profile_review": "Review immutable test_amasi_ai_scope_profile.py, exact profiles and original workflow shell. No gateway.py patch needed: original validator enforces executive-only descriptor enum/types; no allowlist or profile weakening.",
+  "root_approval": {
+    "authorized_by": "root explicit task direction after reading DESIGN-VIEW-FINANCIAL-TEAM-01.json",
+    "approved_input_design_SHA256": "a9188552fd54ad0527da11e28bfdce2923a9858e69b6ed80575fd04b4e13e2cd",
+    "original_design_path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\DESIGN-VIEW-FINANCIAL-TEAM-01.json",
+    "decision": "Implement optional view=financial_and_team; full/default path/readorder/response/counters unchanged; original fullweeklyRED retained.",
+    "required_modifications": [
+      "Unrequested detail lists/items are null, not []; requested=false/status=not_requested,total_entities=null.",
+      "not_requested belongs in section_availability, never financial source_gaps.",
+      "Use authority_granted_by_this_view=false; saved advertising authority may independently be active.",
+      "Detail tool arguments use exact resolved dates and valid destination schema, never view or narrower campaign/platform selectors.",
+      "Same snapshot/sharedbudgets, unchanged financial historicalcost/charges, comparison, finalowner/release/response gates; no probes or exception salvage.",
+      "Real public/native RED/GREEN, boundaries/owner/PII/noDB-providerwrites; source17clean exactbase beforepush."
+    ],
+    "source_base": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+    "source_tree": "da89da89240da72a55f0213219065179944444ce",
+    "source_parent": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "branch": "codex/amasi-executive-financial-view-20261228",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-executive-financial-view-20261228\\AMASI-SA",
+    "implementation_authorized": true,
+    "merge_publish_intent_lease_production_authorized": false,
+    "recorded_utc": "2026-12-27T21:52:24.498614+00:00"
+  },
+  "prior_proof_qualification": "6317 native evidence is historical input only. Fresh clean17 public/native proof required; no result relabeled."
+}
