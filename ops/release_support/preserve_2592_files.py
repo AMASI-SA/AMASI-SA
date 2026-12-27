@@ -6,6 +6,7 @@ This copies files, not database records, and prints no file contents or secrets.
 """
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import os
@@ -22,6 +23,26 @@ def digest(stream):
     while chunk := stream.read(1024 * 1024):
         result.update(chunk)
     return result.hexdigest()
+
+
+class BoundedArchive:
+    """Stop a compressed copy before it consumes the workspace reserve."""
+    def __init__(self, stream, root, reserve=256 * 1024 * 1024):
+        self.stream, self.root, self.reserve = stream, root, reserve
+        self.budget = shutil.disk_usage(root).free - reserve
+        self.written = 0
+        assert self.budget > 0, 'No room above preservation reserve.'
+
+    def write(self, data):
+        assert self.written + len(data) <= self.budget, 'Compressed copy budget exhausted.'
+        assert shutil.disk_usage(self.root).free >= self.reserve + len(data)
+        written = self.stream.write(data)
+        assert written == len(data)
+        self.written += written
+        return written
+
+    def flush(self):
+        self.stream.flush()
 
 
 def main():
@@ -80,8 +101,7 @@ def main():
                 sha = digest(stream)
             records[name] = dict(kind='file', bytes=original.stat().st_size, sha256=sha, mode=mode)
 
-    required_bytes = sum(record.get('bytes', 0) for record in records.values())
-    assert shutil.disk_usage(root).free > required_bytes + len(records) * 4096 + 104857600
+    assert shutil.disk_usage(root).free > 256 * 1024 * 1024
     parent = root / '.release-preserved'
     assert not parent.is_symlink()
     os.umask(0o077)
@@ -89,9 +109,12 @@ def main():
     target = parent / args.name
     target.mkdir(mode=0o700, exist_ok=False)
     packet_path = target / 'baseline.tar.gz'
-    with tarfile.open(packet_path, 'x:gz', dereference=False, compresslevel=6) as packet:
-        for name in sorted(records):
-            packet.add(root / name, arcname=name, recursive=False)
+    with packet_path.open('xb') as raw:
+        bounded = BoundedArchive(raw, root)
+        with gzip.GzipFile(filename='', mode='wb', fileobj=bounded, compresslevel=6) as compressed:
+            with tarfile.open(fileobj=compressed, mode='w|', dereference=False) as packet:
+                for name in sorted(records):
+                    packet.add(root / name, arcname=name, recursive=False)
 
     with tarfile.open(packet_path, 'r:gz') as packet:
         assert set(packet.getnames()) == set(records)

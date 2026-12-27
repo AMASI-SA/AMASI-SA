@@ -853,6 +853,19 @@
         "helper_sha256": "3f98512745f75a3b5fc89d797fd5c27d5e0212ac8de88332006f0f8ca3d93803",
         "helper_syntax_valid": true,
         "helper_executed": false
+      },
+      "file_preservation_preflight": {
+        "observed_at_utc": "2026-12-27T19:02:18.401147+00:00",
+        "first_attempt": "Refused at conservative uncompressed disk estimate, before target directory/archive creation. No original/source/env change or lease/publish.",
+        "first_cloud_helper_sha256": "3f98512745f75a3b5fc89d797fd5c27d5e0212ac8de88332006f0f8ca3d93803",
+        "helper_sha256": "bda27e175dbaa1d2780a7d93657abd6d17ea492b730d7621114060e34cdb7eb1",
+        "revised_behavior": "Stream compressed archive with bounded output budget and 256MiB free reserve; refuse before excess write and preserve partial copy on failure. Original verification unchanged.",
+        "syntax_valid": true,
+        "gzip_tar_modes_symlink_roundtrip": true,
+        "output_budget_refusal_before_write": true,
+        "revised_cloud_execution_started": false,
+        "guard_unchanged": true,
+        "frozen_pair_unchanged": true
       }
     }
   },
