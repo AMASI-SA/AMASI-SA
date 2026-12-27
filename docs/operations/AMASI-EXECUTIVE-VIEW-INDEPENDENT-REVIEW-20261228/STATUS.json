@@ -1,0 +1,38 @@
+{
+  "task": "AMASI-EXECUTIVE-VIEW-INDEPENDENT-REVIEW-20261228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/public-native-ids-review-20261227",
+  "commit_binding": "This evidence-only commit; resolve exact branch SHA before continuation.",
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "base": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "PR": 2600,
+  "scope": "Readonly independent optional financial_and_team source review. No writer branch/source change.",
+  "verification": "20unique independent target cases ultimatelyPASS;2selected original native capacity casesPASS(repeatswithinwriter110);baseline7P. Query/counter/fullAST parity plus schema/null/links/owner/no-write contracts verified.3950Pythonfiles eachsnapshot unchanged;17inputrecords/intentexact.",
+  "preserved_review_errors": "Firsttarget9F11P andsame-source0f1F kept; theironlydifferences are aware observation clocks and bounded remaining15s authorization time. Reviewer clock normalization corrected; monetary values/counters/queries/fixedlimits unmodified. No runtime/guard fix.",
+  "state": "QUALIFIED_SOURCE_REVIEW_PASS; no LinuxCI/candidate/B/merge/deployment acceptance.",
+  "risks": "Windows3.13 nativeUUIDMongo; original auth/release fixtures disclosed. Existing mandatory source capacity still blocks even this narrow view. Missing proof remainsunknown.",
+  "production_changed": "no",
+  "next_safe_action": "Root owns exact-source CI and candidate decisions; any source delta requires separate review.",
+  "receipt": {
+    "at": "2026-12-27T22:30:38.080515+00:00",
+    "report": {
+      "path": "REPORT.json",
+      "bytes": 3949,
+      "sha256": "663a0e1119e817e7d2f5b3d884f1105c3bca41546157894a60eafdb1097f4a90"
+    },
+    "manifest": {
+      "path": "MANIFEST.json",
+      "bytes": 10924,
+      "sha256": "134d25f98bb7998119afc557b217dc587cb005c2e2d2d3e6dff5ca32099e7699"
+    },
+    "archive": {
+      "path": "REVIEW.zip",
+      "bytes": 859716,
+      "sha256": "6454f2cd4320e9aae137e83fb7d6eb3abdb56caac18f1d113aafda071000b846",
+      "CRC": "PASS"
+    },
+    "verdict": "QUALIFIED_PASS_OPTIONAL_EXECUTIVE_VIEW_SOURCE_REVIEW"
+  },
+  "at": "2026-12-27T22:31:43.965445+00:00"
+}

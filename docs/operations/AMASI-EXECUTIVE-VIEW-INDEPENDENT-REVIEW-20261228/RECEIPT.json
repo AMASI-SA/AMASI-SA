@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-27T22:30:38.080515+00:00",
+  "report": {
+    "path": "REPORT.json",
+    "bytes": 3949,
+    "sha256": "663a0e1119e817e7d2f5b3d884f1105c3bca41546157894a60eafdb1097f4a90"
+  },
+  "manifest": {
+    "path": "MANIFEST.json",
+    "bytes": 10924,
+    "sha256": "134d25f98bb7998119afc557b217dc587cb005c2e2d2d3e6dff5ca32099e7699"
+  },
+  "archive": {
+    "path": "REVIEW.zip",
+    "bytes": 859716,
+    "sha256": "6454f2cd4320e9aae137e83fb7d6eb3abdb56caac18f1d113aafda071000b846",
+    "CRC": "PASS"
+  },
+  "verdict": "QUALIFIED_PASS_OPTIONAL_EXECUTIVE_VIEW_SOURCE_REVIEW"
+}

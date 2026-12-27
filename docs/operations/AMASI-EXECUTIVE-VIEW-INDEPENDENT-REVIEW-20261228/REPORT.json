@@ -1,0 +1,38 @@
+{
+  "verdict": "QUALIFIED_PASS_OPTIONAL_EXECUTIVE_VIEW_SOURCE_REVIEW",
+  "findings": [],
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "base": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "PR": 2600,
+  "scope": "Readonly independent review of one runtime module plus executive/scope tests and docs; input17/intent unchanged. No writer checkout edit.",
+  "independent_verification": {
+    "baseline": "7passed on0f;3fixed-period original public response/query/budget oracles and4old-schema controls.",
+    "target": "20unique independent target cases ultimately pass:6omitted/full equivalence,3narrow financial/default/custom/previous comparisons and links/nulls,1descriptor/executive-only test,5invalid-view cases,5owner/scope/binding denials.",
+    "original_native_capacity": "2passed: full weekly dense row case still refuses, narrower core succeeds while day omitted/full counters remain exact; mandatory financial row overflow is not salvaged. Both repeated inside writer110.",
+    "source": "3950Python files in each snapshot reauthenticated after tests; selecting old full branch yields exact old invoke AST. Every prior executive test function definition unchanged.",
+    "clock_oracle": "First target9F/11P and same-source0f1F retained. Difference packet proves only sources[].read_at and remaining authorization maxTimeMS differ across requests. Corrected comparison validates timezone-aware clocks and1..15000ms original auth deadline, preserves raw packets and every other query/filter/projection/fixedlimit/financial value/counter. Corrected9target+1oracle check passed."
+  },
+  "contracts": {
+    "default_full": "Original flow, response data and counters preserved, including query order after the disclosed volatile-clock normalization; no probes or automatic fallback.",
+    "narrow": "Canonical financial/team core, scope, union facts, previous/rising quantities preserved under one owner-bound snapshot/shared budget. Omitted campaign/stock/ranking/budget data use null and explicit not_requested sections; actual financial gaps remain separate.",
+    "links": "Every returned direct link validates against the real destination schema, stripsview, carries exact inclusive Riyadh dates/comparison, business omits page arguments, budget accepts{}.",
+    "authority": "authority_granted_by_this_view=false; no derived scaling eligibility or money completeness, no provider/financial/paid writes.",
+    "bounds": "Original20krows/16MiB/15s,5000selected-source rows and512KiBresponse gate are unchanged. No new queue/cache/index/endpoint or resource allowance."
+  },
+  "limitations": [
+    "Windows/Python3.13.15 and disposable native Mongo only; no current LinuxCI acceptance.",
+    "Results are synthetic fixture data; no production throughput, live profit, accounting coverage, all-account completeness or hard spend-cap claim.",
+    "Original auth/release fixture context is disclosed; independent early native owner/scope denials are tested, writer native final-owner/release fences are reviewed and source unchanged.",
+    "Writer110+203adjacent results are context, not independent reruns here. Only2original capacity cases were independently repeated.",
+    "Source-input review does not accept candidate/B/intent, authorize merge/publication, or satisfy current deployment/lease gates."
+  ],
+  "preserved_review_errors": [
+    "Initial AST comparison mutated its own tree; fixeddeepcopy with original fullAST proof retained.",
+    "Initial cross-request clock equality was false even on unchanged baseline; raw negative control and first failures retained. No source or guard adjustment."
+  ],
+  "production_changed": false,
+  "source_changed": false,
+  "CI_rerun_or_live_action": false,
+  "next_safe_action": "Root owns fresh exact-source CI and subsequent source/candidate decisions. Keep source frozen; any later patch requires a separate delta review."
+}
