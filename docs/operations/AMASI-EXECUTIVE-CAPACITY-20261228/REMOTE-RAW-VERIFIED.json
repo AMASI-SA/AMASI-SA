@@ -1,0 +1,21 @@
+{
+  "verified_utc": "2026-12-27T21:31:34.429204+00:00",
+  "commit": "badda6d0dbd717a96404eb18ccd27107d5b82d0d",
+  "tree": "31c88716c5a1528d5a2b66006536af17f4a279c4",
+  "parent": "24dd83d1724e9bbbc04d5c7415d47acced2e38ee",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "remote_branch": "codex/amasi-executive-capacity-evidence-20261228",
+  "raw_blob": "ad7304fccaa308a7b17b7282ae3ed666436e7a32",
+  "raw_sha256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+  "raw_bytes": 729590,
+  "members_verified": 107,
+  "all_member_SHA256_size_CRC32_match": true,
+  "native04_RED_retained": true,
+  "invalid05_retained": true,
+  "native06_one_PASS_retained": true,
+  "canonical_source_records_unchanged": 7679,
+  "source_checkouts_modified": false,
+  "publication_text_policy": "Tracked text CRLF normalized toLF only. Frozen rawZIP keeps original retained bytes; perfile retained/published hashes are in commit manifest.",
+  "production_changed": false,
+  "remote_payload_scope": "Native tests/scripts/packets/XML/classifications/manifest complete. Backend source tar intentionally local-only; Git/source pins and all3974byte recheck bind it."
+}

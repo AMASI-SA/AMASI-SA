@@ -1,0 +1,231 @@
+{
+  "recorded_utc": "2026-12-27T21:29:57.724846+00:00",
+  "commit": "badda6d0dbd717a96404eb18ccd27107d5b82d0d",
+  "tree": "31c88716c5a1528d5a2b66006536af17f4a279c4",
+  "parent": "24dd83d1724e9bbbc04d5c7415d47acced2e38ee",
+  "branch": "refs/heads/codex/amasi-executive-capacity-evidence-20261228",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "all_non_task_records_exact_sourceA": true,
+  "non_task_records": 7679,
+  "raw_blob": "ad7304fccaa308a7b17b7282ae3ed666436e7a32",
+  "raw_archive": {
+    "recorded_utc": "2026-12-27T21:28:08.184881+00:00",
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\FINAL-NATIVE-RAW-01.zip",
+    "bytes": 729590,
+    "SHA256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+    "CRC32": "aa433f45",
+    "members": 107,
+    "manifest_path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\RAW-MEMBERS-01.json",
+    "manifest_SHA256": "acae69b60d3b792437e26627bf2df9c5b48a3e4d95a7de86b2935784823161d8",
+    "all_members_verified": true,
+    "live_private_data_included": false,
+    "publication": "Pending isolated Git evidencebranch and remote byte receipt. Local source tar remains local-only as declared."
+  },
+  "docs": [
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/DESIGN.json",
+      "bytes": 4916,
+      "SHA256": "bbf45e42145f55aa4b86aae0d963d9acea0674a975dec9fd61a27f461e7a9d56",
+      "Git_blob": "b2867dd1be97700155bf2aca775b122ccab6b79a",
+      "retained_local_bytes": 4983,
+      "retained_local_SHA256": "5c8dd93a3f7d7be24fd5b7248455015e4900c706dd0d3e08dcef73232d364375",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/FINAL-NATIVE-RAW-01.zip",
+      "bytes": 729590,
+      "SHA256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+      "Git_blob": "ad7304fccaa308a7b17b7282ae3ed666436e7a32",
+      "retained_local_bytes": 729590,
+      "retained_local_SHA256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/INPUTS.json",
+      "bytes": 810,
+      "SHA256": "a0a16b026f4d4a1a1ae36d7ac45e08ab687cbab700973d0043787eff1dcf02ee",
+      "Git_blob": "4b9399f52b9e6afb2830bfbf43c00e97ffe4e7e4",
+      "retained_local_bytes": 810,
+      "retained_local_SHA256": "a0a16b026f4d4a1a1ae36d7ac45e08ab687cbab700973d0043787eff1dcf02ee",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/NATIVE-COMPOSITE-04-TRACE-AGGREGATES.json",
+      "bytes": 52527,
+      "SHA256": "43feab339320d824957ed339c6d52c178713686c44b7f2806704ef111031c76b",
+      "Git_blob": "8ce6f18e4d4126beda1c221a1a9ba7f413d50486",
+      "retained_local_bytes": 53968,
+      "retained_local_SHA256": "4e32d07b788d87b0aeb542fb624bb1663c5fbbcbb7c4ee01ff38968ba1a6abec",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/NATIVE-ENVIRONMENT.json",
+      "bytes": 419,
+      "SHA256": "4c263cd2294e9d8fa6d2bd87069ec301ae5e68b2b602201333f8d7c5c4743268",
+      "Git_blob": "167bbf382fcb766cfe30f7f66bbee1eb918a578e",
+      "retained_local_bytes": 432,
+      "retained_local_SHA256": "d6b28b347f65668fb53f48f5c7c48b972acd851baadb8b2680226fc1660edb5d",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/NATIVE-RESULTS.json",
+      "bytes": 11519,
+      "SHA256": "fbbdf3c9a30858c1992c1670cc0709ce64b6905875fb10157c66858e260fa615",
+      "Git_blob": "c12c1b29b017ad49ff1525cd75e2fbfd7b350301",
+      "retained_local_bytes": 11879,
+      "retained_local_SHA256": "6a1aeb6959ac6a8acfb5b956809ab66ed74e25f1d45f8b245caef3ff8a22bb5d",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/PAGINATION-OFFLINE-CHECK.json",
+      "bytes": 608,
+      "SHA256": "cf9fe66104c148006b2dea3f3581e478d2524b68edc1e17a2e000f666b1d682c",
+      "Git_blob": "4acfd419c67a6e7f13ca0266ca77a78aa32e78a3",
+      "retained_local_bytes": 627,
+      "retained_local_SHA256": "14134d70ce8c4371071bd4dec5096fab451ddf894acd30b8e3b8083f169ae362",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/PRE-PUSH-REMOTE.json",
+      "bytes": 500,
+      "SHA256": "7a9d28b9063e28d30915a7b6893c6586ef24cc897647c9b6c71279a1f4d1c3bd",
+      "Git_blob": "7bf7b8a2e6bdbc1be93625b4880a33a558fa9845",
+      "retained_local_bytes": 500,
+      "retained_local_SHA256": "7a9d28b9063e28d30915a7b6893c6586ef24cc897647c9b6c71279a1f4d1c3bd",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/PROBLEM.json",
+      "bytes": 3956,
+      "SHA256": "33e8f165fd41ca381c8e0de33f2c5988d8b129f5ef8b8a22a7edc86ea1e0f06f",
+      "Git_blob": "c62143d4ddaf1a7cca24e0c934d2b84d92c289b0",
+      "retained_local_bytes": 4034,
+      "retained_local_SHA256": "3436178f4d92701914d11176ef26ab839ad54c6359fe01fd5b9ba3477ae6fc72",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/PUBLICATION-CONTROL-01.json",
+      "bytes": 900,
+      "SHA256": "653009b74c960b9ec7c9c3166a98fa24fecae4460d0128e170dae9c17591bf1b",
+      "Git_blob": "deba74fd1cf1287bc3c92af347adb5402209cae5",
+      "retained_local_bytes": 900,
+      "retained_local_SHA256": "653009b74c960b9ec7c9c3166a98fa24fecae4460d0128e170dae9c17591bf1b",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/PUBLICATION-CONTROL-01.zip",
+      "bytes": 496046,
+      "SHA256": "0b1d28082f8c5b7e4d1c1115dc98699c300236bb45a2537a88efe52bc439dfcc",
+      "Git_blob": "9b559b4e73e338a5eb78599c7d3876ea8b4beb8e",
+      "retained_local_bytes": 496046,
+      "retained_local_SHA256": "0b1d28082f8c5b7e4d1c1115dc98699c300236bb45a2537a88efe52bc439dfcc",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/RAW-ARCHIVE-01-REF.json",
+      "bytes": 784,
+      "SHA256": "861ba452e2d52ec78bd6b8f22a17b65e0ef1aad0c57b8424976165b1d7504d03",
+      "Git_blob": "29d67ff2979ee30756cc64ab896bb91bcec7b0ff",
+      "retained_local_bytes": 784,
+      "retained_local_SHA256": "861ba452e2d52ec78bd6b8f22a17b65e0ef1aad0c57b8424976165b1d7504d03",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/RAW-MEMBERS-01.json",
+      "bytes": 24272,
+      "SHA256": "acae69b60d3b792437e26627bf2df9c5b48a3e4d95a7de86b2935784823161d8",
+      "Git_blob": "3ac6a298ba7e7ec2531619994d4c49b06799859f",
+      "retained_local_bytes": 24272,
+      "retained_local_SHA256": "acae69b60d3b792437e26627bf2df9c5b48a3e4d95a7de86b2935784823161d8",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/RED.json",
+      "bytes": 4553,
+      "SHA256": "67ac7d2e4dfbcbf6770763980c1fed181ad265536faa84860ee5f4774a6bac86",
+      "Git_blob": "6199f508e8eae099685210aca4bf06b8807411bd",
+      "retained_local_bytes": 4675,
+      "retained_local_SHA256": "dfd16b6878f989399375722acffc2521dc5433bc2113a6ea6bbb9183968975f5",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/REPORT.json",
+      "bytes": 766,
+      "SHA256": "630c30e18970a298a6e1e2178e1462a78494ab8afbb14db7a5ee46d8fef14ff5",
+      "Git_blob": "7aa6e96245086869d45fc02479f79450a5e59764",
+      "retained_local_bytes": 785,
+      "retained_local_SHA256": "ee002de5ab049f8bc9d28901041f11b9825c5e3af7f1743cd057df3a645eb22c",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/REPORT.md",
+      "bytes": 6339,
+      "SHA256": "c589b2fc3afe0ce176b6643198d78e9ea330450d7bc79d957050acf26e7fd64d",
+      "Git_blob": "8a99ed8ed3ffe1d3424fde53a1633dd28f56035b",
+      "retained_local_bytes": 6381,
+      "retained_local_SHA256": "75ab15bf5e3b00bc2619d10d393fc1d62a85daf0305ce49c5afc6a22d013ef6a",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/RISK.json",
+      "bytes": 5454,
+      "SHA256": "02539fe289e323e5b8159b858da305849ef5bcf8b3bb85c43700f7fa2936ad8a",
+      "Git_blob": "a63d29bacaba0782486abc8de2ca46ad36dc5fec",
+      "retained_local_bytes": 5558,
+      "retained_local_SHA256": "528824e118cfc29d9d82ed4741f35c944cd996f782258e4c4e6e174608f5b410",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/SOURCE-ALL-BACKEND-RECHECK.json",
+      "bytes": 1324241,
+      "SHA256": "84f4686910666ca91346697b14e9c70f0ffcd7c7ae7d8023d99680f02a1cbe03",
+      "Git_blob": "6ccb771a3b4955cdef869fc757c8a383f8703fbb",
+      "retained_local_bytes": 1360016,
+      "retained_local_SHA256": "4148c1e3b91aa400f1d1c3582b35f6b0cba69703ca20831304af1828f62f09a7",
+      "publication_text_newline_normalization": "CRLF-to-LF only; frozen rawZIP unchanged"
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/SOURCE-RECORDS.json",
+      "bytes": 1492,
+      "SHA256": "f0b3fa716c6a15e0896cbc6d15f9824905603e2ca26d28371dc4626dff23f926",
+      "Git_blob": "23067a2b5ee0e29cb9959187c08934769bd41034",
+      "retained_local_bytes": 1492,
+      "retained_local_SHA256": "f0b3fa716c6a15e0896cbc6d15f9824905603e2ca26d28371dc4626dff23f926",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/STATUS.json",
+      "bytes": 2270,
+      "SHA256": "7fabbd64da4fb6e7a6518ea9571274af43c64d19408a173f1779e6f9583239ce",
+      "Git_blob": "d6b0fc1b62800617c70f11ebd555a93c7405df19",
+      "retained_local_bytes": 2270,
+      "retained_local_SHA256": "7fabbd64da4fb6e7a6518ea9571274af43c64d19408a173f1779e6f9583239ce",
+      "publication_text_newline_normalization": null
+    },
+    {
+      "path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/VERIFICATION-CONTRACT.json",
+      "bytes": 1015,
+      "SHA256": "9c8a3e3c60e4ffbd093bc5e53835dd29403785060b9fb787dc423ac42346025f",
+      "Git_blob": "3a074f9d859cfe7fc66b46a045a324facb1d5475",
+      "retained_local_bytes": 1015,
+      "retained_local_SHA256": "9c8a3e3c60e4ffbd093bc5e53835dd29403785060b9fb787dc423ac42346025f",
+      "publication_text_newline_normalization": null
+    }
+  ],
+  "Git_objects_index_and_TMP_onD": true,
+  "C_checkout_mutated": false,
+  "production_changed": false,
+  "external_state": {
+    "recorded_utc": "2026-12-27T21:29:51.076345+00:00",
+    "task_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "source_tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "fresh_remote_evidence_parent": "24dd83d1724e9bbbc04d5c7415d47acced2e38ee",
+    "fresh_production_observed_only": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "production_is_task_source": false,
+    "action": "Publish diagnostic docs/raw only; do not reconcile, merge, rewrite source, freeze intent or touch production."
+  },
+  "push_exit": 0,
+  "push_stdout": "",
+  "push_stderr": "remote: \nremote: GitHub found 189 vulnerabilities on AMASI-SA/AMASI-SA's default branch (10 critical, 83 high, 62 moderate, 34 low). To find out more, visit:        \nremote:      https://github.com/AMASI-SA/AMASI-SA/security/dependabot        \nremote: \nTo https://github.com/AMASI-SA/AMASI-SA.git\n   24dd83d172..badda6d0db  codex/amasi-executive-capacity-evidence-20261228 -> codex/amasi-executive-capacity-evidence-20261228\n"
+}

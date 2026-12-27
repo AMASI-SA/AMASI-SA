@@ -1,6 +1,6 @@
 {
   "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
-  "phase": "READONLY_DIAGNOSTIC_COMPLETE_NATIVE_RED_DESIGN_FROZEN_RAW_PUBLICATION_NEXT",
+  "phase": "READONLY_DIAGNOSTIC_COMPLETE_NATIVE_RED_DESIGN_AND_RAW_REMOTE_VERIFIED",
   "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
   "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
   "branch": "codex/amasi-executive-capacity-evidence-20261228",
@@ -9,7 +9,7 @@
   "private_artifacts_policy": "No live values orIDs copied to public/Git evidence; synthetic inputs only.",
   "source_mutation": false,
   "production_changed": false,
-  "next_safe": "Publish frozen docs and complete raw evidence on isolated evidencebranch; root contract decision before sourcepatch.",
+  "next_safe": "Root reviews PROBLEM/RED/RISK/DESIGN and chooses bounded contract before any source patch. No runtime/source/CI/intent/operational API action authorized by this diagnostic.",
   "raw_archive": {
     "recorded_utc": "2026-12-27T21:28:08.184881+00:00",
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
@@ -25,7 +25,7 @@
     "publication": "Pending isolated Git evidencebranch and remote byte receipt. Local source tar remains local-only as declared."
   },
   "raw_Git_path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/FINAL-NATIVE-RAW-01.zip",
-  "remote_receipt_pending": true,
+  "remote_receipt_pending": false,
   "external_state": {
     "recorded_utc": "2026-12-27T21:29:51.076345+00:00",
     "task_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
@@ -34,5 +34,28 @@
     "fresh_production_observed_only": "a373cd90900d804b16808aeb08518ad7617d712c",
     "production_is_task_source": false,
     "action": "Publish diagnostic docs/raw only; do not reconcile, merge, rewrite source, freeze intent or touch production."
-  }
+  },
+  "verified_evidence_commit": "badda6d0dbd717a96404eb18ccd27107d5b82d0d",
+  "remote_receipt": {
+    "verified_utc": "2026-12-27T21:31:34.429204+00:00",
+    "commit": "badda6d0dbd717a96404eb18ccd27107d5b82d0d",
+    "tree": "31c88716c5a1528d5a2b66006536af17f4a279c4",
+    "parent": "24dd83d1724e9bbbc04d5c7415d47acced2e38ee",
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "remote_branch": "codex/amasi-executive-capacity-evidence-20261228",
+    "raw_blob": "ad7304fccaa308a7b17b7282ae3ed666436e7a32",
+    "raw_sha256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+    "raw_bytes": 729590,
+    "members_verified": 107,
+    "all_member_SHA256_size_CRC32_match": true,
+    "native04_RED_retained": true,
+    "invalid05_retained": true,
+    "native06_one_PASS_retained": true,
+    "canonical_source_records_unchanged": 7679,
+    "source_checkouts_modified": false,
+    "publication_text_policy": "Tracked text CRLF normalized toLF only. Frozen rawZIP keeps original retained bytes; perfile retained/published hashes are in commit manifest.",
+    "production_changed": false,
+    "remote_payload_scope": "Native tests/scripts/packets/XML/classifications/manifest complete. Backend source tar intentionally local-only; Git/source pins and all3974byte recheck bind it."
+  },
+  "canonical_ledger": "Issue2563 fallback, final entry next; Issue1006 knowncommentlimit preserved."
 }
