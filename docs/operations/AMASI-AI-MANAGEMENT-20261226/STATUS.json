@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "FINANCIAL_PR2584_MERGED_TREE_EQUALS_B;APP_REHEARSAL_PUBLICATION_AND_ACCEPTANCE_PENDING;R11_SEPARATE",
+  "status": "AUTHORIZED_FINANCIAL_M_MERGED_AND_APP_MATCHED;ORIGINAL_ADAPTER_REHEARSAL_NEXT;NO_LEASE_OR_PUBLISH_YET",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -90,7 +90,7 @@
       ]
     },
     "release": {
-      "state": "AUTHORIZED_PR2584_MERGED;ORIGINAL_APP_REHEARSAL_AND_RELEASE_GATES_PENDING",
+      "state": "EXACT_M_MERGED_AND_APP_MATCHED;ORIGINAL_ADAPTER_REHEARSAL_NEXT",
       "open": [
         "Fresh production/B/PR/CI and native idle guard required; no prior status is a lease reservation.",
         "Preserve /app unrelated files, original rehearsal/prepare/prepublish/newer success/native verify3 and12tool acceptance are still mandatory.",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Fresh native status active=false, verify clean current production branch and no untracked collisions, normal /app FF to exactM with preserved files. Original cdfrontend/yarnbuild adapter rehearsal before lease, fresh prepare/prepublish then one publish and original verify3.",
+  "next_safe_action": "Fresh original native status before rehearsal; cd /app/frontend and original yarn build with reviewed public REACT_APP_BACKEND_URL. Keep governed package verification, no lease during build/bootstrap. Only after successful matching rehearsal prepare/prepublish, one authorized publish, explicit newerSuccess and originalverify3.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2712,7 +2712,12 @@
     "merge_complete": true,
     "merge_git_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
     "merged_document": "B-F702-MERGED.json",
-    "publication_complete": false
+    "publication_complete": false,
+    "app_fast_forward_document": "B-F702-APP-FAST-FORWARD.json",
+    "app_HEAD": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "app_tree_matches_B": true,
+    "untracked_original_count_preserved": 3596,
+    "adapter_rehearsal_complete": false
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",

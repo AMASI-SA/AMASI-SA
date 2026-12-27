@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-27T11:23:27.398593+00:00",
+  "state": "APP_FAST_FORWARDED_TO_EXACT_M;UNTRACKED_PATH_SET_PRESERVED;ADAPTER_REHEARSAL_NEXT",
+  "native_observation_recorded_after_utc": "2026-12-27T11:22:08.144Z",
+  "old_app_HEAD": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "new_app_HEAD_and_origin": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "new_tree_equals_reviewed_B": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "branch": "hotfix/prod-snap-meta-final",
+  "native_sequence": [
+    "Original python3 -B scripts/production_release_guard.py status reported active=false",
+    "git fetch origin hotfix/prod-snap-meta-final",
+    "Read-only exact oldHEAD/origin/branch/clean tracked/new-path collision check: no collisions",
+    "Original guard status active=false again immediately before update",
+    "git merge --ff-only 2364c6186b9d7c78938e2db895b367c15964e496 returned Fast-forward",
+    "Native post-update assertions: exactM/treeB, trackedclean and same untracked-path digest"
+  ],
+  "untracked_count_before_after": 3596,
+  "untracked_path_set_sha256_before_after": "efd28f44f4d2758e0b25346fe3961b04635f0e681e90b2d61d0161232b596f20",
+  "tracked_status_after": "",
+  "reset_clean_force_or_unrelated_file_deletion": false,
+  "input_recovery": "An initial long UI paste contained a literal newline and changed before submission. The exact-input check stopped before Enter. Only our pending Terminal2 was closed; other chat Terminal1/editor were preserved. Fresh own Terminal4 then executed short one-line native commands above. No long wrapper was executed.",
+  "app_source_changed": true,
+  "governed_rehearsal_complete": false,
+  "lease_created": false,
+  "publish_clicked": false,
+  "new_Deployment_Succeeded_observed": false,
+  "production_runtime_changed_by_this_task": false,
+  "next_safe_action": "Fresh original native status before rehearsal; cd /app/frontend and original yarn build with reviewed public REACT_APP_BACKEND_URL. Keep governed package verification, no lease during build/bootstrap. Only after successful matching rehearsal prepare/prepublish, one authorized publish, explicit newerSuccess and originalverify3."
+}
