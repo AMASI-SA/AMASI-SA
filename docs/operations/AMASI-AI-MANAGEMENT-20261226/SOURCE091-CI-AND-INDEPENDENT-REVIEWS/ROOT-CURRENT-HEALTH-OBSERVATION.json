@@ -1,0 +1,33 @@
+{
+  "scope": "ONE_READ_ONLY_CURRENT_LIVE_HEALTH_OBSERVATION_NOT_B_ACCEPTANCE_OR_ORIGINAL_VERIFY",
+  "recorded_utc": "2026-12-27T23:29:31.888129+00:00",
+  "url": "https://mezansalla.com/api/health",
+  "status_code": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Date": "Sun, 27 Dec 2026 23:29:31 GMT",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  },
+  "raw_bytes": 106790,
+  "raw_sha256": "0dd3056dbfbecd6b39ef9c35970a496f498273bc9c6a6241e65fecfa93b4e93c",
+  "observed_release_fields": {
+    "release.verified_identity_available": true,
+    "release.release_id": "rg5-07cce7ec8b5099a0eb9a970ee10306d5caaeed051b934a0ecd7fcd384fe683a8",
+    "release.git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "release.source_git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "release.source_base_git_sha": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "release.backend_runtime_source_verified": true,
+    "release.backend_runtime_source.source_base_git_sha": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "release.backend_runtime_source.source_git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "release.release_control_source_bound": true,
+    "release.release_control_source.source_base_git_sha": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "release.release_control_source.source_git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "release.critical_file_hashes_match": true,
+    "release.frontend_build_verified": true,
+    "release.frontend_build.git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "release.frontend_reproducibility.git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07"
+  },
+  "Qoyod_last_observed_lease_left_untouched": true,
+  "original_guard_verify_or_release": false,
+  "financial_ad_configuration_or_provider_write": false
+}

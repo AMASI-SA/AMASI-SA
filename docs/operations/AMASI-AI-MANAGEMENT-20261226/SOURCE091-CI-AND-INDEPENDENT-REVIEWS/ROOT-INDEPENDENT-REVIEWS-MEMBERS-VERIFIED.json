@@ -1,0 +1,27 @@
+{
+  "scope": "INDEPENDENT_REVIEW_ARCHIVE_CUSTODY_AND_ORIGINAL_UNIT_XML_ONLY",
+  "recorded_utc": "2026-12-27T23:35:52.315436+00:00",
+  "results": [
+    {
+      "label": "A2",
+      "all_manifest_rows_exact": 14,
+      "manifest_and_archive_membership_exact": true,
+      "original_XML_parents": 25,
+      "original_XML_failures_errors_skips": 0,
+      "subtests": 45,
+      "whole_cohort": 70,
+      "qualification": "Original synthetic unittest fixtures via pytest --noconftest on Windows; no default-conftest, Mongo, provider or Linux proof"
+    },
+    {
+      "label": "INPUT",
+      "all_manifest_rows_exact": 19,
+      "manifest_and_archive_membership_exact": true
+    },
+    {
+      "label": "B_STRUCTURE",
+      "all_manifest_rows_exact": 5,
+      "manifest_and_archive_membership_exact": true
+    }
+  ],
+  "native_Host_or_Cloud_or_release_acceptance": false
+}

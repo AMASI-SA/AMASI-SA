@@ -1,0 +1,172 @@
+{
+  "scope": "SOURCE091_ORIGINAL_CI_ARCHIVE_NESTED_ARTIFACT_XML_AND_SUBTEST_CUSTODY_NOT_RELEASE_ACCEPTANCE",
+  "recorded_utc": "2026-12-27T23:40:13.461423+00:00",
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "evidence_commit": "8485f4785beb10e5f437546587a74805be7f8149",
+  "all597outer_manifest_member_bytes_hashes": "PASS",
+  "outer598members_CRC": "PASS",
+  "internal_manifest_byte_exact_external": true,
+  "all18nested_artifact_ZIP_bytes_hash_lengths_CRC_and_membership": "PASS",
+  "root_fresh_API22_workflows": "21SUCCESS+CreatorconditionalSKIP;allattempt1;allhead091",
+  "all20original_nested_XML_failure_error_skip_nodes": 0,
+  "XML_cohorts": [
+    {
+      "artifact": 18006557245,
+      "member": "salla-tests.xml",
+      "regular_cases": 113,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18006557245,
+      "member": "tests.xml",
+      "regular_cases": 354,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007165717,
+      "member": "salla-products-projection.xml",
+      "regular_cases": 291,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007145914,
+      "member": "g47-order-cost.xml",
+      "regular_cases": 436,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18006971893,
+      "member": "native-inventory.xml",
+      "regular_cases": 68,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18006528285,
+      "member": "supplier-bundle.xml",
+      "regular_cases": 120,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18005419436,
+      "member": "g47-backend.xml",
+      "regular_cases": 359,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007071073,
+      "member": "amasi-ai-contracts.xml",
+      "regular_cases": 1286,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007071073,
+      "member": "amasi-fee-contracts.xml",
+      "regular_cases": 33,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007071073,
+      "member": "amasi-owner-navigation.xml",
+      "regular_cases": 20,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007071073,
+      "member": "amasi-native-inventory.xml",
+      "regular_cases": 93,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18006424409,
+      "member": "eligibility-backend.xml",
+      "regular_cases": 7794,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18006995805,
+      "member": "operational-worker.xml",
+      "regular_cases": 4,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18005569572,
+      "member": "operational-backend.xml",
+      "regular_cases": 9641,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18005569572,
+      "member": "operational-demand-read.xml",
+      "regular_cases": 115,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007278092,
+      "member": "review-completion.xml",
+      "regular_cases": 1082,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007278092,
+      "member": "android-operations.xml",
+      "regular_cases": 356,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007278092,
+      "member": "review-acceptance-guard.xml",
+      "regular_cases": 1,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007278092,
+      "member": "source-snapshot.xml",
+      "regular_cases": 139,
+      "failures_errors_skips": 0
+    },
+    {
+      "artifact": 18007278092,
+      "member": "preparation-refresh-recovery.xml",
+      "regular_cases": 35,
+      "failures_errors_skips": 0
+    }
+  ],
+  "all9passing_subtest_header_deltas_bound_to_original_same_producer_log": "PASS",
+  "AMASI_regular": {
+    "tests": 1286,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "affected_executive": 45,
+  "affected_scope": 65,
+  "checkout_binding_counts": {
+    "WHOLE_TREE_EQUIVALENT_PR_MERGE": 19,
+    "SOURCE_A2": 18
+  },
+  "whole_tree_original_test_merge": {
+    "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+    "sole_parent": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "PR": 2603,
+    "PR_test_merge": "46336d3b89030491e7c3e0c9f61e24c8e0f754fe",
+    "test_merge_parents": [
+      "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+    ],
+    "test_merge_tree_equals_complete_source_tree": true,
+    "all_source_entries_equal": 7679,
+    "allowed_actual_checkout_IDs": [
+      "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "46336d3b89030491e7c3e0c9f61e24c8e0f754fe"
+    ],
+    "independent_no_alternates": true,
+    "private_store_connectivity_fsck_exit": 0,
+    "candidate_outputs": "INPUT_ONLY",
+    "no_previous0f_or50b_CI_acceptance": true
+  },
+  "denominator_qualification": "Cohorts can overlap and must not be summed as unique coverage. Google/TikTok command context remains log-only unless per-case XML exists.",
+  "first_root_parser_qualification": "Transcript a9200f exit1 assumed XML files in outer archive; actual original XML are inside the18 retained artifact ZIPs. All original source/CI/archive bytes unchanged; corrected nested archive traversal, no rerun or gate override.",
+  "B_Host_native_Cloud_or_live_acceptance": false
+}

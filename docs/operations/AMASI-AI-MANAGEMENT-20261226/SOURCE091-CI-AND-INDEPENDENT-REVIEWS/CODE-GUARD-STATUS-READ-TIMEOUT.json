@@ -1,0 +1,31 @@
+{
+  "scope": "CURRENT_NATIVE_GUARD_STATUS_READ_TIMEOUT_AND_QOYOD_OWNER_PRIMARY_RECORDS",
+  "recorded_utc": "2026-12-27T23:44:31.268495+00:00",
+  "native_command": [
+    "python3",
+    "-B",
+    "scripts/production_release_guard.py",
+    "status"
+  ],
+  "read_wrapper_timeout_seconds": 25,
+  "observed_result": "subprocess.TimeoutExpired; original inactive state not obtained",
+  "UI_evidence": "Original own Terminal3 traceback, timed out after25seconds; own subprocess timeout only, no foreign process or lease modified",
+  "previous_completed_original_status": "active=true actor codex-qoyod-2575 deployment82/source24d/RG07c",
+  "Qoyod_owner_primary_comments": [
+    {
+      "id": 8133111775,
+      "UTC": "2026-12-27T23:24:12Z",
+      "reported": "Published revision1e84d60, Deployment finished02:21Riyadh; original verify next; no republish."
+    },
+    {
+      "id": 8133131854,
+      "UTC": "2026-12-27T23:25:16Z",
+      "reported": "Own lease checked; original verify started once, wrapperPID293327; receipt /tmp/q2575-82c0f8-guard/check/{result,exit,status}; in progress."
+    }
+  ],
+  "latest_comments_read": "25comments; latest two remain those above; no completion inferred",
+  "root_original_verify_invocations_for_Qoyod": 0,
+  "lease_abort_prepare_republish_or_main_mutation": false,
+  "isolated_B_rehearsal": "NOT_STARTED",
+  "next_safe_action": "Continue local CI/review; read only Qoyod original exit/status receipts or owner completion, then fresh original inactive status before isolated B rehearsal."
+}

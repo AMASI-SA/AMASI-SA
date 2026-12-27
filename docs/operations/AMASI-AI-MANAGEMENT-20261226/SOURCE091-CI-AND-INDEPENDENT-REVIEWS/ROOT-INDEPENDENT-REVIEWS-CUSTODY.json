@@ -1,0 +1,110 @@
+{
+  "recorded_utc": "2026-12-27T23:34:53.688778+00:00",
+  "results": [
+    {
+      "label": "A2",
+      "commit": "d6c028a1a0027207edf0e33d726045576508af9a",
+      "report_sha256": "d8d1b759a85c0c87df128d5b08690f6d5270c8ebaa20dd64eb7952660f59d2b2",
+      "manifest_sha256": "6ec0f2411cb7758c60dff249dcd5bbbfda3dc24f72ac617686e6c03feddec885",
+      "archive_sha256": "5fbd66e6f171fcd93ddcd53267a6c1c8bda50daea063dd0166c12d745f1253ff",
+      "archive_bytes": 343360,
+      "archive_members": 15,
+      "CRC": "PASS",
+      "report_keys": [
+        "verdict",
+        "recorded_at",
+        "source",
+        "tree",
+        "sole_parent",
+        "findings",
+        "composition",
+        "original_test",
+        "semantic_contract",
+        "remaining_gates",
+        "reviewer_history",
+        "next",
+        "source_test_CI_guard_permissions_intent_B_PR_Cloud_provider_MCP_or_lease_changes"
+      ],
+      "manifest_keys": [
+        "members",
+        "file_count",
+        "total_bytes"
+      ]
+    },
+    {
+      "label": "INPUT",
+      "commit": "ce12cdcc33e11b6d476d0f56d52fb0b34af08445",
+      "report_sha256": "d33be4b0de809448854363e8fd9a7efffa9338067af5f718b37ee0b73950f67d",
+      "manifest_sha256": "00981b2a0b6866d434b7ad031598e2517dc3544c04424ed7183b9626ae4be1e5",
+      "archive_sha256": "b8b026ad981574c8017a1a221681012d341ecb41ab7dd9747d908e057bb9d543",
+      "archive_bytes": 726425,
+      "archive_members": 20,
+      "CRC": "PASS",
+      "report_keys": [
+        "schema",
+        "observed_at",
+        "verdict",
+        "source",
+        "base",
+        "source_tree",
+        "runtime_release_id",
+        "artifact",
+        "exact_Git_record_counts",
+        "manifest_summaries",
+        "Linux_original_evidence",
+        "check_count",
+        "all_checks_passed",
+        "check_categories",
+        "qualifications",
+        "actions",
+        "data_audit_source_anchors",
+        "findings",
+        "original_execution_custody",
+        "canonical_call_raw_line",
+        "scope"
+      ],
+      "manifest_keys": [
+        "members",
+        "file_count",
+        "total_bytes"
+      ]
+    },
+    {
+      "label": "B_STRUCTURE",
+      "commit": "2c6c7220b36183b89c2de2e23dedada02766d096",
+      "report_sha256": "3ae223ffee953d6fdc07fce2ff39b99fafc29deb32d2b2a68931d920660d6ef6",
+      "manifest_sha256": "47ac7260a755d75d4c537247ef2a7cfcf539c72242d15979eeadc5caee2b6c77",
+      "archive_sha256": "58ce378b9def8803039acf1671ee3ceb8ff53b48b5321315eebf40a7f922ac9d",
+      "archive_bytes": 2683,
+      "archive_members": 6,
+      "CRC": "PASS",
+      "report_keys": [
+        "verdict",
+        "recorded_at",
+        "B",
+        "tree",
+        "sole_parent_A",
+        "source_base_J",
+        "remote_branch_exact",
+        "afterA_paths",
+        "fromJ_paths",
+        "fromJ_count",
+        "intent_entry",
+        "intent_bytes",
+        "intent_sha256",
+        "RG",
+        "same_reviewed_candidate",
+        "all_other_A2_records_unchanged",
+        "canonical_loader_or_nativeGit_verifier_or_tests_rerun",
+        "remaining",
+        "reviewer_changed_B_source_intent_or_guard"
+      ],
+      "manifest_keys": [
+        "members",
+        "file_count",
+        "total_bytes"
+      ]
+    }
+  ],
+  "release_or_runtime_acceptance_claimed": false
+}

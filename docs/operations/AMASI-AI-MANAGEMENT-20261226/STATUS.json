@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B5887_FROZEN_DRAFT2605_WIP;SOURCE_CI_AND_HOST_CI_IN_PARALLEL;QOYOD_GUARD_UNTOUCHED",
+  "status": "SOURCE091_ORIGINAL21SUCCESS1CONDITIONALSKIP_AND_INPUT_STRUCTURE_REVIEWS_PASS;B5887_HOST_METADATA_SUCCESS_EVIDENCE_REVIEW_PENDING;QOYOD_VERIFY_IN_PROGRESS",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish all original source091 CI and independent candidate input review, original B5887 Host20/24 and other B CI in parallel. Verify final A/B and new original Linux isolated clone build/package proof only after fresh original guard inactive; never touch Qoyod lease. Request exact new publication only after final evidence.",
+  "next_safe_action": "Complete all original B5887 CI and independent Host/source CI artifact review. Await Qoyod original verification completion, obtain fresh original inactive guard, run reviewed parameterized isolated Linux B build/package rehearsal. No production merge/publication until final concrete exact approval; no Qoyod lease modification.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B5887_FROZEN_DRAFT2605_WIP;SOURCE_CI_AND_HOST_CI_IN_PARALLEL;QOYOD_GUARD_UNTOUCHED",
+  "current_checkpoint": "SOURCE091_ORIGINAL21SUCCESS1CONDITIONALSKIP_AND_INPUT_STRUCTURE_REVIEWS_PASS;B5887_HOST_METADATA_SUCCESS_EVIDENCE_REVIEW_PENDING;QOYOD_VERIFY_IN_PROGRESS",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T23:26:05.075556+00:00",
+  "last_updated_utc": "2026-12-27T23:44:31.268495+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2375,7 +2375,7 @@
     "tree": "a1d3a6b7396e6e3f82a005862e54bb71dac7627e"
   },
   "current_reviewed_B": {
-    "state": "WIP_NOT_RELEASE_ACCEPTED",
+    "state": "WIP_SOURCE_CI_AND_CANDIDATE_INPUT_STRUCTURE_PASS;B_CI_NATIVE_REHEARSAL_PENDING",
     "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
     "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
     "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
@@ -2390,7 +2390,11 @@
     "record": "B5887-SOURCE091-CANDIDATE-WIP/B-WIP-FROZEN-RECEIPT.json",
     "qualified_input_manifest": "B5887-SOURCE091-CANDIDATE-WIP/MANIFEST.json",
     "full_release_accepted": false,
-    "merge_or_publish_authorized": false
+    "merge_or_publish_authorized": false,
+    "other_independent_candidate_review": "PASS_QUALIFIED_INPUT_ONLY",
+    "other_independent_B_review": "PASS_QUALIFIED_STRUCTURAL_ONLY",
+    "Host20_and24_metadata": "Original release workflow52187757505 both jobs success;rawpackage/output/HTTP custody review still in progress",
+    "new_publication_authorized": false
   },
   "current_blockers": [
     "Fresh combined source must preserve production82 Qoyod update; new source CI, candidate and B/package verification are pending. Prior50b CI/candidate are historical inputs only.",
@@ -2818,9 +2822,10 @@
     "authorization_state": "SUPERSEDED_UNANSWERED_BY_F702_REQUEST;NO_APPROVAL_OR_PUBLICATION"
   },
   "latest_code_guard_observation": {
-    "document": "SOURCE-A2-QOYOD82-WIP/CODE-GUARD-QOYOD-ACTIVE-OBSERVATION.json",
-    "active": true,
-    "actor": "codex-qoyod-2575",
+    "document": "SOURCE091-CI-AND-INDEPENDENT-REVIEWS/CODE-GUARD-STATUS-READ-TIMEOUT.json",
+    "fresh_inactive_obtained": false,
+    "latest_completed_active_actor": "codex-qoyod-2575",
+    "latest_read": "timeout25s",
     "root_rehearsal_or_lease_mutation": false
   },
   "guard_fix_successor_source": {
@@ -3006,8 +3011,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "f5cdcf7873a6a9a229745ae576006dbfc7df1923",
-  "checkpoint_recorded_utc": "2026-12-27T23:26:05.075556+00:00",
+  "checkpoint_parent_sha": "bc1f996db180b96bdbfb96c8370ecc70f3c42e07",
+  "checkpoint_recorded_utc": "2026-12-27T23:44:31.268495+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3182,5 +3187,49 @@
     "worktree_attachment": "attached",
     "PR_attachment": "attached",
     "source_and_B_frozen": true
+  },
+  "source091_original_CI": {
+    "evidence": "8485f4785beb10e5f437546587a74805be7f8149",
+    "root_custody": "SOURCE091-CI-AND-INDEPENDENT-REVIEWS/ROOT-SOURCE091-CI-CUSTODY.json",
+    "workflow_counts": {
+      "SUCCESS": 21,
+      "Creator_conditional_SKIP": 1
+    },
+    "attempts_all_one": true,
+    "root_direct_API_all_exact_head": true,
+    "outer_rows_byte_hash_verified": 597,
+    "archive_members": 598,
+    "nested_artifacts": 18,
+    "original_JUnit_files": 20,
+    "all_original_XML_FES": 0,
+    "passing_subtest_header_deltas_log_reconciled": 9,
+    "main_AMASI_regular_cases": 1286,
+    "affected_executive": 45,
+    "affected_scope": 65,
+    "cohorts_not_summed": true,
+    "source_checkouts": 18,
+    "whole_tree_equivalent_PR_merge_checkouts": 19,
+    "test_merge": "46336d3b89030491e7c3e0c9f61e24c8e0f754fe",
+    "source_frozen": true
+  },
+  "source091_independent_reviews": {
+    "source_Qoyod": "d6c028a1a0027207edf0e33d726045576508af9a",
+    "input": "ce12cdcc33e11b6d476d0f56d52fb0b34af08445",
+    "B_structure": "2c6c7220b36183b89c2de2e23dedada02766d096",
+    "source_Qoyod_original_unit_cohort": "25parents+45subtests;Windows synthetic fixtures via pytest --noconftest;0FES;noMongo/ordinaryconftest/Linuxclaim",
+    "root_all_archive_manifest_rows_verified": [
+      14,
+      19,
+      5
+    ],
+    "sourceCI_and_Host_global_review": "RUNNING_SEPARATELY"
+  },
+  "current_live_release_readonly_observation": {
+    "document": "SOURCE091-CI-AND-INDEPENDENT-REVIEWS/ROOT-CURRENT-HEALTH-OBSERVATION.json",
+    "live_source": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "live_RG": "rg5-07cce7ec8b5099a0eb9a970ee10306d5caaeed051b934a0ecd7fcd384fe683a8",
+    "single_public_health200": "sourceverified/criticalhash/build flags true",
+    "B5887_live_or_financial_acceptance": false,
+    "business_writes_by_root": false
   }
 }
