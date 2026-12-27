@@ -59,9 +59,15 @@ function invoice(body) {
       received_quantity:0,pending_receipt_quantity:line.quantity,net:money(net),tax:money(tax),gross:money(net+tax),
       physical_stock_status:'not_received',personalizations:[]};
   });
-  const net = lines.reduce((sum,line)=>sum+cents(line.net),0), tax = lines.reduce((sum,line)=>sum+cents(line.tax),0);
+  const merchandiseNet=lines.reduce((sum,line)=>sum+cents(line.net),0);
+  // Reflect the reviewed invoice total in the synthetic response; actual
+  // allocation arithmetic and journal behavior are exercised in backend tests.
+  const costs=body.landed_costs;
+  const net=merchandiseNet+(costs?cents(costs.shipping)+cents(costs.payment_fee)-cents(costs.discount):0);
+  const tax=lines.reduce((sum,line)=>sum+cents(line.tax),0);
   return {id:'demo-invoice',obligation_id:'inventory-purchase:demo-invoice',supplier_id:body.supplier_id,
     supplier_name:suppliers[0].name,invoice_number:body.invoice_number,invoice_date:body.invoice_date,lines,
+    ...(costs?{landed_costs:structuredClone(costs),merchandise_net:money(merchandiseNet)}:{}),
     net:money(net),tax:money(tax),gross:money(net+tax),settled:'0.00',outstanding:money(net+tax),currency:'SAR',
     receipt_tracking_version:1,receipt_status:'not_received',physical_stock_status:'not_received',can_receive:true,
     receipt_remaining_lines:lines.length,receipt_history:[]};

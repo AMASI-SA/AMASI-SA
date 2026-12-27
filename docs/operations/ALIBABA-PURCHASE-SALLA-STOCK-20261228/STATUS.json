@@ -6,19 +6,23 @@
     "scoped MCP purchase contract (separate opt-in)",
     "Salla stock approval classification and option-role review"
   ],
-  "phase": "COMBINED_SOURCE_VALIDATED_PENDING_RELEASE_GUARD",
+  "phase": "COMBINED_SOURCE_REVISED_CI_AND_GUARDED_RELEASE_PENDING",
   "proof": {
-    "frontend": "6 suites, 186 passed on pinned Node/Yarn",
+    "frontend": "6 suites, 186 passed after layout correction on pinned Node/Yarn",
     "backend_unit": "101 passed: Alibaba, MCP purchases/products/gateway, option configuration",
     "backend_mongo": "164 passed: physical stock approval, option policy, standalone inventory, prior purchase/receipt regression on isolated replica set",
     "landed_mongo": "1 additional test passed: split exact cost, two physical receipts, replay, unique proof IDs, zero financial postings",
     "live_product": "AMS13384 already exists hidden in Salla, four size choices, quantity zero; no duplicate catalogue creation or purchase",
     "stock_read_only": "AMS10001 and AMS10002 classified as Salla service, 27 and 135 source units, cost 10 SAR each; isolated acceptance proved both",
-    "live_stock_write": "not performed, physical location and coverage unproven"
+    "live_stock_write": "not performed, physical location and coverage unproven",
+    "supplier_regression": "29 passed: native supplier management, import boot, purchase configuration contracts",
+    "scope_regression": "94 passed: exact same-repository purchase task profile; legacy allowlist and prior AMASI profile unchanged; original Snapchat suites mandatory",
+    "guard_observed": "actual Emergent /app status active=false on a373cd909; no tracked working-tree modifications. Must recheck before shared rehearsal and publish.",
+    "source_ci_repair": "First candidate 12f4808 had browser layout and Snapchat scope failures. Preserve header alignment, separate landed-cost group, extend synthetic browser checks, enforce narrowly enumerated purchase PR scope and collect new regressions. Browser local Chromium binary unavailable; require exact-source CI."
   },
   "financial_safeguards": "No production purchase, payment, stock approval or GL write; existing native accounting writer remains authoritative. Do not infer accounting mappings.",
   "pending": [
-    "Check current production branch and actual /app Release Guard status. Cloud browser attachment to Emergent timed out.",
+    "Recheck current production branch and fresh actual /app Release Guard status before shared work.",
     "Review exact source, run official CI, guarded intent A/B freeze, rehearsal, merge and one publish only when protocol v5 allows it; verify three live probes.",
     "MCP needs scoped OAuth grants and explicit exact active-owner binding, separate read/write feature flags and consent/catalog refresh; do not auto-expand existing product scopes.",
     "Future unpublished physical supplier-return consumer must select receipt lot by source_line_id or proof_id, not just invoice_line_id, when a line has multiple cost lots."

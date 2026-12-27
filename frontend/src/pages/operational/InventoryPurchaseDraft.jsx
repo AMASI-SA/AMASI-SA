@@ -126,11 +126,11 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
       <legend>فاتورة شراء المخزون</legend>
       <div className="mz-invoice-meta">
         <Field label="المورد"><select value={form.supplier_id} onChange={event => {setForm({supplier_id:event.target.value});setOption({movement_id:''});}}><option value="">اختر المورد</option>{suppliers.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
-        {owner&&<div><a href="/suppliers-v2" target="_blank" rel="noopener noreferrer">إضافة أو إدارة الموردين</a><p className="text-xs">بعد إضافة المورد، حدّث بيانات المشتريات لاختياره هنا.</p></div>}
-        {!disabled&&!suppliers.length&&<p role="status">لا توجد جهات مورّدين متاحة لهذا الحساب. أضف المورد من صفحة الموردين ثم حدّث القائمة.</p>}
         <Field label="رقم فاتورة المورد"><input value={form.invoice_number} onChange={event => setForm({invoice_number:event.target.value})}/></Field>
         <Field label="تاريخ الفاتورة"><input type="date" max={purchaseToday()} value={form.invoice_date} onChange={event => setForm({invoice_date:event.target.value})}/></Field>
       </div>
+        {owner&&<div><a href="/suppliers-v2" target="_blank" rel="noopener noreferrer">إضافة أو إدارة الموردين</a><p className="text-xs">بعد إضافة المورد، حدّث بيانات المشتريات لاختياره هنا.</p></div>}
+        {!disabled&&!suppliers.length&&<p role="status">لا توجد جهات مورّدين متاحة لهذا الحساب. أضف المورد من صفحة الموردين ثم حدّث القائمة.</p>}
       <Notice error={error || storageError} message={message}/>
       <section className="mz-invoice-editor" tabIndex="-1" ref={editorRef} aria-label="إضافة صنف إلى مسودة الفاتورة">
         <header><h3>{editor?'مواصفات الصنف':'إضافة صنف للفاتورة'}</h3><span>صنف واحد في كل مرة</span></header>
@@ -147,9 +147,9 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
           <div className="mz-invoice-meta">
             <Field label={'الكمية — '+editor.name}><input type="number" min="1" max="100000" step="1" value={editor.quantity} onChange={event=>setEditor({...editor,quantity:event.target.value})}/></Field>
             <Field label={'سعر الوحدة قبل الضريبة — '+editor.name}><input inputMode="decimal" value={editor.unit_price} onChange={event=>setEditor({...editor,unit_price:event.target.value})}/></Field>
-            {editor.kind==='product'&&<Field label={'رابط المنتج لدى المورد — '+editor.name}><input type="url" placeholder="https://" maxLength="2000" value={editor.supplier_product_url||''} onChange={event=>setEditor({...editor,supplier_product_url:event.target.value})}/></Field>}
             <Field label={'ضريبة البند — '+editor.name}><input inputMode="decimal" value={editor.tax} onChange={event=>setEditor({...editor,tax:event.target.value})}/></Field>
           </div>
+            {editor.kind==='product'&&<Field label={'رابط المنتج لدى المورد — '+editor.name}><input type="url" placeholder="https://" maxLength="2000" value={editor.supplier_product_url||''} onChange={event=>setEditor({...editor,supplier_product_url:event.target.value})}/></Field>}
           <div className="mz-invoice-actions"><button type="button" className="op-primary" disabled={policyOpen} onClick={saveLine}><Check size={17}/>حفظ الصنف في المسودة</button><button type="button" disabled={policyOpen} onClick={()=>navigate(()=>{setEditor(null);initialEditor.current='';})}>إلغاء إدخال الصنف</button></div>
         </>}
       </section>
@@ -172,10 +172,12 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
         </div>{settings.payment_mode!=='existing'&&<Field label="مرجع السداد الاختياري"><input value={settings.payment_reference} onChange={event=>setOption({payment_reference:event.target.value})}/></Field>}{settings.payment_mode==='existing'&&!paymentLoading&&!candidates.length&&<p>لا توجد دفعة سابقة متاحة لهذا المورد. يمكنك حفظ الفاتورة آجلة وسدادها لاحقًا.</p>}</>}
         {settings.payment_mode==='existing'&&!paymentLoading&&!!excludedPayments.length&&<div className="mz-invoice-payment-exclusions"><p>دفعات تحتاج مراجعة قبل ربطها:</p>{excludedPayments.map(item=><p key={item.reason}>{item.reason} · {item.count} دفعة</p>)}</div>}
       </section>
-      <section className="mz-invoice-meta" aria-label="التكاليف الإضافية ضمن فاتورة المورد">
+      <section className="mz-invoice-settings" aria-label="التكاليف الإضافية ضمن فاتورة المورد">
         <h3>توزيع تكاليف الشراء</h3>
         <p>أدخل الشحن والخصم ورسوم الدفع المشمولة في إجمالي هذه الفاتورة بالريال. توزع بحسب قيمة البنود. لا تعيد تسجيل أي مبلغ مدفوع في فاتورة أخرى.</p>
-        {[["shipping","الشحن"],["discount","الخصم"],["payment_fee","رسوم الدفع"]].map(([key,label])=><Field key={key} label={label}><input inputMode="decimal" value={form.landed_costs?.[key]??'0'} onChange={event=>setForm({landed_costs:{...form.landed_costs,[key]:event.target.value}})}/></Field>)}
+        <div className="mz-invoice-meta">
+          {[["shipping","الشحن"],["discount","الخصم"],["payment_fee","رسوم الدفع"]].map(([key,label])=><Field key={key} label={label}><input inputMode="decimal" value={form.landed_costs?.[key]??'0'} onChange={event=>setForm({landed_costs:{...form.landed_costs,[key]:event.target.value}})}/></Field>)}
+        </div>
       </section>
       <Field label="ملاحظات اختيارية"><textarea rows="2" maxLength="1000" value={form.note} onChange={event=>setForm({note:event.target.value})}/></Field>
       <div className="mz-invoice-footer"><span>{total?'الصافي '+purchaseMoney(total.net)+' · الضريبة '+purchaseMoney(total.tax)+' · الإجمالي '+purchaseMoney(total.gross)+' ريال':'أكمل أسعار الأصناف'}</span><button type="button" className="op-primary" onClick={checkInvoice} disabled={paymentLoading}>مراجعة الفاتورة</button></div>
