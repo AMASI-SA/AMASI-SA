@@ -222,7 +222,12 @@
     "read_only": true
   },
   "actual_production_financial_recovery": "R1-REV18826-NATIVE-READ-RECOVERY.json",
-  "independent_final_global_review": "IN_PROGRESS;source/candidate and each B group independently reviewed, root all-gates hash/fresh Git proof PASS",
+  "independent_final_global_review": {
+    "verdict": "PASS_FOR_CONCRETE_EXACT_REQUEST",
+    "sha256": "d1a3f3ad62b69ce999f72b158c89b1f90211bec73ea9ad0dbc3b51eaa693f655",
+    "document": "B708-INDEPENDENT-FINAL-REVIEW.json",
+    "verified_evidence_members": 443
+  },
   "R5_R6_outside_this_release": [
     "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
     "63d9dab4662cc2cadcd11a0734438f0c03b32d89"

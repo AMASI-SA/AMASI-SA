@@ -1,0 +1,120 @@
+{
+  "recorded_utc": "2026-12-27T02:42:59.055171+00:00",
+  "review_path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-release-B-final-review-20261227\\shared_memory\\REPORT.json",
+  "review_sha256": "d1a3f3ad62b69ce999f72b158c89b1f90211bec73ea9ad0dbc3b51eaa693f655",
+  "verdict": "PASS_FOR_PRESENTING_CONCRETE_MERGE_AND_PUBLISH_REQUEST;NOT_DEPLOYED_OR_AUTHORIZED_BY_THIS_REVIEW",
+  "identities": {
+    "production_base_J": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+    "A_tree": "858ef12e1be02b8131304667be025f413b8a47c0",
+    "deployment_B": "70801dca017be2d2a0582b87ac0396add8412a50",
+    "B_tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
+    "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+    "A_to_B_only_path": "release/release-intent-v5.json",
+    "original_candidate_artifact": 17946973002,
+    "raw_intent_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+    "runtime_release_id": "rg5-304d072a0556f0a90bb8cbe2b2c243b4ad62bd5e44ac57f52e68a3586ac21291",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
+    "draft": true,
+    "same_repo_PR_metadata_verified": true,
+    "actual_CodeQL_merge": "2a9c92d49b2dc8847b2243912bd3bbad205894d9",
+    "actual_CodeQL_tree_equals_B": true
+  },
+  "evidence_acceptance": {
+    "root_report_sha256": "4a608ac1b18b109a86483b67f05eb60b88303306977842baa5485134022e2285",
+    "all_six_report_manifest_inputs_authenticated": true,
+    "manifest_members": [
+      {
+        "owner": "release_checks",
+        "verified_members": 269,
+        "verified_bytes": 13254277,
+        "hashes_match": true,
+        "no_duplicate_or_outside_paths": true
+      },
+      {
+        "owner": "accounting_map",
+        "verified_members": 52,
+        "verified_bytes": 14435303,
+        "hashes_match": true,
+        "no_duplicate_or_outside_paths": true
+      },
+      {
+        "owner": "shared_memory",
+        "verified_members": 122,
+        "verified_bytes": 22165623,
+        "hashes_match": true,
+        "no_duplicate_or_outside_paths": true
+      }
+    ],
+    "total_members": 443,
+    "total_bytes": 49855203,
+    "checks": {
+      "count": 42,
+      "conclusions": {
+        "skipped": 4,
+        "success": 38
+      },
+      "all_actual_B_and_completed": true,
+      "original_skip_ids": [
+        160912756138,
+        160912852847,
+        160912852854,
+        160914141008
+      ]
+    },
+    "workflows": {
+      "count": 18,
+      "success": 17,
+      "original_conditional_skip": 1,
+      "all_original_attempt1_terminal_actual_B": true
+    },
+    "CodeQL": {
+      "Python": "success",
+      "JavaScript_TypeScript": "success",
+      "aggregate": "success",
+      "aggregate_annotations": 0,
+      "aggregate_title": "No new alerts in code changed by this pull request",
+      "qualification": "Completed current-merge analyses and no new alerts on changed code; not proof of zero existing vulnerabilities"
+    },
+    "original_source_candidate_API_ZIP_and_raw_Git_B_match": true,
+    "actual_clean_clone_Host_rehearsals": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "native_Linux_loader_and_Git_acceptance": "Accepted original retained evidence only; not rerun on Windows",
+    "compatibility_tests_not_substituted_for_rehearsal": true,
+    "all_five_B_artifact_API_ZIP_digests_verified": true,
+    "generated_tar_native_identity_exact_A_runtime_both_hosts": true,
+    "JSON_MIME_route_and_package_boundaries": "Original successful native CI steps and retained package evidence; not production handoff proof"
+  },
+  "budget_contract": {
+    "collector_evidence": null,
+    "status": "blocked_native_commitment_and_lag_proof",
+    "commitments_complete": false,
+    "reporting_lag_complete": false,
+    "hard_spend_cap_guaranteed": false,
+    "execution_authority_granted": false,
+    "automatic_spend_enforcement": false,
+    "hourly_and_catalogue_timestamps": "Saved diagnostic observation/coverage only; cannot prove complete current settings, total remaining commitments, monetary lag buffer or all-account delivery exposure",
+    "parent_R7_provider_observations": "Remain an explicit missing-proof limitation; no contradictory authority-granting claim found in B",
+    "no_15000_SAR_hardcap_assurance": true
+  },
+  "excluded_WIP": {
+    "R5": "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+    "R6": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+    "proof": "Neither ancestor of B; each of their two target files equals A in B and differs from corresponding WIP blob"
+  },
+  "remaining_execution_conditions": [
+    "Obtain the concrete B merge/publish authorization; this evidence review itself does not execute or grant it.",
+    "Fresh-fetch the production origin and inspect the global native release status; do not reuse or clear another owner lease.",
+    "Merge with tree B/source A/intent-only ancestry preserved; do not squash or rebase A/B.",
+    "Inspect /app actual branch/HEAD and preserve unrelated untracked or ignored files before safe synchronization to the exact reviewed production commit. Root-reported Code HEAD bfd is not proof that B is present.",
+    "Run the original protocol-v5 dispatcher rehearsal with public origin https://mezansalla.com, exact raw47956 intent and A/RG5-304d identity; no lease during bootstrap/install/rehearsal.",
+    "Only after successful exact rehearsal run native prepare for the owner actor, then native prepublish immediately before the single publish action.",
+    "Require a newer explicit Deployment Succeeded plus the original verify command completing three consecutive exact identity/critical-file/frontend JSON-MIME probes; verify final native status inactive.",
+    "Do not infer production financial completeness, job/charge binding, advertising cap enforcement or authority activation from CI success or read-ready status."
+  ],
+  "source_financial_caption_clarification": "Review parent-observation label financial_source_sha_prefix=f3cdc2 means snapshot content SHA prefix, not production Git source. Canonical live record correctly identifies production Git source449d3bff782540842c4c7fc8412384c4db47021e and full snapshot f3cdc2... separately.",
+  "authorization": "READY_TO_PRESENT;NOT_GRANTED_OR_REQUESTED_BY_THIS_RECORD",
+  "no_lease_merge_publish_or_ad_financial_write": true
+}

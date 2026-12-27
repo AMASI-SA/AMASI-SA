@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B708_ALL_ORIGINAL_GATES_PASS_FRESH_BASE2F3;LIVE_FINANCE18826_RECOVERED_PARTIAL;R5_R6_PUSHED_SEPARATE;EXACT_PUBLISH_NOT_AUTHORIZED",
+  "status": "EXACT_B708_ALL42_GATES_AND_INDEPENDENT_FINAL_REVIEW_PASS;LIVE_FINANCE18826_READY_PARTIAL;READY_TO_REQUEST_SEPARATE_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -90,7 +90,7 @@
       ]
     },
     "release": {
-      "state": "B708_ALL_ORIGINAL_CI_PASS;FINAL_GLOBAL_REVIEW_BEFORE_SEPARATE_PUBLISH_REQUEST",
+      "state": "EXACT_B_READY_ALL_ORIGINAL_CHECKS_AND_INDEPENDENT_REVIEW_PASS;SEPARATE_PUBLISH_REQUEST_NEXT",
       "open": [
         "Independent final global review and exact B merge/publish authorization",
         "Fresh native global status and reviewed production/app rehearsal/prepare/prepublish/explicit success/verify3 after authorization",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish independent final global B review, retain current fresh exact origin2f3/B708 and inactive guard observation, then ask separately for concrete PR2582/B708/sourcec311 merge+publish+verify authorization. No lease, merge or publish before it. On approval rerun fresh native gates and stage/rehearse only reviewed origin production, then prepare/prepublish/one publish/explicitSuccess+verify3. R5c818 and R6 63d9 remain separate WIP. Native report recovered18826/all97+4 rows via existing summary GET without financial source write; exact charge/job generation proof and full financial coverage remain unconfirmed. Independent official provider budget contract research/source map continue read-only, without activating authority.",
+  "next_safe_action": "Present exact PR2582/B70801d/sourcec311 for separate merge+publish+verify authorization, with AGENTS separately-authorized-publish requirement. Continue independent version-specific Meta budget contract work while pending. Do not use historical R1 approval, merge, prepare lease, stage /app or publish before exact B authorization. On approval recheck fresh origin/global guard, preserve all unrelated files and exact reviewed tree, rehearse then prepare/prepublish/one publish/explicitSuccess+verify3 and actual financial tools. R5c818/R6 63d9 remain outside B.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "91613d8c073d84a60f1f9337ce0b5c1759fe1a1b",
+  "last_remote_checkpoint": "08135be6503c8bc51db770f96ad22622781344c5",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -300,7 +300,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "ROOT_ALL42_B_CHECKS38SUCCESS4ORIGINAL_SKIP_HOST20_24_AND_CODEQL_PASS;FINAL_GLOBAL_REVIEW_BEFORE_EXACT_PUBLISH_REQUEST",
+  "current_checkpoint": "IMMUTABLE_A_C311_B708_READY;38SUCCESS4ORIGINAL_SKIP;443EVIDENCE_MEMBERS_INDEPENDENTLY_AUTHENTICATED;NO_NEW_LEASE_MERGE_PUBLISH",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2115,7 +2115,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T02:35:44.306665+00:00",
+  "last_updated_utc": "2026-12-27T02:42:59.055171+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2389,10 +2389,13 @@
     "workflow_count": 18,
     "check_count": 42,
     "root_final_report_sha256": "4a608ac1b18b109a86483b67f05eb60b88303306977842baa5485134022e2285",
-    "separate_exact_publish_authorized": false
+    "separate_exact_publish_authorized": false,
+    "independent_final_review_document": "B708-INDEPENDENT-FINAL-REVIEW.json",
+    "independent_final_review_sha256": "d1a3f3ad62b69ce999f72b158c89b1f90211bec73ea9ad0dbc3b51eaa693f655",
+    "readiness": "PASS_FOR_CONCRETE_EXACT_REQUEST;NOT_AUTHORIZED_YET"
   },
   "current_blockers": [
-    "Separate exact B708/sourcec311 merge+publish authorization is not requested yet; finish final global review first",
+    "Exact B merge/publish authorization remains required and has not yet been requested; evidence review is complete",
     "Exact native financial generation/export/job proof and complete actual cost/stock coverage remain unconfirmed",
     "Actual global provider spending cap and continuous write authority remain unqualified/inactive by this work; official budget contracts under review"
   ],
@@ -2424,12 +2427,16 @@
     "tree": "eae141f56d8be42a422f93895531537e37f1b224"
   },
   "R7_provider_budget_contracts_read_only": {
-    "state": "OFFICIAL_DOCS_AND_NATIVE_CLIENT_SOURCE_MAPPING_IN_PROGRESS;NO_IMPLEMENTATION_OR_AUTHORITY",
+    "state": "READ_ONLY_RESEARCH_AND_SOURCE_MAP_COMPLETE;IMPLEMENTATION_NOT_STARTED",
     "roles": {
       "release_checks": "Current primary official provider budget guarantees/units/overdelivery/exceptions; cited URLs",
       "accounting_map": "Existing native clients/factories/owner+epoch/scopes/bounds map; no duplicate logic"
     },
     "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-budget-provider-contracts-20261227",
-    "production_actions": false
+    "production_actions": false,
+    "document": "R7-PROVIDER-BUDGET-CONTRACTS-RESEARCH.json",
+    "official_references": 24,
+    "field_contracts": 21,
+    "native_source_files": 27
   }
 }
