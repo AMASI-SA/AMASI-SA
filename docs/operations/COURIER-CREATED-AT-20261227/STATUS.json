@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "Source47bb VERIFIED: all29 source checks passed/6 intentional skips, realMongo291 and operational9641 plus demand115. Exact intent-only B is committed locally; B CI/rehearsals and separate publication authorization remain pending. No Live change.",
+  "state": "Source47bb fully verified; exact intent-only Bc92 pushed and reviewed-pair CI is running. No/app,lease,publish,date or money change. Separate publication authorization remains required.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -33,7 +33,7 @@
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
   "verification_state": "Current source:33 focused passed;291 Salla projection cases including28creation/1realMongo persistence,zero skips/failures. Source readiness passed; independent Git-object manifests match1756backend/372control files. Broader CI pending.",
-  "next_safe_action": "Push exactB c92ceec83084567dc315876d29dd52204d1c1919 then monitor PR2592 including actual adapter rehearsals. Do not rebase/squash A47/Bc92. No/app mutation,prepare,publish,date or money write before separate authorization and ordinary gates.",
+  "next_safe_action": "Monitor PR2592 exact Bc92 including both actual clean-clone adapter rehearsals. Do not rebase/squash A47/Bc92. After green record receipts and request separate publication authorization; no/app mutation,prepare or publish before it.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -184,14 +184,18 @@
     "runtime_release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
     "intent_only_git_contract": true,
     "source_manifests_match_git": true,
-    "pushed": false,
+    "pushed": true,
     "app_changed": false,
     "lease_created": false,
     "publication_started": false
   },
   "reviewed_pair_ci": {
-    "state": "not_started",
+    "state": "running",
     "deployment_sha": "c92ceec83084567dc315876d29dd52204d1c1919",
-    "actual_rehearsal_required": true
+    "readiness_run": 52149508202,
+    "g47_run": 52149508005,
+    "operational_run": 52149507965,
+    "stock_run": 52149508106,
+    "actual_clean_clone_adapter_rehearsals_required": true
   }
 }
