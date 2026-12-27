@@ -1,0 +1,17 @@
+{
+  "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "tree": "da89da89240da72a55f0213219065179944444ce",
+  "sole_parent": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "archive": "CLEAN-ANCESTRY-EVIDENCE.zip",
+  "bytes": 2051378,
+  "sha256": "de9de0234bb54d522cbc5c872a3dda364c8e46f77157967b506ccbd624d925ce",
+  "members": 354,
+  "listed_members": 353,
+  "CRC_all_OK": true,
+  "all_listed_member_lengths_hashes_OK": true,
+  "report_sha256": "655df696904c11b9879d5e3c02f60c1fb0121054b77bdd9ceab676dbe07f3dd8",
+  "report_bytes": 13113,
+  "manifest_sha256": "4aa2d6b99aa09b98b8c800dd2c95911cbbd59ff0f6eac59efa5f78d96995fb70",
+  "matrix_sha256": "f917d60ba237e808b0fb959d694e2030c5e3c3a99971d6012a9bf843a2205acd",
+  "CI_scope": "Initial source0f workflow metadata only; no terminal CI acceptance."
+}
