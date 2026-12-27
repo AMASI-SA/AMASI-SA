@@ -247,7 +247,10 @@ async def test_public_native_id_roundtrip_memory_lookup_after_restart(h, monkeyp
 
 
 @pytest.mark.asyncio
-async def test_public_native_id_roundtrip_schedule_activation_after_restart(h, monkeypatch, mongo_uri):
+@pytest.mark.parametrize("long_revision", [False, True])
+async def test_public_native_id_roundtrip_schedule_activation_after_restart(h, monkeypatch, mongo_uri, long_revision):
+    from bson.int64 import Int64
+    from mezan_mcp.gateway import _tool_result
     from mezan_mcp.security import sanitize_output
     owner, principal = await native_identity_harness(h, monkeypatch)
     native_id = native_redaction_key_fixture()
@@ -255,10 +258,11 @@ async def test_public_native_id_roundtrip_schedule_activation_after_restart(h, m
     await h.db[runtime.SCHEDULES].insert_one({"_id": native_id, "schedule_id": native_id,
         "user_id": owner, "name": "Native row-key fixture " + native_id, "kind": "team_digest",
         "schedule": {"cadence": "interval", "interval_minutes": 15}, "parameters": {"days": 1},
-        "revision": 1, "state": "pending_owner_activation", "created_at": runtime.now(),
+        "revision": Int64(1) if long_revision else 1, "state": "pending_owner_activation", "created_at": runtime.now(),
         "execution_authority": False, "plan_context": {"body": "buyer@example.test", "schedule_id": native_id}})
     listed = await ai_team.invoke(h.db, "mezan_ai_schedules", principal, {})
-    schedule = listed["schedules"][0]
+    wire = _tool_result(listed, finance_result=True)
+    schedule = json.loads(wire["content"][0]["text"])["schedules"][0]
     assert schedule["schedule_id"] == native_id, "native activation key must survive public serialization"
     assert native_id not in schedule["name"] and "buyer@example.test" not in repr(schedule)
     assert schedule["plan_context"]["schedule_id"] == sanitize_output(native_id)
@@ -278,8 +282,9 @@ async def test_public_native_id_roundtrip_schedule_activation_after_restart(h, m
 
 @pytest.mark.parametrize("shape", ["valid", "missing_owner", "foreign_owner", "unbound_owner", "missing_native_id",
     "mismatched_native_id", "missing_record_id", "uppercase", "non_hex", "short", "long", "non_string",
-    "unknown_record_type", "secret_text"])
+    "unknown_record_type", "secret_text", "bson_code_value", "bson_code_native_key", "bson_code_owner"])
 def test_public_memory_identifier_requires_typed_native_owner_binding(shape):
+    from bson.code import Code
     from mezan_mcp.security import sanitize_output
     native_id = native_redaction_key_fixture()
     text = "buyer@example.test 0551234567 access_token=privateValue " + native_id
@@ -295,10 +300,12 @@ def test_public_memory_identifier_requires_typed_native_owner_binding(shape):
     elif shape == "mismatched_native_id": row["_id"] = "different-row"
     elif shape == "missing_record_id": row.pop("record_id")
     elif shape == "unknown_record_type": row["record_type"] = "untyped_external_fact"
+    elif shape == "bson_code_native_key": row["_id"] = Code(native_id)
+    elif shape == "bson_code_owner": row["user_id"] = Code("owner-a")
     elif shape != "valid":
         row["record_id"] = {"uppercase": native_id.upper(), "non_hex": "g" + native_id[1:],
             "short": native_id[:-1], "long": native_id + "a", "non_string": 149,
-            "secret_text": "access_token=privateValue"}[shape]
+            "secret_text": "access_token=privateValue", "bson_code_value": Code(native_id)}[shape]
         row["_id"] = row["record_id"]
     before = deepcopy(row)
     result = ai_team.public_memory(row, owner=owner)
@@ -312,8 +319,10 @@ def test_public_memory_identifier_requires_typed_native_owner_binding(shape):
 
 @pytest.mark.parametrize("shape", ["valid", "missing_owner", "foreign_owner", "unbound_owner", "missing_native_id",
     "mismatched_native_id", "uppercase", "non_hex", "short", "long", "non_string", "unknown_kind",
-    "unknown_state", "boolean_revision", "zero_revision"])
+    "unknown_state", "non_string_kind", "non_string_state", "boolean_revision", "zero_revision",
+    "bson_code_value", "bson_code_native_key", "bson_code_owner"])
 def test_public_schedule_identifier_requires_typed_native_owner_binding(shape):
+    from bson.code import Code
     from mezan_mcp.security import sanitize_output
     native_id = native_redaction_key_fixture()
     row = {"_id": native_id, "schedule_id": native_id, "user_id": "owner-a", "name": "Copy " + native_id,
@@ -329,11 +338,16 @@ def test_public_schedule_identifier_requires_typed_native_owner_binding(shape):
     elif shape == "mismatched_native_id": row["_id"] = "different-row"
     elif shape == "unknown_kind": row["kind"] = "provider_execute"
     elif shape == "unknown_state": row["state"] = "unknown"
+    elif shape == "non_string_kind": row["kind"] = ["team_digest"]
+    elif shape == "non_string_state": row["state"] = {"active": True}
     elif shape == "boolean_revision": row["revision"] = True
     elif shape == "zero_revision": row["revision"] = 0
+    elif shape == "bson_code_native_key": row["_id"] = Code(native_id)
+    elif shape == "bson_code_owner": row["user_id"] = Code("owner-a")
     elif shape != "valid":
         row["schedule_id"] = {"uppercase": native_id.upper(), "non_hex": "g" + native_id[1:],
-            "short": native_id[:-1], "long": native_id + "a", "non_string": 149}[shape]
+            "short": native_id[:-1], "long": native_id + "a", "non_string": 149,
+            "bson_code_value": Code(native_id)}[shape]
         row["_id"] = row["schedule_id"]
     before = deepcopy(row)
     result = ai_team.public_schedule(row, owner=owner)
@@ -450,3 +464,28 @@ async def test_native_memory_and_schedule_envelope_capacity_after_restoration(h,
     with pytest.raises(HTTPException) as error:
         await read()
     assert error.value.status_code == 503 and error.value.detail["code"] == "ai_team_mcp_response_capacity"
+
+
+
+@pytest.mark.asyncio
+async def test_owner_instruction_first_save_replay_lookup_after_restart(h, monkeypatch, mongo_uri):
+    owner, principal = await native_identity_harness(h, monkeypatch)
+    actor = {"id": owner, "role": "owner"}
+    key = "native-owner-instruction-" + uuid.UUID(int=149).hex
+    body = "buyer@example.test access_token=privateValue " + native_redaction_key_fixture()
+    first = await ai_team.save_owner_instruction(h.db, actor, owner, "Native instruction", body, key)
+    replay = await ai_team.save_owner_instruction(h.db, actor, owner, "Native instruction", body, key)
+    stored = await h.db[runtime.MEMORY].find_one({"user_id": owner})
+    assert first["record_id"] == replay["record_id"] == stored["_id"] == stored["record_id"]
+    assert first["authority"] == "owner_approved" and first["execution_authority"] is False
+    client = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    try:
+        found = await ai_team.invoke(client[h.db.name], "mezan_ai_memory_get", principal,
+            {"record_id": first["record_id"]})
+        listed = await ai_team.invoke(client[h.db.name], "mezan_ai_memory_search", principal, {})
+        assert found["record"]["record_id"] == listed["records"][0]["record_id"] == stored["_id"]
+        assert found["record"]["approval_status"] == "approved" and found["record"]["execution_authority"] is False
+        assert all(value not in repr(found) for value in ("buyer@example.test", "privateValue"))
+        assert await client[h.db.name][runtime.MEMORY].count_documents({}) == 1
+    finally:
+        client.close()

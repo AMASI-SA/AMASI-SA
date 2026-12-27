@@ -1,7 +1,7 @@
 {
   "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
-  "status": "WIP_TARGET_GREEN64_BROAD_NATIVE_REGRESSIONS_PENDING",
-  "recorded_utc": "2026-12-27T20:27:35.046138+00:00",
+  "status": "WIP_HARDENED_NATIVE_STRING_KEYS_BSON_LONG_AND_SCOPE_ENVIRONMENT_VERIFIED",
+  "recorded_utc": "2026-12-27T20:43:42.661689+00:00",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "branch": "codex/amasi-public-native-ids-20261227",
   "worktree_index_complete": true,
@@ -20,7 +20,7 @@
     "existing relevant test files"
   ],
   "RED_zip_sha256": "8d10497f3c2b484993cff1904c5efe1488db9774b06e23bf126b11d5b3bf6dda",
-  "next": "Run runtime/worker/owner/gateway affected native regressions on D-owned Mongo; then final source checkpoint DraftPR and original freshCI.",
+  "next": "Run all affected suites together after these typed-serialization corrections; then immutable final source,DraftPR,freshCI.",
   "production_changed": false,
   "merge_intent_lease_paid_provider_liveconfig_actions": false,
   "RED_commit": "ea8499176ef76863b5d0d89189bd81e4623db1d8",
@@ -48,5 +48,34 @@
     "first_save_idempotent_replay_then_get_search_after_fresh_client": true,
     "no_extra_native_queries_or_scopes_added": true
   },
-  "GREEN02_zip_sha256": "392686dcef609bf50f87a9ed6e76655f5b85cf634aa57069925fe5fa3b48337b"
+  "GREEN02_zip_sha256": "392686dcef609bf50f87a9ed6e76655f5b85cf634aa57069925fe5fa3b48337b",
+  "hardening": {
+    "stage": "HARDENED_WIP_PENDING_COMBINED_FRESH_NATIVE",
+    "earlier_native_affected": {
+      "cases": 247,
+      "passed": 184,
+      "scope_environment_failures": 63,
+      "first_failure_preserved": true
+    },
+    "immutable_scope_control_rerun": {
+      "cases": 63,
+      "passed": 63,
+      "source_policy_unchanged": true
+    },
+    "new_serializer_metadata_type_cases": {
+      "RED": 2,
+      "GREEN": 2
+    },
+    "native_BSON_and_key_shape_cases": {
+      "RED_cases": 7,
+      "RED_pass": 4,
+      "RED_expected_fail": 3,
+      "GREEN_pass": 7
+    },
+    "known_existing_native_key_vector_only": true,
+    "scope": "Two serializers and original appropriate tests only; nativeBSON Int64 integer revisions supported, bool rejected; Code string subclass IDs not exempt.",
+    "next": "Run all affected suites together after these typed-serialization corrections; then immutable final source,DraftPR,freshCI.",
+    "current_owner_impact_unverified": true
+  },
+  "HARDENED_zip_sha256": "25570ba9372a25ab74683d622eec2d04cbf7515fc457aefd9b361bf7364c9687"
 }

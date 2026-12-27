@@ -164,13 +164,17 @@ def _native_lookup_id(row, owner, field):
     if not isinstance(row, dict) or not isinstance(owner, str) or not owner or row.get("user_id") != owner:
         return None
     value = row.get(field)
-    if not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{64}", value) or row.get("_id") != value:
+    if (type(value) is not str or not re.fullmatch(r"[a-f0-9]{64}", value) or type(row.get("_id")) is not str
+            or row["_id"] != value):
         return None
     if field == "record_id":
         return value if row.get("record_type") in RECORD_TYPES else None
-    if field == "schedule_id" and row.get("kind") in runtime.KINDS and row.get("state") in {
-            "pending_owner_activation", "active", "paused"} and type(row.get("revision")) is int and row["revision"] >= 1:
-        return value
+    if field == "schedule_id":
+        kind, state, revision = row.get("kind"), row.get("state"), row.get("revision")
+        if (isinstance(kind, str) and kind in runtime.KINDS and isinstance(state, str)
+                and state in {"pending_owner_activation", "active", "paused"}
+                and isinstance(revision, int) and not isinstance(revision, bool) and revision >= 1):
+            return value
     return None
 
 
