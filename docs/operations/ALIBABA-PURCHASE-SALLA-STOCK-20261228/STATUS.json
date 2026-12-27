@@ -6,7 +6,7 @@
     "scoped MCP purchase contract (separate opt-in)",
     "Salla stock approval classification and option-role review"
   ],
-  "phase": "COMBINED_SOURCE_REVISED_CI_AND_GUARDED_RELEASE_PENDING",
+  "phase": "COMBINED_SOURCE_REVISED_CI_DEPENDENCY_AND_GUARDED_RELEASE_PENDING",
   "proof": {
     "frontend": "6 suites, 186 passed after layout correction on pinned Node/Yarn",
     "backend_unit": "101 passed: Alibaba, MCP purchases/products/gateway, option configuration",
@@ -18,7 +18,8 @@
     "supplier_regression": "29 passed: native supplier management, import boot, purchase configuration contracts",
     "scope_regression": "94 passed: exact same-repository purchase task profile; legacy allowlist and prior AMASI profile unchanged; original Snapchat suites mandatory",
     "guard_observed": "actual Emergent /app status active=false on a373cd909; no tracked working-tree modifications. Must recheck before shared rehearsal and publish.",
-    "source_ci_repair": "First candidate 12f4808 had browser layout and Snapchat scope failures. Preserve header alignment, separate landed-cost group, extend synthetic browser checks, enforce narrowly enumerated purchase PR scope and collect new regressions. Browser local Chromium binary unavailable; require exact-source CI."
+    "source_ci_repair": "First candidate 12f4808 had browser layout and Snapchat scope failures. Preserve header alignment, separate landed-cost group, extend synthetic browser checks, enforce narrowly enumerated purchase PR scope and collect new regressions. Browser local Chromium binary unavailable; require exact-source CI.",
+    "mcp_ci_repair": "Exact B 0f853e2aef63c92089568436c9a8f21fbb85b772: product boundary 334 pass / 1 fail from missing ReportLab imported by existing native supplier module. Reproduced missing import in isolation; actual purchase contract passed with explicit ReportLab. Pin existing production dependency reportlab==4.5.1, no runtime or assertion change. New source and intent required."
   },
   "financial_safeguards": "No production purchase, payment, stock approval or GL write; existing native accounting writer remains authoritative. Do not infer accounting mappings.",
   "pending": [
