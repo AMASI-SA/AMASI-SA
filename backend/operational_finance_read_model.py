@@ -29,6 +29,22 @@ MAX_RSS_GROWTH_BYTES = 128 * 1024 * 1024
 MAX_BUILD_CPU_SECONDS = 3
 PARTY_NUMBERS = frozenset("opening expected_receivable expected_payable confirmed_receivable confirmed_payable settled actual outstanding_receivable outstanding_payable custody_funded custody_spent custody_returned custody_remaining custody_adjustments expense_paid owner_withdrawals ad_wallet_spent ad_wallet_balance ad_payable customer_refunds_manual_debited known_outstanding_receivable known_outstanding_payable confirmed_orders delivered_orders paid_orders pending_orders".split())
 SUMMARY_NUMBERS = frozenset("actual_liquidity receivable payable expected_receivable expected_payable confirmed settled outstanding custody_remaining operating_expenses_paid owner_withdrawals".split())
+CHARGE_OUTCOME_SCHEMA = "native-charge-outcome-v1"
+CHARGE_RECOVERY_SCHEMA = "native-charge-recovery-v1"
+CHARGE_RECOVERY_MAX_ADMISSIONS = 3
+CHARGE_OUTCOMES = frozenset({"running", "updated", "current", "newer_generation", "not_captured",
+    "native_charge_export_not_captured", "native_charge_export_disabled", "native_charge_export_release_changed",
+    "native_charge_export_owner_changed", "native_charge_export_source_changed",
+    "native_charge_export_native_report_not_current", "native_charge_export_ordinary_job_not_ready",
+    "native_charge_export_source_capacity", "native_charge_export_order_capacity",
+    "native_charge_export_fee_work_capacity", "native_charge_export_cpu_capacity",
+    "native_charge_export_page_capacity", "native_charge_export_value_invalid",
+    "native_charge_export_generation_conflict", "native_charge_export_unavailable", "native_charge_export_timeout"})
+CHARGE_PERMANENT = frozenset({"not_captured", "native_charge_export_not_captured", "newer_generation",
+    "native_charge_export_source_capacity", "native_charge_export_order_capacity",
+    "native_charge_export_fee_work_capacity", "native_charge_export_cpu_capacity",
+    "native_charge_export_page_capacity", "native_charge_export_value_invalid",
+    "native_charge_export_generation_conflict"})
 
 
 def enabled():
@@ -275,6 +291,249 @@ async def build_once(db):
         return "deferred" if deferred else "failed"
 
 
+def _charge_when(value):
+    if not isinstance(value, datetime):
+        return None
+    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+
+
+def _charge_scope(revision, release):
+    return {"revision": revision, "source_git_sha": release["source_git_sha"], "release_id": release["release_id"]}
+
+
+def _charge_finance_query(owner, source, release, generation):
+    return {"_id": owner, "owner_id": owner, "schema": SCHEMA, "ready_revision": source["revision"],
+        "producer_source_sha": release["source_git_sha"], "producer_release_id": release["release_id"],
+        "native_report_generation": generation, "native_export_basis": "completed_canonical_native_report"}
+
+
+def charge_publication_status(row, revision, release, generation):
+    """Saved outcome metadata only; no cache query, queue or fee certification."""
+    result = {"status": "unknown", "outcome": None, "generation": generation, "job_id": None,
+        "source_revision": revision, "producer_source_sha": None, "producer_release_id": None,
+        "attempted_at": None, "completed_at": None, "recovery_attempts": None,
+        "recovery_max_admissions": CHARGE_RECOVERY_MAX_ADMISSIONS, "recovery_retry_after": None,
+        "recovery_exhausted": None, "proof_scope": "saved_publication_only_not_payment_shipping_completeness"}
+    if not generation:
+        return result
+    value = row.get("native_charge_export")
+    if (isinstance(value, dict) and value.get("schema") == CHARGE_OUTCOME_SCHEMA
+            and value.get("source_revision") == revision and type(value.get("source_revision")) is int
+            and value.get("generation") == generation
+            and value.get("producer_source_sha") == release["source_git_sha"]
+            and value.get("producer_release_id") == release["release_id"]
+            and isinstance(value.get("job_id"), str) and re.fullmatch(r"[a-f0-9]{64}", value["job_id"])
+            and isinstance(value.get("outcome"), str) and value["outcome"] in CHARGE_OUTCOMES):
+        outcome = value["outcome"]
+        until = _charge_when(value.get("until"))
+        if outcome == "running":
+            # A malformed phase cannot suspend recovery indefinitely or be
+            # presented as a trusted in-flight publication.
+            outcome = (None if until is None else "native_charge_export_timeout"
+                if until <= datetime.now(timezone.utc) else "running")
+        if outcome is None:
+            value = {}
+        else:
+            result.update(outcome=outcome, job_id=value["job_id"], producer_source_sha=release["source_git_sha"],
+                producer_release_id=release["release_id"],
+                status="ready" if outcome in {"updated", "current"} else "running" if outcome == "running"
+                    else "blocked" if outcome in CHARGE_PERMANENT else "failed")
+        for key in ("attempted_at", "completed_at"):
+            stamp = _charge_when(value.get(key))
+            result[key] = stamp.isoformat() if stamp else None
+    control = row.get("native_charge_recovery")
+    if control is None and "native_charge_recovery" not in row:
+        result.update(recovery_attempts=0, recovery_exhausted=False)
+    elif (isinstance(control, dict) and control.get("schema") == CHARGE_RECOVERY_SCHEMA
+            and isinstance(control.get("scope"), dict) and type(control["scope"].get("revision")) is int
+            and control.get("scope") == _charge_scope(revision, release)
+            and type(control.get("attempts")) is int and 0 <= control["attempts"] <= CHARGE_RECOVERY_MAX_ADMISSIONS):
+        result.update(recovery_attempts=control["attempts"],
+                      recovery_exhausted=control["attempts"] >= CHARGE_RECOVERY_MAX_ADMISSIONS)
+        stamp = _charge_when(control.get("next_attempt_at"))
+        result["recovery_retry_after"] = stamp.isoformat() if stamp else None
+    return result
+
+
+async def _record_charge_outcome(db, capture, outcome, *, deadline):
+    """CAS metadata against the actual completed native source/G/job context."""
+    from operational_order_charge_export import guard_completed_native_report
+    from mezan_ai_team_runtime import transaction
+    if outcome not in CHARGE_OUTCOMES or capture is None or capture.job_id is None:
+        return False
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return False
+    query = _charge_finance_query(capture.owner, capture.source, capture.release, capture.generation)
+    if outcome == "running":
+        query["$or"] = [{"native_charge_export.generation": {"$ne": capture.generation}},
+                         {"native_charge_export.job_id": {"$ne": capture.job_id}}]
+        value = {"schema": CHARGE_OUTCOME_SCHEMA, "source_revision": capture.source["revision"],
+            "producer_source_sha": capture.release["source_git_sha"], "producer_release_id": capture.release["release_id"],
+            "generation": capture.generation, "job_id": capture.job_id, "job_started_at": capture.started_at,
+            "outcome": "running", "attempted_at": "$$NOW", "completed_at": None,
+            "until": {"$add": ["$$NOW", max(1, int(remaining * 1000))]}}
+        update = [{"$set": {"native_charge_export": value}}]
+    else:
+        query.update({"native_charge_export.generation": capture.generation,
+                      "native_charge_export.job_id": capture.job_id, "native_charge_export.outcome": "running"})
+        update = [{"$set": {"native_charge_export.outcome": {"$literal": outcome},
+                             "native_charge_export.completed_at": "$$NOW"}}]
+
+    async def record(session):
+        await guard_completed_native_report(db, capture, capture.principal, session=session)
+        remaining_ms = int((deadline - time.monotonic()) * 1000)
+        if remaining_ms <= 0:
+            return False
+        if outcome == "running":
+            value["until"] = {"$add": ["$$NOW", remaining_ms]}
+        changed = await db[COLLECTION].update_one(query, update, session=session)
+        await guard_completed_native_report(db, capture, capture.principal)
+        return changed.matched_count == 1
+    return await transaction(db, record)
+
+
+async def publish_native_charge_outcome(db, capture, *, deadline):
+    """Reuse only the original post-ready time. Failures never downgrade balances."""
+    from contextlib import suppress
+    from operational_order_charge_export import publish_capture
+    if capture is None:
+        return
+    with suppress(Exception):
+        await _record_charge_outcome(db, capture, "running", deadline=deadline)
+    try:
+        outcome = await publish_capture(db, capture.order_charges, principal=capture.principal)
+        if not isinstance(outcome, str) or outcome not in CHARGE_OUTCOMES - {"running"}:
+            outcome = "native_charge_export_unavailable"
+    except Exception:
+        outcome = "native_charge_export_unavailable"
+    # Cancellation propagates, leaving a bounded running phase whose expiry is
+    # interpreted by the read-only status/worker. No post-budget write is added.
+    with suppress(Exception):
+        await _record_charge_outcome(db, capture, outcome, deadline=deadline)
+
+
+async def _maintain_current_charge_demand(db, identity, owner, source, release, previous, *, deadline):
+    """Bounded native admissions, not another queue or a cost completeness test."""
+    from mezan_mcp import finance_read as reads
+    import operational_order_charge_export as charges
+    import demand_read_store as demand
+    from operational_workspace_read_builders import make_native_summary_spec
+    from operational_balance_service import accounting_inactive
+    from pymongo import ReturnDocument
+
+    generation = previous.get("native_report_generation")
+    if (previous.get("producer_source_sha") != release["source_git_sha"]
+            or previous.get("native_export_basis") != "completed_canonical_native_report"
+            or not isinstance(generation, str) or not re.fullmatch(r"[a-f0-9]{32}", generation)
+            or type(previous.get("build_metrics")) is not dict or previous["build_metrics"]):
+        return None
+    query = {"_id": owner, "owner_id": owner}
+    manifest = await reads.bounded_read(db[charges.MODELS], query, charges.MODEL_FIELDS, deadline=deadline)
+    if (manifest and manifest.get("schema") == charges.SCHEMA
+            and charges._same(manifest.get("source"), source, owner)
+            and manifest.get("generation") == generation
+            and manifest.get("producer_source_sha") == release["source_git_sha"]
+            and manifest.get("producer_release_id") == release["release_id"]
+            and isinstance(manifest.get("root_sha256"), str) and re.fullmatch(r"[a-f0-9]{64}", manifest["root_sha256"])
+            and isinstance(manifest.get("job_id"), str) and re.fullmatch(r"[a-f0-9]{64}", manifest["job_id"])
+            and charges._when(manifest.get("started_at")) is not None
+            and type(manifest.get("page_count")) is int and 0 <= manifest["page_count"] <= charges.MAX_ORDERS
+            and type(manifest.get("total_bytes")) is int and 0 <= manifest["total_bytes"] <= charges.MAX_TOTAL_BYTES):
+        return None  # A published unknown row remains unknown, not a retry reason.
+    public = charge_publication_status(previous, source["revision"], release, generation)
+    if public["status"] in {"running", "blocked"}:
+        return None
+    scope = _charge_scope(source["revision"], release)
+    prior = previous.get("native_charge_recovery")
+    attempts = 0
+    if "native_charge_recovery" in previous:
+        if (not isinstance(prior, dict) or prior.get("schema") != CHARGE_RECOVERY_SCHEMA
+                or not isinstance(prior.get("scope"), dict)
+                or set(prior["scope"]) != {"revision", "source_git_sha", "release_id"}
+                or type(prior["scope"]["revision"]) is not int or prior["scope"]["revision"] < 0
+                or not isinstance(prior["scope"]["source_git_sha"], str)
+                or not re.fullmatch(r"[a-f0-9]{40}", prior["scope"]["source_git_sha"])
+                or not isinstance(prior["scope"]["release_id"], str)
+                or not re.fullmatch(r"rg5-[a-f0-9]{64}", prior["scope"]["release_id"])
+                or type(prior.get("attempts")) is not int or not 1 <= prior["attempts"] <= CHARGE_RECOVERY_MAX_ADMISSIONS
+                or _charge_when(prior.get("claim_until")) is None
+                or _charge_when(prior.get("next_attempt_at")) is None):
+            return None  # Corrupt/null control must not silently replenish a budget.
+        if prior["scope"] == scope:
+            attempts = prior["attempts"]
+            if _charge_when(prior["claim_until"]) > datetime.now(timezone.utc):
+                return None
+    await accounting_inactive(db, owner)
+    resource_sample()
+    spec = await make_native_summary_spec(db, identity, deadline=deadline)
+    expected = {"revision": source["revision"], "status": source.get("status"),
+                "started_at": source.get("started_at"), "as_of": source.get("engine", {}).get("as_of")}
+    if spec["source_revision"] != expected:
+        reads.fail("revision_changed")
+    key = demand.projection_key(spec)
+    consumer = "finance_charge_" + hashlib.sha256(json.dumps([key, scope],
+        sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    job_query = {"_id": key, "owner_id": owner, "actor_id": owner}
+    job = await reads.bounded_read(db[demand.JOBS], job_query,
+        {"status": 1, "spec": 1, "generation": 1, "ready_until": 1}, deadline=deadline)
+    if job:
+        if not isinstance(job.get("spec"), dict) or demand.projection_key(job["spec"]) != key:
+            return None
+        if job.get("status") == "failed":
+            return None  # Original terminal retry policy is never force-reset.
+        if job.get("status") in {"queued", "running"}:
+            return await demand.demand(db, spec, consumer, refresh=False, retry=False)
+        if job.get("status") == "ready":
+            if _charge_when(job.get("ready_until")) is None:
+                return None
+            fresh = await reads.bounded_read(db[demand.JOBS], {**job_query, "status": "ready",
+                "$expr": {"$gt": ["$ready_until", "$$NOW"]}}, {"_id": 1}, deadline=deadline)
+            if fresh:
+                return None
+    if attempts >= CHARGE_RECOVERY_MAX_ADMISSIONS:
+        return None  # Renewal above is still allowed for the last admitted job.
+    from mezan_ai_team_runtime import transaction
+    token = uuid.uuid4().hex
+    frame = _charge_finance_query(owner, expected, release, generation)
+    frame["native_charge_recovery"] = prior if "native_charge_recovery" in previous else {"$exists": False}
+    if prior and prior["scope"] == scope:
+        frame["$expr"] = {"$and": [
+            {"$lte": ["$native_charge_recovery.next_attempt_at", "$$NOW"]},
+            {"$lte": ["$native_charge_recovery.claim_until", "$$NOW"]}]}
+    cooldown = max(spec["cache_seconds"], min(30, 2 ** (attempts + 1)))
+
+    async def reserve(session):
+        row = await db[COLLECTION].find_one_and_update(frame, [{"$set": {"native_charge_recovery": {
+            "schema": CHARGE_RECOVERY_SCHEMA, "scope": {"$literal": scope}, "attempts": attempts + 1,
+            "status": "claiming", "job_id": {"$literal": key}, "claim_token": {"$literal": token},
+            "claim_until": {"$add": ["$$NOW", 5000]}, "requested_at": "$$NOW",
+            "next_attempt_at": {"$add": ["$$NOW", cooldown * 1000]},
+        }}}], projection={"_id": 1}, return_document=ReturnDocument.AFTER, session=session)
+        return row is not None
+    if not await transaction(db, reserve):
+        return None
+    # Admission is still subject to the native queue's own backoff/attempt cap.
+    await reads.authorize(db, identity, deadline=deadline)
+    if configured_identity() != identity or reads.release_identity() != release or not enabled():
+        reads.fail("revision_changed")
+    status = await demand.demand(db, spec, consumer, refresh=False, retry=False)
+    await reads.authorize(db, identity, deadline=deadline)
+    checked_source = await reads.bounded_read(db[reads.STATES], query,
+        {"revision": 1, "status": 1, "started_at": 1, "engine.as_of": 1}, deadline=deadline)
+    checked_job = await reads.bounded_read(db[demand.JOBS], job_query, {"spec": 1}, deadline=deadline)
+    if (checked_source != source or configured_identity() != identity or reads.release_identity() != release
+            or not enabled() or not checked_job or not isinstance(checked_job.get("spec"), dict)
+            or demand.projection_key(checked_job["spec"]) != key):
+        reads.fail("revision_changed")
+    state = status.get("status") if isinstance(status, dict) else None
+    state = state if state in {"preparing", "ready", "failed"} else "failed"
+    await db[COLLECTION].update_one({**_charge_finance_query(owner, expected, release, generation),
+        "native_charge_recovery.claim_token": token}, [{"$set": {
+            "native_charge_recovery.status": {"$literal": state}, "native_charge_recovery.claim_until": "$$NOW"}}])
+    return status
+
+
 async def maintain_native_report_demand(db):
     """Control-only admission/renewal after an exact saved capacity diagnosis.
 
@@ -303,10 +562,19 @@ async def maintain_native_report_demand(db):
             reads.fail("state_invalid", 503)
         previous = await reads.bounded_read(db[COLLECTION], query,
             {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
+             "producer_source_sha": 1, "native_report_generation": 1, "native_export_basis": 1,
+             "build_metrics": 1, "native_charge_export": 1, "native_charge_recovery": 1,
              "attempted_revision": 1, "last_capacity": 1, "capacity_diagnosis_release_id": 1}, deadline=deadline)
         if (previous and previous.get("schema") == SCHEMA and previous.get("ready_revision") == revision
                 and previous.get("producer_release_id") == release["release_id"]):
-            return None
+            status = await _maintain_current_charge_demand(db, identity, owner, source, release, previous,
+                                                           deadline=deadline)
+            await reads.authorize(db, identity, deadline=deadline)
+            current = await reads.bounded_read(db[reads.STATES], query, columns, deadline=deadline)
+            if (current != source or configured_identity() != identity
+                    or reads.release_identity() != release or not enabled()):
+                reads.fail("revision_changed")
+            return status
         capacity = reads.safe_capacity({"capacity": previous.get("last_capacity")}) if previous else None
         if (not capacity or capacity["reason"] not in {"paged_root_bytes", "paged_leaf_count"}
                 or previous.get("attempted_revision") != revision
@@ -446,6 +714,7 @@ async def read_ready(db, principal, arguments):
         projection = {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
                       "producer_source_sha": 1, "update_state": 1, "attempted_revision": 1,
                       "native_report_generation": 1, "native_export_basis": 1,
+                      "native_charge_export": 1, "native_charge_recovery": 1,
                       "updated_at": 1, "attempted_at": 1, "failed_at": 1, "last_error_code": 1,
                       "last_capacity": 1, "last_capacity_report_roots": 1, "last_report_groups": 1, "capacity_diagnosis_release_id": 1,
                       "lease_until": 1, "retry_after": 1,
@@ -528,6 +797,8 @@ async def read_ready(db, principal, arguments):
             and type(metrics) is dict and not metrics)
         result["native_report_generation"] = generation if native_metadata else None
         result["native_export_basis"] = basis if native_metadata else None
+        result["native_charge_export"] = charge_publication_status(row, revision, release,
+            result["native_report_generation"])
         if section != "status":
             if not current:
                 reads.fail("snapshot_not_current")
