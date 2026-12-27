@@ -1,7 +1,7 @@
 {
   "task": "AMASI-R11-AFTER-GUARD-20261227",
-  "recorded_utc": "2026-12-27T17:55:32.040837+00:00",
-  "state": "SOURCE_ONLY_DRAFT;NEW_ORIGINAL_CI_QUEUED",
+  "recorded_utc": "2026-12-27T18:00:19.446677+00:00",
+  "state": "EXACT_SOURCE_DRAFT;BOUNDED_LOCAL_PASS;NATIVE_CI_PENDING",
   "source_branch": "codex/amasi-r11-after-guard-source-20261227",
   "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
   "source_tree": "084bd486d5baf1892f5ad6f241018861e9fec83c",
@@ -14,7 +14,25 @@
   "evidence_branch_base": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "evidence_not_release_source": "Docs are on separate branch so exact seven-path source A2 remains immutable;never use this docs branch as candidate source.",
   "fresh_checks": "Gitblobs/modes/otherDrecords/intent/ASTcompile6/diffchecksPASS;originalnewA2CI17runs justlaunched,notterminal",
-  "local_runtime_check": "Existing full native-numpy246 Python3.13 venv found;bounded tests notyetexecuted;no new installs/Mongo allowed withC~274MiB",
+  "local_runtime_check": {
+    "python": "Existingnative-numpy246Python3.13;sharedbasepackages,notnewinstall",
+    "command_scope": "Threewholemodules,--noconftest,explicitprivatebasetemp,allliveMongo/providerconfigremovedfromchildenv",
+    "exit": 0,
+    "cases": 351,
+    "passed": 63,
+    "skipped": 288,
+    "failures": 0,
+    "errors": 0,
+    "module_skips": {
+      "Meta104_of106": 104,
+      "Google30_of90": 30,
+      "TikTok154_of155": 154
+    },
+    "native_observation_coverage_confirmed_locally": false,
+    "result_file": "LOCAL-PYTEST-01-SUMMARY.json",
+    "raw_archive": "LOCAL-PYTEST-01.zip",
+    "archive_sha256": "eea7a882fc4e19b8a483a8eaa887a7a30fc9f9327fb43a3dea1c7ad55b737920"
+  },
   "preserved_failure": "OptionalLFwriteOSError22 retained;allworkingGitcanonicalbytes verified intact,narrowGitrestore fixed checkout. Not a product/CI failure.",
   "qualifications": [
     "Old283/7f3CIis historicalonly,nevercurrentA2proof",
@@ -27,5 +45,5 @@
   "production_source_or_runtime_changed_by_this_agent": false,
   "native_app_guard_or_provider_actions": false,
   "canonical_ledger": 2563,
-  "next": "ReturncleanA2;runbounded local3modules with no liveMongo settings/sharedconftest;collect originalcurrentCIandrawcriticallogs/JUnit/artifacts with sourcebindings;report qualified sourceinputs only. Nointentfreeze/merge/publish."
+  "next": "Collect alloriginal17currentA2PRworkflow/check metadata andrawcriticalnativeJUnit/log/artifactbindings.NoinheritedoldCIasnewproof,norerun,sourceunchanged;diagnostic authority remainsfalse."
 }

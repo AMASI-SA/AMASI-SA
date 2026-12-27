@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-27T17:58:51.049429+00:00",
+  "source_A2": "425d938847a4f423515764f235ded44cc0a4a77d",
+  "outcome": "BOUNDED_LOCAL_PORTABLE_PASS;NATIVE_OBSERVATION_CASES_SKIPPED",
+  "pytest_exit": 0,
+  "cases": 351,
+  "passed": 63,
+  "skipped": 288,
+  "failures": 0,
+  "errors": 0,
+  "modules": {
+    "backend.tests.test_meta_management_readiness": {
+      "nodes": 106,
+      "failure": 0,
+      "error": 0,
+      "skipped": 104
+    },
+    "backend.tests.test_ads_auto_sync_scheduler_v2": {
+      "nodes": 90,
+      "failure": 0,
+      "error": 0,
+      "skipped": 30
+    },
+    "backend.tests.test_tiktok_campaign_management": {
+      "nodes": 155,
+      "failure": 0,
+      "error": 0,
+      "skipped": 154
+    }
+  },
+  "skip_messages": {
+    "Set existing GOOGLE_ADS_TEST_MONGO_URI for disposable loopback Mongo": 104,
+    "set the existing loopback Google/ads-lease Mongo test setting": 30,
+    "Explicit disposable TEST_TIKTOK_MONGO_URL required": 154
+  },
+  "qualification": "Whole three modules selected with--noconftest;sharedfixture/envloadingdisabled. Onlyportablecasesfreshlyexecuted here. No liveMongo/nativeproviderobservations or productionguarantee established. PriorCIisnotthissourceproof.",
+  "dependency_warning": "One PendingDeprecationWarning from pre-existing starlette/python_multipart;existingnative-numpy246venv shares packageswithmezan-snapchat-mcp base;no package change.",
+  "new_tests_or_runtime_changes": false
+}
