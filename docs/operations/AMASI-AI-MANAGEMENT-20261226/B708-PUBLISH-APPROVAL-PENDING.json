@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-27T02:44:31.338362+00:00",
+  "state": "PENDING_USER_RESPONSE;PROMPT_ACCEPTED_IS_NOT_USER_APPROVAL",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
+  "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+  "deployment_B": "70801dca017be2d2a0582b87ac0396add8412a50",
+  "B_tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
+  "expected_base_J": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "runtime_release_id": "rg5-304d072a0556f0a90bb8cbe2b2c243b4ad62bd5e44ac57f52e68a3586ac21291",
+  "request": "Merge exact frozen PR2582/B708, publish this reviewed sourceA/runtime after fresh origin/guard/app rehearsal gates, then original verify3 and actual ChatGPT financial-tool verification",
+  "reason": "Repository AGENTS.md requires After a separately authorized publish; previous R1 authorization is for an older release",
+  "source_rule": "https://github.com/AMASI-SA/AMASI-SA/blob/c311279b6ee93d13378e6caced17773065791c3c/AGENTS.md",
+  "choices_presented": [
+    "نعم، ادمج وانشر وتحقق",
+    "أجّل النشر وواصل التطوير"
+  ],
+  "tool_prompt_accepted": true,
+  "user_approval_received": false,
+  "new_lease_merge_app_update_or_publication": false,
+  "while_waiting": "Continue independent provider-version/field/bound contracts and separately scoped read-only components; never treat elapsed time or historical R1 response as approval"
+}
