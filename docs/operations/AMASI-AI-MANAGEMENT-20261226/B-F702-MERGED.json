@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-12-27T11:16:07.257962+00:00",
+  "state": "PR2584_MERGED_EXACT_REVIEWED_TREE;APP_REHEARSAL_AND_PUBLICATION_PENDING",
+  "deployment_git_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "parents": [
+    "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "f70296abc63f079f71953609988979cf058038f7"
+  ],
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "reviewed_B": "f70296abc63f079f71953609988979cf058038f7",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "merge_method": "normal GitHub PR merge;no squash/rebase/force",
+  "GitHub_API_merged": true,
+  "API_and_native_Git_M_tree_equals_B": true,
+  "native_Git_M_minus_B_content_diff_empty": true,
+  "native_Git_M_minus_A_only_intent": true,
+  "production_origin_head_equals_M": true,
+  "protected_branch": {
+    "strict_required_checks": [
+      "Backend preflight",
+      "Backend security contracts",
+      "Frontend build",
+      "Frontend dependency and CSP checks"
+    ],
+    "enforce_admins": true,
+    "PR_required_approval_count": 0,
+    "no_guard_or_protection_change": true
+  },
+  "initial_ref_update": {
+    "force": false,
+    "expected_P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "result": "connector UNKNOWN failure",
+    "fresh_read_confirmed_no_change": true,
+    "reason_not_explicitly_reported": true,
+    "followup": "Inspected actual branch protection, marked PR ready and used normal protected merge API."
+  },
+  "original_reviewed_B_CI": {
+    "success": 41,
+    "conditional_skip": 6,
+    "workflows": 22
+  },
+  "new_original_M_push_CI": {
+    "runs": [
+      52100092319,
+      52100092373,
+      52100092467
+    ],
+    "monitor": "accounting_map_merge_CI",
+    "state": "RUNNING;not a rerun or proof of production publication"
+  },
+  "last_native_app": {
+    "HEAD": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "tracked_clean": true,
+    "untracked_count": 3596,
+    "guard_active": false,
+    "recorded_after_observation_utc": "2026-12-27T11:12:15.433Z"
+  },
+  "app_changed": false,
+  "lease_created": false,
+  "publish_clicked": false,
+  "production_git_changed": true,
+  "production_runtime_changed_by_this_task": false,
+  "next_safe_action": "Fresh native status active=false, verify clean current production branch and no untracked collisions, normal /app FF to exactM with preserved files. Original cdfrontend/yarnbuild adapter rehearsal before lease, fresh prepare/prepublish then one publish and original verify3."
+}

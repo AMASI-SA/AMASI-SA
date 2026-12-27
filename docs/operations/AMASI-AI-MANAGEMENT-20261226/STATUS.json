@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "FINANCIAL_F702_OWNER_AUTHORIZED;FRESH_PREMERGE_AND_NATIVE_GUARD_PREFLIGHT_IN_PROGRESS;R11_SEPARATE",
+  "status": "FINANCIAL_PR2584_MERGED_TREE_EQUALS_B;APP_REHEARSAL_PUBLICATION_AND_ACCEPTANCE_PENDING;R11_SEPARATE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -90,7 +90,7 @@
       ]
     },
     "release": {
-      "state": "EXACT_F702_OWNER_AUTHORIZED;FRESH_PREMERGE_AND_NATIVE_RELEASE_GATES_IN_PROGRESS",
+      "state": "AUTHORIZED_PR2584_MERGED;ORIGINAL_APP_REHEARSAL_AND_RELEASE_GATES_PENDING",
       "open": [
         "Fresh production/B/PR/CI and native idle guard required; no prior status is a lease reservation.",
         "Preserve /app unrelated files, original rehearsal/prepare/prepublish/newer success/native verify3 and12tool acceptance are still mandatory.",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish independent exactB/currentP premerge review and original /app guard status; normal tree-equivalent merge only, then original governed app rehearsal and publication protocol followed by financial/inventory acceptance. No checks waived.",
+  "next_safe_action": "Fresh native status active=false, verify clean current production branch and no untracked collisions, normal /app FF to exactM with preserved files. Original cdfrontend/yarnbuild adapter rehearsal before lease, fresh prepare/prepublish then one publish and original verify3.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2708,7 +2708,11 @@
     "owner_response_image_sha256": "13dbf7b1595783528c8fa5670828ce7e6389d01cb7b87ec151ce9364bef6c58b",
     "merge_or_publication_complete": false,
     "authorized_premerge_document": "B-F702-AUTHORIZED-PREMERGE.json",
-    "independent_premerge_report_sha256": "e1377053050b872a360a11e87c9459087d1f4ddfd37e0406708f3e4302e364a2"
+    "independent_premerge_report_sha256": "e1377053050b872a360a11e87c9459087d1f4ddfd37e0406708f3e4302e364a2",
+    "merge_complete": true,
+    "merge_git_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "merged_document": "B-F702-MERGED.json",
+    "publication_complete": false
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
