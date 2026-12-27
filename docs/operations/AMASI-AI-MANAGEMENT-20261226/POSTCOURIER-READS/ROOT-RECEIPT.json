@@ -1,0 +1,266 @@
+{
+  "schema": "amasi-live-read-continuity-after-courier-v1",
+  "recorded_at_utc": "2026-12-27T19:49:25.688870+00:00",
+  "task_id": "AMASI-AI-MANAGEMENT-20261226",
+  "verdict": "CURRENT_FINANCE_AND_INVENTORY_BOUNDED_READS_PASS;TEAM_READS_PASS_BUT_WORKER_DISABLED;SNAP_SOURCE_INDEPENDENT_REVIEW_ONLY",
+  "current_observed_live_release": {
+    "source_A": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "runtime_release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+    "fetched_production_merge": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "different_from_own_PR2589_release": true,
+    "own_original_PR2589_verify3_receipt": "../B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json",
+    "new_release_original_guard_verify3_or_lease_state_checked_by_root": false,
+    "root_did_not_publish_this_other_chat_release": true
+  },
+  "current_source_comparison": {
+    "baseline_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "unchanged_protected_MCP_finance_inventory_charge_demand_cost_AI_files": 47,
+    "all_protected_blob_ids_and_modes_exact": true,
+    "other_chat_Courier_delta_paths": [
+      ".github/workflows/g47-focused-integration.yml",
+      "backend/orders_db.py",
+      "backend/tests/test_salla_order_creation_preservation.py",
+      "backend/tests/test_salla_sync_component_snapshot.py",
+      "docs/operations/COURIER-CREATED-AT-20261227/STATUS.json",
+      "release/release-intent-v5.json"
+    ],
+    "source_preservation_does_not_prove_unchanged_order_data_or_financial_completeness": true
+  },
+  "cohort": {
+    "raw_response_files": 10,
+    "valid_read_only_wrappers": 9,
+    "actual_error_wrappers": 1,
+    "distinct_tool_names": 5,
+    "raw_financial_and_team_record_payloads_committed": false,
+    "successful_transport_text_structured_parity": true,
+    "capture_metadata": {
+      "finance-party-after-courier-followup-binding": {
+        "file": "finance-party-after-courier-followup-binding.json",
+        "bytes": 5522,
+        "sha256": "24010aa2b5ac1a55ea64deebc9abce153a3642baf25aa6e7082ef0792166860c",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "finance-party-sample-after-courier": {
+        "file": "finance-party-sample-after-courier.json",
+        "bytes": 251,
+        "sha256": "796032482f53c05ce1bce4eadfd270e9fb72015c39e2689d37737c28f3025c28",
+        "isError": true,
+        "read_only": null,
+        "error": "finance_mcp_revision_changed",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "finance-status-after-courier-followup": {
+        "file": "finance-status-after-courier-followup.json",
+        "bytes": 3348,
+        "sha256": "c0eadd491ac92fd2c5ca5371b86a80eb133930cee87ffcb134fadef67f8d3381",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "finance-status-after-courier-refresh": {
+        "file": "finance-status-after-courier-refresh.json",
+        "bytes": 4606,
+        "sha256": "d248c2f150e4282c5d28a05f870b104d46d373ea801ce678915d97285cb63d8d",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "finance-status-after-courier": {
+        "file": "finance-status-after-courier.json",
+        "bytes": 3348,
+        "sha256": "6d3299c786e7e0e6cd0d81414f46370b8f73ee4a0977c127117a8cc159caab1e",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "inventory-item-sample-after-courier": {
+        "file": "inventory-item-sample-after-courier.json",
+        "bytes": 4924,
+        "sha256": "0a18ecb4b4d1e6bd7c0ac71fdb5b790b5dbf603f3b644550f1d8d1b919ea14ee",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "inventory-status-after-courier": {
+        "file": "inventory-status-after-courier.json",
+        "bytes": 2934,
+        "sha256": "6661573a34db4c3497a765c99b2fa5ecbcd6573b1e8ad65344f63e9d2b022e33",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "memory-search-current": {
+        "file": "memory-search-current.json",
+        "bytes": 1308,
+        "sha256": "0d9286100ba4fb581fae1c5abb1010015ca50a230b8fb32070facc45f4f521d5",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "team-activity-current": {
+        "file": "team-activity-current.json",
+        "bytes": 3774,
+        "sha256": "7b113a2542471a18c20b2134a6272127a782410d6aac1020ec3178c2a32d8557",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      },
+      "team-tasks-current": {
+        "file": "team-tasks-current.json",
+        "bytes": 1294,
+        "sha256": "0a3cb8d06e1d0b23389881a18af47dbc25cabfe27448232025e1f10d8364fcf5",
+        "isError": false,
+        "read_only": true,
+        "error": null,
+        "error_code": null
+      }
+    }
+  },
+  "financial_revision_transition": {
+    "opening_ready_revision": 18869,
+    "guard_rejected_old_expected_revision": true,
+    "retained_actual_error": "finance_mcp_revision_changed",
+    "next_source_revision": 18870,
+    "interim_status_valid_but_not_current": true,
+    "interim_capacity": {
+      "reason": "paged_root_bytes",
+      "actual": 200378042,
+      "limit": 33554432
+    },
+    "interim_failure_preserved_not_reclassified_as_pass": true,
+    "later_current_revision": 18870,
+    "later_snapshot_revision": 18870,
+    "later_update_state": "ready",
+    "later_capacity_failure": null,
+    "later_producer_source_sha": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "later_native_basis": "completed_canonical_native_report",
+    "later_party_rows_sampled": 1,
+    "later_party_revision_generation_producer_runtime_match_latest_status": true,
+    "all97parties_reread_on_new_release": false,
+    "financial_coverage_complete": false,
+    "source_G_does_not_certify_charge_job_or_complete_cost_proofs": true,
+    "native_update_or_report_was_not_triggered_by_any_root_MCP_read": true
+  },
+  "inventory": {
+    "saved_status_and_one_item_read_success": true,
+    "same_inventory_generation": true,
+    "inventory_and_financial_generations_are_not_interchangeable": true,
+    "full_valuation_or_available_stock_certified": false
+  },
+  "team_and_memory": {
+    "memory_records_returned": 0,
+    "memory_next_offset": null,
+    "task_records_returned": 0,
+    "tasks_next_offset": null,
+    "worker_enabled": false,
+    "team_records_returned": 0,
+    "preexisting_native_execution_records_returned": 3,
+    "causal_profit_effect_proven": false,
+    "permission_accounting_provider_changes": false,
+    "no_worker_or_schedule_or_memory_write_or_model_dispatch": true,
+    "existing_historical_native_executions_not_root_actions": true
+  },
+  "snap_source_input_review": {
+    "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "Draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2594",
+    "frozen_review_pins": {
+      "REPORT.json": "f973774b0b8503a51a280a5c6f88b28d7932fb8d2fb5f38432a5eeb6020da1fb",
+      "FROZEN-METADATA.json": "73f70dee29a6d673a63748ce955379fdb579be223097f8e5d9be389aeb3c55b8",
+      "MANIFEST.json": "3a34f1c93c1917441bb5e328afb2e0d45269aa4961085305c81286cbc7dd4454"
+    },
+    "all_manifest_rows_authenticated": 45,
+    "independent_local_cases_passed": 68,
+    "independent_local_skips": 0,
+    "original_parent_RED_cases_failed_as_expected": 3,
+    "review_verdict": "PASS_FOR_REVIEWED_BOUNDED_SOURCE_BEHAVIOR_WITH_NO_MATERIAL_FINDINGS",
+    "CI_was_not_claimed_from_local_tests": true,
+    "source_frozen_B_intent_merge_or_publish": false,
+    "source_CI_and_charge_neighbor_tests_and_independent_review_still_in_progress": true,
+    "full_independent_raw_review_archive": {
+      "path": "../SNAP-READ-SOURCE-REVIEW/independent-review.zip",
+      "bytes": 89079,
+      "sha256": "527a93e0556fc5a43866b1a7c77cb3ce35c0bedbe6d47d59ca08679210cf6c79",
+      "members": 46,
+      "all_original_manifest_rows_and_both_metadata_files_in_archive": true,
+      "CRC_and_every_member_authenticated": true,
+      "JUnit_counts_directly_reparsed_by_root": [
+        {
+          "path": "BASELINE-RED.xml",
+          "testcases": 3,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "INDEPENDENT-NATIVE-EXTRA.xml",
+          "testcases": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "INDEPENDENT.xml",
+          "testcases": 24,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "TARGET-FOCUSED.xml",
+          "testcases": 41,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "Git_JSON_canonicalization": {
+      "files": {
+        "REPORT.json": {
+          "original_raw_bytes": 29540,
+          "original_raw_sha256": "f973774b0b8503a51a280a5c6f88b28d7932fb8d2fb5f38432a5eeb6020da1fb",
+          "Git_canonical_bytes": 28902,
+          "Git_canonical_sha256": "22cb9d52844fceada4ddfad83476ae1459e8fde28c0bb65fe0ed47d88b8508d9",
+          "CRLF_to_LF_only": true,
+          "JSON_semantically_identical": true
+        },
+        "FROZEN-METADATA.json": {
+          "original_raw_bytes": 17006,
+          "original_raw_sha256": "73f70dee29a6d673a63748ce955379fdb579be223097f8e5d9be389aeb3c55b8",
+          "Git_canonical_bytes": 16578,
+          "Git_canonical_sha256": "580d26baa0602dce2f350320c8679b904cc66ba4f0f786c91fb48ae747e07866",
+          "CRLF_to_LF_only": true,
+          "JSON_semantically_identical": true
+        },
+        "MANIFEST.json": {
+          "original_raw_bytes": 7398,
+          "original_raw_sha256": "3a34f1c93c1917441bb5e328afb2e0d45269aa4961085305c81286cbc7dd4454",
+          "Git_canonical_bytes": 7166,
+          "Git_canonical_sha256": "2e49557251a1c0b04add0466d429c6b60bf0d627d25757185ed7405c9eb3fb4f",
+          "CRLF_to_LF_only": true,
+          "JSON_semantically_identical": true
+        }
+      },
+      "original_frozen_pins_refer_to_opaque_archive_members": true,
+      "canonical_JSON_copies_are_for_reading_only": "Use the original raw opaque ZIP for full MANIFEST/FROZEN byte checks; repository text normalization affects standalone copies only."
+    }
+  },
+  "prior_cohort_and_failures_preserved": {
+    "own_source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "receipt": "../POSTPUBLISH-PARTIAL-ACCEPTANCE/ROOT-RECEIPT.json",
+    "global_tool_failures_still_open": 3,
+    "never_aggregated_with_this_new_release": true
+  },
+  "production_changed_by_root": false,
+  "next_safe_action": "Finish fresh source CI and charge review; inspect final immutable source pins and reconcile R11/current Courier source on an isolated integration branch. Prepare worker configuration as a distinct later zero-paid, no-ad-write step only through native owner controls."
+}

@@ -20,7 +20,7 @@
     "financial_coverage_complete": false,
     "data_complete": false,
     "scope": "Original verify3 and inactive guard plus actual ChatGPT financial/inventory/product/order reads; partial coverage and three global campaign/dashboard failures retained.",
-    "historical_observation_only": false,
+    "historical_observation_only": true,
     "receipt": "B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json",
     "actual_valid_tool_names": 9,
     "actual_global_tool_failures": 3
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T19:33:10.267469+00:00",
+  "last_updated_utc": "2026-12-27T19:49:25.688870+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2944,14 +2944,38 @@
     ]
   },
   "financial_charge_recovery_source_fix": {
-    "state": "IN_PROGRESS_NATIVE_RED2FAIL0ERROR;LIVE_CAUSE_UNCONFIRMED",
+    "state": "WIP68_NATIVE_CHARGE_MODULE_PASS;NEIGHBORS_AND_INDEPENDENT_REVIEW_PENDING",
     "branch": "codex/amasi-native-charge-recovery-20261227",
     "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
-    "last_WIP": "2bf157c76b1ba290214723295d9b24d8cb1ee265"
+    "last_WIP": "5630c6614e63b3be41e56ee311b4924413a1cffa"
   },
   "campaign_read_capacity_source_fix": {
-    "state": "IN_PROGRESS_NATIVE_RED3FAIL0ERROR;NO_GATE_INCREASE",
+    "state": "SOURCE_FROZEN_209_LOCAL_NATIVE_PASS_PLUS_INDEPENDENT68_PASS;CI_PENDING",
     "last_WIP": "2c19b185e083420ba4cc3981cd4de5f1afa712da",
-    "base": "8454a59ea284b5be14d2029e5420b48f522bea90"
+    "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "head": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "Draft_PR": 2594,
+    "independent_review": "SNAP-READ-SOURCE-REVIEW/REPORT.json"
+  },
+  "post_courier_live_read_continuity": {
+    "document": "POSTCOURIER-READS/ROOT-RECEIPT.json",
+    "source_A": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "release_id": "rg5-c8afc93704276b3e8baddf1b0a00594808b43568f84fabc13042fb0238730d9f",
+    "production_git_merge": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "current_financial_revision": 18870,
+    "current_ready_finance_and_bounded_party_page": true,
+    "inventory_status_and_bounded_item_page": true,
+    "old_expected_revision_error_and_interim_capacity_failure_retained": true,
+    "new_release_original_guard_and_lease_not_checked_by_this_task": true,
+    "raw_payloads_in_Git": false
+  },
+  "shared_memory_live_read_acceptance": {
+    "source_A": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "read_only_tools_passed": 3,
+    "memory_records": 0,
+    "tasks": 0,
+    "worker_enabled": false,
+    "native_history_not_same_as_new_team_task_execution": true,
+    "worker_liveness_or_continuous_operation_certified": false
   }
 }

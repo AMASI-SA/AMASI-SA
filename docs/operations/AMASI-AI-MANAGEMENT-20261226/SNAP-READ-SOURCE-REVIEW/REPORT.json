@@ -1,0 +1,638 @@
+{
+  "CI_release_scope": {
+    "GitHub_native_CI_or_Linux_execution_observed": false,
+    "no_current_remote_CI_status_or_release_approval_claim": true,
+    "original_START_matches_final_source_and_tests_bytes": true,
+    "original_affected_fail_error_skip": 0,
+    "original_executor_real_local_Mongo_affected_cases": 209,
+    "original_native_runs_are_not_GitHub_CI": true,
+    "prior_three_production_acceptance_failures_not_closed_by_source_tests": true,
+    "production_weekly_tool_retest": false,
+    "source_candidate_not_B_hostB_or_publish_proof": true
+  },
+  "blocking_findings": 0,
+  "commands_and_results": {
+    "independent_commands": [
+      {
+        "cases": 3,
+        "command": [
+          "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "--import-mode=importlib",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "pytest_asyncio.plugin",
+          "--basetemp=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\BASELINE-RED-tmp\\pytest",
+          "--junitxml=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\BASELINE-RED.xml",
+          "-q",
+          "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA\\backend\\tests\\test_mezan_mcp_ads_decision_marketing.py",
+          "-k",
+          "weekly_entity_read_preserves_all_daily_facts"
+        ],
+        "cwd": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13",
+        "errors": [],
+        "execution_layer": "Independent Windows local; not native GitHub CI",
+        "exit": 1,
+        "failures": [
+          "test_snapchat_weekly_entity_read_preserves_all_daily_facts[campaign]",
+          "test_snapchat_weekly_entity_read_preserves_all_daily_facts[group]",
+          "test_snapchat_weekly_entity_read_preserves_all_daily_facts[ad]"
+        ],
+        "junit_sha256": "720ece67ea7e427091d597dd5915a7c64b911c8570c8304d4661805f76e37c12",
+        "passed": 0,
+        "phase": "BASELINE-RED",
+        "skipped": [],
+        "source_selection": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\r11_port_after_guard\\base\\backend\\mezan_mcp\\ads_decision_marketing.py",
+          "sha256": "b53da72ec978d2bf47802285dcc2d7b14c90df05dfaf0cffc9d13ee9377bb508"
+        },
+        "suite_elapsed_seconds": [
+          "6.756"
+        ]
+      },
+      {
+        "cases": 41,
+        "command": [
+          "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "--import-mode=importlib",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "pytest_asyncio.plugin",
+          "--basetemp=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\TARGET-FOCUSED-tmp\\pytest",
+          "--junitxml=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\TARGET-FOCUSED.xml",
+          "-q",
+          "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA\\backend\\tests\\test_mezan_mcp_ads_decision_marketing.py"
+        ],
+        "cwd": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13",
+        "errors": [],
+        "execution_layer": "Independent Windows local; not native GitHub CI",
+        "exit": 0,
+        "failures": [],
+        "junit_sha256": "087f7f1562318a52acf07506be1e2feece370057cfce52311e601c99530923fa",
+        "passed": 41,
+        "phase": "TARGET-FOCUSED",
+        "skipped": [],
+        "source_selection": {
+          "path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA\\backend\\mezan_mcp\\ads_decision_marketing.py",
+          "sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9"
+        },
+        "suite_elapsed_seconds": [
+          "11.227"
+        ]
+      },
+      {
+        "cases": 24,
+        "command": [
+          "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "--import-mode=importlib",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "pytest_asyncio.plugin",
+          "--basetemp=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\INDEPENDENT-tmp\\pytest",
+          "--junitxml=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\INDEPENDENT.xml",
+          "-q",
+          "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\test_independent_snap_windows.py"
+        ],
+        "cwd": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13",
+        "errors": [],
+        "execution_layer": "Independent Windows local; not native GitHub CI",
+        "exit": 0,
+        "failures": [],
+        "junit_sha256": "4fc299d70ebdefa1998de4fa9e09ec571ac35ecfed99cc8c7535dd9918cceb63",
+        "passed": 24,
+        "phase": "INDEPENDENT",
+        "skipped": [],
+        "source_selection": {
+          "path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA\\backend\\mezan_mcp\\ads_decision_marketing.py",
+          "sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9"
+        },
+        "suite_elapsed_seconds": [
+          "8.836"
+        ]
+      },
+      {
+        "cases": 3,
+        "command": [
+          "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "--import-mode=importlib",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "pytest_asyncio.plugin",
+          "--basetemp=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\INDEPENDENT-NATIVE-EXTRA-tmp\\pytest",
+          "--junitxml=D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\INDEPENDENT-NATIVE-EXTRA.xml",
+          "-q",
+          "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13\\test_transaction_snapshot.py"
+        ],
+        "cwd": "D:\\CodexTaskEvidence\\AMASI\\SNAP_READ_WINDOWS_20261227\\metadata_capture_ff_review\\01-source-5fc13",
+        "errors": [],
+        "execution_layer": "Independent Windows local; not native GitHub CI",
+        "exit": 0,
+        "failures": [],
+        "junit_sha256": "2625786d6065002c4b53662a4a7e6f72b864023a043a036df6a7686a9091b52c",
+        "passed": 3,
+        "phase": "INDEPENDENT-NATIVE-EXTRA",
+        "skipped": [],
+        "source_selection": {
+          "path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA\\backend\\mezan_mcp\\ads_decision_marketing.py",
+          "sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9"
+        },
+        "suite_elapsed_seconds": [
+          "6.537"
+        ]
+      }
+    ],
+    "independent_expected_RED_failures": 3,
+    "independent_green_case_executions": 68,
+    "not_added_to_overlapping_original_executor209": true,
+    "orchestrator_exit_codes": {
+      "RUN_NATIVE_EXTRA.py": 0,
+      "RUN_REVIEW.py": 0
+    },
+    "static_commands": [
+      {
+        "command": "git --no-optional-locks status --porcelain=v1",
+        "exit": 0,
+        "result": "clean before/after"
+      },
+      {
+        "command": "git show --no-patch --format=%H%n%T%n%P 5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+        "exit": 0,
+        "result": "A/tree/sole parent exact"
+      },
+      {
+        "artifact": "SOURCE.diff",
+        "command": "git diff --binary 8454a59ea284b5be14d2029e5420b48f522bea90 5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6 -- backend/mezan_mcp/ads_decision_marketing.py backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "exit": 0
+      },
+      {
+        "artifact": "SOURCE-AND-EXECUTOR-EVIDENCE.json",
+        "command": "git ls-tree -rz A/P; read-only AST and baseline ZIP CRC/manifest checks",
+        "exit": 0
+      }
+    ]
+  },
+  "completed_at_utc": "2026-12-27T19:46:10.533447+00:00",
+  "confidence": "High for scoped source behavior; production/native GitHub CI readiness unassessed",
+  "engineering_quality_verdict": "PASS within stated scope",
+  "execution_environment": {
+    "CPU_count": 22,
+    "C_dependency_installations": 0,
+    "D_only_temp_cache_database_and_new_tests": true,
+    "Mongo_version": {
+      "allocator": "tcmalloc-gperf",
+      "environment": {
+        "distarch": "x86_64",
+        "distmod": "windows",
+        "target_arch": "x86_64"
+      },
+      "gitVersion": "b60fc6875b5fb4b63cc0dbbd8dda0d6d6277921a",
+      "modules": [],
+      "version": "8.0.12"
+    },
+    "OS": "nt",
+    "dependency_versions_changed": false,
+    "explicit_pytest_plugin": "pytest_asyncio.plugin",
+    "packages": {
+      "fastapi": "0.110.1",
+      "motor": "3.7.1",
+      "pymongo": "4.20.3",
+      "pytest": "9.0.3",
+      "pytest-asyncio": "1.5.0"
+    },
+    "pytest_plugin_autoload": false,
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+  },
+  "findings": [],
+  "native_isolation": {
+    "C_installs_or_shared_server_config_changes": 0,
+    "UUID_test_databases_dropped": true,
+    "both_own_servers_closed_exit0": true,
+    "own_D_server_storage_excluded_from_artifact_manifest": true,
+    "references": [
+      "OWNED-MONGO.json",
+      "OWNED-MONGO-EXTRA.json"
+    ],
+    "two_own_loopback_replica_instances": true
+  },
+  "requirement_matrix": [
+    {
+      "evidence": [
+        "BASELINE-RED:3 expected failures",
+        "TARGET-FOCUSED:weekly3 levels+native5040",
+        "INDEPENDENT:two native accounts"
+      ],
+      "id": "R01",
+      "limits": "Per-day5000 and shared limits remain; no unbounded-capacity claim.",
+      "observable": "5040 facts survive7 windows at3 hierarchy levels; native2-account read preserves5712 owner facts.",
+      "requirement": "Read a week above5000 facts without dropping or repeating records within retained bounds.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "ads_decision_read.py:148-167",
+        "ads_decision_sources.py:150-169",
+        "TARGET-FOCUSED:session binding and snapshot native tests",
+        "INDEPENDENT-NATIVE-EXTRA:transaction writer interleave"
+      ],
+      "id": "R02",
+      "limits": "Private single-node replica set, not production topology/load.",
+      "observable": "Same session used throughout; production-style snapshot transaction returns5712 old facts despite independent writer changing4896 later facts.",
+      "requirement": "Owner-bound snapshot remains consistent across windows and accounts.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "ads_decision_read.py:78-91",
+        "ads_decision_marketing.py:518-551",
+        "TARGET-FOCUSED:3 cutoffs+BSON-UTC regression",
+        "INDEPENDENT:4 year/month/partial/empty reference cases"
+      ],
+      "id": "R03",
+      "limits": "UTC/Asia-Riyadh as requested; no other timezone behavior claim.",
+      "observable": "21UTC Riyadh midnight preserved; boundaries neither repeat nor omit; flat randomized multiset matches; empty/future intervals issue no performance reads.",
+      "requirement": "Half-open UTC windows respect Riyadh dates and min(now,end).",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "ads_decision_marketing.py:520-540",
+        "TARGET-FOCUSED:3-level filter test",
+        "INDEPENDENT:native tenant and two-account checks",
+        "Unchanged projections/AST"
+      ],
+      "id": "R04",
+      "limits": "No real credentials/provider calls.",
+      "observable": "Fixed filters carried to every query; other owner/account/window/impression facts excluded; scopes denied before reads; account keys remain separate.",
+      "requirement": "Retain platform/account/tenant/hierarchy/attribution filters and denied scopes.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "ads_decision_marketing.py:112-117",
+        "TARGET-FOCUSED:exact capacity/overflow",
+        "INDEPENDENT-NATIVE-EXTRA:native exact/day overflow"
+      ],
+      "id": "R05",
+      "limits": "Dense single-day overflow intentionally remains unsupported.",
+      "observable": "Native5000 first-day facts plus1 next-day fact survive;5001st first-day fact raises ads_decision_source_scope_too_large without a returned partial result.",
+      "requirement": "Exact daily capacity works; daily overflow fails closed.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "ads_decision_sources.py:13-16,38-48,62-87,114-131",
+        "TARGET-FOCUSED:rows/bytes/time cases",
+        "INDEPENDENT:native global-row cap",
+        "INDEPENDENT-NATIVE-EXTRA:native shared BSON budget"
+      ],
+      "id": "R06",
+      "limits": "Forced deadline expiry uses deterministic simulated clock; no production latency guarantee.",
+      "observable": "20000 rows/16MiB/15s unchanged; native20160 facts across2 accounts hit global cap; padded second day hits shared BSON byte cap; deadline object stays shared.",
+      "requirement": "Do not reset global row/byte/deadline guards per day or account.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "INDEPENDENT:18 public equivalence cases",
+        "TARGET-FOCUSED:3 boundary fault cases",
+        "ads_decision_marketing.py:584-625 unchanged",
+        "All non-_performance AST statements unchanged"
+      ],
+      "id": "R07",
+      "limits": "Synthetic equivalence does not certify actual financial truth or provider completeness.",
+      "observable": "18 public-output parent comparisons cover3 levels times6 healthy/fault scenarios; boundary duplicate/missing/partial coverage keep spend unknown and scaling disabled.",
+      "requirement": "Preserve attribution, unknowns, coverage and duplicate detection.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "source diff",
+        "TARGET-FOCUSED:source input equality",
+        "INDEPENDENT:native source count unchanged"
+      ],
+      "id": "R08",
+      "limits": "Test interleaving writers target only reviewer-owned UUID databases.",
+      "observable": "Same DecisionDatabase and projections retained; tests preserve deep-copied inputs; native total5749 owner/foreign facts unchanged by reads.",
+      "requirement": "Use existing projected owner-bound engine without modifying saved source facts.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "BASELINE-RED START/XML",
+        "TARGET-FOCUSED XML",
+        "INDEPENDENT24 XML",
+        "INDEPENDENT-NATIVE-EXTRA3 XML",
+        "SOURCE-AND-EXECUTOR-EVIDENCE.json"
+      ],
+      "id": "R09",
+      "limits": "Executor209 overlaps existing tests and is not added as unique coverage.",
+      "observable": "Exact parent fails3 final weekly tests for cap; target41/41 and independently authored27/27 pass, zero skips; baseline ZIP CRC/all10 member hashes verified.",
+      "requirement": "Independently validate new tests and RED sensitivity.",
+      "result": "PASS"
+    },
+    {
+      "evidence": [
+        "SOURCE-AND-EXECUTOR-EVIDENCE.json",
+        "RUN-RESULT.json",
+        "EXTRA-RUN-RESULT.json",
+        "OWNED-MONGO references and closure receipts"
+      ],
+      "id": "R10",
+      "limits": "No merge/deploy/lease/intent/B/nativeHostB approval.",
+      "observable": "A/tree/sole parent and2 changed paths rederived;7677 other records and intent unchanged; checkout stays clean; ownD services closed; shared27509 unused.",
+      "requirement": "Preserve frozen source and unrelated work; no production actions.",
+      "result": "PASS"
+    }
+  ],
+  "residual_gaps": [
+    "Windows CPython3.13.15 with isolated real Mongo; no Linux/native GitHub CI run or live production verification claimed.",
+    "No production topology/load/latency or provider completeness proof; retained caps still reject larger requests.",
+    "Full financial truth, global spend-cap enforcement and write authority are outside this bounded read fix.",
+    "No material scoped source defect found; exact source-native CI and release preparation remain parent workflow."
+  ],
+  "retained_limits": {
+    "all_accounts_orders_providers_comparison_reads_share_budget": true,
+    "daily_and_global_overflow_fail_closed": true,
+    "equal_parent": true,
+    "maximum_window_hours": 24,
+    "no_silent_skip_offset_or_truncation": true,
+    "overflow_probe_rows": 5001,
+    "per_account_per_disjoint_day_source_rows": 5000,
+    "shared_projected_BSON_bytes": 16777216,
+    "shared_rows": 20000,
+    "shared_seconds": 15
+  },
+  "reviewer": "metadata_capture_ff",
+  "reviewer_operational_notes": [
+    {
+      "detail": "Absent guessed ads_decision.py/financial_analysis.py paths corrected with rg to ads_decision_read.py; no test failure or source mutation.",
+      "kind": "Read-only discovery"
+    },
+    {
+      "detail": "After green focused checks, three additional native cases exercised production transaction style, exact daily cap and BSON budget. Existing green phases were not repeated.",
+      "kind": "Additional distinct checks"
+    },
+    {
+      "detail": "First finalizer expected ModuleNotFoundError, but original XML records ImportError/cannot import named verifier from scripts. Corrected classification before any REPORT/MANIFEST creation. Incident receipt retained; no test/source rerun or edit.",
+      "kind": "Metadata-finalizer assertion correction"
+    }
+  ],
+  "schema": "amasi-independent-snapchat-window-source-verification-v1",
+  "scope_and_authority": {
+    "Git_mutations": 0,
+    "checkout_source_tests_config_lockfiles_modified_by_reviewer": 0,
+    "financial_advertising_writes": 0,
+    "immutable_source_A": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "merge_publish_lease_intent_actions": 0,
+    "new_repository_parameterized_cases": 19,
+    "new_repository_test_definitions": 9,
+    "new_review_scripts_tests_temp_databases_on_D_only": true,
+    "production_UI_API_provider_calls": 0,
+    "read_only_checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-read-daily-windows-20261227\\AMASI-SA",
+    "shared_Mongo27509_used_by_reviewer": false,
+    "sole_parent": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "source_changed_function": "_performance"
+  },
+  "source_identity": {
+    "all_non_performance_AST_statements_identical": true,
+    "all_old_test_and_helper_definitions_unchanged": true,
+    "baseline_archive": {
+      "CRC_valid": true,
+      "all_manifest_files_verified": 10,
+      "bytes": 27478,
+      "members": 11,
+      "sha256": "142aedadc35ea93aa5fbcfef35c34520806fcc2a8aadf25eea540e7b670cfe98",
+      "source_is_parent": true,
+      "weekly_RED_test_AST_is_final_test": true
+    },
+    "changed_paths": [
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    ],
+    "current_HEAD": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "new_test_definitions": [
+      "test_snapchat_weekly_entity_read_preserves_all_daily_facts",
+      "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+      "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+      "test_snapchat_windows_are_half_open_and_stop_at_now_or_end",
+      "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution",
+      "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates",
+      "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+      "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline",
+      "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows"
+    ],
+    "original_executor_runs": [
+      {
+        "cases": 3,
+        "error_nodes": 0,
+        "execution_layer": "Executor Windows local tests; not GitHub CI",
+        "exit": 1,
+        "failure_nodes": 3,
+        "junit_sha256": "67b7f79150bc1a9ae6b48b86f8cbbd10f075257e1f3887b6f2ae42acdfa0cf14",
+        "new_test_nodes": 3,
+        "phase": "BASELINE-01",
+        "result_sha256": "3b02dfc43248aea5badbdb73b3ef481e20e9e34c850a0bd31c4650de684d2a5f",
+        "skip_nodes": 0,
+        "source_sha256": "b53da72ec978d2bf47802285dcc2d7b14c90df05dfaf0cffc9d13ee9377bb508",
+        "stdout_stderr_hashes_match": true,
+        "tests_sha256": "4398f977c9c0b4899480ae34e854c172adfbe20da6ef5fd1b3217a7068e071cc"
+      },
+      {
+        "cases": 41,
+        "error_nodes": 0,
+        "execution_layer": "Executor Windows local tests; not GitHub CI",
+        "exit": 0,
+        "failure_nodes": 0,
+        "junit_sha256": "6c327e334ff0609090ae9af18d054113da3347ef37b948f73119499ad20c6723",
+        "new_test_nodes": 19,
+        "phase": "FOCUSED-02",
+        "result_sha256": "e7864b35945bd352ba6ca095933c2f1ed6e087379e1a1b9de886a4cec3740ade",
+        "skip_nodes": 3,
+        "source_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9",
+        "stdout_stderr_hashes_match": true,
+        "tests_sha256": "771367bb95a2f28d8ad4899b39163ad1dd004cefc5e76211eb557984b18f8616"
+      },
+      {
+        "cases": 41,
+        "error_nodes": 0,
+        "execution_layer": "Executor Windows local tests; not GitHub CI",
+        "exit": 1,
+        "failure_nodes": 1,
+        "junit_sha256": "1280735d9d68972b559a63be109c4bf8793430d3618d9feaf13baf9bc0b8d44d",
+        "new_test_nodes": 19,
+        "phase": "NATIVE-FOCUSED-01",
+        "result_sha256": "5c585715d8fd6351a2eb5a2da63ff344650e37ce794ab76665c9517a78fa22c0",
+        "skip_nodes": 0,
+        "source_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9",
+        "stdout_stderr_hashes_match": true,
+        "tests_sha256": "771367bb95a2f28d8ad4899b39163ad1dd004cefc5e76211eb557984b18f8616"
+      },
+      {
+        "cases": 1,
+        "error_nodes": 0,
+        "execution_layer": "Executor Windows local tests; not GitHub CI",
+        "exit": 0,
+        "failure_nodes": 0,
+        "junit_sha256": "52f48e74e78235572d0379b21549de4a37b8642c2166a92837cac99ad4bd6f33",
+        "new_test_nodes": 1,
+        "phase": "NATIVE-FOCUSED-02",
+        "result_sha256": "6c8422c0118b060efb8de3dda9e6341fd4c835ec3ba5f78783196e1bd1a243cf",
+        "skip_nodes": 0,
+        "source_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9",
+        "stdout_stderr_hashes_match": true,
+        "tests_sha256": "15b79b9f9b91d40bf3b50b4be017018cd8841ea74166b747c30706c3c7e6ff70"
+      },
+      {
+        "cases": 1,
+        "error_nodes": 1,
+        "execution_layer": "Executor Windows local tests; not GitHub CI",
+        "exit": 2,
+        "failure_nodes": 0,
+        "junit_sha256": "8783926cf7886f859180acbf1dda106af59580b9d1e5f464ebff18439e0e9e0c",
+        "new_test_nodes": 0,
+        "phase": "NATIVE-AFFECTED-01",
+        "result_sha256": "864acf175867c00b5a7d79ac8aea03f80f554c55fc172d0562f850ac60d78c47",
+        "skip_nodes": 0,
+        "source_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9",
+        "stdout_stderr_hashes_match": true,
+        "tests_sha256": "15b79b9f9b91d40bf3b50b4be017018cd8841ea74166b747c30706c3c7e6ff70"
+      },
+      {
+        "cases": 209,
+        "error_nodes": 0,
+        "execution_layer": "Executor Windows local tests; not GitHub CI",
+        "exit": 0,
+        "failure_nodes": 0,
+        "junit_sha256": "2ecdf964ce2ae388213345fedff650fe7af150833f059600de41d6065ae8fc13",
+        "new_test_nodes": 19,
+        "phase": "NATIVE-AFFECTED-02",
+        "result_sha256": "d46feb55031d2938cb3bb0ee9400676e571526d469f56924143a5228dc7c4cca",
+        "skip_nodes": 0,
+        "source_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9",
+        "stdout_stderr_hashes_match": true,
+        "tests_sha256": "15b79b9f9b91d40bf3b50b4be017018cd8841ea74166b747c30706c3c7e6ff70"
+      }
+    ],
+    "other_records_identical": 7677,
+    "release_intent_unchanged": true,
+    "sole_parent": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "source_A": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+    "target_LF_source_sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+    "target_LF_tests_sha256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4",
+    "tracked_records_target": 7679,
+    "tree": "1773890746184be0de72d963d9684d0bfba31922",
+    "working_source_sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9",
+    "working_status_clean": true,
+    "working_tests_sha256": "15b79b9f9b91d40bf3b50b4be017018cd8841ea74166b747c30706c3c7e6ff70"
+  },
+  "specification_verdict": "PASS within unchanged retained bounds",
+  "test_quality_and_RED": {
+    "41_target_cases_have_zero_skips": true,
+    "authored_case_breakdown": {
+      "flat_half_open_reference": 4,
+      "native_transaction_day_cap_BSON_budget": 3,
+      "native_two_accounts_and_global_row_cap": 2,
+      "public_parent_equivalence": 18
+    },
+    "expected_RED_error": "ads_decision_source_scope_too_large",
+    "extra_flat_multiset_oracle_does_not_reimplement_partition_loop": true,
+    "independent_parent_rerun_expected_failures": 3,
+    "independently_authored_cases": 27,
+    "new_repository_tests": [
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_weekly_entity_read_preserves_all_daily_facts",
+        "line": 424,
+        "parameterized_cases": 3,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+        "line": 448,
+        "parameterized_cases": 1,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+        "line": 458,
+        "parameterized_cases": 1,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end",
+        "line": 471,
+        "parameterized_cases": 3,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution",
+        "line": 494,
+        "parameterized_cases": 3,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates",
+        "line": 517,
+        "parameterized_cases": 3,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+        "line": 572,
+        "parameterized_cases": 1,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline",
+        "line": 587,
+        "parameterized_cases": 3,
+        "real_storage_case": false
+      },
+      {
+        "all_cases_passed": true,
+        "definition": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+        "line": 611,
+        "parameterized_cases": 1,
+        "real_storage_case": true
+      }
+    ],
+    "old_tests_and_helpers_AST_unchanged": true,
+    "original_failures_preserved": {
+      "FOCUSED-02": "Original38 pass+3skip preserved; not relabelled zero skips.",
+      "NATIVE-AFFECTED-01": "Original collection-error XML is ImportError cannot import verify_mezan_mcp_gateway from scripts. Root dependency subsequently exported immutable onD; no implementation fix.",
+      "NATIVE-FOCUSED-01": "Original XML confirms duplicate key11000 before reader execution in new native fixture. Source implementation hash same; final tests fix foreign fixture copying. Final native1 case and original affected209 pass."
+    },
+    "parent_source_byte_identity_verified": true,
+    "shape_assertions_not_only_oracle": true,
+    "weekly_oracle": "30 entities*24 hours*7 days=5040,168 per entity,720 per day; independent arithmetic.",
+    "working_CRLF_normalizes_to_Git_A": true
+  },
+  "verdict": "PASS_FOR_REVIEWED_BOUNDED_SOURCE_BEHAVIOR_WITH_NO_MATERIAL_FINDINGS"
+}
