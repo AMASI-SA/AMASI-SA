@@ -7,6 +7,7 @@ import time
 from threading import Lock
 from uuid import uuid4
 
+import httpx
 from motor.motor_asyncio import AsyncIOMotorClient
 from fastapi import HTTPException
 from pymongo import monitoring
@@ -22,6 +23,7 @@ from mezan_mcp.ads_decision_sources import DecisionDatabase
 from mezan_mcp.gateway import _validate_tool_arguments
 from mezan_mcp.security import Principal
 from tests.test_google_ads_management import mongo_uri
+from tests.test_mezan_mcp_finance_read import h
 
 OWNER = "budget-capacity-owner"
 AID = "synthetic-account"
@@ -234,6 +236,42 @@ async def test_native_decision_and_executive_renderers_keep_catalogue_gap_json(d
     assert result["paid_model_calls"] is False and result["unknown_is_zero"] is False
     json.dumps(decision, allow_nan=False)
     assert len(json.dumps(result, allow_nan=False).encode()) <= 512 * 1024
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("platform", ["meta", "snapchat"])
+async def test_original_http_harness_keeps_three_public_tools_read_only(h, platform):
+    # Keep the original harness's synthetic OAuth/release boundary as-is.
+    # This test adds no predicate, route, financial-reader or catalogue stubs.
+    owner = h.identity.tenant_id
+    stamp = datetime.now(timezone.utc)
+    day = stamp.astimezone(marketing.RIYADH).date().isoformat()
+    await h.db[marketing.ACCOUNTS].insert_one({"user_id": owner, "provider": platform + "_ads",
+        "external_account_id": AID, "ad_account_id": AID, "mezan_integration_account_id": "native-account",
+        "connection_provenance": "api_connection", "connection_status": "connected", "mezan_selected": True,
+        "currency": "SAR", "timezone": "Asia/Riyadh"})
+    name = marketing.META_CAMPAIGNS if platform == "meta" else marketing.SNAP_ENTITIES
+    catalogue = [native_row(platform, index, owner=owner) for index in range(501)]
+    for row in catalogue:
+        row["observed_at"] = stamp.isoformat()
+        row.update({"date": day} if platform == "meta" else {"updated_at": stamp.isoformat()})
+    await h.db[name].insert_many(catalogue)
+    before = await documents(h.db)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as client:
+        for tool in ("mezan_ads_budget_monitor", "mezan_ads_decision_dashboard", "mezan_ai_executive_dashboard"):
+            response = await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"}, json={
+                "jsonrpc": "2.0", "id": tool, "method": "tools/call", "params": {"name": tool, "arguments": {}}})
+            wire = response.json()
+            assert response.status_code == 200 and wire["result"]["isError"] is False, wire
+            payload = wire["result"]["structuredContent"]
+            budget = payload if tool == "mezan_ads_budget_monitor" else payload["budget"]
+            assert budget["budgets"]["complete"] is False and len(budget["budgets"]["items"]) == 100
+            assert any(gap["reason"] == "saved_budget_catalogue_capacity" for gap in budget["budgets"]["gaps"])
+            assert budget["total_spend_sar"] is None and budget["remaining_sar"] is None
+            assert budget["unknown_is_zero"] is False and budget["automatic_spend_enforcement"] is False
+            assert payload["read_only"] is True and payload["read_budget"]["maximum_bytes"] == 16 * 1024 * 1024
+            assert "private@example.test" not in json.dumps(payload, allow_nan=False)
+    assert await documents(h.db) == before
 
 
 @pytest.mark.asyncio
