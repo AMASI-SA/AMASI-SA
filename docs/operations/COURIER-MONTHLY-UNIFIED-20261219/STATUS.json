@@ -866,6 +866,36 @@
         "revised_cloud_execution_started": false,
         "guard_unchanged": true,
         "frozen_pair_unchanged": true
+      },
+      "publication_cloud_update": {
+        "observed_at_utc": "2026-12-27T19:09:44.349385+00:00",
+        "baseline_at_utc": "2026-12-27T19:07:03.570519+00:00",
+        "baseline_dir": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01",
+        "baseline_sha256": "70313a190e72defc38f0a41b7a3b18ffee7bd0967f611fb9b8ffcc688de38fcf",
+        "archive_sha256": "3f057e14fe802c87e8d795a631fbca10177a369fe7591042138dcd9ee57cec61",
+        "archive_bytes": 144791804,
+        "files_and_links": 74191,
+        "env_originals": 2,
+        "original_files_rechecked": true,
+        "archive_members_verified": true,
+        "baseline_head": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "fresh_guard_before_ff_active": false,
+        "deployment_head": "8454a59ea284b5be14d2029e5420b48f522bea90",
+        "fresh_origin_matched": true,
+        "fast_forward_only": true,
+        "tracked_clean": true,
+        "merge_ci_success": [
+          52155803174,
+          52155803250,
+          52155803207
+        ],
+        "cloud_source_updated": true,
+        "env_changed": false,
+        "lease_created": false,
+        "live_publication_started": false,
+        "live_publication_verified": false,
+        "metadata_privacy": "Raw archive/env/full manifest remain private; counts/hashes only in Git.",
+        "terminal_note": "Own original shell closed while selecting clipped label after helper had completed its verified manifest. Receipt recovered from disk, helper no longer running; use remaining own Terminal3. No guard/lease was interrupted."
       }
     }
   },

@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "MERGED: exact reviewed pair on Production branch; live publication not started.",
+  "state": "MERGED/CLOUD_UPDATED: private originals verified, exact M8454/trackedclean; actual configured rehearsal next.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -33,7 +33,7 @@
   "lease_created": false,
   "deploy_state": "GitHub merge M8454 is tree-equivalent to reviewed B; cloud still J3ade. Inactive official status returned naturally/exit0. File preservation and actual configured rehearsal next, no lease/publish yet.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Fresh official inactive status; fetch only the reviewed metadata helper, verify exact bytes, exclusive private compressed file preservation at observed J3ade. Then fresh production fetch and exact fast-forward M8454, actual configured adapter rehearsal, prepare/prepublish/one publish/official verify3/statusfalse. No financial writes or backfill.",
+  "next_safe_action": "Fresh inactive status, actual configured frontend yarn build adapter using reviewed origin. Save full private log/exit/hash; verify reviewed package before own prepare, fresh prepublish, one publish, full official verify3/statusfalse. No financial or backfill writes.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -395,5 +395,35 @@
     "revised_cloud_execution_started": false,
     "guard_unchanged": true,
     "frozen_pair_unchanged": true
+  },
+  "publication_cloud_update": {
+    "observed_at_utc": "2026-12-27T19:09:44.349385+00:00",
+    "baseline_at_utc": "2026-12-27T19:07:03.570519+00:00",
+    "baseline_dir": "/app/.release-preserved/courier-created-at-2592-originals-20261227-01",
+    "baseline_sha256": "70313a190e72defc38f0a41b7a3b18ffee7bd0967f611fb9b8ffcc688de38fcf",
+    "archive_sha256": "3f057e14fe802c87e8d795a631fbca10177a369fe7591042138dcd9ee57cec61",
+    "archive_bytes": 144791804,
+    "files_and_links": 74191,
+    "env_originals": 2,
+    "original_files_rechecked": true,
+    "archive_members_verified": true,
+    "baseline_head": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "fresh_guard_before_ff_active": false,
+    "deployment_head": "8454a59ea284b5be14d2029e5420b48f522bea90",
+    "fresh_origin_matched": true,
+    "fast_forward_only": true,
+    "tracked_clean": true,
+    "merge_ci_success": [
+      52155803174,
+      52155803250,
+      52155803207
+    ],
+    "cloud_source_updated": true,
+    "env_changed": false,
+    "lease_created": false,
+    "live_publication_started": false,
+    "live_publication_verified": false,
+    "metadata_privacy": "Raw archive/env/full manifest remain private; counts/hashes only in Git.",
+    "terminal_note": "Own original shell closed while selecting clipped label after helper had completed its verified manifest. Receipt recovered from disk, helper no longer running; use remaining own Terminal3. No guard/lease was interrupted."
   }
 }
