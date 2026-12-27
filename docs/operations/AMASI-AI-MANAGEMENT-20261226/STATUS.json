@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "OWN_LEASE_CLOSED;B70801D_PUSHED_ORIGINAL18WORKFLOWS_RUNNING;R5_C818_PUSHED_INDEPENDENT_COMPONENT;FINANCE_READY_PARTIAL",
+  "status": "OWN_LEASE_CLOSED;B708_ORIGINAL_CI36SUCCESS4SKIP2RUNNING;R5_PUSHED;R6_INDEPENDENT_DESIGN_WIP",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -138,10 +138,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep A=c311 and B=70801d frozen. Follow all18 original B workflows and actual Host20/24 reviewed=true clean-clone package/identity/JSON-route rehearsals, using new B evidence only. Review original XML/logs/skips/artifacts and fresh production refs before final release acceptance. No source edits, rerun/dispatch/waivers, lease, production merge or publication now. R5 WIP c818 is independently tested/pushed separately and must not be merged into frozen B. Code read-disabled native gate remains a separate unresolved exact financial generation/job proof; do not bypass it.",
+  "next_safe_action": "Follow last2 original B gates without timeout/rerun/waiver. Bind all frozen B reports and actual Host20/24 proof, then fresh origin reconciliation and final exact release review; no lease or production merge/publication now. Independently implement/review R6 within2 owned files, preserving source A/B. R5c818 remains a separate reviewed WIP. Current Code native read-disabled gate remains respected; exact financial export/job proof still not established.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "cb2bb37e1a0908e04862b01584c7461119bbe74b",
+  "last_remote_checkpoint": "20f312098621a271251f3d010473e3fd3adbb043",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -301,7 +301,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_C311_ALL_ORIGINAL_GATES_PASS_CANDIDATE_ACCEPTED;EXACT_INTENT_B70801D_NATIVE_GIT_PASS_PUSHED;NO_NEW_LEASE_OR_PUBLICATION",
+  "current_checkpoint": "EXACT_B708_PUSHED_HOST20_24_ACTUAL_REHEARSALS_AND_CODEQL_PASS;OPERATIONAL_AND_ELIGIBILITY_FINAL_GATES_RUNNING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2116,7 +2116,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T02:08:31.999758+00:00",
+  "last_updated_utc": "2026-12-27T02:16:57.576438+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2375,18 +2375,46 @@
     "native_Git_verification": "PASS",
     "pushed": true,
     "original_B_CI": {
-      "in_progress": 18,
-      "skipped": 3,
-      "success": 17
+      "skipped": 4,
+      "success": 36,
+      "in_progress": 2
     },
-    "CI_asof": "2026-12-27T02:07:26.951714+00:00",
+    "CI_asof": "2026-12-27T02:15:02.733660+00:00",
     "CI_complete": false,
-    "new_lease_or_publication": false
+    "new_lease_or_publication": false,
+    "CI_document": "B708-ORIGINAL-CI-PROGRESS.json",
+    "actual_Host20_24_rehearsals": "PASS;original_new_B_artifacts",
+    "CodeQL": "SUCCESS"
   },
   "current_blockers": [
-    "Original B CI including actual Node20/24 clean-clone release proof still running",
+    "Only original B Operational Backend and StockEligibility remain running; actual Host20/24 and CodeQL succeeded. All final checks/reports/fresh refs still required.",
     "Separately authorized exact production merge/publish remains required after final concrete review; no new lease now",
     "Exact native financial generation/export/job binding unconfirmed because Code read flags stop before DB, while production financial model remains ready/partial",
     "Actual global provider spending cap, continuous write authorization, full cost/physical inventory proof remain unqualified; do not enable or invent evidence"
-  ]
+  ],
+  "R6_current_independent_work": {
+    "document": "R6-FINANCE-PROVENANCE-WIP.json",
+    "recorded_utc": "2026-12-27T02:16:57.576438+00:00",
+    "state": "DESIGN_AUTHORIZED_INDEPENDENT_WIP;NO_IMPLEMENTATION_OR_TEST_PASS_CLAIM_YET",
+    "branch": "codex/amasi-ai-finance-provenance-20261227",
+    "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-finance-provenance-20261227\\AMASI-SA",
+    "base": "c311279b6ee93d13378e6caced17773065791c3c",
+    "writer": "accounting_map",
+    "independent_reviewer": "shared_memory",
+    "owned_files": [
+      "backend/operational_finance_read_model.py",
+      "backend/tests/test_operational_finance_native_export.py"
+    ],
+    "problem": "Native financial export stores generation/basis and producer SHA in the ready model, but public balances status does not expose generation/basis. Code metadata probe is correctly blocked by native flags, while production balances tool works. Static review also found ordinary snapshot replacement does not clear earlier native generation/basis tags.",
+    "authorized_contract": "Expose small typed/null recorded metadata through existing balances read and its original same find_one projection; no new query/endpoint/scope/flags. Attribute native metadata only with current revision and matching producer SHA/RG5; missing/malformed/stale stays unknown and does not break balances. G alone never proves canonical charge/job linkage or financial completeness. After native RED, clear stale native tags only when the ordinary builder successfully replaces its snapshot; failed/lost claim preserves prior ready snapshot and provenance.",
+    "forbidden_scope": [
+      "No native exporter/accounting source change",
+      "No arbitrary DB/probe query or authorization bypass",
+      "No new ledger/index/service/heartbeat",
+      "No frozen A/B change",
+      "No /app/lease/production/provider/financial/paid write"
+    ],
+    "verification_required": "Original native HTTP/Mongo RED then GREEN, original neighboring tests by risk, frozen hashes and independent review/original case before commit. No test totals or runtime fixes accepted yet.",
+    "next": "Complete minimal RED/GREEN component and review in independent worktree. Preserve WIP remotely after verification; do not merge into frozen B."
+  }
 }

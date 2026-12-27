@@ -1,0 +1,77 @@
+{
+  "recorded_utc": "2026-12-27T02:16:57.576438+00:00",
+  "deployment_B": "70801dca017be2d2a0582b87ac0396add8412a50",
+  "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+  "CI_asof": "2026-12-27T02:15:02.733660+00:00",
+  "counts": {
+    "skipped": 4,
+    "success": 36,
+    "in_progress": 2
+  },
+  "check_count": 42,
+  "all18_original_workflows_attempt1": true,
+  "remaining": [
+    {
+      "id": 160912724271,
+      "name": "Operational Balance Backend",
+      "status": "in_progress",
+      "conclusion": null,
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52042022055/job/160912724271",
+      "started_at": "2026-12-27T02:06:07Z",
+      "completed_at": null
+    },
+    {
+      "id": 160912724008,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "status": "in_progress",
+      "conclusion": null,
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52042021940/job/160912724008",
+      "started_at": "2026-12-27T02:05:45Z",
+      "completed_at": null
+    }
+  ],
+  "CodeQL": {
+    "id": 52042021935,
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 160912722797,
+        "name": "CodeQL (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T02:05:44Z",
+        "completed_at": "2026-12-27T02:12:18Z"
+      },
+      {
+        "id": 160912723085,
+        "name": "CodeQL (javascript-typescript)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T02:05:44Z",
+        "completed_at": "2026-12-27T02:07:48Z"
+      }
+    ]
+  },
+  "CodeQL_qualification": "Original final workflow and both language jobs succeeded; intermediate aggregate neutral warning while Python configuration was pending resolved to success. No zero-vulnerability claim.",
+  "root_snapshot": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\root\\20261227T021450Z\\SUMMARY.json",
+    "sha256": "b84dc4be54bb5c04ce41e1b3b25b7e80e8d2b6ffd01bc402766c7e2c64d7aea8"
+  },
+  "frozen_accounting_report": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\accounting_map\\REPORT.json",
+    "sha256": "27a552fe72f0417bcb6bfcba28524f459970ea5d2b222c603b33d58f98ad82a4",
+    "bytes": 5521
+  },
+  "frozen_readiness_AMASI_security_report": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\shared_memory\\REPORT.json",
+    "sha256": "2b4a2f88517bddbf4427071edf5be74e691a5fef619a430e582fa0918e713a2d",
+    "bytes": 22942
+  },
+  "actual_Host20_and24": "Both original expanded jobs SUCCESS: clean clones, no inherited generated inputs, Gitless adapter, isolated packages and exact JSON MIME runtime proof; native retained tar/JSON binds original intent47956/sourcec311/rg5-304d. Not a compatibility-test substitute.",
+  "AMASI_contracts": "1126 actual B cases,0F/E/S; RSS0/1000 executed",
+  "original_skips_and_deselections": "4 conditional checks so far;32 native fixture skips and original offline persistence-group deselection qualified in frozen B reports. No blanket zero-skips claim.",
+  "all_B_acceptance": "PENDING last2 gates and final fresh production reconciliation",
+  "new_lease_production_merge_or_publication": false
+}

@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-27T02:16:57.576438+00:00",
+  "state": "DESIGN_AUTHORIZED_INDEPENDENT_WIP;NO_IMPLEMENTATION_OR_TEST_PASS_CLAIM_YET",
+  "branch": "codex/amasi-ai-finance-provenance-20261227",
+  "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-finance-provenance-20261227\\AMASI-SA",
+  "base": "c311279b6ee93d13378e6caced17773065791c3c",
+  "writer": "accounting_map",
+  "independent_reviewer": "shared_memory",
+  "owned_files": [
+    "backend/operational_finance_read_model.py",
+    "backend/tests/test_operational_finance_native_export.py"
+  ],
+  "problem": "Native financial export stores generation/basis and producer SHA in the ready model, but public balances status does not expose generation/basis. Code metadata probe is correctly blocked by native flags, while production balances tool works. Static review also found ordinary snapshot replacement does not clear earlier native generation/basis tags.",
+  "authorized_contract": "Expose small typed/null recorded metadata through existing balances read and its original same find_one projection; no new query/endpoint/scope/flags. Attribute native metadata only with current revision and matching producer SHA/RG5; missing/malformed/stale stays unknown and does not break balances. G alone never proves canonical charge/job linkage or financial completeness. After native RED, clear stale native tags only when the ordinary builder successfully replaces its snapshot; failed/lost claim preserves prior ready snapshot and provenance.",
+  "forbidden_scope": [
+    "No native exporter/accounting source change",
+    "No arbitrary DB/probe query or authorization bypass",
+    "No new ledger/index/service/heartbeat",
+    "No frozen A/B change",
+    "No /app/lease/production/provider/financial/paid write"
+  ],
+  "verification_required": "Original native HTTP/Mongo RED then GREEN, original neighboring tests by risk, frozen hashes and independent review/original case before commit. No test totals or runtime fixes accepted yet.",
+  "next": "Complete minimal RED/GREEN component and review in independent worktree. Preserve WIP remotely after verification; do not merge into frozen B."
+}
