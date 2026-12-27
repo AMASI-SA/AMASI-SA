@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-27T12:36:54.606958+00:00",
+  "state": "FINAL_CI_AND_INDEPENDENT_CANDIDATE_INPUTS_AUTHENTICATED;GLOBAL_REVIEW_PENDING;NO_B_OR_PUBLISH",
+  "source": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "inputs": [
+    {
+      "folder": "amasi-r11-283-original-ci-20261227/accounting_map",
+      "report_sha256": "fd24187e220157c69d391cbc3c03673c59bfc5703ffe291a481f556cd4c4c29e",
+      "manifest_sha256": "9cff112d703a9d59d4d9eec1b3af6542038b2498b283836a0d9b1f1b94e973a5",
+      "members": 361,
+      "bytes": 40114242,
+      "all_members_verified": true
+    },
+    {
+      "folder": "amasi-r11-283-candidate-byte-review-20261227/release_checks",
+      "report_sha256": "790cfc2a61cfdc43dabace94e9483fb2e24bd3d8a67d603887d5fadbbd09898e",
+      "manifest_sha256": "67ac289ddf546dea4d7dcbef87e098683b7a85ec9613791066d78fbc6494eb3f",
+      "members": 33,
+      "bytes": 4760177,
+      "all_members_verified": true
+    }
+  ],
+  "original_source_counts": {
+    "workflows": 17,
+    "success": 16,
+    "conditional_creator_skip": 1,
+    "checks": 37,
+    "check_success": 30,
+    "conditional_check_skip": 7
+  },
+  "qualification": "Root authenticated raw archive members and read reports; this receipt alone does not validate all assertions, replace the pending independent global review, accept a B candidate, or resolve financial/native311 validator risk. No archive code/loader/tests executed."
+}

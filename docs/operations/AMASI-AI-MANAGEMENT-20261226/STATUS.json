@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep first failure and v1 frozen. Resolve native classifier/runtime assessment and independently review any separately pinned data-preservation procedure; no source/guard weakening. Refresh original status before any app mutation. Original full build/prepare/prepublish/newerSuccess/verify3 remain required.",
+  "next_safe_action": "Review frozen exact-pair data-preservation wrapper and its native tests separately. Resolve original311 runtime risk before publishing; original full build/manifests/native release gates remain unchanged.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2697,7 +2697,7 @@
         "financial_app_and_lease_untouched_by_R11": true,
         "old_CI_not_transferred_as_current_proof": true
       },
-      "own_original_CI_state": "WIP_17WORKFLOWS_14SUCCESS_1CONDITIONALSKIP_2RUNNING;ROOT_API_SNAPSHOT_NOT_FINAL_ACCEPTANCE",
+      "own_original_CI_state": "TERMINAL17_16SUCCESS_CREATOR_SKIP;REVIEWS_QUALIFIED_SOURCE_INPUT_ONLY",
       "open_qualifications": [
         "PERF-1 historical7f3 cold2066.40ms against unchanged<2000msgoal; cause inconclusive; no new283measurement",
         "Prior newGoogle30case skips in2contexts retain qualification; new283CI must independently establish outcomes",
@@ -2707,7 +2707,8 @@
       "production_merge_or_publish_authorized_by_this_document": false,
       "next": "Collect exact283 original source CI, actual checkouts/logs/artifacts and cohorts; do not delay financial M publication or reuse oldcandidate.",
       "root_original_CI_snapshot": "R11-283-ROOT-WIP-0.json",
-      "root_check_snapshot": "R11-283-ROOT-WIP-1.json"
+      "root_check_snapshot": "R11-283-ROOT-WIP-1.json",
+      "final_inputs": "R11-283-FINAL-SOURCE-INPUTS/ROOT-RECEIPT.json"
     }
   },
   "followup_reviewed_B": {
@@ -2777,7 +2778,9 @@
       "move_or_rehearsal2_performed": false,
       "native_result": "16PASS_15ERROR_0FAIL_SKIP;FIXTURE_DERIVATION_REJECTED;NO_LIVE_USE"
     },
-    "latest_native_preparation_document": "B-F702-NATIVE-LINUX-FAILURE/REPORT.json"
+    "latest_native_preparation_document": "B-F702-NATIVE-LINUX-FAILURE/REPORT.json",
+    "native_source_only_status": "B-F702-OPAQUE-PRESERVATION/NATIVE-PROBE-AND-STATUS-ROOT-RECEIPT.json",
+    "last_original_status_active": false
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
@@ -2809,12 +2812,10 @@
     "authorization_state": "SUPERSEDED_UNANSWERED_BY_F702_REQUEST;NO_APPROVAL_OR_PUBLICATION"
   },
   "latest_code_guard_observation": {
-    "document": "B-F702-AUTHORIZED-PREMERGE.json",
-    "recorded_after_observation_utc": "2026-12-27T11:12:15.433Z",
-    "code_access": "AVAILABLE",
+    "document": "B-F702-OPAQUE-PRESERVATION/NATIVE-PROBE-AND-STATUS-ROOT-RECEIPT.json",
+    "observed_utc": "2026-12-27T12:41:38.626Z",
     "active": false,
-    "app_tracked_clean": true,
-    "untracked_count": 3596,
+    "mode": "Original verified script with per-process-B-Xfreshprefix;no lease reservation",
     "production_changed": false
   }
 }

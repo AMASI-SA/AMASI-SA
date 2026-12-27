@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-27T12:44:30.927545+00:00",
+  "state": "QUALIFIED_SOURCE_INPUT_REVIEWS_FROZEN;NO_B_OR_PUBLISH_ACCEPTANCE",
+  "source": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2586",
+  "original_workflows": {
+    "success": 16,
+    "conditional_skip": 1,
+    "total": 17
+  },
+  "original_checks": {
+    "success": 30,
+    "conditional_skip": 7,
+    "total": 37
+  },
+  "required_four_success": true,
+  "independent_global_report_sha256": "80981e6fb7bae47e41b419e6d2cef86b70abc1cce47c38ff90a8e278b4d8f63c",
+  "independent_global_manifest_sha256": "d42819cfd8a39263bd69115be08955e70e6e7062250ba7cfc817c5063da4fe2b",
+  "independent_review_members_authenticated": 12,
+  "independent_review_bytes": 552120,
+  "root_authenticated_collector_members": 361,
+  "root_authenticated_candidate_review_members": 33,
+  "provider_qualifications": [
+    "Meta106 from actual same-head XML=104new+2old,0F/E/S in native AMASI context",
+    "Google30 within167/TikTok115within927 retain whole-module/source/fixture/aggregate proof,not per-node XML",
+    "Google30x2context skips=60executioninstances,new versusM;not deduplicatedunique tests or PASS",
+    "Security offline newMeta104skips retain distinct-context qualification;separate native106 does not relabel them"
+  ],
+  "performance": {
+    "new283cold_ms": 1378.68,
+    "new283_target_met": true,
+    "historical_PERF1_7f3_cold_ms": 2066.4,
+    "historical_PERF1_cause": "UNRESOLVED;new observation does not explain it"
+  },
+  "candidate17974740493": "Byte consistency qualified input only;raw generated frontend files not inside ZIP,full tree not recomputed from public subset;no B acceptance",
+  "original311_runtime_risk": "Separate unresolved financial release assessment applies;this source-input review does not resolve it",
+  "B_created": false,
+  "new_merge_or_publication_accepted": false,
+  "root_final_source_acceptance": "PENDING_ROOT_FINAL_READ_AND_FRESH_PROVIDER_METADATA;THIS_RECEIPT_AUTHENTICATES_INPUTS_ONLY"
+}

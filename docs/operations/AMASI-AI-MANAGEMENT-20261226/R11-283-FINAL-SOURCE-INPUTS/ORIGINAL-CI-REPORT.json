@@ -1,0 +1,3934 @@
+{
+  "frozen_utc": "2026-12-27T12:26:30.118641+00:00",
+  "verdict": "ALL_17_ORIGINAL_WORKFLOWS_TERMINAL_QUALIFIED_ARCHIVE_ONLY",
+  "source_A": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "tree": "887455be7c6c68aff2b92f6ee31bce157e83b043",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "PR": 2586,
+  "same_repo_Draft_unmerged": true,
+  "synthetic_merge": "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40",
+  "synthetic_parents": [
+    "2364c6186b9d7c78938e2db895b367c15964e496",
+    "283bb30e0d856ec955ee0b5827f243ec8d446762"
+  ],
+  "synthetic_tree_equals_A": true,
+  "fresh_production_still_M": true,
+  "original_event": "pull_request",
+  "all_original_attempt1": true,
+  "workflows": 17,
+  "workflow_success": 16,
+  "Creator_original_skip": 1,
+  "workflow_jobs": 36,
+  "job_success": 29,
+  "original_job_skips": 7,
+  "checks": 37,
+  "check_success": 30,
+  "original_check_skips": 7,
+  "check_vs_job_qualification": "One separate successful CodeQL aggregate check accounts for37checks versus36jobs; not an extra test.",
+  "all_required_four_success": true,
+  "required_four": [
+    {
+      "name": "Backend preflight",
+      "results": [
+        {
+          "id": 161112310191,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Backend security contracts",
+      "results": [
+        {
+          "id": 161112309836,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Frontend build",
+      "results": [
+        {
+          "id": 161112310155,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Frontend dependency and CSP checks",
+      "results": [
+        {
+          "id": 161112309532,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "actual_source_job_checkouts": {
+    "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40": 13,
+    "283bb30e0d856ec955ee0b5827f243ec8d446762": 16
+  },
+  "all29_executed_jobs_source_or_exact_tree_merge_bound": true,
+  "original_run_results": [
+    {
+      "id": 52104306287,
+      "name": "Production TikTok Native Hierarchy",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309331,
+          "name": "native-workspace-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:16Z",
+          "completed_at": "2026-12-27T11:53:34Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frozen dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test hierarchy navigation and conversion semantics",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build source under review",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306287/logs/161112309331.log",
+          "raw_log_SHA256": "95b6ce57c3ed507a59c5d01c31443720b0a9d265e6d9ef95a1af2153db8a67d9",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 253,
+              "text": "Test Suites: 27 passed, 27 total"
+            },
+            {
+              "line": 254,
+              "text": "Tests:       169 passed, 169 total"
+            }
+          ]
+        },
+        {
+          "id": 161112309575,
+          "name": "native-reporting-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:44Z",
+          "completed_at": "2026-12-27T11:54:24Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install focused dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test native snapshots and provider boundaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enforce native source isolation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306287/logs/161112309575.log",
+          "raw_log_SHA256": "e52a61be97bd01b4ba861f2efd45ab9297d7e03edfac3e488a20159996d10e0e",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 284,
+              "text": "927 passed, 3 warnings in 56.75s"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306290,
+      "name": "Operational Balance Web",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309498,
+          "name": "Operational Balance Backend",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:48Z",
+          "completed_at": "2026-12-27T12:10:24Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install isolated test dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start isolated projection Replica Set",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record exact tested source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run operational contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run durable demand-read store, child, HTTP and builder contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve shipping summary and calculator contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject missing or skipped tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject missing, skipped or failed demand-read acceptance",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Remove this job's isolated Mongo fixture",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306290/logs/161112309498.log",
+          "raw_log_SHA256": "35b06a196382c12592bd47e2022b3e324a058ec7831a0fbea3e1ada55a488658",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 623,
+              "text": "9641 passed, 13 warnings, 151 subtests passed in 959.32s (0:15:59)"
+            },
+            {
+              "line": 666,
+              "text": "115 passed, 5 warnings in 55.47s"
+            },
+            {
+              "line": 684,
+              "text": "16 passed, 18 subtests passed in 0.42s"
+            },
+            {
+              "line": 872,
+              "text": "assert type(evidence['first_useful_target_met']) is bool"
+            },
+            {
+              "line": 880,
+              "text": "print('Cold home target met:', evidence['first_useful_target_met'])"
+            },
+            {
+              "line": 939,
+              "text": "Artifact operational-backend-results.zip successfully finalized. Artifact ID 17975042191"
+            },
+            {
+              "line": 940,
+              "text": "Artifact operational-backend-results has been successfully uploaded! Final size is 175502 bytes. Artifact ID is 17975042191"
+            }
+          ]
+        },
+        {
+          "id": 161112309782,
+          "name": "Operational Balance Frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:02Z",
+          "completed_at": "2026-12-27T11:56:06Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable project Yarn version",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install locked dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run operational Web contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject missing or skipped tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306290/logs/161112309782.log",
+          "raw_log_SHA256": "165daed66bd8294c4853307a5723352c6e9c7d7152ae95a5139108b44924295e",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 391,
+              "text": "Test Suites: 126 passed, 126 total"
+            },
+            {
+              "line": 392,
+              "text": "Tests:       2016 passed, 2016 total"
+            },
+            {
+              "line": 465,
+              "text": "Artifact operational-frontend-results.zip successfully finalized. Artifact ID 17974560586"
+            },
+            {
+              "line": 466,
+              "text": "Artifact operational-frontend-results has been successfully uploaded! Final size is 64817 bytes. Artifact ID is 17974560586"
+            }
+          ]
+        },
+        {
+          "id": 161112309821,
+          "name": "Operational balances browser, mobile and visibility acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:56Z",
+          "completed_at": "2026-12-27T11:54:59Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install synthetic report and locked component dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the real report and pending-order dialog in sandboxed Chromium",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run simple balances and permission screens at desktop and mobile widths",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actual inventory purchase and later receiving flow on desktop and mobile",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306290/logs/161112309821.log",
+          "raw_log_SHA256": "90f2ec7b666d0fa502df7b998813187d60721848347b6dd12f816659d0b8c86b",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 912,
+              "text": "Artifact inventory-purchase-browser-results.zip successfully finalized. Artifact ID 17974400876"
+            },
+            {
+              "line": 913,
+              "text": "Artifact inventory-purchase-browser-results has been successfully uploaded! Final size is 1305335 bytes. Artifact ID is 17974400876"
+            },
+            {
+              "line": 947,
+              "text": "Artifact simple-balances-browser-results.zip successfully finalized. Artifact ID 17973154515"
+            },
+            {
+              "line": 948,
+              "text": "Artifact simple-balances-browser-results has been successfully uploaded! Final size is 1200648 bytes. Artifact ID is 17973154515"
+            },
+            {
+              "line": 993,
+              "text": "Artifact operational-balances-browser-results.zip successfully finalized. Artifact ID 17974445796"
+            },
+            {
+              "line": 994,
+              "text": "Artifact operational-balances-browser-results has been successfully uploaded! Final size is 752712 bytes. Artifact ID is 17974445796"
+            }
+          ]
+        },
+        {
+          "id": 161112309854,
+          "name": "Canonical worker excludes operational balance jobs",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:57Z",
+          "completed_at": "2026-12-27T11:55:11Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install the canonical runtime public dependency closure",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start this job's isolated empty Mongo replica set",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove the exact source's canonical child boots and drains",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Remove only this job's isolated Mongo fixture",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306290/logs/161112309854.log",
+          "raw_log_SHA256": "f5b3dec50113ca9d79f33d8e8f09e163cecdecd9fafc0938a4535d13863b6cd8",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 911,
+              "text": "4 passed in 19.00s"
+            },
+            {
+              "line": 948,
+              "text": "Artifact operational-worker-results.zip successfully finalized. Artifact ID 17973249596"
+            },
+            {
+              "line": 949,
+              "text": "Artifact operational-worker-results has been successfully uploaded! Final size is 745 bytes. Artifact ID is 17973249596"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17975042191,
+          "name": "operational-backend-results",
+          "run": 52104306290,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:6fb43cd04966a22f31e00902102507249671fd6547b8f3475c704709ed7001a1",
+          "ZIP_SHA256": "6fb43cd04966a22f31e00902102507249671fd6547b8f3475c704709ed7001a1",
+          "ZIP_bytes": 175502,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "operational-backend.xml",
+              "bytes": 1748320,
+              "sha256": "b46d96c7102c0effc00d62124af8a472238c3da885f0de510c90cf76916a4bcf"
+            },
+            {
+              "name": "operational-demand-read-benchmark.json",
+              "bytes": 12911,
+              "sha256": "6065a312cddd701f1c7c8a2ff1daaece3c46c7b2952ec838d96587ad945047d2"
+            },
+            {
+              "name": "operational-demand-read.xml",
+              "bytes": 19640,
+              "sha256": "c863045bd0ee27b9d23a5247c030ddbaa88177b6aa66e348db0815cde331b089"
+            },
+            {
+              "name": "operational-demand-register-benchmark.json",
+              "bytes": 1759,
+              "sha256": "e461673be0cce291ea2c66cdfff2df6a0bec06ea96628b764781c62c927ff94d"
+            },
+            {
+              "name": "operational-source-sha.txt",
+              "bytes": 41,
+              "sha256": "cb79a3e2d01bc797c0f4cb27b8351abad792677861cde335ca2d1c9ae4d5bc41"
+            },
+            {
+              "name": "operational-source-tree.txt",
+              "bytes": 41,
+              "sha256": "bddff83fe53f9bb0409c1341dd9d5398bc3509bd505077cebf4cecb0b2923552"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17974560586,
+          "name": "operational-frontend-results",
+          "run": 52104306290,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:2521ffe00139c3b7483634faf1cd7ff5c44e37e122e7a32d9a76054ec6f5cb08",
+          "ZIP_SHA256": "2521ffe00139c3b7483634faf1cd7ff5c44e37e122e7a32d9a76054ec6f5cb08",
+          "ZIP_bytes": 64817,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "operational-frontend.json",
+              "bytes": 560151,
+              "sha256": "cf746988d186ca6abd01f481ace26bbedbcb2fd09f5f294c0000442286536712"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17974445796,
+          "name": "operational-balances-browser-results",
+          "run": 52104306290,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:ad4a7ae3a2ab623a7f55a37d3c5af40a48f3df52feee8963581cb6b154dda616",
+          "ZIP_SHA256": "ad4a7ae3a2ab623a7f55a37d3c5af40a48f3df52feee8963581cb6b154dda616",
+          "ZIP_bytes": 752712,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "git-source.txt",
+              "bytes": 82,
+              "sha256": "04338f406484b3801266821e514b59cf37dc9643152a305a6c6fe150f1756bd3"
+            },
+            {
+              "name": "browser-evidence.json",
+              "bytes": 18200,
+              "sha256": "4ce87fe55d7f302aae065fa3fc0e29a55cb593a87ea94fb5842fe2321dd2c990"
+            },
+            {
+              "name": "source-manifest.json",
+              "bytes": 2813,
+              "sha256": "6255fe220dcf00101c13110bfb0a2c016fe999e46381c745d69ef5916d5930c0"
+            },
+            {
+              "name": "pending-orders-desktop.png",
+              "bytes": 164762,
+              "sha256": "f255167e1cf42f0d5dc8ff5be2afe25a3307882e70148fdfc6135697618838a4"
+            },
+            {
+              "name": "pending-orders-mobile.png",
+              "bytes": 57722,
+              "sha256": "a8e0b19c084a91b7c1090e54bca9bdb8ab9212aa6e31721dbf5adb7cf7a67c4b"
+            },
+            {
+              "name": "manual-confirmation-pending.png",
+              "bytes": 160360,
+              "sha256": "1370c8c19ed4e15f643d14b4d173f381640813c65ef3173548d9a27f3c6be879"
+            },
+            {
+              "name": "manual-confirmation-desktop.png",
+              "bytes": 163234,
+              "sha256": "a46a772fcde13ae7c2226e643a8d59e24bc3d6acaecb4623a7a2548d9b4ccfe4"
+            },
+            {
+              "name": "financial-summary-desktop.png",
+              "bytes": 146377,
+              "sha256": "f98a04f6d0fa9ab393347fdda0f6f0e0f0118b2fe3bc9a52475ecc061822d57a"
+            },
+            {
+              "name": "financial-sidebar-mobile.png",
+              "bytes": 46928,
+              "sha256": "e3608d6bfff0c442e80372c36d9fadb951b00c9776d7c40661e592240eff6ac4"
+            },
+            {
+              "name": "financial-page-report.xlsx",
+              "bytes": 13102,
+              "sha256": "dca8990bab101eac4587f18e13be12e2ae7eb57ba86b189271301c573e2d8710"
+            },
+            {
+              "name": "financial-full-report.xlsx",
+              "bytes": 27981,
+              "sha256": "7a5da87435d7d2b8398c52a0336b2a4fcf6438b3817da381509bc28e477e891c"
+            },
+            {
+              "name": "fixture-manifest.json",
+              "bytes": 952,
+              "sha256": "e137bfb1675ad590ccb813277d8f891feda62d82b84c0d9948e3fad10b4da3bd"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17974400876,
+          "name": "inventory-purchase-browser-results",
+          "run": 52104306290,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:5e0969766256a618ee9ef236289f46de969f93ddc32478799febce2163efcaff",
+          "ZIP_SHA256": "5e0969766256a618ee9ef236289f46de969f93ddc32478799febce2163efcaff",
+          "ZIP_bytes": 1305335,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "browser-evidence.json",
+              "bytes": 19929,
+              "sha256": "5c765f2b6981c1cdad9be33b6cc5eb9fa8b402c31c8f5b19f091077c8f944b9d"
+            },
+            {
+              "name": "draft-mobile.png",
+              "bytes": 117708,
+              "sha256": "76d183bef60b809bd658b394d23b00584d4b4dc0b18cf62465856b2d83ba4d4c"
+            },
+            {
+              "name": "draft-desktop.png",
+              "bytes": 137373,
+              "sha256": "63273fc9f61c537c5de831201afaa4fda2d4d2da4d413d014c8f7a876c3989ea"
+            },
+            {
+              "name": "editor-mobile.png",
+              "bytes": 154023,
+              "sha256": "2f072b615e777e014f084553904522cb00c6c4ab22058807a7bffe5422e5feb5"
+            },
+            {
+              "name": "invoice-review-mobile.png",
+              "bytes": 132480,
+              "sha256": "df5bd741bfa3b543f7166e2916ebdef466b2ff2f2c8c5704e2e58661f7385759"
+            },
+            {
+              "name": "option-roles-desktop.png",
+              "bytes": 211801,
+              "sha256": "eb4786a0f5b463762f6075febb2b45296828fa49070201da0b753955260cd23b"
+            },
+            {
+              "name": "option-roles-mobile.png",
+              "bytes": 190870,
+              "sha256": "c9854f96aeaa28a8c544e30e91fb352a573c8275f7bdb5a4becb07917f1178af"
+            },
+            {
+              "name": "purchase-desktop.png",
+              "bytes": 118719,
+              "sha256": "f0142545cc6dc8b4c5f9c81cbb53e9a341dc6f2f03b41e37c2308b986403a1e4"
+            },
+            {
+              "name": "receipt-partial-desktop.png",
+              "bytes": 115118,
+              "sha256": "601f7489b070fdf1971e2324936f687dc2caf5f2e85b0136987f7a98ec619872"
+            },
+            {
+              "name": "receipt-partial-mobile.png",
+              "bytes": 101051,
+              "sha256": "78ed3c2021187e3ba4a6148422d81b3404c6a0aab1334211a33c77aeb48b18ee"
+            },
+            {
+              "name": "side-options-mobile.png",
+              "bytes": 131072,
+              "sha256": "1ebeb846e0a3c4005e5e8cc84e4d4aef2fa14f199e171645dd5ca5e9abfd7f8f"
+            },
+            {
+              "name": "source-manifest.json",
+              "bytes": 8216,
+              "sha256": "1900e8f6b5314f3ba0d76dddc7b1d0ad81f7e8057d2483dfd30eaa0345b717c3"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17973249596,
+          "name": "operational-worker-results",
+          "run": 52104306290,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:9e6559fcfe8523006ebbcd0de30dbbbd32c4b086332a20ae430f4486a69a3588",
+          "ZIP_SHA256": "9e6559fcfe8523006ebbcd0de30dbbbd32c4b086332a20ae430f4486a69a3588",
+          "ZIP_bytes": 745,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "operational-worker-source.txt",
+              "bytes": 82,
+              "sha256": "04338f406484b3801266821e514b59cf37dc9643152a305a6c6fe150f1756bd3"
+            },
+            {
+              "name": "operational-worker.xml",
+              "bytes": 864,
+              "sha256": "75af5c2681d667061a1fdd17a102c45e4f310d267b94840202bcfabea9534ce3"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17973154515,
+          "name": "simple-balances-browser-results",
+          "run": 52104306290,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:129074362fc56f0b88085b4f0ce0fda0cd0d8b885bb4085934edbeeaa07465db",
+          "ZIP_SHA256": "129074362fc56f0b88085b4f0ce0fda0cd0d8b885bb4085934edbeeaa07465db",
+          "ZIP_bytes": 1200648,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "access-mobile.png",
+              "bytes": 338285,
+              "sha256": "a05b3a70530ca5ee614624af814204bb651d286ee175654ec2118910c5f985b3"
+            },
+            {
+              "name": "balance-warning-hidden-mobile.png",
+              "bytes": 45949,
+              "sha256": "ffb7f9cccb9572dfd900259af7098fe6ae28de80fea19da15c3fd09168b350ee"
+            },
+            {
+              "name": "access-desktop.png",
+              "bytes": 250459,
+              "sha256": "9f34e2d65554eced63b2babc4175c8af9b6027215ffb24e02e0ca95e31e50fb5"
+            },
+            {
+              "name": "browser-evidence.json",
+              "bytes": 39190,
+              "sha256": "511feee147834a4fbf1a053890c1178250596ff5c2a6e592b09f2cf1beed32d6"
+            },
+            {
+              "name": "external-form-desktop.png",
+              "bytes": 77189,
+              "sha256": "2fe5f1a96d6f6b5e5c9510f71556dcec8278619f4515753a343bd7bf1acba06c"
+            },
+            {
+              "name": "external-form-mobile.png",
+              "bytes": 63783,
+              "sha256": "403964c4748a83eb71388b4b49594766fa39431533c0be0639c6f01157bc436b"
+            },
+            {
+              "name": "ledger-desktop.png",
+              "bytes": 54699,
+              "sha256": "346fbd3eb830389cf69b53a54624e2dd5657b09fe03cb71c97800fb056ebff01"
+            },
+            {
+              "name": "ledger-mobile.png",
+              "bytes": 45665,
+              "sha256": "cea5627dc7ebcd932c06dcd00ad46d7fb3d82d918e6f6b4a278d00d4ead33e2a"
+            },
+            {
+              "name": "refund-desktop.png",
+              "bytes": 120052,
+              "sha256": "8a156ff7c6c8eee5254ddfa02a3f95e757b59899e82f88fbed233a4511d96e2e"
+            },
+            {
+              "name": "refund-mobile.png",
+              "bytes": 103427,
+              "sha256": "24a7797f606ee6223f6f1bb3ef69a03db42b1605e639fac4df1cf2391583a32a"
+            },
+            {
+              "name": "reviews-approved-mobile.png",
+              "bytes": 34827,
+              "sha256": "a4c0fcd9f52b7d33b700601027399933ec35134c3a90e1b0145c42f96fca17ea"
+            },
+            {
+              "name": "salary-compact-mobile.png",
+              "bytes": 37911,
+              "sha256": "f9c26c6720ad2e1db4fc7ec8f930d3b78cea281e29c09c8137333a5cb0250856"
+            },
+            {
+              "name": "salary-history-mobile.png",
+              "bytes": 35300,
+              "sha256": "016b09e35c58f6e4e19be876540d9b457f3ca0c0d14ac6e7dd4829949f1e59ac"
+            },
+            {
+              "name": "short-accounting-navigation.png",
+              "bytes": 38731,
+              "sha256": "aa3a51d58ebacb58b104adf9ac3f8f8ff02d5f71bf3859d803d17d03d289592c"
+            },
+            {
+              "name": "source-manifest.json",
+              "bytes": 5075,
+              "sha256": "c74393a560b7da177924e41f22aab781ae99ff00afc3cbe340fa186b5ba31f1f"
+            },
+            {
+              "name": "statement-mobile.png",
+              "bytes": 83551,
+              "sha256": "9b0d3710343dfe73d68f5c7244b35515dd7d64dd68ae2be23e3355addb627cda"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306294,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309140,
+          "name": "delivery-catalog-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:20Z",
+          "completed_at": "2026-12-27T11:53:50Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install focused dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile Snapchat delivery catalogue refresh",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run focused tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enforce current Campaign and Ad Squad contract",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306294/logs/161112309140.log",
+          "raw_log_SHA256": "a13ca0790143f546d2be48ecdc00335c97cf177a56fd924cc82bc619b826e4ac",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 185,
+              "text": "96 passed, 30 skipped, 1 warning in 3.17s"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306301,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309088,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:02Z",
+          "completed_at": "2026-12-27T11:53:02Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frontend dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test four-platform Dashboard card",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build Production frontend",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enforce four provider UI contract",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306301/logs/161112309088.log",
+          "raw_log_SHA256": "d5917e13d63c7950c9a3affe81b1afb45e4cd8f4c4d4d7110e3bb88bb9065427",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 257,
+              "text": "Test Suites: 19 passed, 19 total"
+            },
+            {
+              "line": 258,
+              "text": "Tests:       786 passed, 786 total"
+            }
+          ]
+        },
+        {
+          "id": 161112309444,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:36Z",
+          "completed_at": "2026-12-27T11:54:21Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned source-parity baselines",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install focused dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile four-platform reporting",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run focused backend tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enforce original four-provider read contract",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306301/logs/161112309444.log",
+          "raw_log_SHA256": "d2f23df5d16bb6a29bb5dcc90f71a66fe4f0f0601d0b46501d48cb3913a0dcd6",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 3394,
+              "text": "694 passed, 30 skipped, 5 warnings, 48 subtests passed in 18.15s"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306317,
+      "name": "Google credential refresh CAS",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309251,
+          "name": "credential-cas",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:10Z",
+          "completed_at": "2026-12-27T11:53:18Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install production-compatible focused dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start disposable loopback replica",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove actual helpers and real Mongo races without skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check existing Google service compatibility",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check whitespace",
+              "conclusion": "success"
+            },
+            {
+              "name": "Remove disposable replica",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306317/logs/161112309251.log",
+          "raw_log_SHA256": "74c14af7712154326ec7446980ebfaaa60684469c0b91f5ab927673e7aae61d1",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 420,
+              "text": "69 passed in 5.08s"
+            },
+            {
+              "line": 437,
+              "text": "93 passed in 15.01s"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306318,
+      "name": "Security Gate",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309532,
+          "name": "Frontend dependency and CSP checks",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:51:50Z",
+          "completed_at": "2026-12-27T11:56:10Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frontend dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify patched dependency runtime compatibility",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify strict audit and local security backport contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run unmodified released braces compatibility suite",
+              "conclusion": "success"
+            },
+            {
+              "name": "Full frontend regression against patched dependency graph",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit production frontend dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject vulnerable spreadsheet runtime",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify production build and frontend security manifests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306318/logs/161112309532.log",
+          "raw_log_SHA256": "4a3a7cb7bef93451b8145d51daa4090ba75ba26d864dc127b8131a302f3c8a3c",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 1508,
+              "text": "# tests 210"
+            },
+            {
+              "line": 5194,
+              "text": "Test Suites: 515 passed, 515 total"
+            },
+            {
+              "line": 5195,
+              "text": "Tests:       6002 passed, 6002 total"
+            }
+          ]
+        },
+        {
+          "id": 161112309836,
+          "name": "Backend security contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:07Z",
+          "completed_at": "2026-12-27T11:53:54Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate backend dependency policy",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install reproducible public dependency closure",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit backend dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify image and PDF dependency compatibility (offline)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile security-critical modules",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify governed frontend toolchain bootstrap contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run security contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run inherited security boundary regressions (offline)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify sensitive logging output (offline)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306318/logs/161112309836.log",
+          "raw_log_SHA256": "de561a100dd78225f5d71ff23e69df2fd5cd2a2bd26cd927fc706ddcb425bc0a",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 886,
+              "text": "88 passed, 1 deselected, 6 warnings in 8.55s"
+            },
+            {
+              "line": 963,
+              "text": "83 passed, 1 warning in 4.49s"
+            },
+            {
+              "line": 994,
+              "text": "216 passed, 214 warnings, 29 subtests passed in 18.08s"
+            },
+            {
+              "line": 1018,
+              "text": "57 passed, 104 skipped in 2.41s"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306320,
+      "name": "CodeQL",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309305,
+          "name": "CodeQL (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:05Z",
+          "completed_at": "2026-12-27T12:00:38Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run github/codeql-action/init@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run github/codeql-action/autobuild@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run github/codeql-action/analyze@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run github/codeql-action/analyze@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run github/codeql-action/init@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306320/logs/161112309305.log",
+          "raw_log_SHA256": "a5fd18a47e9781d77e8816c40e8c2b93dcd8d3530972916e40d2dc70a63f4643",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": []
+        },
+        {
+          "id": 161112309664,
+          "name": "CodeQL (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:57Z",
+          "completed_at": "2026-12-27T11:54:45Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run github/codeql-action/init@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run github/codeql-action/autobuild@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run github/codeql-action/analyze@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run github/codeql-action/analyze@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run github/codeql-action/init@v3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306320/logs/161112309664.log",
+          "raw_log_SHA256": "0cb5a01733dfab669db4ea0a2b69e00081b48392824725514e8f234939ca4a4c",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306321,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309272,
+          "name": "isolated-real-mongo",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:27Z",
+          "completed_at": "2026-12-27T11:56:38Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install the repository public dependency closure and isolated test tools",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start only the disposable loopback Mongo replica set",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify cycle ownership, canonical child boot, sender barriers and responsiveness",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify scheduled Salla refresh and preparation preservation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve source-bound evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop only this disposable Mongo container",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306321/logs/161112309272.log",
+          "raw_log_SHA256": "90d5e5c93334adbd6a89e7f71b797b05376b17699f79a2f466fc33d4d2429324",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 4136,
+              "text": "351 passed, 6 warnings in 79.24s (0:01:19)"
+            },
+            {
+              "line": 4163,
+              "text": "112 passed, 10 subtests passed in 28.35s"
+            },
+            {
+              "line": 4200,
+              "text": "Artifact background-workers-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17974421318"
+            },
+            {
+              "line": 4201,
+              "text": "Artifact background-workers-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 13412 bytes. Artifact ID is 17974421318"
+            }
+          ]
+        },
+        {
+          "id": 161112309567,
+          "name": "manual-job-ui",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:52Z",
+          "completed_at": "2026-12-27T11:54:45Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable pinned Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install repository dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify manual admission, polling, cancellation and dashboard behavior",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306321/logs/161112309567.log",
+          "raw_log_SHA256": "358b140b2a42806c5984329432b9b04e03f3f1bc7cbeda37e40a60f75d05c98b",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 232,
+              "text": "Test Suites: 5 passed, 5 total"
+            },
+            {
+              "line": 233,
+              "text": "Tests:       109 passed, 109 total"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17974421318,
+          "name": "background-workers-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306321,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:f0ee86d0fe19c3158aa6ed04c26a67ee4ae195187e93b8777feac036844ef3e3",
+          "ZIP_SHA256": "f0ee86d0fe19c3158aa6ed04c26a67ee4ae195187e93b8777feac036844ef3e3",
+          "ZIP_bytes": 13412,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "identity.txt",
+              "bytes": 82,
+              "sha256": "04338f406484b3801266821e514b59cf37dc9643152a305a6c6fe150f1756bd3"
+            },
+            {
+              "name": "salla-tests.xml",
+              "bytes": 18417,
+              "sha256": "5530c2384c863d5711defb3a725ea1bc6ad4d14a4ad7cabfbfa8b9a630352de2"
+            },
+            {
+              "name": "python-packages.txt",
+              "bytes": 2502,
+              "sha256": "5e22f23896905191e9119332bd0f4d3d1df8631c17fed643c1bd7f177b6199df"
+            },
+            {
+              "name": "tests.txt",
+              "bytes": 2561,
+              "sha256": "6ffc3d473814813268ab744263a013800d2e8a30977577b974db6d89299caefe"
+            },
+            {
+              "name": "tests.xml",
+              "bytes": 56831,
+              "sha256": "b2a7b61de47489d8a1bb8b64c37001ccb8225cd61b99b0b40298a7bcd3f6d64d"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306325,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309562,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:51:56Z",
+          "completed_at": "2026-12-27T11:52:52Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install focused dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile scheduler and Snapchat adapters",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run focused tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enforce provider-only isolation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306325/logs/161112309562.log",
+          "raw_log_SHA256": "9ad623ffd635d765347c39fd1c8d996a4cefdda5b4d38f0dca416a24706684be",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 381,
+              "text": "167 passed in 14.72s"
+            }
+          ]
+        },
+        {
+          "id": 161112309774,
+          "name": "frontend-manual-spend",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:02Z",
+          "completed_at": "2026-12-27T11:53:55Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frozen dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify manual refresh and preserved financial/source contracts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306325/logs/161112309774.log",
+          "raw_log_SHA256": "5e58fceafebfb67c59eb38448328e6f584453af5e250fd54a0a8a47f14c269c8",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 235,
+              "text": "Test Suites: 8 passed, 8 total"
+            },
+            {
+              "line": 236,
+              "text": "Tests:       285 passed, 285 total"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306327,
+      "name": "Snapchat Settings Management V2",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309702,
+          "name": "Fail-closed settings and multi-account scope guard",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:01Z",
+          "completed_at": "2026-12-27T11:52:14Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject changes outside the approved settings and multi-account surfaces",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306327/logs/161112309702.log",
+          "raw_log_SHA256": "a6fffcc5d78bab83e8436cdc4e3bcae2bce124259bcc942406037553a2145611",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": []
+        },
+        {
+          "id": 161112504117,
+          "name": "Frontend Snapchat settings tests and build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:52:14Z",
+          "completed_at": "2026-12-27T11:52:14Z",
+          "steps": []
+        },
+        {
+          "id": 161112505356,
+          "name": "Backend settings and zero-write regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:52:14Z",
+          "completed_at": "2026-12-27T11:52:14Z",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306365,
+      "name": "Operational Stock Eligibility",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309850,
+          "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:30Z",
+          "completed_at": "2026-12-27T12:11:42Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record exact tested source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install focused test dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start ephemeral loopback-only Mongo fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run all Eligibility acceptance suites with real transactions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require executed passing tests with no skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain Eligibility backend test evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Remove only this job's ephemeral Mongo fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306365/logs/161112309850.log",
+          "raw_log_SHA256": "054a6788e3075fb54d14c24a14648ff9cfac184552dd8dfaa90c80f163e2fa08",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 574,
+              "text": "7794 passed, 9 warnings, 97 subtests passed in 984.27s (0:16:24)"
+            },
+            {
+              "line": 644,
+              "text": "Artifact eligibility-backend-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17974384125"
+            },
+            {
+              "line": 645,
+              "text": "Artifact eligibility-backend-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 132950 bytes. Artifact ID is 17974384125"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17974384125,
+          "name": "eligibility-backend-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306365,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:a7cb42e284018df98623f810a2abfb29e17b48d08d554ee413f2cebc6cfb96ad",
+          "ZIP_SHA256": "a7cb42e284018df98623f810a2abfb29e17b48d08d554ee413f2cebc6cfb96ad",
+          "ZIP_bytes": 132950,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "eligibility-backend.xml",
+              "bytes": 1362242,
+              "sha256": "d7a5a7bb411fe45891c81d1b5f27132a38c766220e170ebb98476776e152c15c"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306368,
+      "name": "Qoyod Payment Freshness",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309323,
+          "name": "backend-unit",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:30Z",
+          "completed_at": "2026-12-27T11:52:52Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install targeted dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify latest-payment invariants",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run payment freshness and status authority tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload payment freshness test log",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306368/logs/161112309323.log",
+          "raw_log_SHA256": "d5e756d5e2fb6b9055a3f0f06c8adcbaf7ad775019914f479a4fa56a4a153717",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 208,
+              "text": "168 passed in 4.92s"
+            },
+            {
+              "line": 236,
+              "text": "Artifact qoyod-payment-freshness-log.zip successfully finalized. Artifact ID 17974156640"
+            },
+            {
+              "line": 237,
+              "text": "Artifact qoyod-payment-freshness-log has been successfully uploaded! Final size is 595 bytes. Artifact ID is 17974156640"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17974156640,
+          "name": "qoyod-payment-freshness-log",
+          "run": 52104306368,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:968b7802a55a5f84343e19ff15c7f38fc12f27e43ebb716bb351fa32e29256d0",
+          "ZIP_SHA256": "968b7802a55a5f84343e19ff15c7f38fc12f27e43ebb716bb351fa32e29256d0",
+          "ZIP_bytes": 595,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "qoyod-payment-freshness.log",
+              "bytes": 965,
+              "sha256": "dbb2b55a64293a1502ea6f4501937cd847f4d2e285d035ba612cc92547e86b83"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306383,
+      "name": "G47 Focused Integration",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309677,
+          "name": "G47 purchase and receiving UI tests and build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:52:36Z",
+          "completed_at": "2026-12-27T11:53:55Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record exact tested source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install locked frontend dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test purchase approval, supplier payment and inventory receiving UI",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require executed UI tests with no skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain G47 UI test evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the integrated inventory suite UI and read-only grants",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build current source through the existing GitHub entry point",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306383/logs/161112309677.log",
+          "raw_log_SHA256": "ffd5f938ab0564a3e9ddd84e082cdd3182ce9dd0a7f8eea04a081540e7f0e405",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 253,
+              "text": "Test Suites: 18 passed, 18 total"
+            },
+            {
+              "line": 254,
+              "text": "Tests:       241 passed, 241 total"
+            },
+            {
+              "line": 272,
+              "text": "G47 UI: 241 passed, zero skips"
+            },
+            {
+              "line": 293,
+              "text": "Artifact g47-frontend-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17973568264"
+            },
+            {
+              "line": 294,
+              "text": "Artifact g47-frontend-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 8283 bytes. Artifact ID is 17973568264"
+            },
+            {
+              "line": 325,
+              "text": "Test Suites: 22 passed, 22 total"
+            },
+            {
+              "line": 326,
+              "text": "Tests:       337 passed, 337 total"
+            }
+          ]
+        },
+        {
+          "id": 161112309903,
+          "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:23Z",
+          "completed_at": "2026-12-27T12:00:43Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record exact tested source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install focused test dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start ephemeral loopback-only Mongo fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify current Salla products projection and bounded repair",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require Salla projection transactions to execute without skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain Salla projection and transaction evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run all G47 acceptance suites with real transactions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native inventory counts and purchase configurations",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify supplier bundle physical pieces and audited adoption",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require executed supplier bundle transactions without skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain supplier bundle transaction evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require native inventory transactions and permission tests without skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain native inventory transaction evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require executed passing tests with no skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain G47 backend test evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run unified bundle cost and historical reporting acceptance",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require executed cost acceptance and real Mongo tests without skips",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain unified order cost test evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Remove only this job's ephemeral Mongo fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306383/logs/161112309903.log",
+          "raw_log_SHA256": "f36c2e93611552fea4dd2b13cb2daff18e3836499cca064dc9177690ba94c0fe",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 432,
+              "text": "262 passed, 2 warnings, 98 subtests passed in 45.24s"
+            },
+            {
+              "line": 494,
+              "text": "Artifact salla-products-projection-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17973758025"
+            },
+            {
+              "line": 495,
+              "text": "Artifact salla-products-projection-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 6273 bytes. Artifact ID is 17973758025"
+            },
+            {
+              "line": 546,
+              "text": "359 passed, 5 warnings, 127 subtests passed in 170.49s (0:02:50)"
+            },
+            {
+              "line": 563,
+              "text": "68 passed in 25.31s"
+            },
+            {
+              "line": 606,
+              "text": "120 passed, 74 warnings in 60.42s (0:01:00)"
+            },
+            {
+              "line": 662,
+              "text": "Artifact supplier-bundle-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17974318595"
+            },
+            {
+              "line": 663,
+              "text": "Artifact supplier-bundle-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 2376 bytes. Artifact ID is 17974318595"
+            },
+            {
+              "line": 722,
+              "text": "Artifact native-inventory-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17974382190"
+            },
+            {
+              "line": 723,
+              "text": "Artifact native-inventory-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 2194 bytes. Artifact ID is 17974382190"
+            },
+            {
+              "line": 735,
+              "text": "assert not rejected, f\"G47 skipped or failed cases: {rejected}\""
+            },
+            {
+              "line": 788,
+              "text": "Artifact g47-backend-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17975015233"
+            },
+            {
+              "line": 789,
+              "text": "Artifact g47-backend-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 8629 bytes. Artifact ID is 17975015233"
+            },
+            {
+              "line": 872,
+              "text": "436 passed, 7 warnings in 33.43s"
+            },
+            {
+              "line": 947,
+              "text": "Artifact g47-order-cost-283bb30e0d856ec955ee0b5827f243ec8d446762.zip successfully finalized. Artifact ID 17974462911"
+            },
+            {
+              "line": 948,
+              "text": "Artifact g47-order-cost-283bb30e0d856ec955ee0b5827f243ec8d446762 has been successfully uploaded! Final size is 9999 bytes. Artifact ID is 17974462911"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17975015233,
+          "name": "g47-backend-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306383,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:ddb53de3c56d7211dbdbd004cfe5cff7806d103ff89f562283bb98e0152817b8",
+          "ZIP_SHA256": "ddb53de3c56d7211dbdbd004cfe5cff7806d103ff89f562283bb98e0152817b8",
+          "ZIP_bytes": 8629,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "g47-backend.xml",
+              "bytes": 56271,
+              "sha256": "c96aca2ed186273bf2c5a1f2d56a51b503c4f68ac79f7e486460c3112dd95110"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17974462911,
+          "name": "g47-order-cost-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306383,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:366f0d844793b78862128981e9303b0c97c40dcb1ff1f43a2b250f3e4ef37432",
+          "ZIP_SHA256": "366f0d844793b78862128981e9303b0c97c40dcb1ff1f43a2b250f3e4ef37432",
+          "ZIP_bytes": 9999,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "g47-order-cost.xml",
+              "bytes": 68361,
+              "sha256": "0540dea7ca55b294509f9ef25fb5129169097fb740e0e388d9149ff0b17be975"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17974382190,
+          "name": "native-inventory-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306383,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:99e06323df11f5ba355a019af0e4c87d4f260d141559e1e32338362114b776d4",
+          "ZIP_SHA256": "99e06323df11f5ba355a019af0e4c87d4f260d141559e1e32338362114b776d4",
+          "ZIP_bytes": 2194,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "native-inventory.xml",
+              "bytes": 11467,
+              "sha256": "b29d7d31168c941be79393d2afd8b0ab514f7cd816f79919b23e81de85010536"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17974318595,
+          "name": "supplier-bundle-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306383,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:e17e5372f80f1dfccc28787376f9c7bbbf61639fab0af83d6a20d4cb873d00a0",
+          "ZIP_SHA256": "e17e5372f80f1dfccc28787376f9c7bbbf61639fab0af83d6a20d4cb873d00a0",
+          "ZIP_bytes": 2376,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "supplier-bundle.xml",
+              "bytes": 18549,
+              "sha256": "c94c54e4a8194febbfe70d1d695de0a12b7ede2b5a6f99b354166e10831f2550"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17973758025,
+          "name": "salla-products-projection-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306383,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:1eaa1b1ddd776e9408f180d833f6e80f1af89d9af1725ef691261f298c3a24e4",
+          "ZIP_SHA256": "1eaa1b1ddd776e9408f180d833f6e80f1af89d9af1725ef691261f298c3a24e4",
+          "ZIP_bytes": 6273,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "salla-products-projection.xml",
+              "bytes": 41975,
+              "sha256": "e119e49029ef9866984c630d34aad917f47b3547875cdfc2e7b913d11ac9b644"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        },
+        {
+          "id": 17973568264,
+          "name": "g47-frontend-283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "run": 52104306383,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:e1ad72880bd4d8488b731e4d1bf6248c51f7afb7f9ac58fd5e116ec713bdc31b",
+          "ZIP_SHA256": "e1ad72880bd4d8488b731e4d1bf6248c51f7afb7f9ac58fd5e116ec713bdc31b",
+          "ZIP_bytes": 8283,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "g47-frontend.json",
+              "bytes": 68575,
+              "sha256": "603c19ccf8c896ef7aa03e1c7f99b76b69849cd5a68709126d4dee967e6d0327"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306395,
+      "name": "TikTok Creator Release Candidate",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "skipped",
+      "jobs": [
+        {
+          "id": 161112312249,
+          "name": "reviewed-candidate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:51:43Z",
+          "completed_at": "2026-12-27T11:51:42Z",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52104306410,
+      "name": "Mezan Release Readiness",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309867,
+          "name": "Host Node 24.19.0 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:00Z",
+          "completed_at": "2026-12-27T11:54:17Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable the observed Yarn Classic version",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test actual host engine admission and unchanged dispatch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306410/logs/161112309867.log",
+          "raw_log_SHA256": "ab0fd21b37c8e735175b5123de55e86af0072fd2168681e2d5d624a267c50080",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 198,
+              "text": "\u2139 tests 10"
+            }
+          ]
+        },
+        {
+          "id": 161112310155,
+          "name": "Frontend build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:26Z",
+          "completed_at": "2026-12-27T11:55:23Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable Yarn Classic",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record governed frontend toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install frontend dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test governed frontend build contract",
+              "conclusion": "success"
+            },
+            {
+              "name": "Classify reviewed B or source candidate A",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build production frontend twice and retain verified build B",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify retained frontend artifact and reproducibility proof",
+              "conclusion": "success"
+            },
+            {
+              "name": "Freeze a candidate reviewed intent from the source commit",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain the candidate reviewed intent",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove install and build leave the worktree clean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306410/logs/161112310155.log",
+          "raw_log_SHA256": "70cde5b37e9b1aea64b1dec7cf52dfd72d66717c5cf7c2b957b0643752ec3031",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 3795,
+              "text": "# tests 57"
+            },
+            {
+              "line": 8735,
+              "text": "Artifact release-v5-reviewed-intent-candidate.zip successfully finalized. Artifact ID 17974740493"
+            },
+            {
+              "line": 8736,
+              "text": "Artifact release-v5-reviewed-intent-candidate has been successfully uploaded! Final size is 510369 bytes. Artifact ID is 17974740493"
+            }
+          ]
+        },
+        {
+          "id": 161112310180,
+          "name": "Host Node 20.20.2 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:52Z",
+          "completed_at": "2026-12-27T11:55:08Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable the observed Yarn Classic version",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test actual host engine admission and unchanged dispatch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306410/logs/161112310180.log",
+          "raw_log_SHA256": "96914162984b523ddf7b24b67f33203872ab5d7eca80a6859215a5254318dd80",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 240,
+              "text": "# tests 10"
+            }
+          ]
+        },
+        {
+          "id": 161112310191,
+          "name": "Backend preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:54:32Z",
+          "completed_at": "2026-12-27T11:54:56Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile backend Python sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run frontend identity and release guard unit suites",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306410/logs/161112310191.log",
+          "raw_log_SHA256": "3ec025b32101bcd74c79155c8943941b808ef0ffe76894da574f981259a5caae",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": []
+        },
+        {
+          "id": 161113664939,
+          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:55:24Z",
+          "completed_at": "2026-12-27T11:55:23Z",
+          "steps": []
+        },
+        {
+          "id": 161113666135,
+          "name": "Emergent manual redeploy required",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:55:24Z",
+          "completed_at": "2026-12-27T11:55:24Z",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17974740493,
+          "name": "release-v5-reviewed-intent-candidate",
+          "run": 52104306410,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+          "ZIP_SHA256": "54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+          "ZIP_bytes": 510369,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "release-intent-v5.json",
+              "bytes": 1788845,
+              "sha256": "1afe8748ce00e2325a54af03536c664b09328fe0f48ced0273d456b8dd019355"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306472,
+      "name": "AMASI AI management contracts",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112309628,
+          "name": "native-contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:28Z",
+          "completed_at": "2026-12-27T11:58:49Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install the existing native test dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start an isolated native snapshot test replica",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify bounded financial reads, attribution, ownership and restart fences",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the strict immutable fee-contract extension",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the owner-only navigation inventory",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native physical inventory and its original Linux resource checks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop the disposable test replica",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306472/logs/161112309628.log",
+          "raw_log_SHA256": "1cce7211e0686a571473259a9dad7fcd4a9eaf38f8738918302da95e589fc0b5",
+          "action_checkout_commits": [
+            "283bb30e0d856ec955ee0b5827f243ec8d446762"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": [
+            {
+              "line": 497,
+              "text": "1142 passed, 5 warnings in 252.08s (0:04:12)"
+            },
+            {
+              "line": 516,
+              "text": "33 passed in 0.51s"
+            },
+            {
+              "line": 535,
+              "text": "20 passed in 4.40s"
+            },
+            {
+              "line": 555,
+              "text": "93 passed in 13.49s"
+            },
+            {
+              "line": 595,
+              "text": "Artifact amasi-ai-native-contracts.zip successfully finalized. Artifact ID 17974307415"
+            },
+            {
+              "line": 596,
+              "text": "Artifact amasi-ai-native-contracts has been successfully uploaded! Final size is 26278 bytes. Artifact ID is 17974307415"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17974307415,
+          "name": "amasi-ai-native-contracts",
+          "run": 52104306472,
+          "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+          "API_digest": "sha256:0fd2e418fee9adc35cdce287869ca3eb936135284427d54a613481b20c15ba55",
+          "ZIP_SHA256": "0fd2e418fee9adc35cdce287869ca3eb936135284427d54a613481b20c15ba55",
+          "ZIP_bytes": 26278,
+          "CRC_valid": true,
+          "API_digest_verified": true,
+          "members": [
+            {
+              "name": "amasi-ai-contracts.xml",
+              "bytes": 195947,
+              "sha256": "b8df569ef4c0ae2d937e0e2fd1f643aa60f5197079d708d378af94e29bfa7556"
+            },
+            {
+              "name": "amasi-fee-contracts.xml",
+              "bytes": 6439,
+              "sha256": "52397d37560f4a09ba328464929f71fa8395b59a1f106ca3c6e54f0f9631b3bd"
+            },
+            {
+              "name": "amasi-owner-navigation.xml",
+              "bytes": 3290,
+              "sha256": "da466e598572cde92c0155145777748ff5e268e570d496d5e18e86130ad47c7f"
+            },
+            {
+              "name": "amasi-native-inventory.xml",
+              "bytes": 16648,
+              "sha256": "d0718b2a09bb96dc593a3d3ebdf21e7a3feddf35c0d2b3b4d6836c0a2103afa6"
+            }
+          ],
+          "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+        }
+      ]
+    },
+    {
+      "id": 52104306513,
+      "name": "Snapchat Direct Active Publication",
+      "event": "pull_request",
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161112310538,
+          "name": "scope",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-27T11:53:12Z",
+          "completed_at": "2026-12-27T11:53:25Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python - <<'PY'",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "raw_log": "runs/52104306513/logs/161112310538.log",
+          "raw_log_SHA256": "9223fd4925485cd316d889594151370d5169fe8e13d1d4d490f78163b775e0ed",
+          "action_checkout_commits": [
+            "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40"
+          ],
+          "actual_checkout_source_or_same_tree_merge": true,
+          "stdout_summaries": []
+        },
+        {
+          "id": 161112939697,
+          "name": "Publication frontend and existing media flow",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:53:26Z",
+          "completed_at": "2026-12-27T11:53:25Z",
+          "steps": []
+        },
+        {
+          "id": 161112940643,
+          "name": "Publication backend and existing write guards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-27T11:53:26Z",
+          "completed_at": "2026-12-27T11:53:25Z",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    }
+  ],
+  "artifacts_unique": 17,
+  "artifacts": [
+    {
+      "id": 17975042191,
+      "name": "operational-backend-results",
+      "run": 52104306290,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:6fb43cd04966a22f31e00902102507249671fd6547b8f3475c704709ed7001a1",
+      "ZIP_SHA256": "6fb43cd04966a22f31e00902102507249671fd6547b8f3475c704709ed7001a1",
+      "ZIP_bytes": 175502,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "operational-backend.xml",
+          "bytes": 1748320,
+          "sha256": "b46d96c7102c0effc00d62124af8a472238c3da885f0de510c90cf76916a4bcf"
+        },
+        {
+          "name": "operational-demand-read-benchmark.json",
+          "bytes": 12911,
+          "sha256": "6065a312cddd701f1c7c8a2ff1daaece3c46c7b2952ec838d96587ad945047d2"
+        },
+        {
+          "name": "operational-demand-read.xml",
+          "bytes": 19640,
+          "sha256": "c863045bd0ee27b9d23a5247c030ddbaa88177b6aa66e348db0815cde331b089"
+        },
+        {
+          "name": "operational-demand-register-benchmark.json",
+          "bytes": 1759,
+          "sha256": "e461673be0cce291ea2c66cdfff2df6a0bec06ea96628b764781c62c927ff94d"
+        },
+        {
+          "name": "operational-source-sha.txt",
+          "bytes": 41,
+          "sha256": "cb79a3e2d01bc797c0f4cb27b8351abad792677861cde335ca2d1c9ae4d5bc41"
+        },
+        {
+          "name": "operational-source-tree.txt",
+          "bytes": 41,
+          "sha256": "bddff83fe53f9bb0409c1341dd9d5398bc3509bd505077cebf4cecb0b2923552"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974560586,
+      "name": "operational-frontend-results",
+      "run": 52104306290,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:2521ffe00139c3b7483634faf1cd7ff5c44e37e122e7a32d9a76054ec6f5cb08",
+      "ZIP_SHA256": "2521ffe00139c3b7483634faf1cd7ff5c44e37e122e7a32d9a76054ec6f5cb08",
+      "ZIP_bytes": 64817,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "operational-frontend.json",
+          "bytes": 560151,
+          "sha256": "cf746988d186ca6abd01f481ace26bbedbcb2fd09f5f294c0000442286536712"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974445796,
+      "name": "operational-balances-browser-results",
+      "run": 52104306290,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:ad4a7ae3a2ab623a7f55a37d3c5af40a48f3df52feee8963581cb6b154dda616",
+      "ZIP_SHA256": "ad4a7ae3a2ab623a7f55a37d3c5af40a48f3df52feee8963581cb6b154dda616",
+      "ZIP_bytes": 752712,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "git-source.txt",
+          "bytes": 82,
+          "sha256": "04338f406484b3801266821e514b59cf37dc9643152a305a6c6fe150f1756bd3"
+        },
+        {
+          "name": "browser-evidence.json",
+          "bytes": 18200,
+          "sha256": "4ce87fe55d7f302aae065fa3fc0e29a55cb593a87ea94fb5842fe2321dd2c990"
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 2813,
+          "sha256": "6255fe220dcf00101c13110bfb0a2c016fe999e46381c745d69ef5916d5930c0"
+        },
+        {
+          "name": "pending-orders-desktop.png",
+          "bytes": 164762,
+          "sha256": "f255167e1cf42f0d5dc8ff5be2afe25a3307882e70148fdfc6135697618838a4"
+        },
+        {
+          "name": "pending-orders-mobile.png",
+          "bytes": 57722,
+          "sha256": "a8e0b19c084a91b7c1090e54bca9bdb8ab9212aa6e31721dbf5adb7cf7a67c4b"
+        },
+        {
+          "name": "manual-confirmation-pending.png",
+          "bytes": 160360,
+          "sha256": "1370c8c19ed4e15f643d14b4d173f381640813c65ef3173548d9a27f3c6be879"
+        },
+        {
+          "name": "manual-confirmation-desktop.png",
+          "bytes": 163234,
+          "sha256": "a46a772fcde13ae7c2226e643a8d59e24bc3d6acaecb4623a7a2548d9b4ccfe4"
+        },
+        {
+          "name": "financial-summary-desktop.png",
+          "bytes": 146377,
+          "sha256": "f98a04f6d0fa9ab393347fdda0f6f0e0f0118b2fe3bc9a52475ecc061822d57a"
+        },
+        {
+          "name": "financial-sidebar-mobile.png",
+          "bytes": 46928,
+          "sha256": "e3608d6bfff0c442e80372c36d9fadb951b00c9776d7c40661e592240eff6ac4"
+        },
+        {
+          "name": "financial-page-report.xlsx",
+          "bytes": 13102,
+          "sha256": "dca8990bab101eac4587f18e13be12e2ae7eb57ba86b189271301c573e2d8710"
+        },
+        {
+          "name": "financial-full-report.xlsx",
+          "bytes": 27981,
+          "sha256": "7a5da87435d7d2b8398c52a0336b2a4fcf6438b3817da381509bc28e477e891c"
+        },
+        {
+          "name": "fixture-manifest.json",
+          "bytes": 952,
+          "sha256": "e137bfb1675ad590ccb813277d8f891feda62d82b84c0d9948e3fad10b4da3bd"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974400876,
+      "name": "inventory-purchase-browser-results",
+      "run": 52104306290,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:5e0969766256a618ee9ef236289f46de969f93ddc32478799febce2163efcaff",
+      "ZIP_SHA256": "5e0969766256a618ee9ef236289f46de969f93ddc32478799febce2163efcaff",
+      "ZIP_bytes": 1305335,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "browser-evidence.json",
+          "bytes": 19929,
+          "sha256": "5c765f2b6981c1cdad9be33b6cc5eb9fa8b402c31c8f5b19f091077c8f944b9d"
+        },
+        {
+          "name": "draft-mobile.png",
+          "bytes": 117708,
+          "sha256": "76d183bef60b809bd658b394d23b00584d4b4dc0b18cf62465856b2d83ba4d4c"
+        },
+        {
+          "name": "draft-desktop.png",
+          "bytes": 137373,
+          "sha256": "63273fc9f61c537c5de831201afaa4fda2d4d2da4d413d014c8f7a876c3989ea"
+        },
+        {
+          "name": "editor-mobile.png",
+          "bytes": 154023,
+          "sha256": "2f072b615e777e014f084553904522cb00c6c4ab22058807a7bffe5422e5feb5"
+        },
+        {
+          "name": "invoice-review-mobile.png",
+          "bytes": 132480,
+          "sha256": "df5bd741bfa3b543f7166e2916ebdef466b2ff2f2c8c5704e2e58661f7385759"
+        },
+        {
+          "name": "option-roles-desktop.png",
+          "bytes": 211801,
+          "sha256": "eb4786a0f5b463762f6075febb2b45296828fa49070201da0b753955260cd23b"
+        },
+        {
+          "name": "option-roles-mobile.png",
+          "bytes": 190870,
+          "sha256": "c9854f96aeaa28a8c544e30e91fb352a573c8275f7bdb5a4becb07917f1178af"
+        },
+        {
+          "name": "purchase-desktop.png",
+          "bytes": 118719,
+          "sha256": "f0142545cc6dc8b4c5f9c81cbb53e9a341dc6f2f03b41e37c2308b986403a1e4"
+        },
+        {
+          "name": "receipt-partial-desktop.png",
+          "bytes": 115118,
+          "sha256": "601f7489b070fdf1971e2324936f687dc2caf5f2e85b0136987f7a98ec619872"
+        },
+        {
+          "name": "receipt-partial-mobile.png",
+          "bytes": 101051,
+          "sha256": "78ed3c2021187e3ba4a6148422d81b3404c6a0aab1334211a33c77aeb48b18ee"
+        },
+        {
+          "name": "side-options-mobile.png",
+          "bytes": 131072,
+          "sha256": "1ebeb846e0a3c4005e5e8cc84e4d4aef2fa14f199e171645dd5ca5e9abfd7f8f"
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 8216,
+          "sha256": "1900e8f6b5314f3ba0d76dddc7b1d0ad81f7e8057d2483dfd30eaa0345b717c3"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17973249596,
+      "name": "operational-worker-results",
+      "run": 52104306290,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:9e6559fcfe8523006ebbcd0de30dbbbd32c4b086332a20ae430f4486a69a3588",
+      "ZIP_SHA256": "9e6559fcfe8523006ebbcd0de30dbbbd32c4b086332a20ae430f4486a69a3588",
+      "ZIP_bytes": 745,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "operational-worker-source.txt",
+          "bytes": 82,
+          "sha256": "04338f406484b3801266821e514b59cf37dc9643152a305a6c6fe150f1756bd3"
+        },
+        {
+          "name": "operational-worker.xml",
+          "bytes": 864,
+          "sha256": "75af5c2681d667061a1fdd17a102c45e4f310d267b94840202bcfabea9534ce3"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17973154515,
+      "name": "simple-balances-browser-results",
+      "run": 52104306290,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:129074362fc56f0b88085b4f0ce0fda0cd0d8b885bb4085934edbeeaa07465db",
+      "ZIP_SHA256": "129074362fc56f0b88085b4f0ce0fda0cd0d8b885bb4085934edbeeaa07465db",
+      "ZIP_bytes": 1200648,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "access-mobile.png",
+          "bytes": 338285,
+          "sha256": "a05b3a70530ca5ee614624af814204bb651d286ee175654ec2118910c5f985b3"
+        },
+        {
+          "name": "balance-warning-hidden-mobile.png",
+          "bytes": 45949,
+          "sha256": "ffb7f9cccb9572dfd900259af7098fe6ae28de80fea19da15c3fd09168b350ee"
+        },
+        {
+          "name": "access-desktop.png",
+          "bytes": 250459,
+          "sha256": "9f34e2d65554eced63b2babc4175c8af9b6027215ffb24e02e0ca95e31e50fb5"
+        },
+        {
+          "name": "browser-evidence.json",
+          "bytes": 39190,
+          "sha256": "511feee147834a4fbf1a053890c1178250596ff5c2a6e592b09f2cf1beed32d6"
+        },
+        {
+          "name": "external-form-desktop.png",
+          "bytes": 77189,
+          "sha256": "2fe5f1a96d6f6b5e5c9510f71556dcec8278619f4515753a343bd7bf1acba06c"
+        },
+        {
+          "name": "external-form-mobile.png",
+          "bytes": 63783,
+          "sha256": "403964c4748a83eb71388b4b49594766fa39431533c0be0639c6f01157bc436b"
+        },
+        {
+          "name": "ledger-desktop.png",
+          "bytes": 54699,
+          "sha256": "346fbd3eb830389cf69b53a54624e2dd5657b09fe03cb71c97800fb056ebff01"
+        },
+        {
+          "name": "ledger-mobile.png",
+          "bytes": 45665,
+          "sha256": "cea5627dc7ebcd932c06dcd00ad46d7fb3d82d918e6f6b4a278d00d4ead33e2a"
+        },
+        {
+          "name": "refund-desktop.png",
+          "bytes": 120052,
+          "sha256": "8a156ff7c6c8eee5254ddfa02a3f95e757b59899e82f88fbed233a4511d96e2e"
+        },
+        {
+          "name": "refund-mobile.png",
+          "bytes": 103427,
+          "sha256": "24a7797f606ee6223f6f1bb3ef69a03db42b1605e639fac4df1cf2391583a32a"
+        },
+        {
+          "name": "reviews-approved-mobile.png",
+          "bytes": 34827,
+          "sha256": "a4c0fcd9f52b7d33b700601027399933ec35134c3a90e1b0145c42f96fca17ea"
+        },
+        {
+          "name": "salary-compact-mobile.png",
+          "bytes": 37911,
+          "sha256": "f9c26c6720ad2e1db4fc7ec8f930d3b78cea281e29c09c8137333a5cb0250856"
+        },
+        {
+          "name": "salary-history-mobile.png",
+          "bytes": 35300,
+          "sha256": "016b09e35c58f6e4e19be876540d9b457f3ca0c0d14ac6e7dd4829949f1e59ac"
+        },
+        {
+          "name": "short-accounting-navigation.png",
+          "bytes": 38731,
+          "sha256": "aa3a51d58ebacb58b104adf9ac3f8f8ff02d5f71bf3859d803d17d03d289592c"
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 5075,
+          "sha256": "c74393a560b7da177924e41f22aab781ae99ff00afc3cbe340fa186b5ba31f1f"
+        },
+        {
+          "name": "statement-mobile.png",
+          "bytes": 83551,
+          "sha256": "9b0d3710343dfe73d68f5c7244b35515dd7d64dd68ae2be23e3355addb627cda"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974421318,
+      "name": "background-workers-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306321,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:f0ee86d0fe19c3158aa6ed04c26a67ee4ae195187e93b8777feac036844ef3e3",
+      "ZIP_SHA256": "f0ee86d0fe19c3158aa6ed04c26a67ee4ae195187e93b8777feac036844ef3e3",
+      "ZIP_bytes": 13412,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "identity.txt",
+          "bytes": 82,
+          "sha256": "04338f406484b3801266821e514b59cf37dc9643152a305a6c6fe150f1756bd3"
+        },
+        {
+          "name": "salla-tests.xml",
+          "bytes": 18417,
+          "sha256": "5530c2384c863d5711defb3a725ea1bc6ad4d14a4ad7cabfbfa8b9a630352de2"
+        },
+        {
+          "name": "python-packages.txt",
+          "bytes": 2502,
+          "sha256": "5e22f23896905191e9119332bd0f4d3d1df8631c17fed643c1bd7f177b6199df"
+        },
+        {
+          "name": "tests.txt",
+          "bytes": 2561,
+          "sha256": "6ffc3d473814813268ab744263a013800d2e8a30977577b974db6d89299caefe"
+        },
+        {
+          "name": "tests.xml",
+          "bytes": 56831,
+          "sha256": "b2a7b61de47489d8a1bb8b64c37001ccb8225cd61b99b0b40298a7bcd3f6d64d"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974384125,
+      "name": "eligibility-backend-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306365,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:a7cb42e284018df98623f810a2abfb29e17b48d08d554ee413f2cebc6cfb96ad",
+      "ZIP_SHA256": "a7cb42e284018df98623f810a2abfb29e17b48d08d554ee413f2cebc6cfb96ad",
+      "ZIP_bytes": 132950,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "eligibility-backend.xml",
+          "bytes": 1362242,
+          "sha256": "d7a5a7bb411fe45891c81d1b5f27132a38c766220e170ebb98476776e152c15c"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974156640,
+      "name": "qoyod-payment-freshness-log",
+      "run": 52104306368,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:968b7802a55a5f84343e19ff15c7f38fc12f27e43ebb716bb351fa32e29256d0",
+      "ZIP_SHA256": "968b7802a55a5f84343e19ff15c7f38fc12f27e43ebb716bb351fa32e29256d0",
+      "ZIP_bytes": 595,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "qoyod-payment-freshness.log",
+          "bytes": 965,
+          "sha256": "dbb2b55a64293a1502ea6f4501937cd847f4d2e285d035ba612cc92547e86b83"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17975015233,
+      "name": "g47-backend-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306383,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:ddb53de3c56d7211dbdbd004cfe5cff7806d103ff89f562283bb98e0152817b8",
+      "ZIP_SHA256": "ddb53de3c56d7211dbdbd004cfe5cff7806d103ff89f562283bb98e0152817b8",
+      "ZIP_bytes": 8629,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "g47-backend.xml",
+          "bytes": 56271,
+          "sha256": "c96aca2ed186273bf2c5a1f2d56a51b503c4f68ac79f7e486460c3112dd95110"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974462911,
+      "name": "g47-order-cost-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306383,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:366f0d844793b78862128981e9303b0c97c40dcb1ff1f43a2b250f3e4ef37432",
+      "ZIP_SHA256": "366f0d844793b78862128981e9303b0c97c40dcb1ff1f43a2b250f3e4ef37432",
+      "ZIP_bytes": 9999,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "g47-order-cost.xml",
+          "bytes": 68361,
+          "sha256": "0540dea7ca55b294509f9ef25fb5129169097fb740e0e388d9149ff0b17be975"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974382190,
+      "name": "native-inventory-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306383,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:99e06323df11f5ba355a019af0e4c87d4f260d141559e1e32338362114b776d4",
+      "ZIP_SHA256": "99e06323df11f5ba355a019af0e4c87d4f260d141559e1e32338362114b776d4",
+      "ZIP_bytes": 2194,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "native-inventory.xml",
+          "bytes": 11467,
+          "sha256": "b29d7d31168c941be79393d2afd8b0ab514f7cd816f79919b23e81de85010536"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974318595,
+      "name": "supplier-bundle-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306383,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:e17e5372f80f1dfccc28787376f9c7bbbf61639fab0af83d6a20d4cb873d00a0",
+      "ZIP_SHA256": "e17e5372f80f1dfccc28787376f9c7bbbf61639fab0af83d6a20d4cb873d00a0",
+      "ZIP_bytes": 2376,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "supplier-bundle.xml",
+          "bytes": 18549,
+          "sha256": "c94c54e4a8194febbfe70d1d695de0a12b7ede2b5a6f99b354166e10831f2550"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17973758025,
+      "name": "salla-products-projection-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306383,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:1eaa1b1ddd776e9408f180d833f6e80f1af89d9af1725ef691261f298c3a24e4",
+      "ZIP_SHA256": "1eaa1b1ddd776e9408f180d833f6e80f1af89d9af1725ef691261f298c3a24e4",
+      "ZIP_bytes": 6273,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "salla-products-projection.xml",
+          "bytes": 41975,
+          "sha256": "e119e49029ef9866984c630d34aad917f47b3547875cdfc2e7b913d11ac9b644"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17973568264,
+      "name": "g47-frontend-283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "run": 52104306383,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:e1ad72880bd4d8488b731e4d1bf6248c51f7afb7f9ac58fd5e116ec713bdc31b",
+      "ZIP_SHA256": "e1ad72880bd4d8488b731e4d1bf6248c51f7afb7f9ac58fd5e116ec713bdc31b",
+      "ZIP_bytes": 8283,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "g47-frontend.json",
+          "bytes": 68575,
+          "sha256": "603c19ccf8c896ef7aa03e1c7f99b76b69849cd5a68709126d4dee967e6d0327"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974740493,
+      "name": "release-v5-reviewed-intent-candidate",
+      "run": 52104306410,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+      "ZIP_SHA256": "54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+      "ZIP_bytes": 510369,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "release-intent-v5.json",
+          "bytes": 1788845,
+          "sha256": "1afe8748ce00e2325a54af03536c664b09328fe0f48ced0273d456b8dd019355"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    },
+    {
+      "id": 17974307415,
+      "name": "amasi-ai-native-contracts",
+      "run": 52104306472,
+      "head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+      "API_digest": "sha256:0fd2e418fee9adc35cdce287869ca3eb936135284427d54a613481b20c15ba55",
+      "ZIP_SHA256": "0fd2e418fee9adc35cdce287869ca3eb936135284427d54a613481b20c15ba55",
+      "ZIP_bytes": 26278,
+      "CRC_valid": true,
+      "API_digest_verified": true,
+      "members": [
+        {
+          "name": "amasi-ai-contracts.xml",
+          "bytes": 195947,
+          "sha256": "b8df569ef4c0ae2d937e0e2fd1f643aa60f5197079d708d378af94e29bfa7556"
+        },
+        {
+          "name": "amasi-fee-contracts.xml",
+          "bytes": 6439,
+          "sha256": "52397d37560f4a09ba328464929f71fa8395b59a1f106ca3c6e54f0f9631b3bd"
+        },
+        {
+          "name": "amasi-owner-navigation.xml",
+          "bytes": 3290,
+          "sha256": "da466e598572cde92c0155145777748ff5e268e570d496d5e18e86130ad47c7f"
+        },
+        {
+          "name": "amasi-native-inventory.xml",
+          "bytes": 16648,
+          "sha256": "d0718b2a09bb96dc593a3d3ebdf21e7a3feddf35c0d2b3b4d6836c0a2103afa6"
+        }
+      ],
+      "candidate_qualification": "Any candidate artifact is a new source input only; no B or publication acceptance is granted."
+    }
+  ],
+  "all_original_API_digests_ZIP_CRC_and_extracted_member_hashes_validated": true,
+  "native_XML_files": 15,
+  "source_Finance_native_results": {
+    "main_case_nodes": 9641,
+    "main_suite_tests_including_subtests": 9792,
+    "main_subtests": 151,
+    "demand_cases": 115,
+    "eligibility_case_nodes": 7794,
+    "eligibility_suite_tests": 7891,
+    "all_main_demand_eligibility_failures_errors_skips": 0,
+    "Backend_original_wall_seconds": 1056.0,
+    "Backend_original_timeout_minutes": 25,
+    "qualification": "Original loopback/native fixtures and structural capacity, not live financial completeness or stock acceptance. Duplicated binding cases across main/eligibility are not unique additions."
+  },
+  "fresh_provider_coverage": {
+    "Google": {
+      "new_cases": 30,
+      "aggregate": {
+        "line": 381,
+        "text": "167 passed in 14.72s"
+      },
+      "run": 52104306325,
+      "job": 161112309562,
+      "proof": "Fresh full-module/native fixture/167P0skip aggregate; no per-nodeXML."
+    },
+    "Meta": {
+      "actual_native_XML_cases": 106,
+      "new_cases": 104,
+      "old_controls": 2,
+      "run": 52104306472,
+      "artifact": 17974307415,
+      "XML_SHA256": "b8df569ef4c0ae2d937e0e2fd1f643aa60f5197079d708d378af94e29bfa7556",
+      "failures_errors_skips": 0
+    },
+    "TikTok": {
+      "new_cases": 115,
+      "module_cases": 155,
+      "old_cases": 40,
+      "aggregate": {
+        "line": 284,
+        "text": "927 passed, 3 warnings in 56.75s"
+      },
+      "run": 52104306287,
+      "job": 161112309575,
+      "proof": "Fresh full-module/native fixture/927P0skip aggregate; no per-nodeXML or Windows610 replacement."
+    },
+    "controls_and_cross_suite_repeats": "Not summed as unique behavioral coverage."
+  },
+  "fixture_skip_qualifications": {
+    "Google": {
+      "unique_new_cases_vs_M": 30,
+      "two_context_skip_execution_instances": 60,
+      "Catalog": "96P/30SKIP",
+      "FourPlatform": "694P/30SKIP+48subtests",
+      "proof": "New fixture absent from M; both original workflow environments unchanged/unprovisioned. Current-source raw summary/source/environment/count inference, no per-node skipXML; not old pre-existing Mtests or PASS."
+    },
+    "Security_offline_Meta": {
+      "phase": "57P/104SKIP in2.41s",
+      "run": 52104306318,
+      "job": 161112309836,
+      "unique_new_native_cases_vs_M": 104,
+      "proof": "All17new definitions use raw_meta_wire, GOOGLE_ADS_TEST_MONGO_URI absent in this offline phase, skip205; source/fixture/environment/count inference without per-node skipXML. Separate native AMASI106does not relabel these executions."
+    },
+    "deselection": "Original Security phase88P/1deselected remains explicit in native stdout; no new selection or waiver was introduced."
+  },
+  "original_conditional_job_skips": {
+    "count": 7,
+    "source_workflow_conditions": [
+      {
+        "path": ".github/workflows/snapchat-settings-management-v2.yml",
+        "saved": "workflow-source/snapchat-settings-management-v2.yml",
+        "SHA256": "efa32e371a20f5930a1025b5641b53627a0c6dbdfc4fe3be4120463e9f49df13",
+        "if_conditions": [
+          {
+            "line": 365,
+            "text": "if: needs.scope-guard.outputs.run_tests == 'true'"
+          },
+          {
+            "line": 419,
+            "text": "if: needs.scope-guard.outputs.run_tests == 'true'"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/tiktok-content-release-candidate.yml",
+        "saved": "workflow-source/tiktok-content-release-candidate.yml",
+        "SHA256": "4049f7e5eda908d1c7579b126bd3a97a4c74ec18bbf5895d0d433e77c75f9cc1",
+        "if_conditions": [
+          {
+            "line": 20,
+            "text": "if: github.head_ref == 'codex/tiktok-content-ci-20261011' && github.event.pull_request.head.repo.full_name == github.repository"
+          },
+          {
+            "line": 71,
+            "text": "if: steps.classify.outputs.candidate == 'true'"
+          },
+          {
+            "line": 74,
+            "text": "if: steps.classify.outputs.candidate == 'true'"
+          },
+          {
+            "line": 77,
+            "text": "if: steps.classify.outputs.candidate == 'true'"
+          },
+          {
+            "line": 82,
+            "text": "if: steps.classify.outputs.candidate == 'true'"
+          },
+          {
+            "line": 91,
+            "text": "if: steps.classify.outputs.candidate == 'true'"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/mezan-production-release.yml",
+        "saved": "workflow-source/mezan-production-release.yml",
+        "SHA256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+        "if_conditions": [
+          {
+            "line": 306,
+            "text": "if: steps.intent.outputs.reviewed == 'false'"
+          },
+          {
+            "line": 355,
+            "text": "if: steps.intent.outputs.reviewed == 'false'"
+          },
+          {
+            "line": 372,
+            "text": "if: needs.frontend-build.outputs.reviewed_intent == 'true'"
+          },
+          {
+            "line": 705,
+            "text": "if: always()"
+          },
+          {
+            "line": 719,
+            "text": "if: github.event_name == 'push'"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/snapchat-campaign-publication.yml",
+        "saved": "workflow-source/snapchat-campaign-publication.yml",
+        "SHA256": "8bbbc98b8d8a887c0fbf348fc3b7703fffd287d781fbfb496abd9fe8989a0e91",
+        "if_conditions": [
+          {
+            "line": 59,
+            "text": "if: needs.scope.outputs.applicable == 'true'"
+          },
+          {
+            "line": 100,
+            "text": "if: needs.scope.outputs.applicable == 'true'"
+          }
+        ]
+      }
+    ],
+    "qualification": "Creator dispatch-only; Snap Settings/Direct affected-scope jobs; source-A deferred reviewed-B host/matrix rehearsal and push-only redeploy. These are SKIP, not PASS. Future B would need its own actual Host20/24clean-clone rehearsals."
+  },
+  "CodeQL_history": {
+    "same_check_id": 161113372534,
+    "early": "NEUTRAL:1configurationnotfound/Pythonstillrunning",
+    "final": "SUCCESS",
+    "first_raw": "observations/CODEQL-NEUTRAL-FIRST.json",
+    "resolved_raw": "milestones/CODEQL-RESOLVED.json",
+    "workflow_rerun_or_override": false
+  },
+  "performance": {
+    "current_source": {
+      "benchmark_run": 52104306290,
+      "artifact": 17975042191,
+      "benchmark_SHA256": "6065a312cddd701f1c7c8a2ff1daaece3c46c7b2952ec838d96587ad945047d2",
+      "cold_home_ms": 1378.6765459999515,
+      "first_useful_target_met": true,
+      "ready_home_p95_ms": 9.590624999873398,
+      "six_ready_reads_total_ms": 34.53078100005769,
+      "health_max_ms": 1.4010679999501008,
+      "staff_bootstrap_max_ms": 31.019291000120575,
+      "measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+      "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+      "original_goal_ms": 2000
+    },
+    "historical_PERF1": "Original7f3 cold2066.40ms/target=false remains explicitly preserved, cause unresolved. This new passing sample is not a causal fix, controlled baseline, production/browser-paint or general coldP95 guarantee. No retest or threshold edit."
+  },
+  "new_candidate": {
+    "artifact": 17974740493,
+    "run": 52104306410,
+    "source": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+    "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "raw_SHA256": "1afe8748ce00e2325a54af03536c664b09328fe0f48ced0273d456b8dd019355",
+    "bytes": 1788845,
+    "runtime_release_id": "rg5-ff16df451ee90f7e6caa10ec960b2d01d53ee340bbc86778f3e2225b116c2adc",
+    "backend_records": 1756,
+    "frontend_records": 1503,
+    "control_records": 372,
+    "status": "NEW_SOURCE_INPUT_ONLY_NOT_ACCEPTED_FOR_B_OR_PUBLICATION",
+    "ZIP_SHA256": "54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+    "frozen_reference_file": "CANDIDATE-17974740493-FROZEN.json",
+    "frozen_reference_SHA256": "77a0c426ffb41a5bbc6af6481d89eb9614f6ddf8f83d60956eb129ad8696e045",
+    "native_Linux_freeze_candidate_loader_worktree_steps": "Original Readiness front161112310155successful; source A input only, not reviewed-B/package/publication acceptance."
+  },
+  "source_independence_and_nonreuse": "Only fresh283automatic runs, artifacts and raw source/merge identities are accepted here. Previous7f3/B/f702 outcomes are not these results. Original component authorship is disclosed in the separate source-port review; global source-input verdict remains with independent reviewers/root.",
+  "collector_notes": [
+    "One local summary selector assumed a folded Security command; original command was multiline. Assertion/error and corrected group range are preserved in parser-notes; no native command/test/CI changed.",
+    "Two final native GET reads failed TCP/wsarecv before HTTP response. First raw error and EARLY qualification are preserved. After classification, new GET reads recovered the same original immutable jobs/logs/artifacts; no CI rerun, gate/deadline change, tool-denial bypass or app action."
+  ],
+  "limits": [
+    "All new diagnostic authority/global-completeness flags remain false and monetary commitment/lag evidence incomplete; no hard15000SARcap guarantee.",
+    "Synthetic86MiB/native financial tests are structural/software evidence, not live complete costs or confirmed inventory/all9product acceptance.",
+    "The new candidate is separated and not accepted for B/publication. No B/intent/PR/ref/app/lease/provider/financial action was performed.",
+    "Root alone owns coordination writes and financial publication/officialverify3; this collection changed none of those states."
+  ],
+  "actions": {
+    "original_API_GET_and_local_archive_only": true,
+    "CI_dispatch_rerun_cancel_timeout_waiver_or_source_mutation": false,
+    "new_tests_or_test_collection": false,
+    "raw_ANSI_displayed_or_executed": false,
+    "source_Git_index_ref_PR_app_lease_provider_mutation": false
+  },
+  "safe_next": "Independent source-input/candidate-byte reviewers may authenticate this archive. No publication or new B approval follows from the collector verdict."
+}

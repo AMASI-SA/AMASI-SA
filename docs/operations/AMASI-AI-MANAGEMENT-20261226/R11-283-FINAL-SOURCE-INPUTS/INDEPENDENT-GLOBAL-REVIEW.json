@@ -1,0 +1,141 @@
+{
+  "recorded_utc": "2026-12-27T12:39:02.635651+00:00",
+  "verdict": "QUALIFIED_SOURCE_CI_AND_CANDIDATE_INPUT_REVIEW_PASS_ONLY;NO_B_OR_DEPLOYMENT_ACCEPTANCE",
+  "identity": {
+    "source_A": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+    "source_tree": "887455be7c6c68aff2b92f6ee31bce157e83b043",
+    "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "Draft_PR": 2586,
+    "synthetic_merge": "4b39a26ed0bb5cbb257f4c2922aea4f69b416c40",
+    "same_tree": true,
+    "original_event": "pull_request",
+    "attempt1_only": true,
+    "production_M_as_recorded_at_final_snapshot_only": true,
+    "no_fresh_production_read_by_reviewer": true
+  },
+  "source_preservation": {
+    "net_paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/meta_management_readiness.py",
+      "backend/integrations_control_center/tiktok_campaign_management.py",
+      "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "backend/tests/test_meta_management_readiness.py",
+      "backend/tests/test_tiktok_campaign_management.py"
+    ],
+    "all_other_financial_inventory_team_and_guard_source_identical_M": true,
+    "tracked_financial_intent_raw_unchanged_M": true,
+    "source_history_no_intent_change": true
+  },
+  "original17CI": {
+    "workflows": 17,
+    "success": 16,
+    "Creator_SKIP": 1,
+    "jobs": 36,
+    "job_success": 29,
+    "job_SKIP": 7,
+    "checks": 37,
+    "check_success": 30,
+    "check_SKIP": 7,
+    "separate_CodeQL_aggregate": 1,
+    "all_required4_success": true,
+    "actual_checkout_A": 16,
+    "actual_checkout_same_tree_merge": 13,
+    "no_old25count_or_old_outcome_reuse": true
+  },
+  "coverage": {
+    "Meta106": "actual current XML104new+2old,zeroFES in main1142",
+    "Google30": "30new source parameter cases within whole-module native167P0skip aggregate; no per-nodeXML",
+    "TikTok115": "115new source parameter cases+40old in module155,within native927P0skip aggregate; no per-nodeXML",
+    "retained_XML_unique": 15,
+    "retained_XML_F_E_S": 0,
+    "not_global_zero_skips": true,
+    "Google_new_skip_instances": 60,
+    "Google_unique_new_cases_skipped_in_two_contexts": 30,
+    "Security_offline_Meta_new_skip_instances": 104,
+    "original_Security_deselection": 1,
+    "no_cross_suite_unique_sum": true
+  },
+  "native_finance_preservation_evidence": {
+    "main_case_nodes": 9641,
+    "main_suite_tests_including_subtests": 9792,
+    "main_subtests": 151,
+    "demand_cases": 115,
+    "eligibility_case_nodes": 7794,
+    "eligibility_suite_tests": 7891,
+    "all_main_demand_eligibility_failures_errors_skips": 0,
+    "Backend_original_wall_seconds": 1056.0,
+    "Backend_original_timeout_minutes": 25,
+    "qualification": "Original loopback/native fixtures and structural capacity, not live financial completeness or stock acceptance. Duplicated binding cases across main/eligibility are not unique additions."
+  },
+  "CodeQL": {
+    "same_id": 161113372534,
+    "first": "NEUTRAL_one_Python_configuration_missing_while_original_analysis_running",
+    "final": "SUCCESS",
+    "changed_code_annotations": 0,
+    "raw_original_history_preserved_in_review_folder": true,
+    "no_rerun_or_relabel": true,
+    "not_zero_all_existing_vulnerabilities_claim": true
+  },
+  "performance": {
+    "current_source": {
+      "benchmark_run": 52104306290,
+      "artifact": 17975042191,
+      "benchmark_SHA256": "6065a312cddd701f1c7c8a2ff1daaece3c46c7b2952ec838d96587ad945047d2",
+      "cold_home_ms": 1378.6765459999515,
+      "first_useful_target_met": true,
+      "ready_home_p95_ms": 9.590624999873398,
+      "six_ready_reads_total_ms": 34.53078100005769,
+      "health_max_ms": 1.4010679999501008,
+      "staff_bootstrap_max_ms": 31.019291000120575,
+      "measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+      "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+      "original_goal_ms": 2000
+    },
+    "historical_PERF1": "Original7f3 cold2066.40ms/target=false remains explicitly preserved, cause unresolved. This new passing sample is not a causal fix, controlled baseline, production/browser-paint or general coldP95 guarantee. No retest or threshold edit."
+  },
+  "candidate": {
+    "artifact": 17974740493,
+    "raw_intent_sha256": "1afe8748ce00e2325a54af03536c664b09328fe0f48ced0273d456b8dd019355",
+    "raw_bytes": 1788845,
+    "ZIP_sha256": "54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+    "runtime_release_id": "rg5-ff16df451ee90f7e6caa10ec960b2d01d53ee340bbc86778f3e2225b116c2adc",
+    "independent_report_sha256": "790cfc2a61cfdc43dabace94e9483fb2e24bd3d8a67d603887d5fadbbd09898e",
+    "3631_source_records_verified_by_independent_candidate_reviewer": true,
+    "own_33member_authentication_and_ZIP_CRC_and_identity_recheck": true,
+    "raw_asset_buildmeta_proof_not_in_artifact": true,
+    "frontend_full_asset_tree_not_independently_recomputed": true,
+    "original_native_Linux_source_readiness_receipt_is_separate_from_later_B_proof": true,
+    "B_not_created_or_accepted_by_this_review": true
+  },
+  "preserved_qualifications": [
+    "Google60 and SecurityMeta104 are new skipped execution contexts, not oldM cases orPASS; current positive native cohorts are separate",
+    "HistoricalPERF-1 cold2066.40ms/targetfalse remains unresolved; new1378.68ms passing ASGI sample is not a causal fix, browser/production/coldP95 guarantee",
+    "Original job7SKIPs are conditionally skipped, notPASS; no sourceA Hostcompat substitute for reviewedB clean-clone proof",
+    "Four native FileNotFound diagnostic lines and candidate-review parser/scope errors remain preserved; no raw generated assets were invented",
+    "Collector local multiline parser correction and TCP GET transport failure/recovery remain in original archive; no native CI rerun or waiver"
+  ],
+  "unresolved_B_release_requirements": [
+    "Root source/candidate acceptance and fresh production/source reconciliation",
+    "A new frozen sole-parent intent-onlyB using these exact raw candidate bytes, followed by original native Git proof at actualB/default root",
+    "Fresh B original CI including actual Host20.20.2 and24.19.0 clean-clone/Gitless loader/package/exactJSON-MIME proofs under unchanged limits",
+    "No use of previousB/f702 proofs as currentR11B execution",
+    "Explicit exact release authorization and original deployment/lease/DeploymentSucceeded/verify3 gates before live acceptance",
+    "Known financial guard/runtime311 concern under separate investigation must not be waived by this sourceCI review"
+  ],
+  "financial_state_boundary": {
+    "root_reported_after_static_helper_review": "exact v1helper18570/tests0f4 Linux311 pure31 failed16PASS15ERROR0FAIL/SKIP; no livequarantine acceptance",
+    "raw_linux_log_not_locally_authenticated_here": true,
+    "cause_and_original_validator_runtime_risk_not_assessed_by_this_R11_CI_review": true,
+    "no_baseline_or_harmless_relabel": true,
+    "f702_app_or_lease_or_unknown_payload_not_touched": true
+  },
+  "actions": {
+    "new_tests_CI_build_native_loader_or_dispatch": 0,
+    "network_live_API_Mezan_provider_DB_or_app_calls": 0,
+    "source_Git_ref_index_PR_intent_B_or_coord_mutations": 0,
+    "lease_or_publication_actions": 0,
+    "local_archived_bytes_and_immutableGit_only": true
+  },
+  "scope": "Qualified current-sourceCI and byte-consistent future candidate input only; not a general deployment-ready verdict and not an authority/hard15000SARcap/completeness claim"
+}

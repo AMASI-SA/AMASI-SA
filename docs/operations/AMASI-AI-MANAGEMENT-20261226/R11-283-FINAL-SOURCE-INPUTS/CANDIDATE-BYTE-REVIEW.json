@@ -1,0 +1,217 @@
+{
+  "state": "FROZEN_BYTE_CONSISTENCY_QUALIFIED_FUTURE_REVIEW_INPUT_ONLY",
+  "recorded_at_utc": "2026-12-27T12:23:43.078069+00:00",
+  "source": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+  "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "source_tree": "887455be7c6c68aff2b92f6ee31bce157e83b043",
+  "base_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "Draft_PR": 2586,
+  "artifact": {
+    "id": 17974740493,
+    "API_snapshot": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/17974740493",
+    "run": 52104306410,
+    "job": 161112310155,
+    "original_attempt": 1,
+    "ZIP_sha256": "54a5b4bc050cde5e71b6662f56620846cfdefa49ef0ffccc04eacba03f30857e",
+    "ZIP_bytes": 510369,
+    "API_digest_and_upload_log_equal": true,
+    "ZIP_CRC_all_pass": true,
+    "ZIP_members": [
+      {
+        "path": "release-intent-v5.json",
+        "bytes": 1788845,
+        "compressed_bytes": 510211,
+        "CRC32": "a129ddfa",
+        "mode_octal": "0o100644",
+        "create_system": 3
+      }
+    ],
+    "raw_intent_sha256": "1afe8748ce00e2325a54af03536c664b09328fe0f48ced0273d456b8dd019355",
+    "raw_intent_bytes": 1788845,
+    "frozen_dump_equals_ZIP_member": true,
+    "created_at": "2026-12-27T11:55:21Z",
+    "expires_at_as_recorded": "2026-12-29T11:55:20Z",
+    "expired_false_is_snapshot_not_current_freshness_proof": true
+  },
+  "input_provenance": {
+    "frozen_counterpart_manifest_sha256": "77a0c426ffb41a5bbc6af6481d89eb9614f6ddf8f83d60956eb129ad8696e045",
+    "files_verified_before_copy_and_again_before_freeze": 8,
+    "counterpart_inputs_unchanged": true,
+    "originals_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-283-original-ci-20261227\\accounting_map",
+    "local_copies": "inputs/",
+    "no7f3artifact_used": true
+  },
+  "actual_checkout": {
+    "source_head": "283bb30e0d856ec955ee0b5827f243ec8d446762",
+    "evidence": "Original Frontend job ref,git checkout and git log-1 lines in NATIVE-FRONTEND-RECEIPT.json",
+    "synthetic_merge_assumed_or_required": false,
+    "head_tree_matches_immutable_Git": true,
+    "PR_API_head_base_match": true
+  },
+  "manifests": [
+    {
+      "scope": "frontend_source",
+      "file_count": 1503,
+      "tree_sha256": "7847e30372cc9f55ea2fa450963e548e423e160a37ef665300c4f21f6f8cab38",
+      "Git_tree_oid": "c2f7c215f511715696923b40de71d8890cfc460e",
+      "all_records_equal_Git": true
+    },
+    {
+      "scope": "backend_runtime_source",
+      "file_count": 1756,
+      "modified": 3,
+      "added": 0,
+      "deleted": 0,
+      "tree_sha256": "c1a2125c8ab5c8c66c2775b0ef526cf1f18fd701d230e11d41c7430ede4f5bf9",
+      "projection_tree_oid": "fae36a0fa6d50db08bb7bfb2bcb0ca037a0ac2a3",
+      "manifest_sha256": "66dad49d5c677b532f1cb7185fa3b523baee16f1ffc1edf2a44c2d4911bc780c",
+      "all_records_equal_Git": true,
+      "all_base_delta_bindings_equal_Git": true
+    },
+    {
+      "scope": "release_control_source",
+      "file_count": 372,
+      "modified": 1,
+      "added": 0,
+      "deleted": 0,
+      "tree_sha256": "0518c276e3130f0af1bb12405ac286b01450642e6a9fa52677b424b56c948544",
+      "projection_tree_oid": "5c619316e2430672d98e6d83881af8bc619b3c87",
+      "manifest_sha256": "0ad241db209d133b40db4dffc840694675a4e28df45c10e72dd41323f42e721a",
+      "all_records_equal_Git": true,
+      "all_base_delta_bindings_equal_Git": true
+    }
+  ],
+  "source_records_verified": 3631,
+  "unique_Git_blob_objects_verified": 3624,
+  "Git_raw_bytes_streamed": 49650813,
+  "all_manifest_modes_blobs_bytes_sha256_and_membership_equal_Git": true,
+  "source_diff": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "source_intent_history_since_M_empty": true,
+  "source_tracked_intent": {
+    "SHA256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+    "same_raw_bytes_as_M": true,
+    "uploaded_candidate_is_not_tracked_B": true
+  },
+  "identity": {
+    "runtime_release_id": "rg5-ff16df451ee90f7e6caa10ec960b2d01d53ee340bbc86778f3e2225b116c2adc",
+    "canonical_core_digest_recomputed": true,
+    "schema_kind_types_and_top_keys_match_immutable_native_contract": true,
+    "source_base_branch_full_backend_and_control_summary_mirrors_match": true,
+    "six_critical_hashes_equal_immutable_Git_and_backend_manifest": true
+  },
+  "frontend_metadata": {
+    "source_records": 1503,
+    "public_records": 389,
+    "assets": 350,
+    "entrypoints": 2,
+    "Node": "22.23.2",
+    "Yarn": "1.22.22",
+    "Vite": "8.2.6",
+    "Vite_pin_location": "frontend/package.json dependencies.vite",
+    "approved_client_origin": "https://mezansalla.com",
+    "native_present_value_and_hashed_frontend_environment_bound": true,
+    "build_meta": {
+      "bytes": 611292,
+      "path": "build-meta.json",
+      "sha256": "5228f21a92a418cbe9a4a787bd44261943afff98a3aac4068d5a578581e04f88"
+    },
+    "reproducibility_file": {
+      "bytes": 1521,
+      "path": "frontend/.release/reproducible-build.json",
+      "sha256": "928e8840609346c0eac399ce2e19b8ea4e4b890b43893de40750a80627c05217"
+    },
+    "two_clean_passes_metadata_equal_retained2": true,
+    "artifact_tree_SHA256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+    "metadata_exactly_equals_original_native_verification_receipt": true,
+    "full_artifact_tree_independently_recomputed": false,
+    "nonpublic_records_not_embedded": [
+      "_headers",
+      "_headers.json"
+    ],
+    "raw_generated_assets_build_meta_and_proof_file_downloaded": false,
+    "scope": "Bound artifact/proof metadata and original successful native receipt,not an independent materialized Frontend asset-byte/package revalidation"
+  },
+  "native_diagnostics_preserved": [
+    {
+      "line": 3985,
+      "text": "2026-12-27T11:55:04.8521723Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+    },
+    {
+      "line": 4055,
+      "text": "2026-12-27T11:55:06.1974454Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/_temp/release-base-j/backend/release_identity.json'"
+    },
+    {
+      "line": 8705,
+      "text": "2026-12-27T11:55:18.0381526Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+    },
+    {
+      "line": 8706,
+      "text": "2026-12-27T11:55:18.6160424Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+    }
+  ],
+  "original_collector_parser_error": "None for this283artifact pipeline. Native earlyCodeQLNEUTRAL was preserved and later resolved toSUCCESS without rerun.",
+  "review_tool_parser_and_scope_errors": "PARSER-ATTEMPTS-AND-LIMITATIONS.json;all4retained with explanations;no source/candidate/input changes",
+  "retained_qualifications": {
+    "reference": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-post-finance-source-20261227\\release_checks\\PRESERVED-QUALIFICATIONS.json",
+    "sha256": "690025d2a3b382e13a364e19ca7f5ad996d8a23353c447a93522a7c534f2b89f",
+    "PERF-1": "Historical7f3 cold2066.400688ms/target=false remains visible;no causal attribution and no fresh283latency result is inferred here",
+    "Google30": "FourPlatform/SnapCatalog missing-fixture30SKIPs refer to the new R11 native Google cohort,not old/pre-existing P cases. Historical positive AdsAutoSync167/0skip is separate;this artifact review does not requalify current283feature execution"
+  },
+  "review_axes": {
+    "specification": "PASS for scoped ZIP/raw intent/immutable-source/native-schema byte consistency",
+    "engineering_evidence": "Qualified metadata input only;full materialized Frontend bytes,complete current source CI,origin freshness and laterB/nativeLinuxHost proofs remain separate"
+  },
+  "matrix": [
+    {
+      "requirement": "Native artifact/API identity and transport integrity",
+      "result": "PASS",
+      "evidence": "ZIP-API-BYTE-PROOF.json"
+    },
+    {
+      "requirement": "All3fullsource manifests vs immutable A/M",
+      "result": "PASS",
+      "evidence": "FULL-MANIFEST-GIT-PROOF.json+ALL-MANIFEST-RECORDS-VERIFIED.json"
+    },
+    {
+      "requirement": "Native JSON schema,identity,toolchain,source/base/full mirrors",
+      "result": "PASS",
+      "evidence": "FRONTEND-IDENTITY-BYTE-PROOF.json+native-contracts/"
+    },
+    {
+      "requirement": "Original actualAcheckout and Frontend receipt metadata",
+      "result": "PASS",
+      "evidence": "NATIVE-FRONTEND-RECEIPT.json"
+    },
+    {
+      "requirement": "Independent raw generated Frontend bytes and full artifact tree",
+      "result": "NOT_IN_SCOPE_NOT_PROVEN",
+      "evidence": "Intent-only ZIP;two private header record descriptors are not embedded"
+    },
+    {
+      "requirement": "Full source CI/B creation/release eligibility",
+      "result": "NOT_ASSESSED_NOT_ACCEPTED",
+      "evidence": "Input freeze says fullCIinprogress;accounting final and root gates remain independent"
+    }
+  ],
+  "commands_executed": "Own stdlib ZIP/JSON/hash/AST data analysis and read-only Git ls-tree/show/rev-parse/log/cat-file plumbing. No imported native repo modules or archive code.",
+  "actions_not_performed": [
+    "No native loader",
+    "No tests/CI/build/rerun/dispatch",
+    "No B creation or intent/source/Git/ref writes",
+    "No coord or counterpart file writes",
+    "No app/lease/provider/financial calls"
+  ],
+  "fresh_origin_production_not_queried": true,
+  "full_source_CI_not_accepted": true,
+  "financial_f702_priority_and_state_not_changed_by_review": true,
+  "verdict": "PASS_BYTE_CONSISTENCY_ONLY_AS_QUALIFIED_INPUT_FOR_FUTURE_REVIEW;NO_B_OR_DEPLOYMENT_ACCEPTANCE",
+  "next_safe_action": "Independent reviewer may consume this frozen byte report alongside separately frozen current source CI. Root must reconcile fresh Production and finish original source gates before considering a new intent-onlyB;this report grants no action authority."
+}

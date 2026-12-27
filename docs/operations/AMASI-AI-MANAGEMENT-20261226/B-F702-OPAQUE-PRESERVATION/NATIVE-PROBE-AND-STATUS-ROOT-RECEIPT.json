@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-27T12:44:30.927545+00:00",
+  "observed_utc": "2026-12-27T12:41:38.626Z",
+  "state": "NATIVE311_SOURCE_ONLY_PROBE_PASS;ORIGINAL_SOURCE_ONLY_STATUS_INACTIVE;NO_MOVE_OR_PUBLISH",
+  "probe_file_sha256": "1b5a43eb852a097bdf358b0cb4b5974b189f6b0f7bdcf00f18f6af096c327eef",
+  "native_stdout_sha256": "e73914d87b386842c095efd2ce0a7d39e2f6eed28bc6a681e5975e41c06f45e1",
+  "native_stdout_bytes": 1619,
+  "native_exit": 0,
+  "native_stderr": "",
+  "native_result": "SOURCE_ONLY_PREFIX_PROVED_WITH_HARMLESS_UUID_FIXTURE;NO_PRODUCTION_CACHE_EXECUTED",
+  "original_status": {
+    "argv": [
+      "/usr/local/bin/python3",
+      "-B",
+      "-X",
+      "pycache_prefix=/tmp/amasi-bc-tests-f546ff7b5b244b92ba16806feb665234/original-status-00c3932bf38a4830b031a085798892d6",
+      "/app/scripts/production_release_guard.py",
+      "status"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"active\": false\n}\n",
+    "stderr": "",
+    "prefix_still_absent": true,
+    "original_guard_and_two_imported_backend_modules_realpath_regular_non_group_other_writable_and_raw_Git_bytes_verified": true,
+    "native_HEAD_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "script_or_validation_changed": false,
+    "qualification": "Actual original-script lease status under independently tested per-process source-only cache lookup. This is not bare-default cache acceptance or release/build/runtime verification. No lease reservation follows; refresh before mutation."
+  },
+  "ambient_Code_shell_only": {
+    "PYTHONDONTWRITEBYTECODE_present": false,
+    "PYTHONDONTWRITEBYTECODE_nonempty": false,
+    "PYTHONPYCACHEPREFIX_present": false,
+    "production_backend_environment_proved": false
+  },
+  "v1_native31": "FAIL16P15ERROR;UNMODIFIED_AND_NOT_ELIGIBLE",
+  "original_runtime311_risk": "UNDER_INDEPENDENT_ASSESSMENT;CAUSE_AND_DEPLOYMENT_DISPOSITION_UNRESOLVED",
+  "opaque_wrapper_native_tests_and_independent_review": "PENDING_FINAL_ARTIFACT",
+  "worktree_cache_moved_or_source_changed": false,
+  "own_lease_created": false,
+  "rehearsal2_started": false,
+  "publish_clicked": false,
+  "next": "Review frozen exact-pair data-preservation wrapper and its native tests separately. Resolve original311 runtime risk before publishing; original full build/manifests/native release gates remain unchanged."
+}
