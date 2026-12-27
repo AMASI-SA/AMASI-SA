@@ -1,0 +1,139 @@
+{
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 763,
+      "sha256": "db1fe0fdfc82cbff66dc57628b206f8ae780a548807e75c0fa007f9a501f445e"
+    },
+    {
+      "path": "RUN_PYTEST.py",
+      "bytes": 2956,
+      "sha256": "a87ff16380ae036c1d51a687c5f6f812f77ee586fdb262808f9fc8966e786f30"
+    },
+    {
+      "path": "NATIVE-SERVICE-REF.json",
+      "bytes": 589,
+      "sha256": "f5ba4092161f65c619a9e70befc99b88d8481a012729de4e46137299f9735d5b"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01-CLASSIFICATION.json",
+      "bytes": 729,
+      "sha256": "ef33a797aa6a64f09140aecdaa468400f5a9438f33ed07407f654e4e004bb5f2"
+    },
+    {
+      "path": "focused-source/ads_decision_marketing.py",
+      "bytes": 48773,
+      "sha256": "e6afba705a169aceeb93be9e00541479a75e9ec6620beb962422f64873e3b3d9"
+    },
+    {
+      "path": "focused-source/implementation.patch",
+      "bytes": 18303,
+      "sha256": "d0943e9329cba1fa3b21f2b696e183089838b29341a404b9f8346ed09474f5dd"
+    },
+    {
+      "path": "focused-source/test_mezan_mcp_ads_decision_marketing.py",
+      "bytes": 35560,
+      "sha256": "15b79b9f9b91d40bf3b50b4be017018cd8841ea74166b747c30706c3c7e6ff70"
+    },
+    {
+      "path": "FOCUSED-01-START.json",
+      "bytes": 1030,
+      "sha256": "59a010a3554f55d21563e3c7d991eaf700f057de671fc004c4192941137f7688"
+    },
+    {
+      "path": "FOCUSED-01-RESULT.json",
+      "bytes": 731,
+      "sha256": "eb61aa4ebb874d1f5a65e05d962eac5bdfee844bea5bd2bc5470e1768fcec479"
+    },
+    {
+      "path": "FOCUSED-01.stdout",
+      "bytes": 571,
+      "sha256": "4b30aca5d899c3d23d9ad7a6d1535f4a2275434da579c3902196d615ec40a96c"
+    },
+    {
+      "path": "FOCUSED-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "FOCUSED-01.xml",
+      "bytes": 7469,
+      "sha256": "9d823d107742ef398452f5d34ab1d6da04797fb1e7ad7b4e6f9d9365b6266f60"
+    },
+    {
+      "path": "FOCUSED-02-START.json",
+      "bytes": 1030,
+      "sha256": "8304727d05434fbf1ccb29e4a9a81d9b41bac1e23604737defafdedcae313d45"
+    },
+    {
+      "path": "FOCUSED-02-RESULT.json",
+      "bytes": 902,
+      "sha256": "e7864b35945bd352ba6ca095933c2f1ed6e087379e1a1b9de886a4cec3740ade"
+    },
+    {
+      "path": "FOCUSED-02.stdout",
+      "bytes": 570,
+      "sha256": "fc9bfcc410df5c7a604b449dd6d67f94a230423a81b354913b7c017488a2f5ba"
+    },
+    {
+      "path": "FOCUSED-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "FOCUSED-02.xml",
+      "bytes": 7935,
+      "sha256": "6c327e334ff0609090ae9af18d054113da3347ef37b948f73119499ad20c6723"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01-START.json",
+      "bytes": 1133,
+      "sha256": "4fd645463a18ee25aae4f2e69da280131f78714cbbb3b8fa8ff5aa69b113e726"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01-RESULT.json",
+      "bytes": 1062,
+      "sha256": "5c585715d8fd6351a2eb5a2da63ff344650e37ce794ab76665c9517a78fa22c0"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01.stdout",
+      "bytes": 5745,
+      "sha256": "b5ee7f44195bed5b27fe0259b1e477d51de266827e6a9c695380edf8f00b732e"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NATIVE-FOCUSED-01.xml",
+      "bytes": 12439,
+      "sha256": "1280735d9d68972b559a63be109c4bf8793430d3618d9feaf13baf9bc0b8d44d"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02-START.json",
+      "bytes": 1207,
+      "sha256": "f75bf5e3a23f782f07512d1aa402f005e03eb256b2c672cb45eff5495502b7ba"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02-RESULT.json",
+      "bytes": 381,
+      "sha256": "6c8422c0118b060efb8de3dda9e6341fd4c835ec3ba5f78783196e1bd1a243cf"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02.stdout",
+      "bytes": 573,
+      "sha256": "654ad6b4501b8b988ccb2ba726ccaf4b7f5a971b76c928b3c42ba75644e4ae2d"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NATIVE-FOCUSED-02.xml",
+      "bytes": 411,
+      "sha256": "52f48e74e78235572d0379b21549de4a37b8642c2166a92837cac99ad4bd6f33"
+    }
+  ]
+}

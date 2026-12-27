@@ -1,7 +1,7 @@
 {
   "task": "AMASI-SNAP-READ-WINDOWS-20261227",
-  "recorded_utc": "2026-12-27T19:19:06.830975+00:00",
-  "state": "WIP_BASELINE_REPRODUCED;SOURCE_NOT_PATCHED",
+  "recorded_utc": "2026-12-27T19:27:12.657641+00:00",
+  "state": "WIP_IMPLEMENTED_FOCUSED_AND_NATIVE_SNAPSHOT_PROVED;AFFECTED_PENDING",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "base_MCP_equals_D": true,
   "source_branch": "codex/amasi-snap-read-daily-windows-20261227",
@@ -24,5 +24,18 @@
   },
   "scope": "ads_decision_marketing.py + marketing tests only; no live/DB/provider/UI/production/B/intent/lease/merge actions. Synthetic fake database only.",
   "storage": "C sparse MCP/single test/AGENTS; immutable backend dependencies and all raw/tmp on D; no frontend/docs checkout or new installs",
-  "next": "Implement bounded24h Snap-only queries through same DecisionDatabase; preserve perquery5000/global16MB20krows15s/session/owner/query filters/duplicates/trust gates; execute focused+affected tests."
+  "next": "Run affected full existing marketing/MCP modules on owned D-backed loopback replica27509, per-testUUID isolation; no live/prod/B/intent/provider actions.",
+  "implementation": "Only Snapchat _performance changes to sequential disjoint <=24h windows through same _read/db; caps/other functions untouched.",
+  "focused": {
+    "offline_final_phase": "FOCUSED-02",
+    "offline_result": "38P/3nativeSKIP",
+    "native_first_phase": "40P/1newfixtureFAIL, before reader; generated_id copied afterinsertmany; firsterror kept",
+    "native_fixture_resolution": "Create foreign-owner fixture independently before Motor mutates source rows; no implementation/gate change",
+    "native_final_phase": "NATIVE-FOCUSED-02:1P0SKIP targeted weekly real snapshot case; source concurrently mutated after first window, original snapshot result preserved",
+    "baseline_red_retained": true,
+    "archive": "FOCUSED-02.zip",
+    "archive_sha256": "726523a7089caa4f1c09de8f2035e1f7ab4b391c95006ea21d9b59d4f56a9be7",
+    "archive_bytes": 43122
+  },
+  "source_commit": "Not yet committed; exact working-source/test bytes and Git patch retained in archive; not merge/CI readiness."
 }
