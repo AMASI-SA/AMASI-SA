@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "PREPARED: owned protocol5 lease exact reviewed A47/M8454/RGc8af; no UI publish yet.",
+  "state": "PUBLISHING: one effective final click, new event e6c450aa; success/verify pending.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "Official prepare exit0 at2026-12-27T19:22:15.563250Z; exact sourceA47/deploymentM8454/RGc8af/protocol5 and actor codex-courier-created-at-2592-01a2940d asserted. Full private receipt prepare-1.json SHA256c1329f719d07ccb60b4564f47a426964b5606ecaccb20efe0a0e3e0ee9fa2ae3, stderr separate. Prepared after actual matching adapter exit0; original A/B/M/guard/env unchanged. Own lease now prepared; no other lease cleared, no UI dispatch or financial write.",
+  "deploy_state": "Fresh official prepublish2 exit0/ready=true at19:24:38.640795Z, exact A47/M8454/RGc8af; receipt prepublish-2.json SHA206d574ee75d53ea7bca6a28466ab95e1eed174886129578efa2f82303067768 (prepublish1 same SHA at19:23:50Z opened review only). One final Publish changes click confirmed Publishing. New event e6c450aa-bfc1-50fe-9425-5d2a2065a68d Deployment Started Dec27,10:24PM Riyadh; Workspace ready then Packaging your latest changes/Taking a snapshot. No repeat click, app update, abort or verifier. Not success yet.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Keep/app fixed. Run official python -B scripts/production_release_guard.py prepublish on this lease before Republish UI. Inspect review/current state; fresh prepublish immediately before final single publish. Follow new event to explicit platform success; full official verify3/statusfalse. No repeated prepare/abort or financial writes.",
+  "next_safe_action": "Follow ONLY evente6c450aa to explicit newer platform success, then run original python -B official verify against mezansalla.com once, no global cut timeout; preserve full receipt/exit/hash, verify all3 exact A/M/RG and actual inactive. Keep own lease/app fixed; no financial writes or publication retry while current event runs.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -509,7 +509,28 @@
         "verification_started": false
       },
       "recorded_at_utc": "2026-12-27T19:22:48.921182+00:00"
+    },
+    {
+      "phase": "publishing",
+      "state": "PUBLISHING: one effective final click, new event e6c450aa; success/verify pending.",
+      "summary": "Fresh official prepublish2 exit0/ready=true at19:24:38.640795Z, exact A47/M8454/RGc8af; receipt prepublish-2.json SHA206d574ee75d53ea7bca6a28466ab95e1eed174886129578efa2f82303067768 (prepublish1 same SHA at19:23:50Z opened review only). One final Publish changes click confirmed Publishing. New event e6c450aa-bfc1-50fe-9425-5d2a2065a68d Deployment Started Dec27,10:24PM Riyadh; Workspace ready then Packaging your latest changes/Taking a snapshot. No repeat click, app update, abort or verifier. Not success yet.",
+      "next": "Follow ONLY evente6c450aa to explicit newer platform success, then run original python -B official verify against mezansalla.com once, no global cut timeout; preserve full receipt/exit/hash, verify all3 exact A/M/RG and actual inactive. Keep own lease/app fixed; no financial writes or publication retry while current event runs.",
+      "live_state": "New live publication STARTED; final live identity/success unproved, officialverify not started. Own exact prepared lease retained. No financial/backfill/recalculation/sending write.",
+      "details": {
+        "prepublish_1_at": "2026-12-27T19:23:50.503825+00:00",
+        "prepublish_2_at": "2026-12-27T19:24:38.640795+00:00",
+        "prepublish_2_exit": 0,
+        "prepublish_2_ready": true,
+        "prepublish_2_receipt_sha256": "206d574ee75d53ea7bca6a28466ab95e1eed174886129578efa2f82303067768",
+        "effective_final_publish_clicks": 1,
+        "platform_event": "e6c450aa-bfc1-50fe-9425-5d2a2065a68d",
+        "platform_started_label": "Deployment Started Dec 27, 10:24 PM",
+        "stage": "Packaging your latest changes / Taking a snapshot of your latest code",
+        "platform_success_observed": false,
+        "official_verify_started": false
+      },
+      "recorded_at_utc": "2026-12-27T19:25:37.451795+00:00"
     }
   ],
-  "latest_publication_phase": "prepared"
+  "latest_publication_phase": "publishing"
 }

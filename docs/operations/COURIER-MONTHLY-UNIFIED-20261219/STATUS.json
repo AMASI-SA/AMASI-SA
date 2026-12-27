@@ -980,9 +980,30 @@
             "verification_started": false
           },
           "recorded_at_utc": "2026-12-27T19:22:48.921182+00:00"
+        },
+        {
+          "phase": "publishing",
+          "state": "PUBLISHING: one effective final click, new event e6c450aa; success/verify pending.",
+          "summary": "Fresh official prepublish2 exit0/ready=true at19:24:38.640795Z, exact A47/M8454/RGc8af; receipt prepublish-2.json SHA206d574ee75d53ea7bca6a28466ab95e1eed174886129578efa2f82303067768 (prepublish1 same SHA at19:23:50Z opened review only). One final Publish changes click confirmed Publishing. New event e6c450aa-bfc1-50fe-9425-5d2a2065a68d Deployment Started Dec27,10:24PM Riyadh; Workspace ready then Packaging your latest changes/Taking a snapshot. No repeat click, app update, abort or verifier. Not success yet.",
+          "next": "Follow ONLY evente6c450aa to explicit newer platform success, then run original python -B official verify against mezansalla.com once, no global cut timeout; preserve full receipt/exit/hash, verify all3 exact A/M/RG and actual inactive. Keep own lease/app fixed; no financial writes or publication retry while current event runs.",
+          "live_state": "New live publication STARTED; final live identity/success unproved, officialverify not started. Own exact prepared lease retained. No financial/backfill/recalculation/sending write.",
+          "details": {
+            "prepublish_1_at": "2026-12-27T19:23:50.503825+00:00",
+            "prepublish_2_at": "2026-12-27T19:24:38.640795+00:00",
+            "prepublish_2_exit": 0,
+            "prepublish_2_ready": true,
+            "prepublish_2_receipt_sha256": "206d574ee75d53ea7bca6a28466ab95e1eed174886129578efa2f82303067768",
+            "effective_final_publish_clicks": 1,
+            "platform_event": "e6c450aa-bfc1-50fe-9425-5d2a2065a68d",
+            "platform_started_label": "Deployment Started Dec 27, 10:24 PM",
+            "stage": "Packaging your latest changes / Taking a snapshot of your latest code",
+            "platform_success_observed": false,
+            "official_verify_started": false
+          },
+          "recorded_at_utc": "2026-12-27T19:25:37.451795+00:00"
         }
       ],
-      "latest_publication_phase": "prepared"
+      "latest_publication_phase": "publishing"
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
