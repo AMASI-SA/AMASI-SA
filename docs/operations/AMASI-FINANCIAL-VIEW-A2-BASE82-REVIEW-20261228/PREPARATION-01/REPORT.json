@@ -1,0 +1,87 @@
+{
+  "schema": "amasi-base82-source-A2-independent-preparation-v1",
+  "recorded_at": "2026-12-27T23:10:32.136185+00:00",
+  "verdict": "QUALIFIED_PREPARATION_ONLY_PENDING_A2_AND_FRESH_CI",
+  "production_ref_target": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "production_ref_tree": "0a6ef6ab20f4d3306c93f071aae6a6423d90382e",
+  "old_base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "old_source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "findings": [],
+  "verified_source_facts": [
+    "82 is a merge whose first parent is a373. Git identity only; deployment not inferred.",
+    "a373..82 modifies9Qoyod code/test/frontend files and the release intent.50b differs froma373 in20code/test/CI paths plus5historicaldocs. No changed-path overlap between the20and10sets.",
+    "82 full tree contains7679records. NewA2 composition must preserve all current82 records except declared20exactports; its exact9Qoyodfiles and intent must remain unchanged.",
+    "Qoyod routes.py/send.py critical source files and QoyodUnsentOrders.jsx differ between82and50b; protocol/guard are unchanged. A fresh A2 original candidate is necessary. Historical50b/RG114fd6 cannot be a candidate for this newer base.",
+    "Independent bare source store has no alternates and no oldsource.git dependency. Source reads/downloads were data-only; no tests, loaders or builds were executed."
+  ],
+  "semantic_interfaces": [
+    {
+      "name": "Salla facts, owner, currency and payment",
+      "producer": "integrations/qoyod_manual/reference_review.py:246-369; send.py:2285-2303,2752-2765,2809-2816",
+      "consumer": "operational_balance_sources.py:1516-1522; operational_order_read_pages.py:184-192; mezan_mcp/ads_decision_sources.py:190-194",
+      "required": "Keep exact-owner raw Salla snapshot and verified payment/currency/amount comparisons. Qoyod recovery's stable_snapshot excludes only normalization metadata.received_at. No weakening of current-order/source evidence."
+    },
+    {
+      "name": "Native fee/COGS authority and order version",
+      "producer": "qoyod_order_accounting_sync.py:101-139",
+      "consumer": "mezan_mcp/ads_order_cost_evidence.py:343-350,353-395,469; operational_order_charge_export.py",
+      "required": "Accounting invoice/payment markers and local reconciliation status are not accepted fee, COGS, shipping, VAT or stock evidence. Frozen charge proof must retain current order-version/owner/revision/release fences; stale or missing proof stays unknown."
+    },
+    {
+      "name": "Separate owner identities and authority",
+      "producer": "integrations/qoyod_manual/send_jobs.py:96-103,202-211",
+      "consumer": "mezan_ai_team_runtime.py:1-5,28-35; mezan_mcp/services.py:672-743",
+      "required": "Preserve native Qoyod security owner and main tenant versus actual orders owner mapping. AI team saved-evidence work does not authorize or enqueue Qoyod sends. Local mezan_qoyod_reconciliation remains local read-only diagnostics, not a provider call or write permission."
+    },
+    {
+      "name": "Interrupted job and source refresh coexistence",
+      "producer": "integrations/qoyod_manual/reference_review.py:94-137,252-265; auto_send.py:614-643",
+      "consumer": "demand_read_jobs.py; operational_finance_read_model.py; operational_order_charge_export.py",
+      "required": "Keep Qoyod interruption holds, atomic phase marker and CAS rechecks; canonical financial maintenance and charge recovery keep separate bounded native jobs and stop/release fences. Neither read path may turn hold/marker absence into retry or cost completeness."
+    },
+    {
+      "name": "Release critical files and current frontend",
+      "producer": "backend/integrations/qoyod_manual/routes.py; backend/integrations/qoyod_manual/send.py; frontend/src/pages/QoyodUnsentOrders.jsx",
+      "required": "All3 differ between50b and82. OldRG114fd6 candidate is not transferable toA2. New original SourceA2 build/candidate must bind the preserved82 Qoyod source, fresh source SHA and frontend source/build metadata; actual B proofs remain separate."
+    },
+    {
+      "name": "Optional executive view",
+      "producer": "50b:backend/mezan_mcp/ads_decision_read.py",
+      "required": "Exact financial_and_team optional branch/default-full semantics: unrequested values null, section availability separate from source financial gaps, authority_granted_by_this_view=false, same snapshot/owner/counters/budgets. Full weekly capacity refusal remains an original contract."
+    }
+  ],
+  "test_plan": {
+    "authorized_next_local_check": "Run the whole original backend/tests/test_qoyod_reference_review.py once against immutableA2 whenSHA arrives; preserve first complete output and every failure/environment gap; no filters/skips/assertion/source/CI changes.",
+    "reference_module_static_inventory": "25 unittest test methods, with original mock/in-memory fixtures; this is not live provider or native Mongo proof.",
+    "additional_original_recommendations_not_executed": [
+      "test_qoyod_manual_send_jobs.py:449 interruption hold before enqueue and after enqueue; owner/lease revocation tests:129,144,212,276",
+      "test_qoyod_order_accounting_sync.py:67,95,120 invoice projection/paid-vs-COD/DRY markers",
+      "test_qoyod_payment_recheck_read_only.py:29,49,157,180 read-only and unknown/unpaid/preflight denial",
+      "test_qoyod_orders_owner.py:8,16,24 and test_qoyod_actual_total_payment_gate.py:75,93,109",
+      "Fresh original AMASI whole-file native fee/cost/export/supervision/team/executive suites onA2, including explicit Meta coverage and default/full parity, without borrowing50b results."
+    ],
+    "original_workflow_evidence": [
+      "background-workers-qoyod-two-hour.yml:8,46 triggers from the ported demand_read_jobs/ads_auto_sync_scheduler; line118 runs original manual_send_jobs module.",
+      "qoyod-payment-freshness.yml:4 is an unfiltered pull_request workflow; line49 runs order_accounting_sync.",
+      "amasi-ai-management.yml:94-117 contains native cost/export/supervision/team registrations; sourceA2 carries50b workflow exact.",
+      "No literal test_qoyod_reference_review registration found across193 workflow files. This does not establish absence of every dynamic discovery path; the explicit original local check closes the immediate focused review need without a CI edit."
+    ]
+  },
+  "explicit_next_authorization_from_parent": "Run original entire test_qoyod_reference_review module once on frozenA2, retain first result without source/test/CI edits, filtering, skips or retries.",
+  "coverage_qualification": {
+    "reference_review_module": "25static unittest methods. Original mocks/in-memory fixtures; not native Mongo or real provider coverage.",
+    "193_workflow_files_read": true,
+    "reference_review_literal_registration_found": false,
+    "dynamic_discovery_absence_claimed": false,
+    "earlier_coordination_message_workflow_count": "196 was a reviewer arithmetic error; actual parsed immutable workflow count is193. Source/CI did not change."
+  },
+  "A2_SHA_or_CI_accepted": false,
+  "Production_deployed_or_changed_by_reviewer": false,
+  "source_test_guard_intent_branch_PR_Cloud_live_provider_MCP_lease_changes": false,
+  "limitations": [
+    "No new A2 SHA/tree or fresh A2 CI has yet been reviewed in this preparation record.",
+    "No source/test/guard/permissions/flags/intent/PR modifications, CI rerun/dispatch, Cloud/build/Production/provider/MCP/lease action.",
+    "Git Production merge82 is not evidence of deployed runtime.",
+    "Source data reads use an independent bare store without alternates; Git blob download is not a source checkout, release or test execution."
+  ]
+}

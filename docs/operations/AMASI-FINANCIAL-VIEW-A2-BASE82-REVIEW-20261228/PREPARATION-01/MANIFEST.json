@@ -1,0 +1,56 @@
+{
+  "members": [
+    {
+      "path": "A2-ACCEPTANCE-CONTRACT.json",
+      "bytes": 6568,
+      "sha256": "7c2ca7f05f0176bb9968263f398bec088cfc7aa9cf8d9ee225eb82a48756aae0"
+    },
+    {
+      "path": "A2-EXPECTED-SOURCE-RECORDS.json",
+      "bytes": 5555,
+      "sha256": "7b54ec897d23b4673c05584bbcbe9f6358b29adba578a30bde56c25d594217d7"
+    },
+    {
+      "path": "CRITICAL-AND-FRONTEND-DIFFERENCES.json",
+      "bytes": 1094,
+      "sha256": "52e5412fb8e43b50d23206020b5f48003e76d22a0f59d25329fb78216fefa3eb"
+    },
+    {
+      "path": "PRODUCTION-a373-to-82.patch",
+      "bytes": 420757,
+      "sha256": "dd6b489f63e39b36015d589bb8c4d5f1be074b17a2de3f8096aa09982b4d5360"
+    },
+    {
+      "path": "RELEVANT-WORKFLOW-COMMANDS.json",
+      "bytes": 10725,
+      "sha256": "2c8c5673dc666801d1483afc3174186d90a241d69a3e44b4061a151da6399c32"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 7753,
+      "sha256": "99d59ce9e8a68240a0615633dd8d80a5483c69f85ab353621b5628a087c270b4"
+    },
+    {
+      "path": "SOURCE82-SUBSET-ADDITIONAL.json",
+      "bytes": 51409,
+      "sha256": "1d873ec0afa7f2b8da863d5cc24ca8d67ed3b538dec04756f3a4bf6c4e832d71"
+    },
+    {
+      "path": "SOURCE82-SUBSET-MANIFEST.json",
+      "bytes": 35707,
+      "sha256": "7a535d763af016cd879fcff184616bcbce7564e54d61917a28932a87faad1d22"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 1276,
+      "sha256": "c72b8c6978a5b1cc8d2dc7b56417ddefb395345ebbcfb905e8f4e79ba33b7541"
+    },
+    {
+      "path": "STORE-AND-TARGETS.json",
+      "bytes": 579,
+      "sha256": "3e1285854d0e6bfe7d4f44db37cd4d4ec520d981e36a1c237cb456087ca02ed3"
+    }
+  ],
+  "file_count": 10,
+  "total_bytes": 541423
+}
