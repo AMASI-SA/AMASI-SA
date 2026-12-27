@@ -6,22 +6,35 @@ account tasks before Mezan exposes any campaign-management action.
 """
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime, timezone
+import hashlib
+import hmac
+import json
+import math
+import re
 from typing import Any, Callable
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 from fastapi import Depends, HTTPException, Query
 
-from .meta_account_selection import get_meta_account_selection
+from .meta_account_selection import get_meta_account_selection, load_selected_meta_accounts
 from .meta_native_reporting import _credential
 from .meta_oauth_security import (
     debug_meta_token,
     meta_appsecret_proof,
     meta_graph_base,
+    meta_graph_version,
+    decrypt_meta_token,
+    META_CREDENTIALS_COLLECTION,
 )
 
 REQUIRED_SCOPES = frozenset({"ads_read", "ads_management", "business_management"})
 WRITE_TASKS = frozenset({"MANAGE", "ADVERTISE"})
+META_RAW_MAX_BYTES = 128 * 1024
+META_RAW_MAX_SECONDS = 15
+META_RAW_FIELDS = "id,currency,timezone_name,spend_cap,amount_spent"
 
 
 def _now() -> datetime:
@@ -46,6 +59,8 @@ async def _graph_get(
     *,
     fields: str,
     extra_params: dict[str, Any] | None = None,
+    max_response_bytes: int | None = None,
+    read_budget: dict[str, int] | None = None,
 ) -> tuple[dict[str, Any] | None, str | None]:
     params = {
         "access_token": access_token,
@@ -54,6 +69,30 @@ async def _graph_get(
         "limit": 100,
     }
     params.update(extra_params or {})
+    if max_response_bytes is not None:
+        # Opt-in only. Existing buffered GET callers retain their exact path.
+        if (type(max_response_bytes) is not int or not 0 < max_response_bytes <= META_RAW_MAX_BYTES
+                or read_budget is not None and (not isinstance(read_budget, dict)
+                    or type(read_budget.get("used")) is not int or not 0 <= read_budget["used"] < META_RAW_MAX_BYTES)):
+            return None, "meta_raw_response_capacity"
+        budget = read_budget if read_budget is not None else {"used": 0}
+        raw = bytearray()
+        async with client.stream("GET", f"{meta_graph_base()}/{path.lstrip('/')}",
+                                 params=params, follow_redirects=False) as response:
+            async for chunk in response.aiter_bytes(chunk_size=8192):
+                budget["used"] += len(chunk)
+                if len(raw) + len(chunk) > max_response_bytes or budget["used"] > META_RAW_MAX_BYTES:
+                    return None, "meta_raw_response_capacity"
+                raw.extend(chunk)
+            if not 200 <= response.status_code < 300:
+                return None, "meta_raw_provider_unavailable"
+        try:
+            payload = json.loads(raw)
+        except (ValueError, TypeError):
+            return None, "meta_raw_invalid_payload"
+        if not isinstance(payload, dict) or payload.get("error"):
+            return None, "meta_raw_invalid_payload"
+        return payload, None
     response = await client.get(
         f"{meta_graph_base()}/{path.lstrip('/')}",
         params=params,
@@ -62,6 +101,176 @@ async def _graph_get(
         return None, _safe_error(response)
     payload = response.json() or {}
     return payload if isinstance(payload, dict) else None, None
+
+
+class _MetaRawUnavailable(ValueError):
+    pass
+
+
+def _meta_raw_result(account_id, *, values=None, observed_at=None, reason=None, source_digest=None):
+    """SDK25 strings only; no monetary scale or zero meaning is established."""
+    return {
+        "provider": "meta_ads", "account_id": account_id, "api_version": "v25.0" if values is not None else None,
+        "status": "observed" if values is not None else "unknown",
+        "observation_kind": "new_native_meta_account_settings_read",
+        "raw": ({key: values[key] for key in ("spend_cap", "amount_spent")} if values is not None else None),
+        "currency": values["currency"] if values is not None else None,
+        "timezone": values["timezone_name"] if values is not None else None,
+        "observed_at": observed_at.isoformat() if values is not None else None,
+        "source_digest": source_digest if values is not None else None,
+        **({"reason": reason} if reason else {}),
+        "monetary_unit": None, "zero_semantics": None,
+        "units_qualified": False, "zero_semantics_qualified": False,
+        "authority_eligible": False, "global_budget_evidence_complete": False,
+        "all_account_completeness_proven": False, "non_atomic": True, "externally_mutable": True,
+        "read_only": True, "provider_write_reached": False,
+    }
+
+
+def _meta_raw_now():
+    value = _now()
+    if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise _MetaRawUnavailable("invalid_observation_clock")
+    value = value.astimezone(timezone.utc)
+    if not 0 <= (datetime.now(timezone.utc) - value).total_seconds() < META_RAW_MAX_SECONDS:
+        raise _MetaRawUnavailable("invalid_observation_clock")
+    return value
+
+
+async def _meta_raw_binding(db, user_id, account_id):
+    from auth import account_is_disabled
+    from bson import BSON
+
+    if meta_graph_version() != "v25.0" or meta_graph_base() != "https://graph.facebook.com/v25.0":
+        raise _MetaRawUnavailable("unsupported_api_contract")
+
+    async def unique(name, query, fields):
+        rows = await db[name].find(query, {key: 1 for key in fields}).max_time_ms(1500).limit(2).to_list(length=2)
+        if len(rows) != 1:
+            raise _MetaRawUnavailable("source_binding_unproved")
+        return rows[0]
+
+    owner = await unique("users", {"id": user_id}, ("_id", "id", "role", "disabled", "is_active", "deleted_at"))
+    if owner.get("role") != "owner" or account_is_disabled(owner):
+        raise _MetaRawUnavailable("owner_unavailable")
+    connection = await unique("mezan_integrations_v2", {"user_id": user_id, "provider": "meta_ads"},
+        ("_id", "user_id", "provider", "connection_status", "connection_provenance", "needs_reauth", "updated_at",
+         "permission_observation_id", "permissions_observed", "granted_scopes", "missing_scopes"))
+    if (connection.get("connection_status") != "connected"
+            or connection.get("connection_provenance") != "api_connection" or connection.get("needs_reauth") is True):
+        raise _MetaRawUnavailable("source_binding_unproved")
+    selected = await load_selected_meta_accounts(db, user_id)
+    identities = [row.get("ad_account_id") for row in selected]
+    if (any(type(value) is not str or not re.fullmatch(r"act_[0-9]{1,30}", value) for value in identities)
+            or len(set(identities)) != len(identities) or account_id not in identities):
+        raise _MetaRawUnavailable("selected_account_unproved")
+    account = await unique("mezan_integration_accounts_v2", {
+        "user_id": user_id, "provider": "meta_ads", "connection_status": "connected",
+        "connection_provenance": "api_connection", "mezan_selected": True,
+        "$or": [{"ad_account_id": {"$in": [account_id, account_id[4:]]}},
+                {"external_account_id": {"$in": [account_id, account_id[4:]]}}],
+    }, ("_id", "user_id", "provider", "ad_account_id", "external_account_id", "currency", "timezone",
+        "connection_status", "connection_provenance", "mezan_selected", "selection_status", "selected_at", "updated_at",
+        "mezan_integration_account_id"))
+    for key in ("ad_account_id", "external_account_id"):
+        identity = account.get(key)
+        if identity is not None and (type(identity) is not str or
+                (identity if identity.startswith("act_") else "act_" + identity) != account_id):
+            raise _MetaRawUnavailable("selected_account_unproved")
+    credential = await unique(META_CREDENTIALS_COLLECTION, {"user_id": user_id, "provider": "meta_ads"},
+        ("_id", "user_id", "provider", "access_token_ciphertext", "access_token_expires_at",
+         "scope", "external_user_id", "graph_version", "updated_at"))
+    scopes = credential.get("scope")
+    if not isinstance(scopes, list) or not all(type(scope) is str for scope in scopes) or "ads_read" not in scopes:
+        raise _MetaRawUnavailable("native_read_permission_unproved")
+    packet = BSON.encode({"owner": owner, "connection": connection, "selected_ids": sorted(identities),
+                          "account": account, "credential": credential})
+    if len(packet) > META_RAW_MAX_BYTES:
+        raise _MetaRawUnavailable("source_capacity")
+    return hashlib.sha256(packet).hexdigest(), credential
+
+
+def _meta_raw_fields(payload, account_id):
+    if not isinstance(payload, dict) or payload.get("id") != account_id:
+        raise _MetaRawUnavailable("native_fields_unproved")
+    values = {key: payload.get(key) for key in META_RAW_FIELDS.split(",")}
+    if any(type(value) is not str or not value or len(value.encode("utf-8")) > 256
+           or any(ord(char) < 32 for char in value) for value in values.values()):
+        raise _MetaRawUnavailable("native_fields_unproved")
+    if not re.fullmatch(r"[A-Z]{3}", values["currency"]):
+        raise _MetaRawUnavailable("native_fields_unproved")
+    try:
+        ZoneInfo(values["timezone_name"])
+    except (ZoneInfoNotFoundError, ValueError):
+        raise _MetaRawUnavailable("native_fields_unproved") from None
+    return values
+
+
+async def read_meta_account_cap_raw_observation(db, user_id, account_id, *, deadline=None):
+    """Internal, server-owner-bound raw read; never an authorization/receipt.
+
+    The caller owns its existing authenticated owner boundary. Actual local
+    binding plus two native GETs are rechecked; remote changes are not fenced.
+    SDK25 declares strings only, including an uninterpreted string '0'.
+    """
+    safe_id = account_id if type(account_id) is str and re.fullmatch(r"act_[0-9]{1,30}", account_id) else None
+    if safe_id is None or type(user_id) is not str or not user_id or len(user_id) > 200:
+        return _meta_raw_result(None, reason="source_binding_unproved")
+    loop = asyncio.get_running_loop()
+    end = loop.time() + META_RAW_MAX_SECONDS
+    if deadline is not None:
+        if type(deadline) not in (int, float) or not math.isfinite(deadline):
+            return _meta_raw_result(safe_id, reason="invalid_deadline")
+        end = min(end, deadline)
+    if end <= loop.time():
+        return _meta_raw_result(safe_id, reason="read_timeout")
+    try:
+        async with asyncio.timeout_at(end):
+            original, credential = await _meta_raw_binding(db, user_id, safe_id)
+            token = await _credential(db, user_id, _meta_raw_now())
+            expected = decrypt_meta_token(credential.get("access_token_ciphertext"))
+            if not token or not expected or not hmac.compare_digest(token.encode(), expected.encode()):
+                raise _MetaRawUnavailable("credential_changed")
+
+            async def recheck():
+                current, _ = await _meta_raw_binding(db, user_id, safe_id)
+                if current != original:
+                    raise _MetaRawUnavailable("source_changed")
+                actual = await _credential(db, user_id, _meta_raw_now())
+                if not actual or not hmac.compare_digest(actual.encode(), token.encode()):
+                    raise _MetaRawUnavailable("credential_changed")
+
+            await recheck()
+            budget = {"used": 0}
+            async with httpx.AsyncClient(timeout=META_RAW_MAX_SECONDS, follow_redirects=False,
+                limits=httpx.Limits(max_connections=1, max_keepalive_connections=1)) as client:
+                observed_at = _meta_raw_now()
+                first, error = await _graph_get(client, token, safe_id, fields=META_RAW_FIELDS,
+                    max_response_bytes=META_RAW_MAX_BYTES, read_budget=budget)
+                if error:
+                    raise _MetaRawUnavailable("native_read_unavailable")
+                first = _meta_raw_fields(first, safe_id)
+                await recheck()
+                second, error = await _graph_get(client, token, safe_id, fields=META_RAW_FIELDS,
+                    max_response_bytes=META_RAW_MAX_BYTES, read_budget=budget)
+                if error:
+                    raise _MetaRawUnavailable("native_read_unavailable")
+                second = _meta_raw_fields(second, safe_id)
+                if first != second:
+                    raise _MetaRawUnavailable("native_fields_changed")
+                await recheck()
+                if loop.time() >= end:
+                    raise _MetaRawUnavailable("read_timeout")
+            if loop.time() >= end:
+                raise _MetaRawUnavailable("read_timeout")
+            digest = hashlib.sha256((original + json.dumps(first, sort_keys=True, ensure_ascii=True)).encode()).hexdigest()
+            return _meta_raw_result(safe_id, values=first, observed_at=observed_at, source_digest=digest)
+    except TimeoutError:
+        return _meta_raw_result(safe_id, reason="read_timeout")
+    except _MetaRawUnavailable as exc:
+        return _meta_raw_result(safe_id, reason=str(exc))
+    except Exception:  # Optional diagnostics; external CancelledError propagates.
+        return _meta_raw_result(safe_id, reason="native_read_unavailable")
 
 
 async def _graph_list(

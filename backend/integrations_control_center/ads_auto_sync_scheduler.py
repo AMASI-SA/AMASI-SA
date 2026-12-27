@@ -11,10 +11,12 @@ import asyncio
 import latency_evidence
 import logging
 import os
+import re
 import socket
 import uuid
 from contextlib import AsyncExitStack, suppress
 from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
 from time import monotonic
 from typing import Any, Callable
 
@@ -130,6 +132,7 @@ META_RUN_TYPE = "meta_reporting_async"
 SNAP_RUN_TYPE = "analytics_refresh"
 TIKTOK_RUN_TYPE = "tiktok_reporting_async"
 GOOGLE_RUN_TYPE = "google_ads_reporting_async"
+GOOGLE_CONFIGURATION_KEY = "google_billable_media_configuration_observation"
 ACTIVE_STATUSES = ("queued", "running")
 TERMINAL_STATUSES = ("complete", "partial", "failed", "skipped")
 SCHEDULER_OUTCOME_REASONS = frozenset({
@@ -627,6 +630,8 @@ def _safe_summary(result: dict[str, Any]) -> dict[str, Any]:
             for key in ("status", "report_date", "timezone", "source_dates",
                         "hourly_rows_saved", "errors_count")
         }} if isinstance(hourly, dict) and hourly.get("timezone") == BUSINESS_TIMEZONE else {}),
+        **({GOOGLE_CONFIGURATION_KEY: _safe_google_configuration_observation(result[GOOGLE_CONFIGURATION_KEY])}
+           if isinstance(result.get(GOOGLE_CONFIGURATION_KEY), dict) else {}),
         "source_only": True,
         "provider_write_reached": False,
         "campaign_write_reached": False,
@@ -1269,6 +1274,212 @@ async def _refresh_tiktok(
         }
 
 
+def _google_configuration_capsule(accounts=(), *, reason=None):
+    return {
+        "version": 1, "status": "available" if accounts else "unavailable",
+        "observation_kind": "new_native_account_configuration_read",
+        "scope": "billable_media_lifetime_upper_bound", "accounts": list(accounts),
+        **({"reason": reason} if reason else {}),
+        "read_only": True, "authority_eligible": False,
+        "global_budget_evidence_complete": False, "all_account_completeness_proven": False,
+        "non_atomic": True, "externally_mutable": True,
+        "bounds_are_independent": False, "bounds_may_be_added_as_accounting_facts": False,
+        "bound_basis": "full_native_total_caps;no_saved_spend_subtraction;not_actual_or_remaining_balance",
+        "excluded_costs": ["taxes", "provider_or_payment_fees"],
+        "limitations": ["new_configuration_observation_not_spend_sync_receipt",
+            "cached_observation_is_not_requalified_on_status_read",
+            "concurrent_provider_creation_or_mutation_is_not_fenced",
+            "other_accounts_platforms_fx_and_financial_costs_are_not_qualified"],
+    }
+
+
+def _google_configuration_time(value):
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            value = None
+    if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("configuration_binding_unproved")
+    return value.astimezone(timezone.utc)
+
+
+def _safe_google_configuration_observation(value):
+    """Small diagnostic allowlist; credentials and raw R2 partitions never pass."""
+    from .google_account_selection import MAX_ACCOUNTS
+    from mezan_ai_ads_exposure_evidence import MAX_CAMPAIGNS
+
+    reasons = {"primary_reporting_incomplete", "configuration_binding_unproved",
+        "configuration_source_changed", "configuration_window_expired", "native_configuration_unavailable"}
+    unavailable = lambda reason: _google_configuration_capsule(reason=reason)
+    if not isinstance(value, dict) or value.get("status") != "available":
+        reason = value.get("reason") if isinstance(value, dict) else None
+        return unavailable(reason if isinstance(reason, str) and reason in reasons else "native_configuration_unavailable")
+    template = _google_configuration_capsule()
+    for key in ("version", "observation_kind", "scope", "read_only", "authority_eligible",
+                "global_budget_evidence_complete", "all_account_completeness_proven", "non_atomic",
+                "externally_mutable", "bounds_are_independent", "bounds_may_be_added_as_accounting_facts"):
+        if type(value.get(key)) is not type(template[key]) or value[key] != template[key]:
+            return unavailable("configuration_binding_unproved")
+    accounts = value.get("accounts")
+    if not isinstance(accounts, list) or not 1 <= len(accounts) <= MAX_ACCOUNTS:
+        return unavailable("configuration_binding_unproved")
+    safe, identities = [], set()
+    for account in accounts:
+        if not isinstance(account, dict):
+            return unavailable("configuration_binding_unproved")
+        identity, currency, zone = (account.get(key) for key in ("account_id", "currency_native", "account_timezone"))
+        count = account.get("native_returned_campaigns")
+        if (not isinstance(identity, str) or not re.fullmatch(r"[0-9]{10}", identity)
+                or identity in identities or not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency)
+                or not isinstance(zone, str) or not re.fullmatch(r"[A-Za-z0-9_+/-]{1,100}", zone)
+                or type(count) is not int or not 1 <= count <= MAX_CAMPAIGNS):
+            return unavailable("configuration_binding_unproved")
+        identities.add(identity)
+        amounts = [account.get(key) for key in ("billable_media_lifetime_upper_bound_native",
+            "conservative_remaining_upper_bound_native", "conservative_reporting_lag_upper_bound_native")]
+        if (any(not isinstance(amount, str) or not re.fullmatch(r"(?:0|[1-9][0-9]{0,18})(?:\.[0-9]{1,6})?", amount)
+                or Decimal(amount) <= 0 for amount in amounts) or len(set(amounts)) != 1
+                or any(not isinstance(account.get(key), str) or not re.fullmatch(r"[0-9a-f]{64}", account[key])
+                       for key in ("source_digest", "generation_digest"))):
+            return unavailable("configuration_binding_unproved")
+        try:
+            observed = _google_configuration_time(account.get("observed_at")).isoformat()
+        except ValueError:
+            return unavailable("configuration_binding_unproved")
+        safe.append({key: account[key] for key in ("account_id", "currency_native", "account_timezone",
+            "billable_media_lifetime_upper_bound_native", "conservative_remaining_upper_bound_native",
+            "conservative_reporting_lag_upper_bound_native", "native_returned_campaigns", "source_digest",
+            "generation_digest")} | {"observed_at": observed})
+    return _google_configuration_capsule(safe)
+
+
+async def _google_configuration_binding(db, user_id, run_id):
+    from .google_account_selection import _read_scope, google_reporting_scope
+    from .google_ads_management import digest
+    from .google_oauth_security import GOOGLE_CREDENTIALS_COLLECTION
+
+    # Reuse the native unique active-owner/account/policy reader, without its
+    # selection writer, and retain the original row identities in the digest.
+    owner, integration, accounts = await _read_scope(db, user_id)
+    if (integration.get("connection_status") != "connected"
+            or integration.get("connection_provenance") != "api_connection"):
+        raise ValueError("configuration_binding_unproved")
+    scope = google_reporting_scope(list(accounts.values()), integration)
+    if not scope["complete"] or not scope["accounts"]:
+        raise ValueError("configuration_binding_unproved")
+    run = await _collection(db, RUNS_COLLECTION).find_one({
+        "user_id": user_id, "run_id": run_id, "provider": GOOGLE_ADS_PROVIDER_ID,
+        "run_type": GOOGLE_RUN_TYPE, "trigger": TRIGGER, "status": "running",
+        "source_mode": GOOGLE_ADS_REPORTING_SOURCE_MODE,
+    }, {key: 1 for key in ("_id", "user_id", "run_id", "provider", "run_type", "trigger", "status",
+        "source_mode", "started_at", "created_at", "finished_at", "lock_expires_at", "summary.date_from", "summary.date_to")})
+    if not run or run.get("finished_at") is not None:
+        raise ValueError("configuration_source_changed")
+    current = _google_configuration_time(_utcnow())
+    started = _google_configuration_time(run.get("started_at"))
+    expires = _google_configuration_time(run.get("lock_expires_at"))
+    if not started <= current < expires or expires != started + ACTIVE_JOB_TTL:
+        raise ValueError("configuration_window_expired")
+    credentials = await db[GOOGLE_CREDENTIALS_COLLECTION].find({"user_id": user_id}, {
+        "_id": 0, "refresh_token_ciphertext": 1, "scope": 1, "google_subject": 1,
+    }).max_time_ms(2000).limit(2).to_list(length=2)
+    if len(credentials) != 1:
+        raise ValueError("configuration_binding_unproved")
+    epoch = digest(credentials[0])  # Exactly the native account_client epoch.
+    managers = await db.mezan_integration_accounts_v2.find({
+        "user_id": user_id, "provider": GOOGLE_ADS_PROVIDER_ID, "connection_status": "connected",
+        "connection_provenance": "api_connection", "_id": {"$in": [row["_id"] for row in scope["accounts"]]},
+    }, {"_id": 1, "login_customer_id": 1}).max_time_ms(2000).limit(len(scope["accounts"]) + 1).to_list(
+        length=len(scope["accounts"]) + 1)
+    if len(managers) != len(scope["accounts"]):
+        raise ValueError("configuration_source_changed")
+    fingerprint = digest({"owner": owner, "integration": integration, "accounts": accounts,
+        "managers": sorted(managers, key=lambda row: str(row["_id"])), "epoch": epoch, "run": run})
+    run_filter = {key: value for key, value in run.items() if key != "summary"}
+    run_filter.update({"summary." + key: value for key, value in (run.get("summary") or {}).items()})
+    return {"fingerprint": fingerprint, "run": run_filter, "epoch": epoch, "expires": expires,
+            "account_ids": sorted(str(row.get("ad_account_id") or row.get("external_account_id")).replace("-", "").strip()
+                                  for row in scope["accounts"])}
+
+
+async def _finish_google_configuration_observation(db, *, user_id, run_id, status, result):
+    """Optional settings reads share one <=15s window; normal spend stays primary."""
+    from .google_ads_management import account_client, digest
+    from mezan_ai_ads_exposure_evidence import MAX_SECONDS, read_google_billable_media_lifetime_upper_bound
+
+    # Never allow the general finalizer to reinsert an earlier positive capsule
+    # after a failed CAS. Other providers and its default behavior are unchanged.
+    primary = {key: value for key, value in result.items() if key != GOOGLE_CONFIGURATION_KEY}
+    reason = "primary_reporting_incomplete"
+    if status == "complete":
+        try:
+            async with asyncio.timeout(MAX_SECONDS) as window:
+                original = await _google_configuration_binding(db, user_id, run_id)
+                loop = asyncio.get_running_loop()
+                remaining = (original["expires"] - _google_configuration_time(_utcnow())).total_seconds()
+                window.reschedule(min(window.when(), loop.time() + remaining))
+
+                async def recheck():
+                    latest = await _google_configuration_binding(db, user_id, run_id)
+                    if latest["fingerprint"] != original["fingerprint"]:
+                        raise ValueError("configuration_source_changed")
+
+                observed_accounts = []
+                for account_id in original["account_ids"]:
+                    client, epoch = await account_client(db, user_id, account_id)
+                    try:
+                        if epoch != original["epoch"]:
+                            raise ValueError("configuration_source_changed")
+                        # This time belongs to the actual new provider read. It
+                        # never refreshes stored spend observation timestamps.
+                        observed_at = _google_configuration_time(_utcnow())
+                        identity = await client.account_metadata()
+                        if (identity.get("identity_verified") is not True
+                                or identity.get("account_id") != account_id or identity.get("customer_id") != account_id):
+                            raise ValueError("configuration_binding_unproved")
+                        await recheck()
+                        receipt = {"provider": GOOGLE_ADS_PROVIDER_ID, "account_id": account_id,
+                            "observed_at": observed_at,
+                            "generation": digest({"source": original["fingerprint"], "account": identity,
+                                "observed_at": observed_at})}
+                        envelope = await read_google_billable_media_lifetime_upper_bound(
+                            client, account_id=account_id, observation=lambda: dict(receipt))
+                        if (envelope["currency_native"] != identity.get("currency_code")
+                                or envelope["account_timezone"] != identity.get("time_zone")):
+                            raise ValueError("configuration_source_changed")
+                        await recheck()
+                        observed_accounts.append({key: envelope[key] for key in ("account_id", "currency_native",
+                            "account_timezone", "billable_media_lifetime_upper_bound_native",
+                            "conservative_remaining_upper_bound_native", "conservative_reporting_lag_upper_bound_native",
+                            "native_returned_campaigns", "source_digest")} | {
+                            "observed_at": envelope["source_observation"]["observed_at"],
+                            "generation_digest": envelope["source_observation"]["generation_digest"]})
+                    finally:
+                        await client.close()
+                await recheck()
+                capsule = _safe_google_configuration_observation(_google_configuration_capsule(observed_accounts))
+                if capsule["status"] != "available":
+                    raise ValueError("configuration_binding_unproved")
+                finished = await _collection(db, RUNS_COLLECTION).update_one(original["run"], {"$set": {
+                    "status": status, "finished_at": _iso(), "error": None,
+                    "summary": _safe_summary({**primary, GOOGLE_CONFIGURATION_KEY: capsule}),
+                }})
+                if finished.matched_count != 1:
+                    raise ValueError("configuration_source_changed")
+                return {**primary, GOOGLE_CONFIGURATION_KEY: capsule}
+        except TimeoutError:
+            reason = "configuration_window_expired"
+        except Exception as exc:  # Optional diagnostic only; CancelledError is not caught.
+            reason = str(exc) if isinstance(exc, ValueError) and str(exc) in {
+                "configuration_binding_unproved", "configuration_source_changed", "configuration_window_expired",
+            } else "native_configuration_unavailable"
+    unavailable = _google_configuration_capsule(reason=reason)
+    final = {**primary, GOOGLE_CONFIGURATION_KEY: unavailable}
+    await _finish_run(db, user_id=user_id, run_id=run_id, status=status, result=final)
+    return final
+
+
 async def _refresh_google(
     db: Any,
     *,
@@ -1313,7 +1524,7 @@ async def _refresh_google(
         status = str(result.get("status") or "complete")
         if status not in {"complete", "partial", "failed"}:
             status = "complete"
-        await _finish_run(
+        result = await _finish_google_configuration_observation(
             db, user_id=user_id, run_id=run_id, status=status, result=result
         )
         return {
@@ -2543,6 +2754,10 @@ def _safe_provider_run_status(run: dict[str, Any]) -> dict[str, Any]:
                 }
             }
 
+    if provider == GOOGLE_ADS_PROVIDER_ID and isinstance(summary, dict) and isinstance(summary.get(GOOGLE_CONFIGURATION_KEY), dict):
+        safe_run.setdefault("summary", {})[GOOGLE_CONFIGURATION_KEY] = _safe_google_configuration_observation(
+            summary[GOOGLE_CONFIGURATION_KEY])
+
     error = run.get("error")
     if isinstance(error, dict):
         safe_error: dict[str, Any] = {}
@@ -2637,6 +2852,7 @@ async def auto_sync_status(db: Any, user_id: str) -> dict[str, Any]:
             "finished_at": 1,
             "source_mode": 1,
             "summary.coverage": 1,
+            "summary.google_billable_media_configuration_observation": 1,
             "error.code": 1,
             "error.retryable": 1,
             "error.failure_stage": 1,
