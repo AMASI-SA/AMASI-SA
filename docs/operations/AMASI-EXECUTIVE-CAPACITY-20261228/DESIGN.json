@@ -1,0 +1,67 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "status": "PROPOSED_ONLY_NO_PATCH",
+  "root_contract_decision_required": true,
+  "immediate_current_contract": {
+    "sequence": [
+      {
+        "tool": "mezan_ai_executive_dashboard",
+        "scope": "Narrow selected day; compare_previous=false. Still includes required month summaries, within these synthetic inputs."
+      },
+      {
+        "tool": "mezan_ads_decision_dashboard",
+        "scope": "Selected week; follow campaign response next_offset, preserving85globaltotal and globalcoverage."
+      },
+      {
+        "tool": "mezan_business_profitability",
+        "scope": "Explicit desired business period; accepts period arguments, no limit/offset."
+      },
+      {
+        "tool": "mezan_finance_balances / mezan_finance_records",
+        "scope": "Existing operationalbalances/rawledger only with requiredrevision and nativepage proof; no P&L substitution."
+      }
+    ],
+    "coherence_warning": "Keep each report separately labeled with its own period/release/observed evidence. Do not sum or present different request snapshots as an atomic composite."
+  },
+  "safe_optimization_candidate": {
+    "change": "A later bounded source patch could explicitly reuse already verified native account/context/hour inputs during one existing invocation, in the same owner/session/release and globalbudget. Canonical spend/expense/cost reducers stay sole monetary authority; no persistent cache, fakeDB querycache, shadowqueue or counterreset.",
+    "why_not_sufficient": "Even ideal removal of repeatedinputs cannot bring the synthetic unique source union under20000rows; source+seedlowerbound21636 beforeproofrows. So do not promise full dense-week availability from this alone."
+  },
+  "bounded_contract_option_for_root": {
+    "preferred_scope": "Additive opt-in scoped report endpoint or clearly versioned section contract while retaining existing full-default legacy tool behavior unchanged. Each requested report section uses the same canonical reducers and its own explicit source/period/coverage; old all-sections request retains safe refusal at large scope.",
+    "possible_sections": [
+      "selected_period_decision",
+      "business_period_financials",
+      "saved_context_only"
+    ],
+    "rules": [
+      "No implicit omission or zero fabrication. Not-requested fields require explicit typednull/not_requested coverage in a separately specified contract; do not silently alter legacy response fields.",
+      "Responsepage offsets remain presentationpages after global requested-cohort reduction, not a filter before globalrankings/counts.",
+      "No cross-request snapshot merge. If complete atomic multipage executive output is required, existing native immutable report-generation/export infrastructure needs a separately specified proof covering every relevant source, owner, scope, R/G/release and completion; currentbalance/charge generation is insufficient.",
+      "No new shadowcache/queue or duplicate monetary reducer. Reuse existing native generation capability only if and when its actual evidence authority covers the desired report.",
+      "One ownerbound snapshot per computation; all child reads share original20k/16MiB/15s, eachmarketingread5000, 512KiBresponse and finalauth/release fences."
+    ]
+  },
+  "rejected_shortcuts": [
+    "raisecaps",
+    "reset counters perperiod/window/page",
+    "truncate or skip rows",
+    "unknown→0",
+    "disable nativeowner/release/resourceguards",
+    "sort/page before complete globalranking inputs",
+    "servergroup that hides or removes evidence needed for coverage/duplicates/cost/authority",
+    "derive account spend from campaignsum",
+    "persistent shadowcache",
+    "join unbound independently observed snapshots",
+    "copy current catalog cost into historical actuals"
+  ],
+  "minimum_next_verification": [
+    "Freeze exact approved futurebase/SHA incl F01; recheck all13original paths and intent unchanged as applicable.",
+    "Retain04 availability RED and originallimits. Add approved-section positive/negative public transport cases, strict descriptors and oldfields/defaultbehavior assertions.",
+    "Globalcount/ranking/coverage stable over pageboundaries and periodboundaryinstants; dense/perdayoverflow, duplicates, stale/partial coverage, allplatform/owner/scope gates.",
+    "Canonical order/option/bundle/Currency/chargeunknowns plus live-release/revision/owner/CAS fences, no financial/provider/paid writes.",
+    "Same snapshot/session and cumulativebudgets across reusedinput/periods; original limit exits still failclosed.",
+    "Fresh Linux sourceCI/native required by affected paths on new exact SHA, never reuse6317 proof as newsource acceptance."
+  ],
+  "production_source13_independence": "This diagnostic does not mutate or automatically block root source/package work. Root retains separate source/release acceptance ownership."
+}

@@ -1,0 +1,78 @@
+{
+  "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "scope": "Read-only diagnosis; no runtime/source patch authorized or performed. Synthetic data only; private live probe contents not copied or required.",
+  "problem_statement": "A selected dense week plus mandatory executive month-to-date/today/yesterday exceeds the existing cumulative source budget even while each Snap24h window and standalone report fits. Valid original capacity refusal prevents the complete legacy executive response.",
+  "status": "NATIVE_REPRODUCED, not a claim that fail-closed budget guards are defective",
+  "request_contract": {
+    "custom_Riyadh_period": [
+      "2026-12-19",
+      "2026-12-25"
+    ],
+    "compare_previous": false,
+    "response_limit": 2,
+    "clock": "2026-12-27T12:00:00Z",
+    "native_limits": {
+      "rows": 20000,
+      "BSON_bytes": 16777216,
+      "seconds": 15,
+      "per_marketing_read": 5000,
+      "response_bytes": 524288
+    }
+  },
+  "inputs": {
+    "synthetic_campaigns": 85,
+    "campaign_hours_per_day": 2040,
+    "campaign_hours_week": 14280,
+    "month_orders": 2500,
+    "week_orders": 600,
+    "lifecycle_rows": 2300,
+    "snap_account_hours": 639,
+    "other_platform_account_hours": 1917,
+    "byte_case_extra_display_name_characters_per_order": 3500
+  },
+  "source_evidence": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "lines": "149-185,207-212,236-243",
+      "finding": "One owner-bound DecisionDatabase/snapshot. Executive unions selected plus today/yesterday/month-to-date facts even compare_previous=false. No section/cursor selector."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "lines": "14-17,73-90,112-150,171-200,229-341",
+      "finding": "Original total20k rows/16MiB/15s, BATCH32 cumulative cursor pages; bounded native child shares the same global budget; ownerquery enforced, canonical native authority reused."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "lines": "112-140,281-309,401-504,515-551,628-780",
+      "finding": "Daily Snap windows retain5000each, campaign global reduction/sorting before outputpage; account hour/context reads repeated for currentbudget+today/yesterday/MTD."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "lines": "9-74,243-279",
+      "finding": "Canonical business financial reducers and selected dashboard reused. Different native cost and attribution authorities are kept separate."
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "lines": "63-74,114-153,236-307",
+      "finding": "Required periods are mandatory and full financial summaries are built individually from shared orderfacts; selected dashboard repeated in legacy result fields."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_order_cost_evidence.py",
+      "lines": "615-735",
+      "finding": "Native state / charge-cache proof reused; final fresh metadata fence intentionally reads outside money snapshot and bills sharedbudget. No new monetary generation."
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "lines": "112-142",
+      "finding": "Existing balances/rawfinance pages pin native revision; do not supply executive P&L/campaign-generation pagination."
+    },
+    {
+      "path": "backend/mezan_mcp/finance_stream.py",
+      "lines": "34-38,200-258",
+      "finding": "Existing source-root cursor binds owner/revision/path/root and native storage position; total unknown until terminalpage. It is not a global-profit ranking cursor."
+    }
+  ],
+  "not_a_live_failure_claim": "The private original one-day live probe and root account-level hypothesis motivated the investigation. This task establishes only the immutable6317 synthetic native result; it does not establish current production weekly failure or pass."
+}

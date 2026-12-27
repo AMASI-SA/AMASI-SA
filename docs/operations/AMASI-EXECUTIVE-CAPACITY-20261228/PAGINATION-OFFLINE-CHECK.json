@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "method": "Fresh offline assertions against original retained phase05 packets; phase05 pytest remains 1F because invalid business limit argument. No new source/DB calls and no relabeling whole phase05 green.",
+  "total_entities_both_pages": 85,
+  "first_id": "syn-c-000",
+  "last_id": "syn-c-084",
+  "next_offsets": [
+    1,
+    null
+  ],
+  "same_global_budget": {
+    "bytes": 8143966,
+    "rows": 15578,
+    "maximum_bytes": 16777216
+  },
+  "same_global_attribution_coverage": true,
+  "weekly_executive_offset84_still_original_capacity_refusal": true,
+  "UUID_documents_unchanged": true
+}

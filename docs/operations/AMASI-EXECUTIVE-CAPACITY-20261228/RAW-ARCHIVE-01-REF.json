@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-27T21:28:08.184881+00:00",
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\FINAL-NATIVE-RAW-01.zip",
+  "bytes": 729590,
+  "SHA256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+  "CRC32": "aa433f45",
+  "members": 107,
+  "manifest_path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\RAW-MEMBERS-01.json",
+  "manifest_SHA256": "acae69b60d3b792437e26627bf2df9c5b48a3e4d95a7de86b2935784823161d8",
+  "all_members_verified": true,
+  "live_private_data_included": false,
+  "publication": "Pending isolated Git evidencebranch and remote byte receipt. Local source tar remains local-only as declared."
+}

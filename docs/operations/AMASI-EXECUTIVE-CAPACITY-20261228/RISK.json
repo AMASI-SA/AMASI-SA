@@ -1,0 +1,104 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "specification_verdict": "FAIL desired full weekly executive availability at defined dense fixture; PASS original safety refusal and observed current pagination/standalone alternatives. No source defect asserted in the budget gate.",
+  "engineering_quality_verdict": "READONLY_DIAGNOSTIC_COMPLETE; no runtime patch delivered. Evidence is Windowsnative with external auth/release fixture seams, all first failures retained.",
+  "matrix": [
+    {
+      "id": "EC01",
+      "requirement": "Safety budgets remain cumulative and fail closed",
+      "priority": "critical",
+      "evidence": "04 row and byte original refusals, same snapshot/owner, capsasserted unchanged",
+      "verdict": "PASS within measured synthetic native case",
+      "residual": "Do not reset counters perperiod/page/window or increase caps."
+    },
+    {
+      "id": "EC02",
+      "requirement": "Requested full legacy weekly executive available at dense scope",
+      "priority": "high",
+      "evidence": "04 2 desiredavailability RED; final single public error, not incomplete totals",
+      "verdict": "NOT_AVAILABLE at fixture scale",
+      "residual": "Budget refusal is correct; availability contract needs deliberate decision."
+    },
+    {
+      "id": "EC03",
+      "requirement": "Pagination preserves global count/sorting/coverage",
+      "priority": "high",
+      "evidence": "05 first/last packets + fresh offline assertions;85global entities / same input budget",
+      "verdict": "PASS for this response paging case",
+      "residual": "Page-local waste list is existing behavior; never claim it global across hidden pages."
+    },
+    {
+      "id": "EC04",
+      "requirement": "Read owner and snapshot consistency",
+      "priority": "critical",
+      "evidence": "All observed find selectors ownerbound; one consume session percall; final native state freshness fences identified",
+      "verdict": "PASS for observed paths",
+      "residual": "External JWT and new owner/release mutation races not freshly exercised here."
+    },
+    {
+      "id": "EC05",
+      "requirement": "Unknown historical costs remain unknown",
+      "priority": "critical",
+      "evidence": "06 2500confirmedorders, COGS/netnull; original native authority unchanged",
+      "verdict": "PASS observed",
+      "residual": "No catalogue-current cost substitution or invented expense/coverage zero."
+    },
+    {
+      "id": "EC06",
+      "requirement": "Current-contract bounded report alternative",
+      "priority": "medium",
+      "evidence": "04 dailyexecutive + weeklydashboard;05pages;06standalone monthbusiness",
+      "verdict": "AVAILABLE as separate explicitly scoped reports",
+      "residual": "Each request uses a fresh DBsnapshot; do not merge them into a coherent atomic executive result."
+    },
+    {
+      "id": "EC07",
+      "requirement": "Inputreuse alone solves dense full old response",
+      "priority": "high",
+      "evidence": "Analytical unique-row lowerbound2500+2300+14280+639*4=21636, before ancillary proof/context rows",
+      "verdict": "INSUFFICIENT under current raw-input contract",
+      "residual": "This lowerbound is source+syntheticseed analysis, not native completion past the failclosed limit."
+    },
+    {
+      "id": "EC08",
+      "requirement": "Narrower projection safe for COGS/options/nativeproof",
+      "priority": "high",
+      "evidence": "Existing positive projections andcanonicalauthority; product name padding belongs to existing displayed name",
+      "verdict": "NO PROJECTION PATCH PROPOSED",
+      "residual": "Blind removal can erase historical option/customization/currency/cost/hash dependencies and old displayfields; rowscap still remains."
+    },
+    {
+      "id": "EC09",
+      "requirement": "Revision cursor reused without false authority",
+      "priority": "critical",
+      "evidence": "Existing native finance cursor owner/revision/root vs executive rawsource unions",
+      "verdict": "NOT EQUIVALENT authority",
+      "residual": "Balances/rawledger/chargepages cannot certify all campaign/perperiod P&L ranking snapshots."
+    },
+    {
+      "id": "EC10",
+      "requirement": "Frozen source fidelity and preservation",
+      "priority": "critical",
+      "evidence": "3974backendblob records rechecked canonical Git bytes; no checkout/runtime/intent mutations",
+      "verdict": "PASS",
+      "residual": "Any later a373/F01 composition must be freshly checked, not relabeled6317."
+    },
+    {
+      "id": "EC11",
+      "requirement": "Transparent retained failures and platform scope",
+      "priority": "high",
+      "evidence": "All01..06 XML/stdout/stderr/traces, classifications and exact scripts preserved",
+      "verdict": "PASS custody pending final archive remote receipt",
+      "residual": "04 stays RED;05 stays1F; Windowsnative is not LinuxCI."
+    },
+    {
+      "id": "EC12",
+      "requirement": "No production/provider/financial/paid side effects",
+      "priority": "critical",
+      "evidence": "No merchant operationalAPI/browser/provider calls; GitHub evidence publication only. OwnUUID fingerprints unchanged; docs/raw-onlybranch.",
+      "verdict": "PASS within task actions",
+      "residual": "This grants no release, ad, financial or operationalwrite authority."
+    }
+  ],
+  "blocking_next_action": "Root chooses bounded scope/version/generation contract before any source patch; no user action required by this task."
+}

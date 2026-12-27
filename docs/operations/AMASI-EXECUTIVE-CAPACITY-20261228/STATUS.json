@@ -1,13 +1,38 @@
 {
   "task": "AMASI-EXECUTIVE-CAPACITY-20261228",
-  "phase": "WIP_READONLY_CONTRACT_AND_NATIVE_REPRO_SETUP",
+  "phase": "READONLY_DIAGNOSTIC_COMPLETE_NATIVE_RED_DESIGN_FROZEN_RAW_PUBLICATION_NEXT",
   "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
   "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
   "branch": "codex/amasi-executive-capacity-evidence-20261228",
   "raw_root": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard",
-  "native_RED": "PENDING",
+  "native_RED": "CONFIRMED_SYNTHETIC_NATIVE_6317_ROW_AND_BYTE",
   "private_artifacts_policy": "No live values orIDs copied to public/Git evidence; synthetic inputs only.",
   "source_mutation": false,
   "production_changed": false,
-  "next_safe": "Run one native pytestprocess with UUIDfixtures and original publictools; retain first failures and classify before proposing bounded design."
+  "next_safe": "Publish frozen docs and complete raw evidence on isolated evidencebranch; root contract decision before sourcepatch.",
+  "raw_archive": {
+    "recorded_utc": "2026-12-27T21:28:08.184881+00:00",
+    "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\FINAL-NATIVE-RAW-01.zip",
+    "bytes": 729590,
+    "SHA256": "9b1de6e73968e037041f2b3d3c4e0fdcba11ce587448ba9cc2846b7d721469ff",
+    "CRC32": "aa433f45",
+    "members": 107,
+    "manifest_path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\RAW-MEMBERS-01.json",
+    "manifest_SHA256": "acae69b60d3b792437e26627bf2df9c5b48a3e4d95a7de86b2935784823161d8",
+    "all_members_verified": true,
+    "live_private_data_included": false,
+    "publication": "Pending isolated Git evidencebranch and remote byte receipt. Local source tar remains local-only as declared."
+  },
+  "raw_Git_path": "docs/operations/AMASI-EXECUTIVE-CAPACITY-20261228/FINAL-NATIVE-RAW-01.zip",
+  "remote_receipt_pending": true,
+  "external_state": {
+    "recorded_utc": "2026-12-27T21:29:51.076345+00:00",
+    "task_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+    "source_tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+    "fresh_remote_evidence_parent": "24dd83d1724e9bbbc04d5c7415d47acced2e38ee",
+    "fresh_production_observed_only": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "production_is_task_source": false,
+    "action": "Publish diagnostic docs/raw only; do not reconcile, merge, rewrite source, freeze intent or touch production."
+  }
 }

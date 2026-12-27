@@ -1,0 +1,360 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "packets": {
+    "bytes-daily-dashboard": {
+      "path": "native-04-evidence/bytes-daily-dashboard.json",
+      "packet_SHA256": "55774bb82b47d7beed0cf0309f301e47df2870983a80962d12b433ed8e0b988f",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 2329,
+        "bytes": 1727727
+      },
+      "returned_budget": {
+        "bytes": 1727727,
+        "rows": 2329,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 0.6902789999730885,
+      "campaign_total_entities": 85
+    },
+    "bytes-daily-executive": {
+      "path": "native-04-evidence/bytes-daily-executive.json",
+      "packet_SHA256": "c13a037e86a8b2d99915b5ad0052481a90ef111b4a4463aae38408732cf74d3f",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 9762,
+        "bytes": 13437536
+      },
+      "returned_budget": {
+        "bytes": 13437536,
+        "rows": 9762,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 3.9676084999809973,
+      "campaign_total_entities": 85
+    },
+    "bytes-weekly-dashboard": {
+      "path": "native-04-evidence/bytes-weekly-dashboard.json",
+      "packet_SHA256": "8f92cc78a79fb83842f694915bebb7e684c966809d9f589b3b1822853f13aefc",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 15578,
+        "bytes": 10243966
+      },
+      "returned_budget": {
+        "bytes": 10243966,
+        "rows": 15578,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 2.878225599997677,
+      "campaign_total_entities": 85
+    },
+    "bytes-weekly-executive": {
+      "path": "native-04-evidence/bytes-weekly-executive.json",
+      "packet_SHA256": "1f54e3bbbba5953175ae6e92349bcbc89bfc51b48b0e12f269fa49d997d1421b",
+      "public_isError": true,
+      "public_error": "finance_mcp_decision_source_capacity",
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 16057,
+        "bytes": 16785973
+      },
+      "returned_budget": null,
+      "single_money_snapshot": true,
+      "seconds": 4.271905399975367,
+      "campaign_total_entities": null
+    },
+    "rows-daily-dashboard": {
+      "path": "native-04-evidence/rows-daily-dashboard.json",
+      "packet_SHA256": "cffa29384e19c2d26940cff24317d0d8f6ba74f4bb29f0a7430dfd4ab6c32be7",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 2329,
+        "bytes": 1223727
+      },
+      "returned_budget": {
+        "bytes": 1223727,
+        "rows": 2329,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 2.06057840003632,
+      "campaign_total_entities": 85
+    },
+    "rows-daily-executive": {
+      "path": "native-04-evidence/rows-daily-executive.json",
+      "packet_SHA256": "091a0c043e598923131bf3144be354abbeb490589761eea7e77588b294b898d9",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 9762,
+        "bytes": 4687536
+      },
+      "returned_budget": {
+        "bytes": 4687536,
+        "rows": 9762,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 3.5457820000010543,
+      "campaign_total_entities": 85
+    },
+    "rows-weekly-dashboard": {
+      "path": "native-04-evidence/rows-weekly-dashboard.json",
+      "packet_SHA256": "7a7001c5ca9e172af9ac99a81ee6bd4339ec7a59e49956b6ba38fcd9eafc116d",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 15578,
+        "bytes": 8143966
+      },
+      "returned_budget": {
+        "bytes": 8143966,
+        "rows": 15578,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 2.787824900005944,
+      "campaign_total_entities": 85
+    },
+    "rows-weekly-executive": {
+      "path": "native-04-evidence/rows-weekly-executive.json",
+      "packet_SHA256": "bbeed0df680d9a72a7de5a8bb51739c3cf6cb2a6509ff07975ef461694eafa58",
+      "public_isError": true,
+      "public_error": "finance_mcp_decision_source_capacity",
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 20017,
+        "bytes": 10083549
+      },
+      "returned_budget": null,
+      "single_money_snapshot": true,
+      "seconds": 5.831408700032625,
+      "campaign_total_entities": null
+    },
+    "paging-month-business": {
+      "path": "native-05-evidence/paging-month-business.json",
+      "packet_SHA256": "1249d135c2f7bdad564a8984d9496d87ef476833a4f501a468632a7e73250b6c",
+      "public_isError": null,
+      "public_error": null,
+      "JSONRPC_error": {
+        "code": -32602,
+        "message": "Unsupported tool argument: limit"
+      },
+      "final_budget": null,
+      "returned_budget": null,
+      "single_money_snapshot": false,
+      "seconds": 0.001098400040064007,
+      "campaign_total_entities": null
+    },
+    "paging-weekly-executive-last": {
+      "path": "native-05-evidence/paging-weekly-executive-last.json",
+      "packet_SHA256": "c7cf5942fdd92741a4ebbee7e4b3dc4f27b0aa4c39f3ca4e6106b76d9f72b5dd",
+      "public_isError": true,
+      "public_error": "finance_mcp_decision_source_capacity",
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 20017,
+        "bytes": 10083549
+      },
+      "returned_budget": null,
+      "single_money_snapshot": true,
+      "seconds": 5.490262100007385,
+      "campaign_total_entities": null
+    },
+    "paging-weekly-first": {
+      "path": "native-05-evidence/paging-weekly-first.json",
+      "packet_SHA256": "1d80e834f5c05c76c58a35902e994afad9d058de1dc70c0bd7bd4058010e41a8",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 15578,
+        "bytes": 8143966
+      },
+      "returned_budget": {
+        "bytes": 8143966,
+        "rows": 15578,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 4.596087299985811,
+      "campaign_total_entities": 85
+    },
+    "paging-weekly-last": {
+      "path": "native-05-evidence/paging-weekly-last.json",
+      "packet_SHA256": "8c96f088de9b7024dd8061fb26652f3c5864f39c7069de75aad0e935515ae17f",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 15578,
+        "bytes": 8143966
+      },
+      "returned_budget": {
+        "bytes": 8143966,
+        "rows": 15578,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 2.958471800026018,
+      "campaign_total_entities": 85
+    },
+    "business-month": {
+      "path": "native-06-evidence/business-month.json",
+      "packet_SHA256": "be00d5fab3aa1fd8dac632fed2c2415da6946d47c71c252275a20fc718dc0894",
+      "public_isError": false,
+      "public_error": null,
+      "JSONRPC_error": null,
+      "final_budget": {
+        "rows": 7485,
+        "bytes": 3480781
+      },
+      "returned_budget": {
+        "bytes": 3480781,
+        "rows": 7485,
+        "maximum_bytes": 16777216
+      },
+      "single_money_snapshot": true,
+      "seconds": 5.7140311999828555,
+      "campaign_total_entities": null
+    }
+  },
+  "pytest_contexts_separate_not_summed_as_unique_tests": [
+    {
+      "path": "NATIVE-BUSINESS-06.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "cases": [
+        {
+          "name": "test_current_month_business_tool_without_dashboard_page_arguments",
+          "class": "test_executive_capacity_business_v6",
+          "time": "7.539",
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "path": "NATIVE-COMPOSITE-01.xml",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "cases": [
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[row_budget]",
+          "class": "test_executive_capacity_native_red",
+          "time": "3.373",
+          "failure_type": null
+        },
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[byte_budget]",
+          "class": "test_executive_capacity_native_red",
+          "time": "1.896",
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "path": "NATIVE-COMPOSITE-02.xml",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "cases": [
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[row_budget]",
+          "class": "test_executive_capacity_native_red_v2",
+          "time": "3.758",
+          "failure_type": null
+        },
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[byte_budget]",
+          "class": "test_executive_capacity_native_red_v2",
+          "time": "2.944",
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "path": "NATIVE-COMPOSITE-03.xml",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "cases": [
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[row_budget]",
+          "class": "test_executive_capacity_native_red_v3",
+          "time": "3.629",
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "path": "NATIVE-COMPOSITE-04.xml",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "cases": [
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[row_budget]",
+          "class": "test_executive_capacity_native_red_v4",
+          "time": "16.301",
+          "failure_type": null
+        },
+        {
+          "name": "test_requested_weekly_executive_available_under_original_contract[byte_budget]",
+          "class": "test_executive_capacity_native_red_v4",
+          "time": "14.289",
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "path": "NATIVE-PAGINATION-05.xml",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "cases": [
+        {
+          "name": "test_existing_pagination_and_separate_business_report",
+          "class": "test_executive_capacity_pagination_v5",
+          "time": "14.905",
+          "failure_type": null
+        }
+      ]
+    }
+  ],
+  "original_limits": {
+    "per_marketing_read": 5000,
+    "total_rows": 20000,
+    "total_BSON_bytes": 16777216,
+    "seconds": 15,
+    "response_bytes": 524288
+  },
+  "native_target": "Windows Python native Motor/PyMongo against loopback MongoDB replicaSet27509, UUID testdatabases only",
+  "phase04_desired_capability_RED": "2F intentional unavailability assertions; six daily/weekly-dashboard controls reached and passed before RED; both whole UUID DB snapshots unchanged",
+  "phase05": "1F diagnostic invalid business limit; valid pagination packets independently asserted offline; firstfailure retained",
+  "phase06": "1P corrected standalone business call, COGS/net profit remain null",
+  "prior_first_failures_retained": "phase01 observer TypeError; phases02/03 malformed synthetic lifecycle [] instead of native{}; not capacity or source failures",
+  "live_production_proof": false,
+  "Linux_CI": false
+}

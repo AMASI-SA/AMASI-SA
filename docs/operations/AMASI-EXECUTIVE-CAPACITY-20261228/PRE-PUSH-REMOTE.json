@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-27T21:29:51.076345+00:00",
+  "task_source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "source_tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "fresh_remote_evidence_parent": "24dd83d1724e9bbbc04d5c7415d47acced2e38ee",
+  "fresh_production_observed_only": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "production_is_task_source": false,
+  "action": "Publish diagnostic docs/raw only; do not reconcile, merge, rewrite source, freeze intent or touch production."
+}

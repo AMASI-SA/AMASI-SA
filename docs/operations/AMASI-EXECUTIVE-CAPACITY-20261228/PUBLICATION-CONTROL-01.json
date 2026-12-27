@@ -1,0 +1,14 @@
+{
+  "phase": "Publication01, before any commit or push",
+  "gate": "git diff --check",
+  "exit": 2,
+  "result": "New D-written report JSON/Markdown CRLF considered trailing whitespace by existing Git whitespace policy. Gate not weakened. Branch stayed24dd83d1724e9bbbc04d5c7415d47acced2e38ee.",
+  "failed_tree": "6efb305185ba8cda0ae42488da31c409b93479d1",
+  "source_unchanged": true,
+  "retained_raw_stdout": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\PUBLICATION-01-DIFF-CHECK.stdout.txt",
+    "bytes": 5660588,
+    "SHA256": "fe847160d8c7003c031f96fca1078072a2428da19320bf976ea308698e833686"
+  },
+  "repair": "Normalize publication text bytes CRLF toLF only while adding to evidence index. Keep frozen native RAW01 ZIP and its manifest byteexact. Record raw-vs-published docs hashes. Use fresh task-owned D index and same original diffcheck."
+}

@@ -1,0 +1,122 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "native": "Actual public /api/ai/mcp JSONRPC tools/call -> original router + native canonical readers -> real local replicaSet UUID databases, Python Windows3.13.15",
+  "phase04": {
+    "exit": 1,
+    "tests": 2,
+    "failures": 2,
+    "errors": 0,
+    "skips": 0,
+    "classification": "Both desired weekly executive availability assertions fail intentionally on original capacity refusal. Six preceding public tool controls and readonly fingerprints pass. The safety guard itself behaves correctly.",
+    "row_case": {
+      "daily_dashboard": {
+        "rows": 2329,
+        "bytes": 1223727
+      },
+      "daily_executive": {
+        "rows": 9762,
+        "bytes": 4687536
+      },
+      "weekly_dashboard": {
+        "rows": 15578,
+        "bytes": 8143966
+      },
+      "weekly_executive": {
+        "error": "finance_mcp_decision_source_capacity",
+        "rows": 20017,
+        "bytes": 10083549,
+        "limit_trigger": "rows",
+        "public_partial_result": false,
+        "failure_collection": "mezan_snapchat_hourly_facts_v2",
+        "seconds": 5.831408700032625
+      }
+    },
+    "byte_case": {
+      "daily_dashboard": {
+        "rows": 2329,
+        "bytes": 1727727
+      },
+      "daily_executive": {
+        "rows": 9762,
+        "bytes": 13437536
+      },
+      "weekly_dashboard": {
+        "rows": 15578,
+        "bytes": 10243966
+      },
+      "weekly_executive": {
+        "error": "finance_mcp_decision_source_capacity",
+        "rows": 16057,
+        "bytes": 16785973,
+        "limit_trigger": "bytes",
+        "public_partial_result": false,
+        "failure_collection": "mezan_snapchat_hourly_facts_v2",
+        "seconds": 4.271905399975367
+      }
+    }
+  },
+  "snapshot_owner_readonly": {
+    "all_consumed_monetary_source_batches_one_session_per_call": true,
+    "all_observed_data_finds_owner_bound": true,
+    "separate_native_state_header_fences": "Owner-bound operational_balance_states_v1 final fresh metadata read per100-orderbatch; intentional original revision fence at ads_order_cost_evidence.py:728-733. Not a monetary dataset merge across snapshots. Their bytes/rows still count.",
+    "all_own_UUID_documents_unchanged_by_public_calls": true,
+    "cleanup": "Original finally drops only perfixture UUID databases; shared Mongo service untouched."
+  },
+  "per_read_cap_proof": "Seven distinct24h half-open campaign windows each returned2040<5000 in row case, total14280. Original global denial arrives later in account-hour read, not a per-day cap escape.",
+  "phase05": {
+    "pytest_exit": 1,
+    "classification": "Invalid standalone business limit argument rejected by strict schema before data read; retained diagnostic caller error. Valid first/last weekly page and executive-offset capacity packets are separately offline-asserted, not relabeled as whole-suite PASS.",
+    "offline_verification_exit": 0,
+    "pages": {
+      "limit": 1,
+      "offsets": [
+        0,
+        84
+      ],
+      "total_entities_each": 85,
+      "first_last_synthetic_campaigns": [
+        "syn-c-000",
+        "syn-c-084"
+      ],
+      "same_input_rows": 15578,
+      "same_input_bytes": 8143966,
+      "same_global_attribution_coverage": true
+    },
+    "weekly_executive_offset84": "Still capacity refusal. Response pagination cannot reduce its input union."
+  },
+  "phase06": {
+    "pytest_exit": 0,
+    "tests": 1,
+    "pass": 1,
+    "scope": "Corrected existing standalone business monthly call without dashboard pagination arguments.",
+    "rows": 7485,
+    "bytes": 3480781,
+    "confirmed_orders": 2500,
+    "COGS": null,
+    "net_profit": null,
+    "unknown_is_zero": false,
+    "readonly_fingerprint_unchanged": true
+  },
+  "retained_initial_failures": [
+    {
+      "phase": "01",
+      "classification": "Observer TypeError sortingNone/string sessions; no reliable capacity judgment."
+    },
+    {
+      "phase": "02",
+      "classification": "Early generic source error before marketing/cap, unresolved at that time. Preserved unchanged."
+    },
+    {
+      "phase": "03",
+      "classification": "Observer records OperationFailure40390: malformed synthetic lifecycle [] whereas original native schema requires{}. Fixed only ownD fixture in04; source/guards unchanged."
+    }
+  ],
+  "not_claimed": [
+    "Linux CI PASS",
+    "new current-production runtime proof",
+    "externalOAuth/JWT validation",
+    "cold/P95 latency qualification",
+    "all-owner/coverage/race cases freshly exercised",
+    "future reconciled SHA acceptance"
+  ]
+}

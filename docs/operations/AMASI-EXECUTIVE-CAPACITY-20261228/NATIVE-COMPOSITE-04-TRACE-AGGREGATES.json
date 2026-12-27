@@ -1,0 +1,1441 @@
+{
+  "bytes-daily-dashboard": {
+    "isError": false,
+    "error": null,
+    "seconds": 0.6902789999730885,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 2329,
+      "bytes": 1727727
+    },
+    "fail_collection": null,
+    "collections": {
+      "unified_orders": {
+        "rows": 144,
+        "bytes": 574416,
+        "batches": 5,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 144
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 5,
+        "bytes": 26027,
+        "batches": 5,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 2,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 1,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 1,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 1
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 72,
+        "bytes": 7560,
+        "batches": 3,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 72
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 8,
+        "bytes": 2404,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 2055,
+        "bytes": 1091805,
+        "batches": 65,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 2040,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 45,
+        "bytes": 25515,
+        "batches": 3,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 1
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 14,
+    "read_limits": {
+      "200": 4,
+      "5000": 10
+    }
+  },
+  "bytes-daily-executive": {
+    "isError": false,
+    "error": null,
+    "seconds": 3.9676084999809973,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 9762,
+      "bytes": 13437536
+    },
+    "fail_collection": null,
+    "collections": {
+      "unified_orders": {
+        "rows": 2500,
+        "bytes": 9972500,
+        "batches": 79,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 2500
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 126,
+        "bytes": 650796,
+        "batches": 126,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 50,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 25,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 25,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 25,
+          "app>run_endpoint_function>mcp_post>traced_invoke>invoke>build>_balances>find_one>to_list>tracked_consume": 1
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 2300,
+        "bytes": 241500,
+        "batches": 92,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 2300
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 24,
+        "bytes": 7212,
+        "batches": 6,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "invoke>build>_financials>business_profitability>spend_for_period>_context>tracked_read>_read>to_list>tracked_consume": 12,
+          "app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>build>_page>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 2733,
+        "bytes": 1386735,
+        "batches": 87,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 2040,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15,
+          "traced_invoke>invoke>build>_financials>business_profitability>spend_for_period>tracked_read>_read>to_list>tracked_consume": 678
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 2079,
+        "bytes": 1178793,
+        "batches": 69,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45,
+          "traced_invoke>invoke>build>_financials>business_profitability>spend_for_period>tracked_read>_read>to_list>tracked_consume": 2034
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 25
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 32,
+    "read_limits": {
+      "200": 10,
+      "5000": 22
+    }
+  },
+  "bytes-weekly-dashboard": {
+    "isError": false,
+    "error": null,
+    "seconds": 2.878225599997677,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 15578,
+      "bytes": 10243966
+    },
+    "fail_collection": null,
+    "collections": {
+      "unified_orders": {
+        "rows": 600,
+        "bytes": 2393400,
+        "batches": 19,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 600
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 30,
+        "bytes": 156162,
+        "batches": 30,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 12,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 6,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 6,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 6
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 12,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 12,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 12,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 600,
+        "bytes": 63000,
+        "batches": 24,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 600
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 8,
+        "bytes": 2404,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 14295,
+        "bytes": 7603485,
+        "batches": 449,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 14280,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 45,
+        "bytes": 25515,
+        "batches": 3,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-18 21:00:00+00:00",
+            "$lt": "2026-12-19 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-19 21:00:00+00:00",
+            "$lt": "2026-12-20 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-20 21:00:00+00:00",
+            "$lt": "2026-12-21 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-21 21:00:00+00:00",
+            "$lt": "2026-12-22 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-22 21:00:00+00:00",
+            "$lt": "2026-12-23 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-23 21:00:00+00:00",
+            "$lt": "2026-12-24 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 6
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 20,
+    "read_limits": {
+      "200": 4,
+      "5000": 16
+    }
+  },
+  "bytes-weekly-executive": {
+    "isError": true,
+    "error": "finance_mcp_decision_source_capacity",
+    "seconds": 4.271905399975367,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 16057,
+      "bytes": 16785973
+    },
+    "fail_collection": "mezan_snapchat_hourly_facts_v2",
+    "collections": {
+      "unified_orders": {
+        "rows": 2500,
+        "bytes": 9972500,
+        "batches": 79,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 2500
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 125,
+        "bytes": 650675,
+        "batches": 125,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 50,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 25,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 25,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 25
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 2300,
+        "bytes": 241500,
+        "batches": 92,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 2300
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 4,
+        "bytes": 1202,
+        "batches": 1,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 11128,
+        "bytes": 5920096,
+        "batches": 349,
+        "errors": 1,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 11128
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-18 21:00:00+00:00",
+            "$lt": "2026-12-19 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-19 21:00:00+00:00",
+            "$lt": "2026-12-20 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-20 21:00:00+00:00",
+            "$lt": "2026-12-21 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-21 21:00:00+00:00",
+            "$lt": "2026-12-22 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-22 21:00:00+00:00",
+            "$lt": "2026-12-23 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": null,
+        "error": {
+          "type": "HTTPException",
+          "detail": {
+            "code": "finance_mcp_decision_source_capacity"
+          }
+        },
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-23 21:00:00+00:00",
+            "$lt": "2026-12-24 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 25
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 8,
+    "read_limits": {
+      "200": 2,
+      "5000": 6
+    }
+  },
+  "rows-daily-dashboard": {
+    "isError": false,
+    "error": null,
+    "seconds": 2.06057840003632,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 2329,
+      "bytes": 1223727
+    },
+    "fail_collection": null,
+    "collections": {
+      "unified_orders": {
+        "rows": 144,
+        "bytes": 70416,
+        "batches": 5,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 144
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 5,
+        "bytes": 26027,
+        "batches": 5,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 2,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 1,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 1,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 1
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 72,
+        "bytes": 7560,
+        "batches": 3,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 72
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 8,
+        "bytes": 2404,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 2055,
+        "bytes": 1091805,
+        "batches": 65,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 2040,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 45,
+        "bytes": 25515,
+        "batches": 3,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 1
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 14,
+    "read_limits": {
+      "200": 4,
+      "5000": 10
+    }
+  },
+  "rows-daily-executive": {
+    "isError": false,
+    "error": null,
+    "seconds": 3.5457820000010543,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 9762,
+      "bytes": 4687536
+    },
+    "fail_collection": null,
+    "collections": {
+      "unified_orders": {
+        "rows": 2500,
+        "bytes": 1222500,
+        "batches": 79,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 2500
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 126,
+        "bytes": 650796,
+        "batches": 126,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 50,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 25,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 25,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 25,
+          "app>run_endpoint_function>mcp_post>traced_invoke>invoke>build>_balances>find_one>to_list>tracked_consume": 1
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 2300,
+        "bytes": 241500,
+        "batches": 92,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 2300
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 24,
+        "bytes": 7212,
+        "batches": 6,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "invoke>build>_financials>business_profitability>spend_for_period>_context>tracked_read>_read>to_list>tracked_consume": 12,
+          "app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>build>_page>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 2733,
+        "bytes": 1386735,
+        "batches": 87,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 2040,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15,
+          "traced_invoke>invoke>build>_financials>business_profitability>spend_for_period>tracked_read>_read>to_list>tracked_consume": 678
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 2079,
+        "bytes": 1178793,
+        "batches": 69,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45,
+          "traced_invoke>invoke>build>_financials>business_profitability>spend_for_period>tracked_read>_read>to_list>tracked_consume": 2034
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 25
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 32,
+    "read_limits": {
+      "200": 10,
+      "5000": 22
+    }
+  },
+  "rows-weekly-dashboard": {
+    "isError": false,
+    "error": null,
+    "seconds": 2.787824900005944,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 15578,
+      "bytes": 8143966
+    },
+    "fail_collection": null,
+    "collections": {
+      "unified_orders": {
+        "rows": 600,
+        "bytes": 293400,
+        "batches": 19,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 600
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 30,
+        "bytes": 156162,
+        "batches": 30,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 12,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 6,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 6,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 6
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 12,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 12,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 12,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 600,
+        "bytes": 63000,
+        "batches": 24,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 600
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 8,
+        "bytes": 2404,
+        "batches": 2,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 14295,
+        "bytes": 7603485,
+        "batches": 449,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 14280,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 45,
+        "bytes": 25515,
+        "batches": 3,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-18 21:00:00+00:00",
+            "$lt": "2026-12-19 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-19 21:00:00+00:00",
+            "$lt": "2026-12-20 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-20 21:00:00+00:00",
+            "$lt": "2026-12-21 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-21 21:00:00+00:00",
+            "$lt": "2026-12-22 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-22 21:00:00+00:00",
+            "$lt": "2026-12-23 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-23 21:00:00+00:00",
+            "$lt": "2026-12-24 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 6
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 20,
+    "read_limits": {
+      "200": 4,
+      "5000": 16
+    }
+  },
+  "rows-weekly-executive": {
+    "isError": true,
+    "error": "finance_mcp_decision_source_capacity",
+    "seconds": 5.831408700032625,
+    "single_money_snapshot": true,
+    "final": {
+      "rows": 20017,
+      "bytes": 10083549
+    },
+    "fail_collection": "mezan_snapchat_hourly_facts_v2",
+    "collections": {
+      "unified_orders": {
+        "rows": 2500,
+        "bytes": 1222500,
+        "batches": 79,
+        "errors": 0,
+        "paths": {
+          "wrapped_app>app>app>run_endpoint_function>mcp_post>traced_invoke>invoke>load_facts>iterate>tracked_consume": 2500
+        }
+      },
+      "operational_balance_states_v1": {
+        "rows": 125,
+        "bytes": 650675,
+        "batches": 125,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>consume>parent_call>tracked_consume": 50,
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>_state>aggregate>consume>parent_call>tracked_consume": 25,
+          "load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>aggregate>consume>parent_call>tracked_consume": 25,
+          "invoke>load_facts>prepare>load_native_order_cost_evidence>_state>one>rows_for>consume>parent_call>tracked_consume": 25
+        }
+      },
+      "operational_order_charge_models_v1": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "load_facts>prepare>load_native_order_cost_evidence>_cached_order_states>read_selected>one>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_native_events_v2": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mz2_shipping_accounting_events": {
+        "rows": 0,
+        "bytes": 0,
+        "batches": 50,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>aggregate>consume>parent_call>tracked_consume": 0,
+          "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>rows_for>consume>parent_call>tracked_consume": 0
+        }
+      },
+      "mezan_component_order_lifecycle_v1": {
+        "rows": 2300,
+        "bytes": 241500,
+        "batches": 92,
+        "errors": 0,
+        "paths": {
+          "traced_invoke>invoke>load_facts>prepare>load_order_cost_authority>read_lifecycle>read_snapshots>_read_snapshots>to_list>tracked_consume": 2300
+        }
+      },
+      "mezan_integration_accounts_v2": {
+        "rows": 20,
+        "bytes": 6010,
+        "batches": 5,
+        "errors": 0,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "mcp_post>traced_invoke>invoke>dashboard>budget_monitor>_context>tracked_read>_read>to_list>tracked_consume": 4,
+          "invoke>build>_financials>business_profitability>spend_for_period>_context>tracked_read>_read>to_list>tracked_consume": 12
+        }
+      },
+      "mezan_snapchat_hourly_facts_v2": {
+        "rows": 14910,
+        "bytes": 7871010,
+        "batches": 469,
+        "errors": 1,
+        "paths": {
+          "mcp_post>traced_invoke>invoke>dashboard>campaign_profitability>_performance>tracked_read>_read>to_list>tracked_consume": 14280,
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 15,
+          "traced_invoke>invoke>build>_financials>business_profitability>spend_for_period>tracked_read>_read>to_list>tracked_consume": 615
+        }
+      },
+      "mezan_ads_platform_hourly_v2": {
+        "rows": 162,
+        "bytes": 91854,
+        "batches": 9,
+        "errors": 0,
+        "paths": {
+          "run_endpoint_function>mcp_post>traced_invoke>invoke>dashboard>budget_monitor>tracked_read>_read>to_list>tracked_consume": 45,
+          "traced_invoke>invoke>build>_financials>business_profitability>spend_for_period>tracked_read>_read>to_list>tracked_consume": 117
+        }
+      }
+    },
+    "campaign_windows": [
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-18 21:00:00+00:00",
+            "$lt": "2026-12-19 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-19 21:00:00+00:00",
+            "$lt": "2026-12-20 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-20 21:00:00+00:00",
+            "$lt": "2026-12-21 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-21 21:00:00+00:00",
+            "$lt": "2026-12-22 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-22 21:00:00+00:00",
+            "$lt": "2026-12-23 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-23 21:00:00+00:00",
+            "$lt": "2026-12-24 21:00:00+00:00"
+          }
+        }
+      },
+      {
+        "collection": "mezan_snapchat_hourly_facts_v2",
+        "limit": 5000,
+        "rows": 2040,
+        "error": null,
+        "query": {
+          "ad_account_id": "syn-snap",
+          "entity_type": "campaign",
+          "action_report_time": "conversion",
+          "attribution_key": "564597d3b574b2cf28ec1d89",
+          "hour_start_utc": {
+            "$gte": "2026-12-24 21:00:00+00:00",
+            "$lt": "2026-12-25 21:00:00+00:00"
+          }
+        }
+      }
+    ],
+    "outside_source_finds": [
+      {
+        "collection": "operational_balance_states_v1",
+        "stack": "mcp_post>traced_invoke>invoke>load_facts>prepare>load_native_order_cost_evidence>one>rows_for>tracked_find",
+        "count": 25
+      }
+    ],
+    "unbound_finds": [],
+    "read_count": 35,
+    "read_limits": {
+      "200": 10,
+      "5000": 25
+    }
+  }
+}

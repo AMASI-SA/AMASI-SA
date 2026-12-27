@@ -1,0 +1,19 @@
+{
+  "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
+  "tree": "9806c21e50becab92d31ea1c8271a946a5b1bba4",
+  "completed_utc": "2026-12-27T21:27:06.350545+00:00",
+  "result": "READONLY_DIAGNOSTIC_COMPLETE_NATIVE_AVAILABILITY_RED_AND_BOUNDED_DESIGN",
+  "documents": [
+    "PROBLEM.json",
+    "RED.json",
+    "RISK.json",
+    "DESIGN.json",
+    "NATIVE-RESULTS.json",
+    "SOURCE-ALL-BACKEND-RECHECK.json"
+  ],
+  "source_changed": false,
+  "production_changed": false,
+  "new_CI_dispatch": false,
+  "next_safe_action": "Root decides scoped/versioned/generation contract; preserve source6317 and original failures. No source patch until explicit bounded contract authorization.",
+  "data_policy": "Only fabricated synthetic data; no private merchant IDs/values."
+}
