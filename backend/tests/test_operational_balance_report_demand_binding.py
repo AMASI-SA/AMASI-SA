@@ -12,6 +12,9 @@ from operational_balance_store import STATES, initial
 from operational_workspace_read_builders import authorize_spec, build_projection, make_spec
 from test_operational_balance_demand_metadata_reads import read_db, read_mongo_uri
 from test_operational_workspace_demand_http import BASE, HEADERS, application, seed_workspace
+from tests.test_google_ads_management import mongo_uri
+from tests.test_mezan_mcp_finance_read import h, OWNER
+from tests.test_mezan_mcp_finance_snapshot import ready
 
 
 async def source(db):
@@ -24,6 +27,50 @@ async def source(db):
         movement.update(business_date="2030-04-05", occurred_at="2030-04-05T10:00:00+00:00")
     await db[STATES].replace_one({"_id": "owner"}, value)
     return value
+
+
+@pytest.mark.asyncio
+async def test_internal_configured_summary_is_exact_original_UI_spec_and_read_only(ready):
+    import time
+    from operational_workspace_read_builders import make_native_summary_spec
+    from tests.test_mezan_mcp_finance_read import records
+
+    actual_owner = await ready.db.users.find_one({"id": OWNER}, {"_id": 0})
+    before = await records(ready.db)
+    request = SimpleNamespace(url=SimpleNamespace(path=BASE + "/report"))
+    ui = await make_spec(ready.db, actual_owner, request, "operational_report", filters={"view": "summary"})
+    internal = await make_native_summary_spec(ready.db, ready.identity, deadline=time.monotonic() + 5)
+    assert internal == ui and store.projection_key(internal) == store.projection_key(ui)
+    assert internal["actor_id"] == internal["owner_id"] == OWNER
+    assert internal["filters"] == {"view": "summary", **anchors(ready.state)}
+    assert internal["request"] == {"path": BASE + "/report", "method": "GET", "query": internal["filters"]}
+    assert internal["client_kind"] == "web" and internal["cache_seconds"] == 300
+    assert await records(ready.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change", ["disabled", "staff_with_owner_flag", "deleted", "revoked_binding",
+                                    "inactive_source", "missing_start", "missing_asof", "float_revision"])
+async def test_internal_summary_never_invents_owner_or_snapshot_grants(ready, change):
+    import time
+    from mezan_mcp.google_ads import BINDINGS, binding_id
+    from operational_workspace_read_builders import make_native_summary_spec
+    from tests.test_mezan_mcp_finance_read import ISSUER
+
+    if change in {"disabled", "staff_with_owner_flag", "deleted"}:
+        mutation = {"disabled": True} if change == "disabled" else (
+            {"role": "employee", "is_owner": True} if change == "staff_with_owner_flag" else {"deleted_at": "2026-12-01"})
+        await ready.db.users.update_one({"id": OWNER}, {"$set": mutation})
+    elif change == "revoked_binding":
+        await ready.db[BINDINGS].insert_one({"_id": binding_id(ISSUER, "finance-oauth", OWNER), "enabled": False})
+    else:
+        mutation = {"status": "draft"} if change == "inactive_source" else (
+            {"started_at": None} if change == "missing_start" else (
+            {"engine.as_of": None} if change == "missing_asof" else {"revision": 7.0}))
+        await ready.db[STATES].update_one({"_id": OWNER}, {"$set": mutation})
+    with pytest.raises(HTTPException):
+        await make_native_summary_spec(ready.db, ready.identity, deadline=time.monotonic() + 5)
+    assert await ready.db[store.JOBS].count_documents({}) == 0
 
 
 def anchors(state):
