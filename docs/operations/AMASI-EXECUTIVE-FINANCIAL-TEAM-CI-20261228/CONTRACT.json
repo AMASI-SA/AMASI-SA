@@ -1,0 +1,29 @@
+{
+  "task": "AMASI-EXECUTIVE-FINANCIAL-TEAM-CI-20261228",
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "baseline": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "source_tree_expected": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "PR": 2600,
+  "scope": "Independent review of original source CI metadata, actual checkout bindings, exact raw logs/artifact custody and source-specific candidate as INPUT_ONLY; no new runtime tests or changes.",
+  "independence": "Reviewer authored parent clean17 ancestry and prior F01 component; did not author the optional view runtime. Runtime implementation independently reviewed by shared_memory; this verdict is CI/custody only.",
+  "required": [
+    "immutable exact head/base/parent/tree and changed surface",
+    "all original workflows terminal, attempt/event/head with no rerun",
+    "all required checks pass on this SHA",
+    "raw logs linked to actual source or tree-equivalent test-merge checkouts",
+    "artifact server digests, CRC and every member hash",
+    "preserve per-cohort test denominators and skips",
+    "original candidate bytes bind to source50b only, INPUT_ONLY",
+    "frozen report/manifest/raw archive and independent remote retrieval"
+  ],
+  "forbidden": [
+    "source or test edits",
+    "CI dispatch or rerun",
+    "new runtime tests",
+    "0f evidence mutation or relabeling",
+    "B/intent build or acceptance",
+    "native app or lease or publish",
+    "provider/configuration/financial writes"
+  ],
+  "separate_runtime_review": true
+}

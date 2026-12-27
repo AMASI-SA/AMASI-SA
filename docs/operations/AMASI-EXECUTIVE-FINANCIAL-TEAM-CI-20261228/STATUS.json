@@ -1,0 +1,184 @@
+{
+  "task": "AMASI-EXECUTIVE-FINANCIAL-TEAM-CI-20261228",
+  "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "PR": 2600,
+  "phase": "WIP_ORIGINAL_CI_TWO_WORKFLOWS_PENDING",
+  "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+  "verified_source_bindings": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+    "source_direct_parents": [
+      "e2da3c2af3d46792c476921c4d40170a986e182c"
+    ],
+    "clean17_baseline": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+    "clean17_is_ancestor": true,
+    "commits_above_clean17": [
+      "50b116bceb435efd3903dae2b2359ed262599ff4 e2da3c2af3d46792c476921c4d40170a986e182c",
+      "e2da3c2af3d46792c476921c4d40170a986e182c 0f96532899a66bd3a72dadb55f3de1c395e2bf02"
+    ],
+    "PR": 2600,
+    "PR_base_snapshot": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "fresh_production_ref": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "PR_test_merge": "14e7f35ba430373673e75c93e0e81bef6f2d1798",
+    "test_merge_parents": [
+      "a373cd90900d804b16808aeb08518ad7617d712c",
+      "50b116bceb435efd3903dae2b2359ed262599ff4"
+    ],
+    "test_merge_tree_equals_entire_source": true,
+    "full_source_entry_count": 7684,
+    "baseline_entry_count": 7679,
+    "delta_runtime": [
+      "backend/mezan_mcp/ads_decision_read.py"
+    ],
+    "delta_tests": [
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_mezan_mcp_ai_executive.py"
+    ],
+    "delta_docs": [
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/APPROVAL.json",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/CONTRACT.json",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/README.md",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/STATUS.json",
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/VERIFICATION.json"
+    ],
+    "delta_records": {
+      "backend/mezan_mcp/ads_decision_read.py": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8"
+      },
+      "backend/tests/test_amasi_ai_scope_profile.py": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87"
+      },
+      "backend/tests/test_mezan_mcp_ai_executive.py": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cb6ffa7ad445442d4e5961171449cfce898996bb"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/APPROVAL.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "07e08939ebc7ded4f474c43e592f8249e89277a9"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/CONTRACT.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "965b676fd07799a4bbe3c21fa6656a035756cfa5"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0a8b1dd310524ec0e970596fc95d32c40e7e388d"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/STATUS.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e727c89fb73160f21c744929696840d8eabbbd39"
+      },
+      "docs/operations/AMASI-EXECUTIVE-FINANCIAL-VIEW-20261228/VERIFICATION.json": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b5eed82771f63b5c75964f6b99a09b965a26b324"
+      }
+    },
+    "inherited17_all_records_exact": true,
+    "inherited17_paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/demand_read_jobs.py",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/meta_management_readiness.py",
+      "backend/integrations_control_center/tiktok_campaign_management.py",
+      "backend/mezan_ai_team_plans.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ai_team.py",
+      "backend/operational_finance_read_model.py",
+      "backend/operational_order_charge_export.py",
+      "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "backend/tests/test_meta_management_readiness.py",
+      "backend/tests/test_mezan_ai_team_plans.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ai_team.py",
+      "backend/tests/test_operational_order_charge_export.py",
+      "backend/tests/test_tiktok_campaign_management.py"
+    ],
+    "release_intent_full_history_empty": true,
+    "release_intent_record_unchanged": true,
+    "allowed_actual_checkout_IDs": [
+      "50b116bceb435efd3903dae2b2359ed262599ff4",
+      "14e7f35ba430373673e75c93e0e81bef6f2d1798"
+    ],
+    "applicable_instructions": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 11119,
+        "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+      }
+    ],
+    "private_git_store": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_FINANCIAL_TEAM_CI_20261228\\metadata_capture_ff\\source.git",
+    "no_source_worktree_or_index_changes": true,
+    "candidate_outputs": "INPUT_ONLY"
+  },
+  "required_checks": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659964/job/161353828231",
+      "name": "Backend preflight",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659787/job/161353827450",
+      "name": "Frontend dependency and CSP checks",
+      "state": "SUCCESS",
+      "workflow": "Security Gate"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659964/job/161353827979",
+      "name": "Frontend build",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52179659787/job/161353827694",
+      "name": "Backend security contracts",
+      "state": "SUCCESS",
+      "workflow": "Security Gate"
+    }
+  ],
+  "original_CI_stamp": "20261227T223020423827Z",
+  "pending": [
+    "Operational Balance Web",
+    "Operational Stock Eligibility"
+  ],
+  "original_candidate": {
+    "source": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "source_tree": "5ff9e42ddb952db25474f6ff27fc2bff20f48591",
+    "producer_run_id": 52179659964,
+    "artifact_id": 18002494119,
+    "original_artifact_name": "release-v5-reviewed-intent-candidate",
+    "archive_bytes": 510375,
+    "archive_sha256": "2514d7849f5342d043e8e3c8da0a64eebb95f8d25184421ed2c73d323657b340",
+    "server_digest_match": true,
+    "member": "release-intent-v5.json",
+    "member_bytes": 1788847,
+    "member_sha256": "1e48583fdf74d5f600d1a3dfdf6488d65f040462c4d90bbebe686a2dc9c51174",
+    "observed_source_git_sha": "50b116bceb435efd3903dae2b2359ed262599ff4",
+    "observed_schema_version": 2,
+    "source_binding_exact": true,
+    "ZIP_CRC_OK": true,
+    "original_bytes_unmodified": true,
+    "acceptance_role": "INPUT_ONLY",
+    "canonical_validation_not_executed_by_reviewer": true,
+    "no_AB_HostB_or_publication_acceptance": true
+  },
+  "candidate_acceptance": "INPUT_ONLY",
+  "source_edited": false,
+  "CI_rerun": false,
+  "Production_changed": false,
+  "next_safe_action": "Wait for original Balance and Stock workflows; finish direct logs and artifact custody; freeze source50b CI report. No new tests or build or B/intent/app/lease/publish."
+}
