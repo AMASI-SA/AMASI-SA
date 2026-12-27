@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T15:05:26.225024+00:00",
+  "verdict": "QUALIFIED_STATIC_COMPONENT_PASS_FOR_ROOT_NATIVE_CI_DECISION_ONLY;LINUX_AND_SOURCE_ACCEPTANCE_PENDING",
+  "blocking_findings": [],
+  "scope": {
+    "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "immutable_checkpoint": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-py311-cache-validator-fix-20261227\\AMASI-SA",
+    "branch": "codex/amasi-py311-cache-validator-fix-20261227",
+    "bindings": [
+      {
+        "path": "backend/release_protocol_v5.py",
+        "raw_sha256": "e67154c9668f0b58fbc92c72beae7ec37e23f03c4d51d5e82608f249bb30a60d",
+        "LF_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+        "bytes": 63128,
+        "LF_bytes": 61486
+      },
+      {
+        "path": "backend/tests/test_release_identity.py",
+        "raw_sha256": "4ff0dcfa46950c963115cfe02d2f651908cc6f5ff172b1d1214e0a5f25b3d5b8",
+        "LF_sha256": "738cfe7a4e948d5cf1ce7676f4ebd9ad5471d1a876ba66793c594310545f6860",
+        "bytes": 57351,
+        "LF_bytes": 56088
+      }
+    ],
+    "writer_report_sha256": "83e5cfd5aa98c746339ff5595e7e16c1af344e4180d326a754a89c6ede2c4654",
+    "writer_manifest_sha256": "d3d246a82bca9b68de74bb4807a7bfb32c7c64a74732075d41d3789feb75d430",
+    "writer_archive_verified": "4members/80953B"
+  },
+  "checks": [
+    {
+      "contract": "Original fastpath first",
+      "result": "STATIC_PASS",
+      "basis": "Existing compile/serialize/read bytes unchanged. New co_filename binding occurs only after actual!=expected; no new dump when originaloutput matches."
+    },
+    {
+      "contract": "SameCodeType/header, oneextra native dump",
+      "result": "STATIC_PASS",
+      "basis": "Extra call uses code,int(source_info.st_mtime),len(source_bytes) identically; no recompile,replace,field edits oractual-derived input; fixedoneconditional call."
+    },
+    {
+      "contract": "Readactualonce/fullfileequality",
+      "result": "STATIC_PASS",
+      "basis": "Exactlyone cached.read_bytes call. Final actual!=expected rejection is unchanged; no parser/loads/bitpatch/field subset or hybrid comparison."
+    },
+    {
+      "contract": "Finallyrefrelease/errorclosed",
+      "result": "STATIC_PASS",
+      "basis": "DELETE filename_reference in finally. Existing OSError/SyntaxError/ValueError wrapperunchanged; otherfailurespropagate ratherthanadmit. WriterportableValueErrorcontrolpasses."
+    },
+    {
+      "contract": "Alloriginalguards andstrictFalse",
+      "result": "STATIC_PASS",
+      "basis": "Removing13addedlines restores entire originalM LFbytes andwholeAST. All48otherproductiondefs/defaults/callfences andoldmessages unchanged."
+    },
+    {
+      "contract": "Oldtests/assertions unchanged",
+      "result": "STATIC_PASS",
+      "basis": "All32originaldefinitions ASTidentical; no oldassertion/filter/skip changes. v1→v2 modifiesP1alone;N1/N2/I1unchanged."
+    },
+    {
+      "contract": "Regression quality",
+      "result": "STATIC_PASS_WITH_NATIVE_GAPS",
+      "basis": "P1cold37B+rich×3opts; N1knownfixture23mutations; realserializerobservation; realnativefactorysource/strictboundaries inN2/I1 whenexecuted."
+    }
+  ],
+  "observed_writer_local313": {
+    "passed_parents": 4,
+    "failure": 0,
+    "error": 0,
+    "skip": 0,
+    "seconds": 3.152,
+    "P1_iterations": 6,
+    "N1_iterations": 23,
+    "not_additional_unique_parentcases": true,
+    "reviewer_executed_tests": false
+  },
+  "pending": [
+    "ActualLinux P1v2 with minimal+rich at0/1/2; no nativeRED/GREENclaimfromWindows313 or old5e.",
+    "ActualN2ninePOSIXshape/mode andI1sixfullsource/strictFalse cases with native originalrelease/loader/build neighbors; no skips/waivers for completion.",
+    "Fresh immutablehead originalfullCI and declared supportedruntime coverage; oldCI157/old31/175511remain historical andunchanged.",
+    "The additionaldump/buffer onmismatch is real cost; preserve originallimits/timeouts and verify actualresource behavior withoutclaimingunchangedcost.",
+    "Rootsource/intentA/B/releaseacceptance remains separate; no actualpair classification orpublicationproof."
+  ],
+  "coverage_qualifications": [
+    "N1doesnotindividuallytoggleeverypossiblecodefield/alias/internstate. Fullnativegenerated-byteequality binds allserializedfields; this change doesnotclaimallhealthyrepresentations.",
+    "Syntheticpackagefixtures use originalnativefactory/validator. They are not real signedProductionGitbinding; production code never constructs candidateCodeType or decodescache.",
+    "finallyrelease is proven from runtimeAST; error-control covers refusal butdoesnotdynamicallyassert native refcountlifetime.",
+    "Portablelog missingignoredrelease_identity.json warning is originalfailclosedunbuiltbootstrap,not acceptedruntimeidentity or a testcasefailure.",
+    "Reviewerparserattempt1failedonCRLFanchors. Sameauthenticatedrawlogwas reparsedwith CRLF→LF only; exact4parentOK/footerassertionsretained. No native/test/source/assertion change orreexecution."
+  ],
+  "evidence": {
+    "static": "INDEPENDENT-STATIC-PROOF.json",
+    "regressions": "REGRESSION-QUALITY-REVIEW.json",
+    "archive": "WRITER-V2-ARCHIVE-AUTHENTICATION.json",
+    "checkpoint": "IMMUTABLE-CHECKPOINT-BINDING.json",
+    "review_parser_note": "REVIEW-PARSER-ATTEMPT1-NOTE.json",
+    "patch": "COMPONENT-V2-REVIEWED.patch",
+    "patch_sha256": "f629ecc909f7a637060e93395d37cdb41e651d9e18e7e30d441164fb2e5b9ad2"
+  },
+  "not_performed": [
+    "Tests,experiments,targetimports,CI/reruns ornativeprobes",
+    "Source/test/workflow/profile edits orGit/index/ref/commit/push mutations",
+    "Unknowncachedecode oractualappcache read/classification",
+    "App/UI/provider/DB/financial/lease/build/publication actions"
+  ],
+  "decision_boundary": "No material blocker for root to preserve/submit these exactsourcebytes to nativeCI. Notnative/fullsourcePASS; stoponfutureactualfailure ratherthanwaive."
+}

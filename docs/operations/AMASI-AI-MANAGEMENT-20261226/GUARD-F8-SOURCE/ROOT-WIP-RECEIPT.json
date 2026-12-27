@@ -1,0 +1,85 @@
+{
+  "recorded_utc": "2026-12-27T15:09:07.852777+00:00",
+  "state": "SOURCE_DRAFT_ORIGINAL_CI_WIP;NO_B_OR_PUBLISH_ACCEPTANCE",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "sole_parent": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "source_branch": "codex/amasi-py311-cache-validator-fix-20261227",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2588",
+  "draft": true,
+  "source_delta": {
+    "paths": [
+      "backend/release_protocol_v5.py",
+      "backend/tests/test_release_identity.py"
+    ],
+    "runtime_added_lines": 13,
+    "test_added_lines": 253,
+    "deletions": 0,
+    "other7675Mrecords_unchanged": true,
+    "financial_intent": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a unchanged"
+  },
+  "Git_LF_files": {
+    "backend/release_protocol_v5.py": {
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "bytes": 61486,
+      "blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+    },
+    "backend/tests/test_release_identity.py": {
+      "sha256": "738cfe7a4e948d5cf1ce7676f4ebd9ad5471d1a876ba66793c594310545f6860",
+      "bytes": 56088,
+      "blob": "2dfa279ee62707852490c9e18353b8cee0158dee"
+    }
+  },
+  "root_source_review": "Full13-line runtime andv1testdiff plusv2P1delta read;remotecommit/Gittree/parents/pathlist/blob/LFSHA independentlymatched;staticreview inputsauthenticated",
+  "verified_component_archives": [
+    {
+      "archive": "accounting_map",
+      "manifest_SHA256": "55ff653ee74eae3553901eabbbd239657a36f9d756d964af2a25577c3c26f110",
+      "members": 4,
+      "bytes": 28831
+    },
+    {
+      "archive": "accounting_map_v2",
+      "manifest_SHA256": "d3d246a82bca9b68de74bb4807a7bfb32c7c64a74732075d41d3789feb75d430",
+      "members": 4,
+      "bytes": 80953
+    },
+    {
+      "archive": "shared_memory_v2_review",
+      "manifest_SHA256": "b2b20c0744509a4e7bdca55d032b2d9460473eac1dadb007345d8e8399a5d47e",
+      "members": 9,
+      "bytes": 34345
+    }
+  ],
+  "durable_raw_archive": {
+    "file": "component-v1-v2-and-static-review.zip",
+    "bytes": 44088,
+    "sha256": "1b6f956ec05d606a1d9ac723bf216bf73a508bd0bdae97ef28e11d0c0d27a546",
+    "members": 20,
+    "CRC": "PASS"
+  },
+  "local_evidence": "Windows313 portable4parentPASS0F/E/S;P1minimal37B+rich at3opts andN1=23mutations;nativeN2/I1 not executed at local freeze. v1rich-onlyP1gap corrected;v1andlogs retained.",
+  "original_source_CI": "9expected/9observed;latestcollector7SUCCESS+2INPROGRESS;no rerun;fullacceptancepending",
+  "native_Readiness_preliminary": {
+    "run": 52126242974,
+    "job": 161182350936,
+    "actual_checkout": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "OS": "LinuxUbuntu",
+    "Python": "CPython3.11.18x64",
+    "result": "Ran163tests5.207s;OK;no skips/failures/errors",
+    "scope": "Original5whole-module unittest command includes complete affected module;nonverbose/no per-methodXML;root waits for collector full raw archive/provenance authentication"
+  },
+  "candidate_preliminary": {
+    "artifact": 17982957435,
+    "run": 52126242974,
+    "raw_intent_bytes": 1788845,
+    "raw_intent_SHA256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+    "source_runtime_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "scope": "Independentbyteauditreports3631Gitrecordsmatch;finalreport/rootauthenticationpending;notBacceptance"
+  },
+  "scope_decision": "Guard-onlyfinancialreleasefirst;R11#2586/283remainsseparatequalifiedinput. InitialSettingsunion-blockclaimwaswithdrawnafterearlyexitinspection;noscope/profile/allowlistchangesneededormade.",
+  "production_changed_by_this_source_work": false,
+  "own_lease_or_publish": false,
+  "actual_opaque_cache_moved_or_imported": false,
+  "next": "FinishoriginalsourceCIandrootrawarchive/candidatevalidation;freezeintent-onlyBwithfreshoriginreconciliationthenoriginalBCI/actualHost20/24/independentreview;requestexactnewpublicationauthorizationonlywhenconcreteBready. Codeandnativeactualreleasegatesremainpending."
+}

@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED;OWN_FIXTURE_REFERENCE_STATE_PROVED;NARROW_GUARD_FIX_IMPLEMENTATION;LAST_CODE_DISCONNECTED;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "F702_PUBLICATION_HOLD;GUARD_SOURCE_F8_DRAFT2588_ORIGINAL_CI_WIP;NATIVE_READINESS163_PRELIMINARY_PASS;NO_B_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Review minimal two-file guardfix and genuine native regressions;all original gates remain. Consider R11integration only after scope evidence;no profile/allowlist waiver. Recover Code independently then actual custody/build/release verification only under accepted new version.",
+  "next_safe_action": "FinishoriginalsourceCIandrootrawarchive/candidatevalidation;freezeintent-onlyBwithfreshoriginreconciliationthenoriginalBCI/actualHost20/24/independentreview;requestexactnewpublicationauthorizationonlywhenconcreteBready. Codeandnativeactualreleasegatesremainpending.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2827,5 +2827,14 @@
     "active": false,
     "mode": "Original verified script with per-process-B-Xfreshprefix;no lease reservation",
     "production_changed": false
+  },
+  "guard_fix_successor_source": {
+    "document": "GUARD-F8-SOURCE/ROOT-WIP-RECEIPT.json",
+    "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2588",
+    "sourceCI": "WIP9;Readiness163Pnativepreliminary",
+    "B_created": false,
+    "publication_authorized_for_this_new_version": false
   }
 }
