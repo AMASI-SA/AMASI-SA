@@ -768,6 +768,18 @@
         "state": "in_progress",
         "command_exit_code": 0,
         "source_or_test_modified": false
+      },
+      "release_preparation_held": {
+        "fresh_official_status_observed": false,
+        "cloud_ui": "Code5 original own terminal initially showed prior idle prompt; normal app reload and one fresh duplicate ended The editor failed to load. No current status result or exit code observed. Duplicate11 closed; original5 left open. No takeover pending.",
+        "prepared_intent_sha256": "8cf11949047f10bbe7bfde9f1fd8ae9426e0f863cac058759fe1b71d3c81936b",
+        "private_patch_sha256": "db927dd9d01480d137db843f901b375450b70fc6c5e41224a7a12e5f4bbf2e7a",
+        "local_preparation": "Exact CI intent was briefly staged then safely restored to HEAD after private artifact/patch hash verification. A remains clean and unchanged; no B committed/pushed.",
+        "rule": "Do not push intentB/start clean-clone release rehearsal until fresh official/app status active:false is observed. Do not substitute old inactive observation or UI Command Succeeded.",
+        "production_changed": false,
+        "rehearsal_started": false,
+        "lease_created": false,
+        "publication_authorized_for_this_new_patch": false
       }
     }
   },

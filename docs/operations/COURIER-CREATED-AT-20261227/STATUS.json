@@ -33,7 +33,7 @@
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
   "verification_state": "28 checks success/6 intentionally skipped/1 failed. Operational Balance attempt1:9640passed+151subtests,1failed,13warnings/1310.78s; no skips. Stock eligibility now SUCCESS. Creation suite and full G47 remain green.",
-  "next_safe_action": "Monitor existing run52140117111 attempt2/job161237686632 on unchanged source ce452; do not start another retry. Read result and full artifact, then update owned ledger/status. No test weakening, unrelated runtime fix or Live/date/money change.",
+  "next_safe_action": "Monitor existing52140117111 attempt2/job161237686632, no duplicate. After CI result, record it and keep publishing/rehearsal held until Cloud Code is restored, fresh official inactive status obtained, and this new release is separately authorized. Original A/intent and Live dates/money remain unchanged.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -116,5 +116,17 @@
     },
     "host_validation_limitation": "Read-only full candidate validation on Windows exited1: NTFS mode0666 for frontend/.env is rejected by original POSIX permission validator. No permission/source/validator change or bypass. Exact-source Linux candidate validator passed in52140117152; Windows result is not accepted as a full rehearsal."
   },
-  "producer_scope": "Verified webhook intake, scheduled/manual sync and Order Engine refresh all call the same fenced orders_db.upsert_order/raw merge; this patch changes that common creation retention only."
+  "producer_scope": "Verified webhook intake, scheduled/manual sync and Order Engine refresh all call the same fenced orders_db.upsert_order/raw merge; this patch changes that common creation retention only.",
+  "release_preparation_held": {
+    "fresh_official_status_observed": false,
+    "cloud_ui": "Code5 original own terminal initially showed prior idle prompt; normal app reload and one fresh duplicate ended The editor failed to load. No current status result or exit code observed. Duplicate11 closed; original5 left open. No takeover pending.",
+    "prepared_intent_sha256": "8cf11949047f10bbe7bfde9f1fd8ae9426e0f863cac058759fe1b71d3c81936b",
+    "private_patch_sha256": "db927dd9d01480d137db843f901b375450b70fc6c5e41224a7a12e5f4bbf2e7a",
+    "local_preparation": "Exact CI intent was briefly staged then safely restored to HEAD after private artifact/patch hash verification. A remains clean and unchanged; no B committed/pushed.",
+    "rule": "Do not push intentB/start clean-clone release rehearsal until fresh official/app status active:false is observed. Do not substitute old inactive observation or UI Command Succeeded.",
+    "production_changed": false,
+    "rehearsal_started": false,
+    "lease_created": false,
+    "publication_authorized_for_this_new_patch": false
+  }
 }
