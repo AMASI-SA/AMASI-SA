@@ -1,0 +1,138 @@
+{
+  "mode": "ordinary_native_UI_GET_then_authenticated_MCP_read_only",
+  "recorded_UTC": "2026-12-27",
+  "before": {
+    "source_revision": 18826,
+    "snapshot_revision": 18825,
+    "current_for_revision": false,
+    "update_state": "failed",
+    "last_error_code": "finance_mcp_capacity_exceeded",
+    "attempted_at": "2026-12-27T02:07:04.693000+00:00",
+    "capacity_failure": {
+      "reason": "paged_root_bytes",
+      "actual": 199456783,
+      "limit": 33554432
+    },
+    "report_roots": {
+      "paged_root_bytes": 86335945,
+      "paged_leaf_count": 330,
+      "excluded_history_bytes": 113120838,
+      "excluded_history_leaves": 432
+    }
+  },
+  "native_UI_action": {
+    "route": "/operational-balances?view=reports&report_tab=summary",
+    "button": "إعادة قراءة التقرير",
+    "clicks": 1,
+    "observed_transition": "loading -> ready",
+    "visible_period_end_Riyadh": "2026-12-27 05:03",
+    "legacy_POST_refresh": false
+  },
+  "after": {
+    "source_revision": 18826,
+    "snapshot_revision": 18826,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "updated_at": "2026-12-27T02:29:28.881000+00:00",
+    "source_as_of": "2026-12-27T02:03:29.758183+00:00",
+    "last_error_code": null,
+    "capacity_failure": null,
+    "source_issue_count": 19216,
+    "financial_coverage_complete": false,
+    "data_complete": false
+  },
+  "pages_metadata_only": [
+    {
+      "section": "parties",
+      "offset": 0,
+      "isError": false,
+      "read_only": true,
+      "source_revision": 18826,
+      "snapshot_revision": 18826,
+      "current_for_revision": true,
+      "update_state": "ready",
+      "records_read": 50,
+      "total_records": 97,
+      "next_offset": 50,
+      "snapshot_content_sha256": "f3cdc2f587478824a6ee89f7d8d45607d3876fc4495dd1938c3b6bde51a278d6",
+      "updated_at": "2026-12-27T02:29:28.881000+00:00",
+      "release": {
+        "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+        "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-27T01:54:45.410362+00:00"
+      },
+      "financial_coverage_complete": false,
+      "data_complete": false
+    },
+    {
+      "section": "parties",
+      "offset": 50,
+      "isError": false,
+      "read_only": true,
+      "source_revision": 18826,
+      "snapshot_revision": 18826,
+      "current_for_revision": true,
+      "update_state": "ready",
+      "records_read": 47,
+      "total_records": 97,
+      "next_offset": null,
+      "snapshot_content_sha256": "f3cdc2f587478824a6ee89f7d8d45607d3876fc4495dd1938c3b6bde51a278d6",
+      "updated_at": "2026-12-27T02:29:28.881000+00:00",
+      "release": {
+        "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+        "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-27T01:54:45.410362+00:00"
+      },
+      "financial_coverage_complete": false,
+      "data_complete": false
+    },
+    {
+      "section": "summaries",
+      "offset": 0,
+      "isError": false,
+      "read_only": true,
+      "source_revision": 18826,
+      "snapshot_revision": 18826,
+      "current_for_revision": true,
+      "update_state": "ready",
+      "records_read": 4,
+      "total_records": 4,
+      "next_offset": null,
+      "snapshot_content_sha256": "f3cdc2f587478824a6ee89f7d8d45607d3876fc4495dd1938c3b6bde51a278d6",
+      "updated_at": "2026-12-27T02:29:28.881000+00:00",
+      "release": {
+        "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+        "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-27T01:54:45.410362+00:00"
+      },
+      "financial_coverage_complete": false,
+      "data_complete": false
+    }
+  ],
+  "all97_parties_read": true,
+  "all4_summary_records_read": true,
+  "all_same_snapshot_sha256": "f3cdc2f587478824a6ee89f7d8d45607d3876fc4495dd1938c3b6bde51a278d6",
+  "source_financial_or_provider_write_by_root": false,
+  "native_existing_job_or_cache_producer_used": true,
+  "exact_native_generation_export_job_linkage_proven": false,
+  "exclusive_job_causality_claim": false,
+  "no_customer_rows_monetary_values_or_env_values_retained": true,
+  "production_source_unchanged": "449d3bff782540842c4c7fc8412384c4db47021e",
+  "new_lease_merge_or_publication": false,
+  "recorded_utc": "2026-12-27T02:35:44.306665+00:00",
+  "root_metadata_evidence": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\ROOT-REV18826-LIVE-FINANCE-RECOVERY.json",
+    "sha256": "883db136dccd80c89e1428b300337d762b7edf1b505647bcb0a58745bdc5cf97"
+  },
+  "independent_native_capacity_contract_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-native-report-capacity-review-20261227\\release_checks\\REPORT.json",
+    "sha256": "3d00d1a376d662b4e9cb3581d3a1385f1f081825d03e2d34e1f2c547aa7aaab2",
+    "qualification": "Existing summary GET supports86MiB/>256leaf report roots; this does not qualify independent order-charge job/output budgets or complete costs"
+  }
+}

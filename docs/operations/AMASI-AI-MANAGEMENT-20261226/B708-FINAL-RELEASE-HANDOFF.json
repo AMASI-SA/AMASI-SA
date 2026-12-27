@@ -1,0 +1,230 @@
+{
+  "observed_utc": "2026-12-27T02:28:21.236530+00:00",
+  "state": "ALL_ORIGINAL_B_GATES_AND_ACTUAL_HOST_REHEARSALS_PASS_FRESH_PRODUCTION_UNCHANGED;NOT_PUBLISHED",
+  "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
+  "deployment_B": "70801dca017be2d2a0582b87ac0396add8412a50",
+  "B_tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
+  "production_base_J": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2582",
+  "draft": true,
+  "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+  "changed_after_A": [
+    "release/release-intent-v5.json"
+  ],
+  "intent_raw_sha256": "47956da3337ccb737783b9efea2f35f2aa8a8b94437dca6d2631a78b126e22b1",
+  "runtime_release_id": "rg5-304d072a0556f0a90bb8cbe2b2c243b4ad62bd5e44ac57f52e68a3586ac21291",
+  "check_count": 42,
+  "counts": {
+    "skipped": 4,
+    "success": 38
+  },
+  "workflow_count": 18,
+  "all_original_attempt1": true,
+  "original_conditional_skips": [
+    {
+      "id": 160914141008,
+      "name": "Emergent manual redeploy required",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52042021934/job/160914141008"
+    },
+    {
+      "id": 160912852854,
+      "name": "Publication frontend and existing media flow",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52042021975/job/160912852854"
+    },
+    {
+      "id": 160912852847,
+      "name": "Publication backend and existing write guards",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52042021975/job/160912852847"
+    },
+    {
+      "id": 160912756138,
+      "name": "reviewed-candidate",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52042022049/job/160912756138"
+    }
+  ],
+  "authenticated_reports": [
+    {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\release_checks\\REPORT.json",
+      "bytes": 63216,
+      "sha256": "c0d1868f181774c3f288280fa8c33460e26a431cf5ba995a316e49ccabaebf21"
+    },
+    {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\release_checks\\MANIFEST.json",
+      "bytes": 50017,
+      "sha256": "fa985c0528d3058488960f6c7a5ffca0304bb63b77cb0270c47515df0a3037f2"
+    },
+    {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\accounting_map\\REPORT.json",
+      "bytes": 5521,
+      "sha256": "27a552fe72f0417bcb6bfcba28524f459970ea5d2b222c603b33d58f98ad82a4"
+    },
+    {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\accounting_map\\MANIFEST.json",
+      "bytes": 8741,
+      "sha256": "c3c4e1f3aa9f59e518a8dd6652b73cb1cb72f04eaaeefb6fa10c81dbe3efbf9c"
+    },
+    {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\shared_memory\\REPORT.json",
+      "bytes": 22942,
+      "sha256": "2b4a2f88517bddbf4427071edf5be74e691a5fef619a430e582fa0918e713a2d"
+    },
+    {
+      "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\shared_memory\\SHA256SUMS.txt",
+      "bytes": 14103,
+      "sha256": "3a4aefeca11760cc605c579ecea5b3e20c76a152e9a4e1405dc7112711b6ee46"
+    }
+  ],
+  "verified_manifest_members": [
+    {
+      "owner": "release_checks",
+      "count": 269,
+      "bytes": 13254277
+    },
+    {
+      "owner": "accounting_map",
+      "count": 52,
+      "bytes": 14435303
+    },
+    {
+      "owner": "shared_memory",
+      "count": 122,
+      "bytes": 22165623
+    }
+  ],
+  "Host_clean_clone_proofs": [
+    {
+      "host": "20.20.2",
+      "job": 160913369334,
+      "generated_artifact": 17949370618,
+      "evidence_artifact": 17948887975,
+      "package": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616783,
+            "path": "release_identity.json",
+            "sha256": "582b23e875c748a32690621f33c5e35f68015aa2ecaa837c195a5dda49e5e3cf"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "e9a29c3dd80b5a3898ea279f15661a9ec4f0b58cae8818dfbd360830c3728ec8",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "ace9bd60ba570aaac3b51771684af520f8d63b46fcb75d1990cac7b066c0ca8a"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "acda7386aed04ffc75acae84be3777011fd6342a5b1ad860cdd02253312011a4",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-304d072a0556f0a90bb8cbe2b2c243b4ad62bd5e44ac57f52e68a3586ac21291",
+        "schema_version": 1,
+        "source_git_sha": "c311279b6ee93d13378e6caced17773065791c3c"
+      }
+    },
+    {
+      "host": "24.19.0",
+      "job": 160913369304,
+      "generated_artifact": 17947894220,
+      "evidence_artifact": 17948921367,
+      "package": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616783,
+            "path": "release_identity.json",
+            "sha256": "582b23e875c748a32690621f33c5e35f68015aa2ecaa837c195a5dda49e5e3cf"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "e9a29c3dd80b5a3898ea279f15661a9ec4f0b58cae8818dfbd360830c3728ec8",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "ace9bd60ba570aaac3b51771684af520f8d63b46fcb75d1990cac7b066c0ca8a"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "acda7386aed04ffc75acae84be3777011fd6342a5b1ad860cdd02253312011a4",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-304d072a0556f0a90bb8cbe2b2c243b4ad62bd5e44ac57f52e68a3586ac21291",
+        "schema_version": 1,
+        "source_git_sha": "c311279b6ee93d13378e6caced17773065791c3c"
+      }
+    }
+  ],
+  "CodeQL": {
+    "run": 52042021935,
+    "conclusion": "success",
+    "logs": [
+      {
+        "job": 160912722797,
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\root-CodeQL\\160912722797.log",
+        "bytes": 937449,
+        "sha256": "09ced0ce96f52387ef4512b7ef0e24bfcce27b0180e0d4054664d9c8beb7e08f",
+        "actual_checkout": "2a9c92d49b2dc8847b2243912bd3bbad205894d9",
+        "actual_tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3"
+      },
+      {
+        "job": 160912723085,
+        "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\root-CodeQL\\160912723085.log",
+        "bytes": 791874,
+        "sha256": "b5179e3afa2f345750ccd0b540151a424eb59a5c20e7da9836f5fdf6a67aa612",
+        "actual_checkout": "2a9c92d49b2dc8847b2243912bd3bbad205894d9",
+        "actual_tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3"
+      }
+    ],
+    "qualification": "Workflow completion, not zero vulnerabilities; transient aggregate neutral warning resolved after Python completed"
+  },
+  "native_B_Git_verification": "Original verify_release_intent_git at actual B/default REPO_ROOT passed at creation; exact unchanged B/intent rechecked here, no source/filesystem/mode override",
+  "qualifications": [
+    "Original32 pytest fixture skips and1 offline persistence deselection remain documented",
+    "Synthetic/native Linux test and package evidence is not production financial coverage, actual provider cap or publication",
+    "R5c818 and R6 independent WIP are not included in frozen B",
+    "Exact financial export/job live binding still unconfirmed after respected Code read-disabled gate"
+  ],
+  "new_lease_production_merge_or_publication": false,
+  "next": "Present concrete exact B/source A for separate production merge/publish authorization; after authorization follow fresh global status, exact origin merge/tree preservation, /app rehearsal, prepare/prepublish, one publish and explicit new Success plus native verify3. Never clear another owner lease.",
+  "recorded_utc": "2026-12-27T02:35:44.306665+00:00",
+  "root_evidence": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-70801d-20261227\\ROOT-B-CI-FINAL.json",
+    "bytes": 9001,
+    "sha256": "4a608ac1b18b109a86483b67f05eb60b88303306977842baa5485134022e2285"
+  },
+  "authorization": "NOT_REQUESTED_YET_FOR_THIS_EXACT_B;old_R1_permission_is_historical",
+  "latest_original_Code_guard_read": {
+    "observed_utc": "2026-12-27T02:29:42.640848+00:00",
+    "exit": 0,
+    "active": false,
+    "workspace_HEAD": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "tracked_changes": 0,
+    "native_verifier_pids": [],
+    "read_only": true
+  },
+  "actual_production_financial_recovery": "R1-REV18826-NATIVE-READ-RECOVERY.json",
+  "independent_final_global_review": "IN_PROGRESS;source/candidate and each B group independently reviewed, root all-gates hash/fresh Git proof PASS",
+  "R5_R6_outside_this_release": [
+    "c81835c0b16e45897b20f3dd29cd0bdbc0aa103b",
+    "63d9dab4662cc2cadcd11a0734438f0c03b32d89"
+  ]
+}

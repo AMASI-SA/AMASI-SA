@@ -1,0 +1,66 @@
+{
+  "recorded_utc": "2026-12-27T02:35:44.306665+00:00",
+  "state": "INDEPENDENT_COMPONENT_REVIEWED_COMMITTED_PUSHED_NOT_IN_B_OR_PRODUCTION",
+  "head": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+  "tree": "eae141f56d8be42a422f93895531537e37f1b224",
+  "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+  "branch": "codex/amasi-ai-finance-provenance-20261227",
+  "remote_head": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+  "worktree_clean": true,
+  "changed_paths": [
+    "backend/operational_finance_read_model.py",
+    "backend/tests/test_operational_finance_native_export.py"
+  ],
+  "files": {
+    "backend/operational_finance_read_model.py": {
+      "tested_raw_sha256": "41ddb4d19c3e5b8d05bc36d917d9eca2aab773706da3087d13c9e093da5aba82",
+      "git_blob_sha256": "864258b785d2b40a58f9ea29614bfcfe3805faa7b8c8ea5edbd961be6e786b43",
+      "blob": "6b68f14139c9ed88498749188e30a17b0f695f58",
+      "raw_to_git_lf_literal_equal": true,
+      "raw_to_git_AST_equal": true,
+      "tracked_git_mode": "100644"
+    },
+    "backend/tests/test_operational_finance_native_export.py": {
+      "tested_raw_sha256": "6e370fa8e8ea2c2711f35b60db250b9901ac62618588772ddfc637e6fd3fa42f",
+      "git_blob_sha256": "03f8b573fdc816bb6ca28886d3441d21df75b1179e0a1c1dc04b52e0ed69c17f",
+      "blob": "507dc7972d10241fbcee8b6855d5ff2a118beade",
+      "raw_to_git_lf_literal_equal": true,
+      "raw_to_git_AST_equal": true,
+      "tracked_git_mode": "100644"
+    }
+  },
+  "started_at_utc": "2026-12-27T02:27:06.204820+00:00",
+  "finished_at_utc": "2026-12-27T02:27:16.597331+00:00",
+  "no_intent_change": true,
+  "mode_claim": "Tracked Git modes and literal CRLF/LF/AST equivalence only; not Linux execution or POSIX filesystem validation.",
+  "scope": "Independent WIP component only; no PR/merge/rebase, sourceB, intent, app/lease/publish action.",
+  "writer_report": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-finance-balances-provenance-20261227\\accounting_map\\FINAL-REPORT.json",
+    "bytes": 10903,
+    "sha256": "5e51c0aad76b96c462e744b6d50e8cd4c269dc4e866da6c8267b7837799dbe14"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r6-finance-provenance-review-20261227\\shared_memory\\REPORT.json",
+    "bytes": 8677,
+    "sha256": "6ee366aa1153828b6bb0fc382aa7ee239cedc5699ab1e7a2318491ede4e06661"
+  },
+  "writer_manifest_sha256": "42f5f0eac3ce314c1fe7a1b4422363fb37f383ab8e380e75c4936ee77c39cace",
+  "independent_manifest_sha256": "e0d0f4720dcba11af92d1fe6419b70f2f1ffb9a39a47038fcbaa5d395eddc517",
+  "verification": {
+    "native_RED": "4fail+1ordinary amount-control pass before runtime edits",
+    "original_four_file_GREEN": 130,
+    "new_cases": 30,
+    "original_cases_preserved": 100,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 42.7,
+    "independent_original_case_passed": 1,
+    "independent_case_already_in130_not_extra_unique_case": true,
+    "raw_to_Git_LF_literal_and_AST_equal": true,
+    "Linux_execution_or_POSIX_override_claim": false
+  },
+  "behavior": "Existing balances returns three nullable producer/native generation/basis fields through the same bounded owner find_one. Saved typed producer SHA may describe a stale snapshot, like existing snapshot_release_id. G/basis additionally require current revision, matching SHA/RG5, valid native enums and raw explicitly empty-dict metrics. Malformed metrics cannot crash the read or qualify G. Ordinary successful replacement clears old native generation/basis in its original CAS; failures and lost claims preserve prior ready data.",
+  "limits": "Stored metadata only; no charge/job-link or financial completeness proof, no new query/endpoint/scope/flag, no native exporter/accounting formula or provider writer change",
+  "next": "Keep independent WIP frozen. Reconcile source-only delta with future fresh reviewed production together with R5 as appropriate; new exact-source CI/candidate remains required. Do not merge into frozen B."
+}

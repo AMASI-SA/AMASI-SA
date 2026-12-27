@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "OWN_LEASE_CLOSED;B708_ORIGINAL_CI36SUCCESS4SKIP2RUNNING;R5_PUSHED;R6_INDEPENDENT_DESIGN_WIP",
+  "status": "B708_ALL_ORIGINAL_GATES_PASS_FRESH_BASE2F3;LIVE_FINANCE18826_RECOVERED_PARTIAL;R5_R6_PUSHED_SEPARATE;EXACT_PUBLISH_NOT_AUTHORIZED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -32,7 +32,7 @@
       "state": "LIVE_FINANCIAL_MODEL_READY_REPORT_UI_AND_ALL97PARTIES_READ_PASS;COVERAGE_AND_VARIANTS_INCOMPLETE",
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
-        "NativeUI report/all97parties+4currencyrecords passed savedsnapshot transport andordinaryrenewal;financialcoverage remainspartial",
+        "Revision18826 large199MB source recovered through existing native summary report; all97parties+4summary records samef3cdc2 snapshot read; coverage remains partial.",
         "Exact generation/export/job binding unconfirmed because Code native read flags stop before DB; live financial tool remains ready. No configuration or authorization bypass.",
         "Variantreader119+1passedandintegratedsourcec311;currentstoreacceptanceremainsafterverifiedpublication",
         "NativeMCPrawreceivable includesprepaidadcredit;positionUI separatesit;follow documentedbasis,neveraddprepaidtwice",
@@ -90,12 +90,11 @@
       ]
     },
     "release": {
-      "state": "OWN_R1_CLOSED;B70801D_NATIVE_GIT_PASS_PUSHED_ORIGINAL_B_CI_RUNNING",
+      "state": "B708_ALL_ORIGINAL_CI_PASS;FINAL_GLOBAL_REVIEW_BEFORE_SEPARATE_PUBLISH_REQUEST",
       "open": [
-        "All applicable original exact-B workflows terminal with actual B or synthetic-merge tree proof and original skips qualified",
-        "Readiness reviewed=true and actual Host20.20.2+24.19.0 clean-clone adapter/package/identity/JSON-route proof, no candidate bootstrap",
-        "Fresh production ref reconciliation, no frozen A/B rewrite",
-        "Separate exact production merge/publish authorization and original global guard protocol after concrete final review"
+        "Independent final global review and exact B merge/publish authorization",
+        "Fresh native global status and reviewed production/app rehearsal/prepare/prepublish/explicit success/verify3 after authorization",
+        "No Root lease currently held; never clear another owner lease"
       ]
     },
     "owner_center": {
@@ -138,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Follow last2 original B gates without timeout/rerun/waiver. Bind all frozen B reports and actual Host20/24 proof, then fresh origin reconciliation and final exact release review; no lease or production merge/publication now. Independently implement/review R6 within2 owned files, preserving source A/B. R5c818 remains a separate reviewed WIP. Current Code native read-disabled gate remains respected; exact financial export/job proof still not established.",
+  "next_safe_action": "Finish independent final global B review, retain current fresh exact origin2f3/B708 and inactive guard observation, then ask separately for concrete PR2582/B708/sourcec311 merge+publish+verify authorization. No lease, merge or publish before it. On approval rerun fresh native gates and stage/rehearse only reviewed origin production, then prepare/prepublish/one publish/explicitSuccess+verify3. R5c818 and R6 63d9 remain separate WIP. Native report recovered18826/all97+4 rows via existing summary GET without financial source write; exact charge/job generation proof and full financial coverage remain unconfirmed. Independent official provider budget contract research/source map continue read-only, without activating authority.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "20f312098621a271251f3d010473e3fd3adbb043",
+  "last_remote_checkpoint": "91613d8c073d84a60f1f9337ce0b5c1759fe1a1b",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -301,7 +300,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "EXACT_B708_PUSHED_HOST20_24_ACTUAL_REHEARSALS_AND_CODEQL_PASS;OPERATIONAL_AND_ELIGIBILITY_FINAL_GATES_RUNNING",
+  "current_checkpoint": "ROOT_ALL42_B_CHECKS38SUCCESS4ORIGINAL_SKIP_HOST20_24_AND_CODEQL_PASS;FINAL_GLOBAL_REVIEW_BEFORE_EXACT_PUBLISH_REQUEST",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2116,7 +2115,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T02:16:57.576438+00:00",
+  "last_updated_utc": "2026-12-27T02:35:44.306665+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2271,7 +2270,7 @@
     "component_tests_local_unique": 119,
     "component_independent": 1,
     "scope63_prior_unchanged_files": "Pass on3a;no repeated tests afterdocs-only finalcommit;actualnewCIwillrerun",
-    "state": "SOURCE_A_ALL_GATES_PASS_CANDIDATE_ACCEPTED_B70801D_PUSHED",
+    "state": "SOURCE_A_AND_EXACT_B_ALL_GATES_PASS;NO_SOURCE_REWRITE;NOT_PUBLISHED",
     "CI_asof_utc": "2026-12-27T01:54:47.927527+00:00",
     "CI_check_counts_asof": {
       "success": 36,
@@ -2289,7 +2288,7 @@
     "reviewed_B_document": "REVIEWED-B-C311-PUSHED.json"
   },
   "financial_live_native_read": {
-    "document": "R1-LIVE-NATIVE-FINANCIAL-READ-PASS.json",
+    "document": "R1-REV18826-NATIVE-READ-RECOVERY.json",
     "release": {
       "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
       "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
@@ -2297,19 +2296,19 @@
       "verified_identity_available": true,
       "boot_started_at": "2026-12-27T00:07:37.469575+00:00"
     },
-    "source_revision": 18825,
+    "source_revision": 18826,
     "current_for_revision": true,
     "update_state": "ready",
-    "updated_at": "2026-12-27T01:00:26.052000+00:00",
+    "updated_at": "2026-12-27T02:29:28.881000+00:00",
     "parties_read": 97,
     "parties_total": 97,
     "pages": 2,
     "summary_records_read": 4,
-    "same_snapshot_sha256": "46116afdbfcc37e05d78e22297e4cdb3207d5708ae183c8b2674b2f8b45527ac",
+    "same_snapshot_sha256": "f3cdc2f587478824a6ee89f7d8d45607d3876fc4495dd1938c3b6bde51a278d6",
     "capacity_failure": null,
     "financial_coverage_complete": false,
-    "source_issue_count": 19208,
-    "native_report_export_generation_binding": "Unconfirmed: default Python lacks dotenv; existing project virtualenv reaches native read-disabled gate before DB. No flags changed. Live production MCP remains18825/449ready; Code configuration is separate. See R1-METADATA-NATIVE-FLAGS-STOP.json.",
+    "source_issue_count": 19216,
+    "native_report_export_generation_binding": "Still unconfirmed; current revision18826 and all97parties+4summary records actually read after existing summary UI report, with same snapshot SHA. No Code flag bypass or exclusive job causality claim.",
     "legacy_POST_refresh_or_financial_write": false,
     "ordinary_UI_renewal": {
       "document": "R1-NATIVE-REPORT-RENEWAL-PARTIAL.json",
@@ -2321,7 +2320,8 @@
       "exact_G0_G1_proof": false,
       "financial_source_write": false
     },
-    "native_aggregate_basis_document": "FINANCE-RECEIVABLE-BASIS-NOTE.json"
+    "native_aggregate_basis_document": "FINANCE-RECEIVABLE-BASIS-NOTE.json",
+    "snapshot_revision": 18826
   },
   "inventory_variant_reader_fix": {
     "component": "1d91525489d8fea96e4bc46a0cf35c81fd6ecdc0",
@@ -2344,9 +2344,11 @@
   "R1_Code_latest_read": {
     "document": "R1-CODE-RECOVERY-METADATA-READ.json",
     "active": false,
-    "observed_utc": "2026-12-27T01:52:07.569509+00:00",
+    "observed_utc": "2026-12-27T02:29:42.640848+00:00",
     "metadata_probe": "EXECUTED_NATIVE_READ_DISABLED_STOP_BEFORE_DB_NO_BYPASS",
-    "diagnostic_document": "R1-METADATA-NATIVE-FLAGS-STOP.json"
+    "diagnostic_document": "R1-METADATA-NATIVE-FLAGS-STOP.json",
+    "tracked_changes": 0,
+    "workspace_HEAD": "bfd79ec2e075a0bae1145deb75e97931dbfe372c"
   },
   "R5_current_independent_work": {
     "document": "R5-NATIVE-GOOGLE-CONFIGURATION-WIP.json",
@@ -2366,7 +2368,7 @@
     "tree": "a1d3a6b7396e6e3f82a005862e54bb71dac7627e"
   },
   "current_reviewed_B": {
-    "document": "REVIEWED-B-C311-PUSHED.json",
+    "document": "B708-FINAL-RELEASE-HANDOFF.json",
     "head": "70801dca017be2d2a0582b87ac0396add8412a50",
     "tree": "52cfc14b872c829c5825214f7bd4bf397a6eeba3",
     "source_A": "c311279b6ee93d13378e6caced17773065791c3c",
@@ -2376,26 +2378,28 @@
     "pushed": true,
     "original_B_CI": {
       "skipped": 4,
-      "success": 36,
-      "in_progress": 2
+      "success": 38
     },
     "CI_asof": "2026-12-27T02:15:02.733660+00:00",
-    "CI_complete": false,
+    "CI_complete": true,
     "new_lease_or_publication": false,
     "CI_document": "B708-ORIGINAL-CI-PROGRESS.json",
     "actual_Host20_24_rehearsals": "PASS;original_new_B_artifacts",
-    "CodeQL": "SUCCESS"
+    "CodeQL": "SUCCESS",
+    "workflow_count": 18,
+    "check_count": 42,
+    "root_final_report_sha256": "4a608ac1b18b109a86483b67f05eb60b88303306977842baa5485134022e2285",
+    "separate_exact_publish_authorized": false
   },
   "current_blockers": [
-    "Only original B Operational Backend and StockEligibility remain running; actual Host20/24 and CodeQL succeeded. All final checks/reports/fresh refs still required.",
-    "Separately authorized exact production merge/publish remains required after final concrete review; no new lease now",
-    "Exact native financial generation/export/job binding unconfirmed because Code read flags stop before DB, while production financial model remains ready/partial",
-    "Actual global provider spending cap, continuous write authorization, full cost/physical inventory proof remain unqualified; do not enable or invent evidence"
+    "Separate exact B708/sourcec311 merge+publish authorization is not requested yet; finish final global review first",
+    "Exact native financial generation/export/job proof and complete actual cost/stock coverage remain unconfirmed",
+    "Actual global provider spending cap and continuous write authority remain unqualified/inactive by this work; official budget contracts under review"
   ],
   "R6_current_independent_work": {
-    "document": "R6-FINANCE-PROVENANCE-WIP.json",
+    "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
     "recorded_utc": "2026-12-27T02:16:57.576438+00:00",
-    "state": "DESIGN_AUTHORIZED_INDEPENDENT_WIP;NO_IMPLEMENTATION_OR_TEST_PASS_CLAIM_YET",
+    "state": "WIP_COMPONENT130P_AND_INDEPENDENT1P_REVIEWED_COMMITTED_PUSHED",
     "branch": "codex/amasi-ai-finance-provenance-20261227",
     "checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-finance-provenance-20261227\\AMASI-SA",
     "base": "c311279b6ee93d13378e6caced17773065791c3c",
@@ -2415,6 +2419,17 @@
       "No /app/lease/production/provider/financial/paid write"
     ],
     "verification_required": "Original native HTTP/Mongo RED then GREEN, original neighboring tests by risk, frozen hashes and independent review/original case before commit. No test totals or runtime fixes accepted yet.",
-    "next": "Complete minimal RED/GREEN component and review in independent worktree. Preserve WIP remotely after verification; do not merge into frozen B."
+    "next": "Complete minimal RED/GREEN component and review in independent worktree. Preserve WIP remotely after verification; do not merge into frozen B.",
+    "head": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+    "tree": "eae141f56d8be42a422f93895531537e37f1b224"
+  },
+  "R7_provider_budget_contracts_read_only": {
+    "state": "OFFICIAL_DOCS_AND_NATIVE_CLIENT_SOURCE_MAPPING_IN_PROGRESS;NO_IMPLEMENTATION_OR_AUTHORITY",
+    "roles": {
+      "release_checks": "Current primary official provider budget guarantees/units/overdelivery/exceptions; cited URLs",
+      "accounting_map": "Existing native clients/factories/owner+epoch/scopes/bounds map; no duplicate logic"
+    },
+    "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-budget-provider-contracts-20261227",
+    "production_actions": false
   }
 }
