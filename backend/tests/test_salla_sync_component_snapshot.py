@@ -39,6 +39,33 @@ class SyncComponentSnapshotTests(unittest.IsolatedAsyncioTestCase):
         for name, before in self.inventory.items():
             self.assertEqual(await self.db[name].find({}).to_list(100), before, name)
 
+    async def test_sparse_intake_retains_original_creation_in_native_store(self):
+        from orders_db import upsert_order
+        from operational_delivery_evidence import _instant
+
+        payload = await self.seed()
+        number = payload["reference_id"]
+        before = await self.db.unified_orders.find_one({"user_id": "owner", "order_number": number})
+        foreign = {"user_id": "other-owner", "order_number": number,
+                   "raw_by_source": {"salla_direct": {"id": "other-native", "date": "2020-01-01T00:00:00Z"}}}
+        await self.db.unified_orders.insert_one(foreign)
+        foreign_before = await self.db.unified_orders.find_one({"user_id": "other-owner"})
+        light = {"id": payload["id"], "reference_id": number, "status": payload["status"],
+                 "updated_at": "2026-09-26T12:00:10+00:00"}
+
+        await upsert_order(self.db, "owner", number, sync._salla_order_to_doc(light),
+                           "salla_direct", raw=light)
+
+        stored = await self.db.unified_orders.find_one({"user_id": "owner", "order_number": number})
+        raw = stored["raw_by_source"]["salla_direct"]
+        self.assertEqual(_instant(raw["date"]), _instant(payload["date"]))
+        self.assertEqual(stored["order_date"], before["order_date"])
+        self.assertEqual(stored["order_date_raw"], before["order_date_raw"])
+        self.assertEqual(raw["updated_at"], light["updated_at"])
+        self.assertEqual(raw["status"], light["status"])
+        self.assertEqual(await self.db.unified_orders.find_one({"user_id": "other-owner"}), foreign_before)
+        await self.assert_inventory_unchanged()
+
     async def test_single_resync_newer_unchanged_contract_advances_acceptance(self):
         payload = await self.seed()
         payload["updated_at"] = "2026-09-26T12:00:10+00:00"

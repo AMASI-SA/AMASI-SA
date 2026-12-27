@@ -86,6 +86,7 @@ jobs:
             tests/test_shipping_pending_snapshot_recovery.py::PendingPrintTests::test_assignment_without_workflow_preserves_print_and_assembly_evidence \
             tests/test_shipping_pending_snapshot_recovery.py::PendingPrintTests::test_assignment_rechecks_carrier_and_initial_status_before_confirming \
             tests/test_salla_raw_snapshot_preservation.py \
+            tests/test_salla_order_creation_preservation.py \
             tests/test_salla_single_order_status_resync.py \
             tests/test_order_engine_salla_refresh.py \
             tests/test_salla_scheduled_reconciliation.py \
@@ -109,9 +110,14 @@ jobs:
           assert not rejected, f"Salla projection skipped or failed: {rejected}"
           expected = {"test_salla_products_projection", "test_salla_products_projection_integration",
                       "test_salla_products_projection_repair", "test_salla_order_items_snapshot",
-                      "test_salla_sync_component_snapshot"}
+                      "test_salla_sync_component_snapshot", "test_salla_order_creation_preservation"}
           observed = {part for row in cases for part in row.get("classname", "").split(".")}
           assert expected <= observed, f"Missing suites: {sorted(expected - observed)}"
+          creation = [row for row in cases if "test_salla_order_creation_preservation" in row.get("classname", "")]
+          persisted_creation = [row for row in cases
+                                if row.get("name") == "test_sparse_intake_retains_original_creation_in_native_store"]
+          assert len(creation) >= 25, "Creation preservation regressions did not execute"
+          assert len(persisted_creation) == 1, "Real Mongo sparse-intake creation regression did not execute"
           print(f"Salla projection: {len(cases)} executed cases, zero skips/failures/errors")
           PY
       - name: Retain Salla projection and transaction evidence
