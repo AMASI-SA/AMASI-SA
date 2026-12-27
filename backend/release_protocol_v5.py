@@ -770,6 +770,19 @@ def _validate_derived_bytecode_directory(path: Path, *, label: str) -> None:
                 len(source_bytes),
             )
             actual = cached.read_bytes()
+            if actual != expected:
+                # CPython marshal may record an extra filename reference while
+                # py_compile retains dfile. Admit only another complete native
+                # serialization of this same trusted code, never decoded cache.
+                filename_reference = code.co_filename
+                try:
+                    expected = importlib._bootstrap_external._code_to_timestamp_pyc(
+                        code,
+                        int(source_info.st_mtime),
+                        len(source_bytes),
+                    )
+                finally:
+                    del filename_reference
         except (OSError, SyntaxError, ValueError) as exc:
             raise ReleaseProtocolV5Error(
                 f"{label} cannot validate derived bytecode {cached}: {exc}"
