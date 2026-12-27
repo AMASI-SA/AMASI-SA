@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-27T11:12:54.616198+00:00",
+  "state": "OWNER_AUTHORIZED;INDEPENDENT_PREMERGE_PASS;FRESH_NATIVE_GUARD_INACTIVE",
+  "B": "f70296abc63f079f71953609988979cf058038f7",
+  "B_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "P": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "independent_report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\accounting_map\\REPORT.json",
+  "independent_report_sha256": "e1377053050b872a360a11e87c9459087d1f4ddfd37e0406708f3e4302e364a2",
+  "independent_manifest_sha256": "74431528b5c92bae8d9b73626a31d4dbb43a5321db54308bd4721474b78e7a61",
+  "root_authenticated_members": 13,
+  "root_authenticated_bytes": 503600,
+  "merge_base_P_B_equals_P": true,
+  "only_A_to_B_path": "release/release-intent-v5.json",
+  "current_original_CI": {
+    "workflows_success": 21,
+    "workflows_original_skip": 1,
+    "checks_success": 41,
+    "checks_original_skip": 6
+  },
+  "fresh_Code": {
+    "new_Chrome_tab": true,
+    "recorded_after_observation_utc": "2026-12-27T11:12:15.433Z",
+    "native_guard_command": "python3 -B scripts/production_release_guard.py status",
+    "native_guard_result": {
+      "active": false
+    },
+    "branch": "hotfix/prod-snap-meta-final",
+    "HEAD": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "tracked_status": "",
+    "untracked_count": 3596,
+    "source_changed": false
+  },
+  "merge_complete": false,
+  "lease_created": false,
+  "publication_complete": false,
+  "next": "Normal reviewed tree-equivalent merge/fast-forward with fresh base protection; no force/rebase/squash. Recheck native guard before any app update, preserve all untracked files, original adapter rehearsal then prepare/prepublish and one publication.",
+  "production_branch_or_app_changed": false
+}
