@@ -1,0 +1,52 @@
+{
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "rows": [
+    {
+      "requirement": "fresh production/no20 overlap,beforecommit andbeforepush",
+      "result": "PASS",
+      "observed": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f"
+    },
+    {
+      "requirement": "20 exact50b blob/mode/type",
+      "result": "PASS",
+      "observed": 20
+    },
+    {
+      "requirement": "all remaining production including9Qoyod andintent exact",
+      "result": "PASS",
+      "observed": 7659
+    },
+    {
+      "requirement": "single direct-parent/empty intent history/no5old docs",
+      "result": "PASS"
+    },
+    {
+      "requirement": "independent GitHub/noalternates/privateDindex/Cworktree/fullindex+clean",
+      "result": "PASS",
+      "observed": 7679
+    },
+    {
+      "requirement": "19AST+1YAML/diffcheck/clean",
+      "result": "PASS",
+      "observed": {
+        "Python_AST": 19,
+        "YAML_safe_parse": 1,
+        "exit": 0
+      }
+    },
+    {
+      "requirement": "ordinary push/freshref/DraftPR",
+      "result": "PASS",
+      "PR": 2603
+    },
+    {
+      "requirement": "app worktree attachment",
+      "result": "UI_GAP",
+      "observed": "C/D rejected;PR attached;root accepts recorded gap"
+    },
+    {
+      "requirement": "new original A2 CI/candidate/independent Qoyod integration",
+      "result": "PENDING"
+    }
+  ]
+}
