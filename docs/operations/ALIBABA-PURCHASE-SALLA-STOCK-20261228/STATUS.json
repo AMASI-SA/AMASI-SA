@@ -1,0 +1,21 @@
+{
+  "task": "ALIBABA-PURCHASE-SALLA-STOCK-20261228",
+  "base": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "scope": [
+    "purchase form and landed costs",
+    "MCP purchase contract",
+    "Salla stock approval"
+  ],
+  "phase": "WIP_UI_CHECKPOINT",
+  "proof": {
+    "frontend": "4 suites 161 tests",
+    "live_product": "hidden AMS13384; 4 size choices; stock 0",
+    "stock_read_only": "two finite stock products listed as service"
+  },
+  "pending": [
+    "core and connector implementation",
+    "Salla approval fix",
+    "integration/CI/release guard"
+  ],
+  "production_changed": false
+}

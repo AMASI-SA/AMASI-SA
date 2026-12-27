@@ -286,3 +286,10 @@ test('configured line identity preserves exact supplier return target',()=>{
  const a={kind:'product',item_id:'p',purchase_line_key:'raw-gold'},b={...a,purchase_line_key:'ready-silver'};
  expect(inventoryIdentity(a)).not.toBe(inventoryIdentity(b));
 });
+
+test('purchase supplier choices request entry-only identities and omit unready records',async()=>{
+  api.entities.mockResolvedValue({items:[{id:'ready-supplier',name:'مورد جاهز'},{id:'unready',name:'مورد غير جاهز',ready:false}]});
+  await render();
+  expect(api.entities).toHaveBeenCalledWith('supplier',expect.objectContaining({params:{entry_only:true}}));
+  expect([...field('المورد').options].map(option=>option.value)).toEqual(['','ready-supplier']);
+});
