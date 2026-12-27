@@ -88,12 +88,12 @@ def main():
     parent.mkdir(mode=0o700, exist_ok=True)
     target = parent / args.name
     target.mkdir(mode=0o700, exist_ok=False)
-    packet_path = target / 'baseline.tar'
-    with tarfile.open(packet_path, 'x', dereference=False) as packet:
+    packet_path = target / 'baseline.tar.gz'
+    with tarfile.open(packet_path, 'x:gz', dereference=False, compresslevel=6) as packet:
         for name in sorted(records):
             packet.add(root / name, arcname=name, recursive=False)
 
-    with tarfile.open(packet_path, 'r') as packet:
+    with tarfile.open(packet_path, 'r:gz') as packet:
         assert set(packet.getnames()) == set(records)
         for member in packet:
             record = records[member.name]

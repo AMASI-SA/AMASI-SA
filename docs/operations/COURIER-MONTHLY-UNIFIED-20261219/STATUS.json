@@ -773,7 +773,7 @@
         "lease_created": false,
         "publication_started": false
       },
-      "fresh_official_guard_inactive": null,
+      "fresh_official_guard_inactive": true,
       "code_recovery_needed": false,
       "reviewed_pair_ci_running": false,
       "reviewed_pair_ci_runs": [
@@ -795,16 +795,16 @@
       },
       "publication_preflight": {
         "observed_at_utc": "2026-12-27T18:52:07.717001+00:00",
-        "state": "WAITING_FOR_EXISTING_OFFICIAL_VERIFY_OPERATION_LOCK",
+        "state": "COMPLETED_AFTER_EXISTING_VERIFIER_FINISHED_NATURALLY",
         "own_status_pid": 69559,
         "blocking_pid": 64494,
         "blocking_process_is_official_guard": true,
         "blocking_phase": "verify",
         "blocking_elapsed_at_observation": "16:45",
         "own_status_wait": "locks_lock_inode_wait",
-        "current_official_status_returned": false,
-        "current_guard_active": null,
-        "current_head_verified": false,
+        "current_official_status_returned": true,
+        "current_guard_active": false,
+        "current_head_verified": true,
         "merge_performed": false,
         "app_changed": false,
         "lease_created": false,
@@ -819,6 +819,40 @@
           "cloud_execution_started": false,
           "scope": "Copies untracked nonignored files, env originals and adapter-replaced outputs, verifies archive bytes/modes/symlinks. No DB copy, restore, deletion, guard change or publish."
         }
+      },
+      "publication_merge": {
+        "observed_at_utc": "2026-12-27T18:56:23.166965+00:00",
+        "source_a": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+        "intent_b": "c92ceec83084567dc315876d29dd52204d1c1919",
+        "deployment_m": "8454a59ea284b5be14d2029e5420b48f522bea90",
+        "merge_at_utc": "2026-12-27T18:55:43Z",
+        "pull_request": 2592,
+        "merge_state": "MERGED",
+        "merge_strategy": "merge; no squash/rebase",
+        "merge_tree_equals_reviewed_b": true,
+        "source_a_ancestor": true,
+        "source_to_merge_diff": [
+          "release/release-intent-v5.json"
+        ],
+        "production_branch_changed": true,
+        "production_live_changed": false,
+        "cloud_head_before_update": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+        "cloud_branch": "hotfix/prod-snap-meta-final",
+        "cloud_tracked_clean": true,
+        "workspace_observed_at_utc": "2026-12-27T18:54:13.889797+00:00",
+        "fresh_official_status_active": false,
+        "official_status_exit": 0,
+        "existing_verifier_finished_naturally": true,
+        "cloud_free_bytes": 870662144,
+        "node_modules_bytes": 435277859,
+        "untracked_nonignored_files": 3603,
+        "untracked_nonignored_bytes": 183559688,
+        "cloud_changed": false,
+        "lease_created": false,
+        "publish_started": false,
+        "helper_sha256": "3f98512745f75a3b5fc89d797fd5c27d5e0212ac8de88332006f0f8ca3d93803",
+        "helper_syntax_valid": true,
+        "helper_executed": false
       }
     }
   },
