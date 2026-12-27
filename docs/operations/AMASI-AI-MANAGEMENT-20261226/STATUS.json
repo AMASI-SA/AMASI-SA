@@ -147,7 +147,7 @@
   "next_safe_action": "Fresh clean17 original CI and independent custody; implement/review opt-in financial_and_team view on a separate branch before final source/release decision.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "a5eb7b8c5b1f9f80d24c99d3dd180cb145ef203f",
+  "last_remote_checkpoint": "4ee15168c3aaf81650b1af3e5a23ab8fbb4ca43f",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2856,13 +2856,14 @@
     "complete_original_CI_archive": "GUARD-F8-COMPLETE-CI/ROOT-RECEIPT.json"
   },
   "latest_Code_control_attempt": {
+    "document": "B-ED3A-ORIGINAL-RAW-ACQUIRED/CURRENT-CODE-READONLY-OBSERVATION.json",
     "Code_access_confirmed": true,
-    "mode": "Fresh Chrome tab through existing project Code launcher",
-    "only_original_saved_archives_downloaded": true,
-    "current_guard_or_HEAD_not_inspected": true,
-    "other_unsaved_buffers_and_app_files_preserved": true,
-    "own_lease_or_publish": false,
-    "document": "B-ED3A-ORIGINAL-RAW-ACQUIRED/ROOT-RAW-VERIFICATION.json"
+    "original_status_observed_active": false,
+    "app_HEAD": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "tracked_clean": true,
+    "untracked_and_other_unsaved_work_preserved": true,
+    "lease_reservation": false,
+    "own_lease_or_publish": false
   },
   "guard_fix_successor_B": {
     "document": "B-ED3A-FINAL-RELEASE-HANDOFF/ROOT-RECEIPT.json",
@@ -2916,7 +2917,7 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "Original verify exit0/checks3 at18:51:07Z; original status inactive18:53:08Z; actualHEAD D3ade. No manual abort or second publication. First3 ChatGPT reads run sourceAf8/RG4d4 and financeR18866 ready current; physical observation ready, costs unknown.",
+  "latest_live_Code_state": "Original readonly status active=false;appHEADa373 and tracked clean observed in new Terminal3. No reservation,prepare,abort,verify,sourcechange or publication. Fresh check remains required before later sharedapp change.",
   "latest_native_rehearsal_checkpoint": {
     "receipt": "B-ED3A-NATIVE-REHEARSAL/ROOT-RECEIPT.json",
     "parent_remote_checkpoint": "d4a26d7b02fff05f1af66745ae3e63179e6b8fe3",
@@ -3018,8 +3019,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "a5eb7b8c5b1f9f80d24c99d3dd180cb145ef203f",
-  "checkpoint_recorded_utc": "2026-12-27T22:01:43.853208+00:00",
+  "checkpoint_parent_sha": "4ee15168c3aaf81650b1af3e5a23ab8fbb4ca43f",
+  "checkpoint_recorded_utc": "2026-12-27T22:10:47.231200+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3071,7 +3072,8 @@
       "all_gates_passed": false,
       "rerun_or_waiver": false
     },
-    "new_intent_or_merge_or_lease_or_publication": false
+    "new_intent_or_merge_or_lease_or_publication": false,
+    "PR_state": "CLOSED_SUPERSEDED_BY2598;branch_and_originalFAIL_preserved"
   },
   "original_PR2589_raw_archives_acquired": {
     "document": "B-ED3A-ORIGINAL-RAW-ACQUIRED/ROOT-RAW-VERIFICATION.json",
@@ -3084,7 +3086,15 @@
     "frontend_public390_plus_nonpublic2_matched": true,
     "historical_verify_checks3_exit0_and_inactive_guard": true,
     "new_verify_prepare_abort_publish_or_production_change": false,
-    "literal_Deployment_Succeeded_not_observed_qualification_retained": true
+    "literal_Deployment_Succeeded_not_observed_qualification_retained": true,
+    "independent_review": {
+      "commit": "49ab7196e9bbb0b78816db35736e0506d74f4328",
+      "verdict": "QUALIFIED_HISTORICAL_PASS_NO_MATERIAL_ERROR",
+      "report_sha256": "6ef4517c03d9623ed3a3e3187d9a9b431dd2725298c8d75090f1e1369ca751a6",
+      "manifest_sha256": "633e9a11513ea756ba14c90dee88ea340726db54ba8066ca7121ddfa24469555",
+      "current_lease_not_inferred_from_old_archive": true,
+      "literal_UI_Succeeded_qualification_retained": true
+    }
   },
   "source17_db6_original_review_closed": {
     "evidence_commit": "065cf99ed8964e162d4ce4a492eff94f18587ced",

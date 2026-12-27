@@ -1,0 +1,42 @@
+{
+  "schema": "amasi-Code-read-only-observation-v1",
+  "recorded_utc": "2026-12-27T22:10:47.231200+00:00",
+  "observed_surface": "Fresh restored Chrome Code tab;new independent Terminal3;existingTerminal1 and unsavedbuffer preserved",
+  "cwd_observed": "/app",
+  "commands": [
+    {
+      "argv": "python3 -B scripts/production_release_guard.py status",
+      "observed_JSON": {
+        "active": false
+      },
+      "shell_prompt_returned": true
+    },
+    {
+      "argv": "git rev-parse HEAD",
+      "observed_stdout": "a373cd90900d804b16808aeb08518ad7617d712c",
+      "shell_prompt_returned": true
+    },
+    {
+      "argv": "git status --porcelain=v1 -uno",
+      "observed_stdout": "",
+      "shell_prompt_returned": true
+    }
+  ],
+  "proof_type": "Observed native CLI output through browser UI;not a byte-exact receipt or new release verification",
+  "tracked_clean": true,
+  "untracked_and_unrelated_files_preserved": true,
+  "lease_reservation": false,
+  "prepare_prepublish_abort_verify_or_publish_performed": false,
+  "source_or_production_changes": false,
+  "fresh_native_status_required_before_future_shared_app_change": true,
+  "historical_raw_independent_review": {
+    "commit": "49ab7196e9bbb0b78816db35736e0506d74f4328",
+    "verdict": "QUALIFIED_HISTORICAL_PASS_NO_MATERIAL_ERROR",
+    "report_sha256": "6ef4517c03d9623ed3a3e3187d9a9b431dd2725298c8d75090f1e1369ca751a6",
+    "manifest_sha256": "633e9a11513ea756ba14c90dee88ea340726db54ba8066ca7121ddfa24469555",
+    "current_lease_not_inferred_from_old_archive": true,
+    "literal_UI_Succeeded_qualification_retained": true
+  },
+  "superseded_Draft2596_closed_without_merge_or_branch_deletion": true,
+  "current_clean_Draft": 2598
+}
