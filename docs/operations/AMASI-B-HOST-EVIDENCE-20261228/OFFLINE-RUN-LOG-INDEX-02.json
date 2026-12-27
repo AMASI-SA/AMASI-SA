@@ -1,0 +1,3426 @@
+[
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757452-attempt-1\\original-logs.zip",
+    "bytes": 146173,
+    "sha256": "0d517a5018d652cd353f2a8d840dd02488e3cee7e2ade3ef7a1a42ff17e97cb9",
+    "members": [
+      {
+        "path": "2_Fail-closed settings and multi-account scope guard.txt",
+        "bytes": 517305,
+        "sha256": "9d1f98b5b7533eaf9acce187ecbdbc532558fabd5b8238c180661740ce07e6df",
+        "CRC": 2155334876,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00000-9d1f98b5b753.bin"
+      },
+      {
+        "path": "Fail-closed settings and multi-account scope guard/system.txt",
+        "bytes": 761,
+        "sha256": "e264cdf869c8d3e3bfc4799b4c26c52a30af0ef2ae6d60d83977912738b10fd3",
+        "CRC": 1845643140,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00001-e264cdf869c8.bin"
+      },
+      {
+        "path": "Fail-closed settings and multi-account scope guard/1_Set up job.txt",
+        "bytes": 1933,
+        "sha256": "f1c470cf08b8629cca7947a954018c0e2da35082d8242fec51c76e58c2c54117",
+        "CRC": 3449576501,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00002-f1c470cf08b8.bin"
+      },
+      {
+        "path": "Fail-closed settings and multi-account scope guard/2_Run actions_checkout@v4.txt",
+        "bytes": 483251,
+        "sha256": "486cde44694d217783f6e25d3773550c5645aefc03f7558ba5c42eea0914eba1",
+        "CRC": 807480952,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00003-486cde44694d.bin"
+      },
+      {
+        "path": "Fail-closed settings and multi-account scope guard/3_Reject changes outside the approved settings and multi-account surfaces.txt",
+        "bytes": 29964,
+        "sha256": "bfdf44d282f0e72019a793ec0b8f6fb6de7db1c57c7595b72c5bf71dca023fe8",
+        "CRC": 2385995470,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00004-bfdf44d282f0.bin"
+      },
+      {
+        "path": "Fail-closed settings and multi-account scope guard/6_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "62b937f5deb9562607954c64e4241428fd55637ce4fffa2c07ae2dd6db876f16",
+        "CRC": 180569136,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00005-62b937f5deb9.bin"
+      },
+      {
+        "path": "Fail-closed settings and multi-account scope guard/7_Complete job.txt",
+        "bytes": 458,
+        "sha256": "5f22ceffe76d7b6c5a5250749988a67eb9d015607dccfa07a96ecf5d02df0dc5",
+        "CRC": 1784465181,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757452-attempt-1\\mapped\\00006-5f22ceffe76d.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757463-attempt-1\\original-logs.zip",
+    "bytes": 477215,
+    "sha256": "f626e603115387079793e634ed6422714bca2c5f794cbb241ac07d00a14fa688",
+    "members": [
+      {
+        "path": "0_read-only-boundary.txt",
+        "bytes": 28244,
+        "sha256": "b8f2fe10f17a9778e428f29181022c2a3191c825c5cae12beac4cfc4554d9435",
+        "CRC": 1303230025,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00000-b8f2fe10f17a.bin"
+      },
+      {
+        "path": "read-only-boundary/system.txt",
+        "bytes": 760,
+        "sha256": "18df5c6dc5fb5cea4b02856d7c5784c48c7540dda6435faf308b9232edd86842",
+        "CRC": 1116627893,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00001-18df5c6dc5fb.bin"
+      },
+      {
+        "path": "read-only-boundary/1_Set up job.txt",
+        "bytes": 2033,
+        "sha256": "ecdce2a52d5f62ac5744e5ce88fef9eae2c557f01bd6cc43b2bc28254abf7251",
+        "CRC": 1187430418,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00002-ecdce2a52d5f.bin"
+      },
+      {
+        "path": "read-only-boundary/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "01479fe11f893167d89642cfd57b0cb3ebc011ce618c86bc1a034b901d50a303",
+        "CRC": 1628082092,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00003-01479fe11f89.bin"
+      },
+      {
+        "path": "read-only-boundary/3_Run actions_setup-python@v5.txt",
+        "bytes": 2225,
+        "sha256": "a05585dad5c3abf08846ec02502ce30a8bae2941d758af814a48ecb31e361de6",
+        "CRC": 178234148,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00004-a05585dad5c3.bin"
+      },
+      {
+        "path": "read-only-boundary/4_Install isolated test dependencies.txt",
+        "bytes": 10083,
+        "sha256": "0db76289abcfbadccdc163fc1ddf691ae2fc2c8a629f6ededa6c8382aa42feb7",
+        "CRC": 3502196333,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00005-0db76289abcf.bin"
+      },
+      {
+        "path": "read-only-boundary/5_Compile gateway and application entrypoint.txt",
+        "bytes": 1153,
+        "sha256": "f70de7afee4e950a88f5411a7bb35eb22da887461f97f814925326369d84d36b",
+        "CRC": 437198685,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00006-f70de7afee4e.bin"
+      },
+      {
+        "path": "read-only-boundary/6_Run MCP security and transport tests.txt",
+        "bytes": 1183,
+        "sha256": "4505592555e600d2da42f7694847dbd3606d3452e0b0a37e588873aa524a9122",
+        "CRC": 1645498495,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00007-4505592555e6.bin"
+      },
+      {
+        "path": "read-only-boundary/7_Check Preview verifier entrypoint.txt",
+        "bytes": 2177,
+        "sha256": "bee3c284de1b317705aa047d774f182c525d38da58b2b5796c5fff73659b9da6",
+        "CRC": 2512357006,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00008-bee3c284de1b.bin"
+      },
+      {
+        "path": "read-only-boundary/13_Post Run actions_setup-python@v5.txt",
+        "bytes": 511,
+        "sha256": "5dec0bb02c4a1392ad21306b73013a25817f230544b2077415d47fd0d0d5dfbe",
+        "CRC": 3988144278,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00009-5dec0bb02c4a.bin"
+      },
+      {
+        "path": "read-only-boundary/14_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "880e851fb11cba1adb35e7b74c6e19092919fa5c4f3c7f3786a4af54de50a1e1",
+        "CRC": 1237083508,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00010-880e851fb11c.bin"
+      },
+      {
+        "path": "read-only-boundary/15_Complete job.txt",
+        "bytes": 373,
+        "sha256": "257e171dcf7697a1970ba68e57183ec58155fc38a99dceafb1cde0297f28c69b",
+        "CRC": 1441007503,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00011-257e171dcf76.bin"
+      },
+      {
+        "path": "1_google-read-write-boundary.txt",
+        "bytes": 3046493,
+        "sha256": "92b419da7942861eae8a1f322bee5f9bf8a10fced4daa4e06b65df936a191e4b",
+        "CRC": 3752865445,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00012-92b419da7942.bin"
+      },
+      {
+        "path": "google-read-write-boundary/system.txt",
+        "bytes": 766,
+        "sha256": "1a86dd1583c96c6bc92a66821025d52f5a130fb5ab3b947db7a25c0ac4352d65",
+        "CRC": 2693730197,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00013-1a86dd1583c9.bin"
+      },
+      {
+        "path": "google-read-write-boundary/1_Set up job.txt",
+        "bytes": 2049,
+        "sha256": "3b51ed45ad048ff91f2fbfb5e409b183b786e726d8f6f58c617bf7efd31148d2",
+        "CRC": 2836435401,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00014-3b51ed45ad04.bin"
+      },
+      {
+        "path": "google-read-write-boundary/2_Initialize containers.txt",
+        "bytes": 6229,
+        "sha256": "6c463853c8ed9a1bb449845d2d0828f4b22dce85dc7295a8ffe0c5dfc675d7ee",
+        "CRC": 1969231591,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00015-6c463853c8ed.bin"
+      },
+      {
+        "path": "google-read-write-boundary/3_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "2e3a420dbac2b6ca9cfa9c0b5d6ca95683e2947ebbd0ebfdddba29b553c3e5b6",
+        "CRC": 3645994913,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00016-2e3a420dbac2.bin"
+      },
+      {
+        "path": "google-read-write-boundary/4_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "f266985a280d0c0fed81591862579ba18b631931f7aee40f8deae727eb8978c4",
+        "CRC": 1762029437,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00017-f266985a280d.bin"
+      },
+      {
+        "path": "google-read-write-boundary/5_Install production-compatible Google test dependencies.txt",
+        "bytes": 14736,
+        "sha256": "8e4d0d176fdfde40b1b9af40e1883aa4cfabaf5438083dd66305b711d536c541",
+        "CRC": 4109479589,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00018-8e4d0d176fdf.bin"
+      },
+      {
+        "path": "google-read-write-boundary/6_Test MCP through native Google services with isolated provider transport.txt",
+        "bytes": 2294,
+        "sha256": "d2ebed8ba9cb303b2c8f050bb7469cab201a33eee8b09f779aa4cc8821f1d9df",
+        "CRC": 2818092891,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00019-d2ebed8ba9cb.bin"
+      },
+      {
+        "path": "google-read-write-boundary/10_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "3400b2edba2da56a2a37a35a256b8cfb5ea0b5e8f73fa6acf6bec9c1ae92d318",
+        "CRC": 1733781937,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00020-3400b2edba2d.bin"
+      },
+      {
+        "path": "google-read-write-boundary/11_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "98a1cb378ff9e50468fa39d1a95708511ce1d4655b4945c7f62871374de31240",
+        "CRC": 4279822758,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00021-98a1cb378ff9.bin"
+      },
+      {
+        "path": "google-read-write-boundary/12_Stop containers.txt",
+        "bytes": 3011126,
+        "sha256": "0ec499ce77825eb75b4fae201975462dcb463d414b03e83a59513a12f0949256",
+        "CRC": 1754463910,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00022-0ec499ce7782.bin"
+      },
+      {
+        "path": "google-read-write-boundary/13_Complete job.txt",
+        "bytes": 373,
+        "sha256": "ecca831642be523cb265be12c35aff8a36e6816441b73fd96f7139d7ac03e7ec",
+        "CRC": 4283889715,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00023-ecca831642be.bin"
+      },
+      {
+        "path": "2_products-boundary.txt",
+        "bytes": 33508,
+        "sha256": "945303a287d888c32f0ea39b3d6af2a8932754804709accbeae909250594014e",
+        "CRC": 2669558031,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00024-945303a287d8.bin"
+      },
+      {
+        "path": "products-boundary/system.txt",
+        "bytes": 757,
+        "sha256": "6cf6e77da0aef73c235b955c7e990bc76196b1a78d2956ead15399a341ae0847",
+        "CRC": 1448081247,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00025-6cf6e77da0ae.bin"
+      },
+      {
+        "path": "products-boundary/1_Set up job.txt",
+        "bytes": 2039,
+        "sha256": "c195e20231ca8433ad78e1ba87d5a7f6f1bf161ae843092f5138db7f14dd0d97",
+        "CRC": 3585721263,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00026-c195e20231ca.bin"
+      },
+      {
+        "path": "products-boundary/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "0c62d041474207cead25234ff1fcaa92fe38ef6172b7a7519693654d9aaa54ea",
+        "CRC": 2733012496,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00027-0c62d0414742.bin"
+      },
+      {
+        "path": "products-boundary/3_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "fd322304c2e7b297f79489803b19811548fb710540452d522223e6e097c5ea08",
+        "CRC": 2765423031,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00028-fd322304c2e7.bin"
+      },
+      {
+        "path": "products-boundary/4_Install product boundary test dependencies.txt",
+        "bytes": 16312,
+        "sha256": "1222eaec2b801b63d14535d319cf792226aff747c18688fb6e2584ab71dacd9b",
+        "CRC": 3796239788,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00029-1222eaec2b80.bin"
+      },
+      {
+        "path": "products-boundary/5_Verify typed MCP and native product workflows.txt",
+        "bytes": 3032,
+        "sha256": "eae3085b518590055310b791c143aba504d3f1a3dffd89dbb78a5191021a3afd",
+        "CRC": 4183361364,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00030-eae3085b5185.bin"
+      },
+      {
+        "path": "products-boundary/6_Verify read-only deployment checker entrypoint.txt",
+        "bytes": 2063,
+        "sha256": "1f03e8194ef75eb4b9a3a862d74fa1b7a422a1d7dd3b3d4135b1c95a9f7c279a",
+        "CRC": 3212708364,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00031-1f03e8194ef7.bin"
+      },
+      {
+        "path": "products-boundary/11_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "77ba5cc834dc8d6d99a8cacb128c18654017744f516eba033030011ca32d96c1",
+        "CRC": 1379374210,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00032-77ba5cc834dc.bin"
+      },
+      {
+        "path": "products-boundary/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "04c7ef8255179f7ea401160fde50b74d585dc2b9b36e97851de0e025204d2981",
+        "CRC": 1446805903,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00033-04c7ef825517.bin"
+      },
+      {
+        "path": "products-boundary/13_Complete job.txt",
+        "bytes": 373,
+        "sha256": "68b6a6af16074b24e97ff82e7645c74bd73dd3decf1bb23fb16710a6a0378217",
+        "CRC": 4294777819,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757463-attempt-1\\mapped\\00034-68b6a6af1607.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757470-attempt-1\\original-logs.zip",
+    "bytes": 16055,
+    "sha256": "c38867a13274ff4b58a5772645c8c1a25125bf967c2bd456a61bdc161a91a6d6",
+    "members": [
+      {
+        "path": "0_backend-unit.txt",
+        "bytes": 21395,
+        "sha256": "6304e43108769097ae2e5cb20fa4ddc43399e823df3539d22ddc406b3acccad5",
+        "CRC": 3221154707,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00000-6304e4310876.bin"
+      },
+      {
+        "path": "backend-unit/system.txt",
+        "bytes": 754,
+        "sha256": "cbb5e753fb14967bf173115ff066f62599460b42f6e20c7901730230bcc1f732",
+        "CRC": 1751209011,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00001-cbb5e753fb14.bin"
+      },
+      {
+        "path": "backend-unit/1_Set up job.txt",
+        "bytes": 2200,
+        "sha256": "0cac3dfab11c7a68c543468fecdeda5f2102aa4a58401e003e06df7982644452",
+        "CRC": 1888560467,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00002-0cac3dfab11c.bin"
+      },
+      {
+        "path": "backend-unit/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "b270eb6129aa7b1305930f9f9a897c8de4a93d8db478421c6dbac20f9263c561",
+        "CRC": 2608987831,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00003-b270eb6129aa.bin"
+      },
+      {
+        "path": "backend-unit/3_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "a576f4a93b03d6f45787609837b4e9408fc19b7d226fd1173c74dd0f8e5ff45d",
+        "CRC": 177951725,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00004-a576f4a93b03.bin"
+      },
+      {
+        "path": "backend-unit/4_Install targeted dependencies.txt",
+        "bytes": 1171,
+        "sha256": "c1f025072b1311adcbe92a98bc5420c61d34f6f41e22d263b0c03fed54ba7623",
+        "CRC": 3492459723,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00005-c1f025072b13.bin"
+      },
+      {
+        "path": "backend-unit/5_Verify latest-payment invariants.txt",
+        "bytes": 2036,
+        "sha256": "0e89ace9155930b3509874a3380e3c156059706ee686c73afa6fd5a563111790",
+        "CRC": 2442891825,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00006-0e89ace91559.bin"
+      },
+      {
+        "path": "backend-unit/6_Run payment freshness and status authority tests.txt",
+        "bytes": 3307,
+        "sha256": "34aaed5625fd75aa79c58a32f23dc158ea220b2c69ebb652deb10eaf1fa73c32",
+        "CRC": 229666498,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00007-34aaed5625fd.bin"
+      },
+      {
+        "path": "backend-unit/7_Upload payment freshness test log.txt",
+        "bytes": 2594,
+        "sha256": "e487bcd1587a599518f5f60f14accda053943e3d4012a7bbc8fc500e04938adc",
+        "CRC": 1534761391,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00008-e487bcd1587a.bin"
+      },
+      {
+        "path": "backend-unit/13_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "7f50be9dabf3ff49f85f3324a5e1922ad36cc67430ff7ac878cc0451f4e61a3c",
+        "CRC": 1075215376,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00009-7f50be9dabf3.bin"
+      },
+      {
+        "path": "backend-unit/14_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "f30cb5d9f8b02d2ae8ff04e4ed8174edb3e1daffd2a303de573cef7c1df66acf",
+        "CRC": 683299579,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00010-f30cb5d9f8b0.bin"
+      },
+      {
+        "path": "backend-unit/15_Complete job.txt",
+        "bytes": 401,
+        "sha256": "bbf0c4a2df3a0a0c7e5b4d94e963d3e3cae3a7b4248a730bf1d2c1e035e480eb",
+        "CRC": 2447675978,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757470-attempt-1\\mapped\\00011-bbf0c4a2df3a.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757472-attempt-1\\original-logs.zip",
+    "bytes": 22,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+    "members": [],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757502-attempt-1\\original-logs.zip",
+    "bytes": 15200,
+    "sha256": "6b991b1922e228729289ef594cacffbda2743ab95b7f9bc9e349120be4b40bd2",
+    "members": [
+      {
+        "path": "0_delivery-catalog-contract.txt",
+        "bytes": 20007,
+        "sha256": "8c26d1d5f9c1fddfbc7864e05e6bc89746312c93053bb56e0f92b4e4008427d5",
+        "CRC": 72846032,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00000-8c26d1d5f9c1.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/system.txt",
+        "bytes": 783,
+        "sha256": "075a7234bb98abf470d98863cc682326442181826e9a18450e83624f934dbf0e",
+        "CRC": 2380606410,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00001-075a7234bb98.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/1_Set up job.txt",
+        "bytes": 2038,
+        "sha256": "7a14232ae5ab31684c7679454cd2d70f01490dcd5758c299ff9f6a21074d28ad",
+        "CRC": 4184937936,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00002-7a14232ae5ab.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "d8b85dc2c97bfce657de2edb3cc17425b7a4b8714219ef1223245e7ce46536b3",
+        "CRC": 816618488,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00003-d8b85dc2c97b.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/3_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "17016c85ba764494aa20114a35a81513e043fcd1a567fbc7cdd5fbce0f0da85c",
+        "CRC": 859866087,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00004-17016c85ba76.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/4_Install focused dependencies.txt",
+        "bytes": 1391,
+        "sha256": "29106ad9e32acfec2221917a4d6d046b153adbb34576e6b030b3eb014d6ea9dc",
+        "CRC": 397599475,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00005-29106ad9e32a.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/5_Compile Snapchat delivery catalogue refresh.txt",
+        "bytes": 1241,
+        "sha256": "aa22af2c96fc4177c3a4ab5d307e29c1988398d096e1bebbfdcdbb5505bda5bd",
+        "CRC": 2109095527,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00006-aa22af2c96fc.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/6_Run focused tests.txt",
+        "bytes": 2961,
+        "sha256": "30665d725933da2cdff933c766bf21ab131079de5ee31caeef1734a386788356",
+        "CRC": 411477858,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00007-30665d725933.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/7_Enforce current Campaign and Ad Squad contract.txt",
+        "bytes": 2317,
+        "sha256": "5e2be34af7dc13f7bf74d308f42483656f32581c295505e9c59954a1b7e7658f",
+        "CRC": 3344813912,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00008-5e2be34af7dc.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/13_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "b8bdec33ae10f386b24e0ae1dff7db8f46c70b166024910a53dbae0e69c91522",
+        "CRC": 177245005,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00009-b8bdec33ae10.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/14_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "cdade02e7cb683ca0a144be046bb484ba3506ab8d436c79100b59f69feeaa0b0",
+        "CRC": 2979403054,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00010-cdade02e7cb6.bin"
+      },
+      {
+        "path": "delivery-catalog-contract/15_Complete job.txt",
+        "bytes": 373,
+        "sha256": "fcd69f604a2a18e2846a4eb3b4417335a807fc931560232ef8e21e9373035e0a",
+        "CRC": 234192622,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757502-attempt-1\\mapped\\00011-fcd69f604a2a.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757505-attempt-1\\original-logs.zip",
+    "bytes": 1333182,
+    "sha256": "2c04bd378662e5c85cc80d065abb34a4ece53483d8e1dc52cad616c5f8654867",
+    "members": [
+      {
+        "path": "1_Emergent Host Node 24.19.0 clean-clone adapter rehearsal.txt",
+        "bytes": 1155353,
+        "sha256": "026f625253f6e4e93890d218c6071a662efdfeace6f2e3e10bd1f29ea90cc3a1",
+        "CRC": 3939442364,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00000-026f625253f6.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/system.txt",
+        "bytes": 745,
+        "sha256": "278373e2aa274ae7dc88da74ec9739acfe3e44b6a78e717ae1a4a062e62acefe",
+        "CRC": 3423683285,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00001-278373e2aa27.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/1_Set up job.txt",
+        "bytes": 2328,
+        "sha256": "9478ca6d5c6c1939ef3a42138ed0b816be97f44b73cf1f8f95467fd672f0760e",
+        "CRC": 2165666232,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00002-9478ca6d5c6c.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/2_Run actions_checkout@v4.txt",
+        "bytes": 483504,
+        "sha256": "47571891834448b5c4b58fe61ec680d805ef0991d4264f2e03add1ea3b1434f2",
+        "CRC": 3730236591,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00003-475718918344.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/3_Run actions_setup-python@v5.txt",
+        "bytes": 1044,
+        "sha256": "116495462a9bdf8cf3f94f49a879d5f3437316b123caf763c78822f32941d6af",
+        "CRC": 243472324,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00004-116495462a9b.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/4_Run actions_setup-node@v4.txt",
+        "bytes": 2100,
+        "sha256": "45eeedca6d2f89674f44ec0a03f8aec8fc6993d0a7a21e3b84263d1837e87db6",
+        "CRC": 770940561,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00005-45eeedca6d2f.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/5_Select an isolated release toolchain cache.txt",
+        "bytes": 1101,
+        "sha256": "4e6699e8c8ffec5d2872fcbbd1e4bbd563d0e0ed004b8ecf78de687b83101155",
+        "CRC": 1218421636,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00006-4e6699e8c8ff.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/6_Enable the runtime-observed Host Yarn version.txt",
+        "bytes": 1204,
+        "sha256": "7c96a588f1464d11f138a8a38938ccb8f6f1c4b8b0cb72833d08867e42e9465d",
+        "CRC": 557315602,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00007-7c96a588f146.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/7_Create a clean tracked-source clone.txt",
+        "bytes": 5990,
+        "sha256": "25b2457a46a9fb7e257f01d89b9f3b6e92f85c3fdcaaf8d70d4bc0af91a814df",
+        "CRC": 3566669888,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00008-25b2457a46a9.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/8_Prove generated release inputs are absent.txt",
+        "bytes": 2223,
+        "sha256": "89ba6303531d841cbf82c0e17dd289588fb78cd72ff9a6718eb19e3395bc06d6",
+        "CRC": 620343397,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00009-89ba6303531d.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/9_Record sanitized Host adapter evidence.txt",
+        "bytes": 3764,
+        "sha256": "7cb0e3afc3ee1ae703f1d6a2ed2a392e71bced439eb2c5127c84b9958bdac1fe",
+        "CRC": 1039471966,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00010-7cb0e3afc3ee.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/10_Rehearse a conservative outer Host frozen install.txt",
+        "bytes": 11144,
+        "sha256": "9ff3ae7b77a8009b28cafbe6e10f5f441fdddd62e869b85d823fc85958ff3689",
+        "CRC": 98267456,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00011-9ff3ae7b77a8.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/11_Emulate a Cloud Build checkout without Git metadata.txt",
+        "bytes": 1670,
+        "sha256": "91a2c19e65dbdd2958575224e1e5163db75799ee8296118f7dd791215a256d88",
+        "CRC": 1069227260,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00012-91a2c19e65db.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/12_Invoke the Emergent package adapter under the selected Host Node.txt",
+        "bytes": 359658,
+        "sha256": "9a945ea8e899c01f1b98f25dc33aa813167dd0cf22c317607f24f08d81dd44b6",
+        "CRC": 438876503,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00013-9a945ea8e899.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/13_Verify artifact, proof, identity, and package boundaries.txt",
+        "bytes": 258808,
+        "sha256": "c56542c279139f7b9b8ffabb299110e205857298c3aa4ce8b778956543c836d5",
+        "CRC": 949686782,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00014-c56542c27913.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/14_Prove the governed runtime returns build metadata as JSON.txt",
+        "bytes": 8836,
+        "sha256": "20bfb9179da211e88fad07e3ecda461f1a3cf7ce197d665774a88bd43d3c63e8",
+        "CRC": 3338245537,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00015-20bfb9179da2.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/15_Archive verified generated release outputs.txt",
+        "bytes": 1969,
+        "sha256": "b09702442d001eb062cc9bfb2d3ee6f853a3fdf18aa7e6cf45927362493e4edf",
+        "CRC": 639842010,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00016-b09702442d00.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/16_Retain verified generated release outputs.txt",
+        "bytes": 3611,
+        "sha256": "454ee34a29d640591d19b0414eb1ca005241bdffc165d61e42732172ff39e973",
+        "CRC": 3489305620,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00017-454ee34a29d6.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/17_Retain sanitized rehearsal evidence.txt",
+        "bytes": 3714,
+        "sha256": "bcd20c0ff560e345bafd1db5c6fcee690c49d06130c0d691814b6edb79098a71",
+        "CRC": 1464310214,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00018-bcd20c0ff560.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/32_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "90294f435ceba01c822999beb59b54d2c06a52cc5f50c461ed63d4e9d54c876a",
+        "CRC": 442230915,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00019-90294f435ceb.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/33_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "c70d1f1b5e8c8d7a2d91be41006669b0c1d43e535ee0ae5891bec15aeb8e1f93",
+        "CRC": 1858933932,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00020-c70d1f1b5e8c.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/34_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "931bf77cf6b673e96d5434ce65d66760dac602fbd03ec81b481ced17e5f34667",
+        "CRC": 4201288742,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00021-931bf77cf6b6.bin"
+      },
+      {
+        "path": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal/35_Complete job.txt",
+        "bytes": 424,
+        "sha256": "aba405209ed502529755d018a577cfaa284f3ab74bb3634ab79d61a62ed34e26",
+        "CRC": 2582496655,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00022-aba405209ed5.bin"
+      },
+      {
+        "path": "2_Emergent Host Node 20.20.2 clean-clone adapter rehearsal.txt",
+        "bytes": 1155000,
+        "sha256": "4e31cbf0d5703f3a40a771888f98ab89bf2eee43096f2b30e61de0b9c7b15eba",
+        "CRC": 308585398,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00023-4e31cbf0d570.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/system.txt",
+        "bytes": 745,
+        "sha256": "e06671a8ca945c86efec647758177a0336a25f6e5afb692ae731fbf7eeaacc66",
+        "CRC": 3186218785,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00024-e06671a8ca94.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/1_Set up job.txt",
+        "bytes": 2335,
+        "sha256": "1bdd9c8213ae7caac02b94852f12953b2cfedfa754b466c171c99ebb91542c82",
+        "CRC": 3855950099,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00025-1bdd9c8213ae.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/2_Run actions_checkout@v4.txt",
+        "bytes": 483504,
+        "sha256": "b9509046ecf5ab972d327ae21dd1a24007eb3e54d25aa05a9ca54e2b422a8172",
+        "CRC": 655112708,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00026-b9509046ecf5.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/3_Run actions_setup-python@v5.txt",
+        "bytes": 1044,
+        "sha256": "1029b7161dc1934a74473830283413895ab33c2a062f6fe1b17ce8373dfcb169",
+        "CRC": 2949846780,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00027-1029b7161dc1.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/4_Run actions_setup-node@v4.txt",
+        "bytes": 2099,
+        "sha256": "ef5296f9a0412a08695d375f7e83023500c7d64498adf5a12eac2b8b930d4687",
+        "CRC": 2034266197,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00028-ef5296f9a041.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/5_Select an isolated release toolchain cache.txt",
+        "bytes": 1101,
+        "sha256": "cf8a32ccbf66876e4309e7288f4150ef5a271c19058b9da62a97b36a59a81d47",
+        "CRC": 1970823458,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00029-cf8a32ccbf66.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/6_Enable the runtime-observed Host Yarn version.txt",
+        "bytes": 1204,
+        "sha256": "ae2cf6ac1b50b243f3c5c86b8b0c36ab549d40d438aac6a245bdf812024d89ce",
+        "CRC": 1046772894,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00030-ae2cf6ac1b50.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/7_Create a clean tracked-source clone.txt",
+        "bytes": 5990,
+        "sha256": "511fcdf1a8697ec67cf671c78dde12509d61fabc85f6d0158c2935216b32ee1b",
+        "CRC": 695837990,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00031-511fcdf1a869.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/8_Prove generated release inputs are absent.txt",
+        "bytes": 2223,
+        "sha256": "0c99001bfe1e46aac12719a5dbc584504bf98d325a1ba6a0b8fad163d746a7d6",
+        "CRC": 1830205749,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00032-0c99001bfe1e.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/9_Record sanitized Host adapter evidence.txt",
+        "bytes": 3764,
+        "sha256": "8b3371a5909b42f315c162b06d380d750b0d6a7c79e33fee22def189f458e49c",
+        "CRC": 3463274131,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00033-8b3371a5909b.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/10_Rehearse a conservative outer Host frozen install.txt",
+        "bytes": 10786,
+        "sha256": "d600b381057797850483f355d654721131db25a21138fb92a8224d9693244e46",
+        "CRC": 556902303,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00034-d600b3810577.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/11_Emulate a Cloud Build checkout without Git metadata.txt",
+        "bytes": 1670,
+        "sha256": "17509acab825698341ea021cf07043b14611c7a4d2d72f40c17bfc46be1d9d64",
+        "CRC": 467130674,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00035-17509acab825.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/12_Invoke the Emergent package adapter under the selected Host Node.txt",
+        "bytes": 359657,
+        "sha256": "21b39c62fc7e9dab3a3f189536d7307fdb9ef86e4d0c94c0810a6244b639e9db",
+        "CRC": 1128234373,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00036-21b39c62fc7e.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/13_Verify artifact, proof, identity, and package boundaries.txt",
+        "bytes": 258808,
+        "sha256": "e5358fb107abca36adb6ab46891b3237a46d6c5f96b391c6bde87cd0dcecfd49",
+        "CRC": 3192716377,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00037-e5358fb107ab.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/14_Prove the governed runtime returns build metadata as JSON.txt",
+        "bytes": 8836,
+        "sha256": "7e6f29bcc313f5ad02fbdff241fbc58eab3a546cbba4c9f4e02bee8f2816ebe1",
+        "CRC": 3237322665,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00038-7e6f29bcc313.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/15_Archive verified generated release outputs.txt",
+        "bytes": 1969,
+        "sha256": "3facfa936092e8f44d920ca4c9f90b199898b1dc63f15bdf2438620fab0da32a",
+        "CRC": 3408800169,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00039-3facfa936092.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/16_Retain verified generated release outputs.txt",
+        "bytes": 3611,
+        "sha256": "81250ea673174eeda56423e4cebe1ff25f103993ca1d169ae8459632d316c563",
+        "CRC": 3227086782,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00040-81250ea67317.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/17_Retain sanitized rehearsal evidence.txt",
+        "bytes": 3714,
+        "sha256": "1d87b66780863ca4de561878bff56bc6d176d727abbf45b61d12f799d912d3b6",
+        "CRC": 3356129721,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00041-1d87b6678086.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/32_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "1d3d472b922448330f5822c716593cc72da48f69b8bbf26b64df0b739d1b10ca",
+        "CRC": 1616558770,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00042-1d3d472b9224.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/33_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "48eb9aed216df73b7a8e7c950c1cbd3791f435d1a05ddf24b47613288dccad4f",
+        "CRC": 1512870282,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00043-48eb9aed216d.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/34_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "a431c50d83a84aaa72fd6d15ff43ab9099a3a95429ea28a8dedb69b603512505",
+        "CRC": 1904036616,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00044-a431c50d83a8.bin"
+      },
+      {
+        "path": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal/35_Complete job.txt",
+        "bytes": 424,
+        "sha256": "5e0008e2243d493c1c91fbdb2c73a0d2cf630b58d60b3ec8c7418d80005b523d",
+        "CRC": 323849360,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00045-5e0008e2243d.bin"
+      },
+      {
+        "path": "3_Frontend build.txt",
+        "bytes": 886463,
+        "sha256": "4e324ac7f175fb7faaa9f04e43adc7f76b868733a8cd0bfb6ffd0b0fd3c0780a",
+        "CRC": 1153673277,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00046-4e324ac7f175.bin"
+      },
+      {
+        "path": "Frontend build/system.txt",
+        "bytes": 757,
+        "sha256": "28173be11fcdb6f8a21eb032147b20e0fe2cc7788ffb24c9d8717c548919291c",
+        "CRC": 599160458,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00047-28173be11fcd.bin"
+      },
+      {
+        "path": "Frontend build/1_Set up job.txt",
+        "bytes": 2157,
+        "sha256": "b3c7ecde001fd06b66658d22f4472ed879add533e26df2e9b1581dced51d6f09",
+        "CRC": 1556621511,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00048-b3c7ecde001f.bin"
+      },
+      {
+        "path": "Frontend build/2_Run actions_checkout@v4.txt",
+        "bytes": 483504,
+        "sha256": "a3a95d0fb1cbdeff6d767c86509bfab0bdf359ab1967e6320ba4b3b8a164c9a9",
+        "CRC": 2918994094,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00049-a3a95d0fb1cb.bin"
+      },
+      {
+        "path": "Frontend build/3_Run actions_setup-node@v4.txt",
+        "bytes": 3210,
+        "sha256": "c6aa610a1db0df287e1f606397941d0ffd281a650f413c8cded3a5b6f08c5389",
+        "CRC": 1892641455,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00050-c6aa610a1db0.bin"
+      },
+      {
+        "path": "Frontend build/4_Enable Yarn Classic.txt",
+        "bytes": 553,
+        "sha256": "5b21624094d4f6dc5ca3132507d9c0d6e034908345d83544d0a9d2c68de6bbf4",
+        "CRC": 1414352926,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00051-5b21624094d4.bin"
+      },
+      {
+        "path": "Frontend build/5_Record governed frontend toolchain.txt",
+        "bytes": 494,
+        "sha256": "e5d3351656120990558ee169fc8d7427beca12b9555c9099de618e17a43b7ccc",
+        "CRC": 153526778,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00052-e5d335165612.bin"
+      },
+      {
+        "path": "Frontend build/6_Install frontend dependencies.txt",
+        "bytes": 9532,
+        "sha256": "3461632465890a79ad42f0c2ce4886feaaab8e251ddb08086a220d7fc8d225b8",
+        "CRC": 2284241554,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00053-346163246589.bin"
+      },
+      {
+        "path": "Frontend build/7_Test governed frontend build contract.txt",
+        "bytes": 22650,
+        "sha256": "7200b869a8c8e5653722242c16d8400de619ec875deef4095b09c96bda3fe10f",
+        "CRC": 352552099,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00054-7200b869a8c8.bin"
+      },
+      {
+        "path": "Frontend build/8_Classify reviewed B or source candidate A.txt",
+        "bytes": 16333,
+        "sha256": "3af66bead286bacf9362b43b96e5cbbc16005fe5f8f139bb010ca2926293ecc8",
+        "CRC": 3047351918,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00055-3af66bead286.bin"
+      },
+      {
+        "path": "Frontend build/9_Build production frontend twice and retain verified build B.txt",
+        "bytes": 95918,
+        "sha256": "0a725960868d22fd41a5f0fa53322d5fa77b4309086034003dd06fcf1b488c74",
+        "CRC": 2117363402,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00056-0a725960868d.bin"
+      },
+      {
+        "path": "Frontend build/10_Verify retained frontend artifact and reproducibility proof.txt",
+        "bytes": 248563,
+        "sha256": "2059c73af265ae1c1b8f870cc9e0322574ece0ce1a4e783f146b713edf6e2294",
+        "CRC": 2982068318,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00057-2059c73af265.bin"
+      },
+      {
+        "path": "Frontend build/13_Prove install and build leave the worktree clean.txt",
+        "bytes": 908,
+        "sha256": "3c5998e09bac30e0095eb2253283dad6f66d180b838f91458c949bbf142dc107",
+        "CRC": 843287020,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00058-3c5998e09bac.bin"
+      },
+      {
+        "path": "Frontend build/25_Post Run actions_setup-node@v4.txt",
+        "bytes": 482,
+        "sha256": "bea868082d02619d62a18474ffb5bdd37c0460dc34f8e4dbe06d0770bf70a60a",
+        "CRC": 3852386997,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00059-bea868082d02.bin"
+      },
+      {
+        "path": "Frontend build/26_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "bb0447e74a69d1c621f53da03b17be447ec37994b181be2e63a9da7707de3799",
+        "CRC": 2184385303,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00060-bb0447e74a69.bin"
+      },
+      {
+        "path": "Frontend build/27_Complete job.txt",
+        "bytes": 487,
+        "sha256": "5ea2c246b654fd381778238d7d0f52d507f91d4cb62aa43c2a01157f5cb1f7ef",
+        "CRC": 3567828814,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00061-5ea2c246b654.bin"
+      },
+      {
+        "path": "4_Host Node 20.20.2 engine and dispatcher contract.txt",
+        "bytes": 20210,
+        "sha256": "4eb30b0044554debd8591ced1e8af0024ed988a14a4d1ee05c146b0aee38c1ae",
+        "CRC": 4152798377,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00062-4eb30b004455.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/system.txt",
+        "bytes": 766,
+        "sha256": "e00d4b09963eb8fb6c7df5f19fb0155bcc206be447de7f14472e216ad4bce3b6",
+        "CRC": 2779937515,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00063-e00d4b09963e.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/1_Set up job.txt",
+        "bytes": 2188,
+        "sha256": "b4ec7a24f2ac2cf8855b799be3825afa073c6a25f3e350924020f58448edea8b",
+        "CRC": 414616167,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00064-b4ec7a24f2ac.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/2_Run actions_checkout@v4.txt",
+        "bytes": 6858,
+        "sha256": "a1b84fdbde8ceab3b46f3aaff041335c6354f50fd75a283f474a42197efcc891",
+        "CRC": 1021896132,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00065-a1b84fdbde8c.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/3_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "254dd4847a1e0b91f33716a132e640df39c779eeb920003540184871c7954204",
+        "CRC": 3821456232,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00066-254dd4847a1e.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/4_Run actions_setup-node@v4.txt",
+        "bytes": 1964,
+        "sha256": "33980caf02504ead19c00792d6111a73ae59b940acae2774cf999e5a188257f5",
+        "CRC": 319585151,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00067-33980caf0250.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/5_Enable the observed Yarn Classic version.txt",
+        "bytes": 965,
+        "sha256": "afa2a3638d9f69586cef0e53bb6f67888d6f6c17dd0b92f3a0d22cb91a56ae1c",
+        "CRC": 3779902675,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00068-afa2a3638d9f.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/6_Test actual host engine admission and unchanged dispatch.txt",
+        "bytes": 4670,
+        "sha256": "7f8eb35fd5b76701afc5236eeff9a7dcca7287d2de1c5c1d67b5939e72823f0e",
+        "CRC": 101388589,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00069-7f8eb35fd5b7.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/10_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "e36ac5fa92f63a0094655f0bee9df80524baed58182647f191a79d7f3e2a6840",
+        "CRC": 494520080,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00070-e36ac5fa92f6.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/11_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "af7390e1a5659781600af13d3ac3e27417335300c398d259d702d3cd5345ee50",
+        "CRC": 3179226532,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00071-af7390e1a565.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "17c068a27219b32fcc784ab9e3328095a893aaec5eeb148acae59f39fd69dbaf",
+        "CRC": 926531554,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00072-17c068a27219.bin"
+      },
+      {
+        "path": "Host Node 20.20.2 engine and dispatcher contract/13_Complete job.txt",
+        "bytes": 396,
+        "sha256": "267df89afeb4dde6ff37f10d41d2a18e510076123d942794ead291be705f5d81",
+        "CRC": 1367709804,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00073-267df89afeb4.bin"
+      },
+      {
+        "path": "5_Host Node 24.19.0 engine and dispatcher contract.txt",
+        "bytes": 17969,
+        "sha256": "c04ee8e851e1fdb9a45a7a6c4c83879ec2669258988e403646defeb0b9d07a4a",
+        "CRC": 1422133708,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00074-c04ee8e851e1.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/system.txt",
+        "bytes": 766,
+        "sha256": "661d275e83dc5ae6c003704c0bc49b080448afada198eb9e8ee267c5af6d2a0d",
+        "CRC": 3717441856,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00075-661d275e83dc.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/1_Set up job.txt",
+        "bytes": 2188,
+        "sha256": "8847c37a7691aefba7c607005c040d33f8df9a4208cb53385cd3f1f130647f97",
+        "CRC": 410267232,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00076-8847c37a7691.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/2_Run actions_checkout@v4.txt",
+        "bytes": 6858,
+        "sha256": "6fbd0475be338ec7ba6155f13fe08a3b2074a9db12a53127f55e182b269006c5",
+        "CRC": 2119814814,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00077-6fbd0475be33.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/3_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "5a5492df0a716bafd1e5a696887bf02333ea36d752dd92fceadd7e1764c0f370",
+        "CRC": 3347713947,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00078-5a5492df0a71.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/4_Run actions_setup-node@v4.txt",
+        "bytes": 1965,
+        "sha256": "4458e6b06d5eea33593eaa7aba89ffe1ff26690364121dac6c287db6cd45df80",
+        "CRC": 4227247656,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00079-4458e6b06d5e.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/5_Enable the observed Yarn Classic version.txt",
+        "bytes": 965,
+        "sha256": "ca40fc09c2c6bf91ef6e6c74a1469dd56ef45b964d2605303fd53444765b16a3",
+        "CRC": 2809982275,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00080-ca40fc09c2c6.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/6_Test actual host engine admission and unchanged dispatch.txt",
+        "bytes": 2428,
+        "sha256": "a78411b76a59c021262b2989e290b47a7dc722de3842b09fe9b92feafc658903",
+        "CRC": 56780542,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00081-a78411b76a59.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/10_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "e31e05b5d4b675a67fc213e942a60da7f2fec3b358a68284ff53249cf1b5990b",
+        "CRC": 3312035813,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00082-e31e05b5d4b6.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/11_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "e8dfab23dbb110b89b2d18941463ea7ab17dd69d0db6f091b7f3a06a91c682b8",
+        "CRC": 3143835796,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00083-e8dfab23dbb1.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "aafa18c463b59758325a4c343ac6f63627f67b37446f65571fb208dacccefe04",
+        "CRC": 202960389,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00084-aafa18c463b5.bin"
+      },
+      {
+        "path": "Host Node 24.19.0 engine and dispatcher contract/13_Complete job.txt",
+        "bytes": 396,
+        "sha256": "0950f846a0fbab61740e6c84a872ef5e1fb23e453083e150c591e35515276e1a",
+        "CRC": 255862524,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00085-0950f846a0fb.bin"
+      },
+      {
+        "path": "6_Backend preflight.txt",
+        "bytes": 16807,
+        "sha256": "ebfee0dba1948f07cc0713f871c854db83de12a7147359f1215f15b00ea88190",
+        "CRC": 1710198046,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00086-ebfee0dba194.bin"
+      },
+      {
+        "path": "Backend preflight/system.txt",
+        "bytes": 760,
+        "sha256": "4ad1a1b52934aa147ee8cf63db34b44cd3883dd1052981c4deaa2e83b39c7f9b",
+        "CRC": 3212853149,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00087-4ad1a1b52934.bin"
+      },
+      {
+        "path": "Backend preflight/1_Set up job.txt",
+        "bytes": 2029,
+        "sha256": "7c72f4f30d6afd3695a0342d5891d0fe9e5e2cdf1534f38e3a1d073f040ca609",
+        "CRC": 3880152137,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00088-7c72f4f30d6a.bin"
+      },
+      {
+        "path": "Backend preflight/2_Run actions_checkout@v4.txt",
+        "bytes": 6950,
+        "sha256": "8893548507a2ad51b59e9d299399f5b992fef7af81db4cc1f8a630a32559feaf",
+        "CRC": 1199381069,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00089-8893548507a2.bin"
+      },
+      {
+        "path": "Backend preflight/3_Run actions_setup-python@v5.txt",
+        "bytes": 967,
+        "sha256": "f568ec2457fecf0b314b73fc5e26c5c949fc022e39b03062f831e8e036d29d3b",
+        "CRC": 1913529180,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00090-f568ec2457fe.bin"
+      },
+      {
+        "path": "Backend preflight/4_Compile backend Python sources.txt",
+        "bytes": 988,
+        "sha256": "a669ba3f29095e0ce11087beb0b062ff634c61c3524678fa4c69fc29c059acd3",
+        "CRC": 69038057,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00091-a669ba3f2909.bin"
+      },
+      {
+        "path": "Backend preflight/5_Run frontend identity and release guard unit suites.txt",
+        "bytes": 3505,
+        "sha256": "84394f739b2a173a21c89b1c3425d91f05300f0e25b629768e4d1e6001d2f3e1",
+        "CRC": 4283105011,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00092-84394f739b2a.bin"
+      },
+      {
+        "path": "Backend preflight/9_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "e7a593fd3ec7cd3f10eb1dccd1b4a8aaa46d9a6994423f43c314059fdcacf560",
+        "CRC": 3909946446,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00093-e7a593fd3ec7.bin"
+      },
+      {
+        "path": "Backend preflight/10_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "49803f993ef75010254b7fe44bdbca1b9dfc1850036888a3dffb86cbfdbba021",
+        "CRC": 2812153759,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00094-49803f993ef7.bin"
+      },
+      {
+        "path": "Backend preflight/11_Complete job.txt",
+        "bytes": 373,
+        "sha256": "1815f2e83da28d0b857064400154f7c6bad71e06aa1e831f1f99eb9a1b70a132",
+        "CRC": 1058952720,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757505-attempt-1\\mapped\\00095-1815f2e83da2.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757513-attempt-1\\original-logs.zip",
+    "bytes": 186746,
+    "sha256": "c6b6a7de78915d39d3e0a46334a2047bdefad93a64db6ef61da92695fcda0816",
+    "members": [
+      {
+        "path": "0_frontend-test-and-build.txt",
+        "bytes": 78618,
+        "sha256": "252aa80ca0641610cb41f2fb9494b6d1d17a000959d70220243c7161e1e83db3",
+        "CRC": 3784560037,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00000-252aa80ca064.bin"
+      },
+      {
+        "path": "frontend-test-and-build/system.txt",
+        "bytes": 777,
+        "sha256": "dfcbe157066f12c047ada1057828aeeee7be6aa9aef7212b4c828b36b9b21b18",
+        "CRC": 671571431,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00001-dfcbe157066f.bin"
+      },
+      {
+        "path": "frontend-test-and-build/1_Set up job.txt",
+        "bytes": 2033,
+        "sha256": "63e42441f852aa2a878e0ea082485115174e924f53def14ee239af44b037a21d",
+        "CRC": 213752548,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00002-63e42441f852.bin"
+      },
+      {
+        "path": "frontend-test-and-build/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "f954a8c121dfc752ab25420ad1a4e4b468d297a11c48343fb2edc493eb4bd33c",
+        "CRC": 2932125072,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00003-f954a8c121df.bin"
+      },
+      {
+        "path": "frontend-test-and-build/3_Run actions_setup-node@v4.txt",
+        "bytes": 902,
+        "sha256": "521a24b16704dfc68166b3c696e136b1894d79d2b78865a851d99680e14fc5ea",
+        "CRC": 1602751972,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00004-521a24b16704.bin"
+      },
+      {
+        "path": "frontend-test-and-build/4_Enable Yarn Classic.txt",
+        "bytes": 384,
+        "sha256": "b5be1207b4e74d164b3a68242288c6d320203aa35949c4ed0390a158cdc72584",
+        "CRC": 435320060,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00005-b5be1207b4e7.bin"
+      },
+      {
+        "path": "frontend-test-and-build/5_Install frontend dependencies.txt",
+        "bytes": 9327,
+        "sha256": "ea69019c142512f8447ce0aa867569c2ba7b2bd9cea4c45b7d41f5f67e1f8eab",
+        "CRC": 3382086187,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00006-ea69019c1425.bin"
+      },
+      {
+        "path": "frontend-test-and-build/6_Test four-platform Dashboard card.txt",
+        "bytes": 7585,
+        "sha256": "76fd79955a5e50903ccf02d20a5b9a08298faea4b1691db48d79e40288bad9e3",
+        "CRC": 1469674938,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00007-76fd79955a5e.bin"
+      },
+      {
+        "path": "frontend-test-and-build/7_Build Production frontend.txt",
+        "bytes": 47811,
+        "sha256": "8119681e07cc5cda0855457ed2c8d4457673c621b0366ef076b38bf37bf42589",
+        "CRC": 2462001815,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00008-8119681e07cc.bin"
+      },
+      {
+        "path": "frontend-test-and-build/8_Enforce four provider UI contract.txt",
+        "bytes": 1397,
+        "sha256": "0eabe1ad8ef1b22c67133f301d6c62deff0c0e1083f9e5318ffc6710f560585f",
+        "CRC": 93642284,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00009-0eabe1ad8ef1.bin"
+      },
+      {
+        "path": "frontend-test-and-build/15_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "d92ba4150a17743ba26e4be908b17186f48c754d0bf384b6f3652eaee3187c0e",
+        "CRC": 3124352338,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00010-d92ba4150a17.bin"
+      },
+      {
+        "path": "frontend-test-and-build/16_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "4643a1124f131900ada46631209cf7cb892f17817de98fee0f7e4084b0dcf829",
+        "CRC": 4217388670,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00011-4643a1124f13.bin"
+      },
+      {
+        "path": "frontend-test-and-build/17_Complete job.txt",
+        "bytes": 371,
+        "sha256": "1bfc4dd784e662e3cb81fc155c70a13573eec422d36cf09fd79b0f2fecdd1195",
+        "CRC": 1553691340,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00012-1bfc4dd784e6.bin"
+      },
+      {
+        "path": "1_backend-contract.txt",
+        "bytes": 503713,
+        "sha256": "5fce69d3ed5800b44b6d900a6994905841dd0f9f668eb2692fad0ea8e9ca1ccd",
+        "CRC": 3042481667,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00013-5fce69d3ed58.bin"
+      },
+      {
+        "path": "backend-contract/system.txt",
+        "bytes": 770,
+        "sha256": "eb86532da64465f3fd08849db6fa6c88937384e0ea3d014fb433503494f1a389",
+        "CRC": 1341599492,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00014-eb86532da644.bin"
+      },
+      {
+        "path": "backend-contract/1_Set up job.txt",
+        "bytes": 2036,
+        "sha256": "7da19d6a7451561f16e28f297364ac1043e138b8117abccc919b8a1e2c42ab24",
+        "CRC": 2103628556,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00015-7da19d6a7451.bin"
+      },
+      {
+        "path": "backend-contract/2_Run actions_checkout@v4.txt",
+        "bytes": 483251,
+        "sha256": "899ebbb868a52e5646156291f5749239e6e2f01aa94f1965e02cb7aceff4e69d",
+        "CRC": 1823776722,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00016-899ebbb868a5.bin"
+      },
+      {
+        "path": "backend-contract/3_Fetch pinned source-parity baselines.txt",
+        "bytes": 691,
+        "sha256": "f4ea68c21b36ce0ddaa20967e90a64185261d3bb08cf721845c4a2a628c948c7",
+        "CRC": 2607500969,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00017-f4ea68c21b36.bin"
+      },
+      {
+        "path": "backend-contract/4_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "8451dd09980fca1b6c06c5defdf0be61fb1b1fe2be3c59295b3d14744f52b728",
+        "CRC": 3665648029,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00018-8451dd09980f.bin"
+      },
+      {
+        "path": "backend-contract/5_Install focused dependencies.txt",
+        "bytes": 1431,
+        "sha256": "d9fcaf727d48df9451057daf5b567a548b3aba86de45da12a8c7a87d7157591c",
+        "CRC": 2422422475,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00019-d9fcaf727d48.bin"
+      },
+      {
+        "path": "backend-contract/6_Compile four-platform reporting.txt",
+        "bytes": 2753,
+        "sha256": "75a1a9012eae197cf5d51a48337817afe68574ab37d1b1a01d35b1c3c06ba479",
+        "CRC": 160293660,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00020-75a1a9012eae.bin"
+      },
+      {
+        "path": "backend-contract/7_Run focused backend tests.txt",
+        "bytes": 8057,
+        "sha256": "eea6b75ae71ee7aa4343df0e68d9e379988ee4640e6af7cd5cab4174499b7a0e",
+        "CRC": 610775905,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00021-eea6b75ae71e.bin"
+      },
+      {
+        "path": "backend-contract/8_Enforce original four-provider read contract.txt",
+        "bytes": 2260,
+        "sha256": "1292147e1f90dc371714938812b1dc6576efd8ca988bd2df80214e5ab1c5fb7c",
+        "CRC": 387955719,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00022-1292147e1f90.bin"
+      },
+      {
+        "path": "backend-contract/15_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "7ef5b4b2dc4926277c5ceaa38dabdd2235d5f594c764b656fb577f0b84407406",
+        "CRC": 1901747117,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00023-7ef5b4b2dc49.bin"
+      },
+      {
+        "path": "backend-contract/16_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "8bfafdba258ed5c203a2ecd64cd681eb1c2fcbe78754b248e5698797193c4ec8",
+        "CRC": 2144772612,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00024-8bfafdba258e.bin"
+      },
+      {
+        "path": "backend-contract/17_Complete job.txt",
+        "bytes": 373,
+        "sha256": "8dc1d7ac203188b750c9b690becdbf6038f480d2950da3e6683b202e74406417",
+        "CRC": 1551965155,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757513-attempt-1\\mapped\\00025-8dc1d7ac2031.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757521-attempt-1\\original-logs.zip",
+    "bytes": 354305,
+    "sha256": "3fec1583dfe4f85446e0a5b6f2d73fb182421fe172d08fcca7161aee6e9e2322",
+    "members": [
+      {
+        "path": "0_Frontend dependency and CSP checks.txt",
+        "bytes": 872571,
+        "sha256": "6cd6c7a3050f8b51058d712581ed70596f31704a2228785fe68d2430e4970d52",
+        "CRC": 997652123,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00000-6cd6c7a3050f.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/system.txt",
+        "bytes": 749,
+        "sha256": "7a85d87b2af99920d90cd135bee8d61255c713debe9e4892d5f7638013b9e744",
+        "CRC": 4133462918,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00001-7a85d87b2af9.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/1_Set up job.txt",
+        "bytes": 2047,
+        "sha256": "f4dd97468172d798ddc32a167e21f1cd9640f62bdf92e1cb43a05b5110004649",
+        "CRC": 597453678,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00002-f4dd97468172.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/2_Run actions_checkout@v4.txt",
+        "bytes": 6858,
+        "sha256": "8ee91f900d24ad010fd3ca56741b496ae0d20c631399de925dc36271e8c399b0",
+        "CRC": 294104385,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00003-8ee91f900d24.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/3_Run actions_setup-node@v4.txt",
+        "bytes": 2961,
+        "sha256": "0c3da0e6286069f5ebb00215aeeac5300763768cbc7a30e15dee1e1966f3ee5f",
+        "CRC": 632137248,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00004-0c3da0e62860.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/4_Enable Yarn Classic.txt",
+        "bytes": 384,
+        "sha256": "245680f657cc22b129f88923ba68c427acb862dcce5379244e7063ce57244a70",
+        "CRC": 3917746731,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00005-245680f657cc.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/5_Install frontend dependencies.txt",
+        "bytes": 9363,
+        "sha256": "956eaa4135383e528bd3115c588c2558e8bd42709718974f395ba3ae5e8b9735",
+        "CRC": 3218707006,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00006-956eaa413538.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/6_Verify patched dependency runtime compatibility.txt",
+        "bytes": 449,
+        "sha256": "bf9b7d46bf8177dac9916411218b1dd468a58d734d50ffaa5ead48909c892303",
+        "CRC": 1670892701,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00007-bf9b7d46bf81.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/7_Verify strict audit and local security backport contracts.txt",
+        "bytes": 74841,
+        "sha256": "b6da45e2fa57dad22bc348c915fe47bbf387ca38e322dc43c4b6da4d93b86619",
+        "CRC": 2513826708,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00008-b6da45e2fa57.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/8_Run unmodified released braces compatibility suite.txt",
+        "bytes": 2531,
+        "sha256": "ec656f50344eb627ae82f91084ae033fa9a8c79ab7f6566d98fe751709015d29",
+        "CRC": 3540477314,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00009-ec656f50344e.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/9_Full frontend regression against patched dependency graph.txt",
+        "bytes": 412205,
+        "sha256": "b168047078e4e9ce0507daf4a5a212bc0815cabc937948a2667269784649948a",
+        "CRC": 890599548,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00010-b168047078e4.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/10_Audit production frontend dependencies.txt",
+        "bytes": 8482,
+        "sha256": "83a4689fda76909d78eb8a4607d9e18d956ee0547e359d6c87bb732d268c2467",
+        "CRC": 48588581,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00011-83a4689fda76.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/11_Reject vulnerable spreadsheet runtime.txt",
+        "bytes": 735,
+        "sha256": "160bbe96e54793478ff8043b2bb76fbb5df160e39ce4d0eaaac6e18375dd6d5b",
+        "CRC": 131837732,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00012-160bbe96e547.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/12_Verify production build and frontend security manifests.txt",
+        "bytes": 349193,
+        "sha256": "6cd8372f4e5ee9d586da6220a9d05c37080c9f30e76f8db3386080b02d713c86",
+        "CRC": 2329048149,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00013-6cd8372f4e5e.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/23_Post Run actions_setup-node@v4.txt",
+        "bytes": 482,
+        "sha256": "3b77c6dc59817b289b18a9f97e2ae7bcd93d311186f03ce5e0266c480418a284",
+        "CRC": 1639401419,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00014-3b77c6dc5981.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/24_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "886b28f14cf58feb327988e1a55a9e20d4ed83516694fcf2fa83a3ef7055dca4",
+        "CRC": 2021165441,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00015-886b28f14cf5.bin"
+      },
+      {
+        "path": "Frontend dependency and CSP checks/25_Complete job.txt",
+        "bytes": 371,
+        "sha256": "d73fa46c295f19dbc3da96a2d22d5a7317c272d32934616ced11a3e00d42e193",
+        "CRC": 457672227,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00016-d73fa46c295f.bin"
+      },
+      {
+        "path": "1_Backend security contracts.txt",
+        "bytes": 111093,
+        "sha256": "fb9f3b86c6c67fbcc166b719227ef0fb4c805aef0d4752689686b35fc34b30c5",
+        "CRC": 3977580222,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00017-fb9f3b86c6c6.bin"
+      },
+      {
+        "path": "Backend security contracts/system.txt",
+        "bytes": 748,
+        "sha256": "94dbdaf60f7ab6380ae77a3432d84a107e8add2524689730be38c6a833c03ad5",
+        "CRC": 2437397357,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00018-94dbdaf60f7a.bin"
+      },
+      {
+        "path": "Backend security contracts/1_Set up job.txt",
+        "bytes": 2039,
+        "sha256": "d98e449f644a45a41f47def957948238d92d869ac874d7894fa2bf3a38fb8aa5",
+        "CRC": 1428590190,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00019-d98e449f644a.bin"
+      },
+      {
+        "path": "Backend security contracts/2_Run actions_checkout@v4.txt",
+        "bytes": 7087,
+        "sha256": "071ecd227fc6114579c0c6c0e64e11d550c8e0a17f1913a58bec1535222ff6fe",
+        "CRC": 4201475114,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00020-071ecd227fc6.bin"
+      },
+      {
+        "path": "Backend security contracts/3_Run actions_setup-python@v5.txt",
+        "bytes": 2856,
+        "sha256": "b8322fcd12b4f80fc90291f72ddb85a95409ea18392b8a23ccb6cd8d1f3e5f9f",
+        "CRC": 1029591455,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00021-b8322fcd12b4.bin"
+      },
+      {
+        "path": "Backend security contracts/4_Validate backend dependency policy.txt",
+        "bytes": 1563,
+        "sha256": "c596f3cbb3e78c7a5f887f991cb8c1422b68f49dd44ff9a7e702d7fb9f672502",
+        "CRC": 661131554,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00022-c596f3cbb3e7.bin"
+      },
+      {
+        "path": "Backend security contracts/5_Install reproducible public dependency closure.txt",
+        "bytes": 78565,
+        "sha256": "fd01a9f0e75503654bec55b4f28bc88cbda2a89dd93b450c99f90e31ce074a5a",
+        "CRC": 3299236521,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00023-fd01a9f0e755.bin"
+      },
+      {
+        "path": "Backend security contracts/6_Audit backend dependencies.txt",
+        "bytes": 1525,
+        "sha256": "ccb1e284f84bc8d478f4479f048239880ff333cd2dc4661031f97c384ecc63a8",
+        "CRC": 2998356747,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00024-ccb1e284f84b.bin"
+      },
+      {
+        "path": "Backend security contracts/7_Verify image and PDF dependency compatibility (offline).txt",
+        "bytes": 3996,
+        "sha256": "e47e8e4185e1c82adb34eceba66a8032bf70dd8fbb927916ed5c721c30747c04",
+        "CRC": 3446454541,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00025-e47e8e4185e1.bin"
+      },
+      {
+        "path": "Backend security contracts/8_Compile security-critical modules.txt",
+        "bytes": 1674,
+        "sha256": "e677a33cd6cffd302fda0e2688d617cb88cbd96ceb1b9f621189035989863971",
+        "CRC": 3903726387,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00026-e677a33cd6cf.bin"
+      },
+      {
+        "path": "Backend security contracts/9_Verify governed frontend toolchain bootstrap contracts.txt",
+        "bytes": 1362,
+        "sha256": "0ff7f1796b1a1603a8fae3a1d5096b2c44e456b5f1178f192e857aa2515cae3d",
+        "CRC": 1958276022,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00027-0ff7f1796b1a.bin"
+      },
+      {
+        "path": "Backend security contracts/10_Run security contracts.txt",
+        "bytes": 3021,
+        "sha256": "969512d40005013eb5dd02bc21f899ee9de2420e2a4016e30029b3f728d9c5a1",
+        "CRC": 2612663973,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00028-969512d40005.bin"
+      },
+      {
+        "path": "Backend security contracts/11_Run inherited security boundary regressions (offline).txt",
+        "bytes": 2821,
+        "sha256": "0fbbeb2c69d9e77178a0549626bd10ccd82420e3371b1a60721b10234dedbb06",
+        "CRC": 1253758565,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00029-0fbbeb2c69d9.bin"
+      },
+      {
+        "path": "Backend security contracts/12_Verify sensitive logging output (offline).txt",
+        "bytes": 2031,
+        "sha256": "74a7ce3c14b5c2280b405d10388f12f0c94c15aa213a88e32c5ad28b7e14b88a",
+        "CRC": 348452727,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00030-74a7ce3c14b5.bin"
+      },
+      {
+        "path": "Backend security contracts/23_Post Run actions_setup-python@v5.txt",
+        "bytes": 511,
+        "sha256": "ad75e3bd64e46384b8feaed58137451b2cd61af2155da2b2eae8c4bcb973feb8",
+        "CRC": 4197363397,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00031-ad75e3bd64e4.bin"
+      },
+      {
+        "path": "Backend security contracts/24_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "960270a450605044d8d989c5a0b64752ef396af6d7538b6a29472bea6d1a6a77",
+        "CRC": 1626478318,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00032-960270a45060.bin"
+      },
+      {
+        "path": "Backend security contracts/25_Complete job.txt",
+        "bytes": 373,
+        "sha256": "680c72d75b92378b769ffda63a1640c6aff1cb43ed9742cf411c75fa810250cf",
+        "CRC": 2651567519,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757521-attempt-1\\mapped\\00033-680c72d75b92.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757527-attempt-1\\original-logs.zip",
+    "bytes": 204431,
+    "sha256": "38ceb55bfe0b8f1fd3fc08599c2781802b170c27dcb05f5d34a24cba53b2898e",
+    "members": [
+      {
+        "path": "0_frontend-manual-spend.txt",
+        "bytes": 25541,
+        "sha256": "9889b2d4ae1aa495cfe4c7fc115e2cae4e8666a84373c820b5a8d76031094d4f",
+        "CRC": 3130209497,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00000-9889b2d4ae1a.bin"
+      },
+      {
+        "path": "frontend-manual-spend/system.txt",
+        "bytes": 759,
+        "sha256": "29575424607df260d66201f058c4c0269e941dc262e2b642c9d26b637241e1f1",
+        "CRC": 3414861449,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00001-29575424607d.bin"
+      },
+      {
+        "path": "frontend-manual-spend/1_Set up job.txt",
+        "bytes": 2076,
+        "sha256": "81fc2b4eebad6394b6c71a24f77e3f068b95eb5544ef0f2ace13123881f37946",
+        "CRC": 4079101883,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00002-81fc2b4eebad.bin"
+      },
+      {
+        "path": "frontend-manual-spend/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "d3203a1eb4fc3e9add2e35bfe7f61c22cb031231039d3e0fb9d7b67dbf08d4a5",
+        "CRC": 1418990800,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00003-d3203a1eb4fc.bin"
+      },
+      {
+        "path": "frontend-manual-spend/3_Run actions_setup-node@v4.txt",
+        "bytes": 1383,
+        "sha256": "3bdf750289563343d34840f66a14666752c4fdee9eedf7038e8106323b77a299",
+        "CRC": 1447001437,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00004-3bdf75028956.bin"
+      },
+      {
+        "path": "frontend-manual-spend/4_Enable Yarn Classic.txt",
+        "bytes": 384,
+        "sha256": "2717f889a7ad38734e1c7383169477057756d2bc1ce01ccf28ef081df9347552",
+        "CRC": 4272634106,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00005-2717f889a7ad.bin"
+      },
+      {
+        "path": "frontend-manual-spend/5_Install frozen dependencies.txt",
+        "bytes": 9363,
+        "sha256": "4069267f24b725c75f0245ef2ab8d43b2f61ebf2a16cb5760f904603ff8ef8e7",
+        "CRC": 4226590422,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00006-4069267f24b7.bin"
+      },
+      {
+        "path": "frontend-manual-spend/6_Verify manual refresh and preserved financial_source contracts.txt",
+        "bytes": 3150,
+        "sha256": "ff0101f892c25fc8f76ceadc96326015a53d3248f1aac7b4a18066a1a28996e1",
+        "CRC": 425138504,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00007-ff0101f892c2.bin"
+      },
+      {
+        "path": "frontend-manual-spend/11_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "221c01ea14fbd6ed402054f8b2d030f35ea244c33b44d38b8227de4cfdb1b370",
+        "CRC": 92210416,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00008-221c01ea14fb.bin"
+      },
+      {
+        "path": "frontend-manual-spend/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "cb70a89e5513f6a1d11f40b0b8115c6df80bf63c25e91488808e78b1b498dcf6",
+        "CRC": 4284958788,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00009-cb70a89e5513.bin"
+      },
+      {
+        "path": "frontend-manual-spend/13_Complete job.txt",
+        "bytes": 371,
+        "sha256": "f5c2e6d3f4524da91fdbd67cf5d6f6ec5c6b3731aa3b1d89e262e0bfc54cf843",
+        "CRC": 2273934845,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00010-f5c2e6d3f452.bin"
+      },
+      {
+        "path": "1_backend-contract.txt",
+        "bytes": 1256284,
+        "sha256": "b02965393d654dd309de59e157f1954425b8bc96abe676ab0ecd634d5b56dd64",
+        "CRC": 2890158348,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00011-b02965393d65.bin"
+      },
+      {
+        "path": "backend-contract/system.txt",
+        "bytes": 754,
+        "sha256": "f6bb5291792121afc44bc1c6001d766268d090d8ceaec5b112d8b1807df89001",
+        "CRC": 665603087,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00012-f6bb52917921.bin"
+      },
+      {
+        "path": "backend-contract/1_Set up job.txt",
+        "bytes": 2073,
+        "sha256": "d57a947086dbd7b9644306caf097e60936a8572ad48fa818a93b7f2cef12aa31",
+        "CRC": 2821976003,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00013-d57a947086db.bin"
+      },
+      {
+        "path": "backend-contract/2_Initialize containers.txt",
+        "bytes": 6166,
+        "sha256": "300d98c429f38cf23f2e7757a4a60cbe7450c258cd10daf1af39c19199c26661",
+        "CRC": 2296361759,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00014-300d98c429f3.bin"
+      },
+      {
+        "path": "backend-contract/3_Run actions_checkout@v4.txt",
+        "bytes": 6920,
+        "sha256": "b221a6a3043d815df9c778feb8cec1f0ef075aad979738735374da57a75037bf",
+        "CRC": 949603380,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00015-b221a6a3043d.bin"
+      },
+      {
+        "path": "backend-contract/4_Run actions_setup-python@v5.txt",
+        "bytes": 973,
+        "sha256": "1554f41379f3a191dd595fe2dca336317d1177ccdff803373c3794bc0c6af9d7",
+        "CRC": 4185349082,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00016-1554f41379f3.bin"
+      },
+      {
+        "path": "backend-contract/5_Install focused dependencies.txt",
+        "bytes": 12274,
+        "sha256": "7f2c15e6d685e4bc1fa5c6af5009897c2aba46c13c803a56108626eec3ffbfe0",
+        "CRC": 813477447,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00017-7f2c15e6d685.bin"
+      },
+      {
+        "path": "backend-contract/6_Compile scheduler and Snapchat adapters.txt",
+        "bytes": 1375,
+        "sha256": "1cf0c299f28b1c8d1ff36bdcea0a22f730e9bd4574d6d5512d495b05c7c38415",
+        "CRC": 3404692693,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00018-1cf0c299f28b.bin"
+      },
+      {
+        "path": "backend-contract/7_Run focused tests.txt",
+        "bytes": 3361,
+        "sha256": "75a03558beb5f2a4f8d3fc523feb041ed542a3b89314d58bcecf8b1f4fe58993",
+        "CRC": 1501061930,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00019-75a03558beb5.bin"
+      },
+      {
+        "path": "backend-contract/8_Enforce provider-only isolation.txt",
+        "bytes": 1901,
+        "sha256": "3182b6129e3b59e8842d0eba6c3e88fe22ae21010a73c06671819285d4075fdb",
+        "CRC": 987553948,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00020-3182b6129e3b.bin"
+      },
+      {
+        "path": "backend-contract/14_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "ebd6a7c38a903c05b02c170e235bfd3386d06959d4fee2a36d6f223307a33259",
+        "CRC": 2254464321,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00021-ebd6a7c38a90.bin"
+      },
+      {
+        "path": "backend-contract/15_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "65e5c11991ef25effafb3a306a824fa20176423744af10a6e2670e794e85e265",
+        "CRC": 1321960479,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00022-65e5c11991ef.bin"
+      },
+      {
+        "path": "backend-contract/16_Stop containers.txt",
+        "bytes": 1218885,
+        "sha256": "4e4c878cbeb5fe8bbf09d8397d69fd46d9dcf950897a8f1ebbc222e9c72b730e",
+        "CRC": 476651634,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00023-4e4c878cbeb5.bin"
+      },
+      {
+        "path": "backend-contract/17_Complete job.txt",
+        "bytes": 373,
+        "sha256": "3841e67eae9f5910fe5c271d12732a70a6b0b37bb22f6e71e9424292824b3658",
+        "CRC": 90503405,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757527-attempt-1\\mapped\\00024-3841e67eae9f.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757560-attempt-1\\original-logs.zip",
+    "bytes": 24851,
+    "sha256": "9ff26c406feded6a4ee7d9319e2dc9a7a2f6ce1843808a23dfce916ee47047a1",
+    "members": [
+      {
+        "path": "0_credential-cas.txt",
+        "bytes": 42955,
+        "sha256": "51c830c48912f5f775b15ec14d72350bab414c02de52f7bb87af8162eca4e4cd",
+        "CRC": 3492789709,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00000-51c830c48912.bin"
+      },
+      {
+        "path": "credential-cas/system.txt",
+        "bytes": 760,
+        "sha256": "0ae5ec5f6a98039cd935c32ed63a1ee59b7d769d700e171b015b5209e9184c4e",
+        "CRC": 386464579,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00001-0ae5ec5f6a98.bin"
+      },
+      {
+        "path": "credential-cas/1_Set up job.txt",
+        "bytes": 2036,
+        "sha256": "d6b8ff0f142658aac95a22e23181c9e205d11f7d4b07c166ad6bc4669e61cae0",
+        "CRC": 2134899603,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00002-d6b8ff0f1426.bin"
+      },
+      {
+        "path": "credential-cas/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "456c46c7c598d936c4826e809d31d3482b6a99a5a01ac42839739285d855be5f",
+        "CRC": 659870378,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00003-456c46c7c598.bin"
+      },
+      {
+        "path": "credential-cas/3_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "f0e1b3c0b374df4e0db4be233c4f97de9f0b79575a3ed3f0b9e507f6f3a3d84c",
+        "CRC": 3169278592,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00004-f0e1b3c0b374.bin"
+      },
+      {
+        "path": "credential-cas/4_Install production-compatible focused dependencies.txt",
+        "bytes": 19900,
+        "sha256": "f835e32f402de88756a2e791ffe7c0a35a4c995290de791ccb08a9b037ddc3ee",
+        "CRC": 3420352455,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00005-f835e32f402d.bin"
+      },
+      {
+        "path": "credential-cas/5_Start disposable loopback replica.txt",
+        "bytes": 5325,
+        "sha256": "abc25ab196670bb99e90110808724989163c28db1d13d135c05bdd5bc45b180a",
+        "CRC": 2394156633,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00006-abc25ab19667.bin"
+      },
+      {
+        "path": "credential-cas/6_Prove actual helpers and real Mongo races without skips.txt",
+        "bytes": 2227,
+        "sha256": "70ed8010a85ec9568a416427a2bea1885505d823a4fbdb919a542295c16a11d9",
+        "CRC": 655618918,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00007-70ed8010a85e.bin"
+      },
+      {
+        "path": "credential-cas/7_Check existing Google service compatibility.txt",
+        "bytes": 1738,
+        "sha256": "ec92529130da22099ea455b38e2acf46101d4bae593566b570fe7dd9b4bddf56",
+        "CRC": 92025943,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00008-ec92529130da.bin"
+      },
+      {
+        "path": "credential-cas/8_Check whitespace.txt",
+        "bytes": 799,
+        "sha256": "a20d5a3aab7a72b09a87fc75e57919adf796c772666d8dbcf713ac45a5e774f4",
+        "CRC": 1276979728,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00009-a20d5a3aab7a.bin"
+      },
+      {
+        "path": "credential-cas/9_Remove disposable replica.txt",
+        "bytes": 877,
+        "sha256": "71e5b3448ace9c110db9857d79625dae2e71520310743ee2f65f66c1313c8da1",
+        "CRC": 4175599129,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00010-71e5b3448ace.bin"
+      },
+      {
+        "path": "credential-cas/17_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "7a3f676c28edbe464e1c5f31f6c7cde8e044004eb129cb0cd9163eed5a099139",
+        "CRC": 1143204429,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00011-7a3f676c28ed.bin"
+      },
+      {
+        "path": "credential-cas/18_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "9f4553b7a3e8b77eae2b9d306fe2a9b33238be01c3b0475d5cb8a83b7363e340",
+        "CRC": 1814954039,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00012-9f4553b7a3e8.bin"
+      },
+      {
+        "path": "credential-cas/19_Complete job.txt",
+        "bytes": 373,
+        "sha256": "4fb520468df802b94e7d0b5fd95c82c05f298168534467d293403fbace2fb6f9",
+        "CRC": 2634298062,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757560-attempt-1\\mapped\\00013-4fb520468df8.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757563-attempt-1\\original-logs.zip",
+    "bytes": 45800,
+    "sha256": "b85f2d4af2384423b0358cc0beeafbbb9099a53c52b15bf68ba71b60c8601333",
+    "members": [
+      {
+        "path": "0_offline.txt",
+        "bytes": 154703,
+        "sha256": "e63adfc1340289722b49cea7eeddc2de11f53318923048dad768b75d965aa2ec",
+        "CRC": 4168585370,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00000-e63adfc13402.bin"
+      },
+      {
+        "path": "offline/system.txt",
+        "bytes": 757,
+        "sha256": "ad97382841c6329c55749401aa974cdbbacf8c7f77d035c5d37187365041ca8a",
+        "CRC": 4060287991,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00001-ad97382841c6.bin"
+      },
+      {
+        "path": "offline/1_Set up job.txt",
+        "bytes": 2022,
+        "sha256": "893fac2ae33a7824093842613ee485912eeac6a7971b847f26b755b0ecef12e3",
+        "CRC": 2029679632,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00002-893fac2ae33a.bin"
+      },
+      {
+        "path": "offline/2_Initialize containers.txt",
+        "bytes": 6116,
+        "sha256": "20387e757cff67678ca4e408ce4a19e655daf7b4dc010ed5c37009bd86f4a13f",
+        "CRC": 119674792,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00003-20387e757cff.bin"
+      },
+      {
+        "path": "offline/3_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "027c2f196af09b5be2a2d5ca5a06df09ca44d29460908d76693215b21fe4056e",
+        "CRC": 1653140771,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00004-027c2f196af0.bin"
+      },
+      {
+        "path": "offline/4_Run actions_setup-python@v5.txt",
+        "bytes": 875,
+        "sha256": "bf48d6b652a1991e31a6143f605a303a63534012a9531c07870dc3a9d6bb44cf",
+        "CRC": 95872039,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00005-bf48d6b652a1.bin"
+      },
+      {
+        "path": "offline/5_Run python -m pip install pymongo==4.18.3.txt",
+        "bytes": 1838,
+        "sha256": "3b35c3c29ba9f7bf76da7100012629e8a7c4b8fc97c5f78518f965bfea9c7ea3",
+        "CRC": 2693934693,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00006-3b35c3c29ba9.bin"
+      },
+      {
+        "path": "offline/6_Run python -m unittest discover -s order_engine -p 'test_whatsapp_product_commercial_.py' -v.txt",
+        "bytes": 18278,
+        "sha256": "4b0875b7555054b3f4e69cb44b30a6617d52191ab2582f83d1acad86e5c5864e",
+        "CRC": 93993612,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00007-4b0875b75550.bin"
+      },
+      {
+        "path": "offline/10_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "5ae5d6475453fdc2404013c4792aa06f2d0e51824a56966dd2a90e4978af0a42",
+        "CRC": 2414651423,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00008-5ae5d6475453.bin"
+      },
+      {
+        "path": "offline/11_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "6ea1ef6a9990527e4c93f9e51704e8794ebb1358b5e06d23c36638fcc8112cd2",
+        "CRC": 2386279911,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00009-6ea1ef6a9990.bin"
+      },
+      {
+        "path": "offline/12_Stop containers.txt",
+        "bytes": 116390,
+        "sha256": "7b71080bffe6a1cc35e37355d256aa4d52c4306c1b4c29f80b5e0996b0a4a1db",
+        "CRC": 35499282,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00010-7b71080bffe6.bin"
+      },
+      {
+        "path": "offline/13_Complete job.txt",
+        "bytes": 373,
+        "sha256": "b4e41c75858830b0ea5c4e370ba6bb0b15b08413b524f2465872503d1439e5cd",
+        "CRC": 3106043884,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757563-attempt-1\\mapped\\00011-b4e41c758588.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757588-attempt-1\\original-logs.zip",
+    "bytes": 137153,
+    "sha256": "95db61d2325d19b622313ff95347ccbc2c572270fdbb8a65b3abcb0af0a591b0",
+    "members": [
+      {
+        "path": "2_scope.txt",
+        "bytes": 489989,
+        "sha256": "4cb3274de96a48b5ad2a57d09a4dfc51971f65d5fde0a21ef070d0f068bda75f",
+        "CRC": 4261242190,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00000-4cb3274de96a.bin"
+      },
+      {
+        "path": "scope/system.txt",
+        "bytes": 753,
+        "sha256": "2ccc4a124cd9ae83a382ec417e761c1a4bff3caf64d43a1e8a7372b8bcdb022c",
+        "CRC": 2526712892,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00001-2ccc4a124cd9.bin"
+      },
+      {
+        "path": "scope/1_Set up job.txt",
+        "bytes": 1896,
+        "sha256": "050932384b649cbcceeb331cd6dfe7706ba19b3770b41fe9f2754d3a7b7c6fbe",
+        "CRC": 1957644922,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00002-050932384b64.bin"
+      },
+      {
+        "path": "scope/2_Run actions_checkout@v4.txt",
+        "bytes": 483251,
+        "sha256": "0547b475741152dd4b39ac9e6f953cd543b1a03c3ceeb279ab1714d940be69f7",
+        "CRC": 1872634343,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00003-0547b4757411.bin"
+      },
+      {
+        "path": "scope/3_Run python - 'PY'.txt",
+        "bytes": 2684,
+        "sha256": "0e143aaababa52e14a3bd41f70b8ed4b54e72f9c28548af62d6f8ce10ed055aa",
+        "CRC": 2298012279,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00004-0e143aaababa.bin"
+      },
+      {
+        "path": "scope/6_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "88cec31aec7f913d3dbc8e696a22e45a8637c21186573595f6d506c775af95e1",
+        "CRC": 694589956,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00005-88cec31aec7f.bin"
+      },
+      {
+        "path": "scope/7_Complete job.txt",
+        "bytes": 459,
+        "sha256": "2c063200c7be9b0b26ba2353e63d6b6e6f651ae3381fd28a498b36fea5f790f9",
+        "CRC": 1262639968,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757588-attempt-1\\mapped\\00006-2c063200c7be.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757591-attempt-1\\original-logs.zip",
+    "bytes": 189099,
+    "sha256": "89165195a63f47a91908cf52c7863d8bea3ecb5726914f58d887bc27d3d9836a",
+    "members": [
+      {
+        "path": "0_manual-job-ui.txt",
+        "bytes": 24544,
+        "sha256": "50f10defcb29cfb54dc2aad027c0fd3a6dfdcefb35ee378be3ad3c73da6e1042",
+        "CRC": 677655996,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00000-50f10defcb29.bin"
+      },
+      {
+        "path": "manual-job-ui/system.txt",
+        "bytes": 763,
+        "sha256": "3c460a134f4e1044c13e8989459a6f72e7d4b86c45abe2a8eb6e46326712bb95",
+        "CRC": 2828554803,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00001-3c460a134f4e.bin"
+      },
+      {
+        "path": "manual-job-ui/1_Set up job.txt",
+        "bytes": 2024,
+        "sha256": "3705e324924e8bad4ad4e217dd30a4df3a2ca9282e37553e2298f0404ed3ab00",
+        "CRC": 924214359,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00002-3705e324924e.bin"
+      },
+      {
+        "path": "manual-job-ui/2_Run actions_checkout@v4.txt",
+        "bytes": 6858,
+        "sha256": "0f7a7157b827a7ce289a2fd1a6b417113d150a443fe91a22bf7df6f7abdfe09d",
+        "CRC": 3966358057,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00003-0f7a7157b827.bin"
+      },
+      {
+        "path": "manual-job-ui/3_Run actions_setup-node@v4.txt",
+        "bytes": 1383,
+        "sha256": "694f37137b4e7efa8a9e895eeac6d993daa1177998c92af17a7d431dca36e966",
+        "CRC": 545133717,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00004-694f37137b4e.bin"
+      },
+      {
+        "path": "manual-job-ui/4_Enable pinned Yarn Classic.txt",
+        "bytes": 384,
+        "sha256": "47b8d30c34feeb632b538c20c8b4305bcbf22aa3dfc0eb7c4617e489090bae7d",
+        "CRC": 757937793,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00005-47b8d30c34fe.bin"
+      },
+      {
+        "path": "manual-job-ui/5_Install repository dependencies.txt",
+        "bytes": 9363,
+        "sha256": "c2cae11b78ea14c2f537eaed52db17da62dc171e91024e10f1f6f4cbcb00c753",
+        "CRC": 2655797726,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00006-c2cae11b78ea.bin"
+      },
+      {
+        "path": "manual-job-ui/6_Verify manual admission, polling, cancellation and dashboard behavior.txt",
+        "bytes": 2169,
+        "sha256": "bf6a97768b0a0125fc80bf872052324b6f9f433013496ef61647310aa190cafa",
+        "CRC": 1404381890,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00007-bf6a97768b0a.bin"
+      },
+      {
+        "path": "manual-job-ui/11_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "0bf97e7723b67eb4e9d9a6a1073db5f3d416ae5ce1ee93d9bb7caf0415ea140e",
+        "CRC": 95747088,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00008-0bf97e7723b6.bin"
+      },
+      {
+        "path": "manual-job-ui/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "3920907e6dc6cd92423daa948f1965a9739ef33de1985271bac53779caf29895",
+        "CRC": 4072010406,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00009-3920907e6dc6.bin"
+      },
+      {
+        "path": "manual-job-ui/13_Complete job.txt",
+        "bytes": 371,
+        "sha256": "0964b9304c9c3e1f72f7febde2738c8bf06f2446349912285025e27a41a2a1da",
+        "CRC": 3389285887,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00010-0964b9304c9c.bin"
+      },
+      {
+        "path": "1_isolated-real-mongo.txt",
+        "bytes": 590806,
+        "sha256": "da904a728358714d46f77e27fa2a0b6e8d26fbc25b283b3ca33a80c638a84c5a",
+        "CRC": 2793349263,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00011-da904a728358.bin"
+      },
+      {
+        "path": "isolated-real-mongo/system.txt",
+        "bytes": 769,
+        "sha256": "8f3d166935f02407fef16d79613e218dd36d3002498db9d8f8e553865e38e539",
+        "CRC": 4052339646,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00012-8f3d166935f0.bin"
+      },
+      {
+        "path": "isolated-real-mongo/1_Set up job.txt",
+        "bytes": 2164,
+        "sha256": "9d1bd13f908957566239e7119d956947527904e70368d3bc349efe2454f96915",
+        "CRC": 2688468199,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00013-9d1bd13f9089.bin"
+      },
+      {
+        "path": "isolated-real-mongo/2_Run actions_checkout@v4.txt",
+        "bytes": 484043,
+        "sha256": "40e56dc24ab9569f1533c52e989fbc620771f5d42acb1c2a42d6ef77890be156",
+        "CRC": 3744009226,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00014-40e56dc24ab9.bin"
+      },
+      {
+        "path": "isolated-real-mongo/3_Run actions_setup-python@v5.txt",
+        "bytes": 1583,
+        "sha256": "488f63c1b815f49c942a17d5f769688107da99ec723ce45992bb21c8324690f8",
+        "CRC": 523013613,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00015-488f63c1b815.bin"
+      },
+      {
+        "path": "isolated-real-mongo/4_Install the repository public dependency closure and isolated test tools.txt",
+        "bytes": 79400,
+        "sha256": "19646f9cb88f41aa72d6382f5c8ae230b347d1a102e084b5f60b393fe383f927",
+        "CRC": 1977772763,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00016-19646f9cb88f.bin"
+      },
+      {
+        "path": "isolated-real-mongo/5_Start only the disposable loopback Mongo replica set.txt",
+        "bytes": 5745,
+        "sha256": "75395ea41931ddd524a879a0f46d25fa79f3ef5fa40bbd0547651598782e226c",
+        "CRC": 3836386491,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00017-75395ea41931.bin"
+      },
+      {
+        "path": "isolated-real-mongo/6_Verify cycle ownership, canonical child boot, sender barriers and responsiveness.txt",
+        "bytes": 7922,
+        "sha256": "1897461b8e28aae028ee675e476a7b2b739bc6d28a8c78195621eea590fef79e",
+        "CRC": 2083887158,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00018-1897461b8e28.bin"
+      },
+      {
+        "path": "isolated-real-mongo/7_Verify scheduled Salla refresh and preparation preservation.txt",
+        "bytes": 2611,
+        "sha256": "ac082b7289abd082350d6b2b65cd2241da4f583e579eae4e041733968a36ea13",
+        "CRC": 3007645655,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00019-ac082b7289ab.bin"
+      },
+      {
+        "path": "isolated-real-mongo/8_Preserve source-bound evidence.txt",
+        "bytes": 3394,
+        "sha256": "633be98addd0e4050e60f15ace3c2ab9c7ba25973bb8d4b547f248ea7fc92289",
+        "CRC": 1666292512,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00020-633be98addd0.bin"
+      },
+      {
+        "path": "isolated-real-mongo/9_Stop only this disposable Mongo container.txt",
+        "bytes": 1560,
+        "sha256": "3b9f1217e9e6375cb81fe2d86e96c344ad7a7ee9dca834a3ed7effb4a2344d61",
+        "CRC": 3972078894,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00021-3b9f1217e9e6.bin"
+      },
+      {
+        "path": "isolated-real-mongo/17_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "c70c67be9695b26aa902ba20b31f688af665fb6e27a83db59b01cdb15e7b9085",
+        "CRC": 2193962077,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00022-c70c67be9695.bin"
+      },
+      {
+        "path": "isolated-real-mongo/18_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "ef9b76467ae6db2b1220d3a149e5b1167540547aaff64459d1b0f19c045ff243",
+        "CRC": 1915079692,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00023-ef9b76467ae6.bin"
+      },
+      {
+        "path": "isolated-real-mongo/19_Complete job.txt",
+        "bytes": 401,
+        "sha256": "166f14d613010d4cac3d2b870f5dfd2829cd11abe2bf3089a33784709d3c7016",
+        "CRC": 544635706,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757591-attempt-1\\mapped\\00024-166f14d61301.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757596-attempt-1\\original-logs.zip",
+    "bytes": 101018,
+    "sha256": "143cc7fcd976b5d2e030d7270792573e9a7af2a63a936b2b29b5dd4212e83a6e",
+    "members": [
+      {
+        "path": "0_G47 purchase and receiving UI tests and build.txt",
+        "bytes": 86111,
+        "sha256": "bbe24b647f6f226b7eb2a346c39fb4fcb2c399125536c827ec2e70701bc5ad69",
+        "CRC": 3662400049,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00000-bbe24b647f6f.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/system.txt",
+        "bytes": 765,
+        "sha256": "b45afb37154a134dd08703dee9ecce8dc615b602258e17ed2e231eec7adca6ea",
+        "CRC": 1287309087,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00001-b45afb37154a.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/1_Set up job.txt",
+        "bytes": 2187,
+        "sha256": "3f5996ddfffb6cfca962f75b9da998ec6f9abebae2c5f636f22c86f77c7c5301",
+        "CRC": 2121757720,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00002-3f5996ddfffb.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/2_Run actions_checkout@v4.txt",
+        "bytes": 6858,
+        "sha256": "69845c54b493c2a51a61fe71024cd2890aabc481e3182ce6f6de77ae0472ef3b",
+        "CRC": 4102322050,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00003-69845c54b493.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/3_Record exact tested source.txt",
+        "bytes": 430,
+        "sha256": "553cda86cebea93b50c99c99d91de4d95f46c16551e5cbbafcea6f3d47618161",
+        "CRC": 4263448734,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00004-553cda86cebe.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/4_Run actions_setup-node@v4.txt",
+        "bytes": 1383,
+        "sha256": "3cd5185276af9447e0d661ae99a6ec74d81c8b7fbcb07082a583b8d9aa709593",
+        "CRC": 1332871215,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00005-3cd5185276af.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/5_Enable Yarn Classic.txt",
+        "bytes": 384,
+        "sha256": "a313a3a3f989acd6903741efd9ed60fefd600ffa468b8615ef2a8ef94b6b1b66",
+        "CRC": 2328478521,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00006-a313a3a3f989.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/6_Install locked frontend dependencies.txt",
+        "bytes": 9363,
+        "sha256": "af5d3858d9110589d63cae39d80f4a6ca768385553f33ff2ed12bc073f52ed57",
+        "CRC": 1240446253,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00007-af5d3858d911.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/7_Test purchase approval, supplier payment and inventory receiving UI.txt",
+        "bytes": 6264,
+        "sha256": "cb1600bd1dee16f876c7e847e9e99a5b2edf47c084fea0e1ac50b8b24d747949",
+        "CRC": 2463590104,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00008-cb1600bd1dee.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/8_Require executed UI tests with no skips.txt",
+        "bytes": 1054,
+        "sha256": "f16ca8c1accef7e9b358da5ac290bb592cf7b7705de1773bf50a9305abb93147",
+        "CRC": 2800688044,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00009-f16ca8c1acce.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/9_Retain G47 UI test evidence.txt",
+        "bytes": 2101,
+        "sha256": "8bff9f4775e58f1390062fcd5b2b43051b5b784193a7586e510f3b626dbcf158",
+        "CRC": 280820716,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00010-8bff9f4775e5.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/10_Verify the integrated inventory suite UI and read-only grants.txt",
+        "bytes": 5823,
+        "sha256": "f2f2ddddca4c0a3a30c6cb7ce70b58bec68c079015c99656a161b305048b41e1",
+        "CRC": 1836137899,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00011-f2f2ddddca4c.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/11_Build current source through the existing GitHub entry point.txt",
+        "bytes": 47888,
+        "sha256": "f46904b4223c28d673dcc7caea76d4bb0331fec2d6c416451bc0bdb6aeeeb8b1",
+        "CRC": 4125110698,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00012-f46904b4223c.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/21_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "ff7e114677f6c1f37856ff214891df1ac5aa49f10bbeb02e3d6782a88c511495",
+        "CRC": 1088001756,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00013-ff7e114677f6.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/22_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "5ceec2f8593984dda9f144eea17c389139b326fe86427ad914e26a4edd22b16b",
+        "CRC": 1946066428,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00014-5ceec2f85939.bin"
+      },
+      {
+        "path": "G47 purchase and receiving UI tests and build/23_Complete job.txt",
+        "bytes": 399,
+        "sha256": "d81b346b93038afef28bd09f854611b00ddc11b31ab6e041d47952428802764e",
+        "CRC": 2617897190,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00015-d81b346b9303.bin"
+      },
+      {
+        "path": "1_G47 real Mongo purchase, payment, opening and component lifecycle.txt",
+        "bytes": 91457,
+        "sha256": "d817068a7c4d60244dd58dc7cc02039cf8afe2ec514e7817487b82a8f2b0be7b",
+        "CRC": 2146404422,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00016-d817068a7c4d.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/system.txt",
+        "bytes": 761,
+        "sha256": "aef556b841bea5fd71dddb794bc559d2d197dfd9b8f5987f7d1d54792a410f12",
+        "CRC": 569606091,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00017-aef556b841be.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/1_Set up job.txt",
+        "bytes": 2210,
+        "sha256": "4aeb980c72090cfa3f5cb0a8330569e78969e43eeff0ff07449147209b7de5ae",
+        "CRC": 3427676179,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00018-4aeb980c7209.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/2_Run actions_checkout@v4.txt",
+        "bytes": 7152,
+        "sha256": "660a49935b0493ae19b6300787bdf07f28ff9820fb561a3171d8df4dbf338c67",
+        "CRC": 13636063,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00019-660a49935b04.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/3_Record exact tested source.txt",
+        "bytes": 724,
+        "sha256": "f50fb83feb09951ae3a1545bee98ce689b5c4834910c226775f2eecc4527a23a",
+        "CRC": 1487589646,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00020-f50fb83feb09.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/4_Run actions_setup-python@v5.txt",
+        "bytes": 1169,
+        "sha256": "95fef3d0515779888ba17dd999423c879f6559aa0ceba4ce7e88c09de6d0647b",
+        "CRC": 4186235066,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00021-95fef3d05157.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/5_Install focused test dependencies.txt",
+        "bytes": 16459,
+        "sha256": "fa2763c80260aba1a1f29a01bd02f2930363ba1ced9e51fd30840d801499dc55",
+        "CRC": 2200212864,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00022-fa2763c80260.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/6_Start ephemeral loopback-only Mongo fixtures.txt",
+        "bytes": 5310,
+        "sha256": "e18ce2ea3ab3fb85b3691a5fa753f669450ca7d5ddaebbcd20bd0dfe42597699",
+        "CRC": 812154121,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00023-e18ce2ea3ab3.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/7_Verify current Salla products projection and bounded repair.txt",
+        "bytes": 5129,
+        "sha256": "2f80cef80210e4953b9fd8eec6d47a300675899229f0e1206059c34e3eaa8d57",
+        "CRC": 3756207164,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00024-2f80cef80210.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/8_Require Salla projection transactions to execute without skips.txt",
+        "bytes": 3422,
+        "sha256": "084a8061b08cd17750159378631667eaee24f52ed00498a73cf97d2f14df6698",
+        "CRC": 1476663392,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00025-084a8061b08c.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/9_Retain Salla projection and transaction evidence.txt",
+        "bytes": 2993,
+        "sha256": "9675c55168b23681e7fd82e803a3495c07af53ddaff1395b413b8325e7a1cab8",
+        "CRC": 302778077,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00026-9675c55168b2.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/10_Run all G47 acceptance suites with real transactions.txt",
+        "bytes": 5721,
+        "sha256": "7f9110c1b5975c2ef057039636ff106b39b068bbbf8700e9d47f05965b038e11",
+        "CRC": 3081300914,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00027-7f9110c1b597.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/11_Verify native inventory counts and purchase configurations.txt",
+        "bytes": 1900,
+        "sha256": "d4995c25dbadbd9301d16b1d2fa78bc40192ed4c7fa600f7b5ff6bf80b53f4bf",
+        "CRC": 1588607345,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00028-d4995c25dbad.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/12_Verify supplier bundle physical pieces and audited adoption.txt",
+        "bytes": 3683,
+        "sha256": "a6e3a00f5593783d231fc63060af8557187c6bcce662fa1f86703439d56d1726",
+        "CRC": 167819917,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00029-a6e3a00f5593.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/13_Require executed supplier bundle transactions without skips.txt",
+        "bytes": 2089,
+        "sha256": "24aca1ba5ac9eab058691a26810c8f5636f22545c80c19d6eb95c6408e3fb55c",
+        "CRC": 4225410831,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00030-24aca1ba5ac9.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/14_Retain supplier bundle transaction evidence.txt",
+        "bytes": 2953,
+        "sha256": "ba9679a0966103431636193bec428b5cc6c15fd567f4244329bc891666c79ca0",
+        "CRC": 230183095,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00031-ba9679a09661.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/15_Require native inventory transactions and permission tests without skips.txt",
+        "bytes": 2323,
+        "sha256": "3981be45bd33a1d27886cdf05b650d2494ca01c4c1397b4241494bf4174e74d5",
+        "CRC": 598456124,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00032-3981be45bd33.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/16_Retain native inventory transaction evidence.txt",
+        "bytes": 2957,
+        "sha256": "3b1418a0a28fcdf79eacfe49c75338656442dc70d3e319eb0b7e000b4979676c",
+        "CRC": 3884678458,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00033-3b1418a0a28f.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/17_Require executed passing tests with no skips.txt",
+        "bytes": 2953,
+        "sha256": "1ac8bd05ab2cb3cbb6da14b96b77c0fc8c8782236cc4fcce206c8e132ca8de44",
+        "CRC": 2430985601,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00034-1ac8bd05ab2c.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/18_Retain G47 backend test evidence.txt",
+        "bytes": 2937,
+        "sha256": "744232ee2ae74d1c86441af83099ff5c8564e80a0a2657bee6e50a6285bd165b",
+        "CRC": 463244514,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00035-744232ee2ae7.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/19_Run unified bundle cost and historical reporting acceptance.txt",
+        "bytes": 8741,
+        "sha256": "3ac2a91fa432417dbf7657ae30ea9f2aa030af56367a378d349e5ca3fa6aafc7",
+        "CRC": 2242067168,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00036-3ac2a91fa432.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/20_Require executed cost acceptance and real Mongo tests without skips.txt",
+        "bytes": 4151,
+        "sha256": "a47a933d9a7966ce39c05161cb1ecdee0061969a19265006f132d59cfd322046",
+        "CRC": 1133441855,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00037-a47a933d9a79.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/21_Retain unified order cost test evidence.txt",
+        "bytes": 2951,
+        "sha256": "8993e7dcbb9d320866932daae49c56a691fe490365acb08c2c8e86faf4ca4670",
+        "CRC": 3267764473,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00038-8993e7dcbb9d.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/22_Remove only this job's ephemeral Mongo fixtures.txt",
+        "bytes": 1185,
+        "sha256": "d4b35d316abdc4d89d42a58d9090981ada9b8b53a64bff8e0602e5799a778783",
+        "CRC": 1489375700,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00039-d4b35d316abd.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/43_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "a9a08bb5afa8111b7ea52b2a5551ad1df48c048608b1d2f85ed35083884e5140",
+        "CRC": 1620932872,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00040-a9a08bb5afa8.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/44_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "65f7040c6399f009a4d00c7c2bb303ac81942cd60f809caaca1f9ef214f331fa",
+        "CRC": 4271306687,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00041-65f7040c6399.bin"
+      },
+      {
+        "path": "G47 real Mongo purchase, payment, opening and component lifecycle/45_Complete job.txt",
+        "bytes": 401,
+        "sha256": "f0a56bbc22807c75de2670107e246e0923fbddcf09486207d7bc3b230676ca4a",
+        "CRC": 1324882616,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757596-attempt-1\\mapped\\00042-f0a56bbc2280.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757601-attempt-1\\original-logs.zip",
+    "bytes": 38886,
+    "sha256": "ce8c7e4b65a7b5aad22ca8a3197bee8705e57b0512e5a496fe43ac3a3db8e09c",
+    "members": [
+      {
+        "path": "0_backend.txt",
+        "bytes": 41851,
+        "sha256": "f2a1c25cd044a3169e6380a9ea22e6a9da37588d2180a523d2a2aa816b14a131",
+        "CRC": 2065941279,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00000-f2a1c25cd044.bin"
+      },
+      {
+        "path": "backend/system.txt",
+        "bytes": 749,
+        "sha256": "9cb5e25c3de656fa548dcc2afb035ddc98ce47cb0e118dfa02862ba8670c8d49",
+        "CRC": 1210316316,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00001-9cb5e25c3de6.bin"
+      },
+      {
+        "path": "backend/1_Set up job.txt",
+        "bytes": 2027,
+        "sha256": "d44f170163a8f8a968c84a76938a91c89eef5cfa7e44749cfc460e1508c69afd",
+        "CRC": 3234340522,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00002-d44f170163a8.bin"
+      },
+      {
+        "path": "backend/2_Run actions_checkout@v4.txt",
+        "bytes": 7057,
+        "sha256": "f6b9faaf16668df699f888b2b88c2d6a603510695ee4c8b1e2afbaf191bead46",
+        "CRC": 3004723174,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00003-f6b9faaf1666.bin"
+      },
+      {
+        "path": "backend/3_Run actions_setup-python@v5.txt",
+        "bytes": 1110,
+        "sha256": "1e55b53851dfd97f0da896907f79ffa6aea3525a561f90844c00a73b1cdc9e27",
+        "CRC": 2675830293,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00004-1e55b53851df.bin"
+      },
+      {
+        "path": "backend/4_Install isolated test dependencies.txt",
+        "bytes": 21337,
+        "sha256": "53a7c9ebeaff39c2f230caa2ef70150ba7a5307f3e4a6bae3055d79174691dd9",
+        "CRC": 4045706770,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00005-53a7c9ebeaff.bin"
+      },
+      {
+        "path": "backend/5_Verify Snapchat MCP, native financial gates and retry safety.txt",
+        "bytes": 6484,
+        "sha256": "f5ad236015ac5a4d9a7656c40b3b3717d372e071920501d55a7a4251c01e07c1",
+        "CRC": 4076800447,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00006-f5ad236015ac.bin"
+      },
+      {
+        "path": "backend/6_Run python scripts_verify_mezan_mcp_snapchat.py --help.txt",
+        "bytes": 1471,
+        "sha256": "6679648e9a2eedd9b7d9f22c45763684245022ca853029b620ce9de16a2e2196",
+        "CRC": 1638985558,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00007-6679648e9a2e.bin"
+      },
+      {
+        "path": "backend/11_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "b242fba5f35ddbf4d1f105cdd4712c8877ee8d336723e136568cb7f1bc49697d",
+        "CRC": 2075618320,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00008-b242fba5f35d.bin"
+      },
+      {
+        "path": "backend/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "9d5f7ca965e54c7fcba20ea82af728600dfd9d2e85544ad58eff59f4086e09e2",
+        "CRC": 3920241276,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00009-9d5f7ca965e5.bin"
+      },
+      {
+        "path": "backend/13_Complete job.txt",
+        "bytes": 373,
+        "sha256": "dc6835a8defeaaf363fe1d3f9777ebad3dce7f91027058b2a84307c540602add",
+        "CRC": 1752016353,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00010-dc6835a8defe.bin"
+      },
+      {
+        "path": "1_frontend.txt",
+        "bytes": 26940,
+        "sha256": "0b834a90d532ffd7d37bec4f09f32d543ef43353a5e11ad76c97a3ba4048bf68",
+        "CRC": 1577773125,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00011-0b834a90d532.bin"
+      },
+      {
+        "path": "frontend/system.txt",
+        "bytes": 750,
+        "sha256": "4db5af79d0768a3b2696e1fbb24e278ab1247a5863eaa7f78edcab1fc336172e",
+        "CRC": 3990323170,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00012-4db5af79d076.bin"
+      },
+      {
+        "path": "frontend/1_Set up job.txt",
+        "bytes": 2019,
+        "sha256": "8b800ca2ec234c9437f6fab6b2d9a8bf241c3da6a1df360d91e940f796ec36b3",
+        "CRC": 3159762450,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00013-8b800ca2ec23.bin"
+      },
+      {
+        "path": "frontend/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "7bd8ea65b5663f5dc3f4d1f35df8a629635bae04c28bd9e8ebf950d68a5f705d",
+        "CRC": 2265294229,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00014-7bd8ea65b566.bin"
+      },
+      {
+        "path": "frontend/3_Run actions_setup-node@v4.txt",
+        "bytes": 2877,
+        "sha256": "de4e669d7f9f0a5aaa7f36e1e10fe7e9e1b5f22c06f1f5b8065d31ea1f47e3fb",
+        "CRC": 3725892399,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00015-de4e669d7f9f.bin"
+      },
+      {
+        "path": "frontend/4_Run corepack enable && corepack prepare yarn@1.22.22 --activate.txt",
+        "bytes": 384,
+        "sha256": "ba7badb10b68c2ad0bb2e1094670db2b9d6530eaa42f2c03f6fc4a5f96cb68fe",
+        "CRC": 3335711766,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00016-ba7badb10b68.bin"
+      },
+      {
+        "path": "frontend/5_Run yarn install --frozen-lockfile --non-interactive.txt",
+        "bytes": 9363,
+        "sha256": "c05a77889fcd655d52ef3e2bbb3436a2811cefc5f409c9723b4295dc6864482f",
+        "CRC": 2717142480,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00017-c05a77889fcd.bin"
+      },
+      {
+        "path": "frontend/6_Verify owner workflows without provider writes.txt",
+        "bytes": 2935,
+        "sha256": "604eded91a7d74a999c9adcc059964b1ca4b74054c68f347da4bed03cf8d0f85",
+        "CRC": 1595192234,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00018-604eded91a7d.bin"
+      },
+      {
+        "path": "frontend/11_Post Run actions_setup-node@v4.txt",
+        "bytes": 482,
+        "sha256": "229987afa8f405fb2e61421dd5490d27fb02383de26efa550181ee884a616a7f",
+        "CRC": 362243246,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00019-229987afa8f4.bin"
+      },
+      {
+        "path": "frontend/12_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "b28c8787383e583ddacf85d947b03e40ce3f251396a6952bf862ae527d78f1d9",
+        "CRC": 4200081948,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00020-b28c8787383e.bin"
+      },
+      {
+        "path": "frontend/13_Complete job.txt",
+        "bytes": 371,
+        "sha256": "734db427516b0eae42671d42fb76e0b1f8cfef3f2317d49c12c531819d60dd69",
+        "CRC": 2171238982,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757601-attempt-1\\mapped\\00021-734db427516b.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757607-attempt-1\\original-logs.zip",
+    "bytes": 25969,
+    "sha256": "1728c27041364b261bd411909a8775ef9ff0d905b6517f9aca47b92d137e911d",
+    "members": [
+      {
+        "path": "0_real-mongo-tracking.txt",
+        "bytes": 44369,
+        "sha256": "1f685f0a9d59c59dd53addd5352909347c917ca6bc1753c0704d502862b394c8",
+        "CRC": 3539936754,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00000-1f685f0a9d59.bin"
+      },
+      {
+        "path": "real-mongo-tracking/system.txt",
+        "bytes": 759,
+        "sha256": "c9cfe299b56b4e8c5424bb42e38a5a0f16d660c6e40ce34c8a9039997f565d64",
+        "CRC": 67612471,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00001-c9cfe299b56b.bin"
+      },
+      {
+        "path": "real-mongo-tracking/1_Set up job.txt",
+        "bytes": 2032,
+        "sha256": "2d952ee91c1c7740bf7e3050b7e475a7d789086a4e4a050cea1c8937a594a740",
+        "CRC": 3362491427,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00002-2d952ee91c1c.bin"
+      },
+      {
+        "path": "real-mongo-tracking/2_Run actions_checkout@v4.txt",
+        "bytes": 7160,
+        "sha256": "9f9d3a11fda6c3c7036ca6dccb8d69e10a5c9e9d883f8d1e64b8f8083fbab0eb",
+        "CRC": 3255294330,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00003-9f9d3a11fda6.bin"
+      },
+      {
+        "path": "real-mongo-tracking/3_Record tested source.txt",
+        "bytes": 594,
+        "sha256": "ec6f61d6fda5de1771ecc880bac08806018363fa0803a909a658055288d76b85",
+        "CRC": 755493728,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00004-ec6f61d6fda5.bin"
+      },
+      {
+        "path": "real-mongo-tracking/4_Run actions_setup-python@v5.txt",
+        "bytes": 1177,
+        "sha256": "19b307455b9173c4c8e36074636c146ad80f8fd7e67f0ee0224394af5e1f3381",
+        "CRC": 3448176223,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00005-19b307455b91.bin"
+      },
+      {
+        "path": "real-mongo-tracking/5_Install focused dependencies.txt",
+        "bytes": 17017,
+        "sha256": "ababe5cf433214c0453a99ce57969d4a6c67cd23f3982d4b646515e9bd03c10a",
+        "CRC": 2693728059,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00006-ababe5cf4332.bin"
+      },
+      {
+        "path": "real-mongo-tracking/6_Start isolated Mongo.txt",
+        "bytes": 4866,
+        "sha256": "c3e244ee4b7dbc234b6786f2aafbfd6116b46f0cf54af218f59361bd045b3b29",
+        "CRC": 629869534,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00007-c3e244ee4b7d.bin"
+      },
+      {
+        "path": "real-mongo-tracking/7_Verify real route and permission regressions.txt",
+        "bytes": 4939,
+        "sha256": "dd34db1d07d2028252728410b9ec1c309643ad0a03d5a5a03c0fe6549435c4ba",
+        "CRC": 1148680980,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00008-dd34db1d07d2.bin"
+      },
+      {
+        "path": "real-mongo-tracking/8_Require real tracking tests without skips.txt",
+        "bytes": 3088,
+        "sha256": "775a3e58a6df39aa5347c0bb3385262f9afcead0e5d7e3e6477fc7d3ca222af5",
+        "CRC": 4122959465,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00009-775a3e58a6df.bin"
+      },
+      {
+        "path": "real-mongo-tracking/9_Stop isolated Mongo.txt",
+        "bytes": 1140,
+        "sha256": "b4a18422677bfffd375520604c15254961a04bab1138a5662271e471d192360a",
+        "CRC": 3562699364,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00010-b4a18422677b.bin"
+      },
+      {
+        "path": "real-mongo-tracking/17_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "fa087b87bf0b237555e2bee79ebc05b40eba8e7c739bd05163f5885f50d39591",
+        "CRC": 2844834463,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00011-fa087b87bf0b.bin"
+      },
+      {
+        "path": "real-mongo-tracking/18_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "e2612a8e6c615da0c71904a34078ced5619d4116f47e76354419051aeacc76b1",
+        "CRC": 3975404115,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00012-e2612a8e6c61.bin"
+      },
+      {
+        "path": "real-mongo-tracking/19_Complete job.txt",
+        "bytes": 373,
+        "sha256": "fec60719f079c2a08747d0302806a34d26b88b4c1002c1f091cb1eee5fad1c25",
+        "CRC": 2311468803,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757607-attempt-1\\mapped\\00013-fec60719f079.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  },
+  {
+    "raw_zip": "payloads\\20261227T233632302760Z\\run-52187757705-attempt-1\\original-logs.zip",
+    "bytes": 1479717,
+    "sha256": "b8a6a012d3408ab4c23d9f833c7ff5acc2391206d524b2b78ce77e1bc222df95",
+    "members": [
+      {
+        "path": "0_native-workspace-contract.txt",
+        "bytes": 75490,
+        "sha256": "cc1a764f4319b09cfa095cf763d954d92850cb22d7b7cf621a414d134e19b569",
+        "CRC": 1507701297,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00000-cc1a764f4319.bin"
+      },
+      {
+        "path": "native-workspace-contract/system.txt",
+        "bytes": 770,
+        "sha256": "f35c1255512da7fd0920861b377744e6c81cc5074856f48d853b10323c895e45",
+        "CRC": 799455329,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00001-f35c1255512d.bin"
+      },
+      {
+        "path": "native-workspace-contract/1_Set up job.txt",
+        "bytes": 2036,
+        "sha256": "1781e4065e92dd02e7e7fb35f131c9db7a3ef7330643de10027f32b55b161ddd",
+        "CRC": 2183834657,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00002-1781e4065e92.bin"
+      },
+      {
+        "path": "native-workspace-contract/2_Run actions_checkout@v4.txt",
+        "bytes": 6822,
+        "sha256": "b4641373c8042666e7a035b3dccb7b155946f7565776303e1e6069def223a8bd",
+        "CRC": 1654416712,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00003-b4641373c804.bin"
+      },
+      {
+        "path": "native-workspace-contract/3_Run actions_setup-node@v4.txt",
+        "bytes": 1383,
+        "sha256": "ad808d1d64a852630021336be13f412719998d2ca3703faf7ea7d3c7aa10f3fc",
+        "CRC": 3750535095,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00004-ad808d1d64a8.bin"
+      },
+      {
+        "path": "native-workspace-contract/4_Enable Yarn Classic.txt",
+        "bytes": 384,
+        "sha256": "1392d7ea4b0441bd84648e841d7fa1536cf722e260483ed310d0da4ea9475e27",
+        "CRC": 702051556,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00005-1392d7ea4b04.bin"
+      },
+      {
+        "path": "native-workspace-contract/5_Install frozen dependencies.txt",
+        "bytes": 9363,
+        "sha256": "c2fa647ae8dda4971ba92de3b055a905c8c83eae8117fe3c0f1464357c866004",
+        "CRC": 1168195512,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00006-c2fa647ae8dd.bin"
+      },
+      {
+        "path": "native-workspace-contract/6_Test hierarchy navigation and conversion semantics.txt",
+        "bytes": 5295,
+        "sha256": "884d3cdef33992d8255462993b6bed09f2fd793f29277595c45f9092218b784c",
+        "CRC": 1512386436,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00007-884d3cdef339.bin"
+      },
+      {
+        "path": "native-workspace-contract/7_Build source under review.txt",
+        "bytes": 47847,
+        "sha256": "57359b822780c9ed4337bb26d53969edd4e24bda26e846d2b1997077ebe5b280",
+        "CRC": 1789749753,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00008-57359b822780.bin"
+      },
+      {
+        "path": "native-workspace-contract/13_Post Run actions_setup-node@v4.txt",
+        "bytes": 305,
+        "sha256": "d9ddf8b7482452f5c7605286279468a655c6d0dbd236a8a4054c0d4358b0aacb",
+        "CRC": 2605017320,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00009-d9ddf8b74824.bin"
+      },
+      {
+        "path": "native-workspace-contract/14_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "b27d9f90493a03d82f3982e88e702de7d13106f793a5d93144656bb418623e71",
+        "CRC": 2664881821,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00010-b27d9f90493a.bin"
+      },
+      {
+        "path": "native-workspace-contract/15_Complete job.txt",
+        "bytes": 371,
+        "sha256": "03d549bee98e38a0c779b0429e05fe0057a5d45b4d861305f5fc68ddb841fcaf",
+        "CRC": 3872720874,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00011-03d549bee98e.bin"
+      },
+      {
+        "path": "1_native-reporting-contract.txt",
+        "bytes": 11187316,
+        "sha256": "f8368046c54583002ac7c06db4cb8cfa0390ad3acd3faa76709cb1bcc853e76e",
+        "CRC": 2114725421,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00012-f8368046c545.bin"
+      },
+      {
+        "path": "native-reporting-contract/system.txt",
+        "bytes": 770,
+        "sha256": "c0110e3120b28020f4aef2b041bc00951879a88c6f37eb6e69d65aeb92f07a6f",
+        "CRC": 3337648863,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00013-c0110e3120b2.bin"
+      },
+      {
+        "path": "native-reporting-contract/1_Set up job.txt",
+        "bytes": 2040,
+        "sha256": "0d7f04c6f88cb7ddd5e8f452e249322f3f72c3b148ef2a55c1397fa2d0611398",
+        "CRC": 2622771045,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00014-0d7f04c6f88c.bin"
+      },
+      {
+        "path": "native-reporting-contract/2_Initialize containers.txt",
+        "bytes": 6211,
+        "sha256": "508a6f11712143de4913f58cfa23c9554beb92dbd9f3709c8ccf66ec768789c5",
+        "CRC": 1514994751,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00015-508a6f117121.bin"
+      },
+      {
+        "path": "native-reporting-contract/3_Run actions_checkout@v4.txt",
+        "bytes": 7132,
+        "sha256": "8ee103e3bf13c455f973dcf0f88f187a47550a1b24c2b706127f501db9233227",
+        "CRC": 228445231,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00016-8ee103e3bf13.bin"
+      },
+      {
+        "path": "native-reporting-contract/4_Run actions_setup-python@v5.txt",
+        "bytes": 1185,
+        "sha256": "70a502cf96219a8731d136f470501b9cfe6aca228164eeac04ae57c7f94e1989",
+        "CRC": 3999509602,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00017-70a502cf9621.bin"
+      },
+      {
+        "path": "native-reporting-contract/5_Install focused dependencies.txt",
+        "bytes": 1479,
+        "sha256": "494ea089a8819f3bc50efc6c8b3e5e4ca69971e57ec252d0cf2541b40e139dba",
+        "CRC": 2222166999,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00018-494ea089a881.bin"
+      },
+      {
+        "path": "native-reporting-contract/6_Test native snapshots and provider boundaries.txt",
+        "bytes": 8209,
+        "sha256": "9ce00ea590b83f1a4adfbe085a68063e6b4241919a1d33da0a5c52b3fef9d3ab",
+        "CRC": 3194887640,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00019-9ce00ea590b8.bin"
+      },
+      {
+        "path": "native-reporting-contract/7_Enforce native source isolation.txt",
+        "bytes": 1353,
+        "sha256": "f6dae3bc7f4e6690f41fa021d4ed1ab29b841543de7d0d2e396d05241798cf82",
+        "CRC": 134217386,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00020-f6dae3bc7f4e.bin"
+      },
+      {
+        "path": "native-reporting-contract/12_Post Run actions_setup-python@v5.txt",
+        "bytes": 305,
+        "sha256": "8fad9827c651dfe5681e92892886f16b063bc1476367182fbf9e8d117f3d2e5e",
+        "CRC": 1362168252,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00021-8fad9827c651.bin"
+      },
+      {
+        "path": "native-reporting-contract/13_Post Run actions_checkout@v4.txt",
+        "bytes": 1711,
+        "sha256": "79c12c33f2000b78d3acfef22cd58b8d9a4e0d09e385b208149d33f59ee48033",
+        "CRC": 1351029319,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00022-79c12c33f200.bin"
+      },
+      {
+        "path": "native-reporting-contract/14_Stop containers.txt",
+        "bytes": 11157348,
+        "sha256": "867c4d03c6c0db2da114b5478cfaaae77ce2bdb736211e0acd5b4a2677a18826",
+        "CRC": 2653868044,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00023-867c4d03c6c0.bin"
+      },
+      {
+        "path": "native-reporting-contract/15_Complete job.txt",
+        "bytes": 373,
+        "sha256": "017309c0f2ce95b7777f74b41b6bec5c61a9573888fefc0f35c53dd0e67898bb",
+        "CRC": 3717928531,
+        "ZIP_mode": "0o0",
+        "local_file": "flat-run-logs\\run-52187757705-attempt-1\\mapped\\00024-017309c0f2ce.bin"
+      }
+    ],
+    "CRC_all_valid": true,
+    "no_redownload": true
+  }
+]

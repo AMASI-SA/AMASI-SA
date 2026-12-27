@@ -1,0 +1,10 @@
+{
+  "first_offline_report": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\audits\\20261227T233632302760Z\\REPORT.json",
+  "first_report_sha256": "5cc03886f3e4de72d5c01224b7f3ddacabdf46fd0e7340ff4eeb2aaa66043ee6",
+  "checker_prefix_error": "First offline parser required ##[command]; actual original log uses [command], followed by exact full B at line3345 for each Host. Both first UNPROVEN results retained.",
+  "corrected_parser": "Accept actual [command] token for either prefix. No source or CI changed.",
+  "Windows_archive_extraction_limitation": "Three original run log ZIPs had long member names exceeding Windows materialization path limits. Raw ZIP bytes and receipts retained. Reindex same bytes offline into short mapped names; do not redownload or change OS settings.",
+  "original_CI_or_build_failure": false,
+  "second_offline_assumption": "Tar has2 NON_PUBLIC_BUILD_FILES (_headers,_headers.json), intentionally excluded from public artifact records by original reader line20. Both are verified against full frontend_source public/ bytes, not ignored or waived.",
+  "offline_reindex_first_import_error": "First stdin helper call omitted its own task path from sys.path; preserved tool error. Corrected only own helper search path; no source import."
+}

@@ -23,7 +23,10 @@ def zip_members(path, destination):
             if item.is_dir():
                 continue
             data = archive.read(item)
-            target = destination.joinpath(*rel.parts)
+            # Preserve the exact original name in the manifest; materialize
+            # through a short numbered map, avoiding Windows MAX_PATH without
+            # changing system settings or altering original archive bytes.
+            target = destination / "mapped" / (f"{len(rows):05d}-" + sha(data)[:12] + ".bin")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
             rows.append({"path": item.filename, "bytes": len(data), "sha256": sha(data), "CRC": item.CRC,
@@ -40,7 +43,7 @@ def main():
     a = Acquisition(ROOT / "payloads")
     save(a.path / "INPUT-SNAPSHOT.json", {"path": str(snapshot_path), "sha256": sha(snapshot_path.read_bytes()), "pin": pin})
     jobs, artifacts, run_archives, errors = [], [], [], []
-    for selected in snapshot["selected_release_workflows"]:
+    for selected in snapshot.get("selected_workflows", snapshot["selected_release_workflows"]):
         run = selected["run"]
         for attempt in selected["attempts"]:
             number = attempt["number"]

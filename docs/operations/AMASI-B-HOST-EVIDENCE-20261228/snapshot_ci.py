@@ -3,6 +3,7 @@
 Requires root's PIN.json. Never dispatches, reruns, cancels, builds or calls apps.
 """
 from pathlib import Path
+import argparse
 import datetime
 import hashlib
 import json
@@ -102,6 +103,9 @@ class Acquisition:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all-workflows", action="store_true")
+    args = parser.parse_args()
     contract, pin = inputs()
     a = Acquisition(ROOT / "snapshots")
     pr = a.api(f"repos/{REPO}/pulls/{pin['PR']}", "pr.json")
@@ -112,7 +116,8 @@ def main():
     for run in runs:
         if run["head_sha"] != pin["B"] or run["repository"]["full_name"] != REPO:
             raise ValueError("Workflow source identity mismatch")
-        if run.get("path", "").split("@", 1)[0] != contract["workflow_path"]:
+        is_release = run.get("path", "").split("@", 1)[0] == contract["workflow_path"]
+        if not is_release and not args.all_workflows:
             continue
         attempts = []
         for number in range(1, run["run_attempt"] + 1):
@@ -124,16 +129,19 @@ def main():
         artifacts = a.pages(f"repos/{REPO}/actions/runs/{run['id']}/artifacts", "artifacts", f"run-{run['id']}-artifacts")
         if any(item.get("workflow_run", {}).get("head_sha") != pin["B"] for item in artifacts):
             raise ValueError("Artifact source identity missing/different; retain API evidence")
-        selected.append({"run": run, "attempts": attempts, "artifacts": artifacts})
+        selected.append({"run": run, "attempts": attempts, "artifacts": artifacts, "release_workflow": is_release})
     result = {"captured_utc": utc(), "contract": contract, "pin": pin, "PR": pr,
-              "all_exact_B_runs": runs, "selected_release_workflows": selected,
+              "all_exact_B_runs": runs, "selected_workflows": selected,
+              "selected_release_workflows": [r for r in selected if r["release_workflow"]],
+              "detail_selection": "ALL_EXACT_B_WORKFLOWS" if args.all_workflows else "RELEASE_WORKFLOW_ONLY_PROGRESS",
               "no_rerun_or_source_mutation": True,
               "acceptance": "PENDING_RAW_PAYLOAD_AND_CHECKOUT_AUDIT_NOT_SUCCESS_SUMMARY",
               "snapshot_directory": str(a.path)}
     save(a.path / "SNAPSHOT.json", result)
     save(ROOT / "LATEST-SNAPSHOT.json", {"path": str(a.path / "SNAPSHOT.json"), "B": pin["B"], "captured_utc": result["captured_utc"]})
     print(json.dumps({"snapshot": str(a.path), "B": pin["B"], "all_runs": len(runs),
-                      "release_runs": len(selected), "run_attempts": [r["run"]["run_attempt"] for r in selected],
+                      "detail_workflows": len(selected), "release_runs": sum(r["release_workflow"] for r in selected),
+                      "run_attempts": [r["run"]["run_attempt"] for r in selected],
                       "host_jobs": [{"id": j["id"], "name": j["name"], "status": j["status"], "conclusion": j["conclusion"]}
                                     for r in selected for at in r["attempts"] for j in at["jobs"]
                                     if "clean-clone adapter rehearsal" in j["name"]]}))

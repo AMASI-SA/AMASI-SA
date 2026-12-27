@@ -1,0 +1,507 @@
+{
+  "Host20_Host24_generated_file_content_and_mode_records_equal": true,
+  "JUnit_files": 8,
+  "acquisition_errors": [
+    {
+      "error": "[Errno 2] No such file or directory: 'D:\\\\CodexTaskEvidence\\\\AMASI\\\\B_HOST_EVIDENCE_20261228\\\\r11_port_after_guard\\\\payloads\\\\20261227T233632302760Z\\\\run-52187757452-attempt-1\\\\original-logs-members\\\\Fail-closed settings and multi-account scope guard\\\\3_Reject changes outside the approved settings and multi-account surfaces.txt'",
+      "scope": "run-52187757452-attempt-1/original-logs.zip"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: 'D:\\\\CodexTaskEvidence\\\\AMASI\\\\B_HOST_EVIDENCE_20261228\\\\r11_port_after_guard\\\\payloads\\\\20261227T233632302760Z\\\\run-52187757505-attempt-1\\\\original-logs-members\\\\Emergent Host Node 24.19.0 clean-clone adapter rehearsal\\\\6_Enable the runtime-observed Host Yarn version.txt'",
+      "scope": "run-52187757505-attempt-1/original-logs.zip"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: 'D:\\\\CodexTaskEvidence\\\\AMASI\\\\B_HOST_EVIDENCE_20261228\\\\r11_port_after_guard\\\\payloads\\\\20261227T233632302760Z\\\\run-52187757596-attempt-1\\\\original-logs-members\\\\G47 purchase and receiving UI tests and build\\\\7_Test purchase approval, supplier payment and inventory receiving UI.txt'",
+      "scope": "run-52187757596-attempt-1/original-logs.zip"
+    }
+  ],
+  "all_B_workflow_states_at_snapshot": [
+    {
+      "attempt": 1,
+      "conclusion": "skipped",
+      "id": 52187757472,
+      "name": "TikTok Creator Release Candidate",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757452,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757470,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757502,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757588,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757563,
+      "name": "WhatsApp product commercial facts offline",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": null,
+      "id": 52187757482,
+      "name": "Review Completion Resumable",
+      "status": "in_progress"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757560,
+      "name": "Google credential refresh CAS",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757591,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": null,
+      "id": 52187757461,
+      "name": "AMASI AI management contracts",
+      "status": "in_progress"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757463,
+      "name": "Mezan MCP Gateway security tests",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": null,
+      "id": 52187757559,
+      "name": "Operational Balance Web",
+      "status": "in_progress"
+    },
+    {
+      "attempt": 1,
+      "conclusion": null,
+      "id": 52187757605,
+      "name": "CodeQL",
+      "status": "in_progress"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757705,
+      "name": "Production TikTok Native Hierarchy",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": null,
+      "id": 52187757474,
+      "name": "Operational Stock Eligibility",
+      "status": "in_progress"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757527,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757513,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757601,
+      "name": "Snapchat MCP native management",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757607,
+      "name": "Mobile Order Tracking",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": null,
+      "id": 52187757505,
+      "name": "Mezan Release Readiness",
+      "status": "in_progress"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757521,
+      "name": "Security Gate",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": 52187757596,
+      "name": "G47 Focused Integration",
+      "status": "completed"
+    }
+  ],
+  "hosts": [
+    {
+      "HTTP_proof": "Original executed inline assertion script + step success + retained runtime log; no raw response/header trace was retained by this workflow",
+      "actual_build_environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.nEQcIq1sCY/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.nEQcIq1sCY/repo/frontend",
+        "git_directory_present": false,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v20.20.2",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.nEQcIq1sCY/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.nEQcIq1sCY/repo/frontend"
+      },
+      "actual_checkouts": [
+        {
+          "actual_checkout": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+          "command_line": 3344,
+          "literal_B": true,
+          "value_line": 3345
+        }
+      ],
+      "deployment_acceptance": false,
+      "environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.nEQcIq1sCY/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.nEQcIq1sCY/repo/frontend",
+        "git_directory_present": true,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v20.20.2",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.nEQcIq1sCY/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.nEQcIq1sCY/repo/frontend"
+      },
+      "evidence_artifact": 18007631166,
+      "generated_artifact": 18007057550,
+      "generated_file_records_fingerprint": "929ef52ba9ad2c59a7962b3568c02155d2e3bb6a47f768256624abb3081acd28",
+      "host_node": "20.20.2",
+      "job_candidates": [
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 161382754529,
+          "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+          "run": 52187757505,
+          "status": "completed"
+        }
+      ],
+      "job_id": 161382754529,
+      "notes": [],
+      "original_HTTP_step": {
+        "completed_at": "2026-12-27T23:33:54Z",
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "started_at": "2026-12-27T23:33:53Z",
+        "status": "completed"
+      },
+      "package": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616784,
+            "path": "release_identity.json",
+            "sha256": "aa987e3ad488ed17334b355817001a82e5428b22492fc93e5d4e41b5eced74fb"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "b31aac6f67c66b9eb45290742ea1a5708460046452e267641b6e074ea76eb03a",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "eba46311f35bb828c07614de8bd9cd408a5c7bcffa2291aae7f3d9c1cde18f1d",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "349b53c4f048229fa384bfd821200395e68d2ac5d37108bdf8320255fbc2eb0b"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "37cc55f85d81187f84d57d5c250c1d9792d44cef47310a98ad015e8889e2d08c",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+        "schema_version": 1,
+        "source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+      },
+      "package_limit": "Original package verifier proof includes counts/digests/required records; generated tar is not a full isolated Backend/Frontend package dump",
+      "per_command_exits": "Enclosing original unmasked step success and original subprocess behavior; no invented separately logged exit values",
+      "raw_job_log": {
+        "bytes": 1155000,
+        "path": "payloads\\20261227T233632302760Z\\jobs\\161382754529.log",
+        "sha256": "4e31cbf0d5703f3a40a771888f98ab89bf2eee43096f2b30e61de0b9c7b15eba"
+      },
+      "run_id": 52187757505,
+      "runtime_log": {
+        "bytes": 517,
+        "path": "payloads\\20261227T233632302760Z\\artifacts\\18007631166\\members\\mezan-governed-runtime.log",
+        "sha256": "ab69385dd0e6b121131655e9e35b862e47e477b60eb9e87346600af70483d153"
+      },
+      "upload_artifact_ids_observed": [
+        18007057550,
+        18007631166
+      ],
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    },
+    {
+      "HTTP_proof": "Original executed inline assertion script + step success + retained runtime log; no raw response/header trace was retained by this workflow",
+      "actual_build_environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.PMToWmHd6E/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.PMToWmHd6E/repo/frontend",
+        "git_directory_present": false,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v24.19.0",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.PMToWmHd6E/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.PMToWmHd6E/repo/frontend"
+      },
+      "actual_checkouts": [
+        {
+          "actual_checkout": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+          "command_line": 3344,
+          "literal_B": true,
+          "value_line": 3345
+        }
+      ],
+      "deployment_acceptance": false,
+      "environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.PMToWmHd6E/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.PMToWmHd6E/repo/frontend",
+        "git_directory_present": true,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v24.19.0",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.PMToWmHd6E/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.PMToWmHd6E/repo/frontend"
+      },
+      "evidence_artifact": 18007107831,
+      "generated_artifact": 18006309362,
+      "generated_file_records_fingerprint": "929ef52ba9ad2c59a7962b3568c02155d2e3bb6a47f768256624abb3081acd28",
+      "host_node": "24.19.0",
+      "job_candidates": [
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 161382754558,
+          "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+          "run": 52187757505,
+          "status": "completed"
+        }
+      ],
+      "job_id": 161382754558,
+      "notes": [],
+      "original_HTTP_step": {
+        "completed_at": "2026-12-27T23:34:08Z",
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "started_at": "2026-12-27T23:34:07Z",
+        "status": "completed"
+      },
+      "package": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616784,
+            "path": "release_identity.json",
+            "sha256": "aa987e3ad488ed17334b355817001a82e5428b22492fc93e5d4e41b5eced74fb"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "b31aac6f67c66b9eb45290742ea1a5708460046452e267641b6e074ea76eb03a",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "eba46311f35bb828c07614de8bd9cd408a5c7bcffa2291aae7f3d9c1cde18f1d",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "349b53c4f048229fa384bfd821200395e68d2ac5d37108bdf8320255fbc2eb0b"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "37cc55f85d81187f84d57d5c250c1d9792d44cef47310a98ad015e8889e2d08c",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+        "schema_version": 1,
+        "source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+      },
+      "package_limit": "Original package verifier proof includes counts/digests/required records; generated tar is not a full isolated Backend/Frontend package dump",
+      "per_command_exits": "Enclosing original unmasked step success and original subprocess behavior; no invented separately logged exit values",
+      "raw_job_log": {
+        "bytes": 1155353,
+        "path": "payloads\\20261227T233632302760Z\\jobs\\161382754558.log",
+        "sha256": "026f625253f6e4e93890d218c6071a662efdfeace6f2e3e10bd1f29ea90cc3a1"
+      },
+      "run_id": 52187757505,
+      "runtime_log": {
+        "bytes": 522,
+        "path": "payloads\\20261227T233632302760Z\\artifacts\\18007107831\\members\\mezan-governed-runtime.log",
+        "sha256": "bdf3ed2278831f367385e8bc4876252f3c0e01889fd3bc7d73f6e9c42267d497"
+      },
+      "upload_artifact_ids_observed": [
+        18006309362,
+        18007107831
+      ],
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    }
+  ],
+  "no_new_build_tests_adapter_CI_rerun_Cloud_or_business_calls": true,
+  "outer_ZIP_and_tar_hashes_need_not_equal_between_Hosts": true,
+  "payloads": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\payloads\\20261227T233632302760Z\\PAYLOADS.json",
+  "pin": {
+    "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "PR": 2605,
+    "branch": "codex/amasi-ai-financial-view-qoyod82-release-20261228",
+    "root_authorization": "Original B CI collection only; no rerun/build/Cloud/live business/lease/merge/publish",
+    "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "tree": "6a14caaa447d7b1669381f73a323394612399129"
+  },
+  "snapshot_detail_selection": "ALL_EXACT_B_WORKFLOWS",
+  "source_binding": {
+    "A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "CI_checkout_is_separate_raw_log_proof_still_required": true,
+    "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+    "all_other_source_blobs_materialized": false,
+    "backend_manifest_files": 1756,
+    "critical_files": 6,
+    "git_metadata_and_required_blobs_independently_fetched": true,
+    "intent_bytes": 1788847,
+    "intent_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "no_alternates_or_old_cache": true,
+    "no_code_or_adapter_execution": true,
+    "path": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\git-binding\\20261227T232728227763Z",
+    "pin": {
+      "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "PR": 2605,
+      "branch": "codex/amasi-ai-financial-view-qoyod82-release-20261228",
+      "root_authorization": "Original B CI collection only; no rerun/build/Cloud/live business/lease/merge/publish",
+      "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "tree": "6a14caaa447d7b1669381f73a323394612399129"
+    },
+    "trees": {
+      "A2": {
+        "records": 7679,
+        "records_raw_sha256": "c116997f00eef43fdc2bfea7ed51c808e916714339708b76848e4865880f66ba",
+        "sha": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f"
+      },
+      "B": {
+        "records": 7679,
+        "records_raw_sha256": "3fa9840902d4f9523f5eee47a45306d1a6c01a202b257586d2e9118f6bd84e60",
+        "sha": "6a14caaa447d7b1669381f73a323394612399129"
+      },
+      "J": {
+        "records": 7679,
+        "records_raw_sha256": "b68f7ac28a8cf6efd5fdd8fcbc2e0212edbf4d631ad32ba604be9077bf806633",
+        "sha": "0a6ef6ab20f4d3306c93f071aae6a6423d90382e"
+      }
+    }
+  },
+  "verdict": "HOST_LAYER_PASSED_QUALIFIED_OTHER_B_CI_SEPARATE"
+}

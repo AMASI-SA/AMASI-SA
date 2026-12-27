@@ -1,0 +1,12 @@
+{
+  "phase": "FROZEN_ORIGINAL_HOST20_HOST24_LAYER_PASS_OTHER_B_CI_SEPARATE",
+  "report": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\HOST-01\\REPORT.json",
+  "report_sha256": "500fd4c21cfcd23093be7c01c984f0d3ca278fe15367437b985548dda7ef293a",
+  "manifest": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\HOST-01\\MANIFEST.json",
+  "manifest_sha256": "02e4f235e6a4d22f2789b1df31ae6a0a3d815242812ea8b62984e2b2aa4385fd",
+  "raw_zip": "HOST-01-RAW.zip",
+  "raw_zip_bytes": 21910539,
+  "raw_zip_sha256": "27cbaad8fe3bee9416cc86a3b7c3ad4d63d9b750fa4773bc6cb50d42c56b5bd3",
+  "raw_members": 770,
+  "no_rerun_or_new_build": true
+}
