@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-27T06:19:11.378861+00:00",
-  "state": "EXACT_NEW_B_REQUEST_READY_TO_SUBMIT;NO_USER_APPROVAL",
+  "state": "PENDING_EXPLICIT_USER_RESPONSE;ACCEPTED_TOOL_PROMPT_IS_NOT_APPROVAL",
   "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
   "deployment_B": "f70296abc63f079f71953609988979cf058038f7",
   "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
@@ -11,7 +11,11 @@
   "instruction_source": "https://github.com/AMASI-SA/AMASI-SA/blob/46f94cef0a1730ac61417a4048691903a2a37e36/AGENTS.md",
   "supersedes_old_unanswered_request": "B708/#2582 remainsfrozen;no authorization or publication inferred. Newfinancialf702 includes tested recovery followup.",
   "publication_requires_both": "Newer visible Deployment Succeeded +originalnativeverify3matching probes;thenstatusfalse. No productionfinancial/adwrite beforeboth.",
-  "request_tool_submitted": false,
+  "request_tool_submitted": true,
   "user_response_received": false,
-  "production_changed": false
+  "production_changed": false,
+  "request_tool_returned_accepted": true,
+  "recorded_submitted_utc": "2026-12-27T06:22:34.187806+00:00",
+  "question_scope": "Exact PR2584/Bf702/sourceA46 merge+publish+original3consecutive verification and ChatGPT financial/inventory readback,afterfreshnativeCode/P/idlelease/packagegates",
+  "this_supersedes_old_unanswered_B708_request": true
 }

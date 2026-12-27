@@ -1,5 +1,5 @@
 {
-  "state": "NATIVE610_AND_INDEPENDENT3_REPEAT_PASS;DRAFT2585_WITH25_NEW_ORIGINAL_LINUX_WORKFLOWS_PENDING",
+  "state": "NEW_SOURCE7F3_WITH_NATIVE_META106_LINUX_PASS;GLOBAL_ORIGINAL25CI_PENDING",
   "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
   "head": "30e2714c2290953af7eba32d938a592bc71b8109",
   "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
@@ -68,7 +68,7 @@
     "all_false_diagnostic_scope_qualification": "COMBINED-REPORT all_provider_authority_and_global_completeness_remain_false refers only to the new diagnostic observation contracts. It is not a statement about all pre-existing platform functions, real account capabilities or live Production state.",
     "observer": "Read-only session-finish existing-loaded-module path/hash observer;no earlier import,fixture,calculation,authorization or collaborator override."
   },
-  "next_safe_action": "Collect actual source30E Linux feature coverage and all25 original workflows after financial B archive priorities. No source/CI edits or new B;preserve any failed or skipped nativefeature evidence and diagnose separately.",
+  "next_safe_action": "Finish new25originalCI/candidate native evidence;no R11 B until fullsource acceptance and then-currentProduction reconciliation. FinancialBf702owner response remainsfirstpriority.",
   "production_changed": false,
   "root_verification": {
     "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-provider-observation-integration-20261227\\root\\FINAL-REPORT.json",
@@ -93,5 +93,8 @@
     "actual_global_collector": "Unchanged,evidence=None;no qualification of hard ceiling or execution authority."
   },
   "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
-  "CI_document": "R11-SOURCE-30E-ORIGINAL-CI-PROGRESS.json"
+  "CI_document": "R11-SOURCE-7F3-ORIGINAL-CI-PROGRESS.json",
+  "current_descendant_source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "current_descendant_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
+  "original30E_native610_and_component_history_preserved": true
 }

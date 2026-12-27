@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-12-27T06:22:34.187806+00:00",
+  "state": "THREE_LINE_CI_CORRECTION_REVIEWED_COMMITTED_PUSHED;NEW_ORIGINAL25CI_RUNNING",
+  "source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+  "tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
+  "sole_parent": "30e2714c2290953af7eba32d938a592bc71b8109",
+  "source_branch": "codex/amasi-r11-meta-native-ci-20261227",
+  "PR_source_branch": "codex/amasi-provider-observation-integration-20261227",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
+  "normal_nonforce_FF_old25_terminal": true,
+  "source_save_report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-meta-native-ci-20261227\\coordination\\SOURCE-SAVE.json",
+  "source_save_sha256": "fa0c7e3ac862a290d23cd7298fc30835b7c27ccc54614d1fbcfff8b364a629bb",
+  "changed_path": ".github/workflows/amasi-ai-management.yml",
+  "exactly_three_additive_lines": true,
+  "raw_YAML_sha256": "ee1e2ac96d1251c2e7aefe04f17db2af362be5933d4808fe1ffe2a4d18a3f564",
+  "GitLF_YAML_sha256": "540cf24e1a7038be58fe3b8380c9e1a4599d0952866acecbda0c77ad89e3be8d",
+  "author_native_context106": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-meta-native-ci-20261227\\root\\NATIVE-REPORT.json",
+    "sha256": "b7ea40294bb21d55231ca95c4770d50925975a2595b0e47124ade4b2f76f885d",
+    "manifest_sha256": "f4e36eea4439f76d128e50b181d7af74f8728fe7972e8d96e73a54ca77a94fce",
+    "counts": "106PASS0F/E/S,104new+2old",
+    "original_noconftest": true,
+    "pytest_seconds": 69.99
+  },
+  "independent_review": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r11-meta-native-ci-20261227\\shared_memory\\REPORT.json",
+    "sha256": "ec5a333a2f0702910fb6847af4993bc420f5eae2ac002b13e4bf6af92e995d6a",
+    "manifest_sha256": "f2759395ad39be075a69560e73532d128f3fa35ead118b43b6b6b31303258c76",
+    "verdict": "PASS_3_ADDED_LINES_ONLY;no test rerun"
+  },
+  "runtime_test_assertions_flags_services_dependencies_20min_or_existing_offline_Security_changed": false,
+  "fresh_Linux_Meta_evidence": {
+    "run": 52067321957,
+    "job": 160993853224,
+    "artifact": 17959044021,
+    "main_cases_passed": 1142,
+    "full_Meta_cases_passed": 106,
+    "new_inside_Meta": 104,
+    "old_inside_Meta": 2,
+    "Meta_definitions": 19,
+    "source17new_definitions": "102raw-behavior+2newnativecontrols",
+    "failures_errors_skips": 0,
+    "actual_Meta_XML_sha256": "455a9edaecd2fcebd670d2ffb710942cb70cc6b32927f02d4878c699528d0894",
+    "four_native_XML_counts": [
+      1142,
+      33,
+      20,
+      93
+    ],
+    "proof_qualification": "Actual new7f3 native Linux cases,not local106 or old30E reuse;final raw archive freezing with assignedcollector"
+  },
+  "old30E_candidate": "Preserved and notaccepted;no B createdfromMeta gap source. New7f3 candidate notyet globallyaccepted.",
+  "financial_B_f702_unchanged": true,
+  "new_B_lease_or_production_action": false
+}

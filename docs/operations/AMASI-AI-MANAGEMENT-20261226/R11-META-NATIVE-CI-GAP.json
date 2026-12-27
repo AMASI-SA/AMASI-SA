@@ -42,5 +42,11 @@
   },
   "financial_B_f702_PR2584": "Frozen/independent;actualHost20+24 proofs passed and all originalB results stillbeingcollected;no merge/app/lease/publish",
   "next": "Finish native106 and independent three-lineCI review;create/push new source descendant without amend/rebase. Preserve all old source30E original runs/candidate;do not cancel or rerun. Advance PR2585 only after originalruns terminate and freshP/sourcecheck. New source requires new originalCI/candidate.",
-  "production_changed": false
+  "production_changed": false,
+  "corrected_in_new_source": {
+    "source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
+    "document": "R11-META-NATIVE-CI-CORRECTION.json",
+    "actual_new_native_Linux_Meta_cases_passed": 106,
+    "old30E_candidate_still_not_accepted": true
+  }
 }
