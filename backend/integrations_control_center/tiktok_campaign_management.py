@@ -12,8 +12,11 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation, ROUND_UP
 import hashlib
+import hmac
 import json
+import math
 import os
+import re
 import secrets
 import uuid
 from typing import Any, Callable, Literal
@@ -195,7 +198,7 @@ class TikTokCampaignProvider:
         except (TimeoutError, httpx.HTTPError):
             pass
 
-    async def _request(self, method, path, *, params=None, body=None):
+    async def _request(self, method, path, *, params=None, body=None, strict_response=False):
         if governor.peek()[0] in {"blocked", "cancel"}:
             raise _problem("tiktok_management_busy", "موارد التطبيق مشغولة؛ أعد المحاولة لاحقًا.", 503)
         headers = {"Access-Token": self.token, "Content-Type": "application/json"}
@@ -212,6 +215,10 @@ class TikTokCampaignProvider:
             result = json.loads(raw)
         except (ValueError, TypeError):
             raise _problem("tiktok_management_invalid_response", "استجابة TikTok غير صالحة.", 502) from None
+        if strict_response:
+            code = result.get("code") if isinstance(result, dict) else None
+            if not (type(code) is int and code == 0 or type(code) is str and code == "0"):
+                raise _problem("tiktok_management_provider_rejected", "لم يؤكد TikTok القراءة.", 502)
         if not isinstance(result, dict) or result.get("code") not in (0, "0") or not isinstance(result.get("data"), dict):
             raise _problem("tiktok_management_provider_rejected", "لم يؤكد TikTok العملية؛ تحقق من صلاحيات الحساب والإعدادات.", 502)
         return result["data"]
@@ -273,6 +280,197 @@ class TikTokCampaignProvider:
             return await self._request("POST", prefix + "/campaign/status/update/", body=body)
         body["campaign_id"] = proposal["campaign_id"]
         return await self._request("POST", prefix + "/campaign/update/", body=body)
+
+
+class _ScalingRawUnavailable(ValueError):
+    pass
+
+
+def _scaling_raw_result(account_id, campaign_id, *, raw=None, raw_type=None, digest=None, observed_at=None, reason=None):
+    observed = observed_at is not None
+    return {
+        "provider": TIKTOK_PROVIDER_ID, "account_id": account_id, "campaign_id": campaign_id,
+        "api_version": "v1.3" if observed else None, "status": "observed" if observed else "unknown",
+        "observation_kind": "new_native_tiktok_smart_plus_campaign_settings_read",
+        "field": "scale_budget_setting", "field_present": True if observed else None,
+        "raw": raw if observed else None, "raw_type": raw_type if observed else None,
+        "raw_digest": digest if observed else None, "observed_at": observed_at.isoformat() if observed else None,
+        **({"reason": reason} if reason else {}),
+        "authority_eligible": False, "global_budget_evidence_complete": False,
+        "all_account_completeness_proven": False, "schema_qualified": False, "semantics_qualified": False,
+        "source_release_binding_proven": False, "non_atomic": True, "externally_mutable": True,
+        "read_only": True, "provider_write_reached": False,
+    }
+
+
+def _scaling_raw_now():
+    value = _now()
+    if (not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None
+            or not 0 <= (datetime.now(timezone.utc) - value).total_seconds() < 14):
+        raise _ScalingRawUnavailable("invalid_observation_clock")
+    return value.astimezone(timezone.utc)
+
+
+async def _scaling_raw_binding(db, user_id, account_id):
+    from auth import account_is_disabled
+    from bson import BSON
+
+    if (API_BASE != "https://business-api.tiktok.com/open_api/v1.3"
+            or MAX_RESPONSE_BYTES != 131_072 or QUERY_TIMEOUT_MS != 1500):
+        raise _ScalingRawUnavailable("unsupported_native_contract")
+
+    async def unique(name, query, fields):
+        rows = await db[name].find(query, {key: 1 for key in fields}).max_time_ms(QUERY_TIMEOUT_MS).limit(2).to_list(length=2)
+        if len(rows) != 1:
+            raise _ScalingRawUnavailable("source_binding_unproved")
+        return rows[0]
+
+    owner = await unique("users", {"id": user_id}, ("_id", "id", "role", "disabled", "is_active", "deleted_at"))
+    if owner.get("role") != "owner" or account_is_disabled(owner):
+        raise _ScalingRawUnavailable("owner_unavailable")
+    connection = await unique("mezan_integrations_v2", {"user_id": user_id, "provider": TIKTOK_PROVIDER_ID},
+        ("_id", "user_id", "provider", "connection_status", "connection_provenance", "needs_reauth",
+         "updated_at", "permissions_observed", "permission_observation_id", "capability_evidence"))
+    if (connection.get("connection_status") != "connected" or connection.get("connection_provenance") != "api_connection"
+            or connection.get("needs_reauth") is True):
+        raise _ScalingRawUnavailable("source_binding_unproved")
+    account = await unique("mezan_integration_accounts_v2", {
+        "user_id": user_id, "provider": TIKTOK_PROVIDER_ID,
+        "connection_status": "connected", "connection_provenance": "api_connection",
+        "$or": [{"ad_account_id": account_id}, {"external_account_id": account_id}],
+    }, ("_id", "user_id", "provider", "ad_account_id", "external_account_id", "display_name", "currency",
+        "connection_status", "connection_provenance", "updated_at", "mezan_integration_account_id", "mezan_selected"))
+    for name in ("ad_account_id", "external_account_id"):
+        if name in account and (type(account[name]) is not str or account[name] != account_id):
+            raise _ScalingRawUnavailable("selected_account_unproved")
+    credential = await unique(TIKTOK_CREDENTIALS_COLLECTION, {"user_id": user_id, "provider": TIKTOK_PROVIDER_ID},
+        ("_id", "user_id", "provider", "advertiser_ids", "access_token_ciphertext", "scope", "updated_at"))
+    advertisers = credential.get("advertiser_ids")
+    if (not isinstance(advertisers, list) or any(type(item) is not str for item in advertisers)
+            or len(set(advertisers)) != len(advertisers) or account_id not in advertisers):
+        raise _ScalingRawUnavailable("selected_account_unproved")
+    packet = BSON.encode({"owner": owner, "connection": connection, "account": account, "credential": credential})
+    if len(packet) > MAX_RESPONSE_BYTES:
+        raise _ScalingRawUnavailable("source_capacity")
+    return hashlib.sha256(packet).hexdigest(), account, credential
+
+
+def _scaling_raw_field(data, account_id, campaign_id):
+    rows, page = data.get("list"), data.get("page_info")
+    if (not isinstance(rows, list) or len(rows) != 1 or not isinstance(page, dict)
+            or any(type(page.get(key)) is not int or page[key] != 1 for key in ("total_number", "total_page"))
+            or any(key in page and (type(page[key]) is not int or page[key] != 1) for key in ("page", "page_size"))):
+        raise _ScalingRawUnavailable("native_response_incomplete")
+    row = rows[0]
+    if (not isinstance(row, dict) or type(row.get("advertiser_id")) is not str or row["advertiser_id"] != account_id
+            or type(row.get("campaign_id")) is not str or row["campaign_id"] != campaign_id
+            or "scale_budget_setting" not in row):
+        raise _ScalingRawUnavailable("native_field_unproved")
+    value = row["scale_budget_setting"]
+    nodes = 0
+
+    def bounded(item, depth=0):
+        nonlocal nodes
+        nodes += 1
+        if depth > 5 or nodes > 128:
+            raise _ScalingRawUnavailable("native_field_capacity")
+        if item is None or type(item) in (bool, int):
+            return
+        if type(item) is float and math.isfinite(item):
+            return
+        if type(item) is str and len(item.encode("utf-8")) <= 1024 and not any(ord(char) < 32 for char in item):
+            return
+        if type(item) is list and len(item) <= 32:
+            for child in item:
+                bounded(child, depth + 1)
+            return
+        if type(item) is dict and len(item) <= 32:
+            for key, child in item.items():
+                if type(key) is not str or not key or len(key.encode("utf-8")) > 64 or any(ord(char) < 32 for char in key):
+                    raise _ScalingRawUnavailable("native_field_unproved")
+                bounded(child, depth + 1)
+            return
+        raise _ScalingRawUnavailable("native_field_unproved")
+
+    bounded(value)
+    raw = json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    if len(raw) > 4096:
+        raise _ScalingRawUnavailable("native_field_capacity")
+    kinds = {dict: "object", list: "array", str: "string", int: "number", float: "number", bool: "boolean", type(None): "null"}
+    return value, kinds[type(value)], hashlib.sha256(raw).hexdigest()
+
+
+async def read_tiktok_smart_scaling_raw_observation(db, user_id, account_id, campaign_id, *,
+        provider_factory=TikTokCampaignProvider, deadline=None):
+    """One internal native-decoded field; no schema, financial meaning or receipt.
+
+    The caller retains its authenticated-owner boundary. The native account
+    source has no production-release or persisted-selection proof to invent.
+    """
+    safe = [value if type(value) is str and re.fullmatch(r"[0-9]{1,30}", value) else None
+            for value in (account_id, campaign_id)]
+    if None in safe or type(user_id) is not str or not user_id or len(user_id) > 200:
+        return _scaling_raw_result(*safe, reason="source_binding_unproved")
+    loop = asyncio.get_running_loop()
+    start = loop.time()
+    end = start + 14
+    if deadline is not None:
+        try:
+            valid = type(deadline) in (int, float) and math.isfinite(deadline)
+        except OverflowError:
+            valid = False
+        if not valid:
+            return _scaling_raw_result(*safe, reason="invalid_deadline")
+        end = min(end, deadline)
+    if end <= start:
+        return _scaling_raw_result(*safe, reason="read_timeout")
+    # Reserve native close()'s existing two seconds rather than adding cleanup
+    # beyond the global ceiling; a shorter caller deadline shortens both parts.
+    work_end = end - min(2.0, (end - start) / 2)
+    provider = None
+    try:
+        async with asyncio.timeout_at(end):
+            try:
+                async with asyncio.timeout_at(work_end):
+                    original, account, credential = await _scaling_raw_binding(db, user_id, account_id)
+
+                    async def recheck():
+                        current, _, _ = await _scaling_raw_binding(db, user_id, account_id)
+                        actual, token, epoch = await _account(db, user_id, account_id)
+                        expected = decrypt_tiktok_token(credential.get("access_token_ciphertext"))
+                        if current != original:
+                            raise _ScalingRawUnavailable("source_changed")
+                        if (not token or not expected or not hmac.compare_digest(token.encode(), expected.encode())
+                                or actual != {key: account[key] for key in ("display_name", "currency") if key in account}
+                                or epoch != str(credential.get("updated_at") or "")):
+                            raise _ScalingRawUnavailable("credential_changed")
+                        return token
+
+                    token = await recheck()
+                    provider = provider_factory(token)
+                    if type(provider.token) is not str or not hmac.compare_digest(provider.token.encode(), token.encode()):
+                        raise _ScalingRawUnavailable("credential_changed")
+                    observed_at = _scaling_raw_now()
+                    data = await provider._request("GET", "/smart_plus/campaign/get/", params={
+                        "advertiser_id": account_id, "filtering": json.dumps({"campaign_ids": [campaign_id]}),
+                        "fields": json.dumps(["advertiser_id", "campaign_id", "scale_budget_setting"]),
+                        "page": 1, "page_size": 1}, strict_response=True)
+                    raw, raw_type, digest = _scaling_raw_field(data, account_id, campaign_id)
+                    await recheck()
+            finally:
+                if provider is not None:
+                    await provider.close()
+            if loop.time() >= end:
+                raise _ScalingRawUnavailable("read_timeout")
+        if loop.time() >= end:
+            raise _ScalingRawUnavailable("read_timeout")
+        return _scaling_raw_result(*safe, raw=raw, raw_type=raw_type, digest=digest, observed_at=observed_at)
+    except TimeoutError:
+        return _scaling_raw_result(*safe, reason="read_timeout")
+    except _ScalingRawUnavailable as exc:
+        return _scaling_raw_result(*safe, reason=str(exc))
+    except Exception:  # Optional read only; external CancelledError propagates.
+        return _scaling_raw_result(*safe, reason="native_read_unavailable")
 
 
 def _deleted(row):
