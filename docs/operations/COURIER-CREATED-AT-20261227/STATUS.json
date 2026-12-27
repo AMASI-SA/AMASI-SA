@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-current-20261227",
   "base_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
   "parent_continuity_checkpoint": "9cb474f61c00f9cfc116eeddbee35e2110aaafcc",
-  "state": "Owner explicitly authorized merge/publication. Frozen A47/Bc92 remains verified; fresh official status/workspace preflight pending. No merge/app/lease/publish/financial action yet.",
+  "state": "OWNER_AUTHORIZED: reviewed pair ready; waiting for existing official verification lock before merge/workspace change.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -31,9 +31,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
+  "deploy_state": "No merge/app/lease/publish; current official status pending behind another official verifier. Historical inactive status is not current proof.",
   "verification_state": "Frozen pair31success/6conditional skips; actual Host20/24 rehearsals and original artifact/identity/proof/JSON route verified. B XML291Salla/9641operational/115demand zero skips/failures. No accepted Live balance or publication proof claimed.",
-  "next_safe_action": "Read current official/app status; only if inactive inspect/preserve actual workspace, merge exact reviewed pair normally, fresh-fetch and fast-forward only after preservation, actual configured adapter rehearsal, prepare/prepublish/single publish/official verify3/statusfalse. No unrelated data changes.",
+  "next_safe_action": "Let existing official verifier finish naturally; read the original waiting status result. Only inactive permits workspace inspection/preservation and exact reviewed merge, actual adapter rehearsal and governed publish. Never interrupt/abort another owner or start a parallel guard.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
     "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
@@ -321,5 +321,32 @@
     "recorded_at_utc": "2026-12-27T18:38:07.734193+00:00",
     "scope": "Merge PR2592 and publish the reviewed original-creation retention repair; no historical date backfill, recalculation, money or messaging activation.",
     "actor": "codex-courier-created-at-2592-01a2940d"
+  },
+  "publication_preflight": {
+    "observed_at_utc": "2026-12-27T18:52:07.717001+00:00",
+    "state": "WAITING_FOR_EXISTING_OFFICIAL_VERIFY_OPERATION_LOCK",
+    "own_status_pid": 69559,
+    "blocking_pid": 64494,
+    "blocking_process_is_official_guard": true,
+    "blocking_phase": "verify",
+    "blocking_elapsed_at_observation": "16:45",
+    "own_status_wait": "locks_lock_inode_wait",
+    "current_official_status_returned": false,
+    "current_guard_active": null,
+    "current_head_verified": false,
+    "merge_performed": false,
+    "app_changed": false,
+    "lease_created": false,
+    "publish_started": false,
+    "diagnostic_only": true,
+    "guard_not_interrupted": true,
+    "no_second_guard_started": true,
+    "private_helper": {
+      "path": "ops/release_support/preserve_2592_files.py",
+      "sha256": "99b21ad22f83ba2dc3dc65a82dbc846e45d2fbd180e846af5028d4dadfc1aa64",
+      "syntax_valid": true,
+      "cloud_execution_started": false,
+      "scope": "Copies untracked nonignored files, env originals and adapter-replaced outputs, verifies archive bytes/modes/symlinks. No DB copy, restore, deletion, guard change or publish."
+    }
   }
 }

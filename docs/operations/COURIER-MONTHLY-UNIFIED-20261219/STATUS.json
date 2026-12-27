@@ -773,7 +773,7 @@
         "lease_created": false,
         "publication_started": false
       },
-      "fresh_official_guard_inactive": true,
+      "fresh_official_guard_inactive": null,
       "code_recovery_needed": false,
       "reviewed_pair_ci_running": false,
       "reviewed_pair_ci_runs": [
@@ -792,6 +792,33 @@
         "recorded_at_utc": "2026-12-27T18:38:07.734193+00:00",
         "scope": "Merge PR2592 and publish the reviewed original-creation retention repair; no historical date backfill, recalculation, money or messaging activation.",
         "actor": "codex-courier-created-at-2592-01a2940d"
+      },
+      "publication_preflight": {
+        "observed_at_utc": "2026-12-27T18:52:07.717001+00:00",
+        "state": "WAITING_FOR_EXISTING_OFFICIAL_VERIFY_OPERATION_LOCK",
+        "own_status_pid": 69559,
+        "blocking_pid": 64494,
+        "blocking_process_is_official_guard": true,
+        "blocking_phase": "verify",
+        "blocking_elapsed_at_observation": "16:45",
+        "own_status_wait": "locks_lock_inode_wait",
+        "current_official_status_returned": false,
+        "current_guard_active": null,
+        "current_head_verified": false,
+        "merge_performed": false,
+        "app_changed": false,
+        "lease_created": false,
+        "publish_started": false,
+        "diagnostic_only": true,
+        "guard_not_interrupted": true,
+        "no_second_guard_started": true,
+        "private_helper": {
+          "path": "ops/release_support/preserve_2592_files.py",
+          "sha256": "99b21ad22f83ba2dc3dc65a82dbc846e45d2fbd180e846af5028d4dadfc1aa64",
+          "syntax_valid": true,
+          "cloud_execution_started": false,
+          "scope": "Copies untracked nonignored files, env originals and adapter-replaced outputs, verifies archive bytes/modes/symlinks. No DB copy, restore, deletion, guard change or publish."
+        }
       }
     }
   },
