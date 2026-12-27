@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-27T18:28:09.472572+00:00",
+  "state": "ROOT_AUTHENTICATED_PREPARATION_ONLY_NOT_LIVE_ACCEPTANCE",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "deployment_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "runtime": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "members_authenticated": 5,
+  "bytes_authenticated": 58014,
+  "report_sha256": "caf69928d608a812f41b9279e745326fd71e1c92fd98158a150f44261f057cb4",
+  "manifest_sha256": "6ce112085c08bc1899e3600b72b69502d7cea44078ac71ac7ad99d04974bbd8c",
+  "archive": {
+    "path": "frozen-acceptance-preparation.zip",
+    "bytes": 18574,
+    "sha256": "b85c0ed7fc2828501139954f2be28b70920d868f52fff36c2438477a509f25e7"
+  },
+  "contract_files_unchanged": 22,
+  "live_reads_executed": false,
+  "publication_completed": false,
+  "original_verify3_completed": false,
+  "next": "After exact newer Succeeded plus original verify3, execute prepared read-only12tool/nineSKU acceptance; observe R/G/I separately; no inferred complete costs/stock/cap."
+}

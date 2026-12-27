@@ -2884,7 +2884,8 @@
     "lease": "PREPARED_OWN_RG4d4_D3ade",
     "native_rehearsal_receipt": "B-ED3A-NATIVE-REHEARSAL/ROOT-RECEIPT.json",
     "publish_clicked": true,
-    "publication_started_receipt": "B-ED3A-PUBLISH-STARTED/ROOT-RECEIPT.json"
+    "publication_started_receipt": "B-ED3A-PUBLISH-STARTED/ROOT-RECEIPT.json",
+    "postpublish_acceptance_preparation": "B-ED3A-POSTPUBLISH-ACCEPTANCE/ROOT-RECEIPT.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
