@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "FINANCIAL_B_F702_READY_AWAITING_ACTUAL_OWNER_RESPONSE;R11_SOURCE7F3_META106_NATIVE_LINUX_PASS_ALL25CI_RUNNING",
+  "status": "CODE_RECOVERED_NATIVE_GUARD_INACTIVE;FINANCIAL_B_F702_OWNER_RESPONSE_PENDING;R11_25CI_COMPLETE_REVIEW_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -90,11 +90,11 @@
       ]
     },
     "release": {
-      "state": "EXACT_B708_READY;EXPLICIT_USER_REPLY_PENDING;NO_MERGE_OR_APP_ACTION",
+      "state": "EXACT_B_F702_READY;EXPLICIT_USER_REPLY_PENDING;CODE_AVAILABLE;NATIVE_GUARD_INACTIVE",
       "open": [
-        "Independent final global review PASS; exactB708 merge/publish request pending actual user answer",
-        "Fresh native global status and reviewed production/app rehearsal/prepare/prepublish/explicit success/verify3 after authorization",
-        "No Root lease currently held; never clear another owner lease"
+        "Exact f702 merge/publish request is pending an actual user answer; prior B708 question is superseded unanswered.",
+        "After approval, refresh exact source/base/PR and original /app idle guard before rehearsal, prepare/prepublish, one publish, newer success and native verify3.",
+        "Current read-only native status is active=false; no lease needs clearing."
       ]
     },
     "owner_center": {
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Submit exactnewf702/#2584 authorizationrequest citingAGENTS;recordacceptedpromptas pending,neverapproval. Continue independentR11source7f3 originalCI. After actualf702approval,freshP/B/nativeCodeidleguard and source/package rehearsal then normalgoverned release,exactnative3verify+newDeploymentSucceeded+MCPreadback. No productionactionbeforeactualapproval.",
+  "next_safe_action": "Await actual f702/#2584 owner answer without transferring old approvals; independently authenticate completed R11 source7f3 CI and its candidate. No /app mutation, lease or publication while permission is pending.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2617,7 +2617,7 @@
     "head": "30e2714c2290953af7eba32d938a592bc71b8109",
     "tree": "6cd7861237ce5509d02c78bae75ab8e1294be274",
     "base": "46f94cef0a1730ac61417a4048691903a2a37e36",
-    "state": "NEW_SOURCE7F3_WITH_NATIVE_META106_LINUX_PASS;GLOBAL_ORIGINAL25CI_PENDING",
+    "state": "ALL25_ORIGINAL_SOURCE7F3_CI_COMPLETE;ROOT_AND_INDEPENDENT_REVIEW_PENDING",
     "new_source46_CI_or_B708_changed": false,
     "combined_verification_pending": false,
     "actual_global_budget_guarantee": false,
@@ -2629,7 +2629,7 @@
     "full_source_Linux_or_release_accepted": false,
     "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2585",
     "original_source_workflow_count": 25,
-    "CI_complete": false,
+    "CI_complete": true,
     "source_CI_document": "R11-SOURCE-7F3-ORIGINAL-CI-PROGRESS.json",
     "must_not_delay_or_supersede_B_f702": true,
     "coverage_gap_document": "R11-META-NATIVE-CI-GAP.json",
@@ -2640,9 +2640,17 @@
     "current_source": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
     "current_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
     "previous_source30E_preserved": true,
-    "current_CI_document": "R11-META-NATIVE-CI-CORRECTION.json",
+    "current_CI_document": "R11-SOURCE-7F3-ORIGINAL-CI-PROGRESS.json",
     "Meta_Linux_total_confirmed_cases": 106,
-    "coverage_gap_corrected_new_source": true
+    "coverage_gap_corrected_new_source": true,
+    "original_workflow_conclusions": {
+      "success": 24,
+      "skipped": 1
+    },
+    "original_check_conclusions": {
+      "success": 43,
+      "skipped": 7
+    }
   },
   "followup_reviewed_B": {
     "document": "B-F702-FINAL-RELEASE-HANDOFF.json",
@@ -2703,5 +2711,12 @@
     "readiness": "PASS_FOR_CONCRETE_EXACT_REQUEST;NOT_AUTHORIZED_YET",
     "authorization_document": "B708-PUBLISH-APPROVAL-PENDING.json",
     "authorization_state": "SUPERSEDED_UNANSWERED_BY_F702_REQUEST;NO_APPROVAL_OR_PUBLICATION"
+  },
+  "latest_code_guard_observation": {
+    "document": "CODE-RECOVERY-GUARD-20261227T0639Z.json",
+    "recorded_utc": "2026-12-27T06:40:35.377254+00:00",
+    "code_access": "AVAILABLE",
+    "active": false,
+    "production_changed": false
   }
 }

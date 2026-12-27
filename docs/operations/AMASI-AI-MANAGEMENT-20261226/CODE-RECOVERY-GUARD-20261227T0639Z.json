@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-27T06:40:35.377254+00:00",
+  "scope": "New Chrome Code tab recovery and original read-only production guard status",
+  "browser": "Chrome",
+  "new_tab_created": true,
+  "code_access": "AVAILABLE",
+  "cwd": "/app",
+  "native_command": "python3 -B scripts/production_release_guard.py status",
+  "visible_original_result": {
+    "active": false
+  },
+  "native_prompt_returned": true,
+  "timestamp_qualification": "Browser metadata recorded after the visible native result at 2026-12-27T06:39:05.684Z; this is not an invented exact process-completion timestamp.",
+  "lease_prepare_or_abort": false,
+  "app_source_update": false,
+  "merge_or_publication": false,
+  "existing_other_chat_terminal_and_unsaved_editor_preserved": true,
+  "manual_user_recovery_no_longer_required": true,
+  "financial_B": "f70296abc63f079f71953609988979cf058038f7",
+  "financial_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2584",
+  "financial_authorization": "PENDING_EXPLICIT_USER_RESPONSE; accepted prompt is not approval",
+  "next": "No lease needs clearing. Recheck original guard immediately before any later authorized /app or release operation; other chats can acquire it in the meantime.",
+  "production_changed_by_this_observation": false
+}

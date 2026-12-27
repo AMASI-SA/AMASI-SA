@@ -1,6 +1,6 @@
 {
-  "recorded_utc": "2026-12-27T06:22:34.187806+00:00",
-  "state": "SOURCE7F3_FROZEN;25_NEW_ORIGINAL_WORKFLOWS_RUNNING;META106_NATIVE_LINUX_PROVEN;GLOBAL_SOURCE_NOT_ACCEPTED_YET",
+  "recorded_utc": "2026-12-27T06:40:35.377254+00:00",
+  "state": "ALL25_ORIGINAL_SOURCE7F3_CI_TERMINAL;ROOT_AND_INDEPENDENT_CANDIDATE_REVIEW_PENDING",
   "source_A": "7f3c7e86e48ca4533b3f298a605c33a4de0ecf04",
   "source_tree": "1d27067e73a2d259b560c3d7d18eb2e945b51703",
   "parent": "30e2714c2290953af7eba32d938a592bc71b8109",
@@ -193,9 +193,33 @@
   },
   "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-7f3c7e8-20261227",
   "Meta_native_proof_document": "R11-META-NATIVE-CI-CORRECTION.json",
-  "source_CI_complete": false,
+  "source_CI_complete": true,
   "source_candidate_or_new_B_accepted": false,
   "financial_release_f702_not_superseded": true,
   "future_publication": "Reconcilewiththen-currentProduction afterfinancialrelease;newsource-specificA/B/gates required.",
-  "production_changed": false
+  "production_changed": false,
+  "original_workflow_conclusions": {
+    "success": 24,
+    "original_conditional_skip": 1
+  },
+  "original_check_conclusions": {
+    "success": 43,
+    "original_conditional_skip": 7
+  },
+  "last_backend_original_result": {
+    "job": 160993854064,
+    "conclusion": "success",
+    "started_at": "2026-12-27T06:12:53Z",
+    "completed_at": "2026-12-27T06:36:13Z",
+    "elapsed": "23m20s",
+    "unchanged_timeout_minutes": 25
+  },
+  "performance_observation": {
+    "cold_home_ms": 2066.4006879999306,
+    "first_useful_target_met": false,
+    "home_ready_p95_ms": 18.39276200007589,
+    "ready_target_met": true,
+    "environment": "isolated loopback Mongo/ASGI; not production browser timing",
+    "original_guard": "Unchanged; target false remains visible and is not reclassified as target success."
+  }
 }
