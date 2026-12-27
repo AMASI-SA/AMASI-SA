@@ -1,0 +1,63 @@
+{
+  "recorded_utc": "2026-12-27T15:42:40.920194+00:00",
+  "decision": "QUALIFIED_EXACT_SOURCE_AND_CANDIDATE_INPUTS_ACCEPTED_FOR_INTENT_ONLY_B_CREATION_ONLY",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "source_tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+  "sole_parent_base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "source_PR": 2588,
+  "raw_intent_bytes": 1788845,
+  "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+  "intent_Git_blob": "2f528b2b0a26970e3fabbc92c7a9a04498dba0d6",
+  "intent_mode": "100644",
+  "runtime_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "original_source_CI": {
+    "workflows_success": 9,
+    "attempt": 1,
+    "checks_success": 19,
+    "checks_original_conditional_skip": 6,
+    "required4_success": true,
+    "native": "LinuxCPython3.11.18x64;fivewholemodules;163tests5.207sOKzeroSKIP;wholeaffected31methods25old+6new",
+    "no_per_node_XML_claim": true
+  },
+  "review": {
+    "report_sha256": "3b3a67dbc154eb911f7eb2df168bf37804d5b075bbad12d8479cb7529449d94e",
+    "blocking_findings": [],
+    "root_read_full_report": true,
+    "root_authenticated_archives": [
+      {
+        "label": "source_terminal_companion",
+        "manifest_sha256": "a884dcf61d418feb006eb8f2042daf5e061775b89f30aa60000263fddd72b31e",
+        "members": 13,
+        "bytes": 381280
+      },
+      {
+        "label": "independent_final_input_review",
+        "manifest_sha256": "d214a98698e78164b0b6074f5fb2623fba6f0e6b5ea665d73d393bd970afa26d",
+        "members": 7,
+        "bytes": 39692
+      }
+    ]
+  },
+  "source_preservation": "Only13 runtime plus253 test added lines; all7675 other M records and financial intent/full intent history preserved. Strict-buildFalse and original source/mode/cache predicates remain in force.",
+  "freshness": "Root freshly read exact source ref=f8 and production ref=M immediately before authorizing B construction; construction agent must recheck before worktree/push. No reservation of production base or lease.",
+  "durable_raw_archive": {
+    "file": "source-terminal-and-independent-input-review.zip",
+    "bytes": 66883,
+    "sha256": "78fd4fca4263ee717c3624ac3f0766cb8926359dd35fcb3814656872b001dece",
+    "members": 22,
+    "CRC": "PASS"
+  },
+  "scope_limits": [
+    "Ancillary full-source job/artifact archive is still being collected; complete ancillary byte audit is not claimed.",
+    "Candidate ZIP is intent-only; original generated-output metadata is authenticated, raw generated assets/build-meta/proof are absent.",
+    "SourceA Host20/24 contracts are engine/dispatcher only and never count as B clean-clone adapter rehearsal.",
+    "No actual application cache pair is classified or admitted; old failure records remain intact."
+  ],
+  "authorized_next_work": "Create new sole-parent B from exactA with exact raw intent only on codex/amasi-py311-cache-validator-release-20261227; original actualHEAD/defaultroot native Git intent verifier; ordinary push and Draft PR; fresh original B CI/actual Host20+24 and independent B review. No merge or publish authorization.",
+  "B_created_at_decision": false,
+  "B_accepted": false,
+  "publication_authorized_for_new_version": false,
+  "own_lease_or_publish": false,
+  "production_changed_by_this_checkpoint": false,
+  "next": "Capture exact B and its independent fresh original CI/actual Host20+24 proofs; preserve current source accepted inputs. Once concrete B is ready, request one exact owner publication approval. Code recovery/live status/custody/build/prepare/prepublish/newerSucceeded/verify3/real tool acceptance remain required."
+}

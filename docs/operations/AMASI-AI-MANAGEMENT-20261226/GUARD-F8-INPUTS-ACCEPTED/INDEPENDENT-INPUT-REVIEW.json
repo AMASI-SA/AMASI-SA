@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T15:40:02.342632+00:00",
+  "verdict": "QUALIFIED_SOURCE_A_AND_CANDIDATE_INPUTS_ELIGIBLE_FOR_ROOT_INTENT_ONLY_B_CREATION_DECISION;NO_B_OR_DEPLOYMENT_ACCEPTANCE",
+  "blocking_findings": [],
+  "source": {
+    "A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "tree": "d358530bb8490eff9217923f4fb08a4470d4fc9e",
+    "sole_parent_base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "PR": 2588,
+    "Draft": true,
+    "same_repo": true,
+    "only_two_paths": [
+      "backend/release_protocol_v5.py",
+      "backend/tests/test_release_identity.py"
+    ],
+    "runtime_GitLF_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "test_GitLF_sha256": "738cfe7a4e948d5cf1ce7676f4ebd9ad5471d1a876ba66793c594310545f6860",
+    "all7675_other_M_paths_preserved": "Verified in authenticated independent byte-audit; exact netdiff/ancestry/intent untouched independently reconfirmed here.",
+    "old_financial_intent": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a unchanged in tree and fullhistoryM..A",
+    "previous_v2_peer_report": "55204c732078fc2f4961c0b9d15e480f868c1003b27d07daf512c4ea81cea6f1 remains frozen as static/pending at its original time; no retroactive test execution attribution."
+  },
+  "candidate": {
+    "artifact_id": 17982957435,
+    "producer_original_readiness_run": 52126242974,
+    "attempt": 1,
+    "producer_Frontend_job": 161182351284,
+    "zip_bytes": 510341,
+    "zip_sha256": "2d93667acaa74a9ba82f83884a01cb4855f2b421c7602493463df1eec05d3307",
+    "API_digest_CRC": "PASS",
+    "zip_members": [
+      "release-intent-v5.json"
+    ],
+    "raw_intent_bytes": 1788845,
+    "raw_intent_sha256": "0c3e05b276d70531c87db7e293257d4f64102c3d828bd3ed09d64e272269c07e",
+    "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "runtime_ID": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "native_runtime_core_recomputed_as_data_only": true,
+    "source_records": {
+      "frontend_source": 1503,
+      "backend_runtime_source": 1756,
+      "release_control_source": 372
+    },
+    "metadata_checks": "3631path/mode/blob records independently matched immutableGit; authenticated peer also rehashed allsourcebytes/3621objects. No new fullrawblob reread or native loader by this reviewer.",
+    "frontend": "Source1503records; originalnativeproducer receipts and two cleanpasses metadata authenticated. ZIP has no raw generated assets/build-meta/proof; no generatedtree rederivation or publicsubset claim."
+  },
+  "fresh_original_CI": {
+    "terminal_root_receipt_sha256": "ac226c6d7d6144805bdae1910829e69e29d6e42ee38fe408ab70a47cbd4bfd02",
+    "root_manifest_sha256": "fb965579c57553466bd2af71861c305ac2e383e2aeeaef7f71236261bb870d94",
+    "root_archive_verified": "7files/240975B",
+    "original_attempt1_workflows": "9SUCCESS, no pending/failure in terminalsnapshot",
+    "check_runs": "25=19SUCCESS+6originalconditionalSKIP",
+    "required4": "AllSUCCESS:Backendpreflight/Backendsecuritycontracts/Frontendbuild/FrontenddependencyandCSP",
+    "PR_event": "Same-repoDraft2588 exactf8/baseM; actualoriginalruns_pull_request_attempt1",
+    "production_freshness": "M in authenticated frozenroot snapshot, a point-in-time observation; no reviewernewProduction API call. Root must recheck currentbase before action.",
+    "companion": "Authenticated13files/381280B terminal companion; same affectedrawlog/sourcebindings. Does not replace missing fullancillary archive review."
+  },
+  "affected_native_coverage": {
+    "original_native_log_sha256": "e645fde5313ce302e06e31795cfd78398ad0d91b989bd8517e4f0732f6b82d88",
+    "original_native_log_bytes": 16811,
+    "runtime": "LinuxCPython3.11.18x64",
+    "command": "python -m unittest backend.tests.test_emergent_deployment_adapter_v5 backend.tests.test_frontend_release_toolchain backend.tests.test_frontend_build_identity backend.tests.test_production_release_guard backend.tests.test_release_identity",
+    "summary": "Ran163tests in5.207s;OK; no skipped/failure/error summary",
+    "module_attribution": "Whole5module command includes backend.tests.test_release_identity from exactsourcef8; static unittest.TestCase declares31methods=25old+6new.",
+    "P1_N1_N2_I1": "New6parents and their source loops are covered via completewholemodule standardunittestloader and163OK, not independently enumerated case-nodeXML/verbose subtest records. P1=6,N1=23,N2=9,I1=6 are source-loop iterations, not extra unique parent tests.",
+    "not_claimed": "No per-nodeXML, no recreatedtestresult, no reviewerexecution, no globalmarshal/allhealthycache or actualapplicationpair proof.",
+    "historical": "175511FAIL/native31FAIL and historical157positive remain unmodified; new163 belongs only to freshf8 source."
+  },
+  "source_A_Host_boundary": "Host20.20.2 and24.19.0 engine/dispatcher contracts only. Originalclean-cloneadapter rehearsal conditionSKIP onSourceA and manualnonpushSKIP are explicit; these are not actualBproofs.",
+  "native_diagnostics_preserved": "Four originalFileNotFoundError diagnostics for ignoredbackend/release_identity.json inunbuiltSourceA/baseworkspace remain in authenticatedcandidateaudit. They are not hidden or represented as finalruntimepackageverification. No currentbyte-auditorparsererror; metadataTLSreadfailure/recovery preserved withoutCIrerun.",
+  "ancillary_archive_limit": "FreshterminaloriginalAPI outcomes are authenticated, but completeoriginalancillaryjoblogs/artifactZIP/XML collections were still unfinished and were not reviewed here. This verdict is narrow source/candidateinput readiness for rootBdecision, not a full independent archival audit of every ancillarycheck.",
+  "conditions_before_and_after_B": [
+    "Root independently accepts these exactA/rawcandidateinputs and rechecks currentProductionbase/reconciliation. If origin changes, do not substitute a base or reuse candidate authority without the original lineage procedure.",
+    "AnyB must be a new soleparentintent-only child of exactA, copying original rawintent0c3e05… byte-for-byte. SourceA/code/trees remain immutable; do not amend oldfinancialB or combineR11candidate.",
+    "Run original native verify_release_intent_git at actualB/defaultrepo root, without filesystemmodeoverride or parallel verifier; retain exact A/B/base/runtime/clientenvironment bindings.",
+    "FreshoriginalB CI and both actualHost20.20.2/24.19.0 clean-clone/Gitless/full-loader/package-boundary/exactJSON-MIME rehearsals under originallimits remain mandatory. SourceAcompatibility and oldBproofs do not substitute.",
+    "The13line runtime patch leaves strict-buildFalse and allsource/cache predicates intact: prepackagedcache still causes original sourcebuildrefusal. Appcustody/preparation/fullmanifest readiness is separate and cannot be waived by sourceCI.",
+    "No actualunknownapplicationcachepair has been classified/admitted here. The factory admits at most two wholetrusted outputs, not every healthyserialization or a universalCPython311fix.",
+    "Concrete publicationauthorization, originalstatus/lease/prepare/prepublish, newerDeploymentSucceeded andoriginalverify3 remain later separate gates; noapp/provider/financialwrite follows from this report."
+  ],
+  "independent_actions": [
+    "Read/hash34candidateauditmembers,7rootterminalmembers,13terminalcompanionmembers",
+    "Recheck rawZIP/API/CRC/singleintent, sourceancestry/netdiff/oldintent/history, all3631Gitmetadata andcriticalrawhashes",
+    "PureJSON deterministicruntimecore derivation from staticallyreadnativekeyset, no module execution",
+    "Read originalnativecommand/version/footer and static31methodlist from immutableGit"
+  ],
+  "not_performed": [
+    "No source/test/CI/workflow/profile edits orGit/index/ref/commit/push operations",
+    "No tests/native loader/build/probe/CIrerun/dispatch",
+    "No unknownmarshaldecode or actualappcache comparison",
+    "No newapp/Production/provider/DB/financial/UI/lease/publication calls",
+    "No old frozenpeerreport/sourceCIarchive modification"
+  ],
+  "next_safe_action": "Root may decide to create the exact intent-only B after freshness checks. This report neither creates nor accepts B or deployment; archive/validate B on its own actualhead."
+}

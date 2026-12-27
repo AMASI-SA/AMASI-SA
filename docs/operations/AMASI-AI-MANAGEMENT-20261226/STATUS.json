@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "F702_PUBLICATION_HOLD;GUARD_SOURCE_F8_ORIGINAL9_SUCCESS;FINAL_INPUT_REVIEW_PENDING;NO_B_OR_PUBLISH",
+  "status": "F702_PUBLICATION_HOLD;GUARD_F8_INPUTS_ACCEPTED_FOR_NEW_INTENT_ONLY_B;B_CONSTRUCTION_AUTHORIZED;NO_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish independent final input review; accept exact source inputs for intent-only B creation only, then fresh B CI with actual Host20/24 clean-clone adapter rehearsals, independent B review and one exact publication approval. Code recovery/live guard/build/verify3/tool acceptance remain required.",
+  "next_safe_action": "Capture exact B and its independent fresh original CI/actual Host20+24 proofs; preserve current source accepted inputs. Once concrete B is ready, request one exact owner publication approval. Code recovery/live status/custody/build/prepare/prepublish/newerSucceeded/verify3/real tool acceptance remain required.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2839,7 +2839,9 @@
     "candidate_input_receipt": "GUARD-F8-CANDIDATE/ROOT-INPUT-RECEIPT.json",
     "candidate_input_authenticated": true,
     "terminal_source_receipt": "GUARD-F8-SOURCE-TERMINAL/ROOT-RECEIPT.json",
-    "independent_final_input_review": "PENDING"
+    "independent_final_input_review": "QUALIFIED_INPUTS_ACCEPTED_FOR_ROOT_B_DECISION",
+    "source_input_acceptance": "GUARD-F8-INPUTS-ACCEPTED/ROOT-ACCEPTANCE.json",
+    "intent_only_B_construction_authorized": true
   },
   "latest_Code_control_attempt": {
     "recorded_utc": "2026-12-27T15:27:23.198553+00:00",
