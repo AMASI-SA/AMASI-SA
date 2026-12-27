@@ -2864,7 +2864,10 @@
     "first_useful_target_met": false,
     "cold_home_ms": 2017.235219999975,
     "merged": false,
-    "published": false
+    "published": false,
+    "publication_request_prepared": "B-ED3A-FINAL-RELEASE-HANDOFF/PUBLISH-REQUEST-READY.json",
+    "remote_evidence_checkpoint": "6c7e28dea0e6835118fd821369f7d8f38a6fccb8",
+    "owner_response_received": false
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
@@ -2876,5 +2879,5 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "Actual Code host502 at16:30:27UTC. New Chrome tab16:39 directCode navigation timed out; official Emergent project link opened and displayed Booting up the preview. Code recovery not established."
+  "latest_live_Code_state": "Own new Chrome project tab768:Resume requested once;stillResuming...disabled;directnewCodetab772502at2026-12-27T16:45:35Z. Currentguardstatusunobservable;no newlease/publish."
 }

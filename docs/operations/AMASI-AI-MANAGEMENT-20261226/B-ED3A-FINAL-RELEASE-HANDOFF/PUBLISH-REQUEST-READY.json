@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-27T16:50:17.303316+00:00",
+  "state": "EXACT_REQUEST_PREPARED;OWNER_RESPONSE_NOT_RECEIVED",
+  "head_B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2589",
+  "evidence_checkpoint_remote_verified": "6c7e28dea0e6835118fd821369f7d8f38a6fccb8",
+  "push_result": "Original ordinary git push exit0;GitHub connector authenticated exact task ref afterward.",
+  "raw_Git_blob_authentication": "All four committed audit ZIP byte lengths/SHA256/CRC/membercounts match root receipts;native original plan bytes match prior checkpoint.",
+  "PR_metadata_updated": "Draft/unmerged, final exactB originalCI/host/package/independent-review/performance and Windows qualifications added to description.",
+  "fresh_remote_reconciliation": "Production remains2364;B remainsed3;PRDraft/open/unmerged. No lease reservation.",
+  "performance_target_disclosure": {
+    "cold_home_ms": 2017.235219999975,
+    "goal_below_ms": 2000,
+    "first_useful_target_met": false,
+    "hard_gates_succeeded": true,
+    "cause_claimed": false
+  },
+  "why_new_exact_approval": "The separately approved2584 source differs materially:13new guard runtime lines plus253test lines and new frozen A/B identity. AGENTS.md says After a separately authorized publish. Do not reuse old approval for changed B.",
+  "approval_scope_to_present": "Normal merge preservingA/Bancestry and publish exact2589 only after Code recovery and fresh original release gates;then newerDeploymentSucceeded+originalverify3/statusfalse and realChatGPTfinance/inventory acceptance.",
+  "source_app_fastforward_merge_lease_publish_verify3_real_tool_acceptance_performed": false,
+  "next": "Present concrete exact approval request;Code host also requires restoration. Do not replay cache preservation plan, squash/rebase A/B, clear another lease, publish old2584, or perform production financial/ad writes."
+}

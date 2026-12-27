@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-27T16:50:17.303316+00:00",
+  "Chrome_browser": "3",
+  "own_portal_tab": "766759768",
+  "own_portal_url": "https://app.emergent.sh/chat",
+  "project": "Salla Analytics",
+  "project_id": "f5e6b93a-68a2-4155-84ad-e55b4fa936d3",
+  "actions": "New Chrome project tab via Emergent home;selected the same Salla Analytics project;Code;one Resume click;no publish or lease action.",
+  "latest_portal_observation": "Agent is sleeping;Resuming...disabled;Waking up your app;Your code will show in1-2min. State still not restored on final snapshot.",
+  "last_new_direct_Code_tab_result": {
+    "utc": "2026-12-27T16:45:35Z",
+    "status": "502 Bad gateway;BrowserWorking;CloudflareWorking;HostError",
+    "tab": "766759772",
+    "closed_own_error_tab": true
+  },
+  "native_guard_status_current": "NOT_OBSERVABLE_DURING_HOST_OUTAGE;do not infer a current free lease from older inactive receipts",
+  "last_native_inactive_status_evidence": "B-ED3A-ACTUAL-OPAQUE-PRESERVED/original-native-metadata-audit.zip",
+  "other_tabs_untitled_terminal_or_source_changed": false,
+  "manual_takeover_state_at_record": "Not yet requested;root may transfer this own live project tab for owner restoration after durable handoff.",
+  "production_changed": false
+}
