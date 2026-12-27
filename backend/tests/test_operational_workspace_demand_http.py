@@ -12,7 +12,10 @@ import httpx
 import pytest
 from fastapi import FastAPI, Header
 
-from demand_read_mongo_fixture import read_db, read_mongo_uri
+if __package__:
+    from .demand_read_mongo_fixture import read_db, read_mongo_uri
+else:
+    from demand_read_mongo_fixture import read_db, read_mongo_uri
 import demand_read_jobs as jobs
 import demand_read_store as store
 import operational_balance_workspace as workspace

@@ -12,9 +12,10 @@ from operational_balance_store import STATES, initial
 from operational_workspace_read_builders import authorize_spec, build_projection, make_spec
 from test_operational_balance_demand_metadata_reads import read_db, read_mongo_uri
 from test_operational_workspace_demand_http import BASE, HEADERS, application, seed_workspace
-from tests.test_google_ads_management import mongo_uri
 from tests.test_mezan_mcp_finance_read import h, OWNER
 from tests.test_mezan_mcp_finance_snapshot import ready
+
+mongo_uri = read_mongo_uri
 
 
 async def source(db):
