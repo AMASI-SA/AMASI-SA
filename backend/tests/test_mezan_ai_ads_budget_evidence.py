@@ -58,7 +58,14 @@ async def sources(db, *, amount=100):
                     action_report_time="conversion", attribution_key=marketing.SNAP_ATTRIBUTION_KEY, coverage={"status": "complete"})
                 await db[marketing.SNAP_HOURS].insert_one(row)
             else:
-                row.update(provider=platform, hour_start_utc=point.isoformat(timespec="seconds"), currency_native=currency, observed_at=CLOCK.isoformat())
+                row.update(provider=platform, hour_start_utc=point.isoformat(timespec="seconds"),
+                    account_timezone="Asia/Riyadh", currency_native=currency, observed_at=CLOCK.isoformat())
+                if platform in {"meta", "tiktok"}:
+                    row["coverage"] = {"version": 1, "status": "complete", "complete_response": True,
+                        "explicit_spend_present": True, "provider_row_count": 1, "provider": platform,
+                        "ad_account_id": aid, "hour_start_utc": row["hour_start_utc"],
+                        "account_timezone": "Asia/Riyadh", "currency_native": currency,
+                        "observed_at": CLOCK.isoformat()}
                 await db[marketing.HOURS].insert_one(row)
     await db[marketing.FX].insert_one({"user_id": OWNER, "mezan_integration_account_id": "native-meta-account",
         "native_currency": "USD", "exchange_rate_to_sar": "3.80", "updated_at": CLOCK})
@@ -102,7 +109,7 @@ async def test_collects_real_all_platform_spend_and_fx_but_does_not_mint_commitm
 @pytest.mark.asyncio
 async def test_nested_and_lifetime_budget_observations_are_never_summed_as_commitments(db):
     await sources(db)
-    await db[marketing.SNAP_ENTITIES].update_one({"entity_type": "campaign"}, {"$unset": {"raw.daily_budget_micro": ""}, "$set": {"raw.lifetime_budget_micro": 999000000000}})
+    await db[marketing.SNAP_ENTITIES].update_one({"entity_type": "campaign"}, {"$unset": {"raw.daily_budget_micro": ""}, "$set": {"raw.lifetime_spend_cap_micro": 999000000000}})
     # A child-level performance row must not be counted beside account spend.
     await db[marketing.SNAP_HOURS].insert_one({"user_id": OWNER, "ad_account_id": "snapchat-account", "entity_type": "ad_squad",
         "hour_start_utc": START, "spend_native": 900000, "currency": "SAR", "action_report_time": "conversion", "attribution_key": marketing.SNAP_ATTRIBUTION_KEY})
@@ -213,7 +220,8 @@ async def test_source_digest_is_stable_for_same_saved_evidence_and_excludes_priv
 async def test_a_fresh_older_hour_cannot_hide_stale_current_hour_in_admission_witness(db):
     await sources(db)
     await db[marketing.HOURS].update_one({"provider": "meta", "hour_start_utc": (START + timedelta(hours=6)).isoformat(timespec="seconds")},
-        {"$set": {"observed_at": (CLOCK - timedelta(minutes=2)).isoformat()}})
+        {"$set": {"observed_at": (CLOCK - timedelta(minutes=2)).isoformat(),
+                  "coverage.observed_at": (CLOCK - timedelta(minutes=2)).isoformat()}})
     result = await collect(db)
     assert result.diagnostics["spend_coverage_complete"] is True  # Native monitor's broad freshness is 15m.
     assert result.diagnostics["spend_observation_fresh_for_admission"] is False

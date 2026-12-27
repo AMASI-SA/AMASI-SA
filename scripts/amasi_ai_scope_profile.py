@@ -20,7 +20,7 @@ EXPECTED_EVENT_METADATA = {
     "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
     "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
-    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-r1-next-20261226",
+    "PULL_REQUEST_HEAD_REF": "codex/amasi-ai-management-next-source-20261227",
     "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
 }
 
@@ -36,6 +36,8 @@ EXPECTED_EVENT_METADATA = {
 # candidate/remainder/amount rules and all writers remain outside its change.
 # The reviewed stocktake pair consumes complete reservations once; permission,
 # pricing, transaction and sealed-journal bodies are unchanged.
+# The R2 exposure pair only reads bounded native Google lifetime media caps;
+# it grants no campaign authority and does not change the shared collector.
 APPROVED_EXTRA_PATHS = frozenset({
     ".github/workflows/amasi-ai-management.yml",
     ".github/workflows/mezan-mcp-gateway-tests.yml",
@@ -43,12 +45,16 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/background_worker_runner.py",
     "backend/demand_read_jobs.py",
     "backend/inventory_stocktake_service.py",
+    "backend/integrations_control_center/ads_platform_hourly.py",
+    "backend/integrations_control_center/dashboard_ads_platform_refresh.py",
+    "backend/integrations_control_center/meta_campaign_reporting.py",
     "backend/integrations_control_center/google_ads_management.py",
     "backend/integrations_control_center/meta_campaign_management.py",
     "backend/integrations_control_center/tiktok_campaign_management.py",
     "backend/mezan_ai_team_plans.py",
     "backend/mezan_ai_team_runtime.py",
     "backend/mezan_ai_ads_budget_evidence.py",
+    "backend/mezan_ai_ads_exposure_evidence.py",
     "backend/mezan_mcp/ads_decision_marketing.py",
     "backend/mezan_mcp/ads_decision_profit.py",
     "backend/mezan_mcp/ads_decision_read.py",
@@ -81,8 +87,14 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_mezan_ai_team_plans.py",
     "backend/tests/test_mezan_ai_team_runtime.py",
     "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+    "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "backend/tests/test_native_ads_hourly_evidence.py",
+    "backend/tests/test_tiktok_scheduler_hourly.py",
     "backend/tests/test_mezan_ai_team_worker_hook.py",
     "backend/tests/test_mezan_mcp_ads_decision.py",
+    "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+    "backend/tests/test_mezan_budget_catalogue_capacity.py",
     "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
     "backend/tests/test_mezan_mcp_order_cost_components.py",
     "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
@@ -104,6 +116,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_operational_inventory_projection_eligibility.py",
     "backend/tests/test_operational_salla_release.py",
     "backend/tests/test_operational_preparation_cpu_budget.py",
+    "backend/tests/test_snapchat_native_budget_observations.py",
     "backend/tests/test_web_page_catalog_security.py",
     "backend/tests/test_web_legacy_page_policy.py",
     "backend/web_legacy_page_policy.py",

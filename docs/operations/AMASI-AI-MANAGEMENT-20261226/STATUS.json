@@ -1,19 +1,22 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE_A4_LOCAL_NATIVE_DISPLAY_RECONCILED;FRESH_EXACT_SOURCE_CI_REQUIRED;NO_NEW_INTENT_OR_DEPLOYMENT",
-  "branch": "codex/amasi-ai-management-r1-next-20261226",
-  "base_commit": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-  "production_changed": false,
+  "status": "NEXT_SOURCE_ALL_COMPONENTS_INTEGRATED_LOCAL_VERIFICATION_PENDING",
+  "branch": "codex/amasi-ai-management-next-source-20261227",
+  "base_commit": "b373a008ac806660499c47238d0db0b615325836",
+  "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
+  "merged_source_checkpoint": "0cd4bf7b5b47932a0a274f14e1be73880b7674f6",
+  "production_changed": true,
   "production_evidence": {
     "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
     "observed_on": "2026-12-26",
     "protocol": 5,
-    "observed_server_time": "2026-12-26T16:44:55.007938+00:00",
+    "observed_server_time": "2026-12-26T19:44:55.007938+03:00",
     "task_candidate_deployed": false,
     "finance_ready": false,
     "inventory_ready": false,
     "new_financial_tools_exposed": false,
-    "scope": "read_only_connector_status;not_an_official_release_guard_verification_or_task_publication"
+    "scope": "read_only_connector_status;not_an_official_release_guard_verification_or_task_publication",
+    "historical_observation_only": true
   },
   "policy": {
     "combined_daily_cap_sar": 15000,
@@ -82,14 +85,13 @@
       ]
     },
     "release": {
-      "state": "BLOCKED_NOT_PREPARED_NOT_PUBLISHED",
+      "state": "OWN_LEASE_CLOSED_BY_ORIGINAL_NATIVE_ABORT;OFFICIAL_POSTDEPLOY_VERIFICATION_INCOMPLETE",
       "open": [
-        "newest checkpoint CI and review",
-        "production Git security changes merged and exact0701 backend/frontend security CI passed; subsequent source needs its own CI",
-        "native platform fence completeness and live data acceptance",
-        "source A and clean governed A/B build, intent-only B, exact required CI",
-        "separately authorized /app guard and publication, visible newer success and official verify3",
-        "live connector discovery and finance UI comparison"
+        "Official verify3 was not completed; retain failed/interrupted results without calling release verified",
+        "Our exact own lease was closed by native abort0; original post-status activefalse at23:38:22Z",
+        "Do not create a new lease; Qoyod/inventory may proceed under their own protocol",
+        "Ordinary report/export and actual financial data acceptance remain pending fully verified runtime",
+        "Future candidates must reconcile fresh origin; reviewed R2 pair is preserved but not authorized for merge/publish"
       ]
     },
     "owner_center": {
@@ -129,13 +131,13 @@
     "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact0701 AMASI contracts passed587 cases, later integration requires fresh CI",
     "Production supervisor3s cleanup corrected after real-child reproduction; finance+charge now share8s within unchanged180s job budget, with ready preservation and native EOF cleanup;9 CI-style local cases passed",
     "Frozen dashboard gate repaired with independently reviewed additive native metadata oracle; exactf3 full164 runtime gate and exact9965 check pass, new source still requires fresh CI",
-    "Production publication is not authorized by implementation request and release gates are not complete",
+    "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Fresh full required CI on this immutable source, original unfiltered Linux RSS and all financial/inventory/security gates; new governed candidate/build/manifests from this source and base14ff only. Freeze intent-only B only after all source gates pass. Do not reuse A3 candidate or oldB over advanced production. Then execute owner-authorized merge/publish/verify under inactive shared guard and preserve other leases/files; no R2 included.",
-  "pull_request": null,
+  "next_safe_action": "Run fresh integrated checks on this immutable source checkpoint;preserve all15productioninventorypaths andintentJbytes,originalguards/limits/legacy146. Publishcandidate/sourceA/B onlyafteralloriginalgatesandseparateownerpublishauthorization. Do notreuseoldR2B/R3buildor19f9mergehistory. Do notreactivateads/paidmodelsorwritefinancial/providerdata. Nativeownerreport/exportfinancialacceptancestillrequiresfullyverifiedrunningrelease.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "cbe8e8e6aa676830c68e165b872bfd54bcfacc64",
+  "last_remote_checkpoint": "c76d9548d1f5222308ec7535faaa05377ad4abd6",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -195,7 +197,7 @@
     "owner": "3frozen source/test files; ready for merged-source CI; not inside937"
   },
   "product_leaf_bundle_hold": {
-    "state": "LOCAL_VERIFIED_AND_INDEPENDENTLY_REVIEWED_PENDING_MERGED_SOURCE_CI",
+    "state": "EXACT_A2_LINUX_PROJECTION33_PASSED_INCLUDING_ORIGINAL_RSS;LIVE_PENDING",
     "reproduction": "synthetic physical10 and native product-leaf bundle hold2: canonical fulfillment remaining8,old projection available10/reserved0",
     "source_predates_cc98_merge": true,
     "native_writer_bypass_demonstrated": false,
@@ -295,13 +297,18 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_A4_COMMITTED_IDENTITY_TO_BE_RECORDED_EXTERNALLY;CI_NOT_YET_COMPLETE",
+  "current_checkpoint": "IMMUTABLE_A4_AND_B4_PUSHED;B_GATES_AND_ACTUAL_HOST20_24_REHEARSALS_REQUIRED",
   "production_git_update_observed": {
-    "head": "14ff3e48641983090b51736b68c5cfc74ced8454",
-    "pull_request": 2573,
-    "change": "Inventory photos and preparation labels",
-    "changed_by_this_task": false,
-    "deployed_identity_not_verified": true
+    "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "preserve_changes": [
+      "420a17e78a frontend security",
+      "3070770bea verified Pillow backport",
+      "4e2e30f212 Qoyod recovery",
+      "cc98b15bbf verified Salla availability/opening/consumed-history classification",
+      "9263e6b7e0 product image upload reliability"
+    ],
+    "deployment_checked": false,
+    "changed_by_this_task": false
   },
   "resolved_environment_blockers": [
     "User confirmed disk cleanup; C free increased from <200MiB to >2GiB",
@@ -317,41 +324,47 @@
     }
   },
   "consumed_bundle_release_read": {
-    "state": "LOCAL_GENUINE_MONGO_ACCEPTED_AND_INDEPENDENTLY_REVIEWED;EXACT_CI_PENDING",
+    "state": "EXACT_A2_LINUX_SALLA56_AND_NATIVE_MONGO_PASSED;LIVE_PENDING",
     "scope": "operational_salla_release.py and its direct test only; candidate/remainder/pricing/classification and all writers unchanged",
     "reproduction": "Native product bundle consumption10=>8 with consumed typed allocation and no mirrored ordinary reservation currently fails valuation reconciliation; ordinary consumed reservation control succeeds",
     "evidence": "checkpoints/amasi-salla-consumed-bundle-9965/REPAIR-FREEZE.json",
     "fix_owner": "release_checks; not part of this checkpoint until frozen and independently reviewed",
     "source_sha256": "1c941ba8954f952b60a904eae67e3b6a4daa246b47c9b22e8b1c3a891b2ae7a6",
     "test_sha256": "1ca32dcd3774d82d65be91edeffe273d9747a221f8bc6e6e11897cd4bdf98a09",
-    "tests": "56passed0skips/7.10s:53 original offline cases plus3 actual Mongo cases; root179 integrated passed before adding3 real cases,then root3 genuine cases passed on this checkout",
+    "tests": "56passed0skips/7.10s:53 original offline cases plus3 actual Mongo cases; root179 integrated passed before adding3 cases, then root3 positive Mongo passed7.94s on current checkout",
     "scope_tests": "50passed0skips/11.56s after adding only the two reviewed exact paths",
     "limits": "owner+consumed+selected lot IDs;15 exact projection paths,20001 sentinel,20000 documents and20000 aggregate allocations; unknown/invalid/duplicate cannot supply zero proof",
     "unchanged": "original units/remainder_matches/candidate/matches_snapshot AST; all original assertions and all writers unchanged",
     "independent_review": "accounting_map matched exact frozen hashes and approved read-only scope; root source review agreed; genuine RS acceptance remains pending",
     "ci": "Both exact paths trigger AMASI workflow; original projection file and consumed-reader file run unfiltered in same Linux inventory step",
-    "genuine_mongo": "Original tests.test_operational_balance_integration.run; UUID test DBs and original cleanup; actual Motor snapshot in projection; physical=available8/8/7,reserved=held0,eligible true,no issues,all collections unchanged",
-    "root_positive_acceptance": "3passed0skips/7.94s;53unselected unchanged tests; explicit localhost27426 replicaSet=mezanAdsCapacity",
-    "source_unchanged": true,
+    "genuine_mongo": "Original runner with UUID DBs/cleanup; actual Motor snapshot in projection; physical=available8/8/7,reserved=held0,eligible true,no issues,all collections unchanged",
+    "limitations": "Post-state built with native allocation and deduction planner; does not claim a full consume writer transaction acceptance",
+    "independent_mongo_review": "accounting_map matched final hashes and approved test-only delta; default mock/runner/permissions unchanged; no new skips/defaults",
     "mongo_evidence": "checkpoints/amasi-salla-consumed-bundle-9965/MONGO-ACCEPTANCE-FREEZE.json"
   },
   "new_clean_lineage": {
     "branch": "codex/amasi-ai-management-r1-current-20261226",
     "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "state": "A3_LOCAL_ACCEPTANCE_COMPLETE;FRESH_CI_AND_GOVERNED_ARTIFACT_REQUIRED",
+    "state": "SOURCE_A3_AND_INTENT_ONLY_B_FROZEN_PUSHED_CLEAN;B_FINAL_CI_RUNNING",
     "reason": "Production advanced again via PR2571 image-upload source04f39dbdb2; preserve reviewed source and inherit current intent untouched",
     "prior937_preserved": true,
-    "tracked_new_intent_or_lease": false,
     "assembled_source_tree_before_final_docs": "29ba3c37187a7ed8de26e76b3aec17db02df4259",
     "exact_scope_branch_changed": true,
     "earlier_scope_tests": "50passed0skips/6.37s; next exact assembled scope recheck includes newly reviewed Salla pair",
     "production_image_upload_compatibility": "independent static review approved all7 preserved paths; product scopes/preview and receipt-based asset verification retained",
-    "all_governed_source_transferred": true,
-    "tracked_intent_unchanged_from_base": true,
-    "intent_history_inherited_from_wip": false,
-    "previous_wip_and937_preserved": true,
+    "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
+    "source_base_resolver_verified": true,
+    "full_intent_history_between_base_and_A_empty": true,
+    "working_tree_clean_at_push": true,
     "prior_source_preserved": "ebc2b29393d14d641699264b7d5d2061d500303d",
-    "prior_source_release_blocker": "G47 stocktake duplicate reservation consumer; corrected locally and verified; no B was created"
+    "only_change_from493": "workflow adds five native PDF test dependency pins matching existing production requirements; runtime code/tests unchanged",
+    "source_head": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "source_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "tracked_new_intent": true,
+    "lease_created": false,
+    "source_A3_only_change_from_A2": "seven reviewed guard/test/scope/task-doc paths; original intent and protected production files unchanged"
   },
   "ci_9965": {
     "source": "9965b5e04c5716a913f937927bbd704e9726ece1",
@@ -380,54 +393,42 @@
     "evidence_sha256": "50e35146ede893ddceed90a4b895ef55fe005800ce000c8f7e9fda4556cddf83",
     "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
   },
-  "reviewed_production_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-  "implementation_history": {
-    "wip_branch": "codex/mezan-ads-readonly-20261226",
-    "last_pushed_wip": "e0303f15610548afde3fc791f3783b0c7a6140f7",
-    "wip_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2562",
-    "wip_merged_production_base": "cc98b15bbf3473687e4846ada731af686d12e78a",
-    "wip_production_merge": "0cd4bf7b5b47932a0a274f14e1be73880b7674f6",
-    "prior_clean_source": "937820fb612db597b3f896953d8a14eae59923e0",
-    "prior_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2570",
-    "both_prior_branches_preserved": true
+  "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+  "release_candidate_source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+  "release_candidate_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+  "ci_493298": {
+    "state": "SUPERSEDED_AFTER_INVENTORY_COLLECTION_ERROR;NOT_A_RELEASE_PASS",
+    "source": "493298060d712e93c289000506e5cdad5ed0452e",
+    "runs": {
+      "amasi_contracts": 51991285001,
+      "dashboard_full_runtime": 51991284875,
+      "operational_balance_web": 51991285041,
+      "stock_eligibility": 51991284702,
+      "security": 51991285055,
+      "release_readiness": 51991284804
+    },
+    "evidence_folder": "checkpoints/amasi-ci-493298-20261226",
+    "parallel_reviewers_including_lead": 4,
+    "roles": {
+      "lead": "coordination,all-check rollup,durable handoff,source preservation",
+      "release_checks": "full164 runtime and strict read-audit,original operational backend,stock eligibility",
+      "shared_memory": "native AMASI contracts,fee/navigation,and unfiltered Linux inventory/RSS/consumed cases",
+      "accounting_map": "security,frozen-lock frontend,governed candidate A/B and source lineage"
+    },
+    "candidateB_created": false,
+    "production_changed": false,
+    "native_contracts": "680passed0failures/errors/skips",
+    "fee_helper": "33passed0failures/errors/skips",
+    "owner_navigation": "20passed0failures/errors/skips",
+    "inventory": "0cases;1collection error:ModuleNotFoundError reportlab in existing fulfillment_batch_pdf import; RSS/Salla not executed",
+    "native_result_sha256": "1956300ec08a20aeefd8a95c12e6bb62b9df07bdf1eb27fb6f71cf5a9d7f3bf1",
+    "dashboard": "job success; final164/raw-read-audit evidence under reviewer extraction",
+    "operational_balance": "cancelled backend,no JUnit; browser/frontend/worker success only",
+    "stock": "cancelled;not a pass",
+    "readiness": "root requested cancel of obsolete candidate run51991284804 after exact identity validation; terminal confirmation pending; replacement run51992201630 required",
+    "candidate_artifact_reusable": false
   },
-  "pull_request_lookup": "Find Draft PR by exact head branch above; immutable SHA and resulting PR/CI recorded in continuation issue2563",
-  "current_source_local_acceptance": {
-    "integrated": "179passed0skipped,2original Linux RSS cases deselected on Windows;46.17s; original eligibility/Salla/adoption/amount/routing and exact branch scope",
-    "integrated_junit_sha256": "525b5719a717a655c2ea7ab8e229b82a18355e1f1829efc7e657f8aea67ddb94",
-    "integrated_code_tree_before_three_new_mongo_cases": "29ba3c37187a7ed8de26e76b3aec17db02df4259",
-    "new_positive_mongo_cases": "3passed0skips;7.94s; no production code changed after179",
-    "new_test_source_tree_before_docs": "ea27df5204f30ca37782cbde5f4b5e8294080660",
-    "original_physical_helper_unchanged": "localhost27462/operationalphysical; genuine replica set; test fixtures only",
-    "linux_resource_checks": "Original entire projection file runs unfiltered on Linux CI; no test/CPU/byte/page limit changed or waived",
-    "fresh_ci": "REQUIRED; prior f3/9965 results are historical only"
-  },
-  "inherited_implementation_checkpoint": "cbe8e8e6aa676830c68e165b872bfd54bcfacc64",
-  "stocktake_consumer_reconciliation": {
-    "state": "LOCAL_NATIVE68_AND_SCOPE50_PASS_AND_INDEPENDENT_REVIEW;NEW_SOURCE_A3_CI_PENDING",
-    "exclusive_owner": "accounting_map",
-    "files": [
-      "backend/inventory_stocktake_service.py",
-      "backend/tests/test_inventory_stocktake_integration.py"
-    ],
-    "plan": "Consume verified projection.reserved once in same scoped transaction; retain all unknown/held/issues and counted<reserved gates. Keep owner/admission/transaction/price/journal functions unchanged. Use native allocator for original positive hold fixture and retain assertions; add positive/mixed/unknown Mongo regressions.",
-    "independent_reviewer": "shared_memory",
-    "scope_profile_update": "root will add only these two exact reviewed paths after freeze; original146 legacy paths/security/release guards unchanged",
-    "source_A3_required": true,
-    "A2_candidate_artifact_not_reusable_for_A3": true,
-    "source_sha256": "8ef4c52d14770fd6362155fc558e6ed381aafcb4fced52916e046caa7dea3a98",
-    "test_sha256": "8e38c39ec98bb3933609d2f00a61ccc34e02a74cbe7b8936353e95f65367ecce",
-    "before": "new genuine Mongo positive2=>3/hold2 failed409reserved;1failure/8.39s",
-    "after": "same positive passed200/4.98s; original hold protection,mixed4=>3 with direct1+bundle2,and sparse unknown case3passed/8.21s",
-    "native_acceptance": "original five-file native suite68passed0failures/errors/skips;100.90s;original loopback server-only helper/UUID cleanup unchanged",
-    "scope": "50passed0skips/6.41s;only two reviewed exact literals;legacy146 list/hash and existing Snap suites untouched",
-    "financial_evidence": "native invoice/approve-receive creates mixed4; posting uses original scoped transaction; costs and existing journal groups/legs unchanged; new adjustment1000minor debit=credit and native journal verified; unknown case leaves8 authorities unchanged",
-    "ast": "only one duplicate if subtree removed from_post_lines;31other service functions/imports/constants unchanged; original test assertions kept, native allocator fixture added,3 new tests",
-    "repair_manifest_sha256": "aa594691a6d89b2126179b838b17874436d98c9f35263fe8f7e03b8739219c1b",
-    "independent_review_sha256": "68ea0eb4a0cbc88a00a7703d24ade288120508e37e1a9b13f23e7ff9413edeb5",
-    "current_branch_scope": "50passed0skips/5.64s; exact current branch and two reviewed new paths; original146 frozen"
-  },
-  "ci_A2_historical": {
+  "ci_ebc2b2": {
     "state": "HISTORICAL_GATES_PASSED_EXCEPT_KNOWN_G47;NEW_A3_REQUIRED",
     "source": "ebc2b29393d14d641699264b7d5d2061d500303d",
     "tree": "5037f8f475d46869d51fca28174460378f20c4c9",
@@ -515,84 +516,1725 @@
       "manifest_sha256": "bd999de27d5a9bafa21ba8109b0eb9596a8c9ac374a9d3b7f89a256396d498c0"
     }
   },
+  "superseded_pull_requests": {
+    "2562": "closed;WIP coordination branch preserved",
+    "2570": "closed;source937 preserved",
+    "replacement": "2574 remains Draft on current source",
+    "2574": {
+      "number": 2574,
+      "state": "CLOSED_UNMERGED_PRESERVED",
+      "replacement": 2576,
+      "reason": "Production advanced14ff after owner approval;retain stock display and regenerate governed pair"
+    }
+  },
+  "local_physical_test_service": {
+    "owned_pid": 9368,
+    "port": 27462,
+    "replica_set": "operationalphysical",
+    "state": "GRACEFULLY_STOPPED_AND_PORT_CLOSED;ALL_TEST_FILES_RETAINED",
+    "ownership_checks": "manifest,exact data path,executable,OS+CIM creation UTC instants,listener PID and native hello primary/setName",
+    "source_records_changed": false,
+    "shared_mongo35600_touched": false
+  },
+  "obsolete_ci_cleanup": {
+    "scope": "only own closed/superseded PR2562 and obsolete493 readiness",
+    "six_WIP654_cancel_requests_accepted": true,
+    "requests_not_claimed_as_terminal_results": true,
+    "report": "C:/Users/amasi/.codex/checkpoints/amasi-superseded-ci-cancel-confirmed-owner-20261226.json",
+    "current_A2_runs_cancelled_by_root": false
+  },
+  "stocktake_consumer_reconciliation": {
+    "state": "TRANSFERRED_BY_EXACT_HASH_TO_SOURCE_A3;LOCAL_NATIVE68_SCOPE50_AND_INDEPENDENT_REVIEW_PASS;FRESH_CI_RUNNING",
+    "exclusive_owner": "accounting_map",
+    "files": [
+      "backend/inventory_stocktake_service.py",
+      "backend/tests/test_inventory_stocktake_integration.py"
+    ],
+    "plan": "Consume verified projection.reserved once in same scoped transaction; retain all unknown/held/issues and counted<reserved gates. Keep owner/admission/transaction/price/journal functions unchanged. Use native allocator for original positive hold fixture and retain assertions; add positive/mixed/unknown Mongo regressions.",
+    "independent_reviewer": "shared_memory",
+    "scope_profile_update": "root will add only these two exact reviewed paths after freeze; original146 legacy paths/security/release guards unchanged",
+    "source_A3_required": true,
+    "A2_candidate_artifact_not_reusable_for_A3": true,
+    "source_sha256": "8ef4c52d14770fd6362155fc558e6ed381aafcb4fced52916e046caa7dea3a98",
+    "test_sha256": "8e38c39ec98bb3933609d2f00a61ccc34e02a74cbe7b8936353e95f65367ecce",
+    "before": "new genuine Mongo positive2=>3/hold2 failed409reserved;1failure/8.39s",
+    "after": "same positive passed200/4.98s; original hold protection,mixed4=>3 with direct1+bundle2,and sparse unknown case3passed/8.21s",
+    "native_acceptance": "original five-file native suite68passed0failures/errors/skips;100.90s;original loopback server-only helper/UUID cleanup unchanged",
+    "scope": "50passed0skips/6.41s;only two reviewed exact literals;legacy146 list/hash and existing Snap suites untouched",
+    "financial_evidence": "native invoice/approve-receive creates mixed4; posting uses original scoped transaction; costs and existing journal groups/legs unchanged; new adjustment1000minor debit=credit and native journal verified; unknown case leaves8 authorities unchanged",
+    "ast": "only one duplicate if subtree removed from_post_lines;31other service functions/imports/constants unchanged; original test assertions kept, native allocator fixture added,3 new tests",
+    "repair_manifest_sha256": "aa594691a6d89b2126179b838b17874436d98c9f35263fe8f7e03b8739219c1b",
+    "independent_review_sha256": "68ea0eb4a0cbc88a00a7703d24ade288120508e37e1a9b13f23e7ff9413edeb5",
+    "committed_LF_source_sha256": "6a85ea49d7abdc1b7e07c89222c35e3a94c78ce2437c2782920539463f09558b",
+    "committed_LF_test_sha256": "c7a603609a6a4ea081dc0bfa4b787b149a31d6a91806bbe32a00d38bec678b4a",
+    "hash_scope": "8ef4/8e38 are Windows worktree CRLF;committed LF hashes above;normalizing only CRLF gives byte equality;native manifest binds committed Git blobs"
+  },
   "intent_B_attempt": {
     "state": "STOPPED_BEFORE_ANY_INTENT_COPY_OR_COMMIT",
     "reason": "all-check prefreeze guard detected G47failure before validation/copy",
     "A2_still_clean": true,
     "tracked_intent_remains_production9263": true,
     "B_created": false,
-    "lease_or_publish": false
+    "lease_or_publish": false,
+    "historical_source": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "superseded_by": "reviewed_intent_B below; this is the stopped pre-A3 attempt, not current state"
   },
-  "recorded_utc": "2026-12-26T20:40:30.388340+00:00",
-  "source_port_14ff": {
-    "from_source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-    "from_base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
-    "new_base": "14ff3e48641983090b51736b68c5cfc74ced8454",
-    "paths": 93,
-    "source_only_patch_sha256": "f0c5122892d57c6f0ae6ec285ff0b0cf6784e091bf0cd14589dbf77ffc6ba810",
-    "three_way_apply_exit": 0,
-    "unmerged_entries": 0,
-    "intent_unchanged_from_new_production": true,
-    "projection_after_initial_union_sha256_windows_bytes": "26a28821e492edd8044fe58c1fd54def1ea8c22e56b3f94cb1175e926b2f1555",
-    "known_pending_gap": "A3 lean product columns omit fields needed by preserved production _stock_display; native read-path proof/fix pending",
-    "scope_branch_adjustments_only": "3 exact literals from R1-current to R1-next; original permissions/legacy scopes/gates unchanged",
-    "R2_not_included": true,
-    "pending_native_gap": null,
-    "display_reconciliation": {
-      "scope": "exact native display/catalog metadata fields only; remove child variants projections before full Salla parent projection",
-      "projection_windows_sha256": "013eabb77ad40dcc118347332ee1a357f869fe4723fac71d58585eec6f7e4ad9",
-      "test_windows_sha256": "6760a3efdeeb494c2cdb6b64a93fc7216157ed87ecd4d7e1a4b6eefefc8de1d2",
-      "original_red_cases": 2,
-      "root_native_positive_cases": 4,
-      "independent_native_cases": 8,
-      "independent_review_sha256": "a9b7bdd2c6381796d92e0e4ca4c905b4b7a88c08eeafdde7fbbe90bfe2aecdcb",
-      "native_authority_quantities": "product10/2/8,component4/1/3,ready100; all original collections unchanged in snapshot",
-      "Salla_parent_child_collision_rejected_by_native_query_test": true,
-      "catalog_fallbacks_and_invalid_metadata_verified": true,
-      "full_to_selected_catalog_bytes": {
-        "full_at_least": 145211,
-        "selected_at_most": 1516
+  "ci_19a4db": {
+    "state": "ALL_REQUIRED_SOURCE_GATES_SUCCESS_BEFORE_B",
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "base": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2574",
+    "source_parent": "ebc2b29393d14d641699264b7d5d2061d500303d",
+    "runs": {
+      "amasi_contracts": 51996688972,
+      "g47_focused": 51996688967,
+      "dashboard_full_runtime": 51996689305,
+      "operational_balance_web": 51996689208,
+      "stock_eligibility": 51996689152,
+      "security": 51996689011,
+      "release_readiness": 51996689270,
+      "codeql": 51996689175
+    },
+    "reviewers_including_lead": 4,
+    "roles": {
+      "lead": "coordination,all-check rollup,continuity,source/intent boundary",
+      "shared_memory": "AMASI822 and fullG47,original hold-protection plus positive/mixed/unknown regressions",
+      "accounting_map": "security,frozen-lock frontend,governed fresh candidate A3,Host20/24 and preflight",
+      "release_checks": "independent seven-path transfer,full164/read-audit,operational/backend/browser/worker/eligibility"
+    },
+    "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-19a4db-20261226",
+    "previous_A2_artifact_reused": false,
+    "intentB_created": true,
+    "production_changed": false,
+    "rollup_snapshot": {
+      "total": 77,
+      "groups": {
+        "COMPLETED:SUCCESS": 74,
+        "COMPLETED:SKIPPED": 3
       },
-      "actual_MCP_source_projection_16KiB_budget": "PASS",
-      "stock_display_helper_AST_same_as_production14ff": true,
-      "existing_cost_snapshot_limits_filters_unchanged": true
+      "failed": [],
+      "remaining": [],
+      "conditional_skips": [
+        "reviewed-candidate",
+        "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "Emergent manual redeploy required"
+      ],
+      "prefreeze_guard_passed": true
+    },
+    "amasi_and_g47": {
+      "state": "SUCCESS_EXACT_A3",
+      "amasi_total": 822,
+      "amasi_reports": [
+        680,
+        33,
+        20,
+        89
+      ],
+      "rss_cases": [
+        "0",
+        "1000"
+      ],
+      "salla": 56,
+      "g47_backend": 359,
+      "g47_salla_projection": 262,
+      "g47_native_inventory": 68,
+      "g47_supplier_bundle": 120,
+      "g47_order_cost": 436,
+      "all_junit_failures_errors_skips": 0,
+      "g47_frontend": "241Jest JSON+336additional step passed;build success",
+      "four_stocktake_cases_executed": true,
+      "result_sha256": "6dc21ad242b3d392ef5c718295737f0c5f4063675fd3f9cf2d63187740526884"
+    },
+    "security_readiness": {
+      "state": "SUCCESS_EXACT_A3",
+      "backend_audit_packages": 136,
+      "native_pillow_verified": true,
+      "frontend_suites": 515,
+      "frontend_tests": 6000,
+      "dependency_audit_packages": 406,
+      "blocking_advisories": 0,
+      "exceptions": "NONE",
+      "host20_contracts": 10,
+      "host24_contracts": 10,
+      "preflight_tests": 157,
+      "governed_AB_and_native_Linux_loader": "PASS",
+      "B_cleanclone": "conditional skip on sourceA;must execute after B",
+      "summary_sha256": "7ba2c57a2edfda2e7ac77fa569a06efcf26abc3819e6ff778e4b7d23d331acf0"
+    },
+    "fresh_candidate": {
+      "artifact": 17931456009,
+      "zip_sha256": "bc6ef7d76f519344c70ff33414112e845f01cb6cb1957bf34224ded7cc8a26fb",
+      "intent_sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397",
+      "runtime_release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
+      "frontend_artifact_tree_sha256": "a266ec4ae572b2a81df0acedb16c3dc12ea4ea7db68b338436c853e389459122",
+      "root_independent_review": "all original backend1753/control372 manifests and every frontend1503 Git blob/mode/byte/SHA record equal;ZIP/JSON match native artifact",
+      "full_filesystem_validation": "original LinuxCI loader passed;Windows Git review does not bypass or replace modes",
+      "root_review_sha256": "3cbeb21fd99a302c7621d751a0eb2e5aead5879012f4c68eb25bb430e6ca2672",
+      "tracked_B_created": true
+    },
+    "independent_transfer_review_sha256": "1fd5d244b267d9b37bcc02ace7dc79c41a893ef066d57423d0e6d6ddc7d3cf14",
+    "operational_and_eligibility": {
+      "state": "SUCCESS_EXACT_A3",
+      "operational_backend": 9596,
+      "operational_subtests": 151,
+      "demand_read": 113,
+      "shipping": 16,
+      "shipping_subtests": 18,
+      "frontend": 2014,
+      "worker": 4,
+      "eligibility": 7780,
+      "eligibility_classnames": 321,
+      "all_junit_failures_errors_skips": 0,
+      "performance_flags_all_true": true,
+      "runtime_records": 164,
+      "regression_cases": 742,
+      "regression_subtests": 48,
+      "root_readiness_note": "Backend completed inside unchanged original25min timeout before B; no test/rule waiver",
+      "report_sha256": "d5d0f4376ba5090307ffd277ef332aaf78021940d0537c5a77779344ad6ba439"
     }
   },
+  "inventory_projection_callers_review": {
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "literal_module_callers": [
+      "operational_balance_routes.py",
+      "inventory_stocktake_service.py",
+      "mezan_mcp/inventory_read.py"
+    ],
+    "review": "web/MCP consumers return/project the verified rows without separately adding reserved units;stocktake duplicate is removed;consumed movement ledger is a separate historical event view,not another reservation sum",
+    "scope": "static direct-import caller audit only"
+  },
+  "checkpoint_record_semantics": "last_remote_checkpoint is the prior durable WIP commit; exact commit containing this status is recorded in continuation issue2563",
+  "recorded_utc": "2026-12-27T01:01:35.428528+03:00",
+  "reviewed_intent_B": {
+    "recorded_utc": "2026-12-27T00:07:52.710658+03:00",
+    "state": "MERGED_INTO_PRODUCTION_AS_TREE_EQUIVALENT_M_NOT_DEPLOYED",
+    "head": "6c6613330906ceeaf68631d02439695115f66d60",
+    "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "parent": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "source_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "branch": "codex/amasi-ai-management-r1-next-20261226",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+    "intent_path": "release/release-intent-v5.json",
+    "only_diff_from_A": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+    "raw_git_blob": "3f528c1e947916fee5319866e5f6ba68a6c31fe2",
+    "bytes": 1787250,
+    "runtime_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "frontend_artifact_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+    "source_rollup_sha256": "a79903545f4dac04bf9e9f15fe28f5fe89c33ad4af3d8746826a2b903c534dbb",
+    "owner_publication_approved": true,
+    "B_CI_completed": true,
+    "actual_B_host20_and24_cleanclone_required": true,
+    "source_modified_after_freeze": false,
+    "app_or_production_changed_by_this_task": true,
+    "proof_document": "R1-A4-B-INTENT-HANDOFF.json",
+    "proof_document_sha256": "8ef2d933e97949d9c3c21eccec0d237438a931d7c504d6f19bbafab234ea28db",
+    "runs": {
+      "amasi": 52008841074,
+      "g47": 52008841406,
+      "codeql": 52008841079,
+      "review_completion": 52008840693,
+      "security": 52008841284,
+      "readiness": 52008841270,
+      "dashboard": 52008841328,
+      "operational_web": 52008840698,
+      "eligibility": 52008841427
+    },
+    "evidence_folder": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-ci-6c6613-20261226",
+    "reviewers_including_lead": 4,
+    "rollup_snapshot": {
+      "total": 84,
+      "success": 82,
+      "original_conditional_skipped": 2,
+      "in_progress": 0,
+      "neutral": 0,
+      "document": "R1-B4-FINAL-CI-AFTER-READY.json",
+      "proof": {
+        "external_original_sha256": "e217b88d389620af72f6ec8267c4478b225ba50da8b5ff8c688333461438e443",
+        "tracked_git_sha256": "e217b88d389620af72f6ec8267c4478b225ba50da8b5ff8c688333461438e443",
+        "blob": "fe731557bddb3e4773f6ce45f8020c82f023edc2",
+        "normalization_only": true
+      }
+    },
+    "actual_B_cleanclone": {
+      "state": "BOTH_EXECUTED_SUCCESS_FINAL_ARTIFACTS_REVIEWED",
+      "hosts": [
+        "20.20.2",
+        "24.19.0"
+      ],
+      "governed_node": "22.23.2",
+      "yarn": "1.22.22",
+      "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "runtime_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "route_MIME_JSON_and_isolated_backend": "agent checked fresh artifacts"
+    },
+    "security_readiness": {
+      "state": "SUCCESS",
+      "new_run_ids": [
+        52008841270,
+        52008841284
+      ],
+      "actual_B_checkout_jobs": 8,
+      "original_push_only_skip": 1,
+      "frontend_suites": 515,
+      "frontend_tests": 6001,
+      "frontend_contracts": 210,
+      "released_braces_checks": 764,
+      "audit_dependencies": 406,
+      "all_severities_zero": true,
+      "exceptions": "NONE",
+      "backend_audit_packages": 136,
+      "verified_Pillow_backport": true,
+      "summary_json_sha256": "f9524b83069d8f6377b480f66832dcc29fd0499bd3e8433c1bccc71c2bd578d8",
+      "manifest_sha256": "5afcac6011f0639f6d814830e555bab3b1b15b14863c89d100978c752baa44f8",
+      "durable_review": {
+        "external_original_sha256": "8b4ba3cb6b755c62806bb2e8b07212d49dfc006326e3fe58d14c1fcc4b224935",
+        "tracked_git_bytes_sha256": "0147cd5ad7b730c0c101dbae27887ca8de7827fb0e392406aba0ede662ea5275",
+        "normalization_only": true
+      }
+    },
+    "amasi_g47_review_codeql": {
+      "state": "ALL_SUCCESS_FROZEN_NEW_B_EVIDENCE",
+      "amasi": 826,
+      "original_RSS0_1000_and_four_display_cases": "executed/pass",
+      "G47_testcases": 1245,
+      "G47_subtests": 225,
+      "native_stocktake": 68,
+      "four_regression_cases": "all pass",
+      "review_retained_testcase_nodes": 1612,
+      "review_subtests": 728,
+      "review_combined70": "pass stdout+native zero-skip guard; original sixthXML not uploaded",
+      "current_QL_merge": "af9f4f26d198b4369b34e64e756da2b108509839",
+      "merge_tree_equals_B": true,
+      "QL_python_analysis": 2491696163,
+      "QL_JS_analysis": 2491673174,
+      "QL_aggregate_check": 160807586814,
+      "QL_aggregate": "SUCCESS0annotations",
+      "neutral_resolved": true,
+      "durable_review": {
+        "external_original_sha256": "b417901a85ad04b43f8a9decb18ffb484ffa15651553ff038218bdf37712347d",
+        "tracked_git_bytes_sha256": "4014a6382ecdfb1160677da1133ab991f4a0996504c9313805a5a3558cb19067",
+        "normalization_only": true
+      }
+    },
+    "original_before_ready": {
+      "total": 78,
+      "success": 76,
+      "original_conditional_skipped": 2,
+      "root_original_bytes_sha256": "cd4ef2201cc44034f091991d91aa6785b7590c1afc61ebf30f381e28536004c4"
+    },
+    "operational_final": {
+      "state": "SUCCESS",
+      "backend_cases": 9600,
+      "backend_subtests": 151,
+      "demand": 113,
+      "shipping": 16,
+      "shipping_subtests": 18,
+      "eligibility": 7784,
+      "frontend": 2015,
+      "worker": 4,
+      "all_JUnit_failures_errors_skips": 0,
+      "backend_duration": "24m26s within original25min",
+      "report": {
+        "external_original_sha256": "54436c446020eb46e37009fee5e166c0924ce9ba9e4c914095df882f39b301e5",
+        "tracked_git_sha256": "3b2bf89e086c9fbb4b5c6a1d771ca6955d759386d32a2b47e22eccdb34ad2fd4",
+        "blob": "a7f2323036e6e7ce23b7583ae73e04a011182d53",
+        "normalization_only": true
+      },
+      "manifest_sha256": "a25a8ee8ef473fbc09025005f410b3793414cdc296555212693c2d26911322ad"
+    },
+    "ready_for_review": {
+      "draft": false,
+      "new_original_runs": [
+        52011809911,
+        52011809855
+      ],
+      "all_six_jobs": "SUCCESS",
+      "actual_checkout": "af9f4f26d198b4369b34e64e756da2b108509839",
+      "actual_checkout_tree_equals_B4": true,
+      "actual_parents": [
+        "14ff3e48641983090b51736b68c5cfc74ced8454",
+        "6c6613330906ceeaf68631d02439695115f66d60"
+      ],
+      "run_head_B4_not_claimed_as_actual_checkout": true,
+      "offline_fixtures_and_mock_transport": true,
+      "supplemental_report_sha256": "3e6390a151d5cb3f8707dc14832eecf73c4fd8cd7bcfc6f9498b9de5067c82af",
+      "supplemental_manifest_sha256": "8343f0d6a7c7ed0b7fe084bc24c6b1b110607c85ac6e58855b0d5ba70e079004"
+    },
+    "production_merge": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "change_scope": "production Git branch only; application not yet deployed"
+  },
+  "postdeploy_acceptance_map": {
+    "state": "A4_SOURCE_ONLY_NOT_LIVE_ACCEPTED",
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "markdown_sha256": "4492c9aed1313d53613885703c814ee6c18e9c00c72e84e3b94b4c807e6a77db",
+    "json_sha256": "747f21400a81f7984b0bab22542aa878532bb7e8887e6a0dad89576c10eb96bf",
+    "source_equivalence_sha256": "3db788403e1c906f8f7a55108b277b1b688521f6560b55d47c4131c9a7ed795a",
+    "manifest_sha256": "3e267e5c73b2884614e5bc2874117c675ad3aea8a9483f8cd123c54488473bf4",
+    "source_files_equal_to_A3": 22,
+    "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "candidate_intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+    "eight_tools_and_nine_products": true,
+    "replacement_SKU": "AMS10011",
+    "stateful_native_report_probe_deferred_until_verified_publish": true,
+    "AI_team_worker_not_required_for_first_financial_tools": true,
+    "durable_document": "POST-DEPLOY-A4-ACCEPTANCE.md",
+    "live_calls": 0,
+    "runtime_financial_acceptance": false
+  },
+  "release_handoff_document": "R1-A4-B-INTENT-HANDOFF.json",
+  "shared_deployment_observation": {
+    "remote_context": "Linux bash in /app via code-server",
+    "official_status_command_executed": true,
+    "first_full_status_showed_prepared_source": "0d198a53e8742841518f9b9cf0170afa2131f266",
+    "first_full_status_showed_release_id": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+    "active_scalar_and_actor_not_captured_yet": false,
+    "second_readonly_status_summary": {
+      "active": false,
+      "official_guard_pipeline_exit": 0,
+      "pipefail_enabled": true,
+      "root_prompt_returned": true
+    },
+    "UI_latest_seen": "Own project Manage/Overview:100th publication6de77dc; prior Deployment finished Dec26 23:36; no task publish",
+    "remote_project_files_edited": true,
+    "no_lease_or_preview_or_publish_by_this_task": false,
+    "never_abort_or_close_another_owner_lease": true,
+    "unsaved_remote_editor_preserved": true,
+    "observed_git": {
+      "HEAD": "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_status": []
+    },
+    "lease_availability_must_be_rechecked_before_mutation": true,
+    "untracked_and_unsaved_editor_preserved": true,
+    "latest_remote_fetch": {
+      "exit": 0,
+      "HEAD": "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "origin_production": "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "reviewed_B": "6c6613330906ceeaf68631d02439695115f66d60",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_status": [],
+      "new_target_paths": 56,
+      "untracked_collisions": [],
+      "source_files_changed": false
+    },
+    "own_emergent_handoff_tab": "766759434",
+    "code_server_tab": "766759393",
+    "metadata_fetch_only": false,
+    "other_chat_tab_not_claimed_or_modified": true,
+    "app_HEAD_before_task_update": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "metadata_checkpoint_fetch_only": true,
+    "actual_app_fast_forward": {
+      "exit": 0,
+      "HEAD": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "origin": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+      "tracked_clean": true,
+      "untracked_files_preserved": true,
+      "guard_active_before_update": false,
+      "lease_created": false,
+      "publish_started": false
+    },
+    "application_runtime_not_yet_deployed": true,
+    "own_lease_prepared": true,
+    "own_preview_clicked": false,
+    "own_publish_started": true
+  },
+  "R2_parallel_work": {
+    "branch": "codex/amasi-ai-management-r2-20261226",
+    "base": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-20261226/AMASI-SA",
+    "state": "R2_B4_RECONCILED_NATIVE200_PASS_AND_INDEPENDENT_BOUNDARY_PASS;NOT_RELEASE_CANDIDATE",
+    "accounting_map": "native commitments and monetary reporting-lag proof for SAR15000 shared cap",
+    "shared_memory": "restart/claim/retry/dedup and automatic zero-paid-task continuation",
+    "source_changes_so_far": true,
+    "R1_A3_or_B_modified": false,
+    "production_activation": false,
+    "ownership": {
+      "shared_memory": [
+        "backend/mezan_ai_team_runtime.py",
+        "backend/tests/test_mezan_ai_team_runtime.py"
+      ],
+      "accounting_map": [
+        "backend/mezan_ai_ads_exposure_evidence.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+      ],
+      "lead": "scope/workflow integration,independent review,durable commits; no agent Git mutations"
+    },
+    "runtime_retry": {
+      "finding": "Native deadline HTTPException503 was terminal; only two exact native timeout codes are eligible for existing retry policy",
+      "red": "2 failed assertions with original native deadline code/status and genuine Mongo; unchanged runtime hash verified",
+      "focused_green": "18passed;22deselected for focused scope only",
+      "full_runtime_team_plans_worker": "65passed0failures/errors/skips41.11s;fixture lookup corrected using trusted nativeID with explicit sanitizer mapping; original first failure retained",
+      "no_worker_activation": true,
+      "freeze_sha256": "c42954f5f5ba4fff7eca4256bb1156fe7bd73e9d518cb1f0467a7c2834a1c8ca",
+      "independent_classifier_cases": 29
+    },
+    "google_exposure": {
+      "state": "LOCAL_VERIFIED_NATIVE_CLIENT_DIAGNOSTIC_PRESERVED",
+      "semantics": "billable_media_lifetime_upper_bound for qualified CUSTOM_PERIOD only; not daily delivery/tax/FX/global proof",
+      "authority_eligible": false,
+      "no_collector_hook_or_source_ledger_or_provider_write": true,
+      "no_atomic_provider_snapshot_or_external_write_fence_claim": true,
+      "source_docs": [
+        "https://support.google.com/google-ads/answer/10486938/about-campaign-total-budgets",
+        "https://developers.google.com/google-ads/api/docs/campaigns/budgets/create-budgets"
+      ],
+      "tests_original_conftest": 64,
+      "tests_with_native_client": 88,
+      "live_provider_queries": 0,
+      "freeze_sha256": "1e4c12e2f8143dbf55e2dcabffe91ccd5daebff86af50f9134f91a8e1e23faf4"
+    },
+    "remote_head": "12aa386413a84e13431d86d94a47ab21e7a605ae",
+    "scope_tests": 51,
+    "public_task_ID_bug": {
+      "native_reproduced": true,
+      "issue": "generic sanitizer masks some generated opaque hashes and breaks public lookup",
+      "fix_in_97615bac": false,
+      "followup_scope": "public_task serialization only; no global sanitizer or authorization change; separate red/native test required",
+      "state": "GREEN_INDEPENDENTLY_REVIEWED_PUSHED",
+      "runtime_windows_sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad",
+      "test_windows_sha256": "fec688c5d958af66004c66fcce591cd84f2928931afeb27508ecdfb75ea2214b",
+      "red_native_cases": 1,
+      "focused_green": 21,
+      "combined_green": 85,
+      "failures_errors_skips": 0,
+      "only_source_change": "public_task+re import;33 other functions unchanged incltimeout classifier",
+      "bound": "only lowercase hex64==native_id task_id restored; final canonical32KiB; other text/refs sanitized",
+      "freeze_sha256": "5923980b30a91813fc85f0d1dd8bb3833eb95cb0d6dad13c65e4615caa37ba98",
+      "not_in_R1": true,
+      "remote_checkpoint": "54765fe5631dd41146583aa19e267e84eb55ebd1",
+      "independent_cases": 5,
+      "independent_review_sha256": "832234fb68e8f172443bfec007dd83f4b368cdee4431a9eaf633bc0770137403"
+    },
+    "B4_reconciliation": {
+      "recorded_utc": "2026-12-27T00:14:58.799402+03:00",
+      "head": "c232ad9541017c77d39de5808678971488445f28",
+      "tree": "df68e92431900dc9848753ac448b0c68819d4ee9",
+      "parents": [
+        "54765fe5631dd41146583aa19e267e84eb55ebd1",
+        "6c6613330906ceeaf68631d02439695115f66d60"
+      ],
+      "diff_from_B4": [
+        ".github/workflows/amasi-ai-management.yml",
+        "backend/mezan_ai_ads_exposure_evidence.py",
+        "backend/mezan_ai_team_runtime.py",
+        "backend/tests/test_amasi_ai_scope_profile.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+        "backend/tests/test_mezan_ai_team_runtime.py",
+        "docs/operations/AMASI-AI-MANAGEMENT-20261226/README.md",
+        "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+        "scripts/amasi_ai_scope_profile.py"
+      ],
+      "R2_seven_code_paths_exact_54765": true,
+      "all_other_source_and_intent_paths_exact_B4": true,
+      "not_release_candidate": true,
+      "integration_tests": "PASS_200_ORIGINAL_CASES_ZERO_SKIPS",
+      "R1_modified": false,
+      "production_or_app_or_lease_or_publish": false,
+      "record_sha256": "eaab0e0b4142f5ec5f27536c18bf207ca3361b5cead67ed09ec1040177b61373",
+      "native_test_plan": "Original runtime/team/plans/worker85, Google exposure64, literal scope51; all local disposable Mongo /MockTransport. No test changes or CI rerun.",
+      "final_R1_production_commit_still_required_before_R2_freeze": true,
+      "native_integration_result": {
+        "head_tested": "c232ad9541017c77d39de5808678971488445f28",
+        "native_tests": 200,
+        "seconds": 56.35,
+        "failures_errors_skips": 0,
+        "result_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+        "junit_sha256": "7f8e721f3dc2a8901c0fa1fa610614db545c34a5a7a440825e00339e63c43fa9",
+        "log_sha256": "2f5d0b5e7a6b0441b9aba27c460780862f39e4832e07845a3e65b1180047780c",
+        "document_in_R2": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-B4-INTEGRATION-RESULT.json",
+        "later_commit_docs_only": true,
+        "native_Mongo_and_mock_only": true
+      },
+      "independent_boundary_review": {
+        "state": "PASS",
+        "head": "4ac6a873ccb9e6be6fbc0bc4db839cf716c120f6",
+        "seven_code_paths_exact_54765": true,
+        "other_source_paths_exact_B4": 7661,
+        "docs_paths_differ": 3,
+        "native200_evidence_checked_not_rerun": true,
+        "result_external_CRLF_sha256": "f032e1a406cbcdea63796fed9a7911fbe60b5c5a498f8b664581dd6deec3cc86",
+        "result_tracked_Git_LF_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+        "receipt_only_difference": "CRLF to LF; same JSON/head/XML/log",
+        "summary_json_sha256": "92f1556f9fc6f619408050b724eb4c400b7483b10059d6890f550454d3e1c158",
+        "durable_review": {
+          "external_original_sha256": "95bc7945f863cb11bfc92bf8b024c3cabd181c7176029775c69331112faf1512",
+          "tracked_git_bytes_sha256": "82d3b62a29bf1f5fccb4f06d109bb1fe558ea19fd397b0ba5231ea2a15cee139",
+          "normalization_only": true
+        }
+      }
+    },
+    "actual_M_reconciliation": {
+      "state": "PUSHED_METADATA_MERGE_AND_DOCUMENTATION_ONLY",
+      "merge": "563297bce1dc610075fa84181f3727e2b36646e4",
+      "merge_tree": "a5cd30da73624038e17b64d6569fe63dc009fe1e",
+      "merge_tree_equals_previous4ac": true,
+      "M_ancestor": true,
+      "final": "12aa386413a84e13431d86d94a47ab21e7a605ae",
+      "final_tree": "f8cf17103bc9d41fb535a47b4780db89465adc23",
+      "only_change_after_merge": "docs/operations/AMASI-AI-MANAGEMENT-20261226/STATUS.json",
+      "source_tests_intent_flags_unchanged": true,
+      "native200_not_repeated": true,
+      "report_sha256": "f10c43311f7bd4171307249c16d24df1dffc6543ff14e6370b92fe7e16732f09",
+      "R2_freeze_PR_or_publication": false
+    }
+  },
+  "approved_frontend_dependency_upgrade": {
+    "axios_declaration": "^1.22.0",
+    "axios_locked": "1.23.0",
+    "es-toolkit": "1.53.1",
+    "postcss-selector-parser": "7.1.8",
+    "newer_existing_axios_preserved": true
+  },
+  "production_health_read_only_observation": {
+    "server_time": "2026-12-26T23:12:20.780311+03:00",
+    "ok": true,
+    "service": "mezan-mcp-gateway",
+    "access": "read-only",
+    "qoyod_network_access": false,
+    "release_identity_not_returned": true,
+    "official_release_verification": false
+  },
   "publication_authorization": {
-    "owner_answer": "yes merge,publish,verify R1",
+    "owner_answer": "yes,merge,publish,verify",
     "requested_B": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
     "source_A3": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
-    "production_advanced_after_question": true,
-    "new_source_and_intent_and_CI_required": true,
-    "no_production_merge_app_lease_or_publish_yet": true
+    "recorded_utc": "2026-12-26T23:28:25.690261+03:00",
+    "production_advance_before_any_task_merge": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "current_action": "preserve existing stock display; build and verify new R1 source/intent on current production before any publication",
+    "R2_not_part_of_publication": true,
+    "no_production_merge_app_lease_preview_or_publish_by_task": false,
+    "production_merge_completed": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "application_publish_not_started": false,
+    "single_authorized_final_publish_clicked": true
   },
-  "R2_checkpoint": {
-    "branch": "codex/amasi-ai-management-r2-20261226",
-    "remote_head": "97615bacbae6728f9ef2e1b050d92c84a5402e2f",
-    "runtime_tests": 65,
-    "google_tests_with_native_client": 88,
-    "scope_tests": 51,
-    "independent_classifier_cases": 29,
-    "global_cap_authority_worker_activation": false,
-    "not_part_of_this_R1": true
+  "R1_next_source_reconciliation": {
+    "branch": "codex/amasi-ai-management-r1-next-20261226",
+    "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r1-next-20261226/AMASI-SA",
+    "remote_WIP": "982cf9eb602b134c20f6b57e70d9cfad09ac4d05",
+    "base": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "production_PR": 2573,
+    "source_A3_port_from9263": true,
+    "ported_paths": 93,
+    "patch_sha256": "f0c5122892d57c6f0ae6ec285ff0b0cf6784e091bf0cd14589dbf77ffc6ba810",
+    "apply_three_way_clean": true,
+    "intent_inherited14ff_unchanged": true,
+    "pending_native_integration_gap": null,
+    "native_red_tests": 2,
+    "red_authority_assertions_passed": "product10/2/8,component4/1/3,ready100,warnings[],all collections unchanged inside snapshot",
+    "projection_before_fix_windows_sha256": "26a28821e492edd8044fe58c1fd54def1ea8c22e56b3f94cb1175e926b2f1555",
+    "protected_review_sha256": "9a5607d7252d696bf1ec10b2c8a1a437f20d0fa371030d31c037c221b3323167",
+    "native_financial_paths_preserved": 15,
+    "dependency_Pillow_security_paths_preserved": 61,
+    "R2_exposure_or_retry_delta_included": false,
+    "new_candidate_or_lease_created": "candidate A4 reviewed outside repository; no trackedB or lease",
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+    "state": "A4_ALL_ORIGINAL_GATES_SUCCESS_AND_B4_INTENT_ONLY_FROZEN",
+    "inherited_intent_sha256": "fb2c859dfb6cd063b995701f1f72e61cf326cc9a3f272d0e781dfe2a3e9b41ab",
+    "intent_diff_and_history_after14ff_empty": true,
+    "source_changes_after_freeze": false,
+    "display_fix": {
+      "source_windows_sha256": "013eabb77ad40dcc118347332ee1a357f869fe4723fac71d58585eec6f7e4ad9",
+      "test_windows_sha256": "6760a3efdeeb494c2cdb6b64a93fc7216157ed87ecd4d7e1a4b6eefefc8de1d2",
+      "root_native_positive_cases": 4,
+      "independent_native_cases": 8,
+      "review_sha256": "a9b7bdd2c6381796d92e0e4ca4c905b4b7a88c08eeafdde7fbbe90bfe2aecdcb",
+      "preserved": "original14ff helper,original A3 quantities/receipts/costs/snapshot/limits;all collections unchanged",
+      "fallbacks": "canonical/raw/condition/local-policy/related-variant and invalid metadata;normal/Salla query parity",
+      "actual_MCP_source_projection_16KiB": "PASS",
+      "full_catalog_min_bytes": 145211,
+      "selected_catalog_max_bytes": 1516
+    },
+    "local_tests": {
+      "passed": 142,
+      "failed": 2,
+      "platform_reason": "Windows lacks/proc/self/statm; original rss function raises FileNotFoundError errno2; full test AST equalsA3",
+      "original_unfiltered_Linux_RSS_required": true,
+      "CI_not_waived": true
+    },
+    "runs": {
+      "amasi": 52005723232,
+      "g47": 52005723277,
+      "codeql": 52005723192,
+      "review_completion": 52005723162,
+      "security": 52005723172,
+      "readiness": 52005723241,
+      "dashboard": 52005723227,
+      "operational_web": 52005723248,
+      "eligibility": 52005723224
+    },
+    "evidence_directory": "C:/Users/amasi/.codex/checkpoints/amasi-ci-9feab1-20261226",
+    "prior_A3_B_artifact_reused": false,
+    "root_rollup_snapshot": {
+      "total": 77,
+      "success": 74,
+      "conditional_skipped": 3,
+      "in_progress": 0,
+      "root_final_sha256": "a79903545f4dac04bf9e9f15fe28f5fe89c33ad4af3d8746826a2b903c534dbb"
+    },
+    "candidate_A4": {
+      "artifact": 17934731691,
+      "run": 52005723241,
+      "zip_sha256": "6f2316684fb83a9bf053fcce940bf7c1b67f1959b2b1acb3ab2bb85d5edecefa",
+      "intent_sha256": "28a9ad2b48e05c99f752ffe94b140eabc2b1f63972594055c3f99312ca1b0682",
+      "bytes": 1787250,
+      "target_release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "frontend_tree_sha256": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+      "root_independent_review_sha256": "e8c8fb2ba8d14a0371c2743b1d5eaaa04bf569dd54b69fd6c6675b12b730a4a2",
+      "native_Git_manifests": {
+        "backend": 1753,
+        "control": 372,
+        "frontend": 1503,
+        "critical_files": 6
+      },
+      "root_Git_modes_blobs_bytes_hashes_and_pure_RG5_match": true,
+      "control_summary_uses_original_native_helper": true,
+      "authoritative_filesystem_validation": "original successful Linux CI; no Windows filesystem-mode bypass",
+      "tracked_B_created": true,
+      "prior_artifact_reused": false
+    },
+    "verified_current_results": {
+      "AMASI": {
+        "passed": 826,
+        "failures_errors_skips": 0,
+        "groups": [
+          680,
+          33,
+          20,
+          93
+        ],
+        "original_Linux_RSS0_and1000": "both executed/passed",
+        "four_stock_display_native_cases": "all passed",
+        "artifact": 17934846371,
+        "zip_sha256": "81be2a0fbec47386ddbeaf6cc13400154ea12dab07b4ccf2803e8140fa52e7fc"
+      },
+      "G47": {
+        "state": "SUCCESS_FINAL_REPORT_FROZEN",
+        "backend_cases": 359,
+        "backend_subtests": 127,
+        "salla_cases": 262,
+        "salla_subtests": 98,
+        "native_inventory": 68,
+        "supplier": 120,
+        "order_cost": 436,
+        "failures_errors_skips": 0
+      },
+      "security_readiness": {
+        "state": "SUCCESS",
+        "frontend_suites": 515,
+        "frontend_tests": 6001,
+        "frontend_audit_dependencies": 406,
+        "audit_severities_all_zero": true,
+        "audit_exceptions": "NONE",
+        "backend_audit_packages": 136,
+        "native_Pillow_verified": true,
+        "preflight": 157,
+        "governed_frontend": 57,
+        "host_engine_contracts_each": 10,
+        "full_B_cleanclone": "conditional sourceA skip; actual B execution still required",
+        "summary_sha256": "15106b3b1861c7fc7d4645771e4b7164deaeb2fa2c757e1154ab6d3bf6b9d3f9"
+      },
+      "CodeQL": {
+        "state": "SUCCESS_CURRENT_MERGE",
+        "merge": "5dc9c7b87bb7251f7c443bfc0533a35814c49533",
+        "merge_tree_equals_source": true,
+        "python_analysis": 2491614072,
+        "javascript_analysis": 2491586423,
+        "aggregate_check": 160797039771,
+        "annotations": 0,
+        "transient_missing_python_neutral_resolved": true
+      },
+      "dashboard_UI": {
+        "strict_runtime_records_each_arm": 164,
+        "cases_each_arm": 40,
+        "regression_cases": 742,
+        "regression_subtests": 48,
+        "strict_financial_read_audit": "PASS",
+        "frontend_tests": 2015,
+        "worker": 4,
+        "browser_scenarios": 36,
+        "unique_browser_files_equal_exact_Git": 120
+      },
+      "review_completion": {
+        "state": "SUCCESS_FINAL_REPORT_FROZEN",
+        "five_artifact_XML_testcase_nodes": 1612,
+        "subtests": 728,
+        "declared_total": 2340,
+        "combined_assignment_log_only_cases": 70,
+        "artifact_retention_limitation": "Original job executed and zero-skip-checked sixth XML but original upload lists only five; preserve70-case stdout+workflow evidence, do not fabricate XML or rerun to hide omission"
+      },
+      "stock_eligibility": {
+        "state": "SUCCESS",
+        "cases": 7784,
+        "failures_errors_skips": 0,
+        "job": 160796122058,
+        "artifact": 17935595927,
+        "zip_sha256": "4c7d23edc524a3a947e69c5fc1504fc6c9f046c4e8cd8543cd53911d5f0e5ae6"
+      },
+      "shared_final_report_sha256": "262e05ae0199f12357c2fb22888bcaf120184cab2f3869baeeb335dada2347b0",
+      "operational_backend": {
+        "state": "SUCCESS",
+        "cases": 9600,
+        "subtests": 151,
+        "demand": 113,
+        "shipping": 16,
+        "shipping_subtests": 18,
+        "all_JUnit_failures_errors_skips": 0,
+        "benchmark_flags_all_true": true,
+        "report_sha256": "e1e02e7ad9849914d93ae348395be7d44f398e72bc804ef2af85790c9c7a5d68",
+        "manifest_sha256": "6a8bafca312038906f2297a79dae5a853215cc3afb7b29f2732b886c5d744148"
+      }
+    }
   },
-  "previous_source_A3": null,
-  "previous_source_A3_tree": null,
-  "previous_review_pull_request": null,
-  "release_candidate_source": null,
-  "release_candidate_tree": null,
-  "release_candidate_identity_basis": "Resolve immutable Git HEAD of this commit; full SHA/tree recorded in canonical WIP STATUS and issue2563 after commit; no self-reference.",
-  "local_source_A4_verification": {
-    "command": "native pytest on projection, Salla reader, original stock-display helper and exact scope; no conftest per unchanged native workflow",
-    "passed": 142,
-    "failed": 2,
-    "failed_cases": [
-      "unchanged Linux native RSS[0]",
-      "unchanged Linux native RSS[1000]"
+  "postdeploy_acceptance_map_A3_historical": {
+    "state": "SOURCE_ONLY_NOT_LIVE_ACCEPTED",
+    "source": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "markdown_sha256": "63937a763c5f956051601e1c4195029f1aa3c061e5a67f1df3db1837c8eb7a11",
+    "json_sha256": "58df36c7d37f36665e63d3537bb8894fe13d60a4b61ee02d5efc8f84a190c5ed",
+    "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "stateful_native_report_probe_deferred_until_verified_publish": true,
+    "AI_team_worker_not_required_for_first_financial_tools": true,
+    "durable_document": "POST-DEPLOY-READ-ACCEPTANCE.md"
+  },
+  "reviewed_intent_B_A3_historical": {
+    "state": "ALL_78_CI_PASSED_BUT_SUPERSEDED_FOR_DEPLOYMENT_BY_PRODUCTION14FF;PRESERVED_IMMUTABLE",
+    "head": "dfecc31e357ff4033a08087cb9fde2aae2f78b65",
+    "tree": "ac914dbb5aaeffdb1ba4b9fb94dec08c66aac570",
+    "parent": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "source_git_sha": "19a4dbc21b48df3121d5941cf47aa3e0382065d0",
+    "source_tree": "b72ceec1241982b37a00a344c74e5942ef61bc10",
+    "only_diff_from_A": [
+      "release/release-intent-v5.json"
     ],
-    "platform_diagnosis": "Windows lacks /proc/self/statm; extracted unchanged native rss function raises FileNotFoundError errno2. Full original test AST equals A3. Original unfiltered Ubuntu CI must execute both without waiver.",
-    "root_focused_new_cases": "4passed9.65s;33deselected focused step only",
-    "independent_native_display_and_negative_metadata": "8passed0fail/error/skip9.15s",
-    "not_a_Linux_resource_gate_pass": true
+    "raw_intent_sha256": "113881304eb971106ffc8f92bb5265360ee9abf31c91e0e321d88306ddd95397",
+    "raw_git_blob": "70b45ef89bde6aed92adc39e9ccd78cb5105b672",
+    "raw_bytes": 1787250,
+    "runtime_release_id": "rg5-3c51a3ab949f9b727b76d8073a090c98d1175f73c760b07a81c468ec162a0b09",
+    "frontend_artifact_tree_sha256": "a266ec4ae572b2a81df0acedb16c3dc12ea4ea7db68b338436c853e389459122",
+    "candidate_artifact": 17931456009,
+    "candidate_zip_sha256": "bc6ef7d76f519344c70ff33414112e845f01cb6cb1957bf34224ded7cc8a26fb",
+    "original_linux_candidate_validation_sha256": "813b8d047cc45c94523457414f7a0a818398bed232505e1fca0de4cafe4fd6f8",
+    "runs": {
+      "amasi": 51999765214,
+      "g47": 51999765805,
+      "codeql": 51999765488,
+      "security": 51999765807,
+      "readiness": 51999765677,
+      "dashboard": 51999765322,
+      "operational_web": 51999765836,
+      "stock_eligibility": 51999765858,
+      "real_mongo_review": 51999765447
+    },
+    "rollup_snapshot": {
+      "success": 76,
+      "conditional_skipped": 2,
+      "in_progress": 0,
+      "total": 78
+    },
+    "agent_observed_success": [
+      "amasi",
+      "g47",
+      "codeql",
+      "security",
+      "readiness",
+      "dashboard",
+      "operational_web",
+      "stock_eligibility",
+      "real_mongo_review"
+    ],
+    "original_B_cleanclone_actual_execution": [
+      "HostNode20",
+      "HostNode24"
+    ],
+    "B_cleanclone_skipped": false,
+    "remaining_original_jobs": [],
+    "evidence_folder": "C:/Users/amasi/.codex/checkpoints/amasi-ci-B-dfecc3-20261226",
+    "production_base_fresh_fetch": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
+    "production_merge_or_app_or_lease_or_publish": false,
+    "previous_source_artifact_reused_for_B_tests": false,
+    "proof_document": "CI-B-VERIFICATION.json",
+    "proof_document_sha256": "066d2826bb63cb68631c210569b63dc06d94ddf114dfc389678493d608ea5315",
+    "root_final_rollup_sha256": "b27faef080eaf86894fc9f3bd967f8078b6982c8da5b2558378a41ffb8325cac",
+    "agent_summary_sha256": {
+      "accounting_map": "3e65a4fda0c111d4082d4ac287444c97b510c6e7920c1e339e17a656d630fe8e",
+      "shared_memory": "08e2acf24afea444f70002671ca87737d2794196af54eb32fad6df3eff0487cf",
+      "release_checks": "d7a69debaca693ac3f6307d47b4fe59f862fbe392cbb219c8544b6550e8aff60"
+    }
+  },
+  "release_candidate_deployment": "6c6613330906ceeaf68631d02439695115f66d60",
+  "release_candidate_deployment_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+  "release_handoff_A3_historical_document": "RELEASE-HANDOFF-B.md",
+  "prepublication_connected_baseline": {
+    "document": "R1-PREPUBLISH-CONNECTED-BASELINE.json",
+    "sha256": "611dc538ddcfe8148acd77c23578077175008cb3a3f3999193f81a0027d67e6e",
+    "revision": 18818,
+    "state": "CURRENT_PRODUCTION_CAPACITY_ERRORS_CONFIRMED_READ_ONLY",
+    "balances": {
+      "current_for_revision": false,
+      "error": "finance_mcp_capacity_exceeded",
+      "actual_root_bytes": 199179355,
+      "limit": 33554432,
+      "report_root_bytes": 86249284,
+      "excluded_history_bytes": 112930071
+    },
+    "inventory": {
+      "snapshot_generation": null,
+      "error": "finance_mcp_inventory_source_capacity"
+    },
+    "new_eight_tool_names_in_chat_inventory": 0,
+    "observed_running_source": "0d198a53e8742841518f9b9cf0170afa2131f266",
+    "observed_running_release": "rg5-c8399c17cbc1bad086874f89c228a3a1c369ac17911d53fbec11f41b93491b00",
+    "official_task_verification": false,
+    "stateful_report_calls": 0,
+    "financial_source_writes": 0,
+    "advertising_writes": 0
+  },
+  "postdeploy_acceptance_path": {
+    "state": "SOURCE_METADATA_REVIEW_ONLY_NO_HTTP_OR_REFRESH_YET",
+    "document": "R1-CHATGPT-ACCEPTANCE-PATH.md",
+    "proof": {
+      "external_original_sha256": "7a559fc5460d05065350b13c589d3e7a4d55f1227d477f36777620c5289dda38",
+      "tracked_git_sha256": "449cc7282582be7d5b9c2a46c1d67b47c4cda617c0a74e6422fb03208bcd0c82",
+      "blob": "0d455843f853bd5c44ff604368e620dfcfcbd4a2",
+      "normalization_only": true
+    },
+    "public_catalogue_verifier_without_bearer": true,
+    "authenticated_data_via_existing_native_OAuth_only": true,
+    "no_token_extraction_or_generic_dispatcher": true,
+    "existing_inventory": 55,
+    "new_eight_visible_currently": 0,
+    "no_actual_connection_refresh_or_permission_change": true
+  },
+  "prepublish_source_extras_scan": {
+    "state": "ACTUAL_READ_ONLY_SCAN_COMPLETED_BEFORE_APP_UPDATE",
+    "document": "release-tools/classify_app_extras.py",
+    "proof": {
+      "external_original_sha256": "4eb7cfbac00e923c94dd3b58ec4f5b45cd1bb5a925e3959b4489ef8d9fcf4297",
+      "tracked_git_sha256": "4eb7cfbac00e923c94dd3b58ec4f5b45cd1bb5a925e3959b4489ef8d9fcf4297",
+      "blob": "da11762246981b196962f048ab014f07528f23f4",
+      "normalization_only": true
+    },
+    "current_app_HEAD_expected": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "compared_intent_commit": "6c6613330906ceeaf68631d02439695115f66d60",
+    "helper_blob": "a68993d04a654c4fea62f0bf15b61620946b8080",
+    "root_large_inline_attempt_not_executed": "CUA kernel reset before any API call; no terminal input sent",
+    "source_data_not_read_or_moved": true,
+    "known_adapter_cleanup": [
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release entire directory",
+      "backend/release_identity.json"
+    ],
+    "bytecode_and_unreviewed_extras_may_refuse_native_adapter": true,
+    "no_loosening_or_deletion": true,
+    "guard_status_exit": 0,
+    "guard_active": false,
+    "metadata_checkpoint_fetch_exit": 0,
+    "counts": {
+      "outside_source_manifest_scope": 2792,
+      "source_bytecode_rejected_by_adapter": 3
+    },
+    "git_untracked_entries": 2795,
+    "hidden_env_entries_count": 1,
+    "additional_directory_markers": 1,
+    "source_files_changed": false,
+    "full_B4_source_validation": false,
+    "rows_requiring_preservation": [
+      {
+        "path": "backend/__pycache__",
+        "kind": "directory",
+        "directory_marker": true
+      },
+      {
+        "path": "backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+        "kind": "file",
+        "bytes": 39622
+      },
+      {
+        "path": "backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+        "kind": "file",
+        "bytes": 80941
+      }
+    ],
+    "all_other_existing_entries_outside_manifest_scopes": true,
+    "no_untracked_source_collisions_or_mode_or_symlink_rejections": true,
+    "only_metadata_read_env_omitted": true
+  },
+  "production_git_changed": true,
+  "live_application_changed_by_this_task": null,
+  "production_git_merge": {
+    "recorded_utc": "2026-12-27T00:41:37.206063+03:00",
+    "PR": 2576,
+    "M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "parents": [
+      "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "6c6613330906ceeaf68631d02439695115f66d60"
+    ],
+    "A4": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "B4": "6c6613330906ceeaf68631d02439695115f66d60",
+    "M_tree_equals_B4": true,
+    "A4_and_B4_ancestors": true,
+    "diff_after_A4": [
+      "release/release-intent-v5.json"
+    ],
+    "fresh_origin_equals_M": true,
+    "production_Git_changed_by_task": true,
+    "application_deployed_by_task": false,
+    "lease_or_publish": false,
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "durable_document": "R1-M-PRODUCTION-GIT-MERGE.json"
+  },
+  "app_preservation": {
+    "recorded_utc": "2026-12-27T00:47:26.103378+03:00",
+    "HEAD": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "preservation_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "atomic_renames": [
+      "backend/__pycache__",
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release",
+      "backend/release_identity.json"
+    ],
+    "before_and_after_inode_mode_equal": true,
+    "cache_sha256_before_after": {
+      "frontend_build_identity.cpython-311.pyc": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+      "release_protocol_v5.cpython-311.pyc": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d"
+    },
+    "old_identity_sha256_before_after": "7eca483cf8642ffffbafadcbaddcbac82b24e3596a5f0230292de5c58e418c71",
+    "original_files_deleted": false,
+    "tracked_source_changed": false,
+    "env_or_business_data_touched": false,
+    "guard_active_before": false,
+    "lease_created": false,
+    "free_bytes": 1294270464,
+    "measured_old_dependencies_bytes": 435281955,
+    "measured_old_build_bytes": 11758702,
+    "measured_old_proof_directory_bytes": 5617,
+    "measured_rebuild_headroom_check": "free >2*435281955+268435456 passed",
+    "durable_document": "R1-APP-PRESERVATION-RECEIPT.json"
+  },
+  "native_post_ff_source_preflight": {
+    "state": "PASS_ORIGINAL_load_release_intent",
+    "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "backend_files": 1753,
+    "control_files": 372,
+    "frontend_files": 1503,
+    "guard_active": false,
+    "old_ignored_identity_absence_before_build": "native status emitted FileNotFound diagnostic because old identity was preserved; full source preflight returnedsuccess; new ignored identity must be materialized by governedbuild beforeprepare",
+    "release_outputs_not_yet_materialized": true
+  },
+  "native_app_rehearsal": {
+    "recorded_utc": "2026-12-27T00:53:34.224914+03:00",
+    "state": "LOCAL_GOVERNED_REHEARSAL_SUCCESS_NOT_CLOUD_OR_PRODUCTION_PROOF",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "built": true,
+    "protocol_version": 5,
+    "pipeline_exit": 0,
+    "yarn_seconds": 94.05,
+    "frontend_artifact_tree_sha256_observed": "3eabc930df784ec8efba00c6ea698e9f13792a27415242c8b007e894736a2909",
+    "package_boundary_kind": "mezan_release_package_boundary_proof_v1",
+    "result_keys": [
+      "built",
+      "frontend_artifact_tree_sha256",
+      "package_boundary",
+      "protocol_version",
+      "release_id",
+      "source_git_sha"
+    ],
+    "log": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/rehearsal-M8fc7-1.log",
+    "log_sha256": "1afb1310c3a8fbbf3b99321e864f7c7499f08d3647c9a6566a13cbcf5264f379",
+    "frontend_build_meta_sha256": "4038d04e4bfd43c95e0298e141cacecb3d0bfe6fa005415e5ff13c290f74c532",
+    "proof_sha256": "882412bd3c6e7f0942e6d6e19d140afc25dda2cfc37d11e4ef6ccae8ab92c67f",
+    "backend_identity_sha256": "0c89d6d66e49f3b41d42e73b88dc3d730bc9bfd234b4f62bb853635a479f53d7",
+    "guard_active_after": false,
+    "tracked_clean": true,
+    "lease_created": false,
+    "publish_started": false,
+    "native_complete_result_path": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/REHEARSAL-RESULT.json",
+    "old_preserved_inputs_not_reused": true,
+    "Cloud_Build_argv_cwd_snapshot_order_not_observed": true,
+    "durable_document": "R1-APP-REHEARSAL-RESULT.json"
+  },
+  "M_push_CI": {
+    "runs": {
+      "readiness": 52012679091,
+      "security": 52012679120,
+      "codeql": 52012679053
+    },
+    "state": "ALL_THREE_TERMINAL_SUCCESS11_OF11_REPORT_FROZEN",
+    "actual_checkout": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "M_tree_equals_fully_tested_B4": true,
+    "AMASI_push_trigger": "not configured; no manual duplicate run",
+    "no_rerun_or_timeout_change": true,
+    "checks": {
+      "total": 11,
+      "success": 11,
+      "pending_failed_skipped": 0
+    },
+    "actual_M_checkout_jobs": 10,
+    "handoff_job": "summary-only; no checkout/lease/deploy",
+    "report_sha256": "29ce6be4cd163bbf9835fc83323db8b3ce699c6d6302772987ae535f24d324bf",
+    "manifest_sha256": "c7736369126bc9123d654152cce17eb5dc47075d886c8b87bb50cf9a1b9262cb"
+  },
+  "production_release_lease": {
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5,
+    "prepared_at": "2026-12-27T00:55:36.655955+03:00",
+    "native_prepare_exit": 0,
+    "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
+    "status_active": "true immediately beforeverify2; expectednativecloseonlyafter3success",
+    "publish_started": true,
+    "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
+    "critical_file_hashes": {
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+      "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+    },
+    "durable_document": "R1-PREPARED-LEASE.json"
+  },
+  "live_application_status": "New UI publish100th2c2281b succeeded; public8tools contracts passed; official verify3 result unknown because preview workspace returned502. No financial data acceptance yet.",
+  "production_deployment": {
+    "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
+    "project": "salla-analytics",
+    "url": "https://mezansalla.com",
+    "own_browser_tab": "766759434",
+    "ui_started_local": "Dec27 12:59AM Asia/Riyadh",
+    "ui_latest_stage": "Deployment finished Dec27 01:11 AM Asia/Riyadh",
+    "prior_ui_baseline": "100th publish6de77dc; Deployment finished Dec26 23:36",
+    "actual_final_Publish_changes_clicks": 1,
+    "initial_Republish_click": "opened confirmation panel only",
+    "confirmation": "Free republishes; correct mezansalla.com destination",
+    "prepublish_before_initial_and_final_buttons": {
+      "executions": 2,
+      "both_native_exit": 0,
+      "both_ready_to_publish": true,
+      "both_json_sha256": "b9e306347601ba8b170ffca4adc44cd5c0ab914a26ed4caf3f77a006c58cc1e8",
+      "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "deployment": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+      "native_files": [
+        "prepublish-M8fc7-1.json",
+        "prepublish-M8fc7-2.json"
+      ]
+    },
+    "own_prepared_lease_still_active_expected": true,
+    "UI_new_explicit_Deployment_Succeeded": false,
+    "official_verify3_executed": "ONE_ORIGINAL_INVOCATION_RESULT_UNKNOWN_AFTER_WORKSPACE502",
+    "financial_stateful_reports_or_provider_writes": false,
+    "do_not_reclick_publish": true,
+    "actual_Cloud_build_argv_cwd_or_package_snapshot_order_not_observed": true,
+    "durable_document": "R1-PUBLISH-STARTED.json",
+    "UI_new_explicit_success": true,
+    "UI_explicit_success_literal": "Deployment successful",
+    "durable_latest_document": "R1-WORKSPACE-502-VERIFY-UNKNOWN.json",
+    "UI_current_published_version": "100th2c2281b"
+  },
+  "R2_current_source_A": {
+    "recorded_utc": "2026-12-27T01:31:03.666265+03:00",
+    "state": "SOURCE_A_NATIVE_CHECKS_COMPLETE_ALL_EXPECTED_GATES_PASS",
+    "A": "1631400758e74485c89ef5a46d3e11075ae65686",
+    "tree": "4d4f9a64f0b85ade37d27f834e2efac7b4601f87",
+    "base_J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "branch": "codex/amasi-ai-management-r2-current-20261227",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2579",
+    "draft": true,
+    "final_net_paths": 9,
+    "functional_code_test_CI_paths": 7,
+    "documentation_paths": 2,
+    "source_native_resolver": "PASS original real-Git resolver returns J; intent net and complete history untouched",
+    "actual_scope_CLI": "PASS original CLI on all9 actual Git diff paths, including paths that could be legacy-allowed",
+    "actual_scope_nul_sha256": "6f10e96e43bedb6f0927fbe169a1253601f2bebd3346a12a18e6cdc5bc6a6030",
+    "independent_final_review_sha256": "fb6f63443635a3f4e65832ead1e3baf0189186563f836a1a444897d395d4829e",
+    "independent_final_manifest_sha256": "2df5ee4c0fd27159e08d6860ba08b39428d3cd6e5c1a59849608b7952f13a606",
+    "scope_repair": "OriginalCLI rejected historical result-doc addition at678. Excluded that unnecessary new source path; kept exact historical result on preserved old12aa remote branch and canonical WIP. No allowlist or guard change.",
+    "historical_result_git_bytes_sha256": "2385eab1c09d58bc70fda53490aa1322d2fcfa5871bf8a879c3cc3810dbc2d05",
+    "legacy_scope_count": 146,
+    "legacy_scope_hash": "69845f0309a058850d2e21135176dd44c168bb6cfcb5ed7b9ee3e0f829faffd4",
+    "new_suite_reruns_for_docs": 0,
+    "historical_native200": "passed on unchanged runtime/exposure; not new remote-CI evidence",
+    "clean_branch_scope51": "passed separately before later docs-only changes; actual final scopeCLI9 independently passed",
+    "expected_source_CI": {
+      "workflows": 10,
+      "Actions_job_rows": 25,
+      "executing": 21,
+      "original_conditional_skips": 4,
+      "separate_CodeQL_aggregate": 1
+    },
+    "candidate": "Original Frontend build generates release-v5-reviewed-intent-candidate automatically; acceptance and intent-only B wait for all exact-source gates",
+    "agent_ownership": {
+      "shared_memory": "Security Gate, Mezan Release Readiness/candidate, AMASI",
+      "release_checks": "Operational Web/Eligibility,G47,Qoyod,CodeQL,SnapchatSettings/Publication",
+      "accounting_map": "isolated R3 native Snapchat budget observation fix from M",
+      "root": "R1 official verify recovery and actual financial/ChatGPT acceptance"
+    },
+    "R2_intent_B_lease_production_merge_or_publication": false,
+    "worker_ad_authority_or_paid_activation": false,
+    "next_safe_action": "Create one intent-only B from the unmodified native candidate bytes directly above A, verify native Git binding and push; run all original B gates including Host20/24 clean-clone rehearsals. No R2 production merge/publication or lease authority.",
+    "three_owned_workflows": "ALL_SUCCESS on actualA163; full remaining gates/CodeQL aggregate pending",
+    "three_CI_report_sha256": "104412e507e2a1e96ec09a46d9d228a3ad6bf5c946228615fd37dfe1f6d74367",
+    "three_CI_manifest_sha256": "74b01f633cfc63d921930fa714d303bcd2a7e0e82e1c2614325f02491a3a0114",
+    "candidate_accepted_for_B": true,
+    "all_native_checks": {
+      "total": 26,
+      "success": 22,
+      "original_skips": 4,
+      "pending_failed": 0
+    },
+    "final_source_gates_document": "R2-A163-FINAL-SOURCE-GATES.json",
+    "root_candidate_binding_document": "R2-A163-ROOT-CANDIDATE-BINDING.json"
+  },
+  "R1_public_catalogue": {
+    "recorded_utc": "2026-12-27T01:31:03.666265+03:00",
+    "endpoint": "https://mezansalla.com/api/ai/mcp",
+    "command": "python scripts/verify_amasi_ai_mcp.py https://mezansalla.com/api/ai/mcp --finance",
+    "checkout": "mezan-amasi-r1-next-20261226/AMASI-SA at B4",
+    "exit_code": 0,
+    "stdout": "PASS 8 selected tool descriptors, scopes and effects",
+    "bearer_used": false,
+    "financial_data_calls": false,
+    "financial_accuracy_verified": false,
+    "names": [
+      "mezan_product_profitability",
+      "mezan_order_profitability",
+      "mezan_business_profitability",
+      "mezan_campaign_profitability",
+      "mezan_inventory_availability",
+      "mezan_ads_budget_monitor",
+      "mezan_ads_decision_dashboard",
+      "mezan_ai_executive_dashboard"
+    ],
+    "ChatGPT_settings_path": "/settings/plugins-settings/plugin_asdk_app_6b11ed3be9948191a95fed88e450b854",
+    "actual_UI": "Existing Mezan account connected; correct endpoint; native button تحديث الأدوات observed and clicked once. Button later re-enabled without visible error; no explicit success toast was observed.",
+    "client_permission_scope_changed": false,
+    "OAuth_grant_or_binding_changed": false,
+    "plugin_package_uploaded": false,
+    "current_Codex_native_tool_inventory": "Existing55-tool inventory still has zero ofnew8; this is not proof of updated ChatGPT inventory/data acceptance.",
+    "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials.",
+    "ChatGPT_actual_UI_catalogue": {
+      "observed_utc": "2026-12-27T01:41:44.41855+03:00",
+      "dialog": "ميزان — Mezan",
+      "visible_tool_names": 71,
+      "new_finance8_visible": [
+        "mezan_product_profitability",
+        "mezan_order_profitability",
+        "mezan_business_profitability",
+        "mezan_campaign_profitability",
+        "mezan_inventory_availability",
+        "mezan_ads_budget_monitor",
+        "mezan_ads_decision_dashboard",
+        "mezan_ai_executive_dashboard"
+      ],
+      "missing_finance8": [],
+      "discovery_confirmed": true,
+      "all8_actual_data_calls_verified": false,
+      "observation": "Clicked existing application card after refresh; native application dialog visibly listed all8 financial names and descriptions. No new account/grant/permission or package upload."
+    }
+  },
+  "R1_official_verification_workspace": {
+    "recorded_utc": "2026-12-27T01:31:03.666265+03:00",
+    "state": "PREVIEW_WORKSPACE_502_OFFICIAL_VERIFY_RESULT_UNKNOWN",
+    "workspace_host": "vscode-f5e6b93a-68a2-4155-84ad-e55b4fa936d3.preview.emergentagent.com",
+    "observed_UI": "Disconnected. Attempting to reconnect. Reload Window clicked once, then Cloudflare Bad gateway Error code502; Host Error; browser andCloudflareworking.",
+    "Cloudflare_response_time_utc": "2026-12-26 22:28:41 UTC",
+    "own_Emergent_Code_panel": "loading without workspace access",
+    "verify_last_known_process": {
+      "pid": 63088,
+      "state": "S",
+      "elapsed_seconds": 564.8,
+      "stdout_file_exists": false,
+      "stderr_file_exists": false
+    },
+    "verify_result": "UNKNOWN; process may still run or may have completed; must inspect original result files on recovery before any retry",
+    "last_observed_lease": "own active M8fc7/source9feab/rg5-dbcc; no result/statusinactive observed",
+    "UI_success_observed": true,
+    "UI_newer_finished": "Dec27 01:11AM Riyadh",
+    "UI_current_version_observed": "100th publish2c2281b; prior99th6de77dc",
+    "duplicate_verify_publish_or_lease_abort": false,
+    "financial_stateful_reports_or_provider_writes": false,
+    "next_safe_action": "Recover same actual /app workspace via normal provider UI. Inspect original verify stdout/stderr and process, then exact official status. Never duplicate an active verify or clear lease. No native financial report/export acceptance until official gate succeeds.",
+    "last_reconnect_response_utc": "2026-12-26 22:47:35 UTC",
+    "last_reconnect_result": "Bad gateway502; same providerCodehost; ownproject stillAgentissleeping/Resuming...disabled",
+    "user_reply": "not restored, then explicitly asked root to retry; retryfailed502",
+    "manual_takeover_pending": false,
+    "control": "returned to root by explicit try-connecting request",
+    "official_verify_result": "UNKNOWN; no second invocation or lease abort/clear"
+  },
+  "R1_runtime_and_ChatGPT_discovery": {
+    "recorded_utc": "2026-12-27T01:41:44.41855+03:00",
+    "native_gateway_health": {
+      "ok": true,
+      "environment": "production",
+      "access": "read-only",
+      "qoyod_network_access": false,
+      "server_time": "2026-12-27T01:38:07.403105+03:00"
+    },
+    "native_finance_manifest": {
+      "read_only": true,
+      "revision": 18819,
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-27T01:10:34.321192+03:00",
+      "financial_coverage_complete": false,
+      "balance_recalculated": false
+    },
+    "not_official_verify3_or_financial_accuracy_proof": true,
+    "ChatGPT_discovery": {
+      "observed_utc": "2026-12-27T01:41:44.41855+03:00",
+      "dialog": "ميزان — Mezan",
+      "visible_tool_names": 71,
+      "new_finance8_visible": [
+        "mezan_product_profitability",
+        "mezan_order_profitability",
+        "mezan_business_profitability",
+        "mezan_campaign_profitability",
+        "mezan_inventory_availability",
+        "mezan_ads_budget_monitor",
+        "mezan_ads_decision_dashboard",
+        "mezan_ai_executive_dashboard"
+      ],
+      "missing_finance8": [],
+      "discovery_confirmed": true,
+      "all8_actual_data_calls_verified": false,
+      "observation": "Clicked existing application card after refresh; native application dialog visibly listed all8 financial names and descriptions. No new account/grant/permission or package upload."
+    },
+    "workspace_recovery": {
+      "provider_UI_after_normal_reload": "Agent is sleeping .",
+      "existing_Resume_button_clicked_once": true,
+      "observed_after_click": "Resuming... disabled; operation pending",
+      "no_credit_purchase_or_paid_activation": true,
+      "original_verify_process_and_result": "unknown until same workspace returns; no duplicate invocation"
+    },
+    "stateful_native_financial_report_or_provider_write": false
+  },
+  "R3_native_snap_observations": {
+    "branch": "codex/amasi-ai-management-r3-native-budget-20261227",
+    "head": "988f817f368647aacfc2b1ef5546fa0aa89b2b91",
+    "tree": "e4bd51a09fbb6e73e6fb310e6638510e74ceba2e",
+    "base_M": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "state": "PUSHED_WIP_NATIVE80_PASS_INDEPENDENT_REVIEW_RUNNING",
+    "valid_RED_failures": 3,
+    "focused_GREEN_passed": 25,
+    "combined_native_passed": 80,
+    "authority_eligible": false,
+    "certified_budget_evidence": null,
+    "report_sha256": "58b41abf4f630f9ef27476abf607f59edc1c71c3053a4b07539a59c5c3d28903",
+    "manifest_sha256": "b43edb6abae3233c71e099bac591595df065e4433dc6772bd13a4c7f16ae9158",
+    "PR_intent_lease_provider_changes": false,
+    "independent_review": "PASS within4paths;2independent probes0F/E/S;no material runtimefinding",
+    "review_sha256": "2dc7e9d5c5b660658666688aaad42ee0f0656fd811dcba505cfc9753778b9c12",
+    "review_manifest_sha256": "f864b75cd7f70ca762e2f0736d3b341c7604469bfbd05ddaa4fc7bb7b0c236c2",
+    "CI_qualification": "In progress on isolatedR3; exact new native test inAMASI and exactR3branch/taskscope; runtime988 frozen"
+  },
+  "R1_readonly_large_section_probe": {
+    "recorded_utc": "2026-12-26 22:50:27 UTC",
+    "kind": "readonly_production_diagnostic_not_release_guard_completion",
+    "source_revision": 18819,
+    "release": {
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-27T01:10:34.321192+03:00"
+    },
+    "request": {
+      "tool": "mezan_finance_records",
+      "section": "facts",
+      "expected_revision": 18819,
+      "offset": 0,
+      "limit": 1
+    },
+    "result": {
+      "read_only": true,
+      "returned_records": 1,
+      "next_offset": 1,
+      "native_read_scope": {
+        "kind": "selected_roots",
+        "paths": [
+          "engine.facts"
+        ],
+        "selected_content_verified": true,
+        "complete_aggregate": false
+      },
+      "financial_coverage_complete": false
+    },
+    "context": {
+      "selected_section_stored_bytes": 28802799,
+      "existing_full_source_failure_actual": 199184983,
+      "unchanged_byte_limit": 33554432
+    },
+    "saved_balance_model": {
+      "source_revision": 18819,
+      "snapshot_revision": null,
+      "current_for_revision": false,
+      "update_state": "failed",
+      "last_error_code": "finance_mcp_capacity_exceeded",
+      "failed_at": "2026-12-27T01:12:41.958+03:00",
+      "capacity_failure": {
+        "reason": "paged_root_bytes",
+        "actual": 199184983,
+        "limit": 33554432
+      },
+      "report_roots": {
+        "paged_root_bytes": 86252139,
+        "paged_leaf_count": 330,
+        "excluded_history_bytes": 112932844,
+        "excluded_history_leaves": 431
+      }
+    },
+    "qualification": "One actual bounded selected-root page succeeded. No full ledger, aggregate balance, all8-data or financial accuracy acceptance. No native report/export refresh, source/provider write, credential change or limit increase; ordinary native report remains pending official verify recovery.",
+    "financial_rows_or_amounts_persisted": false
+  },
+  "R1_official_verify_retry2": {
+    "state": "ONE_ORIGINAL_VERIFY2_RUNNING_SAME_OWN_LEASE",
+    "started_utc": "2026-12-26T23:18:49.831345+00:00",
+    "Chrome_new_code_tab": "766759503",
+    "Linux_terminal": 4,
+    "command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "start_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/verify-M8fc7-2.start.json",
+    "stdout_file": "verify-M8fc7-2.json",
+    "stderr_file": "verify-M8fc7-2.stderr.log",
+    "original1_refusal_sha256": "75ab9403fd60fe195ce133f3521e929b45dc9de4234f744a300d1d2a6c6288f5",
+    "native_verify_and_original_wrapper_processes_absent_before_start": true,
+    "lease_rechecked_exact_before_start": true,
+    "original3_probes_all_assets_MIME_identity_not_reduced": true,
+    "new_publish_prepare_sourcechange_lease_clear_financial_stateful_or_provider_write": false,
+    "next": "Read this already-running native result only; do not duplicate. Success must beverifiedtrue/checks3/exactM/source/release/frontend; original native success closesmatchinglease thenstatusinactive. If refusal, inspect savedstderr, nosuccessclaim; onlyownexactSHA/releaseID nativeabortwhenjustified."
+  },
+  "R2_reviewed_pair_current": {
+    "A": "1631400758e74485c89ef5a46d3e11075ae65686",
+    "B": "ffcb6cf17b1428030fa23dc4af84c9ada81ee157",
+    "tree": "a8c2428a79da26bd00e033a88b95e2466c97e4eb",
+    "J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "PR": 2579,
+    "draft": true,
+    "runtime_release_id": "rg5-f2af16973ed1b80a1a539bc8db72032643fcffc985c2cfda17b35b828fe5a82b",
+    "intent_raw_sha256": "873fe14948383bb41bd3b24018de4b5792ebd6b6d8399281e259a9e4f5a7549d",
+    "A_to_B_intent_only": true,
+    "native_Git_binding_root_and_independent": "PASS original actualHEAD/defaultROOT; noWindowsFSloaderclaim",
+    "A_checks": {
+      "total": 26,
+      "success": 22,
+      "conditional_skips": 4
+    },
+    "B_checks": {
+      "total": 28,
+      "Actions": 27,
+      "Actions_success": 23,
+      "original_conditional_skips": 4,
+      "separate_CodeQL_success": 1,
+      "pending_failed": 0
+    },
+    "actual_Host20_24_cleanclone_rehearsals": "SUCCESS both with originalartifact/ZIP/API/tar hashes, same sourceA/runtime/intent/frontendproof",
+    "B_three_CI_report_sha256": "e1ec0efce77baf60fcf418758fd1f30b916be7b72000ddf8a0f3d3a18934861c",
+    "B_remaining_CI_report_sha256": "030a7bcc8a5700c495a86ae80be9b9320c31e01f2eb9e491a2e4af6e96abf473",
+    "independent_pair_proof_sha256": "711bfa6a13f8588d035d1df42f2affadb7e51eac142a2af9975040d2f68ad369",
+    "merge_publish_lease_or_activation": false,
+    "remaining": "Separate ownerpublishauthorization and freshproduction reconciliation afterQoyod/inventory updates; no newlease untilR1 closes.",
+    "superseded_for_next_publication_by_production_advance": true,
+    "preserved_immutable_A_B_checks28_not_reused_for_new_frontend_or_base": true
+  },
+  "R3_current_source_PR": {
+    "A": "150d9a684a85569554acffbb8645ae4d29033a6c",
+    "tree": "b90c44e1bbfc6374c209e119abd8b8dd4d183e56",
+    "J": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "PR": 2580,
+    "draft": true,
+    "net_paths": 7,
+    "runtime4_exact_reviewed988": true,
+    "root_CI_review_sha256": "9e3cd13c3d054ddf7e3695c47c936cb11814759bf298f7bc34a375c783d2b26b",
+    "state": "Original source workflow evidence archived; candidate final acceptance and B still pending, no lease/publication",
+    "MZ2": "Attempt1 failedDockerHuboauth502 beforetests; originalfailedjob retriedonce only afterauthHTTPS200, sameA/workflow/tags/timeouts; attempt2SUCCESS350. Bothattemptsretained, no waiver.",
+    "extra4_original_workflows": {
+      "report_sha256": "bb47a00681b46a2bbdce1f5221f0feecc4593d65829a61472a1401cda0e3d4a3",
+      "manifest_sha256": "9ff4ae5389afab2d6d29f35f883c91c61a9e6c9a465dfb7abc39cb674b8da792",
+      "root_all_manifest_files_verified": true,
+      "jobs_success": 9,
+      "pytest_original_skips": 32,
+      "JUnit_or_artifacts_emitted": false,
+      "synthetic_checkout": "daa9a7f901c38675f436068beef501c8e04fc5a2",
+      "tree_matches_source_A": true,
+      "native_RS3_skipped_cases_not_counted_passed": true
+    },
+    "superseded_for_next_publication_by_production_advance": true,
+    "source_code_included_in_next_source_only_replay": true
+  },
+  "R4_hourly_evidence_WIP": {
+    "branch": "codex/amasi-ai-management-r4-hourly-evidence-20261227",
+    "head": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "tree": "20cbaacd9a0ef67b2510ead8157c8495b7a4f803",
+    "state": "Runtime independentlyPASS;CIqualification53PASS+8AST+8CLI;all12paths exact;source component preserved",
+    "baseline": "SeparatepreexistingstaticMetaimporttest1fail/1passonliteralMretained, notwaivedorcountedgreen",
+    "lease_provider_or_production_actions": false,
+    "source_freeze_sha256": "710a134ef55519667b62c8cc603754ea41b7a2f68874ff096290eeef3a7560ba",
+    "root_manifest_verified": true,
+    "baseline_test_only_AST_proposal": "External only, not applied; independent scope review required",
+    "independent_finding": {
+      "severity": "Medium",
+      "source": "5b1ee202491d52af14dc1d3ce683fc5ff75403e9",
+      "case": "In bounded hourly mode, Meta paging.next=0 is treated as final response. Native HTTPMockTransport->MongoUUID->actual financial reader incorrectly yields complete=true,total0,remaining15000.",
+      "proof": "Synthetic benign regression, not a claim of actual provider partial data or actual lost spend",
+      "result": "1FAIL/2PASS; failure preserved; equal-time failure and older-success CAS probes both passed",
+      "xml_sha256": "586d6f79d07a9e79a2aa6a0fab1ad54d7d842ce4904991649be76a938d91a3fa",
+      "log_sha256": "354063157824a91da2b7066f186eade462a4d764df304e4cc2712bf7209dbca0",
+      "authorized_fix": "Validate nested paging/next types in max_rows hourly mode only; preserve default campaign pager and original limits; add native regression; new commit without amending5b",
+      "source_or_authority_activation": false
+    },
+    "manifest_sha256": "2b213e5bf9a046a3d343240e9df4c96f504dcfa073acc5d91db166b26254747d",
+    "previous132cases_and155asserts_preserved": true,
+    "baseline_static_test_still_unwaived": true,
+    "CI_profile_intent_or_production_activation": false,
+    "independent_review": {
+      "source": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+      "report_sha256": "3cf8874c0e14780bb4ab9ac812e6a16217804f73cac958323f044834ef40b361",
+      "manifest_sha256": "e30597f9d545c72cdb0d18eb54ca544ec4600d03941f4a48f21c60af4456a66f",
+      "root_all14_files_verified": true,
+      "independent_native_probe": "1PASS0F/E/S;149notrerun"
+    },
+    "qualification_authorized": {
+      "writer": "release_checks",
+      "runtime8_unchanged_required": true,
+      "baseline_test_fix": "Only replace incorrect import substring assertion by exact native module-level AST import check; retain callsite assertion and all remaining assertions byte-identical",
+      "CI": "Exact currentbranch/profile/native-registration paths only; legacy146 and allguards/goldens/timeouts unchanged; present finalpathscope beforeCI edits",
+      "PR_intent_lease_or_publish": false
+    },
+    "qualified_head": "90840982f500574b7849a9f872dfe07826da26d4",
+    "qualified_tree": "bdfb2a73006681b25160cce0510aa52b8bb13107",
+    "qualified_parent": "8356351f1a95ba20a10de28cb24f5789c6e5a81e",
+    "baseline_static_test": "OriginalM1fail1pass preserved; currenttest2PASS after replacing only incorrect import substring with exact AST native import",
+    "qualification_report_sha256": "f82fafa417202ba8e6677192c586760784e7dfcb21bd73bbe863139b61a1b10b"
+  },
+  "R1_verify2_recovery": {
+    "observed_utc": "2026-12-26T23:34:47.842276+00:00",
+    "state": "NATIVE_VERIFY2_RESULT_UNKNOWN_AFTER_CODE_DISCONNECTED_AND_502",
+    "started_utc": "2026-12-26T23:18:49.831345+00:00",
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "native_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "output_base": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "original_verify1": "TLS UNEXPECTED_EOF for a frontend asset; empty stdout and stderr hashes retained separately",
+    "original_verify2": "Started once; no actual exit or final output observed. Do not infer result from stale Terminal4 contents.",
+    "recovery_observations": [
+      "Fresh Chrome Code503 actually worked and original verify1 was inspected before native verify2 launch.",
+      "Code503 later reported Disconnected. Attempting to reconnect; Reload Window then displayed Bad gateway Error code502.",
+      "A new recovery tab remained about:blank after two navigation timeouts; no command was launched there.",
+      "Existing Salla Analytics project showed Agent is sleeping. Resume clicked once; subsequent observed state remained Resume/sleeping.",
+      "Asked owner to restore same workspace without republishing or clearing lease."
+    ],
+    "financial_tool_discovery": {
+      "native_connector_tools8_available": true,
+      "actual_authenticated_financial_calls8_complete": false,
+      "native_health_call": {
+        "ok": true,
+        "server_time": "2026-12-26T23:33:14.358520+00:00"
+      },
+      "discovery_is_not_full_financial_acceptance": true
+    },
+    "republish_prepare_abort_source_change_or_irreversible_write": false,
+    "next": "Recover Code; inspect existing verify2 stdout/stderr, original guard status and process state. Never duplicate a running verifier. Native success verifiedtrue/checks3 and exact identity closes matching own lease; if refusal preserve it and consider original abort only exact owned identity after process stops. Never clear another lease.",
+    "superseded_by": "R1-LEASE-CLOSED-NATIVE-ABORT.json"
+  },
+  "R1_lease_closed_native_abort": {
+    "observed_utc": "2026-12-26T23:38:22.846698+00:00",
+    "observed_riyadh": "2026-12-27T02:38:22.846698+03:00",
+    "state": "OWN_LEASE_CLOSED_BY_ORIGINAL_NATIVE_ABORT;OFFICIAL_POSTDEPLOY_VERIFICATION_INCOMPLETE",
+    "fresh_Chrome_Code_tab": "766759514",
+    "dedicated_remote_terminal": 2,
+    "actor_confirmed_before_abort": "AMASI-AI-MANAGEMENT-20261226-root",
+    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "protocol_version": 5,
+    "native_abort_command": "python -B scripts/production_release_guard.py abort --expected-sha 8fc7e79a8c13e95d45b878a783f38c75696a30f6 --expected-release-id rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+    "native_abort_exit": 0,
+    "native_abort_result": {
+      "aborted": true,
+      "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5
+    },
+    "native_post_abort_status": {
+      "active": false,
+      "observed_utc": "2026-12-26T23:38:22.846698+00:00"
+    },
+    "proof_directory_remote": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "native_abort_stdout_file": "abort-M8fc7.json",
+    "native_abort_stdout_sha256": "63ee87053f32cd7d326a280e3e03af4efe191a3704c723c508e5b3056f8b156c",
+    "interrupted_record_file": "verify-M8fc7-2.interrupted.json",
+    "interrupted_record_sha256": "1003f5b80364ea0664941d142963708d24e9ccf3c7dc10cb34f8e31b19ff928d",
+    "post_abort_status_file": "post-abort-M8fc7-status.json",
+    "pre_abort_assertions": {
+      "original_status_active": true,
+      "actor_deployment_source_release_exact": true,
+      "native_verify_or_original_wrapper_processes": [],
+      "verify2_started_file_bytes": 499,
+      "verify2_started_file_sha256": "1ea3c693269240a71936da770557d327d83865dd21e903a7b75244191de3069b",
+      "verify2_stdout_exists": false,
+      "verify2_stderr_exists": false
+    },
+    "verification_truth": {
+      "original_verify1": "Native refusal TLS UNEXPECTED_EOF for frontend asset; original evidence retained",
+      "original_verify2": "Interrupted while Code disconnected and workspace slept; after recovery no process or final stdout/stderr existed",
+      "newer_UI_deployment_success_previously_observed": true,
+      "official_verified_true_checks3": false,
+      "lease_closure_is_not_deployment_verification": true
+    },
+    "republish_prepare_sourcechange_other_lease_clear_or_financial_advertising_write": false,
+    "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
+    "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
+  },
+  "last_updated_utc": "2026-12-27T00:22:13.904127+00:00",
+  "R1_authenticated_tools8_surface": {
+    "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
+    "called": 8,
+    "successful_read_only_responses": 4,
+    "errors": 4,
+    "passed": [
+      "business",
+      "campaign",
+      "inventory",
+      "order"
+    ],
+    "failed": [
+      "product:MCP_INTERNAL_ERROR",
+      "budget:INVALID_ARGUMENT",
+      "executive:INVALID_ARGUMENT",
+      "decision:INVALID_ARGUMENT"
+    ],
+    "net_profit_remains_unknown": true,
+    "native_report_export_acceptance": false,
+    "diagnosis_owners": {
+      "product": "shared_memory",
+      "budget_and_dependent_dashboards": "release_checks"
+    },
+    "no_actual_financial_or_advertising_writes": true,
+    "supplement": "R1-AMS10011-HISTORICAL-READ-CONTROL.json",
+    "unique_tools_with_successful_read_in_at_least_one_test": 5,
+    "original_product_no_order_case_still_failed": true
+  },
+  "R1_live_diagnoses": {
+    "budget": {
+      "confirmed_local_native_defect": "501configured budget catalogue rows trigger internal capacity ValueError; valid{} accepted",
+      "live_cause": "not yet proven",
+      "report_sha256": "429e966550dbe32f1625ee6250f96bcb0ad74fa00481aa2c690317dcb5409ae2",
+      "writer": "accounting_map",
+      "branch": "codex/amasi-ai-budget-catalogue-20261227",
+      "base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "scope": [
+        "backend/mezan_mcp/ads_decision_marketing.py",
+        "backend/tests/test_mezan_budget_catalogue_capacity.py"
+      ],
+      "limits_or_auth_raise_authorized": false,
+      "head": "2e306a91424d677f4bf537af3f162ef36d90659a",
+      "tree": "017ad3e6db4fa9a03c7c4d1d3539ef63c0b40885",
+      "state": "Component2e81PASS and independentMCPprobe1PASS;source patch integrated without old ancestry;MetaR4fixture coherence applied with all51assertions retained;integratedverificationpending",
+      "tests": "20new+61original;0F/E/S;6nativeHTTPcalls originalh forbudget/dashboard/executive",
+      "source_freeze_sha256": "063604316b0df881f1d15f9d89982b8ebb797b7b148eefa7e8460def3fdbe682",
+      "integration_dependency": "Meta hourlyknown testfixture fromM must gain coherent nativeR4 qualification metadata; preserve expected2400/12600/unknown and every assertion; no production gate weakening",
+      "independent_review_sha256": "1162c771ab9ee5e3840fd61b6099c84fabe8ca05fa3bb1139590161a1d1f4c33"
+    },
+    "product": {
+      "confirmed_local_native_defect": "BSON timestamp in no-order fallback fails final JSONResponse encoding;1nativefailure+2controls",
+      "live_cause": "supported by historical-day read control, but live BSON type not proven",
+      "report_sha256": "ff997be7ca3ab9b3d06eb4e3e47b7f49e5204387572cc5fca5785abb13d0db95",
+      "writer": "shared_memory",
+      "branch": "codex/amasi-ai-product-json-20261227",
+      "base": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "scope": [
+        "backend/mezan_mcp/ads_decision_read.py",
+        "backend/mezan_mcp/ads_decision_sources.py",
+        "backend/tests/test_mezan_product_profitability_catalogue_json.py"
+      ],
+      "fix_contract": "Original finance projection on timestamp leaf only; preserve unknowns/numbers/order/guards",
+      "adjacent_validated_privacy_case": "Synthetic invalid timestamp PII string/dict/list survived via sources[].last_source_update before leaf;14pass3fail retained. Scope expanded narrowly to original DATE projection of that metadata leaf. No live leak claim.",
+      "head": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+      "tree": "8791ecce4a90b5236f9e2ae1184c4fc33f5247d6",
+      "state": "114localPASS plus independent originalHTTPcase1PASS;reviewed3paths;notpublished",
+      "tests": "21newGREENprecommit boundbyfinalhashes+93actualHEAD0b;0F/E/S",
+      "independent_review_sha256": "c37df1d531c90e217de940a082dfa68829d806c437827c4e7e33b222d5470872",
+      "root_native_capacity_probe": "20000rows/80000DATEleaves/1940000B in0.1983s;nextrow native503;pureconsume noMongo/provider/production;original15s/20k/16MiB unchanged"
+    },
+    "root_all_diagnostic_manifests_verified": true,
+    "irreversible_production_write": false
+  },
+  "production_git_current": {
+    "head": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "subject": "Merge PR2578 inventory opening and counted variants",
+    "scope": "Git merge only; no assertion of live publication or official verification by this chat",
+    "new_source_base_for_next_candidate": "bfd79ec2e075a0bae1145deb75e97931dbfe372c"
+  },
+  "next_source_integration": {
+    "state": "SOURCE_CHECKPOINT_WITH_ALL_COMPONENTS;FINAL_LOCAL_AND_GITHUB_CI_PENDING",
+    "head": "1599e859abea1b0b71c0a358c2be53e05375e446",
+    "tree": "45c6517e04277fb78eba49956b91d87c299a622c",
+    "sole_parent": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+    "branch": "codex/amasi-ai-management-next-source-20261227",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-next-source-20261227\\AMASI-SA",
+    "pushed": true,
+    "source_components": {
+      "R2_source_A": "1631400758e74485c89ef5a46d3e11075ae65686",
+      "R3_source_A": "150d9a684a85569554acffbb8645ae4d29033a6c",
+      "R4_qualified": "90840982f500574b7849a9f872dfe07826da26d4",
+      "product": "0b61625803c1e3ff241bc8192ffe689800fb4f7e",
+      "budget_pending": "2e306a91424d677f4bf537af3f162ef36d90659a"
+    },
+    "paths": 24,
+    "planned_with_budget": 24,
+    "production_paths15_intent_guard_legacy146_preserved": true,
+    "native_original_candidate_source_base": "PASS==bfd;originalresolvernotmodified",
+    "native_original_scope_cli": "PASS22extras fromactual23NUL;legacy146unchanged",
+    "metadata_proof": "Localexactmetadatafixture;actualGitHubPR/eventvalidationpending",
+    "independent_replay_equivalence": "PASS21filesexact19f9;2profiletestfilesonlynewbranchbindingandnegativecases",
+    "independent_review_sha256": "e7b8e3ad9f0d4526cc21325a0a2841a712fb156c543c5e6ad4df40138ae06958",
+    "older_integration_WIP": {
+      "head": "19f9dd0ead4ff3d1142cc72564fd44f3e8489818",
+      "branch": "codex/amasi-ai-management-next-20261227",
+      "pushed": true,
+      "native_source_gate": "FAILfullhistoryintentmergecommits;netintentunchangednotadequate",
+      "preserved_no_guard_override": true
+    },
+    "frozen_A_B_or_component_branches_rewritten": false,
+    "final_A_or_B_or_PR_or_lease_or_publication_created": false,
+    "verification_pending": "Freshintegratednativechecks,current24pathNUL/exactmetadata/legacy146/prod15 preservation,independentreview,newdraftPR/fullsourceCI andfreshfrontendbuild;no newlease orpublication",
+    "recorded_head_is_pre_budget_checkpoint": true,
+    "budget_fix_included": true,
+    "source_only_budget_patch_sha256": "62089bbe8c303c5113fab9ea49f9987e5707a83078f4095ef5a8a087361b8cdf",
+    "test_fixture_patch_sha256": "f633083ec5e916c0a7bd8599dfaf257dafcad33d2f730017a5b437a2eb965043",
+    "integration_fixture_red": "One native Meta-known control returnedNone instead of2400 because legacyMfixture lackedR4witness;preserved asfixture-contract evidence,not newruntimefailure"
+  },
+  "canonical_progress": {
+    "branch": "codex/mezan-ads-readonly-20261226",
+    "checkpoint": "c89c7686a5",
+    "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
+    "purpose": "Authoritative continuing progress; this source file is a creation-time checkpoint, not runtime authority or deployment completion proof"
   }
 }
