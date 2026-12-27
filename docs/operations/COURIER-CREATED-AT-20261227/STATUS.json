@@ -1,0 +1,83 @@
+{
+  "task_id": "COURIER-CREATED-AT-20261227",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-created-at-root-20261227",
+  "base_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "parent_continuity_checkpoint": "b5ba21cefe4e17dbf3f4fd6dc7c30a1947878ab6",
+  "state": "WIP: creation retention confirmed by real Mongo public persistence and unit/adjacent contracts; broader exact-head CI still running. Production unchanged.",
+  "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
+  "scope": [
+    "backend/orders_db.py",
+    "backend/tests/test_salla_order_creation_preservation.py",
+    "backend/tests/test_salla_sync_component_snapshot.py",
+    ".github/workflows/g47-focused-integration.yml",
+    "docs/operations/COURIER-CREATED-AT-20261227/STATUS.json"
+  ],
+  "reproduction": {
+    "command": "python -m pytest backend/tests/test_salla_order_creation_preservation.py -q",
+    "exit_code": 1,
+    "failed": 22,
+    "passed": 3,
+    "seconds": 5.82,
+    "expected_failure": "operational_delivery_timestamp_missing / missing creation / dropped source timezone, after sparse raw merge; normalized date retained. Synthetic fixtures only."
+  },
+  "invariants": [
+    "Keep period/fee/COD/cash/opening rules unchanged.",
+    "Original native creation is retained for the same verified order identity when light updates omit it.",
+    "Do not copy creation across conflicting order identities.",
+    "Do not replay old update/status/shipping/payment evidence while preserving creation.",
+    "October-created orders remain outside November-start operating deliveries even when received/delivered later."
+  ],
+  "production_changed": false,
+  "financial_write": false,
+  "lease_created": false,
+  "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
+  "verification_state": "Real Mongo Salla projection group291executed/28newcreation/1publicpersistence/zero skips or failures. Broader G47/backend/review/CodeQL checks still running; no overallCI or Live acceptance claimed.",
+  "next_safe_action": "Finish exact-source CI and inspect all required failures. Keep source candidate ce452 unchanged while tests run; current authoritative metadata is on continuation branch. Reviewed candidate intent is private/notcommitted. No/app, release/lease or financial/data repair has started.",
+  "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
+  "focused_verification": {
+    "command": "pytest --noconftest -p no:cacheprovider -q test_salla_order_creation_preservation.py test_salla_raw_snapshot_preservation.py",
+    "exit_code": 0,
+    "passed": 33,
+    "seconds": 2.4
+  },
+  "adjacent_verification": {
+    "command": "pytest --noconftest -p no:cacheprovider -o asyncio_mode=auto --tb=short -q [eleven scoped Salla/source/retained-delivery suites]",
+    "exit_code": 0,
+    "passed": 210,
+    "skipped": 35,
+    "seconds": 20.84,
+    "limitation": "Local real-Mongo fixture suites skipped because loopback-only test URI is absent. CI must execute them; these are not accepted as passes. Final focused run adds one negative regression after this adjacent run; runtime code unchanged.",
+    "initial_environment_failure": "Initial strict asyncio mode produced28 fixture-setup errors. Explicit auto mode matches existing async fixture declarations; failed module37passed and full scoped rerun210passed/35expected local Mongo skips."
+  },
+  "ci": {
+    "workflow": "g47-focused-integration.yml",
+    "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block."
+  },
+  "source_candidate_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+  "source_candidate_branch": "codex/courier-created-at-root-20261227",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2591",
+  "current_metadata_branch": "codex/courier-monthly-unified-20261219",
+  "real_mongo_evidence": {
+    "run": 52140117110,
+    "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+    "artifact_id": 17989025172,
+    "executed": 291,
+    "creation_cases": 28,
+    "real_mongo_creation_cases": 1,
+    "failures_errors_skips": 0,
+    "xml_sha256": "5690ff1e190ca426007b5c20fe192e5d4dcb3efc8d29e53d62a7c43396053071",
+    "whole_workflow_complete": false
+  },
+  "governed_candidate": {
+    "run": 52140117152,
+    "source": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+    "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "runtime_id": "rg5-5ac94501c7aa05ea6b454379230b106888d9809cda8203f6b73a49c962d03a02",
+    "intent_sha256": "8cf11949047f10bbe7bfde9f1fd8ae9426e0f863cac058759fe1b71d3c81936b",
+    "artifact_id": 17988681353,
+    "intent_committed": false,
+    "lease_created": false
+  },
+  "producer_scope": "Verified webhook intake, scheduled/manual sync and Order Engine refresh all call the same fenced orders_db.upsert_order/raw merge; this patch changes that common creation retention only."
+}

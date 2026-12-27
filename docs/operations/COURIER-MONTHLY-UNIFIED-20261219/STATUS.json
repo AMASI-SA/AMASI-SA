@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: Production DB access and scoped native/payment/source review established; actual app display parity passed. Exact history-versus-financial-register cohort comparison, native canonical503 diagnosis, source adoption, accepted balance and monthly/PDF remain incomplete. This resume made zero Production source or financial writes.",
+  "state": "OPEN: original creation loss reproduced and repaired in an isolated candidate; real Mongo persistence plus focused contracts passed. Exact-head broader CI/release and prior root balance/monthly/source acceptance remain open. No Live source or money changed.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "Continue private exact history-versus-register identity/original creation-date comparison and diagnose normal canonical503 through reviewed read access; transport timeout is not503 cause. Preserve source completeness, finite unsaved adoption preview and old external-executor review. Matching current full release proof and actual monthly/PDF acceptance remain required before any financial save. Keep own Cloud terminal and authenticated DB review handoff; no other-chat coordination.",
+  "next_safe_action": "Finish exact-source CI and inspect all required failures. Keep source candidate ce452 unchanged while tests run; current authoritative metadata is on continuation branch. Reviewed candidate intent is private/notcommitted. No/app, release/lease or financial/data repair has started.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -738,6 +738,15 @@
       "file": "production-db-review-progress-v3.json",
       "sha256": "067987f0e7b119dc3f27b3d7c86d4650fc03e7967c2d598cd24d931891de9d6f",
       "privacy": "Raw owner/courier/order IDs, amounts, chronology, connection values and copied documents are not committed or published."
+    },
+    "creation_date_repair": {
+      "status_document": "docs/operations/COURIER-CREATED-AT-20261227/STATUS.json",
+      "source_branch": "codex/courier-created-at-root-20261227",
+      "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+      "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2591",
+      "real_mongo_group_passed": true,
+      "whole_ci_complete": false,
+      "production_changed": false
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."
