@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "EXACT_B708_READY_AWAITING_USER_AUTH;R7_META_RAW_COMPONENT_PUSHED;R8_R9_ISOLATED_IMPLEMENTATION",
+  "status": "EXACT_B708_READY_AWAITING_USER_AUTH;R7_R8_REVIEWED_RAW_COMPONENTS_PUSHED;R9_NATIVE_CHAIN_BLOCKED_UNDER_LOCAL_PIPE_DIAGNOSIS",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,10 +137,10 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Keep B708 pending actual separate approval; never infer approval from accepted prompt. R7 is pushed reviewed raw-only WIP, outside B. Continue isolated R8 native raw diagnostic and R9 original automatic summary trigger, with bounded auth/queue/resource/consumer lifecycle and preserved serial heavy builds. Freeze+independent review before each WIP push. No app/lease/provider/source-financial write or authority activation.",
+  "next_safe_action": "Continue independent R9 controls/backpressure/cancellation and diagnose original Windows native pipe/cold-extension wait. R10 ctypes candidate failed and was restored; no accepted runner change or end-to-end finance success. R8/R7 raw helpers pushed/reviewed outside B. ExactB708 still awaits actual separate user approval; never merge/app/lease/publish or activate authority without it. Preserve original financial/stock/provider/runtime limits.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "3f7c257acb9419666724a2102b668e65e8be3590",
+  "last_remote_checkpoint": "be7e8d1b04b6bd9629412ce6688e6ffa5e5e6b81",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2455,7 +2455,7 @@
   "R8_tiktok_scaling_map": {
     "document": "R8-TIKTOK-SCALING-SOURCE-MAP.json",
     "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
-    "state": "SOURCE_ONLY_MAP_COMPLETE;NO_IMPLEMENTATION_AUTHORIZED",
+    "state": "HISTORICAL_SOURCE_MAP;IMPLEMENTED_REVIEWED_PUSHED_COMPONENT",
     "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-map-20261227\\release_checks\\REPORT.json",
     "report_sha256": "6ad154f96831c74955040604b950b617d22805d2ca037d3777d0992f18393744",
     "manifest_sha256": "b884245f8c11faebe9cf0a06b00451dbbd620eb7e8ca58d31a1d4d3213984c6b",
@@ -2481,7 +2481,7 @@
   "R9_auto_native_finance": {
     "document": "R9-AUTO-NATIVE-FINANCE-FEASIBILITY-WIP.json",
     "recorded_utc": "2026-12-27T03:03:24.716563+00:00",
-    "state": "MAP_COMPLETE;ISOLATED_IMPLEMENTATION_NATIVE_RED_AND_DESIGN_FIRST",
+    "state": "23_TESTS_PLUS44_UI_CONTRACT_COMPARISONS_PASS;NATIVE_CHILD_CHAIN_BLOCKED_BY_COLD_NUMPY_WITH_PARENT_WATCH_PIPE",
     "reader": "release_checks",
     "evidence_root": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-map-20261227\\release_checks",
     "trigger": "Live large revision18826 hit32MiB MCP capacity and remained awaiting ordinary native summary report; one existing UI GET recovered current snapshot. Need determine reuse for automatic cache maintenance.",
@@ -2492,7 +2492,10 @@
     "base": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
     "report_sha256": "1d932b4c0e99e28833c6240de874ce80672269142bd2adf66cf3facdcddcd457",
     "manifest_sha256": "0efe2def6296598b9861ab0b574854729174e394005c4a30c46af438cbde07e2",
-    "constraint": "Original native summary factory/owner authorization/queue;serial heavy finance+inventory with cooperative control-only renewals,15s poll and30s consumerTTL. No TTL/attempt/cache/queue/scope/limit change, no MCP writes or fake HTTP principal. Source limited to two runtime/two existing native test files. Native end-to-end tests and independent acceptance required."
+    "constraint": "Original native summary factory/owner authorization/queue;serial heavy finance+inventory with cooperative control-only renewals,15s poll and30s consumerTTL. No TTL/attempt/cache/queue/scope/limit change, no MCP writes or fake HTTP principal. Source limited to two runtime/two existing native test files. Native end-to-end tests and independent acceptance required.",
+    "diagnostic_document": "R9-R10-NATIVE-CHILD-DIAGNOSTIC-WIP.json",
+    "native_chain_accepted": false,
+    "R10_dependency_accepted": false
   },
   "R8_R9_native_before_fix_proof": {
     "document": "R8-R9-NATIVE-RED-DESIGN.json",
@@ -2501,5 +2504,15 @@
     "R9": "1 native actual automatic-admission missing-trigger FAIL after86MiB source capacity before runtime; original fixture setup failure retained separately",
     "runtime_state": "Designs accepted; implementation under way; no final component acceptance",
     "no_B_or_live_mutation": true
+  },
+  "R8_tiktok_scaling_observation": {
+    "document": "R8-TIKTOK-SCALING-OBSERVATION-COMPONENT.json",
+    "head": "e6a3ea19054df33799b10777c4afce4d9d8b01ff",
+    "tree": "0f6fdc1d4ce58b4df2948dfe6f9f19589dd8ac01",
+    "branch": "codex/amasi-ai-tiktok-scaling-observation-20261227",
+    "unique_tests_passed": 255,
+    "independent_case_is_repeat_within_255": true,
+    "all_authority_and_schema_semantics_release_claims": false,
+    "not_in_B708": true
   }
 }

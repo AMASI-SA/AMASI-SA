@@ -1,0 +1,177 @@
+{
+  "recorded_utc": "2026-12-27T03:37:42.421395+00:00",
+  "state": "WIP_COMPONENT_REVIEWED_AND_PUSHED;NOT_IN_B708_OR_DEPLOYED",
+  "head": "e6a3ea19054df33799b10777c4afce4d9d8b01ff",
+  "tree": "0f6fdc1d4ce58b4df2948dfe6f9f19589dd8ac01",
+  "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+  "branch": "codex/amasi-ai-tiktok-scaling-observation-20261227",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-tiktok-scaling-observation-20261227\\AMASI-SA",
+  "paths": [
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "bindings": {
+    "backend/integrations_control_center/tiktok_campaign_management.py": {
+      "raw_frozen_sha256": "2d0cf2cd862a5b84af3c759ae57ee460ed789c87d092879d0f5c585d7a0ee2d9",
+      "git_lf_sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+      "literal_crlf_to_lf_equals_git": true,
+      "ast_equals_git": true,
+      "git_blob": "c181d905004b9604f92ca21841be129e2fb3d7f2",
+      "base_and_index_mode": "100644",
+      "mode_evidence": "Git object/index only; no Windows POSIX-mode validation"
+    },
+    "backend/tests/test_tiktok_campaign_management.py": {
+      "raw_frozen_sha256": "5eafa6ead8b5854ac2dfeb5e10d70ce47a8654ae1fb1590d1c14e88e77f3716e",
+      "git_lf_sha256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69",
+      "literal_crlf_to_lf_equals_git": true,
+      "ast_equals_git": true,
+      "git_blob": "112f762498c26951b43b129416781bd1767b1855",
+      "base_and_index_mode": "100644",
+      "mode_evidence": "Git object/index only; no Windows POSIX-mode validation"
+    }
+  },
+  "verification": {
+    "unique_final_cases": 255,
+    "passed": 255,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "native_campaign_matrix": {
+      "passed": 155,
+      "original_cases_retained": 40,
+      "stdout_seconds": 57.97
+    },
+    "native_neighbors": {
+      "passed": 100,
+      "stdout_seconds": 27.08
+    },
+    "commands": 2,
+    "missing_feature_red": {
+      "failed": 1,
+      "native_original_control_passed": 1,
+      "environment_errors": 0
+    },
+    "first_green_passed": 2,
+    "independent_case_passed": 1,
+    "independent_case_is_repeat_within_255": true,
+    "original_conftest": true,
+    "no_postcommit_test_rerun": "Literal LF and AST verified; tested raw bytes unchanged",
+    "execution_os": "Windows; not Linux execution, CI acceptance or POSIX-mode validation"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-review-20261227\\shared_memory\\REPORT.json",
+    "sha256": "ec8c8d83a94ae2a842f45a630b063fb6f5382688d23b673c84f1ec2d9eed0a4f",
+    "manifest_sha256": "30b161c57eceef7027d241bf2f177a0ce1d111967264598038a0de877d2124d4",
+    "verdict": "PASS_QUALIFIED_INTERNAL_RAW_ONLY_R8_COMPONENT;NOT_LINUX_CI_OR_RELEASE_ACCEPTANCE"
+  },
+  "final_report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r8-tiktok-scaling-observation-20261227\\accounting_map\\FINAL-REPORT.json",
+  "final_report_sha256": "d9eef2679f40cdfe52ffc78406ed7215b598e542150a1376fa821aa5f4cde7ac",
+  "manifest_sha256": "64c7f3eaa71259d7f59127c62ade407557686a1a64947f5269cbc2ee59d91a9f",
+  "root_authenticated_evidence_files": 25,
+  "root_authenticated_evidence_bytes": 375747,
+  "root_proof": "Fresh clean Git HEAD/tree/sole parent/two paths/remote;25 evidence members,review digest,literal CRLF-to-LF and AST bindings;unchanged tested bytes,no rerun.",
+  "contract": {
+    "internal_reader": "read_tiktok_smart_scaling_raw_observation",
+    "scope": "one exact caller-selected Smart+ campaign, GET once, no fallback",
+    "endpoint": "/smart_plus/campaign/get/",
+    "fields": [
+      "advertiser_id",
+      "campaign_id",
+      "scale_budget_setting"
+    ],
+    "raw": "bounded native-decoded JSON only; not exact wire text or a qualified schema",
+    "absence": "unknown, with no disabled/zero inference",
+    "present_null_false_zero": "literal raw only",
+    "limits": {
+      "actual_response_bytes": 131072,
+      "transport_seconds": 12,
+      "operation_and_cleanup_seconds": 14,
+      "db_max_time_ms": 1500,
+      "raw_value_bytes": 4096,
+      "depth": 5,
+      "nodes": 128
+    },
+    "time_budget": "Reserve at most native2s cleanup within14s; shorter caller deadline shortens both parts",
+    "authority_global_all_account_schema_semantics_release_proof": false,
+    "non_atomic_externally_mutable": true,
+    "new_route_cache_collector_hook": false
+  },
+  "ast_compatibility": {
+    "original_source_top_level_definitions_unchanged": [
+      "_now",
+      "_problem",
+      "_digest",
+      "_money",
+      "TikTokCampaignProposalInput",
+      "TikTokCampaignApprovalInput",
+      "_enabled",
+      "_admission",
+      "ensure_tiktok_management_indexes",
+      "_account",
+      "TikTokCampaignProvider",
+      "_deleted",
+      "_bounded_budget_mode",
+      "_financial_bound",
+      "_plan",
+      "_immutable",
+      "_public",
+      "_get",
+      "_event",
+      "_scope",
+      "_refresh_verified_metadata",
+      "_finalize_verified",
+      "_complete_verified",
+      "preview_tiktok_campaign",
+      "_matches",
+      "execute_tiktok_campaign",
+      "reconcile_tiktok_campaign",
+      "attach_tiktok_campaign_management_routes"
+    ],
+    "provider_default_equals_original_after_removing_only_strict_opt_in_branch_and_argument": true,
+    "all_original_top_level_assignments_unchanged": true,
+    "original_test_definitions_unchanged": [
+      "payload",
+      "ProviderState",
+      "environment",
+      "prepare",
+      "execute",
+      "test_native_owner_preview_is_read_only_and_same_input_is_idempotent",
+      "test_owner_can_execute_verified_name_change_once",
+      "test_new_website_campaign_is_disabled_has_finite_budget_and_signed64_request_id",
+      "test_native_ownership_is_rechecked_before_every_provider_write",
+      "test_stale_or_modified_approval_never_reaches_provider_write",
+      "test_idempotency_key_cannot_bind_changed_intent",
+      "test_legacy_campaign_pause_uses_legacy_endpoint_and_deleted_entity_is_blocked",
+      "test_dynamic_daily_budget_requires_ceiling_covering_125_percent",
+      "test_fixed_budget_can_activate_when_conditional_strategy_field_is_absent",
+      "test_missing_dynamic_strategy_or_incompatible_budget_contract_blocks_activation",
+      "test_financial_verification_cannot_complete_when_budget_contract_changes_during_write",
+      "test_unproven_financial_basis_blocks_activation",
+      "test_provider_currency_is_proven_and_never_assumed_to_be_sar",
+      "test_timeout_after_write_is_durable_uncertain_and_read_only_reconciliation_can_verify",
+      "test_create_missing_id_never_retries_or_duplicates_same_intent",
+      "test_cancellation_after_submission_preserves_fence_and_blocks_duplicate",
+      "test_bounded_json_response_and_resource_admission_refuse_before_any_write",
+      "test_schema_forbids_tenant_override_and_unbounded_mutation_payload",
+      "test_verified_success_is_not_reclassified_when_fence_journal_is_unavailable",
+      "test_verified_metadata_refreshes_one_native_catalogue_entry_without_media_or_full_array_transport",
+      "test_verified_creation_only_appends_below_complete_catalogue_cap",
+      "test_unavailable_catalogue_cannot_reclassify_verified_provider_success_or_hold_fence"
+    ],
+    "new_definition_writer_calls": [],
+    "legacy_original_cases_retained": 40,
+    "explicit_create_plan_and_provider_write_body_unchanged": true,
+    "smart_common_public_fields_constants_unchanged": true,
+    "no_tiktok_clone_action": true
+  },
+  "limitations": [
+    "No provider live-wire proof",
+    "No units, remaining, limit, scaling-enable or monetary interpretation",
+    "No documented opaque object schema",
+    "No production-release receipt; source_release_binding_proven=false",
+    "No native persisted account-selection helper exists; exact native caller account only",
+    "One observation is not an atomic snapshot or fence against external changes",
+    "No change to BudgetEvidence, authority, writer/cloning or existing action proofs"
+  ],
+  "release": "Not merged,published or connected to authority/collector; exact B708 still pending actual separate user answer."
+}

@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-27T03:37:42.421395+00:00",
+  "R9_state": "23 local tests PASS plus44 exact UI descriptor/key characterization comparisons;native real-child chain NOT_ACCEPTED",
+  "R9_limits_preserved": "15s poll/30s consumer/serial30s heavy/180s nativejob/shared8s postlude;retryFalse/3attempts/refreshFalse/cache300;no source or MCP writes",
+  "R9_failure": "Original real child after34s deliberate latency waited at cold NumPy C-extension import; chain1/2 fixture80s timed out and cancelled the child. No successful end-to-end autoexport or attribution claimed.",
+  "actual_observed_metadata": "jobrunning/attempt1/noerror;6controlticks;native inventory updated22.72s,thenbusy;report_started but not_finished. Not evidence of demand expiry.",
+  "pipe_probe": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-20261227\\release_checks\\PIPE-IMPORT-PROBE.json",
+    "sha256": "26a74cef938de32261863d653b254898817fa396225e0a89850961f265ac21fc",
+    "result": "original watch +openPIPE =>NumPy main/thread8s timeout"
+  },
+  "no_watch_control": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r9-auto-native-finance-20261227\\release_checks\\OPEN-PIPE-CONTROL.json",
+    "sha256": "4e1982405394003441c8cc477b9c3cb12a020d8b60def54d3db3b8e1172664e0",
+    "result": "same openPIPE withoutwatch =>NumPy main0.184s/thread0.182s/plain0.077s PASS"
+  },
+  "R10_root_before_fix_RED": "Actual original runner, cold NumPy main with parent pipe open8s timeout +original EOF busy-childPASS;1F1P before runtime changes.",
+  "R10_failed_attempt": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-windows-pipe-watch-20261227\\root\\FAILED-ATTEMPT.json",
+    "sha256": "712c1dbb46b966f23fecde964d9456e59bbe143ec4834a810871a6d93bff40c3",
+    "result": "ctypes.WinDLL ReadFile candidate2coldimportFAIL+3original lifecyclePASS;not an accepted fix. Own runner restored byte-for-byte to63d9 baseline;failedrawsource+patch+JUnit/log retained. Artifact named GREEN-lifecycle.xml is a FAILURE,notPASS."
+  },
+  "R10_checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-windows-pipe-watch-20261227\\AMASI-SA",
+  "R10_branch": "codex/amasi-ai-windows-pipe-watch-20261227",
+  "R10_base": "63d9dab4662cc2cadcd11a0734438f0c03b32d89",
+  "R10_owned_paths": [
+    "backend/demand_read_runner.py",
+    "backend/tests/test_demand_read_runner_lifecycle.py"
+  ],
+  "next": "Validate exact module/source identity and CPython builtin ReadFile diagnostic without DB; never preload NumPy,disable orphan protection,extend timeout/limits or accept changed authorization/reducer as green. Runtime remains original;no R10 dependency accepted for R9.",
+  "B708_publish_approval": "Actual reply pending; no merge/app/lease/publish",
+  "live_changes": false
+}
