@@ -1,0 +1,28 @@
+{
+  "task": "AMASI-EXECUTIVE-VIEW-POSTPUBLISH-PLAN-20261228",
+  "execution": "NOT_RUN",
+  "source_A": null,
+  "runtime_RG": null,
+  "files": [
+    {
+      "path": "PLAN.md",
+      "bytes": 8019,
+      "sha256": "e1ef79cdbe85b6dc833644117c46b6ad37b7e204cfa12f400e7255d994dac294"
+    },
+    {
+      "path": "CASES.json",
+      "bytes": 3894,
+      "sha256": "4d16ea02fb21626437519d140a02e9186e2fccd84624bb168dc3117d098f07d7"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1852,
+      "sha256": "1d2270b6d6860f2bd3d8abcf9063aa9dc530bb0193ccbe1d99c7958c6399875f"
+    },
+    {
+      "path": "STATIC-REVIEW.json",
+      "bytes": 661,
+      "sha256": "f0d79cdeb8306a7dec5dcdb09e3ec763e8e6c4267e1142f76da37e466c783f45"
+    }
+  ]
+}

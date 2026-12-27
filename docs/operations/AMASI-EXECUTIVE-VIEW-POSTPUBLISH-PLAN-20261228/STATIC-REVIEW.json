@@ -1,0 +1,14 @@
+{
+  "review": "AUTHOR_PLAN_JSON_AND_SOURCE_REFERENCE_STATIC_ONLY",
+  "execution": "NOT_RUN",
+  "case_count": 7,
+  "optional_comparison_count": 1,
+  "default_vs_full_only_argument_difference": "view=full",
+  "no_live_ids_or_narrower_filters": true,
+  "new_target_binding": "PENDING_NO_SOURCE_CI_OR_RUNTIME_ACCEPTANCE",
+  "schema_validation": "Fresh actual target descriptor validation required after new source pin; historical code inspected only",
+  "source_reference": "Historical50b feature blob; no backend import/test/livecall in this plan",
+  "specification": "STATIC_PLAN_MATCH",
+  "quality": "STATIC_ONLY_RUNTIME_UNVERIFIED",
+  "exit": 0
+}

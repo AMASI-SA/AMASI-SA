@@ -1,0 +1,21 @@
+{
+  "task": "AMASI-EXECUTIVE-VIEW-POSTPUBLISH-PLAN-20261228",
+  "execution": "NOT_RUN",
+  "requires_bound_new_release_and_separately_authorized_publish_proof": true,
+  "tool": "mezan_ai_executive_dashboard",
+  "core_calls": [
+    {"id": "DAY_OMITTED", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "compare_previous": false, "limit": 2, "offset": 0}, "expect": "Original full path; compare raw shape/data/counters to DAY_EXPLICIT_FULL only under disclosed cohort/clock qualifications"},
+    {"id": "DAY_EXPLICIT_FULL", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "compare_previous": false, "limit": 2, "offset": 0, "view": "full"}, "expect": "Original full path, no probes or auto-fallback; if capacity refusal retain it and mark successful live full compatibility inconclusive"},
+    {"id": "DAY_FINANCIAL_TEAM", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "compare_previous": false, "limit": 2, "offset": 0, "view": "financial_and_team"}, "expect": "Actual new narrow view/core; null unrequested details, exact release/period, original budget/owner/unknown/authority safeguards"},
+    {"id": "WEEK_FULL_CONTROL", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-19", "to_date": "2026-12-25", "compare_previous": false, "limit": 2, "offset": 0, "view": "full"}, "expect": "Preserved full composition: original capacity refusal is correct when actual data is dense; if it currently fits, preserve actual success. Never force a failure or call opt-in view a full-week repair"},
+    {"id": "WEEK_FINANCIAL_TEAM", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-19", "to_date": "2026-12-25", "compare_previous": false, "limit": 2, "offset": 0, "view": "financial_and_team"}, "expect": "Useful canonical financial/team core if mandatory union fits; exact week detail arguments, incomplete null omitted sections; original mandatory failures remain fatal"},
+    {"id": "INVALID_VIEW_ENUM", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "compare_previous": false, "limit": 2, "offset": 0, "view": "unsupported"}, "expect": "Original public schema/argument rejection; no acceptance of unknown enum"},
+    {"id": "VIEW_OTHER_TOOL_REJECTED", "tool": "mezan_business_profitability", "arguments": {"period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "compare_previous": false, "view": "financial_and_team"}, "expect": "Original public unknown-property/schema rejection; view is executive-only"}
+  ],
+  "optional_calls": [
+    {"id": "EXPLICIT_PRIOR_DATES", "tool": "mezan_ai_executive_dashboard", "arguments": {"period": "custom", "from_date": "2026-12-01", "to_date": "2026-12-02", "compare_previous": true, "comparison_from_date": "2026-11-29", "comparison_to_date": "2026-11-30", "limit": 2, "offset": 0, "view": "financial_and_team"}, "expect": "Previous dates outside MTD retained exactly; comparison.products null; actual order/quantity comparison preserved. If mandatory union exceeds original limits, retain fatal refusal without dropping prior dates"}
+  ],
+  "execution_rules": {"serial": true, "attempts_per_case": 1, "automatic_retries": false, "calls_executed": 0, "no_campaign_account_order_filters_or_real_ids": true, "no_snapshots_merged": true},
+  "detail_link_checks": {"no_view": true, "no_narrower_platform_campaign_scope": true, "exact_Riyadh_inclusive_dates": true, "business_page_arguments": false, "budget_arguments": {}, "validate_against_fresh_actual_destination_schemas": true, "auto_execute_all_links": false},
+  "write_authority": false
+}
