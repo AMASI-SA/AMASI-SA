@@ -1,0 +1,35 @@
+{
+  "task_id": "COURIER-CREATED-AT-20261227",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-created-at-root-20261227",
+  "base_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "parent_continuity_checkpoint": "b5ba21cefe4e17dbf3f4fd6dc7c30a1947878ab6",
+  "state": "WIP RED: sparse Salla raw snapshot drops original creation while normalized display date survives. Repair not implemented.",
+  "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
+  "scope": [
+    "backend/orders_db.py",
+    "backend/tests/test_salla_order_creation_preservation.py",
+    "docs/operations/COURIER-CREATED-AT-20261227/STATUS.json"
+  ],
+  "reproduction": {
+    "command": "python -m pytest backend/tests/test_salla_order_creation_preservation.py -q",
+    "exit_code": 1,
+    "failed": 22,
+    "passed": 3,
+    "seconds": 5.82,
+    "expected_failure": "operational_delivery_timestamp_missing / missing creation / dropped source timezone, after sparse raw merge; normalized date retained. Synthetic fixtures only."
+  },
+  "invariants": [
+    "Keep period/fee/COD/cash/opening rules unchanged.",
+    "Original native creation is retained for the same verified order identity when light updates omit it.",
+    "Do not copy creation across conflicting order identities.",
+    "Do not replay old update/status/shipping/payment evidence while preserving creation.",
+    "October-created orders remain outside November-start operating deliveries even when received/delivered later."
+  ],
+  "production_changed": false,
+  "financial_write": false,
+  "lease_created": false,
+  "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
+  "verification_state": "Intentional RED reproduced; no GREEN, public storage/CI or Live acceptance yet.",
+  "next_safe_action": "Preserve only omitted original creation and its timezone metadata in fenced Salla raw snapshot merge, then run focused and adjacent intake/operational-source tests. No Live date edit or balance recalculation in this checkpoint."
+}
