@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "OPEN: original creation loss reproduced and repaired in an isolated candidate; real Mongo persistence plus focused contracts passed. Exact-head broader CI/release and prior root balance/monthly/source acceptance remain open. No Live source or money changed.",
+  "state": "OPEN: isolated original-creation retention fix passed full G47 real-Mongo and source readiness; two broader exact-source checks remain running. Prior root financial/monthly acceptance and Live release remain open; no source or money changed.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -746,7 +746,12 @@
       "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2591",
       "real_mongo_group_passed": true,
       "whole_ci_complete": false,
-      "production_changed": false
+      "production_changed": false,
+      "g47_workflow_complete": true,
+      "remaining_ci_runs": [
+        52140117111,
+        52140117123
+      ]
     }
   },
   "legacy_status_note": "Earlier fields describe older checkpoints. The current_resume_20261227 section and later owned continuation blocks are newer. Production changes reported in those preserved earlier release blocks are historical; production_changed=false here refers only to this read-only resume."

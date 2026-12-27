@@ -4,7 +4,7 @@
   "branch": "codex/courier-created-at-root-20261227",
   "base_sha": "2364c6186b9d7c78938e2db895b367c15964e496",
   "parent_continuity_checkpoint": "b5ba21cefe4e17dbf3f4fd6dc7c30a1947878ab6",
-  "state": "WIP: creation retention confirmed by real Mongo public persistence and unit/adjacent contracts; broader exact-head CI still running. Production unchanged.",
+  "state": "WIP: full G47 real-Mongo workflow and source readiness passed; two broader exact-source checks still running. Production unchanged.",
   "authorization": "Owner asks to fix creation-date loss only and keep balances as accurate as the application. Preserve original-order creation cutoff and the correct October exclusions; no replacement with receipt/delivery/ingestion dates.",
   "scope": [
     "backend/orders_db.py",
@@ -32,7 +32,7 @@
   "financial_write": false,
   "lease_created": false,
   "deploy_state": "Not started; existing intent/frozen release pairs preserved.",
-  "verification_state": "Real Mongo Salla projection group291executed/28newcreation/1publicpersistence/zero skips or failures. Broader G47/backend/review/CodeQL checks still running; no overallCI or Live acceptance claimed.",
+  "verification_state": "G47 workflow52140117110 SUCCESS at exact ce452, including291-case Salla projection group/28 creation/1 public realMongo persistence/zero skips or failures.27 checks success/6 intentionally skipped; operational balance backend and stock eligibility are still running.",
   "next_safe_action": "Finish exact-source CI and inspect all required failures. Keep source candidate ce452 unchanged while tests run; current authoritative metadata is on continuation branch. Reviewed candidate intent is private/notcommitted. No/app, release/lease or financial/data repair has started.",
   "implementation": "Keep omitted/null/empty original date/created_at/order_date only with matching native/reference identity; retain original zone for repeated naive clock, retain incoming update metadata and never replay old update metadata. No creation guessed from delivery/receipt/ingestion. No period or financial formula change.",
   "focused_verification": {
@@ -52,7 +52,13 @@
   },
   "ci": {
     "workflow": "g47-focused-integration.yml",
-    "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block."
+    "required": "Execute new creation suite and exact real Mongo sparse-intake persistence test; reject any skips/failures/errors. Exact result and immutable source are recorded in owned Issue1006 continuation block.",
+    "verified_g47_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52140117110",
+    "source_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
+    "pending_runs": [
+      52140117111,
+      52140117123
+    ]
   },
   "source_candidate_sha": "ce452ab9349d482ed7e9a4d262d5ef79656b42ad",
   "source_candidate_branch": "codex/courier-created-at-root-20261227",
@@ -67,7 +73,7 @@
     "real_mongo_creation_cases": 1,
     "failures_errors_skips": 0,
     "xml_sha256": "5690ff1e190ca426007b5c20fe192e5d4dcb3efc8d29e53d62a7c43396053071",
-    "whole_workflow_complete": false
+    "whole_workflow_complete": true
   },
   "governed_candidate": {
     "run": 52140117152,
@@ -77,7 +83,13 @@
     "intent_sha256": "8cf11949047f10bbe7bfde9f1fd8ae9426e0f863cac058759fe1b71d3c81936b",
     "artifact_id": 17988681353,
     "intent_committed": false,
-    "lease_created": false
+    "lease_created": false,
+    "independent_git_manifest_review": {
+      "backend_runtime_files": 1756,
+      "release_control_files": 372,
+      "both_match_git_objects": true
+    },
+    "host_validation_limitation": "Read-only full candidate validation on Windows exited1: NTFS mode0666 for frontend/.env is rejected by original POSIX permission validator. No permission/source/validator change or bypass. Exact-source Linux candidate validator passed in52140117152; Windows result is not accepted as a full rehearsal."
   },
   "producer_scope": "Verified webhook intake, scheduled/manual sync and Order Engine refresh all call the same fenced orders_db.upsert_order/raw merge; this patch changes that common creation retention only."
 }
