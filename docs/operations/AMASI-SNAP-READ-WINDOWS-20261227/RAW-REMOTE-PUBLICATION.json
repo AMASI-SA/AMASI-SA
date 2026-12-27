@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-27T20:24:35.427028+00:00",
+  "source": "5fc13b4eaf8707e1dec8fd27daf6dab52f95b2e6",
+  "raw_archive_path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FINAL-CI-01.zip",
+  "raw_archive_Git_blob": "15b3731950cde1cc1db26731aacd1d3ea1f6bf2d",
+  "raw_archive_bytes": 5710184,
+  "raw_archive_SHA256": "e061312810dabd2d295c22ce01897867c438a92c46b5f58fdd925c705f6a7db9",
+  "raw_archive_members": 237,
+  "outer_manifest_files_verified": 236,
+  "native_artifacts_rechecked": 16,
+  "executed_checkout_bindings_rederived": 24,
+  "archive_unchanged_since_original_freeze": true,
+  "historical_index_note": "Frozen original archive/REF report that raw was local-only at their creation. This successor appends exact original raw bytes; it does not rewrite old source/CI or frozen records. Remote availability requires push/ref verification receipt."
+}

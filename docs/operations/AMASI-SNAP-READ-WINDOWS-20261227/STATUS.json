@@ -140,5 +140,10 @@
     "post_freeze_control_files": "This REF plus publication/ledger receipts are intentionally outside frozen archive."
   },
   "raw_payload_Git_published": false,
-  "next_safe": "Independent immutable source/PR2594 review. Root owns any subsequent B/native review/intent/guard/merge/publication. No exact publication approval is requested by this checkpoint."
+  "next_safe": "Independent immutable source/PR2594 review. Root owns any subsequent B/native review/intent/guard/merge/publication. No exact publication approval is requested by this checkpoint.",
+  "raw_archive_tracked_in_this_tree": true,
+  "raw_archive_Git_blob": "15b3731950cde1cc1db26731aacd1d3ea1f6bf2d",
+  "raw_archive_path": "docs/operations/AMASI-SNAP-READ-WINDOWS-20261227/FINAL-CI-01.zip",
+  "raw_archive_SHA256": "e061312810dabd2d295c22ce01897867c438a92c46b5f58fdd925c705f6a7db9",
+  "raw_archive_storage_status": "EXACT_RAW_ARCHIVE_ADDED;remote_verified_by_followup_receipt_and_canonical2563"
 }
