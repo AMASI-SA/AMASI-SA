@@ -1,0 +1,38 @@
+{
+  "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "rows": [
+    {
+      "requirement": "Original22 runs terminal and all requested metadata/source head identities retained.",
+      "observed": {
+        "skipped": 1,
+        "success": 21
+      },
+      "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02"
+    },
+    {
+      "requirement": "Required checks retained without rerun.",
+      "observed": {
+        "SUCCESS": 4
+      }
+    },
+    {
+      "requirement": "All executed jobs preserve exact checkout identity or explicitly have no checkout.",
+      "observed": {
+        "SOURCE0F": 18,
+        "WHOLE_TREE_EQUIVALENT_PR_MERGE": 19
+      },
+      "job_records": 37
+    },
+    {
+      "requirement": "All original artifacts retain IDs,server digests,CRC and member hashes.",
+      "observed": 18
+    },
+    {
+      "requirement": "Readiness candidate outputs are preserved under0f as INPUT_ONLY.",
+      "observed_original_ids": [
+        18002526760
+      ],
+      "accepted_AB_HostB": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "producer_head_sha": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "producer_run_id": 52176669616,
+  "artifact_id": 18002526760,
+  "artifact_name_original": "release-v5-reviewed-intent-candidate",
+  "archive_bytes": 510379,
+  "archive_sha256": "29a2821befd6e1152e38502d27b3eacdbdb908e51e93e0709325fb1c0a3d4969",
+  "member": "release-intent-v5.json",
+  "member_bytes": 1788845,
+  "member_sha256": "1dcda80d57a3a405b87aadc7ab4cc507a343b556ef16decf56ed119b7abbae6c",
+  "observed_source_git_sha": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "observed_schema_version": 2,
+  "source_binding_exact": true,
+  "bytes_not_modified_or_relabelled": true,
+  "executed": false,
+  "acceptance_role": "INPUT_ONLY",
+  "not_reviewed_AB_HostB_or_publication_approval": true
+}

@@ -1,6 +1,6 @@
 {
   "task": "AMASI-CLEAN-ANCESTRY-20261228",
-  "state": "CLEAN17_SOURCE_CHECKPOINT_ORIGINAL_CI_PENDING",
+  "state": "ORIGINAL_SOURCE0F_CI_TERMINAL_INPUT_ONLY",
   "source_branch": "codex/amasi-clean-ancestry-source-20261228",
   "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
   "sole_parent": "a373cd90900d804b16808aeb08518ad7617d712c",
@@ -40,5 +40,36 @@
   },
   "production_changed": false,
   "root_index_and_active_junction_unchanged": true,
-  "next_safe_action": "Collect and retain original0f CI metadata/checkouts/artifact IDs and terminal results without rerun; root owns review and later separate view-source CI."
+  "next_safe_action": "Root inspects source0f evidence as input and continues separately authorized later-source development/CI; these results never approve a later SHA or publication.",
+  "original_CI_terminal": {
+    "skipped": 1,
+    "success": 21
+  },
+  "required_checks_terminal": {
+    "SUCCESS": 4
+  },
+  "CI_freeze": {
+    "source": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+    "source_tree": "da89da89240da72a55f0213219065179944444ce",
+    "archive": "CI-0F-RAW.zip",
+    "bytes": 6835763,
+    "sha256": "852eb81132c1ad81a3e777990e2fe8ab86abac67c372092d00e2c83e54516478",
+    "members": 849,
+    "listed_members": 848,
+    "CRC_all_OK": true,
+    "all_listed_lengths_hashes_OK": true,
+    "report_sha256": "c0426340dcf808dce9e08c4cee2aa9d97abd7cf230ee716899eab32821f1530f",
+    "manifest_sha256": "45e8fd0716d76606de8a7ddd8cc081fed0fabd6125b6479fc70bdcc56876b11b",
+    "matrix_sha256": "1c9a1cc746971b0153c258f15e9c815d88adb88fe80ac3755f2456540c15f129",
+    "candidate_outputs": "INPUT_ONLY",
+    "Readiness_artifact_IDs": [
+      18002526760
+    ]
+  },
+  "executed_job_count": 37,
+  "checkout_binding_counts": {
+    "SOURCE0F": 18,
+    "WHOLE_TREE_EQUIVALENT_PR_MERGE": 19
+  },
+  "artifact_count": 18
 }
