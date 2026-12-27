@@ -287,6 +287,7 @@ def protected_resource_metadata() -> dict[str, Any]:
     from .google_ads import GOOGLE_READ_SCOPE, GOOGLE_WRITE_SCOPE, enabled as google_ads_enabled, write_enabled
     from .finance_read import SCOPE as FINANCE_SCOPE, enabled as finance_enabled
     from .products import READ_SCOPE as PRODUCT_READ_SCOPE, WRITE_SCOPE as PRODUCT_WRITE_SCOPE, enabled as products_enabled, write_enabled as products_write_enabled
+    from .purchases import READ_SCOPE as PURCHASE_READ_SCOPE, WRITE_SCOPE as PURCHASE_WRITE_SCOPE, enabled as purchases_enabled, write_enabled as purchases_write_enabled
     from .snapchat import READ_SCOPE as SNAPCHAT_READ_SCOPE, WRITE_SCOPE as SNAPCHAT_WRITE_SCOPE, enabled as snapchat_enabled, write_enabled as snapchat_write_enabled
     from .ai_team import WRITE_SCOPE as TEAM_WRITE_SCOPE, write_enabled as team_write_enabled
     from .ai_ads_authority import enabled as authority_enabled
@@ -314,6 +315,10 @@ def protected_resource_metadata() -> dict[str, Any]:
         data["scopes_supported"].append(PRODUCT_READ_SCOPE)
     if products_write_enabled():
         data["scopes_supported"].append(PRODUCT_WRITE_SCOPE)
+    if purchases_enabled():
+        data["scopes_supported"].append(PURCHASE_READ_SCOPE)
+    if purchases_write_enabled():
+        data["scopes_supported"].append(PURCHASE_WRITE_SCOPE)
     if snapchat_enabled():
         data["scopes_supported"].append(SNAPCHAT_READ_SCOPE)
     if snapchat_write_enabled():

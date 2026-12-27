@@ -381,7 +381,15 @@ class PurchaseConfiguration(Input):
     deferred_option_ids: list[str] | None = Field(default=None, max_length=100)
 
 
+class PurchaseLandedCosts(Input):
+    shipping: str = Field(min_length=1, max_length=30)
+    discount: str = Field(min_length=1, max_length=30)
+    payment_fee: str = Field(min_length=1, max_length=30)
+
+
 class InventoryLine(Input):
+    supplier_product_url: str | None = Field(default=None, min_length=1, max_length=2048,
+                                              exclude_if=lambda value: value is None)
     purchase_configuration: PurchaseConfiguration | None = None
     inventory_option_policy_revision: int | None = Field(default=None, ge=0, strict=True)
     location_id: str | None = Field(default=None, min_length=1, max_length=200)
@@ -395,6 +403,7 @@ class InventoryLine(Input):
 
 
 class InventoryPurchase(Request):
+    landed_costs: PurchaseLandedCosts | None = Field(default=None, exclude_if=lambda value: value is None)
     receipt_tracking_version: Literal[1] | None = None
     expected_session_scope: str = Field(min_length=64, max_length=64)
     supplier_id: str = Field(min_length=1, max_length=200)
@@ -672,7 +681,7 @@ def make_operational_balance_router(db, current_user):
             _, owner, _ = await scope(db, user, 'view')
             from operational_balance_inventory import catalog
             from operational_purchase_metadata import products, locations
-            return {'items':await catalog(db,owner,components_only=configured), 'products':await products(db,owner), 'locations':await locations(db,owner)}
+            return {'items':await catalog(db,owner,components_only=configured), 'products':await products(db,owner,inventory_purchase=configured), 'locations':await locations(db,owner)}
 
         return await run_visible_report_read(request, read_page)
 
@@ -947,9 +956,13 @@ def make_operational_balance_router(db, current_user):
         return await configure_pos(db, owner, actor['id'], payload.existing_id, payload.expected_session_scope)
 
     @router.get("/entities/{kind}")
-    async def entities_route(request: HttpRequest, kind: PartyType, user=Depends(current_user)):
+    async def entities_route(request: HttpRequest, kind: PartyType, entry_only: bool = False, user=Depends(current_user)):
         async def read_page():
             actor, owner, source = await scope(db, user, "view")
+            if entry_only:
+                if kind not in {"supplier", "bank", "cash", "employee_custody"}:
+                    fail("operational_entity_kind_invalid", "خيارات الإدخال غير متاحة لهذه الجهة", 422)
+                await scope(db, user, "move")
             from operational_balance_sources import entities
             try:
                 operational_state = await read(db, owner) if kind == 'ad_account' else None
@@ -967,7 +980,7 @@ def make_operational_balance_router(db, current_user):
                     from operational_app_banks import assigned_banks
                     allowed = await assigned_banks(db, owner, actor)
                     rows = [r for r in rows if r["id"] in allowed["bank_ids" if kind == "bank" else "cash_ids"]]
-                if kind in {"supplier", "employee_custody"}:
+                if not entry_only and kind in {"supplier", "employee_custody"}:
                     # Only entry-card balances; no history, audit, or report exposure.
                     projection = await prepare_in_thread(report, await read(db, owner))
                     balances = {(r["party_type"], r["party_id"], r["currency"]): r
@@ -977,6 +990,9 @@ def make_operational_balance_router(db, current_user):
                                     for field in fields}} for r in rows]
                     if kind == "supplier":
                         rows = [{**r, "available_to_pay": format(max(Decimal(r["outstanding_payable"]) - Decimal(r["outstanding_receivable"]), Decimal(0)), ".2f")} for r in rows]
+                if entry_only:
+                    rows = [r for r in rows if r.get("ready") is not False
+                            and r.get("settings_complete") is not False and r.get("currency") == "SAR"]
                 return {"items": rows}
             except ValueError as exc:
                 if str(exc) not in {"operational_source_rejected", "operational_source_scope_too_large",

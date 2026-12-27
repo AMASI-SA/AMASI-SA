@@ -211,7 +211,8 @@ async def compile_preview(db, owner, request, *, standalone=False, allow_duplica
     salla_review = (standalone and not allow_duplicate_lines and configuration_snapshots is None
                     and len(request['lines']) == 1 and request['lines'][0]['kind'] == 'product'
                     and str(request.get('request_id', '')).startswith('salla-opening-'))
-    metadata = await products(db, owner, opening_cached_options=True, salla_review=salla_review)
+    metadata = await products(db, owner, opening_cached_options=True, salla_review=salla_review,
+                              inventory_purchase=configuration_snapshots is not None)
     candidates = {(p['kind'], p['id']): p for p in metadata + await components(db, owner)}
     raw_products = await records(db, owner, 'mezan_products_v2')
     if salla_review:

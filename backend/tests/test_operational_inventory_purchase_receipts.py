@@ -470,3 +470,44 @@ def test_distinct_invoice_lines_can_arrive_together_with_combined_capacity(capac
             assert len(location['occupancy']['items']) == 2
             assert (await context(db, OWNER, saved['id']))['invoice']['receipt_status'] == 'received'
     run(scenario)
+
+
+def test_landed_cost_partial_receipt_physical_lots_and_replay_are_exact():
+    from decimal import Decimal
+    from operational_inventory_purchase_receipts import save, context, RECEIPTS
+    from operational_inventory_projection import projection
+
+    async def scenario(db):
+        await stock_setup(db)
+        await started(db, supplier='0')
+        body = {'request_id': 'landed-purchase-local', 'expected_session_scope': digest(['owner', 'owner']),
+                'supplier_id': 'supplier', 'supplier_invoice_number': 'LAB-LANDED-1',
+                'invoice_date': NOW[:10], 'receipt_tracking_version': 1,
+                'landed_costs': {'shipping': '0.05', 'discount': '0.01', 'payment_fee': '0.03'},
+                'lines': [{'kind': 'product', 'item_id': 'product', 'quantity': 5, 'unit_price': '12.50',
+                           'tax': '0', 'purchase_configuration': {'state': 'ready', 'selections': [], 'inputs': [],
+                                                                  'deferred_option_ids': []}}]}
+        saved = await save_purchase(db, 'owner', 'owner', body, clock=NOW)
+        assert saved['net'] == '62.57'
+        assert await db.mezan_inventory_receipts_v2.count_documents({}) == 0
+        first = await command(db, saved, quantity=3)
+        result = await save(db, OWNER, saved['id'], first)
+        assert await save(db, OWNER, saved['id'], first) == result
+        assert result['invoice']['receipt_status'] == 'partial'
+        assert result['invoice']['lines'][0]['received_quantity'] == 3
+        second = await command(db, saved, quantity=2, request_id='landed-receipt-rest')
+        result2 = await save(db, OWNER, saved['id'], second)
+        assert await save(db, OWNER, saved['id'], second) == result2
+        view = (await context(db, OWNER, saved['id']))['invoice']
+        assert view['receipt_status'] == 'received'
+        lots = [line for receipt in view['receipt_history'] for line in receipt['lines']]
+        assert len(lots) == 3 and sum(line['quantity'] for line in lots) == 5
+        assert len({line['proof_id'] for line in lots}) == 3
+        assert sum(Decimal(line['unit_cost'])*line['quantity'] for line in lots) == Decimal('62.57')
+        stock = await projection(db, 'owner')
+        assert sum(row['physical'] for row in stock['items']) == 5
+        assert await db[RECEIPTS].count_documents({}) == 2
+        for name in ('accounting_journal_groups_v2', 'accounting_general_ledger_v2',
+                     'mz2_inventory_cost_states', 'mezan_inventory_reservations_v2'):
+            assert await db[name].count_documents({}) == 0
+    run(scenario)

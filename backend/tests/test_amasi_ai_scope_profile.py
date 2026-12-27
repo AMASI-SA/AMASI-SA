@@ -280,7 +280,81 @@ def test_workflow_checks_complete_pr_and_exact_profile_before_applicability():
     assert "PULL_REQUEST_BASE_REF: ${{ github.event.pull_request.base.ref }}" in text
 
 
+def purchase_env():
+    return dict(task_env(), PULL_REQUEST_HEAD_REF="codex/alibaba-purchases-salla-stock-20261228-r3")
+
+
+@pytest.mark.parametrize("changed_key,value", [
+    ("GITHUB_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_HEAD_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_BASE_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_HEAD_REF", "codex/alibaba-purchases-salla-stock-20261228-extra"),
+    ("PULL_REQUEST_BASE_REF", "main"),
+    ("PULL_REQUEST_BASE_REF", "hotfix/prod-snap-meta-final-extra"),
+])
+def test_purchase_profile_requires_exact_same_repository_event(changed_key, value):
+    profile = load_profile()
+    env = purchase_env()
+    assert profile.select_profile(env) == "alibaba-purchases-salla-stock-20261228"
+    assert profile.validate_purchase_paths(["backend/mezan_mcp/purchases.py"], env)
+    with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+        profile.validate_extra_paths(["backend/mezan_mcp/ai_ads_authority.py"], env)
+    env[changed_key] = value
+    assert profile.select_profile(env) == "legacy"
+    with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+        profile.validate_purchase_paths(["backend/mezan_mcp/purchases.py"], env)
+
+
+@pytest.mark.parametrize("missing", list(task_env()))
+def test_purchase_profile_requires_all_metadata(missing):
+    env = purchase_env()
+    env.pop(missing)
+    assert load_profile().select_profile(env) == "legacy"
+
+
+@pytest.mark.parametrize("path", [
+    "backend/mezan_mcp/snapchat.py",  # legacy allowlist is not a grant
+    "backend/mezan_mcp/ai_ads_authority.py",  # AMASI extension is not a grant
+    "backend/operational_balance_store.py",
+    "backend/integrations/qoyod/api_client.py",
+    "backend/requirements.txt",
+    "backend/salla_orders.py",
+    "scripts/production_release_guard.py",
+    ".github/workflows/security-gate.yml",
+    "docs/operations/ALIBABA-PURCHASE-SALLA-STOCK-20261228/new.md",
+    "backend/mezan_mcp/*",
+    "./backend/mezan_mcp/purchases.py",
+    "backend/mezan_mcp/purchases.py\n::notice::injected",
+])
+def test_purchase_profile_rejects_unreviewed_even_with_legacy_owned_file(path):
+    profile = load_profile()
+    with pytest.raises(profile.ScopeProfileError):
+        profile.validate_purchase_paths(["backend/mezan_mcp/gateway.py", path], purchase_env())
+
+
+def test_exact_purchase_allowlist_is_bounded_and_scopes_are_disjoint():
+    profile = load_profile()
+    paths = sorted(profile.PURCHASE_APPROVED_PATHS)
+    assert len(paths) == 34
+    assert profile.validate_purchase_paths(paths, purchase_env()) == tuple(paths)
+    with pytest.raises(profile.ScopeProfileError):
+        profile.validate_purchase_paths([], purchase_env())
+    with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+        profile.validate_purchase_paths(paths, task_env())
+    assert "release/release-intent-v5.json" not in profile.APPROVED_EXTRA_PATHS
+
+
 @pytest.mark.parametrize("changed,metadata,exit_code,run_tests", [
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/purchases.py", "release/release-intent-v5.json"],
+     purchase_env(), 0, "true"),
+    (["backend/operational_opening_inventory.py"], purchase_env(), 0, "true"),
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/snapchat.py"], purchase_env(), 1, None),
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/ai_ads_authority.py"], purchase_env(), 1, None),
+    (["backend/mezan_mcp/purchases.py", "scripts/production_release_guard.py"], purchase_env(), 1, None),
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/purchases.py"],
+     dict(purchase_env(), PULL_REQUEST_HEAD_REPOSITORY="fork/AMASI-SA"), 1, None),
+    (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/purchases.py"],
+     dict(purchase_env(), PULL_REQUEST_HEAD_REF="codex/alibaba-purchases-salla-stock-20261228-extra"), 1, None),
     (["backend/mezan_mcp/gateway.py", "backend/mezan_mcp/ai_ads_authority.py"], {}, 0, "true"),
     (["backend/mezan_mcp/ai_ads_authority.py"], {}, 0, "true"),
     (["backend/mezan_mcp/ai_ads_authority.py", "backend/integrations/qoyod/api_client.py"], {}, 1, None),

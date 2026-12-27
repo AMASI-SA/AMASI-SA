@@ -6,6 +6,7 @@ decision. This capability cannot change liabilities, cash, or valuation.
 """
 from copy import deepcopy
 from datetime import date
+from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
@@ -108,7 +109,8 @@ def decorate(view, receipts):
     result['receipt_history'] = [{
         'id': r['id'], 'receipt_date': r['receipt_date'], 'recorded_at': r['recorded_at'], 'note': r['note'],
         'lines': [{'line_id': row['invoice_line_id'], 'name': row['name'], 'quantity': row['quantity'],
-                   'unit': row['unit'], 'location_id': row['location_id'], 'location_name': row['location_name']}
+                   'unit': row['unit'], 'location_id': row['location_id'], 'location_name': row['location_name'],
+                   **{k:row[k] for k in ('source_line_id','proof_id','unit_cost','total_cost') if k in row and 'proof_id' in row}}
                   for row in r['result']['lines']],
     } for r in relevant]
     return result
@@ -156,6 +158,29 @@ async def context(db, user, invoice_id):
             'financial_effect': 'none', 'fulfillment_eligible': False}
 
 
+def receipt_cost_lots(original, quantity):
+    """Exact landed net, apportioned over deterministic physical unit ranges.
+
+    The first remainder units receive one extra halala. An incremental receipt
+    starts at the cumulative already received units, so no cent is duplicated.
+    Legacy invoices keep the original supplier unit price.
+    """
+    if 'landed_cost_allocation' not in original:
+        return [(quantity, original['unit_price'])]
+    from operational_balance_service import money, fmt
+    cents = int(money(original['net'])*100)
+    per_unit, remainder = divmod(cents, original['quantity'])
+    if per_unit < 1:
+        fail('inventory_purchase_landed_cost_invalid', 'التكلفة الموزعة يجب ألا تقل عن هللة لكل قطعة', 409)
+    extra = max(0, min(quantity, remainder-original['received_quantity']))
+    lots = []
+    if extra:
+        lots.append((extra, fmt(Decimal(per_unit+1)/100)))
+    if quantity-extra:
+        lots.append((quantity-extra, fmt(Decimal(per_unit)/100)))
+    return lots
+
+
 async def compile_receipt(db, owner, invoice_id, request):
     if request['expected_session_scope'] != digest([owner, owner]):
         fail('operational_actor_scope_changed', 'تغير نطاق الحساب؛ أعد فتح الفاتورة', 409)
@@ -173,7 +198,7 @@ async def compile_receipt(db, owner, invoice_id, request):
     requested = request['lines']
     if len({row['line_id'] for row in requested}) != len(requested):
         fail('purchase_receipt_duplicate_line', 'حدد كل بند مرة واحدة في الاستلام', 422)
-    opening_lines = []; configuration_snapshots = []
+    opening_lines = []; configuration_snapshots = []; invoice_line_ids = []
     for row in requested:
         original = available.get(row['line_id'])
         if original is None or row['quantity'] > original['pending_receipt_quantity']:
@@ -183,17 +208,27 @@ async def compile_receipt(db, owner, invoice_id, request):
             fail('purchase_receipt_configuration_required', 'مواصفات هذا البند غير مثبتة للاستلام؛ يلزم مطابقته أولًا', 409)
         if original['kind'] == 'component':
             config = {'state': 'raw', 'selections': [], 'inputs': []}
-        opening_lines.append({'kind': original['kind'], 'item_id': original['item_id'],
-            'location_id': row['location_id'], 'quantity': row['quantity'], 'unit_cost': original['unit_price'],
-            'purchase_configuration': deepcopy(config),
-            **({'inventory_option_policy_revision': original.get('inventory_option_policy_revision', 0)}
-               if original['kind'] == 'product' else {})})
-        configuration_snapshots.append(deepcopy(original) if original['kind'] == 'product' else None)
+        for count, unit_cost in receipt_cost_lots(original, row['quantity']):
+            opening_lines.append({'kind': original['kind'], 'item_id': original['item_id'],
+                'location_id': row['location_id'], 'quantity': count, 'unit_cost': unit_cost,
+                'purchase_configuration': deepcopy(config),
+                **({'inventory_option_policy_revision': original.get('inventory_option_policy_revision', 0)}
+                   if original['kind'] == 'product' else {})})
+            configuration_snapshots.append(deepcopy(original) if original['kind'] == 'product' else None)
+            invoice_line_ids.append(row['line_id'])
+    if len(opening_lines) > 200:
+        fail('inventory_purchase_receipt_batch_limit', 'قسّم الاستلام إلى دفعات أصغر حتى لا يتجاوز عدد بنود التكلفة 200', 422)
     compiled = await compile_preview(db, owner, {'request_id': request['request_id'], 'lines': opening_lines},
                                      standalone=True, allow_duplicate_lines=True,
                                      configuration_snapshots=configuration_snapshots)
-    for row, requested_line in zip(compiled['lines'], requested):
-        row['invoice_line_id'] = requested_line['line_id']
+    receipt_id = digest([SOURCE, owner, request['request_id']])
+    for index, (row, invoice_line_id) in enumerate(zip(compiled['lines'], invoice_line_ids)):
+        row['invoice_line_id'] = invoice_line_id
+        if 'landed_cost_allocation' in available[invoice_line_id]:
+            # Same identifiers as place_compiled(), including each separate
+            # cent-rounded lot. Never infer one lot from invoice_line_id alone.
+            row['source_line_id'] = str(index)
+            row['proof_id'] = digest([SOURCE, owner, receipt_id, index])
     receipt_hash = digest([SCHEMA, owner, invoice_id, request, invoice,
         [(r['id'], r['request_hash']) for r in previous],
         [(r['line_id'], r['remaining_quantity']) for r in view['lines']], compiled['preview_hash']])
@@ -283,7 +318,11 @@ def validate_insert(name, doc):
         and result.get('financial_effect') == 'none' and result.get('fulfillment_eligible') is False
         and isinstance(result.get('lines'), list) and 0 < len(result['lines']) <= 200
         and all(isinstance(row, dict) and isinstance(row.get('invoice_line_id'), str)
-                and type(row.get('quantity')) is int and row['quantity'] > 0 for row in result['lines']))
+                and type(row.get('quantity')) is int and row['quantity'] > 0
+                and (('source_line_id' not in row and 'proof_id' not in row)
+                     or row.get('source_line_id') == str(index)
+                     and row.get('proof_id') == digest([SOURCE,doc['user_id'],doc['id'],index]))
+                for index,row in enumerate(result['lines'])))
 
 
 async def validate_update(db, owner, name, query, update):

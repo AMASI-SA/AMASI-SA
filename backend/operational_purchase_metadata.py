@@ -66,21 +66,22 @@ def combinations(row,options):
     return result
 
 
-async def products(db,owner,*,opening_cached_options=False, salla_review=False):
+async def products(db,owner,*,opening_cached_options=False, salla_review=False, inventory_purchase=False):
     stored = await rows(db,owner,'mezan_products_v2')
-    return await prepare_in_thread(_products, stored, opening_cached_options=opening_cached_options, salla_review=salla_review)
+    return await prepare_in_thread(_products, stored, opening_cached_options=opening_cached_options, salla_review=salla_review, inventory_purchase=inventory_purchase)
 
 
-def _products(stored, *, opening_cached_options=False, salla_review=False):
+def _products(stored, *, opening_cached_options=False, salla_review=False, inventory_purchase=False):
     from operational_balance_inventory import image_url
     result=[];seen=set()
-    counts = Counter(r.get("mezan_product_id") for r in checked_rows(stored)) if salla_review else {}
+    counts = Counter(r.get("mezan_product_id") for r in checked_rows(stored)) if salla_review or inventory_purchase else {}
+    provider_counts = Counter(str(r.get("salla_product_id")) for r in checked_rows(stored) if r.get("salla_product_id")) if inventory_purchase else {}
     for row in checked_rows(stored):
-        # Only Salla opening review may ignore storefront visibility. The
-        # original record and every other eligibility flag remain unchanged.
+        # Hidden Salla products may be purchased or reviewed for opening stock.
+        # Do not change storefront visibility, or bypass other lifecycle checks.
         hidden = row.get('status') in ('hidden', 'inactive')
         if hidden:
-            if not (salla_review and opening_cached_options and row.get('salla_product_id')
+            if not ((inventory_purchase or salla_review and opening_cached_options) and row.get('salla_product_id')
                     and row.get('mezan_product_id') and counts[row['mezan_product_id']] == 1 and row.get('name')):
                 continue
             if not usable({k:v for k,v in row.items() if k != 'status'}):
@@ -88,13 +89,18 @@ def _products(stored, *, opening_cached_options=False, salla_review=False):
         elif not usable(row):
             continue
         if row.get('archived') or row.get('deleted_at'):continue
+        if inventory_purchase and hidden and (
+                row.get('product_type') in {'service', 'digital', 'composite', 'bundle'}
+                or row.get('type') in {'service', 'digital', 'composite', 'bundle'}
+                or provider_counts[str(row.get('salla_product_id'))] != 1):
+            continue
         identity=row.get('mezan_product_id')
         if not isinstance(identity,str) or not identity or identity in seen or not row.get('name'):fail('inventory_catalog_ambiguous','هوية المنتج غير مكتملة')
         seen.add(identity)
-        if opening_cached_options or 'mezan_inventory_option_policy' in row:
+        if opening_cached_options or inventory_purchase or 'mezan_inventory_option_policy' in row:
             from operational_opening_options import opening_option_source
             row=opening_option_source(row)
-        if opening_cached_options:
+        if opening_cached_options or inventory_purchase:
             from salla_stock_opening import normalize_variants, cached_counts
             row=normalize_variants(row)
         options,issues=option_contract(row)
@@ -109,6 +115,20 @@ def _products(stored, *, opening_cached_options=False, salla_review=False):
         policy = row.get('mezan_inventory_option_policy')
         revision = policy.get('revision', 0) if isinstance(policy, dict) else 0
         result.append({'id':identity,'kind':'product','name':row['name'],'image_url':image_url(row.get('main_image')),'sku':row.get('sku') or '', 'unit':row.get('unit') or 'piece','options':options,'configuration_issues':issues,'selection_combinations':combinations(row,options),'conditional_rules_verified':not issues,'configuration_contract_version':2,'physical_option_ids':[option['id'] for option in options if option.get('stock_identity')], 'inventory_option_policy_revision': revision})
+        if inventory_purchase:
+            variants = row.get('variants') or []
+            count = row.get('variants_count', len(variants) if isinstance(variants, list) else 1)
+            ids = [v.get('id') for v in variants if isinstance(v, dict)] if isinstance(variants, list) else []
+            if (not isinstance(variants, list) or type(count) is not int or count < 0
+                    or count != len(variants) or len(ids) != len(variants)
+                    or any(not isinstance(vid,str) or not vid for vid in ids)
+                    or len(set(ids)) != len(ids)
+                    or count and len(result[-1]['selection_combinations']) != count):
+                result[-1]['configuration_issues'] = [*issues, 'تركيبات المنتج غير مكتملة في ميزان 2']
+                result[-1]['conditional_rules_verified'] = False
+            result[-1]['purchase_variant_count'] = len(variants) if isinstance(variants,list) else 1
+            result[-1]['purchase_nonphysical'] = any(row.get(field) in {'service','digital','composite','bundle'}
+                for field in ('type','product_type'))
         if hidden:
             result[-1]['salla_hidden'] = True
         if opening_cached_options and row.get('salla_openings_v1'):
