@@ -1,22 +1,27 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2589_NEW_DEPLOYMENT_UI_FINISHED;ORIGINAL_FULL_VERIFY3_RUNNING;NO_RESULT_ASSUMED",
+  "status": "PR2589_PRODUCTION_VERIFIED_ORIGINAL3_PASS;OWN_GUARD_INACTIVE;FINANCE_AND_INVENTORY_LIVE_READS_READY_PARTIAL_COVERAGE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
   "merged_source_checkpoint": "0cd4bf7b5b47932a0a274f14e1be73880b7674f6",
   "production_changed": true,
   "production_evidence": {
-    "source_git_sha": "4e2e30f2127c6f895098913e03a1128bb4fd6c07",
-    "observed_on": "2026-12-26",
+    "source_git_sha": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+    "deployment_git_sha": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+    "release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+    "observed_on": "2026-12-27",
     "protocol": 5,
-    "observed_server_time": "2026-12-26T19:44:55.007938+03:00",
-    "task_candidate_deployed": false,
-    "finance_ready": false,
-    "inventory_ready": false,
-    "new_financial_tools_exposed": false,
-    "scope": "read_only_connector_status;not_an_official_release_guard_verification_or_task_publication",
-    "historical_observation_only": true
+    "task_candidate_deployed": true,
+    "finance_ready": true,
+    "inventory_ready": true,
+    "new_financial_tools_declared": 12,
+    "actual_tools_tested_so_far": 3,
+    "financial_coverage_complete": false,
+    "data_complete": false,
+    "scope": "original_guard_verify3_and_original_inactive_status_plus_live_ChatGPT_read_only_status_manifest_inventory;not_full_profit_or_stock_valuation_coverage",
+    "historical_observation_only": false,
+    "receipt": "B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json"
   },
   "policy": {
     "combined_daily_cap_sar": 15000,
@@ -90,7 +95,7 @@
       ]
     },
     "release": {
-      "state": "AUTHORIZED_SINGLE_PUBLICATION_STARTED;AWAIT_NEWER_DEPLOYMENT_SUCCEEDED_AND_ORIGINAL_VERIFY3",
+      "state": "EXACT_D3ADE_PUBLISHED_ORIGINAL_VERIFY3_PASS_GUARD_INACTIVE;LIVE_ACCEPTANCE_IN_PROGRESS",
       "open": [
         "Fresh production/B/PR/CI and native idle guard required; no prior status is a lease reservation.",
         "Preserve /app unrelated files, original rehearsal/prepare/prepublish/newer success/native verify3 and12tool acceptance are still mandatory.",
@@ -137,7 +142,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Observe original exit and complete stdout/stderr; success must have verified=true/checks3/exact sourceAf8/D3ade/RG4d4/full frontend proof and then original status inactive. No second publication.",
+  "next_safe_action": "Complete read-only all12 tools/nineSKU acceptance with R/G/I kept separate; save financial raw data privately onD and commit sanitized receipts. No repeated publication, no ad authority activation or financial write. R11 source input independently reviewed; futureB remains separate.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2864,7 +2869,7 @@
     "first_useful_target_met": false,
     "cold_home_ms": 2017.235219999975,
     "merged": true,
-    "published": false,
+    "published": true,
     "publication_request_prepared": "B-ED3A-FINAL-RELEASE-HANDOFF/PUBLISH-REQUEST-READY.json",
     "remote_evidence_checkpoint": "6c7e28dea0e6835118fd821369f7d8f38a6fccb8",
     "owner_response_received": true,
@@ -2881,14 +2886,15 @@
     "actual_app_D": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
     "native_source_FF": "B-ED3A-NATIVE-SOURCE-FF/ROOT-RECEIPT.json",
     "actual_rehearsal": "PASS_EXIT0_TWO_CLEAN_BUILDS_FULL_INTENT_MATCH",
-    "lease": "PREPARED_OWN_RG4d4_D3ade",
+    "lease": "CLOSED_BY_SUCCESSFUL_ORIGINAL_VERIFY;ORIGINAL_STATUS_INACTIVE",
     "native_rehearsal_receipt": "B-ED3A-NATIVE-REHEARSAL/ROOT-RECEIPT.json",
     "publish_clicked": true,
     "publication_started_receipt": "B-ED3A-PUBLISH-STARTED/ROOT-RECEIPT.json",
     "postpublish_acceptance_preparation": "B-ED3A-POSTPUBLISH-ACCEPTANCE/ROOT-RECEIPT.json",
     "new_UI_finished_observation": "B-ED3A-PUBLISH-STARTED/UI-FINISHED-OBSERVATION.json",
-    "original_verify3": "RUNNING_ORIGINAL_UNMODIFIED_CLI",
-    "original_verify_launch": "B-ED3A-PUBLISH-STARTED/VERIFY-LAUNCHED.json"
+    "original_verify3": "PASS_EXIT0_CHECKS3_FULL_FRONTEND",
+    "original_verify_launch": "B-ED3A-PUBLISH-STARTED/VERIFY-LAUNCHED.json",
+    "production_verification_receipt": "B-ED3A-VERIFIED-PRODUCTION/ROOT-RECEIPT.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
@@ -2900,7 +2906,7 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "Own original prepare exited0 at18:17Z for D3ade/sourceAf8/RG4d4; original final prepublish exited0 at18:18:08Z; one Publish changes click, Publishing/Building Package observed. Do not repeat or clear lease.",
+  "latest_live_Code_state": "Original verify exit0/checks3 at18:51:07Z; original status inactive18:53:08Z; actualHEAD D3ade. No manual abort or second publication. First3 ChatGPT reads run sourceAf8/RG4d4 and financeR18866 ready current; physical observation ready, costs unknown.",
   "latest_native_rehearsal_checkpoint": {
     "receipt": "B-ED3A-NATIVE-REHEARSAL/ROOT-RECEIPT.json",
     "parent_remote_checkpoint": "d4a26d7b02fff05f1af66745ae3e63179e6b8fe3",
