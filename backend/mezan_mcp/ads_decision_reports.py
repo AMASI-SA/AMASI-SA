@@ -81,6 +81,7 @@ async def inventory_availability(raw_db, db, owner, principal, arguments, period
     from pymongo.read_concern import ReadConcern
     from . import inventory_read
     from .finance_projection import alias
+    from salla_stock_opening import normalize_variants
     status = await inventory_read.read_ready(raw_db, principal, {"section": "status"})
     by_product = defaultdict(list)
     if status.get("snapshot_complete"):
@@ -179,9 +180,24 @@ async def inventory_availability(raw_db, db, owner, principal, arguments, period
         groups = defaultdict(list)
         for row in by_product[alias(owner, mezan_id)]:
             groups[row.get("variant_id_ref")].append(row)
-        if not groups:
+        variants = {}
+        for variant in normalize_variants(product).get("variants") or []:
+            value = variant.get("id") if isinstance(variant, dict) else None
+            if isinstance(value, bool) or not isinstance(value, (str, int)) or str(value) == "":
+                continue
+            ref = alias(owner, str(value))
+            if ref in variants:
+                fail("inventory_variant_catalog_identity_ambiguous", 409)
+            variants[ref] = {**variant, "id": str(value)}
+        if arguments.get("variant_id"):
+            requested = alias(owner, arguments["variant_id"])
+            if requested not in variants:
+                continue
+            # A catalogue identity can be known while its physical stock is
+            # unproven. Never borrow aggregate or another variant's rows.
+            groups.setdefault(requested, [])
+        elif not groups:
             groups[None] = []
-        variants={alias(owner,str(v["id"])):v for v in product.get("variants") or [] if isinstance(v,dict) and v.get("id")}
         for variant_ref, rows in groups.items():
             variant=str(variants.get(variant_ref,{}).get("id") or "")
             variant_known=variant_ref is None or variant_ref in variants

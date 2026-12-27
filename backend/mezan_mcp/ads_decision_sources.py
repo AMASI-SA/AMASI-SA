@@ -204,7 +204,17 @@ async def catalogue(db, owner, arguments):
     if arguments.get("product_id"):
         selectors.append({"$or": [{key: arguments["product_id"]} for key in ("id", "salla_product_id", "mezan_product_id")]})
     if arguments.get("variant_id"):
-        selectors.append({"variants.id": arguments["variant_id"]})
+        variant = arguments["variant_id"]
+        native_ids = [variant]
+        digits = variant.removeprefix("-") if isinstance(variant, str) else ""
+        if digits.isascii() and digits.isdecimal() and len(digits) <= 19:
+            integer = int(variant)
+            if str(integer) == variant and -(2**63) <= integer < 2**63:
+                native_ids.append(integer)
+        # Mongo numeric equality also matches doubles/Decimal128. A native
+        # identity must be a scalar string or BSON integer, not an amount.
+        selectors.append({"variants": {"$elemMatch": {"id": {"$in": native_ids,
+            "$type": ["string", "int", "long"], "$not": {"$type": "array"}}}}})
     if selectors:
         query["$and"] = selectors
     projection = {"_id": 0, **{key: 1 for key in ("salla_product_id", "mezan_product_id", "id", "sku", "name", "price", "sale_price",
