@@ -36,5 +36,8 @@
   },
   "verification_as_reported_in_progress": "Native missing-feature RED3F+1original controlP retained, firstGREEN6P; extended nativeUUIDMongo/MockTransport auth/change/byte/cancel/default cases running. Not final component acceptance or release proof.",
   "freeze_review_commit_required": true,
-  "B_R5_R6_or_live_actions_changed": false
+  "B_R5_R6_or_live_actions_changed": false,
+  "superseded_by": "R7-META-RAW-OBSERVATION-COMPONENT.json",
+  "final_head": "e5c1d3e6fa2171e3acd62999ebceca9f321105b6",
+  "historical_in_progress_record": true
 }

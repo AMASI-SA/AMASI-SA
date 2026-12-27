@@ -1,0 +1,104 @@
+{
+  "recorded_utc": "2026-12-27T03:15:42.168999+00:00",
+  "state": "WIP_COMPONENT_REVIEWED_AND_PUSHED;NOT_IN_B708_OR_DEPLOYED",
+  "head": "e5c1d3e6fa2171e3acd62999ebceca9f321105b6",
+  "tree": "3335e7157bc4ecf4c267cd3b8bd41e0e090031dc",
+  "sole_parent": "c311279b6ee93d13378e6caced17773065791c3c",
+  "branch": "codex/amasi-ai-meta-cap-observation-20261227",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-meta-cap-observation-20261227\\AMASI-SA",
+  "clean_remote_matches": true,
+  "paths": [
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/tests/test_meta_management_readiness.py"
+  ],
+  "bindings": {
+    "backend/integrations_control_center/meta_management_readiness.py": {
+      "raw_frozen_sha256": "9a31f44966a7f7fadddda91bf8c29952bf0dd8d158f27a82ed7c2de54d7f4fef",
+      "git_lf_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+      "literal_crlf_to_lf_equals_git": true,
+      "ast_equals_git": true,
+      "git_blob": "8d54c0c4efa8faa56d80efde5d0aae87ceddffde",
+      "base_and_index_mode": "100644",
+      "mode_evidence": "Git object/index only; no Windows POSIX-mode validation"
+    },
+    "backend/tests/test_meta_management_readiness.py": {
+      "raw_frozen_sha256": "862113b09988c089f6225e81dc7b061a313add4534e28abec334514837c8bedc",
+      "git_lf_sha256": "4367f3249124d9b158d852ce61387b267dc4b0cd1c51cfc7599fc42fd7c1515a",
+      "literal_crlf_to_lf_equals_git": true,
+      "ast_equals_git": true,
+      "git_blob": "5d1829ba8a82cd9d1514a7c442ef1cd95fc786df",
+      "base_and_index_mode": "100644",
+      "mode_evidence": "Git object/index only; no Windows POSIX-mode validation"
+    }
+  },
+  "verification": {
+    "unique_final_cases": 120,
+    "passed": 120,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_stdout_seconds": 33.15,
+    "original_conftest": true,
+    "files": {
+      "test_meta_management_readiness.py": 106,
+      "test_meta_native_integrations_v2.py": 6,
+      "test_meta_native_reporting.py": 6,
+      "test_meta_campaign_management.py": 2
+    },
+    "missing_feature_red": {
+      "failures": 3,
+      "native_control_passed": 1
+    },
+    "initial_environment_setup_attempt": "Preserved separately; corrected test-only META_BUSINESS_APP_SECRET name",
+    "independent_case_passed": 1,
+    "independent_case_is_repeat_within_120": true,
+    "execution_os": "Windows; not Linux execution or POSIX-mode validation"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-r7-meta-cap-review-20261227\\shared_memory\\REPORT.json",
+    "sha256": "93e82ee372d47f570c790feb6372f9d5edc77c7b0951074b85c09b0f9f0728ca",
+    "manifest_sha256": "eaeb78db736d25c036b9401daf99faa2e6c8e4734e557f64cfa73317070d1db4"
+  },
+  "final_report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-meta-cap-observation-20261227\\accounting_map\\FINAL-REPORT.json",
+  "final_report_sha256": "0e52585c15254a8fcdeeee57d7233a433912a128c300540ff928568f15882fce",
+  "manifest_sha256": "f32c3d6d2d16d3965abaffaf00fdac3856a48477f85b5f203ff77384f45b9610",
+  "root_authenticated_evidence_files": 21,
+  "root_authenticated_evidence_bytes": 175222,
+  "contract": {
+    "function": "read_meta_account_cap_raw_observation(db,user_id,account_id,*,deadline=None)",
+    "api": "v25.0 only; SDK25 declared field types, not live wire guarantee",
+    "raw_fields": [
+      "spend_cap",
+      "amount_spent"
+    ],
+    "numeric_coercion_or_calculation": false,
+    "monetary_units_or_zero_semantics_qualified": false,
+    "authority_global_all_account_flags": false,
+    "non_atomic": true,
+    "externally_mutable": true,
+    "shared_response_bytes": 131072,
+    "global_seconds": 15,
+    "redirects": false,
+    "retries": false,
+    "time_basis": "Start of a new settings GET; never a saved-spend restamp",
+    "no_new": [
+      "endpoint",
+      "hook",
+      "cache",
+      "collector",
+      "ledger",
+      "scope",
+      "flag",
+      "permission",
+      "index"
+    ]
+  },
+  "limitations": [
+    "Raw account settings observation only; not a cap/remaining/billing guarantee",
+    "No monetary reporting-lag, fees/tax/counter-reset or global commitment proof",
+    "No remote atomic snapshot or protection against concurrent external writes",
+    "Internal helper has no consumer/endpoint/collector hookup"
+  ],
+  "root_proof": "Fresh Git HEAD/tree/sole parent/two paths/clean/remote,21 evidence member hashes,review digest,literal CRLF-to-LF and AST bindings. No test rerun after unchanged source.",
+  "release": "ExactB708 remains frozen and waiting for actual user reply. R7 is not merged/published or wired to collector; no live provider/write/authority/lease action."
+}
