@@ -1,0 +1,73 @@
+{
+  "phase": "GREEN-02",
+  "cases": 64,
+  "pass": 64,
+  "fail_error_skip": 0,
+  "scope": "Native DB API/restart/capacity flows and pure binding matrices; not every case is a storage test.",
+  "requirements": [
+    "private native _id carried only internally",
+    "first memory save/replay/get/search after fresh client",
+    "native owner activation route",
+    "malformed/foreign/unbound native keys fail preservation",
+    "other text/context IDs remain redacted",
+    "32KiB plan cap after restoration",
+    "256KiB memory and schedules final envelopes"
+  ],
+  "files": [
+    {
+      "path": "GREEN-02-START.json",
+      "bytes": 2120,
+      "sha256": "dba0bb4c5eec94b161544a9c3bf89e0d6c0bedcd61ef4a04ac70ec695558816d"
+    },
+    {
+      "path": "GREEN-02-RESULT.json",
+      "bytes": 402,
+      "sha256": "68385a2909c9fff69cd11df30fd0f0232c8a1c4a54574bfcc6b5398e5770c1f5"
+    },
+    {
+      "path": "GREEN-02.stdout",
+      "bytes": 573,
+      "sha256": "fdde66c2eff1fc36fbb4ae347bca4da86a02f226fefa33bf3390db3994517074"
+    },
+    {
+      "path": "GREEN-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "GREEN-02.xml",
+      "bytes": 7954,
+      "sha256": "57f03be5ce50829583174d0e8be6b5666d64b55d7a500d62aeed5d77e4537dbd"
+    },
+    {
+      "path": "GREEN-02-MONGO-CLOSED.json",
+      "bytes": 134,
+      "sha256": "f4ae66ddd4538ea213f6e3ddee6fff900ee391499cf3df403447462ba697cf3e"
+    },
+    {
+      "path": "GREEN-01-SOURCE-PROOF.json",
+      "bytes": 524,
+      "sha256": "929247c1a09d5f951d07c029ab28a474b0e063d7573b6289ea4c52fcd35db198"
+    },
+    {
+      "path": "source/backend/mezan_ai_team_plans.py",
+      "bytes": 23669,
+      "sha256": "9c6c5fca62b1f9721a0612e1c7ea50df4cc4169c6b0249065848d7c21d614ac1"
+    },
+    {
+      "path": "source/backend/mezan_mcp/ai_team.py",
+      "bytes": 27537,
+      "sha256": "c1e222c1ad27169e0bf68428f05dadfddd8fc3814f2e133866292da060349822"
+    },
+    {
+      "path": "source/backend/tests/test_mezan_ai_team_plans.py",
+      "bytes": 22236,
+      "sha256": "2a20ba094eab9146cac93a9c03c348050a225c347ae7204cd1a4e1934b54cf98"
+    },
+    {
+      "path": "source/backend/tests/test_mezan_mcp_ai_team.py",
+      "bytes": 28071,
+      "sha256": "9b23b737708768a13769a7025e789f63702171584cd83057341d91695d981538"
+    }
+  ]
+}

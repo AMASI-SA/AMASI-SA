@@ -1,0 +1,51 @@
+{
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "classification": "3 expected native public-ID serialization failures; no fixture/environment failure",
+  "files": [
+    {
+      "path": "WORKTREE-START.json",
+      "bytes": 1026,
+      "sha256": "c8fb683f104c408a2d6b3449f648262d1ff1f8f8079f714eaee7f7beb38f4f63"
+    },
+    {
+      "path": "CHANGE-CONTRACT.json",
+      "bytes": 823,
+      "sha256": "0d43003d07f929b764a71376f42e675d70d3de4b49353167435eb75208274966"
+    },
+    {
+      "path": "RUN_NATIVE.py",
+      "bytes": 5464,
+      "sha256": "263c594f69febf90d95f6d87df5b2a6d00931c2004a580706a683abfa6110683"
+    },
+    {
+      "path": "RED-01-START.json",
+      "bytes": 2160,
+      "sha256": "74b8bd3f1d9fccb97df0824247d2a2c9b64a0c68b91ecc2897fa23089f991ad7"
+    },
+    {
+      "path": "RED-01-RESULT.json",
+      "bytes": 1874,
+      "sha256": "f6798198b8f4b67542db33238878912daa65f06885983f3c5b74410b2112d166"
+    },
+    {
+      "path": "RED-01.stdout",
+      "bytes": 8700,
+      "sha256": "9cc302b97f20211e68f6dec1471734ecff9314093d2afec5ff6fb15fc21ab2ba"
+    },
+    {
+      "path": "RED-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-01.xml",
+      "bytes": 9302,
+      "sha256": "bfa3363640dbfd86244037283330f7f5b9f3d0cc31929a08900bb34f6b7929cd"
+    },
+    {
+      "path": "RED-01-MONGO-CLOSED.json",
+      "bytes": 134,
+      "sha256": "6dc53a9c4fef74eaca04e207df6bfe16295ae8076be78a27c38d62dd6d6ea3f3"
+    }
+  ]
+}

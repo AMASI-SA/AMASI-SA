@@ -1,0 +1,90 @@
+{
+  "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
+  "tested_source": "9bb2642545daeefa2c6b13e9d1ceeeb7caad1205",
+  "base_tree": "fe5454dacab258ca975317760bb9d00ae0e375bb",
+  "tested_tree": "974d97e5f288607b3d6ea11ef2b2ac6f4ef51de1",
+  "base_records": 7679,
+  "tested_records": 7689,
+  "complete_index_records": 7689,
+  "working_tree_clean": true,
+  "changed_existing_paths": [
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ai_team.py"
+  ],
+  "added_owned_documentation_paths": [
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/GREEN-01-MANIFEST.json",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/GREEN-01-SOURCE-PROOF.json",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/GREEN-01.zip",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/GREEN-02-MANIFEST.json",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/GREEN-02.zip",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/HARDENED-WIP-MANIFEST.json",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/HARDENED-WIP.zip",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/RED-01-MANIFEST.json",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/RED-01.zip",
+    "docs/operations/AMASI-PUBLIC-NATIVE-IDS-20261227/STATUS.json"
+  ],
+  "other_base_records_unchanged": 7675,
+  "release_intent_and_every_other_existing_record_unchanged": true,
+  "plan_changed_existing_AST_functions": [
+    "_public"
+  ],
+  "ai_team_changed_existing_AST_functions": [
+    "append_suggestion",
+    "attach_owner_routes",
+    "invoke",
+    "memory_search",
+    "public_memory",
+    "save_owner_instruction"
+  ],
+  "ai_team_new_AST_functions": [
+    "_native_lookup_id",
+    "public_schedule"
+  ],
+  "all_other_top_level_function_AST_identical": true,
+  "native_routes_except_overview_AST_identical": true,
+  "MCP_descriptor_scopes_arguments_authorization_prefix_unchanged": true,
+  "MCP_reauthorization_release_fence_and_final_256KiB_suffix_unchanged": true,
+  "runtime_public_task_security_sanitizer_worker_queue_flags_guard_untouched": true,
+  "source_records": [
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "working_bytes": 23669,
+      "working_sha256": "9c6c5fca62b1f9721a0612e1c7ea50df4cc4169c6b0249065848d7c21d614ac1",
+      "canonical_bytes": 23266,
+      "canonical_sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5",
+      "Git_blob": "c83a173241e286ae57520f1370d46b7cd929d12f",
+      "working_CRLF_normalized_equals_frozen_Git": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "working_bytes": 27754,
+      "working_sha256": "63025b9b9a05fa1b58a920745e10443f6446be949ea40ead9a1df3e395bea4e5",
+      "canonical_bytes": 27312,
+      "canonical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "Git_blob": "dfc5b00a8902bf3e30457010a7af395746b06949",
+      "working_CRLF_normalized_equals_frozen_Git": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_plans.py",
+      "working_bytes": 22236,
+      "working_sha256": "2a20ba094eab9146cac93a9c03c348050a225c347ae7204cd1a4e1934b54cf98",
+      "canonical_bytes": 21883,
+      "canonical_sha256": "72a75405c3f19868a47a2940fe6450d7a994463f209fb6bb6298b7f0e4d3c8fe",
+      "Git_blob": "4cb174cda5ba8691119ebff31cc031d76b75b7a5",
+      "working_CRLF_normalized_equals_frozen_Git": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "working_bytes": 30705,
+      "working_sha256": "424bd2f1bc631350ca5d88c73ff4d9cb31c47198b7c0974f2cde43eafef67d00",
+      "canonical_bytes": 30214,
+      "canonical_sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7",
+      "Git_blob": "2c8638fa5dc80528a638a564009ec972cd9b2a18",
+      "working_CRLF_normalized_equals_frozen_Git": true
+    }
+  ],
+  "diff_check_exit": 0,
+  "first_environment_failure_retained": true
+}
