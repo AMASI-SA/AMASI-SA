@@ -289,3 +289,65 @@ async def test_public_native_id_roundtrip_plan_activation_after_restart(db, monk
         assert await fresh[runtime.TASKS].count_documents({}) == 0
     finally:
         client.close()
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("binding", ["missing", "foreign", "wrong_kind", "invalid_revision"])
+async def test_public_plan_does_not_restore_unbound_native_identifiers(db, binding):
+    from mezan_mcp.security import sanitize_output
+    native_id = runtime.key("owner-a", "task:http-denial-" + uuid.UUID(int=149).hex)
+    plan_id = plans._plan_id(OWNER)
+    schedule = runtime.validate_schedule({"cadence": "interval", "interval_minutes": 15})
+    args = {"days": 1, "period_mode": "today"}
+    if binding != "missing":
+        await db[runtime.SCHEDULES].insert_one({"_id": native_id, "schedule_id": native_id,
+            "user_id": "other-owner" if binding == "foreign" else OWNER,
+            "kind": "team_digest" if binding == "wrong_kind" else "saved_budget_review",
+            "revision": 0 if binding == "invalid_revision" else 1, "state": "pending_owner_activation",
+            "schedule": schedule, "parameters": args, "name": "Native binding fixture"})
+    row = {"_id": plan_id, "plan_id": native_id, "user_id": OWNER, "record_kind": "plan",
+        "revision": 1, "goal_policy": await plans._goal_policy(db, OWNER), "owner_review_items": [],
+        "created_at": runtime.now(), "updated_at": runtime.now(), "entries": [{"entry_id": "budget_15m",
+            "title": "buyer@example.test " + native_id, "schedule_id": native_id,
+            "kind": "saved_budget_review", "schedule": schedule, "parameters": args}]}
+    public = await plans._public(db, OWNER, row)
+    assert public["plan_id"] == public["entries"][0]["schedule_id"] == sanitize_output(native_id)
+    assert "buyer@example.test" not in repr(public)
+    assert await db[runtime.TASKS].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_public_plan_final_capacity_after_native_identifier_restoration(db, monkeypatch):
+    from mezan_mcp import security
+    owner = "owner-a"
+    native_id = runtime.key(owner, "task:http-denial-" + uuid.UUID(int=149).hex)
+    plan_id = plans._plan_id(owner)
+    schedule = runtime.validate_schedule({"cadence": "interval", "interval_minutes": 15})
+    args = {"days": 1, "period_mode": "today"}
+    await db[runtime.SCHEDULES].insert_one({"_id": native_id, "schedule_id": native_id, "user_id": owner,
+        "name": "Native capacity fixture", "kind": "saved_budget_review", "state": "pending_owner_activation",
+        "revision": 1, "schedule": schedule, "parameters": args})
+    row = {"_id": plan_id, "plan_id": plan_id, "user_id": owner, "record_kind": "plan", "revision": 1,
+        "goal_policy": await plans._goal_policy(db, owner), "owner_review_items": [{"title": ""}],
+        "created_at": runtime.now(), "updated_at": runtime.now(), "entries": [{"entry_id": "budget_15m",
+            "title": "buyer@example.test", "schedule_id": native_id, "kind": "saved_budget_review",
+            "schedule": schedule, "parameters": args}]}
+    ordinary = security.sanitize_output
+    def compressed_identifiers(value):
+        sanitized = ordinary(value)
+        if isinstance(value, dict) and value.get("prepared") is True and value.get("plan_id") == plan_id:
+            sanitized["plan_id"] = "[redacted]"
+            for entry in sanitized["entries"]:
+                entry["schedule_id"] = "[redacted]"
+        return sanitized
+    monkeypatch.setattr(security, "sanitize_output", compressed_identifiers)
+    initial = await plans._public(db, owner, row)
+    overhead = len(runtime.canonical(initial).encode())
+    row["owner_review_items"][0]["title"] = "x" * (32768 - overhead)
+    boundary = await plans._public(db, owner, row)
+    assert boundary["plan_id"] == plan_id and boundary["entries"][0]["schedule_id"] == native_id
+    assert "buyer@example.test" not in repr(boundary) and len(runtime.canonical(boundary).encode()) == 32768
+    row["owner_review_items"][0]["title"] += "x"
+    with pytest.raises(ValueError, match="task_result_capacity"):
+        await plans._public(db, owner, row)

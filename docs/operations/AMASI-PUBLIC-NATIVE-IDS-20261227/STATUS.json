@@ -1,7 +1,7 @@
 {
   "task": "AMASI-PUBLIC-NATIVE-IDS-20261227",
-  "status": "WIP_CORE_GREEN_PENDING_NEGATIVE_AND_BROAD_CHECKS",
-  "recorded_utc": "2026-12-27T20:16:27.330742+00:00",
+  "status": "WIP_TARGET_GREEN64_BROAD_NATIVE_REGRESSIONS_PENDING",
+  "recorded_utc": "2026-12-27T20:27:35.046138+00:00",
   "base": "8454a59ea284b5be14d2029e5420b48f522bea90",
   "branch": "codex/amasi-public-native-ids-20261227",
   "worktree_index_complete": true,
@@ -20,7 +20,7 @@
     "existing relevant test files"
   ],
   "RED_zip_sha256": "8d10497f3c2b484993cff1904c5efe1488db9774b06e23bf126b11d5b3bf6dda",
-  "next": "Add malformed/foreign/unbound/privacy/capacity regressions; run affected native suites, then final source checkpoint DraftPR and freshCI.",
+  "next": "Run runtime/worker/owner/gateway affected native regressions on D-owned Mongo; then final source checkpoint DraftPR and original freshCI.",
   "production_changed": false,
   "merge_intent_lease_paid_provider_liveconfig_actions": false,
   "RED_commit": "ea8499176ef76863b5d0d89189bd81e4623db1d8",
@@ -34,5 +34,19 @@
   "canonical_ledger": {
     "issue1006": "GitHub2500-comment cap403 preserved",
     "project_ledger": 2563
-  }
+  },
+  "target_GREEN": {
+    "cases": 64,
+    "passed": 64,
+    "errors": 0,
+    "skips": 0,
+    "post_restore_caps": [
+      "plan32KiB",
+      "memory256KiB",
+      "schedules256KiB"
+    ],
+    "first_save_idempotent_replay_then_get_search_after_fresh_client": true,
+    "no_extra_native_queries_or_scopes_added": true
+  },
+  "GREEN02_zip_sha256": "392686dcef609bf50f87a9ed6e76655f5b85cf634aa57069925fe5fa3b48337b"
 }
