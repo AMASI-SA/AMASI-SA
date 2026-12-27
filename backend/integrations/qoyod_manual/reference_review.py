@@ -91,12 +91,29 @@ def confirmed_run(audit, proof, number):
             and not results[0].get("invoice_id") and not results[0].get("payment_id"))
 
 
-async def interruption_candidates(db, requested):
+def interruption_blocker(hold, lock, number, audit, has_job):
+    """Explain a refusal without authorizing a retry or inferring absent evidence."""
+    if has_job:
+        return "prior_job"
+    if not hold:
+        return "missing_hold"
+    if lock and lock.get("status") == "in_progress":
+        return "open_lock"
+    try:
+        proof = interruption_evidence(hold, lock, number)
+    except ReviewRequired:
+        return "lock_evidence" if lock else "missing_start_evidence"
+    if not confirmed_run(audit, proof, number):
+        return "run_evidence"
+    return None
+
+
+async def interruption_candidates(db, requested, *, reasons=None):
     """Read-only preview. Admission and execution repeat the evidence checks."""
     await require_idle(db)
     holds = await db.qoyod_manual_auto_quarantines.find({
         "user_id": "main", "code": "automatic_run_interrupted", "status": "open",
-        "attempt_count": 1, "order_number": {"$in": requested}}).limit(1001).to_list(length=1001)
+        "order_number": {"$in": requested}}).limit(1001).to_list(length=1001)
     if len(holds) > 1000:
         raise ReviewRequired()
     numbers = [h["order_number"] for h in holds]
@@ -107,17 +124,16 @@ async def interruption_candidates(db, requested):
         {"run_id": {"$in": [h.get("run_id") for h in holds]}},
         {"run_id": 1, "actor": 1, "status": 1, "finished_at": 1,
          "active_order_number": 1, "order_numbers": 1, "results": 1})}
+    holds_by_number = {h["order_number"]: h for h in holds}
     ready = []
-    for hold in holds:
-        n = hold["order_number"]
-        if n in jobs:
-            continue
-        try:
-            proof = interruption_evidence(hold, locks.get(n), n)
-            if confirmed_run(runs.get(proof["run_id"]), proof, n):
-                ready.append(n)
-        except ReviewRequired:
-            continue
+    for n in dict.fromkeys(requested):
+        hold = holds_by_number.get(n)
+        reason = interruption_blocker(hold, locks.get(n), n,
+                                      runs.get((hold or {}).get("run_id")), n in jobs)
+        if reason is None:
+            ready.append(n)
+        elif reasons is not None:
+            reasons[n] = reason
     return ready
 
 
@@ -220,6 +236,68 @@ def validate_payment(result, number):
     return str(total)
 
 
+def same_method(first, second):
+    # Salla's bank key is mapped by the normalizer to bank_transfer.
+    if not first or not second:
+        return False
+    return first == second or {first, second} == {"bank", "bank_transfer"}
+
+
+def stable_snapshot(canon):
+    # Re-normalization stamps received_at on every read, even for identical data.
+    return {**canon, "metadata": {key: value for key, value in
+            (canon.get("metadata") or {}).items() if key != "received_at"}}
+
+
+async def mark_reference_phase(db, user_id, number, actor, lock_id, *, before_lookup):
+    """Fence the read-only phase. Never infer no writes from a missing phase."""
+    selector = {"order_number": number, "user_id": user_id, "status": "in_progress",
+                "actor": actor, "lock_id": lock_id, "manual_qoyod_invoice_id": None,
+                "manual_qoyod_payment_id": None}
+    if not before_lookup:
+        selector.update({"reference_phase.lock_id": lock_id,
+                         "reference_phase.stage": "lookup"})
+    marker = {"lock_id": lock_id, "at": datetime.now(timezone.utc),
+              "stage": "lookup" if before_lookup else "write_possible"}
+    changed = await db.qoyod_manual_send_locks.update_one(
+        selector, {"$set": {"reference_phase": marker}})
+    if changed.matched_count != 1:
+        raise ReviewRequired()
+
+
+def settled_facts(payment, number):
+    """Compare payment amounts in the order currency before any SAR conversion."""
+    total = Decimal(validate_payment(payment, number))
+    try:
+        paid = Decimal(str(payment.get("paid_amount")))
+        remaining = Decimal(str(payment.get("remaining_amount")))
+    except InvalidOperation as exc:
+        raise ReviewRequired() from exc
+    currency = payment.get("currency")
+    if (not paid.is_finite() or not remaining.is_finite()
+            or paid != total or remaining != 0 or not currency
+            or payment.get("is_pending_payment")):
+        raise ReviewRequired()
+    return payment.get("payment_method"), currency, total
+
+
+async def verified_accounting(db, owner, number, facts):
+    from .send import _find_unified_salla_accounting_canon
+    method, currency, total = facts
+    canon = await _find_unified_salla_accounting_canon(
+        db, unified_owner_id=owner, order_number=number)
+    if (not canon or not canon.get("items") or canon.get("currency") != currency
+            or not same_method(canon.get("payment_method"), method)):
+        raise ReviewRequired()
+    try:
+        actual = Decimal(str(canon.get("total_amount")))
+    except InvalidOperation as exc:
+        raise ReviewRequired() from exc
+    if not actual.is_finite() or actual != total:
+        raise ReviewRequired()
+    return stable_snapshot(canon)
+
+
 async def recover(db, row, actor):
     from .auto_send import _refresh_and_verify_salla_status
     from .payment_recheck import recheck_payment_read_only
@@ -229,19 +307,43 @@ async def recover(db, row, actor):
     proof = row["reference_failure"]
     if await inspect_failure(db, number, interrupted=bool(proof.get("interrupted"))) != proof:
         raise ReviewRequired()
+    # A status-only inbox trace must not veto a full Salla refresh. Exclude
+    # unknown, COD, partial and overpaid orders before touching local data.
     payment = await recheck_payment_read_only(
-        db, orders_user_id=owner, order_number=number, qoyod_user_id="main")
-    total = validate_payment(payment, number)
-    method = payment.get("payment_method")
-    _check_prepaid_scope(True, method, method)
-    eligible, _ = await _refresh_and_verify_salla_status(
         db, orders_user_id=owner, order_number=number)
-    if not eligible or await inspect_failure(db, number, interrupted=bool(proof.get("interrupted"))) != proof:
+    facts = settled_facts(payment, number)
+    _check_prepaid_scope(True, facts[0], facts[0])
+    eligible, refresh = await _refresh_and_verify_salla_status(
+        db, orders_user_id=owner, order_number=number)
+    after = refresh.get("after") or {}
+    if (not eligible or str(after.get("order_number")) != number
+            or str(after.get("user_id")) != str(owner)):
+        raise ReviewRequired()
+    snapshot = await verified_accounting(db, owner, number, facts)
+    from .diagnose import diagnose_totals
+    from functools import partial
+    current = await recheck_payment_read_only(
+        db, orders_user_id=owner, order_number=number, qoyod_user_id="main",
+        preflight_fn=partial(diagnose_totals, allow_verified_salla_recovery=True, reviewed_prepaid=True))
+    if settled_facts(current, number) != facts:
+        raise ReviewRequired()
+    preview = current.get("qoyod_preflight") or {}
+    if (preview.get("ok") is not True or preview.get("diagnosis_status") != "pass"
+            or str(preview.get("order_number")) != number):
+        raise ReviewRequired()
+    try:
+        sar = Decimal(str(preview.get("salla_total")))
+    except InvalidOperation as exc:
+        raise ReviewRequired() from exc
+    if not sar.is_finite() or sar <= 0 or (facts[1] == "SAR" and sar != facts[2]):
+        raise ReviewRequired()
+    if await inspect_failure(db, number, interrupted=bool(proof.get("interrupted"))) != proof:
         raise ReviewRequired()
     try:
         result = await manual_send_one(
             db, user_id="main", orders_user_id=owner, order_number=number,
-            actor=actor, prepaid_only=True, recovery_expected_total=total,
+            actor=actor, prepaid_only=True, recovery_expected_total=str(sar),
+            reviewed_salla_snapshot=snapshot,
             expected_failed_lock=proof["lock_id"],
             **({"require_new_lock": True} if proof.get("interrupted") and not proof["lock_id"] else {}))
     except ManualSendRefused as exc:

@@ -28,6 +28,7 @@ async def diagnose_totals(db, *, user_id: str,
                           order_number: str,
                           orders_user_id: Optional[str] = None,
                           allow_verified_salla_recovery: bool = False,
+                          reviewed_prepaid: bool = False,
                           allow_unified_preview: bool = False) -> dict:
     """Compute the same breakdown the guard would surface.
 
@@ -147,7 +148,8 @@ async def diagnose_totals(db, *, user_id: str,
         # LRM can rebuild three-decimal lines. Display the same normalized
         # outgoing amount that the sender and recovery preflight will use.
         checked = _preflight_qoyod_invoice_payload(
-            _invoice, salla_total=_q2(canon.get("total_amount")))
+            _invoice, salla_total=_q2(canon.get("total_amount")),
+            **({"prepaid_products": len(canon["items"])} if reviewed_prepaid else {}))
         expected_total = checked["qoyod_predicted_total"]
         breakdown["expected_qoyod_total"] = expected_total
         breakdown["difference"] = checked["difference"]
