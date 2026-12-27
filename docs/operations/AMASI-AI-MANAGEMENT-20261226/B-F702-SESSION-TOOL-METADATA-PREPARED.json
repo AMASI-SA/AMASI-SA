@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-12-27T11:30:50.162175+00:00",
+  "state": "ACTUAL_SESSION_TOOL_METADATA_PRESENT;LIVE_ACCEPTANCE_NOT_EXECUTED",
+  "expected_tool_names": 12,
+  "observed_session_Mezan_metadata_names": 71,
+  "receipts": {
+    "shared_memory": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\shared_memory\\REPORT.json",
+      "report_sha256": "9476cf9a80f9a97d3155acc1e37c52226da03cb7954d5ff5fc0556e949e55724",
+      "manifest_sha256": "891e7fedb4ae550248fced01a9538793409dc7a390409c9c18d2f88268c5d886",
+      "root_authenticated_members": 7,
+      "root_authenticated_bytes": 94572
+    },
+    "release_checks": {
+      "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\release_checks\\REPORT.json",
+      "report_sha256": "b356ac217f3567e759f9d3421f5cec20fdcef3dd2e81e3b379b74047740639bb",
+      "manifest_sha256": "dd77afbfe2d0e321ce0a3dd80feddddc909ed31e70a4eac9ccac7d6ed416da33",
+      "root_authenticated_members": 10,
+      "root_authenticated_bytes": 116676
+    }
+  },
+  "live_calls": 0,
+  "important_inventory_rule": "inventory_snapshot has no SKU/product/variant arguments; inventory_availability returns its own observed I. Do not assume one shared I across sequential tools. Historical variant IDs require current saved identity proof.",
+  "gate": "Newer explicit DeploymentSucceeded and successful original verify3, then parent assigns bounded reads. No early self-start."
+}

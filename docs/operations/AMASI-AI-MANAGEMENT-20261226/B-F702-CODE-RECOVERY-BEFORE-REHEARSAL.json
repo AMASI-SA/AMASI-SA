@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-27T11:30:50.162175+00:00",
+  "observed_utc": "2026-12-27T11:28:11.682Z",
+  "state": "CODE_DISCONNECTED_BEFORE_ADAPTER_REHEARSAL;SAME_WORKSPACE_WAKE_REQUESTED",
+  "workspace": "salla-analytics / f5e6b93a-68a2-4155-84ad-e55b4fa936d3",
+  "last_native_app_HEAD": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "last_native_tracked_clean": true,
+  "last_native_untracked_preserved": 3596,
+  "observations": [
+    "Code displayed Disconnected/Attempting to reconnect; ReconnectNow attempted.",
+    "Fresh exact Code URL displayed Ready to start your preview with Wakeupservers.",
+    "Clicked observed wake link for the same workspace; redirect has emergent-notice=resuming and Preview not available.",
+    "Original project reloaded and still shows100th publish26c372c; no newer publish occurred.",
+    "Project displays an out-of-credits banner; no cause attribution or purchase was made."
+  ],
+  "guard_read_attempt_after_disconnect_not_counted": true,
+  "adapter_rehearsal_started": false,
+  "own_lease_created": false,
+  "current_global_lease_state": null,
+  "last_native_lease_status": "inactive before appFF; must refresh after recovery",
+  "publish_clicked": false,
+  "production_runtime_changed_by_this_task": false,
+  "next_safe_action": "Retry exact Code after wake; verify fresh native guard and appM/clean state, then originalyarnbuild. Do not publish or prepare from stale UI/CI artifacts. Continue independent R11 source-only integration over GitM."
+}

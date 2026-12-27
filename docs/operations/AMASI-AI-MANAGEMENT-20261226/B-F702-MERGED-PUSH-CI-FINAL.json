@@ -1,0 +1,121 @@
+{
+  "recorded_utc": "2026-12-27T11:30:50.162175+00:00",
+  "state": "ALL_THREE_ORIGINAL_M_PUSH_WORKFLOWS_REQUIRED_FOUR_AND11JOBS_CHECKS_SUCCESS",
+  "deployment_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+  "source_A": "46f94cef0a1730ac61417a4048691903a2a37e36",
+  "reviewed_B": "f70296abc63f079f71953609988979cf058038f7",
+  "root_receipt": {
+    "report": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\accounting_map_merge_CI\\REPORT.json",
+    "report_sha256": "6570f9e6bc9029cd14bea5a6eef3d39364cc7d32b21dc4c2eda2d91b25ba1bfa",
+    "manifest_sha256": "e83387dff18b9212369d80ba6e8d81d33d5ec942a9d1029dafe2984187ad5365",
+    "root_authenticated_members": 117,
+    "root_authenticated_bytes": 15615146
+  },
+  "original_workflows": [
+    {
+      "id": 52100092373,
+      "name": "Security Gate",
+      "event": "push",
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52100092319,
+      "name": "Mezan Release Readiness",
+      "event": "push",
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52100092467,
+      "name": "CodeQL",
+      "event": "push",
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "original_jobs": 11,
+  "original_checks": 11,
+  "all_success_no_skip": true,
+  "actual_source_checkouts": 10,
+  "notification_only_job": 1,
+  "fresh_root_GitHub_check_run_read": "11SUCCESS on M; no additional aggregate check appeared in this push snapshot",
+  "required_four": [
+    "Backend preflight",
+    "Backend security contracts",
+    "Frontend build",
+    "Frontend dependency and CSP checks"
+  ],
+  "new_M_host_rehearsals": {
+    "Host20_job": 161099172973,
+    "Host24_job": 161099173001,
+    "both_actual_success": true,
+    "both_Host_generated_regular_files": 395,
+    "allowed_directory_headers_per_tar": 6,
+    "all395_regular_paths_bytes_hashes_equal_between_Hosts": true,
+    "raw_intent_SHA256": "a785b7bef18f0378bae610b32244f9328511bb928ce7d9374360d3389c944b4a",
+    "runtime_release_id": "rg5-b1a3871aa60ad6ca54ac0fdd84bfd4e859aa6bc1999e459295aa653ac5e53474",
+    "backend_identity_raw_intent_frontend_meta_proof_exact_current_contract": true,
+    "audit_file": "PUSH-HOST-ARTIFACT-AUDIT.json",
+    "audit_SHA256": "8c0a64e328abcb6d262276c825c3cacd8b4a5676ab4d31f1608971daf7a3b47d"
+  },
+  "new_M_artifacts": [
+    {
+      "id": 17973095029,
+      "name": "release-v5-generated-outputs-host-24.19.0",
+      "run": 52100092319,
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "bytes": 4087090,
+      "ZIP_SHA256": "2bea82bbf529e4724e783044e41e68dd72e13bd7275563c6265828cf5b31bbdc",
+      "API_digest_matches": true,
+      "CRC_valid": true
+    },
+    {
+      "id": 17972720754,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "run": 52100092319,
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "bytes": 65137,
+      "ZIP_SHA256": "984a5014c7f4daef74dfc1a6be96be1c6df4cf6b49c0041cdac2f1f5d3c2f006",
+      "API_digest_matches": true,
+      "CRC_valid": true
+    },
+    {
+      "id": 17972366916,
+      "name": "release-v5-generated-outputs-host-20.20.2",
+      "run": 52100092319,
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "bytes": 4092574,
+      "ZIP_SHA256": "cad41141de208bc81c4649a0e8ddbb7035fcebdf3b3effa984d65c424ca4d8e9",
+      "API_digest_matches": true,
+      "CRC_valid": true
+    },
+    {
+      "id": 17972043588,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "run": 52100092319,
+      "head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "bytes": 65145,
+      "ZIP_SHA256": "e8cc6990befec771ebd3200f74b2e6673db2369ac09a6e35b1b9a69382ab818c",
+      "API_digest_matches": true,
+      "CRC_valid": true
+    }
+  ],
+  "collection_qualifications": [
+    "The first log GET was refused by gh terminal-escape protection. --allow-escape-sequences was then used only to save raw bytes to files; logs were not displayed/executed. First collector/error metadata is retained.",
+    "An optional package parser initially compared raw build-meta to the broader contract dictionary. Original parser/error are retained; corrected parser uses native declared bytes/SHA256 references and exact proof/runtime identity. Native artifacts/tests/CI were unchanged.",
+    "The first finalizer assumed all11jobs check out source. The11th is the original notification-only job with no checkout; corrected reporting binds10actualsourcecheckouts plus1API-head-bound notification. Original first finalizer/error and final API snapshot are preserved; no native CI change or rerun."
+  ],
+  "fresh_independent_artifact_review": "IN_PROGRESS_SEPARATELY",
+  "manual_redeploy_qualification": "The original push-only notification job succeeded. It is not a publish operation or evidence of an Emergent DeploymentSucceeded.",
+  "CI_is_not_actual_Emergent_rehearsal_or_deployment": true,
+  "app_adapter_rehearsal_complete": false,
+  "publish_clicked": false
+}
