@@ -1,0 +1,198 @@
+{
+  "verdict": "QUALIFIED_POST_READY_METADATA_TERMINAL_LIVE_PREREQUISITES_UNKNOWN",
+  "phase": "02-post-ready",
+  "recorded_at": "2026-12-27T17:05:10.029891+00:00",
+  "snapshot_times": [
+    "2026-12-27T17:03:24.973Z",
+    "2026-12-27T17:03:24.973Z",
+    "2026-12-27T17:03:24.973Z",
+    "2026-12-27T17:03:24.973Z",
+    "2026-12-27T17:03:24.973Z",
+    "2026-12-27T17:03:24.973Z",
+    "2026-12-27T17:03:24.973Z"
+  ],
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "tree_unchanged_from_authenticated_B": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "PR": 2589,
+  "current_PR": {
+    "draft": false,
+    "open": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "maintainer_can_modify": false
+  },
+  "native_ready_event": [
+    {
+      "event": "ready_for_review",
+      "created_at": "2026-12-27T16:57:38Z",
+      "actor": "AMASI-SA"
+    }
+  ],
+  "current_checks": {
+    "total": 33,
+    "success": 23,
+    "conditional_skip": 10,
+    "nonterminal_or_bad": 0,
+    "all_exact_B": true,
+    "required_four_success_with_matching_app": true,
+    "required_four": [
+      {
+        "context": "Backend preflight",
+        "app_id": 15368
+      },
+      {
+        "context": "Backend security contracts",
+        "app_id": 15368
+      },
+      {
+        "context": "Frontend build",
+        "app_id": 15368
+      },
+      {
+        "context": "Frontend dependency and CSP checks",
+        "app_id": 15368
+      }
+    ]
+  },
+  "old_originals": {
+    "check_ids": [
+      161203679749,
+      161203679838,
+      161203679878,
+      161203679882,
+      161203679939,
+      161203679948,
+      161203680040,
+      161203680071,
+      161203680085,
+      161203680137,
+      161203680154,
+      161203680171,
+      161203680219,
+      161203680264,
+      161203680306,
+      161203680418,
+      161203680669,
+      161203680767,
+      161203681787,
+      161203791231,
+      161203791739,
+      161203809016,
+      161203810117,
+      161204160133,
+      161204160196,
+      161204713130,
+      161204904439
+    ],
+    "count": 27,
+    "all_retained_with_same_conclusions": true,
+    "workflow_runs": [
+      52132896823,
+      52132896828,
+      52132896830,
+      52132896833,
+      52132896836,
+      52132896856,
+      52132896862,
+      52132896885,
+      52132896899,
+      52132896937
+    ],
+    "attempts_still_one": true,
+    "pre_ready_packet": "../01-pre-ready",
+    "pre_ready_report_sha256": "a25e93e36c76bec277433bd57bd778398d368e48a579529509b0931d0da56899",
+    "pre_ready_manifest_sha256": "e7b41a0272eeaea365cbdb2c3646f651fb9ee5798394c6fcbcb8e8f9dc481b07"
+  },
+  "new_event_only": {
+    "workflows": [
+      {
+        "id": 52141287981,
+        "name": "Snapchat Direct Active Publication",
+        "created_at": "2026-12-27T16:57:40Z",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287981"
+      },
+      {
+        "id": 52141287954,
+        "name": "Snapchat Settings Management V2",
+        "created_at": "2026-12-27T16:57:40Z",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287954"
+      }
+    ],
+    "checks": [
+      {
+        "id": 161230797487,
+        "name": "Publication frontend and existing media flow",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287981/job/161230797487"
+      },
+      {
+        "id": 161230797308,
+        "name": "Publication backend and existing write guards",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287981/job/161230797308"
+      },
+      {
+        "id": 161230769481,
+        "name": "Frontend Snapchat settings tests and build",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287954/job/161230769481"
+      },
+      {
+        "id": 161230768824,
+        "name": "Backend settings and zero-write regressions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287954/job/161230768824"
+      },
+      {
+        "id": 161230650141,
+        "name": "scope",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287981/job/161230650141"
+      },
+      {
+        "id": 161230649838,
+        "name": "Fail-closed settings and multi-account scope guard",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+        "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52141287954/job/161230649838"
+      }
+    ],
+    "scope_jobs_success": 2,
+    "conditional_jobs_skipped": 4,
+    "classification": "Two new original ready_for_review-triggered workflows, not reruns of original10. No full native suite execution is claimed from the skipped feature jobs. No CI was triggered by this collector."
+  },
+  "reviews": [],
+  "policy_visibility": "Fresh ordinary branch metadata still exposes4required contexts. Full protection403 remains preserved in01; complete review/admin/restriction settings are not certified. Normal protected merge must enforce them without bypass.",
+  "blocking_conditions": "No new GitHub blocker observed in these metadata. Draft was removed; current33checks terminal. Current native guardstatus remains UNKNOWN and is a separate live prerequisite, not derived from GitHub.",
+  "root_only_next_action": "Reconcile exactM/B/A/tree and checks again at action; normal protected merge preserving A/B only after actual authorized live prerequisites. No squash/rebase/force/admin override. Verify resulting merge parentsM+B/treeB. App/guard/lease/rehearsal/publish remain root-owned and unperformed here.",
+  "disclosed_limits": [
+    "cold2017.23522ms and first_useful_target_met=false remain unchanged",
+    "Windows loaderFAIL0666 remains preserved",
+    "This is bounded metadata only: no originalCI archive recollection, tests, loader, logs/rebuild or nativeguard call"
+  ],
+  "operations": "Read-only GitHub metadata and writes inside02 folder only. No source/Gitrefs/PR/policy/review/CI/app/provider mutation."
+}

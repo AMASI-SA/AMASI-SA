@@ -1,0 +1,82 @@
+{
+  "verdict": "QUALIFIED_PRE_READY_METADATA_ONLY",
+  "phase": "01-pre-ready",
+  "written_at": "2026-12-27T17:02:34.201056+00:00",
+  "snapshot_times": [
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:55:36.429Z",
+    "2026-12-27T16:57:06.739Z",
+    "2026-12-27T16:57:06.742Z",
+    "2026-12-27T16:57:06.742Z",
+    "2026-12-27T16:57:06.742Z",
+    "2026-12-27T16:57:06.742Z",
+    "2026-12-27T16:57:06.742Z"
+  ],
+  "PR": 2589,
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "source_A": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "base_M": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "tree": "92cca972e4ed4a68ec8f1a0e5c39f513767ecd97",
+  "ancestry": "Fresh API exact M\u2192A\u2192B; synthetic M+B tree equals B. Immutable A\u2192B intent-only/source7676 preservation was previously authenticated under this unchanged B SHA.",
+  "PR_state": {
+    "Draft": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "maintainer_can_modify": false
+  },
+  "checks": {
+    "total": 27,
+    "success": 21,
+    "conditional_skip": 6,
+    "required_four": [
+      {
+        "context": "Backend preflight",
+        "app_id": 15368
+      },
+      {
+        "context": "Backend security contracts",
+        "app_id": 15368
+      },
+      {
+        "context": "Frontend build",
+        "app_id": 15368
+      },
+      {
+        "context": "Frontend dependency and CSP checks",
+        "app_id": 15368
+      }
+    ],
+    "required_four_success_matching_app": true,
+    "legacy_status": {
+      "state": "pending",
+      "count": 0,
+      "meaning": "Empty legacy statuses do not mean a pending named modern Check Run."
+    }
+  },
+  "reviews": [],
+  "policy": {
+    "protected": true,
+    "full_protection": "Original HTTP403 remains preserved in raw error envelope; complete admin/review/restriction policy unknown.",
+    "rulesets_listing": [],
+    "limit": "Empty listing does not certify all policies. Chat owner authorization does not replace enforced GitHub reviews."
+  },
+  "snapshot_blocker": "Draft=true prevented normal merge in this pre-ready snapshot despite mergeable=true/clean. No later ready-event evidence is included.",
+  "normal_merge_preconditions": [
+    "Root transitions Ready without changing exact A/B, then separately verifies new native event checks.",
+    "Immediately reconcile baseM/headB/tree/rawintent/checks/reviews; use normal protected merge preserving A/B ancestry, no squash/rebase/force/admin/policy bypass. Stop on drift or normal policy refusal.",
+    "After any authorized merge prove parents M+B/treeB and unchanged governed source. Root separately obtains fresh original native guard status after Code recovery before app/rehearsal/lease/publication; this metadata certifies none."
+  ],
+  "native_guard": "UNKNOWN; root had no current terminal guard result. GitHub status does not prove active=false or deployment.",
+  "authorization_context": "Root reports exact owner approval persisted atf32b891a7c38879462e50ea47880675d51ad9d6a/ledger8125558470; no coordination write by this agent.",
+  "disclosed_limits": [
+    "cold2017.23522ms/first_useful_target_met=false remains false",
+    "Windows native loaderFAIL0666 remains preserved"
+  ],
+  "mutations": "None. Read-only GitHub GET metadata and output files only; no tests/CI/Git/ref/PR/review/app/guard/lease/merge/provider action."
+}

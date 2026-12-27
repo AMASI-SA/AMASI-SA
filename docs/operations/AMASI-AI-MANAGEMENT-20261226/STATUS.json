@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Recover native Code/terminal;fresh immutable B/production/checks and originalguardstatus;normal protected merge preservingA/Bancestry and exact Btree onlywhen live prerequisites hold;FF source safely;actual governedbuild/rehearsal;prepare/prepublish;onepublish;newerSucceeded+originalverify3/statusinactive;realtools. Preserve other leases and untracked data. Never replay cache custody plan.",
+  "next_safe_action": "After manual input restored inspect one read-only attempt receipt/buffer, obtain fresh original guard status and remote reconciliation. Normal protected merge preservingA/B/treeB only under authorized live prerequisites;safeFF;original governedrehearsal;prepare/prepublish;onepublish;newerSucceeded+originalverify3/statusinactive;realChatGPTfinancial/inventoryacceptance. Never replay cache preservation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2870,7 +2870,10 @@
     "owner_response_received": true,
     "owner_approval_request": "APPROVED_EXACT_2589_B_ed3_A_f8;nativeCode_and_original_gates_still_required",
     "latest_Code_result": "B-ED3A-FINAL-RELEASE-HANDOFF/CODE-RECOVERY-NATIVE-IDE-RESULT.json",
-    "owner_authorization_receipt": "B-ED3A-FINAL-RELEASE-HANDOFF/OWNER-AUTHORIZATION.json"
+    "owner_authorization_receipt": "B-ED3A-FINAL-RELEASE-HANDOFF/OWNER-AUTHORIZATION.json",
+    "PR_state": "READY_FOR_REVIEW;OPEN;UNMERGED",
+    "post_ready_checks": "33terminal23SUCCESS+10conditionalSKIP;required4SUCCESS;original27retained;2newscopeonlyeventworkflows",
+    "premerge_handoff": "B-ED3A-AUTHORIZED-PREMERGE/ROOT-HANDOFF.json"
   },
   "actual_opaque_cache_inventory": {
     "document": "B-ED3A-ACTUAL-OPAQUE-INVENTORY/ROOT-RECEIPT.json",
@@ -2882,5 +2885,5 @@
     "exact_plan_replay_allowed": false,
     "unknown_bytes_classified_or_admitted": false
   },
-  "latest_live_Code_state": "Built-infileviewRETURNED;ownfreshnativeIDEtab776StartingIDE=>editorfailedtoload;oneReloadsame;consolelogsAPIempty/noCSPcauseestablished;ownerrorclosed;projectportal768retained. Terminal/currentguardstatusstillunavailable;manualrestorationhandoffnext."
+  "latest_live_Code_state": "OwnCode780 fullDOM/AX+newTerminal2, but0width/noPTYecho. One read-onlyoriginalstatus-onlywrapperReturn attempted;receiptQuickAccessNoMatching;nativegate/statusUNPROVEN. Defaultviewportrestored;live780+portal768retained;manualactivationhandoffnext."
 }
