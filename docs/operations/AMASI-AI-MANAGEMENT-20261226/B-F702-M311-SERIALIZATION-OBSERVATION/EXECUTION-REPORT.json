@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T14:14:43.107742+00:00",
+  "verdict": "OWN_FIXTURE_OBSERVATIONS_RECORDED_ONLY",
+  "source": {
+    "head": "792e9a22834e3ed9e33a50a236db9fa4608aaef6",
+    "tree": "a8cc6a5bf58f551feceb1d9a2927ba2a6d50c185",
+    "sole_parent": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "subject_M_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "M_records_preserved": 7677,
+    "diagnostic_records": 7678,
+    "all_M_modes_types_blobs_preserved": true,
+    "M_ls_tree_NUL_sha256": "b00769c3d132a378097ed1a0f0bfb9467e5485b7104f15001bb7d914dfafd3e5",
+    "diagnostic_ls_tree_NUL_sha256": "7bd9eac516c3f2c1ee8d19b1f91bbfdd4e5017b8ae042ec6cbf7d3c88b581682",
+    "only_added_path": ".github/workflows/amasi-m311-serialization-diagnostic.yml",
+    "workflow_sha256": "9f3dfac7e7143b7e3074311d5ef069fc95a0599982abeb5c18eacc365489f41a",
+    "clean": true,
+    "final_ref_connector": "CONNECTOR-FINAL-REFS.json"
+  },
+  "run": {
+    "id": 52120493821,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52120493821",
+    "event": "push",
+    "attempt": 1,
+    "head_sha": "792e9a22834e3ed9e33a50a236db9fa4608aaef6",
+    "created_at": "2026-12-27T14:09:15Z",
+    "updated_at": "2026-12-27T14:09:34Z",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 161163999040,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52120493821/job/161163999040",
+    "started_at": "2026-12-27T14:09:20Z",
+    "completed_at": "2026-12-27T14:09:33Z",
+    "labels": [
+      "ubuntu-24.04-arm"
+    ],
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Initialize private evidence outside the subject checkout",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out immutable M without persisted credentials",
+        "conclusion": "success"
+      },
+      {
+        "name": "Select exact CPython 3.11.18 ARM64",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run the one frozen own-fixture observation probe",
+        "conclusion": "success"
+      },
+      {
+        "name": "Archive all original outputs and own fixture data even on failure",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Select exact CPython 3.11.18 ARM64",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Check out immutable M without persisted credentials",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "probe": {
+    "coordination_commit": "7f31fb7964dd07346c5a05de356792c4977d5b37",
+    "sha256": "5e1c5f01a56b0c2aac1b1ca153e2457b3fe31ae627c0798a9945ae787f6e7fce",
+    "bytes": 9801,
+    "status": {
+      "execution": "COMPLETED",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.11.18/arm64/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/home/runner/work/_temp/amasi-m311-b6dc0885db97468198927235ead8f0c6/unused-prefix-0c82c4cb079e47b0bdfda11ac59861b4",
+        "/home/runner/work/_temp/amasi-m311-b6dc0885db97468198927235ead8f0c6/native_m311_marshal_reference_probe_v2.py",
+        "--repo",
+        "/home/runner/work/AMASI-SA/AMASI-SA",
+        "--output-directory",
+        "/home/runner/work/_temp/amasi-m311-b6dc0885db97468198927235ead8f0c6/probe-results"
+      ],
+      "cwd": "/home/runner/work/_temp/amasi-m311-b6dc0885db97468198927235ead8f0c6",
+      "returncode": 0,
+      "elapsed_seconds": 1.2596312480000051,
+      "outcome": "OBSERVATION_ONLY_NOT_FIX_ACCEPTANCE"
+    },
+    "environment": {
+      "scope": "GitHub-hosted own-fixture observation only; not Emergent-native or a validator fix acceptance",
+      "workflow_event_sha": "792e9a22834e3ed9e33a50a236db9fa4608aaef6",
+      "workflow_ref": "refs/heads/codex/amasi-m311-serialization-diagnostic-20261227",
+      "run_id": "52120493821",
+      "run_attempt": "1",
+      "python": "3.11.18 (main, Oct 26 2026, 02:49:04) [GCC 13.3.0]",
+      "executable": "/opt/hostedtoolcache/Python/3.11.18/arm64/bin/python",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "machine": "aarch64",
+      "subject_head": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "subject_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+      "subject_tracked_status": "",
+      "evidence_mode": "0o700"
+    },
+    "reported_setup": "PASS",
+    "conclusion": "OBSERVATION_ONLY_NOT_A_VALIDATOR_FIX",
+    "all_serialized_code_fields_equal_for_own_fixture": true,
+    "same_code_filename_ref_changes_wire": true,
+    "same_code_releasing_filename_restores_wire": true,
+    "prefix_still_absent": true,
+    "actual_application_cache_read_imported_unmarshaled_or_executed": false,
+    "guard_validator_service_lease_build_or_publish_called": false
+  },
+  "observations": {
+    "py_compile": {
+      "bytes": 245,
+      "sha256": "57cad476eca9bc58aa26f56982b64f0672ca5a6a0fad8f28d74392a04084e8b9",
+      "header_hex": "a70d0d0a0000000000f1536525000000",
+      "equals_py_compile": true,
+      "different_bytes_vs_py_compile": []
+    },
+    "M_expressions": {
+      "bytes": 245,
+      "sha256": "f37bba4e7cee76689029893d4c7425f6280b0d479bbbdbab0180c08af7e451b1",
+      "header_hex": "a70d0d0a0000000000f1536525000000",
+      "equals_py_compile": false,
+      "different_bytes_vs_py_compile": [
+        {
+          "offset": 76,
+          "py_compile_hex": "fa",
+          "packet_hex": "7a"
+        },
+        {
+          "offset": 213,
+          "py_compile_hex": "07",
+          "packet_hex": "06"
+        }
+      ]
+    },
+    "same_code_before": {
+      "bytes": 245,
+      "sha256": "f37bba4e7cee76689029893d4c7425f6280b0d479bbbdbab0180c08af7e451b1",
+      "header_hex": "a70d0d0a0000000000f1536525000000",
+      "equals_py_compile": false,
+      "different_bytes_vs_py_compile": [
+        {
+          "offset": 76,
+          "py_compile_hex": "fa",
+          "packet_hex": "7a"
+        },
+        {
+          "offset": 213,
+          "py_compile_hex": "07",
+          "packet_hex": "06"
+        }
+      ]
+    },
+    "same_code_filename_held": {
+      "bytes": 245,
+      "sha256": "57cad476eca9bc58aa26f56982b64f0672ca5a6a0fad8f28d74392a04084e8b9",
+      "header_hex": "a70d0d0a0000000000f1536525000000",
+      "equals_py_compile": true,
+      "different_bytes_vs_py_compile": []
+    },
+    "same_code_filename_released": {
+      "bytes": 245,
+      "sha256": "f37bba4e7cee76689029893d4c7425f6280b0d479bbbdbab0180c08af7e451b1",
+      "header_hex": "a70d0d0a0000000000f1536525000000",
+      "equals_py_compile": false,
+      "different_bytes_vs_py_compile": [
+        {
+          "offset": 76,
+          "py_compile_hex": "fa",
+          "packet_hex": "7a"
+        },
+        {
+          "offset": 213,
+          "py_compile_hex": "07",
+          "packet_hex": "06"
+        }
+      ]
+    }
+  },
+  "collector_byte_checks": {
+    "all5packets_metadata_recomputed": true,
+    "actual_pyc_equals_py_compile_bin": true,
+    "expected_pyc_equals_M_expressions_bin": true,
+    "all5decodedJSON_exact_typed_canonical_equality": true,
+    "no_marshal_loads_or_archive_code_execution_by_collector": true
+  },
+  "raw_data": {
+    "directory": "artifact-17979514387/members",
+    "stdout": {
+      "path": "artifact-17979514387/members/stdout.txt",
+      "bytes": 3572,
+      "sha256": "c4cfb1d8750bb9aed361897c37c38f1bf35ec9a12ee5554a2dcad21417e09585"
+    },
+    "stderr_bytes": 0,
+    "status": "artifact-17979514387/members/status.json",
+    "argv": "Original argv retained in status.json",
+    "environment": "artifact-17979514387/members/environment.json",
+    "result_inventory": "artifact-17979514387/members/result-inventory.json",
+    "result_directory": "artifact-17979514387/members/probe-results",
+    "result_files": 9,
+    "artifact_regular_members": 16,
+    "all_actual_expected_fixture_pyc_and5bins_anddecodedcodefields_retained": true
+  },
+  "artifact": {
+    "id": 17979514387,
+    "name": "amasi-m311-serialization-52120493821-1",
+    "api_digest": "sha256:3f48cb87126a216a2f4849f78b88d45beffccc20e636777877af99b772f6974a",
+    "zip_bytes": 10713,
+    "download_sha256": "3f48cb87126a216a2f4849f78b88d45beffccc20e636777877af99b772f6974a",
+    "crc": "PASS",
+    "integrity": "artifact-17979514387/INTEGRITY.json"
+  },
+  "logs_integrity": "ORIGINAL-LOG-INTEGRITY.json",
+  "fresh_refs": {
+    "repo": {
+      "private": false,
+      "archived": false,
+      "default_branch": "main"
+    },
+    "prod": {
+      "ref": "refs/heads/hotfix/prod-snap-meta-final",
+      "sha": "2364c6186b9d7c78938e2db895b367c15964e496",
+      "type": "commit"
+    },
+    "main": {
+      "ref": "refs/heads/main",
+      "sha": "f28553315c0aea9855d46e1a2a5b53677338a241",
+      "type": "commit"
+    },
+    "old330": {
+      "ref": "refs/heads/codex/amasi-linux311-preparation-probes-20261227",
+      "sha": "3303909e1f0fcf7f019ce6745eab9f28ed90b8ae",
+      "type": "commit"
+    },
+    "target": {
+      "ref": "refs/heads/codex/amasi-m311-serialization-diagnostic-20261227",
+      "sha": "792e9a22834e3ed9e33a50a236db9fa4608aaef6",
+      "type": "commit"
+    }
+  },
+  "fresh_refs_at": "2026-12-27T14:12:56.688Z",
+  "transport": {
+    "read_failure": "PREPUSH-TRANSPORT-FAILURE-1.json",
+    "read_failed_before_push_with_exit": 128,
+    "read_ended_naturally_no_kill": true,
+    "root_authorized_connector_preflight": "CONNECTOR-PREPUSH-REFS.json",
+    "ordinary_push": "PUSH-PROOF.json",
+    "ordinary_push_count": 1,
+    "force": false,
+    "hard_push_kill": false,
+    "TLS_or_auth_change": false,
+    "process_local_low_speed_timeout_seconds": 120,
+    "workflow_dispatch_or_rerun": false
+  },
+  "qualifications": [
+    "This is one new original GitHub-hosted ARM Linux CPython3.11.18 observation, not Emergent-native evidence, a validator test/fix acceptance, source/package release acceptance or publication authority.",
+    "The raw packets come exclusively from the literal UUID fixture generated by the frozen5e probe. Results concern that fixture and process state only; no conclusion is asserted for historical actual application caches or all code/marshal structures.",
+    "Exit0 records observations. No assertions in the workflow require any serialization hypothesis to be true. The original validator was not called by v2; no source/validator fix is implemented or accepted by this archive.",
+    "Reported decoded code-field equality is an own-fixture observation. It does not license header-only/co_code-only integrity checks, ignoring metadata, loading unknown bytecode, bypass flags or relaxing original gates.",
+    "Only the frozen probe itself decoded its self-generated packets. The collector only hashed bytes and compared raw JSON; no application cache was read/imported/unmarshaled/executed and no archive code was executed.",
+    "Old330/55fa workflow and run52115630895 FAIL/native31 alert remain unchanged, not rerun or waived. This new run does not supersede them.",
+    "No actual app/guard/status/validator/provider/lease/deployment/service/financial change, production/main push, PR, dispatch, CI rerun/cancel, timeout or gate change occurred. Only one approved workflow path was committed and normally pushed to its isolated branch.",
+    "The original Git read connection-reset was preserved. It terminated before push, then documented connector GET facts replaced that failed read under explicit root authorization. One normal push followed; transport recovery was not a workflow retry.",
+    "No JUnit/test count is fabricated: this workflow ran one observation program with raw stdout/stderr/status, not a test suite."
+  ],
+  "next_action": "Root, accounting_map and independent peer interpret the immutable own-fixture data. Any fix/design/regressions require separate authorization/review. No deployment or gate waiver is authorized here."
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T14:18:17.028397+00:00",
+  "verdict": "NARROW_FACTORY_TWO_NATIVE_FULL_OUTPUTS_CONDITIONALLY_SOUND;NATIVE_SINGLE_FIXTURE_OBSERVATION_AUTHENTICATED;NO_SOURCE_PATCH_OR_PUBLICATION_ACCEPTANCE",
+  "blocking_design_findings": [],
+  "design_answer": "Under the stated same-trusted-object/same-header/original-serializer/full-equality conditions, no concrete way to admit non-derived content is identified. Acceptance is membership in two constructively trusted complete outputs, not normalization of unknown bytes. Parser/global-format-equivalence/completeness proofs are unnecessary for that limited claim.",
+  "proof_file": "FACTORY-PROOF.md",
+  "conditions_file": "FACTORY-DESIGN-CONDITIONS.json",
+  "source_basis": {
+    "cpython_tag": "v3.11.18",
+    "resolved_commit": "26badd80b6dc7786cd8fb63c3608a31f04754219",
+    "source_contract_report_sha256": "78950c51124924862659fd81c878f11a7b30fcd6deeaca1ad3adcc2e0179c732",
+    "source_contract_manifest_sha256": "1bb18c721bc0932d3b0f3bca5f2c9276d498d63f5c9880e06e0a3cc694e6e106",
+    "scope_change": "This new constructive full-output design is assessed separately from the earlier unknown-data comparator. Prior frozen reports are untouched.",
+    "binary_build_attestation": false
+  },
+  "native_observation": {
+    "run_id": 52120493821,
+    "attempt": 1,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52120493821",
+    "workflow_head": "792e9a22834e3ed9e33a50a236db9fa4608aaef6",
+    "workflow_sha256": "9f3dfac7e7143b7e3074311d5ef069fc95a0599982abeb5c18eacc365489f41a",
+    "probe_sha256": "5e1c5f01a56b0c2aac1b1ca153e2457b3fe31ae627c0798a9945ae787f6e7fce",
+    "subject": "2364c6186b9d7c78938e2db895b367c15964e496",
+    "subject_tree": "645a3fb1ba3eecf6e001738466a93023f0b87b7d",
+    "python": "3.11.18",
+    "machine": "aarch64",
+    "exit": 0,
+    "stderr_bytes": 0,
+    "wall_seconds_reported": 1.2596312480000051,
+    "conclusion": "OBSERVATION_ONLY_NOT_A_VALIDATOR_FIX",
+    "all_packets_bytes": 245,
+    "pycompile_equals_held_sha256": "57cad476eca9bc58aa26f56982b64f0672ca5a6a0fad8f28d74392a04084e8b9",
+    "Mexpressions_equals_before_equals_released_sha256": "f37bba4e7cee76689029893d4c7425f6280b0d479bbbdbab0180c08af7e451b1",
+    "only_differences": [
+      76,
+      213
+    ],
+    "same_object_held_released_effect_observed": true,
+    "generic_parser_or_reviewer_marshal_decode": false,
+    "actual_patched_validator_executed": false
+  },
+  "authenticated_archives": {
+    "artifact_id": 17979514387,
+    "artifact_bytes": 10713,
+    "artifact_sha256": "3f48cb87126a216a2f4849f78b88d45beffccc20e636777877af99b772f6974a",
+    "api_digest_crc_member_mirrors": "PASS",
+    "artifact_members": 16,
+    "writer_final_report_sha256": "2851165549ba949d049a07cd175e15dbe5f444bc12b9a76827e0e420da22ef49",
+    "writer_final_manifest_sha256": "658c70ca841d8bebe7a9bb1325b20bfc8039897f22b407a4d22ad56ff6ff1ff1",
+    "writer_members": 60,
+    "writer_bytes": 258338,
+    "runlogs_zip_crc": "PASS",
+    "runlogs_zip_sha256": "c5b1ee4e04d71db95d22211e7488af2e4d40ca6763d3392035d97d16954f9cc0"
+  },
+  "limits": [
+    "Safety of this factory design is separate from whether it fixes any particular old failure. The raw new fixture demonstrates reversible filename-reference serialization differences, not everymarshal/appcache context.",
+    "Old175511validator call remains FAIL. New5e executes source-reproduced original expressions and own same-code observations, not a patched original validator.",
+    "No actual application pair read/decode/admission or Emergent runtime equivalence. Generic unknown-data comparator remains unapproved; no parser is written or required here.",
+    "Fullgenerated-byte comparison includes all native serialized fields and reference choices; no reliance on public-field equality or code==code.",
+    "One additional full native dump/buffer only on mismatch must remain within original resources; performance/negative/sourceFalse contracts need fresh actual implementation tests.",
+    "This is a design/byte-evidence review only. Root-authorized implementation review, new sourceA/Bintent and original release gates remain required; no existing intent is amended.",
+    "Only authenticated frozen collector API/log snapshots were read; no fresh CI/API/provider/app requests by reviewer. Collector transport recovery history is preserved and is not a native experiment rerun."
+  ],
+  "not_performed": [
+    "Source/test/workflow/Git/index/ref changes",
+    "Comparator or parser implementation",
+    "Any native experiment/test/rerun/dispatch",
+    "marshal decoding or CodeType creation from packets",
+    "App/production/DB/provider/financial/lease/build/publication calls"
+  ],
+  "next_action": "Read-only review of the separately authorized two-file patch after writer freeze. Stop for a concrete violation of same-object/full-output/error-closed/sourceFalse boundaries; do not require an unknown parser for this factory design."
+}

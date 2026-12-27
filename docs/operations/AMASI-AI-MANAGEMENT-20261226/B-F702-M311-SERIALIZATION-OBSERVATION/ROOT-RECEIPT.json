@@ -1,0 +1,59 @@
+{
+  "recorded_utc": "2026-12-27T14:22:27.658031+00:00",
+  "state": "OWN_FIXTURE_REVERSIBLE_FILENAME_REFERENCE_EFFECT_PROVED;NARROW_SOURCE_FIX_AUTHORIZED;NO_FIX_OR_RELEASE_ACCEPTANCE",
+  "root_read_original_stdout_status_and_execution_report": true,
+  "root_raw_packet_hash_and_two_offset_checks": true,
+  "authenticated_execution_members": 60,
+  "authenticated_execution_bytes": 258338,
+  "execution_manifest_SHA256": "658c70ca841d8bebe7a9bb1325b20bfc8039897f22b407a4d22ad56ff6ff1ff1",
+  "durable_raw_archive": {
+    "file": "original-execution-records-52120493821.zip",
+    "bytes": 105083,
+    "sha256": "04be42c25ea39dbab4a1f3a0ac62742d24f686734ebff6979cbf2553d12dcfc8",
+    "members_including_manifest": 61,
+    "CRC": "PASS"
+  },
+  "run": {
+    "id": 52120493821,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52120493821",
+    "head": "792e9a22834e3ed9e33a50a236db9fa4608aaef6",
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "acceptance": "OBSERVATION_ONLY"
+  },
+  "subject": "M2364/tree645a;GitHub-hosted LinuxARM CPython3.11.18;not Emergent-native",
+  "raw_observation": {
+    "all_packets_bytes": 245,
+    "header_hex": "a70d0d0a0000000000f1536525000000",
+    "py_compile_equals_held": true,
+    "before_equals_released_equals_M_expressions": true,
+    "different_offsets": [
+      76,
+      213
+    ],
+    "py_compile_SHA256": "57cad476eca9bc58aa26f56982b64f0672ca5a6a0fad8f28d74392a04084e8b9",
+    "M_expressions_SHA256": "f37bba4e7cee76689029893d4c7425f6280b0d479bbbdbab0180c08af7e451b1"
+  },
+  "cause_scope": "This controlled same-code fixture changes wire when an external filename reference is retained and restores wire when released. Not a claim about allmarshal or historical actualcache pair.",
+  "authorization": "Owned newMworktree,backend/release_protocol_v5.py andbackend/tests/test_release_identity.py only;keep originalfullbytesfastpath,one second full serialization of the same trustedCodeType with externalfilename ref only on mismatch;release extra ref afterward;no unknown decode/parser/bitpatch/secondcompile. All original source/header/path/opt/mode/strictFalse gates remain.",
+  "implementation_branch": "codex/amasi-py311-cache-validator-fix-20261227",
+  "native_source_regressions": "Pending;P1coldTIMESTAMP opt0/1/2,structured/header/body/path/opt/mode negatives andsourcebinding/strictFalse/excludedcache checks;local313 limitations must remain explicit",
+  "factory_union_independent_design": {
+    "state": "CONDITIONAL_DESIGN_ACCEPTED_ONLY;CONCRETE_PATCH_AND_NATIVE_REGRESSIONS_PENDING",
+    "root_read_full_report_and_proof": true,
+    "root_authenticated_utc": "2026-12-27T14:35:31.624347+00:00",
+    "report_SHA256": "c61619ce778a238b2acea9db6294fe82a8456cf12f2475e4b46076aa9ef0fe9d",
+    "proof_SHA256": "7f3336ada791bfadda09e5b205d56dbac01dde83d26e3965ed2e615de0560442",
+    "manifest_SHA256": "248cc7816a7c0b1efaed2be4770f7c34abbddc6a7d92eb061d04b606fbd4f315",
+    "members_authenticated": 11,
+    "bytes_authenticated": 49690,
+    "boundary": "Two full outputs of the same trusted compiled object/header;no candidate parser or normalization. Preserve first fastpath;one additionaldump only onmismatch,release extra filename ref,errorclosed,strictFalse/sourcefences unchanged.",
+    "limits": "Ownfixture mechanism only;does not prove allmarshal coverage,actualopaque/appcache provenance or implementation/release readiness"
+  },
+  "source_fix_B_CI_merge_lease_publish_or_actual_tool_acceptance": false,
+  "original_native31_and_original_M175511_failures_retained": true,
+  "original_CI157_positive_counterevidence_retained": true,
+  "historical_actual_untrusted_pair_imported_unmarshaled_or_moved": false,
+  "transport": "Original readconnectionreset beforepush preserved;GETconnector reconciliation thenone ordinarypush,noTLSauth/force/CIrerun"
+}

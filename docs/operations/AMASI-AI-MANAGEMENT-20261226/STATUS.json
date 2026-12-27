@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "AUTHORIZED_F702_MERGED;CODE_ASLEEP_DISCONNECTED;ORIGINAL_M311_FALSE_REJECTION_PROVED_IN_GITHUB_FIXTURE;SOURCE_FIX_DESIGN;NO_OWN_LEASE_OR_PUBLISH",
+  "status": "AUTHORIZED_F702_MERGED;OWN_FIXTURE_REFERENCE_STATE_PROVED;NARROW_GUARD_FIX_IMPLEMENTATION;LAST_CODE_DISCONNECTED;NO_OWN_LEASE_OR_PUBLISH",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -137,7 +137,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Diagnose original311 false rejection with trusted fixtures only and review narrow source-fix design;retain failed evidence and CI157 counterevidence. Recover Code independently;no lease/publish or unknowncache import. Any source fix needs fresh A/B and original CI/Host20/24 then exact publication approval.",
+  "next_safe_action": "Review minimal two-file guardfix and genuine native regressions;all original gates remain. Consider R11integration only after scope evidence;no profile/allowlist waiver. Recover Code independently then actual custody/build/release verification only under accepted new version.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "a168e7e248a4e80a727d89f86ceeb826dd4a45e5",
@@ -2786,9 +2786,11 @@
     "opaque_data_preservation_native12_passed": false,
     "original_M_py311_positive_control": "FAIL;GitHubARM311.18 trustedpy_compilefixture rejected;cause pending;not all311/appcache proof",
     "original_M_py311_failure_document": "B-F702-ORIGINAL-M311-FAILURE/ROOT-RECEIPT.json",
-    "publication_hold": "Original M validator rejects healthy native fixture;do not publish exact f702 until diagnosed and addressed under fresh reviewed source/release gates",
+    "publication_hold": "Old exactf702 not ready:prepare reviewed guardfix source withfreshA/B originalCI/Host20/24 and exact new publication authorization. Original failed records remain.",
     "opaque_data_preservation_GitHub_Linux12_passed": true,
-    "opaque_data_preservation_native12_qualification": "GitHubARM311.18 function/core UUID fixtures only;not Emergent-native productionCLI or live inventory approval"
+    "opaque_data_preservation_native12_qualification": "GitHubARM311.18 function/core UUID fixtures only;not Emergent-native productionCLI or live inventory approval",
+    "native_serialization_observation_document": "B-F702-M311-SERIALIZATION-OBSERVATION/ROOT-RECEIPT.json",
+    "source_fix_implementation": "AUTHORIZED_LOCAL_WORKTREE_ONLY;NO_SOURCE_ACCEPTANCE_OR_NEW_B"
   },
   "previous_reviewed_B708": {
     "document": "B708-FINAL-RELEASE-HANDOFF.json",
