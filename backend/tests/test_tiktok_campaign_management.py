@@ -394,3 +394,642 @@ async def test_unavailable_catalogue_cannot_reclassify_verified_provider_success
     assert result["status"] == "completed" and result["verified"] is True and result["metadata_refresh_deferred"] is True
     assert result["local_finalization_pending"] is False and len(state.writes) == 1
     assert (await db[management.FENCE_COLLECTION].find_one({"user_id": "owner"}))["status"] == "released"
+
+
+class _ScalingWire:
+    """Only the HTTP boundary is replaced; native account/provider stay real."""
+    def __init__(self,db,state):
+        self.db=db
+        self.state=state
+        self.requests=[]
+        self.providers=[]
+        self.action=None
+        self.code=0
+        self.status=200
+        self.present=True
+        self.raw={'opaque_setting':['vendor-value',0,False,None]}
+        self.page={'total_number':1,'total_page':1}
+        self.rows=None
+        self.packet=None
+        self.headers={}
+        self.streams=[]
+        self.block=False
+        self.entered=asyncio.Event()
+        self.release=asyncio.Event()
+        self.block_stream=False
+        self.stream_entered=asyncio.Event()
+
+    async def handle(self,request):
+        assert request.method=='GET'
+        assert request.url.host=='business-api.tiktok.com'
+        assert request.url.path=='/open_api/v1.3/smart_plus/campaign/get/'
+        assert request.headers['Access-Token']=='disposable-fixture-token'
+        self.requests.append(request)
+        self.entered.set()
+        if self.block:
+            await self.release.wait()
+        if self.action:
+            await self.action(len(self.requests))
+        if self.packet is not None:
+            stream=_ScalingStream(self.packet,self if self.block_stream else None)
+            self.streams.append(stream)
+            return httpx.Response(self.status,stream=stream,headers=self.headers)
+        row=deepcopy(self.state.row)
+        if self.present:
+            row['scale_budget_setting']=deepcopy(self.raw)
+        data={'list':self.rows if self.rows is not None else [row],'page_info':deepcopy(self.page)}
+        return httpx.Response(self.status,json={'code':self.code,'data':data},headers=self.headers)
+
+    def factory(self,token):
+        provider=management.TikTokCampaignProvider(token,transport=httpx.MockTransport(self.handle))
+        self.providers.append(provider)
+        return provider
+
+    async def observe(self,**kwargs):
+        return await management.read_tiktok_smart_scaling_raw_observation(
+            self.db,'owner','70001','1111',provider_factory=self.factory,**kwargs)
+
+
+class _ScalingStream(httpx.AsyncByteStream):
+    def __init__(self,data,wire=None):
+        self.data=data
+        self.wire=wire
+        self.closed=False
+
+    async def __aiter__(self):
+        for start in range(0,len(self.data),8192):
+            yield self.data[start:start+8192]
+            if self.wire is not None:
+                self.wire.stream_entered.set()
+                await self.wire.release.wait()
+
+    async def aclose(self):
+        self.closed=True
+
+
+@pytest_asyncio.fixture
+async def scaling_wire(environment):
+    db,state=environment
+    await db.users.insert_one({'id':'owner','role':'owner','is_active':True})
+    await db.synthetic_financial_guard.insert_one({'unchanged':True})
+    wire=_ScalingWire(db,state)
+    try:
+        yield wire
+    finally:
+        for provider in wire.providers:
+            await provider.close()
+
+
+async def _scaling_records(db):
+    return {name:await db[name].find().sort('_id',1).to_list(None) for name in await db.list_collection_names()}
+
+
+def _assert_scaling_non_authorizing(result):
+    assert all(result[key] is False for key in ('authority_eligible','global_budget_evidence_complete',
+        'all_account_completeness_proven','schema_qualified','semantics_qualified','source_release_binding_proven'))
+    assert result['non_atomic'] is True and result['externally_mutable'] is True
+    assert result['read_only'] is True and result['provider_write_reached'] is False
+    assert not {'remaining','remaining_sar','cap','budget_bound','enabled','disabled','units','fx_rate',
+        'budget_auto_adjust_strateg','budget_auto_adjust_strategy'}.intersection(result)
+
+
+@pytest.mark.asyncio
+async def test_scaling_raw_observation_uses_native_account_provider_and_one_selected_get(scaling_wire):
+    wire=scaling_wire
+    before=await _scaling_records(wire.db)
+    started=management._now()
+    result=await wire.observe()
+    assert result['status']=='observed'
+    assert result['raw']=={'opaque_setting':['vendor-value',0,False,None]}
+    assert result['raw_type']=='object' and result['field_present'] is True
+    assert result['field']=='scale_budget_setting'
+    assert result['account_id']=='70001' and result['campaign_id']=='1111'
+    assert result['observation_kind']=='new_native_tiktok_smart_plus_campaign_settings_read'
+    from datetime import datetime
+    assert started<=datetime.fromisoformat(result['observed_at'])<=management._now()
+    _assert_scaling_non_authorizing(result)
+    assert len(wire.requests)==1 and all(provider.client.is_closed for provider in wire.providers)
+    request=wire.requests[0]
+    assert request.url.params['advertiser_id']=='70001'
+    assert json.loads(request.url.params['filtering'])=={'campaign_ids':['1111']}
+    assert json.loads(request.url.params['fields'])==['advertiser_id','campaign_id','scale_budget_setting']
+    assert request.url.params['page']=='1' and request.url.params['page_size']=='1'
+    assert 'disposable-fixture-token' not in json.dumps(result)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_original_account_and_read_control_keeps_legacy_field_mask(scaling_wire):
+    wire=scaling_wire
+    before=await _scaling_records(wire.db)
+    account,token,epoch=await management._account(wire.db,'owner','70001')
+    assert token=='disposable-fixture-token' and epoch=='epoch-1' and account['currency']=='SAR'
+    provider=wire.factory(token)
+    try:
+        result=await provider.read('70001','1111','smart_plus')
+    finally:
+        await provider.close()
+    assert result['flow']=='smart_plus' and result['budget']=='100.00'
+    assert 'scale_budget_setting' not in result and 'scale_budget_setting' not in management.SMART_FIELDS
+    assert json.loads(wire.requests[0].url.params['fields'])==list(management.COMMON_FIELDS+management.SMART_FIELDS)
+    assert len(wire.requests)==1 and provider.client.is_closed
+    assert await _scaling_records(wire.db)==before
+
+
+def _assert_scaling_unknown(result):
+    _assert_scaling_non_authorizing(result)
+    assert result['status']=='unknown'
+    assert all(result[key] is None for key in ('raw','raw_type','raw_digest','observed_at','field_present','api_version'))
+    assert not any(secret in json.dumps(result) for secret in (
+        'disposable-fixture-token','access_token_ciphertext','synthetic-private-provider-data'))
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('value,kind',[
+    (None,'null'),(False,'boolean'),(True,'boolean'),(0,'number'),(1.25,'number'),('0','string'),('', 'string'),
+    ([], 'array'),({},'object'),({'unqualified':{'opaque':[None,False,0]}},'object'),
+])
+async def test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning(scaling_wire,value,kind):
+    wire=scaling_wire
+    wire.raw=value
+    wire.state.row['private_payload']='synthetic-private-provider-data'
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    assert result['status']=='observed' and result['raw']==value and result['raw_type']==kind
+    assert result['field_present'] is True and len(result['raw_digest'])==64
+    _assert_scaling_non_authorizing(result)
+    assert 'synthetic-private-provider-data' not in json.dumps(result)
+    assert len(wire.requests)==1 and await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('alias',['budget_auto_adjust_strateg','budget_auto_adjust_strategy'])
+async def test_scaling_absent_field_does_not_use_legacy_or_changelog_alias(scaling_wire,alias):
+    wire=scaling_wire
+    wire.present=False
+    wire.state.row[alias]='SCALE_BUDGET'
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert len(wire.requests)==1 and await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',[
+    'owner_missing','owner_disabled','owner_inactive','owner_staff','owner_duplicate',
+    'connection_missing','connection_disconnected','connection_manual','connection_reauth','connection_duplicate',
+    'account_foreign','account_disconnected','account_manual','account_duplicate','account_alias_mismatch','account_numeric',
+    'credential_missing','credential_duplicate','advertiser_removed','advertiser_scalar','advertiser_duplicate',
+    'credential_invalid','oauth_unconfigured','unsupported_api',
+])
+async def test_scaling_native_source_must_bind_one_active_owner_and_account(scaling_wire,monkeypatch,case):
+    wire=scaling_wire
+    db=wire.db
+    binding={'user_id':'owner','provider':'tiktok_ads'}
+    account=db.mezan_integration_accounts_v2
+    connection=db.mezan_integrations_v2
+    credentials=db[management.TIKTOK_CREDENTIALS_COLLECTION]
+    if case=='owner_missing':
+        await db.users.delete_one({'id':'owner'})
+    elif case=='owner_duplicate':
+        row=await db.users.find_one({'id':'owner'})
+        row.pop('_id')
+        await db.users.insert_one(row)
+    elif case.startswith('owner_'):
+        changes={'owner_disabled':{'disabled':True},'owner_inactive':{'is_active':False},'owner_staff':{'role':'staff'}}[case]
+        await db.users.update_one({'id':'owner'},{'$set':changes})
+    elif case=='connection_missing':
+        await connection.delete_one(binding)
+    elif case=='connection_duplicate':
+        row=await connection.find_one(binding)
+        row.pop('_id')
+        await connection.insert_one(row)
+    elif case.startswith('connection_'):
+        changes={'connection_disconnected':{'connection_status':'not_connected'},'connection_manual':{'connection_provenance':'manual'},
+                 'connection_reauth':{'needs_reauth':True}}[case]
+        await connection.update_one(binding,{'$set':changes})
+    elif case=='account_foreign':
+        await account.update_one(binding,{'$set':{'user_id':'foreign-owner'}})
+    elif case=='account_duplicate':
+        row=await account.find_one(binding)
+        row.pop('_id')
+        await account.insert_one(row)
+    elif case.startswith('account_'):
+        changes={'account_disconnected':{'connection_status':'not_connected'},'account_manual':{'connection_provenance':'manual'},
+                 'account_alias_mismatch':{'external_account_id':'70002'},'account_numeric':{'ad_account_id':70001}}[case]
+        await account.update_one(binding,{'$set':changes})
+    elif case=='credential_missing':
+        await credentials.delete_one(binding)
+    elif case=='credential_duplicate':
+        row=await credentials.find_one(binding)
+        row.pop('_id')
+        await credentials.insert_one(row)
+    elif case.startswith('advertiser_'):
+        values={'advertiser_removed':[],'advertiser_scalar':'70001','advertiser_duplicate':['70001','70001']}[case]
+        await credentials.update_one(binding,{'$set':{'advertiser_ids':values}})
+    elif case=='credential_invalid':
+        await credentials.update_one(binding,{'$set':{'access_token_ciphertext':b'not-valid-encrypted-credential'}})
+    elif case=='oauth_unconfigured':
+        monkeypatch.delenv('TIKTOK_MARKETING_APP_SECRET')
+    elif case=='unsupported_api':
+        monkeypatch.setattr(management,'API_BASE','https://business-api.tiktok.com/open_api/v2.0')
+    before=await _scaling_records(db)
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert wire.requests==[] and await _scaling_records(db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',[
+    'owner_disabled','account_disconnected','connection_revoked','permission_epoch','account_replaced',
+    'account_selection_changed','credential_rotated','credential_epoch_changed','credential_scope_changed','advertiser_removed','api_changed',
+])
+async def test_scaling_rechecks_actual_binding_after_read_not_only_updated_at(scaling_wire,monkeypatch,case):
+    wire=scaling_wire
+    db=wire.db
+    binding={'user_id':'owner','provider':'tiktok_ads'}
+    guard=await db.synthetic_financial_guard.find_one()
+    async def change(number):
+        assert number==1
+        if case=='owner_disabled':
+            await db.users.update_one({'id':'owner'},{'$set':{'disabled':True}})
+        elif case=='account_disconnected':
+            await db.mezan_integration_accounts_v2.update_one(binding,{'$set':{'connection_status':'not_connected'}})
+        elif case=='connection_revoked':
+            await db.mezan_integrations_v2.update_one(binding,{'$set':{'connection_status':'not_connected'}})
+        elif case=='permission_epoch':
+            await db.mezan_integrations_v2.update_one(binding,{'$set':{'permission_observation_id':'new-observation'}})
+        elif case=='account_replaced':
+            row=await db.mezan_integration_accounts_v2.find_one(binding)
+            await db.mezan_integration_accounts_v2.delete_one({'_id':row.pop('_id')})
+            await db.mezan_integration_accounts_v2.insert_one(row)
+        elif case=='account_selection_changed':
+            await db.mezan_integration_accounts_v2.update_one(binding,{'$set':{'mezan_selected':False}})
+        elif case=='api_changed':
+            monkeypatch.setattr(management,'API_BASE','https://business-api.tiktok.com/open_api/v2.0')
+        else:
+            changes={'credential_rotated':{'access_token_ciphertext':encrypt_tiktok_token('different-synthetic-token')},
+                'credential_epoch_changed':{'updated_at':'epoch-2'},'credential_scope_changed':{'scope':['different-scope']},
+                'advertiser_removed':{'advertiser_ids':[]}}[case]
+            await db[management.TIKTOK_CREDENTIALS_COLLECTION].update_one(binding,{'$set':changes})
+    wire.action=change
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert len(wire.requests)==1 and all(provider.client.is_closed for provider in wire.providers)
+    assert await db.synthetic_financial_guard.find_one()==guard
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('code',[False,0.0,True,1,None,'00',[],{}])
+async def test_scaling_strict_response_requires_exact_native_zero_code(scaling_wire,code):
+    wire=scaling_wire
+    wire.code=code
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert len(wire.requests)==1 and await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('code',[False,0.0])
+async def test_scaling_default_request_preserves_original_acknowledgement_compatibility(scaling_wire,code):
+    wire=scaling_wire
+    wire.code=code
+    before=await _scaling_records(wire.db)
+    _,token,_=await management._account(wire.db,'owner','70001')
+    provider=wire.factory(token)
+    try:
+        result=await provider._request('GET','/smart_plus/campaign/get/',params={
+            'advertiser_id':'70001','filtering':json.dumps({'campaign_ids':['1111']}),'page':1,'page_size':1})
+    finally:
+        await provider.close()
+    assert result['list'][0]['campaign_id']=='1111'
+    assert len(wire.requests)==1 and provider.client.is_closed
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_string_zero_acknowledgement_is_native_success_without_coercion(scaling_wire):
+    wire=scaling_wire
+    wire.code='0'
+    result=await wire.observe()
+    assert result['status']=='observed'
+    _assert_scaling_non_authorizing(result)
+    assert len(wire.requests)==1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',[
+    'foreign_advertiser','foreign_campaign','numeric_advertiser','numeric_campaign','duplicate_rows','empty_rows',
+    'page_missing','page_boolean','total_number_bool','total_number_float','total_number_missing','total_page_bool',
+    'total_page_two','page_two','page_size_bool',
+])
+async def test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed(scaling_wire,case):
+    wire=scaling_wire
+    row=dict(wire.state.row,scale_budget_setting=wire.raw)
+    wire.rows=[row]
+    if case in ('foreign_advertiser','foreign_campaign','numeric_advertiser','numeric_campaign'):
+        key='advertiser_id' if 'advertiser' in case else 'campaign_id'
+        row[key]=70001 if case=='numeric_advertiser' else 1111 if case=='numeric_campaign' else '9999'
+    elif case=='duplicate_rows':
+        wire.rows=[row,row]
+    elif case=='empty_rows':
+        wire.rows=[]
+        wire.page={'total_number':0,'total_page':0}
+    elif case=='page_missing':
+        wire.page=None
+    elif case=='page_boolean':
+        wire.page=False
+    elif case=='total_number_missing':
+        wire.page.pop('total_number')
+    else:
+        key,value={'total_number_bool':('total_number',True),'total_number_float':('total_number',1.0),
+            'total_page_bool':('total_page',True),'total_page_two':('total_page',2),
+            'page_two':('page',2),'page_size_bool':('page_size',True)}[case]
+        wire.page[key]=value
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert len(wire.requests)==1 and await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('race_at',[1,2])
+@pytest.mark.parametrize('changed',['ciphertext','epoch','account_currency'])
+async def test_scaling_actual_native_account_result_matches_fingerprinted_source(scaling_wire,race_at,changed):
+    wire=scaling_wire
+    db=wire.db
+    collection='mezan_integration_accounts_v2' if changed=='account_currency' else management.TIKTOK_CREDENTIALS_COLLECTION
+    native=db[collection]
+    binding={'user_id':'owner','provider':'tiktok_ads'}
+    field={'ciphertext':'access_token_ciphertext','epoch':'updated_at','account_currency':'currency'}[changed]
+    source=await native.find_one(binding)
+    replacement={'ciphertext':encrypt_tiktok_token('different-synthetic-token'),'epoch':'different-epoch','account_currency':'USD'}[changed]
+    calls=[]
+    class ReadBoundary:
+        def __getattr__(self,name):
+            return getattr(native,name)
+        async def find_one(self,*args,**kwargs):
+            calls.append(True)
+            if len(calls)!=race_at:
+                return await native.find_one(*args,**kwargs)
+            # Change the real source only while the original _account helper
+            # reads it, then restore it before the fingerprint recheck.
+            await native.update_one(binding,{'$set':{field:replacement}})
+            try:
+                return await native.find_one(*args,**kwargs)
+            finally:
+                await native.update_one(binding,{'$set':{field:source[field]}})
+    class DatabaseBoundary:
+        def __getitem__(self,name):
+            return ReadBoundary() if name==collection else db[name]
+        def __getattr__(self,name):
+            return self[name]
+    before=await _scaling_records(db)
+    result=await management.read_tiktok_smart_scaling_raw_observation(
+        DatabaseBoundary(),'owner','70001','1111',provider_factory=wire.factory)
+    _assert_scaling_unknown(result)
+    assert result['reason']=='credential_changed' and len(calls)==race_at
+    assert len(wire.requests)==race_at-1 and all(provider.client.is_closed for provider in wire.providers)
+    assert await _scaling_records(db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_native_factory_cannot_change_the_authorized_token(scaling_wire):
+    wire=scaling_wire
+    def different_factory(token):
+        return wire.factory('different-synthetic-token')
+    before=await _scaling_records(wire.db)
+    result=await management.read_tiktok_smart_scaling_raw_observation(
+        wire.db,'owner','70001','1111',provider_factory=different_factory)
+    _assert_scaling_unknown(result)
+    assert wire.requests==[] and all(provider.client.is_closed for provider in wire.providers)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',['oversized_lying_header','exact_byte_limit','lying_large_header','forbidden','redirect','invalid_json','nan_code'])
+async def test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry(scaling_wire,case):
+    wire=scaling_wire
+    body={'code':0,'data':{'list':[dict(wire.state.row,scale_budget_setting=wire.raw)],'page_info':wire.page},'unused':''}
+    base=json.dumps(body,separators=(',',':')).encode()
+    if case in ('oversized_lying_header','exact_byte_limit'):
+        target=131072+(1 if case=='oversized_lying_header' else 0)
+        body['unused']='x'*(target-len(base))
+        wire.packet=json.dumps(body,separators=(',',':')).encode()
+        assert len(wire.packet)==target
+        wire.headers={'Content-Length':'1'}
+    elif case=='lying_large_header':
+        wire.packet=base
+        wire.headers={'Content-Length':str(131072*10)}
+    elif case=='forbidden':
+        wire.status=403
+    elif case=='redirect':
+        wire.status=302
+        wire.headers={'Location':'https://foreign.invalid/not-followed'}
+    elif case=='invalid_json':
+        wire.packet=b'{synthetic-private-provider-data'
+    else:
+        body['code']=float('nan')
+        wire.packet=json.dumps(body,allow_nan=True).encode()
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    if case in ('exact_byte_limit','lying_large_header'):
+        assert result['status']=='observed'
+        _assert_scaling_non_authorizing(result)
+    else:
+        _assert_scaling_unknown(result)
+    assert len(wire.requests)==1 and all(stream.closed for stream in wire.streams)
+    assert all(provider.client.is_closed for provider in wire.providers)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',['deep','nodes','array_items','object_keys','long_string','long_key','control_string','empty_key','aggregate_bytes','nonfinite'])
+async def test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims(scaling_wire,case):
+    wire=scaling_wire
+    if case=='deep':
+        wire.raw=[[[[[[None]]]]]]
+    elif case=='nodes':
+        wire.raw=[[0]*32 for _ in range(4)]
+    elif case=='array_items':
+        wire.raw=[0]*33
+    elif case=='object_keys':
+        wire.raw={str(index):None for index in range(33)}
+    elif case=='long_string':
+        wire.raw='x'*1025
+    elif case=='long_key':
+        wire.raw={'x'*65:None}
+    elif case=='control_string':
+        wire.raw='x\ny'
+    elif case=='empty_key':
+        wire.raw={'':None}
+    elif case=='aggregate_bytes':
+        wire.raw={str(index):'x'*1024 for index in range(5)}
+    else:
+        body={'code':0,'data':{'list':[dict(wire.state.row,scale_budget_setting=float('nan'))],'page_info':wire.page}}
+        wire.packet=json.dumps(body,allow_nan=True).encode()
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert len(wire.requests)==1 and await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('deadline',['expired','bool','nan','infinite','huge_int'])
+async def test_scaling_invalid_or_expired_deadline_never_starts_provider_read(scaling_wire,deadline):
+    wire=scaling_wire
+    value={'expired':asyncio.get_running_loop().time()-1,'bool':True,'nan':float('nan'),
+           'infinite':float('inf'),'huge_int':10**1000}[deadline]
+    before=await _scaling_records(wire.db)
+    result=await wire.observe(deadline=value)
+    _assert_scaling_unknown(result)
+    assert wire.requests==[] and await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('clock',['naive','future','stale'])
+async def test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock(scaling_wire,monkeypatch,clock):
+    from datetime import datetime,timezone
+    value={'naive':datetime.now(),'future':datetime.now(timezone.utc)+timedelta(hours=1),
+           'stale':datetime(2020,1,1,tzinfo=timezone.utc)}[clock]
+    monkeypatch.setattr(management,'_now',lambda:value)
+    wire=scaling_wire
+    before=await _scaling_records(wire.db)
+    result=await wire.observe()
+    _assert_scaling_unknown(result)
+    assert result['reason']=='invalid_observation_clock' and wire.requests==[]
+    assert all(provider.client.is_closed for provider in wire.providers)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_caller_deadline_includes_native_http_and_closes_provider(scaling_wire):
+    wire=scaling_wire
+    wire.block=True
+    before=await _scaling_records(wire.db)
+    task=asyncio.create_task(wire.observe(deadline=asyncio.get_running_loop().time()+0.5))
+    await asyncio.wait_for(wire.entered.wait(),timeout=1)
+    result=await task
+    _assert_scaling_unknown(result)
+    assert result['reason']=='read_timeout' and len(wire.requests)==1
+    assert all(provider.client.is_closed for provider in wire.providers)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_long_caller_deadline_cannot_extend_native_fourteen_second_operation(scaling_wire):
+    wire=scaling_wire
+    wire.block=True
+    loop=asyncio.get_running_loop()
+    started=loop.time()
+    result=await wire.observe(deadline=started+120)
+    elapsed=loop.time()-started
+    _assert_scaling_unknown(result)
+    assert result['reason']=='read_timeout' and 10<elapsed<14.5
+    assert len(wire.requests)==1 and all(provider.client.is_closed for provider in wire.providers)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('stage',['http','stream'])
+async def test_scaling_external_cancellation_is_joined_and_closes_native_resources(scaling_wire,stage):
+    wire=scaling_wire
+    if stage=='http':
+        wire.block=True
+        entered=wire.entered
+    else:
+        wire.block_stream=True
+        wire.packet=json.dumps({'code':0,'data':{'list':[dict(wire.state.row,scale_budget_setting=wire.raw)],
+            'page_info':wire.page},'unused':'x'*9000}).encode()
+        entered=wire.stream_entered
+    before=await _scaling_records(wire.db)
+    task=asyncio.create_task(wire.observe())
+    await asyncio.wait_for(entered.wait(),timeout=1)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert task.done() and len(wire.requests)==1
+    assert all(provider.client.is_closed for provider in wire.providers)
+    assert all(stream.closed for stream in wire.streams)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case',['deadline','cancel'])
+async def test_scaling_global_budget_and_cancellation_include_native_close_join(scaling_wire,case):
+    wire=scaling_wire
+    entered=asyncio.Event()
+    joined=asyncio.Event()
+    class ClosingTransport(httpx.MockTransport):
+        async def aclose(self):
+            entered.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                joined.set()
+    def factory(token):
+        provider=management.TikTokCampaignProvider(token,transport=ClosingTransport(wire.handle))
+        wire.providers.append(provider)
+        return provider
+    before=await _scaling_records(wire.db)
+    start=asyncio.get_running_loop().time()
+    task=asyncio.create_task(management.read_tiktok_smart_scaling_raw_observation(
+        wire.db,'owner','70001','1111',provider_factory=factory,deadline=start+0.5 if case=='deadline' else None))
+    await asyncio.wait_for(entered.wait(),timeout=1)
+    if case=='cancel':
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    else:
+        result=await task
+        _assert_scaling_unknown(result)
+        assert result['reason']=='read_timeout' and asyncio.get_running_loop().time()-start<0.8
+    assert task.done() and joined.is_set()
+    assert len(wire.requests)==1 and all(provider.client.is_closed for provider in wire.providers)
+    assert await _scaling_records(wire.db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_global_budget_cancels_original_account_mongo_read(scaling_wire):
+    wire=scaling_wire
+    db=wire.db
+    native=db[management.TIKTOK_CREDENTIALS_COLLECTION]
+    entered=asyncio.Event()
+    joined=asyncio.Event()
+    class ReadBoundary:
+        def __getattr__(self,name):
+            return getattr(native,name)
+        async def find_one(self,*args,**kwargs):
+            entered.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                joined.set()
+    class DatabaseBoundary:
+        def __getitem__(self,name):
+            return ReadBoundary() if name==management.TIKTOK_CREDENTIALS_COLLECTION else db[name]
+        def __getattr__(self,name):
+            return self[name]
+    before=await _scaling_records(db)
+    result=await management.read_tiktok_smart_scaling_raw_observation(DatabaseBoundary(),'owner','70001','1111',
+        provider_factory=wire.factory,deadline=asyncio.get_running_loop().time()+0.5)
+    _assert_scaling_unknown(result)
+    assert entered.is_set() and joined.is_set() and wire.requests==[]
+    assert await _scaling_records(db)==before
+
+
+@pytest.mark.asyncio
+async def test_scaling_opaque_field_never_enters_original_create_body_or_confirmation(environment):
+    db,state=environment
+    state.row['scale_budget_setting']={'unknown_provider_object':True}
+    proposal=await prepare(db,state,payload('create'))
+    assert 'scale_budget_setting' not in json.dumps(proposal)
+    result=await execute(db,state,proposal)
+    assert result['status']=='completed' and result['verified'] is True
+    assert len(state.writes)==1
+    body=state.writes[0][1]
+    assert set(body)=={'advertiser_id','campaign_name','objective_type','operation_status','budget',
+                       'budget_mode','budget_optimize_on','sales_destination','request_id'}
+    assert body['operation_status']=='DISABLE' and 'scale_budget_setting' not in json.dumps(body)
+    with pytest.raises(ValidationError):
+        payload('clone')
