@@ -240,11 +240,12 @@ async def execute_claim(db, key, token, generation, *, builder=None, authorize=N
             if remaining > 0:
                 # Both optional publishers share one budget after publication;
                 # none of it extends the original child lifetime.
+                export_deadline = time.monotonic() + remaining
                 async with asyncio.timeout(remaining):
                     finance_published=await publish_capture(db,finance_capture)
                     if finance_published=='updated' and finance_capture is not None:
-                        from operational_order_charge_export import publish_capture as publish_order_charges
-                        await publish_order_charges(db,finance_capture.order_charges,principal=finance_capture.principal)
+                        from operational_finance_read_model import publish_native_charge_outcome
+                        await publish_native_charge_outcome(db, finance_capture, deadline=export_deadline)
         metrics["outcome"] = "ready"
         return True
     except DemandExpired:
