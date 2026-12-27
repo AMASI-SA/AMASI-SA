@@ -1,3 +1,9 @@
+## Source integration checkpoint — 2026-12-27
+
+This source combines the reviewed R2, R3, R4 and financial JSON/catalogue-capacity fixes on production inventory base `bfd79ec2e075a0bae1145deb75e97931dbfe372c`. Its branch is `codex/amasi-ai-management-next-source-20261227`. The native source-base and scope preflight passed for the preceding source-only checkpoint; the complete integrated state requires fresh local and original GitHub checks. No new release intent, production lease, publication, advertising activation or financial write is authorized by this document.
+
+Continuing progress and preserved failure/verification evidence live on [the coordination branch](https://github.com/AMASI-SA/AMASI-SA/tree/codex/mezan-ads-readonly-20261226/docs/operations/AMASI-AI-MANAGEMENT-20261226) and [issue2563](https://github.com/AMASI-SA/AMASI-SA/issues/2563). The previous source-pair notes below are historical evidence; their frozen frontend proof and base must not be used to publish over the newer inventory base.
+
 # إدارة أماسي بالذكاء الاصطناعي
 
 R2 current-lineage WIP: `codex/amasi-ai-management-r2-current-20261227` starts directly from official R1 production Git merge `8fc7e79a8c13e95d45b878a783f38c75696a30f6`. The initial transplant preserved10 source/document paths from old R2 `12aa386413a84e13431d86d94a47ab21e7a605ae`, without its intent history; only three profile/test branch literals and current-lineage metadata then changed. The final source diff has9 paths: seven code/test/CI paths and README/STATUS. The historical native200 result remains on the preserved old branch and the canonical continuation branch, outside this source candidate, so no extra scope permission is needed for an evidence document. Native scope51 passed with no failures/errors/skips; prior native200 evidence is reused only for unchanged sources. See STATUS.R2_current_clean_lineage.

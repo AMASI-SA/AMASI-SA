@@ -94,6 +94,7 @@ APPROVED_EXTRA_PATHS = frozenset({
     "backend/tests/test_mezan_ai_team_worker_hook.py",
     "backend/tests/test_mezan_mcp_ads_decision.py",
     "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+    "backend/tests/test_mezan_budget_catalogue_capacity.py",
     "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
     "backend/tests/test_mezan_mcp_order_cost_components.py",
     "backend/tests/test_mezan_mcp_ads_decision_marketing.py",

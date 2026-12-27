@@ -125,6 +125,7 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
         "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
         "backend/tests/test_native_ads_hourly_evidence.py",
         "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+        "backend/tests/test_mezan_budget_catalogue_capacity.py",
         "backend/tests/test_tiktok_scheduler_hourly.py",
         "scripts/run_review_v2_acceptance.py",
         ".github/workflows/mezan-mcp-gateway-tests.yml",
@@ -146,6 +147,7 @@ def test_explicit_reviewed_task_surfaces_are_accepted():
     "backend/tests/test_snapchat_native_budget_observations.py",
     "backend/tests/test_native_ads_hourly_evidence.py",
     "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+    "backend/tests/test_mezan_budget_catalogue_capacity.py",
 ])
 def test_reviewed_native_roundtrips_are_triggered_and_run_in_original_snapshot_job(path):
     text = (ROOT / ".github/workflows/amasi-ai-management.yml").read_text(encoding="utf-8")

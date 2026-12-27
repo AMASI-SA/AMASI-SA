@@ -26,6 +26,7 @@ on:
       - backend/tests/test_snapchat_native_budget_observations.py
       - backend/tests/test_native_ads_hourly_evidence.py
       - backend/tests/test_mezan_product_profitability_catalogue_json.py
+      - backend/tests/test_mezan_budget_catalogue_capacity.py
       - backend/tests/test_ai_management_routes.py
       - backend/tests/test_operational_finance_native_export.py
       - backend/tests/test_operational_order_charge_export.py
@@ -101,6 +102,7 @@ jobs:
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
           backend/tests/test_native_ads_hourly_evidence.py
           backend/tests/test_mezan_product_profitability_catalogue_json.py
+          backend/tests/test_mezan_budget_catalogue_capacity.py
           backend/tests/test_mezan_mcp_ads_inventory.py
           backend/tests/test_mezan_mcp_ads_platforms.py
           backend/tests/test_mezan_mcp_google_conversion_diagnostics.py

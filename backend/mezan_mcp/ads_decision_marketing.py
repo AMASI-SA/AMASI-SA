@@ -195,13 +195,23 @@ def _sum_optional(values):
 async def _budget_observations(db, owner, accounts, settings, now, scopes):
     """Return individual observed budgets; nested ceilings are never summed."""
     observations, missing = [], []
+
+    async def catalogue_rows(collection, query, platform, account_id):
+        cursor = db[collection].find({"user_id": owner, **(query or {})}, COLLECTION_PROJECTIONS[collection])
+        rows = await cursor.limit(501).to_list(length=501)
+        if len(rows) > 500:
+            missing.append({"platform": platform, "account_id": account_id,
+                "reason": "saved_budget_catalogue_capacity", "source": collection,
+                "source_limit": 500, "observed_rows": len(rows)})
+        return rows[:500]
+
     for (platform, aid), account in accounts.items():
         if not _permitted(platform, scopes):
             missing.append({"platform": platform, "account_id": aid, "reason": "scope_missing"})
             continue
         if platform == "snapchat":
-            rows = await _read(db, SNAP_ENTITIES, owner, {"ad_account_id": aid, "active": True,
-                "entity_type": {"$in": ["campaign", "ad_squad"]}}, limit=500)
+            rows = await catalogue_rows(SNAP_ENTITIES, {"ad_account_id": aid, "active": True,
+                "entity_type": {"$in": ["campaign", "ad_squad"]}}, platform, aid)
             candidates = []
             for row in rows:
                 raw = row.get("raw") or {}
@@ -223,9 +233,9 @@ async def _budget_observations(db, owner, accounts, settings, now, scopes):
                         value / Decimal(1000000) if value is not None else None, mode, row.get("status"),
                         raw.get("start_time"), raw.get("end_time"), _source_time(row)))
         elif platform == "meta":
-            rows = await _read(db, META_CAMPAIGNS, owner, {"ad_account_id": aid,
+            rows = await catalogue_rows(META_CAMPAIGNS, {"ad_account_id": aid,
                 "date": {"$gte": (now.astimezone(RIYADH).date() - timedelta(days=2)).isoformat(),
-                         "$lte": now.astimezone(RIYADH).date().isoformat()}}, limit=500)
+                         "$lte": now.astimezone(RIYADH).date().isoformat()}}, platform, aid)
             latest = {}
             for row in rows:
                 key = str(row.get("campaign_id") or "")
