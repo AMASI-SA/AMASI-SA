@@ -1,0 +1,66 @@
+{
+  "state": "PUSHED_SOURCE3A_WIP;NATIVE_GIT_PREFLIGHT_AND_SCOPE63PASS;VARIANT_READER_REPAIR_PENDING_BEFORE_FINAL_SOURCE_CI",
+  "source": {
+    "observed_utc": "2026-12-27T01:13:18.753100+00:00",
+    "state": "NEW_SOURCE_COMMITTED_NATIVE_PREFLIGHT_AND_FULL_CI_PENDING",
+    "source_A": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
+    "tree": "ddcdafe06fa2d10556fdd66539e6d1c323925865",
+    "sole_parent": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "branch": "codex/amasi-ai-management-current-source-20261227",
+    "paths": 24,
+    "source20_Git_blob_identity": true,
+    "production16_Git_blob_identity": true,
+    "original_scope_tests_passed": 63,
+    "scope_tests_failures_errors_skips": 0,
+    "scope_XML_sha256": "589364754c47a406c16bd9f4b3a6d10baf4302f5285c8a6fb93c68ae7f6ccf18",
+    "independent_replay_review_sha256": "ac448ea79b68e3fd8a24cc6a8592c093c2383a0feb4d1806993f8fb81562ad42",
+    "intent_changed": false,
+    "B_lease_merge_or_publish": false
+  },
+  "preflight": {
+    "observed_utc": "2026-12-27T01:14:00.669793+00:00",
+    "state": "INTERIM_GIT_SOURCE_PREFLIGHT_PASS_NOT_A_RELEASE_CANDIDATE",
+    "base_J": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "head": "3a267c58f63242f3e9d6bc8159533c62d2d5a9d3",
+    "native_candidate_source_base": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "source_intent_unchanged_base_J": true,
+    "actual_NUL_changed_paths": 24,
+    "actual_NUL_sha256": "16722dafc770befd9c447c95e05c00817b2c4134493fcf9e5a6b85efaabc5dba",
+    "native_legacy_paths": 146,
+    "native_task_extra_paths": 23,
+    "native_scope_CLI": {
+      "ok": true,
+      "profile": "amasi-ai-management-20261226",
+      "validated_paths": 23
+    },
+    "metadata_proof": "Local preflight supplied exact reviewed metadata; actual GitHub PR event proof not claimed before PR creation",
+    "budget_fix_included": true,
+    "new_B_lease_or_publication": false,
+    "Windows_POSIX_mode_validation_or_override": false
+  },
+  "pushed": true,
+  "PR": null,
+  "old_source05_candidate_superseded_for_new_base": true,
+  "independent_review": {
+    "report_sha256": "ac448ea79b68e3fd8a24cc6a8592c093c2383a0feb4d1806993f8fb81562ad42",
+    "manifest_sha256": "5dd22ff092a8ddf5c1722e1ac1c6ad773659adfd02b0cadb8bd0081ea97c7d49",
+    "source20_Git_contents_equal_A05": true,
+    "current_production16_preserved": true,
+    "previous_inventory15_preserved_at_latest_appropriate_versions": true
+  },
+  "new_diagnosis": {
+    "scope": "AMS10011 selected variant read returns empty, while base returns unknown row; no stock zero or successful full9 acceptance",
+    "catalogue": "Current native query requires exact string variants.id; public product read emits numeric IDs, actual top-level versus fallback storage shape remains unproven",
+    "separate_local_fallback": "Unknown generic physical fallback is excluded by a selected variant filter",
+    "diagnostic_manifest_sha256": "c9779b8f4b20c2f9086cf13577e5a45f0970cc5defb57286499c651482a353f5",
+    "repair_owner": "accounting_map",
+    "repair_branch": "codex/amasi-ai-inventory-variant-read-20261227",
+    "repair_scope": [
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ads_decision_reports.py",
+      "backend/tests/test_mezan_mcp_ads_inventory.py"
+    ],
+    "repair_state": "Authorized isolated component in progress; RED/GREEN and independent review required; no live data mutation"
+  },
+  "no_new_B_lease_production_merge_or_publication": true
+}

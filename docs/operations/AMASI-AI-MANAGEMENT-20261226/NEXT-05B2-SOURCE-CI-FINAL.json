@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-12-27T01:09:11.005868+00:00",
+  "state": "ALL_SOURCE05_ORIGINAL_CHECKS_COMPLETED;HISTORICAL_BASEBFD_ONLY;NO_B_PUBLICATION_ACCEPTANCE",
+  "source_A": "05b2b384afe1040b6a520e938b1fd704b613c55c",
+  "tree": "7d64f70e0b61e5541831c0c4dc12f8984fd40147",
+  "base_J": "bfd79ec2e075a0bae1145deb75e97931dbfe372c",
+  "PR": 2581,
+  "original_checks": {
+    "skipped": 5,
+    "success": 36
+  },
+  "checks_total": 41,
+  "API_sha256": "7c108016c7f8478aa3717f29aa7528b5c148f7bac32dccbd431aa0d135ae5d2d",
+  "reports": {
+    "accounting_map": {
+      "report_sha256": "7b05f6c5b6884af895b614e2bc359350d2020de77b244c4f45b97953299dad62",
+      "manifest_name": "MANIFEST.json",
+      "manifest_sha256": "1da0e700729662315527230638995f8abd7cd2127816d3e94eab092cdccffee4"
+    },
+    "release_checks": {
+      "report_sha256": "fe9396016c56bbc60d411e2578133645597b3472881e6a4df1b6faf6b55b8333",
+      "manifest_name": "MANIFEST.json",
+      "manifest_sha256": "2cdd060064c446091090df8cb25e98ecc0543574eeff00038936485a9a67c7c5"
+    },
+    "shared_memory": {
+      "report_sha256": "fbb68285f007beb358ccbfc66d78b3d2d6470007eca91333c56f2f976a9c36f1",
+      "manifest_name": "SHA256SUMS.txt",
+      "manifest_sha256": "943b838c6b4d4e77a6f085ed0aa25ef0ad6dc50d18b468c19bbb7bd83239c8e6"
+    }
+  },
+  "original_conditional_skip_ids": [
+    160882427116,
+    160882426761,
+    160883301673,
+    160883302248,
+    160882347885
+  ],
+  "production_advanced_to": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+  "production_PR": 2577,
+  "candidate_06710ae7_status": "Superseded for future publication; exact immutable historical SourceA/J artifact retained",
+  "new_current_source_branch": "codex/amasi-ai-management-current-source-20261227",
+  "no_B_lease_merge_publish_rerun_or_waiver": true
+}

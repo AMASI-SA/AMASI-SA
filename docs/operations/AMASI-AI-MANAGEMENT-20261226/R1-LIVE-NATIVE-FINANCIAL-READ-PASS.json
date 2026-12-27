@@ -1,0 +1,340 @@
+{
+  "scope": "Actual authenticated read-only live native report, finance pagination and inventory reads. Metadata only; no financial/customer rows.",
+  "financial_status": {
+    "source_revision": 18825,
+    "snapshot_revision": 18825,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "updated_at": "2026-12-27T01:00:26.052000+00:00",
+    "source_as_of": "2026-12-26T23:34:46.153997+00:00",
+    "data_complete": false,
+    "source_issue_count": 19208,
+    "release": {
+      "source_git_sha": "449d3bff782540842c4c7fc8412384c4db47021e",
+      "release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-27T00:07:37.469575+00:00"
+    },
+    "snapshot_release_id": "rg5-68b5dc3b77ad0abe989af026c78ac59964bcee46140a5408ca9c1af4b82ad895",
+    "last_error_code": null,
+    "capacity_failure": null
+  },
+  "parties_all97": {
+    "read_only": true,
+    "source_revision": 18825,
+    "pages": [
+      {
+        "offset": 0,
+        "records_returned": 50,
+        "total_records": 97,
+        "next_offset": 50,
+        "source_revision": 18825,
+        "snapshot_revision": 18825,
+        "snapshot_content_sha256": "46116afdbfcc37e05d78e22297e4cdb3207d5708ae183c8b2674b2f8b45527ac",
+        "data_complete": false
+      },
+      {
+        "offset": 50,
+        "records_returned": 47,
+        "total_records": 97,
+        "next_offset": null,
+        "source_revision": 18825,
+        "snapshot_revision": 18825,
+        "snapshot_content_sha256": "46116afdbfcc37e05d78e22297e4cdb3207d5708ae183c8b2674b2f8b45527ac",
+        "data_complete": false
+      }
+    ],
+    "records_read": 97,
+    "snapshot_content_sha256": "46116afdbfcc37e05d78e22297e4cdb3207d5708ae183c8b2674b2f8b45527ac",
+    "transport_pagination_complete": true,
+    "financial_coverage_complete": false,
+    "customer_or_financial_rows_recorded_in_Git": false
+  },
+  "currency_pages": [
+    {
+      "offset": 0,
+      "total_records": 4,
+      "records_returned": 2,
+      "next_offset": 2,
+      "snapshot_content_sha256": "46116afdbfcc37e05d78e22297e4cdb3207d5708ae183c8b2674b2f8b45527ac",
+      "data_complete": false
+    },
+    {
+      "offset": 2,
+      "total_records": 4,
+      "records_returned": 2,
+      "next_offset": null,
+      "snapshot_content_sha256": "46116afdbfcc37e05d78e22297e4cdb3207d5708ae183c8b2674b2f8b45527ac",
+      "data_complete": false
+    }
+  ],
+  "inventory9": [
+    {
+      "sku": "AMS10998",
+      "read_only": true,
+      "complete": false,
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "items": [
+        {
+          "sku": "AMS10998",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 351409,
+        "rows": 292,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS13367",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS13367",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 220456,
+        "rows": 168,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS13324",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS13324",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 539834,
+        "rows": 389,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS11911",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS11911",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 30730,
+        "rows": 26,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS11509",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS11509",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 773585,
+        "rows": 478,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS13326",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS13326",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 979546,
+        "rows": 823,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS13368",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS13368",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 13281,
+        "rows": 22,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "201",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "201",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven",
+            "supplier_capacity_or_lead_time_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 9925,
+        "rows": 20,
+        "maximum_bytes": 16777216
+      }
+    },
+    {
+      "sku": "AMS10011",
+      "isError": false,
+      "read_only": true,
+      "complete": false,
+      "source_consistency": "native_mongo_read_only_snapshot;inventory_separate_generation_fence",
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "next_offset": null,
+      "items": [
+        {
+          "sku": "AMS10011",
+          "variant_id": null,
+          "physical_inventory_complete": false,
+          "supplier_capacity_confirmed": false,
+          "complete": false,
+          "missing_data": [
+            "physical_inventory_coverage_unproven"
+          ]
+        }
+      ],
+      "read_budget": {
+        "bytes": 5232,
+        "rows": 13,
+        "maximum_bytes": 16777216
+      }
+    }
+  ],
+  "replacement_variant_reads": [
+    {
+      "color": "gold",
+      "isError": false,
+      "read_only": true,
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "complete": false,
+      "items": []
+    },
+    {
+      "color": "silver",
+      "isError": false,
+      "read_only": true,
+      "generation": "9db5eee4b53243e887987bf9ff1be7a6",
+      "complete": false,
+      "items": []
+    }
+  ],
+  "native_report_UI": {
+    "ready": true,
+    "title": "الصورة المالية الحالية",
+    "coverage_warning": true,
+    "read_button": "إعادة قراءة التقرير",
+    "legacy_POST_refresh": false
+  },
+  "native_report_generation_and_export_basis": "Pending separate original-authorized metadata sample and natural generation renewal",
+  "full_financial_or_9product_acceptance": false,
+  "financial_advertising_stock_or_provider_writes": false
+}
