@@ -1,0 +1,22 @@
+{
+  "authorized_by": "root explicit task direction after reading DESIGN-VIEW-FINANCIAL-TEAM-01.json",
+  "approved_input_design_SHA256": "a9188552fd54ad0527da11e28bfdce2923a9858e69b6ed80575fd04b4e13e2cd",
+  "original_design_path": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_CAPACITY_20261228\\r11_port_after_guard\\DESIGN-VIEW-FINANCIAL-TEAM-01.json",
+  "decision": "Implement optional view=financial_and_team; full/default path/readorder/response/counters unchanged; original fullweeklyRED retained.",
+  "required_modifications": [
+    "Unrequested detail lists/items are null, not []; requested=false/status=not_requested,total_entities=null.",
+    "not_requested belongs in section_availability, never financial source_gaps.",
+    "Use authority_granted_by_this_view=false; saved advertising authority may independently be active.",
+    "Detail tool arguments use exact resolved dates and valid destination schema, never view or narrower campaign/platform selectors.",
+    "Same snapshot/sharedbudgets, unchanged financial historicalcost/charges, comparison, finalowner/release/response gates; no probes or exception salvage.",
+    "Real public/native RED/GREEN, boundaries/owner/PII/noDB-providerwrites; source17clean exactbase beforepush."
+  ],
+  "source_base": "0f96532899a66bd3a72dadb55f3de1c395e2bf02",
+  "source_tree": "da89da89240da72a55f0213219065179944444ce",
+  "source_parent": "a373cd90900d804b16808aeb08518ad7617d712c",
+  "branch": "codex/amasi-executive-financial-view-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-executive-financial-view-20261228\\AMASI-SA",
+  "implementation_authorized": true,
+  "merge_publish_intent_lease_production_authorized": false,
+  "recorded_utc": "2026-12-27T21:52:24.498614+00:00"
+}

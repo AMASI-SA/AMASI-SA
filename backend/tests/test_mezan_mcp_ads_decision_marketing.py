@@ -393,3 +393,263 @@ async def test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_save
     finally:
         await client.drop_database(name)
         client.close()
+
+
+
+def snap_period_facts(*, days=7, entities=30, level="campaign", start=START, account_id="a"):
+    """Synthetic exact-hour source facts, with an independently known row count."""
+    entity_type = {"campaign": "campaign", "group": "ad_squad", "ad": "ad"}[level]
+    return [{"user_id": "owner", "provider": "snapchat_ads", "ad_account_id": account_id,
+             "entity_type": entity_type, "external_id": f"synthetic-{level}-{entity}",
+             "campaign_id": f"synthetic-campaign-{entity}" if level == "campaign" else "synthetic-parent",
+             "ad_squad_id": f"synthetic-group-{entity}" if level == "group" else "synthetic-group" if level == "ad" else None,
+             "ad_id": f"synthetic-ad-{entity}" if level == "ad" else None,
+             "hour_start_utc": start + timedelta(hours=hour),
+             "action_report_time": "conversion", "attribution_key": SNAP_ATTRIBUTION_KEY,
+             "currency": "SAR", "spend_native": 1, "impressions": 2, "swipes": 1,
+             "purchases": 0, "purchase_value_native": 0, "coverage": {"status": "complete"},
+             "updated_at": start + timedelta(days=days, hours=1)}
+            for hour in range(days * 24) for entity in range(entities)]
+
+
+def snap_period(*, days=7, start=START):
+    end = start + timedelta(days=days)
+    return {"start": start, "end": end, "now": end + timedelta(hours=1),
+            "from_date": start.astimezone(timezone(timedelta(hours=3))).date().isoformat(),
+            "to_date": (end - timedelta(microseconds=1)).astimezone(timezone(timedelta(hours=3))).date().isoformat()}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("level", ["campaign", "group", "ad"])
+async def test_snapchat_weekly_entity_read_preserves_all_daily_facts(level):
+    rows = snap_period_facts(level=level)
+    assert len(rows) == 5040  # 30 entities * 24 hours * 7 days, 720 per day.
+    original = deepcopy(rows)
+    db = DB(mezan_integration_accounts_v2=[account("snapchat_ads")],
+            mezan_snapchat_hourly_facts_v2=rows)
+    result = await campaign_profitability(db, "owner", snap_period(), [],
+        arguments={"platform": "snapchat", "level": level, "limit": 2}, scopes=SCOPES)
+    assert result["total_entities"] == 30
+    assert len(result["items"]) == 2 and result["next_offset"] == 2
+    assert all(row["spend_sar"] == 168 and row["platform_attribution"]["complete"] for row in result["items"])
+    assert all(row["eligible_to_scale"] is False for row in result["items"])
+    assert result["unknown_is_zero"] is False
+    reads = [query for name, query, _ in db.reads if name == "mezan_snapchat_hourly_facts_v2"]
+    assert len(reads) == 7
+    for day, query in enumerate(reads):
+        assert query["hour_start_utc"] == {"$gte": START + timedelta(days=day), "$lt": START + timedelta(days=day + 1)}
+        assert query["user_id"] == "owner" and query["ad_account_id"] == "a"
+        assert query["entity_type"] == {"campaign": "campaign", "group": "ad_squad", "ad": "ad"}[level]
+        assert query["action_report_time"] == "conversion" and query["attribution_key"] == SNAP_ATTRIBUTION_KEY
+    assert db.rows["mezan_snapchat_hourly_facts_v2"] == original
+
+
+@pytest.mark.asyncio
+async def test_snapchat_daily_limit_still_fails_closed_without_truncation():
+    from mezan_mcp.ads_decision_marketing import _performance
+    rows = snap_period_facts(days=1, entities=1)
+    rows = [{**rows[0], "campaign_id": f"synthetic-{index}"} for index in range(5001)]
+    db = DB(mezan_snapchat_hourly_facts_v2=rows)
+    with pytest.raises(ValueError, match="^ads_decision_source_scope_too_large$"):
+        await _performance(db, "owner", snap_period(), {("snapchat", "a"): account("snapchat_ads")}, {}, "campaign", {}, SCOPES)
+
+
+@pytest.mark.asyncio
+async def test_snapchat_exact_daily_capacity_preserves_next_window_row():
+    from mezan_mcp.ads_decision_marketing import _performance
+    first = snap_period_facts(days=1, entities=1)[0]
+    rows = [{**first, "campaign_id": f"synthetic-{index}"} for index in range(5000)]
+    rows.append({**first, "campaign_id": "synthetic-next-day", "hour_start_utc": START + timedelta(days=1)})
+    db = DB(mezan_snapchat_hourly_facts_v2=rows)
+    result = await _performance(db, "owner", snap_period(days=2), {("snapchat", "a"): account("snapchat_ads")}, {}, "campaign", {}, SCOPES)
+    assert sum(map(len, result.values())) == 5001
+    assert ("snapchat", "a", "synthetic-next-day", "", "") in result
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("cutoff", [timedelta(hours=24), timedelta(hours=31, minutes=30), timedelta(hours=48)])
+async def test_snapchat_windows_are_half_open_and_stop_at_now_or_end(cutoff):
+    from mezan_mcp.ads_decision_marketing import _performance
+    point = snap_period_facts(days=1, entities=1)[0]
+    instants = [START - timedelta(microseconds=1), START, START + timedelta(days=1),
+                START + cutoff, START + timedelta(days=2)]
+    rows = [{**point, "hour_start_utc": instant} for instant in sorted(set(instants))]
+    period = {**snap_period(days=2), "now": START + cutoff}
+    db = DB(mezan_snapchat_hourly_facts_v2=rows)
+    result = await _performance(db, "owner", period, {("snapchat", "a"): account("snapchat_ads")}, {}, "campaign", {}, SCOPES)
+    actual = [r["hour_start_utc"] for group in result.values() for r in group]
+    assert actual == [t for t in sorted(set(instants)) if START <= t < START + cutoff]
+    reads = [q["hour_start_utc"] for name, q, _ in db.reads]
+    assert reads[0]["$gte"] == START and reads[-1]["$lt"] == START + cutoff
+    assert all(timedelta(0) < q["$lt"] - q["$gte"] <= timedelta(days=1) for q in reads)
+    assert all(left["$lt"] == right["$gte"] for left, right in zip(reads, reads[1:]))
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("level,filters", [
+    ("campaign", {"campaign_id": "synthetic-campaign-1"}),
+    ("group", {"campaign_id": "synthetic-parent", "group_id": "synthetic-group-1"}),
+    ("ad", {"campaign_id": "synthetic-parent", "group_id": "synthetic-group", "ad_id": "synthetic-ad-1"}),
+])
+async def test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution(level, filters):
+    from mezan_mcp.ads_decision_marketing import _performance
+    rows = snap_period_facts(days=2, entities=2, level=level)
+    rows += [{**r, "user_id": "another-owner"} for r in rows]
+    rows += [{**r, "ad_account_id": "another-account"} for r in rows[:96]]
+    rows += [{**r, "attribution_key": "other-window"} for r in rows[:96]]
+    rows += [{**r, "action_report_time": "impression"} for r in rows[:96]]
+    db = DB(mezan_snapchat_hourly_facts_v2=rows)
+    accounts = {("snapchat", "a"): account("snapchat_ads"), ("snapchat", "another-account"): account("snapchat_ads", "another-account")}
+    result = await _performance(db, "owner", snap_period(days=2), accounts, {}, level,
+        {"account_id": "a", **filters}, frozenset({"mezan:snapchat_ads:read"}))
+    assert len(result) == 1 and sum(map(len, result.values())) == 48
+    assert all(row["user_id"] == "owner" and row["ad_account_id"] == "a" for values in result.values() for row in values)
+    assert all(q["ad_account_id"] == "a" and q["attribution_key"] == SNAP_ATTRIBUTION_KEY for _, q, _ in db.reads)
+    denied = DB(mezan_snapchat_hourly_facts_v2=rows)
+    assert await _performance(denied, "owner", snap_period(days=2), accounts, {}, level, {}, frozenset()) == {}
+    assert denied.reads == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change,gap", [("duplicate", "entity_fact_identity_ambiguous"),
+                                         ("missing", "entity_period_coverage_incomplete"),
+                                         ("incomplete", "entity_coverage_incomplete")])
+async def test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates(change, gap):
+    rows = snap_period_facts(days=2, entities=1)
+    boundary = next(i for i, row in enumerate(rows) if row["hour_start_utc"] == START + timedelta(days=1))
+    if change == "duplicate": rows.append(deepcopy(rows[boundary]))
+    elif change == "missing": rows.pop(boundary)
+    else: rows[boundary]["coverage"]["status"] = "partial"
+    result = await campaign_profitability(DB(mezan_integration_accounts_v2=[account("snapchat_ads")],
+        mezan_snapchat_hourly_facts_v2=rows), "owner", snap_period(days=2), [], arguments={"platform": "snapchat"}, scopes=SCOPES)
+    row = result["items"][0]
+    assert row["spend_sar"] is None and row["complete"] is False and row["eligible_to_scale"] is False
+    assert gap in row["gaps"] and result["unknown_is_zero"] is False
+
+
+class SnapshotCursor(Cursor):
+    def __init__(self, rows, raw):
+        super().__init__(rows)
+        self.offset, self.raw = 0, raw
+
+    def batch_size(self, count):
+        return self
+
+    def max_time_ms(self, count):
+        assert 0 < count <= 2000
+        return self
+
+    async def to_list(self, length):
+        page = deepcopy(self.rows[self.offset:self.offset + length])
+        self.offset += len(page)
+        return page
+
+    async def close(self):
+        self.raw.closed += 1
+
+
+class SnapshotCollection(Collection):
+    def find(self, query, projection, *, session):
+        assert session is self.db.session
+        self.db.sessions.append(session)
+        if self.name == "mezan_snapchat_hourly_facts_v2" and query["hour_start_utc"]["$gte"] >= START + timedelta(days=1):
+            if self.db.expire_clock is not None:
+                self.db.expire_clock[0] = 16
+        return SnapshotCursor(super().find(query, projection).rows, self.db)
+
+
+class SnapshotDB(DB):
+    def __init__(self, session, *, expire_clock=None, **rows):
+        super().__init__(**rows)
+        self.session, self.sessions, self.closed = session, [], 0
+        self.expire_clock = expire_clock
+
+    def __getitem__(self, name):
+        return SnapshotCollection(self, name)
+
+
+@pytest.mark.asyncio
+async def test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting():
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    session = object()
+    raw = SnapshotDB(session, mezan_integration_accounts_v2=[account("snapchat_ads")],
+        mezan_snapchat_hourly_facts_v2=snap_period_facts())
+    db = DecisionDatabase(raw, "owner", session=session)
+    result = await campaign_profitability(db, "owner", snap_period(), [], arguments={"platform": "snapchat"}, scopes=SCOPES)
+    assert result["total_entities"] == 30
+    assert db.evidence["mezan_snapchat_hourly_facts_v2"]["records_read"] == 5040
+    assert raw.sessions and all(s is session for s in raw.sessions)
+    assert raw.closed == len(raw.sessions)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("budget", ["rows", "bytes", "time"])
+async def test_snapchat_daily_reads_never_reset_global_capacity_or_deadline(budget, monkeypatch):
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from mezan_mcp import ads_decision_sources as source
+    assert (source.MAX_BYTES, source.MAX_ROWS, source.MAX_SECONDS) == (16 * 1024 * 1024, 20000, 15)
+    rows = snap_period_facts(entities=125) if budget == "rows" else snap_period_facts(days=2)
+    if budget == "bytes": rows = [{**r, "external_id": "synthetic-" + "x" * 12000} for r in rows]
+    clock = [0]
+    if budget == "time": monkeypatch.setattr(source, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    session = object()
+    raw = SnapshotDB(session, expire_clock=clock if budget == "time" else None,
+        mezan_integration_accounts_v2=[account("snapchat_ads")], mezan_snapchat_hourly_facts_v2=rows)
+    db = source.DecisionDatabase(raw, "owner", session=session)
+    with pytest.raises(HTTPException) as caught:
+        await campaign_profitability(db, "owner", snap_period(), [], arguments={"platform": "snapchat"}, scopes=SCOPES)
+    assert caught.value.status_code == 503
+    assert caught.value.detail["code"] == "finance_mcp_decision_" + ("read_timeout" if budget == "time" else "source_capacity")
+    snap_reads = [q for name, q, _ in raw.reads if name == "mezan_snapchat_hourly_facts_v2"]
+    assert len(snap_reads) >= 2
+    assert all(timedelta(0) < q["hour_start_utc"]["$lt"] - q["hour_start_utc"]["$gte"] <= timedelta(days=1) for q in snap_reads)
+
+
+
+@pytest.mark.asyncio
+async def test_snapchat_weekly_native_snapshot_stays_consistent_across_windows(monkeypatch):
+    uri = os.environ.get("GOOGLE_ADS_TEST_MONGO_URI")
+    if not uri:
+        pytest.skip("disposable local Mongo replica set not configured")
+    assert "127.0.0.1" in uri or "localhost" in uri
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from mezan_mcp import ads_decision_marketing as marketing
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)
+    name = "mezan_snap_windows_" + uuid4().hex
+    raw = client[name]
+    try:
+        await raw.mezan_integration_accounts_v2.insert_many([
+            account("snapchat_ads"), {**account("snapchat_ads", "foreign"), "user_id": "another-owner"}])
+        rows = snap_period_facts()
+        foreign = {**rows[0], "user_id": "another-owner", "spend_native": 9999}
+        await raw.mezan_snapchat_hourly_facts_v2.insert_many(rows)
+        await raw.mezan_snapchat_hourly_facts_v2.insert_one(foreign)
+        original_read = marketing._read
+        changed = False
+
+        async def read_with_concurrent_source_change(db, collection, owner, query=None, **kwargs):
+            nonlocal changed
+            result = await original_read(db, collection, owner, query, **kwargs)
+            if collection == marketing.SNAP_HOURS and not changed:
+                changed = True
+                # A separate source writer must not alter this read's snapshot.
+                await raw.mezan_snapchat_hourly_facts_v2.update_many(
+                    {"user_id": "owner", "hour_start_utc": {"$gte": START + timedelta(days=1)}},
+                    {"$set": {"spend_native": 2}})
+            return result
+
+        monkeypatch.setattr(marketing, "_read", read_with_concurrent_source_change)
+        async with await client.start_session(snapshot=True) as session:
+            db = DecisionDatabase(raw, "owner", session=session)
+            result = await marketing.campaign_profitability(db, "owner", snap_period(), [],
+                arguments={"platform": "snapchat"}, scopes=SCOPES)
+            assert db.evidence[marketing.SNAP_HOURS]["records_read"] == 5040
+        assert changed is True and result["total_entities"] == 30
+        assert all(row["spend_sar"] == 168 for row in result["items"])
+        assert await raw.mezan_snapchat_hourly_facts_v2.count_documents({"user_id": "owner", "spend_native": 2}) == 4320
+        assert result["unknown_is_zero"] is False
+    finally:
+        await client.drop_database(name)
+        client.close()

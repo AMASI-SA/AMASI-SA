@@ -1,0 +1,5 @@
+# Optional financial and team executive view
+
+Opt in with view=financial_and_team on mezan_ai_executive_dashboard. It retains canonical financial/team summaries and declares campaign/inventory/ranking/scale details not_requested with null items/totals. Default/full behavior, read order and telemetry stay unchanged; this does not fix or conceal the existing full dense-week refusal. No probes, money reducers, current-cost substitution, write authority or gate changes.
+
+Based on clean17 0f96532899a66bd3a72dadb55f3de1c395e2bf02. APPROVAL.json binds root authorization; CONTRACT.json records null detail semantics and authority_granted_by_this_view=false. Initial real public/native RED is retained. Executive and original scope-profile suites:110 passed,0 failed/errors/skips on Windows native MongoUUID fixtures. VERIFICATION.json pins exact commands/current reader/tests and limitations. Fresh sourceCI and independent review are next; no merge/B/intent/native-app/lease/publish or production/provider/financial writes are authorized by this checkpoint.

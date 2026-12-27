@@ -113,24 +113,37 @@ def _context(plan):
 
 
 async def _public(db, owner, plan):
+    from mezan_mcp.ai_team import _native_lookup_id
     if not plan:
         return {"prepared": False, "plan_id": _plan_id(owner), "entries": [], "owner_review_items": [],
             "owner_activation_required": True, "paid_model_calls": False, "advertising_authority_changed": False}
-    entries = []
+    entries, native_schedule_ids = [], []
     for template in plan["entries"]:
         native = await db[runtime.SCHEDULES].find_one({"_id": template["schedule_id"], "user_id": owner})
+        native_id = _native_lookup_id(native, owner, "schedule_id")
+        native_schedule_ids.append(native_id if native_id is not None and native_id == template.get("schedule_id")
+            and native.get("kind") == template.get("kind") else None)
         entries.append({**template, "schedule_revision": native.get("revision") if native else None,
             "state": native.get("state") if native else "missing",
             "approved_plan_revision": (native.get("plan_context") or {}).get("plan_revision") if native and native.get("state") == "active" else None,
             "approved_goal_policy_revision": ((native.get("plan_context") or {}).get("goal_policy") or {}).get("revision") if native and native.get("state") == "active" else None,
             "schedule": native.get("schedule") if native else template["schedule"],
             "parameters": native.get("parameters") if native else template["parameters"]})
-    return runtime.safe_result({"prepared": True, "plan_id": plan["plan_id"], "revision": plan["revision"],
+    result = runtime.safe_result({"prepared": True, "plan_id": plan["plan_id"], "revision": plan["revision"],
         "template_version": TEMPLATE_VERSION, "source_spec": SOURCE_SPEC, "timezone": "Asia/Riyadh",
         "goal_policy": plan["goal_policy"], "calendar_stage": "pre_ramadan_readiness", "entries": entries,
         "owner_review_items": plan["owner_review_items"], "event_catch_up_enabled": plan.get("event_catch_up_enabled", False),
         "owner_activation_required": True, "paid_model_calls": False, "provider_execution": False,
         "advertising_authority_changed": False, "created_at": plan["created_at"], "updated_at": plan["updated_at"]})
+    if (isinstance(owner, str) and owner and plan.get("user_id") == owner
+            and plan.get("record_kind") == "plan" and plan.get("_id") == plan.get("plan_id") == _plan_id(owner)):
+        result["plan_id"] = plan["plan_id"]
+    for entry, native_id in zip(result["entries"], native_schedule_ids):
+        if native_id is not None:
+            entry["schedule_id"] = native_id
+    if len(runtime.canonical(result).encode()) > 32768:
+        raise ValueError("task_result_capacity")
+    return result
 
 
 async def read_default_plan(db, actor, owner):

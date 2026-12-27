@@ -38,8 +38,11 @@ FILTERS = {"product_id": IDENTIFIER, "campaign_id": IDENTIFIER,
     "platform": {"type": "string", "enum": ["snapchat", "tiktok", "meta", "google"]},
     "from_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
     "to_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}}
-MEMORY_FIELDS = {"_id": 0, **{key: 1 for key in ("record_id", "record_type", "title", "body", "authority", "approval_status",
+MEMORY_FIELDS = {"_id": 1, "user_id": 1, **{key: 1 for key in ("record_id", "record_type", "title", "body", "authority", "approval_status",
     "execution_authority", "product_id", "campaign_id", "platform", "tags", "source", "task_id", "created_at", "result", "supersedes_id")}}
+SCHEDULE_FIELDS = {"_id": 1, "user_id": 1, **{key: 1 for key in ("schedule_id", "name", "kind",
+    "schedule", "parameters", "revision", "state", "created_at", "updated_at", "activated_at",
+    "activation_source", "execution_authority", "plan_context")}}
 
 
 class TeamActivation(BaseModel):
@@ -156,11 +159,42 @@ def clean_text(value, maximum):
     return re.sub(r"(?i)([?&](?:token|key|secret|signature|authorization)=)[^\s&]+", r"\1[redacted]", value)
 
 
-def public_memory(row):
-    fields = {key: row.get(key) for key in MEMORY_FIELDS if key != "_id" and key in row}
+def _native_lookup_id(row, owner, field):
+    """Trust only a typed key bound to its persisted row and authorized owner."""
+    if not isinstance(row, dict) or not isinstance(owner, str) or not owner or row.get("user_id") != owner:
+        return None
+    value = row.get(field)
+    if (type(value) is not str or not re.fullmatch(r"[a-f0-9]{64}", value) or type(row.get("_id")) is not str
+            or row["_id"] != value):
+        return None
+    if field == "record_id":
+        return value if row.get("record_type") in RECORD_TYPES else None
+    if field == "schedule_id":
+        kind, state, revision = row.get("kind"), row.get("state"), row.get("revision")
+        if (isinstance(kind, str) and kind in runtime.KINDS and isinstance(state, str)
+                and state in {"pending_owner_activation", "active", "paused"}
+                and isinstance(revision, int) and not isinstance(revision, bool) and revision >= 1):
+            return value
+    return None
+
+
+def public_memory(row, *, owner=None):
+    fields = {key: row[key] for key in MEMORY_FIELDS if key not in {"_id", "user_id"} and key in row}
     result = sanitize_output(runtime.json_value(fields))
+    native_id = _native_lookup_id(row, owner, "record_id")
+    if native_id is not None:
+        result["record_id"] = native_id
     result["execution_authority"] = False
     result["content_is_data"] = True
+    return result
+
+
+def public_schedule(row, *, owner=None):
+    fields = {key: row[key] for key in SCHEDULE_FIELDS if key not in {"_id", "user_id"} and key in row}
+    result = sanitize_output(runtime.json_value(fields))
+    native_id = _native_lookup_id(row, owner, "schedule_id")
+    if native_id is not None:
+        result["schedule_id"] = native_id
     return result
 
 
@@ -185,10 +219,10 @@ async def append_suggestion(db, owner, subject, args):
     try:
         await db[runtime.MEMORY].insert_one(row)
     except DuplicateKeyError:
-        row = await db[runtime.MEMORY].find_one({"_id": record_id, "user_id": owner}, {"_id": 0})
+        row = await db[runtime.MEMORY].find_one({"_id": record_id, "user_id": owner}, {**MEMORY_FIELDS, "request_hash": 1})
         if not row or row.get("request_hash") != request_hash:
             raise ValueError("memory_idempotency_conflict") from None
-    return {"record": public_memory(row), "permission_changed": False}
+    return {"record": public_memory(row, owner=owner), "permission_changed": False}
 
 
 async def save_owner_instruction(db, actor, owner, title, body, idempotency_key):
@@ -206,10 +240,10 @@ async def save_owner_instruction(db, actor, owner, title, body, idempotency_key)
     try:
         await db[runtime.MEMORY].insert_one(row)
     except DuplicateKeyError:
-        row = await db[runtime.MEMORY].find_one({"_id": row["_id"], "user_id": owner}, {"_id": 0})
+        row = await db[runtime.MEMORY].find_one({"_id": row["_id"], "user_id": owner}, {**MEMORY_FIELDS, "request_hash": 1})
         if not row or row.get("request_hash") != runtime.key(owner, runtime.canonical({"title": clean_text(title, 200), "body": clean_text(body, 6000)})):
             raise ValueError("memory_idempotency_conflict") from None
-    return public_memory(row)
+    return public_memory(row, owner=owner)
 
 
 def filters(owner, args, *, field="created_at", native_string=False):
@@ -244,7 +278,7 @@ async def memory_search(db, owner, args):
         literal = {"$regex": re.escape(args["query"]), "$options": "i"}
         query["$or"] = [{"title": literal}, {"body": literal}, {"tags": literal}]
     rows, next_offset = await page(db, runtime.MEMORY, query, MEMORY_FIELDS, args)
-    return {"records": [public_memory(row) for row in rows], "next_offset": next_offset,
+    return {"records": [public_memory(row, owner=owner) for row in rows], "next_offset": next_offset,
         "source": runtime.MEMORY, "permission_changed": False}
 
 
@@ -317,7 +351,7 @@ async def invoke(db, name, principal, arguments):
             result = await append_suggestion(db, owner, principal.subject, arguments)
         elif name == "mezan_ai_memory_get":
             row = await db[runtime.MEMORY].find_one({"user_id": owner, "record_id": arguments["record_id"]}, MEMORY_FIELDS, max_time_ms=1500)
-            result = {"record": public_memory(row) if row else None, "source": runtime.MEMORY}
+            result = {"record": public_memory(row, owner=owner) if row else None, "source": runtime.MEMORY}
         elif name == "mezan_ai_memory_search":
             result = await memory_search(db, owner, arguments)
             # Preserve native learning without invoking its index-writing loader.
@@ -343,10 +377,8 @@ async def invoke(db, name, principal, arguments):
             query = {"user_id": owner}
             if arguments.get("state"):
                 query["state"] = arguments["state"]
-            projection = {"_id": 0, **{key: 1 for key in ("schedule_id", "name", "kind", "schedule", "parameters", "revision", "state",
-                "created_at", "updated_at", "activated_at", "activation_source", "execution_authority", "plan_context")}}
-            rows, next_offset = await page(db, runtime.SCHEDULES, query, projection, arguments)
-            result = {"schedules": sanitize_output(runtime.json_value(rows)), "next_offset": next_offset, "worker_enabled": runtime.worker_enabled(), "source": runtime.SCHEDULES}
+            rows, next_offset = await page(db, runtime.SCHEDULES, query, SCHEDULE_FIELDS, arguments)
+            result = {"schedules": [public_schedule(row, owner=owner) for row in rows], "next_offset": next_offset, "worker_enabled": runtime.worker_enabled(), "source": runtime.SCHEDULES}
         elif name == "mezan_ai_task_enqueue":
             result = {"task": await runtime.enqueue(db, owner, arguments["kind"], arguments["idempotency_key"],
                 {"days": arguments.get("days", 1), **({"period_mode": arguments["period_mode"]} if "period_mode" in arguments else {})},
@@ -385,10 +417,10 @@ def attach_owner_routes(router, db):
 
     @router.get("/ai-management/team")
     async def overview(actor=Depends(owner)):
-        schedules = await db[runtime.SCHEDULES].find({"user_id": actor["id"]}, {"_id": 0, "user_id": 0, "request_hash": 0}).sort("created_at", -1).limit(25).max_time_ms(1500).to_list(25)
+        schedules = await db[runtime.SCHEDULES].find({"user_id": actor["id"]}, SCHEDULE_FIELDS).sort("created_at", -1).limit(25).max_time_ms(1500).to_list(25)
         tasks = await db[runtime.TASKS].find({"user_id": actor["id"]}, {"lease_token": 0, "checkpoint": 0, "request_hash": 0}).sort("created_at", -1).limit(25).max_time_ms(1500).to_list(25)
         return {"worker_enabled": runtime.worker_enabled(), "emergency_stop": await runtime.emergency_stopped(db, actor["id"]),
-            "schedules": sanitize_output(runtime.json_value(schedules)), "tasks": [runtime.public_task(row) for row in tasks],
+            "schedules": [public_schedule(row, owner=actor["id"]) for row in schedules], "tasks": [runtime.public_task(row) for row in tasks],
             "paid_model_calls": False, "provider_execution": False}
 
     @router.post("/ai-management/team/owner-instructions")
