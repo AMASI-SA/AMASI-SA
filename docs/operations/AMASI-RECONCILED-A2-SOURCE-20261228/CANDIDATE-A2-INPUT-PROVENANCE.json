@@ -1,0 +1,56 @@
+{
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "source_base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "run_id": 52186228358,
+  "run_attempt": 1,
+  "job_id": 161375090814,
+  "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228358/job/161375090814",
+  "actual_checkout_ID": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "runner": "Original Ubuntu log",
+  "steps_11_12": [
+    {
+      "name": "Freeze a candidate reviewed intent from the source commit",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-27T23:12:31Z",
+      "completed_at": "2026-12-27T23:12:36Z"
+    },
+    {
+      "name": "Retain the candidate reviewed intent",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-27T23:12:36Z",
+      "completed_at": "2026-12-27T23:12:37Z"
+    }
+  ],
+  "raw_original_job_log_bytes": 895695,
+  "raw_original_job_log_sha256": "36d1d40f04b82dfeee34ee7d507c8ca32e28f3f0b3feef5ba9fc19f56cef3b4d",
+  "original_job_metadata_sha256": "6986821f6cddc43c6b62772b62f8121dd772a8582f17f968d62b7500cbbe6214",
+  "canonical_call_line_1based": 8708,
+  "log_freeze_block_lines_1based": [
+    8682,
+    8738
+  ],
+  "canonical_call": "load_candidate_release_intent(candidate_path,source_git_sha=SOURCE_GIT_SHA,source_base_git_sha=SOURCE_BASE_GIT_SHA)",
+  "unmasked_error_handling": "Original set-euo pipefail;steps11/12 SUCCESS;no swallowed canonical-loader error",
+  "subsequent_upload_same_path": true,
+  "artifact_id": 18004919684,
+  "archive_bytes": 510367,
+  "archive_sha256": "6073bbc9ca757b9d15cf3f438e9f1b43d86f4f5619f638f2f0f6fcc890095c08",
+  "server_digest_exact": true,
+  "member_bytes": 1788847,
+  "member_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+  "member_source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "member_source_base_git_sha": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "schema_version": 2,
+  "JSON_hash_not_printed_by_original_step": true,
+  "hash_custody": "Sole original ZIP member CRC/hash;original upload log digest/ID == API/digest == exact downloaded ZIP,adjacent original same-path Freeze/loader/upload steps.",
+  "original_freeze_stdout": "Redirected to unretained RUNNER_TEMP freeze.log;not claimed as retained output",
+  "acceptance_role": "INPUT_ONLY",
+  "other_source_CI": "Collecting;Readiness input is not all-workflow or release acceptance",
+  "reviewer_executed_loader_build_or_CI_rerun": false,
+  "no_AB_HostB_release_or_publication_acceptance": true
+}

@@ -1,12 +1,19 @@
 {
-  "task": "AMASI-RECONCILED-A2-SOURCE-20261228",
-  "state": "WIP_SOURCE_COMPOSITION_VERIFIED_NEW_ORIGINAL_CI_PENDING",
+  "task": "AMASI-RECONCILED-A2-ORIGINAL-CI-20261228",
+  "state": "ORIGINAL_SOURCE_A2_CI_TERMINAL_CUSTODY_PASS_INPUT_ONLY",
   "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
   "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
   "sole_parent": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
   "PR": 2603,
-  "source_branch": "codex/amasi-reconciled-source-a2-20261228",
-  "evidence_branch": "codex/amasi-reconciled-a2-evidence-20261228",
-  "Production_changed": false,
-  "next_safe_action": "Observe new original A2 workflows;retain every raw log/artifact and A2-specific candidate/Linux canonical proof;root/shared_memory separately review source/Qoyod integration."
+  "source_frozen": true,
+  "original_CI": {
+    "success": 21,
+    "skipped": 1
+  },
+  "required_success": 4,
+  "executed_jobs": 37,
+  "artifacts": 18,
+  "candidate_outputs": "INPUT_ONLY",
+  "Production_changed_by_this_task": false,
+  "next_safe_action": "Root combines immutable source091 CI/input custody with independent source/Qoyod/input review and separately owned B/Host gates;all release/guard/publication requirements remain independent."
 }

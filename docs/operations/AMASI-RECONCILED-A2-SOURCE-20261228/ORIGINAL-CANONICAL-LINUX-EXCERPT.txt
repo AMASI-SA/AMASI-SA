@@ -1,0 +1,61 @@
+2026-12-27T23:12:31.2295621Z ##[group]Run set -euo pipefail
+2026-12-27T23:12:31.2295954Z [36;1mset -euo pipefail[0m
+2026-12-27T23:12:31.2296115Z [36;1mcandidate="$RUNNER_TEMP/release-intent-v5.json"[0m
+2026-12-27T23:12:31.2296331Z [36;1mpython ../scripts/emergent_deployment_adapter.py freeze-intent \[0m
+2026-12-27T23:12:31.2296460Z [36;1m  --source-git-sha "$SOURCE_GIT_SHA" \[0m
+2026-12-27T23:12:31.2296608Z [36;1m  --source-base-git-sha "$SOURCE_BASE_GIT_SHA" \[0m
+2026-12-27T23:12:31.2296746Z [36;1m  --branch hotfix/prod-snap-meta-final \[0m
+2026-12-27T23:12:31.2296851Z [36;1m  --output "$candidate" \[0m
+2026-12-27T23:12:31.2296994Z [36;1m  > "$RUNNER_TEMP/release-intent-v5.freeze.log"[0m
+2026-12-27T23:12:31.2297132Z [36;1mpython -m json.tool "$candidate" >/dev/null[0m
+2026-12-27T23:12:31.2297300Z [36;1mPYTHONPATH=../backend:.. python - "$candidate" <<'PY'[0m
+2026-12-27T23:12:31.2297384Z [36;1mimport os[0m
+2026-12-27T23:12:31.2297471Z [36;1mimport sys[0m
+2026-12-27T23:12:31.2297609Z [36;1mfrom pathlib import Path[0m
+2026-12-27T23:12:31.2297693Z [36;1m[0m
+2026-12-27T23:12:31.2297814Z [36;1mfrom release_protocol_v5 import ([0m
+2026-12-27T23:12:31.2297919Z [36;1m    BACKEND_RUNTIME_SOURCE_SCOPE,[0m
+2026-12-27T23:12:31.2298025Z [36;1m    RELEASE_CONTROL_SOURCE_SCOPE,[0m
+2026-12-27T23:12:31.2298121Z [36;1m    exact_json_equal,[0m
+2026-12-27T23:12:31.2298198Z [36;1m)[0m
+2026-12-27T23:12:31.2298356Z [36;1mfrom scripts.emergent_deployment_adapter import ([0m
+2026-12-27T23:12:31.2298455Z [36;1m    _git_source_manifest,[0m
+2026-12-27T23:12:31.2298562Z [36;1m    load_candidate_release_intent,[0m
+2026-12-27T23:12:31.2298642Z [36;1m)[0m
+2026-12-27T23:12:31.2298717Z [36;1m[0m
+2026-12-27T23:12:31.2298831Z [36;1mcandidate_path = Path(sys.argv[1])[0m
+2026-12-27T23:12:31.2298962Z [36;1mpayload = load_candidate_release_intent([0m
+2026-12-27T23:12:31.2299054Z [36;1m    candidate_path,[0m
+2026-12-27T23:12:31.2299198Z [36;1m    source_git_sha=os.environ["SOURCE_GIT_SHA"],[0m
+2026-12-27T23:12:31.2299370Z [36;1m    source_base_git_sha=os.environ["SOURCE_BASE_GIT_SHA"],[0m
+2026-12-27T23:12:31.2299683Z [36;1m)[0m
+2026-12-27T23:12:31.2299857Z [36;1massert payload["schema_version"] == 2[0m
+2026-12-27T23:12:31.2311012Z [36;1massert payload["source_git_sha"] == os.environ["SOURCE_GIT_SHA"][0m
+2026-12-27T23:12:31.2311424Z [36;1massert payload["source_base_git_sha"] == os.environ["SOURCE_BASE_GIT_SHA"][0m
+2026-12-27T23:12:31.2311532Z [36;1mfor field, scope in ([0m
+2026-12-27T23:12:31.2311721Z [36;1m    ("backend_runtime_source", BACKEND_RUNTIME_SOURCE_SCOPE),[0m
+2026-12-27T23:12:31.2311886Z [36;1m    ("release_control_source", RELEASE_CONTROL_SOURCE_SCOPE),[0m
+2026-12-27T23:12:31.2311964Z [36;1m):[0m
+2026-12-27T23:12:31.2312083Z [36;1m    derived = _git_source_manifest([0m
+2026-12-27T23:12:31.2312178Z [36;1m        scope=scope,[0m
+2026-12-27T23:12:31.2312320Z [36;1m        source_git_sha=payload["source_git_sha"],[0m
+2026-12-27T23:12:31.2312496Z [36;1m        source_base_git_sha=payload["source_base_git_sha"],[0m
+2026-12-27T23:12:31.2312577Z [36;1m    )[0m
+2026-12-27T23:12:31.2312705Z [36;1m    assert payload[field]["file_count"] > 0[0m
+2026-12-27T23:12:31.2312867Z [36;1m    assert exact_json_equal(payload[field], derived), field[0m
+2026-12-27T23:12:31.2312947Z [36;1mPY[0m
+2026-12-27T23:12:31.2348766Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T23:12:31.2348850Z env:
+2026-12-27T23:12:31.2348977Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-27T23:12:31.2349119Z   REACT_APP_BACKEND_URL: https://mezansalla.com
+2026-12-27T23:12:31.2349226Z   MEZAN_RELEASE_BOOTSTRAP_INTENT: 1
+2026-12-27T23:12:31.2349368Z   SOURCE_GIT_SHA: 091045b7643c8d8bad9c1b0b2e6126646312d92f
+2026-12-27T23:12:31.2349758Z   SOURCE_BASE_GIT_SHA: 82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f
+2026-12-27T23:12:31.2349923Z   DEPLOYMENT_GIT_SHA: 091045b7643c8d8bad9c1b0b2e6126646312d92f
+2026-12-27T23:12:31.2350032Z ##[endgroup]
+2026-12-27T23:12:32.7221905Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'
+2026-12-27T23:12:33.7491305Z release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'
+2026-12-27T23:12:36.0680134Z   path: /home/runner/work/_temp/release-intent-v5.json
+2026-12-27T23:12:36.9182054Z SHA256 digest of uploaded artifact zip is 6073bbc9ca757b9d15cf3f438e9f1b43d86f4f5619f638f2f0f6fcc890095c08
+2026-12-27T23:12:37.2462398Z Artifact release-v5-reviewed-intent-candidate.zip successfully finalized. Artifact ID 18004919684
+2026-12-27T23:12:37.2464374Z Artifact release-v5-reviewed-intent-candidate has been successfully uploaded! Final size is 510367 bytes. Artifact ID is 18004919684

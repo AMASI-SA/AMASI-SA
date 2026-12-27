@@ -1,0 +1,19 @@
+{
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "archive": "CI-A2-RAW.zip",
+  "bytes": 7949403,
+  "sha256": "5ce538aaae3d52fa9cd57081fa3c4f54e60864d8c3ba8882c4685bf9ce624900",
+  "members": 598,
+  "listed_members": 597,
+  "CRC_all_OK": true,
+  "all_listed_lengths_hashes_OK": true,
+  "report_sha256": "f967ac6a48429e37d5afb602b9692bce40c265dd26d422e959912ac85eb85e3e",
+  "manifest_sha256": "82c9023d8f3c96cde359f4fd172b48fe8fb72b9b541e732831ef88b3fb2be260",
+  "matrix_sha256": "7cd826aa06d21fefca0550587e0e8a351a77ed4ca41e685e161ab5ef31e5b3af",
+  "JUnit_cohorts_sha256": "590350e4795da51ae9d2053fea29b5781fb2fe35026050d15992a7fc74a7060a",
+  "canonical_Linux_proof_sha256": "4ef294763092d8dbb5de4fa58a5b24325a4ba13774b4fd590b131e03b03e1f5e",
+  "canonical_source_anchors_sha256": "2693c0881483dfbe953d895a6b9c51ef84ddf1da79cfd583bf189378ec22757c",
+  "candidate_original_artifact_ID": 18004919684,
+  "candidate_outputs": "INPUT_ONLY"
+}

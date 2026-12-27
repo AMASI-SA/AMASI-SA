@@ -1,0 +1,101 @@
+{
+  "source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "rows": [
+    {
+      "requirement": "20exact50b/other7659exact82/9Qoyod+intent/directparent/nointenthistory/noold5docs",
+      "result": "PASS",
+      "evidence": "source contract and separate source checkpoint"
+    },
+    {
+      "requirement": "22original workflows/event/head/repository/attempt1 terminal",
+      "result": "PASS",
+      "observed": {
+        "success": 21,
+        "skipped": 1
+      }
+    },
+    {
+      "requirement": "required4 actual checkout-bound successes",
+      "result": "PASS",
+      "observed": [
+        {
+          "bucket": "pass",
+          "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228372/job/161375090623",
+          "name": "Backend security contracts",
+          "state": "SUCCESS",
+          "workflow": "Security Gate",
+          "run_id": 52186228372,
+          "job_id": 161375090623,
+          "actual_checkout_IDs": [
+            "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+          ]
+        },
+        {
+          "bucket": "pass",
+          "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228372/job/161375089984",
+          "name": "Frontend dependency and CSP checks",
+          "state": "SUCCESS",
+          "workflow": "Security Gate",
+          "run_id": 52186228372,
+          "job_id": 161375089984,
+          "actual_checkout_IDs": [
+            "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+          ]
+        },
+        {
+          "bucket": "pass",
+          "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228358/job/161375090680",
+          "name": "Backend preflight",
+          "state": "SUCCESS",
+          "workflow": "Mezan Production Release",
+          "run_id": 52186228358,
+          "job_id": 161375090680,
+          "actual_checkout_IDs": [
+            "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+          ]
+        },
+        {
+          "bucket": "pass",
+          "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52186228358/job/161375090814",
+          "name": "Frontend build",
+          "state": "SUCCESS",
+          "workflow": "Mezan Production Release",
+          "run_id": 52186228358,
+          "job_id": 161375090814,
+          "actual_checkout_IDs": [
+            "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+          ]
+        }
+      ]
+    },
+    {
+      "requirement": "37executed IDs source091 or complete7679-tree-equivalent merge",
+      "result": "PASS",
+      "observed": {
+        "WHOLE_TREE_EQUIVALENT_PR_MERGE": 19,
+        "SOURCE_A2": 18
+      }
+    },
+    {
+      "requirement": "18original producer/digest/CRC/member hashes",
+      "result": "PASS",
+      "observed": 18
+    },
+    {
+      "requirement": "20JUnit/per-cohort/skips/subTests denominators",
+      "result": "PASS",
+      "reconciled_subTest_headers": 9
+    },
+    {
+      "requirement": "new091 candidate/API/ZIP/JSON and actual Linux canonical Freeze\u2192upload",
+      "result": "PASS",
+      "artifact_id": 18004919684,
+      "acceptance_role": "INPUT_ONLY"
+    },
+    {
+      "requirement": "independent source/Qoyod integration/B/Host/release/current production truth",
+      "result": "SEPARATE_SCOPE",
+      "evidence": "Other reviewers/procedures;not claimed by sourceCI"
+    }
+  ]
+}
