@@ -1,0 +1,146 @@
+{
+  "scope": "SOURCE_COMPOSITION_AND_SYNTAX_ONLY_FRESH_CI_PENDING",
+  "recorded_utc": "2026-12-27T23:14:47.815075+00:00",
+  "A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+  "sole_parent": [
+    "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f"
+  ],
+  "remote_refs_exact": true,
+  "PR": 2603,
+  "input50b": "50b116bceb435efd3903dae2b2359ed262599ff4",
+  "exact_source20_records": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "all_other_production_records_exact": 7659,
+  "Qoyod9_exact": [
+    "backend/integrations/qoyod_manual/diagnose.py",
+    "backend/integrations/qoyod_manual/payment_recheck.py",
+    "backend/integrations/qoyod_manual/reference_review.py",
+    "backend/integrations/qoyod_manual/routes.py",
+    "backend/integrations/qoyod_manual/send.py",
+    "backend/integrations/qoyod_manual/send_jobs.py",
+    "backend/tests/test_qoyod_manual_send_jobs.py",
+    "backend/tests/test_qoyod_reference_review.py",
+    "frontend/src/pages/QoyodUnsentOrders.jsx"
+  ],
+  "full_tree_count": 7679,
+  "old_task_docs_not_ported": 5,
+  "intent_bytes_mode_unchanged": true,
+  "full_history_intent_transitions": 0,
+  "AGENTS_unchanged": true,
+  "Python_AST_pass": 19,
+  "workflow_YAML_parse_pass": true,
+  "diff_check_exit": 0,
+  "fresh_store_no_alternates": true,
+  "reviewed_rehearsal_entrypoint_checks": [
+    {
+      "section": "main_guard_import_paths",
+      "path": "scripts/production_release_guard.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "main_guard_import_paths",
+      "path": "backend/frontend_build_identity.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "main_guard_import_paths",
+      "path": "backend/release_protocol_v5.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "scripts/production_release_guard.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "scripts/frontend_release_toolchain.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "scripts/verify_frontend_build.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "backend/frontend_build_identity.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "backend/release_protocol_v5.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "backend/release_identity.py",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/package.json",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/scripts/build-entry.cjs",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "J_and_A2_match_reviewed_SHA256": true
+    },
+    {
+      "section": "clone_build_import_paths",
+      "path": "frontend/vite.config.js",
+      "J_and_A2_match_reviewed_SHA256": true
+    }
+  ],
+  "native_new_source_tests_and_original_CI": "PENDING_SEPARATE_EVIDENCE",
+  "B_created": false,
+  "lease_or_main_change_or_publication": false
+}

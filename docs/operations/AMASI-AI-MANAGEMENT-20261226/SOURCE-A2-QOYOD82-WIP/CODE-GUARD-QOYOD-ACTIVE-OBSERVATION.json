@@ -1,0 +1,36 @@
+{
+  "scope": "ORIGINAL_CODE_GUARD_READ_ONLY_UI_OBSERVATION_NOT_RAW_CLI_ARCHIVE",
+  "recorded_utc": "2026-12-27T23:16:04.348922+00:00",
+  "browser": "Chrome3",
+  "tab": 766760127,
+  "terminal": "independent existing Terminal3",
+  "commands": [
+    "python3 -B scripts/production_release_guard.py status",
+    "git rev-parse HEAD",
+    "git status --porcelain=v1 -uno",
+    "date -u +%Y-%m-%dT%H:%M:%SZ"
+  ],
+  "native_terminal_date_output": "2026-12-27T23:12:04Z",
+  "original_status": {
+    "active": true,
+    "actor": "codex-qoyod-2575",
+    "deployment_git_sha": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "source_git_sha": "24d54ad3c46a924d25ada95f0690647ac47e3d07",
+    "source_base_git_sha": "a373cd90900d804b16808aeb08518ad7617d712c",
+    "release_id": "rg5-07cce7ec8b5099a0eb9a970ee10306d5caaeed051b934a0ecd7fcd384fe683a8"
+  },
+  "main_head": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "tracked_status_output_empty": true,
+  "additional_original_status_scalar_projection": {
+    "guard_exit_observed": 0,
+    "active_actor_and_identity_visually_observed": true,
+    "method": "subprocess captures unchanged original status, prints scalar fields only",
+    "AX_reconstruction_limitation": "JSON.parse of a single screen-wrapped AX line failed; original command succeeded; no canonical/runtime test failed and no gate was overridden"
+  },
+  "Code_tab_marked_deliverable": true,
+  "other_terminal_buffers_untracked_files_preserved": true,
+  "release_lease_closed_or_cleared": false,
+  "main_source_changed_by_root": false,
+  "rehearsal_prepare_prepub_abort_verify_or_publication": false,
+  "next_safe_action": "Continue local source/CI/B preparation only; fresh original inactive status required before any Cloud rehearsal, never clear Qoyod lease."
+}

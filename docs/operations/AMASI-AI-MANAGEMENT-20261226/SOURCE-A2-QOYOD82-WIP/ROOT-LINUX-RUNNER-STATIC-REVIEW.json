@@ -1,0 +1,31 @@
+{
+  "scope": "STATIC_PLAN_ONLY_NO_EXECUTION",
+  "recorded_utc": "2026-12-27T23:10:48.495515+00:00",
+  "evidence_commit": "0cc41dc0a2c5579c9ac4a7ec11f46c03c28daaee",
+  "all_manifest_files_remote_Git_bytes_equal_local": [
+    "linux_rehearsal.py",
+    "proof_check.py",
+    "REVIEWED-ENTRYPOINTS.json",
+    "PLAN.md",
+    "HISTORICAL-50B.json",
+    "SOURCE-AUDIT.json",
+    "STATIC-REVIEW.json",
+    "STATIC-CHECK-01-FAIL.json",
+    "RISK.json",
+    "STATUS.json"
+  ],
+  "manifest_sha256": "ef674846622f29edb2ca63d18df6caaf7ae2d189585edc3b3c10dc3954b4473f",
+  "review": {
+    "explicit_new_A_J_B_RG_candidate_host_inputs": true,
+    "original_main_status_inactive_before_clone_and_drift_observation": true,
+    "clone_and_generated_outputs_owned_only": true,
+    "no_release_lease_abort_publish_or_main_source_change": true,
+    "no_financial_ad_model_provider_application_startup": true,
+    "no_preview_server_HTTP_MIME_claim": true,
+    "original_build_and_package_verifiers_required": true,
+    "original_native_runtime_execution": "NOT_RUN",
+    "new_release_inputs": "NOT_BOUND_YET",
+    "unchanged_entrypoint_hashes_required": "must_compare_newA_J_before_use"
+  },
+  "material_static_findings": []
+}

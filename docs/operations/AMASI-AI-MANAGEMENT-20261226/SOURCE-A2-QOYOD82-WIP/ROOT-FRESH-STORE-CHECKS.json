@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-27T23:09:37.993797+00:00",
+  "no_alternates": true,
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "--git-dir=D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\root-source.git",
+        "fetch",
+        "--no-tags",
+        "--no-auto-maintenance",
+        "origin",
+        "refs/heads/codex/amasi-executive-financial-view-20261228:refs/heads/input-source50b"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 130
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\root-source.git",
+        "fsck",
+        "--connectivity-only",
+        "--no-dangling"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  ]
+}

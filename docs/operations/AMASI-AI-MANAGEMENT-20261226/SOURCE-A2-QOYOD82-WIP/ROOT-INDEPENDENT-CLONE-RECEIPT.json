@@ -1,0 +1,19 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "gc.auto=0",
+    "clone",
+    "--bare",
+    "--single-branch",
+    "--branch",
+    "hotfix/prod-snap-meta-final",
+    "https://github.com/AMASI-SA/AMASI-SA.git",
+    "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\root-source.git"
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-27T23:09:13.172626+00:00",
+  "no_existing_files_overwritten": true,
+  "head": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "alternates_present": false
+}

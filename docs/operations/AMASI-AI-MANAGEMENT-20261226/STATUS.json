@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PRODUCTION82_QOYOD_ADVANCE_PRESERVED;NEW_DIRECT_PARENT_SOURCE20_IN_PROGRESS;NO_NEW_B_OR_PUBLICATION",
+  "status": "SOURCE_A2_FROZEN_DRAFT2603_ROOT_COMPOSITION_PASS;ORIGINAL_CI_PENDING;QOYOD_LEASE_ACTIVE_NO_CLOUD_WORK",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Create new source A2 with sole parent latest production82 (recheck remote), replay exact20 source records from50b only, preserve all Qoyod and other production records and inherited intent; verify independently and obtain fresh original CI/candidate before any intent-only B.",
+  "next_safe_action": "Finish independent A2/native Qoyod reference review, freeze and review new candidate custody; intent-only B may be WIP to overlap Host20/24 CI with remaining sourceCI, never accepted/merged/published before all required evidence. No Cloud rehearsal until fresh original inactive status.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "PRODUCTION82_QOYOD_ADVANCE_PRESERVED;NEW_DIRECT_PARENT_SOURCE20_IN_PROGRESS;NO_NEW_B_OR_PUBLICATION",
+  "current_checkpoint": "SOURCE_A2_FROZEN_DRAFT2603_ROOT_COMPOSITION_PASS;ORIGINAL_CI_PENDING;QOYOD_LEASE_ACTIVE_NO_CLOUD_WORK",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-27T23:04:07.710942+00:00",
+  "last_updated_utc": "2026-12-27T23:16:04.348922+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2831,11 +2831,10 @@
     "authorization_state": "SUPERSEDED_UNANSWERED_BY_F702_REQUEST;NO_APPROVAL_OR_PUBLICATION"
   },
   "latest_code_guard_observation": {
-    "document": "B-ED3A-DRAFT-AND-CODE/ORIGINAL-CODE-STATUS-OBSERVATION.json",
-    "observed_utc": "2026-12-27T15:48:42.185009+00:00",
-    "active": false,
-    "mode": "Original verified script-B-Xfreshprefix;no lease reservation",
-    "production_changed": false
+    "document": "SOURCE-A2-QOYOD82-WIP/CODE-GUARD-QOYOD-ACTIVE-OBSERVATION.json",
+    "active": true,
+    "actor": "codex-qoyod-2575",
+    "root_rehearsal_or_lease_mutation": false
   },
   "guard_fix_successor_source": {
     "document": "GUARD-F8-SOURCE/ROOT-WIP-RECEIPT.json",
@@ -3020,8 +3019,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "a19919d46dfce99824c0211d8e4a4cd948e51e2c",
-  "checkpoint_recorded_utc": "2026-12-27T23:04:07.710942+00:00",
+  "checkpoint_parent_sha": "fc5a04be58670429d77a1f21778ea30f75608d38",
+  "checkpoint_recorded_utc": "2026-12-27T23:16:04.348922+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3171,12 +3170,22 @@
     "previous_production": "a373cd90900d804b16808aeb08518ad7617d712c",
     "production_changed_by_this_checkpoint": false,
     "live_deployment_of82": "NOT_OBSERVED",
-    "new_source_A2": "IN_PROGRESS_ON_FRESH_NONSHARED_GIT_STORE",
+    "new_source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
     "old_source50b": "QUALIFIED_FROZEN_INPUT_ONLY",
     "intent_B_created": false,
     "source_owner": "metadata_capture_ff",
     "independent_integration_review_owner": "shared_memory",
     "plan_only_rehearsal_runner_owner": "r11_port_after_guard",
-    "old_cache_warning": "old shared Git cache automatic maintenance reported an unavailable historical tree; preserve it, do not repair user repository; fresh A2 uses independent GitHub clone without alternates"
+    "old_cache_warning": "old shared Git cache automatic maintenance reported an unavailable historical tree; preserve it, do not repair user repository; fresh A2 uses independent GitHub clone without alternates",
+    "tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+    "PR": 2603,
+    "root_composition_report": "SOURCE-A2-QOYOD82-WIP/ROOT-A2-SOURCE-COMPOSITION.json",
+    "source20_exact": true,
+    "other7659_exact": true,
+    "Qoyod9_and_intent_exact": true,
+    "root_independent_Git_connectivity_exit": 0,
+    "new_source_CI": "22 original attempt1 runs;14SUCCESS+CreatorconditionalSKIP+7running at root observation",
+    "candidate": "NEW_INPUT_PENDING_CUSTODY_NOT_OLD50B",
+    "original_native_guard": "ACTIVE_OTHER_OWNER_CODEX_QOYOD_2575"
   }
 }
