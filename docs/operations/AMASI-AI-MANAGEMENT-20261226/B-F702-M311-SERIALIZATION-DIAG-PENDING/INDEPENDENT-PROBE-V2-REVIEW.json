@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T13:50:24.065970+00:00",
+  "verdict": "QUALIFIED_STATIC_SAFETY_REVIEW_PASS_FOR_ROOT_DECISION_ON_DIAGNOSTIC_PROBE_V2_ONLY;NO_EXECUTION_OR_REPAIR_ACCEPTANCE",
+  "source": {
+    "path": "C:\\Users\\amasi\\.codex\\checkpoints\\amasi-f702-publication-20261227\\accounting_map_py311_cache_diagnosis\\native_m311_marshal_reference_probe_v2.py",
+    "sha256": "5e1c5f01a56b0c2aac1b1ca153e2457b3fe31ae627c0798a9945ae787f6e7fce",
+    "bytes": 9801,
+    "lines": 173,
+    "retained_v1_sha256": "71606b09946d09546766d386cc5014bd5fb50b56c113c05c0876307a260f3e3e",
+    "design_historical_sha256": "47c8ab38b72cab767cc9705963693696761f1228b4b57d0bd07c9d31d533ae82",
+    "v2_change_note_sha256": "95724981ad07b68ccf37a5f78c0068806314845ae10947dacdff0c58d91b77ae"
+  },
+  "prior_review_notes_resolved": [
+    {
+      "issue": "Optional Git index refresh",
+      "result": "All reads now pass --no-optional-locks to Git.",
+      "status": "STATIC_RESOLVED"
+    },
+    {
+      "issue": "Lexical output-outside check before canonical parent resolution",
+      "result": "Rejects traversal and symlink leaves; existing canonical parent must be outside subject before mkdir; resolved root and new fixture parent rechecked before first file write.",
+      "status": "STATIC_RESOLVED_FOR_COOPERATING_PRIVATE_NAMESPACE"
+    }
+  ],
+  "independent_checks": {
+    "python311_ast": "PASS",
+    "unchanged_function_asts": [
+      "need",
+      "sha",
+      "code_fields"
+    ],
+    "function_names_unchanged": true,
+    "imports_and_literal_constants_unchanged": true,
+    "main_before_output_validation_unchanged": true,
+    "entire_experiment_tail_from_source_write_unchanged_bytes": true,
+    "diff_is_only_git_and_output_path_checks": true
+  },
+  "safety_contract": [
+    {
+      "item": "Known source only",
+      "evidence": "Checks exact CPython3.11.18, POSIX,-I-S-B,optimize0,unused external prefix and exact M/tree/clean/protocolrawSHA. Mprotocol source is read and AST-parsed only; no application module or validator is imported/called."
+    },
+    {
+      "item": "No unknown-cache decode",
+      "evidence": "marshal.loads receives packet[16:] only from local packets map; actual packet is read from this own just-created py_compile file; other packets come from fresh compile of fixed literal or serialization of the same own code object. No CLI/source application cache input enters it."
+    },
+    {
+      "item": "Capture before decode",
+      "evidence": "Own actual.pyc, expected-expression.pyc and all5raw.bin captures precede code-fields decode. It computes offsets/hex and preserves data for later interpretation; no decoded code is executed."
+    },
+    {
+      "item": "No provider/source/guard side effects",
+      "evidence": "Only subprocess is read-only Git helper. No network, database, environment edits, service, appguard, lease, source writer, cache admission, normalizer, build or publication call."
+    },
+    {
+      "item": "Controlled filesystem",
+      "evidence": "Output requires new external canonical directory; only own generated fixture/data writes occur. No deletion, automatic cleanup or rollback. Root should choose an explicit known private UUID output directory for artifact capture even if the diagnostic exits2."
+    }
+  ],
+  "causal_and_acceptance_limits": [
+    "The same-code before/held/released experiment varies one external filename reference and records booleans; exit0 and setupPASS mean successful observation, not proof of the hypothesized cause. Unchanged/negative booleans remain counterevidence.",
+    "The original M311 fixture FAIL and v1Linux31FAIL remain immutable. This probe does not call or change the validator and cannot make either result PASS.",
+    "All-serialized-fields equality is data comparison for this simple own fixture only, whose constants are restricted to int/None. It is not a proof that arbitrary unknown marshal encodings are safe, equivalent or derived.",
+    "Any representation matcher, finite expected variants or retention workaround remains hypothetical and requires a separate bounded design and authorization; no unknown-cache marshal.loads/import/code construction is approved.",
+    "Fresh canonical private UUID and cooperating writers are required. The path rechecks are not a kernel no-race guarantee against malicious same-UID concurrent replacement, or a general filesystem sandbox.",
+    "No new native run occurred in this review. Target is intended POSIX/Linux context; it does not assert same architecture at runtime beyond reported machine, so any later result must be attributed to its observed machine/interpreter.",
+    "Known-output invocation and raw artifact capture should be separately reviewed/root-authorized and preserve every exit2/error/raw file. No retry or acceptance inference is authorized by this review.",
+    "Historical313negative and157positive controls mentioned in the design were not independently rerun or recounted here. They reinforce the required narrow attribution, not a universal311claim.",
+    "No sourceA/B/intent/CI/deployment/lease/verify acceptance follows."
+  ],
+  "blocking_findings": [],
+  "review_only_actions": [
+    "Read/hash frozen v1/v2/design/change note",
+    "Parse AST with Python3.11grammar and compare AST/text deltas",
+    "Write only this separate review evidence folder"
+  ],
+  "not_performed": [
+    "Import/execute either probe or application code",
+    "Run tests/experiments/native cases/CI/reruns",
+    "Decode actual cache or unknown marshal",
+    "Modify author artifacts/source/tests/workflows/Git/PR",
+    "Access app/UI/production/provider/DB/credentials/lease/publication"
+  ],
+  "next_action": "Root decides whether and how to perform one separately authorized native diagnostic; original failed archives remain frozen. Review any resulting raw packet evidence before proposing any source correction."
+}

@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-27T13:50:51.171533+00:00",
+  "state": "DIAGNOSIS_PROBE_V2_FROZEN;ROOT_FULL_V1_AND_V2_DIFF_READ;NO_EXECUTION_OR_VALIDATOR_CHANGE",
+  "v1_SHA256": "71606b09946d09546766d386cc5014bd5fb50b56c113c05c0876307a260f3e3e",
+  "v2_SHA256": "5e1c5f01a56b0c2aac1b1ca153e2457b3fe31ae627c0798a9945ae787f6e7fce",
+  "v2_bytes": 9801,
+  "changes": "Read-only Git no-optional-locks and canonical outside-repo output path enforcement;experiment remains unchanged",
+  "allowed_data_decode": "Only packets constructed from the fixed literal fixture inside the same program,after raw capture;no applicationcache bytes accepted",
+  "purpose": "New causal serialization experiment preserving raw expected/actual ownfixture bytes;not an original175511 retry or a source fix",
+  "independent_v2_static_review": {
+    "verdict": "QUALIFIED_STATIC_SAFETY_REVIEW_ACCEPTED;DIAGNOSTIC_ONLY",
+    "report_SHA256": "d152b62f888d1c69e5206045aa5ca5ddbdeaa34b34a557c48f038f81741a05df",
+    "manifest_SHA256": "164743a8d907e861b30ba4bc3b99919a0a42d1fa81897e15ef51cb0575d16388",
+    "members_authenticated": 7,
+    "bytes_authenticated": 37713,
+    "root_read_full_report": true,
+    "root_authenticated_utc": "2026-12-27T13:51:25.729762+00:00"
+  },
+  "earlier_failed_result_review_root_authenticated": {
+    "manifest_SHA256": "fc9e84d882825ae2ed4124467c686f894a3fe4d7f880c90b2f88f365ed7205b5",
+    "members": 18,
+    "total_bytes": 74058,
+    "report_SHA256": "aa41ab8ba5db2da5d2bced5d4378905c529fea298264133ae352516805ebe874",
+    "root_read_full_report": true,
+    "verdict": "Authentic originalM fixture FAIL;cause pending;not actualpair/production body proof"
+  },
+  "original_M311_and_v1_Linux31_failures_retained": true,
+  "source_fix_new_B_or_lease_publish_accepted": false,
+  "transport_note": "Priorcoordpush6ec encountered connection reset;will reconcile/retry ordinaryfastforward. Original rawZIP was ignored bygeneric **/*.zip;explicit authenticated evidence path will be staged deliberately,not claimed tracked until verified.",
+  "run_decision": "New GitHubARM311.18 diagnostic workflow proposal pending concrete immutable payload commit/rootreview;no push/run authorized yet"
+}
