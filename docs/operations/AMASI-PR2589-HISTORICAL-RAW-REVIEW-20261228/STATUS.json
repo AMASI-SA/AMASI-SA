@@ -1,0 +1,14 @@
+{
+  "task": "AMASI-PR2589-HISTORICAL-RAW-REVIEW-20261228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/public-native-ids-review-20261227",
+  "commit_binding": "This evidence-only commit; resolve full branch SHA before continuation.",
+  "scope": "Historical bytes/meaning only; no original guard/build/rehearsal rerun.",
+  "verification": "Both fixedZIP hashes+CRC/409manifest rows; originalverifyexit0/checks3/sourcef8/D3ade/RG4d4; Bintent and backend JSON exact; raw proof hash exact;390publicfrontend+2source-bound headers; source A/B intent-only and B/Dtree relationships.",
+  "state": "QUALIFIED_PASS_HISTORICAL_RAW_BINDING_ONLY",
+  "limits": "UI root-observed Deployment finished, not literal Deployment Succeeded; no current lease/health attestation. Full prepare/preverify stdout referenced by original receipts only.",
+  "production_changed": "no",
+  "source_changed": false,
+  "next_safe_action": "Reference historical evidence with qualifications; parent owns any current release gates. Await immutable financial_and_team source for separate review.",
+  "at": "2026-12-27T22:05:10.521760+00:00"
+}

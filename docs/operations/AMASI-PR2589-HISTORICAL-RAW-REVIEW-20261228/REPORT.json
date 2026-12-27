@@ -1,0 +1,19 @@
+{
+  "verdict": "QUALIFIED_PASS_HISTORICAL_RAW_BINDING_ONLY",
+  "findings": [],
+  "source": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "deployment": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "release_id": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "independent_byte_result": "Both fixed ZIP sizes/hashes/CRC;409manifest rows, exactBintent and A/B-only intent relation, B/Dtree equality, complete runtime identity JSON, original verify argv/exit0/verifiedtrue/checks3, matching source/control/frontend digests and390public files plus2source-bound nonpublic headers.",
+  "root_oracle_corrections": "Both are consistent with the original contracts: proof_file describes the separate proof file, and headers are intentionally nonpublic outputs. No product/validator change or waiver was required.",
+  "qualifications": [
+    "This is historical evidence acquired from Code, not current health or lease status.",
+    "Post-status activefalse refers only to2026-12-27T18:53:08Z.",
+    "Root reports the UI displayed newer green Deployment finished; literal Deployment Succeeded was not observed. This review does not convert that wording to the literal mandatory success criterion.",
+    "No new guard/build/rehearsal, current production request or archive code execution occurred.",
+    "Prepare/pre-verify full stdout is referenced by original receipts/hashes rather than included in these two archives; no independent replay of lease admission is claimed."
+  ],
+  "production_changed_by_review": false,
+  "next_safe_action": "Root may reference this historical byte binding while preserving the UI qualification; any future/current operation still needs its own authorized original gates."
+}

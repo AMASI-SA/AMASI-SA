@@ -1,0 +1,46 @@
+{
+  "source": "f8a04de5c3fe76fd0d7f64e81f92d30354b96d1c",
+  "B": "ed3a153165c37e3c2cb4b6812a8854880733bdee",
+  "deployment": "3adeba0276260f7dfdff8b2f64c86d4f9107dbe8",
+  "release": "rg5-4d4a9c24512e292cdb7de4f1223ae82fe70ad239622a695b44b90acee8d0d700",
+  "archives": [
+    {
+      "archive": "original-verify-proof.zip",
+      "bytes": 12038,
+      "sha256": "9d9ee94014604293f7e48af71c0f418ddac9023540cf842c4e9ff130fd2e9a65",
+      "members": 12,
+      "manifest_rows": 11,
+      "CRC": "PASS"
+    },
+    {
+      "archive": "native-rehearsal-audit.zip",
+      "bytes": 4377704,
+      "sha256": "249e81d70f1721ed211dcccca6347607cdd5052e7ad34f6ceb374baf2fc94dbb",
+      "members": 399,
+      "manifest_rows": 398,
+      "CRC": "PASS"
+    }
+  ],
+  "verified_manifest_rows": 409,
+  "verify_stdout_sha256": "08063d315fde5b83ece22f0db487361bab1e663679d4a2171d8bf2efe094ef6f",
+  "original_argv_exact": [
+    "/usr/local/bin/python3",
+    "-B",
+    "-X",
+    "pycache_prefix=/tmp/amasi-pr2589-release-ykad5cnx/verify-never-created",
+    "scripts/production_release_guard.py",
+    "verify",
+    "--url",
+    "https://mezansalla.com"
+  ],
+  "original_checks": 3,
+  "verify_finished_utc": "2026-12-27T18:51:07.429955+00:00",
+  "historical_poststatus_utc": "2026-12-27T18:53:08.191813+00:00",
+  "frontend_public_files": 390,
+  "nonpublic_headers_source_exact": 2,
+  "frontend_tree_sha256": "3e1e79dca1ed93603d0d90333a8f3057b6195e7ad6ab93c0f0fd75263ff52ef6",
+  "original_stdout_frontend_requests": 786,
+  "runtime_identity": "Exact JSON object; its archived raw bytes independently manifest-bound.",
+  "reproducibility": "Exact domain object plus raw size/hash proof_file binding.",
+  "guard_build_network_actions": false
+}

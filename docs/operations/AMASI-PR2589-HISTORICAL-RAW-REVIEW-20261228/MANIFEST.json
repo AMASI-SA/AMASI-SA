@@ -1,0 +1,38 @@
+{
+  "members": [
+    {
+      "path": "BYTE-BINDING-PROOF.json",
+      "bytes": 1713,
+      "sha256": "3675b58535b1355c59ea246d156d6a264c0d061a869fca3da2d6271dd2c44310"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 1777,
+      "sha256": "6ef4517c03d9623ed3a3e3187d9a9b431dd2725298c8d75090f1e1369ca751a6"
+    },
+    {
+      "path": "review_historical_binding.py",
+      "bytes": 8075,
+      "sha256": "c65f79b996036add98d2432e7168cfbc8c2326428d0c4d6a67360c2ec2c6bba1"
+    }
+  ],
+  "referenced_original_archives": [
+    {
+      "archive": "original-verify-proof.zip",
+      "bytes": 12038,
+      "sha256": "9d9ee94014604293f7e48af71c0f418ddac9023540cf842c4e9ff130fd2e9a65",
+      "members": 12,
+      "manifest_rows": 11,
+      "CRC": "PASS"
+    },
+    {
+      "archive": "native-rehearsal-audit.zip",
+      "bytes": 4377704,
+      "sha256": "249e81d70f1721ed211dcccca6347607cdd5052e7ad34f6ceb374baf2fc94dbb",
+      "members": 399,
+      "manifest_rows": 398,
+      "CRC": "PASS"
+    }
+  ],
+  "scope": "Independent byte/meaning review only; original inputs not copied or changed."
+}
