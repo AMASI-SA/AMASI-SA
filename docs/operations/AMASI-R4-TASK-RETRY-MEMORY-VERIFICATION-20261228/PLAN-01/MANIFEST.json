@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "PLAN.json",
+      "bytes": 3121,
+      "sha256": "39458bb8fb9f56268cfe5932201dbebef82eae8355ae3eea02899ea18e92a06e"
+    },
+    {
+      "path": "SOURCE-BINDING.json",
+      "bytes": 3715,
+      "sha256": "8541b14b9e91f352c15410b62eb5f0139fd317236d2dcf883d71669188f60c07"
+    }
+  ]
+}

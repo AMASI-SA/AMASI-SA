@@ -1,0 +1,101 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "audit_commit": "60a5a37d341f69a9f6241495d1dd4b4abc2c5f23",
+  "audit_report_sha256": "39f09aba8b41faea11b4530a73b75945864a4d6e425349376638917db1858261",
+  "critical_files": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/background_worker_runner.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "24cbd585a6940d23ae41e88aa8a8c90bbc658fca",
+      "bytes": 5668,
+      "sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/background_worker_runtime.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b8e730ab3cf860f9fd09e7dc0545861f2ea463a7",
+      "bytes": 5321,
+      "sha256": "99866541c758b80de6cc2f0ea1753f251e71c5fcd1d8fe5ac4fd640b3680493c",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c83a173241e286ae57520f1370d46b7cd929d12f",
+      "bytes": 23266,
+      "sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4477e29ac47b87b18cdb41deb84f93fc4e2fc649",
+      "bytes": 29811,
+      "sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "dfc5b00a8902bf3e30457010a7af395746b06949",
+      "bytes": 27312,
+      "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_plans.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4cb174cda5ba8691119ebff31cc031d76b75b7a5",
+      "bytes": 21883,
+      "sha256": "72a75405c3f19868a47a2940fe6450d7a994463f209fb6bb6298b7f0e4d3c8fe",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ae5cceeedb6ae5b8592fb8e17cdf5104e879cf5f",
+      "bytes": 44643,
+      "sha256": "349822174dddf541870158c46a8c575b1a4e0f1291883f984b280d27000adbb3",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "39558d9631f076566fdbcd52123029cc611873b7",
+      "bytes": 3127,
+      "sha256": "7e14afeadacc6253edd0a20bc5b42b53a61a0709175ba0e53c8c7a19f7f94ed7",
+      "equals_D465_and_audit_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2c8638fa5dc80528a638a564009ec972cd9b2a18",
+      "bytes": 30214,
+      "sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7",
+      "equals_D465_and_audit_snapshot": true
+    }
+  ],
+  "all_exact": true,
+  "all_exported_Python_files": 1743,
+  "env_or_credentials_exported": false,
+  "source_or_product_modified": false
+}

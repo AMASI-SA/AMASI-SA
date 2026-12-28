@@ -1,0 +1,31 @@
+{
+  "status": "PRE_EXECUTION_READ_ONLY_VERIFICATION_PLAN",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "prior_static_audit": "60a5a37d341f69a9f6241495d1dd4b4abc2c5f23",
+  "evidence_branch": "codex/amasi-r4-task-retry-memory-review-20261228",
+  "product_files_to_modify": [],
+  "test_inputs": ["immutable D465 backend Python source", "original backend/tests/test_mezan_ai_team_runtime.py", "original db/mongo_uri fixtures", "one external D-only cancellation/atomicity probe"],
+  "original_cases": [
+    "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
+    "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
+    "test_owner_and_other_jobs_are_isolated",
+    "test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
+    "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure",
+    "test_native_read_timeout_respects_last_attempt_bound",
+    "test_native_read_timeout_cannot_mutate_a_lost_lease",
+    "test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
+    "test_emergency_stop_fences_enqueues_claims_and_running_commits"
+  ],
+  "external_probe": "After actual memory upsert within complete's native transaction, inject CancelledError before commit. Verify task+memory rollback while the earlier checkpoint remains; reconnect client, expire only the own fixture lease, reclaim with a fresh token, reject old claim and complete once from checkpoint without invoking the handler; task result equals the sole owner-bound memory observation.",
+  "environment": {
+    "python": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+    "source_and_tmp": "D:\\CodexTaskEvidence\\AMASI\\R4_TASK_RETRY_MEMORY_VERIFICATION_20261228\\shared_memory",
+    "existing_owned_mongo": {"pid": 51568, "port": 27509, "replicaSet": "nativeChargeRecovery", "dbpath": "D:\\CodexTaskEvidence\\AMASI\\NATIVE_CHARGE_RECOVERY_20261227\\shared_memory\\mongo-native-27509"},
+    "test_URI": "mongodb://127.0.0.1:27509/?replicaSet=nativeChargeRecovery",
+    "database_scope": "Original UUID ai_team_runtime_test_* fixtures only; cleanup drops only their own database.",
+    "no_R3_connection": "Existing R3 process48908/port27631 is untouched and denied by the socket guard.",
+    "audit": "Deny .env/.env.* access and all socket connects except exact loopback27509 and narrowly identified stdlib socketpair IPC; do not inherit production flags, URIs, credentials or service configuration."
+  },
+  "limits": ["CancelledError injection and Mongo client reconnect are not process kill or real network failure.", "No production worker activation, live owner setup, indefinite retries or continuous ChatGPT turns are established.", "Three-attempt/backoff/lease/transaction bounds stay original.", "No product patch before a reproduced failure and root's scope decision.", "No MCP/provider/model/Code/production/config/lease/merge/publication actions."],
+  "next": "Publish this small checkpoint, verify exact owned PID/port/dbpath and hello on27509, then execute only these cases and preserve first results."
+}
