@@ -1,0 +1,202 @@
+{
+  "scope": "ROOT_INDEPENDENT_GIT_BYTES_AND_CRC_CUSTODY_ONLY_NOT_NATIVE_OR_DEPLOYMENT",
+  "commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "archive_bytes": 24574753,
+  "archive_sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+  "outer_members": 1158,
+  "verified_manifest_rows": 1157,
+  "internal_manifest_exact": true,
+  "all_outer_CRC_pass": true,
+  "nested_ZIPs_CRC_pass": [
+    {
+      "path": "continuations/20261227T234939277447Z/artifacts/18006279609/artifact.zip",
+      "members": 5
+    },
+    {
+      "path": "continuations/20261227T234939277447Z/artifacts/18007866114/artifact.zip",
+      "members": 4
+    },
+    {
+      "path": "continuations/20261227T234939277447Z/run-52187757461-attempt-1/original-logs.zip",
+      "members": 16
+    },
+    {
+      "path": "continuations/20261227T234939277447Z/run-52187757482-attempt-1/original-logs.zip",
+      "members": 20
+    },
+    {
+      "path": "continuations/20261227T234939277447Z/run-52187757605-attempt-1/original-logs.zip",
+      "members": 22
+    },
+    {
+      "path": "continuations/20261228T000104430664Z/artifacts/18007219589/artifact.zip",
+      "members": 6
+    },
+    {
+      "path": "continuations/20261228T000104430664Z/artifacts/18008081959/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "continuations/20261228T000104430664Z/run-52187757474-attempt-1/original-logs.zip",
+      "members": 15
+    },
+    {
+      "path": "continuations/20261228T000104430664Z/run-52187757559-attempt-1/original-logs.zip",
+      "members": 61
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18006024162/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18006309362/artifact.zip",
+      "members": 2
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18006463074/artifact.zip",
+      "members": 16
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18006692584/artifact.zip",
+      "members": 12
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18006799515/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18006912089/artifact.zip",
+      "members": 5
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007057550/artifact.zip",
+      "members": 2
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007107831/artifact.zip",
+      "members": 4
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007297707/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007496210/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007631166/artifact.zip",
+      "members": 4
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007765539/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007795782/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007800914/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007840279/artifact.zip",
+      "members": 12
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007855311/artifact.zip",
+      "members": 1
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/artifacts/18007865595/artifact.zip",
+      "members": 2
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757452-attempt-1/original-logs.zip",
+      "members": 7
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757463-attempt-1/original-logs.zip",
+      "members": 35
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757470-attempt-1/original-logs.zip",
+      "members": 12
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757472-attempt-1/original-logs.zip",
+      "members": 0
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757502-attempt-1/original-logs.zip",
+      "members": 12
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757505-attempt-1/original-logs.zip",
+      "members": 96
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757513-attempt-1/original-logs.zip",
+      "members": 26
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757521-attempt-1/original-logs.zip",
+      "members": 34
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757527-attempt-1/original-logs.zip",
+      "members": 25
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757560-attempt-1/original-logs.zip",
+      "members": 14
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757563-attempt-1/original-logs.zip",
+      "members": 12
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757588-attempt-1/original-logs.zip",
+      "members": 7
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757591-attempt-1/original-logs.zip",
+      "members": 25
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757596-attempt-1/original-logs.zip",
+      "members": 43
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757601-attempt-1/original-logs.zip",
+      "members": 22
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757607-attempt-1/original-logs.zip",
+      "members": 14
+    },
+    {
+      "path": "payloads/20261227T233632302760Z/run-52187757705-attempt-1/original-logs.zip",
+      "members": 25
+    }
+  ],
+  "first_root_nested_checker": {
+    "result": "BadZipFile on indiscriminate suffix-based iteration",
+    "qualification": "No source/CI failure inferred; all original bytes retained; identify partial/error ZIP-named custody files separately."
+  },
+  "recorded_utc": "2026-12-28T00:20:55.091482+00:00",
+  "production_changed": false,
+  "classified_retained_negative_transport_file": {
+    "path": "remote-verify/HOST-01-RAW.zip",
+    "bytes": 18,
+    "sha256": "4c0d2dd90b5233b31c708dbf4fb82091b353124893f16bdaf588ae8dfa291584",
+    "accepted_as_archive": false,
+    "original_failed_receipt": "remote-verify/HOST-01-REMOTE-VERIFIED.json exit1/exactfalse",
+    "original_successor_receipt": "remote-verify/HOST-01-REMOTE-VERIFIED-02.json exit0/exacttrue/21910539B/770CRC",
+    "root_independent_complete_original_Host_zip_custody": "27cbaad8fe3bee9416cc86a3b7c3ad4d63d9b750fa4773bc6cb50d42c56b5bd3; acquired separately from Git commit3bcf429a; no mutation of original negative file"
+  },
+  "unresolved_original_CI_transport_blocker": false
+}

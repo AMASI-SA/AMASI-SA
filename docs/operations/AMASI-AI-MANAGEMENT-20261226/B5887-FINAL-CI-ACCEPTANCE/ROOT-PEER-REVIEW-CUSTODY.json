@@ -1,0 +1,62 @@
+{
+  "scope": "ROOT_PEER_REVIEW_CUSTODY_AND_ACCEPTANCE_FOR_SOURCE_AND_B_CI_INPUTS_ONLY",
+  "review_commit": "dc3eaaa8fc9cc71a180de49f17873a128cc13fe0",
+  "CI_collector_commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+  "source_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "packets": [
+    {
+      "phase": "SOURCE-FINAL-01",
+      "report_sha256": "94623730e050ef308df0e58df3987015d1c094581862ae159661baa2e10afe18",
+      "manifest_sha256": "85bd1cfa3cc63330843f889b01381d8f7e7343134fe3fb58602fcd980e2923ce",
+      "zip_sha256": "5f7a9cecaa2ea2a996031de6e362ecbabb2962dbcee2b409f31542895c0ee649",
+      "zip_bytes": 507392,
+      "members": 46,
+      "all_manifest_rows_bytes_sha_pass": true,
+      "internal_manifest_and_all_CRC_pass": true
+    },
+    {
+      "phase": "B-HOST-REVIEW-01",
+      "report_sha256": "18514a8afee0069ebc9a4e5024dce2c3b1f2ae5929de7908f119046c29a18533",
+      "manifest_sha256": "d0f01c1af376204475e0efb31da0c518fc7bff1a059be1571295791c96d27c13",
+      "zip_sha256": "fd670c92ec9c25d7f3394c733678abdc5659cbeb4f5a1a40db9584404fec1e42",
+      "zip_bytes": 735813,
+      "members": 38,
+      "all_manifest_rows_bytes_sha_pass": true,
+      "internal_manifest_and_all_CRC_pass": true
+    },
+    {
+      "phase": "B-GLOBAL-FINAL-01",
+      "report_sha256": "a3769479b0a9e63ebebda61608ae112bc46663980684c07f80f2a53b1a907650",
+      "manifest_sha256": "69b8bf54a2c0a4fcd2c12d87140d35be6a044e11690f899a45f0ae475a68d7af",
+      "zip_sha256": "99ad2e90e1ff98f3e82bcce34f24cc0afd151bcf518f8e2a15aec7a740565c87",
+      "zip_bytes": 1560409,
+      "members": 62,
+      "all_manifest_rows_bytes_sha_pass": true,
+      "internal_manifest_and_all_CRC_pass": true
+    }
+  ],
+  "qualified_acceptance": "No material blocker in reviewed frozen source, B, original CI or Host inputs. Native Code rehearsal, actual Cloud handoff, exact new publication approval and postpublish tool acceptance remain separate.",
+  "source_B_original_workflows_each": {
+    "total": 22,
+    "success": 21,
+    "conditional_creator_skip": 1,
+    "required4": "SUCCESS"
+  },
+  "B_checks": {
+    "success": 40,
+    "conditional_skip": 6
+  },
+  "unique_test_total_claimed": false,
+  "native_current": "RUNNING, one monitor4783; last observed actual-emergent-yarn-build at00:21:21Z",
+  "strict_unknowns_preserved": [
+    "actual COGS/fees/FX/profit completeness",
+    "physical inventory quantity/valuation",
+    "hard aggregate15000SAR cap and advertising authority",
+    "worker activation and continuous operation",
+    "Production first useful latency and live ChatGPT financial/team view"
+  ],
+  "original_execution_skip_qualifications_preserved": "Google60 and Meta104 in separate contexts; Security exclusion1; Google30/TikTok115 whole-file coverage without per-node XML; no overlapping cohort sum",
+  "recorded_utc": "2026-12-28T00:23:01.219057+00:00",
+  "production_changed": false
+}
