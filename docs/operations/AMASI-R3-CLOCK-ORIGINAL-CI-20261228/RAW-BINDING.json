@@ -1,0 +1,11 @@
+{
+  "all_size_hash_crc_pass": true,
+  "bytes": 1255218,
+  "manifest_rows": 297,
+  "manifest_sha256": "fa704ab7e4e6c8f64f9b5ee99ed7486141f5ee82b7484752baafab8ed0b653c8",
+  "members": 298,
+  "report_sha256": "5ad087385d36c7aabea9aba463318dd7f34ca02e164a5f4c0a431ab74727855b",
+  "risk_sha256": "692c096df5064618f9f364a1e7ac961864a4153b0d80798098935c6683544676",
+  "sha256": "2000a3dda2b288432a63f08708fb98ee14d117484426ce66be9a2faea716ce22",
+  "zip": "R3-CI-01.zip"
+}

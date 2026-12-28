@@ -1,19 +1,24 @@
 {
-  "attempts": "1 only",
-  "created_utc": "2026-12-28T05:52:51.465386+03:00",
+  "counts": {
+    "checks": {
+      "skipped": 6,
+      "success": 25
+    },
+    "jobs": {
+      "skipped": 6,
+      "success": 24
+    },
+    "workflows": {
+      "success": 12
+    }
+  },
+  "created_utc": "2026-12-28T03:05:56.287982+00:00",
   "environment_correction": "ENVIRONMENT-CORRECTION-01.json",
-  "initial_workflows": 12,
-  "next_safe_action": "Wait for original exact-head workflows to become terminal, then acquire terminal run/jobs metadata once and targeted raw authority/native-hook/owner-route CI proof; preserve any first failure without rerun/fix.",
-  "phase": "TARGETED_LINUXCI_PASS_WHOLE_CI_PENDING",
+  "next_safe_action": "Root may review this separate R3 WIP CI checkpoint. Future source integration must reconcile then-current production and obtain its own source/build/intent/native/publication gates; no merge or publication authorization is implied.",
+  "phase": "FINAL_ORIGINAL_LINUXCI_QUALIFIED_PASS_REMOTE_PUBLICATION_PENDING",
   "pr": 2608,
   "production_changed": false,
-  "qualifications": [
-    "12 is the observed initial workflow count, not assumed final count",
-    "Static new-case count is not executed coverage",
-    "Prior source/local Windows evidence is an input, not this LinuxCI acceptance"
-  ],
-  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
-  "source_changes_by_collector": false,
-  "targeted_report": "TARGETED-01/REPORT.json",
-  "task": "R3_CLOCK_BOUNDARY_ORIGINAL_CI_20261228"
+  "report": "FINAL-REPORT.json",
+  "risk": "FINAL-RISK.json",
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b"
 }

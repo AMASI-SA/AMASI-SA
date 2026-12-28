@@ -1,0 +1,49 @@
+{
+  "matrix": [
+    {
+      "evidence": "24 exact new JUnit IDs, native Mongo fixture, 20 negative boundaries and4 fixed-time controls",
+      "result": "PASS_DETERMINISTIC_LINUX_CI",
+      "risk": "Late live clock after awaited load/accounts/CAS retry/CAS success"
+    },
+    {
+      "evidence": "New20 negative test oracles assert claim state and positive reserved amount; original exact source review4d57 remains a separate input",
+      "result": "PASS_BOUNDED_SYNTHETIC_TEST_SCOPE",
+      "risk": "Late acknowledged CAS must retain uncertainty/positive reservation rather than refund"
+    },
+    {
+      "evidence": "18 native-hook cases and31 owner-route cases all PASS,3 original gateway jobs succeed",
+      "result": "PASS_RELEVANT_ORIGINAL_TESTS",
+      "risk": "Native providers and owner routes preserve surrounding permission gates"
+    },
+    {
+      "evidence": "AMASI literalfe107;3 gateway actual2ac07 PR merge whose complete Git tree equalsf933 source; original artifact digest/size/CRC bound to fe107 run",
+      "result": "PASS_TARGETED_CHECKOUTS_ONLY",
+      "risk": "Proof from wrong source/test tree"
+    },
+    {
+      "evidence": "All exact-head original attempt1 workflow terminal metadata, explicit job/check skips, required4 checks",
+      "result": "PASS_METADATA_ONLY_FOR_OTHER_JOBS",
+      "risk": "Non-terminal or hidden failed workflow/conditional gate"
+    },
+    {
+      "evidence": "Outside this two-path clock WIP and synthetic CI contract",
+      "result": "NOT_ESTABLISHED_NOT_RELEASE_ACCEPTANCE",
+      "risk": "Actual provider completion across expiry or full activation/reserve/global hard cap"
+    },
+    {
+      "evidence": "First3.11 prose retained; ENVIRONMENT-CORRECTION-01 binds workflow64 and original log151 to3.12.16; no rerun",
+      "result": "CORRECTED_WITH_FIRST_PACKET_RETAINED",
+      "risk": "Collector Python-version description error"
+    }
+  ],
+  "publication_authorization": false,
+  "residual_risks": [
+    "Deterministic clock seams only; external provider request completion cannot be retracted",
+    "Conservative late-CAS claim retained, no automatic recovery",
+    "Full R3 activation/reserve/hardcap and production/live acceptance outside scope",
+    "Raw proof limited to targeted4jobs/4XML; other workflows metadata only",
+    "Initial Python-version prose corrected with immutable first packet preserved"
+  ],
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "status": "QUALIFIED_WIP_ONLY"
+}
