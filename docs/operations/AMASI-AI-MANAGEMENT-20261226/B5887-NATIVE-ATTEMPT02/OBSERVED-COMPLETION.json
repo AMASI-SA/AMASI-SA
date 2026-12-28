@@ -1,0 +1,26 @@
+{
+  "scope": "OBSERVED_ORIGINAL_NATIVE_EXIT_AND_ARCHIVE_PINS_NOT_YET_LOCAL_RAW_ACCEPTANCE",
+  "original_native_exit": 0,
+  "result": "ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT",
+  "failure": null,
+  "observed_result_utc": "2026-12-28T00:23:50.621827+00:00",
+  "source_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+  "owned_evidence_root": "/tmp/amasi-v5-linux-rehearsal-skjxix6s",
+  "launcher": "/tmp/amasi-b5887-launch-2d296yr4",
+  "original_manifest_rows": 649,
+  "capture_archive": {
+    "path": "/tmp/amasi-v5-linux-rehearsal-skjxix6s/NATIVE-B5887-RAW.zip",
+    "bytes": 5299178,
+    "sha256": "77d9b0c6abb47218fce4b30645d4a2527ffbede578c695b3469747562a924ca4",
+    "members": 661,
+    "captured_utc": "2026-12-28T00:24:25.389554+00:00",
+    "native_original649_rows_and_all_archive_CRC_checked_by_capture": true
+  },
+  "qualification": "Observed through native Code terminal. Archive not yet downloaded or independently accepted by root locally. Original successful run must not be repeated. Code disconnected during archive download preparation; no download completed.",
+  "recorded_utc": "2026-12-28T00:27:07.775769+00:00",
+  "production_changed": false,
+  "lease_prepare_or_publish": false,
+  "next_safe_action": "Recover Code and download only the existing exact5,299,178B archive from the owned root. Verify native pins, all rows/CRC and original result/build/loader/package/guard observations locally. Do not rerun build or start merge/publication before exact new approval."
+}

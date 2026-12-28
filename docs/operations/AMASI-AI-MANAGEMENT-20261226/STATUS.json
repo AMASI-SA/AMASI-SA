@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B5887_FROZEN_SOURCE_AND_B_ORIGINAL_CI_QUALIFIED_ACCEPTED_NATIVE_ACCEPTANCE_PENDING",
+  "status": "B5887_CI_INPUTS_ACCEPTED_NATIVE_ORIGINAL_EXIT0_RAW_DOWNLOAD_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Observe the one existing native launcher /tmp/amasi-b5887-launch-2d296yr4 and evidence /tmp/amasi-v5-linux-rehearsal-skjxix6s. Do not relaunch. Acquire final original raw evidence, independently verify it and fresh origin before exact new merge/publication approval request. No publication approval for #2605 yet.",
+  "next_safe_action": "Recover Code and download only the existing exact5,299,178B archive from the owned root. Verify native pins, all rows/CRC and original result/build/loader/package/guard observations locally. Do not rerun build or start merge/publication before exact new approval.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2605",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B5887_FROZEN_SOURCE_AND_B_ORIGINAL_CI_QUALIFIED_ACCEPTED_NATIVE_ACCEPTANCE_PENDING",
+  "current_checkpoint": "B5887_CI_INPUTS_ACCEPTED_NATIVE_ORIGINAL_EXIT0_RAW_DOWNLOAD_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T00:23:27.759156+00:00",
+  "last_updated_utc": "2026-12-28T00:27:07.775769+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3022,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "13a6f28e70b1c47a7e3c32a5eecf1dbfdf2ccf81",
-  "checkpoint_recorded_utc": "2026-12-28T00:23:27.759156+00:00",
+  "checkpoint_parent_sha": "43b18567caa06d2be3f54fdc281ed93ebc45b6ad",
+  "checkpoint_recorded_utc": "2026-12-28T00:27:07.775769+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3295,7 +3295,9 @@
     "bootstrap_sha256": "75e049329e708c3d4b46f2238cb4e43f664a755f4473f9151db99999990e9fb0",
     "production_changed": false,
     "no_lease_prepare_or_publication": true,
-    "next": "Observe only this owned launcher/evidence root; do not relaunch. Preserve final original raw outputs and review them independently. New exact merge/publication approval remains outstanding."
+    "next": "Observe only this owned launcher/evidence root; do not relaunch. Preserve final original raw outputs and review them independently. New exact merge/publication approval remains outstanding.",
+    "observed_completion_document": "B5887-NATIVE-ATTEMPT02/OBSERVED-COMPLETION.json",
+    "state_at_latest_observation": "EXIT0_RAW_DOWNLOAD_PENDING"
   },
   "final_B_CI_independent_review_commit": "dc3eaaa8fc9cc71a180de49f17873a128cc13fe0",
   "final_B_original_CI_acceptance": {
