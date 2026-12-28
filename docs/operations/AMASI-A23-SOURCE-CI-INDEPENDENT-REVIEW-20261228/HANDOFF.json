@@ -1,0 +1,16 @@
+{
+  "state": "CLOSED_QUALIFIED_CURRENT_SOURCECI_LOCAL_CUSTODY_AND_COVERAGE",
+  "packet": "ca52ef3e48c18dd5a5a6cd3a80e91df5e0434606",
+  "tree": "79705abce696d636e5fdbf049e60081d1082194c",
+  "parent": "326b7fc3c43ef57bcd52c71c3523801075162a2a",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "report_path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "67bc013a58edb6e2938161dfeeb91b245e16ae43480e9fcf7f4989ca9a8c11d6",
+  "manifest_sha256": "50f12ecde178bb163cb97fa5c16a3d9b567186aec9f4e83c16816bebfc549a6b",
+  "peer_upstream_raw_sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+  "upstream_raw_remote_at_review_freeze": "NOT_VERIFIED_LOCAL_SEALED_AVAILABLE_ONLY",
+  "no_SourceCI_to_B_native_or_publication_acceptance": true,
+  "READY_separate_review_required": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8156329303"
+}

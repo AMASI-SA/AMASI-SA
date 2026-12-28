@@ -1,0 +1,54 @@
+{
+  "state": "A23_SOURCECI_PEER_OWN_DOCS_REMOTE_READBACK_PASS",
+  "sha": "ca52ef3e48c18dd5a5a6cd3a80e91df5e0434606",
+  "tree": "79705abce696d636e5fdbf049e60081d1082194c",
+  "parent": "326b7fc3c43ef57bcd52c71c3523801075162a2a",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 11753,
+      "sha256": "67bc013a58edb6e2938161dfeeb91b245e16ae43480e9fcf7f4989ca9a8c11d6",
+      "git_blob": "989b5a8147039dacebda4a2fcb0a222e884b2a59",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 829,
+      "sha256": "50f12ecde178bb163cb97fa5c16a3d9b567186aec9f4e83c16816bebfc549a6b",
+      "git_blob": "d3a49c7c3da858d579913b60554ffaef54567234",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/DERIVATION.json",
+      "bytes": 8507,
+      "sha256": "a4e5bd3bb42190e84f148476b7771828d9fb9cd166c2c8b2021e0371e992eeae",
+      "git_blob": "ec107b3685f18c09cb326175dde1dc88a755db57",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/QUIET-LINE-BINDINGS.json",
+      "bytes": 8758,
+      "sha256": "3255f4a3c5c30cc9d2565b4dea98b716339c21142709b48a41d49923d6a396bf",
+      "git_blob": "1ba7df7af2d6866b23b20cc4f901cb8addecd3a2",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/ARCHIVE-BINDINGS.json",
+      "bytes": 6114,
+      "sha256": "69d6f21e52cfa3e4dbf4218ee7763739c3825ad7fb60141413cae4bdf45bd4cc",
+      "git_blob": "a33adbd205768a655fff565ac1478bb366efed31",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-SOURCE-CI-INDEPENDENT-REVIEW-20261228/REVIEWER-PARSER-QUALIFICATION.json",
+      "bytes": 524,
+      "sha256": "f4ba30fb8096d7f42082856f4841eef2966dcae76db9165362f66dbad0f95671",
+      "git_blob": "024e1821424d576be0b05271f2059600704cda87",
+      "exact": true
+    }
+  ],
+  "only_six_requested_docs_changed": true,
+  "upstream_raw_remote_at_review_freeze": "NOT_VERIFIED_LOCAL_SEALED_AVAILABLE_ONLY",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8156329303"
+}
