@@ -1,0 +1,22 @@
+{
+  "scope": "QUALIFIED_REVIEW_RED_ONLY",
+  "files": [
+    {
+      "path": "R1-REVIEW-RED-02.zip",
+      "bytes": 72613,
+      "sha256": "e42fef723947845a1cda543c2d2a252c92c8ba28ebf4a34502db7687af1f4f24"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 3261,
+      "sha256": "ef7d87dd75c18c19d1abd905ff025baf9e256c1b3a0e81ee8ed1e545aa0ebbf4"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 1405,
+      "sha256": "b48a6118aaa62457a32ae3423dbd19f32efe6b46d841b7a15eba215de0f4117c"
+    }
+  ],
+  "raw_members": 20,
+  "raw_hash_rows": 19
+}

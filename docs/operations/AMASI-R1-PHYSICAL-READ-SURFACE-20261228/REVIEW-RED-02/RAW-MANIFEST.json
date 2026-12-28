@@ -1,0 +1,101 @@
+{
+  "source": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+  "scope": "QUALIFIED_RED_ONLY_ON_LITERAL_CA3_WITH_EXTERNAL_TEST",
+  "files": [
+    {
+      "path": "REVIEW-RED-02-PROOF.json",
+      "bytes": 42190,
+      "sha256": "76344524b76bb2f84fd3ef48305dbb95ea81ed582ab2516a0b3a361b8c3539ff"
+    },
+    {
+      "path": "VERIFY-REVIEW-RED-02.py",
+      "bytes": 3356,
+      "sha256": "79b6f9c423c8aac1a04b883a2a20d3f93818f68e6b036fa27b6848bd28b6af1f"
+    },
+    {
+      "path": "RUN-REVIEW-RED-02.py",
+      "bytes": 2987,
+      "sha256": "fd9814d5cda5fe13a4d85200a39652f494065207fd159cc94667b20eda8af761"
+    },
+    {
+      "path": "FAKE-REVIEW-BOUNDARIES-HARNESS-02.py",
+      "bytes": 4526,
+      "sha256": "65bba67f334708c335fded36c1a12f4fab37c4383cf98b3ebeaac7d209e854bc"
+    },
+    {
+      "path": "PROPOSED-03.diff",
+      "bytes": 3753,
+      "sha256": "de864101a0e82c618e0412e8213beea9976c9289a6e41d447447b42f7da27c6b"
+    },
+    {
+      "path": "PROPOSED-03-PROOF.json",
+      "bytes": 475,
+      "sha256": "890bd409260892198bcb60f0a82f936fee6472aef84475e353b825b678e53332"
+    },
+    {
+      "path": "inventory_evidence_read-PROPOSED-03.py",
+      "bytes": 22906,
+      "sha256": "e7f61b72beed8f81c1dd8319e7e4b62c544ea515e34ca0a14550b252bc97a1c1"
+    },
+    {
+      "path": "ROOT-REVIEW-FINDINGS-01.json",
+      "bytes": 1342,
+      "sha256": "bcb958103285c23470b10170c0708f0d1c4f631269e61bfaefa95a4d5b42878b"
+    },
+    {
+      "path": "REVIEW-RED-02/AUDIT.json",
+      "bytes": 102565,
+      "sha256": "c3a8838c67b80d44dc8daf05ff97d7467fcc165d2e8fbc9c417d93ec5225269d"
+    },
+    {
+      "path": "REVIEW-RED-02/COLLECTED.json",
+      "bytes": 794,
+      "sha256": "b0bcc581c65a550b59c0d2fcbf9cf67d14b6e4c236252f6c97d2031f371fe750"
+    },
+    {
+      "path": "REVIEW-RED-02/pytest.xml",
+      "bytes": 4335,
+      "sha256": "47b2d863772abb23b264079526c7274559e2cf78f1076f40b129cf19a15c14dc"
+    },
+    {
+      "path": "REVIEW-RED-02/RESULT.json",
+      "bytes": 822,
+      "sha256": "359becf9e1956a544568b3e763ed38856888395afeb579707dffb5e06112c5a7"
+    },
+    {
+      "path": "REVIEW-RED-02/START.json",
+      "bytes": 2273,
+      "sha256": "504c624e82d57a6af749512def3ab86042e9451f049f3b815e012c4925637f41"
+    },
+    {
+      "path": "REVIEW-RED-02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "REVIEW-RED-02/stdout.txt",
+      "bytes": 3829,
+      "sha256": "64b459e07d327eda9846871c12827626c21c1c306592178b687cc5c6750b3cb6"
+    },
+    {
+      "path": "REVIEW-RED-02/test_r1_review_boundaries.py",
+      "bytes": 3684,
+      "sha256": "a726248ac5eca7311753809d10179c34558720d3ff006af6d766cb26e224bdf5"
+    },
+    {
+      "path": "SOURCE-FREEZE-02/inventory_evidence_read.py",
+      "bytes": 22517,
+      "sha256": "0b12dff003362764ddb6dd48e9485a5b79d41bd4edb403ea6d3c771435e44268"
+    },
+    {
+      "path": "SOURCE-FREEZE-02/test_mezan_mcp_inventory_snapshot.py",
+      "bytes": 23139,
+      "sha256": "93e49bcc40b5fe119c7817c82dd282f442d9559c49f8596b8a686777426e1d65"
+    },
+    {
+      "path": "SOURCE-FREEZE-02/SOURCE-FROZEN.json",
+      "bytes": 2158,
+      "sha256": "58ad41ca58bdfe1eaaba7c22854ec882a7631ec6297ed49fd201407073369809"
+    }
+  ]
+}

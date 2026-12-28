@@ -1,0 +1,28 @@
+{
+  "state": "CONFIRMED_REPRO_ON_LITERAL_CLEAN_CA3_RUNTIME_WITH_EXTERNAL_TEST_INPUT",
+  "HEAD": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+  "tree": "03d391f0a8579ecac6c3d588189bb283fb0a765f",
+  "passed": 4,
+  "failed": 3,
+  "errors": 0,
+  "skips": 0,
+  "pytest_seconds": 5.82,
+  "stdout_sha256": "64b459e07d327eda9846871c12827626c21c1c306592178b687cc5c6750b3cb6",
+  "stderr_bytes": 0,
+  "xml_sha256": "47b2d863772abb23b264079526c7274559e2cf78f1076f40b129cf19a15c14dc",
+  "audit_sha256": "c3a8838c67b80d44dc8daf05ff97d7467fcc165d2e8fbc9c417d93ec5225269d",
+  "external_test_sha256": "a726248ac5eca7311753809d10179c34558720d3ff006af6d766cb26e224bdf5",
+  "source_paths_rehashed": 222,
+  "refusals": 0,
+  "client_attempts": 0,
+  "actualclassguards": true,
+  "qualification": "Pure original request-reader/FakeDB; original source fixture imported from ca3; new external test bytes separately bound. Auth/release are synthetic seams. No native Mongo/MQL/snapshot/HTTP/ChatGPT/CI acceptance; no production impact proved.",
+  "verdict": "QUALIFIED_REPRO_CONFIRMED_NOT_FIXED",
+  "findings": [
+    "Documented Salla-only item is excluded by literal-native matcher",
+    "Optional global saved cap cancels independent narrow native lookup"
+  ],
+  "proposed_diff_sha256": "de864101a0e82c618e0412e8213beea9976c9289a6e41d447447b42f7da27c6b",
+  "product_source_edits": 0,
+  "fix_or_GREEN_or_native_acceptance": false
+}
