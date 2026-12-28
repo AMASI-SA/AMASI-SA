@@ -1,0 +1,44 @@
+{
+  "scope": "PRODUCTION_GIT_ADVANCE_NEW_A3_REQUIRED_NOT_LIVE_DEPLOYMENT_PROOF",
+  "recorded_utc": "2026-12-28T01:01:35.496353+00:00",
+  "authoritative_production_ref": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "production_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+  "production_parents": [
+    "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "6201a1d94773d77e9023e74ffce00217fb9f6bf3"
+  ],
+  "external_merge_PR": 2604,
+  "external_change": "Unified inventory: Alibaba purchases, Salla variant review, shared bins and cabinet PDF",
+  "previous_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "previous_B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "previous_A_B_status": "FROZEN_HISTORICAL_INPUT_ONLY_ALL_ORIGINAL_CI_AND_NATIVE_QUALIFIED_PASS",
+  "native_peer_commit": "bc18cd7f92e14326ae23cd10cd62ddc1c41b361a",
+  "native_peer_REPORT_sha256": "7c81d47e919ebf595c109a8ffcc5f8aef7b2108a4eb1b20dcafa3f937e812f17",
+  "native_peer_MANIFEST_sha256": "10d54b83bda5fd860038fdce432bf9b6b071d76b38d2ddd160121ec20c7c913c",
+  "native_remote_raw_git_readback": "COMPLETE_5299178B_661CRC_PIN77d9_MATCH",
+  "native_peer_remote_UTF8_REPORT_MANIFEST_pins": "PASS",
+  "peer_full_Git_packet_optional_transport_attempt": "Timed out45s before later plan-binding code executed; preserve as transport qualification, no CI or source acceptance inference. Fresh remote text reports independently matched pins.",
+  "new_baseline_changed_paths_from_GitHub_metadata": 53,
+  "new_baseline_overlap_with20_source_paths_pending_Git_audit": [
+    "backend/tests/test_amasi_ai_scope_profile.py"
+  ],
+  "A3": null,
+  "B3": null,
+  "source_owner": "r11_port_after_guard",
+  "baseline_audit_owner": "metadata_capture_ff",
+  "independent_review_owner": "shared_memory",
+  "root_owner": "coordination_only_and_sole_future_Code_operator",
+  "new_source_contract": [
+    "sole direct parent8b; new commit, never mutate A091/B5887",
+    "reuse20 existing source deltas; preserve inventory baseline everywhere else",
+    "union the real overlapping test changes; do not overwrite inventory scope script or gateway/security changes",
+    "zero intent history or delta after8b before freezing A3",
+    "fresh original source CI/canonical Linux artifact/new intent-only B3; priorCI/native remain historical inputs"
+  ],
+  "active_agent_count": 4,
+  "source_PRs": "A2#2603 and B#2605 remain old Draft inputs; #2605 markedhistorical/WIP. New source Draft pendingR11.",
+  "live_production_runtime_and_lease": "Not inspected during this Git-only phase; inventory owner retains its operation. Never clear or rerun their deployment/verify.",
+  "root_merge_publish_or_business_actions": false,
+  "new_publication_approval_requested": false,
+  "next_safe": "Finish direct8b source composition and independent review concurrently, persist/push new source Draft and collect fresh original CI. Before any future native rehearsal, original shared/app guard must be inactive. Do not request/publish stale#2605."
+}

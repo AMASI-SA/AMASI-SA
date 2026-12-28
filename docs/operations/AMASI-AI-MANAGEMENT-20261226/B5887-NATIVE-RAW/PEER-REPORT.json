@@ -1,0 +1,200 @@
+{
+  "phase": "INDEPENDENT_NATIVE_B5887_ATTEMPT02_RAW_REVIEW",
+  "created_UTC": "2026-12-28T00:48:23.630651+00:00",
+  "verdict": "QUALIFIED_PASS_FOR_ORIGINAL_ISOLATED_NATIVE_BUILD_PACKAGE_REHEARSAL_ONLY",
+  "material_findings": [],
+  "specification_verdict": "PASS within isolated build/package and observational main-state contract",
+  "engineering_quality_verdict": "No material evidence inconsistency identified in the reviewed bounded execution; operational and publication limits remain explicit",
+  "identity": {
+    "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d"
+  },
+  "raw_custody": {
+    "original_path": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\native-attempt02\\NATIVE-B5887-RAW.zip",
+    "original_ZIP_SHA256": "77d9b0c6abb47218fce4b30645d4a2527ffbede578c695b3469747562a924ca4",
+    "original_ZIP_bytes": 5299178,
+    "members": 661,
+    "CRC": "PASS",
+    "capture_rows_hash_verified": 660,
+    "original_manifest_rows_hash_verified": 649,
+    "root_reported_remote_raw_commit": "2d621d1c05c6731aa6ba5120a41f98fa2250f2e8",
+    "root_reported_remote_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-RAW/",
+    "remote_raw_download_repeated_by_reviewer": false,
+    "compact_packet_contains_selected_primary_records_and_derivations_not_duplicate_full_tar": true
+  },
+  "helper": {
+    "immutable_successor": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "runner_SHA256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+    "proof_checker_SHA256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429",
+    "all_three_members_raw_Git_equal": true,
+    "whole_module_AST_equals_C90_after_only_parent_rejection_literals_removed": [
+      "GIT_ASKPASS",
+      "PYTHONSTARTUP"
+    ],
+    "child_inherited_host_allowlist_unchanged": 19,
+    "child_does_not_inherit_either_removed_parent_rejection_key": true,
+    "A_B_source_or_permissions_edited": false
+  },
+  "native_execution": {
+    "result": "ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT",
+    "exit": 0,
+    "finished_UTC": "2026-12-28T00:22:00.300537+00:00",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "host_node": "24.19.0",
+    "native_python": "3.11.18",
+    "Host_Yarn": "1.22.22",
+    "governed_Node": "22.23.2",
+    "governed_Yarn": "1.22.22",
+    "commands": 316,
+    "all_commands_raw_stdout_stderr_hash_verified": true,
+    "main_readonly_command_records": 287,
+    "owned_clone_commands": 29,
+    "expected_nonzero_git_checks": [
+      {
+        "index": 79,
+        "label": "nonempty-J-A",
+        "exit": 1
+      },
+      {
+        "index": 111,
+        "label": "nonempty-A-B-intent",
+        "exit": 1
+      }
+    ],
+    "all_other_command_exits": 0,
+    "command_119_original_default_root_loader_and_Git_verifier_exit": 0,
+    "plain_outer_frozen_install_argv": [
+      "yarn",
+      "install",
+      "--frozen-lockfile",
+      "--non-interactive"
+    ],
+    "plain_dispatcher_build_argv": [
+      "yarn",
+      "build"
+    ],
+    "original_frontend_verify_exit": 0,
+    "original_verify_packages_exit": 0,
+    "original_CI_filesystem_identity_assertions_exit": 0,
+    "observed_command_enclosing_wall_seconds": {
+      "original-intent-validator": 2.203905,
+      "real-host-node": 0.203574,
+      "real-host-yarn": 0.407519,
+      "original-adapter-evidence": 0.403313,
+      "host-frozen-install": 32.272084,
+      "actual-emergent-yarn-build": 84.067137,
+      "original-verify-frontend": 1.004698,
+      "original-verify-packages": 2.205315,
+      "original-CI-identity-assertions": 0.805,
+      "post-build-clean": 0.204607,
+      "post-build-B": 0.204881
+    },
+    "gitless_interval_brackets_build_frontend_package_and_identity_checks": true,
+    "own_clone_git_restored_and_postbuild_clean_B": true,
+    "no_direct_build_release_or_mode_override": true,
+    "no_tests_invoked_by_this_trial": true,
+    "stderr_qualifications": [
+      {
+        "command": 119,
+        "label": "original-intent-validator",
+        "enclosing_exit": 0,
+        "stderr_bytes": 169,
+        "stderr_SHA256": "17c868a630661b9bd492c31939427838acc81b67fb8ba3543e7bf47ce59c53c6",
+        "missing_pre_generation_identity_diagnostics": [
+          "release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/tmp/amasi-v5-linux-rehearsal-skjxix6s/repo/backend/release_identity.json'"
+        ],
+        "warnings_count": 0,
+        "classification": "Original dependency warnings and pre-generation missing identity diagnostic retained. Subsequent generated identity/full package checks succeed. Do not call all native command stderr empty."
+      },
+      {
+        "command": 151,
+        "label": "host-frozen-install",
+        "enclosing_exit": 0,
+        "stderr_bytes": 6978,
+        "stderr_SHA256": "81e8b60c53c895aa283c25c64b907462c8cc981298de60d5124e54b6e6d6cc61",
+        "missing_pre_generation_identity_diagnostics": [],
+        "warnings_count": 59,
+        "classification": "Original dependency warnings and pre-generation missing identity diagnostic retained. Subsequent generated identity/full package checks succeed. Do not call all native command stderr empty."
+      },
+      {
+        "command": 173,
+        "label": "actual-emergent-yarn-build",
+        "enclosing_exit": 0,
+        "stderr_bytes": 10352,
+        "stderr_SHA256": "4092ca95f097ce6f001043ee1c861e14bc47e53e3eed0b63ad3619243800862f",
+        "missing_pre_generation_identity_diagnostics": [
+          "release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/tmp/amasi-v5-linux-rehearsal-skjxix6s/repo/backend/release_identity.json'",
+          "release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/tmp/amasi-v5-linux-rehearsal-skjxix6s/repo/backend/release_identity.json'"
+        ],
+        "warnings_count": 63,
+        "classification": "Original dependency warnings and pre-generation missing identity diagnostic retained. Subsequent generated identity/full package checks succeed. Do not call all native command stderr empty."
+      }
+    ]
+  },
+  "generated_outputs": {
+    "TAR_entries": 401,
+    "regular_files": 395,
+    "directories": 6,
+    "frontend_build_regular_files": 392,
+    "build_meta_files_rows": 391,
+    "public_files_rows": 389,
+    "non_public_header_rows": 2,
+    "other_three_regular_files": [
+      "frontend/.release/reproducible-build.json",
+      "backend/release_identity.json",
+      "release/release-intent-v5.json"
+    ],
+    "all395_full_records_exact_to_Host20_artifact18007057550": true,
+    "all395_full_records_exact_to_Host24_artifact18006309362": true,
+    "file_modes_verified_as_archived_numeric_data_not_Windows_filesystem_emulation": true,
+    "candidate_intent_raw_SHA256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "native_generated_runtime_identity_and_two_clean_proof_exact_to_candidate": true,
+    "native_backend_package_records": 1757,
+    "native_frontend_package_records": 1895,
+    "native_package_proof_exact_to_both_original_CI_receipts": true,
+    "prior_independent_Host_review_SHA256": "18514a8afee0069ebc9a4e5024dce2c3b1f2ae5929de7908f119046c29a18533"
+  },
+  "main_state_observed": {
+    "snapshots": 41,
+    "every_snapshot_bound_to_7_original_raw_commands": true,
+    "first_UTC": "2026-12-28T00:18:51.124767+00:00",
+    "last_UTC": "2026-12-28T00:21:58.827303+00:00",
+    "HEAD_J82_all_observations": true,
+    "production_branch_all_observations": true,
+    "tracked_clean_all_observations": true,
+    "original_guard_status_active_false_all_observations": true,
+    "current_live_lease_state_inferred": false,
+    "atomic_or_lease_fence_claim": false,
+    "untracked_files_not_enumerated_or_modified_by_wrapper": true,
+    "original_guard_status_operation_lock_metadata_side_effect_disclosed": true
+  },
+  "historical_first_refusal": {
+    "helper_base": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+    "exit": 2,
+    "before_clone": true,
+    "stderr_bytes": 121,
+    "stderr_SHA256": "88bf15644d231a162a8e35185fe722a64229ade059d0e0e91af837ba7031b82c",
+    "reason_keys": [
+      "GIT_ASKPASS",
+      "PYTHONSTARTUP"
+    ],
+    "original_files_preserved_and_not_relabelled": true
+  },
+  "limits": [
+    "This native archive establishes an isolated Linux build/package rehearsal, not actual Emergent Cloud Build command/snapshot/package ordering.",
+    "The native trial explicitly did not run Preview/HTTP/server route acceptance. The content_type_contract and in-process health flags are package/identity checks; they are not raw HTTP response or deployed health proof. Previously reviewed CI HTTP assertions remain their separate evidence layer.",
+    "The649-file native manifest excludes owned working directories repo/cache/home/tmp/owned-clone-git-backup. The generated TAR contains build+proof+identity+intent, not complete raw isolated package or full main filesystem dumps.",
+    "The41 snapshots establish observed tracked Git/guard state at recorded times, not an atomic lock, current lease status, whole untracked filesystem immutability or live Production runtime identity.",
+    "SourceA/B/runtime and candidate bytes remain frozen. No financial data completeness, native G/job/charge binding, fees/COGS/stock authority, provider lag or monetary correctness is inferred from this build. Missing proofs remain unknown.",
+    "Root must retain current Production/lease ownership/freshness checks, explicit authorization, actual Cloud/native release gates and observed deployment success plus original verify3. PR2605 has not been authorized to merge/publish by this review."
+  ],
+  "reviewer_actions": [
+    "Read original local archive as data and verify hashes/CRC/JSON/TAR/modes/log bindings.",
+    "Read immutable helper Git bytes and compare AST; read prior frozen B CI record set.",
+    "Write and publish only own evidence branch packet; no tests, builds, native loaders, Cloud, Code/app access, lease or source/permission changes."
+  ],
+  "publication_or_merge_authority_granted": false
+}

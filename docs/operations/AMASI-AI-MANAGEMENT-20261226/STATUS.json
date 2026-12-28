@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B5887_SOURCE_B_CI_AND_ORIGINAL_NATIVE_ROOT_QUALIFIED_PASS_PEER_NATIVE_REVIEW_PENDING",
+  "status": "PRODUCTION8B_ADVANCED_A3_SOURCE_RECOMPOSITION_ACTIVE4_A2_B5887_HISTORICAL_INPUT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Seal independent native raw review, preserve source/B and fresh originJ82 checks, finalize Draft#2605 factual body, then request exact new merge/publication approval. No publication approval for#2605 yet. Original successful native run must not be repeated.",
+  "next_safe_action": "Finish direct8b source composition and independent review concurrently, persist/push new source Draft and collect fresh original CI. Before any future native rehearsal, original shared/app guard must be inactive. Do not request/publish stale#2605.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2605",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B5887_SOURCE_B_CI_AND_ORIGINAL_NATIVE_ROOT_QUALIFIED_PASS_PEER_NATIVE_REVIEW_PENDING",
+  "current_checkpoint": "PRODUCTION8B_ADVANCED_A3_SOURCE_RECOMPOSITION_ACTIVE4_A2_B5887_HISTORICAL_INPUT",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T00:45:10.247145+00:00",
+  "last_updated_utc": "2026-12-28T01:01:35.496353+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3022,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "4d83b7ba78bddb5dfcd70afa05b345febfc6f752",
-  "checkpoint_recorded_utc": "2026-12-28T00:45:10.247145+00:00",
+  "checkpoint_parent_sha": "2d621d1c05c6731aa6ba5120a41f98fa2250f2e8",
+  "checkpoint_recorded_utc": "2026-12-28T01:01:35.496353+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3302,7 +3302,9 @@
     "raw_archive_sha256": "77d9b0c6abb47218fce4b30645d4a2527ffbede578c695b3469747562a924ca4",
     "local_capture_rows_verified": 660,
     "original_manifest_rows_verified": 649,
-    "all395_generated_byte_mode_records_equal_both_original_CI_Hosts": true
+    "all395_generated_byte_mode_records_equal_both_original_CI_Hosts": true,
+    "independent_native_review_commit": "bc18cd7f92e14326ae23cd10cd62ddc1c41b361a",
+    "qualified_scope_after_production_advance": "HISTORICAL_A091_B5887_INPUT_ONLY"
   },
   "final_B_CI_independent_review_commit": "dc3eaaa8fc9cc71a180de49f17873a128cc13fe0",
   "final_B_original_CI_acceptance": {
@@ -3323,5 +3325,49 @@
     ],
     "qualification": "INPUTS_ONLY_NOT_NATIVE_OR_DEPLOYMENT_ACCEPTANCE; historical transport/checker failures and all skip/coverage/performance limits preserved",
     "production_changed": false
+  },
+  "production8b_A3_recomposition": {
+    "scope": "PRODUCTION_GIT_ADVANCE_NEW_A3_REQUIRED_NOT_LIVE_DEPLOYMENT_PROOF",
+    "recorded_utc": "2026-12-28T01:01:35.496353+00:00",
+    "authoritative_production_ref": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "production_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+    "production_parents": [
+      "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "6201a1d94773d77e9023e74ffce00217fb9f6bf3"
+    ],
+    "external_merge_PR": 2604,
+    "external_change": "Unified inventory: Alibaba purchases, Salla variant review, shared bins and cabinet PDF",
+    "previous_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "previous_B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "previous_A_B_status": "FROZEN_HISTORICAL_INPUT_ONLY_ALL_ORIGINAL_CI_AND_NATIVE_QUALIFIED_PASS",
+    "native_peer_commit": "bc18cd7f92e14326ae23cd10cd62ddc1c41b361a",
+    "native_peer_REPORT_sha256": "7c81d47e919ebf595c109a8ffcc5f8aef7b2108a4eb1b20dcafa3f937e812f17",
+    "native_peer_MANIFEST_sha256": "10d54b83bda5fd860038fdce432bf9b6b071d76b38d2ddd160121ec20c7c913c",
+    "native_remote_raw_git_readback": "COMPLETE_5299178B_661CRC_PIN77d9_MATCH",
+    "native_peer_remote_UTF8_REPORT_MANIFEST_pins": "PASS",
+    "peer_full_Git_packet_optional_transport_attempt": "Timed out45s before later plan-binding code executed; preserve as transport qualification, no CI or source acceptance inference. Fresh remote text reports independently matched pins.",
+    "new_baseline_changed_paths_from_GitHub_metadata": 53,
+    "new_baseline_overlap_with20_source_paths_pending_Git_audit": [
+      "backend/tests/test_amasi_ai_scope_profile.py"
+    ],
+    "A3": null,
+    "B3": null,
+    "source_owner": "r11_port_after_guard",
+    "baseline_audit_owner": "metadata_capture_ff",
+    "independent_review_owner": "shared_memory",
+    "root_owner": "coordination_only_and_sole_future_Code_operator",
+    "new_source_contract": [
+      "sole direct parent8b; new commit, never mutate A091/B5887",
+      "reuse20 existing source deltas; preserve inventory baseline everywhere else",
+      "union the real overlapping test changes; do not overwrite inventory scope script or gateway/security changes",
+      "zero intent history or delta after8b before freezing A3",
+      "fresh original source CI/canonical Linux artifact/new intent-only B3; priorCI/native remain historical inputs"
+    ],
+    "active_agent_count": 4,
+    "source_PRs": "A2#2603 and B#2605 remain old Draft inputs; #2605 markedhistorical/WIP. New source Draft pendingR11.",
+    "live_production_runtime_and_lease": "Not inspected during this Git-only phase; inventory owner retains its operation. Never clear or rerun their deployment/verify.",
+    "root_merge_publish_or_business_actions": false,
+    "new_publication_approval_requested": false,
+    "next_safe": "Finish direct8b source composition and independent review concurrently, persist/push new source Draft and collect fresh original CI. Before any future native rehearsal, original shared/app guard must be inactive. Do not request/publish stale#2605."
   }
 }
