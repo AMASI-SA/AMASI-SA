@@ -1,0 +1,10 @@
+{
+  "source_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+  "path": "docs/operations/AMASI-LINUX-REHEARSAL-PLAN-20261228/linux_rehearsal.py",
+  "blob": "3cc4a0996e68453b67e289a2159843563ad0901b",
+  "bytes": 24200,
+  "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e",
+  "base64_transport_roundtrip": true,
+  "Git_blob_match": true,
+  "AGENTS_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+}

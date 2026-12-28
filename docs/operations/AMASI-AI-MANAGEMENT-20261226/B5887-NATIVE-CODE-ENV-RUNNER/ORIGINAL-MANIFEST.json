@@ -1,0 +1,62 @@
+{
+  "task": "AMASI-LINUX-REHEARSAL-PLAN-20261228",
+  "execution": "NOT_RUN",
+  "release_defaults": null,
+  "files": [
+    {
+      "path": "linux_rehearsal.py",
+      "bytes": 24200,
+      "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e"
+    },
+    {
+      "path": "proof_check.py",
+      "bytes": 4331,
+      "sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429"
+    },
+    {
+      "path": "REVIEWED-ENTRYPOINTS.json",
+      "bytes": 5345,
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 12117,
+      "sha256": "d0c428124ca464c1307ce4bf1347d5c1fda62b288ba2e17b0644d3294ce09e42"
+    },
+    {
+      "path": "HISTORICAL-50B.json",
+      "bytes": 917,
+      "sha256": "98538d01cd04301fdbb892e473c8a1e7aea8351120de967cf71e0ba1c627b5a4"
+    },
+    {
+      "path": "SOURCE-AUDIT.json",
+      "bytes": 9793,
+      "sha256": "4e1fca78ef7e9c179918e5ad722b61c9e2d29e9ea9f62f20393adbcb2edae1ff"
+    },
+    {
+      "path": "STATIC-REVIEW.json",
+      "bytes": 3312,
+      "sha256": "9fcc6c6f505bf726192fb94b9123572c37a51c6b1cbb62901c7849b0abf9fcbe"
+    },
+    {
+      "path": "STATIC-CHECK-01-FAIL.json",
+      "bytes": 633,
+      "sha256": "c18589942ec4d85793d60655d88c7c92d9b0216417952c2450ac1788048e0a7f"
+    },
+    {
+      "path": "RISK.json",
+      "bytes": 4680,
+      "sha256": "94d9dcba33cb505daa722f14e2432deda8232949d6c098743e1c432e051b1fd1"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 2619,
+      "sha256": "e66b93e944f805ae3d404a06f85b4fa4e3964be01d7dbcb851c54964cb1364e5"
+    },
+    {
+      "path": "SOURCE-A2-CODE-BINDING.json",
+      "bytes": 7843,
+      "sha256": "b0f37c78e13c5ca7228b13fa6e90b04698531eaefc8edd45a9ee2404bed4012a"
+    }
+  ]
+}

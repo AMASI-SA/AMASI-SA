@@ -1,0 +1,346 @@
+{
+  "task": "B5887-RUNNER-ENV-PREPARATION-20261228",
+  "verdict": "STATIC_QUALIFIED_CANDIDATE_NATIVE_REVIEW_AND_RERUN_PENDING",
+  "original_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+  "original_blob": "3cc4a0996e68453b67e289a2159843563ad0901b",
+  "original": {
+    "bytes": 24200,
+    "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e"
+  },
+  "candidate": {
+    "path": "linux_rehearsal.py",
+    "bytes": 24271,
+    "sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457"
+  },
+  "only_semantic_change": {
+    "deleted_explicit_rejected_keys": [
+      "GIT_ASKPASS",
+      "PYTHONSTARTUP"
+    ],
+    "other_exact_rejected_key_count": 20,
+    "original_exact_rejected_key_count": 22,
+    "prefixes_unchanged": [
+      "GITHUB_",
+      "GIT_CONFIG",
+      "YARN_",
+      "NPM_CONFIG_",
+      "npm_config_",
+      "COREPACK_"
+    ]
+  },
+  "AST": {
+    "both_parse": true,
+    "whole_module_equals_original_when_restoring_only_two_rejection_literals": true,
+    "all_classes_main_args_guard_build_loader_permissions_identical": true,
+    "main_env_assignment_identical": true,
+    "HOST_ENV_ALLOWLIST_exact_19": [
+      "CI",
+      "ALL_PROXY",
+      "HTTPS_PROXY",
+      "HTTP_PROXY",
+      "LANG",
+      "LC_ALL",
+      "NO_PROXY",
+      "PATH",
+      "SSL_CERT_DIR",
+      "SSL_CERT_FILE",
+      "TEMP",
+      "TMP",
+      "TMPDIR",
+      "TZ",
+      "XDG_CACHE_HOME",
+      "all_proxy",
+      "https_proxy",
+      "http_proxy",
+      "no_proxy"
+    ],
+    "controlled_child_addition_keys_unchanged": [
+      "REACT_APP_BACKEND_URL",
+      "HOME",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "XDG_CACHE_HOME",
+      "COREPACK_HOME",
+      "YARN_CACHE_FOLDER",
+      "npm_config_cache",
+      "GIT_TERMINAL_PROMPT"
+    ],
+    "child_env_excludes_both_keys": true,
+    "actual_os_environ_mutations": [],
+    "synthetic_keyname_predicate_rows": [
+      {
+        "key": "BUILDKITE",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "CI",
+        "original_rejected": false,
+        "candidate_rejected": false
+      },
+      {
+        "key": "COREPACK_",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "COREPACK_SYNTHETIC_AUDIT_KEY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GITHUB_",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GITHUB_ACTIONS",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GITHUB_SYNTHETIC_AUDIT_KEY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GITHUB_TOKEN",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GITLAB_CI",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_ASKPASS",
+        "original_rejected": true,
+        "candidate_rejected": false
+      },
+      {
+        "key": "GIT_COMMON_DIR",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_CONFIG",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_CONFIGSYNTHETIC_AUDIT_KEY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_CONFIG_COUNT",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_DIR",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_EXEC_PATH",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_INDEX_FILE",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_NAMESPACE",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_OBJECT_DIRECTORY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_SSH_COMMAND",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_TEMPLATE_DIR",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "GIT_WORK_TREE",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "JENKINS_URL",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "NODE_ENV",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "NODE_OPTIONS",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "NODE_PATH",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "NPM_CONFIG_",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "NPM_CONFIG_SYNTHETIC_AUDIT_KEY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "PATH",
+        "original_rejected": false,
+        "candidate_rejected": false
+      },
+      {
+        "key": "PYTHONHOME",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "PYTHONPATH",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "PYTHONSTARTUP",
+        "original_rejected": true,
+        "candidate_rejected": false
+      },
+      {
+        "key": "REACT_APP_BACKEND_URL",
+        "original_rejected": false,
+        "candidate_rejected": false
+      },
+      {
+        "key": "SSH_ASKPASS",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "TF_BUILD",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "YARN_",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "YARN_SYNTHETIC_AUDIT_KEY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "npm_config_",
+        "original_rejected": true,
+        "candidate_rejected": true
+      },
+      {
+        "key": "npm_config_SYNTHETIC_AUDIT_KEY",
+        "original_rejected": true,
+        "candidate_rejected": true
+      }
+    ],
+    "predicate_difference_exactly_requested_two": [
+      "GIT_ASKPASS",
+      "PYTHONSTARTUP"
+    ]
+  },
+  "main_env_consumers_unchanged": [
+    "[sys.executable, 'scripts/production_release_guard.py', 'status']",
+    "['git', '--no-optional-locks', *args]"
+  ],
+  "main_local_git_argv_unchanged": [
+    [
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "symbolic-ref",
+      "--short",
+      "HEAD"
+    ],
+    [
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    [
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ]
+  ],
+  "public_clone_argv_unchanged": "['git', '-c', 'credential.helper=', '-c', 'core.askPass=', 'clone', '--no-checkout', '--no-hardlinks', REPOSITORY, str(self.repo)]",
+  "public_clone_credential_helper_and_core_askPass_empty": true,
+  "GIT_TERMINAL_PROMPT": "0 in isolated child env,unchanged",
+  "outer_install_argv_unchanged": [
+    "yarn",
+    "install",
+    "--frozen-lockfile",
+    "--non-interactive"
+  ],
+  "clone_and_outer_install_env": "unchanged command default self.env;only19 inherited host keys plus unchanged controlled additions;neither requested exception inherited",
+  "actual_environment_values_read_or_logged": false,
+  "runner_imported_or_executed": false,
+  "native_Linux_or_POSIX_emulation": false,
+  "source_B_root_worktrees_guard_build_loader_permissions_modified": false,
+  "GitHub_or_CI_markers_cleared_or_reality_changed": false,
+  "native_refusal_reference": {
+    "kind": "parent-reported native refusal; original stderr retained by root",
+    "source_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+    "native_launcher": "/tmp/amasi-b5887-launch-c8x4h0xl",
+    "monitor": 323549,
+    "finished_UTC": "2026-12-27T23:56:13Z",
+    "exit": 2,
+    "stderr_bytes": 121,
+    "stderr_sha256": "88bf15644d231a162a8e35185fe722a64229ade059d0e0e91af837ba7031b82c",
+    "reason_keys": [
+      "GIT_ASKPASS",
+      "PYTHONSTARTUP"
+    ],
+    "before_Rehearsal_or_clone": true,
+    "original_stderr_not_recreated_here": true
+  },
+  "qualifier_command": "Windows existing Python -B QUALIFY_ENV_CANDIDATE.py;stdlib AST/data inspection only",
+  "qualification_exit": 0,
+  "semantic_documentation_owner": "Root separately checks official Python/Git semantics and preserves original121B stderr",
+  "next_safe_action": "Root reviews exact candidate/qualification,publishes to its sole documentation branch before a real native rerun;source091/B5887/originalCI remain immutable."
+}

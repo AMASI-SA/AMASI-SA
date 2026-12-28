@@ -1,0 +1,11 @@
+{
+  "scope": "HELPER_CUSTODY_ONLY_NOT_NATIVE_PASS",
+  "metadata_rows_verified": 10,
+  "all_package_index_bytes_match_originals": true,
+  "source_agents_original_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+  "original_source_agents_trailing_blank_preserved": true,
+  "original_CRLF_evidence_preserved_with_scoped_minus_text_attribute": true,
+  "all_other_changed_paths_diff_check_with_CRLF_recognition_exit": 0,
+  "production_changed": false,
+  "recorded_utc": "2026-12-28T00:13:41.437084+00:00"
+}

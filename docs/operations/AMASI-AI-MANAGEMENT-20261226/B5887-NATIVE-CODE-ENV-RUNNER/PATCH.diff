@@ -1,0 +1,19 @@
+--- c90cc6f6/linux_rehearsal.py
++++ candidate/linux_rehearsal.py
+@@ -58,13 +58,14 @@
+     require(sys.version_info >= (3, 11), "native Python >=3.11 required")
+     import fcntl  # Actual native module, never Windows emulation.
+     require(hasattr(fcntl, "flock"), "native flock unavailable")
++    # Native local commands may retain GIT_ASKPASS/PYTHONSTARTUP; child inheritance stays allowlisted.
+     unexpected = sorted(k for k in os.environ if k.startswith(("GITHUB_", "GIT_CONFIG", "YARN_", "NPM_CONFIG_", "npm_config_", "COREPACK_")))
+     unexpected += sorted(k for k in (
+         "GITLAB_CI", "BUILDKITE", "JENKINS_URL", "TF_BUILD", "GIT_DIR",
+         "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+         "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_NAMESPACE",
+-        "GIT_SSH_COMMAND", "GIT_ASKPASS", "SSH_ASKPASS", "GIT_TEMPLATE_DIR", "GIT_EXEC_PATH", "PYTHONPATH",
+-        "PYTHONHOME", "PYTHONSTARTUP", "NODE_OPTIONS", "NODE_PATH",
++        "GIT_SSH_COMMAND", "SSH_ASKPASS", "GIT_TEMPLATE_DIR", "GIT_EXEC_PATH", "PYTHONPATH",
++        "PYTHONHOME", "NODE_OPTIONS", "NODE_PATH",
+         "NODE_ENV",
+     ) if k in os.environ)
+     require(not unexpected, "unexpected environment keys; do not clear: " + ",".join(unexpected))

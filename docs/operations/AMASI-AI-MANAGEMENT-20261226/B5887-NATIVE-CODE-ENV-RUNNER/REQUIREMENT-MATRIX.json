@@ -1,0 +1,39 @@
+{
+  "task": "B5887-RUNNER-ENV-PREPARATION-20261228",
+  "rows": [
+    {
+      "requirement": "onlyGIT_ASKPASS/PYTHONSTARTUP newly permitted presence",
+      "result": "STATIC_PASS",
+      "evidence": "exact rejected tuple delta/universal AST normalization proof"
+    },
+    {
+      "requirement": "all other prefixes/exact rejection and real Linux guards preserved",
+      "result": "STATIC_PASS",
+      "evidence": "normalized entire module equality"
+    },
+    {
+      "requirement": "main_env unchanged;no actual environment clearing/CI conversion",
+      "result": "STATIC_PASS",
+      "evidence": "identical initializer/main consumers/no os.environ mutators"
+    },
+    {
+      "requirement": "original19 host allowlist and isolated clone/outer-install exclude both",
+      "result": "STATIC_PASS",
+      "evidence": "exact allowlist/construction/default env/controlled-key enumeration"
+    },
+    {
+      "requirement": "public clone credential.helper=/core.askPass=/terminal prompt0",
+      "result": "STATIC_PASS",
+      "evidence": "unchanged literal clone argv/child additions"
+    },
+    {
+      "requirement": "no source/B/guard/build/loader/permissions changes or runner Windows execution",
+      "result": "STATIC_PASS",
+      "evidence": "ownD artifacts,whole class/main AST equality,no runner import/run"
+    },
+    {
+      "requirement": "native execution and authoritative runtime qualification",
+      "result": "PENDING_ROOT_NATIVE_REVIEW_AND_RERUN"
+    }
+  ]
+}

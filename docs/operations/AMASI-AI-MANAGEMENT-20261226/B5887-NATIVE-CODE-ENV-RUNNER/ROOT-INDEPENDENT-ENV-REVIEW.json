@@ -1,0 +1,27 @@
+{
+  "scope": "INDEPENDENT_STATIC_OBSERVER_ENV_CORRECTION_REVIEW_ONLY_NOT_NATIVE_BUILD_PASS",
+  "recorded_utc": "2026-12-28T00:08:39.420836+00:00",
+  "original_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+  "old_runner_sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e",
+  "new_runner_sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+  "only_semantic_change_exact_keys": [
+    "GIT_ASKPASS",
+    "PYTHONSTARTUP"
+  ],
+  "whole_module_AST_equals_original_after_only_requested_key_deletion": true,
+  "other20_rejected_keys_and6prefixes_original": true,
+  "main_env_actual_values_unchanged": true,
+  "clone_outer_install_original19key_allowlist_exact": true,
+  "two_interactive_keys_not_inherited_by_clone": true,
+  "original_guard_build_loader_FS_permissions_and_public_no_prompt_clone_unchanged": true,
+  "native_refusal_preserved_at": "B5887-NATIVE-ATTEMPT01",
+  "first_refusal_exit": 2,
+  "candidate_imported_or_executed": false,
+  "official_semantics_sources": [
+    "https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONSTARTUP",
+    "https://git-scm.com/docs/gitcredentials"
+  ],
+  "verdict": "STATIC_QUALIFIED_PASS_FOR_NEW_NATIVE_ATTEMPT_ONLY",
+  "findings": [],
+  "A091_B5887_intent_or_main_changed": false
+}

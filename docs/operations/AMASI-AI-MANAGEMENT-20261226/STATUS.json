@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B5887_ORIGINAL21SUCCESS1CONDITIONALSKIP;NATIVE_OBSERVER_PREFLIGHT_REFUSED_TWO_CODE_ENV_KEYS;CORRECTION_UNDER_REVIEW",
+  "status": "B5887_ALL_ORIGINAL_WORKFLOW_METADATA_PASS;OBSERVER_CODE_ENV_CORRECTION_INDEPENDENT_STATIC_PASS;NATIVE_RERUN_NEXT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Review bounded observer-only Code parent-environment correction and preserve first native refusal; freeze successor helper outside source/B, independently verify it, then new isolated native execution only after fresh original inactive status. Finish independent source/B/Host evidence acceptance; new publication approval remains required.",
+  "next_safe_action": "Use this remotely frozen, independently reviewed helper successor in a new owned /tmp directory; fresh original inactive guard and exactJ82/clean are mandatory. Run the unchanged original B5887 build/package rehearsal and preserve complete results before any exact new publication request.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B5887_ORIGINAL21SUCCESS1CONDITIONALSKIP;NATIVE_OBSERVER_PREFLIGHT_REFUSED_TWO_CODE_ENV_KEYS;CORRECTION_UNDER_REVIEW",
+  "current_checkpoint": "B5887_ALL_ORIGINAL_WORKFLOW_METADATA_PASS;OBSERVER_CODE_ENV_CORRECTION_INDEPENDENT_STATIC_PASS;NATIVE_RERUN_NEXT",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T00:02:46.996980+00:00",
+  "last_updated_utc": "2026-12-28T00:08:39.420836+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3022,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "fc90db5cbab2c127bd8215aa61b70a53d7901f92",
-  "checkpoint_recorded_utc": "2026-12-28T00:02:46.996980+00:00",
+  "checkpoint_parent_sha": "d578878792f3be1ce0bb72c61805f525ba602a0a",
+  "checkpoint_recorded_utc": "2026-12-28T00:08:39.420836+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3263,6 +3263,10 @@
     "qualification_document": "B5887-NATIVE-ATTEMPT01/REFUSAL-QUALIFICATION.json",
     "source_A_B_or_original_guard_changed": false,
     "observer_correction_owner": "metadata_capture_ff",
-    "successor_execution": "NOT_YET"
+    "successor_execution": "NOT_YET",
+    "observer_correction": "B5887-NATIVE-CODE-ENV-RUNNER/ROOT-INDEPENDENT-ENV-REVIEW.json",
+    "successor_helper_SHA256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+    "two_keys_only_AST_proven": true,
+    "source_A_B_unchanged": true
   }
 }

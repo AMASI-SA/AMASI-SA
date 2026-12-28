@@ -1,0 +1,56 @@
+{
+  "task": "B5887-RUNNER-ENV-PREPARATION-20261228",
+  "scope": "Static candidate outside frozen source/B worktrees;not executed",
+  "files": [
+    {
+      "path": "ORIGINAL-linux_rehearsal.py",
+      "bytes": 24200,
+      "sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e"
+    },
+    {
+      "path": "linux_rehearsal.py",
+      "bytes": 24271,
+      "sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457"
+    },
+    {
+      "path": "ORIGINAL-MANIFEST.json",
+      "bytes": 1860,
+      "sha256": "5cec40850cdd9fbc55c206d46d9944b6cab51c592121de0512d5517ceb9612a5"
+    },
+    {
+      "path": "ORIGINAL-SOURCE-RECEIPT.json",
+      "bytes": 453,
+      "sha256": "c11b76f89dfd42873c8f43d43ce5f578d625fd4d8ce7074281df2da9ceb9d042"
+    },
+    {
+      "path": "SOURCE-AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "ORIGINAL-REFUSAL-REFERENCE.json",
+      "bytes": 533,
+      "sha256": "068c0ea031d4b8c7b8bb8302f222272aca9d15f2af0aa156683888cc7823e01c"
+    },
+    {
+      "path": "PATCH.diff",
+      "bytes": 1291,
+      "sha256": "50f77384438f882db5a9e70ed080b967359d9e9f957a66977eb53471976a3325"
+    },
+    {
+      "path": "QUALIFY_ENV_CANDIDATE.py",
+      "bytes": 12242,
+      "sha256": "0c07d6fa6ba919b3de94999cda15347887488bc1817a15c1a36fbd6cb86edb32"
+    },
+    {
+      "path": "QUALIFICATION.json",
+      "bytes": 9643,
+      "sha256": "cc54f3dba07a79f70b4edbffe49694d72ffb41a79e7f3fb9c5125baa26eb285b"
+    },
+    {
+      "path": "REQUIREMENT-MATRIX.json",
+      "bytes": 1520,
+      "sha256": "ab73b57d303d73acbaa800b90829bd09db778c3bc9d6ead3b70d6aa496ff0e0e"
+    }
+  ]
+}

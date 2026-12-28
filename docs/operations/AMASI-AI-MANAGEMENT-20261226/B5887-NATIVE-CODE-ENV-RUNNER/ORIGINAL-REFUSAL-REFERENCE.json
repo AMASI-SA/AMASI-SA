@@ -1,0 +1,16 @@
+{
+  "kind": "parent-reported native refusal; original stderr retained by root",
+  "source_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+  "native_launcher": "/tmp/amasi-b5887-launch-c8x4h0xl",
+  "monitor": 323549,
+  "finished_UTC": "2026-12-27T23:56:13Z",
+  "exit": 2,
+  "stderr_bytes": 121,
+  "stderr_sha256": "88bf15644d231a162a8e35185fe722a64229ade059d0e0e91af837ba7031b82c",
+  "reason_keys": [
+    "GIT_ASKPASS",
+    "PYTHONSTARTUP"
+  ],
+  "before_Rehearsal_or_clone": true,
+  "original_stderr_not_recreated_here": true
+}
