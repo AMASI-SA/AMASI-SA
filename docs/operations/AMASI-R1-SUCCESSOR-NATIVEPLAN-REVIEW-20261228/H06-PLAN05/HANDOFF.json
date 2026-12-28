@@ -1,0 +1,14 @@
+{
+  "state": "CLOSED_QUALIFIED_STATIC_REVIEW",
+  "packet": "97be3460fee8d44e60845bac20c2021dfa06661e",
+  "tree": "d6575b946251b3d10cc83595b09951d7957cc08a",
+  "parent": "2f90f1886d31ae5f385c84770a03a8292c457e13",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "report": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H06-PLAN05/REPORT.json",
+  "report_sha256": "d7da8439919890a8d3f8c08db877b680cbb5615b687b49aa5a13563218347080",
+  "manifest_sha256": "e4d32ca3f1c5f6e72ea8649eca74e51bf25ae356c6a4e0b97163060502e8029c",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8154505742",
+  "verdict": "QUALIFIED_STATIC_H06_PLAN05_OBSERVER_COMPATIBILITY_PASS",
+  "native_outcomes_not_accepted": true,
+  "earlier_failures_retained": true
+}

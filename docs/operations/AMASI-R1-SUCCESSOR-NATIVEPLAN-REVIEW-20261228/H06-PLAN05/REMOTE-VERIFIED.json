@@ -1,0 +1,33 @@
+{
+  "state": "H06_PLAN05_OWN_DOCS_REMOTE_READBACK_PASS",
+  "sha": "97be3460fee8d44e60845bac20c2021dfa06661e",
+  "tree": "d6575b946251b3d10cc83595b09951d7957cc08a",
+  "parent": "2f90f1886d31ae5f385c84770a03a8292c457e13",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H06-PLAN05/REPORT.json",
+      "bytes": 6331,
+      "sha256": "d7da8439919890a8d3f8c08db877b680cbb5615b687b49aa5a13563218347080",
+      "git_blob": "fe49c5ddac4c83d333b6988a42c4af8aa31b85d2",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H06-PLAN05/MANIFEST.json",
+      "bytes": 347,
+      "sha256": "e4d32ca3f1c5f6e72ea8649eca74e51bf25ae356c6a4e0b97163060502e8029c",
+      "git_blob": "cb0d94d0da82183a8fdc30f5f9485d2f9ef2d7d8",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H06-PLAN05/PRIOR-ATTEMPT03-OBSERVATION.json",
+      "bytes": 1000,
+      "sha256": "0dfe1e2461b89353276f8cec4f355f933837a7a89ffe0a536b6fb9c88070eb08",
+      "git_blob": "40e38c68daf9583e36c5373879c083336d0cae46",
+      "remote_exact": true
+    }
+  ],
+  "only_three_requested_docs_changed": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8154505742",
+  "no_subject_execution_by_reviewer": true
+}
