@@ -1,0 +1,22 @@
+{
+  "scope": "STATIC_REVIEW_AND_REPOSITORY_REQUIREMENT_CHECK_ONLY_NOT_EXECUTION",
+  "operator_bytes": 3415,
+  "operator_sha256": "52ec4d1ec92697b242951e125e38a26254023ebc7faa366c228337258e41409a",
+  "bootstrap_bytes": 3234,
+  "bootstrap_sha256": "87fdb7cb56a2ff4bdd721c27daf4280211035cdcba464935c05ed2c000afb7aa",
+  "reviewer": "shared_memory",
+  "root_reviewed_actual_AGENTS_at": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "owner_tmp_loss_resolution": "Prior original receipts were actually read; only pinned historical UI observation is retained. No reconstruction or repeat verify.",
+  "unchanged": [
+    "A3/J/B3/RG/intent arguments",
+    "original reviewed bootstrap/helper08 and file hash pins",
+    "main HEAD/branch/tracked-clean/original guard inactive gates",
+    "sequential duplicate-launch prefix check",
+    "parent environment inheritance and child allowlist"
+  ],
+  "qualification": "Neither operator status nor helper08 snapshots use a fresh pycache prefix. -B/PYTHONDONTWRITEBYTECODE prevents writes, not reads. Do not claim source-only imports or fresh-prefix provenance. Original AGENTS status invocation does not require that extra claim. Fresh-clone build/loader evidence is a separate layer.",
+  "native_started": false,
+  "publication_authorized": false,
+  "verdict": "QUALIFIED_PASS_NO_OTHER_MATERIAL_BLOCKER",
+  "material_blockers": []
+}

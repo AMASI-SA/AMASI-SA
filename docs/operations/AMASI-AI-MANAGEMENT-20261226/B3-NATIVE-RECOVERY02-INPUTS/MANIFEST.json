@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 61,
+      "sha256": "22106984a6c1274ead5c283789ca11d75b303658949aaa627698747e7b2d6160"
+    },
+    {
+      "path": "capture_b3_native_recovery02.py",
+      "bytes": 4204,
+      "sha256": "1a6b2c2e58355505313b9a6a36c3f77984695e1d9202743fd094de06f0088d7e"
+    },
+    {
+      "path": "native_preflight_and_launch_recovery02.py",
+      "bytes": 3415,
+      "sha256": "52ec4d1ec92697b242951e125e38a26254023ebc7faa366c228337258e41409a"
+    },
+    {
+      "path": "STATIC-REVIEW-QUALIFICATIONS.json",
+      "bytes": 1367,
+      "sha256": "81817ce329614d55eefbfeaf33f4d81de4ab93fd9d74dd77fdc5c27721912287"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 791,
+      "sha256": "f5aa50137ac19ebed7f3aae52866f2ed09f2cccf4ad7ddae8fa4e67851e5ac57"
+    }
+  ]
+}

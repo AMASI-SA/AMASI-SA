@@ -1,0 +1,16 @@
+{
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "native_started": false,
+  "current_Code_preflight_UTC": "2026-12-28T02:08:59.899408+00:00",
+  "current_main_head": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "current_tracked_changes": 0,
+  "current_guard_active": false,
+  "Code_terminal_connected_after_manual_restore": true,
+  "old_tmp_paths_absent": true,
+  "original_verify_not_repeated": true,
+  "original_owner_raw_receipts_not_claimed_recovered": true,
+  "entrypoint_scope": "Exact original reviewed bootstrap is unchanged; operator recovery uses qualified previous UI observation and fresh original main/guard checks.",
+  "publication_authorized": false
+}
