@@ -1,0 +1,37 @@
+[
+  {
+    "requirement": "Live production hook time",
+    "evidence": "20 failing old cases become24PASS with4 fixed-time controls preserved",
+    "status": "CONFIRMED_LOCAL"
+  },
+  {
+    "requirement": "Await _load and _current_accounts",
+    "evidence": "Five boundaries each exercised through real original Mongo fixture",
+    "status": "CONFIRMED_LOCAL"
+  },
+  {
+    "requirement": "CAS retry",
+    "evidence": "Actual synthetic concurrent sequence change makes original Mongo CAS miss",
+    "status": "CONFIRMED_LOCAL"
+  },
+  {
+    "requirement": "Successful late CAS",
+    "evidence": "No dispatch permission; persisted dispatch_claimed/reservation retained",
+    "status": "CONFIRMED_LOCAL_WITH_LIVENESS_TRADEOFF"
+  },
+  {
+    "requirement": "Cap/permissions/producer/recovery invariant",
+    "evidence": "Two-file scope and all other product AST equal",
+    "status": "CONFIRMED_STATIC"
+  },
+  {
+    "requirement": "Original related regressions",
+    "evidence": "66P/2SKIP then exact skipped2P; unique68 case union",
+    "status": "CONFIRMED_LOCAL_QUALIFIED"
+  },
+  {
+    "requirement": "Linux CI/live/native R3/full hard cap",
+    "evidence": "No such claim or operation",
+    "status": "UNVERIFIED_SEPARATE"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "task": "AMASI-R3-CLOCK-01-20261228",
+  "source_commit": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "ZIP": {
+    "name": "R3-CLOCK-EVIDENCE-01.zip",
+    "bytes": 154592,
+    "members": 184,
+    "sha256": "4691725bc19d6e2b76d21fb4456795f2f2744e129cabb26734705f480b92a60b",
+    "CRC_PASS": true,
+    "all_manifest_member_hashes_PASS": 183
+  },
+  "report_sha256": "3dbee127df53a024b76aa6648a34030b91735434cfcce5e05cf27b3085216ed4",
+  "report_md_sha256": "2e383a4c7a753f6497de98a50d298e17e586d33769caf046ffa220c8d1a46b5e",
+  "manifest_sha256": "c4fed42cbf48050497194bcb6abba52a926dfe27e45a14900c992a847a5690eb",
+  "patch_sha256": "01be495dbba09db4bd6974a25c7615c93239a454027458ea3ca41b15a643a5d1",
+  "source_push_receipt_sha256": "1f440b8eda986b7835be0615741d4cbe692c97301c8516fa13e24817b624cdd1",
+  "acceptance_role": "WIP_SOURCE_REVIEW_INPUT_LOCAL_WINDOWS_ONLY"
+}

@@ -1,0 +1,117 @@
+{
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "rows": [
+    {
+      "phase": "RED-03",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_BOUNDARIES_20261228\\metadata_capture_ff\\RED-03",
+      "START.json": {
+        "bytes": 2335,
+        "sha256": "298c4c9cadf74825c0e604eed187f6ca9e86e74645e0307d83662058fee1311f"
+      },
+      "RESULT.json": {
+        "bytes": 5849,
+        "sha256": "a5a51ce4a5e23335b85e9b76e06274f2979158aeee3c591615cf64d7ecb57032"
+      },
+      "pytest.xml": {
+        "bytes": 39283,
+        "sha256": "2aea3b7691e84e1c43883712f20aef9945b674b802bcfad6f4d3195c9bd84b0e"
+      },
+      "stdout.txt": {
+        "bytes": 37744,
+        "sha256": "4be9af2bb0295696e788d272dd88a4d22084aa70429056084db8f2500c97da55"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "NETWORK-ENV-AUDIT.json": {
+        "bytes": 179,
+        "sha256": "b643f8ee681bfd65cdffd2d1695411b03b2456c414f743b3db08e63f8587410a"
+      }
+    },
+    {
+      "phase": "GREEN-01",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_BOUNDARIES_20261228\\metadata_capture_ff\\GREEN-01",
+      "START.json": {
+        "bytes": 2341,
+        "sha256": "ecef3a514c962782ef11d62e2d0253c232b149e17ffa9344a6b0abec2f1e8c5e"
+      },
+      "RESULT.json": {
+        "bytes": 4589,
+        "sha256": "ac327018898466a868cd4f9b5283a4ebf9cf1c73c27a53ed462c91a24f95808d"
+      },
+      "pytest.xml": {
+        "bytes": 4160,
+        "sha256": "42bd527c8fd54d7d24d2a593fd97d737757197a345f6e888c5bdb2d0e97629e3"
+      },
+      "stdout.txt": {
+        "bytes": 575,
+        "sha256": "e8d7021f232f822b55a565fc32cca3d96ee881f94c579caf0ad50f29f67856b3"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "NETWORK-ENV-AUDIT.json": {
+        "bytes": 179,
+        "sha256": "b643f8ee681bfd65cdffd2d1695411b03b2456c414f743b3db08e63f8587410a"
+      }
+    },
+    {
+      "phase": "GREEN-02",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_BOUNDARIES_20261228\\metadata_capture_ff\\GREEN-02",
+      "START.json": {
+        "bytes": 2363,
+        "sha256": "2f5fbda21fdd7167182219833c058eea20ec6b3a621ed9f2ae445817aff38b3e"
+      },
+      "RESULT.json": {
+        "bytes": 11161,
+        "sha256": "3a39a519e43ae08e51f2f3fb0fabe35f516d170d580c09c24b0c43faf63da631"
+      },
+      "pytest.xml": {
+        "bytes": 11533,
+        "sha256": "e0ae8e086bc087e5c2959003d00faf4ab7baef8b08dc00002c3ffd97663bd0a7"
+      },
+      "stdout.txt": {
+        "bytes": 1656,
+        "sha256": "82166e6e5dc478360a1d7bcb9747c76111746ab8475815326e21290ed261474e"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "NETWORK-ENV-AUDIT.json": {
+        "bytes": 180,
+        "sha256": "eced4822be538f7dcb6d5d5cb78b1fa52e4a8e64f742649c49e947520f739f5c"
+      }
+    },
+    {
+      "phase": "GREEN-03-TIKTOK",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_BOUNDARIES_20261228\\metadata_capture_ff\\GREEN-03-TIKTOK",
+      "START.json": {
+        "bytes": 2440,
+        "sha256": "9638fbe19be048cf08b47e701af4911599d398f1a50cf02d182efb1d1693b0e7"
+      },
+      "RESULT.json": {
+        "bytes": 1167,
+        "sha256": "99fcbd6a71b57fa9e83f7075cf313c23f04d978dc41abd1fb99f3dfdf0504ad4"
+      },
+      "pytest.xml": {
+        "bytes": 560,
+        "sha256": "15ef7dfd494706cfdc8e919849bd19a6516bda5b8c8f2ecaf6d341a595f1d0e7"
+      },
+      "stdout.txt": {
+        "bytes": 1659,
+        "sha256": "e3a439b10ef4553115346bf6085392ca624e2dff4138aa779df83c514481800d"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "NETWORK-ENV-AUDIT.json": {
+        "bytes": 177,
+        "sha256": "e9f90ac47c063c20e7f030d93585e74764e691d672d0e7dff7f1a6d96b5e1cc4"
+      }
+    }
+  ]
+}

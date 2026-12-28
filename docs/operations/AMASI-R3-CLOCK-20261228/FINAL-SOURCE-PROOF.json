@@ -1,0 +1,150 @@
+{
+  "source_commit": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_tree": "f933a6fc53550ef53705d09dc478045b8d90aa92",
+  "source_parent": "ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee",
+  "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "source_files": [
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "bytes": 43515,
+      "sha256": "5e50c86b33e8aa335403b102bd3730df69906fe0e92b928b46929cc5ee8fa46d"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "bytes": 25182,
+      "sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb"
+    }
+  ],
+  "clean": true,
+  "full_intent_history_empty": true,
+  "source_matches_every_GREEN_start_binding": true,
+  "tests_byte_equal_RED": true,
+  "patch_sha256": "01be495dbba09db4bd6974a25c7615c93239a454027458ea3ca41b15a643a5d1",
+  "unique_related_passed_cases": 68,
+  "preserved_initial_related_skips": 2,
+  "skipped_subset_later_passed": true,
+  "coverage_qualification": "66PASS+2SKIP in GREEN-02, same2 cases PASS in GREEN-03-TIKTOK; not falsely relabeled as a single68PASS run. GREEN-01 is exact RED subset24PASS.",
+  "local_native_environment": "Windows/Python3.13.15/Mongo8.0.12; original CI recipe uses Linux/Python3.11/Mongo8.0.26 and separate package versions; no LinuxCI claim.",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4d45257af77e9c36a3e57d2f1b1e2851a7e4395b3a4d67e90b28406c8d2a84bf",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "diff",
+        "--check",
+        "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+        "fe107a42da8c8c47d2048800253d9ed822ef5a9b"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "log",
+        "--full-history",
+        "--format=%H",
+        "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8..fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+        "--",
+        "release/release-intent-v5.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "diff",
+        "--name-only",
+        "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+        "fe107a42da8c8c47d2048800253d9ed822ef5a9b"
+      ],
+      "exit": 0,
+      "stdout_sha256": "53ad7c77bb866c3673627c0df493e46ac2c629b523742e969c9f2d79d4b71b03",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c062c016402c1aff26109d7c1491a2b646c5f24a56a5afdd1560e7414df415d2",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "diff",
+        "--binary",
+        "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+        "fe107a42da8c8c47d2048800253d9ed822ef5a9b"
+      ],
+      "exit": 0,
+      "stdout_sha256": "01be495dbba09db4bd6974a25c7615c93239a454027458ea3ca41b15a643a5d1",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "show",
+        "fe107a42da8c8c47d2048800253d9ed822ef5a9b:backend/mezan_mcp/ai_ads_authority.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5e50c86b33e8aa335403b102bd3730df69906fe0e92b928b46929cc5ee8fa46d",
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+        "show",
+        "fe107a42da8c8c47d2048800253d9ed822ef5a9b:backend/tests/test_mezan_mcp_ai_ads_authority.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb",
+      "stderr_bytes": 0
+    }
+  ],
+  "no_A3_B3_source_or_CI_or_live_mutations": true
+}

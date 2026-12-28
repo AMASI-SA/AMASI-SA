@@ -1,0 +1,15 @@
+{
+  "task": "AMASI-R3-CLOCK-01-20261228",
+  "state": "WIP_SOURCE_PUSHED_FOR_REVIEW_NO_PR",
+  "source_commit": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_tree": "f933a6fc53550ef53705d09dc478045b8d90aa92",
+  "RED_commit": "ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee",
+  "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "source_branch": "codex/amasi-r3-clock-boundaries-20261228",
+  "PR": null,
+  "Linux_CI_or_release_acceptance": false,
+  "activate_and_reserve_native_action_not_in_repair_scope": true,
+  "R3_and_hard_cap_not_complete": true,
+  "next_action": "Root and independent reviewer inspect exact WIP source and frozen raw evidence; no PR/merge/publish until separately directed.",
+  "Production_changed": false
+}

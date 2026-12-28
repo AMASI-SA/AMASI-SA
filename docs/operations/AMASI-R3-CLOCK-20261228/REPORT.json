@@ -1,0 +1,116 @@
+{
+  "task": "AMASI-R3-CLOCK-01-20261228",
+  "status": "WIP_SOURCE_FOR_REVIEW_NO_PR",
+  "source_commit": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_tree": "f933a6fc53550ef53705d09dc478045b8d90aa92",
+  "RED_commit": "ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee",
+  "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "branch": "codex/amasi-r3-clock-boundaries-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-20261228\\AMASI-SA",
+  "root_cause": "The native hook captured current before awaits and forwarded now=current into the inner fence. Both functions reused entry-time clocks while Mongo reads/CAS retries or a successful CAS crossed a Riyadh-day/proof/grant/policy boundary.",
+  "fix": "For live now=None, preserve None through the production hook and refresh the clock after reads, on retry, after account lookup and after successful CAS. Reuse existing validators. Explicit fixed now values preserve their as-of test semantics.",
+  "scope": {
+    "files": [
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "product_numstat": {
+      "inserted": 25,
+      "deleted": 8
+    },
+    "tests_numstat": {
+      "inserted": 118,
+      "deleted": 0
+    },
+    "changed_existing_defs": [
+      "enforce_native_dispatch",
+      "require_native_write"
+    ],
+    "added_private_helper": "_recheck_native_dispatch_clock",
+    "all_other_AST_unchanged": true,
+    "activate_and_reserve_native_action_unchanged": true,
+    "not_fixed_or_completed": [
+      "R3 activation/evidence producer bridge",
+      "provider/global physical hard spending cap",
+      "activate/reserve_native_action clock semantics",
+      "new activation endpoint or refund/recovery logic"
+    ]
+  },
+  "verification": {
+    "RED_03": {
+      "exit": 1,
+      "passed": 4,
+      "failures": 20,
+      "errors": 0,
+      "skips": 0,
+      "source_product_unchanged": true,
+      "all_failures": "DID NOT RAISE HTTPException"
+    },
+    "GREEN_01": {
+      "exit": 0,
+      "passed": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "RED_test_bytes_identical": true
+    },
+    "GREEN_02": {
+      "exit": 0,
+      "passed": 66,
+      "failures": 0,
+      "errors": 0,
+      "skips": 2,
+      "skip_reason": "Explicit disposable TEST_TIKTOK_MONGO_URL not yet supplied"
+    },
+    "GREEN_03_TIKTOK": {
+      "exit": 0,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "scope": "Only the exact two previously skipped original TikTok cases; source and test bytes unchanged"
+    },
+    "unique_related_passed_cases": 68,
+    "not_claimed_single_68_case_zero_skip_run": true,
+    "scope_check": "All product AST outside two existing defs and one helper unchanged; diff --check0; clean; intent full-history empty",
+    "source_binding_qualification": "Tests ran against exact pinned worktree bytes before GREEN commit; final commit blobs match every GREEN START source binding. This is local Windows evidence, not Linux source CI."
+  },
+  "tradeoff": {
+    "late_successful_CAS": "The gate refuses dispatch if time expires during an acknowledged CAS, but keeps dispatch_claimed and the monetary reservation. Tests assert the persisted state/positive reservation.",
+    "no_automatic_refund": true,
+    "recovery_limit": "Current reconciliation permits not_dispatched cancellation only from reserved, so this late-claimed case is not automatically released by that path. Liveness/recovery is an explicit future owner/native policy decision; no permissive recovery was added."
+  },
+  "setup_errors_preserved": [
+    "TEST-MONGO-FIRST-ERROR.json: Windows Mongo serverStatus InvalidBSON; primary/config and owned listener PID independently checked without decoder changes.",
+    "RED-01: sparse import dependency collection failure, original product untouched.",
+    "RED-02: strict test network guard rejected Windows standard-library socketpair IPC before fixture setup; narrowly corrected for trusted stdlib loopback IPC, with no event-loop replacement."
+  ],
+  "test_safety": {
+    "owned_loopback_port": 27631,
+    "owned_Mongo_PID": 48908,
+    "owned_Mongo_version": "8.0.12",
+    "fixtures": "Original real Mongo UUID databases; native hook provider tests use existing disposable test transports.",
+    "production_env_loaded": false,
+    "blocked_or_external_provider_connections_in_all_passing_captures": 0,
+    "env_file_opens": 0,
+    "system_environment_or_live_flags_changed": false
+  },
+  "environment": {
+    "OS": "Windows",
+    "python": "3.13.15",
+    "pytest": "9.0.3",
+    "pytest_asyncio": "1.5.0",
+    "pymongo": "4.20.3",
+    "original_CI": "Linux/Python3.11/Mongo8.0.26/pytest9.1.1/pytest-asyncio1.4.0; fresh CI separate"
+  },
+  "state": {
+    "PR": false,
+    "merge": false,
+    "publish": false,
+    "lease": false,
+    "Code_or_native_Emergent_action": false,
+    "A3_B3_changed": false,
+    "global_cap_permissions_provider_logic_changed": false
+  },
+  "next_safe_action": "Root reviews the WIP diff and preserved RED/GREEN; independent review or future PR/LinuxCI only on separate authorization. Do not activate authority or treat this branch as a new A/B release."
+}
