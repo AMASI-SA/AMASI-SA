@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:21:22.587222+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_B8CC3_ORIGINAL_HOST20_24_ONLY",
+  "material_findings": [],
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "B_tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "source_A23_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "current_run": 52342153348,
+  "attempt": 1,
+  "intent": {
+    "bytes": 1795097,
+    "git_blob": "7a42def92284b1841afe2c130a275b327a99111a",
+    "sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964"
+  },
+  "custody": {
+    "all_CRC_size_hash_names_match": true,
+    "all_hashrows": 44,
+    "bytes": 17843304,
+    "members": 45,
+    "sha256": "884fe2fcd9a7add22209b2139662bfef0e338588332876f01197c26051ccd05f"
+  },
+  "collector_report_sha256": "0b37066476a533f83904f308edaa9ccf41c830ac8367814f7552bdb7230ef825",
+  "collector_manifest_sha256": "39183f0e78337580158c005d8b5c4b925ded2aac3e3a1f4fd2bd340fc8623a77",
+  "four_original_artifact_custody": [
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 4099947,
+      "id": 18069977467,
+      "members": 2,
+      "sha256": "4223e0c69cf0b914fbd6aa972b0a403a455458bb3b634918399a2eab154df7cd"
+    },
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 65298,
+      "id": 18070047236,
+      "members": 4,
+      "sha256": "9aec14bf01a5c7d3db3142a87d881e5c5b2380b463c6e23cc1e84af5acf0edf2"
+    },
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 4100066,
+      "id": 18069802193,
+      "members": 2,
+      "sha256": "2898196f7ac762ae338a5c5b3346551374aeccebc95670d5ec9fb21e6fcf5fec"
+    },
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 65299,
+      "id": 18069817216,
+      "members": 4,
+      "sha256": "f8fdce15b006b8a7ca12467d24890c9318c3f896679c4e7e6e27412c37e6d823"
+    }
+  ],
+  "actual_jobs": [
+    {
+      "host_node": "20.20.2",
+      "job": 161889117221,
+      "literal_checkout": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "raw_log_sha256": "ed8498b74bc371fcbebfb34887791d2ec6bcf106933b3a4b64d6faff5ba77522",
+      "generated_artifact": 18069977467,
+      "evidence_artifact": 18070047236
+    },
+    {
+      "host_node": "24.19.0",
+      "job": 161889117223,
+      "literal_checkout": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "raw_log_sha256": "446bd30d1be330341626f1096466641018c31f62fda260e71a1dac18ebc4fa31",
+      "generated_artifact": 18069802193,
+      "evidence_artifact": 18069817216
+    }
+  ],
+  "independently_rederived_counts_each_host": {
+    "tar_members": 402,
+    "directories": 6,
+    "regular": 396,
+    "generated_excluding_tracked_intent": 395,
+    "frontend_build_regular": 393,
+    "other_regular": 3,
+    "build_meta_files": 392,
+    "public_files": 390,
+    "frontend_source_records": 1507,
+    "frontend_package_records": 1900,
+    "backend_package_records": 1765
+  },
+  "all_current_regular_file_bytes_modes_sizes_and_generated_intent_records_identical_between_hosts": true,
+  "all402_tar_rows_and_directory_modes_cross_host_equal": true,
+  "current_full_tar_map_sha256": "2f7a65845a6ad2ac703b17642dccbba6b2a028fececc77d55739cb8a3fc3f932",
+  "both_current_original_package_proofs_equal": true,
+  "source_binding": {
+    "A23_commit_hash_tree_sole_parent_EC_and_7709_rows_bound": true,
+    "B_commit_hash_tree_sole_parent_A23_and_intent_only_reconstructed": true,
+    "all_current_scoped_source_records": 3643,
+    "source_manifest_bindings": {
+      "backend_runtime_source": {
+        "all_path_mode_blob_bindings_current_A_and_B": true,
+        "canonical_source_sha256": "37545701abf94e0575fe81583ab27aa3399311c74182a10d869282f8187f795c",
+        "projection_tree_oid": "dcb1b5662322f0e40fd9a72df50fcb5429f1160f",
+        "records": 1764
+      },
+      "frontend_source": {
+        "all_path_mode_blob_bindings_current_A_and_B": true,
+        "canonical_source_sha256": "1e676ff3fd579d1c931c8f492efb6b35cb97ed7434c4703192750f3675a90726",
+        "projection_tree_oid": "d67be55bfbe735cbb258934895efd00580b7b3cb",
+        "records": 1507
+      },
+      "release_control_source": {
+        "all_path_mode_blob_bindings_current_A_and_B": true,
+        "canonical_source_sha256": "cfb62dbc01bc6ab624b2c4d9929ea542e704f502da10ac79bc6eae4847ee3720",
+        "projection_tree_oid": "788f47401c2eea0342b9177bbf550518d8bcd06b",
+        "records": 372
+      }
+    },
+    "critical6_current_hashes_and_Git_OIDs_reverified": {
+      "frontend_build_identity.py": {
+        "bytes": 27060,
+        "git_blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d",
+        "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+      },
+      "integrations/qoyod_manual/routes.py": {
+        "bytes": 28927,
+        "git_blob": "fbba6d7222b0d1aeb17a1369ed92ea64887c62fe",
+        "sha256": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232"
+      },
+      "integrations/qoyod_manual/send.py": {
+        "bytes": 153956,
+        "git_blob": "f4c24594ca2e1c4b242a317660efb733199674fb",
+        "sha256": "80ecb18680e9bbee3647e8286d8963fcf129997ee185d3d830155dfd8d02796a"
+      },
+      "release_identity.py": {
+        "bytes": 6279,
+        "git_blob": "ee4d95f2808f114435dfccef38b77276875cbb0b",
+        "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d"
+      },
+      "release_protocol_v5.py": {
+        "bytes": 61486,
+        "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+        "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+      },
+      "server.py": {
+        "bytes": 213606,
+        "git_blob": "bcad4f50c7dfea5399e68e12a7687b48dc10b157",
+        "sha256": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+      }
+    },
+    "current_B_original_protocol_adapter_workflow_blobs": {
+      ".github/workflows/mezan-production-release.yml": {
+        "bytes": 33985,
+        "git_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+        "mode": "100644",
+        "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+      },
+      "backend/release_protocol_v5.py": {
+        "bytes": 61486,
+        "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+        "mode": "100644",
+        "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+      },
+      "scripts/emergent_deployment_adapter.py": {
+        "bytes": 75902,
+        "git_blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+        "mode": "100644",
+        "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+      }
+    },
+    "other_noncritical_source_bodies_not_all_materialized_by_reviewer": true
+  },
+  "generated_and_package": {
+    "identity_JSON_exact_runtime_identity": true,
+    "frontend_buildmeta_files_public_files_original_source_table_and_artifact_digests_exact": true,
+    "nonpublic_headers_bound_to_current_frontend_source": true,
+    "original_two_pass_reproducibility_and_retained_pass2_exact": true,
+    "frontend_backend_package_record_digests_independently_recomputed": true,
+    "package_directories_not_dumped": true,
+    "package_proof_plus_current_intent_metadata_and_actual_generated_tar_bytes": true,
+    "per_host": [
+      {
+        "host_node": "20.20.2",
+        "frontend_package_tree_sha256": "c75a812329f5a7cb8c752d789c5657554c9c6c9ff77a2ab73d0cb66039eb5ef9",
+        "backend_package_tree_sha256": "6faa07ba876570a48163acaac0d30e7d1301492f7ad99eecb60539b36443d39b",
+        "package_proof_sha256": "829dfe0209d5501d85b7da7d17627ac181ba15a06d2d1e0dd64ab28f7a4c8596",
+        "tar_gz_sha256": "2566293800c34d2569cee0527668c49ce58fc4967a06a1c4356cbddac83e327e",
+        "all_regular_byte_mode_map_sha256": "e8f88f91a0558c01bf15f2871551fea7065e007bbd2c710749a3bc33ecea290a"
+      },
+      {
+        "host_node": "24.19.0",
+        "frontend_package_tree_sha256": "c75a812329f5a7cb8c752d789c5657554c9c6c9ff77a2ab73d0cb66039eb5ef9",
+        "backend_package_tree_sha256": "6faa07ba876570a48163acaac0d30e7d1301492f7ad99eecb60539b36443d39b",
+        "package_proof_sha256": "829dfe0209d5501d85b7da7d17627ac181ba15a06d2d1e0dd64ab28f7a4c8596",
+        "tar_gz_sha256": "f59058e484e27aa172dc1f895f696f65bd06c0a74f10ee6f7a79bf932d91ee69",
+        "all_regular_byte_mode_map_sha256": "e8f88f91a0558c01bf15f2871551fea7065e007bbd2c710749a3bc33ecea290a"
+      }
+    ]
+  },
+  "execution": {
+    "original_Linux_x86_64_Python": "3.11.18",
+    "outer_Host_nodes": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governed_build_node": "22.23.2",
+    "governed_vite": "8.2.6",
+    "governed_yarn": "1.22.22",
+    "default_canonical_loader_and_full_Git_direct_hard_gate_before_actual_clean_clone": true,
+    "Gitless_copy_actual_original_adapter_verify_frontend_verify_packages_followed": true,
+    "workflow_no_continue_on_error_and_set_euo_pipefail": true,
+    "actual_API_steps7_through17_success_each_host": true,
+    "HTTP_inline_assertion_execution_only": true,
+    "raw_HTTP_bodies_or_exact_request_count_claim": false,
+    "native_anchors": [
+      {
+        "host": "20.20.2",
+        "loader_call_line": 3518,
+        "Git_verifier_line": 3519,
+        "subsequent_actual_clone_output_line": 3543,
+        "actual_clone_detached_B_line": 3562,
+        "hard_gate_API_steps_7_through17_success": true,
+        "HTTP_assertion_line": 12470,
+        "raw_HTTP_response_bodies_or_counts_retained": false,
+        "all402_tar_rows_and_modes_match_actor_table": true
+      },
+      {
+        "host": "24.19.0",
+        "loader_call_line": 3518,
+        "Git_verifier_line": 3519,
+        "subsequent_actual_clone_output_line": 3543,
+        "actual_clone_detached_B_line": 3562,
+        "hard_gate_API_steps_7_through17_success": true,
+        "HTTP_assertion_line": 12472,
+        "raw_HTTP_response_bodies_or_counts_retained": false,
+        "all402_tar_rows_and_modes_match_actor_table": true
+      }
+    ]
+  },
+  "immutable_input_reuse": {
+    "verifier_logic_only_from_prior_review": true,
+    "existing_authenticated_A23_EC_Git_metadata_reused_and_tree_hashes_recomputed": true,
+    "unchanged_critical6_code_byte_cache_rehashed_and_current_mode_blob_hash_bound": true,
+    "three_protocol_original_bodies_current_B_OID_bound_from_capsule": true,
+    "old_A9_or_SourceCI_outcomes_or_generated_assets_adopted": false,
+    "new_Git_fetch_or_source_imports": 0
+  },
+  "qualifications": [
+    "Original CI Linux x86_64 actual clean-clone/Gitless package simulation; not shared Code/native Cloud/deployed acceptance.",
+    "Package directories not dumped; full package digests reconstructed from current source manifest metadata and actual generated tar bytes, with original verify-packages execution/proof.",
+    "Source Git path/mode/blob records and critical6 raw bytes reverified; other source raw blobs not all materialized here.",
+    "HTTP evidence is original inline assertion step success/package proof/runtime log; raw HTTP responses and exact request count are not retained.",
+    "No old Host/SourceCI/B/local/component result transferred to current Host acceptance; no tests/builds/loaders/Actions GET repeated.",
+    "Global BCI/native/publication/activation remain separate.",
+    "Outer Host20/24 versions differ from governed build Node22.23.2; neither is a production Code environment observation.",
+    "Host environment capture before later outer-install/build steps has false observed flags; those flags are not universal absence claims. Original later workflow steps are reviewed separately.",
+    "Original HTTP step may perform internal polling; no exact count, raw response body, raw network trace, production or preview deployment acceptance is invented.",
+    "Full current BCI remains separate, including its privately retained whole BackgroundWorkers log transfer failure outside this complete Host subset. No old SourceCI log replay is accepted.",
+    "Prior R4/integration authorship disclosed. Mechanical/input/custody review does not provide semantic self-approval."
+  ],
+  "reviewer_actions": {
+    "source_loader_SDK_harness_or_build_imports_or_execution": 0,
+    "Git_fetch_or_Artifact_Actions_GET_or_new_acquisition": 0,
+    "Code_lease_guard_publication_activation_or_production_actions": 0,
+    "read_only_current_archive_JSON_hashes_ZIP_TAR_AST_metadata_reads": true
+  },
+  "acceptance_separation": {
+    "current_Host_only": true,
+    "global_BCI": false,
+    "native_Code": false,
+    "Cloud_production_or_owner_activation": false
+  }
+}

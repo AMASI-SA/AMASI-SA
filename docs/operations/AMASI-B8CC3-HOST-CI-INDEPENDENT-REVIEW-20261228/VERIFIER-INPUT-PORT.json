@@ -1,0 +1,5 @@
+{
+  "prior_verifier_sha256": "8476219de5132383d7dcc2a945787af238cc6fca4885b240b42284052c2d2890",
+  "current_verifier_sha256": "63dbf3b9e052972c594689873b25f10c390347cfdf6c90330068a41f3ef88ca5",
+  "scope": "Reuse data verifier logic with all current B/Source/EC/run/job/artifact/raw/manifest inputs. No previous results or generated assets. Existing immutable source metadata and unchanged critical code bodies must rebind to current Git OIDs/hashes. No new Git/Source/SDK/network execution."
+}

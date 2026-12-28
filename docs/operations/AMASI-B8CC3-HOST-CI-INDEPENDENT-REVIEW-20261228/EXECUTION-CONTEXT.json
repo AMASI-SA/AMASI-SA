@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:21:22.587222+00:00",
+  "source_workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+  "blocks": {
+    "canonical_full_Git": {
+      "workflow_first": 398,
+      "workflow_last": 443,
+      "step_body_sha256": "a49039c3a2ffc1fef1b3c7a8918b125179047dd9937490d27184233e8c829981",
+      "set_euo_pipefail": true,
+      "no_continue_on_error": true
+    },
+    "Gitless": {
+      "workflow_first": 473,
+      "workflow_last": 479,
+      "step_body_sha256": "0b4fb1ea6d6e0bc7983e9b53bb09c129c87314a26e2471e20294d4ec79933491",
+      "set_euo_pipefail": true,
+      "no_continue_on_error": true
+    },
+    "adapter": {
+      "workflow_first": 480,
+      "workflow_last": 486,
+      "step_body_sha256": "465e43ee64e39d1e7a46575bdd6b042a580fe70401ce05074c6ed85daa4129eb",
+      "set_euo_pipefail": true,
+      "no_continue_on_error": true
+    },
+    "package": {
+      "workflow_first": 487,
+      "workflow_last": 582,
+      "step_body_sha256": "6310bfac29e289265f180a38c4a4c10c80320229c165dcba36ef9e5df97c795e",
+      "set_euo_pipefail": true,
+      "no_continue_on_error": true
+    },
+    "HTTP": {
+      "workflow_first": 583,
+      "workflow_last": 684,
+      "step_body_sha256": "2122f799adf15ce2d2c15971f58b80b61142f6a14b00f245f527ae685302299b",
+      "set_euo_pipefail": true,
+      "no_continue_on_error": true
+    }
+  },
+  "native_anchors": [
+    {
+      "host": "20.20.2",
+      "loader_call_line": 3518,
+      "Git_verifier_line": 3519,
+      "subsequent_actual_clone_output_line": 3543,
+      "actual_clone_detached_B_line": 3562,
+      "hard_gate_API_steps_7_through17_success": true,
+      "HTTP_assertion_line": 12470,
+      "raw_HTTP_response_bodies_or_counts_retained": false,
+      "all402_tar_rows_and_modes_match_actor_table": true
+    },
+    {
+      "host": "24.19.0",
+      "loader_call_line": 3518,
+      "Git_verifier_line": 3519,
+      "subsequent_actual_clone_output_line": 3543,
+      "actual_clone_detached_B_line": 3562,
+      "hard_gate_API_steps_7_through17_success": true,
+      "HTTP_assertion_line": 12472,
+      "raw_HTTP_response_bodies_or_counts_retained": false,
+      "all402_tar_rows_and_modes_match_actor_table": true
+    }
+  ],
+  "all402_rows_including_directory_names_modes_cross_host_equal": true,
+  "full_tar_row_map_sha256": "2f7a65845a6ad2ac703b17642dccbba6b2a028fececc77d55739cb8a3fc3f932",
+  "host_nodes": [
+    "20.20.2",
+    "24.19.0"
+  ],
+  "governed_build_node": "22.23.2",
+  "governed_vite": "8.2.6",
+  "governed_yarn": "1.22.22",
+  "environment_capture_outer_observation_false_is_pre_later_steps_not_global_absence": true,
+  "HTTP_assertions_may_poll_original_script_no_exact_request_count_inferred": true,
+  "whole_BCI_background_log_transport_failure_outside_Host_subset_not_replayed_or_accepted_here": true
+}
