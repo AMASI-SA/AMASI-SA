@@ -1,0 +1,46 @@
+{
+  "scope": "Independent immutable author RED custody review only; upstream raw remains at f71 and was not duplicated",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 7015,
+      "sha256": "110edb4d2f9237a2e898c38310e71a23cdfb6347477f939d2e2d57dc889df307"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 708,
+      "sha256": "6168051cd3e98825563eac9613c79bac351e5a99eff8e95683441215885bc4ad"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 616,
+      "sha256": "b43fc416b8b3e0144a01ff39074f5992005090adc1c107970f122672f095d348"
+    },
+    {
+      "path": "CUSTODY-01-RESULT.json",
+      "bytes": 3107,
+      "sha256": "e9b2734f302d52d436b47d1d27698c42742a500b745e08d4b5ff24f7aea677d8"
+    },
+    {
+      "path": "BASELINE-AND-DEFINITION-PROOF.json",
+      "bytes": 2875,
+      "sha256": "808a0ec4727f34d4e7e1ad5e633f9b4dc922509f0f7347de9b961cc285437e69"
+    },
+    {
+      "path": "TEST-GIT-BINDING.json",
+      "bytes": 1549,
+      "sha256": "224d5b5d189ca38747ffc79876fd6074c77464ed759b4d735c9c667ed098774e"
+    },
+    {
+      "path": "TEST-COMMIT-METADATA.json",
+      "bytes": 691,
+      "sha256": "cc0c303d5e522a2a69aa123a6bd48cf4f546fe075292b204a80e85548fdc5cc4"
+    },
+    {
+      "path": "REMOTE-ORIGINAL-BINDING.json",
+      "bytes": 900,
+      "sha256": "4674a32241a61ebb9a1849beeadbad5a2ba2433a84a5161b4b5cf7ed32b01c4e"
+    }
+  ],
+  "no_native_rerun_or_source_or_runtime_WIP_access": true
+}

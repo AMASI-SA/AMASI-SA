@@ -1,0 +1,24 @@
+{
+  "sha": "fe5da432a76b2c200063950b1730a0f360e6137d",
+  "tree": "4a78cfc7f22e14d018c7cc9f37600645e4723193",
+  "parents": [
+    "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  ],
+  "files": [
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "status": "modified",
+      "blob_sha1": "850af85e3c744386f37eb8fe89810fd121c417bd"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "status": "modified",
+      "blob_sha1": "bdbb416ab8a9eec030026a616cf4a5de96221dc5"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "status": "modified",
+      "blob_sha1": "70dab3326e87e1811763b55283d41035b2cf3d6a"
+    }
+  ]
+}

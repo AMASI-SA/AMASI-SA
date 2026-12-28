@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "requirement": "Original ZIP and member custody",
+      "result": "PASS_20MEMBERS_19HASHES_CRC_REMOTE_GIT_BOUND"
+    },
+    {
+      "requirement": "Actual execution/source lineage",
+      "result": "PASS_WITH_DIRTY_TESTS_AND_CRLF_LF_QUALIFICATIONS"
+    },
+    {
+      "requirement": "Intended RED failure versus setup failure",
+      "result": "PASS_6FEATUREFAIL_4CONTROL_PASS_0ERROR_SKIP"
+    },
+    {
+      "requirement": "Origin protection and no production activation",
+      "result": "QUALIFIED_PASS_OWNED_NATIVE_FIXTURES_OBSERVED"
+    },
+    {
+      "requirement": "Runtime GREEN or final security-boundary acceptance",
+      "result": "NOT_REVIEWED_NOT_CLAIMED"
+    }
+  ]
+}

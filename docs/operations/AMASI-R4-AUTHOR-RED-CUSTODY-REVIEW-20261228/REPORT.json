@@ -1,0 +1,118 @@
+{
+  "task": "INDEPENDENT_R4_AUTHOR_RED_CUSTODY_AND_INTENT_REVIEW",
+  "verdict": "QUALIFIED_RED_CUSTODY_AND_TEST_INTENT_PASS_NOT_IMPLEMENTATION_ACCEPTANCE",
+  "test_only_commit": "fe5da432a76b2c200063950b1730a0f360e6137d",
+  "test_only_tree": "4a78cfc7f22e14d018c7cc9f37600645e4723193",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "upstream_evidence_commit": "f71fc066e87ab8b0cdf2ac763105eebd4f9ff391",
+  "upstream_raw": {
+    "bytes": 62692,
+    "sha256": "ccd89c9efbdf23a74d8c883e44a59d56a717571c02880503795ff3c276662c3b",
+    "members": 20,
+    "member_hashes_verified": 19,
+    "CRC_passed": true,
+    "remote_Git_blob_sha1": "7bb233d2ea398ad2ec309c1463dd18d27d997988"
+  },
+  "material_findings": [],
+  "provenance": {
+    "actual_recorded_execution_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "dirty_test_files_at_execution": 3,
+    "later_commit_not_literal_executed_checkout": true,
+    "seven_source_raw_hashes_start_capture_and_end_stability_verified": true,
+    "four_core_imported_module_paths_and_raw_hashes_verified": true,
+    "four_core_runtime_LF_equal_D465_Git": true,
+    "three_captured_test_LF_equal_later_fe5_Git": true,
+    "raw_CRLF_equal_Git_LF_bytes": false,
+    "qualification": "Exact raw CRLF execution copies remain unmodified in the original archive. Git/AST bindings are separately verified through LF comparison. No literal fe5 checkout, byte-for-byte raw-to-Git equality, whole-repository import manifest or full working-tree identity is claimed.",
+    "original_top_level_function_bodies_and_decorators_preserved": {
+      "worker_hook": 3,
+      "team_runtime": 33,
+      "executive": 31
+    },
+    "only_three_test_paths_modified_in_fe5": true
+  },
+  "independently_derived_result": {
+    "cases": 10,
+    "failed": 6,
+    "passed": 4,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 1,
+    "outer_wall_seconds": 16.670492000004742,
+    "inner_harness_wall_seconds": 12.637588200042956,
+    "performance_or_production_claim": false
+  },
+  "test_meaning": [
+    {
+      "cohort": "3 original worker controls",
+      "result": "PASS",
+      "meaning": "Disabled hook avoids DB access; opt-in initialization failure preserves existing task list; runner coroutine with mocked server/tasks propagates failure and drains tasks. This does not launch a dedicated worker process."
+    },
+    {
+      "cohort": "Actual Task producer case",
+      "result": "1 expected FAIL",
+      "first_failure": "ai_team_saved_review is absent",
+      "meaning": "An actual saved-review coroutine is held at the checked original owner_available boundary before queue/handler work; one heartbeat writes the owned Mongo fixture. Qoyod liveness and pulse termination are controlled. Later proof shape/binding/timestamp assertions are not reached in RED."
+    },
+    {
+      "cohort": "Actual run context getter",
+      "result": "2 expected FAIL",
+      "first_failure": "saved_review_context is not implemented",
+      "meaning": "Release available/unavailable variants reach an alive original task, then fail at the absent getter. Future context content/immutability and optional-release behavior are intended assertions, not passing RED evidence."
+    },
+    {
+      "cohort": "Public executive full and financial_and_team",
+      "result": "2 expected FAIL",
+      "first_failure": "worker_is_running remains null",
+      "meaning": "Existing authenticated ASGI path reads a synthetic seeded owner/release proof from the owned Mongo fixture. The current null/gap is truthful missing-feature behavior. Later public privacy/mutation/no-financial-change assertions are not reached."
+    },
+    {
+      "cohort": "Nested collection scope",
+      "result": "1 expected FAIL",
+      "first_failure": "Existing DecisionDatabase refuses the unimplemented collection",
+      "meaning": "The current collection-denied guard is correct. Intended nested owner/release projection and aggregate-denial assertions follow that first failure and are not yet executed."
+    },
+    {
+      "cohort": "Combined disabled plus unbound Task",
+      "result": "1 PASS",
+      "meaning": "No optional proof is invented while the flag is disabled and the task is unbound; generic heartbeat still writes. This does not isolate enabled+unbound as a separate gate."
+    }
+  ],
+  "isolation": {
+    "observed_owned_UUID_databases": 7,
+    "UUID_shape_checked": true,
+    "successful_drop_set_equals_observed_set": true,
+    "remaining_collections_empty": true,
+    "dotenv_attempts": 0,
+    "external_or_other_port_connect_attempts": 0,
+    "owned_Mongo_connections": 27,
+    "stdlib_socketpair_IPC_connections": 10,
+    "unexpected_DBs_observed": 0,
+    "native_dedicated_background_process_or_production_activation": false,
+    "qualification": "Socket/dotenv guards enforce their restrictions. Mongo CommandListener records unexpected namespaces rather than blocking them and exempts admin handshake/session commands; observed unexpected list is empty. This is bounded source/test evidence, not comprehensive system-wide DB or process tracing."
+  },
+  "scope_limits": [
+    "Producer and consumer are separate initial seams: the consumer tests seed a synthetic proof directly. This RED does not yet prove one actual producer row passed through the public reader.",
+    "All67 preserved old function definitions do not mean the entire regression suite ran. The original selected command enumerates these10 cases only.",
+    "Native Windows/Python3.13.15 and owned Mongo replica evidence, not Linux CI, signed current deployment, live worker liveness or continuous ChatGPT execution.",
+    "Explicit dependency fallback paths were retained; only the four core imported modules and seven selected source files have this direct import/source custody record.",
+    "Review used the sealed RED archive, immutable Git test files and immutable D465 objects only. Runtime WIP and later GREEN were not inspected."
+  ],
+  "required_future_boundaries_not_reviewed_here": [
+    "Old Task context versus changed owner/release during await; Task/flag ending during authorize.",
+    "A failed or disabled pulse after a valid proof removes it atomically in Mongo while preserving generic jobs/Qoyod/TTL/cadence.",
+    "Sample after awaits/recheck, literal metadata values, delayed DB write without expiry renewal.",
+    "Positive public full and narrow views tolerate optional gap=None; source row/byte/deadline errors and counters remain authoritative.",
+    "Heartbeat collection aggregate remains forbidden and public proof projection excludes generic parent/job/pipeline data."
+  ],
+  "reviewer_actions": {
+    "native_or_suite_reruns": 0,
+    "Actions_GETs": 0,
+    "DB_provider_Code_CUA_calls": 0,
+    "source_or_fixture_edits": false,
+    "runtime_WIP_inspected": false,
+    "ZIP_contents_executed": false,
+    "metadata_hash_XML_AST_and_readonly_Git_only": true
+  },
+  "next": "Checkpoint this qualified RED review, then independently review only the separately frozen runtime implementation when assigned."
+}

@@ -1,0 +1,36 @@
+{
+  "commit": "fe5da432a76b2c200063950b1730a0f360e6137d",
+  "files": [
+    {
+      "path": "test_mezan_ai_team_worker_hook.py",
+      "raw_captured_bytes": 7156,
+      "Git_bytes": 6993,
+      "raw_captured_sha256": "525fc3b493d54ff330e42ac5e2a5fd8bf7cffd823786e376cd15cc1a5b7c6dbd",
+      "Git_LF_sha256": "3e1073d5342c109b3365cc50c755449a0f60e528507d0559c6f6a211e516805f",
+      "Git_blob_sha1": "bdbb416ab8a9eec030026a616cf4a5de96221dc5",
+      "raw_identical_to_Git": false,
+      "captured_LF_equal_Git": true
+    },
+    {
+      "path": "test_mezan_ai_team_runtime.py",
+      "raw_captured_bytes": 46657,
+      "Git_bytes": 45888,
+      "raw_captured_sha256": "e1cb4f104e18717e831fd7037b2370555710121f929d5c54277123a2a1fcd937",
+      "Git_LF_sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723",
+      "Git_blob_sha1": "850af85e3c744386f37eb8fe89810fd121c417bd",
+      "raw_identical_to_Git": false,
+      "captured_LF_equal_Git": true
+    },
+    {
+      "path": "test_mezan_mcp_ai_executive.py",
+      "raw_captured_bytes": 39163,
+      "Git_bytes": 38546,
+      "raw_captured_sha256": "3dec40a234058850f047406f74fe431c1f9f70d10088ea2c5ea6ea64d11533c9",
+      "Git_LF_sha256": "dde962d8483373aa6c57b5f937f285b316a92606f71be009d90e493dc73cd848",
+      "Git_blob_sha1": "70dab3326e87e1811763b55283d41035b2cf3d6a",
+      "raw_identical_to_Git": false,
+      "captured_LF_equal_Git": true
+    }
+  ],
+  "normalization_only_for_comparison": "Captured raw CRLF bytes remain preserved unchanged; no archive or source repair."
+}

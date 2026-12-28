@@ -1,0 +1,64 @@
+{
+  "runtime_source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "runtime_core_files": [
+    {
+      "path": "backend/background_worker_runner.py",
+      "captured_raw_sha256": "3f2d401b1f24d6e5f504bd6488a3a624034e94398531532d222b6922dd656234",
+      "D465_Git_LF_sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+      "captured_raw_equal_Git": false,
+      "CRLF_comparison_only_equal": true
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "captured_raw_sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad",
+      "D465_Git_LF_sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+      "captured_raw_equal_Git": false,
+      "CRLF_comparison_only_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "captured_raw_sha256": "32a3fbd7c129360ef8943a145293f86818a7829334ba1df78abea15156e9b8cd",
+      "D465_Git_LF_sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "captured_raw_equal_Git": false,
+      "CRLF_comparison_only_equal": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "captured_raw_sha256": "10fb4e7f8ad57d52810973f09954661782d8a201c9fa5336de45d2181ecd149b",
+      "D465_Git_LF_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "captured_raw_equal_Git": false,
+      "CRLF_comparison_only_equal": true
+    }
+  ],
+  "test_definition_preservation": [
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "original_top_level_function_bodies_and_decorators_unchanged": 3,
+      "new_top_level_definitions": [
+        "_r4_actual_review_task",
+        "_r4_pulse",
+        "test_r4_actual_task_native_owner_produces_one_bounded_proof_and_preserves_generic_heartbeat",
+        "test_r4_unbound_task_and_disabled_hook_never_invent_owner_proof"
+      ]
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "original_top_level_function_bodies_and_decorators_unchanged": 33,
+      "new_top_level_definitions": [
+        "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release"
+      ]
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "original_top_level_function_bodies_and_decorators_unchanged": 31,
+      "new_top_level_definitions": [
+        "_r4_saved_worker_proof",
+        "test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial",
+        "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries"
+      ]
+    }
+  ],
+  "runtime_WIP_checkout_accessed": false,
+  "code_or_test_execution": false,
+  "claim": "Captured raw bytes are exact archived execution evidence. Git bindings use separately verified LF normalization only; no source or archive byte was changed."
+}

@@ -1,0 +1,27 @@
+{
+  "commit": "f71fc066e87ab8b0cdf2ac763105eebd4f9ff391",
+  "files": [
+    {
+      "path": "R4-OWN-NATIVE-RED-01.zip",
+      "bytes": 62692,
+      "sha256": "ccd89c9efbdf23a74d8c883e44a59d56a717571c02880503795ff3c276662c3b",
+      "Git_blob_sha1": "7bb233d2ea398ad2ec309c1463dd18d27d997988",
+      "remote_metadata_exact": true
+    },
+    {
+      "path": "RED-REPORT.json",
+      "bytes": 4029,
+      "sha256": "4dc6217e1da9379edbc1d51d44691dcfeb9d57af7e005f2d307c5a9adae53bdc",
+      "Git_blob_sha1": "33f3c09a262564d06daa9ca51ffc4debc9c676e7",
+      "remote_metadata_exact": true
+    },
+    {
+      "path": "RED-MANIFEST.json",
+      "bytes": 3302,
+      "sha256": "6cf5b8c0bdac7fa3f3f9499a901e95a19b0218d5e994a7e5e45d857ddb037cbf",
+      "Git_blob_sha1": "e345bd19ab7e6c9463e728bb0d6c120d66530e38",
+      "remote_metadata_exact": true
+    }
+  ],
+  "duplicate_raw_download_or_Actions_GET": false
+}

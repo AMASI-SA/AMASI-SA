@@ -1,0 +1,78 @@
+{
+  "raw_bytes": 62692,
+  "raw_sha256": "ccd89c9efbdf23a74d8c883e44a59d56a717571c02880503795ff3c276662c3b",
+  "ZIP_CRC_passed": true,
+  "ZIP_members": 20,
+  "manifest_hashes_verified": 19,
+  "execution_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "start_end_and_raw_source_hashes_verified": 7,
+  "actual_imported_core_modules_verified": 4,
+  "test_cases_independently_derived": 10,
+  "counts": {
+    "passed": 4,
+    "failure": 6,
+    "error": 0,
+    "skipped": 0
+  },
+  "duration_outer_seconds": 16.670492000004742,
+  "duration_inner_seconds": 12.637588200042956,
+  "owned_UUIDs": 7,
+  "successful_fixture_drops_and_empty_collections": 7,
+  "dotenv_or_external_connect_attempts": 0,
+  "unexpected_DBs_observed": 0,
+  "real_guard_provider_or_activation_by_reviewer": false,
+  "reviewer_no_native_rerun": true,
+  "cases": [
+    {
+      "name": "test_disabled_worker_hook_does_not_access_database_or_change_native_task_list",
+      "state": "passed",
+      "message": null
+    },
+    {
+      "name": "test_failed_opt_in_initialization_preserves_native_tasks",
+      "state": "passed",
+      "message": null
+    },
+    {
+      "name": "test_real_runner_supervises_review_failure_and_drains_all_tasks",
+      "state": "passed",
+      "message": null
+    },
+    {
+      "name": "test_r4_actual_task_native_owner_produces_one_bounded_proof_and_preserves_generic_heartbeat",
+      "state": "failure",
+      "message": "AssertionError: Native named Task has no owner/release-bound heartbeat proof\nassert False\n +  where False = isinstance(None, dict)"
+    },
+    {
+      "name": "test_r4_unbound_task_and_disabled_hook_never_invent_owner_proof",
+      "state": "passed",
+      "message": null
+    },
+    {
+      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True]",
+      "state": "failure",
+      "message": "AttributeError: module 'mezan_ai_team_runtime' has no attribute 'saved_review_context'"
+    },
+    {
+      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[False]",
+      "state": "failure",
+      "message": "AttributeError: module 'mezan_ai_team_runtime' has no attribute 'saved_review_context'"
+    },
+    {
+      "name": "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries[full]",
+      "state": "failure",
+      "message": "assert None is True"
+    },
+    {
+      "name": "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries[financial_and_team]",
+      "state": "failure",
+      "message": "assert None is True"
+    },
+    {
+      "name": "test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial",
+      "state": "failure",
+      "message": "fastapi.exceptions.HTTPException: 403: {'code': 'finance_mcp_decision_collection_denied'}"
+    }
+  ],
+  "qualification": "Actual runtime D465 plus three dirty test files, not literal fe5 checkout; CRLF raw and LF/Git identity are checked separately. Mongo command listener audits unexpected DBs rather than blocking commands; actual observed list was empty."
+}
