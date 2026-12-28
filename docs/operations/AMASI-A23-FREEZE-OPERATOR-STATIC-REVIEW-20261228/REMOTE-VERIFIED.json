@@ -1,0 +1,25 @@
+{
+  "state": "A23_FREEZE_STATIC_REVIEW_REMOTE_READBACK_PASS",
+  "sha": "2837fcff051c7aeb57dfe44e23ff53cfc3893053",
+  "tree": "364558e8bed6a232f0042559ce82aeb4eb350a94",
+  "parent": "e4acea0ec40060cfc3150f3006267becf76c3553",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-A23-FREEZE-OPERATOR-STATIC-REVIEW-20261228/REPORT.json",
+      "bytes": 4449,
+      "sha256": "bc586d3397ae8161879f05154b28804952c54abdacc76e0bca6d385103d8b1fe",
+      "git_blob": "47ef057fb07ec61e314135f13cd5342f692b1538",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-FREEZE-OPERATOR-STATIC-REVIEW-20261228/MANIFEST.json",
+      "bytes": 175,
+      "sha256": "4cb6c16264d7c7f4fdd2c147983569a618c395e181e34b07d9109fc0524ee32b",
+      "git_blob": "c0bb6dd7c47b940b34bde67de8dbe3ecef927e6b",
+      "exact": true
+    }
+  ],
+  "only_two_requested_docs_changed": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8155887506"
+}

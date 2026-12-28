@@ -1,0 +1,15 @@
+{
+  "state": "CLOSED_QUALIFIED_STATIC_REVIEW_READY_PENDING",
+  "packet": "2837fcff051c7aeb57dfe44e23ff53cfc3893053",
+  "tree": "364558e8bed6a232f0042559ce82aeb4eb350a94",
+  "parent": "e4acea0ec40060cfc3150f3006267becf76c3553",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "report_path": "docs/operations/AMASI-A23-FREEZE-OPERATOR-STATIC-REVIEW-20261228/REPORT.json",
+  "report_sha256": "bc586d3397ae8161879f05154b28804952c54abdacc76e0bca6d385103d8b1fe",
+  "manifest_sha256": "4cb6c16264d7c7f4fdd2c147983569a618c395e181e34b07d9109fc0524ee32b",
+  "program_sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+  "verdict": "QUALIFIED_STATIC_PIN_DELTA_PASS_NOT_READY_OR_EXECUTION_ACCEPTANCE",
+  "READY_separate_review_required": true,
+  "program_or_helper_runs_by_reviewer": 0,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8155887506"
+}
