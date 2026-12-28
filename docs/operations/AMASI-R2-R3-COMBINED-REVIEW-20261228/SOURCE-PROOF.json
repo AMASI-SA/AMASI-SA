@@ -1,0 +1,139 @@
+{
+  "status": "STATIC_WIP_BINDING_PASS_NATIVE_CI_PENDING",
+  "head": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "head_commit_and_tree_object_hashes_recomputed": true,
+  "total_records": 7693,
+  "changed_paths": 5,
+  "other_unchanged_records": 7688,
+  "intent_record_unchanged": true,
+  "intent_full_history_after_base_empty": true,
+  "five_rows": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "component": "R2",
+      "ref": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "mode": "100644",
+      "kind": "blob",
+      "blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+      "bytes": 48477,
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+      "literal_input_match": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "component": "R2",
+      "ref": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "mode": "100644",
+      "kind": "blob",
+      "blob": "c852623f242623577f7eb61f37738f5baf405759",
+      "bytes": 46148,
+      "sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+      "literal_input_match": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "component": "R3",
+      "ref": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "mode": "100644",
+      "kind": "blob",
+      "blob": "5a6d0fc635613602f9392c325c90026af4ef241b",
+      "bytes": 43898,
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+      "literal_input_match": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "component": "R3",
+      "ref": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "mode": "100644",
+      "kind": "blob",
+      "blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "bytes": 35511,
+      "sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+      "literal_input_match": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "component": "description",
+      "ref": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+      "mode": "100644",
+      "kind": "blob",
+      "blob": "b178463f0c0a16f4cc755de9eac08d0626ab26a7",
+      "bytes": 21610,
+      "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+      "literal_input_match": true
+    }
+  ],
+  "definitions": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "unchanged_original_definitions": 19,
+      "changed_original_definitions": [
+        "campaign_profitability"
+      ],
+      "added_definitions": [],
+      "removed_definitions": []
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "unchanged_original_definitions": 41,
+      "changed_original_definitions": [],
+      "added_definitions": [
+        "_r2_campaign_coverage_db",
+        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit",
+        "test_r2_complete_attribution_preserves_known_and_true_empty_results",
+        "test_r2_missing_campaign_fx_does_not_invent_an_exchange_rate",
+        "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown",
+        "test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_facts"
+      ],
+      "removed_definitions": []
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "unchanged_original_definitions": 50,
+      "changed_original_definitions": [
+        "enforce_native_dispatch",
+        "require_native_write"
+      ],
+      "added_definitions": [
+        "_recheck_native_dispatch_clock"
+      ],
+      "removed_definitions": []
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "unchanged_original_definitions": 33,
+      "changed_original_definitions": [],
+      "added_definitions": [
+        "_clock_boundary_claim",
+        "_delay_clock_boundary",
+        "_stored_budget_proof_dispatch",
+        "test_combined_complete_witness_cas_miss_then_expiry_never_claims_or_refunds",
+        "test_combined_expiry_after_real_cas_and_concurrent_witness_loss_retains_uncertainty",
+        "test_combined_missing_witness_and_clock_boundary_preserve_reserved_claim",
+        "test_native_hook_clock_boundary_denies_after_await",
+        "test_native_hook_clock_boundary_keeps_explicit_test_time",
+        "test_stored_budget_proof_absent_current_evidence_still_blocks_reservation",
+        "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch",
+        "test_stored_budget_proof_missing_field_denies_before_dispatch_cas"
+      ],
+      "removed_definitions": []
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "unchanged_original_definitions": 7,
+      "changed_original_definitions": [
+        "descriptors"
+      ],
+      "added_definitions": [],
+      "removed_definitions": []
+    }
+  ],
+  "descriptor_only_one_string_constant_changed": true,
+  "all_other_descriptor_module_AST_equal": true,
+  "all_module_level_imports_constants_assignments_and_classes_unchanged_except_enumerated_definitions": true,
+  "no_source_worktree_modified": true,
+  "no_tests_builds_CI_DB_or_business_calls_executed_by_reviewer": true
+}

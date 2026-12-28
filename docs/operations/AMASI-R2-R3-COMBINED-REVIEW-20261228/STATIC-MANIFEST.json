@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "SOURCE-PROOF.json",
+      "bytes": 5476,
+      "sha256": "d99f51eaf2aee22a3006a18a61740663743cb8491d1330ae791ac30599df3575"
+    },
+    {
+      "path": "STATIC-REPORT.json",
+      "bytes": 5490,
+      "sha256": "57bdca51b8901cfcccf31aed870b3e93d79d6c9394b10d4c6ce11705d74e8726"
+    }
+  ],
+  "native_evidence_not_yet_reviewed": true,
+  "source_copies_not_in_public_packet": true
+}

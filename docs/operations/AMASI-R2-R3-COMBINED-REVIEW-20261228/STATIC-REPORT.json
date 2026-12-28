@@ -1,0 +1,69 @@
+{
+  "phase": "STATIC_WIP_REVIEW_FROZEN_BEFORE_NATIVE_EVIDENCE_REVIEW",
+  "verdict": "QUALIFIED_STATIC_UNION_PASS_NATIVE_AND_CI_REMAIN_SEPARATE",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "material_findings": [],
+  "scope": "Five immutable Git paths; source author worktree/index unchanged by reviewer.",
+  "binding": {
+    "total_records": 7693,
+    "component_paths": 5,
+    "other_records_preserved": 7688,
+    "intent_delta": false,
+    "intent_history_after_base_empty": true,
+    "component_blobs_modes_literal": true
+  },
+  "R2": {
+    "changed_production_definition": "campaign_profitability",
+    "other_production_definitions_unchanged": 19,
+    "old_test_definitions_unchanged": 41,
+    "behavior": "Unresolved/ambiguous/unavailable attribution blocks row complete/final profit/native final margin and derived efficiency/scale assertions. Known attributed facts/subtotals remain explicitly separate. Empty unresolved buckets keep unknown financial totals null; fully established zero-order cases retain their known-zero behavior. Original top.complete and existing dedupe/owner/scopes/provider/FX logic remain.",
+    "interaction": "The full dashboard consumes this stricter campaign reducer. The narrow financial_and_team branch still skips campaign_profitability and the detailed selected dashboard; canonical financial advertising-spend components and saved integrations can still be read by the unchanged core. This does not mean narrow view performs no advertising-source read."
+  },
+  "R3": {
+    "changed_original_definitions": [
+      "enforce_native_dispatch",
+      "require_native_write"
+    ],
+    "new_helper": "_recheck_native_dispatch_clock",
+    "other_original_definitions_unchanged": 50,
+    "old_test_definitions_unchanged": 33,
+    "clock": "now=None remains dynamic across native await/load/accounts/CAS boundaries; explicit internal deterministic test time remains supported. Owner/grant/native-policy/permit/day/source-age checks are repeated after I/O. No public now argument or new MCP privilege is added.",
+    "witness": "Nondefensive final dispatch now requires all three saved nonnegative native-integer amounts and a syntactically valid digest. Missing fields no longer default to zero; bool/float/string/negative values fail the explicit amount guard. BSON Int64 remains a native int. This validates saved witness presence/shape; it does not prove all-provider commitment/lag evidence exists.",
+    "CAS": "Original owner+sequence CAS and 16 attempts remain. A late successful claim may stay dispatch_claimed while the final clock recheck refuses dispatch; reservation is retained without automatic refund. This is a conservative liveness tradeoff, not a provider-retraction guarantee.",
+    "out_of_scope": "Activation/reservation clock behavior and real native collector qualification remain unchanged. Tests use synthetic authorized permits/budget evidence and declared installed-fence fixtures; they are not live owner activation or a hard-cap proof."
+  },
+  "executive_description": {
+    "one_string_constant_changed": true,
+    "all_other_module_AST_equal": true,
+    "schema_and_routing_unchanged": true,
+    "meaning": "Explicitly describes canonical today/yesterday/month-to-date financials and custom-date envelope/detail links. It changes neither amounts/windows nor optional-view runtime logic."
+  },
+  "preserved": {
+    "original_test_assertions_not_weakened": true,
+    "baseline_gateway_security_routes_providers_collectors_worker_release_protocol_and_intent_records_unchanged": true,
+    "fixture_flags_are_test_only_no_runtime_activation": true,
+    "collector_evidence_still_None_and_authority_false": "Unchanged mezan_ai_ads_budget_evidence.py:151-257 retains missing native commitment/lag diagnostics and returns BudgetCollection(evidence=None). No activation/execute API or external call is introduced."
+  },
+  "remaining_limits": [
+    "The earlier seven-transport review, stale descriptor gate, unlocalized other-tool negative failure and cross-call data-drift qualifications remain unchanged; the description does not resolve those exposure/transport issues.",
+    "No production source was updated. This is not an A/B candidate, lease, merge/publication approval, hard-cap, worker-liveness, complete campaign-profit or native-provider evidence acceptance.",
+    "Fresh original integration evidence must be byte-bound to this source before being counted. Author reports the single integration run finished; its frozen packet is still pending independent review at this static checkpoint.",
+    "Fresh actual source CI and latest-production reconciliation remain required for a later source/release decision; historic component CI is not reused as current CI."
+  ],
+  "reviewer_actions": {
+    "immutable_Git_only": true,
+    "no_tests_builds_CI_or_DB_executed": true,
+    "no_MCP_UI_Code_provider_model_calls": true,
+    "no_source_edits": true
+  },
+  "source_anchors": {
+    "R2": "backend/mezan_mcp/ads_decision_marketing.py:679-788",
+    "clock": "backend/mezan_mcp/ai_ads_authority.py:698-778",
+    "witness": "backend/mezan_mcp/ai_ads_authority.py:763-772",
+    "owner_CAS_preserved": "backend/mezan_mcp/ai_ads_authority.py:328-341",
+    "description": "backend/mezan_mcp/ads_decision_read.py:61-68",
+    "narrow_entry_unchanged": "backend/mezan_mcp/ads_decision_read.py:246-251"
+  }
+}
