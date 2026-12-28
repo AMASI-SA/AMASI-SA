@@ -1,0 +1,23 @@
+{
+  "candidate_JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "candidate_artifact_id": 18023721205,
+  "execution_gate": "Read-only original attempt1 BCI/Host package evidence. Never build/test/run repository code, rerun/cancel/dispatch, touch Code/app/lease/native/provider/business/source/intent or merge/publish. Root owns all native/owner actions. SourceCI and sourceA4 vs operational deploymentB remain separate.",
+  "governed_toolchain": {
+    "node": "22.23.2",
+    "yarn": "1.22.22"
+  },
+  "host_nodes": [
+    "20.20.2",
+    "24.19.0"
+  ],
+  "old_sources": "All prior A3/B3/A091/B5887/Source647/Source1406CI frozen separate inputs, never current B proof",
+  "public_client_origin": "https://mezansalla.com",
+  "repository": "AMASI-SA/AMASI-SA",
+  "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "script_reuse": "Reviewed collection/audit code shape only; actual current B rows/counts/blobs/artifacts independently derived",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "task": "AMASI-R2-R3-B-ORIGINAL-CI-20261228",
+  "workflow_path": ".github/workflows/mezan-production-release.yml"
+}

@@ -1,0 +1,63 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "no_old_raw_reused_as_current": true,
+  "records": [
+    {
+      "current": "snapshot_ci.py",
+      "current_sha256": "2bd97e44b4504478ab43eb6bfa2011b165ed0f612148a3165cb259e9038c1433",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\snapshot_ci.py",
+      "template_sha256": "e5d77854f22bee35bcd3d9d81a2893a17e5ecdeb4078a570a02f524cb80b5747"
+    },
+    {
+      "current": "bind_git.py",
+      "current_sha256": "3e523cde0ef5f95b358a3b703800f946e80882bc2ed3f4de9d5a8588c700a811",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\bind_git.py",
+      "template_sha256": "80ce05535b65b37827ef26216702b90b038e3e63a30c20e88b816a82dbffda6e"
+    },
+    {
+      "current": "checkout_audit.py",
+      "current_sha256": "9065726153ecf743ce72e23a3ade0dddff31db1aa229d58c3153556c8d69e60f",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\checkout_audit.py",
+      "template_sha256": "79343d0e498f8d2dbcf6ec1f5bb5eb474d6d874ac3a4f41e1e4eafa2841ac24e"
+    },
+    {
+      "current": "audit_outputs.py",
+      "current_sha256": "8c0b3e77c2e187ba4e90fd3cd2b2be3c161b7f07d98ce04f6e0d9751b4f0f119",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\audit_outputs.py",
+      "template_sha256": "a3d7288fa6f799934ae27a3e1beaa846b2718c4b5d53b1cb30655dcb457c2ff5"
+    },
+    {
+      "current": "audit_current_package_records.py",
+      "current_sha256": "85925c5965822a9d196da663082a3e22e48e9ad11c2962c4861de161af2ab2e6",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\audit_current_package_records.py",
+      "template_sha256": "af4d1fcd3cd0b7b0cac141545c710b070f31cda0604e471f81cf97c12811d40b"
+    },
+    {
+      "current": "capture_current_contract.py",
+      "current_sha256": "c0c29c85353d13a22c14ba040a1df6d5e8a8d5385a227518f4e8e474238b3e86",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\capture_current_contract.py",
+      "template_sha256": "616d887cbb968e555e436a930e767b64be32ff586206b57781456a8a41a1d993"
+    },
+    {
+      "current": "capture_host_payloads.py",
+      "current_sha256": "49d54e1b8a8c32d613348fcfa3b6d97d91a69ac5b4829edcf7a47600bc728887",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\capture_host_payloads.py",
+      "template_sha256": "0a76bc08e4b5b884b1d8f207fa6789026f236a749dfa68cda772ecd78c053071"
+    },
+    {
+      "current": "capture_payloads.py",
+      "current_sha256": "a86e8c1c894eecd02a8c2181fce26796498745fc9b5750200ec1d4b45602a78f",
+      "role": "code only, current A4/J/B pins; original attempt1 restricted; no historical payload copied",
+      "template": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\capture_payloads.py",
+      "template_sha256": "cc8ca2563e88a102a1884fd9f8c8da3e5dba389631efec6c4b31edb3ce1c68db"
+    }
+  ],
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+}

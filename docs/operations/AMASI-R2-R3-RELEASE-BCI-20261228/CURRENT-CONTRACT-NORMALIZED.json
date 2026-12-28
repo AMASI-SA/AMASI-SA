@@ -1,0 +1,53 @@
+{
+  "A4_B_only_changed_path": [
+    "release/release-intent-v5.json"
+  ],
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "legacy_label_qualification": "Original reused helper named dictionary labels B3/A3/A2; immutable exact current values remainB095/A41406/JD465. Normalized role labels are authoritative for this task, no old payload reused.",
+  "original_helper_report": "CURRENT-CONTRACT-SOURCE.json",
+  "sole_parents": {
+    "A4": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+    ],
+    "B": [
+      "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    ]
+  },
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_contract": {
+    "CI_rehearsal_qualification": "Original Linux CI deliberately removes Git metadata and selected CI keys per reviewed workflow to model package deployment; not actual shared Emergent rehearsal or deployed acceptance.",
+    "HTTP_inline_contract_sha256": "73d99c6bf7beec3d878cd194cc7c50bdf500de30a889d29d23194f1ae3061273",
+    "HTTP_retention_limit": "Successful original enclosing step/script plus retained runtime startup log; no raw response/header traces or exact request/retry count retained.",
+    "HTTP_scope": [
+      "Plain and release-check-query metadata endpoints with JSON and wildcard Accept contexts.",
+      "Production and preview Host header metadata MIME/exact-body assertions.",
+      "Hashed asset immutable/year cache and SPA shell no-store/exact HTML assertions."
+    ],
+    "current_source_code_imported_or_executed": false,
+    "package_digest_rules_anchored_source_functions": [
+      {
+        "first_line": 138,
+        "last_line": 143,
+        "name": "_canonical_file_tree_sha256",
+        "source_sha256": "fa4d8fdea99a55d6d37e5974989d12ec2d701dcff95e328f3406d5517b93534e"
+      },
+      {
+        "first_line": 1410,
+        "last_line": 1476,
+        "name": "_file_records",
+        "source_sha256": "34c59475b576f0170d55bbacabf599efb3632e78f2f90710f13c3b9790cb82ea"
+      },
+      {
+        "first_line": 1538,
+        "last_line": 1723,
+        "name": "verify_package_boundaries",
+        "source_sha256": "b9a27070abf21bde871d700d4f227f3739f85ec802fcb29ed00ab19f7262cd30"
+      }
+    ],
+    "source_adapter_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+    "source_workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "task": "AMASI-R2-R3-B-HOST20-24-EVIDENCE-20261228"
+  }
+}

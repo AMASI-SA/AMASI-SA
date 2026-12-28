@@ -1,0 +1,63 @@
+{
+  "CI_and_Host": "Pending original API/log/artifact/checkout/package/runtimeHTTP proof",
+  "Git_binding": {
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "actual_trees": {
+      "A4": {
+        "records": 7693,
+        "records_raw_sha256": "12a8a79918106ac4181748894126cb4a21ebd1a138b0f278d889775939c4ee90",
+        "sha": "4fc673c381788443eeaae815b34bfd9d32e73075"
+      },
+      "B": {
+        "records": 7693,
+        "records_raw_sha256": "364e50479b80895c1f749830b79dd67d24d4cfd332f577f6f7d5b21d7155a583",
+        "sha": "057b381ec56f89b7b81a45fe404f37870b64816d"
+      },
+      "J": {
+        "records": 7693,
+        "records_raw_sha256": "7d11a77e12c3f91b5729dd8f483f515eb15514d751dbd0af50bb38a05f51adce",
+        "sha": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e"
+      }
+    },
+    "intent_bytes": 1792038,
+    "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "sourceA4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "sourceJ": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "current_exact_B_workflow_count": 13,
+  "first_Host_states": [
+    {
+      "conclusion": "success",
+      "job": 161523705929,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "job": 161523705950,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "status": "completed"
+    }
+  ],
+  "first_snapshot": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T054203003134Z",
+  "next_safe_action": "Finish original2Hostlogs+4artifacts capture, derive current tar/package/HTTP proofs and publish early Host checkpoint; then collect full original attempt1 terminal BCI without duplicate Host GET.",
+  "phase": "B_GIT_BINDING_PASS_ORIGINAL_HOST_METADATA_SUCCESS_RAW_PENDING",
+  "pin": {
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "PR": 2614,
+    "branch": "codex/amasi-r2-r3-release-20261228",
+    "parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "root_assignment": "Exact B WIP immutable pin supplied by root; no publication approval",
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+  },
+  "production_changed": false,
+  "publisher_template": {
+    "current_sha256": "c842da721b081bb4497de1bb5f7f5f1022a3cd673348ccb51d3458e5d117f0f5",
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_COMBINED_SOURCE_20261228\\r11_port_after_guard\\publish_docs.py",
+    "sha256": "fe07ec129bb4a7a4aa470edc24c9bc9ee9a67320d1e6fbdf7f1b48d05dfd4ab2"
+  },
+  "release_original_run_id": 52232491479,
+  "source_layers": "Source1406 native237/CI1538/candidate input are separate frozen proof, not BCI"
+}
