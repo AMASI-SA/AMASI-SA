@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-28T14:30:40.949110+00:00",
+  "verdict": "QUALIFIED_STATIC_PASS_PLAN03_HARNESS04_BINDING_ONLY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "plan03_sha256": "c6e1a4c26759cbd15b7e830b2333381fe82d73644dd2d08bb4089dd15a99572b",
+  "manifest06_sha256": "c60220f77e776dcf75fbe2008a61cabb01e0f58f333f2fb7b361fe052705fd57",
+  "input_files_hash_verified": [
+    {
+      "path": "NATIVE-PLAN-03.json",
+      "bytes": 17251,
+      "sha256": "c6e1a4c26759cbd15b7e830b2333381fe82d73644dd2d08bb4089dd15a99572b"
+    },
+    {
+      "path": "NATIVE-HARNESS-04.py",
+      "bytes": 36871,
+      "sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38"
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "bytes": 4129,
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "SERVICE-SCRIPTS-MANIFEST-05.json",
+      "bytes": 854,
+      "sha256": "bfb3d97ccea6f7681ea4224ef40b5a33671c7fece78073e6f0f7385d26d8bf25"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-PROOF-05.json",
+      "bytes": 1512,
+      "sha256": "b964813c8d85cb84c9e33e603956d0050eed509d67438b05cc17a0ec3fe6e0d4"
+    },
+    {
+      "path": "SMOKE-SLICE-MANIFEST-05.json",
+      "bytes": 1574,
+      "sha256": "21523fd6f1294a72320cd78379f01e12c84ef89b8f41e20a63ea3d88a650269e"
+    }
+  ],
+  "harness04_outer03_fixture02_byteexact": true,
+  "only_namespace_and_nounixsocket_arg_changed": true,
+  "source_cases_auth_identity_bindings_budgets_bounds_unchanged": true,
+  "new_fixture_namespace_distinct": true,
+  "old_namespace_and_first_failure_not_reused_or_relabelled": true,
+  "smoke_scope": [
+    "N01",
+    "N18",
+    "N20"
+  ],
+  "remaining18": "NOT_IMPLEMENTED_NOT_RUN",
+  "compatibility": "All affected harness checks derive UUID DB/service paths/replset and expected plan/receipt hashes from supplied plan; literal source0b915/URI/port/mode/schema requirements remain unchanged. Synthetic owner/subject staying stable is compatible: queries remain fenced to the new UUID DB.",
+  "first_start04_failure": "Root-reported childexit2/182B; rejected unsupported --nounixsocket before outer/client/cases. Not independently raw-authenticated here; no product/native outcome adopted.",
+  "service05_OS_review": "R11 separate; this review only proves one-token byte delta and plan binding, no OS/live validation.",
+  "no_source_program_client_service_or_test_execution_by_reviewer": true,
+  "Root_new_start_decision_required": true
+}

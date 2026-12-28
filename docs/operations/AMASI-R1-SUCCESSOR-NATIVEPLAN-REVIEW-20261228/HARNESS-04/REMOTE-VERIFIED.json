@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-28T14:25:05.841076+00:00",
+  "commit": "040a7c0a78a7364b25e33e510308e7bafcc332d0",
+  "tree": "f1c8150b94a57cc96dfae53499e6304a5238a842",
+  "verdict": "OWN6REMOTE_FILES9CRC8HASHES_EXACT_PRIVATE_INPUT_IDENTIFIERS_ABSENT",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/REPORT.json",
+      "bytes": 10066,
+      "sha256": "11959a35d6358d9e2898f5c17d6e17eef6a2841c659e237e207e4102aa15a51a",
+      "Git_blob": "496885ab1e1e412fd135a73e0fbb36e054b05b2e"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/REPORT.md",
+      "bytes": 4760,
+      "sha256": "36c4841d1622edd1f095c25fdbc4502210249d8a0052b05b6deccd98455d68f0",
+      "Git_blob": "622e3b0417ffa1f61fc3603118adc6f771226555"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/CASE-MATRIX.json",
+      "bytes": 5899,
+      "sha256": "ad8d3dc8c2e5d3e23d23165b595987ecd22d02da191672c74c27f953ac8502aa",
+      "Git_blob": "35ddb5b32fbe23dc9914bc065c5518ef458d6817"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/MANIFEST.json",
+      "bytes": 789,
+      "sha256": "382b97675f2011990c48d3b7c984501fac510d913227fcb0f215696ac1c5d8b8",
+      "Git_blob": "0434c0668f452e3d9ec513848c92f212b1905604"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/FREEZE.json",
+      "bytes": 760,
+      "sha256": "27bf59ef71241f73bebd956d993be84de8d5713b8273d71710a6a8ed3bd101e9",
+      "Git_blob": "55e076eeaa84f388723e0a5a6338a58c8d0dcd72"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/HARNESS04-STATIC-REVIEW-01.zip",
+      "bytes": 17772,
+      "sha256": "e451179e743f838c6d112b89e280cf0c22622fecda9e0aa84f58efafe434096d",
+      "Git_blob": "f87fac529020e2ba61f0fc04d23d526cacda35b2"
+    }
+  ],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "harness04_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+  "no_subject_test_client_or_service_executed": true,
+  "private_fixture_identifiers_absent": true,
+  "Root_start_decision_required": true
+}

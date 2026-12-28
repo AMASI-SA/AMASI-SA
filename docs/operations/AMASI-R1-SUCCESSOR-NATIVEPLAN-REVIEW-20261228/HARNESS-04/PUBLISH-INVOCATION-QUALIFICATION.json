@@ -1,0 +1,8 @@
+{
+  "scope": "Reviewer evidence-publication invocation only",
+  "first_invocation_exit": 1,
+  "issue": "CLI path accidentally used20261227 instead of20261228; Python refused before loading publisher script.",
+  "publisher_Git_or_source_or_test_or_native_operation_from_failed_invocation": false,
+  "correction": "Use the already-created20261228 evidence publisher path; no artifact bytes changed.",
+  "original_tool_error_preserved": true
+}

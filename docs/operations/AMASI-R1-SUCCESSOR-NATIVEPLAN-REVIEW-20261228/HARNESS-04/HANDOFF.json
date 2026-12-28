@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-28T14:26:19.328011+00:00",
+  "verdict": "QUALIFIED_STATIC_PASS_HARNESS04_THREE_CASE_SMOKE_INPUT_ONLY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "harness04_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+  "private_smoke_input_manifest05_sha256": "b5d5ddab5836ef70c2d0593b090ee9b2879b1e8cf7fe2860bd715ea59607b82e",
+  "review_packet_commit": "040a7c0a78a7364b25e33e510308e7bafcc332d0",
+  "freeze": {
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "harness04_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+    "verdict": "QUALIFIED_STATIC_PASS_HARNESS04_THREE_CASE_SMOKE_INPUT_ONLY",
+    "REPORT_sha256": "11959a35d6358d9e2898f5c17d6e17eef6a2841c659e237e207e4102aa15a51a",
+    "MANIFEST_sha256": "382b97675f2011990c48d3b7c984501fac510d913227fcb0f215696ac1c5d8b8",
+    "raw": {
+      "bytes": 17772,
+      "sha256": "e451179e743f838c6d112b89e280cf0c22622fecda9e0aa84f58efafe434096d",
+      "members": 9,
+      "hash_rows": 8
+    },
+    "implemented_cases": [
+      "N01",
+      "N18",
+      "N20"
+    ],
+    "remaining18_NOT_IMPLEMENTED": true,
+    "no_native_executed_by_reviewer": true,
+    "Root_start_decision_required": true
+  },
+  "own6remote_files_and9CRC8hashes_exact": true,
+  "readback_sha256": "cbd2b1b4efc614db892e883096283d991f8c1dfe5f11a0ad03e7c07758ee05ca",
+  "material_findings_open_in_slice": [],
+  "03_cleanup_finding_closed_in04_static_only": true,
+  "all_other_AST_exact03": true,
+  "implemented_cases": [
+    "N01",
+    "N18",
+    "N20"
+  ],
+  "remaining18": "NOT_IMPLEMENTED_NOT_RUN",
+  "no_concurrent_isolation_full21_or_native_feature_acceptance": true,
+  "source_or_harness_or_driver_or_test_or_client_or_service_executed_by_reviewer": false,
+  "Root_start_decision_required_not_granted_by_review": true,
+  "service04_OSreview": "R11 separate; input hash binding only here",
+  "audit_executed_slice_ids_qualification": "Hardcoded selector, not actual coverage on failed bootstrap; use CASE-RESULTS/JUnit/commands/final expected set.",
+  "no_source_only_cache_full_process_origin_or_exact_dependency_version_claim": true,
+  "private_inputs_and_future_raw_data_D_only": true,
+  "publisher_path_error_before_scriptload_preserved": "PUBLISH-INVOCATION-QUALIFICATION.json",
+  "original03_and_static_metadata_erratum_preserved": true,
+  "source_Rootdocs_A6_B_intent_lease_unchanged": true,
+  "prior_R4_authorship_disclosed_no_semantic_selfapproval": true,
+  "links": {
+    "report": "https://github.com/AMASI-SA/AMASI-SA/blob/040a7c0a78a7364b25e33e510308e7bafcc332d0/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/REPORT.json",
+    "manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/040a7c0a78a7364b25e33e510308e7bafcc332d0/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/MANIFEST.json",
+    "matrix": "https://github.com/AMASI-SA/AMASI-SA/blob/040a7c0a78a7364b25e33e510308e7bafcc332d0/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HARNESS-04/CASE-MATRIX.json",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8153435392"
+  }
+}

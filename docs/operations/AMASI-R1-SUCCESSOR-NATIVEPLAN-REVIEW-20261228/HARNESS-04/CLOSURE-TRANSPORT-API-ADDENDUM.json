@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-28T14:31:33.030959+00:00",
+  "scope": "OWN_EVIDENCE_CLOSURE_TRANSPORT_ONLY",
+  "original_and_HTTP1_lsremote": "Each timed out after60s, both before any closure read-tree/commit/ref/push. Original report040a/readback6 unchanged.",
+  "recovery": "Existing connected GitHub Git-data API with normal nonforce expected-head CAS on own evidence branch only; no auth/global config/source/CI/native change.",
+  "original_failures_preserved": true
+}

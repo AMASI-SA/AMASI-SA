@@ -1,0 +1,10 @@
+{
+  "scope": "PRIVATE_MANIFEST06_PLAN03_HARNESS04_STATIC_BINDING_ONLY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "report_sha256": "d1b665bfcaeadf766c50a5a8e078413303eeb7467d031b14bf430605cb289fe6",
+  "report_bytes": 3094,
+  "plan03_sha256": "c6e1a4c26759cbd15b7e830b2333381fe82d73644dd2d08bb4089dd15a99572b",
+  "manifest06_sha256": "c60220f77e776dcf75fbe2008a61cabb01e0f58f333f2fb7b361fe052705fd57",
+  "no_native_execution_by_reviewer": true,
+  "Root_new_start_decision_required": true
+}

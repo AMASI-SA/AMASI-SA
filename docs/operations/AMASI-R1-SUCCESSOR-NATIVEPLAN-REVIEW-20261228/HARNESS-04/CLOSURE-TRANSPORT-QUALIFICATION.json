@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-28T14:28:45.548976+00:00",
+  "phase": "OWN_REVIEW_CLOSURE_METADATA_PUBLICATION",
+  "original_failure": "git ls-remote origin own evidence ref timed out after60s",
+  "failed_before": "read-tree/hash-object/commit/update-ref/push in closure publisher",
+  "original_report_packet040a_and6remote_readbacks_unchanged": true,
+  "closure_transport_only_recovery": "Per-command git -c http.version=HTTP/1.1; no global config/auth/source/CI/native change.",
+  "native_harness_service_or_tests_executed_by_failed_publisher": false
+}
