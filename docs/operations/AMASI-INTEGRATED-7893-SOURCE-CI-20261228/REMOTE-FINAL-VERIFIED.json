@@ -1,0 +1,16 @@
+{
+  "acceptance": "Original current SourceCI qualifiedPASS only; independent rollup and future release acceptance separate",
+  "all1049members1048hashes_CRC_exact": true,
+  "all21parts_reassembled_exact": true,
+  "all27remote_files_exact": true,
+  "metadata_commit": "4debb4f20b6767fbf64dac5e2dca42cb746c95ce",
+  "method": "Already-fetched immutable GitHub raw responses, all part hashes rederived; full archive/member CRC/SHA validated locally without another GET",
+  "no_CI_or_test_rerun_or_source_or_B_action": true,
+  "prefix": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/",
+  "raw_archive_bytes": 21705595,
+  "raw_archive_sha256": "58f1d168e69064a72773f2f0a7277926b64a921261f2ee140fc9e3db76519b7a",
+  "raw_commit": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
+  "recorded_utc": "2026-12-28T08:26:51.668078+00:00",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+}
