@@ -1,0 +1,157 @@
+{
+  "phase": "INDEPENDENT_CANONICAL_A3_CANDIDATE_INPUT_REVIEW",
+  "created_UTC": "2026-12-28T01:29:10.638010+00:00",
+  "verdict": "QUALIFIED_PASS_FOR_EXACT_A3_CANDIDATE_INPUT_ONLY",
+  "material_findings": [],
+  "specification_verdict": "PASS for original artifact/source Git/critical/RG/native producer execution custody",
+  "engineering_quality_verdict": "No material inconsistency in reviewed byte/record/native-receipt binding; no broader runtime or release acceptance",
+  "identity": {
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+    "base_J8b": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "source_sole_parent_8b_and_intent_delta_history_empty": true,
+    "runtime_RG_independently_rederived": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "actual_PR_run_branch": "codex/amasi-reconciled-a3-source-20261228",
+    "intent_reviewed_production_branch": "hotfix/prod-snap-meta-final",
+    "prior_independent_composition_review_commit": "e830dcdf311ba59cb2cebeaad0ffb02ed4a797d5"
+  },
+  "original_artifact": {
+    "id": 18013080496,
+    "run": 52200842394,
+    "attempt": 1,
+    "job": 161422017728,
+    "ZIP_SHA256": "7564d017c4152e4a2c6c197d6ab7be7cf9b26aab3ded65a66aa263361dd2433d",
+    "ZIP_bytes": 511412,
+    "JSON_SHA256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+    "JSON_bytes": 1792040,
+    "CRC": "PASS",
+    "members": [
+      "release-intent-v5.json"
+    ]
+  },
+  "source_Git_checks": {
+    "independent_store_no_alternates": true,
+    "all_current_and_base_scoped_Git_blob_bodies_modes_byte_counts_and_SHA256_read_and_verified": true,
+    "backend_records": 1759,
+    "release_control_records": 372,
+    "frontend_records": 1506,
+    "total_current_records": 3637,
+    "all_projection_scope_tree_OIDs_and_digests_recomputed": true,
+    "all_original_added_modified_deleted_tombstone_counters_and_summary_digests_recomputed": true,
+    "native_summary_backend_modified": 10,
+    "native_summary_control_modified": 1,
+    "critical_hashes_count": 6,
+    "critical_source_hashes": {
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232",
+      "integrations/qoyod_manual/send.py": "80ecb18680e9bbee3647e8286d8963fcf129997ee185d3d830155dfd8d02796a",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+    },
+    "runtime_outer_manifest_frontend_and_proof_bindings_exact": true,
+    "RG_native_canonical_content_formula_recomputed": true,
+    "data_assertions_not_tests": 16731
+  },
+  "native_producer_execution": {
+    "run": 52200842394,
+    "attempt": 1,
+    "job": 161422017728,
+    "actual_checkout": [
+      {
+        "command_line": 3346,
+        "output_line": 3347,
+        "SHA": "e460a10f014370d74519b512d5fa9bdb356e8c12"
+      }
+    ],
+    "actual_checkout_kind": "LITERAL_e460_NOT_SYNTHETIC_MERGE",
+    "same_repo_API_head_and_branch_bound": true,
+    "runner": "Ubuntu original log and ubuntu-latest immutable workflow; no frontend Python version inference",
+    "API_steps": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-28T01:17:00Z",
+        "completed_at": "2026-12-28T01:17:03Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-28T01:17:03Z",
+        "completed_at": "2026-12-28T01:17:04Z"
+      },
+      {
+        "name": "Prove install and build leave the worktree clean",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-28T01:17:04Z",
+        "completed_at": "2026-12-28T01:17:04Z"
+      }
+    ],
+    "native_canonical_loader_call_line": 8726,
+    "native_loader_original_source_range": [
+      1250,
+      1299
+    ],
+    "native_full_validation_and_explicit_source_transition_Git_fences": true,
+    "module_body_call_and_complete_original_command_echo_not_only_definition": true,
+    "unmasked_set_e_no_continue_on_error_no_catch": true,
+    "freeze_write_validate_adjacent_upload_same_path": true,
+    "source_workflow_SHA256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "source_adapter_SHA256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+    "source_protocol_SHA256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "original_rawlog_SHA256": "f910a700d02bb3deb035cf4b5a6a1abed2f52bdfe024ef6ba9e2598d9a5f18c9",
+    "uploaded_ZIP_digest_ID_and_size_match_actual_API_and_member_bytes": true,
+    "original_raw_JSON_SHA_printed_by_step": false,
+    "freeze_redirected_stdout_reconstructed": false,
+    "original_missing_ignored_identity_warning_lines_preserved": [
+      {
+        "line": 8755,
+        "text": "release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+      },
+      {
+        "line": 8756,
+        "text": "release identity validation failed (FileNotFoundError): [Errno 2] No such file or directory: '/home/runner/work/AMASI-SA/AMASI-SA/backend/release_identity.json'"
+      }
+    ]
+  },
+  "peer_custody_independently_verified": {
+    "REPORT_SHA256": "8db39a370de91b37eb24e930314f9cceebdee8144065aa8475ea2472f6e07a07",
+    "MANIFEST_SHA256": "ae4363646d09bb6dbb7294575671297ee5ae982799877ba3f5bf2c00d5b5586f",
+    "raw_ZIP_SHA256": "ee8ce68747b743c6cfecf2ac13c84640ec02a7902e40f933b29187f223487fcc",
+    "raw_ZIP_bytes": 1976185,
+    "raw_ZIP_members": 109,
+    "all108_row_hashes_verified": true,
+    "CRC": "PASS"
+  },
+  "peer_remote_input_commit": "3c3b30e5a66e97b17bb1ae34b6b19c34145edfce",
+  "peer_remote_raw_download_repeated_by_reviewer": false,
+  "input_label_qualification": "Initial nonauthoritative metadata input transposed a3/source words in a branch label. Original classifier is preserved. This review used exact source SHA, original producer API branch, actual checkout, source/J fields and immutable Git, not the wrong label. No SourceCI or release failure is relabelled.",
+  "qualifications": [
+    "Artifact ZIP contains only release-intent-v5.json. Raw generated assets/build-meta/reproducibility-proof files are not members. This reviewer does not claim independent generated-byte/public-subset or two-build reproduction. The original native Linux producer call and custody establish the validation layer retained here.",
+    "All scoped records/critical values/RG are independently rebound to e460/8b. Data-only Git modes are not local POSIX filesystem admission. No Windows canonical loader, chmod/mode override, guard bypass or POSIX emulation was attempted.",
+    "The canonical native call intentionally uses verify_deployment_git=False for source A and validates A/J transition/full source. It is not evidence for a future intent-only B relation, current B loader or Host rehearsals.",
+    "Source-A Host20/24 engine/dispatcher compatibility is not actual B clean-clone/Gitless/package/JSON-MIME rehearsal. Fresh exact-B native loader/Git/Hosts and actual isolated native/Cloud/release gates remain separate.",
+    "The producer frontend job and Steps11/12/13 are successful; this does not claim all source workflows/required checks finished or accepted. Fresh source-specific CI coverage/artifacts remain to be reviewed.",
+    "Old A091/B5887/CI/native/generated artifacts and RG0586 remain historical inputs only. No results are reused as current A3 runtime/candidate proof.",
+    "Candidate source/runtime metadata confers no financial G/job/charge completeness, all-account spend or fee/COGS/stock/budget authority. Missing native evidence remains unknown.",
+    "Production Git freshness, exact source/candidate/B immutable handoff, lease ownership, authorization, actual Cloud/deployment+verify3 and postpublish live read acceptance are mandatory separate decisions. No current deployment or lease state is inferred."
+  ],
+  "reviewer_actions": {
+    "read_local_original_API_ZIP_log_bytes": true,
+    "read_independent_immutable_Git_and_standard_JSON_AST_hashes": true,
+    "own_docs_only_review_branch_published": true,
+    "native_adapter_loader_or_build_or_test_executed": false,
+    "new_B_created": false,
+    "source_intent_index_of_source_branch_or_permissions_changed": false,
+    "CI_rerun_dispatch_cancel_timeout_waiver": false,
+    "Code_app_lease_merge_publish_provider_or_business_operation": false
+  },
+  "Root_may_decide_WIP_intent_only_B_after_its_own_input_checks": true,
+  "all_source_CI_or_future_B_or_release_accepted_here": false
+}
