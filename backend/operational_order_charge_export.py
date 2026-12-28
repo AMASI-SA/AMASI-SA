@@ -307,6 +307,16 @@ def _finance_matches(row, capture):
 
 async def _guard(db, capture, principal, *, session=None):
     _binding(capture)
+    await guard_completed_native_report(db, capture, principal, session=session)
+
+
+async def guard_completed_native_report(db, capture, principal, *, session=None):
+    """One native context fence for proof and fixed-enum outcome publication.
+
+    Outcome metadata has no retained state/proof authority. Its context must
+    still match the actual ready native job, current source and finance G.
+    The proof publisher additionally calls _binding before this shared fence.
+    """
     from mezan_mcp import finance_read as reads
     import operational_finance_read_model as model
     import demand_read_store as store

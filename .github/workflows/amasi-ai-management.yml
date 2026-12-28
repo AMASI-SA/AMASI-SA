@@ -16,6 +16,8 @@ on:
       - backend/operational_inventory_projection.py
       - backend/demand_read_jobs.py
       - backend/integrations_control_center/*management.py
+      - backend/integrations_control_center/meta_management_readiness.py
+      - backend/tests/test_meta_management_readiness.py
       - backend/integrations_control_center/snapchat_campaign_publication.py
       - backend/campaign_ai_monitor_legacy.py
       - backend/integrations_control_center/ads_platform_hourly.py
@@ -99,6 +101,7 @@ jobs:
           backend/tests/test_mezan_ai_ads_budget_evidence.py
           backend/tests/test_mezan_ai_ads_exposure_evidence.py
           backend/tests/test_snapchat_native_budget_observations.py
+          backend/tests/test_meta_management_readiness.py
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
           backend/tests/test_native_ads_hourly_evidence.py
           backend/tests/test_mezan_product_profitability_catalogue_json.py

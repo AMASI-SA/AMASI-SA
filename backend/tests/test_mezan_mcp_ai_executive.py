@@ -1,7 +1,13 @@
 """Executive aggregation under the production read-only owner/source budget."""
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
+import hashlib
+import os
+from pathlib import Path
+
+from bson import BSON
+import httpx
 import time
 import uuid
 
@@ -12,6 +18,7 @@ import pytest
 import pytest_asyncio
 
 from tests.test_google_ads_management import mongo_uri
+from tests.test_mezan_mcp_finance_read import h
 from mezan_mcp import ai_executive as executive
 from mezan_mcp.ads_decision_sources import DecisionDatabase
 from mezan_mcp.security import Principal
@@ -244,3 +251,304 @@ async def test_canonical_financial_numbers_are_not_depth_clipped(db):
     result, _ = await build(db, selected_dashboard=selected)
     assert result["selected_period_decision"] == selected
     assert "[truncated]" not in repr(result)
+
+
+VIEW_CLOCK = datetime(2026, 12, 27, 12, tzinfo=timezone.utc)
+VIEW_START = datetime(2026, 12, 18, 21, tzinfo=timezone.utc)
+VIEW_MONTH = datetime(2026, 11, 30, 21, tzinfo=timezone.utc)
+
+
+def _view_record(name, value):
+    destination = os.getenv("AMASI_EXECUTIVE_VIEW_TEST_EVIDENCE_DIR")
+    if destination:
+        path = Path(destination)
+        path.mkdir(parents=True, exist_ok=True)
+        (path / (name + ".json")).write_bytes((json.dumps(value, indent=2, default=str) + "\n").encode())
+
+
+async def _view_call(h, arguments, *, tool="mezan_ai_executive_dashboard"):
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as client:
+        return (await client.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"}, json={
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments},
+        })).json()
+
+
+async def _view_fingerprint(db):
+    result = {}
+    for name in sorted(await db.list_collection_names()):
+        digest = hashlib.sha256()
+        count = 0
+        async for row in db[name].find({}).sort("_id", 1):
+            digest.update(BSON.encode(row))
+            count += 1
+        result[name] = (count, digest.hexdigest())
+    return result
+
+
+@pytest.fixture
+def view_clock(monkeypatch):
+    from mezan_mcp import ads_decision_read as reader
+    original = reader.period_for
+    monkeypatch.setattr(reader, "period_for", lambda arguments, now=None: original(arguments, now or VIEW_CLOCK))
+    # The old full-view inventory-disabled gap remains an explicit test input.
+    monkeypatch.setenv("MEZAN_MCP_INVENTORY_READ_ENABLED", "false")
+
+
+async def _view_dense_seed(db, owner, *, padding=0, meta_accounts=3, campaigns=85):
+    from mezan_mcp import ads_decision_marketing as marketing
+    accounts = [("snapchat_ads", "synthetic-snap"), *[("meta_ads", f"synthetic-meta-{i}") for i in range(meta_accounts)]]
+    await db[marketing.ACCOUNTS].insert_many([{"user_id": owner, "provider": provider,
+        "external_account_id": account, "ad_account_id": account, "mezan_integration_account_id": "native-" + account,
+        "connection_provenance": "api_connection", "connection_status": "connected", "currency": "SAR",
+        "timezone": "Asia/Riyadh"} for provider, account in accounts])
+    snap = []
+    for day in range(7):
+        for hour in range(24):
+            stamp = VIEW_START + timedelta(days=day, hours=hour)
+            for number in range(campaigns):
+                campaign = f"synthetic-c-{number:03}"
+                snap.append({"user_id": owner, "provider": "snapchat_ads", "ad_account_id": "synthetic-snap",
+                    "hour_start_utc": stamp, "hour_end_utc": stamp + timedelta(hours=1), "entity_type": "campaign",
+                    "external_id": campaign, "campaign_id": campaign, "action_report_time": "conversion",
+                    "attribution_key": marketing.SNAP_ATTRIBUTION_KEY, "currency": "SAR", "account_timezone": "Asia/Riyadh",
+                    "spend_native": 1, "impressions": 10, "swipes": 1, "purchases": 0, "purchase_value_native": 0,
+                    "coverage": {"status": "complete", "data_state": "final"}, "provisional": False, "updated_at": VIEW_CLOCK})
+    hours = []
+    stamp = VIEW_MONTH
+    while stamp < VIEW_CLOCK:
+        snap.append({"user_id": owner, "provider": "snapchat_ads", "ad_account_id": "synthetic-snap",
+            "hour_start_utc": stamp, "hour_end_utc": stamp + timedelta(hours=1), "entity_type": "ad_account",
+            "external_id": "synthetic-snap", "action_report_time": "conversion", "attribution_key": marketing.SNAP_ATTRIBUTION_KEY,
+            "currency": "SAR", "account_timezone": "Asia/Riyadh", "spend_native": 1,
+            "coverage": {"status": "complete", "data_state": "final"}, "provisional": False, "updated_at": VIEW_CLOCK})
+        text = stamp.isoformat(timespec="seconds")
+        for index in range(meta_accounts):
+            account = f"synthetic-meta-{index}"
+            hours.append({"user_id": owner, "provider": "meta", "ad_account_id": account, "hour_start_utc": text,
+                "account_timezone": "Asia/Riyadh", "currency_native": "SAR", "spend_native": 1,
+                "observed_at": VIEW_CLOCK.isoformat(), "coverage": {"version": 1, "status": "complete",
+                    "complete_response": True, "explicit_spend_present": True, "provider_row_count": 1, "provider": "meta",
+                    "ad_account_id": account, "hour_start_utc": text, "account_timezone": "Asia/Riyadh",
+                    "currency_native": "SAR", "observed_at": VIEW_CLOCK.isoformat()}})
+        stamp += timedelta(hours=1)
+    await db[marketing.SNAP_HOURS].insert_many(snap)
+    if hours:
+        await db[marketing.HOURS].insert_many(hours)
+    orders, lifecycles = [], []
+    for index in range(2500):
+        stamp = VIEW_START + timedelta(hours=index % 168) if index < 600 else VIEW_MONTH + timedelta(hours=index % 408)
+        number = f"synthetic-view-order-{index:05}"
+        orders.append({"user_id": owner, "order_number": number, "order_id": f"synthetic-native-{index:05}",
+            "order_date": stamp.astimezone(marketing.RIYADH).date().isoformat(), "created_at_utc": stamp.isoformat(),
+            "order_status": "completed", "currency": "SAR", "original_currency": "SAR", "total_amount": 115,
+            "total_amount_sar": 115, "tax": 15, "discount": 0, "customer_email": "private@example.test",
+            "products": [{"id": "synthetic-line", "product_id": "synthetic-product", "sku": "SYN-VIEW-001",
+                "quantity": 1, "total_price": 115, "name": "Synthetic view product " + "x" * padding}]})
+        if index < 2300:
+            lifecycles.append({"user_id": owner, "order_number": number, "bundle_intake_snapshots": {}, "reporting_cost_snapshots": {}})
+    await db.unified_orders.insert_many(orders)
+    await db.mezan_component_order_lifecycle_v1.insert_many(lifecycles)
+
+
+def test_optional_financial_view_descriptor_is_executive_only(monkeypatch):
+    from mezan_mcp import ads_decision_read as reader
+    from mezan_mcp.gateway import _tool
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
+    descriptors = reader.descriptors(_tool)
+    selected = next(tool for tool in descriptors if tool["name"] == "mezan_ai_executive_dashboard")
+    assert selected["inputSchema"]["properties"]["view"] == {
+        "type": "string", "enum": ["full", "financial_and_team"], "default": "full"}
+    assert all("view" not in tool["inputSchema"]["properties"] for tool in descriptors if tool is not selected)
+
+
+@pytest.mark.asyncio
+async def test_optional_financial_view_public_native_null_sections_and_links(h, view_clock):
+    from mezan_mcp.gateway import _validate_tool_arguments
+    arguments = {"view": "financial_and_team", "period": "custom", "from_date": "2026-12-19", "to_date": "2026-12-25", "compare_previous": False, "limit": 2}
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, arguments)
+    after = await _view_fingerprint(h.db)
+    _view_record("basic", {"packet": packet, "unchanged": before == after})
+    assert before == after
+    assert packet.get("result", {}).get("isError") is False, packet
+    result = packet["result"]["structuredContent"]
+    assert result["view"] == "financial_and_team" and result["complete"] is False
+    assert result["authority_granted_by_this_view"] is False
+    assert result["campaigns"]["items"] is None and result["campaigns"]["total_entities"] is None
+    assert result["inventory"]["items"] is None
+    assert result["selected_period_decision"]["items"] is None
+    assert result["selected_period_decision"]["total_entities"] is None
+    for key in ("most_profitable_products", "loss_making_products", "scale_eligible_campaigns", "budget_wasting_campaigns", "missing_cost_products", "profitability_opportunities"):
+        assert result[key] is None
+    for key, section in result["section_availability"].items():
+        assert section["requested"] is False and section["status"] == "not_requested", key
+        if section.get("detail_tool"):
+            _validate_tool_arguments(section["detail_tool"], section["detail_arguments"])
+            assert "view" not in section["detail_arguments"]
+    assert all("not_requested" not in reason for reason in result.get("source_gaps", []))
+    assert all("not_requested" not in reason for reason in result["data_completeness"]["source_gaps"])
+    assert all(value["net_profit_sar"] is None for value in result["financials"].values())
+    assert not any(secret in json.dumps(result) for secret in ("private@example.test", "+966555555555", "SA00000000000000000000"))
+    assert result["provider_writes"] is result["financial_writes"] is result["paid_model_calls"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("padding", [0, 3500], ids=["row_budget", "byte_budget"])
+async def test_optional_financial_view_dense_native_full_refusal_is_preserved(h, view_clock, padding):
+    from mezan_mcp import ads_decision_sources as sources, ads_decision_marketing as marketing
+    assert (sources.MAX_ROWS, sources.MAX_BYTES, sources.MAX_SECONDS, marketing.MAX_ROWS) == (20000, 16 * 1024 * 1024, 15, 5000)
+    await _view_dense_seed(h.db, h.identity.tenant_id, padding=padding)
+    arguments = {"period": "custom", "from_date": "2026-12-19", "to_date": "2026-12-25", "compare_previous": False, "limit": 2}
+    before = await _view_fingerprint(h.db)
+    full = await _view_call(h, arguments)
+    day = await _view_call(h, {**arguments, "from_date": "2026-12-25"})
+    selected = await _view_call(h, {**arguments, "view": "financial_and_team"})
+    explicit_full = await _view_call(h, {**arguments, "from_date": "2026-12-25", "view": "full"})
+    after = await _view_fingerprint(h.db)
+    _view_record("dense-" + str(padding), {"full": full, "day": day, "selected": selected, "unchanged": before == after})
+    assert before == after
+    assert full["result"]["isError"] is True and full["result"]["structuredContent"]["error"] == "finance_mcp_decision_source_capacity"
+    assert day["result"]["isError"] is False
+    assert explicit_full["result"]["isError"] is False
+    def stable(payload):
+        value = deepcopy(payload)
+        value.pop("generated_at", None)
+        for source in value.get("sources", []):
+            source.pop("read_at", None)
+        return value
+    legacy = day["result"]["structuredContent"]
+    assert stable(legacy) == stable(explicit_full["result"]["structuredContent"])
+    assert "view" not in legacy and "section_availability" not in legacy
+    assert legacy["read_budget"] == {"rows": 9762, "bytes": 4786656 + 2500 * padding, "maximum_bytes": 16 * 1024 * 1024}
+    assert legacy["campaigns"]["total_entities"] == 85
+    assert selected.get("result", {}).get("isError") is False, selected
+    result = selected["result"]["structuredContent"]
+    assert result["financials"] == day["result"]["structuredContent"]["financials"]
+    assert result["team"] == day["result"]["structuredContent"]["team"]
+    assert result["financials"]["month_to_date"]["confirmed_orders"] == 2500
+    assert result["financials"]["month_to_date"]["cost_of_goods_sar"] is None
+    assert result["read_budget"]["rows"] <= 20000 and result["read_budget"]["bytes"] <= 16 * 1024 * 1024
+    assert result["campaigns"]["total_entities"] is None and result["campaigns"]["items"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("value", ["unknown", "", None, True, 0, {}, []])
+async def test_optional_financial_view_invalid_enum_and_types_rejected_publicly(h, value):
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, {"view": value})
+    assert packet["error"]["code"] == -32602 and "view" in packet["error"]["message"]
+    assert await _view_fingerprint(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("tool", ["mezan_ads_decision_dashboard", "mezan_business_profitability", "mezan_campaign_profitability",
+    "mezan_inventory_availability", "mezan_product_profitability", "mezan_order_profitability", "mezan_ads_budget_monitor"])
+async def test_optional_financial_view_is_rejected_on_every_other_tool(h, tool):
+    packet = await _view_call(h, {"view": "financial_and_team"}, tool=tool)
+    assert packet["error"]["code"] == -32602 and "Unsupported tool argument: view" in packet["error"]["message"]
+
+
+@pytest.mark.asyncio
+async def test_optional_financial_view_has_no_detail_or_campaign_probe_reads(h, view_clock, monkeypatch):
+    from mezan_mcp import ads_decision_reports as reports, ads_decision_marketing as marketing, ads_decision_sources as sources
+    calls = []
+    for module, name in [(reports, "dashboard"), (reports, "inventory_availability"), (marketing, "campaign_profitability"), (marketing, "budget_monitor")]:
+        original = getattr(module, name)
+        async def observed(*args, _original=original, _name=name, **kwargs):
+            calls.append(_name)
+            return await _original(*args, **kwargs)
+        monkeypatch.setattr(module, name, observed)
+    batches = []
+    original_consume = sources.DecisionDatabase.consume
+    def consume(self, name, rows):
+        result = original_consume(self, name, rows)
+        batches.append((id(self), repr(self.session.session_id), self.owner, self.rows, self.bytes))
+        return result
+    monkeypatch.setattr(sources.DecisionDatabase, "consume", consume)
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, {"view": "financial_and_team", "compare_previous": False})
+    assert packet["result"]["isError"] is False, packet
+    assert calls == []
+    assert len({item[0] for item in batches}) == len({item[1] for item in batches}) == 1
+    assert all(item[2] == h.identity.tenant_id and item[3] <= 20000 and item[4] <= 16 * 1024 * 1024 for item in batches)
+    assert await _view_fingerprint(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("padding,meta_accounts", [(0, 25), (6500, 3)], ids=["mandatory_rows", "mandatory_bytes"])
+async def test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged(h, view_clock, padding, meta_accounts):
+    await _view_dense_seed(h.db, h.identity.tenant_id, padding=padding, meta_accounts=meta_accounts, campaigns=0)
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, {"view": "financial_and_team", "period": "custom", "from_date": "2026-12-19", "to_date": "2026-12-25", "compare_previous": False})
+    _view_record("mandatory-" + str(padding), packet)
+    assert packet["result"]["isError"] is True
+    assert packet["result"]["structuredContent"] == {"error": "finance_mcp_decision_source_capacity"}
+    assert await _view_fingerprint(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation", ["disabled_owner", "missing_scope", "wrong_subject"])
+async def test_optional_financial_view_original_owner_scope_gates_still_apply(h, view_clock, mutation):
+    if mutation == "disabled_owner":
+        await h.db.users.update_one({"id": h.identity.tenant_id}, {"$set": {"disabled": True}})
+    elif mutation == "missing_scope":
+        h.identity = Principal(h.identity.subject, h.identity.tenant_id, frozenset({"mezan:read"}))
+    else:
+        h.identity = Principal("foreign-subject", h.identity.tenant_id, h.identity.scopes)
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, {"view": "financial_and_team", "compare_previous": False})
+    assert packet["result"]["isError"] is True
+    assert packet["result"]["structuredContent"]["error"].startswith("finance_mcp_")
+    assert await _view_fingerprint(h.db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation", ["owner_revocation", "release_change"])
+async def test_optional_financial_view_final_fences_discard_result(h, view_clock, monkeypatch, mutation):
+    from mezan_mcp import finance_read
+    original = executive.build
+    entered = False
+    async def changed(*args, **kwargs):
+        nonlocal entered
+        result = await original(*args, **kwargs)
+        entered = True
+        if mutation == "owner_revocation":
+            # Test-owned outside-snapshot race; the API itself still writes nothing.
+            await h.db.users.update_one({"id": h.identity.tenant_id}, {"$set": {"disabled": True}})
+        else:
+            release = finance_read.release_identity()
+            monkeypatch.setattr(finance_read, "release_identity", lambda: {**release, "source_git_sha": "c" * 40})
+        return result
+    monkeypatch.setattr(executive, "build", changed)
+    packet = await _view_call(h, {"view": "financial_and_team", "compare_previous": False})
+    assert entered is True and packet["result"]["isError"] is True
+    assert packet["result"]["structuredContent"]["error"] == ("finance_mcp_owner_inactive" if mutation == "owner_revocation" else "finance_mcp_decision_release_changed")
+
+
+@pytest.mark.asyncio
+async def test_optional_financial_view_comparison_outside_month_and_exact_detail_dates(h, view_clock):
+    for number, created, total, quantity in [("selected", "2026-12-20T00:00:00+00:00", 115, 3), ("previous", "2026-11-25T00:00:00+00:00", 230, 1)]:
+        await h.db.unified_orders.insert_one({"user_id": h.identity.tenant_id, "order_number": number, "order_id": "synthetic-" + number,
+            "created_at_utc": created, "order_date": created[:10], "order_status": "completed", "currency": "SAR", "original_currency": "SAR",
+            "total_amount": total, "total_amount_sar": total, "tax": 15 if total == 115 else 30, "discount": 0,
+            "products": [{"id": "line", "product_id": "synthetic-product", "sku": "SYN-VIEW-001", "quantity": quantity, "total_price": total}]})
+    arguments = {"view": "financial_and_team", "period": "custom", "from_date": "2026-12-19", "to_date": "2026-12-25",
+        "comparison_from_date": "2026-11-24", "comparison_to_date": "2026-11-30", "limit": 2, "offset": 3}
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, arguments)
+    assert packet["result"]["isError"] is False, packet
+    result = packet["result"]["structuredContent"]
+    assert result["financials"]["month_to_date"]["confirmed_orders"] == 1
+    assert result["comparison"]["confirmed_orders"] == 1 and result["comparison"]["confirmed_sales_sar"] == 230
+    assert result["comparison"]["products"] is None
+    assert result["rising_products"][0]["current_confirmed_units"] == 3 and result["rising_products"][0]["previous_confirmed_units"] == 1
+    from mezan_mcp.gateway import _validate_tool_arguments
+    for section in result["section_availability"].values():
+        tool, detail = section["detail_tool"], section["detail_arguments"]
+        _validate_tool_arguments(tool, detail)
+        assert "view" not in detail and "platform" not in detail and "campaign_id" not in detail
+        if tool != "mezan_ads_budget_monitor":
+            assert detail["from_date"] == "2026-12-19" and detail["to_date"] == "2026-12-25"
+            assert detail["comparison_from_date"] == "2026-11-24" and detail["comparison_to_date"] == "2026-11-30"
+    _validate_tool_arguments("mezan_business_profitability", result["detail_arguments"]["sales_and_profit"])
+    assert await _view_fingerprint(h.db) == before
