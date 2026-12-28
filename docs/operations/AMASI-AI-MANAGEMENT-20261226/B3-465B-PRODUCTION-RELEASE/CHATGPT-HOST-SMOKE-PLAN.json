@@ -1,0 +1,36 @@
+{
+  "state": "CHATGPT_TRY_IN_CHAT_SMOKE_PREPARED_NOT_SENT",
+  "scope": "One bounded read-only host exposure smoke, separate from the frozen seven core controls. No schema injection and no raw server financial substitute. Current Codex transport metadata remains stale after successful UI refresh and a new agent context.",
+  "plugin_id": "plugin_asdk_app_6b11ed3be9948191a95fed88e450b854",
+  "entry_point": "Official Try in chat button on existing owned plugin",
+  "maximum_tool_calls": 1,
+  "precondition": "Only if actual current ChatGPT tool declaration advertises view financial_and_team; otherwise zero calls and report missing view.",
+  "tool": "mezan_ai_executive_dashboard",
+  "arguments": {
+    "period": "custom",
+    "from_date": "2026-12-25",
+    "to_date": "2026-12-25",
+    "compare_previous": false,
+    "limit": 1,
+    "offset": 0,
+    "view": "financial_and_team"
+  },
+  "no_other_tools_retries_fallback_or_writes": true,
+  "no_permissions_account_or_package_changes": true,
+  "core_financial_controls_run": 0,
+  "smoke_calls_executed": 0,
+  "public_metadata_diagnostic": {
+    "http_status": 200,
+    "tools": 71,
+    "executive_property_count": 9,
+    "view_enum": [
+      "full",
+      "financial_and_team"
+    ],
+    "response_bytes": 116905,
+    "response_sha256": "c913636e1dcf193c3d85cf8ad82d2b5aeccc33a0f080fcdb41ac3aaa70005e8c",
+    "business_calls": 0,
+    "not_chatgpt_acceptance": true
+  },
+  "raw_business_data_policy": "Private D only; do not export raw amounts/IDs to Git or public reports."
+}
