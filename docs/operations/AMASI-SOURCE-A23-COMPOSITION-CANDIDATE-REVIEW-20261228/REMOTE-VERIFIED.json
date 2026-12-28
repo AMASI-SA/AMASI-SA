@@ -1,0 +1,67 @@
+{
+  "state": "A23_AND_LIFECYCLE_PLAN_REMOTE_READBACK_PASS",
+  "sha": "e4f6fb95409f9cea9dcec95ad88da5c4b7b0be16",
+  "tree": "dec8fc8cb9b2e61fc9af9bbb6b2fa581ef3eb916",
+  "parent": "2365c1ce705ff63b670946d0d93584acf6c30cc5",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/REPORT.json",
+      "bytes": 7220,
+      "sha256": "b33bb3610f7b70d1738517e2c966c28ac92b997306328ffddd1719a1a68c5867",
+      "git_blob": "14b92fb2b306e216744b77d7610af94a88db0cdb",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/MANIFEST.json",
+      "bytes": 844,
+      "sha256": "b3d47921dddaab88c041091bedde772abfbc6f8fb6a7770a3c5d52c441d77e09",
+      "git_blob": "614558fbcd12a560229366fb15d9ce8ccbd08756",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/COMPOSITION-DERIVATION.json",
+      "bytes": 8297,
+      "sha256": "8160230aa80f6bdfcdbd3cd4a534a56a79f90ea109e34e5d621e6cd1dc703619",
+      "git_blob": "5f8a316e80e6df6ed3a21b5b9a1a700258ce1265",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/CANDIDATE-DERIVATION.json",
+      "bytes": 7699,
+      "sha256": "425cdb266370aab87c1c29f821c08f8da1d97f9da582470d59a18995724bd95c",
+      "git_blob": "2b589d047e4d0389e61a6c79be0f9f1b345e35c8",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/BODY-REHASH-QUALIFICATION.json",
+      "bytes": 5503,
+      "sha256": "6c351a806b16ed1c3506ce52b6edd2b3a5d4d1fab9d14857ac3e7f9e4ae131af",
+      "git_blob": "e241197bd237349ffe9f6d727fbc1728593d3827",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/REVIEWER-QUALIFICATIONS.json",
+      "bytes": 889,
+      "sha256": "674c0e1f20dc4239274541ae4db6f496d6b200280b701fca0ac7b2e5a5f77182",
+      "git_blob": "6eda89d10a327cd5d725ca79890f2a4f5955b98f",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/CLIENT-LIFECYCLE-PLAN06/REPORT.json",
+      "bytes": 5157,
+      "sha256": "14c6b84db987e3a1295f111d6a5a0050fc2bb9513fb4a4b981ee935add98e88c",
+      "git_blob": "81a82ac8737b0b0e567fb9fc11e4fbd90d8cbd52",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/CLIENT-LIFECYCLE-PLAN06/MANIFEST.json",
+      "bytes": 175,
+      "sha256": "7e9155310a7db2ba7fe7f869b03ad90a0576e71b99f4e70579eddd551d68e0f9",
+      "git_blob": "7656b3ea7ad8453e8c49b723abc64b56f14dde13",
+      "exact": true
+    }
+  ],
+  "only_eight_requested_docs_changed": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8155666221"
+}

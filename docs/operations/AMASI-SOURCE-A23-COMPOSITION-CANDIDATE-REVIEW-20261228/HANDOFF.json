@@ -1,0 +1,17 @@
+{
+  "state": "CLOSED_QUALIFIED_INDEPENDENT_INPUT_AND_PLAN_SCOPE_REVIEW",
+  "packet": "e4f6fb95409f9cea9dcec95ad88da5c4b7b0be16",
+  "tree": "dec8fc8cb9b2e61fc9af9bbb6b2fa581ef3eb916",
+  "parent": "2365c1ce705ff63b670946d0d93584acf6c30cc5",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "A23_report": "docs/operations/AMASI-SOURCE-A23-COMPOSITION-CANDIDATE-REVIEW-20261228/REPORT.json",
+  "A23_report_sha256": "b33bb3610f7b70d1738517e2c966c28ac92b997306328ffddd1719a1a68c5867",
+  "A23_manifest_sha256": "b3d47921dddaab88c041091bedde772abfbc6f8fb6a7770a3c5d52c441d77e09",
+  "A23_verdict": "QUALIFIED_INPUT_PASS_NOT_SOURCECI_OR_B_OR_PUBLICATION_ACCEPTANCE",
+  "plan_report": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/CLIENT-LIFECYCLE-PLAN06/REPORT.json",
+  "plan_report_sha256": "14c6b84db987e3a1295f111d6a5a0050fc2bb9513fb4a4b981ee935add98e88c",
+  "plan_manifest_sha256": "7e9155310a7db2ba7fe7f869b03ad90a0576e71b99f4e70579eddd551d68e0f9",
+  "plan_verdict": "ACCEPTABLE_SCOPE_FOR_FROZEN_H08_REVIEW_NOT_EXECUTION",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8155666221",
+  "no_subject_runtime_or_business_operations": true
+}
