@@ -1,0 +1,8 @@
+{
+  "CI_inputs_or_results_changed": false,
+  "classification": "Metadata transport observer failure, not product or CI failure",
+  "original_docs_commit_retained": "e43481b19a9ccef6cbfb95049d670bfc1cced5af",
+  "original_readback": "verify_current_metadata_01.py exited1 on raw byte mismatch; original frozen local metadata uses CRLF while read_text normalized wire content to LF",
+  "raw_archive_remote_uploaded": false,
+  "successor": "Preserve all closed reports and original commit. Read UTF8 from literal bytes, publish byte-preserving metadata in a new descendant commit, verify exact bytes and parents. No force/history rewrite or source change."
+}
