@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "Separate sanitized successor03 static review; old02 packet unchanged; manifest excludes itself.",
+  "members": 4,
+  "bytes": 24034,
+  "rows": [
+    {
+      "path": "H09-03-REPORT.json",
+      "bytes": 6492,
+      "sha256": "924bea848149cbcd0407e2c165bbff33973a93b90886febe53345255cc2539ee"
+    },
+    {
+      "path": "H09-03-F01-RESOLUTION.json",
+      "bytes": 521,
+      "sha256": "d354abdd96d6e5ad99d670f17157c083235f9a46fc9c99a925937859dffa7903"
+    },
+    {
+      "path": "H09-03-STATIC-DERIVATION.json",
+      "bytes": 10213,
+      "sha256": "8607af941885acdfd1405296c94fd74e8f7073e57a6b97118f2407b32c448b4c"
+    },
+    {
+      "path": "audit_h09_03_static.py",
+      "bytes": 6808,
+      "sha256": "427a3596400924a38b5e0efb751b08cb6cf0b4d17a2c701a6edaa814bb8f0da5"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "scope": "Pure static data reading: AST/hash/ZIP/XML only, no target imports or calls",
+  "old02_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+  "new03_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+  "changed_assignment_line": 305,
+  "old_assignment_text": "known_stage=stage in {'pre-init','standalone-hello','fixture-hello','pre-N01','pre-N20','pre-N18'}",
+  "new_assignment_text": "known_stage = stage in {'pre-init','standalone-hello','fixture-hello'} or (role == 'fixture' and stage.startswith('pre-') and stage[4:] in self.requested_ids and stage[4:] in MODE_CASE_IDS.get(self.mode, ()))",
+  "reverse_single_assignment_restores_entire02_bytes": true,
+  "normalized_entire_module_AST_exact02": true,
+  "all43_current_pins": [
+    {
+      "path": "NATIVE-PLAN-08-03.json",
+      "bytes": 21857,
+      "sha256": "882f285a9ec87d3b1daa8c84fb0ef1825113725908b584a5ab7d5f6e78220e3d"
+    },
+    {
+      "path": "NATIVE-HARNESS-09-03.py",
+      "bytes": 93173,
+      "sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9"
+    },
+    {
+      "path": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "bytes": 5383,
+      "sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "SDK-PROVENANCE-HELPER-01.py",
+      "bytes": 4368,
+      "sha256": "92f935122c61aef89e243e715bf96b6130cd23a1282d46b5475f2b814285d9e9"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-01.py",
+      "bytes": 3604,
+      "sha256": "b11b15199c794663be01cc8abb6e781ea027d9e4886470c570b7b9a29fce0f45"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/SDK-ACTUAL-ORIGINS.json",
+      "bytes": 12345,
+      "sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/RESULT.json",
+      "bytes": 797,
+      "sha256": "babbddaa9707bc05cff10da5849c0d5e46ee1a3fed406e9dd1d0be816e38d53b"
+    },
+    {
+      "path": "VERIFY-H09-PURE-HELPERS-03.py",
+      "bytes": 12432,
+      "sha256": "39ded36f86cb32429dcc8fadf05566c188945276381f369467a684a3a49ea477",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS-03/START.json",
+      "bytes": 388,
+      "sha256": "9d948aadf45f93e55174b9535d508d9a6fc52ecf6dd992adddda323d15fa7505",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS-03/RESULT.json",
+      "bytes": 2034,
+      "sha256": "a1e51cf4f9a9208340b6ee1fcdd509bd6603068e20ccef6c9f66bb1607084c7c",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS-03/junit.xml",
+      "bytes": 1384,
+      "sha256": "21b8f90682cc3d658777183e60878b89efe4ec7e779c442c3e35d05f6de9e869",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/INPUT-FREEZE.json",
+      "bytes": 314,
+      "sha256": "fd96ef2cfadf7d6845649e4a3cdd98778cb31321bb6885fc90eb60a8a5bd2f62",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/RESULT.json",
+      "bytes": 326,
+      "sha256": "a394ebdd785c89b3c2d334d64290ecc4e4494060e01bcd8e26ce5e778f9892bb",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/stdout.bin",
+      "bytes": 130,
+      "sha256": "906af4bf032dae64281904d8bc9c1de5757e8cc5bf1f803e7a0c0a679207ca19",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qualification": "Historical02 helper evidence only; not rerun/current03 stage coverage"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-01.json",
+      "bytes": 3538,
+      "sha256": "a01d8a9e5761ff16be73265e8df64b914a6f33ab2d2ea783d4159f84345f0510"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-02.json",
+      "bytes": 1529,
+      "sha256": "5fa5153bed685f4b599d4a09cbe034d9589ae6c7fd36bbda65bb336f629ca319"
+    },
+    {
+      "path": "OUTER04-METADATA-DELTA-PROOF-01.json",
+      "bytes": 753,
+      "sha256": "1635dee7f734e66d85e58c175b4bd97ae172327939be978ccdb581d89cddec51"
+    },
+    {
+      "path": "PLAN07-TO-08-DELTA-PROOF-01.json",
+      "bytes": 1550,
+      "sha256": "1eb6ff2556bb78a0cf94f320daba8af4fe8fb938696e81ec9d7a4cb4ddd190c1"
+    },
+    {
+      "path": "PLAN08-TO-08-02-METADATA-PROOF-01.json",
+      "bytes": 1529,
+      "sha256": "c9d4293903efdd79268e44e0ac931fc9c517963ba3d600d783dea4a5cc883789"
+    },
+    {
+      "path": "SOURCE-H09-STATE-01.json",
+      "bytes": 215,
+      "sha256": "5ba23456940520075c2cd225af5594389c2cb85843136e8b002d9aec095a558b"
+    },
+    {
+      "path": "H09-ROOT-AUTHORITY-CLARIFICATION-01.json",
+      "bytes": 877,
+      "sha256": "d11e7406d80e8684fa04af1f4f1cc6b0aa3e3b7535511345890a96de31487faf"
+    },
+    {
+      "path": "H09-FULL21-PLAN-01/PLAN.json",
+      "bytes": 38987,
+      "sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7"
+    },
+    {
+      "path": "H09-SDK-PUBLIC-API-STATIC-01.json",
+      "bytes": 2515,
+      "sha256": "73d3bbf9ceb1e396a42a0f8c2e4c22465eadac09f45844d637c6c952d90f9760"
+    },
+    {
+      "path": "H08-TO-H09-CANDIDATE01.patch",
+      "bytes": 58802,
+      "sha256": "f10f1f98cf20904c6fce23bf8a9b4954952143dff3f78218b8d0e268f2d1c322"
+    },
+    {
+      "path": "H09-CANDIDATE01-TO-02-RETURN-CAPTURE.patch",
+      "bytes": 1233,
+      "sha256": "10e57ab1bbd8297e935a69d86880847a5c99db44268a7272400ce232877ea0ed"
+    },
+    {
+      "path": "OUTER03-TO-04-METADATA-DELTA.patch",
+      "bytes": 4589,
+      "sha256": "cc807598068fb5a5e97d1be8050578ab9cfcb842d9502e5b43da258fc43c3763"
+    },
+    {
+      "path": "H09-03-READINESS-REPORT-01.json",
+      "bytes": 3125,
+      "sha256": "3fc5c7d3023a4c9bc1ba73e500e7e4088728da80b7454d024bb9bd7b46d23512"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-03.json",
+      "bytes": 1093,
+      "sha256": "e174f10215ed76a585841c0ab8eda079b865d8a16060e4460449086a43366fae"
+    },
+    {
+      "path": "H09-02-TO-03-STAGE-ALLOWLIST.patch",
+      "bytes": 868,
+      "sha256": "f7a99ac31fb333bdce7e11c475d6ce710a8c63766a9fb2f4bf00c47d8d966e11"
+    },
+    {
+      "path": "PLAN08-02-TO-03-METADATA-PROOF-01.json",
+      "bytes": 546,
+      "sha256": "1a4e35be16120f518498958f1002b14455e446db3663e39c58cded40a939d783"
+    },
+    {
+      "path": "SOURCE-H09-03-STATE-01.json",
+      "bytes": 226,
+      "sha256": "937ecc443cbdd3574ed181cbd8a57fb8e8eeb107dc5138726cc315456a30d0f0"
+    },
+    {
+      "path": "VERIFY-H09-03-STAGE-GUARDS-01.py",
+      "bytes": 7850,
+      "sha256": "4da3e953459e0af5ea523d272bff519364d1b672eb554e8388174f4b4b825dcc"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS-01/START.json",
+      "bytes": 314,
+      "sha256": "a38500c7dec033cee27c48536dec5b40aad3351cc9a48e638871be57ec01f01e"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS-01/RESULT.json",
+      "bytes": 5679,
+      "sha256": "bb4f0b9f54a09bf87edec77c2e05e519bd784d35d99c4552ae33edb0ce9902f8"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS-01/junit.xml",
+      "bytes": 1269,
+      "sha256": "f24f8ff0afe0cc1dcb1d69738dab983d509f60ade89b490b2981cb9cf554fbc8"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/INPUT-FREEZE.json",
+      "bytes": 360,
+      "sha256": "6d17faec5d65bc7d5669e77b6f2ceadc9564d4ca2a8b2005a38c0c6890b539f0"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/RESULT.json",
+      "bytes": 326,
+      "sha256": "ed1629e828fcadad3ce4c396de0d1471dd79032369596698dbaaefdf6b9f7819"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/stdout.bin",
+      "bytes": 230,
+      "sha256": "c594a0f28c6cb0bcbcbd059ab1d8ecaba0d613c7378416a27c5ec3f063f12687"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all31_original02_pins_unchanged": true,
+  "plan_only_H09_preparation_metadata_changed": true,
+  "all_other_plan_fields_exact_including_private_identity_roles_cases_clocks_limits": true,
+  "outer04_unchanged": true,
+  "current_pure_guard_groups_PASS": 10,
+  "accepted_requested_IDs": 21,
+  "accepted_IDs_equal_exact_plan_modes": true,
+  "rejected_examples13_before_property_read": true,
+  "pure_group_names": [
+    "allow_all21_known_requested_mode_stages",
+    "unknown_and_malformed_ids_denied",
+    "wrong_mode_ids_denied",
+    "unrequested_known_id_denied",
+    "forged_requested_unknown_still_denied",
+    "bootstrap_role_cannot_claim_case_stage",
+    "unsupported_mode_fails_closed",
+    "existing205_sample_cap_preserved",
+    "existing_server_and_ttl_guards_preserved",
+    "sample_no_overwrite_preserved"
+  ],
+  "pure_controls_are_public_property_doubles_not_native": true,
+  "historical02_helpers12_not_rerun_or_relabelled": true,
+  "preparation_RAW": {
+    "bytes": 127413,
+    "sha256": "af1e694b84b18c56b68d78d16f8ebe06ad0e6cd1ff07c9ea08758cd52e35f204",
+    "members": 70,
+    "rows": 69,
+    "all_hashes_CRC_verified": true,
+    "private_D_only": true
+  },
+  "H09_02_F01_closed_in03_only": true,
+  "H09_02_changes_requested_preserved": "7356ab5055123ad7fd8641be95fbc2addce58839",
+  "subject_imports_helpers_tests_SDK_clients_services_DB_network_or_source_changes_by_peer": 0
+}

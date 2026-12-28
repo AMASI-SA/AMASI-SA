@@ -1,0 +1,10 @@
+{
+  "finding": "H09-02-F01",
+  "old02_status": "CHANGES_REQUESTED_PRESERVED",
+  "old_closure": "7356ab5055123ad7fd8641be95fbc2addce58839",
+  "current03_status": "RESOLVED_STATICALLY_IN_SUCCESSOR_ONLY",
+  "line": 305,
+  "current03_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+  "proof": "Full outside-assignment byte/AST equality and exact current requested-mode stage rule; actual new pure10groups/21accepted/13rejected receipts read, not rerun.",
+  "native_or_source_acceptance": false
+}

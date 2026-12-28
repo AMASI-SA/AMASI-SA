@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T18:14:41.873017+00:00",
+  "verdict": "QUALIFIED_STATIC_PASS_FROZEN_H09_03_STAGE_GUARD_SUCCESSOR_ONLY",
+  "material_findings": [],
+  "scope": "Independent frozen-input static delta and custody review; source0b future R1 remains separate from A23/B8cc3.",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "pins": {
+    "harness": {
+      "file": "NATIVE-HARNESS-09-03.py",
+      "bytes": 93173,
+      "sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9"
+    },
+    "plan": {
+      "file": "NATIVE-PLAN-08-03.json",
+      "bytes": 21857,
+      "sha256": "882f285a9ec87d3b1daa8c84fb0ef1825113725908b584a5ab7d5f6e78220e3d"
+    },
+    "outer04_sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+    "input_manifest43_sha256": "738492c9a98235e631fbf473c9f6e9253c5b68172b6f0ef77d5df9d034df3fe4",
+    "freeze03_sha256": "e174f10215ed76a585841c0ab8eda079b865d8a16060e4460449086a43366fae",
+    "author_readiness03_sha256": "3fc5c7d3023a4c9bc1ba73e500e7e4088728da80b7454d024bb9bd7b46d23512"
+  },
+  "F01_resolution": {
+    "old_verdict": "CHANGES_REQUESTED_FROZEN_H09_02_PREPARATION_ONLY",
+    "old_report_closure": "7356ab5055123ad7fd8641be95fbc2addce58839",
+    "old_harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+    "old_first_blocked_ID": "N19",
+    "old_blocked_requested_ID_count": 18,
+    "current_location": "NATIVE-HARNESS-09-03.py:305",
+    "current_rule": "A pre-case stage requires role fixture, the suffix in self.requested_ids, and the suffix in MODE_CASE_IDS for the current mode. Fixed bootstrap labels and bounded poll branch remain unchanged.",
+    "resolved_in03_only": true,
+    "old02_bytes_and_changes_requested_history_preserved": true
+  },
+  "mechanical_proof": {
+    "exact_single_assignment_delta": true,
+    "reverse_replacement_restores_full02_module_bytes": true,
+    "entire_AST_equal_after_normalizing_only_that_assignment": true,
+    "all43_current_input_pins_verified": true,
+    "all31_original02_input_pins_still_byte_exact": true,
+    "all_plan_fields_exact02_except_H09_preparation_metadata": true,
+    "source_private_identity_case_order_lifecycle_SDK_20s15s_bounds_unchanged": true,
+    "outer04_fixture02_START_STOP05_SDK114225_bytes_unchanged": true,
+    "205samples_8192bytes_one_server_endpoint_TTL_and_role_client_checks_unchanged": true,
+    "all_other_queries_callbacks_oracles_settlement_capture_cleanup_controls_exact02": true
+  },
+  "current03_pure_evidence": {
+    "guard_group_PASS": 10,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0,
+    "exact_requested_mode_IDs_accepted": 21,
+    "accepted_ID_set_equals_current_plan_mode_ID_set": true,
+    "rejected_examples": 13,
+    "rejections_before_public_cache_property_read": true,
+    "groups": [
+      "allow_all21_known_requested_mode_stages",
+      "unknown_and_malformed_ids_denied",
+      "wrong_mode_ids_denied",
+      "unrequested_known_id_denied",
+      "forged_requested_unknown_still_denied",
+      "bootstrap_role_cannot_claim_case_stage",
+      "unsupported_mode_fails_closed",
+      "existing205_sample_cap_preserved",
+      "existing_server_and_ttl_guards_preserved",
+      "sample_no_overwrite_preserved"
+    ],
+    "additional_endpoint_and_bool_TTL_controls": "Actual pure guard group also rejects a changed loopback endpoint and bool cached TTL; a bool hello TTL cannot produce positive replica readiness.",
+    "original_XML_results_and_outer_stream_hashes_bind_to_current03": true,
+    "SDK_Source_modules_realclients_services_calls": 0,
+    "meaning": "The actual current method is called by author tests against public-property doubles. These checks substantiate stage/guard state logic, not MongoDB matching, session/snapshot isolation, real SDK readiness or scheduler progress.",
+    "historical02_helper12_not_rerun_or_relabelled_current03": true
+  },
+  "custody": {
+    "private_preparation_RAW_bytes": 127413,
+    "private_preparation_RAW_sha256": "af1e694b84b18c56b68d78d16f8ebe06ad0e6cd1ff07c9ea08758cd52e35f204",
+    "members": 70,
+    "rows": 69,
+    "all_member_hashes_and_CRC_verified": true,
+    "public_peer_packet_contains_no_private_RAW_plan_IDs_SDK_origins_or_service_receipts": true
+  },
+  "inherited_qualifications": [
+    "The earlier H09-02 review found no additional material static issue in the full code, but its CHANGES_REQUESTED verdict remains unchanged. Current PASS covers the exact stage successor and structural preservation, not an executed full21 result.",
+    "All21 current H09 native cases remain NOT_RUN. The20replica+1standalone plan requires22 original source-call attempts if it completes. Requested, executed and not-run IDs remain separate, and first unexpected failure stops later cases.",
+    "N13/14/17 active monitor scheduling, distinct writer session and exact ordered wire must be proved during an authorized run. A2s ACK and maxPool4 do not guarantee progress. Pending original work/session must settle before cleanup; no replacement future, query retry or hard-cancel claim.",
+    "N16 must measure its real16s callback hold and unchanged15s source deadline. N19 must establish actual malformed-array MQL precondition and preserve real Source RED before any proposed source fix. None of this follows from pure guards.",
+    "N20/N21 serialize decoded SDK replies privately, not raw network BSON bytes. SDK module/file provenance is bounded and not complete process/cache provenance.",
+    "Sample-count and byte caps remain conservative: a slow setup may legitimately exhaust a guard rather than waive it. Twenty-one cases do not exhaust every source-cap dimension.",
+    "Prior five failures and H08 three-case calibration remain separate historical evidence. No retrospective cause, store effect, physical quantity, valuation, stock authority, production/Cloud/CI/ChatGPT or publication acceptance is inferred."
+  ],
+  "reviewer_actions": {
+    "target_or_SDK_imports": 0,
+    "helper_or_test_executions": 0,
+    "clients": 0,
+    "services": 0,
+    "DB_or_network_calls": 0,
+    "source_or_plan_changes": 0,
+    "work": "Existing file AST/JSON/hash/XML/ZIP data only; own sanitized docs publication."
+  },
+  "next_gate": "No invocation permission. A fresh explicit Root decision with exact current pins/requested IDs, original path/port/process/source checks and reviewed controller remains mandatory before any start/client."
+}
