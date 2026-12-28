@@ -1,0 +1,13 @@
+{
+  "D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-main-d465-evidence-review-20261228",
+  "manifest_sha256": "13023be0964545a2c24c9395fb577d5f67310018af0a5bb8c1cf25b60e3d3337",
+  "original_states_are_historical_snapshot": true,
+  "prefix": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/",
+  "raw_and_report_commit": "72df9c8df5b54778941a3e6f28cf5575df612ced",
+  "readback_sha256": "4b5e48bbfa297fd62e2d40cc24322eb2b5f4b2cfd97cb5190c91450d2fb1b6de",
+  "report_sha256": "4252e0400fb29403db321ea07be3a538e589778dd880f73457122bcdb8adc032",
+  "review_zip_sha256": "cfb04a239b8935795bb66925c3153d73785cef1233ac91d61457f675a7c1a654",
+  "reviewer_new_product_execution_or_Code_or_lease_or_provider_or_publication": false,
+  "verdict": "QUALIFIED_PASS_ORIGINAL_MAIN_D465_BUILD_EVIDENCE_NO_MATERIAL_BLOCKER"
+}

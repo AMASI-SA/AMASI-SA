@@ -1,0 +1,47 @@
+{
+  "all_remote_files_byte_exact": true,
+  "archive_verification": [
+    {
+      "all_hash_size_CRC_exact": true,
+      "hash_rows": 34,
+      "members": 35
+    }
+  ],
+  "branch": "codex/amasi-main-d465-evidence-review-20261228",
+  "commit": "72df9c8df5b54778941a3e6f28cf5575df612ced",
+  "files": [
+    {
+      "Git_blob": "9d0e7031b3aa0f21a5bdbea291ffd37d79aa358c",
+      "bytes": 3699,
+      "path": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/REPORT.json",
+      "sha256": "4252e0400fb29403db321ea07be3a538e589778dd880f73457122bcdb8adc032"
+    },
+    {
+      "Git_blob": "e0b2f8df110001bbc6a415a95bae0b6abd1ddde2",
+      "bytes": 1669,
+      "path": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/RISK.json",
+      "sha256": "91bc61e1a4bccb06828801482d3b465dea9f32f519b8e35f1486e9acac6cad38"
+    },
+    {
+      "Git_blob": "66c344ab052bee9a5ca7c38bd559f4708a6ea708",
+      "bytes": 5779,
+      "path": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/MANIFEST.json",
+      "sha256": "13023be0964545a2c24c9395fb577d5f67310018af0a5bb8c1cf25b60e3d3337"
+    },
+    {
+      "Git_blob": "c6af3d9baa112ad09821bf7dac5e6712023f0fbe",
+      "bytes": 76615,
+      "path": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/REVIEW.zip",
+      "sha256": "cfb04a239b8935795bb66925c3153d73785cef1233ac91d61457f675a7c1a654"
+    },
+    {
+      "Git_blob": "b6cec7323bcd3a5ea1187f6310783947347b85c1",
+      "bytes": 420,
+      "path": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/STATUS.json",
+      "sha256": "4616e77d81953fbf817a1e2c868c68e3e10b7f69aaeaad55e30c2548d4fac4cb"
+    }
+  ],
+  "method": "Fresh authenticated raw Contents GET at immutable commit; no reused local bytes for remote verdict",
+  "parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "prefix": "docs/operations/AMASI-MAIN-D465-INDEPENDENT-EVIDENCE-REVIEW-20261228/"
+}
