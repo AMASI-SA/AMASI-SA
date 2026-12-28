@@ -3812,8 +3812,8 @@
       "actual_readiness_document": "B3-465B-PRODUCTION-RELEASE/R4-LIVE-READINESS-QUALIFICATION.json"
     },
     "current_parallel_source_work": [
-      "R4 existing-heartbeat owner/release-bound source implementation in a separate branch; no activation",
-      "R3 account-wide commitments and monetary reporting-lag producer contract; no invented complete evidence"
+      "R4 owner/release-bound heartbeat source implementation with original RED reviewed; GREEN/regressions in progress",
+      "Snap captured catalog generation producer within existing sync; source scope02 approved, no monetary or persisted-inventory completeness claim"
     ],
     "R3_combined": {
       "draft": 2612,
@@ -4193,10 +4193,10 @@
   },
   "R4_worker_liveness_source_work": {
     "contract": "R4-WORKER-LIVENESS-SOURCE-CONTRACT.json",
-    "state": "APPROVED_SEVEN_PATH_SCOPE_SOURCE_IMPLEMENTATION_ASSIGNED",
+    "state": "R4_SOURCE_IMPLEMENTATION_AND_GREEN_TESTS_IN_PROGRESS",
     "producer": "backend/background_worker_runner.py:heartbeat",
     "current_consumer_unknown_is_truthful": true,
-    "implementation_started": false,
+    "implementation_started": true,
     "B095_changed": false,
     "live_calls_or_activation": 0,
     "source_writer": "shared_memory",
@@ -4214,7 +4214,32 @@
     "producer_RED_checkpoint": "3e01338c2fa17fc85ac214ee2a85a2eb2a7cf86f",
     "producer_RED_report_sha256": "08b8beec52aedd84905b4b1a13c9ee8e1d5d079af913d64893301d999545f47a",
     "producer_RED_result": "ONE_ORIGINAL_CONTROL_PASS_ONE_EXPECTED_MISSING_PROOF_FAILURE_NO_ERRORS",
-    "producer_RED_scope": "MOCKED_ORIGINAL_PULSE_NO_NATIVE_WORKER_OR_DB_CONNECTION"
+    "producer_RED_scope": "MOCKED_ORIGINAL_PULSE_NO_NATIVE_WORKER_OR_DB_CONNECTION",
+    "source_test_only_commit": "fe5da432a76b2c200063950b1730a0f360e6137d",
+    "source_author_RED_checkpoint": "f71fc066e87ab8b0cdf2ac763105eebd4f9ff391",
+    "source_author_RED": {
+      "expected_failed": 6,
+      "passed_controls": 4,
+      "errors": 0,
+      "skips": 0,
+      "duration_seconds": 16.67,
+      "UUID_DBs_cleaned": 7,
+      "runtime_HEAD_at_execution": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "test_files_modified_at_execution": 3,
+      "tests_frozen_after_execution": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "literal_fe5_checkout_claim": false,
+      "raw_windows_CRLF_and_Git_LF_distinguished": true,
+      "assertions_after_first_failure_not_counted_passed": true
+    },
+    "source_RED_independent_review": "955bdb3bf0a7e5d4cda191b0420d2d7c14fcfd15",
+    "source_RED_independent_report_sha256": "110edb4d2f9237a2e898c38310e71a23cdfb6347477f939d2e2d57dc889df307",
+    "source_RED_independent_manifest_sha256": "1a808da37b675afdda3402bd81adfd9529d29a6adb0f74133a09b26cef258d02",
+    "GREEN_and_implementation_acceptance": "PENDING",
+    "original_CI_test_registration_root_checked": [
+      "amasi-ai-management.yml:98 executive",
+      "amasi-ai-management.yml:117 runtime",
+      "amasi-ai-management.yml:118 worker_hook"
+    ]
   },
   "R11_current_provider_continuity": {
     "evidence_commit": "26127db729affdf06fe68e161b3e59ae1a245b99",
@@ -4237,12 +4262,82 @@
     "source_repair_or_business_zero_claim": false
   },
   "R3_next_budget_evidence_source_work": {
-    "state": "PRODUCER_CONTRACT_MATRIX_IN_PROGRESS",
+    "state": "FOUR_PLATFORM_SOURCE_MATRIX_CLOSED_SMALLEST_SNAP_CAPTURE_PRODUCER_IMPLEMENTATION_ASSIGNED",
     "actor": "r11_port_after_guard",
     "existing_R11_seven_paths_reimplemented": false,
     "commitments_complete": false,
     "reporting_lag_complete": false,
     "evidence": "NONE_UNTIL_ORIGINAL_WITNESSES_PROVEN",
-    "live_account_calls_source_changes_or_activation": false
+    "contract_root": "SNAP-CATALOG-CAPTURE-SOURCE-CONTRACT-ROOT.json",
+    "source_writer": "r11_port_after_guard",
+    "source_paths": 2,
+    "new_reader_ledger_or_API": false,
+    "money_and_authority_complete": false,
+    "live_provider_or_production_calls": 0,
+    "live_account_calls": 0,
+    "production_changes": false,
+    "source_implementation_state": "ASSIGNED_NOT_FROZEN",
+    "source_worktree_creation_receipt": "PENDING_AUTHOR",
+    "source_activation": false
+  },
+  "Snap_captured_catalog_source_work": {
+    "state": "SOURCE_SCOPE_APPROVED_IMPLEMENTATION_ASSIGNED_NOT_DEPLOYED",
+    "contract_checkpoint": "ab89112388bc511cdb025861355d2850a2925f60",
+    "contract_path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/CONTRACT-CATALOGUE-CAPTURE-02.json",
+    "contract_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+    "initial_contract_checkpoint": "d0d914f56400e4fa92232b196331520353fa8edb",
+    "source_writer": "r11_port_after_guard",
+    "intended_branch": "codex/amasi-snap-captured-catalog-source-20261228",
+    "intended_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-snap-captured-catalog-source-20261228/AMASI-SA",
+    "runtime_paths": [
+      "backend/snapchat_v2/sync_pipeline.py"
+    ],
+    "existing_test_paths": [
+      "backend/tests/test_snapchat_native_data_sync_v2.py"
+    ],
+    "meaning": "Optional captured campaign/ad_squad catalogue generation in the existing native run summary; API capture and save acknowledgement are separate observations.",
+    "bounds": {
+      "combined_rows": 500,
+      "canonical_input_bytes": 262144,
+      "selected_scalar_characters": 128,
+      "selected_scalar_UTF8_bytes": 512,
+      "selected_depth": 2,
+      "nodes_per_row": 24,
+      "nodes_total": 12000,
+      "manifest_output_bytes": 65536,
+      "guard_before_copy_and_serialization": true
+    },
+    "original_registered_CI_verified_by_Root": [
+      {
+        "path": ".github/workflows/snapchat-integrations-v2.yml",
+        "D_B_same_blob": "7061a681dee29fbc54ab0c9eabcc41f67b47addb",
+        "pytest_case_file_line": 73
+      },
+      {
+        "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+        "D_B_same_blob": "b0f3655f367adcb0bafa3cd19c3ef93256439e8d",
+        "pytest_case_file_line": 72
+      },
+      {
+        "path": ".github/workflows/latency-evidence.yml",
+        "D_B_same_blob": "a80e8be285cccf8c4112b2be874b7d9eaa5e7011",
+        "pytest_case_file_line": 40
+      }
+    ],
+    "CI_workflow_changes": false,
+    "new_provider_reader_ledger_cache_API_or_job": false,
+    "persisted_inventory_complete": false,
+    "provider_atomicity_proven": false,
+    "all_account_completeness_proven": false,
+    "budget_ownership_complete": false,
+    "committed_remaining_native": null,
+    "reporting_lag_buffer_native": null,
+    "BudgetCollection_evidence": null,
+    "authority_eligible": false,
+    "source_head_frozen": "NOT_YET",
+    "live_provider_DB_production_Code_calls": 0,
+    "B095_changed": false,
+    "publication_or_activation_authorized": false,
+    "fresh_origin_reconciliation_required_before_creation": true
   }
 }

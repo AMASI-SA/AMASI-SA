@@ -1,0 +1,60 @@
+{
+  "state": "SOURCE_SCOPE_APPROVED_IMPLEMENTATION_ASSIGNED_NOT_DEPLOYED",
+  "contract_checkpoint": "ab89112388bc511cdb025861355d2850a2925f60",
+  "contract_path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/CONTRACT-CATALOGUE-CAPTURE-02.json",
+  "contract_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "initial_contract_checkpoint": "d0d914f56400e4fa92232b196331520353fa8edb",
+  "source_writer": "r11_port_after_guard",
+  "intended_branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "intended_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-snap-captured-catalog-source-20261228/AMASI-SA",
+  "runtime_paths": [
+    "backend/snapchat_v2/sync_pipeline.py"
+  ],
+  "existing_test_paths": [
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
+  ],
+  "meaning": "Optional captured campaign/ad_squad catalogue generation in the existing native run summary; API capture and save acknowledgement are separate observations.",
+  "bounds": {
+    "combined_rows": 500,
+    "canonical_input_bytes": 262144,
+    "selected_scalar_characters": 128,
+    "selected_scalar_UTF8_bytes": 512,
+    "selected_depth": 2,
+    "nodes_per_row": 24,
+    "nodes_total": 12000,
+    "manifest_output_bytes": 65536,
+    "guard_before_copy_and_serialization": true
+  },
+  "original_registered_CI_verified_by_Root": [
+    {
+      "path": ".github/workflows/snapchat-integrations-v2.yml",
+      "D_B_same_blob": "7061a681dee29fbc54ab0c9eabcc41f67b47addb",
+      "pytest_case_file_line": 73
+    },
+    {
+      "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+      "D_B_same_blob": "b0f3655f367adcb0bafa3cd19c3ef93256439e8d",
+      "pytest_case_file_line": 72
+    },
+    {
+      "path": ".github/workflows/latency-evidence.yml",
+      "D_B_same_blob": "a80e8be285cccf8c4112b2be874b7d9eaa5e7011",
+      "pytest_case_file_line": 40
+    }
+  ],
+  "CI_workflow_changes": false,
+  "new_provider_reader_ledger_cache_API_or_job": false,
+  "persisted_inventory_complete": false,
+  "provider_atomicity_proven": false,
+  "all_account_completeness_proven": false,
+  "budget_ownership_complete": false,
+  "committed_remaining_native": null,
+  "reporting_lag_buffer_native": null,
+  "BudgetCollection_evidence": null,
+  "authority_eligible": false,
+  "source_head_frozen": "NOT_YET",
+  "live_provider_DB_production_Code_calls": 0,
+  "B095_changed": false,
+  "publication_or_activation_authorized": false,
+  "fresh_origin_reconciliation_required_before_creation": true
+}
