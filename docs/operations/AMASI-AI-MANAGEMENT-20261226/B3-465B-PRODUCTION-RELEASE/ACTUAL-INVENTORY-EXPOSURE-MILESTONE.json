@@ -1,0 +1,50 @@
+{
+  "state": "ACTUAL_INVENTORY_BOUNDED_READS_PASS_WITH_SOURCE_DATA_QUALIFICATIONS_FINANCIAL_VIEW_EXPOSURE_BLOCKED",
+  "actual_inventory_calls": 10,
+  "calls_by_tool": {
+    "inventory_snapshot": 4,
+    "get_product_saved_only": 3,
+    "inventory_availability_parent": 3
+  },
+  "inventory_call_budget": 12,
+  "all10_transport_success": true,
+  "snapshot_pages": 2,
+  "page_limit": 2,
+  "saved_generation_fence_passed": true,
+  "snapshot_data_complete": false,
+  "availability_complete": false,
+  "confirmed_full_inventory_or_valuation": false,
+  "variant_color_binding_calls": 0,
+  "variant_binding_state": "NOT_RUN_PENDING_REVIEW_OF_SAVED_REFERENCE_CONSISTENCY",
+  "actual_core_financial_calls": 0,
+  "separate_read_only_health_calls": 1,
+  "public_tools_list_diagnostic_calls": 1,
+  "public_tools_list_business_calls": 0,
+  "current_host_executive_view_property_present": false,
+  "successful_existing_chatgpt_refresh_observed": true,
+  "live_public_mcp_executive_properties": 9,
+  "live_public_mcp_view_enum": [
+    "full",
+    "financial_and_team"
+  ],
+  "live_public_mcp_tools": 71,
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "production_writes_by_acceptance": false,
+  "provider_product_reads": 0,
+  "permissions_or_account_changed": false,
+  "private_raw_custody": "Private D only; raw products/IDs/quantities/amounts are excluded from Git",
+  "private_inventory_exports_sha256": [
+    "36303550ceb06ee4b139211d5ce101078dd752c469128bbdacf8286bf56ed42e",
+    "531f0f7634668178894590f673d41489b13a52fd3ca20e346f80520249931139",
+    "c0fac349f4f48cd170c3af464c79daefd22f0182c8ee23d908e1591dc66b3a6c",
+    "5e5c30e33850b38dcc0f7c0691b45c0872c2cd04edc2b27aa0a2d9ba8f424d76",
+    "ac904bd710babfd0f530ae8b92901b4082967e985beecb8dc37ddcca1a5d5e0a",
+    "7d064446bcc0387867c6c78c84fac52eb2fe5660917927360e46486c2216bbeb",
+    "6ceeebdaf2560a79e04ac8341de8d4cf878fe486d6cfc9fcfe8e1a810a4dd2be",
+    "b44552d43b2d9bb9182191f6cba3cc4bb2a90c00eff25953dc780517a6680d99",
+    "690615b70f18aa6994aed08b135aabe2e339943e200ba2d7322cc631a1346062",
+    "d529c6f8e149e88969331d52d4d20f0bb30b2cb6858dd7323bb8eea142a3eca6"
+  ],
+  "next_safe_action": "Independent offline review of inventory evidence. Test the updated plugin in its intended ChatGPT Try-in-chat host, preserving the current old transport metadata as a discovery blocker; never inject a schema or claim public server metadata as ChatGPT acceptance."
+}
