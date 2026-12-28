@@ -1,0 +1,129 @@
+{
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "row_count": 24,
+  "rows": [
+    {
+      "bytes": 1735,
+      "path": "REVIEW-CONTRACT.json",
+      "sha256": "c00f315ba70d56e0b2d8c559679652b2e84916092d7957794f8b60116bede7c6"
+    },
+    {
+      "bytes": 1372,
+      "path": "INPUT-PINS-OBSERVED.json",
+      "sha256": "9efa27e73153819f96ce9e58a07c58a13a582074a69b8af62d1aa752b49346a9"
+    },
+    {
+      "bytes": 14605,
+      "path": "PARTIAL-INITIAL-SNAPSHOT.json",
+      "sha256": "9032a94d9ca1fd57ab47a22cf6b0de2c4cf8cb1b51647cf0fa2078f8fa952160"
+    },
+    {
+      "bytes": 34626,
+      "path": "CI-PARTIAL-01.json",
+      "sha256": "f84cda9ed2478651c9fcbdd8d8ca77f34b760671ab81aa7a68ff5ad4c8fce0a8"
+    },
+    {
+      "bytes": 47512,
+      "path": "CI-TERMINAL-ORIGINAL-PAYLOADS.json",
+      "sha256": "2c90f4a2c85ab122c099966d61081deb0ff17191bf076840e7fecad64645f9c9"
+    },
+    {
+      "bytes": 22862,
+      "path": "CI-COHORTS.json",
+      "sha256": "d4254ea30c1b72006adb42220dfaf9ec73b2ee273960fbca7e60a639b06ae946"
+    },
+    {
+      "bytes": 31154,
+      "path": "CI-DETAILS.json",
+      "sha256": "8f4483b5e223e5b0a32e78197e814cb0d06dcb29d236b9ab192b937822842957"
+    },
+    {
+      "bytes": 5465,
+      "path": "CI-METRICS-JS.json",
+      "sha256": "17332c46ce9751baa2e566e52e5838493a605ebdb0b8cc2fdaa2bfd1d950c4b2"
+    },
+    {
+      "bytes": 18252,
+      "path": "CI-BINDINGS-QUALIFIERS.json",
+      "sha256": "8d765210a5e35ebde24d011a6d63414a1f8bd7b513c90239a35e6de6554ad07a"
+    },
+    {
+      "bytes": 808,
+      "path": "CI-PROVIDER-RETENTION.json",
+      "sha256": "c76d9cafdfdcd98fbd544ca6d9906c9874583ef6fbabddb0170983f3139098cc"
+    },
+    {
+      "bytes": 1334,
+      "path": "CI-ARCHIVE-CUSTODY.json",
+      "sha256": "343e6b95a8830fba8e68315b81b642224cdde8c1d4f7f8a2d1dd6bb61960bfbc"
+    },
+    {
+      "bytes": 1742,
+      "path": "BCI-REVIEWER-QUALIFICATIONS.json",
+      "sha256": "5086377fc502414f419451cef7312e8fed09668cc6ac677a7f40d081b205d3de"
+    },
+    {
+      "bytes": 62022,
+      "path": "CI-PROOF.json",
+      "sha256": "533820d2520b80c1450cb0ef9ec5d1cd7914d4e7c13a4f06d993287f4c257232"
+    },
+    {
+      "bytes": 3618,
+      "path": "verify_initial_snapshot.py",
+      "sha256": "8de48955d340363ca51a64d883a273ff15937bc8936306ed4f6d6dbb44010b1e"
+    },
+    {
+      "bytes": 12037,
+      "path": "verify_ci_payloads.py",
+      "sha256": "f585b7cde9c8e2168729e02813747e0b9e7e135333f7948fed9676f6bf0a23fd"
+    },
+    {
+      "bytes": 11424,
+      "path": "CI-READER-01-before-creator-record-support.py",
+      "sha256": "d81a9a9df4380f8bd9c3f16cb7c420706ac7235b77cf8594f293c672a55e8e7d"
+    },
+    {
+      "bytes": 6330,
+      "path": "verify_current_cohorts.py",
+      "sha256": "fb3434b7b4037ca56beef9038a0885cde7254962998c55ea8619e3078197e298"
+    },
+    {
+      "bytes": 5075,
+      "path": "verify_ci_details.py",
+      "sha256": "a3c0343086e41df2f01fb3fb17e94018713439a715a7fd9117daadf0980d7a6b"
+    },
+    {
+      "bytes": 2979,
+      "path": "verify_ci_metrics.py",
+      "sha256": "8993d6f9701e1ab9642e79a058cc385c0fd57fc3908dd1b47cd6cc617963d6e5"
+    },
+    {
+      "bytes": 7151,
+      "path": "verify_ci_bindings_and_qualifiers.py",
+      "sha256": "917e90ac4c26f86905e14550e87a5f1cee46a79c8319c5d744d0d00369a7a540"
+    },
+    {
+      "bytes": 7144,
+      "path": "CI-QUALIFIER-01-before-original-env-name.py",
+      "sha256": "69adeb55cea5518c6065c03ac87c425fe1cd42797ae8203f5d328b41631267c5"
+    },
+    {
+      "bytes": 2835,
+      "path": "verify_ci_provider_retention.py",
+      "sha256": "7319eb54e939a89930ecf19c438bf252e029cb4a219b1492a84248ab97a89c6f"
+    },
+    {
+      "bytes": 3534,
+      "path": "verify_ci_archive_custody.py",
+      "sha256": "2c5195f66b3e3e711746a7a3d1327de90885f88c0392cf26329920faee0b291b"
+    },
+    {
+      "bytes": 9703,
+      "path": "seal_ci_review.py",
+      "sha256": "92616c593b69664030a790e6fbba8741246eac576c0f79d78cf3069d76e3866c"
+    }
+  ],
+  "scope": "Own data-only derivations and read-only verifiers;35.5MB original collector archive/closed Host packet referenced by exact hash, not duplicated",
+  "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "stage": "CURRENT_E9D8_BCI_AND_HOST_INPUTS_ONLY"
+}

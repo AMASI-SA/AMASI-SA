@@ -1,0 +1,208 @@
+{
+  "CodeQL": {
+    "attempt1_no_rerun_original_metadata": true,
+    "final_title": "No new alerts in code changed by this pull request",
+    "first_title": "1 configuration not found",
+    "head": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "id": 161608369700,
+    "specific_annotations": 0
+  },
+  "Host_scope_limits": "Original Linuxx86_64 Host20/24 clean-clone/Gitless package and inline HTTP assertions; no retained raw HTTP responses/exact request count or full package directory dump. Source manifest metadata+actual generated tar independently reconstruct package digests. Other raw source blobs not all materialized. Not actual Code/Cloud.",
+  "Host_stage": {
+    "all_four_original_artifact_and_two_joblog_hashes_match_global_packet": true,
+    "commit": "e1843fb63b107f7901ac9e82df0ee24834f55679",
+    "counts": {
+      "backend_package_records_each": 1760,
+      "build_meta_file_rows_each": 392,
+      "directories_each": 6,
+      "frontend_build_regular_each": 393,
+      "frontend_package_records_each": 1899,
+      "generated_regular_excluding_tracked_intent": 395,
+      "public_rows_each": 390,
+      "regular_each": 396,
+      "tar_members_each": 402
+    },
+    "manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+    "report_sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81"
+  },
+  "annotations": {
+    "all37warning": true,
+    "no_global_absence_of_preexisting_alert_claim": true,
+    "original_details_retained": true,
+    "specific_CodeQL0": true
+  },
+  "checkout": {
+    "PR_merge_tree_equivalent_not_literal_B": 16,
+    "all35executed_job_checkouts_bound": true,
+    "literal_B": 19,
+    "merge": "d3ed2ab1387941936576ea2814c5fa289cc8012e",
+    "merge_original_API_sha256": "826724f86229cd20427782e7828424310d92c11dfb7d8613dafeac0ab068a60d",
+    "merge_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "e9d8b1b3e9d399d006d64559496d56ab0068e487"
+    ],
+    "merge_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+    "skipped6_have_no_execution_proof": true
+  },
+  "collector_custody": {
+    "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "Host_capsule_excluded_only_as_duplicate_not_original_Host_payloads": true,
+    "all1074local_original_files_equal_sealed_archive_rows": true,
+    "archive": {
+      "all_CRC_hashes_sizes_paths_and_internal_manifest_verified": true,
+      "bytes": 35559506,
+      "file": "B-E9D8-CI-01.zip",
+      "hashrows": 1074,
+      "members": 1075,
+      "sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e"
+    },
+    "collector_manifest_sha256": "525e0f7fc8080cd64e5215fef9b7ee64180bc81cb379911260b82192fc2daaaf",
+    "collector_report_counts_match_independent_derivation": true,
+    "collector_report_sha256": "d9ef77f8360d47328b0280b2ecccd7bc4717f4573859dab8e984f6a39c5758e5",
+    "collector_risk_sha256": "e787bbda73282bdd6ab2b8d264ad97d45b61a0f2a71b1e0d3c7ee6075066ef08",
+    "collector_root": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard",
+    "no_original_Actions_GET_or_execution_or_source_operations": true,
+    "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "upstream_raw_remote_transfer_at_review": "pending/not assumed; local original sealed-byte review independent of publication transport",
+    "utc": "2026-12-28T09:16:00.483993+00:00",
+    "verdict": "PASS_ORIGINAL_CURRENT_E9D8_SEALED_ARCHIVE_CUSTODY"
+  },
+  "collector_manifest_sha256": "525e0f7fc8080cd64e5215fef9b7ee64180bc81cb379911260b82192fc2daaaf",
+  "collector_report_sha256": "d9ef77f8360d47328b0280b2ecccd7bc4717f4573859dab8e984f6a39c5758e5",
+  "counts_and_coverage": {
+    "A4new_individual_current_XML_PASS": 75,
+    "Meta_current_native_XML_nodes_PASS": 106,
+    "R4new_individual_current_XML_PASS": 57,
+    "Readiness_native163": "original current Linux unfiltered five modules/OK; no per-node XML",
+    "Snap_new42": "Expected current source-bound42 cases within whole52-module command209P0SKIP; no per-node Snap CI XML. Separate161P3SKIP context remains unlocalized.",
+    "XML_FES": "0/0/0",
+    "XML_files": 15,
+    "XML_parent_testcase_nodes": 20914,
+    "charge_whole_fixture71_descriptor1_generation_race2": "fresh current AMASI XML PASS",
+    "header_surplus_subtest_outcomes": 483,
+    "main_AMASI_XML": 1449,
+    "native86MiB_child_export": "fresh current AMASI XML PASS",
+    "no_component_or_local661_results_transferred": true,
+    "not_unique_global_experiment_count": true,
+    "suite_header_tests": 21397
+  },
+  "created_utc": "2026-12-28T09:18:52.946714+00:00",
+  "current_fixture_metrics": {
+    "cold_home_ms": 1379.5547889999398,
+    "financial_results_equal": true,
+    "first_useful_target_met": true,
+    "health_equivalent_target_met": true,
+    "not_production_latency_or_historical_PERF1_resolution": true,
+    "ready_target_met": true,
+    "report_reduction_fraction": 0.95,
+    "source_unchanged": true,
+    "staff_bootstrap_target_met": true
+  },
+  "engineering_evidence_axis": "PASS with explicit XML/quiet/skip/annotation/environment/retention/transport boundaries",
+  "environment_limits": "Per-job original runner/toolchain data retained; do not infer all jobs used one Ubuntu/Python. Host target Node20/24 differs from governed build toolchain.",
+  "fresh_original_payloads": {
+    "all_artifact_API_digest_size_repo_head_B_run_and_mapped_member_CRC_hash_size_bindings": true,
+    "all_joblogs_equal_original_whole_runZIP_members": true,
+    "artifact_ZIPs": 20,
+    "complete_joblogs": 35,
+    "whole_run_ZIPs": 17
+  },
+  "global_native_Cloud_publication_activation_acceptance": false,
+  "identity": {
+    "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+    "PR": 2616,
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "governed_source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "runtime_RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e"
+  },
+  "material_findings": [],
+  "no_Actions_GET_or_test_collection_build_loader_DB_Code_app_lease_source_Rootdocs_permissions_provider_model_operations": true,
+  "no_authority_claims": "No worker activation/alwayson guarantee, native hardcap/remaining-budget proof, billing-unit qualification, provider atomicity, actual attribution/profit or monetary posting acceptance",
+  "official_checks": "42 =36SUCCESS+6originalSKIP including CodeQLaggregate",
+  "official_jobs": "41 =35SUCCESS+6originalSKIP",
+  "official_workflows": "18original =17SUCCESS+CreatorSKIP, attempt1 only",
+  "own_archive": {
+    "all_CRC_hashes_verified": true,
+    "bytes": 82430,
+    "file": "CI-REVIEW-01.zip",
+    "hashrows": 24,
+    "members": 25,
+    "sha256": "341a5ed6cce07b3c2f221c259ce4a1c608f79309db57dda0d5cf0e9306c56360"
+  },
+  "own_manifest_sha256": "d0eb9ee56c530adeff352e7f5efbc7fe9c8c13b7b38f1163b7dfff66ce040e96",
+  "own_proof_sha256": "533820d2520b80c1450cb0ef9ec5d1cd7914d4e7c13a4f06d993287f4c257232",
+  "reader_first_refusals": "Own skipped-job schema/guessed env-name assertions and small exploratory metadata reads preserved; corrected reader only. Original CI/source/commands/assertions/guards untouched, no new GET or test/build/rerun.",
+  "remaining_release_gates": [
+    "Fresh production reconciliation/native Code rehearsal as separately required",
+    "Exact user publication authorization and original lease/prepare/prepublish gates",
+    "Actual deployment completion and original verify3/postpublish tool acceptance"
+  ],
+  "required4": "SUCCESS, exact original strict contexts/app15368",
+  "reviewer_role": "Prior integration/R4 author. Independent official current-CI custody/coverage review, not new independent semantic source approval.",
+  "skips_and_retention": {
+    "Creator_workflow_original_skip": true,
+    "Google_TikTok_individual_new_case_XML_claim": false,
+    "all6skipped_jobs_no_steps_or_execution_checkout_proof": [
+      {
+        "conclusion": "skipped",
+        "empty_steps": true,
+        "execution_or_checkout_proven": false,
+        "id": 161607338484,
+        "name": "Backend settings and zero-write regressions",
+        "run": 52258727659
+      },
+      {
+        "conclusion": "skipped",
+        "empty_steps": true,
+        "execution_or_checkout_proven": false,
+        "id": 161607338766,
+        "name": "Frontend Snapchat settings tests and build",
+        "run": 52258727659
+      },
+      {
+        "conclusion": "skipped",
+        "empty_steps": true,
+        "execution_or_checkout_proven": false,
+        "id": 161609212284,
+        "name": "Emergent manual redeploy required",
+        "run": 52258727697
+      },
+      {
+        "conclusion": "skipped",
+        "empty_steps": true,
+        "execution_or_checkout_proven": false,
+        "id": 161607378145,
+        "name": "Publication backend and existing write guards",
+        "run": 52258727724
+      },
+      {
+        "conclusion": "skipped",
+        "empty_steps": true,
+        "execution_or_checkout_proven": false,
+        "id": 161607378712,
+        "name": "Publication frontend and existing media flow",
+        "run": 52258727724
+      },
+      {
+        "conclusion": "skipped",
+        "empty_steps": true,
+        "execution_or_checkout_proven": false,
+        "id": 161607084873,
+        "name": "reviewed-candidate",
+        "run": 52258727785
+      }
+    ],
+    "deselection": "Security88P1deselected",
+    "manual_deploy_original_skip": true,
+    "no_global_zero_skip_claim": true,
+    "no_old_Google60skip_contexts_transferred": true,
+    "quiet_contexts": [
+      "Security57P104SKIP",
+      "SnapchatMCP481P29SKIP",
+      "SnapchatIntegrations161P3SKIP"
+    ]
+  },
+  "specification_axis": "PASS within current official BCI and closed Host evidence contract",
+  "verdict": "QUALIFIED_PASS_CURRENT_E9D8_BCI_AND_HOST_INPUTS_ONLY"
+}

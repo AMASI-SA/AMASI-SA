@@ -1,0 +1,8 @@
+{
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "material_findings": [],
+  "native_Cloud_publication_activation_acceptance": false,
+  "report_sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
+  "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "verdict": "QUALIFIED_PASS_CURRENT_E9D8_BCI_AND_HOST_INPUTS_ONLY"
+}
