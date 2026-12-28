@@ -1,0 +1,26 @@
+{
+  "scope": "Read-only original R1 execution plan only, not executed and not source implementation",
+  "files": [
+    {
+      "path": "READ-PLAN.json",
+      "bytes": 19057,
+      "sha256": "53cf6b4339007a6b8e667d74fd3ab4d4b3a53cbd9107ea09dfc9858a07d3e092"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1372,
+      "sha256": "8a686877642d65b856896b709c6953df7d54eea9b57a7e5d5b287c4fe629076f"
+    },
+    {
+      "path": "SOURCE-REFERENCES.json",
+      "bytes": 1490,
+      "sha256": "2a40df65b33404f29c1d8e399d9c79694e95209d51126a652edb93abf3ab78ef"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 376,
+      "sha256": "c1524bf527488b6c3f04d7abeb46a96fd9bd89e4728b8a27b02d855fa092a7e4"
+    }
+  ],
+  "no_live_data_or_private_IDs": true
+}

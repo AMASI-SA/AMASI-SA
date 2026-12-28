@@ -1,0 +1,418 @@
+{
+  "task": "R1_AMS11889_BOUNDED_ORIGINAL_READ_PLAN",
+  "state": "PREPARED_NOT_RUN",
+  "based_on_closed_diagnostic_commit": "068d7839d27ff08c0e6e5e54f2827f8d977a5150",
+  "based_on_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "target_saved_SKU": "AMS11889",
+  "purpose": "Explain the absence of a known observed physical subtotal through exact native ownership/catalogue/generation/item witnesses. Do not infer zero or business stock absence.",
+  "execution_owner": "Root only after Code handback; no execution by this reviewer",
+  "no_operator_script_created": true,
+  "prerequisites": [
+    "Use the existing authenticated native owner/read context and original finance_read.authorize result. Never infer owner from email, tenant label, parent process, another SKU or historical acceptance. Keep actual identifiers private.",
+    "Record current validated runtime source/release and original guard status read-only. A source-entrypoint mismatch from the reviewed physical paths requires review before using this plan; no guard prepare/abort/publish or historical verify rerun.",
+    "Use an already authorized native DB/read handle or existing authenticated read route. Do not import server or any application startup/job module to obtain a handle; if no such context exists, stop and ask root for the native read surface.",
+    "Every native query carries exact user_id=authorized owner; derived inventory metadata/pages carry owner_id=the same owner. Use one original read-only snapshot for the bounded witness reads, no new application service or writer.",
+    "No provider/Salla calls, refresh, build_once/full inventory projection, list-wide stocktake/movements scan, write/repair, cache update, locks or configuration changes."
+  ],
+  "bounds": {
+    "overall": "Respect the existing native read deadline/row/byte admission; additional diagnostic bounds may only reduce it. A sentinel or cap hit ends the diagnostic as incomplete, never proves absence.",
+    "maxTimeMS_per_query": 500,
+    "product_match_docs_with_sentinel": 2,
+    "variant_IDs_after_array_size_prescreen": 8,
+    "matching_locations_with_sentinel": 3,
+    "accepted_matching_locations": 2,
+    "items_per_location_after_size_prescreen": 8,
+    "receipt_headers_with_sentinel": 5,
+    "accepted_receipt_headers": 4,
+    "accepted_canonical_inventory_pages": 5,
+    "canonical_page_headers_with_sentinel": 6,
+    "accepted_selected_product_pages": 2,
+    "selected_page_headers_with_sentinel": 3,
+    "max_selected_page_bytes_total": 1048576,
+    "max_other_projected_bytes_total": 262144
+  },
+  "steps": [
+    {
+      "id": "01-owner-and-product",
+      "action": "Resolve authorized owner, then exact saved parent SKU and persisted native/Salla IDs. A duplicate or missing product stops. Check native product ID uniqueness with a second exact query; never pick the first row.",
+      "queries": [
+        {
+          "collection": "mezan_products_v2",
+          "filter": {
+            "user_id": "<AUTHORIZED_OWNER>",
+            "sku": "AMS11889"
+          },
+          "projection": {
+            "_id": 0,
+            "mezan_product_id": 1,
+            "salla_product_id": 1,
+            "id": 1,
+            "sku": 1,
+            "archived": 1,
+            "deleted_at": 1,
+            "active": 1,
+            "variant_array_size": {
+              "$cond": [
+                {
+                  "$isArray": "$variants"
+                },
+                {
+                  "$size": "$variants"
+                },
+                -1
+              ]
+            },
+            "native_name_present": {
+              "$cond": [
+                {
+                  "$eq": [
+                    {
+                      "$type": "$name"
+                    },
+                    "string"
+                  ]
+                },
+                {
+                  "$gt": [
+                    {
+                      "$strLenCP": "$name"
+                    },
+                    0
+                  ]
+                },
+                null
+              ]
+            }
+          },
+          "limit": 2
+        },
+        {
+          "collection": "mezan_products_v2",
+          "filter": {
+            "user_id": "<AUTHORIZED_OWNER>",
+            "mezan_product_id": "<EXACT_NATIVE_PRODUCT_ID_FROM_FIRST_ROW>"
+          },
+          "projection": {
+            "_id": 0,
+            "mezan_product_id": 1,
+            "salla_product_id": 1,
+            "sku": 1
+          },
+          "limit": 2
+        }
+      ],
+      "stop": "Require exactly one native product and exact stored crosswalk. No aliases invented from SKU, names or provider order. native_name_present is a privacy-preserving shape flag; null means uninspected/noncanonical shape, not a claim that the original name is missing."
+    },
+    {
+      "id": "02-exact-variant",
+      "action": "Only if actual saved variants array is well typed and within8, read its IDs/SKUs for that exact owner/native product. Bind the target from an original approved selector or native item identity. If multiple variants exist without such a selector, enumerate privately and stop rather than choose a color/position.",
+      "query": {
+        "collection": "mezan_products_v2",
+        "filter": {
+          "user_id": "<AUTHORIZED_OWNER>",
+          "mezan_product_id": "<EXACT_NATIVE_PRODUCT_ID>"
+        },
+        "projection": {
+          "_id": 0,
+          "mezan_product_id": 1,
+          "salla_product_id": 1,
+          "sku": 1,
+          "variants.id": 1,
+          "variants.sku": 1
+        },
+        "limit": 2
+      },
+      "checks": [
+        "Use the original string/int/BSON-ID rules; reject bool/float/duplicate normalized IDs.",
+        "No variant inherits parent aggregate stock. A variant-less product and a missing variant are different states.",
+        "stock_option_source is read-only option-identity evidence only; no Salla refresh or stock authority follows from it. Optional color binding is a separate exact original edge check, not needed to guess a stock variant."
+      ]
+    },
+    {
+      "id": "03-ready-generation-and-canonical-pages",
+      "action": "Read one exact native inventory ready row, validate its original schema/release/freshness, then all canonical headers only if page_count<=5. Use original page_key/checksum/validate_rows helpers from the verified read path, never an ad hoc alias/hash.",
+      "queries": [
+        {
+          "collection": "operational_inventory_read_models_v1",
+          "filter": {
+            "_id": "<AUTHORIZED_OWNER>",
+            "owner_id": "<AUTHORIZED_OWNER>"
+          },
+          "projection": {
+            "schema": 1,
+            "ready": 1,
+            "update_state": 1,
+            "last_error_code": 1
+          },
+          "limit": 1
+        },
+        {
+          "collection": "operational_inventory_read_pages_v1",
+          "filter": {
+            "owner_id": "<AUTHORIZED_OWNER>",
+            "generation": "<READY_GENERATION>"
+          },
+          "projection": {
+            "index": 1,
+            "content_sha256": 1,
+            "row_count": {
+              "$cond": [
+                {
+                  "$isArray": "$rows"
+                },
+                {
+                  "$size": "$rows"
+                },
+                -1
+              ]
+            }
+          },
+          "sort": {
+            "index": 1
+          },
+          "limit": 6
+        }
+      ],
+      "checks": [
+        "Compare actual headers/counts to original ready metadata; never fix counts. Reject missing/duplicate/noncanonical IDs or headers.",
+        "Derive product/variant references only with the original alias(owner, exact native ID) helper. Keep references private.",
+        "First query only selected product page headers (limit3); if at most2, read those complete bounded rows and validate original checksums/schema/identities. Do not read selected pages by array slice or count a partial scan as complete.",
+        "Require the same generation/release at close; on change preserve both observations and stop, without combining generations."
+      ],
+      "selected_page_query": {
+        "collection": "operational_inventory_read_pages_v1",
+        "filter": {
+          "owner_id": "<AUTHORIZED_OWNER>",
+          "generation": "<READY_GENERATION>",
+          "rows.product_id_ref": "<ORIGINAL_ALIAS_OF_EXACT_NATIVE_PRODUCT_ID>"
+        },
+        "projection": {
+          "index": 1,
+          "content_sha256": 1
+        },
+        "limit": 3
+      },
+      "selected_contents": "Read complete rows only for the proven selected page IDs, in the same read snapshot and byte/deadline budget. Group by exact variant_id_ref, never aggregate or other-variant substitution."
+    },
+    {
+      "id": "04-current-native-location-item",
+      "action": "Use exact persisted native/Salla product keys only as separately labeled witness candidates; a Salla-only item is not silently repaired into the native product key. Same-element predicates prevent mixing product and variant from different occupancy items.",
+      "query": {
+        "collection": "warehouse_locations",
+        "filter": {
+          "user_id": "<AUTHORIZED_OWNER>",
+          "occupancy.items": {
+            "$elemMatch": {
+              "$or": [
+                {
+                  "mezan_product_id": {
+                    "$in": [
+                      "<EXACT_NATIVE_PRODUCT_ID>",
+                      "<EXACT_PERSISTED_SALLA_PRODUCT_ID>"
+                    ]
+                  }
+                },
+                {
+                  "product_id": {
+                    "$in": [
+                      "<EXACT_NATIVE_PRODUCT_ID>",
+                      "<EXACT_PERSISTED_SALLA_PRODUCT_ID>"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projection": {
+          "_id": 0,
+          "id": 1,
+          "warehouse_id": 1,
+          "state": 1,
+          "purpose": 1,
+          "cabinet_archive": 1,
+          "valuation_status": 1,
+          "receipt_confirmed": 1,
+          "condition": 1,
+          "quality_status": 1,
+          "inspection_status": 1,
+          "saleability_status": 1,
+          "updated_at": 1,
+          "item_count": {
+            "$cond": [
+              {
+                "$isArray": "$occupancy.items"
+              },
+              {
+                "$size": "$occupancy.items"
+              },
+              -1
+            ]
+          }
+        },
+        "limit": 3
+      },
+      "contents_projection_after_caps": {
+        "_id": 0,
+        "id": 1,
+        "warehouse_id": 1,
+        "state": 1,
+        "purpose": 1,
+        "cabinet_archive": 1,
+        "valuation_status": 1,
+        "receipt_confirmed": 1,
+        "condition": 1,
+        "quality_status": 1,
+        "inspection_status": 1,
+        "saleability_status": 1,
+        "updated_at": 1,
+        "occupancy.items.id": 1,
+        "occupancy.items.item_type": 1,
+        "occupancy.items.mezan_product_id": 1,
+        "occupancy.items.product_id": 1,
+        "occupancy.items.resource_id": 1,
+        "occupancy.items.variant_id": 1,
+        "occupancy.items.salla_variant_id": 1,
+        "occupancy.items.receipt_id": 1,
+        "occupancy.items.lot_id": 1,
+        "occupancy.items.quantity": 1,
+        "occupancy.items.configuration_key": 1,
+        "occupancy.items.preparation_state": 1,
+        "occupancy.items.source_type": 1,
+        "occupancy.items.source_id": 1,
+        "occupancy.items.source_line_id": 1,
+        "occupancy.items.valuation_status": 1,
+        "occupancy.items.receipt_confirmed": 1,
+        "occupancy.items.condition": 1,
+        "occupancy.items.quality_status": 1,
+        "occupancy.items.inspection_status": 1,
+        "occupancy.items.saleability_status": 1
+      },
+      "checks": [
+        "Accept at most2 locations and8 complete items/location after header prescreen; otherwise stop. Full bounded item sets are required for duplicate/adoption evidence; do not silently $slice them.",
+        "Compare each exact native item product and variant against the same catalogue row and original operational_inventory_projection.identity rules. Retain lot/receipt/configuration and quantity only privately.",
+        "Read only referenced warehouse ID/status with exact owner fence and limit<=3; reject duplicate/missing warehouse identities.",
+        "A parent-only/other-variant item cannot prove this selected variant. Invalid product/variant membership is a possible exclusion witness, not permission to repair it.",
+        "Projected item identity/status fields retain the complete bounded item array but exclude notes/names/images/personalized specification text. Do not pass this lossy item projection to a full eligibility/compiler check; deeper required proof is a separately bounded original read."
+      ]
+    },
+    {
+      "id": "05-original-receipt-and-batch-headers",
+      "action": "Reuse the exact original _inventory_evidence_queries query shape for the bounded locations/current lot references, all statuses including opening adoptions. Do not call the broad _load_inventory_evidence scan or create services.",
+      "query": {
+        "collection": "mezan_inventory_receipts_v2",
+        "filter": {
+          "user_id": "<AUTHORIZED_OWNER>",
+          "location_id": {
+            "$in": [
+              "<EXACT_LOCATION_IDS_MAX2>"
+            ]
+          },
+          "$or": [
+            {
+              "id": {
+                "$in": [
+                  "<EXACT_CURRENT_RECEIPT_OR_LOT_IDS>"
+                ]
+              }
+            },
+            {
+              "source_type": "opening_inventory",
+              "adopted_receipt_ids": {
+                "$in": [
+                  "<EXACT_CURRENT_RECEIPT_OR_LOT_IDS>"
+                ]
+              }
+            }
+          ]
+        },
+        "projection": {
+          "_id": 1,
+          "id": 1,
+          "location_id": 1,
+          "warehouse_id": 1,
+          "status": 1,
+          "source_type": 1,
+          "source_id": 1,
+          "source_line_id": 1,
+          "schema_version": 1,
+          "mezan_product_id": 1,
+          "product_id": 1,
+          "salla_product_id": 1,
+          "variant_id": 1,
+          "salla_variant_id": 1,
+          "configuration_key": 1,
+          "preparation_state": 1,
+          "adopted_receipt_ids": 1,
+          "valuation_status": 1,
+          "receipt_confirmed": 1,
+          "condition": 1,
+          "quality_status": 1,
+          "inspection_status": 1,
+          "saleability_status": 1,
+          "created_at": 1,
+          "updated_at": 1
+        },
+        "limit": 5
+      },
+      "checks": [
+        "Deduplicate by original Mongo _id and group by exact location+lot as the original loader does. No status filter or historical fallback.",
+        "Headers prove existence/status/identity only. Never call absent projected fields missing source evidence or run the full eligibility compiler on a lossy projection.",
+        "An original compiler may require full schema-specific receipt proof. If headers require deeper evidence, stop at that boundary and identify the narrow next original read; do not fabricate certificate/authorization/accounting fields.",
+        "Receipt blocked/held state alone retains a physical quantity in the native projection; it cannot by itself explain an absent known physical subtotal when a resolved selected row exists."
+      ]
+    },
+    {
+      "id": "06-stocktake-only-if-witness-links-it",
+      "action": "Only if the exact current receipt source_type is inventory_adjustment, follow its native source_id/source_line_id to one owner-fenced existing count and exact line. Do not create a count, list all movements, refresh_snapshot, approve or post.",
+      "collection": "mz2_inventory_stocktakes",
+      "query": {
+        "user_id": "<AUTHORIZED_OWNER>",
+        "id": "<EXACT_RECEIPT_SOURCE_ID>"
+      },
+      "limit": 2,
+      "projection_policy": "Read count header/schema/status/revision and actual line count first. Read only exact linked line identity/status after a small line-count/byte prescreen; no title, reason, audit text, attachments or unrelated lines. A truncated or incomplete original proof remains unproven.",
+      "existing_authenticated_GET": "GET /api/inventory-v2/stocktakes/{count_id} -> inventory_stocktake_service.get_count; default plan prefers bounded header/line projections because the full route may include unrelated audit/text. Do not invoke GET automatically without checking body bounds/privacy.",
+      "stop": "Duplicate count, absent line, wrong owner/product/variant/location/lot or nonposted source remains unresolved; no fallback to a similar count."
+    },
+    {
+      "id": "07-close-and-classify",
+      "action": "Recheck original generation/release and retain source snapshot time independently from current native item/receipt times. Produce only sanitized booleans, structural limits, source hashes and a reason category.",
+      "possible_results": [
+        "Exact selected snapshot rows exist: inspect original pre-gate subtotal and warnings without borrowing another row.",
+        "No exact selected snapshot rows, while native has aggregate/other-variant/unresolved identity only: exact selected physical coverage remains unproven.",
+        "No bounded matching native item: no witness found within the completed bounded query, not a declaration of zero business stock.",
+        "A matching native item is newer than the saved observation or source timing cannot be reconciled: separate current-native and saved-generation observations; do not label producer defect.",
+        "A fully bound matching native item appears absent from the saved observation: retain immutable evidence and stop for source/isolated reproduction review; current source versus prior observation alone does not prove a bug.",
+        "Any ambiguity, missing projection field needed by the original compiler, sentinel, cap, timeout, generation drift or incomplete enumeration: INCOMPLETE/UNKNOWN."
+      ]
+    }
+  ],
+  "privacy": {
+    "private_D_only": [
+      "actual owner/product/variant/warehouse/location/lot/receipt/count/line IDs",
+      "all raw quantities, costs, amounts and stock values",
+      "native document bodies and timestamps"
+    ],
+    "public_only": [
+      "plan/source hashes",
+      "structural record counts and completion flags",
+      "reason category without business data"
+    ],
+    "never_print": [
+      "PII",
+      "credentials",
+      "raw identifiers",
+      "quantities or costs"
+    ]
+  },
+  "forbidden": [
+    "DB/Code execution now",
+    "provider calls or saved-catalogue refresh",
+    "new scripts/services/queues/engines for this plan",
+    "server/startup/service imports",
+    "financial/inventory writes, repair, count correction or alias guessing",
+    "prepare/abort/lease/publish or activation"
+  ],
+  "R4_priority": "Checkpoint this plan and yield immediately when immutable R4 source arrives; shared_memory remains sole source author."
+}

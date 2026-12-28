@@ -1,0 +1,33 @@
+{
+  "closed_report": "https://github.com/AMASI-SA/AMASI-SA/blob/068d7839d27ff08c0e6e5e54f2827f8d977a5150/docs/operations/AMASI-PHYSICAL-COVERAGE-DIAGNOSTIC-D465-20261228/REPORT.json",
+  "closed_report_sha256": "f7084afd8e76288bed1b36c87542a655d8f4859e519d25c6c7f219a842dc2053",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "anchors": [
+    {
+      "path": "backend/fulfillment_v2_routes.py",
+      "function": "_inventory_evidence_queries",
+      "purpose": "Exact owner/location/current-reference and opening-adoption all-status query shape"
+    },
+    {
+      "path": "backend/inventory_stocktake_routes.py",
+      "function": "make_inventory_stocktake_router",
+      "purpose": "Existing authenticated GET detail; mutation/action routes excluded"
+    },
+    {
+      "path": "backend/inventory_stocktake_service.py",
+      "constant": "COUNTS=mz2_inventory_stocktakes",
+      "purpose": "Original count source and owner-fenced get_count"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "function": "inventory_availability",
+      "purpose": "Canonical generation/pages/exact variant and pre-gate subtotal semantics"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "purpose": "Native ready/page schema, original reference helpers and independent observation clock"
+    }
+  ],
+  "scope": "Procedural plan translated from closed source; no repeated product analysis or live reads",
+  "executed_DB_Code_or_provider": false
+}

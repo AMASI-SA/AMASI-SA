@@ -1,0 +1,9 @@
+{
+  "task": "R1_AMS11889_BOUNDED_ORIGINAL_READ_PLAN",
+  "state": "PREPARED_NOT_RUN",
+  "no_operator_script": true,
+  "DB_Code_provider_calls": 0,
+  "source_or_data_changed": false,
+  "private_business_values_in_public_plan": false,
+  "next": "Root may review/execute later at original context. Yield at this checkpoint to independent R4 frozen-source review when supplied."
+}
