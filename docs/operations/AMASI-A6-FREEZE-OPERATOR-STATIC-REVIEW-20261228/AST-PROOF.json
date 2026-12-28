@@ -1,0 +1,42 @@
+{
+  "review": "STATIC_ONLY_NO_OPERATOR_EXECUTION",
+  "program_bytes": 6858,
+  "program_sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2",
+  "approved_program_bytes": 6008,
+  "approved_program_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+  "normalized_AST_equal_to_approved": true,
+  "explicit_change_allowlist": [
+    "A6 source/tree/candidate/RG/checkout/task branch and output pins",
+    "current source CI terminal accounting + required4 + qualified source24916/38 and reviews instead of old17/661 claims",
+    "reject Python -O before gates/Git",
+    "refuse retained FREEZE-COMMANDS or frozen-B-result before gates/Git",
+    "record source249 input-only and no literal A6 local-test claim"
+  ],
+  "new_gate_AST_matches_explicit_contract": true,
+  "original_Git_wrapper_AST_unchanged": true,
+  "preflight_Git_asserts_before_helper_imports": 8,
+  "helper_import_lines": [
+    71,
+    72
+  ],
+  "Git_call_sites": 23,
+  "Git_verbs": [
+    "add",
+    "branch",
+    "commit",
+    "diff",
+    "fetch",
+    "ls-remote",
+    "push",
+    "rev-parse",
+    "show",
+    "status"
+  ],
+  "single_task_branch_only_normal_push": true,
+  "raw_copy_and_intent_only_sole_parent_contract_unchanged": true,
+  "original_stream_and_command_ledger_failures_retained": true,
+  "no_full_NTFS_loader_or_source_only_import_claim": true,
+  "Ready_gate_caveat": "Checks Root-owned closed-gate data and SHA format; not a revalidation of original CI/reviews within this operator. Root must only create READY after actual closed current-source evidence.",
+  "operator_invocations_by_reviewer": 0,
+  "originals_executed_imported_or_compiled_by_reviewer": false
+}

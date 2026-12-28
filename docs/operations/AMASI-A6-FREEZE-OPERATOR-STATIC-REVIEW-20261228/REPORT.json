@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "STATIC_REVIEW_OF_ROOT_A6_FREEZE_OPERATOR_INPUT_ONLY",
+  "verdict": "QUALIFIED_STATIC_INPUT_PASS",
+  "findings": [],
+  "program": {
+    "name": "FREEZE-B-6323-01.py",
+    "bytes": 6858,
+    "sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2",
+    "approved_predecessor_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd"
+  },
+  "pins": {
+    "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-management-attribution-release-20261228",
+    "candidate_JSON_sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+    "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+    "artifact": 18041459764,
+    "run": 52279114496,
+    "job": 161674674960
+  },
+  "checks": {
+    "AST": "Whole normalized module equals approved predecessor after exact listed pins/gates/early refusals/output qualifiers; unchanged original Git wrapper",
+    "closed_gates": "Requires exact source/base/state, required4, zero failed/unresolved, terminal success+skip total, nonzero success and five40SHA review pointers. Source24916/38 and peer36efa are qualified inputs; explicitly no literal A6 local-test claim.",
+    "early_fail_closed": "Python -O rejected by RuntimeError before assert-dependent validation or Git. Prior FREEZE-COMMANDS or ROOT-FROZEN-B-INPUTS rejected before gates/Git to prevent blind overwrite.",
+    "preflight": "Eight Git assertions bind HEAD/tree/soleparent/branch/clean, freshly fetched and separately ls-remote Main plus A6/D465 intent equality before repository helper imports.",
+    "helpers": "Only original pure client environment helpers and deterministic RG called after preflight; no full loader, build or source-only import-origin assertion.",
+    "copy": "Original JSON byte length/hash/pins checked; raw bytes copied into evidence inputs and tracked intent without JSON rewrite.",
+    "lineage": "Original diffcheck/add/commit; soleparentA6 and only intent changed, committed blob equals raw and checkout clean before normal task-branch push, then exact remote ref.",
+    "custody": "Original stdout/stderr bytes saved with hashes and command ledger before checking Git exit. First original Git failure is retained; no invented prior failure. Existing receipts block retry.",
+    "bounds": "Writes limited to dedicated release checkout intent, owned evidence and task-branch push. No Main push, merge/reset/lease/Code/flags/provider or publication action."
+  },
+  "execution": {
+    "reviewer_operator_invocations": 0,
+    "original_modules_imported_or_bytecode_compiled": false,
+    "method": "Hash/raw comparison, AST parse as data and git diff --no-index only; own metadata verification script exit0 at tool chunk7ac5c5. No tests/build/Actions/native/Code or Root mutation."
+  },
+  "qualifications": [
+    "STATIC INPUT ONLY. This does not create B, close current SourceCI, accept actual READY values, or authorize publication.",
+    "READY is Root-owned attested gate data. This program checks its fields/formats and counters; it does not independently re-query or authenticate every original CI/review receipt. Root must create it only after current-source evidence closes.",
+    "Full local NTFS canonical loader is deliberately absent; pure helper use does not imply source-only imports or native/Cloud evidence.",
+    "Successful future invocation needs its own actual command streams/lineage/remote receipts review; no execution result is inferred here.",
+    "The program was supplied by immutable byte hash under Root evidence. No changes to Root program, source A6, release worktree, index, refs or intent by reviewer."
+  ],
+  "related_closed_reviews": {
+    "composition": "20decc97096293e9e5f75fd474062fccffd6f62d",
+    "candidate_input": "bd9cb6ca4a438cd7dad3ba0e390a0aff13db43da"
+  }
+}

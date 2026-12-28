@@ -1,0 +1,31 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "scope": "STATIC_INPUT_ONLY_NOT_OPERATOR_EXECUTION",
+  "files": [
+    {
+      "path": "A6-FREEZE-STATIC-RAW-01.zip",
+      "bytes": 16921,
+      "sha256": "71ddbd857c4e28d2ac1dd231f052d502de162f8986db4a25780a0f87c50f8ac9"
+    },
+    {
+      "path": "AST-PROOF.json",
+      "bytes": 1691,
+      "sha256": "b69a0ec38eb6849d312afd4d1fc6ee0be01ff8f4f243438c54e9e7f7c4d44372"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 1367,
+      "sha256": "dfb63996d44003affddb3e1fc0d8963919cea7104b45a775394250a3e24ad7ac"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 3994,
+      "sha256": "25c8c85d53ae6c2745353c4816da1da7afed15f536b870c5b3b42e44495cdcd2"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1282,
+      "sha256": "fcb109d72f9d3ecea8d30724c99f7bd29e300ba3abc535128b5ba6677112c0b4"
+    }
+  ]
+}

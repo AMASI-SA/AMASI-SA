@@ -1,0 +1,46 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "scope": "STATIC_INPUT_ONLY_NOT_OPERATOR_EXECUTION",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 3994,
+      "sha256": "25c8c85d53ae6c2745353c4816da1da7afed15f536b870c5b3b42e44495cdcd2"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1282,
+      "sha256": "fcb109d72f9d3ecea8d30724c99f7bd29e300ba3abc535128b5ba6677112c0b4"
+    },
+    {
+      "path": "AST-PROOF.json",
+      "bytes": 1691,
+      "sha256": "b69a0ec38eb6849d312afd4d1fc6ee0be01ff8f4f243438c54e9e7f7c4d44372"
+    },
+    {
+      "path": "APPROVED-TO-A6.diff",
+      "bytes": 6277,
+      "sha256": "b82504a92fc6474b7c7e7ade0acf45182cc1907b72ee9a937bdfdfb82b287457"
+    },
+    {
+      "path": "VERIFY-STATIC-AST.py",
+      "bytes": 8432,
+      "sha256": "ae3e24968f7b4197042eb78146721e926a95d3f0b3dabda44a1b05e9d71ed12f"
+    },
+    {
+      "path": "STATIC-REVIEW-COMMANDS.json",
+      "bytes": 635,
+      "sha256": "f04040a74c1a39135c0f3b99a00614d194fb3058a763e9a05115ed0b3c245139"
+    },
+    {
+      "path": "FREEZE-B-6323-01.py",
+      "bytes": 6858,
+      "sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2"
+    },
+    {
+      "path": "APPROVED-FREEZE-B-7893-bcfd.py",
+      "bytes": 6008,
+      "sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "rows": [
+    {
+      "id": "F01",
+      "requirement": "Exact A6/JSON/RG/branch pins",
+      "result": "PASS"
+    },
+    {
+      "id": "F02",
+      "requirement": "Root closed-gate contract and qualified source249 inputs",
+      "result": "PASS_STATIC_ONLY"
+    },
+    {
+      "id": "F03",
+      "requirement": "Reject -O and retained freeze receipts before Git",
+      "result": "PASS"
+    },
+    {
+      "id": "F04",
+      "requirement": "Fresh Main and checkout lineage before helper imports",
+      "result": "PASS"
+    },
+    {
+      "id": "F05",
+      "requirement": "Pure helpers/raw intent-only copy/soleparent and clean",
+      "result": "PASS_STATIC_ONLY"
+    },
+    {
+      "id": "F06",
+      "requirement": "Task-branch-only normal push and exact ref",
+      "result": "PASS_STATIC_ONLY"
+    },
+    {
+      "id": "F07",
+      "requirement": "Original stream/command failure custody",
+      "result": "PASS_STATIC_ONLY"
+    },
+    {
+      "id": "F08",
+      "requirement": "No full loader/Code/lease/flags/pub or current runtime claim",
+      "result": "PASS"
+    },
+    {
+      "id": "F09",
+      "requirement": "Actual READY or operator execution receipts",
+      "result": "NOT_RUN_OR_ACCEPTED"
+    }
+  ]
+}
