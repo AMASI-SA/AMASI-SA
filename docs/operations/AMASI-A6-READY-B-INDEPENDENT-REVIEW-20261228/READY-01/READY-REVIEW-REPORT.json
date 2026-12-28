@@ -1,0 +1,94 @@
+{
+  "actual_READY": {
+    "bytes": 2919,
+    "file": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A6-D511\\READY-TO-FREEZE-B.json",
+    "sha256": "0594b4143c7a060cf112b79d817d3018908798f5d51b0a9ebdce42c0a4171335"
+  },
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "candidate": {
+    "artifact": 18041459764,
+    "bytes": 1792040,
+    "full_candidate_review_not_repeated": true,
+    "runtime_identity": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+    "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+    "source_base_identity_fields_match": true
+  },
+  "closed_independent_peer_inputs": [
+    {
+      "commit": "bd9cb6ca4a438cd7dad3ba0e390a0aff13db43da",
+      "handoff_sha256": "c090af3e9b688cb824bb652dc91753ada03ddcbc61235622c9900c2c097f2c06",
+      "readback_receipt_sha256": "f613c7922e055cafa4233a7004cef273bf57f2fec5f5706cb105854a964282ea",
+      "report_file": "D:\\CodexTaskEvidence\\AMASI\\CANDIDATE_A6_INPUT_REVIEW_20261228\\metadata_capture_ff\\CHECKPOINT\\REPORT.json",
+      "report_sha256": "7af460fdb0737edefea94ebebba3553a5bcb376c70020a2a29f9853b2c2f2619",
+      "role": "candidate",
+      "scope_kept_separate": true,
+      "verdict": "QUALIFIED_INPUT_PASS"
+    },
+    {
+      "commit": "20decc97096293e9e5f75fd474062fccffd6f62d",
+      "handoff_sha256": "4cb098cfb72e8f5728231c043405cc898402dbfb0a2ceafb74cb5c0d12b49b86",
+      "readback_receipt_sha256": "a571ffbb56afa63f75bfbee1a9056c7716833a0bcb23cd7d86632481c19a3fb6",
+      "report_file": "D:\\CodexTaskEvidence\\AMASI\\A6_COMPOSITION_MECHANICAL_REVIEW_20261228\\metadata_capture_ff\\CHECKPOINT\\REPORT.json",
+      "report_sha256": "fc4d201b8607d2e0b7b6b8ee7199814859119ec1fe2a9de1f83e380b8bf5268a",
+      "role": "composition",
+      "scope_kept_separate": true,
+      "verdict": "QUALIFIED_MECHANICAL_A6_TRANSFER_AND_CUSTODY_PASS"
+    },
+    {
+      "commit": "9ed6045eb496c21450500441781bf552ffeab2a1",
+      "handoff_sha256": "e00ac9a8fe2012d7123c3cea4776bc0df36a286264a85fd0cc660b307f2919d0",
+      "readback_receipt_sha256": "4e14197a6b0cf8e384309fd7319b49ed4b82ba3f079a2bb388174654d6af89d3",
+      "report_file": "D:\\CodexTaskEvidence\\AMASI\\A6_FREEZE_OPERATOR_STATIC_REVIEW_20261228\\metadata_capture_ff\\CHECKPOINT\\REPORT.json",
+      "report_sha256": "25c8c85d53ae6c2745353c4816da1da7afed15f536b870c5b3b42e44495cdcd2",
+      "role": "program",
+      "scope_kept_separate": true,
+      "verdict": "QUALIFIED_STATIC_INPUT_PASS"
+    }
+  ],
+  "current_source_CI": {
+    "actual18SUCCESS_attempt1_required4SUCCESS": true,
+    "original_packet_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
+    "peer": "b5f237a530d60c78dead9f263a40b4079763ccd7",
+    "peer_report_sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6",
+    "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+    "remote31files24parts_is_original_collector_receipt_validated_not_reacquired_here": true,
+    "remote_receipt_sha256": "3c02c3f111cfa709cad7e536f0cebbaf2aa9825dac20e9c68dfdf7ba867c7e3b"
+  },
+  "gates_still_to_be_actually_satisfied": [
+    "Root invocation must genuinely pass same program's fresh checkout/HEAD/tree/parent/branch/clean/Git-origin/base/helper/candidate checks",
+    "Actual output command streams, actual B soleparent/intent-only/complete source preservation/raw bytes need independent structural review",
+    "Exact B Host/globalBCI/native/owner/release/publication/activation gates remain separate"
+  ],
+  "material_findings": [],
+  "no_program_helper_tests_loader_build_Actions_GET_Code_source_Rootdocs_flags_or_lease_execution_or_change": true,
+  "no_source_only_import_or_Windows_canonical_loader_claim": true,
+  "owner_publication_authorization": "NOT_REQUESTED",
+  "program": {
+    "bytes": 6858,
+    "file": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A6-D511\\FREEZE-B-6323-01.py",
+    "no_existing_freeze_attempt_receipts_at_review": true,
+    "not_executed_by_reviewer": true,
+    "sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2",
+    "static_review": "9ed6045eb496c21450500441781bf552ffeab2a1"
+  },
+  "recorded_utc": "2026-12-28T12:01:11.263100+00:00",
+  "retained_qualifications": [
+    "Current CI job/check SKIPs, quiet skips/deselection,37warnings and CodeQL transition retained; no global zero-skip claim.",
+    "Source249 GREEN16/COMPAT38 are qualified input executions, not54unique or current-A6 local tests.",
+    "Original reporter RISK prose typo retained; wording addendum2fe6d6def0e4836063c697f69f9523ed6b7db5900967d0d932af9b5377e9ebf7 corrects481P29SKIP and57P104SKIP.",
+    "Original partial log and Contents-CANCEL transport failures retained and recovered from same immutable originals without rerun/reGET/repush.",
+    "Original source peer froze before upstream transport closure; receipt3c02 closes remote custody later without rewriting that peer."
+  ],
+  "scope": "Review of actual Root READY attestation and its immutable references only; no new publication approval",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source249": {
+    "COMPAT": 38,
+    "GREEN": 16,
+    "neither54unique_nor_current_A6_local_execution": true,
+    "originals": "0569fe134ef7d6a37047df97a405d92b169d4961",
+    "peer": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+    "qualified_input_only": true
+  },
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "verdict": "QUALIFIED_READY_ATTESTATION_CONSISTENT_WITH_CLOSED_INPUTS_NO_MATERIAL_BLOCKER_TO_ROOT_WIP_FREEZE"
+}

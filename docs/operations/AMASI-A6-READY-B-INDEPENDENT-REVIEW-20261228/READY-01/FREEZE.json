@@ -1,0 +1,9 @@
+{
+  "phase": "Actual READY attestation reviewed before Root invocation; no actual B facts or approval",
+  "report_sha256": "c5d5890b9fa67542442e895d4691e5ba23b20859a1dab0d726061befeae3f6f3",
+  "manifest_sha256": "8406767a64749257a62d8acf181359289de27d6992d3a95d04e9a8de1d8903b6",
+  "archive_bytes": 13092,
+  "archive_sha256": "9886f551366452e8d1610ed2e6836a9936f30e38d51a5bceac59f6f23b70c5ea",
+  "archive_members": 7,
+  "hash_rows": 6
+}
