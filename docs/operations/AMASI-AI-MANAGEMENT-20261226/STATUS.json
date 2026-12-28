@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT982_MAIN_BUILD_PEER_CLOSED_READY_ORIGINAL_PREPARE_NOT_PUBLISHED",
+  "status": "ONE_AUTHORIZED_PUBLICATION_STARTED_OFFICIAL_COMPLETION_NOT_YET_OBSERVED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status.",
+  "next_safe_action": "Monitor the one running publication. Do not click publish again or clear the lease. After newer explicit Deployment Succeeded, run original verify --url https://mezansalla.com once (its internal3 consecutive probes) and confirm statusinactive, retaining all raw streams and exact prepared identity.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "85f24e80e0ef1a3c5f3af3a38d17bcc616983583",
+  "last_remote_checkpoint": "15d06e1c78aead617c760e31d4beaa289d12c448",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT982_ACTUAL_MAIN_BUILD_ONCE_BOTH_BOUNDED_PEERS_CLOSED_READY_ORIGINAL_PREPARE",
+  "current_checkpoint": "CURRENT982_ONE_PUBLICATION_STARTED_ROOT_OWNED_PREPARED_IDENTITY_RECORDED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T21:29:59.190535+00:00",
+  "last_updated_utc": "2026-12-28T21:38:04.505687+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Current982 original main update/build passed once; current generated/package map and actual execution peer reviews closed with qualifications. No lease/publish yet. Next original prepare/prepublish plus authorized publication and official runtime proof. Old984 failure and both unexecuted recoveries retained/held.",
+    "Current982 main build/current package and execution reviews closed; original prepare1 and prepublish2 passed. One final Publish changes click yielded Publishing/Deployment Started. Root owns exact preparedD/RG. New explicit Deployment Succeeded and original verify/internal3 then inactive not yet observed. Never republish or clear the lease while this publication runs.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "85f24e80e0ef1a3c5f3af3a38d17bcc616983583",
-  "checkpoint_recorded_utc": "2026-12-28T21:29:59.190535+00:00",
+  "checkpoint_parent_sha": "15d06e1c78aead617c760e31d4beaa289d12c448",
+  "checkpoint_recorded_utc": "2026-12-28T21:38:04.505687+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -7152,8 +7152,8 @@
     "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
   },
   "current_release_982": {
-    "state": "CURRENT982_MAIN_BUILD_PEER_CLOSED_READY_ORIGINAL_PREPARE_NOT_PUBLISHED",
-    "recorded_utc": "2026-12-28T21:29:59.190535+00:00",
+    "state": "ONE_AUTHORIZED_PUBLICATION_STARTED_OFFICIAL_COMPLETION_NOT_YET_OBSERVED",
+    "recorded_utc": "2026-12-28T21:38:04.505687+00:00",
     "pins": {
       "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
       "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
@@ -7239,9 +7239,14 @@
       "recovery_state": "HELD_PRODUCTION_ORIGIN_ADVANCED_DO_NOT_EXECUTE"
     },
     "current_driver_execution": 1,
-    "lease_prepare_prepub_publish_verify": 0,
+    "lease_prepare_prepub_publish_verify": {
+      "prepare": 1,
+      "prepublish": 2,
+      "publish_final_click": 1,
+      "verify": 0
+    },
     "live_current_release_acceptance": false,
-    "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status.",
+    "next_safe_action": "Monitor the one running publication. Do not click publish again or clear the lease. After newer explicit Deployment Succeeded, run original verify --url https://mezansalla.com once (its internal3 consecutive probes) and confirm statusinactive, retaining all raw streams and exact prepared identity.",
     "excluded": [
       "PR2627 stock-PDF source",
       "PR2624 Qoyod WIP",
@@ -7352,6 +7357,51 @@
       "Cloud_Build_or_platform_snapshot_observed": false,
       "lease_prepare_prepub_publish_verify": 0,
       "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status."
+    },
+    "publication": {
+      "state": "ONE_AUTHORIZED_PUBLICATION_STARTED_OFFICIAL_COMPLETION_NOT_YET_OBSERVED",
+      "recorded_utc": "2026-12-28T21:38:04.505687+00:00",
+      "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+      "prepared_at": "2026-12-28T21:32:14.860168+00:00",
+      "protocol_version": 5,
+      "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "source_A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+      "source_base_J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+      "original_prepare": {
+        "invocations": 1,
+        "exit": 0,
+        "stdout_sha256": "66b70b024a9838e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
+        "qualification": "Summary transcribed from actual Code original output; raw remains in Code until final custody export."
+      },
+      "original_prepublish": {
+        "invocations": 2,
+        "both_exit0": true,
+        "second_started_utc": "2026-12-28T21:36:01.237600+00:00",
+        "second_finished_utc": "2026-12-28T21:36:06.023846+00:00",
+        "each_stdout_bytes": 333,
+        "each_stdout_sha256": "bef5b2df66d5d0196ae8a2dbf11746f08fe1e2380f14251281fb03d963cb6371",
+        "each_stderr_bytes": 0,
+        "second_immediately_before_final_Publish_changes": true
+      },
+      "UI": {
+        "destination": "https://mezansalla.com",
+        "baseline_publish_number": 100,
+        "baseline_short_platform_id": "83738de",
+        "Republish_confirmation_opened": 1,
+        "final_Publish_changes_clicked": 1,
+        "observed_after_click": [
+          "Publishing...",
+          "Deployment Started Dec 29, 12:36 AM"
+        ],
+        "observed_local_timezone": "Asia/Riyadh",
+        "new_literal_Deployment_Succeeded_observed": false,
+        "platform_publish_number_not_completion_proof": true,
+        "authority": "Direct human current publication authority verified before attempt"
+      },
+      "original_verify_invocations": 0,
+      "business_writes_or_worker_memory_ad_activation": 0,
+      "next_safe_action": "Monitor the one running publication. Do not click publish again or clear the lease. After newer explicit Deployment Succeeded, run original verify --url https://mezansalla.com once (its internal3 consecutive probes) and confirm statusinactive, retaining all raw streams and exact prepared identity."
     }
   }
 }
