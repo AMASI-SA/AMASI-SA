@@ -1,0 +1,7 @@
+{
+  "blocked_network_connects": 0,
+  "stdlib_loopback_IPC_connects": 1,
+  "env_file_opens": 0,
+  "DB_accesses": 0,
+  "auth_calls": 0
+}

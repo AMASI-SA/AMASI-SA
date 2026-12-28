@@ -1,0 +1,29 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "command": [
+    "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+    "-B",
+    "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_SCHEMA_REGISTRY_D465_20261228\\metadata_capture_ff\\GETTER.py"
+  ],
+  "cwd": "D:\\CodexTaskEvidence\\AMASI\\EXECUTIVE_SCHEMA_REGISTRY_D465_20261228\\metadata_capture_ff",
+  "child_env_key_names": [
+    "APPDATA",
+    "COMSPEC",
+    "LOCALAPPDATA",
+    "MEZAN_MCP_FINANCE_READ_ENABLED",
+    "PATH",
+    "PATHEXT",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONIOENCODING",
+    "PYTHONPATH",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "production_env_loaded": false,
+  "source_edited_or_built": false,
+  "schema_injected": false,
+  "getter_sha256": "9fcabbadd94eef7a9e7afc3bba1f59d1e09df70545404476dae9ef75482b3e0e"
+}

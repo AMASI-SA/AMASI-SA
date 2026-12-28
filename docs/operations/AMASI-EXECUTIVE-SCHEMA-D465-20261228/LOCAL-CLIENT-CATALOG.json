@@ -1,0 +1,19 @@
+{
+  "tool_name": "mcp__codex_apps__mezan_mezan_ai_executive_dashboard",
+  "source": "Local enabled-tool metadata ALL_TOOLS; not a live MCP response",
+  "first_description_paragraph": "Start here for a compact native financial, advertising, stock and team-status summary. Follow detailed tool links and coverage gaps. Unknown net profit/forecast/cash capacity never authorizes expansion or an experiment. This tool is part of plugin `ميزان — Mezan`.",
+  "declaration": "\n```ts\ndeclare const tools: { mcp__codex_apps__mezan_mezan_ai_executive_dashboard(args: { compare_previous?: boolean; comparison_from_date?: string; comparison_to_date?: string; from_date?: string; limit?: number; offset?: number; period?: \"daily\" | \"yesterday\" | \"weekly\" | \"monthly\" | \"yearly\" | \"custom\"; to_date?: string; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+  "declared_argument_names": [
+    "compare_previous",
+    "comparison_from_date",
+    "comparison_to_date",
+    "from_date",
+    "limit",
+    "offset",
+    "period",
+    "to_date"
+  ],
+  "view_argument_declared": false,
+  "new_optional_view_description_present": false,
+  "network_or_MCP_call_performed": false
+}

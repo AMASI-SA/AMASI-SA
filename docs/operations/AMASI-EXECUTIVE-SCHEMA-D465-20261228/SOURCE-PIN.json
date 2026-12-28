@@ -1,0 +1,46 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "files": [
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "bytes": 25401,
+      "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "bytes": 21390,
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "bytes": 22828,
+      "sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c"
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "bytes": 25970,
+      "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4"
+    },
+    {
+      "path": "backend/mezan_mcp/__init__.py",
+      "bytes": 132,
+      "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_gateway.py",
+      "bytes": 35079,
+      "sha256": "4e0cd132f5f465c5b98c0f33638865886d6979476e2fa9161fe0e4672b866a3b"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "bytes": 34650,
+      "sha256": "79943d66ceb61e930b9115dcd1302670dde9b57d3c55e1e0610fba898bceb87d"
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "bytes": 20633,
+      "sha256": "8c678ad605c0dac405a75f48db92cc29938c1d8e529a188f216c49606d00a6a1"
+    }
+  ],
+  "source_edited_imported_or_executed": false
+}

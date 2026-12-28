@@ -1,0 +1,85 @@
+{
+  "scope": "COMPACT_D465_ORIGINAL_GETTER_AND_SOURCE_CLIENT_COMPARISON_ONLY",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_edits_live_MCP_DB_network_or_build": false,
+  "files": [
+    {
+      "path": "REPORT.json",
+      "original_local_path": "REPORT.json",
+      "bytes": 6691,
+      "sha256": "397060f7f14bfef11239bfbfe5afe941243701c0ea52115220869a6988f6a511"
+    },
+    {
+      "path": "REPORT.md",
+      "original_local_path": "REPORT.md",
+      "bytes": 2118,
+      "sha256": "ce9ba258abd8a9ac0ecf2132f8a61f5270431e34d6663bab23f049c7e831a011"
+    },
+    {
+      "path": "SOURCE-PIN.json",
+      "original_local_path": "SOURCE-PIN.json",
+      "bytes": 1497,
+      "sha256": "1216f39e58bd2512e2b88ac0060ebefb947c7d3ec5a5afa7c597460966deb631"
+    },
+    {
+      "path": "LOCAL-CLIENT-CATALOG.json",
+      "original_local_path": "LOCAL-CLIENT-CATALOG.json",
+      "bytes": 1198,
+      "sha256": "5360c84eb28444e4a8563ddf4b1c56a72328123b7d7547c19c2b7f95e0abdd6e"
+    },
+    {
+      "path": "GETTER.py",
+      "original_local_path": "GETTER.py",
+      "bytes": 4545,
+      "sha256": "9fcabbadd94eef7a9e7afc3bba1f59d1e09df70545404476dae9ef75482b3e0e"
+    },
+    {
+      "path": "GETTER-START.json",
+      "original_local_path": "GETTER-START.json",
+      "bytes": 869,
+      "sha256": "bd59f84d1160588e8d54ae47560d7dff4a0d8fb6ff5aebe0ceacce43667619ca"
+    },
+    {
+      "path": "GETTER-EXIT.json",
+      "original_local_path": "GETTER-EXIT.json",
+      "bytes": 147,
+      "sha256": "b22ae9f4f7ce7c92b261220d86f481ca71e4a01e146f333a8d116ab9230e7e64"
+    },
+    {
+      "path": "GETTER-OUTPUT.json",
+      "original_local_path": "GETTER-01/RESULT.json",
+      "bytes": 10447,
+      "sha256": "6f1bdb76d018e14015b4ad14c2bf8ab7254f42f12f3c3417f49cba1db0d15621"
+    },
+    {
+      "path": "TOOLS-LIST-RESPONSE.json",
+      "original_local_path": "GETTER-01/TOOLS-LIST-RESPONSE.json",
+      "bytes": 28593,
+      "sha256": "1be2dad2d2f18b03392a0250c902e7d0d66bff7efbded41bd6e810397d54320b"
+    },
+    {
+      "path": "INITIALIZE-RESPONSE.json",
+      "original_local_path": "GETTER-01/INITIALIZE-RESPONSE.json",
+      "bytes": 1480,
+      "sha256": "cc46719290340575b135986abdaaeab3fe3c4525c19e76322a0e0edf6c53f0cf"
+    },
+    {
+      "path": "SAFETY.json",
+      "original_local_path": "GETTER-01/SAFETY.json",
+      "bytes": 135,
+      "sha256": "1d555e522e114d412e2f5b24daba719e2d54fb2654d2e870ea04543d40df49f9"
+    },
+    {
+      "path": "GETTER-stdout.txt",
+      "original_local_path": "GETTER-stdout.txt",
+      "bytes": 497,
+      "sha256": "2e9d4eab06a56acc1d4539211999a4989d57b06046f57d484874a425a846afa0"
+    },
+    {
+      "path": "GETTER-stderr.txt",
+      "original_local_path": "GETTER-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

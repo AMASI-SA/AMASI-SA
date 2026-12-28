@@ -1,0 +1,141 @@
+{
+  "task": "EXECUTIVE_SCHEMA_REGISTRY_D465_20261228",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "verdict": "SOURCE_REGISTRY_AND_ORIGINAL_PUBLIC_ROUTER_RETAIN_VIEW;CLIENT_CATALOG_OBSERVED_OLDER;LIVE_LAYER_CAUSE_NOT_PROVEN",
+  "finding": "No source composition omission/override was found. Original D465 descriptors, final combined registry and public JSON-RPC tools/list response all contain the same executive view enum and9 properties. The local client tool declaration has8 properties and lacks both view and the new optional-view description sentence.",
+  "trace": [
+    {
+      "path": "backend/server.py",
+      "lines": "133,3725",
+      "role": "Imports the exported MCP router and mounts app.include_router(make_mezan_mcp_router(db))."
+    },
+    {
+      "path": "backend/mezan_mcp/__init__.py",
+      "lines": "3",
+      "role": "Re-exports the gateway factory unchanged."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "lines": "24-26,62-77",
+      "role": "Finance feature gate exposes the whole tool. Executive spec unconditionally includes view enum full|financial_and_team, default full."
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "lines": "44-76,200-201",
+      "role": "Factory copies properties verbatim; combined registry concatenates descriptor lists. No schema sanitization/dedup override/caching is applied here."
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "lines": "145-149,295,357-358",
+      "role": "The public POST /api/ai/mcp tools/list branch serializes tool_descriptors() directly via JSONResponse, before authentication at362-366."
+    }
+  ],
+  "getter": {
+    "exit": 0,
+    "original_route": "POST /api/ai/mcp",
+    "RPC_method": "tools/list",
+    "tool_count": 26,
+    "executive_count": 1,
+    "properties": [
+      "compare_previous",
+      "comparison_from_date",
+      "comparison_to_date",
+      "from_date",
+      "limit",
+      "offset",
+      "period",
+      "to_date",
+      "view"
+    ],
+    "view": {
+      "type": "string",
+      "enum": [
+        "full",
+        "financial_and_team"
+      ],
+      "default": "full"
+    },
+    "direct_composed_public_descriptor_equal": true,
+    "finance_featuregate": "Child fixture only enables MEZAN_MCP_FINANCE_READ_ENABLED to inspect the reported-visible tool. No production/system flags changed.",
+    "network_DB_auth_env": {
+      "blocked_network_connects": 0,
+      "stdlib_loopback_IPC_connects": 1,
+      "env_file_opens": 0,
+      "DB_accesses": 0,
+      "auth_calls": 0
+    },
+    "loaded_repo_modules_verified_against_D465": 20,
+    "schema_or_factory_injected_or_monkeypatched": false,
+    "server_not_started": true
+  },
+  "client_catalog": {
+    "tool_name": "mcp__codex_apps__mezan_mezan_ai_executive_dashboard",
+    "source": "Local enabled-tool metadata ALL_TOOLS; not a live MCP response",
+    "first_description_paragraph": "Start here for a compact native financial, advertising, stock and team-status summary. Follow detailed tool links and coverage gaps. Unknown net profit/forecast/cash capacity never authorizes expansion or an experiment. This tool is part of plugin `ميزان — Mezan`.",
+    "declaration": "\n```ts\ndeclare const tools: { mcp__codex_apps__mezan_mezan_ai_executive_dashboard(args: { compare_previous?: boolean; comparison_from_date?: string; comparison_to_date?: string; from_date?: string; limit?: number; offset?: number; period?: \"daily\" | \"yesterday\" | \"weekly\" | \"monthly\" | \"yearly\" | \"custom\"; to_date?: string; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "declared_argument_names": [
+      "compare_previous",
+      "comparison_from_date",
+      "comparison_to_date",
+      "from_date",
+      "limit",
+      "offset",
+      "period",
+      "to_date"
+    ],
+    "view_argument_declared": false,
+    "new_optional_view_description_present": false,
+    "network_or_MCP_call_performed": false
+  },
+  "cache_observations": {
+    "initialize": {
+      "name": "Mezan MCP Gateway",
+      "version": "0.1.0"
+    },
+    "tools_capabilities": {
+      "listChanged": false
+    },
+    "response_cache_control": "no-store",
+    "meaning": "These source metadata signals do not prove a particular client cache mechanism. HTTP no-store does not establish a refresh of an application tool catalog."
+  },
+  "limits": [
+    "This is an isolated original-router result, not a live response from Production MCP or ChatGPT connection. No live MCP/DB/provider call or build was performed.",
+    "No whole production server startup/middleware/import-state attestation was performed; its mount is inspected statically.",
+    "Observed client metadata is older than the D465 source output. Client catalog/cache/conversion or a stale/different serving runtime/route remain possible; source-only evidence cannot uniquely assign the live cause.",
+    "Other feature flags were left at defaults in the fixture. Executive visibility depends only on the finance gate and the source defines its name once.",
+    "No schema was injected into the client, no unsupported live view argument was sent and no source/release/guard/lease/configuration was changed."
+  ],
+  "anchors": [
+    {
+      "path": "backend/server.py",
+      "git_blob": "bcad4f50c7dfea5399e68e12a7687b48dc10b157",
+      "bytes": 213606,
+      "sha256": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+    },
+    {
+      "path": "backend/mezan_mcp/__init__.py",
+      "git_blob": "ac2123a17be32c851c39463909214471d909c817",
+      "bytes": 132,
+      "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b"
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "git_blob": "2274c031a67732c27ebb351992201bec6bb5e795",
+      "bytes": 25401,
+      "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "git_blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+      "bytes": 21390,
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90"
+    }
+  ],
+  "evidence": {
+    "getter_result_sha256": "6f1bdb76d018e14015b4ad14c2bf8ab7254f42f12f3c3417f49cba1db0d15621",
+    "public_tools_list_response_sha256": "1be2dad2d2f18b03392a0250c902e7d0d66bff7efbded41bd6e810397d54320b",
+    "initialize_response_sha256": "cc46719290340575b135986abdaaeab3fe3c4525c19e76322a0e0edf6c53f0cf"
+  },
+  "next": "Parent can compare the actual serving public-list/catalog layer separately if authorized; this inspection justifies no source registry patch and no schema injection."
+}
