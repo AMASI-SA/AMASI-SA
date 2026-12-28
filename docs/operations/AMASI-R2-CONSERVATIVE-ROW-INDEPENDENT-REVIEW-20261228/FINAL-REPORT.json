@@ -1,0 +1,259 @@
+{
+  "PR_state_at_capture": {
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "draft": true,
+    "head": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "state": "open"
+  },
+  "author": {
+    "RED_same17IDs": "11F+6P ->17P",
+    "actual_attribution": "Precommit baselineD465 with pinned dirtyLF equal later03e; distinct from reviewer literal03e and Linux originalCI",
+    "adjacent": "30P16nativeSKIP;marketing lazy not imported",
+    "final_handoff_commit": "f7fd6965cd2d409e20032926cd1f84b7fd0189b9",
+    "full": "55P3nativeSKIP",
+    "packet_commit": "a794fd32608b418bb09ccdaf3f1617de314bf803",
+    "raw57rows58members_verified": true
+  },
+  "conditional_skipped_jobs": [
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863678/job/161473596018",
+      "id": 161473596018,
+      "name": "Publication frontend and existing media flow",
+      "run_id": 52216863678,
+      "workflow": "Snapchat Direct Active Publication"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863678/job/161473596096",
+      "id": 161473596096,
+      "name": "Publication backend and existing write guards",
+      "run_id": 52216863678,
+      "workflow": "Snapchat Direct Active Publication"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863692/job/161473572842",
+      "id": 161473572842,
+      "name": "Frontend Snapchat settings tests and build",
+      "run_id": 52216863692,
+      "workflow": "Snapchat Settings Management V2"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863692/job/161473573271",
+      "id": 161473573271,
+      "name": "Backend settings and zero-write regressions",
+      "run_id": 52216863692,
+      "workflow": "Snapchat Settings Management V2"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216864060/job/161474177805",
+      "id": 161474177805,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "run_id": 52216864060,
+      "workflow": "Mezan Release Readiness"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216864060/job/161474178457",
+      "id": 161474178457,
+      "name": "Emergent manual redeploy required",
+      "run_id": 52216864060,
+      "workflow": "Mezan Release Readiness"
+    }
+  ],
+  "created_utc": "2026-12-28T03:45:54.401622+00:00",
+  "engineering_quality_verdict": "Qualified PASS: minimal single-function runtime delta, unchanged owner/read/query/scaling gates and old AST, fresh independent local controls and original exact-source Linux CI. Not broad release/native-live acceptance.",
+  "local": {
+    "actual_literal_HEAD": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "dotenv_DNS_external_attempts": 0,
+    "errors_failures": [
+      0,
+      0
+    ],
+    "native_skipped": 3,
+    "original_R2_17_subset_of55": true,
+    "original_marketing_passes": 55,
+    "passed": 63,
+    "project_imports_Git_bound": 220,
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "reviewer_probes": 8,
+    "stdlib_IPC": 66
+  },
+  "material_findings": [],
+  "matrix": [
+    {
+      "evidence": "17 original source cases +6 reviewer costed/uncosted unresolved quality cases; saved provider and known subtotal assertions",
+      "requirement": "Preserve assigned known facts; withhold final campaign P&L when attribution incomplete",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Original4 controls and2 empty-unknown cases; reviewer exact complete filtered baseline payload +70fixed financial oracle",
+      "requirement": "Keep true empty/pending/matched/filter controls and no unknown zero fill",
+      "result": "PASS"
+    },
+    {
+      "evidence": "7691 outside paths exact; module AST/await/order-loop unchanged; caller blobs exact; current31owner-route CI cases and gateway jobs",
+      "requirement": "Preserve owner/scope/dedup/query/cost and native read bounds",
+      "result": "PASS_BOUNDED"
+    },
+    {
+      "evidence": "Top complete AST and scale helper whole blob unchanged; reviewer positive ready-stock/budget control then attribution-only scale denial",
+      "requirement": "Keep top.complete and separate inventory/budget scale gates",
+      "result": "PASS_PRESERVATION_NOT_NEW_AUTHORITY"
+    },
+    {
+      "evidence": "All exact-head attempt1 terminal metadata; literal03e AMASI and3gateway actual9835 merge/treef097; original XML current source",
+      "requirement": "First original Linux CI and source identity",
+      "result": "PASS_WITH_EXPLICIT_CONDITIONAL_SKIPS"
+    },
+    {
+      "evidence": "Author precommit dirty rawLF->Git03e binding and same17RED/GREEN IDs; reviewer literal03e source before/after,220import Git blobs,63P3localnativeSkip",
+      "requirement": "Author and reviewer execution provenance",
+      "result": "PASS_WITH_CONTEXT_SEPARATION"
+    }
+  ],
+  "next_safe_action": "Root may assess this separate R2 Draft source checkpoint. Any later integration/release must use current Production and its own exact A/B/original gates and separately concrete owner publication authorization.",
+  "original_CI": {
+    "AMASI_actual_Python": "3.12.16",
+    "AMASI_actual_checkout": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "XML_files": 4,
+    "XML_passed_observations": 1480,
+    "adjacent_module": 46,
+    "attempts": 1,
+    "counts": {
+      "checks": {
+        "skipped": 6,
+        "success": 25
+      },
+      "jobs": {
+        "skipped": 6,
+        "success": 24
+      },
+      "workflows": {
+        "success": 12
+      }
+    },
+    "gateway_actual_checkout": "9835eb7a6baa055cae86bdb230ac0db26e771ee4",
+    "gateway_merge_tree_equals_source": true,
+    "local3nativeSkip_same3pass_in_originalCI": [
+      "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+      "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+      "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows"
+    ],
+    "marketing_module": 58,
+    "new_R2_17_subset_of58": true,
+    "owner_routes": 31,
+    "required4": "SUCCESS",
+    "targeted_artifact_ZIPs": 1,
+    "targeted_logs": 4
+  },
+  "pr": 2609,
+  "qualifications": [
+    "Source Draft only; no merge, B/intent, publication, authority/activation or live financial/campaign-profit proof.",
+    "Attribution completeness conservatively uses all existing unresolved counters. Known attributed facts and separately named provider/known native subtotals remain; no redistribution or rates invented. Other fully attributed campaigns filtered out remain known controls.",
+    "The preserved scale helper already required top.complete. Reviewer scale control proves preservation; the new patch primarily prevents misleading per-row P&L/complete/eligibility/ratios.",
+    "Local63P includes reviewer8 and original55; source17 is subset55. CI source17 is subset58 and marketing58/adjacent46/owner31 are subsets of first AMASI XML.The recorded XML total is test observations within the retained AMASI attempt, not a count of unique tests across all workflows.",
+    "Local3nativeSkip and author19nativeSkip remain locally unexecuted; Linux original proof is a separate context and is not retroactively relabeled localPASS.",
+    "Raw acquisition limited to4targeted jobs/1artifactZIP/4XML; other workflow jobs have terminal metadata only, not complete raw or actual checkout proof. Conditional jobs/check skips remain explicit.",
+    "Reviewer previously authored unchanged Snap window code outside this new R2 diff; this independent review does not re-review that old implementation as independent authorship.",
+    "Read-only PowerShell tree-expression error and guessed nonexistent caller404 are preserved as review acquisition qualifications, not product/CI failures. No source repair or CI rerun followed.",
+    "ActualMCP transport owner/read fences were inspected and original owner/gateway CI evidence retained; reviewer local tests are synthetic reducer/scale tests, no native Mongo/public/provider/MCP/Code/liveDB calls."
+  ],
+  "reviewer_source_or_production_changed": false,
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+  "source_composition": {
+    "changed_paths": [
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    ],
+    "intent_delta": false,
+    "outside_two_unchanged": 7691,
+    "total_records": 7693
+  },
+  "specification_verdict": "PASS the accepted conservative attribution-row contract and preserved confirmed facts under examined cases",
+  "tree": "f097b99cf601904f0146ac1a5299544273edd810",
+  "verdict": "QUALIFIED_PASS_R2_03E_INDEPENDENT_SOURCE_LOCAL_AND_ORIGINAL_CI_REVIEW",
+  "workflow_links": [
+    {
+      "conclusion": "success",
+      "id": 52216863639,
+      "name": "CodeQL",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863639"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863657,
+      "name": "G47 Focused Integration",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863657"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863672,
+      "name": "AMASI AI management contracts",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863672"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863678,
+      "name": "Snapchat Direct Active Publication",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863678"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863692,
+      "name": "Snapchat Settings Management V2",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863692"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863660,
+      "name": "Qoyod Payment Freshness",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863660"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863733,
+      "name": "Mezan MCP Gateway security tests",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863733"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863707,
+      "name": "Snapchat MCP native management",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863707"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216864060,
+      "name": "Mezan Release Readiness",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216864060"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863641,
+      "name": "Security Gate",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863641"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863717,
+      "name": "Operational Balance Web",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863717"
+    },
+    {
+      "conclusion": "success",
+      "id": 52216863643,
+      "name": "Operational Stock Eligibility",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52216863643"
+    }
+  ]
+}

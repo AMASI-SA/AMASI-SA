@@ -1,9 +1,21 @@
 {
-  "local": "63P3nativeSKIP;8 reviewer probes included",
-  "next_safe_action": "Persist source/local checkpoint, then capture original terminal sourceCI and targeted AMASI XML/logs; do not rerun or repair source.",
-  "original_CI": "First attempts only, acquisition underway",
-  "phase": "SOURCE_LOCAL_INDEPENDENT_REVIEW_PASS_ORIGINAL_CI_PENDING",
+  "counts": {
+    "checks": {
+      "skipped": 6,
+      "success": 25
+    },
+    "jobs": {
+      "skipped": 6,
+      "success": 24
+    },
+    "workflows": {
+      "success": 12
+    }
+  },
+  "next_safe_action": "Root may assess this separate R2 Draft source checkpoint. Any later integration/release must use current Production and its own exact A/B/original gates and separately concrete owner publication authorization.",
+  "phase": "FINAL_REVIEW_COMPLETE_REMOTE_PUBLISH_PENDING",
   "pr": 2609,
+  "production_changed_by_reviewer": false,
   "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
-  "source_or_production_changed_by_reviewer": false
+  "verdict": "QUALIFIED_PASS_R2_03E_INDEPENDENT_SOURCE_LOCAL_AND_ORIGINAL_CI_REVIEW"
 }

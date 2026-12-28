@@ -1,0 +1,48 @@
+{
+  "findings": [],
+  "matrix": [
+    {
+      "evidence": "17 original source cases +6 reviewer costed/uncosted unresolved quality cases; saved provider and known subtotal assertions",
+      "requirement": "Preserve assigned known facts; withhold final campaign P&L when attribution incomplete",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Original4 controls and2 empty-unknown cases; reviewer exact complete filtered baseline payload +70fixed financial oracle",
+      "requirement": "Keep true empty/pending/matched/filter controls and no unknown zero fill",
+      "result": "PASS"
+    },
+    {
+      "evidence": "7691 outside paths exact; module AST/await/order-loop unchanged; caller blobs exact; current31owner-route CI cases and gateway jobs",
+      "requirement": "Preserve owner/scope/dedup/query/cost and native read bounds",
+      "result": "PASS_BOUNDED"
+    },
+    {
+      "evidence": "Top complete AST and scale helper whole blob unchanged; reviewer positive ready-stock/budget control then attribution-only scale denial",
+      "requirement": "Keep top.complete and separate inventory/budget scale gates",
+      "result": "PASS_PRESERVATION_NOT_NEW_AUTHORITY"
+    },
+    {
+      "evidence": "All exact-head attempt1 terminal metadata; literal03e AMASI and3gateway actual9835 merge/treef097; original XML current source",
+      "requirement": "First original Linux CI and source identity",
+      "result": "PASS_WITH_EXPLICIT_CONDITIONAL_SKIPS"
+    },
+    {
+      "evidence": "Author precommit dirty rawLF->Git03e binding and same17RED/GREEN IDs; reviewer literal03e source before/after,220import Git blobs,63P3localnativeSkip",
+      "requirement": "Author and reviewer execution provenance",
+      "result": "PASS_WITH_CONTEXT_SEPARATION"
+    }
+  ],
+  "publication_authorization": false,
+  "residual_limits": [
+    "Source Draft only; no merge, B/intent, publication, authority/activation or live financial/campaign-profit proof.",
+    "Attribution completeness conservatively uses all existing unresolved counters. Known attributed facts and separately named provider/known native subtotals remain; no redistribution or rates invented. Other fully attributed campaigns filtered out remain known controls.",
+    "The preserved scale helper already required top.complete. Reviewer scale control proves preservation; the new patch primarily prevents misleading per-row P&L/complete/eligibility/ratios.",
+    "Local63P includes reviewer8 and original55; source17 is subset55. CI source17 is subset58 and marketing58/adjacent46/owner31 are subsets of first AMASI XML.The recorded XML total is test observations within the retained AMASI attempt, not a count of unique tests across all workflows.",
+    "Local3nativeSkip and author19nativeSkip remain locally unexecuted; Linux original proof is a separate context and is not retroactively relabeled localPASS.",
+    "Raw acquisition limited to4targeted jobs/1artifactZIP/4XML; other workflow jobs have terminal metadata only, not complete raw or actual checkout proof. Conditional jobs/check skips remain explicit.",
+    "Reviewer previously authored unchanged Snap window code outside this new R2 diff; this independent review does not re-review that old implementation as independent authorship.",
+    "Read-only PowerShell tree-expression error and guessed nonexistent caller404 are preserved as review acquisition qualifications, not product/CI failures. No source repair or CI rerun followed.",
+    "ActualMCP transport owner/read fences were inspected and original owner/gateway CI evidence retained; reviewer local tests are synthetic reducer/scale tests, no native Mongo/public/provider/MCP/Code/liveDB calls."
+  ],
+  "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1"
+}
