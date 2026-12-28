@@ -1,0 +1,141 @@
+{
+  "candidate_and_release_boundary": {
+    "B_clean_clone_dispatcher_package_JSON_MIME_rehearsal": "source conditional matrix skipped; not proved or substituted",
+    "SourceA_engine20_and24_contracts": "passed original jobs",
+    "candidate_artifact_identity_only": {
+      "bytes": 511335,
+      "candidate_content_review_delegated": true,
+      "id": 18030738105,
+      "members": 1,
+      "name": "release-v5-reviewed-intent-candidate",
+      "run": 52248809527,
+      "sha256": "e58f53631406cd26046ed20cc725fbfe956bb22d8627b1c80cbaf15e072749af"
+    },
+    "candidate_content_review_owner": "metadata_capture_ff; not duplicated",
+    "manual_Cloud_deploy": "original conditional SKIP",
+    "no_B_native_Emergent_publication_or_activation_acceptance": true
+  },
+  "commands_and_resources": "Read-only stdlib JSON/XML/ZIP/hash/AST verifiers on local D originals and existing immutable Git objects. Zero Actions GET, test/collection/native/build/loader execution, DB/client/provider/model/Code/app/lease/source or permission changes.",
+  "created_utc": "2026-12-28T08:15:23.340618+00:00",
+  "current_CI_fixture_performance": {
+    "cold_home_ms": 1977.0350000001145,
+    "financial_results_equal_and_source_unchanged": true,
+    "first_useful_target_met": true,
+    "health_equivalent_target_met": true,
+    "not_production_latency_or_historical_PERF1_resolution": true,
+    "ready_target_met": true,
+    "report_reduction_fraction": 0.95,
+    "staff_bootstrap_target_met": true
+  },
+  "engineering_evidence_axis": "PASS with explicit skip/annotation/log-transport/denominator boundaries",
+  "fresh_executable_evidence": {
+    "Readiness_native_preflight": "current Linux whole five-module163/OK; no per-node XML",
+    "Snap_new42": "source-bound whole52-module included in current quiet209P0SKIP command; no per-node XML. Other context161P3SKIP retained separately.",
+    "XML_FES": "0/0/0",
+    "XML_files": 15,
+    "XML_parent_case_nodes": 20914,
+    "counts_are_contextual_observations_not_unique_experiments": true,
+    "descriptor1_and_generation_race2": "current XML PASS",
+    "header_surplus_subtest_outcomes": 483,
+    "local661_and_componentCI_used_as_current_CI_pass": false,
+    "main_AMASI_XML": 1449,
+    "native86MiB_case": "fresh current AMASI XML PASS",
+    "new_A4_cases_individually_in_current_XML": 75,
+    "new_R4_cases_individually_in_current_XML": 57,
+    "suite_header_tests": 21397,
+    "whole_charge_fixture_cases_in_current_XML": 71
+  },
+  "identity_and_custody": {
+    "artifact_API_digest_size_repo_run_head_match": true,
+    "collector_manifest_sha256": "9145cf81aa2eb88452e40172b67c5455794c834a769c9b6d42f702b38303ea2c",
+    "collector_remote_raw_transfer_at_review": "in progress, not required for local sealed-original verdict and not assumed verified",
+    "collector_report_sha256": "606b2c8ded62a3b19f710c7efda5d1077a6f399149c2cc04283d11408f23913b",
+    "local_originals1048_match_seal": true,
+    "original_archive": {
+      "all1048member_hashes_and_CRC": true,
+      "bytes": 21705595,
+      "internal_manifest_exact": true,
+      "members": 1049,
+      "sha256": "58f1d168e69064a72773f2f0a7277926b64a921261f2ee140fc9e3db76519b7a"
+    },
+    "original_artifactZIPs": 17,
+    "original_joblogs": 33,
+    "original_runZIPs": 17
+  },
+  "material_findings": [],
+  "next_safe_action": "Root may consider exact source7893 CI input accepted with these qualifications and separately reviewed candidate. Any intent-only B, actual BCI/Host20+24, native rehearsal, user authorization and production gates remain separate and are not performed or approved here.",
+  "official_outcomes": {
+    "actual_checkouts": {
+      "PR_merge_f2da_equal_tree_not_literal": 16,
+      "literal7893": 17,
+      "skipped_jobs_without_execution_proof": 6
+    },
+    "checks": "34SUCCESS +6 original conditional SKIP /40 including CodeQL aggregate",
+    "jobs": "33SUCCESS +6 original conditional SKIP /39",
+    "metadata_only_PR_link": "https://github.com/AMASI-SA/AMASI-SA/pull/2615",
+    "required4": "SUCCESS, strict exact contexts/app15368",
+    "workflows": "17SUCCESS /17 original attempt1"
+  },
+  "preserved_qualifications": {
+    "CodeQL": "Same check161576172463 originallyNEUTRAL '1 configuration not found' thenSUCCESS; original snapshots and attempt1 retained, no rerun",
+    "Jest_artifact_instances": [
+      {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 128,
+        "numPassedTests": 2025,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 128,
+        "numTotalTests": 2025,
+        "success": true,
+        "wasInterrupted": false
+      },
+      {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 18,
+        "numPassedTests": 242,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 18,
+        "numTotalTests": 242,
+        "success": true,
+        "wasInterrupted": false
+      }
+    ],
+    "annotations": "35warning annotations retained, CodeQL aggregate0",
+    "deselection": "Security88P1deselected",
+    "log_acquisition": "Direct CodeQL-JS GET exit1/310294B retained as exact prefix of complete793100B original runZIP member. Full original member used without new GET or CIretry.",
+    "metadata_links_are_not_runtime_publication_proof": true,
+    "no_global_zero_skip_claim": true,
+    "quiet_skips": [
+      "Security57P104SKIP",
+      "SnapchatMCP481P29SKIP",
+      "SnapchatIntegrations161P3SKIP"
+    ]
+  },
+  "production_changed_by_review": false,
+  "review_archive": {
+    "all_CRC_and_hashes_pass": true,
+    "bytes": 71816,
+    "file": "SOURCE-7893-CI-REVIEW-01.zip",
+    "hashrows": 18,
+    "members": 19,
+    "sha256": "db3aa0781f0f3e371698bb418d2d1eed03b26cfe8468cebd60f3a77a3340f076"
+  },
+  "review_manifest_sha256": "eb3ba3334cb7e2e344c4feebfc14ecf4432a662f92d1577dc17c57fa097de9f9",
+  "reviewer_independence": "Reviewer previously authored integration/R4. This bounded pass independently derives official current-CI data identity, custody and coverage from sealed originals; it is not a new independent semantic code approval.",
+  "source": {
+    "PR": 2615,
+    "branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
+    "same_repository_pull_request": true,
+    "sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+  },
+  "specification_axis": "PASS within official current-source CI evidence contract",
+  "verdict": "QUALIFIED_PASS_CURRENT_SOURCE_CI_INPUTS_ONLY"
+}

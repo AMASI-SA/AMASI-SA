@@ -1,0 +1,9 @@
+{
+  "candidate_or_B_or_publication_acceptance": false,
+  "global_zero_skip_claim": false,
+  "no_material_CI_input_finding": true,
+  "original_all17_terminal": true,
+  "report_sha256": "b5f834792de2809d4364c7fd76657d0babe7e762eeb6997b260356471a19978c",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "verdict": "QUALIFIED_PASS_CURRENT_SOURCE_CI_INPUTS_ONLY"
+}

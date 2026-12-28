@@ -1,0 +1,98 @@
+{
+  "member_count": 18,
+  "rows": [
+    {
+      "bytes": 2693,
+      "path": "REVIEW-CONTRACT.json",
+      "sha256": "995587c91f778788440631a4abb9b4cec1a066cd123fa58d03bc40b3fa5b7f2a"
+    },
+    {
+      "bytes": 35569,
+      "path": "PARTIAL-01.json",
+      "sha256": "b9d952055170f6b3fa0104c7c0591c28f84456de65516e0f445a3f567f587992"
+    },
+    {
+      "bytes": 22831,
+      "path": "PARTIAL-01-COVERAGE.json",
+      "sha256": "07417c5b82db14a11df1fc407c4b508ea3a2fa049643459629170da11eefa1e4"
+    },
+    {
+      "bytes": 36905,
+      "path": "PARTIAL-02.json",
+      "sha256": "c769f977834ecea8e2ada665c758d6b34a71575b70fdeb5b6a2ed072d6ecf7a4"
+    },
+    {
+      "bytes": 14283,
+      "path": "PARTIAL-02-QUALIFIERS.json",
+      "sha256": "0318efb1c4ea30682b45adb16f3d726f58a0b19bb063837f26e28f649d1f0d6d"
+    },
+    {
+      "bytes": 2318,
+      "path": "TERMINAL-API-VERIFIED.json",
+      "sha256": "2a62a74cb702bddf45811eb15ce3deeab5c0ff196c38e2c2b7290aed969edf2d"
+    },
+    {
+      "bytes": 45032,
+      "path": "FINAL-ORIGINAL-PAYLOADS.json",
+      "sha256": "ad5f32bfb5d0cab3e945237d2fb1f6aa86360f98e55db0424e377524ebe1e216"
+    },
+    {
+      "bytes": 973,
+      "path": "FINAL-ARCHIVE-CUSTODY.json",
+      "sha256": "d40a6d570b5a0001a8ef814a9dc8fa8bb89d1fdb2647328c66f689b52612f5d6"
+    },
+    {
+      "bytes": 5489,
+      "path": "FINAL-METRICS-JS.json",
+      "sha256": "5d44c39ff9f224dfc874151ab6f64e246627b2fb9904c02328beaf8ab9960ee3"
+    },
+    {
+      "bytes": 88850,
+      "path": "PROOF.json",
+      "sha256": "ebfab6b482640ba4e1afe6f2e8ef894f126e96d1f0e2adf23dba404893283502"
+    },
+    {
+      "bytes": 10556,
+      "path": "verify_payloads.py",
+      "sha256": "971d98d5193872b68b91418d52eb325c0b20d28bb8b3fb5ff3d92e90452f6298"
+    },
+    {
+      "bytes": 5956,
+      "path": "partial_coverage.py",
+      "sha256": "527d52c8d4db247535c3c4d4aa2c372dbb2f385bd4020b2b620ec4f220f7e886"
+    },
+    {
+      "bytes": 6606,
+      "path": "verify_context_qualifiers.py",
+      "sha256": "ff61cf5b1fac4758fe8bae661cc382ee34a6522d4a2f58a7fc4a2c26a85e6c56"
+    },
+    {
+      "bytes": 3212,
+      "path": "verify_terminal_snapshot.py",
+      "sha256": "ef346c1467873441c6d30ff2780f8af87308f07ed7926f553160ec0d724f980b"
+    },
+    {
+      "bytes": 2816,
+      "path": "verify_final_archive.py",
+      "sha256": "ddc045e682d5c69f806f762469c143bb61f127e44df48e71394e771647c62e46"
+    },
+    {
+      "bytes": 5020,
+      "path": "verify_final_details.py",
+      "sha256": "aa0e796e878553ddd052126f51ec2ebbc0d64a5fc4779e06ff7f1a77dd8daf14"
+    },
+    {
+      "bytes": 2947,
+      "path": "final_metrics_js.py",
+      "sha256": "1bd074622e2a42b5d24aa71463add966685d0a560e2557556cfa2fa257b99c0e"
+    },
+    {
+      "bytes": 10724,
+      "path": "seal_review.py",
+      "sha256": "4de9ff9af6a2a6750b927944e2fe555ecef3b627541529fee83025e6fcba9c08"
+    }
+  ],
+  "scope": "Reviewer derivations and read-only verifiers. Original CI archive stays collector-owned and is referenced by exact hash; no duplicated candidate review or acquisition.",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+}
