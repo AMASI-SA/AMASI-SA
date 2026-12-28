@@ -1,0 +1,55 @@
+{
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "B_tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "archive": {
+    "all_hashes_CRC_exact": true,
+    "bytes": 2766614,
+    "manifest_rows": 79,
+    "members": 80,
+    "name": "B8CC3-TRANSPORT-RECOVERY-RAW-01.zip",
+    "remote_uploaded": false,
+    "sha256": "255231ee2419aca876f14956ac10b7a4d611e9c97be8f8c3bab40fc9e79f2e01"
+  },
+  "authorized_recovery": {
+    "calls": 1,
+    "fresh_Main_before": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "fresh_source_before": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "persistent_config_routing_auth_and_protected_indexes_refs_unchanged": true,
+    "push_exit": 0,
+    "remote_exact_B": true
+  },
+  "bounded_pack": {
+    "bytes": 540138,
+    "four_objects": true,
+    "index_pack_verify_pack_pass": true,
+    "sha256": "f9c0cc69dbfe01724f61dea6cba4a90bd2e6bf66847838846903e0bcf986bb94",
+    "standalone_object_integrity_not_full_repository_connectivity": true,
+    "zero_deltas": true
+  },
+  "branch": "codex/amasi-after-stock-receipts-release-20261228",
+  "candidate_JSON_bytes": 1795097,
+  "candidate_JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "default_minimal_thin_pack_succeeded_too": true,
+  "first_remote_release_query": "ABSENT actual readonly proof",
+  "freezer_commit_reruns_or_force_hydration_sourceCI_GET_or_production_actions": 0,
+  "full_original_push_negotiation_not_reproduced": true,
+  "historical_missing_blob": {
+    "footprint": "D465/A6 old release intent, absent from A23/B current trees",
+    "oid": "c739e366474520da5808f5ce77b32955577e8a25",
+    "still_missing_after_pack_proof": true
+  },
+  "independent_connector_and_Git_API_server_commit_exact": true,
+  "intent_git_blob": "7a42def92284b1841afe2c130a275b327a99111a",
+  "new_ROOT_FROZEN_B_INPUTS_created": false,
+  "next": "Root-owned Draft2625 and fresh ORIGINAL BCI/Host collection are now separate authorized work. No sourceCI/oldB/pack proof transfer into Host/native/publication acceptance.",
+  "original_command_count": 21,
+  "original_outer_stderr_sha256": "8ec59013e250dc4523c402543750768783e8f27c77a00e2bf7958744c5d99198",
+  "original_program_exit": 1,
+  "original_push21_exit": 1,
+  "original_push_stderr_sha256": "c007199f915458349eb1fef74698f043a083eaeab6475b000b1c44008b8503bb",
+  "other7708records_preserved": true,
+  "recorded_utc": "2026-12-28T17:01:10.469414+00:00",
+  "release_PR": 2625,
+  "sole_parent_source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "verdict": "QUALIFIED_SUCCESS_ONE_AUTHORIZED_B_TRANSPORT_RECOVERY_ONLY"
+}

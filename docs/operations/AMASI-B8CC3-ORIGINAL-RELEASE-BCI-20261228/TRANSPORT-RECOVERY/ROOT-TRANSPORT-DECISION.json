@@ -1,0 +1,41 @@
+{
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "GIT_NO_LAZY_FETCH": "1",
+  "approved_push_options": [
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.longpaths=true",
+    "-c",
+    "pack.window=0",
+    "-c",
+    "pack.depth=0",
+    "push",
+    "origin",
+    "HEAD:refs/heads/codex/amasi-after-stock-receipts-release-20261228"
+  ],
+  "authority": "Root explicit technical decision, received after bounded local proof",
+  "forbidden": [
+    "force",
+    "hydrate",
+    "missing-ok",
+    "private config/auth changes",
+    "second push attempt",
+    "new ROOT-FROZEN-B-INPUTS pretending original success",
+    "SourceCI/candidate GET",
+    "production actions"
+  ],
+  "preserve": [
+    "Original21calls and program/push exit1",
+    "Existing Codex routing/auth and persistent config",
+    "Exact B/source/candidate and all7708nonintentrecords"
+  ],
+  "qualification": "Default minimal thin pack also succeeded; the full original push negotiation was not reproduced. No-delta transport is a bounded lossless representation change, not a proved Git product fix.",
+  "required_before_push": [
+    "Release HEAD/branch/clean/intent/source unchanged",
+    "Fresh MainEC/sourceA23 and remote release ref",
+    "Already exact B means skip duplicate push; other head or Main drift means stop"
+  ],
+  "scope": "ONE exact normal transport recovery only; no freezer or commit rerun",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+}

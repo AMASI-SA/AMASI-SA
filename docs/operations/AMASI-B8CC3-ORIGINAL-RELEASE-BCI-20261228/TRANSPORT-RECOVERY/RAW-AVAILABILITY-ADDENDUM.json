@@ -1,0 +1,30 @@
+{
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "current_BCI": "Separate original current B collection for Draft2625; no sourceCI/oldHost execution acceptance transferred",
+  "new_ROOT_FROZEN_B_INPUTS_created_by_this_agent": false,
+  "original_freezer": {
+    "commands": 21,
+    "originals_preserved": true,
+    "program_exit": 1,
+    "push_exit": 1
+  },
+  "production_changed": false,
+  "raw_packet": {
+    "bytes": 2766614,
+    "local_hashes_CRC_verified": true,
+    "manifest_rows": 79,
+    "members": 80,
+    "path": "D:\\CodexTaskEvidence\\AMASI\\B8CC3_PUSH_DIAGNOSIS_20261228\\r11_port_after_guard\\RECOVERY-CUSTODY-01\\B8CC3-TRANSPORT-RECOVERY-RAW-01.zip",
+    "remote_uploaded": false,
+    "remote_verified": false,
+    "sha256": "255231ee2419aca876f14956ac10b7a4d611e9c97be8f8c3bab40fc9e79f2e01"
+  },
+  "scope": "TRANSPORT_RECOVERY_METADATA_ONLY",
+  "separate_authorized_recovery": {
+    "exit": 0,
+    "push_calls": 1,
+    "remote_exact": true
+  },
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f"
+}

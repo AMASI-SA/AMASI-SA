@@ -1,0 +1,3 @@
+B8cc3 recovery metadata checkpoint
+
+The reviewed freezer ran once and exited1 after local intent-only B creation, at original push21. Those original21 calls and failures remain unchanged. A separately approved single normal no-delta push exited0 and its remote commit/ref was independently verified. The compact four-object proof did not reproduce the complete original routing/negotiation; it is a bounded lossless transport option. No freezer/commit rerun, force, hydration, missing-object bypass, persistent configuration/auth change or production action occurred. The raw recovery packet is sealed locally on D and is not represented as uploaded. Current original BCI/Host inputs are collected separately.
