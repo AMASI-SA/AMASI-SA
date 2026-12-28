@@ -1,0 +1,313 @@
+{
+  "status": "PARTIAL_BOUNDED_READ_EVIDENCE_ONLY",
+  "consistency_checks_passed": true,
+  "reviewer_live_MCP_provider_health_calls": 0,
+  "actual_inventory_calls": 10,
+  "budget_limit": 12,
+  "remaining_unexecuted_conditional_variant_calls": 2,
+  "financial_calls_in_this_packet": 0,
+  "planned_templates": 7,
+  "call_counts": {
+    "snapshot": 4,
+    "saved_product_GET": 3,
+    "parent_availability": 3
+  },
+  "text_structured_equality": true,
+  "identity_bearing_results": 7,
+  "identity_match_results": 7,
+  "saved_GETs_have_no_release_object": true,
+  "snapshot_generation_sha256": "891ab165d8ddd9344d53c75f9956a51ea17f28be53a699450d7e6a6fdcc286dd",
+  "availability_generation_sha256": "0b0550a26cca5e2dfea840a3585f0230584d44511c0d34d1c540eedf332900c2",
+  "same_generation_across_snapshot_and_availability_cohorts": false,
+  "availability_observation_later_than_snapshot_cohort": true,
+  "snapshot_generation_stability_is_observed_not_an_injected_mismatch_test": true,
+  "page_record_counts": [
+    2,
+    2
+  ],
+  "observed_distinct_row_refs": 4,
+  "row_ref_sequence_sha256": "388a80f95ab3238d6617f97f84872d09715cd193eafa6b4f0fe32355c82a1240",
+  "pages_cover_all_snapshot_records": false,
+  "snapshot_data_complete": false,
+  "cost_basis_counts": {
+    "none": 4
+  },
+  "unknown_cost_rows_observed": 4,
+  "operational_cost_evidence_rows_observed": 4,
+  "availability_items_observed": 3,
+  "availability_incomplete_items": 3,
+  "availability_missing_code_counts": {
+    "physical_inventory_coverage_unproven": 3,
+    "supplier_capacity_or_lead_time_unproven": 2
+  },
+  "physical_observation_is_not_requested_historical_sales_day": true,
+  "target_catalogue_linkage": {
+    "target_unique": true,
+    "saved_sku_rows": 0,
+    "variant_rows": 2,
+    "recognized_related_value_ids": 2,
+    "exact_value_id_intersections": 0,
+    "unparsed_relation_items": 0,
+    "explicit_binding_proven": false
+  },
+  "conditional_gold_silver_cases": "NOT_RUN_NO_EXPLICIT_SAVED_BINDING",
+  "new_private_binding_file_created": false,
+  "qualifications": [
+    "The four status/items/items/status snapshot calls are fenced to one generation. Later parent-availability calls use a different, later observation generation, stable within their own three-call cohort. The entire ten-call suite must not be described as a single-generation observation.",
+    "Availability has no expected_generation argument. Its native source performs before/after status checks for its own generation per call; these saved results are positive fence evidence, not an injected race/mismatch test.",
+    "Two pages sample only four distinct row refs and do not exhaust the snapshot. No uniqueness, cost or availability claim is made for unread records.",
+    "The requested Dec25 sales period is represented as a half-open Riyadh day ending Dec26. Physical quantities belong to the separate observed-at generation, not historical Dec25 stock.",
+    "Saved GET observed_at is read time in the source; it does not prove a new provider synchronization. Saved GETs contain no release object and embedded_variants_complete is false; the seven release-bearing read-model results are the direct A3/RG identity evidence.",
+    "All four sampled cost bases/authoritative unit-cost/value cells are null, while separately qualified operational opening cost evidence is present. It is not authoritative valuation or posting permission.",
+    "The first reader's cross-all-seven generation assertion and date-only period dictionary comparison were overbroad schema/scope assumptions. They were classified against the immutable source and preserved; no business call or source change was repeated.",
+    "Five setup/reader issues (three whitespace parse errors, one incorrect local path, one unhashable metadata tool dictionary) are retained locally as reviewer errors; none was a native suite failure."
+  ],
+  "checks": [
+    {
+      "check": "exact_ten_inventory_calls",
+      "passed": true
+    },
+    {
+      "check": "within_frozen_twelve_call_budget",
+      "passed": true
+    },
+    {
+      "check": "single_attempts_no_caller_retry",
+      "passed": true
+    },
+    {
+      "check": "request_response_arguments_match",
+      "passed": true
+    },
+    {
+      "check": "all_tool_results_success_text_equals_structured",
+      "passed": true
+    },
+    {
+      "check": "seven_identity_bearing_results_match_A3_RG",
+      "passed": true
+    },
+    {
+      "check": "read_models_are_read_only",
+      "passed": true
+    },
+    {
+      "check": "saved_GETs_are_mezan_not_live_provider",
+      "passed": true
+    },
+    {
+      "check": "saved_GET_query_id_matches_returned_product",
+      "passed": true
+    },
+    {
+      "check": "snapshot_chain_generation_present_and_stable",
+      "passed": true
+    },
+    {
+      "check": "availability_cohort_generation_present_and_stable",
+      "passed": true
+    },
+    {
+      "check": "status_items_items_status_order",
+      "passed": true
+    },
+    {
+      "check": "all_explicit_generation_fences_match",
+      "passed": true
+    },
+    {
+      "check": "both_item_requests_require_generation",
+      "passed": true
+    },
+    {
+      "check": "all_snapshot_age_flags_true",
+      "passed": true
+    },
+    {
+      "check": "age_within_original_600_second_limit_at_call",
+      "passed": true
+    },
+    {
+      "check": "physical_observation_timestamp_stable_aware",
+      "passed": true
+    },
+    {
+      "check": "snapshot_does_not_claim_financial_revision_or_current_source",
+      "passed": true
+    },
+    {
+      "check": "data_complete_false_is_retained",
+      "passed": true
+    },
+    {
+      "check": "page_row_refs_valid_and_unique_within_and_across_pages",
+      "passed": true
+    },
+    {
+      "check": "row_ref_order_preserved_across_contiguous_pages",
+      "passed": true
+    },
+    {
+      "check": "page_lengths_offsets_and_next_offsets_match",
+      "passed": true
+    },
+    {
+      "check": "second_page_starts_at_first_next_offset",
+      "passed": true
+    },
+    {
+      "check": "cost_basis_is_qualified_enum_or_null",
+      "passed": true
+    },
+    {
+      "check": "null_cost_basis_never_becomes_valuation",
+      "passed": true
+    },
+    {
+      "check": "operational_opening_values_are_separately_qualified",
+      "passed": true
+    },
+    {
+      "check": "present_operational_opening_evidence_has_its_own_currency_and_values",
+      "passed": true
+    },
+    {
+      "check": "numeric_cells_stay_typed_finite_or_null",
+      "passed": true
+    },
+    {
+      "check": "availability_period_matches_inclusive_Dec25_half_open_Riyadh_day",
+      "passed": true
+    },
+    {
+      "check": "availability_parent_requests_remain_limit2_no_variant_inference",
+      "passed": true
+    },
+    {
+      "check": "availability_complete_false_retained",
+      "passed": true
+    },
+    {
+      "check": "unproven_physical_quantities_stay_null",
+      "passed": true
+    },
+    {
+      "check": "unknown_available_does_not_become_stockout_prediction",
+      "passed": true
+    },
+    {
+      "check": "no_supplier_capacity_authority_claim",
+      "passed": true
+    },
+    {
+      "check": "parent_availability_queries_match_saved_catalogue_identity",
+      "passed": true
+    },
+    {
+      "check": "saved_sku_alternative_has_no_linkage_in_provided_GET",
+      "passed": true
+    }
+  ],
+  "privacy": "Raw files, IDs, amounts, case payloads and catalogue data stay on D. Only sanitized counts/hash/status are eligible for Git. No quantity/label/order-based identity mapping was inferred.",
+  "source_deployment": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "private_plan_sha256": "e87dd16c369ce954afead22985856e21e450b0dc354340a3b1482d8aa77eb5d3",
+  "private_input_hashes": [
+    {
+      "case_index": 0,
+      "request_sha256": "e8626fc01095dd644acbefcee6d3595f9fb1fc056bfa65cac52795ff885cf793",
+      "response_sha256": "36303550ceb06ee4b139211d5ce101078dd752c469128bbdacf8286bf56ed42e",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 1,
+      "request_sha256": "8ae0a3c948a91d052b455452918bcb481294ad92cac24bf3010c1602eb72f2c4",
+      "response_sha256": "531f0f7634668178894590f673d41489b13a52fd3ca20e346f80520249931139",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 2,
+      "request_sha256": "0ab8cc8ac35e94087a25f70e07efe1a68752dac8f98a1511c6bb0f78b09f9448",
+      "response_sha256": "c0fac349f4f48cd170c3af464c79daefd22f0182c8ee23d908e1591dc66b3a6c",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 3,
+      "request_sha256": "b720035b5a12d9c909781c2d603951977316193e3f83af236b4022c3105729d0",
+      "response_sha256": "5e5c30e33850b38dcc0f7c0691b45c0872c2cd04edc2b27aa0a2d9ba8f424d76",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 4,
+      "request_sha256": "eb1432ddb54ad62f9f7522bee35ea35b77679947e2d638a209dc339f4f889bee",
+      "response_sha256": "ac904bd710babfd0f530ae8b92901b4082967e985beecb8dc37ddcca1a5d5e0a",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 5,
+      "request_sha256": "a32ed16ccc51c7af3bc209d06d273aa9c2aa35f279dfa294b4bbc72170321f46",
+      "response_sha256": "7d064446bcc0387867c6c78c84fac52eb2fe5660917927360e46486c2216bbeb",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 6,
+      "request_sha256": "8dc26c45661cfea271f1b3deb9e163e33dfba3342e553ff85ae4b78c5d3663c3",
+      "response_sha256": "6ceeebdaf2560a79e04ac8341de8d4cf878fe486d6cfc9fcfe8e1a810a4dd2be",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 7,
+      "request_sha256": "246a00a14b577d067c27574dc9280c17613a9e6e3c1cadb7c29b431df2dbe859",
+      "response_sha256": "b44552d43b2d9bb9182191f6cba3cc4bb2a90c00eff25953dc780517a6680d99",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 8,
+      "request_sha256": "aefc4844f3a0ab781d5baed74acc19b6c3b888980d06106326e46467ad1c46ca",
+      "response_sha256": "690615b70f18aa6994aed08b135aabe2e339943e200ba2d7322cc631a1346062",
+      "status": "ORIGINAL_SUCCESS"
+    },
+    {
+      "case_index": 9,
+      "request_sha256": "181c1768854c8b48bafc67766b67b80d8464c32c599a5bb1321f177e8827f452",
+      "response_sha256": "d529c6f8e149e88969331d52d4d20f0bb30b2cb6858dd7323bb8eea142a3eca6",
+      "status": "ORIGINAL_SUCCESS"
+    }
+  ],
+  "source_contract_hashes": [
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "sha256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90"
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07"
+    },
+    {
+      "path": "backend/salla_stock_opening.py",
+      "sha256": "edcab5394bf135b4f190242b6bb7b6d463f5a219dc3724796975761ac979300e"
+    }
+  ],
+  "source_anchors": {
+    "snapshot_freshness_and_read_fence": "inventory_read.py:335-430;MAX_AGE=600;INTERVAL=300",
+    "cost_basis_and_operational_separation": "inventory_read.py:86-107,140-169",
+    "availability_internal_generation_fences": "ads_decision_reports.py:79-163",
+    "sales_vs_physical_and_no_borrow": "ads_decision_reports.py:172-240",
+    "saved_GET_has_no_live_fallback_for_source_mezan": "products.py:432-451",
+    "variant_mapping_requires_explicit_same_identity_provider_evidence": "salla_stock_opening.py:104-142"
+  },
+  "not_a_full_inventory_or_valuation_acceptance": true,
+  "binding_classification": "NO_EXPLICIT_SAVED_BINDING_IN_PROVIDED_PAYLOAD",
+  "raw_business_values_or_IDs_published": false,
+  "source_cache_flags_or_live_data_changed": false,
+  "next_safe_action": "Keep the two conditional variant calls NOT_RUN until a separately supplied explicit saved identity binding exists. Do not infer labels/order/quantity or use operational opening evidence as valuation authority; do not add calls or refresh data under this review."
+}

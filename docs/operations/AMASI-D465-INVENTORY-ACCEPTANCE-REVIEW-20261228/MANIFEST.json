@@ -1,0 +1,10 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 12269,
+      "sha256": "b3415709948e9d6598133ddb78673f2551d681c0daa2311d5ec026bb4afdf4e1"
+    }
+  ],
+  "raw_payload_or_private_binding_files_in_Git": false
+}
