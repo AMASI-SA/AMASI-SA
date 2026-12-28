@@ -1,6 +1,6 @@
 {
-  "state": "SOURCE_A23_REMOTE_DRAFT2623_CURRENT_SOURCE_CI_IN_PROGRESS_NO_NEW_B",
-  "recorded_utc": "2026-12-28T15:37:59.328107+00:00",
+  "state": "SOURCE_A23_ORIGINAL18_CI_SUCCESS_CUSTODY_REVIEW_PENDING_B_OPERATOR_PREPARED_NOT_RUN",
+  "recorded_utc": "2026-12-28T16:03:11.935665+00:00",
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
   "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -60,11 +60,81 @@
     "terminal_source_CI": "PENDING",
     "candidate_is_not_B_or_Code_or_publication_acceptance": true
   },
-  "next_safe_action": "Collect original terminal SourceCI and original canonical candidate; independent current input/custody review. Only then freeze a new reviewed intent-only B from sourceA23 after fresh production-ref gate. OldA6/B#2618 remains unchanged/historical. No actual Code/native/lease/publish until exact current pair gates and explicit user handback; later separately authorized exact-version publish.",
+  "next_safe_action": "Close current SourceCI metadata/custody and actual independent review, then construct READY with exact reviewed current refs/counts and explicit RAW availability. Independently review READY. After a fresh MainEC gate and one technical Root decision, invoke exact frozen operator once with outer capture/retained first failures and process-only task Git identity. No SourceCI/sourceBody/Host/native acceptance transfer; no release if production changes.",
   "source_R1_future_excluded": true,
   "new_B_created": false,
   "new_owner_publication_authorization": false,
   "current_App_guard_and_deployed_version": "NOT_OBSERVED",
   "browser_user_takeover": "PENDING_NO_CUA",
-  "production_changed_by_this_task": false
+  "production_changed_by_this_task": false,
+  "terminal_source_CI_reported": {
+    "utc": "2026-12-28T15:48:33.552676Z",
+    "workflows": 18,
+    "success": 18,
+    "attempt": 1,
+    "required_success": 4,
+    "jobs_success": 35,
+    "jobs_skipped": 6,
+    "checks_success": 36,
+    "checks_skipped": 6,
+    "literal_source_checkouts": 17,
+    "equivalent_merge_checkouts": 18,
+    "XML_parent_caseinstances": 20954,
+    "XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "header_difference": 505,
+    "warnings": 37,
+    "artifact_ZIP": 17,
+    "run_ZIP": 18,
+    "report_sha256": "7c394e1bd11b42389fe136e4ab86e815c13732a39652336627f2fbd46e964d46",
+    "manifest_sha256": "c9488abf6ea6ca53d394abd637b9ab52089b1ce358894a469513348dcdae2295",
+    "sealed_original_RAW": {
+      "bytes": 23617716,
+      "members": 1100,
+      "hashes": 1099,
+      "sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+      "remote_mirror": false,
+      "availability": "Original GitHub runs/artifacts and local sealedD; current metadata publication/independent review pending. No fullrawremote claim."
+    },
+    "independent_current_SourceCI_review": "PENDING"
+  },
+  "candidate_and_composition_input_review": {
+    "commit": "e4f6fb95409f9cea9dcec95ad88da5c4b7b0be16",
+    "closure": "e4acea0ec40060cfc3150f3006267becf76c3553",
+    "report_sha256": "b33bb3610f7b70d1738517e2c966c28ac92b997306328ffddd1719a1a68c5867",
+    "scope": "Qualified mechanical/current canonical Linux input only; priorR4 author disclosed. 3643rows=1764backend+372control+1507frontend. 3611rows/3600distinctbodyblobs locally rehashed;32unchangedECrows rely on exact EC intent/Git IDs and actual native canonical loader proof, not local fullbodyrehash.",
+    "SourceCI_Host_Code_owner_acceptance": false
+  },
+  "composition_custody_metadata": {
+    "commit": "3bd5e2379deab649c59cecb618d0777789f519ce",
+    "files_remote_exact": 5,
+    "public_RAW_remote": false,
+    "public_RAW_bytes": 3132379,
+    "public_RAW_sha256": "eb35190e95ca676386623059e466f380d5f707af6341e49bc75196ee5851c847",
+    "qualification": "Metadata-only source preservation proof; original private and sanitized archive remainD; privacy omissions and401/422/missing-promisor transport failures retained separately from product/tests."
+  },
+  "freeze_operator_preparation": {
+    "script": "FREEZE-OPERATOR/FREEZE-B-A23-01.py",
+    "bytes": 6862,
+    "sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+    "full_pin_delta_only": 16,
+    "static_review_commit": "2837fcff051c7aeb57dfe44e23ff53cfc3893053",
+    "static_review_closure": "326b7fc3c43ef57bcd52c71c3523801075162a2a",
+    "report_sha256": "bc586d3397ae8161879f05154b28804952c54abdacc76e0bca6d385103d8b1fe",
+    "actual_READY": "MISSING_NOT_CREATED",
+    "actual_invocations": 0,
+    "release_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-after-stock-receipts-release-20261228/AMASI-SA",
+    "branch": "codex/amasi-after-stock-receipts-release-20261228",
+    "HEAD_still_source_A23": true,
+    "clean_full_index": 7709,
+    "literal_physical_files": 35,
+    "worktree_receipt_sha256": "9a4630cf2f5697c7a51bc6902472b37cc08e3a53ead837357b95dd579aafdbdf",
+    "inherited_sparse_file_initial_guard_refusal_retained": true,
+    "source_checkout_shared_config_unchanged": true,
+    "new_B_commit": false,
+    "no_Code_guard_lease_publish_activation": true
+  }
 }

@@ -1,0 +1,110 @@
+{
+  "state": "PREPARED_STATIC_ONLY_NOT_AUTHORIZED_OR_EXECUTED",
+  "utc": "2026-12-28T15:48:57.468554+00:00",
+  "baseline_path": "FREEZE-B-6323-01.py",
+  "baseline_sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2",
+  "new_script": "FREEZE-B-A23-01.py",
+  "new_script_bytes": 6862,
+  "new_script_sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+  "exact_full_bytes_after_pinned_replacements": true,
+  "AST_parse_only": true,
+  "replacements": [
+    {
+      "old": "mezan-amasi-management-attribution-release-20261228",
+      "new": "mezan-amasi-after-stock-receipts-release-20261228",
+      "occurrences": 1
+    },
+    {
+      "old": "INTEGRATED_A6_D511_SOURCE_CI_20261228",
+      "new": "AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228",
+      "occurrences": 1
+    },
+    {
+      "old": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+      "new": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "occurrences": 1
+    },
+    {
+      "old": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "new": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "occurrences": 1
+    },
+    {
+      "old": "codex/amasi-management-attribution-release-20261228",
+      "new": "codex/amasi-after-stock-receipts-release-20261228",
+      "occurrences": 1
+    },
+    {
+      "old": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+      "new": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+      "occurrences": 1
+    },
+    {
+      "old": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+      "new": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+      "occurrences": 1
+    },
+    {
+      "old": "1792040",
+      "new": "1795097",
+      "occurrences": 1
+    },
+    {
+      "old": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+      "new": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+      "occurrences": 2
+    },
+    {
+      "old": "CANONICAL-SOURCE-CI-CANDIDATE-6323.json",
+      "new": "CANONICAL-SOURCE-CI-CANDIDATE-A23.json",
+      "occurrences": 1
+    },
+    {
+      "old": "source 6323a79",
+      "new": "source a23f7b5",
+      "occurrences": 1
+    },
+    {
+      "old": "'source_A6'",
+      "new": "'source_A23'",
+      "occurrences": 1
+    },
+    {
+      "old": "18041459764",
+      "new": "18063295608",
+      "occurrences": 1
+    },
+    {
+      "old": "52279114496",
+      "new": "52325626680",
+      "occurrences": 1
+    },
+    {
+      "old": "161674674960",
+      "new": "161831237693",
+      "occurrences": 1
+    },
+    {
+      "old": "literal_current_A6_local_pytest_claim",
+      "new": "literal_current_A23_local_pytest_claim",
+      "occurrences": 2
+    }
+  ],
+  "retained_controls": [
+    "Assertions required, old-attempt refusal",
+    "Original exact raw candidate hash/schema/source/base/RG/client binding",
+    "Current SourceCI closed+required4+independent current custody refs gates",
+    "Qualified historical source249 input only, no literal currentSource pytest claim",
+    "Exact checkout source/tree/parent/branch/clean and fresh production origin/base before pure imports",
+    "Pure helper RG/clientenvironment only, no full NTFS/source-only import claim",
+    "Intent-only one commit/parent/rawbyte equality, taskbranch only push/remoteexact",
+    "No lease/Code/publish/owner approval/activation"
+  ],
+  "preconditions_before_execution": [
+    "Current terminal SourceCI/custody/independent review and ready receipt NOT YET CLOSED",
+    "Independent static review of exact script and later READY input",
+    "Create isolated release checkout bound to A23/fullindex7709/requiredphysicalfiles, process-only existing task Git identity; no shared config",
+    "One Root technical execution decision only after gates; never run while READY missing or previous evidence exists"
+  ],
+  "no_source_script_import_compile_or_execution": true
+}
