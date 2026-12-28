@@ -1,0 +1,35 @@
+# A3 postpublish acceptance — PLAN ONLY
+
+Source A3 e460a10f014370d74519b512d5fa9bdb356e8c12, sole parent8b5569ae2e08ea9294215f5b9b6843aee44ed5a8, tree34ecfee98c70b844ff9bcb0546a12dc07f9d183b, Draft2606 are bound by immutable Git. B3, RG, candidate, deployment SHA, publication consent and actual transport acceptance remain unbound. A091/B5887 and all earlier calls/CI/native receipts remain historical inputs. No live tool, provider, UI, app, database, flag, owner or release operation was performed for this plan.
+
+## Required original release and actual descriptor evidence
+
+Root alone executes any eventual acceptance after separate concrete publication authorization, newer visible Deployment Succeeded, the original three-consecutive v5 verification for the exact new identity/critical/frontend proof, and original guard status inactive. Bind SOURCE-A3-BINDING.json to that actual B3/RG/candidate/deployment first. Build/package/CI or catalogue-only success is not deployed/ChatGPT acceptance.
+
+Capture fresh ACTUAL ChatGPT descriptors. Require executive-only view enum full|financial_and_team/defaultfull and the expected read-only inventory tools. Never inject a schema, silently drop view, replace ChatGPT with a raw server call, enable a flag, activate an owner or refresh/build a cache. Retain unavailable/stale metadata as an exposure blocker. The source contracts in this packet are static expectations only.
+
+## Exact seven financial/team controls
+
+CASES.json preserves all seven original core cases, complete arguments and expectations byte-semantically. Their canonical core_calls hash is unchanged from INPUT-HISTORICAL-CASES.json. Run them serially once each: omitted day view, explicitfull day, narrow day, full dense-week control, narrow week, invalid enum, view-on-other-tool. The optional explicit-prior-date case also remains separate and requires root's reviewed call budget. Do not narrow campaigns/accounts, alter original limits, add automatic fallback, combine snapshots or retry until green.
+
+Both omitted/default and explicitfull must actually execute. Retain every original field/value/read counter, and compare complete raw structures. Only source-documented per-call generated_at, executive_observed_at, sources[*].read_at, financials.{today,yesterday,month_to_date}.snapshot_read_requested_at and per-call authority.as_of clocks may be individually qualified; validate each aware clock against its own call interval. Do not normalize source generation/revision/cache stamps, money, counts, saved authority/expires_at, read budgets, query coverage, errors or lists. Separate-call cohort drift makes numeric equality inconclusive rather than hidden.
+
+Narrow day/week must actually return view=financial_and_team with read_only=true, unknown_is_zero=false, complete=false, authority_granted_by_this_view=false, and original write/call flags false. The current financial/team/balance/goal/integration/saved-authority core remains canonical. Omitted campaign/inventory/budget/ranking details use null lists/items/totals, requested=false/status=not_requested in section_availability; not_requested is not a financial source gap. Saved authority may already be active; this view neither grants nor changes it.
+
+Today/yesterday/month_to_date financial windows retain their own returned dates. Selected historical day/week belongs to the envelope/detail arguments and must not be relabelled MTD/week profit. Historical costs/fees/refunds may remain unknown; catalogue cost never becomes actual historical COGS. Full dense-week may correctly refuse its original global composition budget; a current full success is also retained. The optional view is not a repair of all full weekly reads. Mandatory core capacity/time/resource/owner/release errors remain fatal.
+
+Check returned detail arguments offline against captured ACTUAL target schemas: exact inclusive Riyadh dates/comparison dates, no view or narrower campaign/platform filters, original pagination only where accepted; business profitability has no page arguments and budget monitor uses{}. Do not automatically execute detail links. Preserve20k rows/16MiB/15s and original5000-per-read/day/512KiB response safeguards using fresh target source/CI evidence; no live stress inflation or new calculator.
+
+## Separate actual inventory acceptance
+
+INVENTORY-CASES.json describes a separate descriptor-driven suite, never a replacement for the seven executive controls. Capture saved snapshot status, at most two small item pages with the exact status generation, and final status with that same expected_generation. Preserve update/age/completeness/unknown/error metadata. If disabled/pending/stale, retain dependency unavailability without cache rebuild, producer activation or synthetic empty records. A changing generation stops paging; never stitch generations or assert total coverage from sampled pages.
+
+Reuse the private authorized cohort, maxthree current saved products/maxfour individual availability calls. The user has already authorized a different product if AMS13354 is removed. Verify an existing same-store gold/silver substitute from saved catalogue evidence, bind actual IDs privately, and keep each option separate. A known option with no physical proof stays null; do not borrow product totals or another option. mezan_get_product uses source=mezan here, and no Salla/provider or variant fetch is added by this plan. Missing saved option evidence is a recorded qualification.
+
+mezan_inventory_availability accepts its own period/product/variant/page arguments, no expected_generation or view. Its internal inventory snapshot is separate from its financial snapshot; preserve generation/observed_at and do not imply financial-revision equivalence or live stock. Keep physical/reserved/held/available completeness, known_observed_quantities, made-to-order supplier gaps and cost_basis. Observed quantities alone do not grant fulfilment/expansion authority; operational opening cost is not authoritative inventory valuation or historical order cost. New inventory baseline gateway/security/profile files remain the exact8b records.
+
+## Custody and separate verdicts
+
+All future complete requests/responses/errors/private cohort identities/amounts belong only in root-owned private D evidence with bytes/SHA256/time/call/source/RG pins. Public Git/PR/ledger contains only schemas, counts, flags, classifications and custody hashes. Retain first failures. No current-source runtime claim is inherited from A091/B5887 or older receipts.
+
+Give separate verdicts for release/tool exposure, actual default/full compatibility, narrow financial/team semantics, full-capacity control, link/schema safety, saved inventory generation/page fence, product/option physical availability and source-data qualifications. Pending source/cache/descriptor evidence remains pending. At this checkpoint all actual cases are NOT_RUN and actual call count is0. No merge/B3/intent/lease/publication authority is conferred.

@@ -7,7 +7,7 @@
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-reconciled-a3-20261228\\AMASI-SA",
   "verified": "fresh production exact8b; 20source paths; sole overlap union; 19exactoldsource;7673outside exactnewbase;intent unchanged",
   "local_tests": "679P/0FES on exact staged source tree:96scope+232core+351providers. Local Windows dependency versions differ from pinned LinuxCI; qualifications explicit.",
-  "ci": "New source-specific original CI collection next; no old CI acceptance reused.",
+  "ci": "Original source snapshot22attempt1; latestprogress16S+5RUNNING+CreatorSKIP; no terminal acceptance yet. Metadata agent separately owns early candidate18013080496/canonicaljob161422017728 acquisition; terminal collector will reuse verified current-source bytes instead of duplicateGET.",
   "history": "A091/B5887 frozen historical INPUT ONLY; never reused as current acceptance",
   "production_changed_by_this_agent": "no",
   "next": "Bind independent review to frozen source commit, collect original new-source CI APIs/logs/artifacts/XML/actual checkouts; candidate INPUT ONLY. No B/intent/merge/lease/publish.",
@@ -15,5 +15,15 @@
   "source_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
   "source_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
-  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2606"
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2606",
+  "postpublish_plan": {
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/POSTPUBLISH/",
+    "exact_original_core_calls": 7,
+    "core_hash": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
+    "inventory": "Separate descriptor-driven saved status/generation + atmost2pages + private approved substitute cohort/individual option availability; max12inventorycalls. No live calls or flags/owner changes.",
+    "B3_RG_candidate_deployment": "PENDING_BINDING_BY_ROOT",
+    "actual_calls": 0
+  }
 }

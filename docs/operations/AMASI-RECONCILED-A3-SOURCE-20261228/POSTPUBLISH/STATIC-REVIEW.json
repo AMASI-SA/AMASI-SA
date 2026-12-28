@@ -1,0 +1,13 @@
+{
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "exact_original_seven_core_calls": true,
+  "core_count": 7,
+  "core_hash": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
+  "no_actual_calls": true,
+  "all_runtime_inputs_pending": true,
+  "inventory_case_templates": 7,
+  "runtime_slot_argument_validation": "Required after private binding against actual fresh descriptor; no placeholder is a valid actual request.",
+  "source_read_method": "Immutable Git bytes + AST only; no module import/factory/router/producer startup.",
+  "write_flags_or_activation": false
+}

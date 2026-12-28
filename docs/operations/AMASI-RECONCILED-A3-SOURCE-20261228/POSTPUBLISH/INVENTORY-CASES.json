@@ -1,0 +1,196 @@
+{
+  "task": "AMASI-A3-INVENTORY-POSTPUBLISH-PLAN-20261228",
+  "execution": "NOT_RUN",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "binding_file": "SOURCE-A3-BINDING.json",
+  "schema_authority": "Fresh ACTUAL ChatGPT tool descriptors captured only after separately authorized new publication + original verify3 + original guard inactive. Source schemas below are expected contracts, not injected/current transport metadata. Missing/stale descriptor is retained as an exposure blocker; never enable flags/activate owner to satisfy acceptance.",
+  "call_policy": {
+    "serial": true,
+    "attempts_per_instantiated_case": 1,
+    "automatic_retries": false,
+    "maximum_products": 3,
+    "maximum_product_search_calls": 1,
+    "maximum_saved_product_get_calls": 3,
+    "maximum_snapshot_status_calls": 2,
+    "maximum_snapshot_item_pages": 2,
+    "maximum_availability_calls": 4,
+    "maximum_total_inventory_calls": 12,
+    "calls_executed": 0
+  },
+  "required_expected_tools": {
+    "mezan_inventory_snapshot": {
+      "source": "backend/mezan_mcp/inventory_read.py:50",
+      "properties": [
+        "section",
+        "expected_generation",
+        "offset",
+        "limit"
+      ],
+      "sections": [
+        "status",
+        "items"
+      ],
+      "generation_pattern": "^[a-f0-9]{32}$",
+      "limit_maximum": 50,
+      "offset_maximum": 20000
+    },
+    "mezan_inventory_availability": {
+      "source": "backend/mezan_mcp/ads_decision_read.py:52",
+      "properties": [
+        "period",
+        "from_date",
+        "to_date",
+        "compare_previous",
+        "comparison_from_date",
+        "comparison_to_date",
+        "limit",
+        "offset",
+        "product_id",
+        "sku",
+        "variant_id"
+      ],
+      "expected_generation_property": false,
+      "view_property": false
+    },
+    "mezan_search_products": {
+      "saved_catalogue_only": true,
+      "properties_used": [
+        "query",
+        "status",
+        "offset",
+        "limit"
+      ]
+    },
+    "mezan_get_product": {
+      "properties_used": [
+        "product_id",
+        "source"
+      ],
+      "source_used": "mezan",
+      "no_source_salla_or_provider_variant_read_in_this_plan": true
+    }
+  },
+  "private_cohort": {
+    "status": "NOT_BOUND_BY_THIS_PLAN",
+    "location": "Root-owned private D acceptance evidence; do not copy real product/variant IDs, quantities, costs or private raw payload into Git/PR/ledger.",
+    "authorization": "Existing user-approved product cohort; user explicitly authorized choosing another existing product if AMS13354 is removed. No new owner approval needed for the bounded read-only substitute selection.",
+    "labels_only": [
+      "PLAIN_PHYSICAL",
+      "OPTION_PRODUCT_GOLD_AND_SILVER_SUBSTITUTE",
+      "MADE_TO_ORDER_IF_ALREADY_IN_APPROVED_COHORT"
+    ],
+    "selection": "Reuse previously verified cohort from root private evidence. If the removed product has no current saved catalogue result, choose one existing same-store product with confirmed gold/silver options; bind exact current saved IDs and record replacement privately. Do not invent IDs, borrow another option stock or recreate a deleted product.",
+    "missing_variant_evidence": "Retain unknown/unbound variant coverage. No product change, external provider call or ownership/flag activation is authorized by this plan."
+  },
+  "cases": [
+    {
+      "id": "INV_STATUS_BEFORE",
+      "tool": "mezan_inventory_snapshot",
+      "arguments": {
+        "section": "status"
+      },
+      "runtime_bindings": {},
+      "expect": "Capture exact release, update_state, ready generation, observed_at/age, observation_complete/snapshot_complete, total_records, warning/unknown counts. source_current and financial_revision remain null; saved observation is not live stock or financial revision. Disabled/pending/stale/error retained without a build/refresh action."
+    },
+    {
+      "id": "INV_ITEMS_FIRST",
+      "tool": "mezan_inventory_snapshot",
+      "arguments": {
+        "section": "items",
+        "offset": 0,
+        "limit": 2
+      },
+      "runtime_bindings": {
+        "expected_generation": "INV_STATUS_BEFORE.snapshot_generation after actual schema validation"
+      },
+      "precondition": "Fresh complete status with valid32hex generation; otherwise NOT_RUN_DEPENDENCY_UNAVAILABLE, not fabricated empty success.",
+      "expect": "Records and next_offset from that generation; exact decimal strings/nulls and cost_basis/operational_cost_evidence_only retained. Bounded page is not complete inventory."
+    },
+    {
+      "id": "INV_ITEMS_NEXT_IF_PRESENT",
+      "tool": "mezan_inventory_snapshot",
+      "arguments": {
+        "section": "items",
+        "limit": 2
+      },
+      "runtime_bindings": {
+        "expected_generation": "Same INV_STATUS_BEFORE.snapshot_generation",
+        "offset": "INV_ITEMS_FIRST.next_offset"
+      },
+      "precondition": "Only if next_offset exists, same fresh generation and schema accepts fields. One next page maximum.",
+      "expect": "No duplicate row_ref within these pages, preserved order/cursor; no coverage/global total claim from this sample."
+    },
+    {
+      "id": "INV_STATUS_AFTER",
+      "tool": "mezan_inventory_snapshot",
+      "arguments": {
+        "section": "status"
+      },
+      "runtime_bindings": {
+        "expected_generation": "Same INV_STATUS_BEFORE.snapshot_generation"
+      },
+      "precondition": "Previous valid generation; skipped if initial status unavailable.",
+      "expect": "Original generation/readiness fence must hold. A generation-change/expired observation is retained; no automatic retry or cross-generation stitching."
+    },
+    {
+      "id": "COHORT_SAVED_SEARCH_IF_NEEDED",
+      "tool": "mezan_search_products",
+      "arguments": {
+        "status": "all",
+        "offset": 0,
+        "limit": 5
+      },
+      "runtime_bindings": {
+        "query": "Root-approved private literal SKU/name for missing entry or substitute"
+      },
+      "precondition": "At most one search if private approved cohort needs replacement verification. Actual descriptor must support these arguments.",
+      "expect": "Saved same-store identities only; hidden/removal state distinguished. No Salla/provider observation is inferred."
+    },
+    {
+      "id": "COHORT_SAVED_GET_EACH",
+      "tool": "mezan_get_product",
+      "arguments": {
+        "source": "mezan"
+      },
+      "runtime_bindings": {
+        "product_id": "At most three existing verified same-store IDs from approved private cohort"
+      },
+      "precondition": "One read per chosen product; exact actual descriptor validation after private binding.",
+      "expect": "Retain saved SKU/option/variant completeness and provenance privately. Product visibility/catalogue quantity is distinct from physical availability."
+    },
+    {
+      "id": "COHORT_PHYSICAL_AVAILABILITY_EACH",
+      "tool": "mezan_inventory_availability",
+      "arguments": {
+        "period": "custom",
+        "from_date": "2026-12-25",
+        "to_date": "2026-12-25",
+        "compare_previous": false,
+        "limit": 2,
+        "offset": 0
+      },
+      "runtime_bindings": {
+        "product_id": "Verified private same-store product ID",
+        "variant_id": "Only for an individually verified option; gold/silver use distinct actual IDs, maxfour calls total"
+      },
+      "precondition": "Bind individual approved product/option IDs only; validate actual destination descriptor; never send view, section or expected_generation here.",
+      "expect": "Capture own release/generation/observation; preserve physical/reserved/held/available, physical_inventory_complete, complete, known_observed_quantities and missing_data. Missing/ambiguous option or physical evidence stays unknown, never aggregate/another-option stock. Historical sales window is distinct from current saved physical observation."
+    }
+  ],
+  "inventory_interpretation": {
+    "financial_snapshot_equivalence": false,
+    "no_global_total_or_ranking_from_sampled_pages": true,
+    "no_reducer_or_repricing": true,
+    "no_today_catalogue_cost_as_historical_COGS": true,
+    "no_operational_opening_cost_as_authoritative_valuation": true,
+    "known_observed_quantities_not_fulfilment_authority": true,
+    "made_to_order": "unlimited_quantity and known catalogue choice do not prove supplier capacity/lead time; preserve supplier_capacity_confirmed=false and missing evidence.",
+    "generation_between_tools": "Availability internally reads/fences its own inventory generation separately from the financial snapshot. An external status generation is not an accepted availability argument; compare provenance, report changes, never merge snapshots.",
+    "automatic_updates_enabled_is_not_worker_liveness_proof": true,
+    "original_capacity_guards": "Saved snapshot uses original source/page/result limits including512KiB stored page/1MiB read_ready result; decision availability keeps original20krows/16MiB/15s/512KiB response. No cap is raised or request inflated for acceptance."
+  },
+  "write_authority": false,
+  "activation_or_cache_refresh_authority": false,
+  "actual_acceptance": "NOT_RUN"
+}

@@ -1,0 +1,37 @@
+{
+  "task": "AMASI-A3-POSTPUBLISH-ACCEPTANCE-20261228",
+  "files": [
+    {
+      "path": "CASES.json",
+      "bytes": 5188,
+      "sha256": "8425df8d310560060fc76cbe17fff4001cfdafe9e54d23da9244eddae90b109b"
+    },
+    {
+      "path": "INPUT-HISTORICAL-CASES.json",
+      "bytes": 5004,
+      "sha256": "983db6994143ce8a08236a719859b0008a34587a5c3516170088123d6d0a4298"
+    },
+    {
+      "path": "INVENTORY-CASES.json",
+      "bytes": 9405,
+      "sha256": "e87dd16c369ce954afead22985856e21e450b0dc354340a3b1482d8aa77eb5d3"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 7033,
+      "sha256": "c3b7a5cf3ab52c5a17c269544d96923a7291f0a80788ad7964c8b3ddd5832b94"
+    },
+    {
+      "path": "SOURCE-A3-BINDING.json",
+      "bytes": 5071,
+      "sha256": "9179e96b53cb309bc1ee338363a16c796d7c2a6f05515cafd654514d59b96e92"
+    },
+    {
+      "path": "STATIC-REVIEW.json",
+      "bytes": 673,
+      "sha256": "39abd1fc2df4cde2a5af50dcb074fa3de271b3e4ba6956ffbf5963bc084083f1"
+    }
+  ],
+  "execution": "NOT_RUN",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12"
+}

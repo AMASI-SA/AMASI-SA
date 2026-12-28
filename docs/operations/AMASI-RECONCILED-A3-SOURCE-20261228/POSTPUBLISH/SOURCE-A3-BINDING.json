@@ -1,0 +1,144 @@
+{
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "PR": 2606,
+  "deployment_B3": null,
+  "deployment_git_sha": null,
+  "runtime_release_id": null,
+  "canonical_candidate_sha256": null,
+  "candidate_artifact_id": null,
+  "current_source_CI_acceptance": "PENDING_ORIGINAL_TERMINAL_AUDIT",
+  "current_B_Host_CI": "NOT_CREATED_BY_THIS_PLAN",
+  "original_publish_authorization": "NOT_GRANTED_BY_THIS_PLAN",
+  "original_verify3": "NOT_RUN",
+  "actual_ChatGPT_descriptors": "NOT_CAPTURED",
+  "actual_runtime_calls": 0,
+  "historical_A091_B5887": "INPUT_ONLY_NOT_CURRENT_ACCEPTANCE",
+  "source_records": {
+    "backend/mezan_mcp/ads_decision_read.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+      "bytes": 21390,
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90"
+    },
+    "backend/mezan_mcp/ai_executive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "bytes": 22828,
+      "sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c"
+    },
+    "backend/tests/test_mezan_mcp_ai_executive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+      "bytes": 34650,
+      "sha256": "79943d66ceb61e930b9115dcd1302670dde9b57d3c55e1e0610fba898bceb87d"
+    },
+    "backend/tests/test_amasi_ai_scope_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7ec6fce968802ab706fd5b63665cab8d4a4eb7d",
+      "bytes": 20633,
+      "sha256": "8c678ad605c0dac405a75f48db92cc29938c1d8e529a188f216c49606d00a6a1"
+    },
+    "backend/mezan_mcp/inventory_read.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dc4e9f14a1947e6be52b99475b72c2afe95cf6db",
+      "bytes": 23915,
+      "sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214"
+    },
+    "backend/mezan_mcp/ads_decision_reports.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "307a54785c46fab717bbceccaaae32ace3fcdd88",
+      "bytes": 22448,
+      "sha256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270"
+    },
+    "backend/mezan_mcp/products.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b7545ecb5d947de7a7b7897a3db2a90539401e6",
+      "bytes": 33333,
+      "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07"
+    },
+    "backend/mezan_mcp/gateway.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2274c031a67732c27ebb351992201bec6bb5e795",
+      "bytes": 25401,
+      "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    "backend/mezan_mcp/security.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9360dc465b2689114887c5350b6e090c2e362e01",
+      "bytes": 18132,
+      "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83"
+    },
+    "scripts/amasi_ai_scope_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d9cdd0940ae3a98b7dcafcb40eb6fbbf590ff40b",
+      "bytes": 15225,
+      "sha256": "860f2d87424ac1aefeb9e48d89ce42a020df58da80312737df7192e4c8573530"
+    },
+    "AGENTS.md": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    }
+  },
+  "exact_seven_core_calls_preserved": true,
+  "original_core_calls_canonical_sha256": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
+  "new_core_calls_canonical_sha256": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
+  "source_spans": {
+    "backend/mezan_mcp/ads_decision_read.py": {
+      "descriptors": {
+        "first_line": 24,
+        "last_line": 77
+      },
+      "invoke": {
+        "first_line": 190,
+        "last_line": 289
+      }
+    },
+    "backend/mezan_mcp/ai_executive.py": {},
+    "backend/tests/test_mezan_mcp_ai_executive.py": {},
+    "backend/tests/test_amasi_ai_scope_profile.py": {},
+    "backend/mezan_mcp/inventory_read.py": {
+      "descriptor": {
+        "first_line": 50,
+        "last_line": 60
+      },
+      "read_ready": {
+        "first_line": 334,
+        "last_line": 430
+      }
+    },
+    "backend/mezan_mcp/ads_decision_reports.py": {
+      "inventory_availability": {
+        "first_line": 79,
+        "last_line": 238
+      }
+    },
+    "backend/mezan_mcp/products.py": {
+      "descriptors": {
+        "first_line": 44,
+        "last_line": 158
+      },
+      "invoke": {
+        "first_line": 361,
+        "last_line": 472
+      }
+    },
+    "backend/mezan_mcp/gateway.py": {},
+    "backend/mezan_mcp/security.py": {},
+    "scripts/amasi_ai_scope_profile.py": {}
+  }
+}
