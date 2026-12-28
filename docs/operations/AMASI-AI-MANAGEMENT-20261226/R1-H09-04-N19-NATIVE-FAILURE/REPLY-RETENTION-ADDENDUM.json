@@ -1,0 +1,33 @@
+{
+  "state": "POST_SEAL_N19_REPLY_RETENTION_QUALIFICATION_ORIGINALS_UNCHANGED",
+  "sealed_report_sha256": "a3628b91924e5aebf51c6d6c40538699d8fdb050551076790faac811e65bab62",
+  "sealed_raw_zip_sha256": "d56c20447976ed9b827fbf6c2d95d961d9fc1d2b8e4371a00ed1232be2f229ef",
+  "facts": {
+    "full_N19_decoded_Mongo_Source_reply_body": "NOT_RETAINED",
+    "callback_derived_returned_type_and_documented_key_presence_summary": {
+      "file": "N19-RETURNED-TYPES-PRIVATE.json",
+      "bytes": 204,
+      "sha256": "121e1ffa1bb98d5a096c429e63d6f2f039949be49c400df5ba2240baf9db0bb6"
+    },
+    "actual_native_matching_precondition_count_and_exact_location_boolean": {
+      "file": "N19-NATIVE-MATCHING-PRECONDITION-PRIVATE.json",
+      "sha256": "45c936438730dd478bd87ca3e495890395398eb8a5570aaebaa9edbb785614ee"
+    },
+    "complete_original_Source_API_return_NOT_Mongo_reply": {
+      "file": "N19-SOURCE-CALL-1-product_evidence-RETURNED-PRIVATE.json",
+      "sha256": "f00e05b68845cf052ba36a03235b027273bd5dc1c3e2b9dedf0d4bbe569a8529"
+    },
+    "business_snapshots_are_stored_collection_audit_NOT_Source_projection_reply": true,
+    "monitor_terminal_records_do_not_contain_full_reply": true,
+    "no_reconstruction_or_new_acquisition_or_rerun": true
+  },
+  "scope": "Any reading of the sealed report suggesting a retained full N19 Mongo decoded reply body is superseded by this explicit availability statement. The actual callback summary, native matching precondition, stored fixtures, original Source output and observable contract failure remain retained; independent review must qualify their scope. No raw-wire/BSON or independently replayed full-reply proof is claimed.",
+  "first_result_and_cleanup_unchanged": {
+    "N01": "PASS",
+    "N20": "PASS",
+    "N19": "FAIL_SOURCE_OBSERVABLE_CONTRACT_FAILURE",
+    "NOT_RUN": 18,
+    "no_Source_fix_or_new_native_call": true
+  },
+  "utc": "2026-12-28T23:21:29.064282+00:00"
+}

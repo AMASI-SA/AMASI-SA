@@ -1,0 +1,219 @@
+{
+  "state": "ACTUAL_CURRENT_H09_04_N19_OBSERVABLE_SOURCE_CONTRACT_RED_STOPPED_CLEANLY_QUALIFIED_LOCAL_ONLY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "Root_checkpoint": "04d4aa21e3e0856a60835e96d22eacf6aa927e6f",
+  "Root_ledger_comment": 8167451231,
+  "exact_frozen_inputs": {
+    "CALL": {
+      "path": "CALL-H09-04-ATTEMPT-02.py",
+      "bytes": 2223,
+      "sha256": "4a20b8161c094d9c24c7e19f774607effc2cbe9db5f3fb0ded002dcaf0150709"
+    },
+    "launcher": {
+      "bytes": 3342,
+      "sha256": "f498f8f93890ec3dbdf71e554583fa3ad29368cca7d29d8f4ea4214d7ec0e80c"
+    },
+    "controller": {
+      "bytes": 13478,
+      "sha256": "1fc069d3a22dcb13db7ab27cca57863e33c57c3d5ce2c79ee4ac6361aa738d65"
+    },
+    "decision": {
+      "bytes": 5981,
+      "sha256": "d7f23f260afa0b6ee75e39997fa7b8732df6a20925d4cd53643846c3e8688756"
+    },
+    "runtime_manifest79_sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3"
+  },
+  "actual_invocations": {
+    "frozen_CALL": 1,
+    "launcher": 1,
+    "controller": 1,
+    "replica_START": 1,
+    "replica_outer04": 1,
+    "replica_STOP": 1,
+    "standalone_START_outer_STOP": 0,
+    "Source_tool_calls": 3,
+    "bootstrap_client": 1,
+    "fixture_client": 1,
+    "Source_client_constructors": 0,
+    "maximum_concurrent_live_clients": 1
+  },
+  "cases": {
+    "PASS": [
+      "N01",
+      "N20"
+    ],
+    "FAIL": [
+      {
+        "id": "N19",
+        "type": "SourceMismatch",
+        "classification": "SOURCE_OBSERVABLE_CONTRACT_FAILURE",
+        "first_assertion": "Unknown reason differs"
+      }
+    ],
+    "ERROR": 0,
+    "NOT_RUN": [
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16",
+      "N18"
+    ],
+    "not_run_count": 18,
+    "native_fatal": null,
+    "JUnit": {
+      "cases": 3,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0
+    }
+  },
+  "N19_evidence": {
+    "original_native_Mongo_same_element_probe_matched_malformed_array": true,
+    "probe": {
+      "bytes": 596,
+      "sha256": "45c936438730dd478bd87ca3e495890395398eb8a5570aaebaa9edbb785614ee"
+    },
+    "actual_source_reply_body_contains_documented_native_key_inside_BSON_array": true,
+    "reply_types": {
+      "bytes": 204,
+      "sha256": "121e1ffa1bb98d5a096c429e63d6f2f039949be49c400df5ba2240baf9db0bb6"
+    },
+    "original_source_return_preserved_before_oracle": {
+      "bytes": 1866,
+      "sha256": "f00e05b68845cf052ba36a03235b027273bd5dc1c3e2b9dedf0d4bbe569a8529"
+    },
+    "expected": {
+      "reason": "native_item_scope_unproven",
+      "native_witness_scope_complete": false,
+      "native_snapshot_proven": false
+    },
+    "observed": {
+      "reason": "native_and_saved_observations_not_equivalent",
+      "native_witness_scope_complete": true,
+      "native_snapshot_proven": true
+    },
+    "qualification": "Observable diagnostic-scope confidence contract failure on fixed synthetic Native fixtures. No normalized input, Source/query patch or extra Source call. Does not establish production impact or disclosed stock quantities."
+  },
+  "privacy_and_quantity_contract": {
+    "physical_reserved_held_available_all_null": true,
+    "unknown_is_zero": false,
+    "inventory_coverage_proven": false,
+    "complete": false,
+    "no_quantity_cost_valuation_or_inventory_completeness_acceptance": true
+  },
+  "observer_integrity": {
+    "events": 386,
+    "starts": 193,
+    "succeeded": 193,
+    "failed_terminals": 0,
+    "exact_startSequence_terminal_links": 193,
+    "unique_historical_keys": 161,
+    "sequential_reuse_groups": 32,
+    "overlap_orphan_pending_invalid": 0,
+    "data_only_derivation_not_new_execution": true
+  },
+  "source_native_transaction_witnesses": {
+    "N01": {
+      "source_command_starts": 18,
+      "native_transaction_finds": 11,
+      "snapshot_readConcern": true,
+      "same_lsid_and_txnNumber": true,
+      "exact_commit_startSequence_success": true,
+      "N19_wire_derivation_is_postfailure_data_only_not_original_verify_wire_call": false
+    },
+    "N20": {
+      "source_command_starts": 19,
+      "native_transaction_finds": 12,
+      "snapshot_readConcern": true,
+      "same_lsid_and_txnNumber": true,
+      "exact_commit_startSequence_success": true,
+      "N19_wire_derivation_is_postfailure_data_only_not_original_verify_wire_call": false
+    },
+    "N19": {
+      "source_command_starts": 18,
+      "native_transaction_finds": 11,
+      "snapshot_readConcern": true,
+      "same_lsid_and_txnNumber": true,
+      "exact_commit_startSequence_success": true,
+      "N19_wire_derivation_is_postfailure_data_only_not_original_verify_wire_call": true
+    }
+  },
+  "cleanup_and_boundaries": {
+    "nine_business_collections_unchanged_all3cases": true,
+    "exact_owned_UUID_drop_and_zero_remaining": true,
+    "both_normal_role_clients_closed_receipted": true,
+    "exact_owned_STOP_exit0_and_identity_receipt_verified": true,
+    "fresh_original_OS_listener_query_exit0_and_empty": true,
+    "prestart_port_empty": true,
+    "Source_before_and_after_exact_HEAD_tree_tracked_untracked_clean": true,
+    "Source_business_API_writes": 0,
+    "Source_client_constructors": 0,
+    "observer_errors": 0,
+    "standalone_never_started": true,
+    "old_service27509_untouched": true
+  },
+  "raw_receipts": {
+    "controller_summary": {
+      "bytes": 2949,
+      "sha256": "28febc7838e9d4c3addd4184cea4107480be8ad380c089da225ba013378cc6c4"
+    },
+    "native_result": {
+      "bytes": 3884,
+      "sha256": "0b6eca7a7b7c70420b02eaf02bc235e502a4a3d325b9ae2ee8e41cb52753062b"
+    },
+    "audit": {
+      "bytes": 45409,
+      "sha256": "bdfcbb05bfdfffffbd7a7441b2c1f79816968c9eba24c8c38809d2a0bd66779a"
+    },
+    "wire": {
+      "bytes": 354158,
+      "sha256": "cb25ce4331f090a7716e462b1c86dfb69dbdbc2e50d83aa308e07b6dded454b0"
+    },
+    "cleanup": {
+      "bytes": 119,
+      "sha256": "43a51d35827d6dd1b27505c29afe9c6f2eca29f33393d1b80ff95d09e3f0d013"
+    },
+    "STOP": {
+      "bytes": 378,
+      "sha256": "8986b22020266776bf7c0d8f48ec98b8e8cebeb0c8e458040cd1b2bd65b38c81"
+    },
+    "caller_result": {
+      "bytes": 868,
+      "sha256": "e9fca9db30a5f8810cda18f4d0c7a91e8f8fcd7defe9443c027b94c5254f7787"
+    },
+    "launcher_result": {
+      "bytes": 1401,
+      "sha256": "38a8ef38d8cb3da91df6203d3117f88db0ca5cfb4e840fde427231cd6e7d83eb"
+    }
+  },
+  "Source_provenance": {
+    "loaded": 24,
+    "exec": 24,
+    "unique_files": 24
+  },
+  "qualifications": [
+    "Local Windows/Mongo replica fixture execution only; auth/release seams and namespace parents remain synthetic/qualified, no production/CI/Linux/ChatGPT/owner acceptance.",
+    "All18 later cases/modes remain NOT_RUN. Two passes are current calibration only; no full21 or new-source acceptance.",
+    "N19 original success_oracle stopped before its original verify_wire call. Postfailure transaction/commit facts here are derived from the retained journal, not a secretly repeated helper/source call.",
+    "Reply captures are decoded SDK ExtendedJSON/JSON representations, not raw BSON/network byte claims.",
+    "startSequence is observer-local lifetime correlation, not a server/SDK generation or formal SDK-normality guarantee.",
+    "Current original service data/log directories are retained D-only. Raw private UUID/session/account fixture values never published.",
+    "Original environment refusal ATTEMPT-01 and all historical failures/inputs remain unchanged. No retry/resume/input or Source patch occurred."
+  ],
+  "next": "Root and independent actual-byte review of retained N19 precondition/source return/oracle/cleanup before any proposed source fix or new execution. No new service/Source operation authorized by this report.",
+  "utc": "2026-12-28T23:20:36.730538+00:00"
+}

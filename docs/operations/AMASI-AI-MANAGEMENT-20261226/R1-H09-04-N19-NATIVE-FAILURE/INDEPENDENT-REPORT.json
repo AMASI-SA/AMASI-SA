@@ -1,0 +1,200 @@
+{
+  "verdict": "QUALIFIED_INDEPENDENT_ACTUAL02_SOURCE_SCOPE_DEFECT_CONFIRMED_ORIGINAL_N19_FAIL_PRESERVED",
+  "utc": "2026-12-28T23:25:50.560526+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "original_invocations": {
+    "caller": 1,
+    "launcher": 1,
+    "controller": 1,
+    "replica_START": 1,
+    "replica_outer_harness": 1,
+    "replica_STOP": 1,
+    "standalone": 0,
+    "Source_tool_calls": 3
+  },
+  "original_caller_exit": 1,
+  "original_caller_elapsed_seconds": 18.851388,
+  "cases": {
+    "PASS": [
+      "N01",
+      "N20"
+    ],
+    "FAIL": [
+      "N19"
+    ],
+    "ERROR": 0,
+    "NOT_RUN": [
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16",
+      "N18"
+    ],
+    "NOT_RUN_total": 18
+  },
+  "first_original_error": {
+    "type": "SourceMismatch",
+    "classification": "SOURCE_OBSERVABLE_CONTRACT_FAILURE",
+    "message": "Unknown reason differs",
+    "location": "NATIVE-HARNESS-09-04.py:846 success_oracle, before original verify_wire"
+  },
+  "independent_Source_finding": {
+    "type": "Incorrect positive native witness scope after silently omitting a potentially intersecting malformed product identity",
+    "path": "backend/mezan_mcp/inventory_evidence_read.py",
+    "function": "_item_relation",
+    "lines": [
+      190,
+      191,
+      192,
+      193,
+      194,
+      195
+    ],
+    "cause": "A returned product_id list becomes _key(None); the no-known-scalar-intersection test returns unrelated before the later ambiguity/type check. _native_links329 drops it while retaining the valid sibling; inspect_product434 then publishes positive scope/snapshot and partial positive header counts.",
+    "not_reason_spelling_only": true,
+    "actual_positive_scope": {
+      "native_witness_scope_complete": true,
+      "native_snapshot_proven": true,
+      "native_item_count": 1,
+      "receipt_header_count": 1,
+      "linked_stocktake_count": 1
+    },
+    "reason": "native_and_saved_observations_not_equivalent",
+    "contract_basis": "Frozen N19 requires unknown when an actually observed malformed array can intersect selected product/variant. Existing Source docstring186\u2013187 expresses the same ambiguity rule; the positive confidence flags/counts independently violate it even if the reason-string assertion were ignored.",
+    "original_native_probe_matched_same_element": true,
+    "actual_decoded_reply_type_key_callback_witness": [
+      {
+        "start_sequence": 345,
+        "succeeded_sequence": 346,
+        "projection_has_product_and_variant_fields": true,
+        "retained_callback_type_key_summary": [
+          {
+            "returned_document_count": 1,
+            "malformed_arrays": [
+              {
+                "BSON_type": "array",
+                "contains_documented_native_key": true,
+                "length": 2
+              }
+            ]
+          }
+        ],
+        "full_returned_Mongo_body_retained": false
+      }
+    ],
+    "no_full_N19_decoded_Mongo_reply_body_retained": true,
+    "no_original_network_BSON_bytes_claim": true,
+    "reply_retention_addendum_sha256": "654588bdc66bb85405f31ec3d595af94a34f9d7cdcd5d45e0e627e113a4b3d96"
+  },
+  "quantity_and_coverage_safety": {
+    "physical_reserved_held_available": "ALL_NULL",
+    "inventory_coverage_proven": false,
+    "unknown_is_zero": false,
+    "complete": false,
+    "unsafe_quantity_or_valuation_or_production_exposure_proved": false
+  },
+  "wire_independent_derivation": {
+    "events": 386,
+    "starts": 193,
+    "succeeded": 193,
+    "exact_unique_start_terminal_links": 193,
+    "pending_invalid_or_orphan": 0,
+    "per_case": {
+      "N01": {
+        "source_command_starts": 18,
+        "snapshot_transaction_finds": 11,
+        "same_lsid_txn": true,
+        "commit_started_and_correlated_succeeded": true,
+        "N19_is_saved_journal_derivation_not_original_verify_wire": false
+      },
+      "N20": {
+        "source_command_starts": 19,
+        "snapshot_transaction_finds": 12,
+        "same_lsid_txn": true,
+        "commit_started_and_correlated_succeeded": true,
+        "N19_is_saved_journal_derivation_not_original_verify_wire": false
+      },
+      "N19": {
+        "source_command_starts": 18,
+        "snapshot_transaction_finds": 11,
+        "same_lsid_txn": true,
+        "commit_started_and_correlated_succeeded": true,
+        "N19_is_saved_journal_derivation_not_original_verify_wire": true
+      }
+    },
+    "N19_original_verify_wire_not_reached": true
+  },
+  "Source_execution_provenance": {
+    "loaded_and_exec_hash_records": 48,
+    "unique_preserved_source_files": 24,
+    "all_match_archived_code_bytes": true,
+    "helper_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+    "Source_Git_before_after_from_original_receipts": "Exact HEAD/tree and tracked/untracked clean; no reviewer Git query"
+  },
+  "Source_writes": 0,
+  "Source_constructors": 0,
+  "roles": {
+    "bootstrap": 1,
+    "fixture": 1,
+    "both_closed_returned_receipted": true,
+    "max_concurrent_live": 1
+  },
+  "coordinator_settlement": {
+    "native_case_calls_completed_and_committed": 3,
+    "journal_complete": true,
+    "mutation_cancellation_specific_cases": "NOT_RUN; audit coordinator_settlement is empty, no broad cancellation settlement acceptance"
+  },
+  "cleanup": {
+    "nine_business_collections_unchanged_each_of3": true,
+    "owned_UUID_drop_and_remaining0": true,
+    "owned_STOP_exit0_exact_ready_pid_plan": true,
+    "original_fresh_successful_OS_listener_empty": true,
+    "actual_data_log_dirs_retained": true,
+    "no_new_OS_query_by_reviewer": true
+  },
+  "raw_custody": {
+    "archive": "D:\\CodexTaskEvidence\\AMASI\\H09_04_OPERATOR_CALLER_CAPTURE_20261228\\metadata_capture_ff\\ATTEMPT-02\\ACTUAL-N19-SOURCE-RED-CUSTODY-02\\H09-04-ACTUAL02-N19-RAW-01.zip",
+    "bytes": 537810,
+    "sha256": "d56c20447976ed9b827fbf6c2d95d961d9fc1d2b8e4371a00ed1232be2f229ef",
+    "CRC_members": 257,
+    "hash_rows": 256,
+    "all_manifest_hashes_verified": true,
+    "manifest_sha256": "ada4eeef24bee716d69f6233fa59921c38267033ff4841a8a349d3af0c973395",
+    "sealed_author_report_sha256": "a3628b91924e5aebf51c6d6c40538699d8fdb050551076790faac811e65bab62",
+    "reply_addendum_is_separate_original_archive_unchanged": true,
+    "raw_D_only": true
+  },
+  "bounded_future_repair_design": {
+    "status": "DESIGN_ONLY_AFTER_ROOT_FAILURE_CHECKPOINT_NO_PATCH",
+    "target": "_item_relation potential product intersection before unrelated return194\u2013195",
+    "direction": "Recognize a first-level product-identifier array containing a canonical selected key as potentially intersecting and ambiguous. Preserve known unrelated component/resource and clearly different scalar-product/variant paths; never coerce the array into a valid linked ID or globally match all malformed foreign items. Existing _native_links ambiguous refusal then keeps confidence/counts unknown.",
+    "retain": "Scalar _key rules, exact query/owner/snapshot/budget/deadline caps, all current21 frozen cases and N19 oracle unchanged. No case waiver, catch-and-promote or quantity evidence.",
+    "required_controls_when_authorized": "Original N19 RED, valid scalar link, foreign array, selected-key array with clearly unrelated variant, component/resource controls, alias conflicts and normal bounds; original native21 remain a future real execution layer."
+  },
+  "qualification": [
+    "Independent data/static review of the original local attempt only, not a Source patch, full21 pass, Linux/CI/ChatGPT/current production/owner acceptance.",
+    "N19 actual callback-derived array-type/key summary, bounded native probe, stored snapshots and original public Source return are distinct. Full decoded N19 Mongo Source reply body is NOT_RETAINED; none is reconstructed or acquired.",
+    "N19 snapshot/commit facts above are this saved-journal derivation after failure, never mislabeled as an original verify_wire call.",
+    "The first environment refusal, all original inputs and the failed actual02 outcome remain unchanged; no retry, successor or source/oracle edit.",
+    "Current982 release and literal UI wording qualification are separate and untouched."
+  ],
+  "reviewer_activity": {
+    "Source_helper_SDK_or_subject_execution": 0,
+    "service_client_OSlistener_Git_Code_guard_connector": 0,
+    "input_or_Source_edits": 0
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "state": "CORRECTED_INTERPRETER_LOCAL_H09_04_ONE_ATTEMPT_PEER_CLOSED_NOT_RUN",
-  "recorded_utc": "2026-12-28T23:13:18.828597+00:00",
+  "state": "QUALIFIED_N19_LOCAL_SOURCE_SCOPE_CONTRACT_FAILURE_2PASS_1FAIL_18NOTRUN_OWNED_LIFECYCLE_CLOSED",
+  "recorded_utc": "2026-12-28T23:26:48.654971+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "After this exact checkpoint is pushed, freshly API-confirmed/read back and logged, Root may issue one separate RUN for CALL-H09-04-ATTEMPT-02.py with the exact existing native interpreter. First unexpected failure stops later cases/modes; preserve original result/cleanup/exact owned STOP/fresh OS empty. No retry or source patch; never repeat current982 publication/verify.",
+  "next_safe_action": "After this failure checkpoint is remotely confirmed/logged, implement minimum _item_relation regression/fix in an isolated task branch preserving current production source. Root and independent review then fresh source/pins/plan/unused namespace/decision/checkpoint must precede any full21 run. Old CALL02/namespace are consumed; never retry/resume them. Current982 publish/verify remain complete and are not repeated.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -536,7 +536,7 @@
     "next_safe_action": "Freeze a NEW Root local decision and immutable controller/launcher with the historically successful existing native interpreter and explicit interpreter gate; retain all original Source/SDK/version checks. Independent review, remote checkpoint and separate exact RUN must precede one new attempt. Never rerun the consumed launcher. No Source patch or production action."
   },
   "H09_04_environment_corrected_start_commitment": {
-    "state": "CORRECTED_INTERPRETER_LOCAL_H09_04_ONE_ATTEMPT_PEER_CLOSED_NOT_RUN",
+    "state": "CONSUMED_CALL02_N19_SOURCE_SCOPE_FAILURE_18NOTRUN_NO_RETRY",
     "recorded_utc": "2026-12-28T23:13:18.828597+00:00",
     "checkpoint_parent": "3488d77584b4d5f8429f2d89dc551a3a0c8cdc59",
     "prior_consumed_authorization_and_first_refusal": "R1-H09-04-FIRST-REFUSAL/ROOT-ACCEPTANCE-01.json",
@@ -622,8 +622,8 @@
     ],
     "planned_source_calls_if_all_pass": 22,
     "attempts_authorized": 1,
-    "current_corrected_caller_launcher_controller_invocations": 0,
-    "current_corrected_native_cases": 0,
+    "current_corrected_caller_launcher_controller_invocations": 1,
+    "current_corrected_native_cases": 3,
     "old_first_refusal_preserved": true,
     "plan_namespace": "The unchanged Plan04 namespace was never allocated by the consumed preflight and remains absent. Only one actual service use is authorized after fresh original gates. No created/used namespace reuse.",
     "fresh_roots_absent": true,
@@ -631,6 +631,109 @@
     "production_guard_provider_financial_or_inventory_actions_authorized": false,
     "worker_memory_advertising_activation_authorized": false,
     "quantity_cost_valuation_acceptance": false,
-    "next_safe_action": "After this exact checkpoint is pushed, freshly API-confirmed/read back and logged, Root may issue one separate RUN for CALL-H09-04-ATTEMPT-02.py with the exact existing native interpreter. First unexpected failure stops later cases/modes; preserve original result/cleanup/exact owned STOP/fresh OS empty. No retry or source patch; never repeat current982 publication/verify."
+    "next_safe_action": "After this failure checkpoint is remotely confirmed/logged, implement minimum _item_relation regression/fix in an isolated task branch preserving current production source. Root and independent review then fresh source/pins/plan/unused namespace/decision/checkpoint must precede any full21 run. Old CALL02/namespace are consumed; never retry/resume them. Current982 publish/verify remain complete and are not repeated.",
+    "authorization_consumed": true
+  },
+  "H09_04_corrected_CALL02_native_failure": {
+    "state": "QUALIFIED_N19_LOCAL_SOURCE_SCOPE_CONTRACT_FAILURE_2PASS_1FAIL_18NOTRUN_OWNED_LIFECYCLE_CLOSED",
+    "recorded_utc": "2026-12-28T23:26:48.654971+00:00",
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "current_production_release_affected": false,
+    "future_R1_source_only": true,
+    "actual_invocations": {
+      "frozen_CALL": 1,
+      "launcher": 1,
+      "controller": 1,
+      "replica_START": 1,
+      "replica_outer04": 1,
+      "replica_STOP": 1,
+      "standalone_START_outer_STOP": 0,
+      "Source_tool_calls": 3,
+      "bootstrap_client": 1,
+      "fixture_client": 1,
+      "Source_client_constructors": 0,
+      "maximum_concurrent_live_clients": 1
+    },
+    "cases": {
+      "PASS": [
+        "N01",
+        "N20"
+      ],
+      "FAIL": [
+        {
+          "id": "N19",
+          "type": "SourceMismatch",
+          "classification": "SOURCE_OBSERVABLE_CONTRACT_FAILURE",
+          "first_assertion": "Unknown reason differs"
+        }
+      ],
+      "ERROR": 0,
+      "NOT_RUN": [
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N21",
+        "N13",
+        "N14",
+        "N15",
+        "N17",
+        "N16",
+        "N18"
+      ],
+      "not_run_count": 18,
+      "native_fatal": null,
+      "JUnit": {
+        "cases": 3,
+        "failures": 1,
+        "errors": 0,
+        "skips": 0
+      }
+    },
+    "observer_integrity": {
+      "events": 386,
+      "starts": 193,
+      "succeeded": 193,
+      "failed_terminals": 0,
+      "exact_startSequence_terminal_links": 193,
+      "unique_historical_keys": 161,
+      "sequential_reuse_groups": 32,
+      "overlap_orphan_pending_invalid": 0,
+      "data_only_derivation_not_new_execution": true
+    },
+    "Source_0b_clean_before_after_and_0_Source_business_writes": true,
+    "exact_owned_fixture_cleanup_roles_STOP_fresh_OS_empty": true,
+    "native_original_outcome_preserved": true,
+    "authorization_consumed": true,
+    "no_retry_or_case_resume": true,
+    "Root_archive_readback": {
+      "bytes": 537810,
+      "sha256": "d56c20447976ed9b827fbf6c2d95d961d9fc1d2b8e4371a00ed1232be2f229ef",
+      "CRC_members": 257,
+      "manifest_hash_rows": 256,
+      "all_exact": true
+    },
+    "operator_report_sha256": "a3628b91924e5aebf51c6d6c40538699d8fdb050551076790faac811e65bab62",
+    "independent_report_sha256": "ddc76735d9a9db3768afd6e93b80f2d0774295d5e127cf928025aee2825b99dc",
+    "reply_retention_addendum_sha256": "654588bdc66bb85405f31ec3d595af94a34f9d7cdcd5d45e0e627e113a4b3d96",
+    "reply_retention": "Full decoded Mongo N19 reply NOT_RETAINED. Actual callback-derived type/key-presence summary, bounded native query precondition, stored fixture snapshots and complete original Source API result exist; not interchangeable with full Mongo response.",
+    "minimal_Source_cause": {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "function": "_item_relation",
+      "mechanism": "A product identifier BSON array becomes None through _key, then returns unrelated before ambiguity checks, even when the actual Mongo matched item can intersect the selected canonical product. _native_links omits it and the public reader reports positive native diagnostic scope/counts over the remaining valid item.",
+      "impact_bounds": "Quantities remain null, unknown_is_zero=false, inventory_coverage_proven=false and complete=false. This is future-reader diagnostic confidence, not demonstrated production quantity or valuation impact.",
+      "repair_scope": "Recognize only potentially intersecting malformed product identities as ambiguous; preserve clearly unrelated product/variant/component paths, bounded reads and all quantity/coverage refusals. No oracle waiver or native result normalization."
+    },
+    "Source_repair_authorized_by_Root_after_this_checkpoint": true,
+    "new_native_attempt_authorized": false,
+    "next_safe_action": "After this failure checkpoint is remotely confirmed/logged, implement minimum _item_relation regression/fix in an isolated task branch preserving current production source. Root and independent review then fresh source/pins/plan/unused namespace/decision/checkpoint must precede any full21 run. Old CALL02/namespace are consumed; never retry/resume them. Current982 publish/verify remain complete and are not repeated."
   }
 }
