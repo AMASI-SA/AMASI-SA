@@ -27,7 +27,7 @@
   "deployed_runtime_changed_by_this_task": true,
   "last_Main_state_is_historical": "Original verify/status finished03:55:06Z forD465 with root lease inactive; later shared /app operations always require a fresh original status.",
   "release_actor": "AMASI-AI-MANAGEMENT-20261226-root",
-  "next_safe_action": "Do not repeat PR2607 merge/publication/verify. Preserve the user draft in the ChatGPT test. Finish offline inventory review and complete seven raw financial controls only with an actual updated host declaration. Continue independent R2/R3/R4 source work; any future publication needs its own concrete authorization and fresh release gates.",
+  "next_safe_action": "Do not repeat PR2607 publication or successful original verify. Preserve ChatGPT draft. Finish offline review of the exact seven qualified native transport controls and the unresolved negative result; continue independent source work. Any future release needs its own reviewed artifact/authorization and fresh gates.",
   "main_rehearsal_plan": {
     "state": "WIP_AUTHORIZED_EXACT_D_MAIN_UPDATE_AND_BUILD_NOT_EXECUTED",
     "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -229,7 +229,7 @@
     "qualification": "Original stdout/stderr/metadata retained, not individual raw HTTP wire responses. Original verify outputs source manifest summaries (file_count), not full files arrays; reader corrected this without repeating guard. Current UI newer green Deployment finished/event420470be/versiond15c0e3 is recorded literally; ordinal stays100, no fabricated101 or literal older Succeeded text."
   },
   "postpublish_acceptance": {
-    "state": "ACTUAL_INVENTORY_BOUNDED_READS_PASS_WITH_SOURCE_DATA_QUALIFICATIONS_FINANCIAL_VIEW_EXPOSURE_BLOCKED",
+    "state": "NATIVE_FINANCIAL_AND_INVENTORY_PARTIAL_QUALIFIED_READ_EVIDENCE",
     "actual_inventory_calls": 10,
     "calls_by_tool": {
       "inventory_snapshot": 4,
@@ -245,8 +245,8 @@
     "availability_complete": false,
     "confirmed_full_inventory_or_valuation": false,
     "variant_color_binding_calls": 0,
-    "variant_binding_state": "NOT_RUN_PENDING_REVIEW_OF_SAVED_REFERENCE_CONSISTENCY",
-    "actual_core_financial_calls": 0,
+    "variant_binding_state": "NOT_RUN_SAVED_REFERENCE_MISMATCH_SOURCE_DIAGNOSIS_RUNNING",
+    "actual_core_financial_calls": 7,
     "separate_read_only_health_calls": 1,
     "public_tools_list_diagnostic_calls": 1,
     "public_tools_list_business_calls": 0,
@@ -276,7 +276,10 @@
       "690615b70f18aa6994aed08b135aabe2e339943e200ba2d7322cc631a1346062",
       "d529c6f8e149e88969331d52d4d20f0bb30b2cb6858dd7323bb8eea142a3eca6"
     ],
-    "next_safe_action": "Independent offline review of inventory evidence. Test the updated plugin in its intended ChatGPT Try-in-chat host, preserving the current old transport metadata as a discovery blocker; never inject a schema or claim public server metadata as ChatGPT acceptance."
+    "next_safe_action": "Do not repeat PR2607 publication or successful original verify. Preserve ChatGPT draft. Finish offline review of the exact seven qualified native transport controls and the unresolved negative result; continue independent source work. Any future release needs its own reviewed artifact/authorization and fresh gates.",
+    "actual_core_financial_method": "Exact frozen arguments once under371040bf explicit transport addendum; original descriptor precondition unmet",
+    "separate_financial_diagnostic_calls": 1,
+    "independent_inventory_review": "1a8334d95533ddba87bf739e8095d5e7fbc6f224"
   },
   "chatgpt_host_smoke": {
     "state": "CHATGPT_HOST_SMOKE_UI_QUALIFIED_PASS_NOT_COMPLETE_RAW_CONTROL_SUITE",
@@ -329,5 +332,171 @@
     "whole10_single_epoch_claim": false,
     "variant_color_cases": "NOT_RUN_SAVED_REFERENCE_MISMATCH",
     "independent_guard_review": "3981e97d3eda38957c1aa4d7ad2aadc01893330c"
+  },
+  "native_financial_transport": {
+    "state": "PARTIAL_QUALIFIED_NATIVE_TRANSPORT_EVIDENCE_NOT_SEVEN_GREEN",
+    "method_addendum_commit": "371040bf84d573ed78ccb16c881291afc814acd7",
+    "original_frozen_fresh_descriptor_gate": "NOT_FULFILLED_IN_CODEX_DECLARATION",
+    "frozen_case_arguments_executed_under_addendum": 7,
+    "attempts_each": 1,
+    "automatic_retries": 0,
+    "separately_executed_narrow_diagnostic": 1,
+    "optional_case_executed": 0,
+    "raw_business_responses_in_git": false,
+    "raw_custody": "Private D only",
+    "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "current_codex_declaration_has_view": false,
+    "actual_connector_validated_view_enum": true,
+    "no_schema_injection_or_raw_server_financial_fallback": true,
+    "actual_successful_financial_bodies": 5,
+    "actual_error_responses": 2,
+    "verdicts": {
+      "legacy_day_omitted": "ACTUAL_SUCCESS_CORRECT_RELEASE",
+      "legacy_day_explicit_full": "ACTUAL_SUCCESS_CORRECT_RELEASE",
+      "default_explicit_full_parity": "INCONCLUSIVE_RAW_STRICT_DIFFERENCES_RETAINED_NOT_NORMALIZED",
+      "narrow_day_and_week": "ACTUAL_SUCCESS_CORRECT_VIEW_RELEASE_AND_READ_ONLY_FLAGS_STRUCTURAL_REVIEW_PENDING",
+      "dense_week_full_control": "ORIGINAL_FINANCE_MCP_DECISION_SOURCE_CAPACITY_REFUSAL_RETAINED",
+      "invalid_view_enum": "CONNECTOR_SCHEMA_REJECTION_RETAINED",
+      "view_on_other_tool": "UNEXPECTED_SUCCESS_EXPECTED_REJECTION_NOT_OBSERVED; DELIVERY_OF_EXTRA_PROPERTY_TO_SERVER_UNPROVEN",
+      "entire_original_frozen_plan": "NOT_UNCONDITIONALLY_PASSED"
+    },
+    "independent_comparison_preliminary": {
+      "default_full_total_differences": 252,
+      "qualified_per_call_clock_differences": 30,
+      "strict_differences_retained": 222,
+      "drift_explanation_not_proven": true,
+      "no_regression_claim_from_separate_snapshot_differences": true
+    },
+    "no_acceptance_production_writes_or_permission_changes": true,
+    "native_seven_control_transport_cases": [
+      {
+        "case_id": "DAY_OMITTED",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": false,
+        "successful_body": true,
+        "response_view": null,
+        "source_release_matches": true,
+        "elapsed_transport_ms": 13217,
+        "request": {
+          "bytes": 474,
+          "sha256": "1bfc4e2827a2ed126a8438ad998d6e366b57eeb846d2fbd4f6f7d9bc11a213fb"
+        },
+        "response": {
+          "bytes": 467096,
+          "sha256": "c0cfd7bdafc5711ac0dd508f979a3af5943e1bfe486ff6747ccc8f64a6679d28"
+        }
+      },
+      {
+        "case_id": "DAY_EXPLICIT_FULL",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": false,
+        "successful_body": true,
+        "response_view": null,
+        "source_release_matches": true,
+        "elapsed_transport_ms": 15730,
+        "request": {
+          "bytes": 500,
+          "sha256": "8749da98a67975066af30567dec9cd9d80c73b34ca52429f8644362fe607f10b"
+        },
+        "response": {
+          "bytes": 467122,
+          "sha256": "f29dea18c1a1c6c01d0aadfe9cd103ce3cc34f53eeaf77a5b9cc844dd5e88774"
+        }
+      },
+      {
+        "case_id": "DAY_FINANCIAL_TEAM",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": false,
+        "successful_body": true,
+        "response_view": "financial_and_team",
+        "source_release_matches": true,
+        "elapsed_transport_ms": 14190,
+        "request": {
+          "bytes": 515,
+          "sha256": "2489fd6b642a52df971eee03955d4708899e15a82eb6bcdd1764a43d36b09ecb"
+        },
+        "response": {
+          "bytes": 63413,
+          "sha256": "2d07fbd4dbeb391ffe7fb19dc42ff3a53e965d8f784a03dc2368bea76757d493"
+        }
+      },
+      {
+        "case_id": "WEEK_FULL_CONTROL",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": true,
+        "successful_body": false,
+        "response_view": null,
+        "source_release_matches": null,
+        "elapsed_transport_ms": 15159,
+        "request": {
+          "bytes": 500,
+          "sha256": "96701fdf359d011d7d7a0125fe23b4e7fb2bc5d4774f51399c15125099598415"
+        },
+        "response": {
+          "bytes": 919,
+          "sha256": "e13236ce9050084e2d45a60148a1bbab0363e7ecac429635886cf7f9f7320d34"
+        }
+      },
+      {
+        "case_id": "WEEK_FINANCIAL_TEAM",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": false,
+        "successful_body": true,
+        "response_view": "financial_and_team",
+        "source_release_matches": true,
+        "elapsed_transport_ms": 13407,
+        "request": {
+          "bytes": 516,
+          "sha256": "f9ea188afd617a386ce83a32e0fad7b7856328c1d29cfc5be718f58e52d0e2f1"
+        },
+        "response": {
+          "bytes": 63414,
+          "sha256": "d65b336252122625a3fa65d17c262f8aa8290e6e03ac9cb250cfd735c4d6df5b"
+        }
+      },
+      {
+        "case_id": "INVALID_VIEW_ENUM",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": true,
+        "successful_body": false,
+        "response_view": null,
+        "source_release_matches": null,
+        "elapsed_transport_ms": 408,
+        "request": {
+          "bytes": 507,
+          "sha256": "e90c46129fbfe90d434e4ff263b7c5c74bb718e8a9678e76a9b68a5ce0bdbfe1"
+        },
+        "response": {
+          "bytes": 3051,
+          "sha256": "ee8451960e4f9a5ece6fb99276059b63c7ced193c10545fe260b7ee5cef40077"
+        }
+      },
+      {
+        "case_id": "VIEW_OTHER_TOOL_REJECTED",
+        "attempt": 1,
+        "transport": "returned",
+        "result_is_error": false,
+        "successful_body": true,
+        "response_view": null,
+        "source_release_matches": true,
+        "elapsed_transport_ms": 4276,
+        "request": {
+          "bytes": 488,
+          "sha256": "b48394a7c6a9523f57f58803727b88b3a626f8fea06399d8bfee8cc99a7498a1"
+        },
+        "response": {
+          "bytes": 66846,
+          "sha256": "bba8b6d1b37a27527d82cb1bb7459b30027ade391142e4ed7f8deefacaeb871e"
+        }
+      }
+    ]
   }
 }

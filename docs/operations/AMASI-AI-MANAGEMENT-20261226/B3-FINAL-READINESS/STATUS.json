@@ -1,5 +1,5 @@
 {
-  "state": "PUBLISHED_VERIFY3_CLOSED_INITIAL_ACTUAL_CHECKS_QUALIFIED",
+  "state": "PR2607_PUBLISHED_VERIFY3_CLOSED_NATIVE_ACCEPTANCE_QUALIFIED_WITH_RETAINED_GAPS",
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
   "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
@@ -78,10 +78,10 @@
     "actual_calls_scope": "0 frozen core financial+10inventory SDK;1health diagnostic and1qualified UI smoke request are separate",
     "original_seven_financial_controls": "NOT_RUN_CURRENT_CODEX_SCHEMA_STALE"
   },
-  "next_safe_action": "Do not repeat PR2607 merge/publication/verify. Preserve the user draft in the ChatGPT test. Finish offline inventory review and complete seven raw financial controls only with an actual updated host declaration. Continue independent R2/R3/R4 source work; any future publication needs its own concrete authorization and fresh release gates.",
+  "next_safe_action": "Do not repeat PR2607 publication or successful original verify. Preserve ChatGPT draft. Finish offline review of the exact seven qualified native transport controls and the unresolved negative result; continue independent source work. Any future release needs its own reviewed artifact/authorization and fresh gates.",
   "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "PR_merged": true,
   "Git_production_branch_advanced": true,
   "deployed_runtime_changed_by_this_task": true,
-  "completed_release_status": "B3-465B-PRODUCTION-RELEASE/STATUS.json"
+  "completed_release_status": "../B3-465B-PRODUCTION-RELEASE/STATUS.json"
 }
