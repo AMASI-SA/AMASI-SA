@@ -1,0 +1,560 @@
+{
+  "B_native_owner_publication_acceptance": false,
+  "Draft_PR": 2623,
+  "RAW_delivery": "SEALED_LOCAL_D_ONLY_NOT_UPLOADED_OR_REMOTE_VERIFIED",
+  "XML_errors": 0,
+  "XML_failures": 0,
+  "XML_files": 15,
+  "XML_header_difference": 505,
+  "XML_not_unique_tests": true,
+  "XML_reported_suite_tests_sum": 21459,
+  "XML_skips": 0,
+  "actual_Git_objects": {
+    "92577b42ae1a57233daafa5a08afcd0b2d74b8e2": {
+      "parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+      ],
+      "proof": "original-get/git-commit-92577b42ae1a57233daafa5a08afcd0b2d74b8e2.json",
+      "sha": "92577b42ae1a57233daafa5a08afcd0b2d74b8e2",
+      "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80"
+    },
+    "a23f7b54e111e43ca751a4fa88ba265ffd0f381a": {
+      "parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630"
+      ],
+      "proof": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T154833552676Z\\SOURCE-COMMIT.json",
+      "sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80"
+    }
+  },
+  "actual_checkout_metadata": "SourceA23 literal vs PR merge92577b42ae1a57233daafa5a08afcd0b2d74b8e2/treeee791/parents[EC,A23] are distinguished",
+  "actual_checkouts": {
+    "LITERAL_SOURCE_EXACT_TREE": 17,
+    "NO_EXECUTION_LOG_PROOF_PENDING_OR_SKIPPED": 6,
+    "PR_MERGE_OR_OTHER_TREE_EQUIVALENT_NOT_LITERAL_SOURCE": 18
+  },
+  "all_attempt1": true,
+  "annotation_levels": {
+    "warning": 37
+  },
+  "annotations_count": 37,
+  "candidate_input": {
+    "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "actual_checkouts": [
+      {
+        "command_line": 3406,
+        "sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+        "value_line": 3407
+      }
+    ],
+    "all_hashes_CRC_exact": true,
+    "artifact_ZIP_bytes": 511988,
+    "artifact_ZIP_sha256": "a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb",
+    "artifact_id": 18063295608,
+    "attempt": 1,
+    "candidate_JSON_bytes": 1795097,
+    "candidate_JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "manifest_rows": 26,
+    "manifest_sha256": "9fbb343f470810147b3691294ab16ebf0cc4378aca8450eb8abff36e9f22e1f7",
+    "members": 27,
+    "producer_JOBS_API": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T153514279993Z\\JOBS-52325626680-PAGE-1.json",
+    "producer_job": 161831237693,
+    "producer_log": "original-get\\job-161831237693.bin",
+    "producer_log_sha256": "b2ccc1e812c17d17586e57208c2c0b332e2c3bccb3afc3b7379340ac4f337b18",
+    "qualification": "Whole producer log and original job steps retained; Freeze/loader/upload excerpts are derived. No separately retained original Freeze.stdout. No loader/build/test rerun, priorA6 result transfer, B freeze or application/production action. A later Main advance requires reconciliation rather than treating this artifact as current release approval.",
+    "raw_archive_bytes": 1819157,
+    "raw_archive_sha256": "cc12c6da5a4c83da1ace7325e31815a935496c054c2a65081ab43d74a181c715",
+    "run": 52325626680,
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "source_base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "verdict_scope": "CANONICAL_A23_CANDIDATE_INPUT_ONLY_NOT_B_OR_ALL_SOURCECI_ACCEPTANCE"
+  },
+  "check_conclusions": {
+    "skipped": 6,
+    "success": 36
+  },
+  "checks_count": 42,
+  "current_SourceCI_peer_review": "Pending independent data review at packet freeze",
+  "evidence_freeze": {
+    "all_hashes_CRC_exact": true,
+    "archive": "SOURCE-A23-CI-01.zip",
+    "archive_bytes": 23617716,
+    "archive_sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+    "manifest_rows": 1099,
+    "manifest_sha256": "c9488abf6ea6ca53d394abd637b9ab52089b1ce358894a469513348dcdae2295",
+    "members": 1100,
+    "report_sha256": "7c394e1bd11b42389fe136e4ab86e815c13732a39652336627f2fbd46e964d46",
+    "risk_sha256": "154ddf8f0e2b7dc0bf47c8d92b6a19ab4948f171eb8081679a534ff1abe8d21c",
+    "scope": "Fresh current A23 original SourceCI evidence only; independent review/raw remote/B/native/publication are separate",
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80"
+  },
+  "fresh_A23_XML_testcase_instances": 20954,
+  "fresh_target_new_function_case_nodes": {
+    "backend/tests/test_mezan_ai_team_runtime.py": 2,
+    "backend/tests/test_mezan_ai_team_worker_hook.py": 21,
+    "backend/tests/test_mezan_attribution_order_ledger.py": 0,
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": 17,
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py": 58,
+    "backend/tests/test_mezan_mcp_ai_executive.py": 34,
+    "backend/tests/test_operational_order_charge_export.py": 0,
+    "backend/tests/test_snapchat_native_data_sync_v2.py": 0
+  },
+  "independent_composition_candidate_review": "e4acea0ec40060cfc3150f3006267becf76c3553 INPUT_ONLY qualified; distinct from SourceCI rollup",
+  "job_conclusions": {
+    "skipped": 6,
+    "success": 35
+  },
+  "jobs_count": 41,
+  "next": "Independent current SourceCI/raw review and remote custody; Root alone decides new B/native/source reconciliation and any separate publication approval.",
+  "original_artifact_ZIPs": 17,
+  "original_current_artifacts": [
+    {
+      "artifact_id": 18063252618,
+      "bytes": 132845,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "eligibility-backend-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18063252618",
+      "provider_digest": "sha256:0f775b47c1e62469ef423b71e92fc5e6e8f0bb0958b68f0d2244569ebce11a4e",
+      "run": 52325626634,
+      "sha256": "0f775b47c1e62469ef423b71e92fc5e6e8f0bb0958b68f0d2244569ebce11a4e"
+    },
+    {
+      "artifact_id": 18062643374,
+      "bytes": 31358,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "amasi-ai-native-contracts",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18062643374",
+      "provider_digest": "sha256:e513633e728e524af7a3bcbeb3abd2df90f66c93343517545aca602e73a8c2f3",
+      "run": 52325626660,
+      "sha256": "e513633e728e524af7a3bcbeb3abd2df90f66c93343517545aca602e73a8c2f3"
+    },
+    {
+      "artifact_id": 18063295608,
+      "bytes": 511988,
+      "expires_at": "2026-12-30T15:27:03Z",
+      "name": "release-v5-reviewed-intent-candidate",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18063295608",
+      "provider_digest": "sha256:a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb",
+      "run": 52325626680,
+      "sha256": "a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb"
+    },
+    {
+      "artifact_id": 18063301237,
+      "bytes": 8586,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "g47-backend-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18063301237",
+      "provider_digest": "sha256:1e19894bfcfeb01af8a1aa622aa2aa2be28043b02ad606db4a6b82c686abc9c9",
+      "run": 52325626689,
+      "sha256": "1e19894bfcfeb01af8a1aa622aa2aa2be28043b02ad606db4a6b82c686abc9c9"
+    },
+    {
+      "artifact_id": 18062119892,
+      "bytes": 9918,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "g47-order-cost-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18062119892",
+      "provider_digest": "sha256:a41ed38489f64cc4dd2096873e61b7d1fee69cac19109aa445e7263a4443615c",
+      "run": 52325626689,
+      "sha256": "a41ed38489f64cc4dd2096873e61b7d1fee69cac19109aa445e7263a4443615c"
+    },
+    {
+      "artifact_id": 18061793598,
+      "bytes": 2171,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "native-inventory-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18061793598",
+      "provider_digest": "sha256:8c3e3c7909c9b89f4bbf194195e69d69124e3fc989563b8aed4d0c5bc3419e2f",
+      "run": 52325626689,
+      "sha256": "8c3e3c7909c9b89f4bbf194195e69d69124e3fc989563b8aed4d0c5bc3419e2f"
+    },
+    {
+      "artifact_id": 18061478994,
+      "bytes": 2361,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "supplier-bundle-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18061478994",
+      "provider_digest": "sha256:e72fd7c5b4794fb1082a2621774bf26203c8ee808486e639c6de3c2acab06cd7",
+      "run": 52325626689,
+      "sha256": "e72fd7c5b4794fb1082a2621774bf26203c8ee808486e639c6de3c2acab06cd7"
+    },
+    {
+      "artifact_id": 18061079277,
+      "bytes": 6762,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "salla-products-projection-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18061079277",
+      "provider_digest": "sha256:7424547e447da46eb02de9abc225b76cd2de4a0a2b3f052bfc798038d3d04df0",
+      "run": 52325626689,
+      "sha256": "7424547e447da46eb02de9abc225b76cd2de4a0a2b3f052bfc798038d3d04df0"
+    },
+    {
+      "artifact_id": 18060739704,
+      "bytes": 8328,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "g47-frontend-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18060739704",
+      "provider_digest": "sha256:9dbb51ca4c9f543d3ad9761bed33c086128ac7d922126a7cdb08166456316452",
+      "run": 52325626689,
+      "sha256": "9dbb51ca4c9f543d3ad9761bed33c086128ac7d922126a7cdb08166456316452"
+    },
+    {
+      "artifact_id": 18061898231,
+      "bytes": 595,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "qoyod-payment-freshness-log",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18061898231",
+      "provider_digest": "sha256:9df31cddc6263012ecd3b56021eb37da7361c2026062bf77136cd0921c6e19a9",
+      "run": 52325626698,
+      "sha256": "9df31cddc6263012ecd3b56021eb37da7361c2026062bf77136cd0921c6e19a9"
+    },
+    {
+      "artifact_id": 18061233923,
+      "bytes": 13423,
+      "expires_at": "2027-01-11T15:28:24Z",
+      "name": "background-workers-a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18061233923",
+      "provider_digest": "sha256:75389ff1dc0f2cce27f9a3d3e3f3c0d91662fbf96f83783fe8e144e15477637f",
+      "run": 52325626756,
+      "sha256": "75389ff1dc0f2cce27f9a3d3e3f3c0d91662fbf96f83783fe8e144e15477637f"
+    },
+    {
+      "artifact_id": 18064032026,
+      "bytes": 176963,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "operational-backend-results",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18064032026",
+      "provider_digest": "sha256:4557d26e99d19c3f700c930392166af1eeb62fc45c2a8d020060f4f58056900d",
+      "run": 52325626796,
+      "sha256": "4557d26e99d19c3f700c930392166af1eeb62fc45c2a8d020060f4f58056900d"
+    },
+    {
+      "artifact_id": 18063405738,
+      "bytes": 65394,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "operational-frontend-results",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18063405738",
+      "provider_digest": "sha256:5c0206f8c171c153009863e6d2dc11726a941336a80be64c433d6b4bcb9df7a4",
+      "run": 52325626796,
+      "sha256": "5c0206f8c171c153009863e6d2dc11726a941336a80be64c433d6b4bcb9df7a4"
+    },
+    {
+      "artifact_id": 18063185845,
+      "bytes": 747,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "operational-worker-results",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18063185845",
+      "provider_digest": "sha256:3ddfc2ccf91707ea3ebf4d3401c1e2e6fd07f1644ae7e58c83be50ea2a68d52c",
+      "run": 52325626796,
+      "sha256": "3ddfc2ccf91707ea3ebf4d3401c1e2e6fd07f1644ae7e58c83be50ea2a68d52c"
+    },
+    {
+      "artifact_id": 18062542064,
+      "bytes": 1601882,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "inventory-purchase-browser-results",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18062542064",
+      "provider_digest": "sha256:6a90b6b4c41a83f83a192af34493ffa51a94a055c275d411f22789e13c028a44",
+      "run": 52325626796,
+      "sha256": "6a90b6b4c41a83f83a192af34493ffa51a94a055c275d411f22789e13c028a44"
+    },
+    {
+      "artifact_id": 18061313845,
+      "bytes": 1201125,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "simple-balances-browser-results",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18061313845",
+      "provider_digest": "sha256:a96cafb688460d0ef84a669f7efe923b81e621cc2e3d39f29ba9cf68cf3fa4e6",
+      "run": 52325626796,
+      "sha256": "a96cafb688460d0ef84a669f7efe923b81e621cc2e3d39f29ba9cf68cf3fa4e6"
+    },
+    {
+      "artifact_id": 18060789774,
+      "bytes": 752710,
+      "expires_at": "2027-03-28T15:25:34Z",
+      "name": "operational-balances-browser-results",
+      "original_current_head": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "provider_API_URL": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/artifacts/18060789774",
+      "provider_digest": "sha256:a4195950fa1ddd9b6fe9316835416581e5222d116bf629d3d22af0cd87c50d42",
+      "run": 52325626796,
+      "sha256": "a4195950fa1ddd9b6fe9316835416581e5222d116bf629d3d22af0cd87c50d42"
+    }
+  ],
+  "original_job_logs_equal_runZIP_members": 35,
+  "original_terminal_snapshot": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T154833552676Z",
+  "original_whole_run_ZIPs": 18,
+  "production_changed": false,
+  "qualifiers": "15XML20954 instances0FES are repeated observations; separate6job skips/quiet29+3+104 skips/Security1deselected/37warnings remain. Source Bootstrap Node20/24/163 units are not BHost or realCloud native. All current acquisition exits0 differ from historical composition I/O refusals. No old A6/B result transfer.",
+  "raw_local_path": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228\\r11_port_after_guard\\SOURCE-A23-CI-01.zip",
+  "recorded_utc": "2026-12-28T15:55:36.837235+00:00",
+  "required4": [
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Backend preflight",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+          "id": 161831238346,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626680/job/161831238346"
+        }
+      ]
+    },
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Backend security contracts",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+          "id": 161831241579,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325627327/job/161831241579"
+        }
+      ]
+    },
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Frontend build",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+          "id": 161831237693,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626680/job/161831237693"
+        }
+      ]
+    },
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Frontend dependency and CSP checks",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+          "id": 161831241081,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325627327/job/161831241081"
+        }
+      ]
+    }
+  ],
+  "required4_success": true,
+  "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "unproven_checkout_jobs": [],
+  "unresolved_acquisition_errors": [],
+  "verdict": "QUALIFIED_PASS_FRESH_ORIGINAL_A23_SOURCECI_EVIDENCE_ONLY",
+  "workflow_conclusions": {
+    "success": 18
+  },
+  "workflow_count": 18,
+  "workflows": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626698,
+      "name": "Qoyod Payment Freshness",
+      "path": ".github/workflows/qoyod-payment-freshness.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626698"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626771,
+      "name": "Snapchat Direct Active Publication",
+      "path": ".github/workflows/snapchat-campaign-publication.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626771"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626687,
+      "name": "Production TikTok Native Hierarchy",
+      "path": ".github/workflows/prod-tiktok-native-hierarchy.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626687"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626884,
+      "name": "Mobile Order Tracking",
+      "path": ".github/workflows/mobile-order-tracking.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626884"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626871,
+      "name": "Snapchat Settings Management V2",
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626871"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626680,
+      "name": "Mezan Release Readiness",
+      "path": ".github/workflows/mezan-production-release.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626680"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626828,
+      "name": "Mezan MCP Gateway security tests",
+      "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626828"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626666,
+      "name": "Snapchat MCP native management",
+      "path": ".github/workflows/snapchat-mcp-management.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626666"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626663,
+      "name": "Snapchat Reporting V2 Shadow",
+      "path": ".github/workflows/snapchat-reporting-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626663"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626700,
+      "name": "Snapchat Integrations V2",
+      "path": ".github/workflows/snapchat-integrations-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626700"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626756,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "path": ".github/workflows/background-workers-qoyod-two-hour.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626756"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325627327,
+      "name": "Security Gate",
+      "path": ".github/workflows/security-gate.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325627327"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626689,
+      "name": "G47 Focused Integration",
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626689"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626660,
+      "name": "AMASI AI management contracts",
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626660"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626730,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626730"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626683,
+      "name": "CodeQL",
+      "path": ".github/workflows/codeql.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626683"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626634,
+      "name": "Operational Stock Eligibility",
+      "path": ".github/workflows/operational-stock-eligibility.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626634"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52325626796,
+      "name": "Operational Balance Web",
+      "path": ".github/workflows/operational-balance-web.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52325626796"
+    }
+  ]
+}

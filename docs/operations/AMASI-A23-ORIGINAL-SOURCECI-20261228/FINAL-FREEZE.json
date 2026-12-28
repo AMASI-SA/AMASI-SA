@@ -1,0 +1,14 @@
+{
+  "all_hashes_CRC_exact": true,
+  "archive": "SOURCE-A23-CI-01.zip",
+  "archive_bytes": 23617716,
+  "archive_sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+  "manifest_rows": 1099,
+  "manifest_sha256": "c9488abf6ea6ca53d394abd637b9ab52089b1ce358894a469513348dcdae2295",
+  "members": 1100,
+  "report_sha256": "7c394e1bd11b42389fe136e4ab86e815c13732a39652336627f2fbd46e964d46",
+  "risk_sha256": "154ddf8f0e2b7dc0bf47c8d92b6a19ab4948f171eb8081679a534ff1abe8d21c",
+  "scope": "Fresh current A23 original SourceCI evidence only; independent review/raw remote/B/native/publication are separate",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80"
+}

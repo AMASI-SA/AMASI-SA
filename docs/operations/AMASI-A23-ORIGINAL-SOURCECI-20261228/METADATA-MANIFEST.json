@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "bytes": 24676,
+      "git_blob": "f04eaf780b77ca1063339c5cf13ea8aba2fea10c",
+      "path": "CURRENT-SOURCECI-METADATA.json",
+      "sha256": "0381befd0a81fe5b40dc0733c74b5f7c2640bc1b94d74f51013ace5078261b46"
+    },
+    {
+      "bytes": 747,
+      "git_blob": "02e56bbd25514f7820c135d29e6f8513ed6cd7d7",
+      "path": "FINAL-FREEZE.json",
+      "sha256": "09f64bab3236ad019abbffe83ed892033ccf656d5619887452d57b1095371622"
+    },
+    {
+      "bytes": 1390,
+      "git_blob": "fbd3ee4be263a17727869561ff62d8d8c4eaa413",
+      "path": "RAW-AVAILABILITY-ADDENDUM.json",
+      "sha256": "c1682998154104ee952c3b8a2dad98538ce31f080f31cf05dc68b3a683a2fd5f"
+    },
+    {
+      "bytes": 634,
+      "git_blob": "8d8b53cbad7b637ef8d3a8bf412256505859ef71",
+      "path": "README.md",
+      "sha256": "686cc412ae20bfd5e7a8f306694bc97c1436b68eb362507cfb32685a88c6eda6"
+    }
+  ]
+}

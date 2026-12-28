@@ -1,0 +1,22 @@
+{
+  "current_SourceCI_peer_review": "Shared independently reviewing sealed local bytes; mandatory and separate from input peer",
+  "manifest_sha256": "c9488abf6ea6ca53d394abd637b9ab52089b1ce358894a469513348dcdae2295",
+  "original_provider_artifacts": "Original run/artifact IDs and expiry/digests are retained in current metadata; no successful payload was redownloaded",
+  "parts_index_local": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228\\r11_port_after_guard\\RAW-TRANSPORT-01\\INDEX.json",
+  "parts_upload": "Separate authorized task pending; these metadata files do not assert raw mirroring",
+  "production_or_source_or_CI_changes": 0,
+  "raw_archive": {
+    "bytes": 23617716,
+    "local_hashes_CRC_verified": true,
+    "manifest_rows": 1099,
+    "members": 1100,
+    "path": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_A23_SOURCE_CI_20261228\\r11_port_after_guard\\SOURCE-A23-CI-01.zip",
+    "remote_uploaded": false,
+    "remote_verified": false,
+    "sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93"
+  },
+  "report_sha256": "7c394e1bd11b42389fe136e4ab86e815c13732a39652336627f2fbd46e964d46",
+  "risk_sha256": "154ddf8f0e2b7dc0bf47c8d92b6a19ab4948f171eb8081679a534ff1abe8d21c",
+  "scope": "CURRENT_A23_SOURCECI_METADATA_CHECKPOINT_ONLY",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+}

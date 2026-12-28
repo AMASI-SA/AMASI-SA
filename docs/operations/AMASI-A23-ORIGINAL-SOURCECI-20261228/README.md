@@ -1,0 +1,3 @@
+Current A23 original SourceCI metadata
+
+This checkpoint records original attempt-1 execution identities, current artifact IDs/digests/expiry, actual source-versus-merge checkout roles, all terminal states and the sealed evidence hash. The original complete raw archive remains local on D and has not been uploaded or remotely verified. The mandatory independent peer is auditing those actual local originals; metadata persistence is not that peer's verdict or full raw delivery. Historical A6/B CI and composition I/O refusals are separate. Future B/Host, actual Code/native, owner authority and publication are not accepted here.
