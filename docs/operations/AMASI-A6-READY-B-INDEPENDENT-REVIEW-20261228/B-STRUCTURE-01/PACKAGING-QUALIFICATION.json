@@ -1,0 +1,6 @@
+{
+  "reviewer_only_packaging_guard": "First packaging command validated all74hashes/75CRCs, then stopped at a self-imposed single-file<1MiB transport guard because archive was1123543B. No review/source/test/program/CI failure occurred.",
+  "original_archive_and_report_not_rewritten": true,
+  "solution": "Preserve the exact archive and use3parts at most524288B plus index; concatenation byte-exact.",
+  "archive_sha256": "2e4b0dd745e16d49963cde1d2eb4d307207631423ffc247f53baec797365f34b"
+}

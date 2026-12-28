@@ -1,0 +1,35 @@
+{
+  "branch": "codex/amasi-a6-ready-b-review-20261228",
+  "commit": "8b1473527508afc3b3a45e91ade4798fb39313ff",
+  "four_outer_files_exact": [
+    {
+      "Git_blob": "60e9d1506a36eaefda731b31f22412669b2110df",
+      "bytes": 5672,
+      "path": "docs/operations/AMASI-A6-READY-B-INDEPENDENT-REVIEW-20261228/READY-01/READY-REVIEW-REPORT.json",
+      "sha256": "c5d5890b9fa67542442e895d4691e5ba23b20859a1dab0d726061befeae3f6f3"
+    },
+    {
+      "Git_blob": "5b24e1301047e7cf17bce854adb6747191505b2b",
+      "bytes": 1197,
+      "path": "docs/operations/AMASI-A6-READY-B-INDEPENDENT-REVIEW-20261228/READY-01/MANIFEST.json",
+      "sha256": "8406767a64749257a62d8acf181359289de27d6992d3a95d04e9a8de1d8903b6"
+    },
+    {
+      "Git_blob": "a8d055296cd6e4c68bfa8789c311e107a6306958",
+      "bytes": 13092,
+      "path": "docs/operations/AMASI-A6-READY-B-INDEPENDENT-REVIEW-20261228/READY-01/READY-REVIEW-01.zip",
+      "sha256": "9886f551366452e8d1610ed2e6836a9936f30e38d51a5bceac59f6f23b70c5ea"
+    },
+    {
+      "Git_blob": "06c826333e6a10c4ac803a3083c01f07cdd872d5",
+      "bytes": 446,
+      "path": "docs/operations/AMASI-A6-READY-B-INDEPENDENT-REVIEW-20261228/READY-01/FREEZE.json",
+      "sha256": "06ca9661665c666d0e25e4bbb31c67a6ebe9f9a0a1bce2df54d64eb040353494"
+    }
+  ],
+  "inner6hashes7CRC": true,
+  "no_program_or_Actions_or_source_or_Rootdocs_execution": true,
+  "prefix": "docs/operations/AMASI-A6-READY-B-INDEPENDENT-REVIEW-20261228/READY-01/",
+  "scope": "Actual READY pre-invocation attestation review only; actual B structural phase not yet reviewed",
+  "tree": "10c08ce50cf262f84eb345c6709f4de2738e8243"
+}

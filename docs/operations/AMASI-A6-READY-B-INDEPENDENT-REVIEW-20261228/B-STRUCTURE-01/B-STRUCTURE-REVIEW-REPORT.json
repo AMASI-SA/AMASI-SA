@@ -1,0 +1,585 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "B_Host_or_global_BCI_or_native_or_owner_publication_or_activation_acceptance": false,
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "actual_immutable_Git": {
+    "actual_current_HEAD_equals_B_at_read": true,
+    "candidate_bytes": 1792040,
+    "candidate_original_bytes_no_JSON_rewrite": true,
+    "candidate_sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+    "changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_Git_blob_computed": "74bc39cc1df235de3d03360372985c1ebcbe9c04",
+    "intent_record": {
+      "Git_oid": "74bc39cc1df235de3d03360372985c1ebcbe9c04",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "nonintent_records_mode_type_blob_exact": 7692,
+    "only_change_modify_not_add_delete": true,
+    "read_only_captures": [
+      {
+        "argv": [
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "label": "actual-head",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-head.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 41,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-head.stdout",
+          "sha256": "b575953158a9784f8dc08f502a5506c6dd40d12ba81f6f9504684a82e410b0d8"
+        }
+      },
+      {
+        "argv": [
+          "rev-parse",
+          "a9c275e24193614cf4c6c34c9aef347f4d32a3c9^{tree}"
+        ],
+        "exit": 0,
+        "label": "actual-B-tree",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-B-tree.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 41,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-B-tree.stdout",
+          "sha256": "26e3d3ad300420d823ce4b2c619b593cdb9c9e479c651bc64c915e73f655f6f3"
+        }
+      },
+      {
+        "argv": [
+          "rev-parse",
+          "6323a799bcc342a6b681d1fd81355c8bbcc97e38^{tree}"
+        ],
+        "exit": 0,
+        "label": "actual-source-tree",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-source-tree.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 41,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-source-tree.stdout",
+          "sha256": "d97151c7a2ae9f51bf2d62fa5eb6a8eac069c79788d71da8d589f2a4b341788c"
+        }
+      },
+      {
+        "argv": [
+          "show",
+          "-s",
+          "--format=%P",
+          "a9c275e24193614cf4c6c34c9aef347f4d32a3c9"
+        ],
+        "exit": 0,
+        "label": "actual-B-parent",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-B-parent.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 41,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-B-parent.stdout",
+          "sha256": "be0f9b03ad9c0d8a3bda7e7b3c2e3d5244933d0f14c039474435cda174f86345"
+        }
+      },
+      {
+        "argv": [
+          "show",
+          "-s",
+          "--format=%P",
+          "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+        ],
+        "exit": 0,
+        "label": "actual-source-parent",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-source-parent.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 41,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\actual-source-parent.stdout",
+          "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+        }
+      },
+      {
+        "argv": [
+          "ls-tree",
+          "-r",
+          "-z",
+          "--full-tree",
+          "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+        ],
+        "exit": 0,
+        "label": "source-full-tree",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\source-full-tree.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 828328,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\source-full-tree.stdout",
+          "sha256": "aa0f787cd5a36246e08fe1be94d206d7e33f6ab78622ec3df7b343cda80ac46d"
+        }
+      },
+      {
+        "argv": [
+          "ls-tree",
+          "-r",
+          "-z",
+          "--full-tree",
+          "a9c275e24193614cf4c6c34c9aef347f4d32a3c9"
+        ],
+        "exit": 0,
+        "label": "B-full-tree",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\B-full-tree.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 828328,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\B-full-tree.stdout",
+          "sha256": "180123c43ab8fd921a00d67970f48070950319c68c95bfbcece679e591f6cca5"
+        }
+      },
+      {
+        "argv": [
+          "show",
+          "a9c275e24193614cf4c6c34c9aef347f4d32a3c9:release/release-intent-v5.json"
+        ],
+        "exit": 0,
+        "label": "B-intent-raw",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\B-intent-raw.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1792040,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\B-intent-raw.stdout",
+          "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52"
+        }
+      },
+      {
+        "argv": [
+          "diff-tree",
+          "--no-ext-diff",
+          "--no-commit-id",
+          "--name-status",
+          "-r",
+          "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+          "a9c275e24193614cf4c6c34c9aef347f4d32a3c9"
+        ],
+        "exit": 0,
+        "label": "intent-only-diff",
+        "stderr": {
+          "bytes": 0,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\intent-only-diff.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 33,
+          "file": "D:\\CodexTaskEvidence\\AMASI\\A6_READY_B_STRUCTURE_REVIEW_20261228\\shared_memory\\B-GIT-DATA\\intent-only-diff.stdout",
+          "sha256": "628485dd364e5e21d4f62c2d6c8aa0a7da75a035761b5999c4c0c8df5d331350"
+        }
+      }
+    ],
+    "total_source_and_B_records": 7693
+  },
+  "candidate_source_base_RG_fields": {
+    "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+    "artifact": 18041459764,
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "producer_job": 161674674960,
+    "run": 52279114496,
+    "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+  },
+  "helper_and_environment_qualifications": [
+    "Root exit0/program assertions/selfrecord report pure client helpers and deterministic RG successful; reviewer did not invoke them",
+    "Program bytes and original streams verified, not a complete process/module-origin/code-object attestation",
+    "Python -B prevents writes; no source-only import/cache-origin assertion",
+    "Git100644 mode is actual Git metadata, no NTFS filesystem-mode override or full canonical NTFS loader claim",
+    "No original start/duration is invented from execution record lacking such fields"
+  ],
+  "material_findings": [],
+  "observed_origin_and_task_ref_evidence": {
+    "not_a_future_or_current_production_freshness_promise": true,
+    "origin_base_at_original_freeze": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "original_postpush_remote_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "pushed_task_branch": "codex/amasi-management-attribution-release-20261228",
+    "source": "Original Root invocation fetch/origin_tracking/FETCH_HEAD/ls-remote streams, not a new reviewer network request"
+  },
+  "original_Root_freeze_execution": {
+    "READY_sha256": "0594b4143c7a060cf112b79d817d3018908798f5d51b0a9ebdce42c0a4171335",
+    "all_original_Git_exits": [
+      0
+    ],
+    "all_original_stream_bytes_hashes_checked": true,
+    "command_ledger_sha256": "1cada0e49b11ec8defe3a70c7d18612cc7f1c4724fbec8697880272779bc0f7d",
+    "execution_file_sha256": "98f5dab1393db98a33ff7c1ef7ff73ab265e77e6d0b2465499d4ff9db19f2d9c",
+    "exit": 0,
+    "original_Git_calls": 23,
+    "original_Git_streams": 46,
+    "program_sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2",
+    "record_file": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A6-D511\\ROOT-FROZEN-B-INPUTS.json",
+    "record_sha256": "a2cd9120ac7e8eb41d76895efbf0a259c75b9e85c5d219841a2ca196880ca79a",
+    "stdout_JSON_equals_original_Root_record": true,
+    "stream_rows": [
+      {
+        "bytes": 41,
+        "command": 1,
+        "path": "freeze-01.stdout",
+        "sha256": "be0f9b03ad9c0d8a3bda7e7b3c2e3d5244933d0f14c039474435cda174f86345",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 1,
+        "path": "freeze-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 2,
+        "path": "freeze-02.stdout",
+        "sha256": "d97151c7a2ae9f51bf2d62fa5eb6a8eac069c79788d71da8d589f2a4b341788c",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 2,
+        "path": "freeze-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 3,
+        "path": "freeze-03.stdout",
+        "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 3,
+        "path": "freeze-03.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 52,
+        "command": 4,
+        "path": "freeze-04.stdout",
+        "sha256": "7714fe734bc8bf924fa7fef82a4e573eec6c95eacb22cb37b250f9bd30dce1fb",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 4,
+        "path": "freeze-04.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 0,
+        "command": 5,
+        "path": "freeze-05.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 5,
+        "path": "freeze-05.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 0,
+        "command": 6,
+        "path": "freeze-06.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 6,
+        "path": "freeze-06.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 7,
+        "path": "freeze-07.stdout",
+        "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 7,
+        "path": "freeze-07.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 8,
+        "path": "freeze-08.stdout",
+        "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 8,
+        "path": "freeze-08.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 80,
+        "command": 9,
+        "path": "freeze-09.stdout",
+        "sha256": "fed778b1dc7aca7dfea8139bbddefb73b5a70dedb042feadfc5c22618bdf1659",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 9,
+        "path": "freeze-09.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 10,
+        "path": "freeze-10.stdout",
+        "sha256": "15d0ad7ed6913ebb67e023f1b0f735d9c6ff157ec13f58106e200c0d96f2fd0b",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 10,
+        "path": "freeze-10.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 11,
+        "path": "freeze-11.stdout",
+        "sha256": "15d0ad7ed6913ebb67e023f1b0f735d9c6ff157ec13f58106e200c0d96f2fd0b",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 11,
+        "path": "freeze-11.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 31,
+        "command": 12,
+        "path": "freeze-12.stdout",
+        "sha256": "4bf1ca291f38e01b67696ca7b036c286824c943deebcf8c312209008205af990",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 12,
+        "path": "freeze-12.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 0,
+        "command": 13,
+        "path": "freeze-13.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 13,
+        "path": "freeze-13.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 0,
+        "command": 14,
+        "path": "freeze-14.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 14,
+        "path": "freeze-14.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 175,
+        "command": 15,
+        "path": "freeze-15.stdout",
+        "sha256": "6bf1e82fddf9abf0b5675930cd5ee29b2c6dad8e11b94452026e56328fd3c135",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 15,
+        "path": "freeze-15.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 16,
+        "path": "freeze-16.stdout",
+        "sha256": "b575953158a9784f8dc08f502a5506c6dd40d12ba81f6f9504684a82e410b0d8",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 16,
+        "path": "freeze-16.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 17,
+        "path": "freeze-17.stdout",
+        "sha256": "be0f9b03ad9c0d8a3bda7e7b3c2e3d5244933d0f14c039474435cda174f86345",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 17,
+        "path": "freeze-17.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 31,
+        "command": 18,
+        "path": "freeze-18.stdout",
+        "sha256": "4bf1ca291f38e01b67696ca7b036c286824c943deebcf8c312209008205af990",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 18,
+        "path": "freeze-18.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 1792040,
+        "command": 19,
+        "path": "freeze-19.stdout",
+        "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 19,
+        "path": "freeze-19.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 0,
+        "command": 20,
+        "path": "freeze-20.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 20,
+        "path": "freeze-20.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 0,
+        "command": 21,
+        "path": "freeze-21.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 627,
+        "command": 21,
+        "path": "freeze-21.stderr",
+        "sha256": "488b7d2f1801ee2a1875bac4c3948e0202b7ce5123e5f0147b224dec6ee04fea",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 104,
+        "command": 22,
+        "path": "freeze-22.stdout",
+        "sha256": "a2edfe2e094f07414b26b929282efc5b32f3290dc5095c04237bffa468f16b82",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 22,
+        "path": "freeze-22.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      },
+      {
+        "bytes": 41,
+        "command": 23,
+        "path": "freeze-23.stdout",
+        "sha256": "26e3d3ad300420d823ce4b2c619b593cdb9c9e479c651bc64c915e73f655f6f3",
+        "stream": "stdout"
+      },
+      {
+        "bytes": 0,
+        "command": 23,
+        "path": "freeze-23.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stream": "stderr"
+      }
+    ],
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "path": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A6-D511\\FREEZE-EXECUTION-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4001,
+        "path": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A6-D511\\FREEZE-EXECUTION-01.stdout",
+        "sha256": "99dd065f9e1ff22d4cb368c8305830b6688d70cc429123bf3a251aa3ee1bddcf"
+      }
+    }
+  },
+  "owner_publication_authorization": "NOT_REQUESTED",
+  "recorded_utc": "2026-12-28T12:05:33.870882+00:00",
+  "reviewer_program_tests_loader_build_Actions_GET_Code_source_Rootdocs_flags_or_business_operations": false,
+  "scope": "Actual intent-only B construction/lineage/bytes/full-source preservation and original command custody only",
+  "sole_parent": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_sole_parent_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "verdict": "QUALIFIED_PASS_ACTUAL_B_STRUCTURE_AND_ORIGINAL_FREEZE_CUSTODY_ONLY"
+}

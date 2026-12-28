@@ -1,0 +1,30 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "archive_bytes": 1123543,
+  "archive_members": 75,
+  "archive_sha256": "2e4b0dd745e16d49963cde1d2eb4d307207631423ffc247f53baec797365f34b",
+  "hash_rows": 74,
+  "part_count": 3,
+  "parts": [
+    {
+      "bytes": 524288,
+      "offset": 0,
+      "path": "parts/part-00.bin",
+      "sha256": "4831ce99b4e92bd3d9024d519bde79075bf831c7430350b1a0b5d230a4d6faaf"
+    },
+    {
+      "bytes": 524288,
+      "offset": 524288,
+      "path": "parts/part-01.bin",
+      "sha256": "fe0585912608fcd231cf630857e8280b2185d064c83794b2997fa64d508728a0"
+    },
+    {
+      "bytes": 74967,
+      "offset": 1048576,
+      "path": "parts/part-02.bin",
+      "sha256": "256525b7a1cdeffc3c53d09437de065c3fe033357748b69ae4d349046e9049a4"
+    }
+  ],
+  "phase": "Actual B structural review only",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}

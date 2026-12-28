@@ -1,0 +1,14 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "archive_bytes": 1123543,
+  "archive_members": 75,
+  "archive_sha256": "2e4b0dd745e16d49963cde1d2eb4d307207631423ffc247f53baec797365f34b",
+  "hash_rows": 74,
+  "index_sha256": "4e897371f43c92872504f28d23402f658ed413e3713f2e1d4715234c09df2a0a",
+  "manifest_sha256": "bb09dd1877490922261279f792c29079a6d1ae64b78bb7c2d5c56fa8938e7004",
+  "no_BCI_Host_native_or_pub_acceptance": true,
+  "part_count": 3,
+  "qualifications_sha256": "eec5bb0bd5ce7e6c7896ab950cacdf2e4e2373ad9f1f9bffa2661c6218ce1443",
+  "report_sha256": "ced76dfaa5ef8f7f0843355a361ff6fbf6be066e437384e2e00307231bd3cc2b",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}

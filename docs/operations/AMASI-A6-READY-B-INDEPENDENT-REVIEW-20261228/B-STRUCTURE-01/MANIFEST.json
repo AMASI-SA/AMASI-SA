@@ -1,0 +1,380 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "payload_rows": [
+    {
+      "bytes": 1043,
+      "path": "B-REVIEW-QUALIFICATIONS.json",
+      "sha256": "eec5bb0bd5ce7e6c7896ab950cacdf2e4e2373ad9f1f9bffa2661c6218ce1443"
+    },
+    {
+      "bytes": 21544,
+      "path": "B-STRUCTURE-REVIEW-REPORT.json",
+      "sha256": "ced76dfaa5ef8f7f0843355a361ff6fbf6be066e437384e2e00307231bd3cc2b"
+    },
+    {
+      "bytes": 578,
+      "path": "DUPLICATE-BYTES.json",
+      "sha256": "5a415f29b50665a06692887a5c44422ee2ad9d08a46f1dc558a9d7120c3594fb"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/actual-B-parent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "git-data/actual-B-parent.stdout",
+      "sha256": "be0f9b03ad9c0d8a3bda7e7b3c2e3d5244933d0f14c039474435cda174f86345"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/actual-B-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "git-data/actual-B-tree.stdout",
+      "sha256": "26e3d3ad300420d823ce4b2c619b593cdb9c9e479c651bc64c915e73f655f6f3"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/actual-head.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "git-data/actual-head.stdout",
+      "sha256": "b575953158a9784f8dc08f502a5506c6dd40d12ba81f6f9504684a82e410b0d8"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/actual-source-parent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "git-data/actual-source-parent.stdout",
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/actual-source-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "git-data/actual-source-tree.stdout",
+      "sha256": "d97151c7a2ae9f51bf2d62fa5eb6a8eac069c79788d71da8d589f2a4b341788c"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/B-full-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 828328,
+      "path": "git-data/B-full-tree.stdout",
+      "sha256": "180123c43ab8fd921a00d67970f48070950319c68c95bfbcece679e591f6cca5"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/B-intent-raw.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1792040,
+      "path": "git-data/B-intent-raw.stdout",
+      "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/intent-only-diff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "path": "git-data/intent-only-diff.stdout",
+      "sha256": "628485dd364e5e21d4f62c2d6c8aa0a7da75a035761b5999c4c0c8df5d331350"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/source-full-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 828328,
+      "path": "git-data/source-full-tree.stdout",
+      "sha256": "aa0f787cd5a36246e08fe1be94d206d7e33f6ab78622ec3df7b343cda80ac46d"
+    },
+    {
+      "bytes": 6858,
+      "path": "original/FREEZE-B-6323-01.py",
+      "sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2"
+    },
+    {
+      "bytes": 10099,
+      "path": "original/FREEZE-COMMANDS.json",
+      "sha256": "1cada0e49b11ec8defe3a70c7d18612cc7f1c4724fbec8697880272779bc0f7d"
+    },
+    {
+      "bytes": 637,
+      "path": "original/FREEZE-EXECUTION-01.json",
+      "sha256": "98f5dab1393db98a33ff7c1ef7ff73ab265e77e6d0b2465499d4ff9db19f2d9c"
+    },
+    {
+      "bytes": 0,
+      "path": "original/FREEZE-EXECUTION-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4001,
+      "path": "original/FREEZE-EXECUTION-01.stdout",
+      "sha256": "99dd065f9e1ff22d4cb368c8305830b6688d70cc429123bf3a251aa3ee1bddcf"
+    },
+    {
+      "bytes": 2919,
+      "path": "original/READY-TO-FREEZE-B.json",
+      "sha256": "0594b4143c7a060cf112b79d817d3018908798f5d51b0a9ebdce42c0a4171335"
+    },
+    {
+      "bytes": 4234,
+      "path": "original/ROOT-FROZEN-B-INPUTS.json",
+      "sha256": "a2cd9120ac7e8eb41d76895efbf0a259c75b9e85c5d219841a2ca196880ca79a"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-01.stdout",
+      "sha256": "be0f9b03ad9c0d8a3bda7e7b3c2e3d5244933d0f14c039474435cda174f86345"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-02.stdout",
+      "sha256": "d97151c7a2ae9f51bf2d62fa5eb6a8eac069c79788d71da8d589f2a4b341788c"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-03.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-03.stdout",
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-04.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 52,
+      "path": "original-Git-streams/freeze-04.stdout",
+      "sha256": "7714fe734bc8bf924fa7fef82a4e573eec6c95eacb22cb37b250f9bd30dce1fb"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-05.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-06.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-06.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-07.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-07.stdout",
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-08.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-08.stdout",
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-09.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 80,
+      "path": "original-Git-streams/freeze-09.stdout",
+      "sha256": "fed778b1dc7aca7dfea8139bbddefb73b5a70dedb042feadfc5c22618bdf1659"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-10.stdout",
+      "sha256": "15d0ad7ed6913ebb67e023f1b0f735d9c6ff157ec13f58106e200c0d96f2fd0b"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-11.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-11.stdout",
+      "sha256": "15d0ad7ed6913ebb67e023f1b0f735d9c6ff157ec13f58106e200c0d96f2fd0b"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 31,
+      "path": "original-Git-streams/freeze-12.stdout",
+      "sha256": "4bf1ca291f38e01b67696ca7b036c286824c943deebcf8c312209008205af990"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-13.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-13.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-14.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-14.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-15.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 175,
+      "path": "original-Git-streams/freeze-15.stdout",
+      "sha256": "6bf1e82fddf9abf0b5675930cd5ee29b2c6dad8e11b94452026e56328fd3c135"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-16.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-16.stdout",
+      "sha256": "b575953158a9784f8dc08f502a5506c6dd40d12ba81f6f9504684a82e410b0d8"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-17.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-17.stdout",
+      "sha256": "be0f9b03ad9c0d8a3bda7e7b3c2e3d5244933d0f14c039474435cda174f86345"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-18.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 31,
+      "path": "original-Git-streams/freeze-18.stdout",
+      "sha256": "4bf1ca291f38e01b67696ca7b036c286824c943deebcf8c312209008205af990"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-19.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-20.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-20.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 627,
+      "path": "original-Git-streams/freeze-21.stderr",
+      "sha256": "488b7d2f1801ee2a1875bac4c3948e0202b7ce5123e5f0147b224dec6ee04fea"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-21.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-22.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 104,
+      "path": "original-Git-streams/freeze-22.stdout",
+      "sha256": "a2edfe2e094f07414b26b929282efc5b32f3290dc5095c04237bffa468f16b82"
+    },
+    {
+      "bytes": 0,
+      "path": "original-Git-streams/freeze-23.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "original-Git-streams/freeze-23.stdout",
+      "sha256": "26e3d3ad300420d823ce4b2c619b593cdb9c9e479c651bc64c915e73f655f6f3"
+    },
+    {
+      "bytes": 12009,
+      "path": "review_actual_B.py",
+      "sha256": "3dc24df3775b5dd08464b495cba1b7f07e2984f912cd90903fcbc2ad168b0ca3"
+    }
+  ],
+  "phase": "ACTUAL_B_STRUCTURAL_ONLY_AFTER_PREINVOCATION_READY_REVIEW",
+  "rows": 74,
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+}

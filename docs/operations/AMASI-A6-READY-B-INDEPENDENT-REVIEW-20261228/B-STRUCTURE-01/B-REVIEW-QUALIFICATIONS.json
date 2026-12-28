@@ -1,0 +1,18 @@
+{
+  "READY_phase_before_Root_invocation": {
+    "commit": "8b1473527508afc3b3a45e91ade4798fb39313ff",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8149597424",
+    "report_sha256": "c5d5890b9fa67542442e895d4691e5ba23b20859a1dab0d726061befeae3f6f3"
+  },
+  "Root_reported_Draft_PR": 2618,
+  "Root_reported_Draft_PR_URL": "https://github.com/AMASI-SA/AMASI-SA/pull/2618",
+  "future_actual_B_Host_globalBCI_native_owner_release_publication_and_activation_acceptance_remain_separate": true,
+  "mechanical_freeze_lineage_bytes_and_original_streams_review_only": true,
+  "no_PR_or_Actions_API_queried_by_reviewer": true,
+  "old_SourceCI_or_component_or_local_pass_transferred_as_current_BCI": false,
+  "original_B_report_sha256": "ced76dfaa5ef8f7f0843355a361ff6fbf6be066e437384e2e00307231bd3cc2b",
+  "original_B_report_unchanged": true,
+  "prior_R4_and_integration_authorship_disclosed": true,
+  "recorded_utc": "2026-12-28T12:07:18.468224+00:00",
+  "semantic_self_approval_of_owned_inputs": false
+}
