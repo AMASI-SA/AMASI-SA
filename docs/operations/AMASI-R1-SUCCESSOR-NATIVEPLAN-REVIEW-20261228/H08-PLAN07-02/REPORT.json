@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:28:35.252820+00:00",
+  "verdict": "QUALIFIED_STATIC_H08_02_PLAN07_02_SEQUENTIAL_CLIENT_SCOPE_PASS_NOT_EXECUTION_AUTHORIZATION",
+  "material_findings": [],
+  "harness_bytes": 60790,
+  "harness_sha256": "c9544143ceec513f65f5c257295cf5bdf56e00a12ec5c8edf64681f7d396cbf5",
+  "plan_bytes": 18894,
+  "plan_sha256": "83a78a295785c9ed95520e21a129c6a7e7bcf54dfce9c0d1b5ba0d51d064f71c",
+  "private_manifest_sha256": "d83c0b10a88c65eb1d1f2c2a488d1407d6c23c3faffc331f0e2003bc184d3328",
+  "verified_inputs": [
+    {
+      "path": "NATIVE-PLAN-07-02.json",
+      "bytes": 18894,
+      "sha256": "83a78a295785c9ed95520e21a129c6a7e7bcf54dfce9c0d1b5ba0d51d064f71c"
+    },
+    {
+      "path": "NATIVE-HARNESS-08-02.py",
+      "bytes": 60790,
+      "sha256": "c9544143ceec513f65f5c257295cf5bdf56e00a12ec5c8edf64681f7d396cbf5"
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "bytes": 4129,
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "SDK-PROVENANCE-HELPER-01.py",
+      "bytes": 4368,
+      "sha256": "92f935122c61aef89e243e715bf96b6130cd23a1282d46b5475f2b814285d9e9"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-01.py",
+      "bytes": 3604,
+      "sha256": "b11b15199c794663be01cc8abb6e781ea027d9e4886470c570b7b9a29fce0f45"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/SDK-ACTUAL-ORIGINS.json",
+      "bytes": 12345,
+      "sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/RESULT.json",
+      "bytes": 797,
+      "sha256": "babbddaa9707bc05cff10da5849c0d5e46ee1a3fed406e9dd1d0be816e38d53b"
+    },
+    {
+      "path": "VERIFY-H08-PURE-LIFECYCLE-FAKES-02.py",
+      "bytes": 5482,
+      "sha256": "f1b2850161f5ce970403886334254aa3e2a40d17a65c483875e969fb89cc4ae7"
+    },
+    {
+      "path": "H08-PURE-FAKES-GREEN-02/RESULT.json",
+      "bytes": 310,
+      "sha256": "978958abab5ee70eebe2be93b098c55efbab1326cbda871870b827aefae950c8"
+    },
+    {
+      "path": "H08-FINAL-DELTA-PROOF-02.json",
+      "bytes": 2290,
+      "sha256": "6c2dac7880f4cc315bf2d76e7542e836683ea4f8a2009ad7e9aa4dbe042f1ecb"
+    }
+  ],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "delta": {
+    "baseline": "H07",
+    "changed_existing_methods": [
+      "__init__",
+      "install_driver_guards",
+      "sdk_cached_capability",
+      "setup",
+      "close_fixture",
+      "audit_result",
+      "run"
+    ],
+    "new_methods": [
+      "close_role",
+      "construct_role",
+      "constructor_entry",
+      "delegate_role",
+      "load_sdk_contract",
+      "verify_server"
+    ],
+    "unchanged_method_bytes_and_AST": [
+      "audit",
+      "invoke",
+      "mutation",
+      "patch",
+      "refuse",
+      "restore",
+      "run_case",
+      "seed",
+      "snapshot",
+      "verify_wire"
+    ],
+    "all_other_module_AST_equal": true,
+    "invoke_source_queries_cases_H06observer_bytes_exact": true
+  },
+  "lifecycle_proof_static": {
+    "anchors": {
+      "constructor_entry": 127,
+      "construct_role": 149,
+      "close_role": 160,
+      "load_sdk_contract": 184,
+      "guards": 207,
+      "SDK_exact_bundle_before_roles": 335,
+      "one_deadline_before_first_constructor": 339,
+      "verified_bootstrap": 359,
+      "close_before_fixture_gate": 368,
+      "fixture_constructor": 370,
+      "fixture_verified": 382,
+      "fixture_DB_identity": 385,
+      "cleanup_finally": 575,
+      "final_case_role_gates": 619
+    },
+    "counts": "At most bootstrap1 then fixture1; monitored live role maximum1, source constructor events0. This explicitly replaces historical one-total-client setup contract.",
+    "constructor_safety": "Actual PyMongo sync and async class initializers guarded before Motor aliases; only sync delegate admitted for exact role/phase/URI/bounded options. Delegate captured and role charged before original initializer; denied attempts remain false client events; partial construction cannot earn returned/verified flags.",
+    "bootstrap_gate": "Initializer returned + exact server/primary-or-standalone checks + deadline + normal exact close method return + saved close receipt. Both helper and setup gates require all before fixture. Unverified/partial/uncertain/failed receipt cannot advance.",
+    "no_concurrent_or_retry_path": "constructor_role reset in finally; per-role constructor cap and live-role gate; fixture cannot be constructed from exception recovery. No second fixture or source call after failure.",
+    "SDK_normality": "No cache/session/pool/monitor/heartbeat mutation. Only original normal close, then a distinct fixture wrapper/delegate; Source DB/client/delegate identity bound exclusively to verified fixture UUID.",
+    "API_guards": "Bootstrap admin allowlist exact reviewed identity/hello plus replica init once. Fixture cannot initialize. Collection/native reads/writes require verified live fixture, exact UUID/fixed collections and original tenant filters; source find/find_one only, original raw-command escape/write refusals retained.",
+    "cleanup": "UUID created flag before first collection creation; exact fixture drop/empty audit in try, role close attempts in finally. Preserve primary and secondary cleanup/close errors. Uncertain close is not retried; failed/partial roles cannot yield overall PASS.",
+    "final_acceptance": "Actual case IDs/PASS plus no refusals/writes, all client events admitted, both roles one returned/verified/closed+receipt, liveMax1/sourceCtor0. Hardcoded executed_slice_ids remains selector metadata, not execution proof."
+  },
+  "clock_and_caps": {
+    "clock": "Single end=monotonic()+20 starts before bootstrap constructor, continues across normal close/handoff/fixture verification, no reset. Expired readiness cannot be admitted.",
+    "scope": "Admission/readiness deadline, not cancellation or hard whole-process/socket-close timeout. Source15s query/read/row/byte/tenant/generation gates remain unchanged.",
+    "capture": "H07 public cache samples remain bounded205 total/1server/8192compact payload; H06 source trace64events/65536record payload/message2048prefix limits retained, with their prior overhead/privacy/current-thread limitations."
+  },
+  "SDK_origin_binding": {
+    "frozen_manifest_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+    "pymongo_actual_and_metadata": "4.20.3",
+    "motor_actual_and_metadata": "3.7.1",
+    "current_installed_file_hashes_checked_without_import": 13,
+    "selected_module_and_callable_witnesses_only": true,
+    "runtime_comparison": "Original PyMongo captured under constructor-denying profiler before class wrapping; Motor/framework captured after actual delegate guards. Runtime bundle equals pinned preflight before either authorized role; mismatch/profile preservation failure refuses.",
+    "preflight_original_record": {
+      "constructor_attempts": 0,
+      "refusals": 0,
+      "source_or_DB_services": 0
+    },
+    "limits": [
+      "Selected code fingerprints are retained witnesses; reviewer did not import/execute SDK or regenerate CodeType fingerprints. Exact fingerprint mismatch must remain a refusal, with no normalization/waiver.",
+      "On-disk/source paths and runtime snapshots are not complete cache/source-only or historical process-origin proof; monitored role counts do not claim absence of arbitrary preexisting clients.",
+      "Per-connection flags from earlier failed attempts were not captured; no retrospective causal source/cache finding."
+    ]
+  },
+  "pure_helper_controls": {
+    "observed_author_record": "7P0F0E",
+    "actual_SDK_or_client_runs": 0,
+    "checks": [
+      "verified admin close then fixture",
+      "uncertain close refuses fixture",
+      "source constructor denied",
+      "duplicate fixture refused",
+      "closed-unverified admin refused",
+      "partial constructor closed still refused",
+      "close receipt failure refuses fixture"
+    ],
+    "candidate1_original_RED": "2F4P and extended3F4P retained; not native or source outcome",
+    "qualification": "Only helper state-machine fakes. They do not test actual SDK constructor/closure/native sessions or product results."
+  },
+  "preserved_inputs_and_history": [
+    "Source0b/fixture02/outer03/START05/STOP05 and original case bodies/owner-release/assertions/source budgets retained.",
+    "All five failed native attempts remain failed. Planned N01/N20 replica and N18 standalone only; other18NOT_IMPLEMENTED_NOT_RUN.",
+    "Future R1 is outside current A23/B release acceptance."
+  ],
+  "review_actions": {
+    "subject_or_SDK_imports": 0,
+    "harness_or_fake_tests_run": 0,
+    "client_service_database_Source_B_or_production_actions": 0,
+    "AST_JSON_filehash_reads_only": true
+  },
+  "next": "New explicit Root execution decision still required after frozen input acceptance and lifecycle/service gates; no native/product/production authorization by this static review."
+}

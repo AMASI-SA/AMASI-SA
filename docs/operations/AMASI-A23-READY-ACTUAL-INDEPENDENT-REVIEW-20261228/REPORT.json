@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:21:13.396156+00:00",
+  "verdict": "QUALIFIED_ACTUAL_READY_VALUES_AND_REFERENCED_RECEIPTS_BINDING_PASS_NOT_INVOCATION_PERMISSION",
+  "material_findings": [],
+  "READY_bytes": 6075,
+  "READY_sha256": "c52fc56702e6fa956a8c1e38b74b27e7f4709343e3141c9067bca6bf3c2680aa",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "sourceCI_original_metadata": {
+    "commit": "a6a7aae02a696090d7d1263aef81ef209e7383fc",
+    "Git_blob": "f04eaf780b77ca1063339c5cf13ea8aba2fea10c",
+    "raw_bytes": 24676,
+    "sha256": "0381befd0a81fe5b40dc0733c74b5f7c2640bc1b94d74f51013ace5078261b46",
+    "actual_current_source_counts_and_local_only_availability_match": true,
+    "historical_pending_peer_field_resolved_by_separate_current_peer_not_rewritten": true
+  },
+  "actual_reference_reports": [
+    {
+      "role": "CI",
+      "commit": "de9d71d221e21a47f1d024931d94b8158302f3f1",
+      "report_sha256": "67bc013a58edb6e2938161dfeeb91b245e16ae43480e9fcf7f4989ca9a8c11d6",
+      "report_git_blob": "989b5a8147039dacebda4a2fcb0a222e884b2a59",
+      "actual_remote_receipt_bound": true
+    },
+    {
+      "role": "candidate_composition",
+      "commit": "e4acea0ec40060cfc3150f3006267becf76c3553",
+      "report_sha256": "b33bb3610f7b70d1738517e2c966c28ac92b997306328ffddd1719a1a68c5867",
+      "report_git_blob": "14b92fb2b306e216744b77d7610af94a88db0cdb",
+      "actual_remote_receipt_bound": true
+    },
+    {
+      "role": "program",
+      "commit": "326b7fc3c43ef57bcd52c71c3523801075162a2a",
+      "report_sha256": "bc586d3397ae8161879f05154b28804952c54abdacc76e0bca6d385103d8b1fe",
+      "report_git_blob": "47ef057fb07ec61e314135f13cd5342f692b1538",
+      "actual_remote_receipt_bound": true
+    }
+  ],
+  "bound_values": {
+    "workflow_success": 18,
+    "attempt": [
+      1
+    ],
+    "required4": 4,
+    "failed_workflows": 0,
+    "unresolved_workflows": 0,
+    "workflow_skip": 0,
+    "jobs_S_SKIP": [
+      35,
+      6
+    ],
+    "checks_S_SKIP": [
+      36,
+      6
+    ],
+    "XML_nodes_headers_surplus": [
+      20954,
+      21459,
+      505
+    ],
+    "warning_annotations": 37,
+    "candidate_records_raw_rehashed_unavailable": [
+      3643,
+      3611,
+      32
+    ],
+    "candidate_bytes": 1795097,
+    "run_job_artifact": [
+      52325626680,
+      161831237693,
+      18063295608
+    ],
+    "program_sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+    "Git_calls_expected": 23
+  },
+  "worktree_receipt": {
+    "sha256": "9a4630cf2f5697c7a51bc6902472b37cc08e3a53ead837357b95dd579aafdbdf",
+    "full_index": 7709,
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "literal35_files_read_and_bytehash_GitOID_checked": true,
+    "clean_source_stdout_record_verified": true,
+    "initial_sparse_precondition_refusal_retained": true,
+    "NTFS_mode_or_whole_physical_checkout_claim": false,
+    "all7709_index_mode_blob_path_records_exact_source_tree": true
+  },
+  "legacy_inputs": {
+    "source249_peer": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+    "historical16_38_verified": true,
+    "literal_A23_local_pytest_claim": false,
+    "qualification_retained": true
+  },
+  "separation": {
+    "raw_remote_verified": false,
+    "local_raw_sealed_and_peer_verified": true,
+    "future_R1_excluded": true,
+    "new_B_existing": false,
+    "program_execution": false,
+    "owner_publish_or_activation_authorization": false
+  },
+  "limits": [
+    "READY is a Root attestation of reviewed source/input evidence, not invocation or deployment authorization. Root must make a separate technical decision.",
+    "Current receipt bindings validate actual report contents/hash/Git objects, not just40hex syntax. Any later Source/Main/input drift requires original program fresh Git gates or reconciliation.",
+    "The unchanged approved program must refetch Main and require EC immediately before any B write; this review did not run it or supply a substitute fresh-origin gate.",
+    "SourceCI raw is locally sealed/available only; no full remote RAW custody claim is created. Source38/16 historical checks are qualified inputs, not new A23 tests.",
+    "No Windows canonical loader/module-origin/source-only/full-NTFS/generated asset package, BHost/native/Cloud/business/permission acceptance.",
+    "No READY/source/program writes, imports, test/build/CI/Actions/database/Code/lease/B operations by reviewer; only data/file/document reads."
+  ]
+}
