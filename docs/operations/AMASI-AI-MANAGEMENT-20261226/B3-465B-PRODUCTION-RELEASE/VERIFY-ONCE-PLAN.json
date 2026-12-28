@@ -1,7 +1,7 @@
 {
-  "state": "WIP_CAPTURE_HELPER_ONLY_NOT_EXECUTED",
-  "operator_bytes": 3464,
-  "operator_sha256": "79f2c3feab0c49388a5961d2711be3cf3c13700ddc54c55578294abbfb806fc7",
+  "state": "NEWER_GREEN_UI_COMPLETION_OBSERVED_ORIGINAL_VERIFY_NOT_RUN",
+  "operator_bytes": 3693,
+  "operator_sha256": "b6a05c2117fb72e62970354015790cd220b458f0f6e84269a1ae37a4eb6b8b06",
   "original_command": [
     "python",
     "-B",
@@ -17,5 +17,7 @@
   "then_original_status_inactive_required": true,
   "does_not_build_publish_prepare_or_abort": true,
   "no_financial_or_inventory_or_provider_calls": true,
-  "next_safe_action": "After newer explicit UI Deployment Succeeded and new version/number observation, root may download/hash-check this capture and execute once. Retain original bytes and actual exit. No success can be inferred from the helper plan."
+  "next_safe_action": "After newer explicit UI Deployment Succeeded and new version/number observation, root may download/hash-check this capture and execute once. Retain original bytes and actual exit. No success can be inferred from the helper plan.",
+  "ordinal_correction": "Actual UI latest ordinal stays100 and shifts prior version to99. Original helper was NOT executed; require a different version from ea8afe3 and retain actual100. No fabricated101.",
+  "ui_wording_qualification": "Current Emergent UI visibly uses green Deployment finished, not the older literal Deployment Succeeded. New green event Dec28 06:35AM, UUID420470be-ea20-54ff-af1d-d61dbf7d9c11 and new published version d15c0e3 observed in screenshot and AX; enabled button/version alone were not treated as proof."
 }

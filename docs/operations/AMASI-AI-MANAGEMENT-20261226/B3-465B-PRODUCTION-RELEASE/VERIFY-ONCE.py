@@ -17,7 +17,7 @@ p = Path(root_arg)
 assert p.is_dir() and p.resolve() == p and p.parent == Path("/tmp")
 assert p.name.startswith("amasi-b3-d465-release-")
 assert re.fullmatch(r"[0-9a-f]{7,40}", ui_version)
-assert int(ui_number_arg) > 100
+assert ui_version != "ea8afe3" and int(ui_number_arg) > 0
 env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
 
 
@@ -45,7 +45,7 @@ def call(name, argv):
 
 start = {"deployment_D": D, "source_A3": A, "runtime_release_id": RG,
          "ui_new_publish_number": int(ui_number_arg), "ui_new_version": ui_version,
-         "ui_success_observation": "Root observed a newer explicit Deployment Succeeded in Chrome before invoking this capture.",
+         "ui_success_observation": "Root observed newer green Deployment finished (06:35 AM), event 420470be-ea20-54ff-af1d-d61dbf7d9c11, and new published version d15c0e3 in Chrome. The current UI uses Deployment finished rather than the older Deployment Succeeded label; its displayed ordinal stayed 100 and moved ea8afe3 to 99.",
          "started_utc": now(), "pid": os.getpid(), "automatic_retries": False}
 with (p / "verify-started.json").open("x") as stream:
     json.dump(start, stream, indent=2)

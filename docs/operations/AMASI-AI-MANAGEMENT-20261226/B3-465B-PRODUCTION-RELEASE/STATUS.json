@@ -1,5 +1,5 @@
 {
-  "state": "ONE_AUTHORIZED_PUBLICATION_IN_PROGRESS_NOT_VERIFIED",
+  "state": "NEWER_GREEN_UI_COMPLETION_ORIGINAL_VERIFY_PENDING",
   "PR": 2607,
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
@@ -164,9 +164,9 @@
   },
   "independent_main_review_commit": "26bf5ba445ed64c25e56070124fe43c80f7e04a4",
   "verify_capture_plan": {
-    "state": "WIP_CAPTURE_HELPER_ONLY_NOT_EXECUTED",
-    "operator_bytes": 3464,
-    "operator_sha256": "79f2c3feab0c49388a5961d2711be3cf3c13700ddc54c55578294abbfb806fc7",
+    "state": "NEWER_GREEN_UI_COMPLETION_OBSERVED_ORIGINAL_VERIFY_NOT_RUN",
+    "operator_bytes": 3693,
+    "operator_sha256": "b6a05c2117fb72e62970354015790cd220b458f0f6e84269a1ae37a4eb6b8b06",
     "original_command": [
       "python",
       "-B",
@@ -182,6 +182,22 @@
     "then_original_status_inactive_required": true,
     "does_not_build_publish_prepare_or_abort": true,
     "no_financial_or_inventory_or_provider_calls": true,
-    "next_safe_action": "After newer explicit UI Deployment Succeeded and new version/number observation, root may download/hash-check this capture and execute once. Retain original bytes and actual exit. No success can be inferred from the helper plan."
+    "next_safe_action": "After newer explicit UI Deployment Succeeded and new version/number observation, root may download/hash-check this capture and execute once. Retain original bytes and actual exit. No success can be inferred from the helper plan.",
+    "ordinal_correction": "Actual UI latest ordinal stays100 and shifts prior version to99. Original helper was NOT executed; require a different version from ea8afe3 and retain actual100. No fabricated101.",
+    "ui_wording_qualification": "Current Emergent UI visibly uses green Deployment finished, not the older literal Deployment Succeeded. New green event Dec28 06:35AM, UUID420470be-ea20-54ff-af1d-d61dbf7d9c11 and new published version d15c0e3 observed in screenshot and AX; enabled button/version alone were not treated as proof."
+  },
+  "new_ui_completion": {
+    "state": "NEWER_EXPLICIT_GREEN_DEPLOYMENT_COMPLETION_OBSERVED_NOT_GUARD_VERIFIED",
+    "literal_ui_text": "Deployment finished",
+    "green_event_local_time": "Dec 28, 06:35 AM",
+    "event_id": "420470be-ea20-54ff-af1d-d61dbf7d9c11",
+    "new_version": "d15c0e3",
+    "new_displayed_ordinal": 100,
+    "baseline_version": "ea8afe3",
+    "baseline_now_displayed_ordinal": 99,
+    "qualification": "Current Emergent UI visibly uses green Deployment finished, not the older literal Deployment Succeeded. New green event Dec28 06:35AM, UUID420470be-ea20-54ff-af1d-d61dbf7d9c11 and new published version d15c0e3 observed in screenshot and AX; enabled button/version alone were not treated as proof.",
+    "publication_clicks": 1,
+    "original_verify_calls": 0,
+    "production_runtime_identity_not_yet_accepted": true
   }
 }

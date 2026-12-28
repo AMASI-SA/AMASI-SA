@@ -1,0 +1,14 @@
+{
+  "state": "NEWER_EXPLICIT_GREEN_DEPLOYMENT_COMPLETION_OBSERVED_NOT_GUARD_VERIFIED",
+  "literal_ui_text": "Deployment finished",
+  "green_event_local_time": "Dec 28, 06:35 AM",
+  "event_id": "420470be-ea20-54ff-af1d-d61dbf7d9c11",
+  "new_version": "d15c0e3",
+  "new_displayed_ordinal": 100,
+  "baseline_version": "ea8afe3",
+  "baseline_now_displayed_ordinal": 99,
+  "qualification": "Current Emergent UI visibly uses green Deployment finished, not the older literal Deployment Succeeded. New green event Dec28 06:35AM, UUID420470be-ea20-54ff-af1d-d61dbf7d9c11 and new published version d15c0e3 observed in screenshot and AX; enabled button/version alone were not treated as proof.",
+  "publication_clicks": 1,
+  "original_verify_calls": 0,
+  "production_runtime_identity_not_yet_accepted": true
+}
