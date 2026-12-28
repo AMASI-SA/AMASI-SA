@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "state": "WIP_R1_SUCCESSOR_SOURCE_INPUT_LOCAL_GREEN_AWAITING_INDEPENDENT_NATIVE_REVIEW",
+  "verdict": "QUALIFIED_LOCAL_SOURCE_GREEN_NOT_NATIVE_OR_RELEASE_ACCEPTANCE",
+  "source": {
+    "head": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+    "tree": "99676e731ad0b7d17d2a5fbd6eaa4c89d8f73851",
+    "sole_parent": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+    "base_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
+    "remote_ref_exact_at_freeze": true,
+    "clean_after_GREEN": true
+  },
+  "findings": [
+    {
+      "id": "R1-CROSSWALK-01",
+      "RED": "Two original ca3 failures: documented Salla-only item with string/int product_id was excluded despite catalog crosswalk and receipt acceptance.",
+      "root_cause": "_item_matches required literal native pid, while owner-bound location headers and receipts accepted documented catalog product keys.",
+      "fix": "Pass catalog product_keys from existing _native_links and accept only nonempty normalized identifiers all belonging to that crosswalk. Explicit conflicting native/product identifiers stay unproven; no alias/name/order guessing.",
+      "status": "CLOSED_IN_LOCAL_SOURCE_EVIDENCE_ONLY"
+    },
+    {
+      "id": "R1-SAVED-CAP-02",
+      "RED": "One original ca3 failure: global metadata exceeding five canonical pages prevented native lookup even with documented native crosswalk.",
+      "root_cause": "Optional _saved_rows _Unproven escaped the whole diagnostic transaction before _native_links.",
+      "fix": "Catch only optional saved _Unproven locally, retain saved count=null/scope=false/reason and continue independently bounded native reads. Overall diagnostic enumeration remains false; native headers alone do not grant quantity/coverage.",
+      "status": "CLOSED_IN_LOCAL_SOURCE_EVIDENCE_ONLY"
+    }
+  ],
+  "scope": {
+    "changed_vs_ca3": [
+      "backend/mezan_mcp/inventory_evidence_read.py",
+      "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+    ],
+    "helper_AST_nodes_only": [
+      "_item_matches",
+      "_native_links",
+      "inspect_product"
+    ],
+    "all_other_helper_AST_constants_caps_factory_authority_exact": true,
+    "all_prior_test_definitions_AST_exact": true,
+    "total_tree_records": 7694,
+    "other_parent_records_exact": 7692,
+    "public_inventory_read_file_byteexact_ca3": true,
+    "source_intent_fullhistory_empty": true,
+    "A6_B_Root_or_release_branches_mutated": false
+  },
+  "test_results": {
+    "original_ca3_RED": {
+      "failed": 3,
+      "passed": 4,
+      "errors": 0,
+      "skips": 0,
+      "pytest_seconds": 5.82,
+      "literal_clean_ca3_runtime": true,
+      "external_test_input_bound": true,
+      "source_paths_rehashed": 222,
+      "checkpoint": "12ba05b57be6e5efe23976b69fca6594dec7d6be"
+    },
+    "current_b394_GREEN": {
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "skips": 0,
+      "native_original_Mongo_cases_deselected": 3,
+      "pytest_seconds": 6.18,
+      "outer_seconds": 8.12736829998903,
+      "stderr_bytes": 0,
+      "original11selected_case_ids_preserved": true,
+      "review_RED7case_ids_preserved_modulo_module_prefix": true,
+      "additional_guards": [
+        "test_product_evidence_review_contradictory_product_fields_are_unproven",
+        "test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity",
+        "test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline"
+      ],
+      "XML_sha256": "c609a594df6783ab27d5493539086b71f1d724a9c3fd0b179e1c112224911941",
+      "AUDIT_sha256": "f1e112cabf24f719e115ffc8231d5103309c0b86a6c0fa7ee7eeb606aae1e5dc"
+    },
+    "current_bindings": {
+      "source_modules": 222,
+      "exec_records": 222,
+      "unique_paths_rehashed_to_b394": 222,
+      "static_PyMongo_Motor_modules": 126,
+      "real_client_construction_attempts": 0,
+      "refusals": 0,
+      "classguards_still_installed": true,
+      "event_loop_bootstrap_before_guards": true,
+      "namespace_parent_startup_omitted": false
+    }
+  },
+  "preserved_boundaries": [
+    "Only the explicitly selected existing product_evidence section reads witnesses; default/status/items and public tool/schema/count unchanged versus ca3.",
+    "No generic DB/collection factory surface, new clients, DecisionDatabase allowlist, flags/scopes/authority, ensure_indexes, producer, refresh or write added.",
+    "Every native query remains owner-bound and narrowly keyed through documented catalog identities; caps and original aggregate byte/row/deadline budget remain unchanged.",
+    "HTTP financial capacity/auth/deadline errors are never caught as saved-branch success. Original capacity refusal plus large-saved native byte capacity and post-transaction expiry are tested.",
+    "Snapshot is still the original request-client session contract. Unsupported native snapshots have no fallback or invented atomic observation. Fake session behavior is not a native session proof.",
+    "All physical/reserved/held/available values remain null; no quantity evidence inspected, valuation, operational availability, inventory coverage or current source equivalence established. Native structural header counts are separately qualified."
+  ],
+  "public_schema": {
+    "executed_prior_ca3_local_ASGI_tools_list_and_getter": true,
+    "observed_profile_tool_count_on_ca3": 27,
+    "other26definitions_byteexact_in_that_ca3_run": true,
+    "current_b394_complete_inventory_schema_and_all_registry_source_bytes_equal_ca3": true,
+    "current_b394_HTTP_or_ChatGPT_execution": false,
+    "qualification": "No repeated schema request was needed for a helper/test-only change. The earlier ca3 result remains historically labeled; source byte preservation is the present evidence, not live schema acceptance."
+  },
+  "first_failures_and_history": {
+    "ca3_prior_report": "15044f833d40c1263a5ba04a9b57fc7ce9d753b9 preserves original ca3 GREEN11, first ASGI-fixture exit1 and fixture-only successor plus two then-open Root findings. These files are not rewritten or relabeled as b394.",
+    "review_RED": "12ba05b57be6e5efe23976b69fca6594dec7d6be preserves all3F4P raw inputs/outputs and proposed-only diff before current application.",
+    "freeze03": "Original freezer completed exit0 and remote-ref verification. One premature metadata read saw absent SOURCE-FROZEN before the asynchronous freezer reached that point; no product/test failure or retry was inferred."
+  },
+  "limits": [
+    "Local pure/FakeDB unit evidence only; three original real-Mongo cases remain deselected. No native Mongo expression/session/transaction behavior, owner auth, live request DB or current inventory data proof.",
+    "Synthetic authorization/release fixtures remain as originally declared, including prior A6 release identity fixture values. Actual imported/executed source bytes bind b394; fixture identity is not actual current release acceptance.",
+    "No fresh b394 public HTTP/ChatGPT, Linux CI, build, Cloud or deployment acceptance. No PR/CI collection/dispatch/rerun/cancel performed in this task.",
+    "No live data defect, impact, quantities or corrected coverage asserted. This is a bounded diagnostic reader feature and source bug fix, not inventory repair.",
+    "Root current A6/Ba9c/native release flow remains separate. No Code/CUA/lease, flags, owner activation or provider/model/business actions."
+  ],
+  "next": "Independent immutable source/FakeDB evidence review and future original native query/session validation before integration; keep A6/B unchanged."
+}

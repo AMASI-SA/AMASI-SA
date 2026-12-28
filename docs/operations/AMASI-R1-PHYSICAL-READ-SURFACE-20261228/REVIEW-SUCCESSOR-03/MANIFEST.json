@@ -1,0 +1,37 @@
+{
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "scope": "WIP_SOURCE_ONLY_NOT_NATIVE_OR_RELEASE_ACCEPTANCE",
+  "files": [
+    {
+      "path": "R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip",
+      "bytes": 270519,
+      "sha256": "cd76f7a0363a19d1b0ebb24ebb853b3882a2487fe19834de96a5d6c8f7081a7e"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 4417,
+      "sha256": "97ff279fe769f403ce988144c2bf2bb3efccfdd611c3d5df657b68756d0c56d4"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 7577,
+      "sha256": "dd5f824f6afa07c93bec0759e66bc8ad8aab42c2bf8aed5af3903023dea57715"
+    }
+  ],
+  "raw_members": 27,
+  "raw_hash_rows": 26,
+  "nested_archives": [
+    {
+      "path": "CHECKPOINT-LOCAL-FINAL-01/R1-CA3-LOCAL-EVIDENCE-01.zip",
+      "members": 46,
+      "hash_rows": 45,
+      "all_CRC_hashes_exact": true
+    },
+    {
+      "path": "CHECKPOINT-REVIEW-RED-02/R1-REVIEW-RED-02.zip",
+      "members": 20,
+      "hash_rows": 19,
+      "all_CRC_hashes_exact": true
+    }
+  ]
+}

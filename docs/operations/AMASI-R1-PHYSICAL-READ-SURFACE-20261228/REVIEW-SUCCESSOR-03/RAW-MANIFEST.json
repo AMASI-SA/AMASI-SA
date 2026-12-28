@@ -1,0 +1,136 @@
+{
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "scope": "QUALIFIED_LOCAL_SUCCESSOR_SOURCE_EVIDENCE_ONLY",
+  "files": [
+    {
+      "path": "REVIEW-SUCCESSOR-REPORT-03.json",
+      "bytes": 7577,
+      "sha256": "dd5f824f6afa07c93bec0759e66bc8ad8aab42c2bf8aed5af3903023dea57715"
+    },
+    {
+      "path": "GREEN-03-PROOF.json",
+      "bytes": 43112,
+      "sha256": "f3d0bddb5cd3079d3e73a99a53e17345e649ad0ace8e4429df714a6a641df07e"
+    },
+    {
+      "path": "VERIFY-GREEN-03.py",
+      "bytes": 5850,
+      "sha256": "57d919ebf86091f6a4f0455a97215380dbddebd6ccecc671f5797c505914e794"
+    },
+    {
+      "path": "RUN-GREEN-03.py",
+      "bytes": 2869,
+      "sha256": "41f793609853393b2c48ffddd5b7e635a7a68d8ea007b49b77da9eddf0271ac5"
+    },
+    {
+      "path": "FAKE-READER-GREEN-HARNESS-01.py",
+      "bytes": 4287,
+      "sha256": "dc4fa11a0536dcd09e0d1d0151745be17d8e8f010aa7e912beb8e25b078d1e55"
+    },
+    {
+      "path": "FREEZE-REVIEW-SOURCE-03.py",
+      "bytes": 6141,
+      "sha256": "922a2e6d8b8d43de430d7b8f6e833307891463a2521a783f0894137340127c37"
+    },
+    {
+      "path": "HANDOFF-REVIEW-RED-02.json",
+      "bytes": 931,
+      "sha256": "e2781df2d7152369826faf385ad3c74725d60c31954bd1015397b2da33608d4e"
+    },
+    {
+      "path": "REVIEW-RED-02-REMOTE-VERIFIED.json",
+      "bytes": 1219,
+      "sha256": "a443fa5a67c27731f49f03eee798858c5c7a92b34f16750fe83439dec35b7640"
+    },
+    {
+      "path": "HANDOFF-LOCAL-FINAL-01.json",
+      "bytes": 937,
+      "sha256": "956f236b8741d0722b43c263b05c80ae005865f3634124186ab4e924f664396d"
+    },
+    {
+      "path": "LOCAL-FINAL-01-REMOTE-VERIFIED.json",
+      "bytes": 1248,
+      "sha256": "9aa0d093e425463d4797dd11edcc5743fe0b10abf7bb01c5e5111f819fa831ac"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/AST-PRESERVATION.json",
+      "bytes": 1061,
+      "sha256": "3834c15ff2f4f97958b59ccc11b881d76fe6fb58ecdcb91462397209b2079f33"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/COMMANDS.json",
+      "bytes": 9152,
+      "sha256": "2d3c7cbd5cb0f128d29c5900fef72c7f38ebd548aa28a0387b36d01633b537fc"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/inventory_evidence_read.py",
+      "bytes": 22906,
+      "sha256": "e7f61b72beed8f81c1dd8319e7e4b62c544ea515e34ca0a14550b252bc97a1c1"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/REMOTE-REF-VERIFIED.json",
+      "bytes": 1073,
+      "sha256": "788cb026339fea0a481721eb589ad61833af481994428ab5dd9079451c68e997"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/SOURCE-FROZEN.json",
+      "bytes": 1045,
+      "sha256": "d39869b18999b7cc9b752166b2055d0b6e48a1240e1378f6f36aa4c2960666c6"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/SOURCE.patch",
+      "bytes": 10490,
+      "sha256": "8e55b7b822008d5f0ac760cfa669eeb027d889f2980385035307c8d17d35d0e8"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/test_mezan_mcp_inventory_snapshot.py",
+      "bytes": 28736,
+      "sha256": "53168ab1dac6f1020ad290ffaf96395106e8edae6f827464de0f4e325908454a"
+    },
+    {
+      "path": "GREEN-03/AUDIT.json",
+      "bytes": 102361,
+      "sha256": "f1e112cabf24f719e115ffc8231d5103309c0b86a6c0fa7ee7eeb606aae1e5dc"
+    },
+    {
+      "path": "GREEN-03/COLLECTED.json",
+      "bytes": 1656,
+      "sha256": "95e300632b4669d5774682eef4294b4cad539f5b65149c39d8ed1404add46f7e"
+    },
+    {
+      "path": "GREEN-03/pytest.xml",
+      "bytes": 2595,
+      "sha256": "c609a594df6783ab27d5493539086b71f1d724a9c3fd0b179e1c112224911941"
+    },
+    {
+      "path": "GREEN-03/RESULT.json",
+      "bytes": 821,
+      "sha256": "bb29dd93092810d1f44916767f1d087d853389fe0104263913b8b2f291ae6be7"
+    },
+    {
+      "path": "GREEN-03/START.json",
+      "bytes": 2244,
+      "sha256": "3a0a06bb02cb0e5d42050d2a13a0e74a18a873595a6f8648bf5c2e10b5071fa0"
+    },
+    {
+      "path": "GREEN-03/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "GREEN-03/stdout.txt",
+      "bytes": 586,
+      "sha256": "8a27ff23b8bfb426b2014f47e554fd0f97f676c5676db4d0876847165daf77d3"
+    },
+    {
+      "path": "CHECKPOINT-LOCAL-FINAL-01/R1-CA3-LOCAL-EVIDENCE-01.zip",
+      "bytes": 122449,
+      "sha256": "b619410a6fa205a9b3d08f227e2ccea14d0340cf90020cda75e33db7c54c7ea9"
+    },
+    {
+      "path": "CHECKPOINT-REVIEW-RED-02/R1-REVIEW-RED-02.zip",
+      "bytes": 72613,
+      "sha256": "e42fef723947845a1cda543c2d2a252c92c8ba28ebf4a34502db7687af1f4f24"
+    }
+  ]
+}
