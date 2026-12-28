@@ -1,0 +1,44 @@
+{
+  "state": "QUALIFIED_STATIC_CONSUMER_REVIEW_ONLY_FINAL_RUNTIME_EVIDENCE_PENDING",
+  "source_pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "tree": "bef3c367844397a2a4d5f17c0e5194892b70274f",
+  "source_files": [
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "bytes": 26632,
+      "sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430",
+      "Git_blob": "0a1df9844ec8909371b8f13eab9bbc85142f5688"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "bytes": 19821,
+      "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "Git_blob": "28f576f6666ed09160c85fe5d8040495684ee3a9"
+    }
+  ],
+  "reviewed_contract_boundaries": [
+    "Only the real nested owner/source/release predicates can query the newly registered heartbeat collection; malformed current release is rejected.",
+    "Fixed projection lists the nine nested proof fields and excludes generic jobs, pipeline status, parent identifier and other source content.",
+    "Aggregation is denied for this collection only; existing collection behavior remains unchanged.",
+    "Consumer revalidates exact owner/release/task name and strict schema/running types, samples current time after the await, requires fresh sample/store times and exact min expiry.",
+    "More than10 bounded proof rows remains unknown; absence/invalid/stale/future observations do not become false or an authority grant.",
+    "DecisionDatabase capacity/deadline/tenant HTTP errors are not caught by the optional PyMongo/InvalidBSON path; remaining_ms is checked after failed or successful awaited reads.",
+    "Public positive observation omits owner/job identifiers and explicitly denies continuous-execution and task-completion guarantees.",
+    "Positive liveness can clear only the liveness gap; financial completeness, source budgets and other gaps remain independently enforced."
+  ],
+  "material_finding_proven": false,
+  "qualifications": [
+    "Static review is not the final165/neighbor test result, native independent execution or LinuxCI acceptance.",
+    "Strict sample<=store<=current-clock checks conservatively return unknown when source clocks cannot establish that order. Production liveness is not certified.",
+    "No live worker, provider, DB or application command was executed by this reviewer."
+  ],
+  "producer_actual_task_context_review_owner": "metadata_capture_ff",
+  "current_release_B095_changed": false,
+  "author_local_final_followup": {
+    "evidence_commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+    "tests_passed": 288,
+    "new_owned_case_IDs": 57,
+    "runtime_acceptance": "INDEPENDENT_FINAL_REVIEW_PENDING",
+    "original_audit_qualification": "189 original drops plus2 unexpected owned UUIDs cleaned separately; original audit retained."
+  }
+}

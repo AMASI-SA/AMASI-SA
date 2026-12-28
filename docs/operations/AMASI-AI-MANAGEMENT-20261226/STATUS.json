@@ -3812,8 +3812,9 @@
       "actual_readiness_document": "B3-465B-PRODUCTION-RELEASE/R4-LIVE-READINESS-QUALIFICATION.json"
     },
     "current_parallel_source_work": [
-      "R4 owner/release-bound heartbeat source implementation with original RED reviewed; GREEN/regressions in progress",
-      "Snap captured catalog generation producer within existing sync; source scope02 approved, no monetary or persisted-inventory completeness claim"
+      "R4 local288 source frozen and raw custody closed; independent producer/consumer review before CI/integration",
+      "Snap captured catalogue generation local48GREEN; existing summary.identity consumer compatibility check before freeze",
+      "One-file native charge fixture cleanup for original manual aclose path; separate source and owned local tests"
     ],
     "R3_combined": {
       "draft": 2612,
@@ -4193,7 +4194,7 @@
   },
   "R4_worker_liveness_source_work": {
     "contract": "R4-WORKER-LIVENESS-SOURCE-CONTRACT.json",
-    "state": "R4_SOURCE_IMPLEMENTATION_AND_GREEN_TESTS_IN_PROGRESS",
+    "state": "LOCAL_FINAL_288_PASS_CUSTODY_CLOSED_INDEPENDENT_REVIEW_PENDING",
     "producer": "backend/background_worker_runner.py:heartbeat",
     "current_consumer_unknown_is_truthful": true,
     "implementation_started": true,
@@ -4204,8 +4205,8 @@
     "intended_source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
     "runtime_paths": 4,
     "existing_test_files": 3,
-    "actual_source_frozen": "NOT_YET",
-    "native_Mongo_proof": "NOT_YET",
+    "actual_source_frozen": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "native_Mongo_proof": "LOCAL_FINAL_ONLY_NOT_PRODUCTION_WORKER_OR_LIVENESS",
     "production_or_worker_activation": false,
     "source_scope_checkpoint": "ceb009556a66ae9159888f4036410d3799391c9a",
     "source_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r4-worker-liveness-source-20261228/AMASI-SA",
@@ -4234,12 +4235,69 @@
     "source_RED_independent_review": "955bdb3bf0a7e5d4cda191b0420d2d7c14fcfd15",
     "source_RED_independent_report_sha256": "110edb4d2f9237a2e898c38310e71a23cdfb6347477f939d2e2d57dc889df307",
     "source_RED_independent_manifest_sha256": "1a808da37b675afdda3402bd81adfd9529d29a6adb0f74133a09b26cef258d02",
-    "GREEN_and_implementation_acceptance": "PENDING",
+    "GREEN_and_implementation_acceptance": "LOCAL_FINAL_GREEN_PASSED_INDEPENDENT_REVIEW_PENDING",
     "original_CI_test_registration_root_checked": [
       "amasi-ai-management.yml:98 executive",
       "amasi-ai-management.yml:117 runtime",
       "amasi-ai-management.yml:118 worker_hook"
-    ]
+    ],
+    "frozen_WIP_pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "frozen_WIP_tree": "bef3c367844397a2a4d5f17c0e5194892b70274f",
+    "frozen_WIP_state": "PENDING_FINAL_REGRESSIONS_AND_INDEPENDENT_REVIEW",
+    "source_paths_net": 7,
+    "outside_records_preserved": 7686,
+    "intent_and_history_preserved": true,
+    "Root_consumer_static_review": "R4-D3B-CONSUMER-STATIC-REVIEW.json",
+    "Root_static_material_finding": false,
+    "intermediate_green_observations_not_unique_totals": [
+      10,
+      39,
+      159,
+      2,
+      3,
+      7
+    ],
+    "additional_first_failure_RED_retained": [
+      "native corrupt BSON datetime",
+      "late optional authorization deadline"
+    ],
+    "final_owned165_and_neighbors_result": "288PASS_165OWNED_123ADJACENT_0FES",
+    "source_head_frozen": "LOCAL_SOURCE_ONLY_NOT_CI_LINUX_OR_DEPLOYMENT_ACCEPTANCE",
+    "production_worker_or_flags_changed": false,
+    "source_evidence_commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+    "source_report_sha256": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a",
+    "source_manifest_sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0",
+    "source_raw_zip": {
+      "bytes": 729745,
+      "members": 187,
+      "rows": 186,
+      "sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c"
+    },
+    "local_final": {
+      "passed": 288,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 138.645,
+      "original_test_files": 7,
+      "owned_cases": 165,
+      "owned_original_cases": 108,
+      "owned_new_cases": 57,
+      "adjacent_cases": 123,
+      "source_unchanged": true,
+      "stderr_empty": true,
+      "native_test_IDs_sha256": "7a02ec71af1c18ce20705e0deedb874a871aaeda7bf9a39bf0ee8cd89905a089"
+    },
+    "original_final_audit_qualification": {
+      "own_UUIDs_dropped_in_original_audit": 189,
+      "additional_unlisted_test_UUIDs": 2,
+      "original_unexpected_count_retained": 2,
+      "additional_UUIDs_origin": "Existing parameterized ads_decision test manually reuses charge fixture with generator.aclose; after-yield cleanup is skipped. Not a product runtime defect.",
+      "separate_named_cleanup": "AUTHOR_CONFIRMED_EMPTY_RECEIPT_IN_FINAL_PACKET",
+      "original_audit_rewritten_or_suite_rerun": false,
+      "all_clean_original_audit_claim": false
+    },
+    "publication_activation_or_CI": "NOT_RUN"
   },
   "R11_current_provider_continuity": {
     "evidence_commit": "26127db729affdf06fe68e161b3e59ae1a245b99",
@@ -4280,7 +4338,7 @@
     "live_account_calls": 0,
     "production_changes": false,
     "source_implementation_state": "ASSIGNED_NOT_FROZEN",
-    "source_worktree_creation_receipt": "PENDING_AUTHOR",
+    "source_worktree_creation_receipt": "AUTHOR_CONFIRMED_FRESH_D465_BACKING_D_SPARSE_ATTACHED",
     "source_activation": false
   },
   "Snap_captured_catalog_source_work": {
@@ -4343,6 +4401,46 @@
     "publication_or_activation_authorized": false,
     "fresh_origin_reconciliation_required_before_creation": true,
     "freeze_order_clarification": "Freeze each response before its own original persistence await, preserving the existing per-kind fetch/save order. Accumulate bounded canonical records/digests; a later failed or oversized kind prevents a positive combined generation. No provider activity reordering.",
-    "GREEN_guard_provenance": "Instrument the new product serialization/copy seam itself. Existing RED harness deepcopy and missing-manifest assertions do not prove guard order or memory performance."
+    "GREEN_guard_provenance": "Instrument the new product serialization/copy seam itself. Existing RED harness deepcopy and missing-manifest assertions do not prove guard order or memory performance.",
+    "source_worktree_creation_observation": {
+      "fresh_FETCH_HEAD_tracking_lsremote_D465": true,
+      "B095_unchanged": true,
+      "sparse_Git_backing_D": true,
+      "attached_to_chat": true,
+      "source_files_at_creation_match_reviewed_source": true,
+      "initial_creation_source_edits": 0
+    },
+    "implementation_progress": {
+      "state": "LOCAL_GREEN48_PASS_SOURCE_NOT_FROZEN_CONSUMER_CHECK_RUNNING",
+      "actual_registered_module_RED": {
+        "expected_failed": 22,
+        "passed_controls": 12
+      },
+      "latest_local_green": {
+        "passed": 48,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "runtime_imports_from_actual_worktree": true,
+      "dependency_Git_match_reported": true,
+      "dotenv_external_socket_DNS_observed": 0,
+      "evidence_WIP_RED_checkpoint": "c96c7d6488f77c3f11da142009e10f43efce9481",
+      "source_freeze_or_CI_acceptance": false
+    }
+  },
+  "charge_fixture_cleanup_source_work": {
+    "state": "CONFIRMED_MANUAL_GENERATOR_CLEANUP_FIX_ASSIGNED_SEPARATE_SOURCE",
+    "source_writer": "shared_memory",
+    "intended_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-charge-fixture-cleanup-20261228/AMASI-SA",
+    "intended_branch": "codex/amasi-charge-fixture-cleanup-20261228",
+    "allowed_source_paths": [
+      "backend/tests/test_operational_order_charge_export.py"
+    ],
+    "scope": "Wrap existing yield cleanup in try/finally so manual aclose executes the same drop/client-close; preserve setup/assertions/runtime and frozen R4 source.",
+    "existing_original_caller": "test_public_mcp_uses_automatic_selected_charges_for_28mib_source_and_fences_generation, two generation_race cases",
+    "verification": "Original manual reuse closure/owned Mongo namespace absence and both original caller cases; no new mirror tests or full288 rerun.",
+    "production_changes_or_source_R4_edits": false,
+    "source_head_frozen": "NOT_YET"
   }
 }
