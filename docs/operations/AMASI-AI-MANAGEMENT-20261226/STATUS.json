@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Close sole collector current-B raw remote custody. Complete the isolated R2 provenance successor source/GREEN and independent review, then compose a new exact source/intent pair with fresh production reconciliation. Preserve #2616/A5/B unchanged as a reviewed baseline, not publication ready. Browser takeover remains pending: no CUA until explicit user handback; original /app status before any future native action. No new publication or activation authorized.",
+  "next_safe_action": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T09:31:15.272390+00:00",
+  "last_updated_utc": "2026-12-28T10:52:54.065660+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3812,9 +3812,9 @@
       "actual_readiness_document": "B3-465B-PRODUCTION-RELEASE/R4-LIVE-READINESS-QUALIFICATION.json"
     },
     "current_parallel_source_work": [
-      "Current-B raw original remote custody closure; no CI/build reruns",
-      "Isolated future R2 provenance fix with original RED/GREEN and existing compatibility modules",
-      "Independent RED/frozen-fix semantic review; preserve frozen A5/B"
+      "Original current SourceCI6323/candidate acquisition and independent review",
+      "Actual Root source-composition receipt review, including retained index bootstrap failure and continuation",
+      "Fresh source/intent handoff only after gates; no Code before user handback"
     ],
     "R3_combined": {
       "draft": 2612,
@@ -3869,6 +3869,15 @@
       "publication_authorization": "NOT_REQUESTED",
       "old_B095_preserved_as_fallback": true,
       "source_readiness_hold": "R2_PROVENANCE_ORIGINAL_RED_REQUIRES_SUCCESSOR_SOURCE"
+    },
+    "next_current_source": {
+      "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+      "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+      "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "PR": 2617,
+      "source_inputs": "A5exact15 + source249exact3, historicalintentD465",
+      "SourceCI": "PENDING_CURRENT_RESULT",
+      "production_changed": false
     }
   },
   "historical_ChatGPT_UI_smoke_observation": {
@@ -4203,10 +4212,10 @@
   },
   "active_agents_observed": {
     "count_including_lead": 4,
-    "lead": "Release scope, canonical progress and later native operator coordination",
-    "r11_port_after_guard": "Sole original current-B BCI/Host Actions collector and durable raw custody",
-    "shared_memory": "Closed current BCI/Host review; now independently reviews original R2 RED and future frozen fix",
-    "metadata_capture_ff": "R2 original RED closed; prepares isolated minimal successor source, freeze and GREEN",
+    "lead": "Source6323 composition, current release coordination and durable canonical progress",
+    "r11_port_after_guard": "Sole original SourceCI6323/candidate collector; old BCI/Host closed",
+    "shared_memory": "Closed source249 independent review; waiting original SourceCI6323 packet for review",
+    "metadata_capture_ff": "Actual Root composition review; later original candidate input review without loader/build rerun",
     "observation_only_not_background_liveness_guarantee": true
   },
   "R4_worker_liveness_source_work": {
@@ -4508,6 +4517,455 @@
     "Root_native_rerun": false
   },
   "next_unified_source_preparation": {
+    "state": "NEW_A6_SOURCE_CI_WIP_CANDIDATE_AND_B_NOT_CREATED",
+    "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-management-attribution-source-20261228",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-management-attribution-source-20261228\\AMASI-SA",
+    "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "fixed_source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "paths": [
+      "backend/background_worker_runner.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_read.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/mezan_mcp/ai_executive.py",
+      "backend/snapchat_v2/sync_pipeline.py",
+      "backend/tests/test_mezan_ai_team_runtime.py",
+      "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_executive.py",
+      "backend/tests/test_operational_order_charge_export.py",
+      "backend/tests/test_snapchat_native_data_sync_v2.py"
+    ],
+    "paths_count": 18,
+    "other_D_records_preserved": 7675,
+    "all_249_records_except_intent_exact": 7692,
+    "intent_exact_D465": true,
+    "new_release_history": false,
+    "full_index_records": 7693,
+    "native_local_tests_literally_on_new_HEAD": "NOT_RUN; all source249 runtime/test bytes identical except historical intent",
+    "source249_GREEN16_COMPAT38_qualifications": "Separate original executions, not unique summed cases; namespace/pure FakeDB/loader spy/store-profit sentinel and earlier observer failures retained.",
+    "source249_original_green_compat_remote": "0569fe134ef7d6a37047df97a405d92b169d4961",
+    "independent_source_input_review": "CLOSED_QUALIFIED_SOURCE249_INPUT_PASS_36efa395667c2345ee27ddfbcce0a0c049ae27ad_NOT_A6_CI_ACCEPTANCE",
+    "fresh_current_HEAD_SourceCI": "PENDING",
+    "B_or_lease_native_Code_publish_activation": false,
+    "owner_publication_authorization": "NOT_REQUESTED",
+    "clean": true,
+    "initial_operator_failure": "Original composition script exit1 before push because worktree --no-checkout left index empty; all original commands and streams retained. Continuation initialized owned sparse index using read-tree -mu HEAD without changing commit/source.",
+    "source_PR": 2617,
+    "source_PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2617",
+    "source_PR_draft": true,
+    "original_SourceCI": {
+      "collector": "r11_port_after_guard",
+      "state": "ORIGINAL_COLLECTION_RUNNING_NOT_ACCEPTED",
+      "old_source_or_B_CI_not_transferred": true,
+      "snapshot_utc": "2026-12-28T10:51:59Z",
+      "actual_workflows": 18,
+      "workflow_success": 11,
+      "workflow_in_progress": 7,
+      "jobs_at_snapshot": 41,
+      "checks_at_snapshot": 42,
+      "all_attempt1": true,
+      "no_failure_reported_at_snapshot": true,
+      "Creator_SKIP_not_assumed": true,
+      "readiness_run": 52279114496,
+      "canonical_frontend_job": 161674674960,
+      "canonical_frontend_job_state": "SUCCESS_CANDIDATE_ORIGINAL_ACQUISITION_PENDING"
+    },
+    "actual_composition_review": "PENDING_METADATA_MECHANICAL_ONLY_NOT_SOURCE_LOGIC_SELF_APPROVAL",
+    "source249_final_independent_review": {
+      "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+      "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+      "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+      "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
+    },
+    "source249_original_local_final": {
+      "commit": "0569fe134ef7d6a37047df97a405d92b169d4961",
+      "report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+      "manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be"
+    },
+    "source249_tests": {
+      "GREEN": 16,
+      "COMPAT": 38,
+      "F_E_S_each": [
+        0,
+        0,
+        0
+      ],
+      "not_unique54_or_current_A6_local_execution": true,
+      "COMPAT_modules": {
+        "ledger": 28,
+        "ledger_sync": 4,
+        "profit_bridge": 6
+      },
+      "bindings": "GREEN7 imports; COMPAT17 source/test imports and17exec paths raw/CRLF/LF/Git matched249",
+      "qualified_context": "WindowsPython3.13.15; namespace startup omitted; pure FakeDB/coroutine driver, native-loader spy and original store-profit unit sentinel; no native DB or monetary engine execution. GREEN setup header points to physical worktree while original test bodies/decorators match.",
+      "COMPAT01_retained": "37P1F observer rejected static PyMongo import, not relabeled product regression",
+      "COMPAT02_driver_observation": "103 PyMongo definitions loaded; actual synchronous/asynchronous MongoClient constructors guarded,0 attempts;0 socket/network/dotenv refusals; no zero-driver claim."
+    },
+    "mechanical_planned_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "mechanical_plan_report_sha256": "836d850b0616f4ba519535a6af562e6166bae37a8cc34e7e9786edfb784e4655",
+    "native_helper08_entrypoints": "17 roles/14 unique paths unchanged per independent transfer plan; exact future input pins and native proof still required",
+    "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
+    "current_original_App_guard_state": "NOT_OBSERVED_FOR_THIS_SOURCE",
+    "actual_App_rehearsal": "NOT_RUN",
+    "candidate_B_or_new_lease": "NOT_CREATED",
+    "next_safe_action": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized."
+  },
+  "unified_frozen_release_B": {
+    "state": "QUALIFIED_CURRENT_B_CI_HOST_INPUTS_FROZEN_R2_PROVENANCE_AND_CODE_HOLD",
+    "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+    "intent_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "intent_B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+    "B_sole_parent": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "B_changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "candidate_bytes": 1792038,
+    "candidate_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "runtime_release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "source_CI_artifact": 18030738105,
+    "source_CI_run": 52248809527,
+    "closed_source_gates": {
+      "state": "CURRENT_SOURCE_GATES_CLOSED_APPROVED_TO_FREEZE_B",
+      "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "original_source_workflows_success": 17,
+      "required_contexts_success": 4,
+      "source_local_pytest_passed": 661,
+      "original_local_wrapper_exit": 1,
+      "original_local_wrapper_qualification_retained": true,
+      "source_ci_original_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
+      "source_ci_original_metadata": "4debb4f20b6767fbf64dac5e2dca42cb746c95ce",
+      "source_ci_independent_review": "97c3ff554dc03b1bbf3b5ddd0b412682f5c75f97",
+      "candidate_independent_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
+      "local_independent_review": "79f19b1d7e838579a1d28ca2a647e761e20def8e",
+      "mechanical_independent_review": "afc2ff1c42c39a5fc4c739d355ba9b5f3bde515a",
+      "original_CI_remote_raw_closed": true,
+      "owner_publication_authorization": "NOT_REQUESTED",
+      "scope": "SOURCE_GATES_ATTESTATION_ONLY_NOT_PUBLISH_OR_AD_WORKER_ACTIVATION",
+      "freeze_program_static_review_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+      "original_first_program_not_executed": true
+    },
+    "original_pure_client_environment_helpers_pass": true,
+    "runtime_id_rederived": true,
+    "full_local_NTFS_loader_claim": false,
+    "exact_bytes_without_JSON_rewrite": true,
+    "production_Code_or_guard_mutation": false,
+    "new_lease_or_publish_or_activation": false,
+    "owner_publication_authorization": "NOT_REQUESTED",
+    "PR_B": 2616,
+    "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2616",
+    "PR_B_draft": true,
+    "current_B_CI_Host": {
+      "BCI_state": "CLOSED_QUALIFIED_BCI_HOST_INPUTS_NOT_RELEASE_ACCEPTANCE",
+      "latest_collector_observation_utc": "2026-12-28T09:05:48Z",
+      "actual_workflow_counts_at_that_observation": {
+        "success": 17,
+        "skipped": 1,
+        "running": 0
+      },
+      "running_workflow_at_that_observation": null,
+      "skipped_workflow": "Creator",
+      "no_failure_reported_at_that_observation": true,
+      "collector": "r11_port_after_guard",
+      "Host_independent_review": {
+        "utc": "2026-12-28T09:03:21.466564+00:00",
+        "verdict": "QUALIFIED_PASS_CURRENT_E9D8_HOST20_24_ONLY",
+        "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+        "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+        "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+        "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+        "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+        "PR": 2616,
+        "own_review_packet_commit": "6ce02b78494443f83323eca7f04836a51d3266ee",
+        "report_sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81",
+        "manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+        "own_archive": {
+          "all_CRC_hashes_verified": true,
+          "bytes": 586157,
+          "file": "HOST-REVIEW-01.zip",
+          "hashrows": 13,
+          "members": 14,
+          "sha256": "d91c73c6d67fb197d526439aa16db376d858371b4b75adc7ea940981d2eae881"
+        },
+        "original_archive": {
+          "all_CRC_size_hash_names_match": true,
+          "all_hashrows": 47,
+          "bytes": 17874007,
+          "members": 48,
+          "sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a"
+        },
+        "readback_sha256": "65442848d4ac40e034dddfacd2e2a6e8fcbf9bad8eb6127a21ac49bfc72ab965",
+        "four_remote_files_exact": true,
+        "counts": {
+          "backend_package_records_each": 1760,
+          "build_meta_file_rows_each": 392,
+          "directories_each": 6,
+          "frontend_build_regular_each": 393,
+          "frontend_package_records_each": 1899,
+          "generated_regular_excluding_tracked_intent": 395,
+          "public_rows_each": 390,
+          "regular_each": 396,
+          "tar_members_each": 402
+        },
+        "HTTP_rawresponses_requestcount_retained": false,
+        "global_BCI_native_Cloud_publication_activation_acceptance": false,
+        "previous_source_authorship_disclosed": true,
+        "candidate_input_and_SourceCI_results_not_adopted_as_B_Host_pass": true,
+        "material_findings": []
+      },
+      "Host_review_remote_readback_commit": "e1843fb63b107f7901ac9e82df0ee24834f55679",
+      "Host_review_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json",
+      "Host_original_raw_remote_closure": "CLOSED_9a1387390d56e74d7df4cf7e5b1d40402e0c7908",
+      "HTTP_evidence": "Original inline assertions and successful original step only; no raw responses or exact request count retained.",
+      "independent_BCI_review": "cf983d3d325320ff13ff17b1cf563f0aa2810d4a",
+      "independent_BCI_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-REPORT.json",
+      "independent_BCI_report_sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
+      "independent_BCI_manifest_sha256": "d0eb9ee56c530adeff352e7f5efbc7fe9c8c13b7b38f1163b7dfff66ce040e96",
+      "actual_jobs": {
+        "success": 35,
+        "skipped": 6
+      },
+      "actual_checks": {
+        "success": 36,
+        "skipped": 6
+      },
+      "required_success": 4,
+      "actual_checkouts": {
+        "literal_B": 19,
+        "merge_tree_equivalent": 16
+      },
+      "XML": {
+        "files": 15,
+        "parent_testcase_nodes": 20914,
+        "F_E_S": [
+          0,
+          0,
+          0
+        ],
+        "header_total": 21397,
+        "subtest_surplus": 483,
+        "not_unique_experiment_count": true
+      },
+      "warnings": 37,
+      "quiet_skips_and_deselections_retained": true,
+      "original_BCI_metadata_commit": "e1fc5605840ea5f9e94391cdfc75f8fa0a01788a",
+      "original_BCI_raw_zip_sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e",
+      "original_BCI_raw_zip_bytes": 35559506,
+      "original_BCI_raw_zip_members": 1075,
+      "original_BCI_raw_zip_hashrows": 1074,
+      "original_BCI_raw_remote_commit": "f4bcb1b9c37595cbe9062035882afc97e623d162",
+      "fixture_benchmark_cold_ms": 1379.5547889999398,
+      "fixture_four_target_flags_true_not_production_latency": true,
+      "independent_review_no_material_finding_scope": "Current official CI/Host custody and coverage only; subsequent separately reproduced R2 provenance defect is a distinct source-readiness hold.",
+      "original_BCI_raw_remote_readback": {
+        "outer_files_exact": 41,
+        "raw_parts": 34,
+        "bytes": 35559506,
+        "members": 1075,
+        "hashrows": 1074,
+        "sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e"
+      },
+      "collector_final_handoff": "e0e5b5874afc70b3858ccdf7bfd74b86ecb3f92c"
+    },
+    "source_PR": 2615,
+    "source_original_CI_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
+    "source_CI_handoff": "87a9c7e9fbbc91230c3e6e991fe4c93c9340a43f",
+    "source_independent_CI_review": "97c3ff554dc03b1bbf3b5ddd0b412682f5c75f97",
+    "source_candidate_input_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
+    "actual_freeze_program_review": "8aea1b24209532d637d0bdc4113fe4a4b8fd03c9",
+    "native_inputs": "NATIVE-INPUTS/INPUT-MANIFEST.json",
+    "native_input_review": {
+      "task": "NATIVE_INPUTS_E9D_STATIC_REVIEW_20261228",
+      "verdict": "QUALIFIED_STATIC_OPERATOR_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+      "findings": [],
+      "input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+      "review_commit": "6e8ed20f0a08ca506f4cb94b8c5497163b17947d",
+      "prefix": "docs/operations/AMASI-NATIVE-INPUTS-E9D-STATIC-REVIEW-20261228/",
+      "report_sha256": "80b20a496e4ad3b900b926de18b9006f0f627b039f60030c2c6ecf094d0b9a0a",
+      "manifest_sha256": "22da704d1f56f5b0164610f3c837da5b0cf58eeaf081e9d62e82ac1d072f41b4",
+      "raw_zip_bytes": 84191,
+      "raw_zip_members": 34,
+      "raw_zip_hashes": 33,
+      "raw_zip_sha256": "957a3437f51aa109b1c1b98d96ba3c890b7f4a82c0d1a45fb222d142c9c9aeef",
+      "readback_sha256": "c5bcb9fa960c6b2f77c7b87a59c9f58b6db48f99a14bdb71f763b2e4334cc3a5",
+      "ledger_comment": 8145107930,
+      "state": "PREPARED_NOT_RUN_WAITING_CODE_MANUAL_HANDBACK",
+      "operator_or_helper_or_author_fixtures_executed": false,
+      "production_changed": false
+    },
+    "actual_app_status_or_rehearsal": "NOT_RUN",
+    "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
+    "previous_B095_fallback_unchanged": true,
+    "actual_freeze_receipt_review": {
+      "ref": "fb1632fcac8b8872695952c2a430c9f532ea3b1b",
+      "prefix": "docs/operations/AMASI-B-E9D-ACTUAL-FREEZE-REVIEW-20261228/",
+      "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "verdict": "QUALIFIED_ACTUAL_B_FREEZE_RECEIPTS_AND_LINEAGE_PASS",
+      "report_sha256": "f8b3c2aa49f0905fab7a98589ecf8cb9ffd51242a1479faebba8b6e1e04c9dd0",
+      "manifest_sha256": "028fc107aa0db3eba676e32f29b08da76ee8e13a877112ba28f195d545a87ecf",
+      "raw_zip_sha256": "afecbb94b8933e719c283ea35015a72aca89ca70dbbe6bb17e0e2f92412bbc94",
+      "readback_sha256": "b75def123fa9acaf62095ebba853ff8c5524a2e471782a118900f68c0b8a6802",
+      "ledger_comment": 8144990781,
+      "limits": [
+        "No source-only or full NTFS loader execution claim.",
+        "No BCI/Host/native/Cloud/publication acceptance."
+      ]
+    },
+    "reviewed_native_inputs_immutable_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+    "native_input_original_PENDING_fields": "Historical state at input freeze; subsequent review is recorded here without changing reviewed input bytes.",
+    "next_safe_action": "Preserve exact A5/B/#2616 as reviewed baseline. Continue successor source6323/#2617 original CI; do not rerun old B CI, rewrite its pins or treat it as repaired.",
+    "R2_provenance_publication_hold": "R2-PROVENANCE-REPAIR-STATUS.json",
+    "R2_hold_red_refs": [
+      "5782279b442ec94ecc46b751f81be6a7268f0e92",
+      "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f"
+    ],
+    "native_input_acceptance_scope": "Exact frozen e735 inputs for A5/B only; no transfer to any successor source or B.",
+    "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
+  },
+  "R2_provenance_next_source_work": {
+    "state": "SOURCE249_INPUTS_QUALIFIED_CLOSED_RECONCILED_A6_6323_FRESH_CI_PENDING",
+    "source_under_test": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "responsible_eight_product_files_inherited_blob_mode_type_exact": true,
+    "red_packet_commit": "5782279b442ec94ecc46b751f81be6a7268f0e92",
+    "red_packet_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/RED-02/",
+    "red_report": "REPORT-RED.json",
+    "red_report_sha256": "2ff079651f345d1da274796b854f9a27cbf77913c51cd3537fc9423d31ad12d9",
+    "addendum_commit": "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f",
+    "addendum_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/RED-ADDENDUM-01/",
+    "addendum_report": "REPORT-RED-ADDENDUM.json",
+    "addendum_report_sha256": "7a239dc05ed0a4749d3037864dfdb39bbb60ade867a6c54d0a6c05ef2effc65a",
+    "original_observations": {
+      "RED01": "Observer refused local JUnit hostname metadata; partial XML and stderr retained, not a completed RED tally.",
+      "RED02": {
+        "failed": 3,
+        "passed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 1
+      },
+      "RED03_PROVIDER": {
+        "failed": 1,
+        "passed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "old_six_deselected": true,
+        "exit": 1
+      },
+      "RED04_ROUTING": {
+        "failed": 2,
+        "passed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 1
+      },
+      "RED05_MARKERS": {
+        "failed": 6,
+        "passed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 1
+      }
+    },
+    "finding": "Original first-party journey projection can be promoted to canonical confirmed/decision_safe by later backfill and precede independent raw Salla campaign/provider evidence. Routing and loader inputs can also follow the projection.",
+    "current_protection": "No profit/cost is fabricated by these tests; canonical profit remains unknown. Existing scope, financial and global coverage guards remain independent. No end-to-end action bypass demonstrated.",
+    "fix_scope_reviewed": {
+      "patch03_sha256": "94f0214149bff868e81c82fddaf0229d54da44d024d3998abb6998b4bab19c5f",
+      "paths": [
+        "backend/mezan_attribution_order_ledger.py",
+        "backend/mezan_attribution_ledger_sync.py",
+        "backend/tests/test_mezan_attribution_order_ledger.py"
+      ],
+      "behavior": "One non-mutating raw Salla marketing view when any first-party marker is present; reuse original matcher and TikTok routing/loader with that same view. Preserve original order identity/profit input.",
+      "native_TikTok_matcher_cost_and_first_party_writer_unchanged": true,
+      "Root_scope_review": "NO_MATERIAL_SCOPE_FINDING_APPLY_ISOLATED_THEN_FREEZE_AND_VERIFY",
+      "final_source_and_GREEN": "SOURCE249_GREEN16_COMPAT38_QUALIFIED_PASS",
+      "independent_semantic_reviewer": "shared_memory"
+    },
+    "qualifications": [
+      "Git exports with namespace parents and original FakeDB protocol completions, not a literal checkout/startup/native DB execution.",
+      "Nested metadata and malformed markers are defensive fixtures, not fields claimed to have been written by the actual first-party producer.",
+      "Routing tests use a native-loader boundary spy; actual TikTok native reader did not run.",
+      "No current merchant-data impact, historical correction, actual profit, provider authority or automatic-action bypass is inferred."
+    ],
+    "current_release_2616": "FROZEN_BASELINE_QUALIFIED_CI_HOST_NOT_PUBLICATION_READY_R2_HOLD",
+    "frozen_source_or_intent_edited": false,
+    "Code_native_or_lease_or_publish_or_activation_or_live_backfill": false,
+    "next": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized.",
+    "independent_RED_02_provider_review": {
+      "commit": "a44fe025e97a9750fd569e6db57c9a3d540e85f8",
+      "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
+      "manifest_sha256": "b912ca63a1da1d52e5bdb1459b5d36ea74b09762cfd86ca8b06d4887e0b65899",
+      "scope": "Original RED02/provider custody and reproduced source path only; no fix/native/merchant acceptance."
+    },
+    "frozen_future_source": {
+      "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+      "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
+      "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "branch": "codex/amasi-r2-attribution-provenance-20261228",
+      "changed_paths": [
+        "backend/mezan_attribution_order_ledger.py",
+        "backend/mezan_attribution_ledger_sync.py",
+        "backend/tests/test_mezan_attribution_order_ledger.py"
+      ],
+      "other_tracked_entries_mode_type_blob_preserved": 7690,
+      "intent_and_release_history_unchanged": true,
+      "frozen_before_GREEN": true,
+      "source_writer": "metadata_capture_ff",
+      "source_not_composed_into_new_release_pair": true
+    },
+    "final_local_originals": {
+      "commit": "0569fe134ef7d6a37047df97a405d92b169d4961",
+      "report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+      "manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be"
+    },
+    "final_independent_review": {
+      "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+      "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+      "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+      "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
+    },
+    "GREEN_COMPAT": {
+      "GREEN": 16,
+      "COMPAT": 38,
+      "F_E_S_each": [
+        0,
+        0,
+        0
+      ],
+      "not_unique54_or_current_A6_local_execution": true,
+      "COMPAT_modules": {
+        "ledger": 28,
+        "ledger_sync": 4,
+        "profit_bridge": 6
+      },
+      "bindings": "GREEN7 imports; COMPAT17 source/test imports and17exec paths raw/CRLF/LF/Git matched249",
+      "qualified_context": "WindowsPython3.13.15; namespace startup omitted; pure FakeDB/coroutine driver, native-loader spy and original store-profit unit sentinel; no native DB or monetary engine execution. GREEN setup header points to physical worktree while original test bodies/decorators match.",
+      "COMPAT01_retained": "37P1F observer rejected static PyMongo import, not relabeled product regression",
+      "COMPAT02_driver_observation": "103 PyMongo definitions loaded; actual synchronous/asynchronous MongoClient constructors guarded,0 attempts;0 socket/network/dotenv refusals; no zero-driver claim."
+    },
+    "reconciled_successor_source": {
+      "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+      "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+      "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "PR": 2617,
+      "fresh_CI": "PENDING_NOT_SOURCE249_ACCEPTANCE_TRANSFER"
+    }
+  },
+  "previous_source_preparation_A5": {
     "state": "SOURCE_ACCEPTED_B_E9D8_FROZEN_CURRENT_BCI_HOST_RUNNING",
     "source_writer": "shared_memory",
     "branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
@@ -4742,302 +5200,108 @@
     "native_original_rehearsal": "NOT_RUN",
     "new_owner_publication_approval": "NOT_REQUESTED"
   },
-  "unified_frozen_release_B": {
-    "state": "QUALIFIED_CURRENT_B_CI_HOST_INPUTS_FROZEN_R2_PROVENANCE_AND_CODE_HOLD",
+  "next_source_A6": {
+    "state": "NEW_A6_SOURCE_CI_WIP_CANDIDATE_AND_B_NOT_CREATED",
+    "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-management-attribution-source-20261228",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-management-attribution-source-20261228\\AMASI-SA",
     "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
-    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-    "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
-    "intent_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
-    "intent_B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
-    "B_sole_parent": "7893bd5328ae004617b9ee33ba721feda57ba447",
-    "B_changed_paths": [
-      "release/release-intent-v5.json"
+    "fixed_source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "paths": [
+      "backend/background_worker_runner.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_read.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/mezan_mcp/ai_executive.py",
+      "backend/snapchat_v2/sync_pipeline.py",
+      "backend/tests/test_mezan_ai_team_runtime.py",
+      "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_executive.py",
+      "backend/tests/test_operational_order_charge_export.py",
+      "backend/tests/test_snapchat_native_data_sync_v2.py"
     ],
-    "candidate_bytes": 1792038,
-    "candidate_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
-    "runtime_release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
-    "source_CI_artifact": 18030738105,
-    "source_CI_run": 52248809527,
-    "closed_source_gates": {
-      "state": "CURRENT_SOURCE_GATES_CLOSED_APPROVED_TO_FREEZE_B",
-      "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
-      "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-      "original_source_workflows_success": 17,
-      "required_contexts_success": 4,
-      "source_local_pytest_passed": 661,
-      "original_local_wrapper_exit": 1,
-      "original_local_wrapper_qualification_retained": true,
-      "source_ci_original_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
-      "source_ci_original_metadata": "4debb4f20b6767fbf64dac5e2dca42cb746c95ce",
-      "source_ci_independent_review": "97c3ff554dc03b1bbf3b5ddd0b412682f5c75f97",
-      "candidate_independent_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
-      "local_independent_review": "79f19b1d7e838579a1d28ca2a647e761e20def8e",
-      "mechanical_independent_review": "afc2ff1c42c39a5fc4c739d355ba9b5f3bde515a",
-      "original_CI_remote_raw_closed": true,
-      "owner_publication_authorization": "NOT_REQUESTED",
-      "scope": "SOURCE_GATES_ATTESTATION_ONLY_NOT_PUBLISH_OR_AD_WORKER_ACTIVATION",
-      "freeze_program_static_review_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
-      "original_first_program_not_executed": true
-    },
-    "original_pure_client_environment_helpers_pass": true,
-    "runtime_id_rederived": true,
-    "full_local_NTFS_loader_claim": false,
-    "exact_bytes_without_JSON_rewrite": true,
-    "production_Code_or_guard_mutation": false,
-    "new_lease_or_publish_or_activation": false,
+    "paths_count": 18,
+    "other_D_records_preserved": 7675,
+    "all_249_records_except_intent_exact": 7692,
+    "intent_exact_D465": true,
+    "new_release_history": false,
+    "full_index_records": 7693,
+    "native_local_tests_literally_on_new_HEAD": "NOT_RUN; all source249 runtime/test bytes identical except historical intent",
+    "source249_GREEN16_COMPAT38_qualifications": "Separate original executions, not unique summed cases; namespace/pure FakeDB/loader spy/store-profit sentinel and earlier observer failures retained.",
+    "source249_original_green_compat_remote": "0569fe134ef7d6a37047df97a405d92b169d4961",
+    "independent_source_input_review": "CLOSED_QUALIFIED_SOURCE249_INPUT_PASS_36efa395667c2345ee27ddfbcce0a0c049ae27ad_NOT_A6_CI_ACCEPTANCE",
+    "fresh_current_HEAD_SourceCI": "PENDING",
+    "B_or_lease_native_Code_publish_activation": false,
     "owner_publication_authorization": "NOT_REQUESTED",
-    "PR_B": 2616,
-    "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2616",
-    "PR_B_draft": true,
-    "current_B_CI_Host": {
-      "BCI_state": "QUALIFIED_INDEPENDENT_BCI_HOST_INPUT_PASS_ORIGINAL_RAW_REMOTE_CLOSURE_PENDING",
-      "latest_collector_observation_utc": "2026-12-28T09:05:48Z",
-      "actual_workflow_counts_at_that_observation": {
-        "success": 17,
-        "skipped": 1,
-        "running": 0
-      },
-      "running_workflow_at_that_observation": null,
-      "skipped_workflow": "Creator",
-      "no_failure_reported_at_that_observation": true,
+    "clean": true,
+    "initial_operator_failure": "Original composition script exit1 before push because worktree --no-checkout left index empty; all original commands and streams retained. Continuation initialized owned sparse index using read-tree -mu HEAD without changing commit/source.",
+    "source_PR": 2617,
+    "source_PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2617",
+    "source_PR_draft": true,
+    "original_SourceCI": {
       "collector": "r11_port_after_guard",
-      "Host_independent_review": {
-        "utc": "2026-12-28T09:03:21.466564+00:00",
-        "verdict": "QUALIFIED_PASS_CURRENT_E9D8_HOST20_24_ONLY",
-        "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
-        "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
-        "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
-        "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-        "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
-        "PR": 2616,
-        "own_review_packet_commit": "6ce02b78494443f83323eca7f04836a51d3266ee",
-        "report_sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81",
-        "manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
-        "own_archive": {
-          "all_CRC_hashes_verified": true,
-          "bytes": 586157,
-          "file": "HOST-REVIEW-01.zip",
-          "hashrows": 13,
-          "members": 14,
-          "sha256": "d91c73c6d67fb197d526439aa16db376d858371b4b75adc7ea940981d2eae881"
-        },
-        "original_archive": {
-          "all_CRC_size_hash_names_match": true,
-          "all_hashrows": 47,
-          "bytes": 17874007,
-          "members": 48,
-          "sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a"
-        },
-        "readback_sha256": "65442848d4ac40e034dddfacd2e2a6e8fcbf9bad8eb6127a21ac49bfc72ab965",
-        "four_remote_files_exact": true,
-        "counts": {
-          "backend_package_records_each": 1760,
-          "build_meta_file_rows_each": 392,
-          "directories_each": 6,
-          "frontend_build_regular_each": 393,
-          "frontend_package_records_each": 1899,
-          "generated_regular_excluding_tracked_intent": 395,
-          "public_rows_each": 390,
-          "regular_each": 396,
-          "tar_members_each": 402
-        },
-        "HTTP_rawresponses_requestcount_retained": false,
-        "global_BCI_native_Cloud_publication_activation_acceptance": false,
-        "previous_source_authorship_disclosed": true,
-        "candidate_input_and_SourceCI_results_not_adopted_as_B_Host_pass": true,
-        "material_findings": []
-      },
-      "Host_review_remote_readback_commit": "e1843fb63b107f7901ac9e82df0ee24834f55679",
-      "Host_review_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json",
-      "Host_original_raw_remote_closure": "CLOSED_9a1387390d56e74d7df4cf7e5b1d40402e0c7908",
-      "HTTP_evidence": "Original inline assertions and successful original step only; no raw responses or exact request count retained.",
-      "independent_BCI_review": "cf983d3d325320ff13ff17b1cf563f0aa2810d4a",
-      "independent_BCI_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-REPORT.json",
-      "independent_BCI_report_sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
-      "independent_BCI_manifest_sha256": "d0eb9ee56c530adeff352e7f5efbc7fe9c8c13b7b38f1163b7dfff66ce040e96",
-      "actual_jobs": {
-        "success": 35,
-        "skipped": 6
-      },
-      "actual_checks": {
-        "success": 36,
-        "skipped": 6
-      },
-      "required_success": 4,
-      "actual_checkouts": {
-        "literal_B": 19,
-        "merge_tree_equivalent": 16
-      },
-      "XML": {
-        "files": 15,
-        "parent_testcase_nodes": 20914,
-        "F_E_S": [
-          0,
-          0,
-          0
-        ],
-        "header_total": 21397,
-        "subtest_surplus": 483,
-        "not_unique_experiment_count": true
-      },
-      "warnings": 37,
-      "quiet_skips_and_deselections_retained": true,
-      "original_BCI_metadata_commit": "e1fc5605840ea5f9e94391cdfc75f8fa0a01788a",
-      "original_BCI_raw_zip_sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e",
-      "original_BCI_raw_zip_bytes": 35559506,
-      "original_BCI_raw_zip_members": 1075,
-      "original_BCI_raw_zip_hashrows": 1074,
-      "original_BCI_raw_remote_commit": "PENDING_NOT_ASSUMED",
-      "fixture_benchmark_cold_ms": 1379.5547889999398,
-      "fixture_four_target_flags_true_not_production_latency": true,
-      "independent_review_no_material_finding_scope": "Current official CI/Host custody and coverage only; subsequent separately reproduced R2 provenance defect is a distinct source-readiness hold."
+      "state": "ORIGINAL_COLLECTION_RUNNING_NOT_ACCEPTED",
+      "old_source_or_B_CI_not_transferred": true,
+      "snapshot_utc": "2026-12-28T10:51:59Z",
+      "actual_workflows": 18,
+      "workflow_success": 11,
+      "workflow_in_progress": 7,
+      "jobs_at_snapshot": 41,
+      "checks_at_snapshot": 42,
+      "all_attempt1": true,
+      "no_failure_reported_at_snapshot": true,
+      "Creator_SKIP_not_assumed": true,
+      "readiness_run": 52279114496,
+      "canonical_frontend_job": 161674674960,
+      "canonical_frontend_job_state": "SUCCESS_CANDIDATE_ORIGINAL_ACQUISITION_PENDING"
     },
-    "source_PR": 2615,
-    "source_original_CI_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
-    "source_CI_handoff": "87a9c7e9fbbc91230c3e6e991fe4c93c9340a43f",
-    "source_independent_CI_review": "97c3ff554dc03b1bbf3b5ddd0b412682f5c75f97",
-    "source_candidate_input_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
-    "actual_freeze_program_review": "8aea1b24209532d637d0bdc4113fe4a4b8fd03c9",
-    "native_inputs": "NATIVE-INPUTS/INPUT-MANIFEST.json",
-    "native_input_review": {
-      "task": "NATIVE_INPUTS_E9D_STATIC_REVIEW_20261228",
-      "verdict": "QUALIFIED_STATIC_OPERATOR_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
-      "findings": [],
-      "input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
-      "review_commit": "6e8ed20f0a08ca506f4cb94b8c5497163b17947d",
-      "prefix": "docs/operations/AMASI-NATIVE-INPUTS-E9D-STATIC-REVIEW-20261228/",
-      "report_sha256": "80b20a496e4ad3b900b926de18b9006f0f627b039f60030c2c6ecf094d0b9a0a",
-      "manifest_sha256": "22da704d1f56f5b0164610f3c837da5b0cf58eeaf081e9d62e82ac1d072f41b4",
-      "raw_zip_bytes": 84191,
-      "raw_zip_members": 34,
-      "raw_zip_hashes": 33,
-      "raw_zip_sha256": "957a3437f51aa109b1c1b98d96ba3c890b7f4a82c0d1a45fb222d142c9c9aeef",
-      "readback_sha256": "c5bcb9fa960c6b2f77c7b87a59c9f58b6db48f99a14bdb71f763b2e4334cc3a5",
-      "ledger_comment": 8145107930,
-      "state": "PREPARED_NOT_RUN_WAITING_CODE_MANUAL_HANDBACK",
-      "operator_or_helper_or_author_fixtures_executed": false,
-      "production_changed": false
+    "actual_composition_review": "PENDING_METADATA_MECHANICAL_ONLY_NOT_SOURCE_LOGIC_SELF_APPROVAL",
+    "source249_final_independent_review": {
+      "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+      "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+      "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+      "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
     },
-    "actual_app_status_or_rehearsal": "NOT_RUN",
+    "source249_original_local_final": {
+      "commit": "0569fe134ef7d6a37047df97a405d92b169d4961",
+      "report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+      "manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be"
+    },
+    "source249_tests": {
+      "GREEN": 16,
+      "COMPAT": 38,
+      "F_E_S_each": [
+        0,
+        0,
+        0
+      ],
+      "not_unique54_or_current_A6_local_execution": true,
+      "COMPAT_modules": {
+        "ledger": 28,
+        "ledger_sync": 4,
+        "profit_bridge": 6
+      },
+      "bindings": "GREEN7 imports; COMPAT17 source/test imports and17exec paths raw/CRLF/LF/Git matched249",
+      "qualified_context": "WindowsPython3.13.15; namespace startup omitted; pure FakeDB/coroutine driver, native-loader spy and original store-profit unit sentinel; no native DB or monetary engine execution. GREEN setup header points to physical worktree while original test bodies/decorators match.",
+      "COMPAT01_retained": "37P1F observer rejected static PyMongo import, not relabeled product regression",
+      "COMPAT02_driver_observation": "103 PyMongo definitions loaded; actual synchronous/asynchronous MongoClient constructors guarded,0 attempts;0 socket/network/dotenv refusals; no zero-driver claim."
+    },
+    "mechanical_planned_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "mechanical_plan_report_sha256": "836d850b0616f4ba519535a6af562e6166bae37a8cc34e7e9786edfb784e4655",
+    "native_helper08_entrypoints": "17 roles/14 unique paths unchanged per independent transfer plan; exact future input pins and native proof still required",
     "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
-    "previous_B095_fallback_unchanged": true,
-    "actual_freeze_receipt_review": {
-      "ref": "fb1632fcac8b8872695952c2a430c9f532ea3b1b",
-      "prefix": "docs/operations/AMASI-B-E9D-ACTUAL-FREEZE-REVIEW-20261228/",
-      "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
-      "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
-      "verdict": "QUALIFIED_ACTUAL_B_FREEZE_RECEIPTS_AND_LINEAGE_PASS",
-      "report_sha256": "f8b3c2aa49f0905fab7a98589ecf8cb9ffd51242a1479faebba8b6e1e04c9dd0",
-      "manifest_sha256": "028fc107aa0db3eba676e32f29b08da76ee8e13a877112ba28f195d545a87ecf",
-      "raw_zip_sha256": "afecbb94b8933e719c283ea35015a72aca89ca70dbbe6bb17e0e2f92412bbc94",
-      "readback_sha256": "b75def123fa9acaf62095ebba853ff8c5524a2e471782a118900f68c0b8a6802",
-      "ledger_comment": 8144990781,
-      "limits": [
-        "No source-only or full NTFS loader execution claim.",
-        "No BCI/Host/native/Cloud/publication acceptance."
-      ]
-    },
-    "reviewed_native_inputs_immutable_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
-    "native_input_original_PENDING_fields": "Historical state at input freeze; subsequent review is recorded here without changing reviewed input bytes.",
-    "next_safe_action": "Close sole collector current-B raw remote custody. Complete the isolated R2 provenance successor source/GREEN and independent review, then compose a new exact source/intent pair with fresh production reconciliation. Preserve #2616/A5/B unchanged as a reviewed baseline, not publication ready. Browser takeover remains pending: no CUA until explicit user handback; original /app status before any future native action. No new publication or activation authorized.",
-    "R2_provenance_publication_hold": "R2-PROVENANCE-REPAIR-STATUS.json",
-    "R2_hold_red_refs": [
-      "5782279b442ec94ecc46b751f81be6a7268f0e92",
-      "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f"
-    ],
-    "native_input_acceptance_scope": "Exact frozen e735 inputs for A5/B only; no transfer to any successor source or B."
-  },
-  "R2_provenance_next_source_work": {
-    "state": "FUTURE_SOURCE_249E_FROZEN_ORIGINAL_GREEN_AND_INDEPENDENT_REVIEW_PENDING",
-    "source_under_test": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
-    "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-    "responsible_eight_product_files_inherited_blob_mode_type_exact": true,
-    "red_packet_commit": "5782279b442ec94ecc46b751f81be6a7268f0e92",
-    "red_packet_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/RED-02/",
-    "red_report": "REPORT-RED.json",
-    "red_report_sha256": "2ff079651f345d1da274796b854f9a27cbf77913c51cd3537fc9423d31ad12d9",
-    "addendum_commit": "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f",
-    "addendum_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/RED-ADDENDUM-01/",
-    "addendum_report": "REPORT-RED-ADDENDUM.json",
-    "addendum_report_sha256": "7a239dc05ed0a4749d3037864dfdb39bbb60ade867a6c54d0a6c05ef2effc65a",
-    "original_observations": {
-      "RED01": "Observer refused local JUnit hostname metadata; partial XML and stderr retained, not a completed RED tally.",
-      "RED02": {
-        "failed": 3,
-        "passed": 3,
-        "errors": 0,
-        "skipped": 0,
-        "exit": 1
-      },
-      "RED03_PROVIDER": {
-        "failed": 1,
-        "passed": 0,
-        "errors": 0,
-        "skipped": 0,
-        "old_six_deselected": true,
-        "exit": 1
-      },
-      "RED04_ROUTING": {
-        "failed": 2,
-        "passed": 1,
-        "errors": 0,
-        "skipped": 0,
-        "exit": 1
-      },
-      "RED05_MARKERS": {
-        "failed": 6,
-        "passed": 0,
-        "errors": 0,
-        "skipped": 0,
-        "exit": 1
-      }
-    },
-    "finding": "Original first-party journey projection can be promoted to canonical confirmed/decision_safe by later backfill and precede independent raw Salla campaign/provider evidence. Routing and loader inputs can also follow the projection.",
-    "current_protection": "No profit/cost is fabricated by these tests; canonical profit remains unknown. Existing scope, financial and global coverage guards remain independent. No end-to-end action bypass demonstrated.",
-    "fix_scope_reviewed": {
-      "patch03_sha256": "94f0214149bff868e81c82fddaf0229d54da44d024d3998abb6998b4bab19c5f",
-      "paths": [
-        "backend/mezan_attribution_order_ledger.py",
-        "backend/mezan_attribution_ledger_sync.py",
-        "backend/tests/test_mezan_attribution_order_ledger.py"
-      ],
-      "behavior": "One non-mutating raw Salla marketing view when any first-party marker is present; reuse original matcher and TikTok routing/loader with that same view. Preserve original order identity/profit input.",
-      "native_TikTok_matcher_cost_and_first_party_writer_unchanged": true,
-      "Root_scope_review": "NO_MATERIAL_SCOPE_FINDING_APPLY_ISOLATED_THEN_FREEZE_AND_VERIFY",
-      "final_source_and_GREEN": "SOURCE_FROZEN_GREEN_NOT_RUN_AT_THIS_CHECKPOINT",
-      "independent_semantic_reviewer": "shared_memory"
-    },
-    "qualifications": [
-      "Git exports with namespace parents and original FakeDB protocol completions, not a literal checkout/startup/native DB execution.",
-      "Nested metadata and malformed markers are defensive fixtures, not fields claimed to have been written by the actual first-party producer.",
-      "Routing tests use a native-loader boundary spy; actual TikTok native reader did not run.",
-      "No current merchant-data impact, historical correction, actual profit, provider authority or automatic-action bypass is inferred."
-    ],
-    "current_release_2616": "FROZEN_BASELINE_QUALIFIED_CI_HOST_NOT_PUBLICATION_READY_R2_HOLD",
-    "frozen_source_or_intent_edited": false,
-    "Code_native_or_lease_or_publish_or_activation_or_live_backfill": false,
-    "next": "Finish isolated future source and original same-case GREEN plus appropriate existing whole-module compatibility, freeze it and obtain independent review. Only then compose a fresh successor source with current production reconciliation; never amend/rebase frozen A5/B or transfer its CI/native inputs as successor acceptance.",
-    "independent_RED_02_provider_review": {
-      "commit": "a44fe025e97a9750fd569e6db57c9a3d540e85f8",
-      "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
-      "manifest_sha256": "b912ca63a1da1d52e5bdb1459b5d36ea74b09762cfd86ca8b06d4887e0b65899",
-      "scope": "Original RED02/provider custody and reproduced source path only; no fix/native/merchant acceptance."
-    },
-    "frozen_future_source": {
-      "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
-      "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
-      "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
-      "branch": "codex/amasi-r2-attribution-provenance-20261228",
-      "changed_paths": [
-        "backend/mezan_attribution_order_ledger.py",
-        "backend/mezan_attribution_ledger_sync.py",
-        "backend/tests/test_mezan_attribution_order_ledger.py"
-      ],
-      "other_tracked_entries_mode_type_blob_preserved": 7690,
-      "intent_and_release_history_unchanged": true,
-      "frozen_before_GREEN": true,
-      "source_writer": "metadata_capture_ff",
-      "source_not_composed_into_new_release_pair": true
-    }
+    "current_original_App_guard_state": "NOT_OBSERVED_FOR_THIS_SOURCE",
+    "actual_App_rehearsal": "NOT_RUN",
+    "candidate_B_or_new_lease": "NOT_CREATED",
+    "next_safe_action": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized."
   }
 }

@@ -46,7 +46,7 @@
   "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2616",
   "PR_B_draft": true,
   "current_B_CI_Host": {
-    "BCI_state": "QUALIFIED_INDEPENDENT_BCI_HOST_INPUT_PASS_ORIGINAL_RAW_REMOTE_CLOSURE_PENDING",
+    "BCI_state": "CLOSED_QUALIFIED_BCI_HOST_INPUTS_NOT_RELEASE_ACCEPTANCE",
     "latest_collector_observation_utc": "2026-12-28T09:05:48Z",
     "actual_workflow_counts_at_that_observation": {
       "success": 17,
@@ -143,10 +143,19 @@
     "original_BCI_raw_zip_bytes": 35559506,
     "original_BCI_raw_zip_members": 1075,
     "original_BCI_raw_zip_hashrows": 1074,
-    "original_BCI_raw_remote_commit": "PENDING_NOT_ASSUMED",
+    "original_BCI_raw_remote_commit": "f4bcb1b9c37595cbe9062035882afc97e623d162",
     "fixture_benchmark_cold_ms": 1379.5547889999398,
     "fixture_four_target_flags_true_not_production_latency": true,
-    "independent_review_no_material_finding_scope": "Current official CI/Host custody and coverage only; subsequent separately reproduced R2 provenance defect is a distinct source-readiness hold."
+    "independent_review_no_material_finding_scope": "Current official CI/Host custody and coverage only; subsequent separately reproduced R2 provenance defect is a distinct source-readiness hold.",
+    "original_BCI_raw_remote_readback": {
+      "outer_files_exact": 41,
+      "raw_parts": 34,
+      "bytes": 35559506,
+      "members": 1075,
+      "hashrows": 1074,
+      "sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e"
+    },
+    "collector_final_handoff": "e0e5b5874afc70b3858ccdf7bfd74b86ecb3f92c"
   },
   "source_PR": 2615,
   "source_original_CI_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
@@ -195,11 +204,12 @@
   },
   "reviewed_native_inputs_immutable_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
   "native_input_original_PENDING_fields": "Historical state at input freeze; subsequent review is recorded here without changing reviewed input bytes.",
-  "next_safe_action": "Close sole collector current-B raw remote custody. Complete the isolated R2 provenance successor source/GREEN and independent review, then compose a new exact source/intent pair with fresh production reconciliation. Preserve #2616/A5/B unchanged as a reviewed baseline, not publication ready. Browser takeover remains pending: no CUA until explicit user handback; original /app status before any future native action. No new publication or activation authorized.",
+  "next_safe_action": "Preserve exact A5/B/#2616 as reviewed baseline. Continue successor source6323/#2617 original CI; do not rerun old B CI, rewrite its pins or treat it as repaired.",
   "R2_provenance_publication_hold": "R2-PROVENANCE-REPAIR-STATUS.json",
   "R2_hold_red_refs": [
     "5782279b442ec94ecc46b751f81be6a7268f0e92",
     "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f"
   ],
-  "native_input_acceptance_scope": "Exact frozen e735 inputs for A5/B only; no transfer to any successor source or B."
+  "native_input_acceptance_scope": "Exact frozen e735 inputs for A5/B only; no transfer to any successor source or B.",
+  "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
 }

@@ -1,5 +1,5 @@
 {
-  "state": "FUTURE_SOURCE_249E_FROZEN_ORIGINAL_GREEN_AND_INDEPENDENT_REVIEW_PENDING",
+  "state": "SOURCE249_INPUTS_QUALIFIED_CLOSED_RECONCILED_A6_6323_FRESH_CI_PENDING",
   "source_under_test": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
   "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "responsible_eight_product_files_inherited_blob_mode_type_exact": true,
@@ -55,7 +55,7 @@
     "behavior": "One non-mutating raw Salla marketing view when any first-party marker is present; reuse original matcher and TikTok routing/loader with that same view. Preserve original order identity/profit input.",
     "native_TikTok_matcher_cost_and_first_party_writer_unchanged": true,
     "Root_scope_review": "NO_MATERIAL_SCOPE_FINDING_APPLY_ISOLATED_THEN_FREEZE_AND_VERIFY",
-    "final_source_and_GREEN": "SOURCE_FROZEN_GREEN_NOT_RUN_AT_THIS_CHECKPOINT",
+    "final_source_and_GREEN": "SOURCE249_GREEN16_COMPAT38_QUALIFIED_PASS",
     "independent_semantic_reviewer": "shared_memory"
   },
   "qualifications": [
@@ -67,7 +67,7 @@
   "current_release_2616": "FROZEN_BASELINE_QUALIFIED_CI_HOST_NOT_PUBLICATION_READY_R2_HOLD",
   "frozen_source_or_intent_edited": false,
   "Code_native_or_lease_or_publish_or_activation_or_live_backfill": false,
-  "next": "Finish isolated future source and original same-case GREEN plus appropriate existing whole-module compatibility, freeze it and obtain independent review. Only then compose a fresh successor source with current production reconciliation; never amend/rebase frozen A5/B or transfer its CI/native inputs as successor acceptance.",
+  "next": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized.",
   "independent_RED_02_provider_review": {
     "commit": "a44fe025e97a9750fd569e6db57c9a3d540e85f8",
     "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
@@ -89,5 +89,42 @@
     "frozen_before_GREEN": true,
     "source_writer": "metadata_capture_ff",
     "source_not_composed_into_new_release_pair": true
+  },
+  "final_local_originals": {
+    "commit": "0569fe134ef7d6a37047df97a405d92b169d4961",
+    "report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+    "manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be"
+  },
+  "final_independent_review": {
+    "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+    "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+    "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+    "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
+  },
+  "GREEN_COMPAT": {
+    "GREEN": 16,
+    "COMPAT": 38,
+    "F_E_S_each": [
+      0,
+      0,
+      0
+    ],
+    "not_unique54_or_current_A6_local_execution": true,
+    "COMPAT_modules": {
+      "ledger": 28,
+      "ledger_sync": 4,
+      "profit_bridge": 6
+    },
+    "bindings": "GREEN7 imports; COMPAT17 source/test imports and17exec paths raw/CRLF/LF/Git matched249",
+    "qualified_context": "WindowsPython3.13.15; namespace startup omitted; pure FakeDB/coroutine driver, native-loader spy and original store-profit unit sentinel; no native DB or monetary engine execution. GREEN setup header points to physical worktree while original test bodies/decorators match.",
+    "COMPAT01_retained": "37P1F observer rejected static PyMongo import, not relabeled product regression",
+    "COMPAT02_driver_observation": "103 PyMongo definitions loaded; actual synchronous/asynchronous MongoClient constructors guarded,0 attempts;0 socket/network/dotenv refusals; no zero-driver claim."
+  },
+  "reconciled_successor_source": {
+    "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "PR": 2617,
+    "fresh_CI": "PENDING_NOT_SOURCE249_ACCEPTANCE_TRANSFER"
   }
 }
