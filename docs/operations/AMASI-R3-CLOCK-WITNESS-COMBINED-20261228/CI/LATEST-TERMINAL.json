@@ -1,0 +1,93 @@
+{
+  "all_terminal": false,
+  "created_utc": "2026-12-28T04:44:34.137829+00:00",
+  "failures": [],
+  "pending": [
+    {
+      "id": 52226244145,
+      "name": "AMASI AI management contracts",
+      "status": "in_progress"
+    },
+    {
+      "id": 52226244141,
+      "name": "Operational Stock Eligibility",
+      "status": "in_progress"
+    },
+    {
+      "id": 52226244155,
+      "name": "G47 Focused Integration",
+      "status": "in_progress"
+    },
+    {
+      "id": 52226244157,
+      "name": "CodeQL",
+      "status": "in_progress"
+    },
+    {
+      "id": 52226244219,
+      "name": "Mezan MCP Gateway security tests",
+      "status": "queued"
+    },
+    {
+      "id": 52226244233,
+      "name": "Operational Balance Web",
+      "status": "queued"
+    },
+    {
+      "id": 52226244210,
+      "name": "Snapchat Settings Management V2",
+      "status": "queued"
+    },
+    {
+      "id": 52226244363,
+      "name": "Mezan Release Readiness",
+      "status": "queued"
+    },
+    {
+      "id": 52226244235,
+      "name": "Security Gate",
+      "status": "in_progress"
+    },
+    {
+      "id": 52226244183,
+      "name": "Snapchat MCP native management",
+      "status": "in_progress"
+    }
+  ],
+  "run_count": 12,
+  "snapshot": "polls/20261228T044430798866Z.json",
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "terminal": [
+    {
+      "acquired_utc": "2026-12-28T04:44:34.136858+00:00",
+      "artifact_count": 1,
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244197",
+      "job_count": 1,
+      "name": "Qoyod Payment Freshness",
+      "path": ".github/workflows/qoyod-payment-freshness.yml",
+      "run_id": 52226244197,
+      "status": "completed",
+      "targeted_log_ids": []
+    },
+    {
+      "acquired_utc": "2026-12-28T04:44:34.072139+00:00",
+      "artifact_count": 0,
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244283",
+      "job_count": 3,
+      "name": "Snapchat Direct Active Publication",
+      "path": ".github/workflows/snapchat-campaign-publication.yml",
+      "run_id": 52226244283,
+      "status": "completed",
+      "targeted_log_ids": []
+    }
+  ],
+  "terminal_count": 2
+}

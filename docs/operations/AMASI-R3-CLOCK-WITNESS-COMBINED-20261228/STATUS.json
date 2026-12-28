@@ -1,13 +1,30 @@
 {
+  "PR": {
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "draft": true,
+    "head": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "number": 2612,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2612"
+  },
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "candidate_requires_latest_production_reconciliation_before_A_B": true,
+  "current_source_CI": {
+    "all_terminal": false,
+    "failures": [],
+    "run_count": 12,
+    "snapshot_utc": "2026-12-28T04:44:34.137829+00:00",
+    "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "terminal_count": 2
+  },
   "evidence_branch": "codex/amasi-r3-clock-witness-evidence-20261228",
   "full_native": "133P/0FES literal clean647;84authority+18hooks+31owner;37 original new subset+21joint",
   "full_native_and_original_CI": "pending; no old CI reused as current proof",
   "interaction_result": "21P/0FES; actual exact frozen bytes; see qualification",
-  "next_safe_action": "Create Draft for647 and collect its first original automatic CI without rerun; review no merge/pub.",
+  "native_packet_remote_bytes_readback": true,
+  "native_packet_remote_commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f",
+  "next_safe_action": "Read original attempt1 CI metadata/logs/JUnit for647; no rerun/dispatch/cancel; report any first failure. No source edit without new immutable head. No merge/publication.",
   "original_new_cases_preserved": 37,
-  "phase": "LOCAL_GREEN_SOURCE_FROZEN_DRAFT_AND_ORIGINAL_CI_NEXT",
+  "phase": "DRAFT_SOURCE_FROZEN_LOCAL_GREEN_ORIGINAL_CI_RUNNING",
   "production_changed": false,
   "source_HEAD": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
   "source_branch": "codex/amasi-r3-clock-witness-combined-20261228",
