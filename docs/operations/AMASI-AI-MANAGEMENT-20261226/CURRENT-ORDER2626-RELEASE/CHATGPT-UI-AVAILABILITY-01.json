@@ -1,0 +1,34 @@
+{
+  "state": "CHATGPT_UI_TARGET_READ_TOOL_AVAILABILITY_CONFIRMED_AFTER_ONE_REFRESH",
+  "recorded_utc": "2026-12-28T22:44:58.183713+00:00",
+  "surface": "Chrome / ChatGPT plugin details and settings / Mezan Primary connection",
+  "app_display_name": "ميزان — Mezan",
+  "observed_connected_server_url": "https://mezansalla.com/api/ai/mcp",
+  "connected_primary_account_observed": true,
+  "connected_signal": "Existing Disconnect control and Primary account shown before refresh",
+  "tool_refresh_clicks": 1,
+  "refresh_signal": "Refresh disabled during loading, re-enabled afterwards; no success toast retained. Target tool descriptions then observed in app tool panel.",
+  "visible_read_tool_count": 50,
+  "visible_write_tool_count": 21,
+  "visible_target_read_tools": [
+    "mezan_finance_manifest",
+    "mezan_finance_balances",
+    "mezan_finance_records",
+    "mezan_inventory_snapshot"
+  ],
+  "current_description_witnesses": [
+    "Finance manifest describes storage header with unknown large-root counts and native_read_scope.",
+    "Finance balances describes status then expected_revision for parties/summaries without cache or financial writes.",
+    "Finance records describes opaque next_cursor without offset, same revision/section, including beyond100000; a page is not the whole ledger.",
+    "Inventory describes status then expected_generation; unknown costs/availability are unproven."
+  ],
+  "new_test_chat_message_sent": false,
+  "new_persisted_chat_created": false,
+  "permission_setting_changed": false,
+  "OAuth_or_account_connection_changed": false,
+  "UI_tool_invocation_performed": false,
+  "functional_execution_evidence": "Separate nine successful current connected Mezan read calls, documented in CONNECTED-READS-REPORT-01.json. UI availability is proven here; no claim that a conversation message invoked a tool through the web composer.",
+  "legacy_business_profitability_view_input_schema": "Not exposed by this UI description panel; prior schema/coverage qualifications remain.",
+  "temporary_ChatGPT_inspection_tab_closed": true,
+  "no_user_existing_chat_or_draft_modified": true
+}

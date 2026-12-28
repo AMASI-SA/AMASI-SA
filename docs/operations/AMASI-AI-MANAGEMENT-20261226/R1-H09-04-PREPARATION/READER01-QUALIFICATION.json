@@ -1,0 +1,9 @@
+{
+  "state": "ROOT_STATIC_READER_ASSERTION_NOT_SUBJECT_FAILURE",
+  "reader_exit": 1,
+  "cause": "The exploratory reversal keyed functions only by bare name; nested __init__ functions collided in that reader map. It failed before displaying subject methods.",
+  "correction": "Use qualified class/function paths and replace only declared changed methods. Preserve exact harness and prepared controller bytes.",
+  "original_traceback": "Original tool transcript only, not an originally redirected stderr file.",
+  "Source_SDK_service_or_native_execution": 0,
+  "H09_new_start_authority": "NONE"
+}

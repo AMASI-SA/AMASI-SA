@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Prepare only narrow H09 successor pending-map/startSequence repair using fresh private namespace; retain full original event journal and actual failure. No new native/Source execution before frozen byte review, independent peer and new Root decision. N19 not run; no Source bug proved.",
+  "next_safe_action": "Create a new exact Root local-native decision for H09-04/fresh namespace, then immutable one-pin controller successor and bounded independent peer review before ONE full21 attempt. First failure stops later cases/modes; retain original result, cleanup and exact owned STOP. No publication authority or quantity/valuation acceptance from this preparation.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -337,5 +337,15 @@
     "actual01_remains": "N01 FAIL/0PASS/20NOT_RUN, N19NOT_RUN",
     "new_Controller_Root_actual_byte_review_startdecision": "PENDING_NO_NEW_NATIVE_PERMISSION",
     "first_prepare_resolver_and_reviewer_parser_failures_qualified_not_subject_runs": true
+  },
+  "current_release_document": "CURRENT-ORDER2626-RELEASE/STATUS.json",
+  "H09_04_Root_delta_read": {
+    "full79_inputs_verified": true,
+    "qualified_whole_AST_inverse_to03": true,
+    "changed_methods_actual_body_read": true,
+    "Root_reader_name_collision_failure_retained_not_Source_failure": true,
+    "top_controller_peer_sha256": "c9a42aa66265bea8f1d37c119d08ce20362b5ea9f5d21c26d39b2acba9ea51ce",
+    "new_Root_decision_created": false,
+    "new_native_executions": 0
   }
 }

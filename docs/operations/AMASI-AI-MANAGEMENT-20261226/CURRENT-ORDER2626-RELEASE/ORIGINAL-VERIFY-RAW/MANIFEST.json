@@ -1,5 +1,5 @@
 {
-  "state": "LOCAL_BASE64_ORIGINAL_ARCHIVE_STAGED_REMOTE_READBACK_PENDING",
+  "state": "FULL_ORIGINAL_RAW_REMOTE_READBACK_DECODE_AND_25CRC24HASH_VERIFIED",
   "encoded_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-ORDER2626-RELEASE/ORIGINAL-VERIFY-RAW/CURRENT982-PUBLISH-VERIFY-RAW-01.zip.b64",
   "encoded_bytes": 667933,
   "encoded_sha256": "5b81bbaa1f6f2e83eeff55d5d4ca5d0a5f2fd5b731d0339d2a641acd2a7a69b6",
@@ -9,5 +9,7 @@
   "CRC_members": 25,
   "manifest_hashes": 24,
   "manifest_sha256": "e2daafbfdbc23aa40460bc96738c7f57ce2ada7ac2dec3e7d99094f9f8497405",
-  "archive_scope": "Original technical guard streams and Root UI observation only; no runtime business request logs or connected financial payloads. Exact secret-key field scan passed."
+  "archive_scope": "Original technical guard streams and Root UI observation only; no runtime business request logs or connected financial payloads. Exact secret-key field scan passed.",
+  "verified_remote_commit": "f6df1280d2898041f4c9154ef611b82687b5d664",
+  "remote_readback_receipt": "REMOTE-READBACK-01.json"
 }

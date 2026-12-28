@@ -1,0 +1,19 @@
+{
+  "state": "ROOT_QUALIFIED_FULL_AST_INVERSE_AND_ACTUAL_CHANGED_METHOD_READ_NOT_EXECUTION",
+  "old_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+  "new_sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2",
+  "changed_qualified_methods": [
+    "Harness.__init__",
+    "Harness.assert_coordination",
+    "Harness.audit_result",
+    "Harness.listener_event",
+    "Harness.record_wire",
+    "Harness.verify_wire"
+  ],
+  "added_qualified_methods": [
+    "Harness.correlation_state"
+  ],
+  "full_module_AST_inverse_matches03": true,
+  "subject_import_SDK_client_or_native_calls": 0,
+  "new_H09_start_authority": "NONE"
+}

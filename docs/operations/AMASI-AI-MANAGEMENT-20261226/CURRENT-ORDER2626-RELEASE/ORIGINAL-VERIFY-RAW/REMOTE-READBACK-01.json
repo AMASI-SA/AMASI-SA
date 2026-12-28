@@ -1,0 +1,10 @@
+{
+  "state": "FULL_ORIGINAL_VERIFY_RAW_REMOTE_READBACK_AND_REASSEMBLY_VERIFIED",
+  "commit": "f6df1280d2898041f4c9154ef611b82687b5d664",
+  "file_Gitblob": "caaac069870fdea7049a90cf3418bfcdb121c0a7",
+  "encoded_bytes": 667933,
+  "decoded_bytes": 500949,
+  "decoded_sha256": "f5c30c73a5c7dfe0c107679790577c576a9dbb66ae17e5275954be53c7962d40",
+  "members": 25,
+  "manifest_hashes": 24
+}

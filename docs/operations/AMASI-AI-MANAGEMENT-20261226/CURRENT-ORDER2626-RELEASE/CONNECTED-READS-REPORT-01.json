@@ -80,9 +80,12 @@
     "qualification": "Whole connector roundtrip timing, not isolated native PERF1. Under2s production target remains unproved."
   },
   "producer_flags": "Native financial/inventory read-model automatic updates reported enabled. No producer, AI worker, memory or advertising activation performed by these reads.",
-  "ChatGPT_UI_current_discovery": "NOT_YET_CHECKED",
+  "ChatGPT_UI_current_discovery": "FOUR_TARGET_READ_TOOLS_VISIBLE_AFTER_ONE_REFRESH",
   "original_release_verification": "ALREADY_RUNNING_ONCE_NO_FINAL_RESULT_YET",
   "UI_literal_Deployment_Succeeded": "NOT_OBSERVED",
   "privacy": "Original amounts, aliases, opaque cursors and complete payloads remain private D only; this report carries no raw business rows.",
-  "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked."
+  "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked.",
+  "ChatGPT_UI_evidence_document": "CHATGPT-UI-AVAILABILITY-01.json",
+  "ChatGPT_UI_conversational_tool_invocation": "NOT_RUN",
+  "functional_connected_read_calls_and_UI_catalogue_are_distinct": true
 }

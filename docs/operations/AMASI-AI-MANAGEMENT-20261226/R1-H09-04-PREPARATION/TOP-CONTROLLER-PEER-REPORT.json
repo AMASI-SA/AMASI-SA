@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T22:14:54.468015+00:00",
+  "verdict": "BOUNDED_STATIC_PREPARATION_READINESS_PENDING_DECISION_NOT_EXECUTABLE",
+  "material_findings": [],
+  "scope": "Private independent actual-byte static review of the prepared H09-04 top controller and binding/control semantics only. No execution or start permission.",
+  "current_controller": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\EXECUTE-H09-04-FULL21-PREPARED-01.py",
+    "bytes": 13460,
+    "sha256": "93e226e17bc1a00dc6b73a2deb45283d49b8109aeb71656ae0ea79e3bb08f634"
+  },
+  "historical_actual01_controller": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\EXECUTE-ROOT-H09-FULL21-ATTEMPT-02.py",
+    "bytes": 13471,
+    "sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557"
+  },
+  "readiness": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\H09-04-TOP-CONTROLLER-READINESS-01.json",
+    "bytes": 2049,
+    "sha256": "e3bf2f1d3fa3639c54ab8b12d1d230a6943cd62dfb159c645e393322e2a4b139"
+  },
+  "pin_addendum": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\H09-04-TOP-CONTROLLER-PIN-ADDENDUM-01.json",
+    "bytes": 4200,
+    "sha256": "f0ff51a371eddc8ef0a537216d2fde1614b64ab3eaae43943d113cd122d431d1"
+  },
+  "exact_delta": {
+    "literal_substitution_groups": 12,
+    "inverse_fullmodule_bytes_exact_original_1f84": true,
+    "inverse_whole_module_AST_exact": true,
+    "no_unqualified_method_name_map_or_init_collision_assumption": true,
+    "no_function_or_control_logic_change_beyond_declared_literals": true,
+    "original_actual01_controller_provenance_only_not_runtime_subprocess": true,
+    "runtime_subprocess_is_unchanged_outer04": true
+  },
+  "bindings": {
+    "runtime_manifest13": {
+      "files": 79,
+      "sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3",
+      "all_local_file_bytes_sizes_hashes_exact": true
+    },
+    "pin_addendum_files": 14,
+    "all_addendum_body_hashes_exact": true,
+    "plan09_sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792",
+    "harness04_sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2",
+    "outer04_sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "START05_STOP05_fixture_SDK_origin_receipt_unchanged": true
+  },
+  "decision_and_unused_namespace": {
+    "DECISION_literal": "PENDING_NEW_ROOT_START_DECISION_NOT_EXECUTABLE",
+    "literal_is_not_64_hex_SHA256": true,
+    "first_decision_read_hash_gate_precedes_output_mkdir_and_any_start": true,
+    "decision_file_absent_at_local_read": true,
+    "new_output_root_absent_at_local_read": true,
+    "new_service_root_absent_at_local_read": true,
+    "no_port_process_or_runtime_environment_observation": true,
+    "ordinary_nonoptimized_Python_assert_gate_precondition_retained": true,
+    "actual_Root_decision_and_distinct_immutable_pin_binding_successor_required": true,
+    "this_report_is_not_that_decision": true
+  },
+  "controller_gate_semantics": [
+    "verify_inputs first checks exact decision bytes, then complete immutable runtime manifest and plan, requested case lists, binary bytes/hash and original SDK module/callable file hashes plus distribution versions. Review only parsed those calls and frozen receipts; no SDK/version helper or binary was run.",
+    "New output root must be absent; service namespace must be absent. The Root decision and input hashes are copied into the owned output. Source HEAD/tree/tracked+untracked clean checks are planned read-only Git calls; none were executed by this reviewer.",
+    "Replica is first and has exactly20 requested IDs. Standalone1 follows only after the prior phase passes required original case order/states, source-call count, UUID cleanup, both-role closure, source constructors0/liveMax1/source API business writes0/observer errors0 and coordinator settlement checks, plus reviewed STOP and fresh successful OS-empty observation.",
+    "Exactly one START/OUTER/STOP dispatch site exists per mode. START and STOP use unchanged exact-owned05 scripts with current plan SHA. Receipt hash is captured after successful START and passed to the unchanged outer04, along with pinned harness/fixture bodies and current mode/plan.",
+    "Source invocation and wire/MQL/proof/session/budget behavior is in the exact pinned harness04/outer04; the top controller does not modify source/query/result/clock or construct a driver client. Planned source-call counts are20 replica and2 standalone, totaling22 across21 cases; none is current execution proof.",
+    "Returned case/audit/cleanup facts are retained before outcome rejection. Nonzero outer, malformed/missing data or a failed required fact ends the phase and blocks the next mode; first failed outcomes are not retried or rewritten as PASS.",
+    "When START succeeded, finally attempts exact-owned STOP after revalidating frozen inputs, then a fresh listener enumeration requires actual successful empty-port output. A failed/unknown listener enumeration is never treated as empty and no foreign-process takeover/kill is added.",
+    "Source-after, private original command streams, failures, per-phase summaries and final state are retained. Private identities, raw replies/decisions and wire data remain D-only; sanitized summary is not production/quantity/owner acceptance."
+  ],
+  "limits": [
+    "This controller remains intentionally blocked. No service, source, SDK, helper, controller, pure test or native case was run, and no new Root decision exists at this review.",
+    "Actual01 remains N01 FAIL /0 PASS /20 NOT_RUN. Existing observer pure12 and other historical controls are unchanged prior data, not a new native/full21 result.",
+    "A future full21 attempt must retain any actual source/MQL RED as RED before a source repair. This static review cannot establish MQL, transaction, tenant, deadline, byte-cap or quantity correctness.",
+    "Source HEAD/cleanliness, actual SDK import/module origin/cache state, binary process identity, port availability and current source environment were not freshly observed by this review. File/receipt pins are not a universal process-origin proof.",
+    "STOP is attempted only after successful START; a failed START relies on unchanged START05 cleanup and fresh port observation. Input revalidation failure can refuse automatic STOP rather than execute modified cleanup code. No unconditional cleanup or operator-free recovery guarantee is made.",
+    "The inherited command wrapper has no hard process-tree timeout/termination guarantee. Fatal OS/storage loss or failures before output allocation need externally retained Root streams; private file retention is not WORM or external-writer exclusion.",
+    "The controller relies on the pinned harness audit/oracles for detailed case/role/settlement semantics. No independent all21 native coverage or current production release acceptance is inferred.",
+    "Future R1 source0b remains separate from current982 release/publication/verifier. This work does not change Root production operations or grant H09 execution authority."
+  ],
+  "private_preparation_capsule": {
+    "bytes": 80477,
+    "members": 17,
+    "hash_rows": 16,
+    "all_hash_CRC": true,
+    "sha256": "3fe4de0ee84f5614c3b51ffe4b1f86743b81a76b20804f820b9fadd2b7f479b6"
+  },
+  "reader_qualification": {
+    "first_data_reader_exit": 1,
+    "cause": "Reviewer read capsule manifest relative paths without its inputs/ member prefix. Exact original archive is unchanged; original reader/stderr retained.",
+    "corrected_reader_exit": 0,
+    "corrected_reader_stderr_bytes": 0,
+    "all16_capsule_rows_and17_CRC_and_local_copies_exact": true,
+    "no_subject_or_helper_rerun": true
+  },
+  "Root_derivation02_reference": "Read as prior Root metadata only. Independent full-module byte/AST inverse was derived here, avoiding unqualified __init__ maps; Root original reader qualification is not rewritten.",
+  "reviewer_independence": "Prior R4 source author, not H09 controller/harness author. This is current frozen preparation/control/data review, not semantic self-approval or native acceptance.",
+  "own_actions": "Existing local file/ZIP/JSON/SHA and Python stdlib AST parsing only; no Git, source/SDK import, helper/service/controller execution, Code, guard, production or Root/Meta input edit.",
+  "support": [
+    "DERIVATION.json",
+    "derive_static.py",
+    "derive_static_01.py",
+    "STATIC-01.stdout",
+    "STATIC-01.stderr",
+    "STATIC-02.stdout",
+    "STATIC-02.stderr"
+  ]
+}

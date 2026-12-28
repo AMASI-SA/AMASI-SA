@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ORIGINAL_RUNTIME_VERIFY3_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_UNPROVEN",
+  "status": "ORIGINAL_VERIFY3_OWN_LEASE_CLOSED_CONNECTED_READS_AND_CHATGPT_UI_AVAILABILITY_CONFIRMED_UI_RELEASE_LITERAL_QUALIFIED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Do not repeat the successful publish or original verification. Our exact lease is closed. Complete current ChatGPT UI tool discovery/read-only smoke and preserve the UI wording qualification; continue independent authorized work. Never clear a later actor lease.",
+  "next_safe_action": "Do not repeat publish or verify; exact own lease was closed. Preserve UI release-wording qualification and financial completeness/performance limits. Continue independent R1/H09 preparation: new Root decision, one-pin immutable controller successor and peer review must precede one local native test attempt. No new production business write/worker/memory/advertising activation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "bf58cca5d568b9e0ba470ca0b5144df80e72b338",
+  "last_remote_checkpoint": "f6df1280d2898041f4c9154ef611b82687b5d664",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT982_ORIGINAL_VERIFY3_PASS_OWN_LEASE_CLOSED_CONNECTED_READS_SCOPED_PASS_UI_LITERAL_QUALIFIED",
+  "current_checkpoint": "CURRENT982_VERIFY3_CLOSED_READS9_AND_CHATGPT_UI_FOUR_TOOLS_CONFIRMED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T22:26:35.860511+00:00",
+  "last_updated_utc": "2026-12-28T22:44:58.183713+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Current982 original publication ran once. Original verify passed checks3/verifiedtrue and closed exact own lease22:09:43UTC; independent review closed. UI showed green new Deployment finisheded7f47c, literal Succeeded unobserved. No republish/reverify. Connected finance/cursor/inventory reads9 pass currentA/RG with data incompleteness; ChatGPT UI current discovery pending.",
+    "Current982 original verifier passed internal3 and closed exact own lease; original RAW fully remote-read-back. Nine connected read calls passed with financial/cost incompleteness. Four target read tools are visibly available in current ChatGPT UI after one tools refresh. No web-composer invocation claimed. Deployment finished green event observed; literal Succeeded still unobserved. No re-publish/reverify or new write activation.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "bf58cca5d568b9e0ba470ca0b5144df80e72b338",
-  "checkpoint_recorded_utc": "2026-12-28T22:26:35.860511+00:00",
+  "checkpoint_parent_sha": "f6df1280d2898041f4c9154ef611b82687b5d664",
+  "checkpoint_recorded_utc": "2026-12-28T22:44:58.183713+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -7152,8 +7152,8 @@
     "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
   },
   "current_release_982": {
-    "state": "ORIGINAL_RUNTIME_VERIFY3_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_UNPROVEN",
-    "recorded_utc": "2026-12-28T22:26:35.860511+00:00",
+    "state": "ORIGINAL_VERIFY3_OWN_LEASE_CLOSED_CONNECTED_READS_AND_CHATGPT_UI_AVAILABILITY_CONFIRMED_UI_RELEASE_LITERAL_QUALIFIED",
+    "recorded_utc": "2026-12-28T22:44:58.183713+00:00",
     "pins": {
       "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
       "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
@@ -7248,7 +7248,7 @@
       "verified_internal_checks": 3
     },
     "live_current_release_acceptance": false,
-    "next_safe_action": "Do not repeat the successful publish or original verification. Our exact lease is closed. Complete current ChatGPT UI tool discovery/read-only smoke and preserve the UI wording qualification; continue independent authorized work. Never clear a later actor lease.",
+    "next_safe_action": "Do not repeat publish or verify; exact own lease was closed. Preserve UI release-wording qualification and financial completeness/performance limits. Continue independent R1/H09 preparation: new Root decision, one-pin immutable controller successor and peer review must precede one local native test attempt. No new production business write/worker/memory/advertising activation.",
     "excluded": [
       "PR2627 stock-PDF source",
       "PR2624 Qoyod WIP",
@@ -7507,7 +7507,7 @@
       "JSON_MIME_canonical_cachebust_acceptance": "Original guard checks3/verifiedtrue plus exact788 descriptors and immutable guard semantics; no separate invented response bodies.",
       "critical_backend_source_control_frontend_identity_matches_exact_prepared_lease": true,
       "original_raw": {
-        "state": "LOCAL_BASE64_ORIGINAL_ARCHIVE_STAGED_REMOTE_READBACK_PENDING",
+        "state": "FULL_ORIGINAL_RAW_REMOTE_READBACK_DECODE_AND_25CRC24HASH_VERIFIED",
         "encoded_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-ORDER2626-RELEASE/ORIGINAL-VERIFY-RAW/CURRENT982-PUBLISH-VERIFY-RAW-01.zip.b64",
         "encoded_bytes": 667933,
         "encoded_sha256": "5b81bbaa1f6f2e83eeff55d5d4ca5d0a5f2fd5b731d0339d2a641acd2a7a69b6",
@@ -7517,7 +7517,9 @@
         "CRC_members": 25,
         "manifest_hashes": 24,
         "manifest_sha256": "e2daafbfdbc23aa40460bc96738c7f57ce2ada7ac2dec3e7d99094f9f8497405",
-        "archive_scope": "Original technical guard streams and Root UI observation only; no runtime business request logs or connected financial payloads. Exact secret-key field scan passed."
+        "archive_scope": "Original technical guard streams and Root UI observation only; no runtime business request logs or connected financial payloads. Exact secret-key field scan passed.",
+        "verified_remote_commit": "f6df1280d2898041f4c9154ef611b82687b5d664",
+        "remote_readback_receipt": "REMOTE-READBACK-01.json"
       },
       "peer_report_sha256": "d9fb21577f552f535ecb7367eeb3d236646ea25c4f05881c5b2346dc511629e2",
       "UI": {
@@ -7620,13 +7622,50 @@
         "qualification": "Whole connector roundtrip timing, not isolated native PERF1. Under2s production target remains unproved."
       },
       "producer_flags": "Native financial/inventory read-model automatic updates reported enabled. No producer, AI worker, memory or advertising activation performed by these reads.",
-      "ChatGPT_UI_current_discovery": "NOT_YET_CHECKED",
+      "ChatGPT_UI_current_discovery": "FOUR_TARGET_READ_TOOLS_VISIBLE_AFTER_ONE_REFRESH",
       "original_release_verification": "ALREADY_RUNNING_ONCE_NO_FINAL_RESULT_YET",
       "UI_literal_Deployment_Succeeded": "NOT_OBSERVED",
       "privacy": "Original amounts, aliases, opaque cursors and complete payloads remain private D only; this report carries no raw business rows.",
-      "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked."
+      "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked.",
+      "ChatGPT_UI_evidence_document": "CHATGPT-UI-AVAILABILITY-01.json",
+      "ChatGPT_UI_conversational_tool_invocation": "NOT_RUN",
+      "functional_connected_read_calls_and_UI_catalogue_are_distinct": true
     },
-    "our_release_lease": "CLOSED_BY_ORIGINAL_VERIFY"
+    "our_release_lease": "CLOSED_BY_ORIGINAL_VERIFY",
+    "ChatGPT_UI_availability": {
+      "state": "CHATGPT_UI_TARGET_READ_TOOL_AVAILABILITY_CONFIRMED_AFTER_ONE_REFRESH",
+      "recorded_utc": "2026-12-28T22:44:58.183713+00:00",
+      "surface": "Chrome / ChatGPT plugin details and settings / Mezan Primary connection",
+      "app_display_name": "ميزان — Mezan",
+      "observed_connected_server_url": "https://mezansalla.com/api/ai/mcp",
+      "connected_primary_account_observed": true,
+      "connected_signal": "Existing Disconnect control and Primary account shown before refresh",
+      "tool_refresh_clicks": 1,
+      "refresh_signal": "Refresh disabled during loading, re-enabled afterwards; no success toast retained. Target tool descriptions then observed in app tool panel.",
+      "visible_read_tool_count": 50,
+      "visible_write_tool_count": 21,
+      "visible_target_read_tools": [
+        "mezan_finance_manifest",
+        "mezan_finance_balances",
+        "mezan_finance_records",
+        "mezan_inventory_snapshot"
+      ],
+      "current_description_witnesses": [
+        "Finance manifest describes storage header with unknown large-root counts and native_read_scope.",
+        "Finance balances describes status then expected_revision for parties/summaries without cache or financial writes.",
+        "Finance records describes opaque next_cursor without offset, same revision/section, including beyond100000; a page is not the whole ledger.",
+        "Inventory describes status then expected_generation; unknown costs/availability are unproven."
+      ],
+      "new_test_chat_message_sent": false,
+      "new_persisted_chat_created": false,
+      "permission_setting_changed": false,
+      "OAuth_or_account_connection_changed": false,
+      "UI_tool_invocation_performed": false,
+      "functional_execution_evidence": "Separate nine successful current connected Mezan read calls, documented in CONNECTED-READS-REPORT-01.json. UI availability is proven here; no claim that a conversation message invoked a tool through the web composer.",
+      "legacy_business_profitability_view_input_schema": "Not exposed by this UI description panel; prior schema/coverage qualifications remain.",
+      "temporary_ChatGPT_inspection_tab_closed": true,
+      "no_user_existing_chat_or_draft_modified": true
+    }
   },
   "latest_actual_connected_reads": {
     "state": "CURRENT_CONNECTED_READS_SCOPED_PASS_NOT_FULL_RELEASE_OR_FINANCIAL_COMPLETENESS",
@@ -7710,10 +7749,13 @@
       "qualification": "Whole connector roundtrip timing, not isolated native PERF1. Under2s production target remains unproved."
     },
     "producer_flags": "Native financial/inventory read-model automatic updates reported enabled. No producer, AI worker, memory or advertising activation performed by these reads.",
-    "ChatGPT_UI_current_discovery": "NOT_YET_CHECKED",
+    "ChatGPT_UI_current_discovery": "FOUR_TARGET_READ_TOOLS_VISIBLE_AFTER_ONE_REFRESH",
     "original_release_verification": "ALREADY_RUNNING_ONCE_NO_FINAL_RESULT_YET",
     "UI_literal_Deployment_Succeeded": "NOT_OBSERVED",
     "privacy": "Original amounts, aliases, opaque cursors and complete payloads remain private D only; this report carries no raw business rows.",
-    "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked."
+    "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked.",
+    "ChatGPT_UI_evidence_document": "CHATGPT-UI-AVAILABILITY-01.json",
+    "ChatGPT_UI_conversational_tool_invocation": "NOT_RUN",
+    "functional_connected_read_calls_and_UI_catalogue_are_distinct": true
   }
 }
