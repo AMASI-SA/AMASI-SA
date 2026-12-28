@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:37:50.566Z",
+  "packet_commit": "31e287fc26da76816766a027b67923ee0597349d",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "report_path": "docs/operations/AMASI-A23-LOCAL-B8CC3-FREEZE-REVIEW-20261228/REPORT.json",
+  "report_sha256": "ed5380f528837ca52aeb9bd77794485f34851fb76117c733608a45a279a4f7db",
+  "manifest_sha256": "72caa5a05c4726fb630abd1f47dcc4cec086c9ade7e38e07dfb9327be75f57b0",
+  "verdict": "QUALIFIED_LOCAL_STRUCTURE_PASS_ORIGINAL_PROGRAM_FAIL_PUSH21",
+  "local_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "file_readback": 3,
+  "all_exact": true,
+  "ledger": {
+    "id": 8157132033,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8157132033"
+  },
+  "source_R4_prior_authorship_disclosed": true,
+  "no_source_semantic_self_approval": true,
+  "first_push_failure_retained": true,
+  "transport_plan_not_yet_reviewed_or_executed": true,
+  "no_current_B_CI_Host_native_or_release_acceptance": true,
+  "prior_READY_H08_closure": "5fd240161db3ec27b0c755a73ebbf274a2f2664f"
+}

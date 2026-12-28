@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:37:20.551Z",
+  "commit": "31e287fc26da76816766a027b67923ee0597349d",
+  "parent": "5fd240161db3ec27b0c755a73ebbf274a2f2664f",
+  "tree": "5cbb70e623726808046ae7695eda76557b3928e9",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-A23-LOCAL-B8CC3-FREEZE-REVIEW-20261228/REPORT.json",
+      "bytes": 5340,
+      "sha256": "ed5380f528837ca52aeb9bd77794485f34851fb76117c733608a45a279a4f7db",
+      "Git_blob": "84874bcca0d7c0eb7028cb4803ec353b765f6e87",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-LOCAL-B8CC3-FREEZE-REVIEW-20261228/MANIFEST.json",
+      "bytes": 324,
+      "sha256": "72caa5a05c4726fb630abd1f47dcc4cec086c9ade7e38e07dfb9327be75f57b0",
+      "Git_blob": "3b326f7674b4da1cc825c56a658fd41fc43c8445",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-LOCAL-B8CC3-FREEZE-REVIEW-20261228/PUBLIC-DERIVATION.json",
+      "bytes": 13076,
+      "sha256": "e19e56a00e2dbf9902cc7b43fbbdd30decfe91368b1b487d7b6620a3ab96f49c",
+      "Git_blob": "f8e83897b119bc27acd17a279feb8314bb2ff610",
+      "byte_equal": true
+    }
+  ],
+  "compare_docs_only": true,
+  "original_program_failed_at_push": true,
+  "no_current_remote_B_program_or_CI_or_native_or_publication_success_claim": true
+}
