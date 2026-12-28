@@ -1,0 +1,21 @@
+{
+  "state": "WIP_CAPTURE_HELPER_ONLY_NOT_EXECUTED",
+  "operator_bytes": 3464,
+  "operator_sha256": "79f2c3feab0c49388a5961d2711be3cf3c13700ddc54c55578294abbfb806fc7",
+  "original_command": [
+    "python",
+    "-B",
+    "scripts/production_release_guard.py",
+    "verify",
+    "--url",
+    "https://mezansalla.com"
+  ],
+  "original_verify_commands_per_invocation": 1,
+  "automatic_retries": false,
+  "requires_root_newer_explicit_ui_success_before_invocation": true,
+  "baseline_publish_number": 100,
+  "then_original_status_inactive_required": true,
+  "does_not_build_publish_prepare_or_abort": true,
+  "no_financial_or_inventory_or_provider_calls": true,
+  "next_safe_action": "After newer explicit UI Deployment Succeeded and new version/number observation, root may download/hash-check this capture and execute once. Retain original bytes and actual exit. No success can be inferred from the helper plan."
+}
