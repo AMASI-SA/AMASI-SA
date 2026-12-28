@@ -1,0 +1,45 @@
+{
+  "state": "QUALIFIED_INDEPENDENT_ACTUAL_M_TREE_ANCESTRY_INTENT_ONLY_PASS",
+  "utc": "2026-12-28T19:40:44.434342+00:00",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "ordered_M_parents": [
+    "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+  ],
+  "provider_actual_M_commit_metadata": "D:\\CodexTaskEvidence\\AMASI\\M_POSTMERGE_2625_20261228\\r11_port_after_guard\\actual-9849058\\snapshots\\20261228T193846142981Z\\M-COMMIT.json",
+  "local_canonical_A_B_Git_objects_verified": {
+    "A": {
+      "sha": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+      "parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630"
+      ]
+    },
+    "B": {
+      "sha": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "parents": [
+        "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+      ]
+    }
+  },
+  "A_ancestor_M_via_canonical_B_and_actualM_parent": true,
+  "provider_compare_mergebase_A": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "provider_A_to_M_files": [
+    "release/release-intent-v5.json"
+  ],
+  "full_M_leaf_records_by_exact_B_tree": 7709,
+  "nonintent_A_records_preserved": 7708,
+  "both_full_trees_independently_reconstructed": true,
+  "intent_bytes": 1795097,
+  "intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "runtime_source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "PR_merged_true": true,
+  "PR_head_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "PR_merge_commit_M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "production_ref_snapshot_M": true,
+  "latest_M_CI_execution_acceptance": "Separate original M capture; no B/source/Host/native result transfer",
+  "no_new_Git_fetch_build_workflow_or_production_action": true
+}

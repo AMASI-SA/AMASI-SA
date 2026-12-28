@@ -1,0 +1,22 @@
+{
+  "state": "EXACT_M_TREE_EQUIVALENT_RELEASE_HANDOFF_SOURCE_READ_ONLY",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "actual_M_tree_equals_B": true,
+  "workflow_path": ".github/workflows/mezan-production-release.yml",
+  "workflow_Git_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+  "workflow_SHA256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+  "job_id": 161986422199,
+  "snapshot_status": "queued",
+  "source_lines_start": 717,
+  "source_lines_end": 750,
+  "interpretation": "Automatic push-only informational handoff job. It needs preflight/Host engine+clean-clone/frontend jobs and runs one bash heredoc cat into GITHUB_STEP_SUMMARY; all release commands are text inside that heredoc, not commands executed by the job. No environment approval/wait key or workflow dispatch is introduced by this block.",
+  "current_required_contexts": [
+    "Backend preflight",
+    "Backend security contracts",
+    "Frontend build",
+    "Frontend dependency and CSP checks"
+  ],
+  "manual_name_is_current_required_check": false,
+  "remaining_production_gates": "Unchanged original v5 status/FF/main adapter before lease, prepare/prepublish, one Root publish and newer explicit success+three original probes. No additional manual job approval, runtime HTTP probe or rerun required by this marker.",
+  "no_approve_trigger_rerun_or_Code_action": true
+}

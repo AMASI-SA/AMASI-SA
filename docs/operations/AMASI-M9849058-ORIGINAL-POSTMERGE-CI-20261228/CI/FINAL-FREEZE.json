@@ -1,0 +1,15 @@
+{
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "MANIFEST_SHA256": "753df774c359c3f3ae710bb249dbd94aa7fb6700848f4207eda90e60160efd9b",
+  "RAW": "M9849058-CI-01.zip",
+  "RAW_SHA256": "1a0495c9877b664c0dd3c8962d6823c1c835c37a0c401e95b1f4497a4950c143",
+  "RAW_bytes": 23988625,
+  "REPORT_SHA256": "f75523286deff8301b688bc1ff50642cd09e3660f4a90fb46aa52c0896d991f7",
+  "RISK_SHA256": "256a84249d72a57298ad564c0c4ade080d37d20d4210fc961f445e00141793d6",
+  "all_CRC_hashes_verified": true,
+  "hash_rows": 367,
+  "members": 368,
+  "raw_remote_verified": false,
+  "scope": "Current originalM CI/Host/structure only; not actualApp/release/production acceptance.",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f"
+}

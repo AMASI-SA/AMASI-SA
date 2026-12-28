@@ -1,0 +1,20 @@
+{
+  "state": "ACTUAL_M_POSTMERGE_READ_ONLY_ORIGINAL_CI_CAPTURE",
+  "deployment_M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "deployment_B_prior": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "M_tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "expected_ordered_parents": [
+    "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+  ],
+  "PR": 2625,
+  "PR_head_expected_B_not_M": true,
+  "PR_base_metadata_may_advance_after_merge": true,
+  "runtime_source_A23_and_RG_remain_separate": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "existing_B_results_are_inputs_not_M_execution": true,
+  "root_only_App_merge_release_operator": true,
+  "original_GET_owner": "r11_port_after_guard only",
+  "no_lease_Code_business_or_R1_actions": true
+}
