@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_STATIC_PREINVOKE_PASS_FOR_BCFD_ONLY",
+  "program": "FREEZE-B-7893-01.py",
+  "accepted_program_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+  "accepted_program_bytes": 6008,
+  "prior_program_sha256": "b92dcb04c2e70b41d6161c4b162d7dc5794bc88db1e8075b9bd091070d3d5b9e",
+  "prior_verdict": "CHANGES_REQUESTED_BEFORE_RUN_F01_RETAINED",
+  "finding_F01": "CLOSED: all checkout imports and helper calls now follow source/tree/parent/branch/clean/fresh-Main and intent-base checks.",
+  "remaining_blockers": [],
+  "AST_delta": {
+    "original_seven_helper_nodes_only_reordered": true,
+    "new_source_tree_and_source_sole_parent_asserts": 2,
+    "every_other_original_AST_node_exact": true
+  },
+  "inspected_contract": {
+    "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+    "base_and_source_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "release_branch": "codex/amasi-r2-r3-r4-catalog-release-20261228",
+    "candidate_bytes": 1792038,
+    "candidate_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "READY_absence_read_fail_closed_before_checkout_import_or_Git": true,
+    "READY_source_base_17workflow_required4_local661_wrapper1": true,
+    "client_environment_helpers_only_and_deterministic_RG_valid": true,
+    "full_local_NTFS_loader_call_or_claim": false,
+    "fresh_Main_checks_required_at_execution": true,
+    "source_intent_base_blob_same": true,
+    "exact_raw_candidate_copy_not_JSON_rewrite": true,
+    "B_postconditions_before_push": [
+      "sole parent equals source",
+      "only intent path differs",
+      "intent blob exact original raw bytes",
+      "tracked/untracked porcelain clean"
+    ],
+    "explicit_release_branch_only_nonforce_push": true,
+    "actual_Git_streams_returncode_and_hash_journal_preserved": true,
+    "old_failure_or_success_record_adopted": false,
+    "no_Code_lease_flag_provider_or_publication_call": true,
+    "record_state": "B_WIP_FOR_CURRENT_BCI_HOST_AND_NATIVE_NOT_PUBLICATION_READY"
+  },
+  "closed_gate_evidence_as_declared_by_Root_not_reexecuted_by_reviewer": {
+    "source_ci_original_raw": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
+    "source_ci_metadata": "4debb4f20b6767fbf64dac5e2dca42cb746c95ce",
+    "source_ci_independent_review": "97c3ff554dc03b1bbf3b5ddd0b412682f5c75f97",
+    "candidate_independent_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
+    "local_independent_review": "79f19b1d7e838579a1d28ca2a647e761e20def8e"
+  },
+  "qualifications": [
+    "READY evidence references are40hex shape checks in the program. Root authors the actual immutable closed evidence pins; this is an operator attestation rather than automatic packet-content validation.",
+    "Main freshness and READY conditions are runtime gates inspected statically, not executed by this review. Current checkout identity/clean/branch/origin were independently read without optional Git locks.",
+    "Root confirmed it had not run the script when requesting the final static judgment. This review did not execute either program, its imports, a freeze, tests, build, Code, DB, flags or lease; Root execution afterward is a separate event.",
+    "Normal assertion-enabled Python invocation and exact bcfd bytes are the scope of this static judgment. This is no publication approval."
+  ],
+  "reviewer_actions": {
+    "Root_or_source_files_written": 0,
+    "target_program_or_checkout_helpers_run": 0,
+    "Git_calls": "Read-only HEAD/tree/parent/status/branch/origin only; no fetch/push/commit or index/ref mutation in Root checkout.",
+    "metadata_AST_checks": [
+      {
+        "script": "VERIFY-STATIC-B92.py",
+        "exit": 0,
+        "toolchunk": "fb3c5f"
+      },
+      {
+        "script": "VERIFY-SUCCESSOR-STATIC.py",
+        "exit": 0,
+        "toolchunk": "96b687"
+      }
+    ],
+    "first_reviewer_PowerShell_quoting_failure_retained_not_target_failure": true
+  },
+  "next": "Root may invoke only the accepted program bytes after writing its closed READY gate. Preserve resulting actual B/Git evidence and complete current BCI/Host/native checks before any separate publication approval.",
+  "production_changed_by_reviewer": false
+}

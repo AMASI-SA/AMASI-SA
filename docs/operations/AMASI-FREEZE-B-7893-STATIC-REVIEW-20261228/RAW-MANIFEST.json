@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "accepted_program_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+  "role": "STATIC_PREINVOKE_ONLY_NO_PROGRAM_EXECUTION",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 4360,
+      "sha256": "24b94f627b37b27340f394e5bd116ccbdec17a9526e22ee1aad3e52ef92c199d"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-BCFD.json",
+      "bytes": 892,
+      "sha256": "079cec893d7394b7aefa310396edc9c469ec7ccc388443b68ad214376a23126e"
+    },
+    {
+      "path": "FREEZE-B-7893-01-ORIGINAL.py",
+      "bytes": 5715,
+      "sha256": "b92dcb04c2e70b41d6161c4b162d7dc5794bc88db1e8075b9bd091070d3d5b9e"
+    },
+    {
+      "path": "FREEZE-B-7893-SUCCESSOR-OBSERVED.py",
+      "bytes": 6008,
+      "sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd"
+    },
+    {
+      "path": "REPORT-B92.json",
+      "bytes": 3458,
+      "sha256": "84c5b49bcc92c17eb4a313e2dee7838892855397d6c85a3e272e9d05074b6d2e"
+    },
+    {
+      "path": "STATIC-REVIEW-B92.json",
+      "bytes": 5057,
+      "sha256": "ab05363aeeb695b9e8c7b4a98cac7ea6fd616ed3c8a862b0273b37b9ca1bb1d1"
+    },
+    {
+      "path": "FIRST-METADATA-COMMAND-CLASSIFICATION.json",
+      "bytes": 278,
+      "sha256": "a1b89fda1caf56814632e4b15d08300c5a1e278385ca8752475a7ddbf2fde78a"
+    },
+    {
+      "path": "VERIFY-STATIC-B92.py",
+      "bytes": 4411,
+      "sha256": "3e632aa277cc6da060999c12f936c311857cb77ed73f7c7567974c48e5876ce5"
+    },
+    {
+      "path": "VERIFY-SUCCESSOR-STATIC.py",
+      "bytes": 3126,
+      "sha256": "39fecaaa481279649e071d001af58c598520b15c8e1c39181215116475038da1"
+    }
+  ]
+}

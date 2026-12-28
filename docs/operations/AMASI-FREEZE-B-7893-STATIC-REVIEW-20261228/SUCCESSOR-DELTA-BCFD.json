@@ -1,0 +1,29 @@
+{
+  "old_program_sha256": "b92dcb04c2e70b41d6161c4b162d7dc5794bc88db1e8075b9bd091070d3d5b9e",
+  "new_program_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+  "new_program_bytes": 6008,
+  "AST_delta_only": {
+    "same_seven_original_helper_import_and_call_nodes_moved_after_preflight": true,
+    "two_added_source_tree_and_parent_asserts": true,
+    "every_other_original_AST_node_exact": true,
+    "original_Git_journal_raw_copy_commit_and_explicit_release_push_unchanged": true
+  },
+  "preflight_assert_lines": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    53,
+    54,
+    56
+  ],
+  "checkout_import_lines": [
+    62,
+    63
+  ],
+  "F01": "CLOSED_ON_BCFD_BYTES_ONLY",
+  "verdict": "QUALIFIED_STATIC_PREINVOKE_PASS_NO_TARGET_EXECUTION",
+  "READY_runtime_gate_not_created_or_executed_by_reviewer": true,
+  "no_Root_or_source_or_flags_lease_Code_mutation": true
+}

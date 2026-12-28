@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "accepted_program_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+  "files": [
+    {
+      "path": "FREEZE-B-7893-01-ORIGINAL.py",
+      "bytes": 5715,
+      "sha256": "b92dcb04c2e70b41d6161c4b162d7dc5794bc88db1e8075b9bd091070d3d5b9e"
+    },
+    {
+      "path": "FREEZE-B-7893-SUCCESSOR-OBSERVED.py",
+      "bytes": 6008,
+      "sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd"
+    },
+    {
+      "path": "FREEZE-STATIC-REVIEW-RAW-01.zip",
+      "bytes": 17128,
+      "sha256": "429fa95cf50cb88717992580c3ab40b17d808e7f7265e211a230ee6ec53d866c"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 1633,
+      "sha256": "19820de05b989342672c2599508fcc134f06276e5315e756c9e0ba2ec5191f34"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4360,
+      "sha256": "24b94f627b37b27340f394e5bd116ccbdec17a9526e22ee1aad3e52ef92c199d"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-BCFD.json",
+      "bytes": 892,
+      "sha256": "079cec893d7394b7aefa310396edc9c469ec7ccc388443b68ad214376a23126e"
+    }
+  ]
+}
