@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T15:43:36.144477+00:00",
+  "verdict": "QUALIFIED_PLAN_SCOPE_ACCEPTABLE_FOR_NEW_FROZEN_HARNESS_REVIEW_NOT_EXECUTION",
+  "material_scope_blockers": [],
+  "plan_sha256": "6981fd3b402ca2c6ddd44bbd83642df7739d0a0dcc6eb5643461daa7394fe499",
+  "plan_manifest_sha256": "02ad3fbf69351973c54bda501ec7c4b5e6ea3bbfb706f9f3cc6b40a22f848185",
+  "verified_plan_members": 4,
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "explicit_contract_change": "Replaces historical one-total-client setup contract with at most one bootstrap plus one fixture/source client per mode, sequential only; source-created clients remain zero. No old failed attempt is relabelled or accepted.",
+  "constraints_for_implementation_review": [
+    "Guard actual synchronous/asynchronous constructor classes before Motor aliases or role authorization; retain partial delegate identity and charge attempted construction before invoking original. Any partial/unknown state is terminal, even if cleanup later returns.",
+    "Fixture constructor admitted only AFTER exact successful bootstrap close plus verified bootstrap identity, no live/partial bootstrap delegate and no prior failed source call. Interpret plan outside the close gate as after its successful branch, never outside its precondition.",
+    "No source/client recreation or second business tools/call after failure. At most two successful/attempted planned roles; at most one live role.",
+    "Never bind source DB/getter or fixture seeding to the bootstrap client; verify public database/delegate client object identity against the fixture role.",
+    "Role-specific fixed-loopback admin allowlists: bootstrap may initialize replica exactly once; fixture verification must not initialize or expose arbitrary admin APIs. Original source tenant/snapshot/read/row/byte/deadline guards stay intact.",
+    "One original20s bootstrap/readiness clock continues across close/handoff/verification without reset, extension or late-ready admission. Source15s deadline unchanged.",
+    "Normal close is SDK cleanup and must be recorded before fixture constructor; close uncertainty/failure stops the attempt. Do not substitute private closed/cache/session/monitor flags or pool reset for normal lifecycle.",
+    "Fixture UUID cleanup and close occur in finally, preserving original failure and recording secondary close failure; unchanged owned START/STOP/OS identity gates remain required.",
+    "Actual module/version/method/framework provenance stage must itself be frozen and reviewed before execution. Unresolved metadata/runtime mismatch refuses before constructor; on-disk hashes are not cache/full-process-origin proof.",
+    "Freeze H08/Plan07 exact bytes and namespace, independent implementation review and a new Root execution decision before any new service/client/case."
+  ],
+  "SDK_static_evidence": {
+    "anchors": [
+      {
+        "metadata_distribution_version": "4.20.3",
+        "source_bytes": 30564,
+        "source_sha256": "28deca0254d2fa35e8dc04ef3fc62fcd5c51f57ab51cd0bb306c004901e8a269",
+        "match_line": 665,
+        "excerpt_sha256": "3bf1644138876844b47130ad0ab611f5462781d3a69363683101c38f7b7c594b"
+      },
+      {
+        "metadata_distribution_version": "4.20.3",
+        "source_bytes": 42777,
+        "source_sha256": "23ad55ec1e46705ccb21b2d31e4e9703eccb9c2eadf30321a62ffc71875aa9fa",
+        "match_line": 179,
+        "excerpt_sha256": "00cf21c37010b1ba21355164977c0c062014c70b2ab630d12f121737dc287daa"
+      }
+    ],
+    "meaning": "Current installed source has a per-connection supports_sessions conditional and a handshake-derived flag. Public topology session TTL is a different observation.",
+    "limits": "No actual earlier connection flags or runtime method origin captured here; cannot conclude stale cached connections caused attempt05. Normal sequential setup is an explicit proposed fixture lifecycle, not a validated source repair."
+  },
+  "scope_and_history": {
+    "prior_attempts": 5,
+    "all_remain_failed": true,
+    "attempt05_N01": "FAIL_AS_REPORTED_ORIGINAL",
+    "attempt05_N20_N18": "NOT_RUN",
+    "implemented_slice_only": [
+      "N01",
+      "N20",
+      "N18"
+    ],
+    "other18": "NOT_IMPLEMENTED_NOT_RUN",
+    "future_R1_outside_current_source_A23_or_B": true
+  },
+  "execution_by_reviewer": {
+    "source_or_harness_edits": 0,
+    "SDK_or_harness_imports": 0,
+    "clients_services_database_network_or_CI_runs": 0
+  },
+  "qualifications": [
+    "Plan-only scope review; no H08 implementation exists or is accepted by this verdict.",
+    "Normal close/count/ownership assertions and liveMax1 need actual implementation and evidence; plan wording alone proves no lifecycle behavior.",
+    "SDK context does not justify source/session bypass, private mutation, fallback or retry. Product wire/snapshot/write guards and native assertions remain the acceptance evidence for any future case.",
+    "No production, activation, current release, SourceCI or user-authority acceptance."
+  ]
+}

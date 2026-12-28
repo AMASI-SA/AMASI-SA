@@ -1,0 +1,202 @@
+{
+  "scope": "DATA_ONLY_GIT_AND_JSON_VERIFICATION_NOT_CANONICAL_LOADER",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "candidate_bytes": 1795097,
+  "candidate_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "runtime_generation": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "scopes": {
+    "backend_runtime_source": {
+      "records": 1764,
+      "projection_tree": "dcb1b5662322f0e40fd9a72df50fcb5429f1160f",
+      "record_digest": "37545701abf94e0575fe81583ab27aa3399311c74182a10d869282f8187f795c"
+    },
+    "release_control_source": {
+      "records": 372,
+      "projection_tree": "788f47401c2eea0342b9177bbf550518d8bcd06b",
+      "record_digest": "cfb62dbc01bc6ab624b2c4d9929ea542e704f502da10ac79bc6eae4847ee3720"
+    },
+    "frontend_source": {
+      "records": 1507,
+      "projection_tree": "d67be55bfbe735cbb258934895efd00580b7b3cb",
+      "record_digest": "1e676ff3fd579d1c931c8f492efb6b35cb97ed7434c4703192750f3675a90726"
+    }
+  },
+  "total_current_records": 3643,
+  "distinct_blobs": 3632,
+  "all_path_mode_blob_bindings_and_projection_digests_verified": true,
+  "raw_blob_bytes_rehashed": 3600,
+  "raw_record_rows_rehashed": 3611,
+  "unhashed_baseline_EC_rows": [
+    {
+      "scope": "backend_runtime_source",
+      "path": "inventory_bin_occupancy.py",
+      "git_blob": "b5730b2092a990ff897c829cc3bfc167fda282cd"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "mezan_mcp/purchases.py",
+      "git_blob": "2a722a2bbcfb5eb693dc86b51cd484f3a3a7d45f"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_atomic.py",
+      "git_blob": "e7c116ecce4eec630fef280a7f4b9488f7a3141f"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_balance_inventory.py",
+      "git_blob": "3c7f39fbe495ca79d9920554e551fee432456b87"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_balance_routes.py",
+      "git_blob": "0aba7384a479eaa58f0e59783768dbc4196127c0"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_inventory_projection.py",
+      "git_blob": "d4b3c5b8c356d8d3d9dffc056a31a2b1a8aa1c11"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_inventory_purchase_drafts.py",
+      "git_blob": "3f57436abaf19ef45d1f7244d1b238f95cf8c897"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_inventory_purchase_precision.py",
+      "git_blob": "3e42ace79cc313c3f25b624118864d2d1916e655"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_inventory_purchase_receipts.py",
+      "git_blob": "53c40be9b5536fd9002752b655342a06b923269a"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_inventory_purchase_returns.py",
+      "git_blob": "d7639aa8cd434bdc863a05ae9205fe206b5e2ed7"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_opening_inventory.py",
+      "git_blob": "c77e35eed0a6b556798e6e48d561e6aa263906b2"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_physical_receipts.py",
+      "git_blob": "d44c860159a880a78572d8e1c52daae2cfa7d5c9"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "operational_supplier_adjustments.py",
+      "git_blob": "329b31beb3051ed0276ab9b4e2bb6d2e3a423eb4"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "preparation_piece_operations.py",
+      "git_blob": "f3bce2d30f4a4f0afb5ac59f58c871c7d4530a15"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "purchase_receiving_service.py",
+      "git_blob": "b7b95fa2025d7b71d30c26bf8e5f6e799216452d"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "supplier_custody_evidence.py",
+      "git_blob": "305f5c3ff58d2a57a3bea1e2c5258b5d373096c1"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "supplier_receiving_routes.py",
+      "git_blob": "9ff481e35834b59f9f72bc1d44ab65e33fd53548"
+    },
+    {
+      "scope": "backend_runtime_source",
+      "path": "supplier_warehouse.py",
+      "git_blob": "0cbbecae6690f3cdbdf8528b171070631b580516"
+    },
+    {
+      "scope": "release_control_source",
+      "path": ".github/workflows/mz2-supplier-native-invoice-v2.yml",
+      "git_blob": "64e3948f454e2101d884dc0c38493337f8519834"
+    },
+    {
+      "scope": "release_control_source",
+      "path": ".github/workflows/operational-balance-web.yml",
+      "git_blob": "31aae927970b4e8374ec2e6de076ca60ec4a7212"
+    },
+    {
+      "scope": "release_control_source",
+      "path": "scripts/testing/inventory_purchase/browser.cjs",
+      "git_blob": "f215506cebd32fa143a2e68a7de8ed8728e1c563"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/InventoryPurchaseDraft.jsx",
+      "git_blob": "2820e3f3eb9b4d1ad2f414630f8fcd1ea5e79746"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/InventoryPurchaseDraft.test.jsx",
+      "git_blob": "959c9926dac4f1c02ecd79a3f8ce5321c5a0b5f4"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/InventoryPurchaseReceipts.jsx",
+      "git_blob": "7dfc5287523cdc2bef9710b8b61ddca53771001b"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/InventoryPurchaseReceipts.test.jsx",
+      "git_blob": "50e13d8d9eda40f74e97145016b46047cfb250fb"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/InventoryPurchases.jsx",
+      "git_blob": "66b95b25d10dfdb7e0946c6be0213b4b0a44cd7a"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/InventoryPurchases.test.jsx",
+      "git_blob": "fbe295efcc3b4e58aeb076d71c1a9182d452c9fb"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/OperationalBalances.test.jsx",
+      "git_blob": "e0814bbf1a0a7b169e66a818c42405082df960e0"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/PurchaseReturn.jsx",
+      "git_blob": "1737748f04ad43a952090cbf1de7b6901bbd75f5"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/api.js",
+      "git_blob": "d7e006c6e6355f0a33d75d53aa92970cf422f323"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/inventoryPurchaseWorkflow.js",
+      "git_blob": "fd85df03995682e8aefffcbaf360c159a2ea4f5f"
+    },
+    {
+      "scope": "frontend_source",
+      "path": "src/pages/operational/inventoryPurchaseWorkflow.test.js",
+      "git_blob": "1b0e81a4344511e9d8d53ef44f22f4550d743be5"
+    }
+  ],
+  "unhashed_baseline_rows_exact_original_EC_intent": true,
+  "critical6_raw_sha256_verified": {
+    "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "integrations/qoyod_manual/routes.py": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232",
+    "integrations/qoyod_manual/send.py": "80ecb18680e9bbee3647e8286d8963fcf129997ee185d3d830155dfd8d02796a",
+    "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+    "release_protocol_v5.py": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+  },
+  "no_hidden_source_import_loader_build_or_network_by_this_check": true
+}

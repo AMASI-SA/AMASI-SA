@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T15:41:09.729698+00:00",
+  "verdict": "QUALIFIED_A23_MECHANICAL_COMPOSITION_AND_CANONICAL_CANDIDATE_INPUT_PASS",
+  "material_findings": [],
+  "reviewer_disclosure": "Reviewer previously authored R4 component. This is independent mechanical preservation/provenance/input review, not semantic self-approval or transfer of component/native/historical CI passes.",
+  "composition": {
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "parent_tree": "af92927c87d62975dc3cd9dcdb26bb46614c2e89",
+    "records": 7709,
+    "net_modify_only": 18,
+    "others_preserved": 7691,
+    "baseline_source_intersection": [],
+    "intent_history_empty": true,
+    "EC_intent_literal_sha256": "666b2904b4b68363f47bfb4c5712138fca7e98f51c82f61bfd32e65a8ef2bb01"
+  },
+  "composition_details_sha256": "8160230aa80f6bdfcdbd3cd4a534a56a79f90ea109e34e5d621e6cd1dc703619",
+  "source_contract": "A23 sole-parent EC; exact18 modify-only A6 blobs/modes; all7691 other EC records and literal EC intent/history retained. No A6/B or R1 acceptance transferred.",
+  "candidate": {
+    "run": 52325626680,
+    "attempt": 1,
+    "job": 161831237693,
+    "artifact": 18063295608,
+    "archive_bytes": 511988,
+    "archive_sha256": "a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb",
+    "JSON_bytes": 1795097,
+    "JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "records_by_scope": {
+      "backend_runtime_source": 1764,
+      "release_control_source": 372,
+      "frontend_source": 1507
+    },
+    "all3643_path_mode_blob_bindings_and_scope_hashes": true,
+    "distinct_blobs": 3632,
+    "raw_blob_rehash_count": 3600,
+    "raw_record_rehash_count": 3611,
+    "critical_raw_sha256_count": 6,
+    "baseline32_not_rehashed": {
+      "rows": 32,
+      "bytes": 1283545,
+      "description": "18 Backend +3 release-control +11 frontend records; exact original authenticated EC intent records and unchanged Git OIDs/modes. Their raw bodies were not locally available; no download requested and no independent SHA256/body claim. Native canonical producer is separately bound.",
+      "details_sha256": "6c351a806b16ed1c3506ce52b6edd2b3a5d4d1fab9d14857ac3e7f9e4ae131af"
+    }
+  },
+  "producer": {
+    "actual_checkout": "literal A23, original log lines3406-3407; no synthetic merge substitution",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "steps": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-28T15:26:58Z",
+        "completed_at": "2026-12-28T15:27:03Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-28T15:27:03Z",
+        "completed_at": "2026-12-28T15:27:04Z"
+      },
+      {
+        "name": "Prove install and build leave the worktree clean",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-28T15:27:04Z",
+        "completed_at": "2026-12-28T15:27:04Z"
+      }
+    ],
+    "original_native_call": "Freeze set-e block8762-8807 calls load_candidate_release_intent at8788, then independently derives both original Git manifests and asserts exact equality. Same candidate path uploaded immediately as artifact18063295608 with original SHA256/bytes.",
+    "workflow_git_source_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "adapter_git_source_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+    "protocol_git_source_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "raw_log_sha256": "b2ccc1e812c17d17586e57208c2c0b332e2c3bccb3afc3b7379340ac4f337b18",
+    "FileNotFound_diagnostics_original_lines": [
+      4088,
+      4155,
+      8817,
+      8818
+    ],
+    "qualification": "All four original missing release_identity diagnostics retained; these are not suppressed or relabelled. Original native step boundaries establish executed success. No separately retained original freeze stdout or printed JSON SHA claim."
+  },
+  "custody": {
+    "sealed_peer_zip_bytes": 1819157,
+    "sealed_peer_zip_sha256": "cc12c6da5a4c83da1ace7325e31815a935496c054c2a65081ab43d74a181c715",
+    "manifest_sha256": "9fbb343f470810147b3691294ab16ebf0cc4378aca8450eb8abff36e9f22e1f7",
+    "manifest_rows": 26,
+    "members": 27,
+    "all_manifest_bytes_hashes_and_CRC": true,
+    "original_artifact_API_digest_head_size_and_log_upload_match": true,
+    "peer_remote_custody": "pending at this review freeze; local sealed originals verified"
+  },
+  "focused_interface_requirements": [
+    "#2619 exact source-price/FX/SAR-accounting and non-posting draft routes/schema/frontend plus updated acceptance workflows remain exact EC. An entered price/rate or draft is not proof of paid/received cost, native fees or campaign P&L.",
+    "The #2622 receipt/return/bin/custody/projection/atomic/owner route and frontend changes are among30 5c38-to-EC paths and remain exact EC; they intersect none of the18 A6 paths. Distinguish physical receipt/custody/order status and stock observation from accounting payment, fee/COGS completeness, stock authority or final profitability.",
+    "A23 consumer fields include original order currency/payment/source projections (ads_decision_sources.py:203,240-309), strict provider money/FX evidence, and owner/release-bound optional worker pulse. Generic heartbeat/Qoyod/stock jobs remain independent of optional AI liveness proof. These are preservation/integration requirements; fresh current-head CI must cover current inventory precision/drafts/returns/custody/AI/finance together.",
+    "Future R1 opt-in product evidence source0b915 is outside A23 and receives no acceptance here."
+  ],
+  "limitations": [
+    "ZIP contains intent only, not raw generated frontend assets/build-meta/repro proof. Public artifact/package byte identity requires later exact-B Host/native proofs.",
+    "No Windows canonical loader/POSIX emulation, subject import, build/test/CI rerun, Actions GET, Code/app/lease or business operation performed.",
+    "No semantic approval of #2619/#2622 producer bodies claimed;32 raw bodies were unavailable and consumer-side/record preservation checks are explicitly bounded.",
+    "Whole SourceCI terminal review, new B structure, exact-B Linux loader/Git/Host20+24, native and publication/live gates remain separate.",
+    "Root physical35/clean report is referenced as Root evidence, not reproduced here or generalized to whole NTFS permissions.",
+    "Original source object lookup, AST set-display, schema-assumption and date-path reviewer failures are recorded as reviewer I/O/parser qualifications, not product/CI failures."
+  ]
+}

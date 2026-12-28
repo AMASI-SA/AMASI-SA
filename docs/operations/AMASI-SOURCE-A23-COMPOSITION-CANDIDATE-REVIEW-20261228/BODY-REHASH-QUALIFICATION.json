@@ -1,0 +1,166 @@
+{
+  "missing_distinct_blobs": 32,
+  "missing_rows": [
+    {
+      "path": "backend/inventory_bin_occupancy.py",
+      "bytes": 6628,
+      "git_blob": "b5730b2092a990ff897c829cc3bfc167fda282cd"
+    },
+    {
+      "path": "backend/mezan_mcp/purchases.py",
+      "bytes": 28592,
+      "git_blob": "2a722a2bbcfb5eb693dc86b51cd484f3a3a7d45f"
+    },
+    {
+      "path": "backend/operational_atomic.py",
+      "bytes": 61942,
+      "git_blob": "e7c116ecce4eec630fef280a7f4b9488f7a3141f"
+    },
+    {
+      "path": "backend/operational_balance_inventory.py",
+      "bytes": 31354,
+      "git_blob": "3c7f39fbe495ca79d9920554e551fee432456b87"
+    },
+    {
+      "path": "backend/operational_balance_routes.py",
+      "bytes": 94531,
+      "git_blob": "0aba7384a479eaa58f0e59783768dbc4196127c0"
+    },
+    {
+      "path": "backend/operational_inventory_projection.py",
+      "bytes": 25844,
+      "git_blob": "d4b3c5b8c356d8d3d9dffc056a31a2b1a8aa1c11"
+    },
+    {
+      "path": "backend/operational_inventory_purchase_drafts.py",
+      "bytes": 5502,
+      "git_blob": "3f57436abaf19ef45d1f7244d1b238f95cf8c897"
+    },
+    {
+      "path": "backend/operational_inventory_purchase_precision.py",
+      "bytes": 3696,
+      "git_blob": "3e42ace79cc313c3f25b624118864d2d1916e655"
+    },
+    {
+      "path": "backend/operational_inventory_purchase_receipts.py",
+      "bytes": 22543,
+      "git_blob": "53c40be9b5536fd9002752b655342a06b923269a"
+    },
+    {
+      "path": "backend/operational_inventory_purchase_returns.py",
+      "bytes": 15943,
+      "git_blob": "d7639aa8cd434bdc863a05ae9205fe206b5e2ed7"
+    },
+    {
+      "path": "backend/operational_opening_inventory.py",
+      "bytes": 38669,
+      "git_blob": "c77e35eed0a6b556798e6e48d561e6aa263906b2"
+    },
+    {
+      "path": "backend/operational_physical_receipts.py",
+      "bytes": 21155,
+      "git_blob": "d44c860159a880a78572d8e1c52daae2cfa7d5c9"
+    },
+    {
+      "path": "backend/operational_supplier_adjustments.py",
+      "bytes": 11593,
+      "git_blob": "329b31beb3051ed0276ab9b4e2bb6d2e3a423eb4"
+    },
+    {
+      "path": "backend/preparation_piece_operations.py",
+      "bytes": 218586,
+      "git_blob": "f3bce2d30f4a4f0afb5ac59f58c871c7d4530a15"
+    },
+    {
+      "path": "backend/purchase_receiving_service.py",
+      "bytes": 32019,
+      "git_blob": "b7b95fa2025d7b71d30c26bf8e5f6e799216452d"
+    },
+    {
+      "path": "backend/supplier_custody_evidence.py",
+      "bytes": 13082,
+      "git_blob": "305f5c3ff58d2a57a3bea1e2c5258b5d373096c1"
+    },
+    {
+      "path": "backend/supplier_receiving_routes.py",
+      "bytes": 284716,
+      "git_blob": "9ff481e35834b59f9f72bc1d44ab65e33fd53548"
+    },
+    {
+      "path": "backend/supplier_warehouse.py",
+      "bytes": 12342,
+      "git_blob": "0cbbecae6690f3cdbdf8528b171070631b580516"
+    },
+    {
+      "path": ".github/workflows/mz2-supplier-native-invoice-v2.yml",
+      "bytes": 6470,
+      "git_blob": "64e3948f454e2101d884dc0c38493337f8519834"
+    },
+    {
+      "path": ".github/workflows/operational-balance-web.yml",
+      "bytes": 47229,
+      "git_blob": "31aae927970b4e8374ec2e6de076ca60ec4a7212"
+    },
+    {
+      "path": "scripts/testing/inventory_purchase/browser.cjs",
+      "bytes": 34730,
+      "git_blob": "f215506cebd32fa143a2e68a7de8ed8728e1c563"
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchaseDraft.jsx",
+      "bytes": 37290,
+      "git_blob": "2820e3f3eb9b4d1ad2f414630f8fcd1ea5e79746"
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchaseDraft.test.jsx",
+      "bytes": 23558,
+      "git_blob": "959c9926dac4f1c02ecd79a3f8ce5321c5a0b5f4"
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchaseReceipts.jsx",
+      "bytes": 13283,
+      "git_blob": "7dfc5287523cdc2bef9710b8b61ddca53771001b"
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchaseReceipts.test.jsx",
+      "bytes": 23583,
+      "git_blob": "50e13d8d9eda40f74e97145016b46047cfb250fb"
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchases.jsx",
+      "bytes": 22433,
+      "git_blob": "66b95b25d10dfdb7e0946c6be0213b4b0a44cd7a"
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchases.test.jsx",
+      "bytes": 33087,
+      "git_blob": "fbe295efcc3b4e58aeb076d71c1a9182d452c9fb"
+    },
+    {
+      "path": "frontend/src/pages/operational/OperationalBalances.test.jsx",
+      "bytes": 51019,
+      "git_blob": "e0814bbf1a0a7b169e66a818c42405082df960e0"
+    },
+    {
+      "path": "frontend/src/pages/operational/PurchaseReturn.jsx",
+      "bytes": 6337,
+      "git_blob": "1737748f04ad43a952090cbf1de7b6901bbd75f5"
+    },
+    {
+      "path": "frontend/src/pages/operational/api.js",
+      "bytes": 13604,
+      "git_blob": "d7e006c6e6355f0a33d75d53aa92970cf422f323"
+    },
+    {
+      "path": "frontend/src/pages/operational/inventoryPurchaseWorkflow.js",
+      "bytes": 20492,
+      "git_blob": "fd85df03995682e8aefffcbaf360c159a2ea4f5f"
+    },
+    {
+      "path": "frontend/src/pages/operational/inventoryPurchaseWorkflow.test.js",
+      "bytes": 21693,
+      "git_blob": "1b0e81a4344511e9d8d53ef44f22f4550d743be5"
+    }
+  ],
+  "scope": "Not locally rehashed; Git tree path/mode/OID and canonical native producer remain independently reviewed. No source body fetch was requested."
+}

@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 7220,
+      "sha256": "b33bb3610f7b70d1738517e2c966c28ac92b997306328ffddd1719a1a68c5867"
+    },
+    {
+      "path": "COMPOSITION-DERIVATION.json",
+      "bytes": 8297,
+      "sha256": "8160230aa80f6bdfcdbd3cd4a534a56a79f90ea109e34e5d621e6cd1dc703619"
+    },
+    {
+      "path": "CANDIDATE-DERIVATION.json",
+      "bytes": 7699,
+      "sha256": "425cdb266370aab87c1c29f821c08f8da1d97f9da582470d59a18995724bd95c"
+    },
+    {
+      "path": "BODY-REHASH-QUALIFICATION.json",
+      "bytes": 5503,
+      "sha256": "6c351a806b16ed1c3506ce52b6edd2b3a5d4d1fab9d14857ac3e7f9e4ae131af"
+    },
+    {
+      "path": "REVIEWER-QUALIFICATIONS.json",
+      "bytes": 889,
+      "sha256": "674c0e1f20dc4239274541ae4db6f496d6b200280b701fca0ac7b2e5a5f77182"
+    }
+  ]
+}
