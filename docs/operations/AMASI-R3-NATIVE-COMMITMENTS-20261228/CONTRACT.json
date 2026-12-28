@@ -1,0 +1,57 @@
+{
+  "task": "AMASI-R3-NATIVE-COMMITMENTS-20261228",
+  "status": "WIP_INSPECTION_BEFORE_RED_NO_PRODUCT_EDIT",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "base_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "scope": "Native stored-budget completeness at final AI dispatch; keep combined SAR15000 policy and native producer gaps unchanged.",
+  "approved_write_surface": [
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "branch": "codex/amasi-r3-native-budget-proof-20261228",
+  "planned_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-native-budget-proof-20261228\\AMASI-SA",
+  "contract_anchors": [
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "lines": "187-240",
+      "fact": "BudgetEvidence requires actual_spend_sar, committed_remaining_sar, reporting_lag_buffer_sar and source_digest. _validate_budget requires exact complete/commitment/fx flags, connected account coverage, current Riyadh day, recent observation and64hex digest, then proves each nonnegative monetary amount via _halalas."
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "lines": "395-403",
+      "fact": "_apply_observation writes all3 integer halala fields plus source_as_of/source_digest/accounts to one stored bucket."
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "lines": "718-756",
+      "fact": "Final risk-increasing dispatch rechecks coverage and age, but currently sums required stored monetary fields with get(key,0) and does not check digest. This is a candidate fail-closed gap, not reproduced yet."
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "lines": "48-79,162-168,273-296,342-360",
+      "fact": "Existing original real-Mongo fixtures supply synthetic complete BudgetEvidence and native permit; tests assert missing account/stale proof cannot authorize, and complete native observations persist actual/remaining/lag."
+    },
+    {
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "lines": "151-157,235-257",
+      "fact": "Collector always returns evidence=None with missing commitment/lag diagnostic. This is unchanged and cannot be replaced by diagnostic ceilings."
+    },
+    {
+      "path": "backend/mezan_ai_ads_exposure_evidence.py",
+      "lines": "181-234",
+      "fact": "Google limited total-budget read is expressly non-atomic, externally mutable, non-authoritative and not a combined account/platform proof."
+    }
+  ],
+  "RED_plan": "Use the original disposable-loopback Mongo fixture and fixed NOW. First reserve with the existing complete synthetic budget/permit, remove one required stored field via fixture-only DB mutation, invoke require_native_write and the native automated hook, and assert coverage denial before CAS with claim still reserved. Do not fabricate a new native bound or any live identity/proof.",
+  "invariants": [
+    "No cap/permissions/provider/marketing/owner-activation/flags changes.",
+    "No production DB, .env or live provider/model/MCP call.",
+    "No clock test rerun, clock patch port or replacement of Draft#2608.",
+    "If no reproduced stored-proof defect, do not edit product.",
+    "Current evidence=None and provider completeness blockers remain unchanged; no physical hard-cap or current-owner impact is claimed."
+  ],
+  "future_integration_dependency": "Draft#2608 changes the same source/test files. Keep fe107 and its original CI frozen; any future combined source needs explicit composition and fresh combined tests. This D465 branch must not replace or silently absorb the clock fix.",
+  "next": "Save this source pin/contract remotely before worktree setup or RED execution, then run focused isolated RED and report exact result before product edit.",
+  "production_changed": false,
+  "source_modified": false
+}

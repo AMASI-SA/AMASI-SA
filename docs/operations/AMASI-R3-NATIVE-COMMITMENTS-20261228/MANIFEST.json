@@ -1,0 +1,15 @@
+{
+  "scope": "INITIAL_WIP_DOCS_ONLY",
+  "files": [
+    {
+      "path": "CONTRACT.json",
+      "bytes": 3888,
+      "sha256": "915a70103967b29da96d4b6e2c933b59771157c07159b048694cd127ba58e86a"
+    },
+    {
+      "path": "SOURCE-PIN.json",
+      "bytes": 3664,
+      "sha256": "f558c8c18c24ea6a9fe6fee07c509d43c32ed37fc8403d4cef462761049b080e"
+    }
+  ]
+}

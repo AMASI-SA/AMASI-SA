@@ -1,0 +1,107 @@
+{
+  "scope": "READ_ONLY_INSPECTION_INPUTS_NO_IMPORT_OR_EXECUTION",
+  "production_pin": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "parents": [
+    "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "fca5c691189f9c5e70117a56cd1122a1452320dd"
+  ],
+  "PR2607_merge_commit_and_fresh_origin_head_equal_pin": true,
+  "prior_clock_WIP": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "prior_clock_not_retested_or_ported": true,
+  "D465_authority_blob_matches_A3": true,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 11119,
+      "lines": 237,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209"
+    },
+    {
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "bytes": 16153,
+      "lines": 257,
+      "sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d8e59fd03030375a3183533dcb06cb652f04fb5c"
+    },
+    {
+      "path": "backend/mezan_ai_ads_exposure_evidence.py",
+      "bytes": 11803,
+      "lines": 234,
+      "sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c057f570031b4085b85a283ef134cb79b17b3050"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "bytes": 42744,
+      "lines": 840,
+      "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b375f66fb3d19700b65a12aa922f8c0ed70479f1"
+    },
+    {
+      "path": "backend/ai_management_routes.py",
+      "bytes": 11147,
+      "lines": 175,
+      "sha256": "758bd6d96f0d054b46ea068c577ec7cbf4b8ffc0fb9dee5d47203511710b8afb",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "93f267aba0e16fd4c08c424470dfe891ff88c9ea"
+    },
+    {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "bytes": 117460,
+      "lines": 3001,
+      "sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "bytes": 15880,
+      "lines": 262,
+      "sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "420b55f151fc540a6724cc30d7d45ab533c08342"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "bytes": 14238,
+      "lines": 289,
+      "sha256": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ce18fbb68b419a83b79a8527f3c0ae1de7d8c9f4"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "bytes": 18721,
+      "lines": 368,
+      "sha256": "568ef7329bd7e12ea3e71d49ac867497129e95f83653bc4fa683c5ee7e9590f7",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "59e3c2c67d39a8ac23ea1c127d6528e8df2c7739"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_ads_native_hooks.py",
+      "bytes": 17448,
+      "lines": 340,
+      "sha256": "02d294a806645b9533409abe0c43565f35eb55c0d6b8c389f2e4b78f9573f56e",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1979d705064249de99077902fb9a9389980a063c"
+    }
+  ],
+  "source_imported_or_modified": false,
+  "live_calls_or_flags": false
+}
