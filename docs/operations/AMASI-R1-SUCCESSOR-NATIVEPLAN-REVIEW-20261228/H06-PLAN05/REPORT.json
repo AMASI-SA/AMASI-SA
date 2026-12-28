@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T15:03:28.879139+00:00",
+  "verdict": "QUALIFIED_STATIC_H06_PLAN05_OBSERVER_COMPATIBILITY_PASS",
+  "material_findings": [],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "harness_sha256": "8c4449aaf84599372338fcd4c0a1740c906abae27efff875017df024ed2389ef",
+  "plan_sha256": "762e0b55c6a4d8aa8b3d84aadb79857017bffcc674417d3487514ce7cef7a00d",
+  "private_manifest_sha256": "59dfa9a951b63232b7f9e3cccef1dc4d11f46fee416a1811a27847ac8130f105",
+  "observer_extract_sha256": "bbb1e98398fe141c58f77c3e148bc2d476fb968887d976d6b21cff0823fe7d01",
+  "verified_inputs": [
+    {
+      "path": "NATIVE-PLAN-05.json",
+      "bytes": 17251,
+      "sha256": "762e0b55c6a4d8aa8b3d84aadb79857017bffcc674417d3487514ce7cef7a00d"
+    },
+    {
+      "path": "NATIVE-HARNESS-06.py",
+      "bytes": 43268,
+      "sha256": "8c4449aaf84599372338fcd4c0a1740c906abae27efff875017df024ed2389ef"
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "bytes": 4129,
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "SERVICE-SCRIPTS-MANIFEST-05.json",
+      "bytes": 854,
+      "sha256": "bfb3d97ccea6f7681ea4224ef40b5a33671c7fece78073e6f0f7385d26d8bf25"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-PROOF-07.json",
+      "bytes": 1417,
+      "sha256": "2879ac453a8dee02447e092684ede48bc6d2555cc15300fb3e8e67f1d0b9cc76"
+    },
+    {
+      "path": "SMOKE-SLICE-MANIFEST-07.json",
+      "bytes": 1445,
+      "sha256": "7105ad40eb3d30cdd87917817d5645e893b2af6a88e5dcef50872241b74f24c4"
+    }
+  ],
+  "delta": {
+    "method_only": "Harness.invoke",
+    "all_bytes_outside_invoke_exact": true,
+    "all_other_AST_equal_H05": true,
+    "ASGI_post_AST_and_arguments_identical": true,
+    "web_post_count_per_original_N01_path": 2,
+    "calls_meaning": "Original tools/list request plus one tools/call; no per-case query retry or second tool invocation added.",
+    "plan_changed_paths_only": [
+      "/fixture_database",
+      "/fixture_uuid",
+      "/modes/0/dbpath",
+      "/modes/0/replset",
+      "/modes/1/dbpath",
+      "/replica_set",
+      "/service_args_replica_extra/1",
+      "/service_root"
+    ],
+    "all_other_plan_values_exact": true,
+    "outer_fixture_start_stop_bytes_unchanged": true
+  },
+  "observer_review": {
+    "anchors": {
+      "previous_tracer": 282,
+      "trace_function": 285,
+      "refuse_preexisting": 310,
+      "install": 314,
+      "restore": 321,
+      "fail_incomplete": 334,
+      "ASGI_result_gate": 337
+    },
+    "scope": "Current Python thread only; backend file-prefix frames, exception serialization only during source_read phase; installed around same existing ASGI tools/call. No formal cross-task isolation or executor-thread coverage claim.",
+    "preexisting_trace": "Refuses before overwriting or invoking business call; preserves prior trace.",
+    "restoration": "finally restores original trace identity; incomplete installation/restoration/internal capture/save/overflow/truncation forces test failure or annotates and preserves an already propagating original failure.",
+    "private_fields_only": [
+      "source_path",
+      "line",
+      "function",
+      "case",
+      "phase",
+      "exception_type",
+      "bounded_exception_message",
+      "message_truncated"
+    ],
+    "not_serialized": [
+      "frame locals",
+      "frame globals",
+      "traceback objects",
+      "exception object dumps"
+    ],
+    "record_limits": {
+      "max_events": 64,
+      "serialized_record_payload_budget_bytes": 65536,
+      "message_prefix_utf8_bytes": 2048
+    },
+    "limit_qualification": "The record-payload accounting excludes JSON envelope/observer/indentation overhead. Error str/UTF8 conversion precedes slicing; these are serialized capture limits, not a hard transient-memory or whole-process-time bound.",
+    "normal_control_exceptions_not_serialized": [
+      "StopIteration",
+      "StopAsyncIteration",
+      "GeneratorExit"
+    ],
+    "no_source_function_query_gateway_or_invoke_replacement": true,
+    "source_request_result_gates_and_original_budgets_unchanged": true
+  },
+  "prior_attempt03": {
+    "envelope_bytes": 313,
+    "envelope_sha256": "548e5aed9ade277455400463c1a4154e3403cda83c81da1447081536385acd8b",
+    "N01": "FAIL",
+    "N20": "NOT_RUN",
+    "N18": "NOT_RUN",
+    "business_snapshots_equal_flag": true,
+    "cause": "Generic ASGI diagnostic error; actual causal exception not established. Source API find attempt without native product wire does not by itself prove a source bug."
+  },
+  "scope_of_possible_future_run": {
+    "replica": [
+      "N01",
+      "N20"
+    ],
+    "standalone": [
+      "N18"
+    ],
+    "remaining18": "NOT_IMPLEMENTED_NOT_RUN"
+  },
+  "execution_by_reviewer": {
+    "subject_import": false,
+    "harness_or_observer_run": false,
+    "service_or_client_start": false,
+    "native_or_fixture_execution": false,
+    "CI_or_Actions_or_business_calls": false
+  },
+  "qualifications": [
+    "Root retains any later start decision. No native case, product fix, production readiness or deployment accepted by this static verdict.",
+    "Trace messages may contain private data and remain D-private. A trace exception can be caught/control-flow rather than the root cause; correlate propagation and unchanged response/wire before classifying.",
+    "Tracing can change timing; no performance, zero-overhead, source-only/cache or complete process-origin claim.",
+    "Driver ExtendedJSON receipts remain distinct from raw network bytes; no new wire logging or retries introduced.",
+    "Earlier three failures remain their original failed outcomes."
+  ]
+}

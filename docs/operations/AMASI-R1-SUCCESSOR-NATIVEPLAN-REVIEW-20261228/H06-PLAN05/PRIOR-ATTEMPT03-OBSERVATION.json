@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-28T14:57:23.061506+00:00",
+  "kind": "EXISTING_ATTEMPT03_DATA_ONLY_READ",
+  "envelope_bytes": 313,
+  "envelope_sha256": "548e5aed9ade277455400463c1a4154e3403cda83c81da1447081536385acd8b",
+  "isError": true,
+  "original_failure_retained": true,
+  "causal_exception_not_identified_by_generic_envelope": true,
+  "no_native_or_subject_execution_by_reviewer": true,
+  "wire_private_sha256": "46a1ab70dab16814c1423b7b3f109c4e15b0a77dfcb6ac8a31a053148fc32e33",
+  "source_read_successful_find_count": 3,
+  "source_read_collections": [
+    "mezan_mcp_actor_bindings_v1",
+    "users",
+    "operational_inventory_read_models_v1"
+  ],
+  "product_native_wire_find_absent": true,
+  "case_results": [
+    {
+      "id": "N01",
+      "state": "FAIL"
+    }
+  ],
+  "N20": "NOT_RUN",
+  "N18": "NOT_RUN",
+  "reviewer_first_wire_selector": "initial inspection used phase source and yielded empty; actual original schema source_read then verified without any subject rerun"
+}
