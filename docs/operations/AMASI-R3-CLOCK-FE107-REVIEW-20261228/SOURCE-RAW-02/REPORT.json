@@ -1,0 +1,190 @@
+{
+  "created_UTC": "2026-12-28T02:42:17.996043+00:00",
+  "verdict": "QUALIFIED_PASS_SOURCE_RAW_INPUT_REVIEW_EXACT_FE107_NOT_FULL_R3_OR_RELEASE",
+  "material_findings": [],
+  "specification_verdict": "PASS requested terminal native dispatch now=None/after-I/O/after-CAS contract on exact source and authenticated existing regression evidence",
+  "engineering_quality_verdict": "Qualified PASS within two-path WIP scope; conservative late-CAS liveness consequence is explicit, broader authority and LinuxCI remain unresolved by this review.",
+  "identity": {
+    "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+    "tree": "f933a6fc53550ef53705d09dc478045b8d90aa92",
+    "sole_parent_RED": "ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee",
+    "RED_parent_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "source_branch": "codex/amasi-r3-clock-boundaries-20261228",
+    "only_source_paths": [
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "intent_net_and_full_history_unchanged": true,
+    "source_commit_preservation_reported_remote": true,
+    "new_A_B_PR_or_publication_created_by_reviewer": false
+  },
+  "requirement_evidence_matrix": [
+    {
+      "requirement": "Only terminal dispatch clock contract; preserve source/owner/amount/permission gates",
+      "evidence": "Git exact two paths;50 other product definitions/all classes/constants/non-function AST and33 original test definitions unchanged. All four native provider source files exactbase8b.",
+      "result": "PASS"
+    },
+    {
+      "requirement": "Live now=None stays live through outer hook and final fence",
+      "evidence": "Changed enforce_native_dispatch forwards now=now, not entry current; clock refresh after outer awaits, after _load per loop and after accounts await. Repository-wide10 actual production callsites await hook without now keyword:9 in four provider files plus1unchanged campaign_ai_monitor_legacy.py:2518 before its provider POST try.",
+      "result": "PASS_SOURCE_AND_RAW"
+    },
+    {
+      "requirement": "Reject expiry/day/stale coverage across I/O and real CAS miss/success",
+      "evidence": "Five boundaries×four seams; RED20DIDNOTRAISE/4fixed-time positive; exact same24IDs GREEN0FES. Wrappers await native Mongo I/O; CAS retry increments real DB sequence and asserts modified_count1.",
+      "result": "PASS_LOCAL_WINDOWS_RAW"
+    },
+    {
+      "requirement": "Late acknowledged CAS must not grant dispatch or refund reservation",
+      "evidence": "Post-successful-CAS clock recheck raises; original tests assert persisted dispatch_claimed for late commit, reserved for earlier rejection, and positive reserved amount. Existing not_dispatched reconciliation only accepts reserved.",
+      "result": "PASS_WITH_CONSERVATIVE_LIVENESS_TRADEOFF"
+    },
+    {
+      "requirement": "Fixed internal as-of timestamps remain deterministic",
+      "evidence": "Four explicit-now controls pass in RED and GREEN; now is not a public MCP schema field and all current native callers omit it.",
+      "result": "PASS"
+    },
+    {
+      "requirement": "Original surrounding assertions/cases preserved",
+      "evidence": "33old top-level test definitions AST unchanged; original test file is append-only118lines; related66PASS+2SKIP then exactsame2TokPASS.24focused IDs are subset of related;68 unique passed IDs, not92 or single68zero-skip run.",
+      "result": "PASS_QUALIFIED"
+    },
+    {
+      "requirement": "No broader authority/activation/reservation/hard-cap claim",
+      "evidence": "activate/reserve/collectors/constants/caps/native permissions unchanged; no flags/endpoint/scope/producer or automatic refund/recovery additions. Tests are synthetic native Mongo and provider test transports.",
+      "result": "PASS_SCOPE_BOUNDARY"
+    },
+    {
+      "requirement": "LinuxCI and independent execution remain separate",
+      "evidence": "Original capturesWindowsPython3.13.15/Mongo8.0.12; originalCIrecipeLinuxPython3.11/Mongo8.0.26. Reviewer executed only data readers, not source/tests/DB.",
+      "result": "QUALIFIED_NO_LINUXCI_OR_REVIEWER_TEST_CLAIM"
+    }
+  ],
+  "source_review": {
+    "changed_existing_functions": [
+      "enforce_native_dispatch",
+      "require_native_write"
+    ],
+    "new_private_helper": "_recheck_native_dispatch_clock",
+    "product_diff": "25added/8removed",
+    "test_diff": "118added/0removed",
+    "other_product_definitions_unchanged": 50,
+    "original_test_definitions_unchanged": 33,
+    "all4_native_provider_files_base_identical": true,
+    "native_permission_policy_revision_owner_identity_operation_digest_stop_and_CAS_predicates_unchanged": true,
+    "90second_coverage_and_native_proof_rules_unchanged": true,
+    "16attempt_loop_and_existing503_busy_unchanged": true,
+    "declaration_parameters_do_not_add_public_now_input": true,
+    "all10_production_native_hook_calls_awaited_and_omit_now": true,
+    "all_five_consumer_source_files_base_identical": true
+  },
+  "raw_custody": {
+    "peer_REPORT_SHA256": "3dbee127df53a024b76aa6648a34030b91735434cfcce5e05cf27b3085216ed4",
+    "peer_MANIFEST_SHA256": "c4fed42cbf48050497194bcb6abba52a926dfe27e45a14900c992a847a5690eb",
+    "peer_raw_ZIP_bytes": 154592,
+    "peer_raw_ZIP_SHA256": "4691725bc19d6e2b76d21fb4456795f2f2744e129cabb26734705f480b92a60b",
+    "all183_hash_rows_and184_CRC_verified": true,
+    "original_patch_SHA256": "01be495dbba09db4bd6974a25c7615c93239a454027458ea3ca41b15a643a5d1",
+    "peer_docs_checkpoint": "eb4d2503c57dd56a7867ba1e405204caf8fc6e76",
+    "peer_full_remote_readback_at_seal": "Now complete per authenticated collector EVIDENCE-REMOTE-VERIFIED.json9f34…, preserved here as data. Reviewer did not repeat server download; previous packet pending-at-seal statement remains historically true.",
+    "peer_remote_receipt_SHA256": "9f34aedb284b3f16e0c3fb366ce37fbecf00e621e23e28d1c5edf35f7ed8d66b",
+    "reviewer_new_remote_packet_acquisition": false
+  },
+  "actual_execution_attribution": {
+    "RED03": "HEAD8b, new dirty test bytes equal later RED ea2a; product exactbase8b.20failure(DIDNOTRAISE)+4passed,0error/skip.",
+    "GREEN01_02_03": "HEADRED ea2a with dirty pinned product; source/test byte hashes equal finalfe107 Git blobs. Not literal final-commit checkout execution.",
+    "same_RED_GREEN_test_bytes": true,
+    "RED_GREEN_exact_same24IDs": true,
+    "GREEN01": {
+      "passed": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "explicit_selection": "clock_boundary"
+    },
+    "GREEN02": {
+      "passed": 66,
+      "failures": 0,
+      "errors": 0,
+      "skips": 2,
+      "targets": [
+        "test_mezan_mcp_ai_ads_authority.py",
+        "test_mezan_ai_ads_native_hooks.py"
+      ],
+      "original_skips_reason": "TEST_TIKTOK_MONGO_URL missing from this initial isolated environment"
+    },
+    "GREEN03_TIKTOK": {
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "explicit_selection": "tiktok",
+      "same_two_previously_skipped_nodeIDs": true,
+      "source_test_bytes_unchanged": true
+    },
+    "related_unique_passed_cases": 68,
+    "focused24_are_subset_of_related": true,
+    "single68zero_skip_run_claim": false,
+    "newclock_boundary_families": [
+      "Riyadh_day",
+      "budget_source90s_age",
+      "owner_policy_expiry",
+      "agent_grant_expiry",
+      "native_policy_expiry"
+    ],
+    "seams": [
+      "after_native_load",
+      "after_native_accounts",
+      "real_CAS_miss_retry",
+      "after_acknowledged_successful_CAS"
+    ],
+    "local_environment": "Windows/Python3.13.15/pytest9.0.3/pytest_asyncio1.5.0/pymongo4.20.3/Mongo8.0.12",
+    "LinuxCI_claim": false
+  },
+  "test_independence_and_safety": {
+    "real_original_Mongo_UUID_fixtures_and_owner_configure_activate_reserve_APIs_in_synthetic_test_DB": true,
+    "time_injection": "Deterministic _now wrapper advances only after original native I/O; no real-time/provider performance claim.",
+    "CAS_retry_is_not_mocked_return": "Original Mongo sequence increment and original _cas result; asserted modified_count1.",
+    "no_fake_native_authorization_or_target_algorithm_stub": true,
+    "original_related_provider_tests_use_disposable_test_transports": true,
+    "network_guard": "Only owned27631 loopback Mongo and tightly identified stdlib Windows socketpair IPC; .env opens/external connects rejected. Passing audits record0blockednetwork/0env-file opens.",
+    "production_env_loaded": false,
+    "reviewer_new_test_or_DB_or_provider_calls": false
+  },
+  "conservative_late_CAS_tradeoff": {
+    "late_success_keeps_dispatch_claimed_and_positive_reserved_amount": true,
+    "late_denial_grants_no_dispatch_return": true,
+    "automatic_refund_or_recovery_added": false,
+    "not_dispatched_reconcile_requires_reserved_unchanged": true,
+    "liveness": "A late-success claim can remain conservatively retained; release/recovery is a future owner/native policy decision. This WIP does not resolve it permissively."
+  },
+  "scope_and_evidence_qualifications": [
+    "This is a bounded source/raw-input review of exactfe107, with authenticated local native-Mongo regression evidence; reviewer ran no source/test/native probe. Fresh appropriate LinuxCI and future integration decisions remain separate.",
+    "Only enforce_native_dispatch/require_native_write time checks plus one private helper change. activate/reserve_native_action clock semantics, evidence producer/activation bridge, provider/account completeness and physical/global hard-cap guarantee are outside this fix.",
+    "Live now=None is re-evaluated at the inspected gate boundaries; this is not a guarantee that an external provider request or response completes before every expiry, nor permission to retract an already dispatched request. Existing native floors/permissions remain mandatory.",
+    "Related result remains66PASS+2SKIP followed by the same2TokPASS; original skips/setup failures and RED-01/02 harness issues stay preserved. No silent full-green or Linux claim.",
+    "The source/test bodies match final Git blobs although executions predate final commit. Correct actualHEAD attribution is preserved; earlier reviewer HEAD assumption/error is retained and corrected from originalSTART, not relabeled.",
+    "A3/B3/#2607/source/intent/lease/native/publication evidence is unchanged; no activation, reserve call, provider/model/live operation or flags/CI mutation was performed by reviewer.",
+    "Current SourceWIP is based on8b; future release source must reconcile then-current Production and use its own complete gates. This report does not create or accept an A/B/candidate or authorize publication."
+  ],
+  "reviewer_actions": "Read immutable Git/AST and original saved JSON/XML/log/ZIP bytes, produce own data audit/checkpoint. No tests/source execution/source edits/DB/Code/app/liveMCP/provider/model/flags/CI reruns/lease/merge/publish actions.",
+  "full_R3_hard_cap_or_release_acceptance": false,
+  "phase": "SOURCE-RAW-02_REPOSITORY_WIDE_CALLER_CLARIFICATION",
+  "caller_scope_clarification": {
+    "prior_review_commit": "e106a1997574e54ce1ec79bb8003d185283d6279",
+    "prior_review_REPORT_SHA256": "9223ab7ede401fcedabfbc9b9f36539a7226bf574d010fe346bcc0903658416c",
+    "prior_four_provider_scan_found9": true,
+    "additional_unchanged_legacy_call": {
+      "path": "backend/campaign_ai_monitor_legacy.py",
+      "line": 2518,
+      "awaited": true,
+      "now_keyword_absent": true,
+      "gate_error_not_swallowed_before_POST": true
+    },
+    "total_actual_production_calls": 10,
+    "broad_all9_wording_in_first_packet_must_be_read_as_four_provider_scope_only": true,
+    "material_source_finding": false,
+    "source_or_test_changed": false,
+    "first_frozen_packet_retained_unchanged": true
+  }
+}

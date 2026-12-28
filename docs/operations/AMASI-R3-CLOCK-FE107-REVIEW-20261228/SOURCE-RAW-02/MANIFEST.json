@@ -1,0 +1,52 @@
+{
+  "REPORT_SHA256": "4228f1df8549c0ecdefa2be8d76e56051da6b49431c658d0bd361d5b8c445039",
+  "files": [
+    {
+      "path": "ALL-CALLERS-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ALL-CALLERS-01.stdout",
+      "bytes": 106,
+      "sha256": "1f57e7fb0289b4fd591e8e29f792c0bb609c68a4f5d78eeb3dac219fc7426c3b"
+    },
+    {
+      "path": "ALL-NATIVE-CALLERS-APPEND.json",
+      "bytes": 3669,
+      "sha256": "d73246c32d136d68420729862ea9ce8809582f2266d1a7d31fe77ecf64c6e52f"
+    },
+    {
+      "path": "audit_R3_all_native_callers.py",
+      "bytes": 2343,
+      "sha256": "7abb45df0b7e9b470bfff1bdad71bd73ba3253a93965b6cf4a51af7e64c82f3b"
+    },
+    {
+      "path": "LEGACY-CALLER-EXCERPT.txt",
+      "bytes": 1458,
+      "sha256": "bf18fdee754557d0e487da9666678b433013f47a24d3ea8aded2221736ad4829"
+    },
+    {
+      "path": "peer-inputs/EVIDENCE-REMOTE-VERIFIED.json",
+      "bytes": 3080,
+      "sha256": "9f34aedb284b3f16e0c3fb366ce37fbecf00e621e23e28d1c5edf35f7ed8d66b"
+    },
+    {
+      "path": "preserved-first-review/SOURCE-RAW-01.zip",
+      "bytes": 214820,
+      "sha256": "a35ecbb6e97e7f6d349d4e2e0fa43130df1850d1bfeda0ef58852065d4caa606"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 11764,
+      "sha256": "4228f1df8549c0ecdefa2be8d76e56051da6b49431c658d0bd361d5b8c445039"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 180,
+      "sha256": "de3f02df27990d530e8efe41cfdca9871bc8bd2867f6eca284e30a963aa1adf1"
+    }
+  ],
+  "file_count": 9,
+  "bytes": 237420
+}
