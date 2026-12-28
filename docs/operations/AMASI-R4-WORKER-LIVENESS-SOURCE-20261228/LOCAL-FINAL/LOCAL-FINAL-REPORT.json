@@ -1,0 +1,268 @@
+{
+  "acceptance": {
+    "Mongo_literal_nine_fields_no_retimestamp_after_slow_write": "native pipeline dollar-owner/late/future case",
+    "actual_run_captures_immutable_optional_owner_release": "runtime cases, worker_hook native tests",
+    "current_clock_after_read_corrupt_BSON_and_optional_read_outage": "executive boundary cases",
+    "current_native_authorize_after_await_recheck_and_one_second_deadline": "hook mutation matrix incl after_deadline + timeout",
+    "full_narrow_positive_null_gap_and_financial_privacy_parity": "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries",
+    "nested_owner_source_release_positive_projection_only_and_no_aggregate": "test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial",
+    "original_test_definitions_preserved": 67,
+    "same_producer_Mongo_public_consumer": "test_r4_actual_native_producer_row_is_read_by_public_consumer_in_the_same_owner_snapshot",
+    "shared_row_byte_deadline_tenant_guards": "test_r4_observation_never_swallows_shared_source_guards"
+  },
+  "archive": {
+    "all_hashes_and_CRC_verified": true,
+    "bytes": 729745,
+    "file": "R4-LOCAL-NATIVE-FINAL-01.zip",
+    "hashed_data_rows": 186,
+    "manifest_sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0",
+    "members": 187,
+    "sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c"
+  },
+  "created_utc": "2026-12-28T07:02:09.559413+00:00",
+  "environment": {
+    "C_worktree_D_dependencies_tmp_evidence": true,
+    "Mongo": {
+      "existing_service_changed": false,
+      "port": 27509,
+      "replicaSet": "nativeChargeRecovery",
+      "version": "8.0.12",
+      "writable_primary": true
+    },
+    "OS": "Windows AMD64",
+    "Python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "dotenv_attempts": 0,
+    "external_socket_attempts": 0,
+    "invocation": "FINAL-01/START.json",
+    "packages": {
+      "fastapi": "0.110.1",
+      "httpx": "0.28.1",
+      "motor": "3.7.1",
+      "pymongo": "4.20.3",
+      "pytest": "9.0.3",
+      "pytest-asyncio": "1.5.0"
+    }
+  },
+  "final_native": {
+    "XML_sha256": "7a17b4a827faa75e426ad03ffc1e07e39b4f15e5f9b795024c17643fb38e9f87",
+    "actual_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "all_191_own_UUIDs_empty_after_documented_cleanup": true,
+    "cases": 288,
+    "errors": 0,
+    "failures": 0,
+    "modules": {
+      "test_background_worker_exit_diagnostic": 3,
+      "test_mezan_ai_team_plans": 17,
+      "test_mezan_ai_team_runtime": 62,
+      "test_mezan_ai_team_worker_hook": 24,
+      "test_mezan_mcp_ads_decision": 46,
+      "test_mezan_mcp_ai_executive": 79,
+      "test_mezan_mcp_ai_team": 57
+    },
+    "new_cases": 57,
+    "original_owned_cases": 108,
+    "owned_cases": 165,
+    "skips": 0,
+    "source_unchanged": true,
+    "stderr_empty": true,
+    "wall_seconds": 138.64501520001795
+  },
+  "independent_review": {
+    "prior_RED_review": "955bdb3bf0a7e5d4cda191b0420d2d7c14fcfd15",
+    "reviewer": "metadata_capture_ff",
+    "state_at_freeze": "pending immutable d3b review and optional focused independent UUID case"
+  },
+  "next": "Independent immutable source review; then Draft source PR/fresh appropriate CI only, no merge or activation",
+  "observable_behavior": "Optional positive owner/release/named-task native heartbeat observation, captured by the actual saved-review run; public full/narrow reads remain unknown for missing, old, future, corrupt, disabled or unbound evidence. This observation grants no authority or activation.",
+  "preserved_failures": [
+    "RED-01 6F4P on original D465 product plus pinned dirty tests; later fe5 LF checkpoint is not literal execution HEAD",
+    "RED-02-CORRUPT-BSON 1F showed native invalid BSON DateTime error; narrow optional-read handling fixed without global codec change",
+    "RED-03-AFTER-AUTH-DEADLINE 1F showed late completed authorization could publish; explicit monotonic recheck fixed",
+    "Sparse empty-index setup and first freeze-oracle mismatch retained; no reset or unrelated file cleanup"
+  ],
+  "production_changed_by_this_task": false,
+  "qualifications": [
+    "Windows native Mongo and local ASGI/controlled asyncio Task evidence only; no Linux CI result is claimed",
+    "No dedicated background-worker process, provider/model call, production activation, lease or deployment",
+    "A valid heartbeat is one fresh positive observation, not continuous availability, task completion, all-replica absence or authority",
+    "Global heartbeat jobs/Qoyod/TTL10s45s retained; optional proof read still consumes existing shared budgets",
+    "Original background_worker_process canonical-worker-start case was not run to avoid starting that worker process; hook and exit-diagnostic suites were run",
+    "Fixture flag/owner activation uses synthetic original disposable test harness only",
+    "Final audit prefixes omitted the imported order-charge fixture; two exact owned UUIDs needed explicit separate cleanup, original result/audit retained",
+    "Intermediate captures were pinned dirty working bytes at D465/fe5; only FINAL-01 is literal d3b HEAD execution",
+    "Harness current source is archived; earlier stages did not separately snapshot the launcher itself",
+    "Development base D465 is frozen. Future release must reconcile B095 and then-current production and obtain new source CI/candidate/B/native approval; this branch is not a release"
+  ],
+  "source": {
+    "HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-r4-worker-liveness-source-20261228",
+    "intent_delta_and_history_empty": true,
+    "other_7686_records_unchanged": true,
+    "parent_test_only_RED": "fe5da432a76b2c200063950b1730a0f360e6137d",
+    "paths": [
+      "backend/background_worker_runner.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ai_executive.py",
+      "backend/tests/test_mezan_ai_team_runtime.py",
+      "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "backend/tests/test_mezan_mcp_ai_executive.py"
+    ],
+    "tree": "bef3c367844397a2a4d5f17c0e5194892b70274f",
+    "worktree_clean": true
+  },
+  "stages_not_added_as_unique_tests": [
+    {
+      "XML_sha256": "b7199fba4268031e57d0e8e243346a3129ea21abd0b0e40f67e1a66fe03f2b6a",
+      "actual_HEAD_at_start": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "counts": {
+        "cases": 10,
+        "error": 0,
+        "failure": 6,
+        "passed": 4,
+        "skip": 0
+      },
+      "exit": 1,
+      "label": "RED-01",
+      "source_snapshot_binding": "RED-01/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "77e8c7e2696a99054456bc3e1a86a0264961cabf21540773dcc7ad21233fd94f",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 10,
+        "error": 0,
+        "failure": 0,
+        "passed": 10,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "FOCUSED-GREEN-01",
+      "source_snapshot_binding": "FOCUSED-GREEN-01/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "9cfe54c8858dfa174916b7c2074e3720008361ac22d7d0665d8df7dd86b3c3c6",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 39,
+        "error": 0,
+        "failure": 0,
+        "passed": 39,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "GREEN-02-BOUNDARIES",
+      "source_snapshot_binding": "GREEN-02-BOUNDARIES/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "135853b7143c7a07d86d66337004047fa45182ff9c1fa39811cfc28b5f4e665b",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 159,
+        "error": 0,
+        "failure": 0,
+        "passed": 159,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "GREEN-03-FULL-OWNED",
+      "source_snapshot_binding": "GREEN-03-FULL-OWNED/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "f0eb89701cd0c431362886526bcb41e22f24036b969ef1d3f493fdcdb114f234",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 2,
+        "error": 0,
+        "failure": 0,
+        "passed": 2,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "GREEN-04-PRODUCER-CONSUMER",
+      "source_snapshot_binding": "GREEN-04-PRODUCER-CONSUMER/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "46043976fd189593e05b489c1a92eaeb2562e5cb512ad5854a0bea39296de0cf",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 1,
+        "error": 0,
+        "failure": 1,
+        "passed": 0,
+        "skip": 0
+      },
+      "exit": 1,
+      "label": "RED-02-CORRUPT-BSON",
+      "source_snapshot_binding": "RED-02-CORRUPT-BSON/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "169772b572802ea301186503c1752eaa222effdd7ea0280b48fcbb2a1028dbc7",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 3,
+        "error": 0,
+        "failure": 0,
+        "passed": 3,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "GREEN-05-CORRUPT-UNAVAILABLE",
+      "source_snapshot_binding": "GREEN-05-CORRUPT-UNAVAILABLE/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "75a674017e7b971a5c599afabb82ab695ae94122d6a9104936c76be42415bc40",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 1,
+        "error": 0,
+        "failure": 1,
+        "passed": 0,
+        "skip": 0
+      },
+      "exit": 1,
+      "label": "RED-03-AFTER-AUTH-DEADLINE",
+      "source_snapshot_binding": "RED-03-AFTER-AUTH-DEADLINE/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "6e41b48b1dc776e7ee03448ead63d6325f32a2d388cdb2b9a8bae27bd7128b98",
+      "actual_HEAD_at_start": "fe5da432a76b2c200063950b1730a0f360e6137d",
+      "counts": {
+        "cases": 7,
+        "error": 0,
+        "failure": 0,
+        "passed": 7,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "GREEN-06-LATE-AUTH",
+      "source_snapshot_binding": "GREEN-06-LATE-AUTH/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    },
+    {
+      "XML_sha256": "7a17b4a827faa75e426ad03ffc1e07e39b4f15e5f9b795024c17643fb38e9f87",
+      "actual_HEAD_at_start": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+      "counts": {
+        "cases": 288,
+        "error": 0,
+        "failure": 0,
+        "passed": 288,
+        "skip": 0
+      },
+      "exit": 0,
+      "label": "FINAL-01",
+      "source_snapshot_binding": "FINAL-01/START.json + tested-source/",
+      "source_unchanged_during_run": true
+    }
+  ],
+  "status": "QUALIFIED_LOCAL_SOURCE_GREEN_PENDING_INDEPENDENT_REVIEW_AND_FRESH_CI"
+}

@@ -1,0 +1,146 @@
+{
+  "A4_B095_or_production_changes": false,
+  "HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "created_utc": "2026-12-28T06:52:36.818682+00:00",
+  "files": {
+    "backend/background_worker_runner.py": {
+      "Git_blob": "9285341bef214807b9d9b4c4ab7a769142b9e378",
+      "LF_sha256": "3e68f4b7f66457359dd57f4223310c90916c04f236ab0e1eb56d0bc6de51f2da",
+      "bytes": 8949,
+      "raw_sha256": "648e576fdf406306fcec76771d5f66604bec867a08ac2adab81d96ac53613827"
+    },
+    "backend/mezan_ai_team_runtime.py": {
+      "Git_blob": "a5d72de42453110b13e00bb93adccf2bde7444bb",
+      "LF_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "bytes": 32109,
+      "raw_sha256": "9ab227ac7074cc7c6b8e1b39224f2c733d8e4819f764e0d4d003ff58b148571a"
+    },
+    "backend/mezan_mcp/ads_decision_sources.py": {
+      "Git_blob": "28f576f6666ed09160c85fe5d8040495684ee3a9",
+      "LF_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "bytes": 20172,
+      "raw_sha256": "0e8b7eb2611373302879034ada47378b9444cc7cce957c2eee60ebcd6c91970b"
+    },
+    "backend/mezan_mcp/ai_executive.py": {
+      "Git_blob": "0a1df9844ec8909371b8f13eab9bbc85142f5688",
+      "LF_sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430",
+      "bytes": 26998,
+      "raw_sha256": "b995d7e834d729c871585fa1c0342bdd95cd82dc4a9770231f27560bd7a57b18"
+    },
+    "backend/tests/test_mezan_ai_team_runtime.py": {
+      "Git_blob": "850af85e3c744386f37eb8fe89810fd121c417bd",
+      "LF_sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723",
+      "bytes": 46657,
+      "raw_sha256": "e1cb4f104e18717e831fd7037b2370555710121f929d5c54277123a2a1fcd937"
+    },
+    "backend/tests/test_mezan_ai_team_worker_hook.py": {
+      "Git_blob": "affae42c89cefc9202a4991627554381b90506d9",
+      "LF_sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d",
+      "bytes": 16002,
+      "raw_sha256": "4e894f42dd8a7132bb2b345881b8da69f3cd4fa0c4243b549b2b124c7ea811c7"
+    },
+    "backend/tests/test_mezan_mcp_ai_executive.py": {
+      "Git_blob": "7e95157ba843f6c298d3eaf77fc7f69c3c2d9790",
+      "LF_sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7",
+      "bytes": 49584,
+      "raw_sha256": "b48c0c046fb8fcae2e08d46de7a6004d13ecf412d65a99d6c412f298e8edf7a4"
+    }
+  },
+  "intent_delta_and_history_empty": true,
+  "new_global_worker_flag_or_activation": false,
+  "other_7686_records_unchanged": true,
+  "parent": "fe5da432a76b2c200063950b1730a0f360e6137d",
+  "push_exit": 0,
+  "source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
+  "static": {
+    "backend/background_worker_runner.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [
+        "heartbeat"
+      ],
+      "new_definitions": [
+        "_saved_review_expression",
+        "_saved_review_observation"
+      ],
+      "original_definitions_preserved": 4
+    },
+    "backend/mezan_ai_team_runtime.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [
+        "run"
+      ],
+      "new_definitions": [
+        "_SavedReviewContext",
+        "_capture_saved_review_context",
+        "saved_review_context"
+      ],
+      "original_definitions_preserved": 33
+    },
+    "backend/mezan_mcp/ads_decision_sources.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [
+        "DecisionCollection"
+      ],
+      "new_definitions": [],
+      "original_definitions_preserved": 5
+    },
+    "backend/mezan_mcp/ai_executive.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [
+        "_team",
+        "build"
+      ],
+      "new_definitions": [
+        "_worker_now",
+        "_worker_observation"
+      ],
+      "original_definitions_preserved": 9
+    },
+    "backend/tests/test_mezan_ai_team_runtime.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [],
+      "new_definitions": [
+        "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release"
+      ],
+      "original_definitions_preserved": 33
+    },
+    "backend/tests/test_mezan_ai_team_worker_hook.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [],
+      "new_definitions": [
+        "_r4_actual_review_task",
+        "_r4_pulse",
+        "test_r4_actual_task_native_owner_produces_one_bounded_proof_and_preserves_generic_heartbeat",
+        "test_r4_enabled_but_unbound_task_clears_previous_proof_instead_of_borrowing_config_owner",
+        "test_r4_generic_heartbeat_database_errors_are_not_hidden",
+        "test_r4_native_pipeline_keeps_dollar_owner_literal_and_never_renews_late_or_future_sample",
+        "test_r4_optional_authorization_cancellation_never_writes_a_post_cancel_pulse",
+        "test_r4_optional_proof_clears_on_binding_task_races_and_failure_without_changing_generic_jobs",
+        "test_r4_unbound_task_and_disabled_hook_never_invent_owner_proof"
+      ],
+      "original_definitions_preserved": 3
+    },
+    "backend/tests/test_mezan_mcp_ai_executive.py": {
+      "Python311_AST_parse": true,
+      "allowed_changed_original_definitions": [],
+      "new_definitions": [
+        "_r4_saved_worker_proof",
+        "test_r4_actual_native_producer_row_is_read_by_public_consumer_in_the_same_owner_snapshot",
+        "test_r4_corrupt_native_bson_datetime_is_unknown_without_mutating_or_bypassing_budget",
+        "test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial",
+        "test_r4_observation_expiry_uses_read_time_after_native_await",
+        "test_r4_observation_never_swallows_shared_source_guards",
+        "test_r4_one_positive_replica_is_an_observation_not_all_replica_or_completion_proof",
+        "test_r4_optional_database_unavailability_is_unknown_but_expired_budget_still_fails",
+        "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries",
+        "test_r4_unknown_heartbeat_is_never_a_global_false_or_private_payload",
+        "test_r4_unverified_release_context_never_reads_heartbeat"
+      ],
+      "original_definitions_preserved": 31
+    }
+  },
+  "status": "FROZEN_WIP_PENDING_FINAL_REGRESSIONS_AND_INDEPENDENT_REVIEW",
+  "tree": "bef3c367844397a2a4d5f17c0e5194892b70274f",
+  "worktree_clean": true
+}

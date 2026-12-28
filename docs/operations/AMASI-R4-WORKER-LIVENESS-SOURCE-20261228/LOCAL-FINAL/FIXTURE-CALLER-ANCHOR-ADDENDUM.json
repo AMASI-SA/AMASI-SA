@@ -1,0 +1,23 @@
+{
+  "caller": "tests/test_mezan_mcp_ads_decision.py:476 test_public_mcp_uses_automatic_selected_charges_for_28mib_source_and_fences_generation [two generation_race parameters]",
+  "caller_constructs_wrapped_generator_at": 497,
+  "caller_explicit_finally_aclose_at": 580,
+  "created_utc": "2026-12-28T07:02:57.238600+00:00",
+  "fixture": "tests/test_operational_order_charge_export.py:88 h",
+  "fixture_own_UUID_creation_at": 97,
+  "fixture_post_yield_drop_at": 128,
+  "fixture_yield_at": 127,
+  "line_anchor_correction": "This addendum corrects only the earlier shorthand numeric offsets 123/124-125/578 in FINAL-AUDIT-QUALIFICATION. Exact anchors are 127/128-129/580. Raw source, audit, 288P result and cleanup receipt remain unchanged.",
+  "original_neighbor_files": {
+    "backend/tests/test_mezan_mcp_ads_decision.py": {
+      "D465_equals_d3b_bytes": true,
+      "Git_LF_sha256": "9b4ddcb884e1c3422fb011994aa43dbd20ef952f6ff17bbdd512aa79841044ff"
+    },
+    "backend/tests/test_operational_order_charge_export.py": {
+      "D465_equals_d3b_bytes": true,
+      "Git_LF_sha256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934"
+    }
+  },
+  "scope": "Manual fixture reuse in original neighbor test; no product classification or normal pytest-fixture-teardown claim",
+  "source_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+}

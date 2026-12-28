@@ -1,0 +1,22 @@
+{
+  "CI": "not run for this source yet",
+  "Draft_PR": "not created at this checkpoint",
+  "development_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "earlier_stage_counts_not_added_as_unique": true,
+  "files_sha256": {
+    "FINAL-TEST-IDENTITIES.json": "7a02ec71af1c18ce20705e0deedb874a871aaeda7bf9a39bf0ee8cd89905a089",
+    "FIXTURE-CALLER-ANCHOR-ADDENDUM.json": "96514bd7fc7f2bd454d6c1fd31845c5b92ba9881a9ce2491cbd71b40314788ca",
+    "LOCAL-FINAL-CHECKPOINT-MANIFEST.json": "42506e35af5ae163a49e7393e4ed9888e6f46480223621edffd3d07c7cfc95a8",
+    "LOCAL-FINAL-MANIFEST.json": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0",
+    "LOCAL-FINAL-REPORT.json": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a",
+    "R4-LOCAL-NATIVE-FINAL-01.zip": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c",
+    "SOURCE-FREEZE.json": "611a47be3348e08bee96ddca66a2038149b519cd33d2680c4d459b148843c67a"
+  },
+  "independent_review": "metadata_capture_ff reading exact d3b; no final acceptance at this checkpoint",
+  "native_final": "288P/0F/E/S on exact HEAD; 165 owned including 57 new and 108 preserved; 123 adjacent",
+  "next": "independent immutable source review then Draft source PR/fresh CI, no merge or worker activation",
+  "phase": "LOCAL_NATIVE_GREEN_SOURCE_FROZEN_INDEPENDENT_REVIEW_PENDING",
+  "production_changed": false,
+  "source_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "source_tree": "bef3c367844397a2a4d5f17c0e5194892b70274f"
+}

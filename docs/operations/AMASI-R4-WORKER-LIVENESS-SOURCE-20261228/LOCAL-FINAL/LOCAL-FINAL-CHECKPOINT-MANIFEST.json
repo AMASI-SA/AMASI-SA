@@ -1,0 +1,29 @@
+{
+  "members": [
+    {
+      "bytes": 11528,
+      "path": "LOCAL-FINAL-REPORT.json",
+      "sha256": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a"
+    },
+    {
+      "bytes": 33399,
+      "path": "LOCAL-FINAL-MANIFEST.json",
+      "sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0"
+    },
+    {
+      "bytes": 729745,
+      "path": "R4-LOCAL-NATIVE-FINAL-01.zip",
+      "sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c"
+    },
+    {
+      "bytes": 43198,
+      "path": "FINAL-TEST-IDENTITIES.json",
+      "sha256": "7a02ec71af1c18ce20705e0deedb874a871aaeda7bf9a39bf0ee8cd89905a089"
+    },
+    {
+      "bytes": 6579,
+      "path": "SOURCE-FREEZE.json",
+      "sha256": "611a47be3348e08bee96ddca66a2038149b519cd33d2680c4d459b148843c67a"
+    }
+  ]
+}
