@@ -1,0 +1,26 @@
+{
+  "id": "REPLACEMENT-SAVED-COLOR-DIAGNOSTIC-01",
+  "state": "STOPPED_SAVED_OPTION_VARIANT_REFERENCE_DISJOINT",
+  "saved_calls": 2,
+  "max_calls": 4,
+  "caller_retries": 0,
+  "live_provider_calls": 0,
+  "availability_calls": 0,
+  "exact_SKU_and_owner_bound_product_found": true,
+  "saved_product_has_gold_and_silver_values": true,
+  "embedded_variants_complete": false,
+  "saved_variants_returned": 2,
+  "original_value_reference_intersection": 0,
+  "explicit_gold_silver_to_variant_binding_proven": false,
+  "source_patch_justified_by_this_read": false,
+  "no_quantity_or_order_or_name_inference": true,
+  "original_inventory_ten_calls_unchanged": true,
+  "raw_search": {
+    "bytes": 2414,
+    "sha256": "92d3dd29f2418b5b78ba46b286e33f2ccece521791cae769f5af42b1c15e63a4"
+  },
+  "raw_get": {
+    "bytes": 35592,
+    "sha256": "71df5d140d592c7a1d832e167aeca2506c3393b83a8f440d51c5e783427d9fd0"
+  }
+}

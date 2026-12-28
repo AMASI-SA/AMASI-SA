@@ -1,0 +1,58 @@
+{
+  "id": "LIVE-SALLA-OPTION-BINDING-DIAGNOSTIC-01",
+  "execution": "PREPARED_NOT_RUN",
+  "authority": "Existing project authorization for official Salla integration reads and substitution of another product.",
+  "purpose": "Resolve the saved catalogue reference mismatch using two bounded official provider-facing native reads; any physical availability reads require an exact original ID binding.",
+  "existing_private_product_binding_required": true,
+  "candidate_sku": "AMS11889",
+  "tools": [
+    {
+      "id": "LIVE_PRODUCT",
+      "tool": "mezan_get_product",
+      "non_identifying_arguments": {
+        "source": "salla"
+      }
+    },
+    {
+      "id": "LIVE_VARIANTS",
+      "tool": "mezan_product_variants",
+      "non_identifying_arguments": {
+        "page": 1,
+        "limit": 2
+      }
+    }
+  ],
+  "max_native_calls": 4,
+  "max_provider_facing_tool_invocations": 2,
+  "max_variant_availability_calls": 2,
+  "attempts_each": 1,
+  "caller_retries": 0,
+  "underlying_provider_HTTP_count_independently_audited": false,
+  "provider_methods": "GET /products/<bound-id> and GET /products/<bound-id>/variants?page=1&per_page=2 only via existing native tools",
+  "no_product_stock_financial_ad_or_cache_refresh_operation": true,
+  "no_permission_or_flag_changes": true,
+  "exact_binding_requires": [
+    "Live product identity and SKU match the current saved candidate",
+    "Explicit original option/value IDs join related_options/related_option_values of distinct same-parent live variants",
+    "Gold and silver each resolve unambiguously; no positional or SKU-text inference"
+  ],
+  "selected_availability_period": {
+    "period": "custom",
+    "from_date": "2026-12-25",
+    "to_date": "2026-12-25",
+    "compare_previous": false,
+    "limit": 2,
+    "offset": 0
+  },
+  "expected_source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "expected_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "stop_on": [
+    "Any provider/permission error",
+    "Provider identity or SKU mismatch",
+    "No unambiguous original option/variant binding",
+    "Unexpected financial source/release identity on availability"
+  ],
+  "two_provider_observations_not_atomic_snapshot": true,
+  "quantities_not_fulfillment_guarantee": true,
+  "raw_IDs_amounts_payloads_private_D_only": true
+}
