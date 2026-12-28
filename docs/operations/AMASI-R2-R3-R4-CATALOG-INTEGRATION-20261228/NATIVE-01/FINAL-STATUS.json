@@ -1,0 +1,29 @@
+{
+  "author_PR_CI_merge_publish": false,
+  "native_tests": "661P0FES / outerexit1 qualified",
+  "phase": "QUALIFIED_LOCAL661P_POST_TEST_OBSERVER_EXIT1_PRESERVED_ROOT_REVIEW",
+  "private_archive": {
+    "all_hashes_and_CRC_pass": true,
+    "bytes": 3598749,
+    "file": "INTEGRATION-7893-PRIVATE-RAW-01.zip",
+    "hashrows": 341,
+    "manifest_file": "PRIVATE-RAW-MANIFEST.json",
+    "manifest_sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e",
+    "members": 342,
+    "sha256": "0e8d49491c4d6477e46769b7fefa5375f0b6496ac81387aaf65a3826033fcca5"
+  },
+  "private_namespace_IDS_D_only": true,
+  "public_archive": {
+    "all_hashes_and_CRC_pass": true,
+    "bytes": 651927,
+    "file": "INTEGRATION-7893-PUBLIC-EVIDENCE-01.zip",
+    "hashrows": 54,
+    "manifest_file": "PUBLIC-MANIFEST.json",
+    "manifest_sha256": "ed2978fa5cb5a643a1fdfd2c3aacdc4d613762bb3c2c5982f1114dcf99e42d8c",
+    "members": 55,
+    "sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9"
+  },
+  "report_sha256": "c12b3cbe18138bf8818a6f1af031cd1458f54077c9726a4f7b3caf4e8b87e69c",
+  "source_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_changed_after_pin": false
+}

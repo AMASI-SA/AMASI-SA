@@ -1,0 +1,187 @@
+{
+  "PR": {
+    "CI_results_claimed_here": false,
+    "author_opened_or_triggered_CI": false,
+    "number": 2615,
+    "opened_by": "Root before local result"
+  },
+  "Production_changed_by_author": false,
+  "approved_helper08_entrypoints14_roles17_exact_D465": true,
+  "branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
+  "counts_not_summed_from_inputs": true,
+  "coverage_review": "Metadata independently confirms75A4+57R4+42Snap, descriptor and both generation_race cases in661 unique current collection; result review/remote closure separate",
+  "created_utc": "2026-12-28T07:36:36.612494+00:00",
+  "current_imports": {
+    "matched_source_modules": 595,
+    "mismatches": 0,
+    "missing_required": 0,
+    "origin": "Actual C worktree or immutable D dependency export; every loaded .py normalized comparison blob equals unified HEAD Git record. Original raw hashes retained.",
+    "raw_CRLF_and_GitLF_are_distinguished": true
+  },
+  "environment": {
+    "OS": "Windows AMD64",
+    "Python": "3.13.15",
+    "io_guard_observations": {
+      "dotenv_attempts": 0,
+      "external_DNS_attempts": 0,
+      "external_socket_attempts": 0,
+      "owned_Mongo_connects": 1219,
+      "stdlib_IPC": 524,
+      "subprocess_attempts": 0
+    },
+    "local_ASGI_MockTransport_and_controlled_Task_paths_exercised": true,
+    "no_live_provider_model_business_or_worker_process": true,
+    "owned_Mongo": {
+      "port": 27509,
+      "replicaSet": "nativeChargeRecovery",
+      "service_config_changed": false,
+      "version": "8.0.12"
+    },
+    "packages": {
+      "fastapi": "0.110.1",
+      "httpx": "0.28.1",
+      "motor": "3.7.1",
+      "pymongo": "4.20.3",
+      "pytest": "9.0.3",
+      "pytest-asyncio": "1.5.0"
+    }
+  },
+  "input_blobs_modes_exact": true,
+  "input_reviews": {
+    "R4": "producer f7dc qualified and Root consumer no finding",
+    "Snap": "Root reports independent local-input PASS; source author does not self-approve",
+    "fixture": "Root qualified review of6ed",
+    "mechanical_current7893": "R11 reports no material finding; remote custody closure separate"
+  },
+  "intent_unchanged_and_history_empty": true,
+  "limits": [
+    "661 passed original testcase observations are fresh on unified7893; input237/288/111 are not transferred or added",
+    "Original outer observer exit1 is retained; this is not a zero-exit whole-wrapper or all-green CI claim",
+    "Original383 drop commands succeeded; original empty check covered380 and postrun exact read-only check covered3, without cleanup writes or test/collection repeat",
+    "Optional worker proof is bounded positive observation only, not continuous execution/task completion/all-replica absence/authority",
+    "R3 source does not complete hard-cap, activate or reserve enforcement; no actual campaign-profit or complete fee/COGS/attribution claim",
+    "No Linux CI/native release loader/build/rehearsal/Emergent/lease/production/provider operation",
+    "Git-only14 entrypoint preservation is not Windows filesystem-mode or canonical-loader proof",
+    "Main freshness was verified before copy onD465. Root owns subsequent fresh integration/CI/candidate/B/publication decisions."
+  ],
+  "native_current_result": {
+    "COLLECTED_sha256": "630b24bb571cc42752381e447964cba79b8474305bdb0531cf7902b30940c05e",
+    "XML_sha256": "e4777c39f51e0270b188b9de32f323a1db7e2ac51cbfca8fb015bf9647c6d86c",
+    "actual_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "errors": 0,
+    "failures": 0,
+    "fresh_pycache_prefix_uncreated": true,
+    "modules": {
+      "test_ai_management_routes": 31,
+      "test_background_worker_exit_diagnostic": 3,
+      "test_mezan_ai_ads_native_hooks": 18,
+      "test_mezan_ai_team_plans": 17,
+      "test_mezan_ai_team_runtime": 62,
+      "test_mezan_ai_team_worker_hook": 24,
+      "test_mezan_mcp_ads_decision": 46,
+      "test_mezan_mcp_ads_decision_marketing": 58,
+      "test_mezan_mcp_ai_ads_authority": 84,
+      "test_mezan_mcp_ai_executive": 79,
+      "test_mezan_mcp_ai_team": 57,
+      "test_operational_order_charge_export": 71,
+      "test_snapchat_native_data_sync_v2": 52,
+      "test_snapchat_reporting_v2_entity_performance": 18,
+      "test_snapchat_reporting_v2_hourly_publish_heartbeat": 5,
+      "test_snapchat_reporting_v2_operational_hours": 36
+    },
+    "original_outer_exit": 1,
+    "pytest_exit": 0,
+    "skips": 0,
+    "source_unchanged": true,
+    "stderr_sha256": "7412b6d3c76dcb65713e5928025fb43ee1cca3f3734f005a9724d568bdf5d05f",
+    "stdout_sha256": "3c0d1f50d1798be98c9ada682c1cb6f818a9527f4d2592ba271509cc9909acb1",
+    "testcases_passed": 661,
+    "unique_collected_IDs": 661,
+    "wall_seconds_including_test_harness": 286.25704699999187
+  },
+  "next": "Root reviews qualified native result and independent review closures for exact7893; preserve source, no further source changes or test rerun",
+  "observer_qualification": {
+    "actual_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "additional_exact_read_only_empty_checks": 3,
+    "all_383_empty_after_read_evidence": true,
+    "bindings_without_UUIDs": [
+      {
+        "function": "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+        "function_line": 372,
+        "original_drop_lines": [
+          394
+        ],
+        "original_successful_drop_observed": true,
+        "prefix_line": 380,
+        "public_prefix": "mezan_ads_bson_hours_",
+        "read_only_collection_count_after": 0,
+        "source": "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+      },
+      {
+        "function": "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+        "function_line": 327,
+        "original_drop_lines": [
+          352
+        ],
+        "original_successful_drop_observed": true,
+        "prefix_line": 334,
+        "public_prefix": "mezan_ads_decision_marketing_",
+        "read_only_collection_count_after": 0,
+        "source": "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+      },
+      {
+        "function": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+        "function_line": 611,
+        "original_drop_lines": [
+          654
+        ],
+        "original_successful_drop_observed": true,
+        "prefix_line": 620,
+        "public_prefix": "mezan_snap_windows_",
+        "read_only_collection_count_after": 0,
+        "source": "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+      }
+    ],
+    "classification": "Finite observer prefix allowlist omitted three additional original test-local UUID creators; all original drop commands succeeded. Not foreign-source access or a product assertion failure.",
+    "no_cleanup_writes": true,
+    "no_source_or_original_harness_or_AUDIT_change": true,
+    "no_test_or_collection_rerun": true,
+    "observed_test_namespaces": 383,
+    "original_AUDIT_sha256": "d7eaa3475676890bec3278071b3a25c5bffea2cd97e3ac3f99c5c4f241041c80",
+    "original_pytest": "661P/0F/E/S, exit0",
+    "original_remaining_checks": 380,
+    "original_stderr_retained": true,
+    "original_successful_drops": 383,
+    "original_wrapper_exit": 1,
+    "private_IDs_not_copied_to_public_report": true,
+    "private_receipt_sha256": "a8fd95802d9bea720643b1d40899764f8d8ec2c82adabe6127b3f4c0c3dcaf91"
+  },
+  "other7678_records_preserved": true,
+  "path_count": 15,
+  "private_archive": {
+    "all_hashes_and_CRC_pass": true,
+    "bytes": 3598749,
+    "custody": "D only: original audit contains disposable test namespace IDs. No raw-remote claim; hashes/manifest are shareable.",
+    "file": "INTEGRATION-7893-PRIVATE-RAW-01.zip",
+    "hashrows": 341,
+    "manifest_file": "PRIVATE-RAW-MANIFEST.json",
+    "manifest_sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e",
+    "members": 342,
+    "sha256": "0e8d49491c4d6477e46769b7fefa5375f0b6496ac81387aaf65a3826033fcca5"
+  },
+  "public_archive": {
+    "all_hashes_and_CRC_pass": true,
+    "bytes": 651927,
+    "file": "INTEGRATION-7893-PUBLIC-EVIDENCE-01.zip",
+    "hashrows": 54,
+    "manifest_file": "PUBLIC-MANIFEST.json",
+    "manifest_sha256": "ed2978fa5cb5a643a1fdfd2c3aacdc4d613762bb3c2c5982f1114dcf99e42d8c",
+    "members": 55,
+    "privacy": "No actual383 namespace identifiers. Raw original successful XML/stdout/stderr/START/RESULT/collection and source snapshots retained; AUDIT is explicitly public summary plus original SHA.",
+    "sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9"
+  },
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "verdict": "QUALIFIED_CURRENT_SOURCE_TEST_CASES_PASS_WITH_RETAINED_POST_TEST_OBSERVER_REFUSAL"
+}

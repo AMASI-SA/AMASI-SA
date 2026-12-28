@@ -1,0 +1,277 @@
+{
+  "members": [
+    {
+      "bytes": 403587,
+      "path": "AUDIT-PUBLIC-SUMMARY.json",
+      "sha256": "4fdc45a19f7b586904b9cce9868dbd6f84a410d6a87e5cd0822bac869deaac8e"
+    },
+    {
+      "bytes": 33502,
+      "path": "COMPOSE-CALLS.json",
+      "sha256": "9036c8c0c41aaab313550578cab8813474ae1197e7dafffdd0f7ca5ad590eaff"
+    },
+    {
+      "bytes": 189837,
+      "path": "CURRENT-CASE-IDENTITIES.json",
+      "sha256": "8f6d493ae19442a4d42eacf1d4dfb688569f8ed37a90183a558ddf4d78998d45"
+    },
+    {
+      "bytes": 936097,
+      "path": "CURRENT-GIT-INDEX.json",
+      "sha256": "848f4d84d23c83162bbe8de21713e2987494ca8c19326cb96e054a6a844ffa81"
+    },
+    {
+      "bytes": 4599,
+      "path": "ENTRYPOINTS-14-PRESERVATION.json",
+      "sha256": "5449d64778268d8ba2c26acc8e4a45ee2bf95295617ccc47f2fd6d703066de3b"
+    },
+    {
+      "bytes": 6568,
+      "path": "FETCH-CALLS.json",
+      "sha256": "ae89a65b067fce8876c6e819a22cf4f4dc1cfbce3ddf25af2c2f7e29aaab174b"
+    },
+    {
+      "bytes": 805,
+      "path": "FETCH-FIRST-QUALIFICATION.json",
+      "sha256": "6a1d01ae80df6dbf09ce9b18660c301dfe4d054958163aacdecdef2ab7647a89"
+    },
+    {
+      "bytes": 16173,
+      "path": "FETCH-V2-CALLS.json",
+      "sha256": "7b8f6a7b96dec605808233db2ff91bbe6745a5ffcdc955816a9609d1b0c2740a"
+    },
+    {
+      "bytes": 12768,
+      "path": "INPUT-COMPOSITION-PLAN.json",
+      "sha256": "c4ce5a3a470435357da97bf90732192332c1718fa4e50e058a509b2bace9ac97"
+    },
+    {
+      "bytes": 248303,
+      "path": "INTEGRATION-01/COLLECTED.json",
+      "sha256": "630b24bb571cc42752381e447964cba79b8474305bdb0531cf7902b30940c05e"
+    },
+    {
+      "bytes": 124,
+      "path": "INTEGRATION-01/NATIVE-SERVICE.json",
+      "sha256": "2687e9d3d93af7da3ff709e77307083254f3a29edcddee67e18f67e705443baa"
+    },
+    {
+      "bytes": 537,
+      "path": "INTEGRATION-01/RESULT.json",
+      "sha256": "22bf4d6238bb65959c5b4ca81fb279ec966c86871b6240088084d873a8269f63"
+    },
+    {
+      "bytes": 9168,
+      "path": "INTEGRATION-01/START.json",
+      "sha256": "e491b4c712f000d5c2fe615e4771f911264f04dcffdae0453297fb6d5ec73aba"
+    },
+    {
+      "bytes": 82752,
+      "path": "INTEGRATION-01/junit.xml",
+      "sha256": "e4777c39f51e0270b188b9de32f323a1db7e2ac51cbfca8fb015bf9647c6d86c"
+    },
+    {
+      "bytes": 529,
+      "path": "INTEGRATION-01/stderr.txt",
+      "sha256": "7412b6d3c76dcb65713e5928025fb43ee1cca3f3734f005a9724d568bdf5d05f"
+    },
+    {
+      "bytes": 4155,
+      "path": "INTEGRATION-01/stdout.txt",
+      "sha256": "3c0d1f50d1798be98c9ada682c1cb6f818a9527f4d2592ba271509cc9909acb1"
+    },
+    {
+      "bytes": 8754,
+      "path": "INTEGRATION-01/tested-inputs/backend/background_worker_runner.py",
+      "sha256": "3e68f4b7f66457359dd57f4223310c90916c04f236ab0e1eb56d0bc6de51f2da"
+    },
+    {
+      "bytes": 31525,
+      "path": "INTEGRATION-01/tested-inputs/backend/mezan_ai_team_runtime.py",
+      "sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58"
+    },
+    {
+      "bytes": 48477,
+      "path": "INTEGRATION-01/tested-inputs/backend/mezan_mcp/ads_decision_marketing.py",
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "bytes": 21610,
+      "path": "INTEGRATION-01/tested-inputs/backend/mezan_mcp/ads_decision_read.py",
+      "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73"
+    },
+    {
+      "bytes": 19821,
+      "path": "INTEGRATION-01/tested-inputs/backend/mezan_mcp/ads_decision_sources.py",
+      "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd"
+    },
+    {
+      "bytes": 43898,
+      "path": "INTEGRATION-01/tested-inputs/backend/mezan_mcp/ai_ads_authority.py",
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "bytes": 26632,
+      "path": "INTEGRATION-01/tested-inputs/backend/mezan_mcp/ai_executive.py",
+      "sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430"
+    },
+    {
+      "bytes": 57581,
+      "path": "INTEGRATION-01/tested-inputs/backend/snapchat_v2/sync_pipeline.py",
+      "sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9"
+    },
+    {
+      "bytes": 17412,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_ai_management_routes.py",
+      "sha256": "b5160ebabe9d08bb95843ed478e2a5a71f47ef129b17dd6f4ca442c1cf463bcc"
+    },
+    {
+      "bytes": 2426,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_background_worker_exit_diagnostic.py",
+      "sha256": "2c7ea1aef57e11cc8bb1b227f9457be071f40d3cf270d8d3bad93609ac084f04"
+    },
+    {
+      "bytes": 17788,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_ai_ads_native_hooks.py",
+      "sha256": "8ff9cdb56d8ff4c10e91c130ccde9784beffa169344a3a4959504d9cf904f996"
+    },
+    {
+      "bytes": 22236,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_ai_team_plans.py",
+      "sha256": "2a20ba094eab9146cac93a9c03c348050a225c347ae7204cd1a4e1934b54cf98"
+    },
+    {
+      "bytes": 45888,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_ai_team_runtime.py",
+      "sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723"
+    },
+    {
+      "bytes": 15684,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_ai_team_worker_hook.py",
+      "sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d"
+    },
+    {
+      "bytes": 35566,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_mcp_ads_decision.py",
+      "sha256": "7a14b49a19fdce8cf030dcb7843c3433b05cefbf55c6189969cc9705509d3106"
+    },
+    {
+      "bytes": 46148,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66"
+    },
+    {
+      "bytes": 35511,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b"
+    },
+    {
+      "bytes": 48799,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_mcp_ai_executive.py",
+      "sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7"
+    },
+    {
+      "bytes": 30705,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_mezan_mcp_ai_team.py",
+      "sha256": "424bd2f1bc631350ca5d88c73ff4d9cb31c47198b7c0974f2cde43eafef67d00"
+    },
+    {
+      "bytes": 50084,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_operational_order_charge_export.py",
+      "sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9"
+    },
+    {
+      "bytes": 39686,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_snapchat_native_data_sync_v2.py",
+      "sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1"
+    },
+    {
+      "bytes": 39733,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_snapchat_reporting_v2_entity_performance.py",
+      "sha256": "62259f603638e906fbe019af92a74ffdc3e230f44d072e7b2d826e6d7abd677a"
+    },
+    {
+      "bytes": 19992,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_snapchat_reporting_v2_hourly_publish_heartbeat.py",
+      "sha256": "9c23093b3e0974ba86faf11d497a862acebfa91896b522cff18c7b7d460bd2bb"
+    },
+    {
+      "bytes": 12896,
+      "path": "INTEGRATION-01/tested-inputs/backend/tests/test_snapchat_reporting_v2_operational_hours.py",
+      "sha256": "696ee6e29d4ad2a82cd9b4316fa9ef0b9d366975d7a4ba9cd238817cd0918823"
+    },
+    {
+      "bytes": 2323,
+      "path": "OBSERVER-EXIT1-QUALIFICATION.json",
+      "sha256": "7fb245debf4d8e38508e6b658ed159355ec914c65c14cebeb0a33550d7ecf13c"
+    },
+    {
+      "bytes": 54841,
+      "path": "PRIVATE-RAW-MANIFEST.json",
+      "sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e"
+    },
+    {
+      "bytes": 5345,
+      "path": "REVIEWED-ENTRYPOINTS-08-ORIGINAL.json",
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    },
+    {
+      "bytes": 7093,
+      "path": "SOURCE-WIP-COMPOSITION.json",
+      "sha256": "cbfefa3832c2d79047dc1fa5a5ae3ad9d40d648a31ece8426f03cca19ad94976"
+    },
+    {
+      "bytes": 34110,
+      "path": "TEST-PLAN.json",
+      "sha256": "3cd1b4de90c55e5ccacb7ab5c972f285020ebc30ae6be16631e426a1db974363"
+    },
+    {
+      "bytes": 879,
+      "path": "WIP-EVIDENCE-COMMIT.json",
+      "sha256": "c12a1eee0cb5096d94f4f8d5da9210c273a29503df3f5fcfaa009eb665f7829d"
+    },
+    {
+      "bytes": 125892,
+      "path": "WIP-PATCH.diff",
+      "sha256": "5012a038163fd7a88cb8ad5f18ac20c67a80b190b84f06bd382030f7915108c1"
+    },
+    {
+      "bytes": 229,
+      "path": "WIP-REMOTE-VERIFIED.json",
+      "sha256": "0c86eebafb50f0a5c45e61438b99c8faeec73293257f16845ae39b505624f526"
+    },
+    {
+      "bytes": 7465,
+      "path": "native_launcher.py",
+      "sha256": "37473e7b0acecfa061f2b1565ad75771b1fdd9ba0facdf1fba9f4e622c434ffa"
+    },
+    {
+      "bytes": 5390,
+      "path": "prepare_suite.py",
+      "sha256": "92bffce41040929b10bdecb836f64042e22fcaa4937c680982ad59f9f50bec70"
+    },
+    {
+      "bytes": 55,
+      "path": "pytest-native.ini",
+      "sha256": "bda7a909340b6a797bc194a64092d27dfda893f358597e668567d0e903e23f6e"
+    },
+    {
+      "bytes": 5569,
+      "path": "qualify_observer_and_read_empty.py",
+      "sha256": "9dd30633e2ee7f2f823195947f93ebbd29cff86847da464493be74307e0b5961"
+    },
+    {
+      "bytes": 4336,
+      "path": "run_integration.py",
+      "sha256": "eda3e8247534a054d8ccc58e4a6e1372b6110455377ddaa84311e0a6730b0d67"
+    },
+    {
+      "bytes": 13610,
+      "path": "seal_result.py",
+      "sha256": "501242c4e2d9b5b96181ed072ebb4cc64224f7c4a86c9784b2385ee790c6007e"
+    }
+  ],
+  "rows": 54,
+  "source_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "uncompressed_bytes": 2955493
+}
