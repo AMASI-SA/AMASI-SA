@@ -285,6 +285,69 @@ async def _view_fingerprint(db):
     return result
 
 
+def _r4_saved_worker_proof(owner, release, *, sampled=None):
+    sampled = sampled or datetime.now(timezone.utc) - timedelta(seconds=1)
+    return {"schema_version": 1, "user_id": owner,
+        "source_git_sha": release["source_git_sha"], "release_id": release["release_id"],
+        "job_name": "mezan-ai-team-saved-evidence", "running": True,
+        "sampled_at": sampled, "stored_at": sampled,
+        "expires_at": sampled + timedelta(seconds=45)}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("view", ["full", "financial_and_team"])
+async def test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries(h, view_clock, view):
+    from mezan_mcp import finance_read
+    arguments = {"view": view, "period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "limit": 1, "compare_previous": False}
+    before_packet = await _view_call(h, arguments)
+    assert before_packet["result"]["isError"] is False
+    before = before_packet["result"]["structuredContent"]
+    assert before["team"]["worker_is_running"] is None
+    release = finance_read.release_identity()
+    await h.db.background_worker_status.insert_one({"_id": "private-parent-id", "jobs": {"private-generic-job": True},
+        "qoyod_pipeline": {"token": "private-pipeline-value"},
+        "ai_team_saved_review": _r4_saved_worker_proof(h.identity.tenant_id, release)})
+    source_before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, arguments)
+    assert packet["result"]["isError"] is False, packet
+    result = packet["result"]["structuredContent"]
+    assert result["team"]["worker_is_running"] is True
+    assert result["team"]["worker_liveness_gap"] is None
+    assert result["data_completeness"]["sections"]["worker_liveness"] is True
+    assert result["financials"] == before["financials"]
+    assert result["operational_balances"] == before["operational_balances"]
+    assert not any(value in json.dumps(result) for value in ["private-parent-id", "private-generic-job", "private-pipeline-value"])
+    assert result["paid_model_calls"] is result["financial_writes"] is result["provider_writes"] is False
+    assert result["data_completeness"]["complete"] is False
+    assert await _view_fingerprint(h.db) == source_before
+
+
+@pytest.mark.asyncio
+async def test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial(db):
+    owner = OWNER
+    proof = _r4_saved_worker_proof(owner, RELEASE)
+    proof["private_extra"] = "private-extra-value"
+    await db.background_worker_status.insert_one({"_id": "private-parent", "user_id": "foreign-owner",
+        "jobs": {"private-generic": True}, "qoyod_pipeline": {"secret": "private-pipeline"}, "ai_team_saved_review": proof})
+    scoped = DecisionDatabase(db, owner, release=RELEASE)
+    query = {"ai_team_saved_review.user_id": owner, "ai_team_saved_review.source_git_sha": RELEASE["source_git_sha"],
+        "ai_team_saved_review.release_id": RELEASE["release_id"]}
+    row = await scoped["background_worker_status"].find_one(query, {"jobs": 1, "qoyod_pipeline": 1})
+    assert set(row) == {"ai_team_saved_review"}
+    assert set(row["ai_team_saved_review"]) == set(_r4_saved_worker_proof(owner, RELEASE))
+    assert "private" not in repr(row)
+    assert scoped.rows == 1 and scoped.bytes > 0
+    for mutation in [{"ai_team_saved_review.user_id": "foreign-owner"},
+                     {"ai_team_saved_review.source_git_sha": "c" * 40},
+                     {"ai_team_saved_review.release_id": "rg5-" + "c" * 64}]:
+        with pytest.raises(HTTPException) as denied:
+            await scoped["background_worker_status"].find_one({**query, **mutation})
+        assert denied.value.status_code == 403
+    with pytest.raises(HTTPException) as denied:
+        scoped["background_worker_status"].aggregate([{"$match": query}, {"$project": {"jobs": 1}}])
+    assert denied.value.status_code == 403
+
+
 @pytest.fixture
 def view_clock(monkeypatch):
     from mezan_mcp import ads_decision_read as reader
