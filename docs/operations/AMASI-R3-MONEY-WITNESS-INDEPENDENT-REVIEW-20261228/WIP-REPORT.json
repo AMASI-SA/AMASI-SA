@@ -1,0 +1,44 @@
+{
+  "CI_owner": "metadata_capture_ff; reviewer performs no Actions GET/download/rerun/dispatch/cancel. Targeted b38 packet available but full terminal packet pending.",
+  "RED_parent": "6b009666e02cc2195068effa19837f82a2982dea",
+  "author_native_raw": {
+    "GREEN": "13P",
+    "RED": "8F5P",
+    "actual_HEAD": "BASE/RED with exact pinned dirty blobs equal later9c, not literal9c orLinuxCI",
+    "bytes": 38769,
+    "commit": "c27e48104ff5c480d47efd5d2e88cb123874a85e",
+    "members": 39,
+    "related": "24P,13 subset not37 unique",
+    "sha256": "d61c71283fb6b643757c865ec174aa330b35a3fc7e4c00dddd7fb1b812fc644b",
+    "verified_rows": 38
+  },
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "clock_dependency": "Clock#2608 remains separate; this source deliberately does not include it. Same function/test paths require explicit future composition and fresh joint verification. No clock cases rerun.",
+  "engineering_quality": "Qualified PASS of minimal single-function runtime fix and preserved source contracts; no whole-native cap/producer/activation/clock-combination acceptance",
+  "independent_unit": {
+    "FES": [
+      0,
+      0,
+      0
+    ],
+    "Python": "3.13.15",
+    "actual_execution": "ExactGit9c product blob onD imported as standalone alias, not literalcheckout/nativeMongo",
+    "cases": "8missing-field entrypoint combinations,42money-type,18digest,8validint/Int64/zero,2over-cap,1None before reads,1canonicalfullproof storage,2defensive controls",
+    "clock_tests": false,
+    "dotenv_DNS_external_calls": 0,
+    "invalid_witness_exposure_sum_and_CAS_attempts": 0,
+    "passed": 82,
+    "seams": "Synthetic valid row, _load/current_accounts/CAS and enabled/fence declarations; counted sum calls original builtin. Not real owner/native authority.",
+    "stdlibIPC": 81
+  },
+  "material_findings": [],
+  "next": "Persist source/local review and independently validate collector frozen original CI bytes when delivered; sourceDraft only.",
+  "phase": "QUALIFIED_SOURCE_AND_ISOLATED_UNIT_PASS_CI_COLLECTOR_PENDING",
+  "producer_and_compatibility": "Original collector still returns BudgetCollection(evidence=None); unknown commitments and reporting-lag bounds remain missing. No public activation/provider/cap/FX assumptions/refund or recovery change. Digest check validates stored format, not producer authenticity.",
+  "scope": "Two paths, only require_native_write runtime function; 7691 other records and tracked intent/full history afterBASE unchanged",
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "source_or_production_changed_by_reviewer": false,
+  "source_pr": 2610,
+  "specification": "PASS requested stored witness presence/type/digest-format gate before nondefensive exposure sum/CAS; int/BSONInt64/fullproof/None/defensive compatibility preserved",
+  "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50"
+}
