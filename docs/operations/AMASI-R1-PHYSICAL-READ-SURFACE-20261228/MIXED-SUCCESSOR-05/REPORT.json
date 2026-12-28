@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "state": "FROZEN_0B915_MIXED_SUCCESSOR_QUALIFIED_LOCAL_GREEN_NATIVE_PENDING",
+  "verdict": "QUALIFIED_LOCAL_SOURCE_EVIDENCE_ONLY",
+  "source": {
+    "head": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "sole_parent": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+    "base_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
+    "remote_ref_exact": true,
+    "clean_after_GREEN": true
+  },
+  "problem": "A valid targeted item plus a conflicting product/variant candidate could be reported as complete by silently skipping the ambiguous item. No store impact or stock quantities were proved.",
+  "RED": {
+    "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+    "failed": 2,
+    "passed": 4,
+    "errors": 0,
+    "skips": 0,
+    "pytest_seconds": 4.11,
+    "external_test_input": true,
+    "source_bindings": 222,
+    "remote_checkpoint": "01b73b71d1c59b2b21d0969039bc1f4314386e0b",
+    "ledger": 8151573866
+  },
+  "fix": {
+    "private_matcher": "_item_matches renamed to _item_relation, returning linked/unrelated/ambiguous",
+    "consumer": "_native_links refuses the same native_item_scope_unproven whenever a candidate can intersect the selected product/variant and remains ambiguous.",
+    "linked": "Known catalog product keys and selected native variant, with no conflicting/malformed fields.",
+    "unrelated": "No bound product key, or known variant(s) all outside the selected scope; resource/component kinds remain excluded.",
+    "ambiguous": "A bound product candidate with selected/uncertain variant and conflicting/malformed product identity, or selected/uncertain variant identities that cannot safely exclude the requested variant.",
+    "known_other_variant_conflict": "202/203 stays unrelated for requested201; mixed product/variant conflicts restricted to an unrelated axis do not poison scope."
+  },
+  "scope": {
+    "changed_paths_vs_b394": [
+      "backend/mezan_mcp/inventory_evidence_read.py",
+      "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+    ],
+    "changed_helper_AST_nodes": [
+      "_item_matches→_item_relation",
+      "_native_links"
+    ],
+    "all_other_helper_AST_including_inspect_product_factory_limits_exact": true,
+    "all_prior_test_definitions_AST_exact": true,
+    "total_tree_records": 7694,
+    "other_parent_records_exact": 7692,
+    "public_inventory_read_schema_bytes_exact": true,
+    "source_intent_fullhistory_empty": true,
+    "A6_B_Root_untouched": true
+  },
+  "GREEN": {
+    "head": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "skips": 0,
+    "original_native_Mongo_deselected": 3,
+    "pytest_seconds": 5.3,
+    "outer_seconds": 6.7673578999820165,
+    "stderr_bytes": 0,
+    "all_prior21selectedIDs_retained": true,
+    "original_mixedRED6IDs_retained_modulo_declared_test_port": true,
+    "new_guard": "Known non-target variant conflict stays unrelated.",
+    "source_modules": 222,
+    "source_exec_records": 222,
+    "unique_paths_rehashed_to_current_HEAD": 222,
+    "driver_modules_loaded": 126,
+    "real_client_attempts": 0,
+    "refusals": 0,
+    "actualclassguards": true,
+    "XML_sha256": "7cc13dbdf5dc99d64749c9597543418485f417956978e4dabfa863730b0c3366",
+    "AUDIT_sha256": "b1a289a0280b9bc311a6b5b729f4524ecf503c1dfccb5e81684e70d3993bc626"
+  },
+  "invariants": [
+    "No new DB/client/query/producer/ensure_indexes/refresh/write path. Existing fixed factory and original capacity/deadline/owner/release/generation checks unchanged.",
+    "All physical/reserved/held/available remain null; inventory coverage/current equivalence remains false/unproven. Structural header completeness is not stock truth.",
+    "Previous crosswalk and optional saved-scope fixes remain intact; selected saved incomplete scope never becomes absence/zero.",
+    "Default/status/items and existing public schema/tool count unchanged versus prior ca3. No new tool/schema property, owner permission or flag."
+  ],
+  "history": {
+    "b394_independent_review": {
+      "verdict": "CHANGES_REQUESTED",
+      "commit": "a43afd016ac4a10c90364322c31a5c2116048506",
+      "report_sha256": "9068c2a5e90bdaa6fe43f051e94e8b168051e9d2a649afd310fbd24f538f4e49",
+      "not_rewritten": true
+    },
+    "b394_local_packet": "f05c6d27b7254d057b1b1ced8ef568e3485fdfe5 remains historical local21P, not fixed or accepted by this successor.",
+    "mixed_metadata_qualification": "One initial metadata template named ca3 in a qualifier while all actual runtime/tree/222 bindings were b394. Original metadata retained, corrected qualifier only; no test rerun."
+  },
+  "native": {
+    "state": "NOT_RUN_PLAN_REQUIRES_ROOT_AND_PEER_REVIEW_ON_NEW_HEAD",
+    "Mongo_clients_constructed": 0,
+    "DB_connections": 0,
+    "servers_started_or_stopped": 0,
+    "old27509_not_reused": true,
+    "local_binary_metadata": "8.0.12 pinned by file SHA; not a native query/snapshot proof.",
+    "current_plan": "NATIVE-PLAN-01 partial checkpoint will be retargeted and completed separately; it is not an execution approval."
+  },
+  "limits": [
+    "Pure/FakeDB/local source evidence only. Auth/release are synthetic seams; fixture release data are not production identity. Original3 Mongo cases would cover saved default/items and are deselected, not proof of the new MQL.",
+    "Native Mongo computed/dotted projections, elemMatch/typed IDs, actual snapshot transaction/isolation, capacities and unsupported handling remain pending on an owned loopback fixture. No runtime/package/Cloud/native/CI/pub acceptance.",
+    "Actual local ASGI schema acceptance remains a historically labeled ca3 result. Present schema evidence is exact source byte preservation, not fresh live/HTTP/ChatGPT acceptance.",
+    "No PR/Actions acquisition/dispatch/rerun/cancel, Code/CUA/lease, global flags or provider/model/business actions in this task.",
+    "Independent successor source/evidence review and reviewed owned-service/native fixture plan are required before further native testing or integration."
+  ],
+  "next": "Close immutable custody and independent source review; finalize source-pinned native plan before any server/client start."
+}

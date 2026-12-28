@@ -1,0 +1,55 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "scope": "LOCAL_SOURCE_ONLY_NOT_NATIVE_OR_RELEASE_ACCEPTANCE",
+  "files": [
+    {
+      "path": "R1-0B915-MIXED-LOCAL-SOURCE-05.zip",
+      "bytes": 421546,
+      "sha256": "7b7817f9383ee9e527d0458b27314593ec31a58bd75e76dd3fd0eceb25b4f6f1"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 4435,
+      "sha256": "6f04cae6a668054bbf0a63ea3188031f710ab44f6a9af2accbd71ca912c55d7d"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 6267,
+      "sha256": "784b51d65feaf12f3b57e82648e92c4a9c5ae2bc469ab403984d5661ac3c0abc"
+    }
+  ],
+  "raw_members": 27,
+  "raw_hash_rows": 26,
+  "recursive_archive_checks": [
+    {
+      "path": "R1-0B915-MIXED-LOCAL-SOURCE-05.zip!CHECKPOINT-REVIEW-SUCCESSOR-03/R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip!CHECKPOINT-LOCAL-FINAL-01/R1-CA3-LOCAL-EVIDENCE-01.zip",
+      "members": 46,
+      "hash_rows": 45,
+      "CRC_hashes_exact": true
+    },
+    {
+      "path": "R1-0B915-MIXED-LOCAL-SOURCE-05.zip!CHECKPOINT-REVIEW-SUCCESSOR-03/R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip!CHECKPOINT-REVIEW-RED-02/R1-REVIEW-RED-02.zip",
+      "members": 20,
+      "hash_rows": 19,
+      "CRC_hashes_exact": true
+    },
+    {
+      "path": "R1-0B915-MIXED-LOCAL-SOURCE-05.zip!CHECKPOINT-REVIEW-SUCCESSOR-03/R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip",
+      "members": 27,
+      "hash_rows": 26,
+      "CRC_hashes_exact": true
+    },
+    {
+      "path": "R1-0B915-MIXED-LOCAL-SOURCE-05.zip!CHECKPOINT-MIXED-RED-04/R1-MIXED-RED-04.zip",
+      "members": 22,
+      "hash_rows": 21,
+      "CRC_hashes_exact": true
+    },
+    {
+      "path": "R1-0B915-MIXED-LOCAL-SOURCE-05.zip",
+      "members": 27,
+      "hash_rows": 26,
+      "CRC_hashes_exact": true
+    }
+  ]
+}
