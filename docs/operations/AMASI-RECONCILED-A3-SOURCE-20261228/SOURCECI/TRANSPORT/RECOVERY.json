@@ -1,0 +1,52 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "archive_commit": "0d1db1d9ae644df9491606f58adacc2bca0f4ffa",
+  "archive_sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+  "whole_push_f343_remote": false,
+  "recovery": "Exact same sealed bytes in45immutable Git blobs+INDEX; independent remote Git readback, reassembly, all1690hashes/1691CRCs PASS. No source/code/test/CI/securitygate or archivebyte changed.",
+  "ownership": "Only exact owned stalled Git transport process trees were stopped after path/command/creation-time verification; no other process/Code/lease action.",
+  "files": [
+    {
+      "local": "SOURCECI-CHUNK-READBACK/REPORT.json",
+      "remote": "REMOTE-READBACK.json",
+      "bytes": 548,
+      "sha256": "219db2347f15b04149df0bfb251fe62d2580f3a4fc60fbbd4a6881b8ed1cd328"
+    },
+    {
+      "local": "SOURCECI-TRANSPORT-FIRST-STALL.json",
+      "remote": "FIRST-STALL-OWNERSHIP.json",
+      "bytes": 2527,
+      "sha256": "68d637def7ac31599099b33e1d707b6bde488c5cc2f8f691547f6552a29cf4c8"
+    },
+    {
+      "local": "SOURCECI-TRANSPORT-RETRY.json",
+      "remote": "BUFFERED-RETRY.json",
+      "bytes": 726,
+      "sha256": "a10ac1434910466764f5a0c6a5549fbd3a0920d4b10e83905b5b0d18646cc296"
+    },
+    {
+      "local": "SOURCECI-TRANSPORT-RETRY-CHILD-STOP.json",
+      "remote": "TIMEOUT-CHILD-OWNERSHIP.json",
+      "bytes": 1677,
+      "sha256": "7feb7efe614e2dee05e26f5514d370366c767efb5ad408d203823d76d5054507"
+    },
+    {
+      "local": "CI-publish-17.stderr",
+      "remote": "FIRST-EXIT.stderr",
+      "bytes": 117,
+      "sha256": "5e11ab88474a33412d140b152d5643be55f8879bec3203158e03337443e651bb"
+    },
+    {
+      "local": "SOURCECI-TRANSPORT-RETRY.stderr",
+      "remote": "RETRY.stderr",
+      "bytes": 78,
+      "sha256": "81c29c23bc16b674ed862915235c1a8f93c4892241292da279c1a9c87ada282d"
+    },
+    {
+      "local": "SOURCECI-PUSH-COMMANDS.json",
+      "remote": "FIRST-COMMANDS.json",
+      "bytes": 8319,
+      "sha256": "325d7853eec3c2cdc007d83783f8728a99ae75d6eec04d90e9a879cba025bcb3"
+    }
+  ]
+}

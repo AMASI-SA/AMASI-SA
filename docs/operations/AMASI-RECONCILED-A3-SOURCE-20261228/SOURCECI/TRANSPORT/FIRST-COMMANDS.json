@@ -1,0 +1,315 @@
+[
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "ls-remote",
+      "origin",
+      "refs/heads/codex/amasi-reconciled-a3-evidence-20261228"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-0.stdout",
+    "stderr": "CI-publish-0.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "read-tree",
+      "131da5d28d9e7c07741702e30957911e66423f98"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-1.stdout",
+    "stderr": "CI-publish-1.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-2.stdout",
+    "stderr": "CI-publish-2.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,cdc3094195f85eed1d059063b5481d04c0ea5dc9,docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/STATUS.json"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-3.stdout",
+    "stderr": "CI-publish-3.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-4.stdout",
+    "stderr": "CI-publish-4.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,3ece7dfde46debbebbd6ac4df62b2c84b23e9bb6,docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/FINAL-REPORT.json"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-5.stdout",
+    "stderr": "CI-publish-5.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-6.stdout",
+    "stderr": "CI-publish-6.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,58695d9bc8c5694fb2a20901d7f48d2fa8a09931,docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/FINAL-RISK.json"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-7.stdout",
+    "stderr": "CI-publish-7.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-8.stdout",
+    "stderr": "CI-publish-8.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,99fc225f7c1ead93f6650c9d125ade242c1339f8,docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/FINAL-MANIFEST.json"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-9.stdout",
+    "stderr": "CI-publish-9.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-10.stdout",
+    "stderr": "CI-publish-10.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,95866906fa292bb5a85c3b8122390064b71a0b32,docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/FINAL-FREEZE.json"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-11.stdout",
+    "stderr": "CI-publish-11.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "hash-object",
+      "-w",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-12.stdout",
+    "stderr": "CI-publish-12.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644,e7bf6f182dc61a2dc3c7b1c1cd1881a2ffc98a3a,docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/SOURCE-CI-01.zip"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-13.stdout",
+    "stderr": "CI-publish-13.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "write-tree"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-14.stdout",
+    "stderr": "CI-publish-14.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "commit-tree",
+      "3d827070a67a257de31555d93b4c3703d2940330",
+      "-p",
+      "131da5d28d9e7c07741702e30957911e66423f98",
+      "-m",
+      "docs: freeze complete original A3 terminal SourceCI and raw custody"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-15.stdout",
+    "stderr": "CI-publish-15.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "update-ref",
+      "refs/heads/codex/amasi-reconciled-a3-evidence-20261228",
+      "f3439ea50d96a5fa0eae5ec6e3ac4c43a2ef367b",
+      "131da5d28d9e7c07741702e30957911e66423f98"
+    ],
+    "exit": 0,
+    "stdout": "CI-publish-16.stdout",
+    "stderr": "CI-publish-16.stderr"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+      "push",
+      "origin",
+      "refs/heads/codex/amasi-reconciled-a3-evidence-20261228:refs/heads/codex/amasi-reconciled-a3-evidence-20261228"
+    ],
+    "exit": 1,
+    "stdout": "CI-publish-17.stdout",
+    "stderr": "CI-publish-17.stderr"
+  }
+]

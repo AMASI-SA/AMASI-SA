@@ -1,0 +1,50 @@
+{
+  "expected_commit": "f3439ea50d96a5fa0eae5ec6e3ac4c43a2ef367b",
+  "reason": "No remote ref advance; own transport/pack processes show negligible CPU while stalled for multiple minutes. Frozen sourceCI payload/commit unchanged. Retry will use per-command HTTP1.1/buffered nonthin transport only.",
+  "processes": [
+    {
+      "ProcessId": 22128,
+      "ParentProcessId": 27100,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:48:17.732038+03:00",
+      "CommandLine": "git -c maintenance.auto=false -c gc.auto=0 --git-dir D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git push origin refs/heads/codex/amasi-reconciled-a3-evidence-20261228:refs/heads/codex/amasi-reconciled-a3-evidence-20261228"
+    },
+    {
+      "ProcessId": 46200,
+      "ParentProcessId": 22128,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:48:17.753474+03:00",
+      "CommandLine": "git.exe -c maintenance.auto=false -c gc.auto=0 --git-dir D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git push origin refs/heads/codex/amasi-reconciled-a3-evidence-20261228:refs/heads/codex/amasi-reconciled-a3-evidence-20261228"
+    },
+    {
+      "ProcessId": 54992,
+      "ParentProcessId": 46200,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:48:17.782424+03:00",
+      "CommandLine": "git remote-https origin https://github.com/AMASI-SA/AMASI-SA.git"
+    },
+    {
+      "ProcessId": 14596,
+      "ParentProcessId": 54992,
+      "Name": "git-remote-https.exe",
+      "CreationDate": "2026-12-28T04:48:17.808458+03:00",
+      "CommandLine": "git-remote-https origin https://github.com/AMASI-SA/AMASI-SA.git"
+    },
+    {
+      "ProcessId": 53684,
+      "ParentProcessId": 14596,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:48:21.362224+03:00",
+      "CommandLine": "git send-pack --stateless-rpc --helper-status --thin --no-progress https://github.com/AMASI-SA/AMASI-SA.git/ --stdin"
+    },
+    {
+      "ProcessId": 48428,
+      "ParentProcessId": 53684,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:48:21.403147+03:00",
+      "CommandLine": "git pack-objects --all-progress-implied --revs --stdout --thin --delta-base-offset -q"
+    }
+  ],
+  "action": "Stop only exact owned stalled sourceCI document push client and its Git transport children; no source/test/runtime/app/lease action",
+  "expected_branch": "codex/amasi-reconciled-a3-evidence-20261228"
+}

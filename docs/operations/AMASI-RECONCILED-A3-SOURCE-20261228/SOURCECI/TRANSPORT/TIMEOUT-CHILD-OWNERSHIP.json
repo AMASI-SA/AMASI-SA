@@ -1,0 +1,34 @@
+{
+  "reason": "The declared180s subprocess timeout killed the Git launcher but its verified owned transport child held inherited pipes; stop only that exact sourceCI document retry tree. No source/CI/runtime/lease change.",
+  "frozen_source_ci_sha": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+  "processes": [
+    {
+      "ProcessId": 22284,
+      "ParentProcessId": 28588,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:54:37.641051+03:00",
+      "CommandLine": "git.exe -c maintenance.auto=false -c gc.auto=0 -c http.version=HTTP/1.1 -c http.postBuffer=134217728 -c pack.window=0 --git-dir D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git push --no-thin origin f3439ea50d96a5fa0eae5ec6e3ac4c43a2ef367b:refs/heads/codex/amasi-reconciled-a3-evidence-20261228"
+    },
+    {
+      "ProcessId": 55840,
+      "ParentProcessId": 22284,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:54:37.663473+03:00",
+      "CommandLine": "git remote-https origin https://github.com/AMASI-SA/AMASI-SA.git"
+    },
+    {
+      "ProcessId": 48716,
+      "ParentProcessId": 55840,
+      "Name": "git-remote-https.exe",
+      "CreationDate": "2026-12-28T04:54:37.684115+03:00",
+      "CommandLine": "git-remote-https origin https://github.com/AMASI-SA/AMASI-SA.git"
+    },
+    {
+      "ProcessId": 39824,
+      "ParentProcessId": 48716,
+      "Name": "git.exe",
+      "CreationDate": "2026-12-28T04:54:41.449178+03:00",
+      "CommandLine": "git send-pack --stateless-rpc --helper-status --thin --no-progress https://github.com/AMASI-SA/AMASI-SA.git/ --stdin"
+    }
+  ]
+}

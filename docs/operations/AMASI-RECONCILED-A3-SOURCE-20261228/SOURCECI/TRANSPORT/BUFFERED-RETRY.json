@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "maintenance.auto=false",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "http.version=HTTP/1.1",
+    "-c",
+    "http.postBuffer=134217728",
+    "-c",
+    "pack.window=0",
+    "--git-dir",
+    "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\source.git",
+    "push",
+    "--no-thin",
+    "origin",
+    "f3439ea50d96a5fa0eae5ec6e3ac4c43a2ef367b:refs/heads/codex/amasi-reconciled-a3-evidence-20261228"
+  ],
+  "exit": null,
+  "timed_out": true,
+  "scope": "Same frozen evidence commit only. Per-command HTTP1.1/buffer/nonthin settings; no source, test, gate, globalGitconfig or CI change. First stalled client and forced-stop exit retained."
+}

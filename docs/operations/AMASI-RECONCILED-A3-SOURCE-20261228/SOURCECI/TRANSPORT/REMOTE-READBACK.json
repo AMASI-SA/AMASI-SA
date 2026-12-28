@@ -1,0 +1,14 @@
+{
+  "commit": "0d1db1d9ae644df9491606f58adacc2bca0f4ffa",
+  "branch": "codex/amasi-a3-sourceci-archive-20261228",
+  "independent_remote_Git_fetch": true,
+  "all6_metadata_files_exact": true,
+  "all45parts_actual_remote_bytes_verified": true,
+  "assembled_bytes": 23270503,
+  "assembled_sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+  "archive_members": 1691,
+  "manifest_rows_verified": 1690,
+  "CRC_all_valid": true,
+  "no_source_CI_or_release_change": true,
+  "result": "PASS_COMPLETE_REMOTE_CUSTODY"
+}
