@@ -1,0 +1,36 @@
+{
+  "HEAD": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "component_AST": {
+    "clock": {
+      "all_top_level_AST_exact": true,
+      "commit": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+      "module_sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb",
+      "new_test_names": [
+        "test_native_hook_clock_boundary_denies_after_await",
+        "test_native_hook_clock_boundary_keeps_explicit_test_time"
+      ]
+    },
+    "witness": {
+      "all_top_level_AST_exact": true,
+      "commit": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+      "module_sha256": "7422bbb8df4ede77a1a8d4984fe173d6d70144d6f0646dfe889bf827739fa01f",
+      "new_test_names": [
+        "test_stored_budget_proof_missing_field_denies_before_dispatch_cas",
+        "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch",
+        "test_stored_budget_proof_absent_current_evidence_still_blocks_reservation"
+      ]
+    }
+  },
+  "interaction_native_qualification": "Executed at EARLY-WIP HEAD with only test file dirty; exact actual product/test LF bytes equal this frozen HEAD; not claimed literal final checkout. Next full run is literal clean final HEAD.",
+  "new_interaction_cases": 21,
+  "original_new_cases": {
+    "clock": 24,
+    "stored_witness": 13,
+    "sum": 37
+  },
+  "runtime_exact_approved_combination": true,
+  "runtime_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+  "scope": "only authority runtime and its tests; no intent/activation/hard-cap/provider acceptance",
+  "test_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+  "tree": "af126710b5435ef66310125ff216be7aa4f76774"
+}

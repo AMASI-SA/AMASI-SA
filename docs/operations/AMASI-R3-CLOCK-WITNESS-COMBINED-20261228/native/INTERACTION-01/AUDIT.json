@@ -1,0 +1,144 @@
+{
+  "actual_Mongo": "127.0.0.1:27509/nativeChargeRecovery",
+  "dotenv_attempts": 0,
+  "executable": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+  "exit": 0,
+  "external_DNS_attempts": 0,
+  "external_socket_attempts": 0,
+  "hard_cap_or_owner_activation_acceptance": false,
+  "modules": [
+    {
+      "LF_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "tests",
+      "path": "backend/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "LF_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+      "name": "tests.test_mezan_mcp_ai_ads_authority",
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b"
+    },
+    {
+      "LF_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+      "name": "mezan_mcp.security",
+      "path": "backend/mezan_mcp/security.py",
+      "sha256": "1dca56a8274d708b985352dccec029b3bc4d48eb21f9541cccac215650df27c7"
+    },
+    {
+      "LF_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+      "name": "mezan_mcp.services",
+      "path": "backend/mezan_mcp/services.py",
+      "sha256": "621445c22f8010dd3e1e214175724b6a0d424d8e3d1caca72801e5299ea28bd6"
+    },
+    {
+      "LF_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+      "name": "mezan_mcp.google_ads",
+      "path": "backend/mezan_mcp/google_ads.py",
+      "sha256": "105f1c89329a73913da977e164ef27d499ac9a5c8904ce89aee2345dfde28759"
+    },
+    {
+      "LF_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+      "name": "mezan_mcp.google_ads_write",
+      "path": "backend/mezan_mcp/google_ads_write.py",
+      "sha256": "cde7fc4c0c1602ba9c0e8791edea5321d13dd6b0430a9182eadd642baabbd6ee"
+    },
+    {
+      "LF_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "name": "mezan_mcp.finance_read",
+      "path": "backend/mezan_mcp/finance_read.py",
+      "sha256": "96fbc40fdc0a177cae1cb3d2084dabea01dbe1b9481a2b71902f5ffcfbd78f3d"
+    },
+    {
+      "LF_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+      "name": "mezan_mcp.products",
+      "path": "backend/mezan_mcp/products.py",
+      "sha256": "3440f616a110bcf28d0fb5def41e285c49f7547e0a4b46d36541d9cfc052dea2"
+    },
+    {
+      "LF_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+      "name": "mezan_mcp.purchases",
+      "path": "backend/mezan_mcp/purchases.py",
+      "sha256": "62404d2123d3b29884c0d39cddbfa3fce9d946128a4e86b52a928466357f496b"
+    },
+    {
+      "LF_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+      "name": "mezan_mcp.snapchat",
+      "path": "backend/mezan_mcp/snapchat.py",
+      "sha256": "e90dc8423a1d6769c95a2824f884e1d25978ff396f1053cdbfb38abf6b223ad9"
+    },
+    {
+      "LF_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "name": "mezan_mcp.ads_decision_profit",
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "sha256": "bd1007e56245a4420886cd6fbb09318ddc551fafc5d919a0edb4894c137a3120"
+    },
+    {
+      "LF_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+      "name": "mezan_mcp.finance_projection",
+      "path": "backend/mezan_mcp/finance_projection.py",
+      "sha256": "bdf06e84e8688f553815e5652ad82d7f5fbff93db7e64ec59c7f516db95e13c3"
+    },
+    {
+      "LF_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "name": "mezan_mcp.ads_decision_sources",
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "sha256": "10fb4e7f8ad57d52810973f09954661782d8a201c9fa5336de45d2181ecd149b"
+    },
+    {
+      "LF_sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+      "name": "mezan_mcp.ads_decision_read",
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "sha256": "fdb15dbd74a9d4dd52cc84a2a91c517f56e8e3656209706eae29418fafae1b10"
+    },
+    {
+      "LF_sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+      "name": "mezan_ai_team_runtime",
+      "path": "backend/mezan_ai_team_runtime.py",
+      "sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad"
+    },
+    {
+      "LF_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "name": "mezan_mcp.ai_team",
+      "path": "backend/mezan_mcp/ai_team.py",
+      "sha256": "63025b9b9a05fa1b58a920745e10443f6446be949ea40ead9a1df3e395bea4e5"
+    },
+    {
+      "LF_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+      "name": "mezan_mcp.ai_ads_authority",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "LF_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+      "name": "mezan_mcp.ads_platforms",
+      "path": "backend/mezan_mcp/ads_platforms.py",
+      "sha256": "1740a8bd30a547e1e3a831ce1b3c15ffa34b1fbf845b8b6cdb837454c567a5fa"
+    },
+    {
+      "LF_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+      "name": "mezan_mcp.ai_market",
+      "path": "backend/mezan_mcp/ai_market.py",
+      "sha256": "6cfc21085f484605ae71e9fcb9988d8fb6fb172025c73ee8c9e5ce1536bdffb9"
+    },
+    {
+      "LF_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+      "name": "mezan_mcp.gateway",
+      "path": "backend/mezan_mcp/gateway.py",
+      "sha256": "2c483dba7fa2348eddd348cfbdcea9f344fb76c2ed8a71d280b98d35939c1f3c"
+    },
+    {
+      "LF_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+      "name": "mezan_mcp",
+      "path": "backend/mezan_mcp/__init__.py",
+      "sha256": "b425429b897b655de6285229c43b6a35a4bd46ac0cf31b2e013dee7dcc758f95"
+    }
+  ],
+  "native_fixture_scope": "UUID disposable databases; synthetic authority flags and declared installed fences; provider HTTP test doubles",
+  "numeric_loopback_resolutions": 63,
+  "owned_Mongo_connects": 63,
+  "production_or_provider_called": false,
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "stdlib_socketpair_IPC": 21,
+  "wall_seconds": 12.090098799963016
+}
