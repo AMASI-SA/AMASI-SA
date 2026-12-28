@@ -1,0 +1,15 @@
+{
+  "state": "SANITIZED_BOOTSTRAP_FAILURE_ONLY_ORIGINAL_RAW_D_ONLY",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 3337,
+      "sha256": "cbaf8dd7d421b340913b7721e0fd738d357d752bff12df57e8894bdb6da21b1a"
+    },
+    {
+      "path": "ROOT-CAUSE-AND-SUCCESSOR-PROPOSAL-02.json",
+      "bytes": 1337,
+      "sha256": "4cdb7781ca564a3897f890246d28216d034aacc58f658c39ddc6df18fcf185b0"
+    }
+  ]
+}

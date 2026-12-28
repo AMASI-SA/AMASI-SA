@@ -1,0 +1,13 @@
+{
+  "state": "ROOT_CAUSE_AND_NEXT_REVIEW_PROPOSAL_ONLY_NO_EDIT_OR_RUN",
+  "confirmed_failure": "Harness04.setup line204 refused the replica-set name from a singleton parsed.replication.replSetName lookup before source import or fixture creation.",
+  "evidence_limit": "Server startup log has replication.replSet equal to the reviewed set. Actual getCmdLineOpts reply was not retained because self.bootstrap is populated after identity assertions. Do not promote startup-log shape into a preserved native reply.",
+  "minimal_proposal": [
+    "If Root approves, successor harness stores each buildInfo/getCmdLineOpts/hello reply immediately after it returns and before any later assertion, preserving partial bootstrap on failure.",
+    "Qualify replica-set identity from explicit recognized replSet/replSetName fields only, with exact reviewed-name equality, strict scalar types and refusal on absence/conflicts; preserve standalone refusal and every process/data/endpoint/owner fence.",
+    "Retain source0b915, service05, outer03, fixture02, original case scope and no-source-write guards; no product edit.",
+    "Require fresh owned namespace/paths plus frozen byte/delta review and a new Root execution decision before another one-attempt smoke."
+  ],
+  "current_changes_or_retries": 0,
+  "first_start_failure_also_preserved": true
+}

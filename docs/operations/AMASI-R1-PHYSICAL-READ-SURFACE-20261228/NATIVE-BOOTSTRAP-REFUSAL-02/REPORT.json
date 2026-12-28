@@ -1,0 +1,79 @@
+{
+  "state": "NATIVE_SERVICE_STARTED_BUT_SMOKE_REFUSED_DURING_HARNESS_BOOTSTRAP",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "Root_start_decision_sha256": "feba9133136ca120232639a34c489503cc7e34d9f73d5e493f86d9361fc9a458",
+  "input_manifest_sha256": "c60220f77e776dcf75fbe2008a61cabb01e0f58f333f2fb7b361fe052705fd57",
+  "actual": {
+    "reviewed_START_script_invocations": 1,
+    "START_exit": 0,
+    "owned_mongod_child_spawns": 1,
+    "outer_invocations": 1,
+    "outer_exit": 1,
+    "native_harness_invocations": 1,
+    "explicit_fixture_client_constructor_events": 1,
+    "native_bootstrap_read_commands_started": 3,
+    "native_bootstrap_read_commands_succeeded": 3,
+    "replica_set_initiations": 0,
+    "fixture_database_created": false,
+    "actual_source_or_case_imports": 0,
+    "actual_source_exec_records": 0,
+    "actual_N01_N20_N18_case_results": 0,
+    "source_business_write_API_calls": 0,
+    "reviewed_STOP_script_invocations": 1,
+    "STOP_exit": 0,
+    "standalone_phase_invocations": 0
+  },
+  "actual_XML": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 1,
+    "skipped": 0,
+    "sha256": "f6c0bfab95c56c1ba2163bb49002e817f5950335d6faafd1f6676f130eb0406b",
+    "meaning": "One harness bootstrap error, no case outcomes and no product RED."
+  },
+  "bootstrap_commands": [
+    "buildInfo",
+    "getCmdLineOpts",
+    "hello"
+  ],
+  "cause": {
+    "stage": "HARNESS_SETUP_BEFORE_SOURCE_IMPORT_OR_FIXTURE",
+    "harness_file": "NATIVE-HARNESS-04.py",
+    "singleton_lookup_line": 202,
+    "refusal_line": 204,
+    "exception_type": "Refusal",
+    "message": "Actual set argv differs",
+    "actual_getCmdLineOpts_reply_preserved": false,
+    "startup_log_only_observed_key": "replication.replSet",
+    "startup_log_name_equal_to_reviewed_plan": true,
+    "no_MQL_or_source_RED_claim": true
+  },
+  "closure": {
+    "exact_owned_STOP_verified": true,
+    "separate_fresh_dotnet_empty_port_verified": true,
+    "client_close_finally_completed_without_cleanup_error": true,
+    "fixture_drop": "NOT_CREATED_NO_DROP",
+    "database_storage_directories_retained_no_FS_deletion": true,
+    "source_after_exact_and_clean": true
+  },
+  "selector_not_actual_coverage": "AUDIT.executed_slice_ids is a planned selector; actual RESULT.cases/XML/wire are authoritative.",
+  "private_original_archive": {
+    "bytes": 89384,
+    "sha256": "200bcb1d7b2c58567cd7ff680e7579217e388a037245e395c83c4ad930fb4c58",
+    "members": 106,
+    "inner_hashes": 105,
+    "CRC_and_member_hashes_exact": true,
+    "location": "PRIVATE_D_ONLY"
+  },
+  "private_raw_manifest_sha256": "d609c9145e88c2f7925d1fc70bd0e42298499fc1c0f06415cb010945312bc994",
+  "native_result_sha256": "b8081598291dc62f1d236d6da41def4945c1cc6e394c5b4f4703a7915c74a7bf",
+  "raw_audit_sha256": "b82705002b0e58e22790784a43c01a89ce72742286312a6e2cf326f217d94b74",
+  "fatal_trace_sha256": "79b76afb031ca9e0b57b2eddf4f65f7bdaa8e8506f477b9bd0d7f65ca1c69bdc",
+  "wire_sha256": "974817b8a1842ea3482e900440bf5606b49514ff7e582a6eeba1c3d2888c9324",
+  "source_after_proof": "Exact local source0b915; independent of later production changes.",
+  "N01_N20_N18": "NOT_RUN",
+  "other18": "NOT_IMPLEMENTED_NOT_RUN",
+  "retry_or_product_edit": false,
+  "current_production_B_MQL_native21_CI_Cloud_or_owner_acceptance": false
+}
