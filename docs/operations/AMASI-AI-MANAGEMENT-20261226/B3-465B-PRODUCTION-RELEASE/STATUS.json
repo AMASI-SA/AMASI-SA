@@ -1,5 +1,5 @@
 {
-  "state": "OWNER_AUTHORIZED_NORMAL_MERGE_COMPLETED_NOT_PUBLISHED",
+  "state": "AUTHORIZED_MERGED_APP_FAST_FORWARDED_NOT_BUILT_NOT_PUBLISHED",
   "PR": 2607,
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
@@ -49,5 +49,20 @@
       "No publication or live verification yet",
       "No advertising or worker activation"
     ]
+  },
+  "main_update": {
+    "state": "EXACT_D_FAST_FORWARD_PASSED_NOT_DEPLOYMENT",
+    "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "finished_utc": "2026-12-28T03:09:26.555239+00:00",
+    "operator_exit_code": 0,
+    "commands": 17,
+    "passed": true,
+    "lease_created": false,
+    "publication_clicked": false,
+    "observation_custody": "Actual Chrome Code terminal output; original streams still in owned /tmp evidence directory pending full raw packet capture",
+    "raw_evidence_root": "/tmp/amasi-b3-d465-release-m_j4pelj",
+    "operator_checkpoint": "3a08b968af4eb009292bb8c6aa29caeb2e41a33c",
+    "next_safe_action": "Run build phase exactly once; original yarn build in /app/frontend without lease."
   }
 }
