@@ -1,0 +1,12 @@
+{
+  "state": "OBSERVED_CACHE_READY_SESSION_REFUSAL_FROZEN_NO_EDIT_OR_NEW_RUN",
+  "confirmed_outcome": "N01 failed with explicit-session ConfigurationError after actual public cached topology readiness and primary/identity consistency were recorded.",
+  "new_evidence": "Four cached capability samples include pre-init None/unready, first-ready replica-poll-2 and positive consistent pre-N01. These belong only to attempt05, not prior missing caches.",
+  "cause_limit": "Public topology readiness alone did not establish transaction support. Internal connection/session or adapter details remain unproven. Do not replace the source fail-closed behavior or claim old cache cause.",
+  "minimal_next_scope": [
+    "Root reviews actual session/cached/wire originals before deciding further read-only driver/interface inspection.",
+    "Preserve one-client/no-force/no-cache-patch/no-heartbeat/source/deadline constraints unless a separate future scope decision explicitly changes the fixture design.",
+    "No second source call, retry, new client or source patch after this failure; freeze and independently review current native evidence first."
+  ],
+  "further_native_execution_or_code_edits": false
+}
