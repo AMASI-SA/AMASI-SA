@@ -1,0 +1,28 @@
+{
+  "state": "ORIGINAL_VERIFY_THREE_PASSED_AND_OWN_LEASE_CLOSED",
+  "zip_bytes": 264883,
+  "zip_sha256": "f7de0e1d432f68ddd6f58f66770e3d636b8d39616c42ab909d52c54440238424",
+  "manifest_rows_verified": 17,
+  "crc_members_verified": 18,
+  "original_commands": 4,
+  "all_original_stream_hashes_verified": 8,
+  "all_original_exits_zero": true,
+  "original_new_verify_commands": 1,
+  "original_internal_checks": 3,
+  "frontend_requests_per_probe": 788,
+  "frontend_requests_three_probes": 2364,
+  "backend_source_file_count_bound": 1759,
+  "release_control_file_count_bound": 372,
+  "original_source_summaries_equal_prepared": true,
+  "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "boot_started_at_observations": [
+    "2026-12-28T03:34:38.858554+00:00",
+    "2026-12-28T03:34:40.395831+00:00"
+  ],
+  "finished_utc": "2026-12-28T03:55:06.940904+00:00",
+  "guard_active_after": false,
+  "source_only_import_claim": false,
+  "qualification": "Original stdout/stderr/metadata retained, not individual raw HTTP wire responses. Original verify outputs source manifest summaries (file_count), not full files arrays; reader corrected this without repeating guard. Current UI newer green Deployment finished/event420470be/versiond15c0e3 is recorded literally; ordinal stays100, no fabricated101 or literal older Succeeded text."
+}
