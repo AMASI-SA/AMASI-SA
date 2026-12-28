@@ -1,0 +1,14 @@
+{
+  "B095_rewritten": false,
+  "CI": "Original automatic events may now run; no rerun/dispatch/cancel authorized or used",
+  "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "canonical_production": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "normal_source_push_only": true,
+  "production_changed": false,
+  "recorded_utc": "2026-12-28T07:12:40.372943+00:00",
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "source_remote_exact": true,
+  "source_worktree_clean": true,
+  "tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+}

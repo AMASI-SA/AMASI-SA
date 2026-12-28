@@ -1,0 +1,31 @@
+{
+  "AST_preservation": "AST-PRESERVATION.json",
+  "base_records": 7693,
+  "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "clean": true,
+  "future_reconciliation": "This is development source onD465. Any later release must preserve current production andB095 source; no A/B freeze or deployment acceptance.",
+  "intent_full_history_delta_empty": true,
+  "intent_mode_type_blob_unchanged": true,
+  "other_records_exact": 7691,
+  "paths": [
+    {
+      "bytes": 57581,
+      "path": "backend/snapchat_v2/sync_pipeline.py",
+      "record": "100644 blob 960bd557822ac5ce954cdff39f5242e4f1f01834",
+      "sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9"
+    },
+    {
+      "bytes": 39686,
+      "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+      "record": "100644 blob be710f6d726ba1b795a89db92573c775f00a2e18",
+      "sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1"
+    }
+  ],
+  "publication_acceptance": false,
+  "recorded_utc": "2026-12-28T07:09:54.898541+00:00",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "source_CI": "Not started by this freeze; normal source push may trigger original workflows later",
+  "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-captured-catalog-source-20261228\\AMASI-SA"
+}

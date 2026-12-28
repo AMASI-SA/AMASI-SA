@@ -4,18 +4,33 @@
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "bootstrap": "BOOTSTRAP.json",
   "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "component_Draft": "Paused by root; integration source is prepared separately",
   "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
-  "next_safe_action": "Implement approved bounded optional capture in sync_pipeline.py only; retain original RED and registered module coverage",
-  "phase": "REGISTERED_MODULE_RED_VERIFIED_SOURCE_WIP",
+  "local_final": {
+    "adjacent": 59,
+    "cases": 111,
+    "errors": 0,
+    "failures": 0,
+    "passed": 111,
+    "registered_module": 52,
+    "run": "LITERAL-HEAD-FULL-01",
+    "skips": 0
+  },
+  "next_safe_action": "Independent immutable source/native review; preserve295 and all previous sources. No source changes without a new pin. Root alone owns integration/release/currentMain.",
+  "phase": "SOURCE_FROZEN_PUSHED_LOCAL_QUALIFIED_PASS_PENDING_INDEPENDENT_REVIEW",
   "production_changed": false,
-  "result": "Original full registered module34cases:22 requested feature failures+12pass (10 old+2 cancellation controls);0errors/skips",
+  "result": "Qualified source/local PASS; no CI or release acceptance",
   "root_authorization": "762417be63dd349891d818b56c7ddfbad6bacdeb:docs/operations/AMASI-AI-MANAGEMENT-20261226/SNAP-CATALOG-CAPTURE-SOURCE-CONTRACT-ROOT.json",
   "root_owns": "AllCode/main/guard/lease/production/merge/publication; none from this task",
-  "source_head": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "source_head": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
   "source_paths": [
     "backend/snapchat_v2/sync_pipeline.py",
     "backend/tests/test_snapchat_native_data_sync_v2.py"
   ],
-  "working_tree": "Only authorized test file dirty; runtime original; exact raw/LF inputs and patch frozen",
+  "source_pushed": true,
+  "source_report": "SOURCE-FROZEN.json",
+  "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+  "working_tree": "Literal295 clean before/after final111; only authorized2sourcepaths differ fromD465",
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-captured-catalog-source-20261228\\AMASI-SA"
 }

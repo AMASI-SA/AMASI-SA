@@ -1,0 +1,17 @@
+{
+  "all_hashes_CRC_exact": true,
+  "all_payloads_on_D": "D:\\CodexTaskEvidence\\AMASI\\SNAP_CAPTURED_CATALOG_SOURCE_20261228\\r11_port_after_guard",
+  "archive": "SNAP-CAPTURED-CATALOG-SOURCE-NATIVE-01.zip",
+  "archive_bytes": 3536289,
+  "archive_sha256": "90a8116ec2789d80c2edf2f4d6ead005b7470a382fdcddc573d01d020b1c33f9",
+  "local_final": "111P0FES literal clean295; Windows synthetic fixtures; noCIorproductionclaim",
+  "manifest_rows": 333,
+  "manifest_sha256": "ae377e51baa83b176b9443204b3701dda91b23acd2e198b24707867dc95a912a",
+  "members": 334,
+  "next": "Publish own evidence branch and independently read immutable bytes; no component Draft per root",
+  "report_sha256": "b2b0ca8c1a661bf0dbe809aeec56ed290ffaccd603f0785b16cae78c51e20113",
+  "risk_sha256": "e0546fd09bef20eb13343ee262724b1196234b6d8a23c60e43be3795f627091b",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "tree": "57690836de125a065bcc80ac62db4d90e193ebc2"
+}

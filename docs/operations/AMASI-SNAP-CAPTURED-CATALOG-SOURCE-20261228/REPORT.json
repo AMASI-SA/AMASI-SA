@@ -1,0 +1,329 @@
+{
+  "B095_changed": false,
+  "CI_acceptance": false,
+  "CI_registration": [
+    {
+      "bytes": 4746,
+      "path": ".github/workflows/snapchat-integrations-v2.yml",
+      "registered_module_lines": [
+        {
+          "line": 12,
+          "text": "      - \"backend/tests/test_snapchat_native_data_sync_v2.py\""
+        },
+        {
+          "line": 59,
+          "text": "          python -m py_compile tests/test_snapchat_native_data_sync_v2.py"
+        },
+        {
+          "line": 73,
+          "text": "          tests/test_snapchat_native_data_sync_v2.py"
+        }
+      ],
+      "sha256": "74f96c7f7ec7745083f00ef5c33d76cbfc53c68c006ab0db655dcca6f069d616",
+      "source_and_base_exact": true
+    },
+    {
+      "bytes": 5431,
+      "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+      "registered_module_lines": [
+        {
+          "line": 26,
+          "text": "      - \"backend/tests/test_snapchat_native_data_sync_v2.py\""
+        },
+        {
+          "line": 72,
+          "text": "          tests/test_snapchat_native_data_sync_v2.py"
+        }
+      ],
+      "sha256": "89a91b78407d5312659689f0e0d4d8e02081282d0aa51295fa4250a499465606",
+      "source_and_base_exact": true
+    },
+    {
+      "bytes": 1884,
+      "path": ".github/workflows/latency-evidence.yml",
+      "registered_module_lines": [
+        {
+          "line": 40,
+          "text": "          backend/tests/test_snapchat_native_data_sync_v2.py"
+        }
+      ],
+      "sha256": "23aefcf3de2bc55e60616c5dcd43bd28a69185f71f506c0cb33188d6372da089",
+      "source_and_base_exact": true
+    }
+  ],
+  "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "consumers": {
+    "D_B_SnapV2_and_frontend_delta_empty": true,
+    "anchors": [
+      {
+        "line": 29,
+        "meaning": "explicit LEVELS, not identities.values",
+        "path": "backend/snapchat_v2/empty_hierarchy.py"
+      },
+      {
+        "line": 198,
+        "meaning": "LEVEL_STATUS_FIELDS controls completion; summary copied as opaque metadata",
+        "path": "backend/snapchat_v2/sync_runs.py"
+      },
+      {
+        "line": 113,
+        "meaning": "fixed financial/level status values",
+        "path": "backend/snapchat_v2/status.py"
+      },
+      {
+        "line": 263,
+        "meaning": "fixed producing level/identity status proof",
+        "path": "backend/integrations_control_center/snapchat_readiness_provenance.py"
+      }
+    ],
+    "conclusion": "Inspected consumers use fixed entity LEVELS/status fields, not every summary.identity key. No fourth-entity/all(status) reducer found on this source path. Original empty_hierarchy_proof and complete_sync_run behavior with added capture metadata independently exercised in4 local cases.",
+    "findings": [],
+    "frontend": "SnapchatV2Page uses fixed status and finance fields; recovery shallow-spreads run.summary and never enumerates summary.identity as entities. No frontend source modification.",
+    "qualification": "Static exact-Git consumer/call-path pass plus local backend behavioral cases; not live UI, browser, arbitrary external plugin/reflection or Linux CI acceptance.",
+    "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_records": [
+      {
+        "D_B_blob": "ea845c9b4924046093e6fb57b20fb00fd4878a3f",
+        "bytes": 5518,
+        "path": "backend/snapchat_v2/empty_hierarchy.py",
+        "sha256": "801864ff1963b4254c736824b9d9c1ff98d51c84b0f181e2c210834081f9f3a7"
+      },
+      {
+        "D_B_blob": "a6d16e6aeb9ef48c1af4725c431b77954e85a4e9",
+        "bytes": 9263,
+        "path": "backend/snapchat_v2/sync_runs.py",
+        "sha256": "68e30fc55eb4bf3b6fea40c6cb0e0a89bfb41e756a47a0e2b2b38f9a853e77d0"
+      },
+      {
+        "D_B_blob": "763e181da3ad1a3774983c8759bd63643497c664",
+        "bytes": 5146,
+        "path": "backend/snapchat_v2/status.py",
+        "sha256": "3aed57ce9338d5145ac870ef46ae8d58b7611ee5e738d6efbcfbd39db3f9ce33"
+      },
+      {
+        "D_B_blob": "1969b2cbcfc52471a9adb25ba608a36e7ad152f8",
+        "bytes": 24117,
+        "path": "backend/integrations_control_center/snapchat_readiness_provenance.py",
+        "sha256": "43fe728c3c9ae6eb3cd6035af0feed2d80440189b65009e47f9909b302046cc1"
+      },
+      {
+        "D_B_blob": "5eb7de14935a1029d4fedb7f651dfa5d4f89b9f2",
+        "bytes": 45234,
+        "path": "frontend/src/pages/SnapchatV2Page.jsx",
+        "sha256": "1b8d2ab5e20d9383928402d937b2867a07861ffdc3fdf436c1de1afb0656dbd7"
+      },
+      {
+        "D_B_blob": "b80f8d065104b7afb934f3f698faa5e165b99a55",
+        "bytes": 9778,
+        "path": "frontend/src/lib/snapchatSyncRecovery.js",
+        "sha256": "05b08f1cd04b0c577473288f0e3f7ca8e1a9322e3601b9b8aa0568abe247dd37"
+      }
+    ],
+    "tests": "GREEN-COMPAT-01:4P0FES, original consumer functions with synthetic run storage; no provider or actual database"
+  },
+  "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "final_cohorts": {
+    "test_snapchat_native_data_sync_v2.py": 52,
+    "test_snapchat_reporting_v2_entity_performance.py": 18,
+    "test_snapchat_reporting_v2_hourly_publish_heartbeat.py": 5,
+    "test_snapchat_reporting_v2_operational_hours.py": 36
+  },
+  "guard_probes": "Existing registered module includes malformed scope/counts/type/nesting/unserializable/NaN/scalar/capacity/confirmed-empty/hierarchy/duplicates/run/account/partial-save/overwrite/cancel and direct pre-copy/serializer-seam cases. Exact collection/XML/source retained.",
+  "local_final": {
+    "baseline_mismatches": [],
+    "cases": 111,
+    "dotenv_attempts": 0,
+    "errors": 0,
+    "external_DNS_attempts": 0,
+    "external_socket_attempts": 0,
+    "failures": 0,
+    "literal_HEAD": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "passes": 111,
+    "skips": 0,
+    "source_clean_unchanged": true,
+    "wall_seconds": 12.308717200008687
+  },
+  "next": "Independent source/native review and root-owned current production integration; no component Draft or release from this task.",
+  "published_production": false,
+  "recorded_utc": "2026-12-28T07:17:16.665408+00:00",
+  "risk": "RISK.json",
+  "root_scope_approval": "762417be63dd349891d818b56c7ddfbad6bacdeb",
+  "runs": [
+    {
+      "JUnit": {
+        "cases": 34,
+        "errors": 0,
+        "failures": 22,
+        "skips": 0
+      },
+      "exit": 1,
+      "run": "RED-NATIVE-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cff0dc0153d83ee015db8d5a00b521e17ef80ec8d4c0a752265b39448813fdff",
+      "wall_seconds": 10.948864900041372
+    },
+    {
+      "JUnit": {
+        "cases": 34,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0
+      },
+      "exit": 0,
+      "run": "GREEN-NATIVE-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e9d006b87b4f57f296a23d76a9c988416e596d872aa003d99fd06d9e9f2e2f5e",
+      "wall_seconds": 8.51706829998875
+    },
+    {
+      "JUnit": {
+        "cases": 41,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0
+      },
+      "exit": 0,
+      "run": "GREEN-NATIVE-02",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a296ba4e9096c6f0d55a813d73fc0f35d652eb737d941a80a98afecccf458fd8",
+      "wall_seconds": 8.960835999983829
+    },
+    {
+      "JUnit": {
+        "cases": 4,
+        "errors": 0,
+        "failures": 1,
+        "skips": 0
+      },
+      "exit": 1,
+      "run": "RED-ESCAPE-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "39c4250285446e835f4352ca044e3b0579586485867f75d30bd72d7a39cf03b0",
+      "wall_seconds": 4.261019300029147
+    },
+    {
+      "JUnit": {
+        "cases": 48,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0
+      },
+      "exit": 0,
+      "run": "GREEN-NATIVE-03",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "51fc8267116c0caf124ad4cad7dc8467248774c8a5cdb5c17aeba495e5b38a23",
+      "wall_seconds": 9.406561099982355
+    },
+    {
+      "JUnit": {
+        "cases": 4,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0
+      },
+      "exit": 0,
+      "run": "GREEN-COMPAT-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "87833dddf72a0378efd43ecb259aa488a5e88e76735bc52b0ca7b203cadc2df2",
+      "wall_seconds": 5.40396010002587
+    },
+    {
+      "JUnit": {
+        "cases": 111,
+        "errors": 0,
+        "failures": 2,
+        "skips": 0
+      },
+      "exit": 1,
+      "run": "FULL-ADJACENT-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d47be03bb55645a7eef48ec9e596a98b1eea193c507c34e238489077bcd161f3",
+      "wall_seconds": 12.86059340002248
+    },
+    {
+      "JUnit": {
+        "cases": 2,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0
+      },
+      "exit": 0,
+      "run": "ADJACENT-HELPER-CORRECTION-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9480c4da6f83110570f57d35737acd850acfdeea9e9d500b8070f55c3cd4fe64",
+      "wall_seconds": 4.6746189999976195
+    },
+    {
+      "JUnit": {
+        "cases": 111,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0
+      },
+      "exit": 0,
+      "run": "LITERAL-HEAD-FULL-01",
+      "source_unchanged": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "21c7bd2e21521d8b269f67d674ecd5ebe163dfad018bd4afc85a269f546846af",
+      "wall_seconds": 12.308717200008687
+    }
+  ],
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "source_composition": {
+    "AST_preservation": "AST-PRESERVATION.json",
+    "base_records": 7693,
+    "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+    "clean": true,
+    "future_reconciliation": "This is development source onD465. Any later release must preserve current production andB095 source; no A/B freeze or deployment acceptance.",
+    "intent_full_history_delta_empty": true,
+    "intent_mode_type_blob_unchanged": true,
+    "other_records_exact": 7691,
+    "paths": [
+      {
+        "bytes": 57581,
+        "path": "backend/snapchat_v2/sync_pipeline.py",
+        "record": "100644 blob 960bd557822ac5ce954cdff39f5242e4f1f01834",
+        "sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9"
+      },
+      {
+        "bytes": 39686,
+        "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+        "record": "100644 blob be710f6d726ba1b795a89db92573c775f00a2e18",
+        "sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1"
+      }
+    ],
+    "publication_acceptance": false,
+    "recorded_utc": "2026-12-28T07:09:54.898541+00:00",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "source_CI": "Not started by this freeze; normal source push may trigger original workflows later",
+    "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-captured-catalog-source-20261228\\AMASI-SA"
+  },
+  "source_remote_exact": {
+    "B095_rewritten": false,
+    "CI": "Original automatic events may now run; no rerun/dispatch/cancel authorized or used",
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+    "canonical_production": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "normal_source_push_only": true,
+    "production_changed": false,
+    "recorded_utc": "2026-12-28T07:12:40.372943+00:00",
+    "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "source_remote_exact": true,
+    "source_worktree_clean": true,
+    "tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+  "verdict": "QUALIFIED_SOURCE_LOCAL_PASS_PENDING_INDEPENDENT_REVIEW"
+}
