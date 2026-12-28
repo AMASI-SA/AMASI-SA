@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8585,
+      "sha256": "792ca01e7f222978057af6d361e5d478e809f46228949fd221b29d3cdd91858b"
+    },
+    {
+      "path": "RED-01-RAW.zip",
+      "bytes": 128533,
+      "sha256": "b285abf18a639b1200e354018c40309d05097be1283a9a035a3cd63aaf873d5d"
+    }
+  ],
+  "count": 2,
+  "bytes": 137118
+}

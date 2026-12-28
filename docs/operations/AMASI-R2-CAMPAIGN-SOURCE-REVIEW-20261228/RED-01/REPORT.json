@@ -1,0 +1,168 @@
+{
+  "status": "INHERITED_ROW_COVERAGE_CONTRACT_RED_REPRODUCED_NO_PRODUCT_PATCH",
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "campaign_function_inherited_byte_and_AST_exact": true,
+  "campaign_function_sha256": "6d4369a7c8aa930e0ff10b1bb9169e9dfb8160b9482ffd2e25d8fa3c5660a911",
+  "not_an_A3_introduced_regression": true,
+  "initial_source_only_report_remains_proposal_only": {
+    "commit": "a49f1f6dbae2549db138959255946197b0d71fb1",
+    "report_sha256": "5770ef1b4ddb819c817a45e5be06092d62c3dee94bf9ff83bd1e25b81bbc3d4c"
+  },
+  "execution": {
+    "counts": {
+      "tests": 3,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    "exit_code": 1,
+    "unselected_original_cases": 41,
+    "original_definitions_AST_unchanged": 41,
+    "command": [
+      "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "-B",
+      "D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_PROFIT_SOURCE_REVIEW_20261228\\red\\audit_pytest_launcher.py",
+      "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-campaign-row-red-20261228\\AMASI-SA\\backend\\tests\\test_mezan_mcp_ads_decision_marketing.py",
+      "--noconftest",
+      "--import-mode=importlib",
+      "-p",
+      "pytest_asyncio.plugin",
+      "-q",
+      "-k",
+      "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown",
+      "--basetemp=D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_PROFIT_SOURCE_REVIEW_20261228\\red\\pytest-temp",
+      "--junitxml=D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_PROFIT_SOURCE_REVIEW_20261228\\red\\RED.xml"
+    ],
+    "cwd": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-campaign-row-red-20261228\\AMASI-SA\\backend",
+    "audit": {
+      "external_socket_attempts": 0,
+      "dotenv_read_attempts": 0,
+      "stdlib_socketpair_ipc_connections": 3,
+      "exit_code": 1,
+      "wall_seconds": 5.741139699995983,
+      "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "product_module_origin": "D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_PROFIT_SOURCE_REVIEW_20261228\\red\\immutable-e460\\backend\\mezan_mcp\\ads_decision_marketing.py",
+      "product_module_sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "target_module_or_auth_mocked": false,
+      "synthetic_original_DB_harness": true,
+      "native_Mongo_or_public_endpoint_proof": false
+    }
+  },
+  "observations": [
+    {
+      "synthetic_only": true,
+      "attribution_mode": "unattributed",
+      "source_orders": 1,
+      "ambiguous_orders": 0,
+      "unattributed_orders": 1,
+      "top_complete": false,
+      "row_complete": true,
+      "eligible_to_scale": false,
+      "profitability_status_token": "loss",
+      "confirmed_orders_in_entity_bucket": 0,
+      "provider_complete": true,
+      "provider_spend_is_null": false,
+      "profit_before_is_null": false,
+      "profit_after_is_null": false,
+      "product_cost_is_null": false,
+      "execution_cost_is_null": false,
+      "read_collections": [
+        "mezan_integration_accounts_v2",
+        "mezan_ad_account_cost_settings_v2",
+        "mezan_meta_campaign_performance_daily_v2",
+        "mezan_attribution_order_ledger_v1",
+        "mezan_campaign_product_links_v2"
+      ]
+    },
+    {
+      "synthetic_only": true,
+      "attribution_mode": "ambiguous",
+      "source_orders": 1,
+      "ambiguous_orders": 1,
+      "unattributed_orders": 0,
+      "top_complete": false,
+      "row_complete": true,
+      "eligible_to_scale": false,
+      "profitability_status_token": "loss",
+      "confirmed_orders_in_entity_bucket": 0,
+      "provider_complete": true,
+      "provider_spend_is_null": false,
+      "profit_before_is_null": false,
+      "profit_after_is_null": false,
+      "product_cost_is_null": false,
+      "execution_cost_is_null": false,
+      "read_collections": [
+        "mezan_integration_accounts_v2",
+        "mezan_ad_account_cost_settings_v2",
+        "mezan_meta_campaign_performance_daily_v2",
+        "mezan_attribution_order_ledger_v1",
+        "mezan_campaign_product_links_v2"
+      ]
+    },
+    {
+      "synthetic_only": true,
+      "attribution_mode": "matched_unknown_cost_control",
+      "source_orders": 1,
+      "ambiguous_orders": 0,
+      "unattributed_orders": 0,
+      "top_complete": false,
+      "row_complete": false,
+      "eligible_to_scale": false,
+      "profitability_status_token": "unknown",
+      "confirmed_orders_in_entity_bucket": 1,
+      "provider_complete": true,
+      "provider_spend_is_null": false,
+      "profit_before_is_null": true,
+      "profit_after_is_null": true,
+      "product_cost_is_null": true,
+      "execution_cost_is_null": true,
+      "read_collections": [
+        "mezan_integration_accounts_v2",
+        "mezan_ad_account_cost_settings_v2",
+        "mezan_meta_campaign_performance_daily_v2",
+        "mezan_attribution_order_ledger_v1",
+        "mezan_campaign_product_links_v2"
+      ]
+    }
+  ],
+  "mechanism": [
+    "Unattributed/ambiguous source facts are excluded before the entity bucket (A3:650-670; base offsets -8).",
+    "A saved complete performance row still seeds the entity bucket. With no assigned confirmed facts, all([]) is True at A3:695 and empty sums produce numeric subset totals.",
+    "Row proven at 738 and complete/status at 764-767 omit global attribution counters; top complete at 775 includes them.",
+    "Both failure cases reach the row.complete assertion with provider coverage complete, a nonempty source-order cohort, top.complete=False and eligible_to_scale=False.",
+    "The matched unknown-cost control retains null financial fields and unknown status. Existing finance cost proof logic was not bypassed or changed."
+  ],
+  "semantic_qualification": [
+    "The RED asserts the proposed conservative row-level strict-unknown contract. It is also direct characterization of actual reducer fields; it does not establish that all existing clients define row.complete as global attribution completeness.",
+    "profitability_status_token='loss' in synthetic observations is a returned classification token, not confirmed loss, profit or attribution for any real campaign.",
+    "An empty attributed subset and an actually empty source cohort are different. This probe covers only the former with a nonempty unresolved source cohort.",
+    "No allocation of unresolved orders, provider conversions, product links or unknown costs to a campaign was invented.",
+    "scale_readiness independently rejects top.complete=False (ads_decision_reports.py:280), so no server-side scale-authority bypass is established."
+  ],
+  "next_bounded_design_if_authorized": "Resolve the row-level contract explicitly: keep observed provider spend and known attribution subsets labeled, while withholding unqualified complete/P&L status when relevant attribution coverage is unresolved. Reuse existing counters/reducer; do not distribute unknown orders/costs or duplicate finance calculations. No product patch is authorized/applied by this packet.",
+  "native_data_gaps_remain": [
+    "actual historical product/supplier/variant cost proof",
+    "native complete shipping/payment charge evidence",
+    "saved verified FX and provider coverage",
+    "unique confirmed native campaign attribution"
+  ],
+  "limitations": [
+    "Windows Python3.13.15, not Linux CI or deployed runtime",
+    "original in-memory reducer harness, not native Mongo/public MCP/HTTP",
+    "only three selected new cases; 41 existing cases deselected, not asserted passed",
+    "no actual data, source/config/flags/production changes, provider/MCP/model/Code calls or execution authority",
+    "A3/B3/D465 release untouched; only the new isolated worktree test module differs from A3"
+  ],
+  "setup_failure_preserved": "PREPARE-01 stopped before worktree creation because evidence script expected show-ref --verify missing-ref exit1 rather than128. --quiet corrected only this preparatory check; no test/target code changed and the first trace is preserved.",
+  "archive": {
+    "file": "RED-01-RAW.zip",
+    "bytes": 128533,
+    "sha256": "b285abf18a639b1200e354018c40309d05097be1283a9a035a3cd63aaf873d5d",
+    "members": 27,
+    "hashed_rows": 26,
+    "all_CRC_and_hashes_verified": true
+  }
+}
