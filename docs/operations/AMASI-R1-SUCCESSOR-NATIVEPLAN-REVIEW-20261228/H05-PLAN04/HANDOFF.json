@@ -1,0 +1,27 @@
+{
+  "state": "CLOSED_INDEPENDENT_READ_ONLY_REVIEWS",
+  "packet_commit": "1d4ff316445b39895a23f94f61b0726c912ca2e6",
+  "tree": "f08db55a9cebd14b4ef15a39fdb5629f416f34ce",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "only_requested_docs_changed": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8154188475",
+  "production_mapping": {
+    "report_path": "docs/operations/AMASI-PRODUCTION-5C38-A6-R1-REVIEW-20261228/REPORT.json",
+    "report_sha256": "ed5a65f9ce46eb402d6fc527bbf95efbdccef52555749870e349e1cc10a5a017",
+    "verdict": "FRESH_SOURCE_COMPOSITION_AND_CURRENT_HEAD_GATES_REQUIRED",
+    "original_full_local_report_sha256": "16f05b3a4224fe7ccd2676ea0ae77c9875553a8abc36fae643523a3e24039361"
+  },
+  "h05_plan04": {
+    "report_path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H05-PLAN04/REPORT.json",
+    "report_sha256": "996eff00be990fda8d07611d5f1b36ccc2b04fc73224284f0e7d5128f6782374",
+    "private_manifest_sha256": "15eacf859add48d9426e8b08f0d63f6e96d10f681d7530e7f20e513dd1b8efd2",
+    "verdict": "QUALIFIED_STATIC_H05_PLAN04_COMPATIBILITY_PASS",
+    "executions_by_reviewer": 0,
+    "implemented_cases_only": [
+      "N01",
+      "N20",
+      "N18"
+    ],
+    "other18": "NOT_IMPLEMENTED_NOT_RUN"
+  }
+}
