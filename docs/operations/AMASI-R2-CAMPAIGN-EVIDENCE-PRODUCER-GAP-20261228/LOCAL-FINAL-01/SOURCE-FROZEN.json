@@ -1,0 +1,53 @@
+{
+  "state": "WIP_FROZEN_BEFORE_GREEN",
+  "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
+  "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "branch": "codex/amasi-r2-attribution-provenance-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-attribution-provenance-20261228\\AMASI-SA",
+  "paths": [
+    "backend/mezan_attribution_order_ledger.py",
+    "backend/mezan_attribution_ledger_sync.py",
+    "backend/tests/test_mezan_attribution_order_ledger.py"
+  ],
+  "other7690entries_mode_type_blob_exact": true,
+  "full_index_entries": 7693,
+  "intent_unchanged": true,
+  "intent_history_since_base_empty": true,
+  "intent_is_historical_source7893_not_this_fix": true,
+  "clean": true,
+  "source_rows": [
+    {
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "git_record": "100644 blob 879c3c7963fe5489b56fde67d936f3a16d7784fa",
+      "physical_bytes": 15682,
+      "physical_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "Git_LF_bytes": 15682,
+      "Git_LF_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "physical_matches_Git_LF": true,
+      "only_CRLF_if_different": true
+    },
+    {
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "git_record": "100644 blob 1a87061ad06c17ca6bbdae4749f47e13bc9e3032",
+      "physical_bytes": 5999,
+      "physical_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "Git_LF_bytes": 5999,
+      "Git_LF_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "physical_matches_Git_LF": true,
+      "only_CRLF_if_different": true
+    },
+    {
+      "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "git_record": "100644 blob ddc7439faaa342934de82ca0aad12cdfc35917ae",
+      "physical_bytes": 14140,
+      "physical_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "Git_LF_bytes": 14140,
+      "Git_LF_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "physical_matches_Git_LF": true,
+      "only_CRLF_if_different": true
+    }
+  ],
+  "local_Green": "NOT_RUN",
+  "native_DB_Code_flags_provider_or_production_calls": false
+}

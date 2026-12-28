@@ -1,0 +1,311 @@
+{
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "scope": "Original source fix/pure local checks; pending independent final acceptance, not release/native evidence",
+  "files": [
+    {
+      "path": "FINAL-REPORT.json",
+      "bytes": 9166,
+      "sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414"
+    },
+    {
+      "path": "STATUS-FINAL-LOCAL.json",
+      "bytes": 742,
+      "sha256": "3a87d9ff5a5b37fd85c376db74ac85c51447b7a4e4a3d5b162c8e2dcc1b8abc4"
+    },
+    {
+      "path": "SOURCE-FROZEN.json",
+      "bytes": 2305,
+      "sha256": "3b6aa69fbf56aeb385eaaef7e39654ab53845b8eef39cde7280a5001b758429f"
+    },
+    {
+      "path": "SOURCE-REMOTE-REF.json",
+      "bytes": 2351,
+      "sha256": "ff50ee190af91c504458f864d89c04220edddff489819265d1b311cc3e2eeff9"
+    },
+    {
+      "path": "SOURCE-PUSH.json",
+      "bytes": 761,
+      "sha256": "33c70968974a6145327068a8f3361635e7f22cb6a881179c7897786f71ff675b"
+    },
+    {
+      "path": "AST-PRESERVATION.json",
+      "bytes": 188,
+      "sha256": "928e27fd9eb2436af8e6b627066409fc561b1aabae0d37d596cae866fb51758d"
+    },
+    {
+      "path": "APPLY-FREEZE-COMMANDS.json",
+      "bytes": 18251,
+      "sha256": "fd4e7f054938e7232b1aeb158c0c27e153b814990a8015b0328aa6a8c7b74e0e"
+    },
+    {
+      "path": "APPLY-FREEZE-SOURCE.py",
+      "bytes": 6648,
+      "sha256": "29a10217941f4c24a01312ae8a21573588a912438773cfafd30519feceee163c"
+    },
+    {
+      "path": "APPLIED-SOURCE.patch",
+      "bytes": 14309,
+      "sha256": "e5b52567a3e3d3fc667feff7cdc0d7aa7730d8d71b9606ebd9d43c7e71ac65ab"
+    },
+    {
+      "path": "FUTURE-WORKTREE-PREPARED.json",
+      "bytes": 2275,
+      "sha256": "42a8197bbf7d1b3451fb78d23f1fd350778cb49cfabd20865739f95e4a429536"
+    },
+    {
+      "path": "FUTURE-WORKTREE-PREPARE-01-COMMANDS.json",
+      "bytes": 5480,
+      "sha256": "779b29732c2da301cc0db574049c17b347647c19584ce327c0a8b19f69411a20"
+    },
+    {
+      "path": "FUTURE-WORKTREE-PREPARE-01-CLASSIFICATION.json",
+      "bytes": 353,
+      "sha256": "c69b8f1325f7e726ecc281efdbc8b68a868241ac34f7855df15dee8bbd518a16"
+    },
+    {
+      "path": "PREPARE-FUTURE-WORKTREE.py",
+      "bytes": 3090,
+      "sha256": "58bdd05cf187a489c3cd3ab3b10ac3d667d0a868afc3684e52582c3666fcde9a"
+    },
+    {
+      "path": "VERIFY-FUTURE-WORKTREE.py",
+      "bytes": 2237,
+      "sha256": "560e82b3207cd2eb1e1b31b605d3c8d848528b738479a6c54c97a0113c0bf4c9"
+    },
+    {
+      "path": "BASELINE-D465-E9D8-PROOF.json",
+      "bytes": 3071,
+      "sha256": "19f524b755f12aee2c860a41dc6fbe2d02dbfc6797c22b0b172290def1c2bfbb"
+    },
+    {
+      "path": "GREEN-01-VERIFIED.json",
+      "bytes": 3886,
+      "sha256": "e41a4947266d21bb2329a77623b767c866cce61f5de47b3cbe274619f8d9f46d"
+    },
+    {
+      "path": "VERIFY-GREEN-01.py",
+      "bytes": 2544,
+      "sha256": "2feae356dc5e5e908855c94ce82410909d7bbf6ef0e32675b6507f0afe69ef32"
+    },
+    {
+      "path": "RUN-GREEN-01.py",
+      "bytes": 3280,
+      "sha256": "d800c684ec987a906fb19f1d969b403508094dfd64999e3a78702b0ce502b978"
+    },
+    {
+      "path": "PURE-GREEN-HARNESS.py",
+      "bytes": 4118,
+      "sha256": "8e5ffb558e3af01a036df108351cb64769d3c4103e076efe5f58da7bb4ec4630"
+    },
+    {
+      "path": "PURE-GREEN-HARNESS-02.py",
+      "bytes": 5524,
+      "sha256": "b36329b117b8dca036ee63b3e2e2628e318c1e31df36211ddfc710f9152988cd"
+    },
+    {
+      "path": "COMPAT-01-CLASSIFICATION.json",
+      "bytes": 838,
+      "sha256": "2094d8c63e9b6afcf41c3288b2610765c5eb5e3134d24cdfb46d6e97bb0a28a3"
+    },
+    {
+      "path": "COMPAT02-PREPARE-TOOL-RESET-CLASSIFICATION.json",
+      "bytes": 309,
+      "sha256": "f43e27cd4a2b6ecd282110f9bb93cffdf837c54cba57be0ae088e79e6691c4ff"
+    },
+    {
+      "path": "COMPAT-02-VERIFIED.json",
+      "bytes": 16865,
+      "sha256": "e16f1cb7db160f21fe280e6d2b09bd07d7a1c0b9c0d394cde22f093396c46683"
+    },
+    {
+      "path": "VERIFY-COMPAT-02.py",
+      "bytes": 3594,
+      "sha256": "4a6d84e472d56008b643350702636cbce67d6694a94277df889e27dd2abaed82"
+    },
+    {
+      "path": "COMPAT-02-MODULE-MAP.json",
+      "bytes": 9356,
+      "sha256": "398061c039ff4f8602af85875ff86be612de79ae238d2994e9be4f4d1f0a92a9"
+    },
+    {
+      "path": "MAP-COMPAT-02-MODULES.py",
+      "bytes": 1625,
+      "sha256": "a2b956821a356866a13400a08fa9e1810c474265fabf28a72ca2632add4a2dba"
+    },
+    {
+      "path": "RUN-COMPAT-01.py",
+      "bytes": 2999,
+      "sha256": "cce4832d7a6f25c75b418a6ef143872252f4f9c6d7d6efe65f5cfbb7d738dc10"
+    },
+    {
+      "path": "RUN-COMPAT-02.py",
+      "bytes": 3002,
+      "sha256": "44b446e1f392a9ecf738e190d754f0bc189ee843137fdb1d2753393479d0a1e5"
+    },
+    {
+      "path": "HANDOFF-RED-SERIES.json",
+      "bytes": 1830,
+      "sha256": "8d9d1563beb65224a75fc26afcadba8058d3eb0e3064efc4a09e442a6211341e"
+    },
+    {
+      "path": "SOURCE-COMMIT-MESSAGE.txt",
+      "bytes": 419,
+      "sha256": "41435a60f5ac27818db0a407fdc839e9ca2c8b3082e9a5562c7624412c16b0c9"
+    },
+    {
+      "path": "GREEN-01/AUDIT.json",
+      "bytes": 2709,
+      "sha256": "347a3701b68c4ff9828c2e11767795334d0cd497df5a8483cce009378e4d5d6d"
+    },
+    {
+      "path": "GREEN-01/COLLECTED.json",
+      "bytes": 2198,
+      "sha256": "7481ec54afe83baee777fd9f0912516b82a6aca74ec3d2eac2c5becc57a11c1b"
+    },
+    {
+      "path": "GREEN-01/pytest.xml",
+      "bytes": 2935,
+      "sha256": "6dda3c4efdc27ae7f4aa3ee6db7b0bfefee35c632dfb9458776f31cef9b88ec2"
+    },
+    {
+      "path": "GREEN-01/RESULT.json",
+      "bytes": 821,
+      "sha256": "672d79d94fd830405dd8ab76c8c40aa87a53a027349e4a5eb52495017ce01c0f"
+    },
+    {
+      "path": "GREEN-01/START.json",
+      "bytes": 3130,
+      "sha256": "8903cf30854d29ab1f533d0652bbffbaafaab416d3f27ff715cc6da49a2696ac"
+    },
+    {
+      "path": "GREEN-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "GREEN-01/stdout.txt",
+      "bytes": 101,
+      "sha256": "36ea4b0307f7c4035ac1b0973bef652d038b46b2ce80ee3a975ae5ea2feabba4"
+    },
+    {
+      "path": "COMPAT-01/AUDIT.json",
+      "bytes": 4498,
+      "sha256": "e94c90799a67125780f9f666dfad79bce58b487b3710053923937508f11beaad"
+    },
+    {
+      "path": "COMPAT-01/COLLECTED.json",
+      "bytes": 2611,
+      "sha256": "4cab8bee05cfe2f53be58b6020908e6b1aaf29e32b66940e0f52a5f8a372ffd6"
+    },
+    {
+      "path": "COMPAT-01/pytest.xml",
+      "bytes": 8143,
+      "sha256": "f65de1c7c029d34ee418f01bcbb7bb86034f040207fa6a9196ee7d1a7e92d0c1"
+    },
+    {
+      "path": "COMPAT-01/RESULT.json",
+      "bytes": 821,
+      "sha256": "b31587cc4368a2040fa8e82f51f736a88dcc598524245eff8b241d627df40332"
+    },
+    {
+      "path": "COMPAT-01/START.json",
+      "bytes": 3256,
+      "sha256": "4445cdae180064dd11c3ca64408e490c5aec5d584b25383d32a159003ae122fe"
+    },
+    {
+      "path": "COMPAT-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "COMPAT-01/stdout.txt",
+      "bytes": 4687,
+      "sha256": "e55193e6fcc648726a3261d29589ae0ab6b01f894ebc9646bac904d6e5837965"
+    },
+    {
+      "path": "COMPAT-02/AUDIT.json",
+      "bytes": 14167,
+      "sha256": "e369da39638fd09584757aaae40e7d6de9ed6ebe6e466eb345ad0c6191ecb0fb"
+    },
+    {
+      "path": "COMPAT-02/COLLECTED.json",
+      "bytes": 2611,
+      "sha256": "4cab8bee05cfe2f53be58b6020908e6b1aaf29e32b66940e0f52a5f8a372ffd6"
+    },
+    {
+      "path": "COMPAT-02/pytest.xml",
+      "bytes": 4189,
+      "sha256": "3002828b538dca6e7a972beeec4988343a9856d991560b730c0ea8a090822071"
+    },
+    {
+      "path": "COMPAT-02/RESULT.json",
+      "bytes": 822,
+      "sha256": "de0d0c31b3f949ac9809957b10ed96715aafd9a8ec21381cc2c313522600a942"
+    },
+    {
+      "path": "COMPAT-02/START.json",
+      "bytes": 3262,
+      "sha256": "fe6471f1eaa9b3bc56e4897361ba76f5c23c549d4e9011b7d68adfbbb6b81936"
+    },
+    {
+      "path": "COMPAT-02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "COMPAT-02/stdout.txt",
+      "bytes": 535,
+      "sha256": "1f502d8e9fbb1ef45adbed6da8e449dac8d5e9ab8b4dfa02b538d6a72554e329"
+    },
+    {
+      "path": "GREEN-HARNESS/CORE/test_attribution_provenance_boundary.py",
+      "bytes": 8276,
+      "sha256": "9eb681ffcde31c4986aab6faf14c5a98da9b17afa28de1809293143eb706520f"
+    },
+    {
+      "path": "GREEN-HARNESS/RED-02/test_attribution_provenance_boundary.py",
+      "bytes": 8276,
+      "sha256": "9eb681ffcde31c4986aab6faf14c5a98da9b17afa28de1809293143eb706520f"
+    },
+    {
+      "path": "GREEN-HARNESS/ROUTING/test_tiktok_routing_provenance.py",
+      "bytes": 3338,
+      "sha256": "108f3fd66ee1dce87b81a89fda2336ffae12a1c6384ac4b45a20f78775e0d04c"
+    },
+    {
+      "path": "GREEN-HARNESS/MARKERS/test_first_party_marker_boundary.py",
+      "bytes": 1205,
+      "sha256": "0147baa52eefb6800bd2b43a7c52061676953f5f869dcbb0595d3013a8564966"
+    },
+    {
+      "path": "source-Git-LF/backend/mezan_attribution_order_ledger.py",
+      "bytes": 15682,
+      "sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4"
+    },
+    {
+      "path": "tested-physical-source/backend/mezan_attribution_order_ledger.py",
+      "bytes": 15682,
+      "sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4"
+    },
+    {
+      "path": "source-Git-LF/backend/mezan_attribution_ledger_sync.py",
+      "bytes": 5999,
+      "sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36"
+    },
+    {
+      "path": "tested-physical-source/backend/mezan_attribution_ledger_sync.py",
+      "bytes": 5999,
+      "sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36"
+    },
+    {
+      "path": "source-Git-LF/backend/tests/test_mezan_attribution_order_ledger.py",
+      "bytes": 14140,
+      "sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321"
+    },
+    {
+      "path": "tested-physical-source/backend/tests/test_mezan_attribution_order_ledger.py",
+      "bytes": 14140,
+      "sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321"
+    }
+  ]
+}

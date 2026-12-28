@@ -1,0 +1,206 @@
+{
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "original_verified_sha256": "e16f1cb7db160f21fe280e6d2b09bd07d7a1c0b9c0d394cde22f093396c46683",
+  "source_modules_imported_and_Git_bound": true,
+  "cohorts_derived_from_unique_original_source_test_names": {
+    "backend/tests/test_mezan_attribution_order_ledger.py": 28,
+    "backend/tests/test_mezan_attribution_ledger_sync.py": 4,
+    "backend/tests/test_mezan_attribution_profit_bridge.py": 6
+  },
+  "observed_JUnit_classname_counts": {
+    "": 38
+  },
+  "module_assignment_derived_not_observed_XML": true,
+  "rows": [
+    {
+      "test_name": "test_exact_campaign_id_is_confirmed_and_decision_safe",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_unique_campaign_name_is_inferred_not_decision_safe",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_ambiguous_campaign_name_is_not_distributed",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_direct_order_remains_non_campaign",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_provider_purchase_count_cannot_create_attribution",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_line_items_keep_product_and_variant_identity",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_unknown_profit_remains_unknown_not_zero",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_known_profit_is_preserved_without_reconstruction",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_verified_campaign_product_link_enriches_only_after_campaign_match",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_first_party_flat_campaign_is_not_financial_attribution",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_first_party_nested_campaign_is_not_reintroduced",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_original_salla_campaign_wins_conflicting_first_party_projection",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_original_salla_nested_campaign_survives_first_party_record",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_first_party_name_hint_does_not_become_canonical_inference",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_first_party_record_does_not_change_original_direct_salla_source",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_original_provider_is_not_overridden_by_first_party_projection",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_present_first_party_marker_cannot_authorize_flat_fields[empty]",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_present_first_party_marker_cannot_authorize_flat_fields[partial]",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_present_first_party_marker_cannot_authorize_flat_fields[list]",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_present_first_party_marker_cannot_authorize_flat_fields[string]",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_present_first_party_marker_cannot_authorize_flat_fields[null]",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_first_party_timestamp_alone_cannot_authorize_flat_fields",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_raw_salla_identity_survives_null_and_timestamp_markers",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_raw_tiktok_route_survives_conflicting_first_party_provider",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_native_tiktok_loader_uses_raw_candidates_without_first_party_overlay",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_existing_native_tiktok_routing_without_marker_is_preserved",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_raw_hierarchy_wins_conflicting_first_party_hierarchy",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_marketing_evidence_selection_keeps_original_order_profit_facts",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_campaign_identities_only_use_campaign_rows",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_unknown_profit_stays_unknown",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_known_order_profit_is_carried_without_reconstruction",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_store_level_profit_totals_are_not_treated_as_order_profit",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_unknown_profit_is_excluded_not_zeroed",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_only_confirmed_rows_are_decision_safe",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_product_summary_never_invents_net_profit_allocation",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_product_line_sales_becomes_unknown_if_any_line_total_missing",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_backfill_continues_after_individual_failure",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "JUnit_classname_observed": ""
+    },
+    {
+      "test_name": "test_bridge_never_compares_partial_known_profit_as_full_total",
+      "source_module_from_unique_AST_name": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "JUnit_classname_observed": ""
+    }
+  ]
+}

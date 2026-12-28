@@ -1,0 +1,358 @@
+{
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "passed": 38,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "full_three_modules_no_selectors": true,
+  "identical38case_collection_COMPAT01": true,
+  "test_files_exact_both_runs": true,
+  "cohorts": {
+    "": 38
+  },
+  "successful_loaded_source_modules": 17,
+  "exec_record_count": 17,
+  "exec_unique_paths": 17,
+  "bindings": [
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "auth",
+      "path": "backend/auth.py",
+      "physical_bytes": 23524,
+      "physical_sha256": "1f87571704e5499c3c4d53e730f0d6b86f0827ea588a9751fec0b81bef4f4238",
+      "LF_sha256": "15976e0188e05286680cf0c4244e674f8f35efd186b2b7b9ba2a3b41092181ff",
+      "Git_LF_sha256": "15976e0188e05286680cf0c4244e674f8f35efd186b2b7b9ba2a3b41092181ff",
+      "Git_bytes": 22978
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "dashboard_cpu_budget",
+      "path": "backend/dashboard_cpu_budget.py",
+      "physical_bytes": 1103,
+      "physical_sha256": "1c568a9180e87c2fc4ab879a44b1f9cf3826d126f526744bc49a946b1f6de59d",
+      "LF_sha256": "e10212602aaf84f00d6414fe3f5e9b2851c22f40db6a92f12f120b791c8c098c",
+      "Git_LF_sha256": "e10212602aaf84f00d6414fe3f5e9b2851c22f40db6a92f12f120b791c8c098c",
+      "Git_bytes": 1066
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "integrations_control_center.campaign_product_associations",
+      "path": "backend/integrations_control_center/campaign_product_associations.py",
+      "physical_bytes": 31055,
+      "physical_sha256": "0911713c66e0861f92e9318768bfe0e45ee1b8278c3c91d8b318a605ae30ccb0",
+      "LF_sha256": "65211efad5b7b7ed4a5d39aa9eca8e9b163796b9ed2f7c855424cdc1ccd84fbb",
+      "Git_LF_sha256": "65211efad5b7b7ed4a5d39aa9eca8e9b163796b9ed2f7c855424cdc1ccd84fbb",
+      "Git_bytes": 30164
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "meta_reviewer_access",
+      "path": "backend/meta_reviewer_access.py",
+      "physical_bytes": 3938,
+      "physical_sha256": "87d96eee58c8d8c2793d25a9e257704b35d6c34469f7906d17b02435c9ee6d48",
+      "LF_sha256": "8bf22764bc4736bbea6f23305bbe7eedf618f29ffaae2992af385114bac81056",
+      "Git_LF_sha256": "8bf22764bc4736bbea6f23305bbe7eedf618f29ffaae2992af385114bac81056",
+      "Git_bytes": 3822
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "mezan_attribution_ledger_sync",
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "physical_bytes": 5999,
+      "physical_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "LF_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "Git_LF_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "Git_bytes": 5999
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "mezan_attribution_order_ledger",
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "physical_bytes": 15682,
+      "physical_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "LF_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "Git_LF_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "Git_bytes": 15682
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "mezan_attribution_profit_bridge",
+      "path": "backend/mezan_attribution_profit_bridge.py",
+      "physical_bytes": 21953,
+      "physical_sha256": "7452a4e7e226001c75e6f797789985dc3c2c777fef2d34eb0a3c26b77bd67fcd",
+      "LF_sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767",
+      "Git_LF_sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767",
+      "Git_bytes": 21476
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "order_cost_authority",
+      "path": "backend/order_cost_authority.py",
+      "physical_bytes": 66744,
+      "physical_sha256": "3017d83199f6f1df1fb0094294f35425f3570c8459dc2c416bded55264613ba3",
+      "LF_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+      "Git_LF_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+      "Git_bytes": 65638
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "order_currency",
+      "path": "backend/order_currency.py",
+      "physical_bytes": 16572,
+      "physical_sha256": "1c895aaff5cc2f4760bc6305ec0223459cc4a033ddcc46df90a65c2544caf416",
+      "LF_sha256": "a24fbde6597dd465004132bb7d60d1ff5973d843ece024c72a06825e605c7e9b",
+      "Git_LF_sha256": "a24fbde6597dd465004132bb7d60d1ff5973d843ece024c72a06825e605c7e9b",
+      "Git_bytes": 16110
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "order_status_policy",
+      "path": "backend/order_status_policy.py",
+      "physical_bytes": 10936,
+      "physical_sha256": "b53ea973257e88df34ca48ff3be4b0968460697604bee7a777c778526bc24f43",
+      "LF_sha256": "1b604dfb0b8ae679975361a616e99dc705cd73fda3daf3d3b0cf9d202ffcb030",
+      "Git_LF_sha256": "1b604dfb0b8ae679975361a616e99dc705cd73fda3daf3d3b0cf9d202ffcb030",
+      "Git_bytes": 10648
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "payment_methods",
+      "path": "backend/payment_methods.py",
+      "physical_bytes": 22357,
+      "physical_sha256": "33b5e05cec8ddeb1e7b47068080092b683c2f1bd0a7e871f71d223623dcbf738",
+      "LF_sha256": "63c0d655b513776d9f9f17eb653543265613ac1cd0c471ed8ac6f8903748a89b",
+      "Git_LF_sha256": "63c0d655b513776d9f9f17eb653543265613ac1cd0c471ed8ac6f8903748a89b",
+      "Git_bytes": 21921
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "runtime_mongo",
+      "path": "backend/runtime_mongo.py",
+      "physical_bytes": 1732,
+      "physical_sha256": "681d9750f0c72e784abc082a1ec2c1cda22989f8c8aaa150bd72b81636b282dc",
+      "LF_sha256": "220bace6fcd5875bd267d54dac975a8936de4249f8e0960c28ba291413f5f9c8",
+      "Git_LF_sha256": "220bace6fcd5875bd267d54dac975a8936de4249f8e0960c28ba291413f5f9c8",
+      "Git_bytes": 1676
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "salla_marketing_attribution",
+      "path": "backend/salla_marketing_attribution.py",
+      "physical_bytes": 19428,
+      "physical_sha256": "2e0591d7c790993d9f037cf1d79fa71a183d3fda675fd1989058eb449c813a83",
+      "LF_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0",
+      "Git_LF_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0",
+      "Git_bytes": 18863
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "tests",
+      "path": "backend/tests/__init__.py",
+      "physical_bytes": 0,
+      "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "LF_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Git_LF_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Git_bytes": 0
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "tests.test_mezan_attribution_ledger_sync",
+      "path": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "physical_bytes": 2042,
+      "physical_sha256": "eee74078c4edce1620f83740782345cf7bf7a951b67a834115d4ab3c0889c792",
+      "LF_sha256": "1ee2e4823093b0df68e2656f4dac136dac0e7b8dda527e4a9b4be8f30f74ea1f",
+      "Git_LF_sha256": "1ee2e4823093b0df68e2656f4dac136dac0e7b8dda527e4a9b4be8f30f74ea1f",
+      "Git_bytes": 1975
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "tests.test_mezan_attribution_order_ledger",
+      "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "physical_bytes": 14140,
+      "physical_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "LF_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "Git_LF_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "Git_bytes": 14140
+    },
+    {
+      "kind": "actual_source_and_test_modules",
+      "module": "tests.test_mezan_attribution_profit_bridge",
+      "path": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "physical_bytes": 6221,
+      "physical_sha256": "891b990382bf05c568182fe9b4435cc0d76a0e182da1b4a0b7b9aa8097fa3c6e",
+      "LF_sha256": "51bcffa6165a116d0f9a5c0fd6a89e214facf1bc4a8b586dd9ecb6ab2ce0ae8a",
+      "Git_LF_sha256": "51bcffa6165a116d0f9a5c0fd6a89e214facf1bc4a8b586dd9ecb6ab2ce0ae8a",
+      "Git_bytes": 6059
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/tests/__init__.py",
+      "physical_bytes": 0,
+      "physical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "LF_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Git_LF_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Git_bytes": 0
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "physical_bytes": 14140,
+      "physical_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "LF_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "Git_LF_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+      "Git_bytes": 14140
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "physical_bytes": 15682,
+      "physical_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "LF_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "Git_LF_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+      "Git_bytes": 15682
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/salla_marketing_attribution.py",
+      "physical_bytes": 19428,
+      "physical_sha256": "2e0591d7c790993d9f037cf1d79fa71a183d3fda675fd1989058eb449c813a83",
+      "LF_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0",
+      "Git_LF_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0",
+      "Git_bytes": 18863
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "physical_bytes": 2042,
+      "physical_sha256": "eee74078c4edce1620f83740782345cf7bf7a951b67a834115d4ab3c0889c792",
+      "LF_sha256": "1ee2e4823093b0df68e2656f4dac136dac0e7b8dda527e4a9b4be8f30f74ea1f",
+      "Git_LF_sha256": "1ee2e4823093b0df68e2656f4dac136dac0e7b8dda527e4a9b4be8f30f74ea1f",
+      "Git_bytes": 1975
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "physical_bytes": 5999,
+      "physical_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "LF_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "Git_LF_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+      "Git_bytes": 5999
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/integrations_control_center/campaign_product_associations.py",
+      "physical_bytes": 31055,
+      "physical_sha256": "0911713c66e0861f92e9318768bfe0e45ee1b8278c3c91d8b318a605ae30ccb0",
+      "LF_sha256": "65211efad5b7b7ed4a5d39aa9eca8e9b163796b9ed2f7c855424cdc1ccd84fbb",
+      "Git_LF_sha256": "65211efad5b7b7ed4a5d39aa9eca8e9b163796b9ed2f7c855424cdc1ccd84fbb",
+      "Git_bytes": 30164
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/tests/test_mezan_attribution_profit_bridge.py",
+      "physical_bytes": 6221,
+      "physical_sha256": "891b990382bf05c568182fe9b4435cc0d76a0e182da1b4a0b7b9aa8097fa3c6e",
+      "LF_sha256": "51bcffa6165a116d0f9a5c0fd6a89e214facf1bc4a8b586dd9ecb6ab2ce0ae8a",
+      "Git_LF_sha256": "51bcffa6165a116d0f9a5c0fd6a89e214facf1bc4a8b586dd9ecb6ab2ce0ae8a",
+      "Git_bytes": 6059
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/mezan_attribution_profit_bridge.py",
+      "physical_bytes": 21953,
+      "physical_sha256": "7452a4e7e226001c75e6f797789985dc3c2c777fef2d34eb0a3c26b77bd67fcd",
+      "LF_sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767",
+      "Git_LF_sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767",
+      "Git_bytes": 21476
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/dashboard_cpu_budget.py",
+      "physical_bytes": 1103,
+      "physical_sha256": "1c568a9180e87c2fc4ab879a44b1f9cf3826d126f526744bc49a946b1f6de59d",
+      "LF_sha256": "e10212602aaf84f00d6414fe3f5e9b2851c22f40db6a92f12f120b791c8c098c",
+      "Git_LF_sha256": "e10212602aaf84f00d6414fe3f5e9b2851c22f40db6a92f12f120b791c8c098c",
+      "Git_bytes": 1066
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/order_cost_authority.py",
+      "physical_bytes": 66744,
+      "physical_sha256": "3017d83199f6f1df1fb0094294f35425f3570c8459dc2c416bded55264613ba3",
+      "LF_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+      "Git_LF_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+      "Git_bytes": 65638
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/order_currency.py",
+      "physical_bytes": 16572,
+      "physical_sha256": "1c895aaff5cc2f4760bc6305ec0223459cc4a033ddcc46df90a65c2544caf416",
+      "LF_sha256": "a24fbde6597dd465004132bb7d60d1ff5973d843ece024c72a06825e605c7e9b",
+      "Git_LF_sha256": "a24fbde6597dd465004132bb7d60d1ff5973d843ece024c72a06825e605c7e9b",
+      "Git_bytes": 16110
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/order_status_policy.py",
+      "physical_bytes": 10936,
+      "physical_sha256": "b53ea973257e88df34ca48ff3be4b0968460697604bee7a777c778526bc24f43",
+      "LF_sha256": "1b604dfb0b8ae679975361a616e99dc705cd73fda3daf3d3b0cf9d202ffcb030",
+      "Git_LF_sha256": "1b604dfb0b8ae679975361a616e99dc705cd73fda3daf3d3b0cf9d202ffcb030",
+      "Git_bytes": 10648
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/auth.py",
+      "physical_bytes": 23524,
+      "physical_sha256": "1f87571704e5499c3c4d53e730f0d6b86f0827ea588a9751fec0b81bef4f4238",
+      "LF_sha256": "15976e0188e05286680cf0c4244e674f8f35efd186b2b7b9ba2a3b41092181ff",
+      "Git_LF_sha256": "15976e0188e05286680cf0c4244e674f8f35efd186b2b7b9ba2a3b41092181ff",
+      "Git_bytes": 22978
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/runtime_mongo.py",
+      "physical_bytes": 1732,
+      "physical_sha256": "681d9750f0c72e784abc082a1ec2c1cda22989f8c8aaa150bd72b81636b282dc",
+      "LF_sha256": "220bace6fcd5875bd267d54dac975a8936de4249f8e0960c28ba291413f5f9c8",
+      "Git_LF_sha256": "220bace6fcd5875bd267d54dac975a8936de4249f8e0960c28ba291413f5f9c8",
+      "Git_bytes": 1676
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/meta_reviewer_access.py",
+      "physical_bytes": 3938,
+      "physical_sha256": "87d96eee58c8d8c2793d25a9e257704b35d6c34469f7906d17b02435c9ee6d48",
+      "LF_sha256": "8bf22764bc4736bbea6f23305bbe7eedf618f29ffaae2992af385114bac81056",
+      "Git_LF_sha256": "8bf22764bc4736bbea6f23305bbe7eedf618f29ffaae2992af385114bac81056",
+      "Git_bytes": 3822
+    },
+    {
+      "kind": "actual_source_exec_records",
+      "path": "backend/payment_methods.py",
+      "physical_bytes": 22357,
+      "physical_sha256": "33b5e05cec8ddeb1e7b47068080092b683c2f1bd0a7e871f71d223623dcbf738",
+      "LF_sha256": "63c0d655b513776d9f9f17eb653543265613ac1cd0c471ed8ac6f8903748a89b",
+      "Git_LF_sha256": "63c0d655b513776d9f9f17eb653543265613ac1cd0c471ed8ac6f8903748a89b",
+      "Git_bytes": 21921
+    }
+  ],
+  "Mongo_constructor_attempts": 0,
+  "guarded_actual_classes": [
+    "pymongo.synchronous.mongo_client.MongoClient",
+    "pymongo.asynchronous.mongo_client.AsyncMongoClient"
+  ],
+  "guards_still_installed": true,
+  "network_socket_or_dotenv_refusals": 0,
+  "static_driver_modules_loaded": 103,
+  "namespace_startup_omission": true,
+  "original_unit_store_profit_dependency_stub": [
+    "mezan_profit_engine: sentinel replaced by original unit-test monkeypatch only"
+  ],
+  "pure_async_driver_no_event_loop": true,
+  "source_clean_before_after": true,
+  "original_COMPAT01_preserved": true,
+  "xml_sha256": "3002828b538dca6e7a972beeec4988343a9856d991560b730c0ea8a090822071",
+  "audit_sha256": "e369da39638fd09584757aaae40e7d6de9ed6ebe6e466eb345ad0c6191ecb0fb"
+}

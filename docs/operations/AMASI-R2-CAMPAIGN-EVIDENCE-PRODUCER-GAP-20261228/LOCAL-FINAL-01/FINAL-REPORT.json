@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "task": "R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228",
+  "state": "LOCAL_SOURCE_VERIFIED_WIP_INDEPENDENT_FINAL_REVIEW_PENDING",
+  "author_verdict": "QUALIFIED_SOURCE_FIX_AND_PURE_LOCAL_CHECKS_PASS_NOT_RELEASE_ACCEPTANCE",
+  "source": {
+    "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
+    "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "branch": "codex/amasi-r2-attribution-provenance-20261228",
+    "changed_paths": [
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py"
+    ],
+    "other7690_mode_type_blob_records_exact": true,
+    "full_index_entries": 7693,
+    "physical_C_worktree": true,
+    "attached_to_chat": true,
+    "clean_before_and_after_all_runs": true,
+    "committed_and_pushed_before_GREEN": true,
+    "intent_unchanged": true,
+    "intent_history_since_B_empty": true,
+    "intent_remains_historical_source7893_not_fix249": true
+  },
+  "problem_and_fix": {
+    "finding": "An unqualified first-party journey projection could become canonical confirmed/decision_safe during original backfill, or supersede a retained Salla campaign/provider.",
+    "fix": "One non-mutating marketing evidence view: absence of both markers preserves the old canonical path; presence of mezan_attribution or first_party_attribution_updated_at, including empty/partial/corrupt/null, restricts provider/source/candidate IDs/names/hierarchy to the retained Salla payload. The original matcher and native TikTok reader remain unchanged. Sync reuses the same view for TikTok route and loader input while passing the full original order to identity/profit/upsert.",
+    "preserved": [
+      "First-party records/events and flattened hints remain intact for existing display/diagnostics.",
+      "Original Salla raw campaign wins conflicting journey C2; native provider and group/ad/creative fields come from the same evidence view.",
+      "Original full-order profit facts remain the input; raw evidence selection never replaces them.",
+      "No owner/scope/permissions, cost arithmetic, limits, provider implementation, workflow flags or webhook ordering change."
+    ],
+    "baseline": "Eight responsible producer files are mode/type/blob-identical D465/e9d8; exercised defect predates #2616. No present merchant impact is inferred."
+  },
+  "RED": {
+    "primary": "3F3P/0E/S",
+    "provider": "1F/0E/S; original6 deselected",
+    "routing": "2F1P/0E/S",
+    "markers": "6F/0E/S",
+    "qualified_original_source": "Immutable e9d8 Git exports with explicit namespace/startup omission, original FakeDB protocol completion; not literal checkout or native DB.",
+    "original_first_observer_refusal": "RED01 JUnit hostname lookup refused after case bodies; partial XML and original exit/stderr remain unaccepted as completed RED counts.",
+    "defensive_inputs": "Nested metadata and malformed marker shapes are defensive synthetic cases, not fields proven written by the producer or present merchant data.",
+    "sealed_commits": [
+      "5782279b442ec94ecc46b751f81be6a7268f0e92",
+      "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f"
+    ]
+  },
+  "GREEN": {
+    "focused": {
+      "cases": 16,
+      "passed": 16,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "original_RED_case_ID_union_exact": true,
+      "test_function_ASTs_identical": true,
+      "test_setup_qualification": "CORE source setup points to the physical frozen C checkout; header SHA therefore differs from RED. Routing/marker files remain byte-exact. No full-file equality claim for CORE.",
+      "actual_imported_runtime_modules_Git_bound": 7,
+      "xml_sha256": "6dda3c4efdc27ae7f4aa3ee6db7b0bfefee35c632dfb9458776f31cef9b88ec2",
+      "proof_sha256": "e41a4947266d21bb2329a77623b767c866cce61f5de47b3cbe274619f8d9f46d"
+    },
+    "whole_compatibility": {
+      "passed": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "whole_modules": 3,
+      "no_case_selectors": true,
+      "source_case_cohorts": {
+        "ledger": 28,
+        "ledger_sync": 4,
+        "profit_bridge": 6
+      },
+      "cohort_mapping_qualification": "JUnit classname is empty in this context. Module assignment is derived from unique source test names plus actual imported/exec file bindings, not fabricated XML labels.",
+      "same38collection_and_test_bytes_COMPAT01": true,
+      "successful_source_and_test_imports": 17,
+      "actual_exec_source_paths": 17,
+      "all_exec_raw_LF_Git_bound": true,
+      "actual_MongoClient_and_AsyncMongoClient_guards_installed": true,
+      "constructor_attempts": 0,
+      "network_socket_dotenv_refusals": 0,
+      "static_driver_modules_loaded": 103,
+      "xml_sha256": "3002828b538dca6e7a972beeec4988343a9856d991560b730c0ea8a090822071",
+      "audit_sha256": "e369da39638fd09584757aaae40e7d6de9ed6ebe6e466eb345ad0c6191ecb0fb",
+      "proof_sha256": "e16f1cb7db160f21fe280e6d2b09bd07d7a1c0b9c0d394cde22f093396c46683",
+      "module_map_sha256": "398061c039ff4f8602af85875ff86be612de79ae238d2994e9be4f4d1f0a92a9"
+    },
+    "original_COMPAT01": "37P1F retained. Blanket observer blocked static pymongo.errors import before client/network; COMPAT02 refines observation to forbid actual constructors on the classes (aliases included) and sockets, not static definitions.",
+    "counts_qualification": "Focused16 and compatibility38 are separate local contexts, not a claim of54 unique native or CI cases."
+  },
+  "requirements": [
+    {
+      "requirement": "Do not promote weak/malformed journey provenance",
+      "evidence": "Original negative RED; same16case union GREEN plus marker tests in frozen source module",
+      "result": "PASS_PURE_SOURCE_BOUNDARY"
+    },
+    {
+      "requirement": "Preserve independent native Salla evidence/provider/hierarchy and legacy no-marker behavior",
+      "evidence": "Positive/conflict/raw nested/direct controls and hierarchy conflict source test",
+      "result": "PASS_PURE_SOURCE_BOUNDARY"
+    },
+    {
+      "requirement": "Use the qualified view in TikTok routing and loader without replacing original identity/profit",
+      "evidence": "Original routing2F1P; GREEN and frozen source routing/profit spies; native reader unchanged",
+      "result": "PASS_CONTRACT_NOT_NATIVE_TIKTOK_EXECUTION"
+    },
+    {
+      "requirement": "Small isolated delta and exact baseline preservation",
+      "evidence": "Source freeze3paths/7690others/intent plus AST preservation and independent Root/shared static reads",
+      "result": "PASS_IMMUTABLE_GIT"
+    },
+    {
+      "requirement": "Current real campaign profitability or historical data correction",
+      "evidence": "Not run; saved controls do not contain original raw Salla attribution data",
+      "result": "UNPROVEN_OUTSIDE_SOURCE_FIX_SCOPE"
+    }
+  ],
+  "qualifications": [
+    "Namespace parents omit router startup. The pure async driver requires in-memory awaits to complete without external yielding; no native event-loop/concurrency or complete application startup claim.",
+    "The original bridge unit monkeypatches the store-profit dependency. A sentinel module supplies only that intended monkeypatch boundary; no mezan_profit_engine/native financial calculation coverage is claimed.",
+    "COMPAT02 loads PyMongo static definitions and exception types; the actual client classes are guarded, with zero construction attempts and socket/dotenv activity. This is not zero driver-module evidence.",
+    "Source/test physical CRLF versus Git LF is recorded explicitly. The initial worktree AGENTS direct-byte assertion failed only on EOL after clean/full-index checks; no config or source was changed to hide it.",
+    "Node REPL reset prevented one COMPAT02 preparation dispatch; the subsequent missing-runner command ran no test. Original orchestration classification is retained.",
+    "The fix withholds journey-only confidence; it does not implement a new qualified first-party evidence producer. Durable owner/store/account/event/provider proof remains necessary before such evidence can be promoted.",
+    "Existing historical ledger rows were not repaired or backfilled live. Source correctness does not establish whether affected current merchant rows exist.",
+    "Standalone source WIP only: no current A/B, candidate, Linux CI, native package/CloudBuild, merge, lease, owner activation or publication acceptance. Old B/source/intent/release branches remain frozen."
+  ],
+  "independent_review": {
+    "Root_static": "Root0a23fca2a679748f44cec258e1152906cefeab8c/ledger8145977379; exact source/lineage/3paths/7690others and AST verified.",
+    "shared_static_proof": "e21751743a17d3bc9783a0f5d6a2a60ffc674e4c351e81fcf447d5da27859665",
+    "final_raw_and_acceptance": "PENDING after sealing this packet; no peer PASS invented."
+  },
+  "next": "Independent final raw/source review; Root/R11 may then reconcile the reviewed code onto fresh production directly with preserved source/intent lineage and original new gates. Any deployment and live historical diagnosis remain separate.",
+  "production_changed": false
+}

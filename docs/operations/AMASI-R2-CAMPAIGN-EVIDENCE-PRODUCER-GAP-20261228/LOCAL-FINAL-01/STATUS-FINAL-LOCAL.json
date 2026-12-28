@@ -1,0 +1,13 @@
+{
+  "task": "R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228",
+  "state": "LOCAL_SOURCE_VERIFIED_WIP_INDEPENDENT_FINAL_REVIEW_PENDING",
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "source_tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
+  "branch": "codex/amasi-r2-attribution-provenance-20261228",
+  "local_focused": "16P0FES",
+  "full_three_modules": "38P0FES",
+  "native_CI_or_release_acceptance": false,
+  "independent_final_review": "PENDING",
+  "next": "Independent final raw/source review; Root/R11 may then reconcile the reviewed code onto fresh production directly with preserved source/intent lineage and original new gates. Any deployment and live historical diagnosis remain separate.",
+  "production_changed": false
+}

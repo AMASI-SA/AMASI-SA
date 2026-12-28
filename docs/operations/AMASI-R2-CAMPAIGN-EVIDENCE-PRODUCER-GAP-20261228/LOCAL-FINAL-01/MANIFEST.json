@@ -1,0 +1,49 @@
+{
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
+  "files": [
+    {
+      "path": "COMPAT-02-MODULE-MAP.json",
+      "bytes": 9356,
+      "sha256": "398061c039ff4f8602af85875ff86be612de79ae238d2994e9be4f4d1f0a92a9"
+    },
+    {
+      "path": "COMPAT-02-VERIFIED.json",
+      "bytes": 16865,
+      "sha256": "e16f1cb7db160f21fe280e6d2b09bd07d7a1c0b9c0d394cde22f093396c46683"
+    },
+    {
+      "path": "FINAL-REPORT.json",
+      "bytes": 9166,
+      "sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414"
+    },
+    {
+      "path": "GREEN-01-VERIFIED.json",
+      "bytes": 3886,
+      "sha256": "e41a4947266d21bb2329a77623b767c866cce61f5de47b3cbe274619f8d9f46d"
+    },
+    {
+      "path": "R2-PROVENANCE-LOCAL-FINAL-01.zip",
+      "bytes": 94747,
+      "sha256": "33b745fee674b654383536eccc8bd660c5c5f24d550005ddd0c95f2f539e738f"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 10179,
+      "sha256": "a700dcc9d4188fb500bef8bbd6d5a4a193453f20d6e1d0c3a70ed29f39e5749d"
+    },
+    {
+      "path": "SOURCE-FROZEN.json",
+      "bytes": 2305,
+      "sha256": "3b6aa69fbf56aeb385eaaef7e39654ab53845b8eef39cde7280a5001b758429f"
+    },
+    {
+      "path": "STATUS-FINAL-LOCAL.json",
+      "bytes": 742,
+      "sha256": "3a87d9ff5a5b37fd85c376db74ac85c51447b7a4e4a3d5b162c8e2dcc1b8abc4"
+    }
+  ],
+  "zip_members": 62,
+  "inner_hashes": 61,
+  "CRC": true
+}
