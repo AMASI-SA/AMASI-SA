@@ -1,5 +1,5 @@
 {
-  "state": "B_WIP_FOR_CURRENT_BCI_HOST_AND_NATIVE_NOT_PUBLICATION_READY",
+  "state": "CURRENT_B_CI_HOST_INPUT_GATES_CLOSED_NATIVE_CODE_NOT_RUN_NOT_PUBLICATION_READY",
   "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
@@ -82,32 +82,89 @@
     "intent_Git_blob": "74bc39cc1df235de3d03360372985c1ebcbe9c04"
   },
   "current_BCI_Host": {
-    "state": "ORIGINAL_COLLECTION_AND_REVIEW_RUNNING_NOT_ACCEPTED",
-    "sole_collector": "r11_port_after_guard",
-    "independent_reviewer": "shared_memory",
-    "snapshot_utc": "2026-12-28T12:07:09Z",
-    "workflows_at_snapshot": {
-      "success": 9,
-      "Creator_skipped": 1,
-      "in_progress": 9
+    "state": "CLOSED_QUALIFIED_EXACT_CURRENT_B_EVIDENCE_ONLY",
+    "source": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "workflows": {
+      "success": 18,
+      "Creator_skipped": 1
     },
-    "all_attempt1": true,
-    "no_terminal_failure_at_snapshot": true,
-    "later_readiness_success_observed_utc": "2026-12-28T12:09:56Z",
-    "Host20_24_original_jobs": "SUCCESS_ORIGINALS_CLOSURE_AND_REVIEW_PENDING_NOT_NATIVE_CODE",
-    "Host_jobs": [
-      161715233203,
-      161715233207
-    ],
-    "no_source_or_old_B_success_transferred": true
+    "attempt": 1,
+    "required_success": 4,
+    "jobs": {
+      "success": 37,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 38,
+      "skipped": 6
+    },
+    "actual_checkouts": {
+      "literal_B": 19,
+      "merge_tree_equal": 18
+    },
+    "XML": {
+      "files": 15,
+      "parent_observations": 20914,
+      "FES": [
+        0,
+        0,
+        0
+      ],
+      "suite_headers": 21397,
+      "header_surplus": 483,
+      "not_unique_experiment_count": true
+    },
+    "annotations_warning": 39,
+    "quiet_skips_deselection_CodeQL_and_original_transport_failures_retained": true,
+    "raw_original_commit": "7535550377f617cf0da4eb84d1171524919417b9",
+    "metadata": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9",
+    "final_handoff": "267333837365f326768747cb03477b62b365d697",
+    "raw_bytes": 41515864,
+    "raw_sha256": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7",
+    "raw_members": 1330,
+    "raw_hashrows": 1329,
+    "parts": 40,
+    "remote_outer_files": 48,
+    "remote_receipt_sha256": "41c930980be78dde866bc8a6387f86e0ef1665d02780ca90816b654040e0a1b2",
+    "independent_BCI_review": "544794c151b40e1414a17c98fc0cbee3543876f3",
+    "independent_BCI_report_sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600",
+    "Host_original_raw": "5397cd2f8be9dfbc6c32656ac47cddbcd4ab555c",
+    "Host_metadata": "9b4e19326a7bb355d22af879254b7dbe30b9f894",
+    "Host_review": "22c9080bed6805977fa31c1717010831d1f73280",
+    "Host_report_sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833",
+    "Host_counts_derived_current": {
+      "tar": 402,
+      "regular": 396,
+      "generated": 395,
+      "frontend_build": 393,
+      "build_meta_rows": 392,
+      "public": 390,
+      "frontend_package": 1899,
+      "backend_package": 1760
+    },
+    "Host_byte_mode_maps_equal": true,
+    "Host_HTTP_qualification": "Original assertion step success, not retained rawHTTP responses or audited request count.",
+    "private_transport_redaction": "One signed-query stderr original remains private onD; public543-to241B redaction/hash binding verified. All positive execution proof streams unchanged. OriginalHTTP400/failedZIP/TLS and safe recoveries preserved.",
+    "fixture_performance": "cold1673.244445ms/targets true/p95ready46.63404; not production PERF acceptance",
+    "no_old_source_or_B_results_transferred": true,
+    "review_scope": "CI/Host custody/coverage/mechanical only; priorR4 author disclosed, no semantic self-approval; not actual Code/Cloud/pub."
   },
   "native_inputs": "../SUCCESSOR-6323-SOURCE-PREPARATION/NATIVE-INPUTS/INPUT-MANIFEST.json",
-  "native_input_review": "PENDING",
+  "native_input_review": {
+    "commit": "266a94f435cb275456d2e48e93c2dc8a066957cd",
+    "report_sha256": "935af57c73332adcc5e8b98ffb1dbe529d95485352b928ea78cf695a096032c6",
+    "manifest_sha256": "ac450267f9d588500361b893b5effb0be481ae1b2e55e47a717b911d20d193c6",
+    "scope": "QUALIFIED_STATIC_INPUT_PASS; zero current operator/helper/mock/Code/CUA execution",
+    "immutable_input_commit": "f1ce9383258ed1790b3e00fe1a4bdfa8c8a554d4",
+    "bootstrap_sha256": "9918e983f3efa3aad54127b1384720dc4489a65400692eb5748062e3dc4c9b68",
+    "capture_sha256": "bdcb2f6cf7620a0781845bcb793b5407ab887a241e26b83a09caa7717843f34b",
+    "historical_7_mock_cases_not_rerun": true
+  },
   "native_input_baseline": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
   "actual_App_status_or_rehearsal": "NOT_RUN",
   "current_original_guard_state": "NOT_OBSERVED",
   "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
   "new_lease_publish_activation_or_live_business_write": false,
   "R1_feature_scope": "Future independent branch only, not included in this B.",
-  "next_safe_action": "Close exactB a9c Host/BCI originals and independent reviews plus new pinned native input static review. Await explicit user Code handback before CUA or original App status/Main/origin preflight and clone-only native rehearsal. Compare complete native maps to both currentB Host packages. No publish authorization or activation."
+  "next_safe_action": "WAIT for explicit user Code/terminal handback; no CUA while takeover pending. Then obtain fresh original /app status and current Main/origin/environment, run exactly reviewed owned clone-only native rehearsal once and preserve first failure. Compare all generated/intent maps to both currenta9c Host originals. Only after actual native/production reconciliation request separate owner merge/publish authorization. No new lease/publish/flags/business write authorized."
 }
