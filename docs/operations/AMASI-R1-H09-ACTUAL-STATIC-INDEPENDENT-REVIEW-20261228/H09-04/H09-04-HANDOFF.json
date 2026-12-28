@@ -1,0 +1,16 @@
+{
+  "state": "CLOSED_QUALIFIED_STATIC_READINESS_PREPARATION_ONLY",
+  "packet_commit": "5e2febdb26f6c3e87976acc8d7f6d96e2a9db527",
+  "prefix": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-04/",
+  "report_path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-04/H09-04-REPORT.json",
+  "report_sha256": "7337eddc45d3b8490d7d50298911d479683a944d0fe3e75f1982234cdce80221",
+  "manifest_sha256": "c954cec94da365644b697383854a0fee078aa4e4b1ef65c333658178720977fb",
+  "material_findings": 0,
+  "all79pins_old43_and_inverse03_verified": true,
+  "pure12_and_old_data_replay_not_native": true,
+  "actual01_N01FAIL_PASS0_other20NOTRUN_unchanged": true,
+  "outer04_current_historical1f84_provenance_only": true,
+  "new_orchestration_controller_or_start_authority": false,
+  "next": "Fresh exact Root orchestration/controller review and new decision before service/client/Source execution; no Source fix or native rerun from this review.",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8162191530"
+}
