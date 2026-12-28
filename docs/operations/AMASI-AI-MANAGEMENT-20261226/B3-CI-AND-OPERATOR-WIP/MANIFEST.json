@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "raw_CRLF_root_receipts_preserved": true,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 61,
+      "sha256": "22106984a6c1274ead5c283789ca11d75b303658949aaa627698747e7b2d6160"
+    },
+    {
+      "path": "capture_b3_native.py",
+      "bytes": 4116,
+      "sha256": "c590316773d69d48d180671dc9c85853add2c6d2da50611578cf369ecc830fc9"
+    },
+    {
+      "path": "native_preflight_and_launch_fca5.py",
+      "bytes": 2980,
+      "sha256": "6e6d308a634eacee1ecc9e51dd8db889a9ace70df8ab95f5e6f61c1bc72ad58b"
+    },
+    {
+      "path": "ROOT-A3-SOURCE-CI-CUSTODY.json",
+      "bytes": 641,
+      "sha256": "9fd316326b50d22ff3a3cfdb6e50d32545af02bcd8b32a1062b872349f01c8e1"
+    },
+    {
+      "path": "ROOT-B3-PROVIDER-METADATA.json",
+      "bytes": 5326,
+      "sha256": "5930f131a3173c54333db071239bd5b8f5e23d4e452ab0a189ce878dc63b423d"
+    },
+    {
+      "path": "ROOT-HOST-B3-CUSTODY.json",
+      "bytes": 2372,
+      "sha256": "51b5d4f132c80a44e9c9b1fa9f4eda0d162a01ba97c829aaa0cf5dfb5c69950d"
+    },
+    {
+      "path": "ROOT-HOST-B3-REMOTE-READBACK.json",
+      "bytes": 901,
+      "sha256": "68cb5bc16e80d46bc2ae0b30ce985cc80f5c851620c7f6029d006202c29fa7a5"
+    },
+    {
+      "path": "STATIC-LAUNCH-REVIEW.json",
+      "bytes": 883,
+      "sha256": "2ac5dfe7a32707d900181e7ecbfb2511a90cb8f38010174859020a3e5a05f5d5"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 856,
+      "sha256": "d6b9f2b5002259bd28fe4dc43d05226890efeacf60f3e06ba2d19b00cd57976f"
+    }
+  ]
+}

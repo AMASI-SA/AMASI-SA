@@ -1,0 +1,192 @@
+{
+  "scope": "ROOT_PROVIDER_METADATA_OBSERVATION_NOT_RAW_TEST_EVIDENCE",
+  "observed_utc": "2026-12-28T01:56:32.120Z",
+  "production_sha": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "PR": {
+    "number": 2607,
+    "head": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "draft": true,
+    "mergeable": true,
+    "mergeable_state": "clean"
+  },
+  "runs": [
+    {
+      "id": 52202674094,
+      "name": "Mezan Release Readiness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674495,
+      "name": "AMASI AI management contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674110,
+      "name": "G47 Focused Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674154,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674296,
+      "name": "Snapchat MCP native management",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674097,
+      "name": "Mezan MCP Gateway security tests",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674289,
+      "name": "Mobile Order Tracking",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674114,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674077,
+      "name": "Security Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674062,
+      "name": "TikTok Creator Release Candidate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674100,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674075,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674397,
+      "name": "Production Snapchat Campaign and Ad Squad Catalog V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674115,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674076,
+      "name": "Production TikTok Native Hierarchy",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674286,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674362,
+      "name": "WhatsApp product commercial facts offline",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674153,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674326,
+      "name": "Google credential refresh CAS",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674134,
+      "name": "Operational Stock Eligibility",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674157,
+      "name": "Review Completion Resumable",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    {
+      "id": 52202674101,
+      "name": "Operational Balance Web",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    }
+  ],
+  "total": 22
+}

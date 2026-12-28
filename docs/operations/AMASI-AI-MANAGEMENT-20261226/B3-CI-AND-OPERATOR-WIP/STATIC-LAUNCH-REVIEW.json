@@ -1,0 +1,18 @@
+{
+  "reviewer": "metadata_capture_ff",
+  "scope": "STATIC_REVIEW_ONLY_NO_EXECUTION",
+  "verdict": "QUALIFIED_PASS",
+  "wrapper_bytes": 2980,
+  "wrapper_sha256": "6e6d308a634eacee1ecc9e51dd8db889a9ace70df8ab95f5e6f61c1bc72ad58b",
+  "bootstrap_bytes": 3234,
+  "bootstrap_sha256": "87fdb7cb56a2ff4bdd721c27daf4280211035cdcba464935c05ed2c000afb7aa",
+  "findings": [],
+  "qualifications": [
+    "Original guard status may create operation lock metadata; it does not prepare/abort a release.",
+    "Duplicate-prefix observation prevents sequential retries; root is the sole Code operator and this is not an atomic concurrent fence.",
+    "Environment is inherited unchanged; PYTHONDONTWRITEBYTECODE is set only on copies used for read-only subprocesses.",
+    "LAUNCH proves start only, not native acceptance."
+  ],
+  "actual_native_B3_started": false,
+  "publication_authorized": false
+}

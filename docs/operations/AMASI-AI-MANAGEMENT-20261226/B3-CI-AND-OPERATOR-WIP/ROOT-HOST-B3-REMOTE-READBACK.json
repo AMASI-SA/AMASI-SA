@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-12-28T01:51:35.788024+00:00",
+  "commit": "6abbb7fc706d80e661b1feb4b012a88005b08a68",
+  "remote_Git_blob_exact_readback": [
+    {
+      "path": "docs/operations/AMASI-B3-HOST20-24-EVIDENCE-20261228/REPORT.json",
+      "bytes": 21614,
+      "sha256": "9ddbb017a1531e58ded8cd6159b07f0c4a450cf37d55d08660e78227e19921e8",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-B3-HOST20-24-EVIDENCE-20261228/MANIFEST.json",
+      "bytes": 41749,
+      "sha256": "f1be0833717b048d6d3d4ef03ff731139650e92b527a4e2b729837d0f42dc881",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-B3-HOST20-24-EVIDENCE-20261228/HOST-B3-RAW-01.zip",
+      "bytes": 11315915,
+      "sha256": "c19bc8dd1c20069ba18b3c13259bba57524f05b7d1e34ccef34c05fa7191b236",
+      "exact": true
+    }
+  ],
+  "scope": "PUBLIC_HOST_PACKET_CUSTODY_ONLY"
+}
