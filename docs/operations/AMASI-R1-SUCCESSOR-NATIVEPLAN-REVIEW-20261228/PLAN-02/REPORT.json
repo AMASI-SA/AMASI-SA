@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-28T13:39:49.310567+00:00",
+  "verdict": "QUALIFIED_PLAN_SCOPE_PASS_NOT_RUN_READY_HARNESS_PENDING",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "plan_sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69",
+  "private_manifest_sha256": "87209caf37b71c96fc56059260ffd7afe1eedaa6dc47334d1f57017c1270990e",
+  "material_findings_in_current_plan_scope": [],
+  "preliminary_notes_resolved": [
+    {
+      "id": "R1-NATIVE-PLAN-SELECTED-PAGES-01",
+      "status": "CLOSED_IN_PLAN_ONLY",
+      "evidence": "N20 uses original alias/page_key/checksum/validate_rows for one valid nonempty canonical page, selected_count1 and other-owner/generation decoys. N21 preserves native checksum-mismatch refusal; actual execution pending."
+    },
+    {
+      "id": "R1-NATIVE-PLAN-ROOT-PATH-01",
+      "status": "CLOSED_IN_REVIEWED_START_STOP_BYTES_ONLY",
+      "evidence": "START checks an existing owned root itself for reparse; STOP checks root ancestors and ready receipt before process use. No start/stop run."
+    }
+  ],
+  "plan_scope": {
+    "cases": [
+      {
+        "id": "N01",
+        "name": "real_snapshot_native_id",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N02",
+        "name": "real_snapshot_salla_string_crosswalk",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N03",
+        "name": "real_snapshot_salla_integer_crosswalk",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N04",
+        "name": "opening_adoption_bounded_projection",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N05",
+        "name": "same_element_and_owner_fences",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N06",
+        "name": "mixed_product_conflict_unknown",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N07",
+        "name": "mixed_variant_conflict_unknown",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N08",
+        "name": "known_unrelated_items_do_not_poison",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N09",
+        "name": "large_saved_scope_independent_native",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N10",
+        "name": "variant_array_prescreen_cap",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N11",
+        "name": "location_sentinel_cap",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N12",
+        "name": "actual_native_byte_cap",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N13",
+        "name": "snapshot_concurrent_fixture_mutation",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N14",
+        "name": "generation_drift_after_await",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N15",
+        "name": "release_drift_after_await",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N16",
+        "name": "deadline_after_real_await",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N17",
+        "name": "owner_binding_revoked_during_read",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N18",
+        "name": "real_standalone_unsupported",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N19",
+        "name": "mixed_malformed_native_identity_array",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N20",
+        "name": "canonical_nonempty_selected_page",
+        "state": "NOT_RUN"
+      },
+      {
+        "id": "N21",
+        "name": "canonical_checksum_mismatch_refuses",
+        "state": "NOT_RUN"
+      }
+    ],
+    "case_count": 21,
+    "binary_version_metadata_only": "8.0.12",
+    "binary_sha256": "bcedfd096af9c15f9c046aa83011f0d32b33d57c08a80426e87afc70a0abc67e",
+    "loopback_port": 27837,
+    "one_registered_fixture_DB_and_synthetic_owner": true,
+    "two_distinct_D_owned_paths": "Replica then standalone only after exact owned PID stop/port release; no old27509 data/service reuse.",
+    "source_authorization": "Original finance authorize using fixture DB users/binding and scopes, synthetic local Principal/release seams; no production owner/JWT proof.",
+    "MQL_and_snapshot": "Actual original computed/dotted find projections, same-element product/variant/owner predicates; lsid/txnNumber/readConcern snapshot/commit and declared concurrent fixture mutation.",
+    "selected_saved_scope": "N20 actual nonempty owner/generation selected pages and checksum/row_ref path; N21 integrity error must not become optional success.",
+    "bounds": "Original caps/deadline untouched; variant/location sentinels, native projected-byte cap, closing generation/release/owner/deadline refusals are planned.",
+    "read_only": "Separate seed, cleanup, fixture-mutation and transaction-control counters. Original source business writes must be0; concurrent cases must not claim globally0DBwrites.",
+    "no_authority": "Physical/reserved/held/available remain null, no quantity evidence inspection/valuation/coverage/current source equivalence."
+  },
+  "required_before_execution": [
+    "Implement and freeze the actual native test harness and all scheduling/mutation/write/client/socket guards against this exact plan/source.",
+    "Root/peer review that exact harness plus pinned plan/fixture/start/stop bytes; Root remains execution decision owner. This review grants no service/client-start permission.",
+    "Fresh source HEAD/tree/physical hashes/clean state, binary and OS PID/exe/creation/argv/listener/dbpath gates before any client.",
+    "Original first errors/refusals/streams must remain. Setup/driver/MQL failures cannot pass as intended source negatives.",
+    "N19 is a defensive malformed-array native-MQL probe. A genuine RED requires preserved failure and separately reviewed successor; scalar/FakeDB28 does not waive it.",
+    "Finally only the registered UUID DB may be dropped/verified empty; only exact owned process may be stopped. No other data, service or filesystem deletion."
+  ],
+  "custody": {
+    "private_input_files_hash_verified": 11,
+    "input_names_bytes_hashes": [
+      {
+        "path": "NATIVE-PLAN-02.json",
+        "bytes": 17273,
+        "sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69"
+      },
+      {
+        "path": "NATIVE-EXECUTION-CONTRACT-02.json",
+        "bytes": 3820,
+        "sha256": "eae20c16e3b14cd204ac5ac10f748c1a5ace466c18dd699183ddd99dc69caec7"
+      },
+      {
+        "path": "NATIVE-FIXTURE-DRAFT-02.py",
+        "bytes": 10052,
+        "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+      },
+      {
+        "path": "START-OWNED-MONGO-02.ps1",
+        "bytes": 8421,
+        "sha256": "80067c797d2a14f7cb0575f67b93330daa353be8746ffe3b7ed9effdfbada1fd"
+      },
+      {
+        "path": "STOP-OWNED-MONGO-02.ps1",
+        "bytes": 3331,
+        "sha256": "2bb93f465a0b6b826eaea80626afc457e0fd78ed4de896eacc83fd817877ea64"
+      },
+      {
+        "path": "PRIOR-CA3-INVENTORY-DESCRIPTOR.json",
+        "bytes": 2599,
+        "sha256": "032df7f29b417da84c191d8ab26ba6e1aa27142b599c06540281181fa634aa19"
+      },
+      {
+        "path": "OS-SERVICE-BASELINE-01.json",
+        "bytes": 919,
+        "sha256": "973776ecfbc7ce8301ac90e9a79cdfb986c1c30d57a600dd0aede75421910b4f"
+      },
+      {
+        "path": "BINARY-METADATA-01.json",
+        "bytes": 495,
+        "sha256": "d68dd9618af2063824226e3a7acc480630534e90728c9b78bc58720b5fa973bd"
+      },
+      {
+        "path": "POWERSHELL-STATIC-BASELINE-02.json",
+        "bytes": 2172,
+        "sha256": "de8906a94749abbf87ee6f90bc0e190e29b9faf7024b9e802dca5d3cd9462a4d"
+      },
+      {
+        "path": "STATIC-DRAFT-CLASSIFICATION-02.json",
+        "bytes": 524,
+        "sha256": "6bc52a395456f31dd82e8a8e7707401aafc7de304b4a3b4dc638a83a13b602cc"
+      },
+      {
+        "path": "VERIFY-NATIVE-PLAN-02.py",
+        "bytes": 2829,
+        "sha256": "c79566b584fc51ec670e5afcc7d96cbae93ede2749c43e227c4ca3475576c439"
+      }
+    ],
+    "fixture_AST_parsed_as_data": true,
+    "fixture_top_level_imports": [
+      {
+        "module": "copy",
+        "names": [
+          "deepcopy"
+        ]
+      }
+    ],
+    "fixture_function_names": [
+      "fixture_documents",
+      "case_documents",
+      "arguments",
+      "assert_no_quantity_or_coverage"
+    ],
+    "author_PS_parse_receipts": "0syntax errors/ScriptExecuted=false authenticated; reviewer manually inspected bytes and did not execute PowerShell helpers.",
+    "reported_service_and_client_and_case_executions_at_plan_freeze": 0,
+    "OS_or_binary_version_or_service_state_revalidated_by_reviewer": false
+  },
+  "observer_timing_qualification": "Initial displayed START lacked owned-root check. Author refined the mutable draft before its later private capture; the captured80067/current frozen bytes already contain the fix. DRAFT02-REVIEW OPEN field refers to the earlier display and is not a finding against80067. Preliminary records are preserved; no runtime retry.",
+  "private_inputs_policy": "Exact plan/fixture/OS/binary receipts remain onD only; no fixture UUID/database/owner/subject or full private argv copied to public packet.",
+  "limits": [
+    "Design/static plan input review only; native harness not yet frozen. All21 cases NOT_RUN; no MQL, native snapshot/session/auth, standalone refusal or no-write outcome accepted.",
+    "Future native proof is local synthetic Windows/Mongo8.0.12 scope, not production topology, native Code, Linux CI, public ChatGPT or release acceptance.",
+    "Prior b394 changes_requested and original RED2F4P retained; successor source05 local28P remains a distinct source-input phase.",
+    "Reviewer performed no tests/collection, DB client/service, binary run, Actions GET, source/Rootdocs edit, Code/lease/provider/production operation."
+  ]
+}

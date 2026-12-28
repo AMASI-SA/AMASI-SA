@@ -1,0 +1,14 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "verdict": "QUALIFIED_PLAN_SCOPE_PASS_NOT_RUN_READY_HARNESS_PENDING",
+  "REPORT_sha256": "7f4decbc89394f88fdfe02f37bfe0563c33b6983fe7a4289cab1547e726c4729",
+  "MANIFEST_sha256": "560ec52516adf722c5747ec91c1f8b983f350155ac4e6cddaf5e94014f3dcd2e",
+  "raw": {
+    "bytes": 11386,
+    "sha256": "05316aaa1e9bf597258f9287d9b88282982aa7402d7d1273d45f264e07b45fea",
+    "members": 5,
+    "hash_rows": 4
+  },
+  "all21cases_NOT_RUN_at_plan_freeze": true,
+  "native_harness_not_frozen_and_no_start_permission": true
+}

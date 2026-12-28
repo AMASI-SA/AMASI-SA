@@ -1,0 +1,19 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 10062,
+      "sha256": "7f4decbc89394f88fdfe02f37bfe0563c33b6983fe7a4289cab1547e726c4729"
+    },
+    {
+      "path": "PLAN-02-REVIEW-RAW.zip",
+      "bytes": 11386,
+      "sha256": "05316aaa1e9bf597258f9287d9b88282982aa7402d7d1273d45f264e07b45fea"
+    }
+  ],
+  "raw_members": 5,
+  "hash_rows": 4,
+  "all_CRC_hashes_verified": true,
+  "private_inputs_D_only": true
+}
