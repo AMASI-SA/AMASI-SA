@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_PASS_CURRENT_M_ORIGINAL_CI_HOST_STRUCTURE_CUSTODY",
+  "material_findings": [],
+  "subject": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "packet_commit": "8db50b76255973389707be2aec00f77113e98523",
+  "report": {
+    "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/REPORT.json",
+    "sha256": "3c711b98701d112d31011fa814f837f86b9c0392ffeee902e4f3c6cfb67c6c18",
+    "url": "https://github.com/AMASI-SA/AMASI-SA/blob/8db50b76255973389707be2aec00f77113e98523/docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/REPORT.json"
+  },
+  "manifest": {
+    "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/MANIFEST.json",
+    "sha256": "c3ea6a58335dca62c1edfe763003aa325a9a3f4e578ace72b66dd6e3f6891e91"
+  },
+  "raw_local_sha256": "1a0495c9877b664c0dd3c8962d6823c1c835c37a0c401e95b1f4497a4950c143",
+  "raw_bytes": 23988625,
+  "raw_members": 368,
+  "raw_hash_rows": 367,
+  "counts": {
+    "workflow_success": 3,
+    "job_success": 11,
+    "check_success": 11,
+    "required_success": 4,
+    "literal_M_checkout_logs": 10,
+    "informational_no_checkout_marker": 1,
+    "XML": 0,
+    "annotations_warning": 12,
+    "annotations_notice": 1,
+    "Host_TAR_each": 402,
+    "Host_regular_each": 396,
+    "package_frontend": 1900,
+    "package_backend": 1765,
+    "whole_tree": 7709
+  },
+  "qualifications": [
+    "No prior B/source/native result transfer; current M originals only.",
+    "No XML per-node inventory; quiet 104 skips/1 deselection/163 whole-module retained.",
+    "Whole source vectors and exact current code blobs are Git-bound; not full deployed-source-body rehash.",
+    "Full original raw locally verified on D, remote mirror not independently verified at this review freeze.",
+    "Prior R4 author, not helper author; data/custody/structure scope, no semantic self-approval.",
+    "Current Host HTTP inline assertions only; no raw HTTP bodies/counts; no Root app build/deployment/postpublish acceptance.",
+    "Reviewer-only failed parsing assumptions retained without altering original evidence."
+  ],
+  "ledger_url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8162885984",
+  "source_or_Root_docs_edits": false,
+  "no_execution_or_publication_authority": true
+}

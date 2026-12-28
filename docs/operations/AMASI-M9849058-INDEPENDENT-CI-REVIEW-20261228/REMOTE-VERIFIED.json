@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T20:11:19.771Z",
+  "review_packet_commit": "8db50b76255973389707be2aec00f77113e98523",
+  "tree": "404977df5ae26813d66b20abf12c33503910b65c",
+  "parent": "4d2ee1162815de737d6123713d6e447acba33a16",
+  "readback_files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8690,
+      "sha256": "3c711b98701d112d31011fa814f837f86b9c0392ffeee902e4f3c6cfb67c6c18",
+      "git_blob": "b5c661d9499de7699709326f67698ea481c14360",
+      "byte_exact": true
+    },
+    {
+      "path": "DERIVATION.json",
+      "bytes": 3858,
+      "sha256": "99436212029208553ca5d585787b11c2d60c329f34506c0f8a4fe6bb1970c2de",
+      "git_blob": "180dd1c63f0b83322b444892424c9b9a86b23ed8",
+      "byte_exact": true
+    },
+    {
+      "path": "SUPPLEMENTAL-CONTROLS.json",
+      "bytes": 1615,
+      "sha256": "256b4e44c001cf224450da1586f912afb6611552c84021ef8b1e7aabdc09f267",
+      "git_blob": "3945a06f7d74928b8dc3a090dee77c816a0c176a",
+      "byte_exact": true
+    },
+    {
+      "path": "SUPPLEMENTAL-IDENTITY.json",
+      "bytes": 755,
+      "sha256": "48bbd8477cc4d7f018a4ab5eaf7927ef833633dd961e17b47a535caec4c9ccb0",
+      "git_blob": "d4a22a82eb605f1f8940e018674e6a0e35884349",
+      "byte_exact": true
+    },
+    {
+      "path": "READER-QUALIFICATIONS.json",
+      "bytes": 2065,
+      "sha256": "6aace5baa9365736b94ced3c9aab6f3774b288304aa3213af44dc97d50d019b3",
+      "git_blob": "721e17841413a82740337a95a7532db733316e7c",
+      "byte_exact": true
+    },
+    {
+      "path": "audit_M_current.py",
+      "bytes": 12373,
+      "sha256": "a51b9696e2ce1a741c1d4ea0f266d60b1415a20bbe141c803c5ddfa257aad134",
+      "git_blob": "b2ac89f5a7610e3ab7c65f38aedb89cfbca3e436",
+      "byte_exact": true
+    },
+    {
+      "path": "supplemental_M_controls.py",
+      "bytes": 4645,
+      "sha256": "760793a0a0161d4ef3f88072faa1a002e30354ba0a6d44d18b8d1aa7b06fe0bb",
+      "git_blob": "0c2615ff431e2c687caa32c5eae200b7f06f3730",
+      "byte_exact": true
+    },
+    {
+      "path": "audit_M_current_01.py",
+      "bytes": 12354,
+      "sha256": "aa5d75832b044e9c38f4e40e222afaf0bf6b6d27bc18c8c3596848ae1c13c991",
+      "git_blob": "a2680bb01ec826f009a8a54ed6515ba9471a025d",
+      "byte_exact": true
+    },
+    {
+      "path": "audit_M_current_02.py",
+      "bytes": 12344,
+      "sha256": "080e68637ea473cb4180f527879cf38c9aadaa96b7f84e97dcb2d818d037a6d7",
+      "git_blob": "0f2e80bbd9ce955930fd8a99603b09c5d2543357",
+      "byte_exact": true
+    },
+    {
+      "path": "supplemental_M_controls_01.py",
+      "bytes": 4286,
+      "sha256": "144109087442995a19df114d85bbb5a9869e4dc1bdb656be8f5f06d371e2aa15",
+      "git_blob": "a2d9018c5b4ca7d6da973dad456a596572098be5",
+      "byte_exact": true
+    },
+    {
+      "path": "READER-01.stderr",
+      "bytes": 425,
+      "sha256": "43845292a17ea282e80afe3ad0a10bf06473abb5487b884647a50e67c85ed62b",
+      "git_blob": "48c6def834cd1b0339538513e385a3fe8cc4900a",
+      "byte_exact": true
+    },
+    {
+      "path": "READER-02.stderr",
+      "bytes": 701,
+      "sha256": "c2f41a845b6b5615684d88c5dfdc43a79c2cdf838878335610b19757e865dab6",
+      "git_blob": "2a9f77dddd05d03e0d4944378471e08037b9b214",
+      "byte_exact": true
+    },
+    {
+      "path": "SUPPLEMENTAL-01.stderr",
+      "bytes": 450,
+      "sha256": "db585ce61ef67154c0c72bba29302378e6c0672740a34c683968849b3c9982fa",
+      "git_blob": "af4d7fabeb5df744a26d030b92ec7e390ed54491",
+      "byte_exact": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 2175,
+      "sha256": "c3ea6a58335dca62c1edfe763003aa325a9a3f4e578ace72b66dd6e3f6891e91",
+      "git_blob": "6cb28a021c1a9d07e4a71554729f03d0599f532b",
+      "byte_exact": true
+    }
+  ],
+  "all14_exact": true,
+  "scope_proof": {
+    "files": [
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/DERIVATION.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/READER-01.stderr",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/READER-02.stderr",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/READER-QUALIFICATIONS.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/REPORT.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/SUPPLEMENTAL-01.stderr",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/SUPPLEMENTAL-CONTROLS.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/SUPPLEMENTAL-IDENTITY.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/audit_M_current.py",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/audit_M_current_01.py",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/audit_M_current_02.py",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/supplemental_M_controls.py",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/supplemental_M_controls_01.py",
+        "status": "added"
+      }
+    ],
+    "ahead_by": 1,
+    "expected_paths_only": true
+  },
+  "ledger": {
+    "issue": 2563,
+    "comment_id": 8162885984,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8162885984"
+  },
+  "full_upstream_raw_mirror_verified_by_this_review": false
+}
