@@ -1,0 +1,34 @@
+{
+  "id": "CODEX-NATIVE-LEGACY-DECLARATION-DIAGNOSTIC-01",
+  "execution": "PREPARED_NOT_RUN",
+  "scope": "One separate read-only compatibility diagnostic, outside the frozen seven-case financial suite.",
+  "exact_tool": "mcp__codex_apps__mezan_mezan_ai_executive_dashboard",
+  "arguments": {
+    "period": "custom",
+    "from_date": "2026-12-25",
+    "to_date": "2026-12-25",
+    "compare_previous": false,
+    "limit": 1,
+    "offset": 0,
+    "view": "financial_and_team"
+  },
+  "attempts_max": 1,
+  "automatic_retries": false,
+  "schema_injection": false,
+  "raw_server_financial_fallback": false,
+  "current_codex_declaration_view_present": false,
+  "live_public_tools_list_view_present": true,
+  "prior_ChatGPT_UI_smoke": "QUALIFIED_PASS_WITHOUT_ORIGINAL_RPC_CUSTODY",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "verified_deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "expected_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "frozen_seven_cases_remain_unmodified": true,
+  "frozen_seven_core_calls_executed": 0,
+  "verdict_rules": [
+    "Retain local rejection, tool error, stripping, or returned data exactly; do not retry or silently omit view.",
+    "Only a returned view=financial_and_team with matching release and guard flags can support diagnostic dispatch compatibility.",
+    "Success does not refresh the declared schema, prove the full UI RPC, or by itself pass seven core controls.",
+    "Any absent/wrong view or release is a first failure, not successful narrow evidence.",
+    "All business responses remain private on D; Git contains flags/counts/hashes only."
+  ]
+}
