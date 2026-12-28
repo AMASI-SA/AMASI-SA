@@ -1,0 +1,99 @@
+{
+  "utc": "2026-12-28T10:47:38.013993+00:00",
+  "stage": "Final source249 input review; not release acceptance",
+  "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE",
+  "target": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "own_packet_commit": "aab94c16ac28b75115e4e7454a527b9b171e2d73",
+  "exact_report_path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-REPORT.json",
+  "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+  "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+  "archive": {
+    "all_CRC_hashes": true,
+    "bytes": 30523,
+    "file": "FINAL-REVIEW-01.zip",
+    "hashrows": 12,
+    "members": 13,
+    "sha256": "2d6a5924105ece2e0f1f2afa7bc2f6fa805e4fe4f5dbf0928b8a42f5fd2d9b36"
+  },
+  "four_remote_file_bytes_Gitblobs_CRC_exact": true,
+  "readback_sha256": "e1b9527efa256dba1e39e756788f8038fe0a504142192793118b181a1effd9aa",
+  "original_evidence_review_findings": [],
+  "confirmed_bounded_synthetic_source_defect": true,
+  "native_CI_B_publication_acceptance": false,
+  "current_merchant_impact_proved": false,
+  "no_product_source_or_tests_changed_by_reviewer": true,
+  "next_safe_action": "Root may compose the exact3reviewed blobs onto a fresh authoritative successor source and run original new CI; do not reuse historical intent or source/BCI/release acceptance",
+  "production_changed": false,
+  "source_fix_input_accepted": true,
+  "source": {
+    "all_other7690records_exact": true,
+    "branch": "codex/amasi-r2-attribution-provenance-20261228",
+    "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "intent_delta_history_empty": true,
+    "intent_historical7893_not_this_fix": true,
+    "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "three_modify_only_paths": [
+      {
+        "base_git_blob": "6d337f04c300fba1fdb662a401550dddd4cd464b",
+        "base_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11",
+        "mode": "100644",
+        "new_bytes": 15682,
+        "new_git_blob": "879c3c7963fe5489b56fde67d936f3a16d7784fa",
+        "new_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+        "path": "backend/mezan_attribution_order_ledger.py"
+      },
+      {
+        "base_git_blob": "0952d247abfa2d63b9bdbc4f82d63efe07e07d68",
+        "base_sha256": "3d2f958186b86db240cd1194a098ba55de2c656abbf04e102157ee1791d2d3d9",
+        "mode": "100644",
+        "new_bytes": 5999,
+        "new_git_blob": "1a87061ad06c17ca6bbdae4749f47e13bc9e3032",
+        "new_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+        "path": "backend/mezan_attribution_ledger_sync.py"
+      },
+      {
+        "base_git_blob": "55db38ee126d7223d087347730d2a008ec59c73d",
+        "base_sha256": "5d4d38ea41db522a9e20427fd9fc9e6de462749d8fdba3d12d9b9fe1cfbcebea",
+        "mode": "100644",
+        "new_bytes": 14140,
+        "new_git_blob": "ddc7439faaa342934de82ca0aad12cdfc35917ae",
+        "new_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+        "path": "backend/tests/test_mezan_attribution_order_ledger.py"
+      }
+    ],
+    "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7"
+  },
+  "RED": {
+    "RED01_observer_refusal": "retained incomplete, not relabeled completed counts",
+    "markers": "6F, defensive synthetic shapes",
+    "primary": "3F3P",
+    "provider": "1F6deselected",
+    "routing": "2F1P, spy only",
+    "unreached_assertions": "Not counted as executed RED gates; the same test bodies complete in GREEN within pure FakeDB limits."
+  },
+  "GREEN": {
+    "actual_source_bindings": "Focused7 imports; COMPAT02 17source/test imports+17unique exec paths. Raw physical CRLF, normalized LF and Git blobs separately checked against immutable249. File/path attestation, not source-only cache or code-object byte proof.",
+    "compatibility38": "Three whole original modules PASS0FES, no selectors. Same38IDs and test bytes as COMPAT01, not extra unique cases.",
+    "compatibility_source_mapping": {
+      "ledger": 28,
+      "ledger_sync": 4,
+      "profit_bridge": 6,
+      "qualification": "JUnit classname empty; module inference from unique source test names and actual imports/exec bindings, not invented XML labels."
+    },
+    "driver_observation": "COMPAT02 loads103PyMongo definitions modules; actual synchronous+asynchronous MongoClient constructors guarded before target execution,0construction attempts, guards remain installed,0socket/network/dotenv refusals. Not zero-driver claim.",
+    "environment": "WindowsPython3.13.15, pure coroutine/FakeDB tests without native event loop. Namespace package startup omitted. mezan_profit_engine sentinel only for original unit monkeypatch boundary; engine/native money not exercised.",
+    "focused16": "Original same16REDcase union PASS0FES; all function bodies/decorators preserved, CORE setup header changed to physical C worktree, no whole-file equality claim for CORE.",
+    "no_unique54_native_or_CI_test_claim": true,
+    "original_COMPAT01": "37P1F retained: static PyMongo import blocked by observer before client/network. COMPAT02 permits definitions while guarding actual client constructors. No source/test assertion changes."
+  },
+  "producer_report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+  "producer_manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be",
+  "producer_raw": {
+    "all_CRC_hashes_names": true,
+    "bytes": 94747,
+    "hashrows": 61,
+    "members": 62,
+    "sha256": "33b745fee674b654383536eccc8bd660c5c5f24d550005ddd0c95f2f539e738f"
+  },
+  "prior_static_checkpoint": "f0486f5bd2a8f11bd819d349651e5614836ca11a"
+}

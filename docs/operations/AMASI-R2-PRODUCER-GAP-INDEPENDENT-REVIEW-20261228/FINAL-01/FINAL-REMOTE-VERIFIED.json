@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-28T10:47:08.278410+00:00",
+  "commit": "aab94c16ac28b75115e4e7454a527b9b171e2d73",
+  "tree": "d887ea52464c47cc01270f2de6393954c0a9fadd",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-REPORT.json",
+      "local": "FINAL-REVIEW-REPORT.json",
+      "bytes": 9944,
+      "sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+      "git_blob": "fe32c209f517fabe6577a4caa5db686a4d41fb8d",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-MANIFEST.json",
+      "local": "FINAL-REVIEW-MANIFEST.json",
+      "bytes": 2292,
+      "sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+      "git_blob": "203b0566b96abe1d46d4a215782cd00e6821a2cb",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-01.zip",
+      "local": "FINAL-REVIEW-01.zip",
+      "bytes": 30523,
+      "sha256": "2d6a5924105ece2e0f1f2afa7bc2f6fa805e4fe4f5dbf0928b8a42f5fd2d9b36",
+      "git_blob": "2ca39994b90cf513ae3fcb02df0efbc5ce40612b",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-STATUS.json",
+      "local": "FINAL-REVIEW-STATUS.json",
+      "bytes": 298,
+      "sha256": "2cde3fbe4d4a244881b5a431026f213521930df9dff14abc17e6dcc134c3558a",
+      "git_blob": "cc3020dd857cfabb396dec537f0f81f6f7f57ce4",
+      "remote_exact": true
+    }
+  ],
+  "verdict": "PASS_EXACT_REMOTE_FINAL_SOURCE_FIX_REVIEW_PACKET",
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "source_input_only": true,
+  "native_CI_B_publication_acceptance": false,
+  "no_tests_Actions_or_business_calls": true
+}
