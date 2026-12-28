@@ -1,0 +1,44 @@
+{
+  "task": "ALIBABA-PURCHASE-SALLA-STOCK-20261228",
+  "base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "scope": [
+    "browser purchase form and native operational purchase workflow",
+    "scoped MCP purchase contract (separate opt-in)",
+    "Salla stock approval classification and option-role review",
+    "shared cabinet bins: independently verified lots, counts in stock pickers and searchable details",
+    "download/share cabinet label PDF preserving existing A4 geometry and stored barcode",
+    "Salla review variant identity and display labels, bound to exact provider IDs"
+  ],
+  "phase": "SOURCE_INTEGRATED_R4_WITH_SHARED_BINS_LABELS_VARIANT_REVIEW",
+  "proof": {
+    "frontend": "6 suites, 186 passed after layout correction on pinned Node/Yarn",
+    "backend_unit": "101 passed: Alibaba, MCP purchases/products/gateway, option configuration",
+    "backend_mongo": "164 passed: physical stock approval, option policy, standalone inventory, prior purchase/receipt regression on isolated replica set",
+    "landed_mongo": "1 additional test passed: split exact cost, two physical receipts, replay, unique proof IDs, zero financial postings",
+    "live_product": "AMS13384 already exists hidden in Salla, four size choices, quantity zero; no duplicate catalogue creation or purchase",
+    "stock_read_only": "AMS10001 and AMS10002 classified as Salla service, 27 and 135 source units, cost 10 SAR each; isolated acceptance proved both",
+    "live_stock_write": "Owner explicitly approved AMS10015: saved ready + independent internally prepared gift card, classified physical and approved 45 x 7 SAR in bin 211; browser verified matched 45 physical / 45 available / no reservations; previous AMS10012 remained 41 x 6. Operational only, no financial journal.",
+    "supplier_regression": "29 passed: native supplier management, import boot, purchase configuration contracts",
+    "scope_regression": "94 passed: exact same-repository purchase task profile; legacy allowlist and prior AMASI profile unchanged; original Snapchat suites mandatory",
+    "guard_observed": "actual Emergent /app status active=false on a373cd909; no tracked working-tree modifications. Must recheck before shared rehearsal and publish.",
+    "source_ci_repair": "First candidate 12f4808 had browser layout and Snapchat scope failures. Preserve header alignment, separate landed-cost group, extend synthetic browser checks, enforce narrowly enumerated purchase PR scope and collect new regressions. Browser local Chromium binary unavailable; require exact-source CI.",
+    "mcp_ci_repair": "Exact B 0f853e2aef63c92089568436c9a8f21fbb85b772: product boundary 334 pass / 1 fail from missing ReportLab imported by existing native supplier module. Reproduced missing import in isolation; actual purchase contract passed with explicit ReportLab. Pin existing production dependency reportlab==4.5.1, no runtime or assertion change. New source and intent required.",
+    "source_transition": "Prior frozen B retained unchanged on original branch; superseded failing candidate is not an ancestor of new source A. Protocol v5 requires no intent changes anywhere between production base J and source A. New exact branch codex/alibaba-purchases-salla-stock-20261228-r2; scope path allowlist unchanged. Fresh actual /app status active=false on a373cd909, tracked clean.",
+    "r2_rehearsal": "PR2601 B b31e60b84fcc9727348edc176ba5de43341e8ee9 official cloud-host clean-clone adapter exit 0, exact rg5-54ff0fd3676570f8c3ab967e9c9bb956d7619eba0dafc3f98557b48aef01fef5; 36 latest CI successes, 4 skips, 3 pending at base advance. New production J 82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f merged #2575. 9 governed source files disjoint, only release intent would conflict. Applied exact previous A source patch to new J using git apply --check and --index. Prior frozen PR retained; exact replacement branch r3. Need fresh A/B and tests; do not publish or disturb #2575.",
+    "browser": "Emergent code-server terminal worked, separate clean clone passed; deployment UI renderer crashes repeatedly after recovery. Do not prepare a lease unless UI and current production base are ready.",
+    "r3_ci": "Exact prior draft B 9e0ad607, latest official relevant jobs success, but draft superseded before merge because scope expanded.",
+    "variant_live_read": "AMS11889 product 1008190362: production review for both 292927507 (gold) and 1666369308 (silver) returned opening_source_changed; exact live gold118 x 6, silver26 x 6 (saved27). Mismatched saved option IDs versus complete raw Salla variant identities proven. No approval of AMS11889 in production.",
+    "r4_integrated_backend": "188 passed, loopback Mongo replica, combined color regressions + mixed bins with reservations/costs/replay + supplier receipt + label PDF and inventory tests",
+    "r4_integrated_ui": "89 passed in seven affected UI suites (59 stock picker/receiving/opening; 30 cabinet labels, occupancy and archive); 94 scope checks passed",
+    "r4_color_additional": "179 passed in 12 isolated affected modules on A + color fix; 10 exact AMS11889 and negative cases. The UI still rechecks live source before save; direct preexisting API retains cached opening baseline semantics.",
+    "r4_bin_additional": "69 distinct isolated core tests, including 41 x 6 + 45 x 7, reservation of 3 preserved and no duplicate receipt, plus native proof validation."
+  },
+  "financial_safeguards": "No test purchase, payment, GL write or duplicate order. Only owner-confirmed operational opening of AMS10015 (45 x 7, bin 211) and its preparation/classification were executed in production. Existing native financial writer remains authoritative.",
+  "pending": [
+    "Do not touch other production deployments; confirm actual /app guard inactive and live release identity/base consistent before shared cloud work.",
+    "Review exact source, run official CI, guarded intent A/B freeze, rehearsal, merge and one publish only when protocol v5 allows it; verify three live probes.",
+    "MCP needs scoped OAuth grants and explicit exact active-owner binding, separate read/write feature flags and consent/catalog refresh; do not auto-expand existing product scopes.",
+    "Future unpublished physical supplier-return consumer must select receipt lot by source_line_id or proof_id, not just invoice_line_id, when a line has multiple cost lots."
+  ],
+  "production_changed": false
+}

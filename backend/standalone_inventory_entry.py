@@ -43,7 +43,7 @@ async def context(db, user, *, salla_review=False):
     entries = await db[ENTRIES].find({'user_id': owner}, {'_id': 0}).sort('recorded_at', -1).limit(100).to_list(100)
     return {'products': await products(db, owner, opening_cached_options=True, salla_review=salla_review),
             'components': await components(db, owner),
-            'locations': [l for l in await locations(db, owner) if l['warehouse_id'] in ids],
+            'locations': [l for l in await locations(db, owner, with_occupancy=True) if l['warehouse_id'] in ids],
             'writer_disabled': standalone_writes_paused(control),
             'control_revision': control.get('standalone_inventory_control_revision', 0),
             'entries': [{'id': e['id'], 'recorded_at': e['recorded_at'], **e['result']} for e in entries],
@@ -230,7 +230,8 @@ async def opening_review(db, user):
             'main_image': 1, 'name': 1, 'sku': 1, 'status': 1, 'is_deleted': 1, 'deleted': 1, 'is_archived': 1,
             'mezan_product_id': 1, 'salla_product_id': 1, 'salla_openings_v1': 1,
             'cost_price_from_salla': 1, 'quantity': 1, 'unlimited_quantity': 1,
-            'variants': 1, 'variants_count': 1, 'options': 1, 'raw_salla.options': 1,
+            'variants': 1, 'variants_count': 1, 'options': 1, 'options_count': 1,
+            'raw_salla.id': 1, 'raw_salla.options': 1,
             'raw_salla.quantity': 1, 'raw_salla.customized_sku_quantity': 1,
             'raw_salla.skus.id': 1, 'raw_salla.skus.related_options': 1, 'raw_salla.skus.related_option_values': 1,
             'raw_salla.variants': 1, 'raw_salla.product_variants': 1,
@@ -306,7 +307,8 @@ async def check_source(db, user, product_id, opening):
         fail('opening_unavailable', 'كمية المنتج غير مؤكدة.', 409)
     remote = normalize_salla_product(raw, user_id=owner, synced_at=stamp)
     live = next((r for r in cached_counts(remote) if r['opening'] == opening), None)
-    if not live or not live['quantity'] or live['quantity'] != cached['quantity'] or live['choices'] != cached['choices']:
+    if (not live or not live['quantity'] or live['quantity'] != cached['quantity']
+            or live['choices'] != cached['choices'] or (cached['variant'] and not cached['choices'])):
         fail('opening_source_changed', 'اختلفت بيانات سلة. حدّث المنتجات ثم راجع الكمية.', 409)
     prior = stored.get('salla_openings_v1') or {}
     if any(bool(v.get('variant')) != bool(live['variant']) for v in prior.values()):

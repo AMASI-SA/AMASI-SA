@@ -214,3 +214,21 @@ test('duplicate item detection uses canonical option identities instead of selec
   two.purchase_configuration={state:'raw',selections:one.purchase_configuration.selections,inputs:[],deferred_option_ids:['name']};
   expect(purchaseLineFingerprint(two)).not.toBe(purchaseLineFingerprint(one));
 });
+
+test('AMS13384 landed-cost request remains an unreceived invoice and uses the exact final payment amount',()=>{
+  const draft=form();
+  draft.lines=[
+    {...line,id:'mpv2_986327141',item_id:'mpv2_986327141',draft_key:'size-a',quantity:'3',unit_price:'11.10',tax:'0',supplier_product_url:'https://www.alibaba.com/product-detail/test-reference'},
+    {...line,id:'mpv2_986327141',item_id:'mpv2_986327141',draft_key:'size-b',quantity:'2',unit_price:'14.20',tax:'0'},
+  ];
+  draft.landed_costs={shipping:'5.21',discount:'1.17',payment_fee:'0.09'};
+  let id=0;
+  const prepared=makePurchaseCommand(draft,{...purchaseSettings(),payment_mode:'full',payment_account:'bank:bank'},scope,[account],[],()=> 'request-'+(++id));
+  expect(prepared.body.landed_costs).toEqual({shipping:'5.21',discount:'1.17',payment_fee:'0.09'});
+  expect(prepared.body.lines[0].supplier_product_url).toBe('https://www.alibaba.com/product-detail/test-reference');
+  expect(prepared.payment.body.amount).toBe('65.83');
+  expect(prepared.receipt).toBeNull();
+  expect(validatePurchaseCommand(prepared,scope)).toBe(prepared);
+  expect(()=>makePurchaseCommand({...draft,landed_costs:{discount:'1000'}},purchaseSettings(),scope,[],[],()=> 'request-1')).toThrow('الخصم');
+  expect(()=>purchaseLinePayload({...draft.lines[0],supplier_product_url:'http://example.test/path'})).toThrow('HTTPS');
+});

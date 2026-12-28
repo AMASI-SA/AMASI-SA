@@ -11,6 +11,10 @@ def _option_values(product):
     raw = product.get('raw_salla')
     raw = raw if isinstance(raw, dict) else {}
     options = product.get('options') or raw.get('options') or []
+    return _option_index(options)
+
+
+def _option_index(options):
     owners, labels = {}, {}
     for option in options if isinstance(options, list) else []:
         if not isinstance(option, dict):
@@ -48,7 +52,58 @@ def provider_selections(row, owners):
     return [{'option_id': oid, 'value_id': vid} for oid, vid in pairs]
 
 
-def normalize_variants(product):
+def stock_option_source(product):
+    """Recover stale detail definitions only from one complete, identified SKU snapshot.
+
+    A product-list sync can retain old top-level options while replacing its
+    raw provider SKUs and option IDs. Never infer mappings from names, positions
+    or a shared parent balance, and never modify the stored catalog here.
+    """
+    raw = product.get('raw_salla')
+    if ('options' not in product or not isinstance(raw, dict)
+            or raw.get('customized_sku_quantity') is not True
+            or not _provider_id(raw.get('id'))
+            or _provider_id(raw.get('id')) != _provider_id(product.get('salla_product_id'))):
+        return product
+    rows = raw.get('variants') or raw.get('skus') or raw.get('product_variants')
+    stored = product.get('variants')
+    if (not isinstance(rows, list) or not rows or not isinstance(stored, list)
+            or len(rows) != len(stored) or product.get('variants_count') != len(stored)):
+        return product
+    from operational_opening_options import opening_option_source
+    fresh = opening_option_source({k: v for k, v in product.items() if k != 'options'})
+    options = fresh.get('options')
+    if (not isinstance(options, list) or not options
+            or product.get('options_count', len(options)) != len(options)
+            or len({o['id'] for o in options}) != len(options)):
+        return product
+    owners, _ = _option_index(options)
+    if any(len(option_ids) != 1 for option_ids in owners.values()):
+        return product
+    current_owners, _ = _option_values(product)
+    def identity(items, index):
+        result = {}
+        for row in items:
+            if not isinstance(row, dict):
+                return None
+            vid = _provider_id(row.get('id'))
+            selected = provider_selections(row, index)
+            if not vid or vid in result or not selected:
+                return None
+            result[vid] = sorted((item['option_id'], item['value_id']) for item in selected)
+        return result
+
+    provider = identity(rows, owners)
+    if not provider or identity(stored, owners) != provider:
+        return product
+    if identity(stored, current_owners) == provider:
+        return product
+    return fresh
+
+
+def normalize_variants(product, *, stock_options=False):
+    if stock_options:
+        product = stock_option_source(product)
     variants = product.get('variants') or []
     if not isinstance(variants, list):
         return product
@@ -90,7 +145,8 @@ def cached_counts(product):
     pid = product.get('salla_product_id')
     if not pid or product.get('archived') or product.get('deleted_at'):
         return []
-    variants = normalize_variants(product).get('variants') or []
+    product = normalize_variants(product, stock_options=True)
+    variants = product.get('variants') or []
     if not isinstance(variants, list) or str(product.get('variants_count', len(variants))) != str(len(variants)):
         return []
     raw = product.get('raw_salla')

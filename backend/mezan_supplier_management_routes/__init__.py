@@ -48,6 +48,8 @@ MezanSupplierWriteRequest.model_rebuild(_types_namespace=vars(_BASE))
 SUPPLIERS_MANAGE_PERMISSION = _BASE.SUPPLIERS_MANAGE_PERMISSION
 SUPPLIERS_READ_PERMISSION = _BASE.SUPPLIERS_READ_PERMISSION
 ensure_mezan_supplier_indexes = _BASE.ensure_mezan_supplier_indexes
+create_native_supplier = _BASE.create_native_supplier
+_normalized = _BASE._normalized
 _audit = _BASE._audit
 _halalas_from_riyals = _BASE._halalas_from_riyals
 _is_service = _BASE._is_service
@@ -451,5 +453,6 @@ __all__ = [
     "_is_service",
     "_public_financial_invoice",
     "ensure_mezan_supplier_indexes",
+    "create_native_supplier",
     "make_mezan_supplier_management_router",
 ]

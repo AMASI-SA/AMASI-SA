@@ -1,3 +1,4 @@
+import {inventoryLocationLabel} from './inventoryLocationLabel';
 import React, {useEffect, useRef, useState} from 'react';
 import {operationalApi as api, requestId, messageFor} from './api';
 import {Field, Notice} from './OpeningBalances';
@@ -14,7 +15,7 @@ export function PurchaseReceiptStatus({invoice}) {
 }
 export function PurchaseReceiptHistory({invoice}) {
   if (!invoice.receipt_history?.length) return null;
-  return <details className="mz-receipt-history"><summary>سجل الاستلام · {invoice.receipt_history.length} دفعات</summary>{invoice.receipt_history.map(receipt=><section key={receipt.id}><p><strong>{receipt.receipt_date}</strong>{receipt.note?' · '+receipt.note:''}</p><ul>{receipt.lines.map(line=><li key={line.line_id}>{line.name} · {line.quantity} {line.unit==='piece'?'قطعة':line.unit} · {line.location_name}</li>)}</ul></section>)}</details>;
+  return <details className="mz-receipt-history"><summary>سجل الاستلام · {invoice.receipt_history.length} دفعات</summary>{invoice.receipt_history.map(receipt=><section key={receipt.id}><p><strong>{receipt.receipt_date}</strong>{receipt.note?' · '+receipt.note:''}</p><ul>{receipt.lines.map(line=><li key={line.proof_id || line.line_id}>{line.name} · {line.quantity} {line.unit==='piece'?'قطعة':line.unit} · {line.location_name}</li>)}</ul></section>)}</details>;
 }
 
 export default function InventoryPurchaseReceipts({context,initialInvoiceId=''}) {
@@ -86,7 +87,7 @@ export default function InventoryPurchaseReceipts({context,initialInvoiceId=''})
       {detail.writer_disabled&&<p role="alert">إدخال المخزون المستقل متوقف. يمكن للمالك تفعيله من «إضافة المخزون».</p>}
       {!detail.operational_active&&<p role="alert">النظام التشغيلي متوقف عن الكتابة.</p>}
       <Field label="تاريخ الاستلام"><input type="date" min={detail.invoice.invoice_date} max={purchaseToday()} value={date} onChange={event=>setDate(event.target.value)}/></Field>
-      {detail.invoice.lines.map(line=><div className="mz-receipt-item" key={line.line_id}><strong>{line.name}</strong><p>{configurationDescription(line)}</p><p>المشتراة {line.quantity} · المستلمة {line.received_quantity}{line.returned_quantity>0?' · المرتجعة للمورد '+line.returned_quantity:''} · المتبقية للاستلام {line.pending_receipt_quantity}</p>{line.pending_receipt_quantity>0&&<div className="mz-invoice-meta"><Field label={'المستلم الآن — '+line.name}><input type="number" min="0" max={line.pending_receipt_quantity} step="1" value={quantities[line.line_id] || ''} onChange={event=>setQuantities({...quantities,[line.line_id]:event.target.value})}/></Field><Field label={'موقع الاستلام — '+line.name}><select value={locations[line.line_id] || ''} onChange={event=>setLocations({...locations,[line.line_id]:event.target.value})}><option value="">اختر الموقع</option>{detail.locations.map(location=><option key={location.id} value={location.id}>{location.name}{location.warehouse_name?' · '+location.warehouse_name:''}</option>)}</select></Field></div>}</div>)}
+      {detail.invoice.lines.map(line=><div className="mz-receipt-item" key={line.line_id}><strong>{line.name}</strong><p>{configurationDescription(line)}</p><p>المشتراة {line.quantity} · المستلمة {line.received_quantity}{line.returned_quantity>0?' · المرتجعة للمورد '+line.returned_quantity:''} · المتبقية للاستلام {line.pending_receipt_quantity}</p>{line.pending_receipt_quantity>0&&<div className="mz-invoice-meta"><Field label={'المستلم الآن — '+line.name}><input type="number" min="0" max={line.pending_receipt_quantity} step="1" value={quantities[line.line_id] || ''} onChange={event=>setQuantities({...quantities,[line.line_id]:event.target.value})}/></Field><Field label={'موقع الاستلام — '+line.name}><select value={locations[line.line_id] || ''} onChange={event=>setLocations({...locations,[line.line_id]:event.target.value})}><option value="">اختر الموقع</option>{detail.locations.map(location=><option key={location.id} value={location.id}>{inventoryLocationLabel(location)}</option>)}</select></Field></div>}</div>)}
       <Field label="ملاحظة الاستلام الاختيارية"><textarea rows="2" maxLength="1000" value={note} onChange={event=>setNote(event.target.value)}/></Field>
       <div className="mz-invoice-actions"><button type="button" className="op-primary" disabled={!detail.invoice.can_receive} onClick={save}>حفظ الاستلام وإضافة الكمية</button><button type="button" onClick={()=>setSelected('')}>إغلاق الفاتورة</button></div>
       <PurchaseReceiptHistory invoice={detail.invoice}/>

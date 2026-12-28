@@ -2,6 +2,7 @@ import React,{act} from 'react';
 import {createRoot} from 'react-dom/client';
 import WarehouseHierarchyWorkspace,{cabinetLocationLabel,compactWarehouseLocation} from './WarehouseHierarchyWorkspace';
 import api from '../lib/api';
+import {toast} from 'sonner';
 
 jest.mock('../lib/api',()=>({__esModule:true,default:{get:jest.fn(),post:jest.fn()}}));
 jest.mock('sonner',()=>({toast:{error:jest.fn(),success:jest.fn(),warning:jest.fn()}}));
@@ -11,7 +12,11 @@ jest.mock('../components/inventory/suite/InventorySuiteFrame',()=>({
   InventorySheet:({open,title,description,children,footer,onClose})=>open?<section role="dialog" aria-label={title}><h2>{title}</h2><p>{description}</p><button type="button" aria-label="إغلاق" onClick={onClose}>إغلاق</button>{children}{footer}</section>:null,
 }));
 
-let host,root,branches,sections,locationRows;
+let host,root,branches,sections,locationRows,downloaded,anchorClick,open;
+const PDF_PATH='/warehouse-locations-v2/cabinets/cab-1/labels.pdf';
+const pdfBlob=()=>new Blob(['%PDF-1.4\nsynthetic cabinet pack'],{type:'application/pdf'});
+async function preparePack(){await act(async()=>{button('تحميل ملصقات الدولاب PDF').click();await new Promise(resolve=>setTimeout(resolve,25));});}
+function defineNavigator(name,value){Object.defineProperty(navigator,name,{configurable:true,value});}
 const cabinet={id:'cab-1',name:'دولاب الملابس',cabinet_number:1,code:'S01-C01',length:4,width:6,total_locations:24,purpose:'permanent_storage',location_numbering:'cabinet-row-slot'};
 const catalog={default_country:'السعودية',default_city:'الرياض',countries:[{name:'السعودية',default_city:'الرياض',cities:['الرياض','جدة']},{name:'الإمارات',default_city:'دبي',cities:['دبي','أبوظبي']}]};
 const buttons=(text,scope=host)=>[...scope.querySelectorAll('button')].filter(button=>button.textContent.includes(text));
@@ -23,14 +28,20 @@ async function submit(id){await act(async()=>host.querySelector('#'+id).dispatch
 async function render(mode=null){await act(async()=>root.render(<WarehouseHierarchyWorkspace accessMode={mode}/>));}
 
 beforeEach(()=>{
+  downloaded=[];
+  Object.defineProperty(URL,'createObjectURL',{configurable:true,value:jest.fn(()=> 'blob:pack')});
+  Object.defineProperty(URL,'revokeObjectURL',{configurable:true,value:jest.fn()});
+  anchorClick=jest.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(function(){downloaded.push({name:this.download,href:this.href});});
+  open=jest.spyOn(window,'open').mockImplementation(()=>{throw Error('popup not allowed');});
+  defineNavigator('canShare',undefined);defineNavigator('share',undefined);
   global.IS_REACT_ACT_ENVIRONMENT=true;host=document.createElement('div');document.body.appendChild(host);root=createRoot(host);
   branches=[{id:'wh-1',name:'فرع الرياض',code:'WH01',city:'الرياض',country:'السعودية',location_numbering:'cabinet-row-slot'}];
   sections=[{id:'sec-1',warehouse_id:'wh-1',name:'قسم التخزين',code:'S01',section_number:1,capabilities:['cabinets'],cabinet_count:1,cabinets:[{...cabinet}]}];
   locationRows=Array.from({length:24},(_,index)=>({id:'loc-'+index,number:index+1,row:Math.floor(index/6)+1,column:index%6+1,code:'WH01-S01-C01-'+String(index+1).padStart(3,'0'),barcode_value:'WH01-S01-C01-'+String(index+1).padStart(3,'0'),state:index===16?'disabled':index===8?'occupied':'empty',occupancy:index===8?{items:[{product_id:'product-real-1',product_name:'بلوفر من الخدمة',sku:'NATIVE-SKU-14',quantity:2,unit:'piece',preparation_state:'ready_complete'}]}:null}));
-  api.get.mockImplementation(async(path)=>({data:path==='/warehouse-locations/warehouses'?{items:branches}:path==='/warehouse-locations-v2/catalog'?catalog:path==='/warehouse-locations-v2/section-capabilities'?{items:[{value:'cabinets',label:'دواليب وخانات'},{value:'quality_control',label:'فحص جودة'}],recommended:{storage:['cabinets'],shipping:['cabinets','packing','shipping_labeling']}}:path==='/warehouse-locations/locations'?{items:locationRows}:path.endsWith('/sections')?{items:sections}:{} }));
+  api.get.mockImplementation(async(path)=>({data:path===PDF_PATH?pdfBlob():path==='/warehouse-locations/warehouses'?{items:branches}:path==='/warehouse-locations-v2/catalog'?catalog:path==='/warehouse-locations-v2/section-capabilities'?{items:[{value:'cabinets',label:'دواليب وخانات'},{value:'quality_control',label:'فحص جودة'}],recommended:{storage:['cabinets'],shipping:['cabinets','packing','shipping_labeling']}}:path==='/warehouse-locations/locations'?{items:locationRows}:path.endsWith('/sections')?{items:sections}:{} }));
   api.post.mockReset();
 });
-afterEach(async()=>{await act(async()=>root.unmount());host.remove();jest.clearAllMocks();});
+afterEach(async()=>{await act(async()=>root.unmount());host.remove();anchorClick.mockRestore();open.mockRestore();delete navigator.share;delete navigator.canShare;jest.clearAllMocks();});
 
 test('compact shelf/bin presentation does not alter native location and scanner identity',()=>{
   expect(cabinetLocationLabel(cabinet,8)).toBe('1-2-3');expect(compactWarehouseLocation(cabinet,8)).toBe('د1 / ر2 / خ3');
@@ -43,6 +54,25 @@ test('real hierarchy and occupancy readers drive selectable compact map, search,
   await change(host.querySelector('[aria-label="بحث خانات المستودع"]'),'NATIVE-SKU-14');expect(host.querySelectorAll('.mz-wh-bin')).toHaveLength(1);await click(host.querySelector('.mz-wh-bin'));
   expect(host.querySelector('[aria-label="تفاصيل الخانة المحددة"]').textContent).toContain('د1 / ر2 / خ3');expect(host.textContent).toContain('بلوفر من الخدمة');expect(host.textContent).toContain('WH01-S01-C01-009');
   await click(button('قائمة'));expect(host.querySelectorAll('.mz-wh-bin-list button')).toHaveLength(1);expect(api.post).not.toHaveBeenCalled();
+});
+
+test('one bin shows independent products and quantities and is searchable by their SKU or specification',async()=>{
+  locationRows[8]={...locationRows[8],occupancy_known:true,distinct_product_count:2,product_piece_count:86,
+    occupancy:{total_quantity:86,items:[
+      {receipt_id:'lot-a',product_id:'p-a',product_name:'سلسال',sku:'AMS10012',quantity:41,unit:'piece'},
+      {receipt_id:'lot-b',product_id:'p-b',product_name:'إسوارة',sku:'AMS10015',quantity:45,unit:'piece',specifications:{اللون:'فضي'}}
+    ]}};
+  await render();
+  await change(host.querySelector('[aria-label="بحث خانات المستودع"]'),'AMS10015');
+  expect(host.querySelectorAll('.mz-wh-bin')).toHaveLength(1);
+  await click(host.querySelector('.mz-wh-bin'));
+  const details=host.querySelector('[aria-label="تفاصيل الخانة المحددة"]');
+  expect(details.textContent).toContain('المنتجات: 2 · القطع: 86');
+  expect(details.textContent).toContain('41 قطعة');
+  expect(details.textContent).toContain('45 قطعة');
+  await change(host.querySelector('[aria-label="بحث خانات المستودع"]'),'فضي');
+  expect(host.querySelectorAll('.mz-wh-bin')).toHaveLength(1);
+  expect(api.post).not.toHaveBeenCalled();
 });
 
 test('read-only delegate does not request manager occupancy or expose native writers and never marks unknown bins empty',async()=>{
@@ -65,8 +95,44 @@ test('cabinet creation in a legacy warehouse opts into short numbering and prese
   api.post.mockImplementation(async()=>{sections=[{...sections[0],cabinets:[...sections[0].cabinets,{...cabinet,id:'cab-new',name:'دولاب جديد',cabinet_number:2,length:2,width:3,total_locations:6,location_numbering:'cabinet-column-row'}]}];locationRows=[];return {data:{cabinet:{id:'cab-new'},locations_created:6}};});await submit('warehouse-cabinet-form');expect(api.post).toHaveBeenCalledWith('/warehouse-locations-v2/sections/sec-1/cabinets',{cabinet_name:'دولاب جديد',location_numbering:'cabinet-column-row',length:2,width:3,purpose:'permanent_storage',max_items_per_location:12});expect(host.querySelectorAll('.mz-wh-bin')).toHaveLength(6);expect(host.querySelector('[aria-label="تفاصيل الخانة المحددة"]').textContent).toContain('211');
 });
 
-test('native Code39 print pack keeps immutable barcode codes',async()=>{
-  await render('read');const write=jest.fn(),close=jest.fn(),open=jest.spyOn(window,'open').mockReturnValue({document:{write,close}});try{await click(button('طباعة ملصقات الدولاب'));expect(write).toHaveBeenCalledTimes(1);const html=write.mock.calls[0][0];expect(html).toContain('WH01-S01-C01-009');expect(html).toContain('<svg class="barcode"');expect(html).toContain('1-2-3');expect(close).toHaveBeenCalledTimes(1);expect(api.post).not.toHaveBeenCalled();}finally{open.mockRestore();}
+test('native label pack is downloaded as PDF without a popup or writer',async()=>{
+  await render('read');expect(button('مشاركة الملف').disabled).toBe(true);await preparePack();
+  expect(api.get).toHaveBeenCalledWith(PDF_PATH,{responseType:'blob',timeout:120000});
+  expect(URL.createObjectURL).toHaveBeenCalledWith(expect.any(File));
+  expect(downloaded).toEqual([{name:'warehouse-cabinet-WH01-S01-C01.pdf',href:'blob:pack'}]);
+  expect(button('مشاركة الملف').disabled).toBe(false);
+  expect(open).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+});
+
+test('share uses the prepared PDF file, not a URL, and only on the explicit share click',async()=>{
+  const share=jest.fn().mockResolvedValue(undefined),canShare=jest.fn().mockReturnValue(true);defineNavigator('share',share);defineNavigator('canShare',canShare);
+  await render('read');await preparePack();expect(share).not.toHaveBeenCalled();
+  await click(button('مشاركة الملف'));
+  const file=URL.createObjectURL.mock.calls[0][0];
+  expect(canShare).toHaveBeenCalledWith({files:[file]});
+  expect(share).toHaveBeenCalledWith({files:[file],title:'ملصقات الدولاب'});
+  expect(downloaded).toHaveLength(1);expect(open).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+});
+
+test('unsupported share downloads the prepared file for manual WhatsApp attachment',async()=>{
+  await render();await preparePack();await click(button('مشاركة الملف'));
+  expect(downloaded).toHaveLength(2);expect(toast.warning).toHaveBeenCalledWith(expect.stringContaining('واتساب'));
+  expect(open).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+});
+
+test('cancelled native share does not download again or send a message',async()=>{
+  defineNavigator('canShare',jest.fn().mockReturnValue(true));
+  defineNavigator('share',jest.fn().mockRejectedValue(new DOMException('cancelled','AbortError')));
+  await render();await preparePack();await click(button('مشاركة الملف'));
+  expect(downloaded).toHaveLength(1);expect(toast.warning).not.toHaveBeenCalled();expect(open).not.toHaveBeenCalled();
+});
+
+test('bad or incomplete PDF remains an error, with share disabled and no download',async()=>{
+  const original=api.get.getMockImplementation();
+  api.get.mockImplementation((path,...args)=>path===PDF_PATH?Promise.resolve({data:new Blob(['<html>login</html>'],{type:'application/pdf'})}):original(path,...args));
+  await render();await preparePack();expect(toast.error).toHaveBeenCalled();expect(downloaded).toHaveLength(0);expect(button('مشاركة الملف').disabled).toBe(true);
+  api.get.mockImplementation((path,...args)=>path===PDF_PATH?Promise.reject(Error('incomplete cabinet')):original(path,...args));
+  await preparePack();expect(toast.error).toHaveBeenCalledTimes(2);expect(downloaded).toHaveLength(0);expect(open).not.toHaveBeenCalled();
 });
 
 test('failed occupancy reader leaves unknown bins and visible error rather than inventing empty stock',async()=>{
@@ -89,7 +155,7 @@ test('new codes use cabinet then column then row, with separators for multi-digi
   expect(cabinetLocationLabel(single,0,{row:1,column:2,display_code:'121'})).toBe('121');
 });
 
-test('new map, search, details, list and print use short labels and actual barcode records',async()=>{
+test('new map, search, details and list use short labels and actual barcode records',async()=>{
   sections=[{...sections[0],cabinets:[{...cabinet,length:1,width:3,total_locations:3,location_numbering:'cabinet-column-row'}]}];
   locationRows=[0,1,2].map(index=>({id:'new-'+index,number:index+1,row:1,column:index+1,display_code:['111','121','131'][index],
     code:'ACTUAL-LOCATION-'+index,barcode_value:'ACTUAL-BARCODE-'+index,state:'empty',occupancy:null}));
@@ -97,26 +163,15 @@ test('new map, search, details, list and print use short labels and actual barco
   await change(host.querySelector('[aria-label="بحث خانات المستودع"]'),'121');expect(host.querySelectorAll('.mz-wh-bin')).toHaveLength(1);
   await click(host.querySelector('.mz-wh-bin'));expect(host.querySelector('[aria-label="تفاصيل الخانة المحددة"] h3').textContent).toBe('121');
   await click(button('قائمة'));expect(host.querySelector('.mz-wh-bin-list strong').textContent).toBe('121');
-  const write=jest.fn(),open=jest.spyOn(window,'open').mockReturnValue({document:{write,close:jest.fn()}});
-  try{await click(button('طباعة ملصقات الدولاب'));const html=write.mock.calls[0][0];expect(html).toContain('ACTUAL-BARCODE-1');expect(html).toContain('>121</div>');expect(html).not.toContain('WH01-S01-C01-002');}
-  finally{open.mockRestore();}
   expect(api.post).not.toHaveBeenCalled();
 });
 
-test('delegate printing keeps the canonical full barcode when occupancy records are unavailable',async()=>{
+test('delegate PDF download does not fetch manager occupancy or construct scanner codes locally',async()=>{
   sections=[{...sections[0],cabinets:[{...cabinet,length:1,width:3,total_locations:3,location_numbering:'cabinet-column-row'}]}];
-  await render('read');const write=jest.fn(),open=jest.spyOn(window,'open').mockReturnValue({document:{write,close:jest.fn()}});
-  try{await click(button('طباعة ملصقات الدولاب'));const html=write.mock.calls[0][0];expect(html).toContain('<div class="big-value">121</div>');expect(html).toContain('<div class="code">WH01-S01-C01-002</div>');expect(html).not.toContain('<div class="code">121</div>');expect(html.match(/<svg class="barcode"/g)).toHaveLength(3);}
-  finally{open.mockRestore();}
+  await render('read');await preparePack();
+  expect(api.get).toHaveBeenCalledWith(PDF_PATH,{responseType:'blob',timeout:120000});
+  expect(downloaded).toHaveLength(1);
   expect(api.get.mock.calls.some(([path])=>path==='/warehouse-locations/locations')).toBe(false);expect(api.post).not.toHaveBeenCalled();
-});
-
-test('printing uses the actual record code when no separate barcode value is present',async()=>{
-  sections=[{...sections[0],cabinets:[{...cabinet,length:1,width:1,total_locations:1,location_numbering:'cabinet-column-row'}]}];
-  locationRows=[{id:'actual-location',number:1,row:1,column:1,display_code:'111',code:'RECORDED-SCANNER-001',state:'empty'}];
-  await render();const write=jest.fn(),open=jest.spyOn(window,'open').mockReturnValue({document:{write,close:jest.fn()}});
-  try{await click(button('طباعة ملصقات الدولاب'));const html=write.mock.calls[0][0];expect(html).toContain('<div class="big-value">111</div>');expect(html).toContain('<div class="code">RECORDED-SCANNER-001</div>');expect(html).not.toContain('WH01-S01-C01-001');}
-  finally{open.mockRestore();}
 });
 
 test('opening and cancelling the numbering form does not create or remove a cabinet',async()=>{

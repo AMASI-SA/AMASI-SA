@@ -202,8 +202,15 @@ async def compile_preview(db, owner, request, *, standalone=False, allow_duplica
     if not standalone and await db[BATCHES].find_one({'_id': owner, 'user_id': owner}):
         fail('opening_inventory_already_approved', 'اعتمد المخزون الافتتاحي مسبقًا؛ يلزم مسار تسوية مستقل')
     locs = await records(db, owner, LOCATIONS)
+    verified_bins = set()
     if not standalone:
         await prepare_in_thread(_require_empty_locations, locs)
+    else:
+        from inventory_bin_occupancy import verified_bin_lots
+        selected = {line["location_id"] for line in request["lines"]}
+        for location in locs:
+            if location.get("id") in selected and await verified_bin_lots(db, owner, location):
+                verified_bins.add(location["id"])
     for name in (RECEIPTS, 'mezan_inventory_reservations_v2', 'mezan_component_consumption_units_v1',
                  'mz2_opening_inventory_initializations', 'mz2_inventory_cost_states'):
         if not standalone and await db[name].find_one({'user_id': owner}):
@@ -211,7 +218,8 @@ async def compile_preview(db, owner, request, *, standalone=False, allow_duplica
     salla_review = (standalone and not allow_duplicate_lines and configuration_snapshots is None
                     and len(request['lines']) == 1 and request['lines'][0]['kind'] == 'product'
                     and str(request.get('request_id', '')).startswith('salla-opening-'))
-    metadata = await products(db, owner, opening_cached_options=True, salla_review=salla_review)
+    metadata = await products(db, owner, opening_cached_options=True, salla_review=salla_review,
+                              inventory_purchase=configuration_snapshots is not None)
     candidates = {(p['kind'], p['id']): p for p in metadata + await components(db, owner)}
     raw_products = await records(db, owner, 'mezan_products_v2')
     if salla_review:
@@ -233,12 +241,12 @@ async def compile_preview(db, owner, request, *, standalone=False, allow_duplica
                 {'user_id': owner, 'product_id': line['item_id']})
     return await prepare_in_thread(_compile_preview_rows, owner, request, standalone, locs,
         candidates, raw_products, raw_components, raw_warehouses, available, definitions, allow_duplicate_lines,
-        configuration_snapshots)
+        configuration_snapshots, verified_bins)
 
 
 def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_products,
                           raw_components, raw_warehouses, available, definitions, allow_duplicate_lines=False,
-                          configuration_snapshots=None):
+                          configuration_snapshots=None, verified_bins=None):
     preparation_checkpoint()
     rows = []; used = set(); capacity = {}; snapshots = []
     for index, line in enumerate(checked_rows(request['lines'])):
@@ -277,19 +285,11 @@ def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_prod
         if standalone:
             if not allows_standalone_entry(warehouse):
                 fail('standalone_inventory_warehouse_required', 'المخزن غير متاح للإدخال المستقل؛ اختر مخزنًا آخر', 422)
-            occupancy = stored.get('occupancy')
-            if occupancy is not None:
-                if not isinstance(occupancy, dict) or not isinstance(occupancy.get('items'), list):
-                    fail('standalone_inventory_occupancy_invalid', 'بيانات الموقع تحتاج مطابقة', 409)
-                items = occupancy['items']
-                if any(not isinstance(item, dict) or item.get('source_type') not in STANDALONE_SOURCES
-                       or item.get('valuation_status') != PENDING or not valid_quantity(item) for item in items):
-                    fail('standalone_inventory_occupancy_invalid', 'الموقع يحتوي مخزونًا من مسار آخر؛ اختر موقعًا مستقلًا', 409)
-                total = occupancy.get('total_quantity')
-                if (type(total) not in (int, float) or not math.isfinite(total) or total < 0
-                        or abs(Decimal(str(total)) - sum((Decimal(str(i['quantity'])) for i in items), Decimal(0))) > Decimal('.000001')):
-                    fail('standalone_inventory_occupancy_invalid', 'كمية الموقع تحتاج مطابقة', 409)
-                capacity.setdefault(location['id'], Decimal(str(total)))
+            from inventory_bin_occupancy import read_occupancy
+            parsed = read_occupancy(stored)
+            if parsed is None or location["id"] not in (verified_bins or set()):
+                fail('standalone_inventory_occupancy_invalid', 'تعذر إثبات دفعات المخزون الموجودة أو كمياتها في الخانة؛ يلزم مطابقتها أولًا', 409)
+            capacity.setdefault(location['id'], parsed[1])
         from operational_balance_sources import usable
         if not usable(warehouse) or warehouse.get('status') == 'disabled' or warehouse.get('deleted_at'):
             fail('opening_inventory_warehouse_unavailable', 'المستودع غير متاح؛ اختر موقعًا في مستودع نشط', 409)
@@ -318,7 +318,8 @@ def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_prod
                 if len(set(normalized_names)) != len(normalized_names) or '' in normalized_names:
                     fail('opening_inventory_ambiguous_options', 'أسماء خيارات المنتج متعارضة؛ يلزم تصحيح تعريفها', 422)
             from salla_stock_opening import normalize_variants, valid_opening
-            variants = normalize_variants(raw).get('variants') or []
+            variants = normalize_variants(raw, stock_options=(standalone and configuration_snapshots is None
+                and request['request_id'].startswith('salla-opening-'))).get('variants') or []
             if not isinstance(variants, list) or raw.get('variants_count', len(variants)) != len(variants):
                 fail('opening_inventory_options_incomplete', 'تركيبات المنتج غير مكتملة', 422)
             variant = None
@@ -497,6 +498,10 @@ async def validate_update(db, owner, name, query, update, *, source=SOURCE):
         return False
     location = await db[LOCATIONS].find_one({'id': query.get('id'), 'user_id': owner})
     occupancy = (location or {}).get('occupancy') or {}
+    if source in STANDALONE_SOURCES:
+        from inventory_bin_occupancy import verified_bin_lots
+        if not location or not await verified_bin_lots(db, owner, location):
+            return False
     maximum = (location or {}).get('max_items', 1000000000)
     if maximum is None:
         maximum = 1000000000

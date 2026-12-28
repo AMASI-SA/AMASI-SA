@@ -9,7 +9,7 @@ import unicodedata
 from datetime import date
 from zoneinfo import ZoneInfo
 from decimal import Decimal
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qsl
 from fastapi import HTTPException
 from operational_balance_store import read, mutate, fail, digest, now, claim_movement, replay, remember, audit
 from operational_balance_service import active_gate, entity, money, fmt
@@ -218,106 +218,242 @@ def personalize(line, quantity, item):
     return normalized
 
 
-async def save_purchase(db, owner, actor, payload, *, source='mezan2', clock=None):
+def supplier_url(value):
+    """Record an HTTPS supplier product link as metadata; never fetch it."""
+    if value is None:
+        return None
+    try:
+        if not isinstance(value, str) or not value or len(value) > 2048 or any(
+                c.isspace() or unicodedata.category(c).startswith('C') for c in value):
+            raise ValueError()
+        parsed = urlsplit(value)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError()
+        # Trigger port validation (urlsplit alone accepts malformed ports).
+        _ = parsed.port
+        # Do not store obvious authenticated/signed links in an invoice.
+        sensitive = {'access_token','token','auth','authorization','api_key','apikey','secret',
+                     'password','session','sessionid','credential','signature','sign'}
+        if any(key.casefold() in sensitive or key.casefold().startswith(('x-amz-', 'x-goog-'))
+               for key,_ in parse_qsl(parsed.query, keep_blank_values=True, max_num_fields=100)):
+            raise ValueError()
+    except (TypeError, ValueError):
+        fail('inventory_purchase_supplier_url_invalid', 'رابط منتج المورد يجب أن يكون رابط HTTPS صالحًا دون بيانات دخول', 422)
+    return value
+
+
+def _allocate_cents(total, weights):
+    """Largest remainder using exact integers; ties resolved in input order."""
+    denominator = sum(weights)
+    shares = [divmod(total * weight, denominator) for weight in weights]
+    result = [q for q, _ in shares]
+    for index in sorted(range(len(shares)), key=lambda i: (-shares[i][1], i))[:total - sum(result)]:
+        result[index] += 1
+    return result
+
+
+def allocate_landed_costs(lines, costs):
+    """Invoice-included charges/discount only; confirmed tax is not inferred."""
+    amounts = {key: money(costs[key], zero=True) for key in ('shipping', 'discount', 'payment_fee')}
+    weights = [int(Decimal(line['net']) * 100) for line in lines]
+    if int(amounts['discount'] * 100) > sum(weights):
+        fail('inventory_purchase_discount_exceeded', 'الخصم يتجاوز صافي قيمة البضائع', 422)
+    shares = {key: _allocate_cents(int(value*100), weights) for key, value in amounts.items()}
+    normalized = []; totals = {key:Decimal(0) for key in ('net','tax','gross')}
+    for index, line in enumerate(lines):
+        allocation = {key: Decimal(values[index])/100 for key, values in shares.items()}
+        cents = weights[index] + shares['shipping'][index] + shares['payment_fee'][index] - shares['discount'][index]
+        # Physical writer supports positive two-decimal unit costs only.
+        if cents < line['quantity']:
+            fail('inventory_purchase_landed_cost_invalid', 'التكلفة الموزعة يجب ألا تقل عن هللة لكل قطعة', 422)
+        net = money(Decimal(cents)/100); tax = money(line['tax'], zero=True)
+        values = {'net':net, 'tax':tax, 'gross':money(net + tax)}
+        for key, value in values.items():
+            totals[key] += value
+            money(totals[key], zero=True)
+        normalized.append({**line, 'merchandise_net':line['net'],
+            'landed_cost_allocation':{key:fmt(value) for key,value in allocation.items()},
+            'landed_unit_cost':format(net / line['quantity'], '.6f'),
+            **{key:fmt(value) for key,value in values.items()}})
+    return normalized, totals, {key:fmt(value) for key,value in amounts.items()}
+
+
+def normalize_purchase_payload(payload):
     payload = compatible_payload(payload)
-    # Keep old durable request hashes unchanged after schema default insertion.
-    if payload.get('supplier_invoice_number') is None:
-        payload.pop('supplier_invoice_number', None)
-    if payload.get('receipt_tracking_version') is None:
-        payload.pop('receipt_tracking_version', None)
-    elif type(payload['receipt_tracking_version']) is not int or payload['receipt_tracking_version'] != 1:
+    # Preserve old durable request hashes after optional schema insertion.
+    for key in ('supplier_invoice_number', 'receipt_tracking_version', 'landed_costs'):
+        if payload.get(key) is None:
+            payload.pop(key, None)
+    for line in payload['lines']:
+        if line.get('supplier_product_url') is None:
+            line.pop('supplier_product_url', None)
+    if 'receipt_tracking_version' in payload and (
+            type(payload['receipt_tracking_version']) is not int or payload['receipt_tracking_version'] != 1):
         fail('inventory_receipt_tracking_invalid', 'إصدار تتبع الاستلام غير صالح', 422)
+    if 'landed_costs' in payload:
+        costs = payload['landed_costs']
+        if not isinstance(costs, dict) or set(costs) != {'shipping','discount','payment_fee'}:
+            fail('inventory_purchase_landed_cost_invalid', 'حدد الشحن والخصم ورسوم الدفع بدقة', 422)
+    if ('landed_costs' in payload or any(l.get('supplier_product_url') is not None for l in payload['lines'])) and payload.get('receipt_tracking_version') != 1:
+        fail('inventory_receipt_tracking_required', 'استخدم دورة شراء المخزون ذات الاستلام المنفصل', 422)
+    return payload
+
+
+def purchase_confirmation_digest(preview):
+    # The preview includes canonical invoice identity, computed totals, and
+    # catalogue snapshots. Exclude only the server-assigned timestamp.
+    return digest(['inventory-purchase-confirmation-v1', {k:v for k,v in preview.items() if k != 'recorded_at'}])
+
+
+def require_confirmation(result, confirmation_digest):
+    if confirmation_digest is not None and confirmation_digest != purchase_confirmation_digest(result):
+        fail('inventory_purchase_preview_changed', 'تغيرت بيانات الشراء بعد المعاينة؛ أعد تأكيد الفاتورة', 409)
+
+
+async def preview_purchase(db, owner, actor, payload, *, source='mezan2', clock=None):
+    """No claim, obligation, payment or stock movement; compile on a private copy."""
+    payload = normalize_purchase_payload(payload)
+    if payload.get('expected_session_scope') != digest([owner, actor]):
+        fail('operational_actor_scope_changed', 'تغير نطاق الحساب؛ أعد فتح الصفحة', 409)
+    state = deepcopy(await read(db, owner))
+    prior = replay(state, 'inventory_purchase:'+actor, payload)
+    if prior is not None:
+        return prior
+    invoice = await compile_purchase(db, owner, actor, payload, state, clock or now(), source)
+    return purchase_view(state, invoice)
+
+
+async def compile_purchase(db, owner, actor, payload, state, stamp, source):
+    await active_gate(db, owner, state)
+    supplier = await entity(db, owner, 'supplier', payload['supplier_id'], 'SAR')
+    from operational_invoice_numbers import references, next_purchase_number, manual_reference_used
+    automatic = 'supplier_invoice_number' in payload
+    ref = payload.get('invoice_number', '').strip()
+    supplier_ref = payload['supplier_invoice_number'].strip() if automatic else ref
+    new_invoice = payload.get('landed_costs') is not None or any(l.get('supplier_product_url') is not None for l in payload['lines'])
+    if new_invoice and not supplier_ref:
+        fail('inventory_purchase_supplier_reference_required', 'أدخل مرجع فاتورة المورد حتى لا تتكرر المشتريات', 422)
+    if automatic and ref:
+        fail('inventory_invoice_number_invalid', 'رقم ميزان يصدر تلقائيًا؛ أدخل مرجع المورد في خانته', 422)
+    try:
+        issued = date.fromisoformat(payload['invoice_date'])
+        if (not automatic and not ref) or issued > instant(stamp).astimezone(ZoneInfo('Asia/Riyadh')).date() or issued < instant(state['started_at']).astimezone(ZoneInfo('Asia/Riyadh')).date():
+            raise ValueError()
+    except (ValueError, TypeError):
+        fail('inventory_invoice_date_invalid', 'أدخل رقم وتاريخ فاتورة ضمن فترة التشغيل')
+    invoices = state.setdefault('inventory_purchases', [])
+    other = [p for c in state.get('customer_exchanges', []) for p in c['purchases']]
+    def same_ref(value):
+        return isinstance(value, str) and value.strip().casefold() == supplier_ref.casefold()
+    if manual_reference_used(state, supplier['id'], supplier_ref) or (supplier_ref and any(
+            p['supplier_id']==supplier['id'] and any(same_ref(value) for value in references(p)) for p in invoices+other)):
+        fail('inventory_invoice_duplicate', 'فاتورة المورد مسجلة بالفعل')
+    external_rows = await rows(db, owner, 'mezan_supplier_invoices_v2')
+    if supplier_ref and any(r.get('supplier_id')==supplier['id'] and same_ref(r.get('invoice_number'))
+           for r in external_rows):
+        fail('inventory_invoice_existing_mz2', 'الفاتورة موجودة في ميزان 2؛ لا يمكن تسجيلها مرة أخرى')
+    lines = payload['lines']
+    if not lines:
+        fail('inventory_lines_invalid', 'اختر المنتجات دون تكرار البنود')
+    # Configured lines use canonical product/option metadata below. Legacy
+    # variant labels are not their identity and must not block this path.
+    available = {line_identity(r):r for r in await catalog(db, owner,
+        components_only=all(line.get('purchase_configuration') for line in lines))}
+    from operational_purchase_metadata import products, locations, describe, require_inventory_option_policy
+    tracked = payload.get('receipt_tracking_version') == 1
+    landed = payload.get('landed_costs')
+    if tracked:
+        bases={(p['kind'],p['id']):p for p in await products(db,owner,inventory_purchase=True)}
+    else:
+        bases={(p['kind'],p['id']):p for p in await products(db,owner)}
+    bases.update({(p['kind'],p['id']):p for p in available.values() if p['kind']=='component'})
+    location_rows=await locations(db,owner)
+    normalized = []; identities=set(); totals = {key:Decimal(0) for key in ('net','tax','gross')}
+    for line in lines:
+        url = supplier_url(line.get('supplier_product_url'))
+        base_product = bases.get((line['kind'], line['item_id']))
+        if line['kind'] == 'product' and (landed is not None or url is not None) and not base_product:
+            fail('inventory_item_not_mz2', 'المنتج غير متاح في ميزان 2', 422)
+        if base_product and line['kind'] == 'product':
+            if base_product.get('salla_hidden') or landed is not None or url is not None:
+                if not supplier_ref:
+                    fail('inventory_purchase_supplier_reference_required', 'أدخل مرجع فاتورة المورد حتى لا تتكرر المشتريات', 422)
+                if base_product.get('purchase_nonphysical'):
+                    fail('inventory_purchase_nonphysical', 'هذا المنتج لا يقبل مسار شراء مخزون مادي', 422)
+                if not tracked:
+                    fail('inventory_receipt_tracking_required', 'استخدم دورة شراء المخزون ذات الاستلام المنفصل', 422)
+                config = line.get('purchase_configuration')
+                if not isinstance(config, dict) or 'deferred_option_ids' not in config:
+                    fail('inventory_purchase_configuration_required', 'حدد مواصفات اللون والمقاس الفعليين لهذا البند', 422)
+                if base_product.get('purchase_variant_count') and not base_product.get('selection_combinations'):
+                    fail('inventory_purchase_configuration_incomplete','تركيبات اللون والمقاس غير مكتملة في ميزان 2',422)
+            require_inventory_option_policy(line, base_product)
+            if base_product.get('inventory_option_policy_revision', 0) > 0 and not line.get('purchase_configuration'):
+                fail('inventory_option_policy_changed', 'صُنفت خيارات هذا المنتج؛ أعد فتح الصنف وراجع مواصفاته قبل الحفظ', 409)
+        item = await describe(db,owner,line,bases,location_rows,
+            allow_missing_location=payload.get('receipt_tracking_version') == 1) if line.get('purchase_configuration') else available.get(line_identity(line))
+        if not line.get('purchase_configuration') and line.get('location_id'):
+            location=next((l for l in location_rows if l['id']==line['location_id']),None)
+            if not location:fail('inventory_purchase_location_invalid','اختر موقعًا معتمدًا في ميزان 2',422)
+            if item:item={**item,'location_id':location['id'],'location':location,'location_name':location['name']}
+        quantity = line['quantity']
+        if item is None:
+            fail('inventory_item_not_mz2', 'المنتج أو خياره أو المكون غير متاح في ميزان 2؛ اختر الخيار الصحيح')
+        if type(quantity) is not int or quantity <= 0 or quantity > 100000:
+            fail('inventory_quantity_invalid', 'أدخل عدد وحدات صحيحًا أكبر من صفر', 422)
+        identity=line_identity(item)
+        if identity in identities:fail('inventory_lines_invalid','اختر المنتجات دون تكرار البنود')
+        identities.add(identity)
+        personalizations = personalize(line, quantity, item)
+        unit_price = money(line['unit_price']); net = money(unit_price * quantity)
+        tax = money(line['tax'], zero=True); gross = money(net + tax)
+        values = {'net':net,'tax':tax,'gross':gross}
+        for key, value in values.items():
+            totals[key] += value
+            money(totals[key], zero=True)
+        normalized.append({**{k:v for k,v in item.items() if k not in {'purchase_variant_count','purchase_nonphysical'}},'item_id':item['id'],'quantity':quantity,
+            **({'supplier_product_url':url} if url is not None else {}),
+            'personalizations':personalizations,
+            'unallocated_quantity':quantity-sum(p['quantity'] for p in personalizations),
+            'unit_price':fmt(unit_price), **{key:fmt(value) for key,value in values.items()}})
+    merchandise_net = totals['net']
+    if landed is not None:
+        normalized, totals, landed = allocate_landed_costs(normalized, landed)
+    if automatic:
+        ref = next_purchase_number(state, external_rows + [{'invoice_number':supplier_ref}])
+        while manual_reference_used(state, supplier['id'], ref):
+            ref = next_purchase_number(state, external_rows)
+    identity = digest(['inventory-invoice',owner,supplier['id'],ref])
+    invoice = {'id':identity,'obligation_id':'inventory-purchase:'+identity,
+        'supplier_id':supplier['id'],'supplier_name':supplier['name'],
+        'invoice_number':ref,**({'supplier_invoice_number':supplier_ref} if automatic else {}),
+        'invoice_date':issued.isoformat(),'lines':normalized,
+        **{key:fmt(value) for key,value in totals.items()}, 'currency':'SAR',
+        'actor_id':actor,'recorded_at':stamp,'source':source,'note':payload.get('note',''),
+        'receipt_basis':'actual_supplier_invoice_operational_only'}
+    if payload.get('receipt_tracking_version') == 1:
+        invoice['receipt_tracking_version'] = 1
+    if landed is not None:
+        invoice.update(landed_costs=landed, merchandise_net=fmt(merchandise_net))
+    return invoice
+
+
+async def save_purchase(db, owner, actor, payload, *, source='mezan2', clock=None, confirmation_digest=None):
+    payload = normalize_purchase_payload(payload)
     stamp = clock or now()
     await claim_movement(db, owner, actor, {**payload, '_operation':'inventory_purchase'})
     async def apply(state):
         prior = replay(state, 'inventory_purchase:'+actor, payload)
         if prior is not None:
+            require_confirmation(prior, confirmation_digest)
             return prior
-        await active_gate(db, owner, state)
-        supplier = await entity(db, owner, 'supplier', payload['supplier_id'], 'SAR')
-        from operational_invoice_numbers import references, next_purchase_number, manual_reference_used
-        automatic = 'supplier_invoice_number' in payload
-        ref = payload.get('invoice_number', '').strip()
-        supplier_ref = payload['supplier_invoice_number'].strip() if automatic else ref
-        if automatic and ref:
-            fail('inventory_invoice_number_invalid', 'رقم ميزان يصدر تلقائيًا؛ أدخل مرجع المورد في خانته', 422)
-        try:
-            issued = date.fromisoformat(payload['invoice_date'])
-            if (not automatic and not ref) or issued > instant(stamp).astimezone(ZoneInfo('Asia/Riyadh')).date() or issued < instant(state['started_at']).astimezone(ZoneInfo('Asia/Riyadh')).date():
-                raise ValueError()
-        except (ValueError, TypeError):
-            fail('inventory_invoice_date_invalid', 'أدخل رقم وتاريخ فاتورة ضمن فترة التشغيل')
-        invoices = state.setdefault('inventory_purchases', [])
-        other = [p for c in state.get('customer_exchanges', []) for p in c['purchases']]
-        if manual_reference_used(state, supplier['id'], supplier_ref) or (supplier_ref and any(
-                p['supplier_id']==supplier['id'] and supplier_ref in references(p) for p in invoices+other)):
-            fail('inventory_invoice_duplicate', 'فاتورة المورد مسجلة بالفعل')
-        external_rows = await rows(db, owner, 'mezan_supplier_invoices_v2')
-        if supplier_ref and any(r.get('supplier_id')==supplier['id'] and str(r.get('invoice_number') or '').strip()==supplier_ref
-               for r in external_rows):
-            fail('inventory_invoice_existing_mz2', 'الفاتورة موجودة في ميزان 2؛ لا يمكن تسجيلها مرة أخرى')
-        lines = payload['lines']
-        if not lines:
-            fail('inventory_lines_invalid', 'اختر المنتجات دون تكرار البنود')
-        # Configured lines use canonical product/option metadata below. Legacy
-        # variant labels are not their identity and must not block this path.
-        available = {line_identity(r):r for r in await catalog(db, owner,
-            components_only=all(line.get('purchase_configuration') for line in lines))}
-        from operational_purchase_metadata import products, locations, describe, require_inventory_option_policy
-        bases={(p['kind'],p['id']):p for p in await products(db,owner)}
-        bases.update({(p['kind'],p['id']):p for p in available.values() if p['kind']=='component'})
-        location_rows=await locations(db,owner)
-        normalized = []; identities=set(); totals = {key:Decimal(0) for key in ('net','tax','gross')}
-        for line in lines:
-            base_product = bases.get((line['kind'], line['item_id']))
-            if base_product and line['kind'] == 'product':
-                require_inventory_option_policy(line, base_product)
-                if base_product.get('inventory_option_policy_revision', 0) > 0 and not line.get('purchase_configuration'):
-                    fail('inventory_option_policy_changed', 'صُنفت خيارات هذا المنتج؛ أعد فتح الصنف وراجع مواصفاته قبل الحفظ', 409)
-            item = await describe(db,owner,line,bases,location_rows,
-                allow_missing_location=payload.get('receipt_tracking_version') == 1) if line.get('purchase_configuration') else available.get(line_identity(line))
-            if not line.get('purchase_configuration') and line.get('location_id'):
-                location=next((l for l in location_rows if l['id']==line['location_id']),None)
-                if not location:fail('inventory_purchase_location_invalid','اختر موقعًا معتمدًا في ميزان 2',422)
-                if item:item={**item,'location_id':location['id'],'location':location,'location_name':location['name']}
-            quantity = line['quantity']
-            if item is None:
-                fail('inventory_item_not_mz2', 'المنتج أو خياره أو المكون غير متاح في ميزان 2؛ اختر الخيار الصحيح')
-            if type(quantity) is not int or quantity <= 0 or quantity > 100000:
-                fail('inventory_quantity_invalid', 'أدخل عدد وحدات صحيحًا أكبر من صفر', 422)
-            identity=line_identity(item)
-            if identity in identities:fail('inventory_lines_invalid','اختر المنتجات دون تكرار البنود')
-            identities.add(identity)
-            personalizations = personalize(line, quantity, item)
-            unit_price = money(line['unit_price']); net = money(unit_price * quantity)
-            tax = money(line['tax'], zero=True); gross = money(net + tax)
-            values = {'net':net,'tax':tax,'gross':gross}
-            for key, value in values.items():
-                totals[key] += value
-                money(totals[key], zero=True)
-            normalized.append({**item,'item_id':item['id'],'quantity':quantity,
-                'personalizations':personalizations,
-                'unallocated_quantity':quantity-sum(p['quantity'] for p in personalizations),
-                'unit_price':fmt(unit_price), **{key:fmt(value) for key,value in values.items()}})
-        if automatic:
-            ref = next_purchase_number(state, external_rows + [{'invoice_number':supplier_ref}])
-            while manual_reference_used(state, supplier['id'], ref):
-                ref = next_purchase_number(state, external_rows)
-        identity = digest(['inventory-invoice',owner,supplier['id'],ref])
-        invoice = {'id':identity,'obligation_id':'inventory-purchase:'+identity,
-            'supplier_id':supplier['id'],'supplier_name':supplier['name'],
-            'invoice_number':ref,**({'supplier_invoice_number':supplier_ref} if automatic else {}),
-            'invoice_date':issued.isoformat(),'lines':normalized,
-            **{key:fmt(value) for key,value in totals.items()}, 'currency':'SAR',
-            'actor_id':actor,'recorded_at':stamp,'source':source,'note':payload.get('note',''),
-            'receipt_basis':'actual_supplier_invoice_operational_only'}
-        if payload.get('receipt_tracking_version') == 1:
-            invoice['receipt_tracking_version'] = 1
-        invoices.append(invoice)
+        invoice = await compile_purchase(db, owner, actor, payload, state, stamp, source)
+        result = purchase_view(state, invoice)
+        require_confirmation(result, confirmation_digest)
+        state.setdefault('inventory_purchases', []).append(invoice)
         project_inventory(state)
         audit(state,actor,'inventory_purchase_saved',None,invoice,
               'فاتورة شراء مخزون تشغيلية' if payload.get('receipt_tracking_version') == 1 else 'فاتورة شراء واستلام مخزون تشغيلية',source,stamp)
-        result = purchase_view(state,invoice)
         remember(state,'inventory_purchase:'+actor,payload,result)
         return result
     try:

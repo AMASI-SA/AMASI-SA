@@ -19,6 +19,8 @@ let scenario = '', savedInvoice = null, physicalQuantity = 0;
 const invoiceRequests = new Map(), previews = new Map(), receipts = new Map();
 const base = '/api/operational-balances';
 const clone = value=>structuredClone(value);
+const demoSupplierUrl='https://supplier.example.invalid/products/DEMO-FUR';
+const demoLandedCosts={shipping:'10.00',discount:'3.00',payment_fee:'2.00'};
 const hash = value=>crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const optionRolePath = base+'/inventory-products/'+f.sideProduct.id+'/option-roles';
 let sidePolicy = clone(f.sidePolicyBefore);
@@ -212,6 +214,16 @@ const evidence=()=>({synthetic_only:true,actual_components:true,chromium_sandbox
       assert(Math.max(...layout.fields.map(item=>item.top))-Math.min(...layout.fields.map(item=>item.top))<=2);
       assert(layout.fields[0].left>=layout.fields[1].right && layout.fields[1].left>=layout.fields[2].right);
       measurements.push({name:'desktop-form',...layout});
+      const supplierLink=page.getByRole('link',{name:'إضافة أو إدارة الموردين',exact:true});
+      assert.equal(await supplierLink.getAttribute('href'),'/suppliers-v2');
+      assert.equal(await supplierLink.getAttribute('target'),'_blank');
+      const costs=page.getByRole('region',{name:'التكاليف الإضافية ضمن فاتورة المورد'});
+      const costLayout=await costs.locator('.mz-invoice-meta > label').evaluateAll(labels=>labels.map(label=>{
+        const box=label.getBoundingClientRect();return {label:label.querySelector('span').textContent,top:box.top,left:box.left,right:box.right};
+      }));
+      assert.deepEqual(costLayout.map(item=>item.label),['الشحن','الخصم','رسوم الدفع']);
+      assert(Math.max(...costLayout.map(item=>item.top))-Math.min(...costLayout.map(item=>item.top))<=2);
+      assert(costLayout[0].left>=costLayout[1].right && costLayout[1].left>=costLayout[2].right);
       await field('المورد').selectOption(f.suppliers[0].id);await field('رقم فاتورة المورد').fill('DEMO-INV-001');
       await capture(page,'purchase-desktop');
     });
@@ -235,7 +247,11 @@ const evidence=()=>({synthetic_only:true,actual_components:true,chromium_sandbox
       await field('تطريز الاسم: يُحدد عند طلب العميل').check();
       assert.equal(await field('الاسم على الفروة · البند 1').count(),0);
       await field('الكمية — '+f.product.name).fill('2');await field('سعر الوحدة قبل الضريبة — '+f.product.name).fill('85');
-      await saveLine();const saved=(await draft()).form.lines[0].purchase_configuration;
+      await field('رابط المنتج لدى المورد — '+f.product.name).fill(demoSupplierUrl);
+      await saveLine();
+      const row=(await draft()).form.lines[0];
+      assert.equal(row.supplier_product_url,demoSupplierUrl);
+      const saved=row.purchase_configuration;
       assert.equal(saved.state,'raw');assert.deepEqual(saved.deferred_option_ids,['emb']);assert.deepEqual(saved.inputs,[]);
       assert.deepEqual(saved.selections,[{option_id:'size',value_id:'two'}]);
       assert.equal(await page.locator('.mz-purchase-configuration').count(),0);assert.equal(writes().length,0);
@@ -263,17 +279,26 @@ const evidence=()=>({synthetic_only:true,actual_components:true,chromium_sandbox
       assert(Math.abs(width.form-width.parent)<=2);measurements.push({name:'mobile-form',...width});
       await button('تعديل '+f.product.name+' 2').click();
       assert.equal(await field('الاسم على الفروة · البند 1').inputValue(),'فاطمة');
+      assert.equal(await field('رابط المنتج لدى المورد — '+f.product.name).inputValue(),demoSupplierUrl);
       await capture(page,'editor-mobile');await saveLine();await capture(page,'draft-mobile');
     });
     await check('Approving an unreceived credit invoice does not call receiving or payment',async()=>{
       assert.equal(await field('لم أستلم بعد').isChecked(),true);assert.equal(await field('آجل — لم أسدد').isChecked(),true);
+      await field('الشحن').fill(demoLandedCosts.shipping);await field('الخصم').fill(demoLandedCosts.discount);
+      await field('رسوم الدفع').fill(demoLandedCosts.payment_fee);
+      assert.deepEqual((await draft()).form.landed_costs,demoLandedCosts);
+      assert.match(await page.locator('.mz-invoice-footer').innerText(),/الإجمالي 424\.00 ريال/);
       await button('مراجعة الفاتورة').click();await page.getByRole('region',{name:'مراجعة الفاتورة قبل الاعتماد'}).waitFor();
       assert.equal(writes().length,0);await capture(page,'invoice-review-mobile');
       const response=page.waitForResponse(value=>value.request().method()==='POST'&&value.url()===origin+base+'/inventory-purchases');
       await button('اعتماد الفاتورة').click();assert.equal((await response).status(),200);
       await page.getByRole('region',{name:'الفاتورة المحفوظة'}).waitFor();
       assert.equal(savedInvoice.receipt_status,'not_received');assert.equal(savedInvoice.settled,'0.00');
-      assert.equal(savedInvoice.outstanding,'415.00');assert.equal(physicalQuantity,0);
+      assert.equal(savedInvoice.outstanding,'424.00');assert.equal(physicalQuantity,0);
+      const submitted=[...invoiceRequests.values()][0].body;
+      assert.deepEqual(submitted.landed_costs,demoLandedCosts);
+      assert.equal(submitted.lines.find(line=>line.item_id===f.product.id).supplier_product_url,demoSupplierUrl);
+      assert.equal(savedInvoice.lines.find(line=>line.item_id===f.product.id).supplier_product_url,demoSupplierUrl);
       assert.equal(writes().length,1);assert.equal(paymentCalls().length,0);assert.equal(invoiceRequests.size,1);
     });
     await check('Awaiting queue receives exactly two of four units and preserves the unpaid balance on reload',async()=>{
@@ -289,7 +314,7 @@ const evidence=()=>({synthetic_only:true,actual_components:true,chromium_sandbox
       const actual=[...receipts.values()][0].body.lines;
       assert.deepEqual(actual,[{line_id:fur.line_id,quantity:2,location_id:f.locations[0].id}]);
       assert.equal(fur.received_quantity,2);assert.equal(fur.pending_receipt_quantity,2);assert.equal(necklace.received_quantity,0);
-      assert.equal(savedInvoice.receipt_status,'partial');assert.equal(savedInvoice.settled,'0.00');assert.equal(savedInvoice.outstanding,'415.00');
+      assert.equal(savedInvoice.receipt_status,'partial');assert.equal(savedInvoice.settled,'0.00');assert.equal(savedInvoice.outstanding,'424.00');
       assert.equal(physicalQuantity,2);assert.equal(receipts.size,1);assert.equal(paymentCalls().length,0);
       await capture(page,'receipt-partial-mobile');await page.setViewportSize({width:1440,height:1000});await capture(page,'receipt-partial-desktop');
       const previousWrites=writes().length;await page.reload();await page.locator('.mz-receipt-list article').waitFor();

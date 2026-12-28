@@ -81,6 +81,8 @@ jobs:
           backend/tests/test_operational_source_freshness.py
           backend/tests/test_inventory_option_configuration.py
           backend/tests/test_salla_stock_opening.py
+          backend/tests/test_salla_customized_stock_acceptance.py
+          backend/tests/test_operational_inventory_alibaba_purchase.py
           backend/tests/test_option_preparation_policy.py
           backend/tests/test_inventory_option_policy.py
           backend/tests/test_inventory_side_options.py
@@ -93,6 +95,8 @@ jobs:
           backend/tests/test_inventory_payment_allocation_lineage.py
           backend/tests/test_customer_inventory_unified_activity.py
           backend/tests/test_operational_inventory_purchase_receipts.py
+          backend/tests/test_operational_inventory_mixed_bins.py
+          backend/tests/test_salla_opening_stale_variant_definitions.py
           backend/tests/test_operational_inventory_payment_allocation.py
           backend/tests/test_operational_catalog_read_scope.py
           backend/tests/test_order_batch_cpu_fairness.py
@@ -202,6 +206,13 @@ jobs:
                         'test_operational_inventory_purchase_receipts',
                         'test_operational_inventory_payment_allocation'):
               assert any(suite in c.get('classname', '') for c in cases), suite + ' not collected'
+          for suite, minimum in (('test_salla_customized_stock_acceptance', 2),
+                                 ('test_operational_inventory_alibaba_purchase', 6),
+                                 ('test_operational_inventory_mixed_bins', 5),
+                                 ('test_salla_opening_stale_variant_definitions', 10)):
+              selected = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]
+              assert len(selected) >= minimum, suite + ' purchase/stock acceptance missing'
+              assert not any(c.find('skipped') is not None for c in selected), suite + ' skipped'
           for suite, minimum in (('test_inventory_option_policy', 34),
                                  ('test_inventory_side_options', 24),
                                  ('test_inventory_option_binding_conflicts', 7),
@@ -444,8 +455,8 @@ jobs:
                                 'ApprovedOperations.test.jsx', 'inventoryProductConfiguration.test.js',
                                 'InventoryProductFields.test.jsx', 'InventoryPurchaseDraft.test.jsx',
                                 'InventoryOptionRoles.test.jsx', 'inventoryOptionPolicy.test.js',
-                                'InventoryPurchaseReceipts.test.jsx', 'inventoryPurchaseWorkflow.test.js',
-                                'inventoryCommandStorage.test.js', 'InventoryPurchases.test.jsx',
+                                'InventoryPurchaseReceipts.test.jsx', 'inventoryPurchaseWorkflow.test.js', 'SallaOpenings.test.jsx',
+                                'inventoryCommandStorage.test.js', 'InventoryPurchases.test.jsx', 'inventoryLocationLabel.test.js',
                                 'StandaloneInventoryEntry.test.jsx']) {
             const suite = r.testResults.find(s => s.name.endsWith('/' + suffix));
             if (!suite || !suite.assertionResults.length || suite.assertionResults.some(t => t.status !== 'passed'))

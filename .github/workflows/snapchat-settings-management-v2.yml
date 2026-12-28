@@ -68,9 +68,15 @@ jobs:
           # The original profile remains the default for every other PR.
           # Selection uses event metadata, never labels or changed-file discovery.
           scope_profile="$(python scripts/amasi_ai_scope_profile.py select-profile)"
-          if [[ "${scope_profile}" != "legacy" && "${scope_profile}" != "amasi-ai-management-20261226" ]]; then
+          if [[ "${scope_profile}" != "legacy" && "${scope_profile}" != "amasi-ai-management-20261226" && "${scope_profile}" != "alibaba-purchases-salla-stock-20261228" ]]; then
             echo "::error::Unknown fail-closed scope profile."
             exit 1
+          fi
+
+          # The purchase profile must pass its own complete literal path scope.
+          # Legacy ownership is not an additional grant to this task branch.
+          if [[ "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" ]]; then
+            python scripts/amasi_ai_scope_profile.py check-purchase-paths --paths-nul "${changed_paths_nul}"
           fi
 
           owned_changed=false
@@ -159,7 +165,7 @@ jobs:
 
           # Apply the exact task scope to its entire PR even for a finance-only
           # change. It also keeps the complete Snapchat suites mandatory.
-          if [[ "${scope_profile}" == "amasi-ai-management-20261226" ]]; then
+          if [[ "${scope_profile}" == "amasi-ai-management-20261226" || "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" ]]; then
             owned_changed=true
           fi
 
@@ -324,6 +330,9 @@ jobs:
               *)
                 if [[ "${scope_profile}" == "amasi-ai-management-20261226" ]]; then
                   printf '%s\0' "${changed_path}" >> "${extra_paths_nul}"
+                elif [[ "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" ]]; then
+                  # Every path already passed the independent complete scope check.
+                  :
                 else
                   echo "::error file=${changed_path}::Path is outside the approved Snapchat settings and multi-account allowlist."
                   rejected=1

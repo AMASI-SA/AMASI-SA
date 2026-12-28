@@ -141,6 +141,69 @@ APPROVED_EXTRA_PATHS = frozenset({
     "scripts/run_review_v2_acceptance.py",
 })
 
+# The inventory purchase/stock task shares MCP gateway/security surfaces.
+# Validate its entire PR, not the union of legacy Snapchat and AMASI AI paths.
+PURCHASE_PROFILE = "alibaba-purchases-salla-stock-20261228"
+PURCHASE_EVENT_METADATA = {
+    **EXPECTED_EVENT_METADATA,
+    "PULL_REQUEST_HEAD_REF": "codex/alibaba-purchases-salla-stock-20261228-r4",
+}
+PURCHASE_APPROVED_PATHS = frozenset({
+    ".github/workflows/mezan-mcp-gateway-tests.yml",
+    ".github/workflows/operational-balance-web.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    ".github/workflows/warehouse-cabinet-archive.yml",
+    "backend/inventory_bin_occupancy.py",
+    "backend/inventory_option_policy.py",
+    "backend/mezan_mcp/gateway.py",
+    "backend/mezan_mcp/purchases.py",
+    "backend/mezan_mcp/security.py",
+    "backend/mezan_supplier_management_routes.py",
+    "backend/mezan_supplier_management_routes/__init__.py",
+    "backend/operational_balance_inventory.py",
+    "backend/operational_balance_routes.py",
+    "backend/operational_inventory_purchase_receipts.py",
+    "backend/operational_opening_inventory.py",
+    "backend/operational_purchase_metadata.py",
+    "backend/salla_stock_opening.py",
+    "backend/standalone_inventory_entry.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_mcp_purchases.py",
+    "backend/tests/test_operational_inventory_alibaba_purchase.py",
+    "backend/tests/test_operational_inventory_mixed_bins.py",
+    "backend/tests/test_operational_inventory_purchase_receipts.py",
+    "backend/tests/test_salla_customized_stock_acceptance.py",
+    "backend/tests/test_salla_opening_stale_variant_definitions.py",
+    "backend/tests/test_warehouse_cabinet_labels.py",
+    "backend/warehouse_cabinet_label_pdf.py",
+    "backend/warehouse_location_routes.py",
+    "backend/warehouse_room_routes.py",
+    "backend/web_page_access.py",
+    "docs/operations/ALIBABA-PURCHASE-SALLA-STOCK-20261228/STATUS.json",
+    "docs/operations/MCP_INVENTORY_PURCHASES.md",
+    "frontend/src/pages/PurchaseInvoices.jsx",
+    "frontend/src/pages/PurchaseInvoices.test.jsx",
+    "frontend/src/pages/WarehouseHierarchyWorkspace.jsx",
+    "frontend/src/pages/WarehouseHierarchyWorkspace.test.jsx",
+    "frontend/src/pages/operational/InventoryPurchaseDraft.jsx",
+    "frontend/src/pages/operational/InventoryPurchaseReceipts.jsx",
+    "frontend/src/pages/operational/InventoryPurchases.jsx",
+    "frontend/src/pages/operational/InventoryPurchases.test.jsx",
+    "frontend/src/pages/operational/OpeningInventory.jsx",
+    "frontend/src/pages/operational/PurchaseConfiguration.jsx",
+    "frontend/src/pages/operational/SallaOpenings.jsx",
+    "frontend/src/pages/operational/SallaOpenings.test.jsx",
+    "frontend/src/pages/operational/StandaloneInventoryEntry.jsx",
+    "frontend/src/pages/operational/inventoryLocationLabel.js",
+    "frontend/src/pages/operational/inventoryLocationLabel.test.js",
+    "frontend/src/pages/operational/inventoryPurchaseWorkflow.js",
+    "frontend/src/pages/operational/inventoryPurchaseWorkflow.test.js",
+    "release/release-intent-v5.json",
+    "scripts/amasi_ai_scope_profile.py",
+    "scripts/testing/inventory_purchase/browser.cjs",
+    "scripts/testing/inventory_purchase/fixtures.cjs",
+})
+
 MAX_PATH_BYTES = 256 * 1024
 MAX_PATH_COUNT = 4096
 
@@ -153,6 +216,8 @@ def select_profile(env: Mapping[str, str] | None = None) -> str:
     metadata = os.environ if env is None else env
     if all(metadata.get(key) == value for key, value in EXPECTED_EVENT_METADATA.items()):
         return TASK_PROFILE
+    if all(metadata.get(key) == value for key, value in PURCHASE_EVENT_METADATA.items()):
+        return PURCHASE_PROFILE
     return LEGACY_PROFILE
 
 
@@ -192,12 +257,33 @@ def validate_extra_paths(
     return entries
 
 
+def validate_purchase_paths(
+    paths: Sequence[str], env: Mapping[str, str] | None = None,
+) -> tuple[str, ...]:
+    if select_profile(env) != PURCHASE_PROFILE:
+        raise ScopeProfileError("The exact approved same-repository purchase task PR is required.")
+    entries = tuple(paths)
+    if not entries or len(entries) > MAX_PATH_COUNT:
+        raise ScopeProfileError("Changed-path input has an invalid number of paths.")
+    for path in entries:
+        if (not isinstance(path, str) or not path or "\\" in path
+                or any(ord(char) < 32 or ord(char) == 127 for char in path)
+                or any(part in {"", ".", ".."} for part in path.split("/"))):
+            raise ScopeProfileError("Changed path is not a literal repository-relative path.")
+        if path not in PURCHASE_APPROVED_PATHS:
+            raise ScopeProfileError("Changed path is outside the reviewed purchase task scope: "
+                                    + json.dumps(path, ensure_ascii=True))
+    return entries
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("select-profile")
     check = commands.add_parser("check-extra-paths")
     check.add_argument("--paths-nul", type=Path, required=True)
+    purchase = commands.add_parser("check-purchase-paths")
+    purchase.add_argument("--paths-nul", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "select-profile":
         print(select_profile())
@@ -205,12 +291,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         with args.paths_nul.open("rb") as source:
             raw = source.read(MAX_PATH_BYTES + 1)
-        paths = validate_extra_paths(read_paths_nul(raw))
+        validator = validate_purchase_paths if args.command == "check-purchase-paths" else validate_extra_paths
+        paths = validator(read_paths_nul(raw))
     except (OSError, ScopeProfileError) as error:
         detail = str(error) if isinstance(error, ScopeProfileError) else "Cannot read changed-path input."
         print(json.dumps({"ok": False, "error": detail}, ensure_ascii=True))
         return 1
-    print(json.dumps({"ok": True, "profile": TASK_PROFILE, "validated_paths": len(paths)}))
+    print(json.dumps({"ok": True, "profile": select_profile(), "validated_paths": len(paths)}))
     return 0
 
 
