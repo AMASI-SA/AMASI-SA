@@ -1,0 +1,23 @@
+{
+  "state": "QUALIFIED_CURRENT_ACTUAL_NATIVE_B8CC3_MECHANICAL_REVIEW_AND_SANITIZED_REMOTE_CUSTODY_CLOSED",
+  "review_commit": "b4eea10126cc1a15853897f2c91157943505c29f",
+  "review_REPORT_SHA256": "4e955f879b4bbe65f8ba928865325d4d46dd6186b51b094d535f341e44493fd9",
+  "review_MANIFEST_SHA256": "0e42e55bc242deabb5246de51b64a9b2ff614ec91ec06669d90c238c66b86b21",
+  "sanitized_review_RAW_bytes": 252591,
+  "sanitized_review_RAW_SHA256": "bdc7f0910769dd8a98af95f44c746e38e03d7011dff91d457c2ee74c1394a64f",
+  "sanitized_review_raw_remote_verified": true,
+  "review_readback_SHA256": "a292d950662dd7c6277b167e2129faaa8138a7175972786a9618c7a99c60a792",
+  "seven_outer_files_CRC16_hash15_exact": true,
+  "Root_actual_original_archive_bytes": 5339146,
+  "Root_actual_original_archive_SHA256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+  "Root_original_full_RAW_not_republished_by_reviewer": true,
+  "actual_maps": "Full402TAR/396regular path/type/mode/size/SHA versus both CURRENT Hosts; full1900frontend/1765backend vectors and package proof equal both current Hosts.",
+  "actual_traces": "337 original commands:335exit0+2 expected diff exit1;308readonlyMain commands;44EC/inactive/clean samples;17role14path current Git/body bindings.",
+  "limits": [
+    "Mechanical/data custody only; inherited helper authored earlier by reviewer, so no new independent helper semantic self-approval.",
+    "No native HTTP/Preview; current CI Host HTTP assertion proof is separate.",
+    "Main snapshots are observation, not atomic lease/exhaustive external filesystem tracing; original status .git operation-lock side effect retained.",
+    "No Source/B/CI/helper edits, target imports/Code/CUA/process/provider/R1 action, original payload repeat, publication or activation by reviewer."
+  ],
+  "next": "Root alone controls any further actual current gates, merge/owner approval and publication."
+}

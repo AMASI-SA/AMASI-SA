@@ -1,0 +1,68 @@
+{
+  "state": "SANITIZED_ACTUAL_CURRENT_NATIVE_B8CC3_REVIEW_REMOTE_READBACK_VERIFIED",
+  "commit": "b4eea10126cc1a15853897f2c91157943505c29f",
+  "tree": "af529266306b7db05c5291a7d9abc2e3e2609b1d",
+  "sole_parent": "b411bad4c4829166d06cc2c8039eb99a3dc2e915",
+  "prefix": "docs/operations/AMASI-B8CC3-ORIGINAL-RELEASE-BCI-20261228/NATIVE-CODE-MECHANICAL-REVIEW-01/",
+  "verified_files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 3685,
+      "sha256": "4e955f879b4bbe65f8ba928865325d4d46dd6186b51b094d535f341e44493fd9",
+      "git_blob": "27db1b61bb3c47efdbce96bf09a35d22b41b1859",
+      "http_status": 200
+    },
+    {
+      "path": "RISK.json",
+      "bytes": 1957,
+      "sha256": "15455ff3049774cb757a07868a24f05dea4184b0c164b0cea4e4b373a3fcff9c",
+      "git_blob": "a3d58fd41f49d428e6f0971e1533d735fec02dde",
+      "http_status": 200
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 2529,
+      "sha256": "0e42e55bc242deabb5246de51b64a9b2ff614ec91ec06669d90c238c66b86b21",
+      "git_blob": "698ec32f632f7177cc56215dbca451ec9418fd83",
+      "http_status": 200
+    },
+    {
+      "path": "FREEZE.json",
+      "bytes": 535,
+      "sha256": "d26d8f563d2c252fb1f71a90fafc923c605a770b80b7b14444590426983ced37",
+      "git_blob": "b81fc73d87619daeaa7e9e208f49a892f85d34a0",
+      "http_status": 200
+    },
+    {
+      "path": "HOST-REFERENCES.json",
+      "bytes": 3710,
+      "sha256": "140e34e1260300c9af553cbd5016ede264a68d4e599c078816284de4c3f28c5f",
+      "git_blob": "830e6bbc61c4a95812a52b0511aa849fe2b919fe",
+      "http_status": 200
+    },
+    {
+      "path": "REVIEW-RAW-01.zip",
+      "bytes": 252591,
+      "sha256": "bdc7f0910769dd8a98af95f44c746e38e03d7011dff91d457c2ee74c1394a64f",
+      "git_blob": "6eb9276faf6989aae3e330e08898ff9a5d6e3e43",
+      "http_status": 200
+    },
+    {
+      "path": "reader02.py",
+      "bytes": 13243,
+      "sha256": "cd485ae6df96693b58a11bd72acd4042ab04ea3577627667df618560e018b097",
+      "git_blob": "d9a11ad741689e61ab1d0320b1e91e14aa10aa3c",
+      "http_status": 200
+    }
+  ],
+  "files": 7,
+  "inner_CRC_members": 16,
+  "inner_hash_rows": 15,
+  "all7814prior_records_preserved": true,
+  "full_leaf_records": 7821,
+  "source_B_and_prior_currentBCI_raw_unchanged": true,
+  "Root_original_archive_SHA256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+  "Root_full_original_archive_republished_by_reviewer": false,
+  "review_sanitized_RAW_remote_verified": true,
+  "scope": "Authorized GitHub docs custody transport only; no original payload re-download or Code/browser/native/source/helper/SDK/lease/production/R1 action or independent helper semantic self-approval."
+}
