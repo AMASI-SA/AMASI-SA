@@ -1,0 +1,94 @@
+{
+  "state": "APP_FF_AND_POST_PRESERVATION_CANONICAL_PREFLIGHT_PASS_BUILD_NOT_RUN",
+  "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "runtime_RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "Code_evidence_root": "/tmp/amasi-b8cc-m984905-release-z_p7n1zc",
+  "control": {
+    "commit": "8b0d692b2b69ddcaaee93f75a34c8795e280d45f",
+    "path": "MAIN-REHEARSAL-M984905.py",
+    "bytes": 6380,
+    "sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c",
+    "independent_static_report_sha256": "515f7414ea00dee1e9f18ebe85d8a91022ccd9d22cd98d2eb64c9b7553fd4ac5",
+    "logic_unchanged_from_existing_main_control": true
+  },
+  "actual_update": {
+    "phase": "update",
+    "invocations": 1,
+    "passed": true,
+    "started_utc": "2026-12-28T19:48:19.185129+00:00",
+    "finished_utc": "2026-12-28T19:48:20.353909+00:00",
+    "original_commands": 17,
+    "result_literal": "EXACT_D_FAST_FORWARD_PASSED_NOT_DEPLOYMENT",
+    "original_status_inactive_twice_before_FF": true,
+    "fresh_origin_exactM_tree_parents_EC_B_tracked_clean_verified": true
+  },
+  "first_pre_preservation_probe": {
+    "state": "FAIL_PRESERVED_NOT_RECAST_AS_PASS",
+    "original_loader_exit": 1,
+    "stdout_bytes": 0,
+    "stderr_bytes": 1710,
+    "stderr_sha256": "91d2c3295459c4e55156902b9cda5a68d5ebf496555908e4bab7da03a108671d",
+    "cause_observed": "Canonical loader refused existing backend/__pycache__; startup also diagnosed old ignored identity against changed worker source. No source patch or waiver was made. Root ran this probe before the known preservation step.",
+    "original_control_source_retained_later_without_reexecution": true
+  },
+  "readonly_inventory": {
+    "utc": "2026-12-28T19:53:16.742551+00:00",
+    "app_free_bytes": 753385472,
+    "tmp_free_bytes": 266043695104,
+    "backend_cache_directories": [
+      "backend/__pycache__"
+    ],
+    "old_node_modules_bytes": 408301603,
+    "old_node_modules_files": 70190,
+    "headroom_gate": "Observed appfree > measured old dependency file bytes + 128MiB; does not certify future disk availability"
+  },
+  "preservation": {
+    "utc": "2026-12-28T19:54:10.447133+00:00",
+    "backup": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M984905",
+    "paths": [
+      "backend/__pycache__",
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release",
+      "backend/release_identity.json"
+    ],
+    "original_status_inactive": true,
+    "HEAD_M_tracked_clean_and_selected_paths_not_tracked": true,
+    "all_five_same_filesystem_rename_device_inode_mode_size_preserved": true,
+    "old_identity_sha256": "116e2e86ff95ac2755365e631ba874d7154e721e08ada808d7c58cf31f2a398c",
+    "opaque_environment_bytes_before_after_equal": true,
+    "files_deleted": false,
+    "unrelated_files_or_source_patched": false
+  },
+  "post_preservation_canonical02": {
+    "utc": "2026-12-28T19:55:53.220695+00:00",
+    "original_status_exit": 0,
+    "active": false,
+    "original_loader_exit": 0,
+    "passed": true,
+    "source_manifest_file_counts": {
+      "frontend": 1507,
+      "backend": 1764,
+      "control": 372
+    },
+    "canonical_loader_includes_original_fullGit_validation": true,
+    "stdout_sha256": "1e86d863ac7a8302acc9e980032496d57c7795b7049401e4dc3a0ac71b7cd708",
+    "stderr_bytes": 130,
+    "stderr_sha256": "d2d89922d80d916254fee45e2f3158eb0d5e257886ff823bf0bec678b20182ba",
+    "stderr_not_zero_or_deleted": true,
+    "original_first_probe_failure_unchanged": true
+  },
+  "retrospective_UI_control_source_supplement": {
+    "bytes": 10120,
+    "sha256": "6409bc80ea512641e7bf3bc776eef6824a55cfad08a0eb539e96b80d1b3914d4",
+    "qualification": "Retained after execution from the same visible one-line source strings; not an originally executed script file or a subject rerun. Content-format validation pending raw capture."
+  },
+  "custody_qualification": "This committed record is a sanitized UI observation of original results, not a claim that full prebuild raw streams are already D/remote. Original streams remain at the explicit Code evidence root pending later capsule retrieval. Reviewed main control itself is durable in GitHub.",
+  "lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_CURRENT_M",
+  "live_application_release_acceptance": "NOT_PROVED",
+  "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
+}

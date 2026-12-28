@@ -1,6 +1,6 @@
 {
-  "state": "H08_THREE_CASE_PASS_H09_ACTUAL01_N01_OBSERVER_FAIL_20_NOT_RUN_SUCCESSOR_PREPARATION_ONLY",
-  "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+  "state": "H09_ACTUAL01_OBSERVER_FAIL_PRESERVED_04_STATIC_PEER_CLOSED_ROOT_REVIEW_CONTROLLER_DECISION_PENDING",
+  "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -309,5 +309,33 @@
     "separate_actual_execution_orchestrator_sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557",
     "new_native_permission": "NONE; prior one-attempt decision consumed; Plan03 namespace USED",
     "no_Source_edit_or_retry_or_current_B_acceptance": true
+  },
+  "H09_04_preparation": {
+    "state": "FROZEN_QUALIFIED_STATIC_PEER_READINESS_ONLY_NO_NATIVE_AUTHORITY",
+    "harness_bytes": 98095,
+    "harness_sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2",
+    "new_private_plan_sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792",
+    "manifest_pins": 79,
+    "manifest_sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3",
+    "old43_byte_pins_preserved": true,
+    "changed_observer_methods": 6,
+    "new_correlation_method": 1,
+    "other38_methods_exact": true,
+    "reverse_full03_bytes_AST_exact": true,
+    "pure_controls": {
+      "PASS": 12,
+      "FAIL": 0,
+      "actual168_event_7group_replay_data_only": true,
+      "no_Source_SDK_client_service_native": true
+    },
+    "independent_closure": "4d2ee1162815de737d6123713d6e447acba33a16",
+    "independent_report_sha256": "7337eddc45d3b8490d7d50298911d479683a944d0fe3e75f1982234cdce80221",
+    "new_private8_identity_fields_and_unused_namespace": true,
+    "outer04_unchanged_runtime_input": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+    "old_top_controller_1f84_provenance_only": true,
+    "current04_native_executions": 0,
+    "actual01_remains": "N01 FAIL/0PASS/20NOT_RUN, N19NOT_RUN",
+    "new_Controller_Root_actual_byte_review_startdecision": "PENDING_NO_NEW_NATIVE_PERMISSION",
+    "first_prepare_resolver_and_reviewer_parser_failures_qualified_not_subject_runs": true
   }
 }

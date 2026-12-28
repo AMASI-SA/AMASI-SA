@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2625_OWNER_APPROVED_MERGED_M984905_M_CI_PENDING_APP_UNCHANGED_H09_REPAIR_PREP_ONLY",
+  "status": "PR2625_APPROVED_M984905_CI_PASS_APP_FF_PRESERVED_CANONICAL_PASS_BUILD_NEXT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
+  "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "OWNER_APPROVED_M984905_TREE_EXACT_B_APP_AND_PUBLISH_NOT_STARTED",
+  "current_checkpoint": "M984905_APP_SOURCE_READY_FOR_ORIGINAL_BUILD_NO_LEASE_OR_PUBLICATION",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T19:37:47.448315+00:00",
+  "last_updated_utc": "2026-12-28T20:01:18.821953+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Owner explicitly approved exact A23/B8cc3; PR2625 normally merged as M984905 with exactB tree and EC+B parents. Original M CI collection pending; /app remains EC, no current lease/publish/verify. Native HTTP NOT_RUN, live deployed version not newly accepted. Separate H09 observer repair preparation only.",
+    "Approved M984905 CI3WF/11jobs/11checks and required4 allSUCCESS. /app FF/preservation/canonical source+fullGit passed after retained first pre-preservation cache refusal. Original build not run; no lease/publish/verify or deployed acceptance. M independent data review in progress. H09-04 static peer closed, Root/controller/new native permission pending.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "7cb51eae5048468d9e165af779ca83900ce50e06",
-  "checkpoint_recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+  "checkpoint_parent_sha": "8b0d692b2b69ddcaaee93f75a34c8795e280d45f",
+  "checkpoint_recorded_utc": "2026-12-28T20:01:18.821953+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -4518,8 +4518,8 @@
     "Root_native_rerun": false
   },
   "next_unified_source_preparation": {
-    "state": "SOURCE_A23_OWNER_APPROVED_RELEASE_B_MERGED_NORMALLY_M984905_APP_NOT_UPDATED",
-    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+    "state": "SOURCE_A23_APPROVED_M984905_CURRENT_CI_PASS_APP_FF_AND_CANONICAL_PASS_BUILD_PENDING",
+    "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
     "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
     "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -4581,11 +4581,11 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
+    "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
     "new_owner_publication_authorization": true,
-    "current_App_guard_and_deployed_version": "Original statusactivefalse/MainEC/clean/env observed read-only; deployed runtime not newly observed",
+    "current_App_guard_and_deployed_version": "Original app status inactive/MainM/canonicalpass after preservation; deployed runtime not newly observed",
     "browser_user_takeover": "RETURNED_CODE_CONNECTED",
     "production_changed_by_this_task": false,
     "terminal_source_CI_reported": {
@@ -4683,7 +4683,8 @@
       "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
       "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
       "owner_publication_authorization": "OWNER_APPROVED_EXACT_A23_B8CC3_M_NORMAL_MERGE",
-      "M_original_CI": "PENDING_OWN_COLLECTION"
+      "M_original_CI": "3WF_11JOBS_11CHECKS_ALL_SUCCESS_REQUIRED4_SUCCESS_NO_B_RESULT_TRANSFER",
+      "current_app": "FF_M_PRESERVED_CANONICAL_SOURCE_AND_FULLGIT_PASS_BUILD_NOT_RUN"
     },
     "actual_native_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
@@ -4728,8 +4729,8 @@
     }
   },
   "unified_frozen_release_B": {
-    "state": "CURRENT_B8CC3_OWNER_APPROVED_NORMALLY_MERGED_M984905_CI_PENDING_APP_UNCHANGED",
-    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+    "state": "CURRENT_APPROVED_M984905_ORIGINAL_CI_PASS_APP_UPDATED_PRESERVED_CANONICAL_PASS_BUILD_NEXT",
+    "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
     "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
     "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -4800,12 +4801,12 @@
     },
     "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
     "actual_Code_rehearsal": "PASS_ONCE_CURRENT_PACKAGE_MAPS_AND_BOTH_PEERS_CLOSED_QUALIFIED",
-    "current_App_guard_state": "Original premerge status19:34:42UTC activefalse/MainEC/clean/freshoriginEC; temporal. Fresh status mandatory before app FF. No current M lease or publish yet.",
+    "current_App_guard_state": "Original status inactive at latest post-preservation19:55UTC; MainM/trackedclean and canonical load/fullGit source1507/1764/372 passed. Temporal observations, no lease.",
     "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
     "new_lease_publish_activation_business_write": false,
     "owner_publication_authorization": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_ORIGINAL_VERIFICATION_EXACT_A23_B8CC3",
     "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
+    "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
     "current_Host_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
       "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -4999,7 +5000,137 @@
       "fresh_API_production_ref_exact_M": true,
       "fresh_API_PR_merged_and_merge_commit_exact_M": true
     },
-    "current_M_original_CI": "IN_PROGRESS_READ_ONLY_COLLECTION; no B execution transferred"
+    "current_M_original_CI": {
+      "state": "QUALIFIED_PASS_CURRENT_ORIGINAL_M_POSTMERGE_CI_AND_STRUCTURE_DATA_ONLY",
+      "metadata_commit": "f0e038eae69607c9fb504a8fbfcf868fc968b23d",
+      "report_sha256": "f75523286deff8301b688bc1ff50642cd09e3660f4a90fb46aa52c0896d991f7",
+      "workflow_count": 3,
+      "workflows_success": 3,
+      "jobs_success": 11,
+      "checks_success": 11,
+      "required_success": 4,
+      "attempt": 1,
+      "literal_M_checkout": 10,
+      "manual_marker_without_checkout": 1,
+      "manual_marker_is_summary_notice_not_deployment_or_approval": true,
+      "annotation_warning": 12,
+      "annotation_notice": 1,
+      "quiet_skips": 104,
+      "quiet_deselection": 1,
+      "XML_files": 0,
+      "XML_observations": 0,
+      "no_XML_is_not_zero_test_pass": true,
+      "original_artifact_ZIPs": 4,
+      "original_run_ZIPs": 3,
+      "direct_joblog_to_runmember_matches": 11,
+      "acquisition_failures": 0,
+      "structure_report_sha256": "40918555c46b3aaeabc5316cf28398dfc8493cb9a4363ebc452b30545c198e31",
+      "current_M_Host_report_sha256": "0c097db18c38dae89915e585d5bce5890fc97a44c81a2ddbbea0a3cd7f2766f2",
+      "Host_current402_396_and1900_1765_match": true,
+      "raw_at_freeze": {
+        "bytes": 23988625,
+        "members": 368,
+        "hashes": 367,
+        "sha256": "1a0495c9877b664c0dd3c8962d6823c1c835c37a0c401e95b1f4497a4950c143",
+        "availability": "D-only at original freeze; separate46part mirror pending, no remote completion claim"
+      },
+      "M_independent_data_review": "IN_PROGRESS_NOT_YET_ACCEPTED",
+      "not_prior_B_execution": true
+    },
+    "actual_App_prebuild": {
+      "state": "APP_FF_AND_POST_PRESERVATION_CANONICAL_PREFLIGHT_PASS_BUILD_NOT_RUN",
+      "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
+      "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "runtime_RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+      "Code_evidence_root": "/tmp/amasi-b8cc-m984905-release-z_p7n1zc",
+      "control": {
+        "commit": "8b0d692b2b69ddcaaee93f75a34c8795e280d45f",
+        "path": "MAIN-REHEARSAL-M984905.py",
+        "bytes": 6380,
+        "sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c",
+        "independent_static_report_sha256": "515f7414ea00dee1e9f18ebe85d8a91022ccd9d22cd98d2eb64c9b7553fd4ac5",
+        "logic_unchanged_from_existing_main_control": true
+      },
+      "actual_update": {
+        "phase": "update",
+        "invocations": 1,
+        "passed": true,
+        "started_utc": "2026-12-28T19:48:19.185129+00:00",
+        "finished_utc": "2026-12-28T19:48:20.353909+00:00",
+        "original_commands": 17,
+        "result_literal": "EXACT_D_FAST_FORWARD_PASSED_NOT_DEPLOYMENT",
+        "original_status_inactive_twice_before_FF": true,
+        "fresh_origin_exactM_tree_parents_EC_B_tracked_clean_verified": true
+      },
+      "first_pre_preservation_probe": {
+        "state": "FAIL_PRESERVED_NOT_RECAST_AS_PASS",
+        "original_loader_exit": 1,
+        "stdout_bytes": 0,
+        "stderr_bytes": 1710,
+        "stderr_sha256": "91d2c3295459c4e55156902b9cda5a68d5ebf496555908e4bab7da03a108671d",
+        "cause_observed": "Canonical loader refused existing backend/__pycache__; startup also diagnosed old ignored identity against changed worker source. No source patch or waiver was made. Root ran this probe before the known preservation step.",
+        "original_control_source_retained_later_without_reexecution": true
+      },
+      "readonly_inventory": {
+        "utc": "2026-12-28T19:53:16.742551+00:00",
+        "app_free_bytes": 753385472,
+        "tmp_free_bytes": 266043695104,
+        "backend_cache_directories": [
+          "backend/__pycache__"
+        ],
+        "old_node_modules_bytes": 408301603,
+        "old_node_modules_files": 70190,
+        "headroom_gate": "Observed appfree > measured old dependency file bytes + 128MiB; does not certify future disk availability"
+      },
+      "preservation": {
+        "utc": "2026-12-28T19:54:10.447133+00:00",
+        "backup": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M984905",
+        "paths": [
+          "backend/__pycache__",
+          "frontend/node_modules",
+          "frontend/build",
+          "frontend/.release",
+          "backend/release_identity.json"
+        ],
+        "original_status_inactive": true,
+        "HEAD_M_tracked_clean_and_selected_paths_not_tracked": true,
+        "all_five_same_filesystem_rename_device_inode_mode_size_preserved": true,
+        "old_identity_sha256": "116e2e86ff95ac2755365e631ba874d7154e721e08ada808d7c58cf31f2a398c",
+        "opaque_environment_bytes_before_after_equal": true,
+        "files_deleted": false,
+        "unrelated_files_or_source_patched": false
+      },
+      "post_preservation_canonical02": {
+        "utc": "2026-12-28T19:55:53.220695+00:00",
+        "original_status_exit": 0,
+        "active": false,
+        "original_loader_exit": 0,
+        "passed": true,
+        "source_manifest_file_counts": {
+          "frontend": 1507,
+          "backend": 1764,
+          "control": 372
+        },
+        "canonical_loader_includes_original_fullGit_validation": true,
+        "stdout_sha256": "1e86d863ac7a8302acc9e980032496d57c7795b7049401e4dc3a0ac71b7cd708",
+        "stderr_bytes": 130,
+        "stderr_sha256": "d2d89922d80d916254fee45e2f3158eb0d5e257886ff823bf0bec678b20182ba",
+        "stderr_not_zero_or_deleted": true,
+        "original_first_probe_failure_unchanged": true
+      },
+      "retrospective_UI_control_source_supplement": {
+        "bytes": 10120,
+        "sha256": "6409bc80ea512641e7bf3bc776eef6824a55cfad08a0eb539e96b80d1b3914d4",
+        "qualification": "Retained after execution from the same visible one-line source strings; not an originally executed script file or a subject rerun. Content-format validation pending raw capture."
+      },
+      "custody_qualification": "This committed record is a sanitized UI observation of original results, not a claim that full prebuild raw streams are already D/remote. Original streams remain at the explicit Code evidence root pending later capsule retrieval. Reviewed main control itself is durable in GitHub.",
+      "lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_CURRENT_M",
+      "live_application_release_acceptance": "NOT_PROVED",
+      "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
+    }
   },
   "R2_provenance_next_source_work": {
     "state": "FIX_INCLUDED_IN_FROZEN_A6_B_A9C_NOT_PUBLISHED",
@@ -5720,8 +5851,8 @@
     "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
   },
   "R1_physical_read_surface_future": {
-    "state": "H08_THREE_CASE_PASS_H09_ACTUAL01_N01_OBSERVER_FAIL_20_NOT_RUN_SUCCESSOR_PREPARATION_ONLY",
-    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+    "state": "H09_ACTUAL01_OBSERVER_FAIL_PRESERVED_04_STATIC_PEER_CLOSED_ROOT_REVIEW_CONTROLLER_DECISION_PENDING",
+    "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
     "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
     "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
     "excluded_from_current_release_B": true,
@@ -6030,6 +6161,34 @@
       "separate_actual_execution_orchestrator_sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557",
       "new_native_permission": "NONE; prior one-attempt decision consumed; Plan03 namespace USED",
       "no_Source_edit_or_retry_or_current_B_acceptance": true
+    },
+    "H09_04_preparation": {
+      "state": "FROZEN_QUALIFIED_STATIC_PEER_READINESS_ONLY_NO_NATIVE_AUTHORITY",
+      "harness_bytes": 98095,
+      "harness_sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2",
+      "new_private_plan_sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792",
+      "manifest_pins": 79,
+      "manifest_sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3",
+      "old43_byte_pins_preserved": true,
+      "changed_observer_methods": 6,
+      "new_correlation_method": 1,
+      "other38_methods_exact": true,
+      "reverse_full03_bytes_AST_exact": true,
+      "pure_controls": {
+        "PASS": 12,
+        "FAIL": 0,
+        "actual168_event_7group_replay_data_only": true,
+        "no_Source_SDK_client_service_native": true
+      },
+      "independent_closure": "4d2ee1162815de737d6123713d6e447acba33a16",
+      "independent_report_sha256": "7337eddc45d3b8490d7d50298911d479683a944d0fe3e75f1982234cdce80221",
+      "new_private8_identity_fields_and_unused_namespace": true,
+      "outer04_unchanged_runtime_input": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+      "old_top_controller_1f84_provenance_only": true,
+      "current04_native_executions": 0,
+      "actual01_remains": "N01 FAIL/0PASS/20NOT_RUN, N19NOT_RUN",
+      "new_Controller_Root_actual_byte_review_startdecision": "PENDING_NO_NEW_NATIVE_PERMISSION",
+      "first_prepare_resolver_and_reviewer_parser_failures_qualified_not_subject_runs": true
     }
   },
   "production_advance_5c38": {
@@ -6251,8 +6410,8 @@
     "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
   },
   "next_source_A23": {
-    "state": "SOURCE_A23_OWNER_APPROVED_RELEASE_B_MERGED_NORMALLY_M984905_APP_NOT_UPDATED",
-    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+    "state": "SOURCE_A23_APPROVED_M984905_CURRENT_CI_PASS_APP_FF_AND_CANONICAL_PASS_BUILD_PENDING",
+    "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
     "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
     "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -6314,11 +6473,11 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
+    "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
     "new_owner_publication_authorization": true,
-    "current_App_guard_and_deployed_version": "Original statusactivefalse/MainEC/clean/env observed read-only; deployed runtime not newly observed",
+    "current_App_guard_and_deployed_version": "Original app status inactive/MainM/canonicalpass after preservation; deployed runtime not newly observed",
     "browser_user_takeover": "RETURNED_CODE_CONNECTED",
     "production_changed_by_this_task": false,
     "terminal_source_CI_reported": {
@@ -6416,7 +6575,8 @@
       "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
       "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
       "owner_publication_authorization": "OWNER_APPROVED_EXACT_A23_B8CC3_M_NORMAL_MERGE",
-      "M_original_CI": "PENDING_OWN_COLLECTION"
+      "M_original_CI": "3WF_11JOBS_11CHECKS_ALL_SUCCESS_REQUIRED4_SUCCESS_NO_B_RESULT_TRANSFER",
+      "current_app": "FF_M_PRESERVED_CANONICAL_SOURCE_AND_FULLGIT_PASS_BUILD_NOT_RUN"
     },
     "actual_native_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
@@ -6764,5 +6924,99 @@
       "live_application_by_this_M_task": false
     },
     "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3."
+  },
+  "current_App_prebuild": {
+    "state": "APP_FF_AND_POST_PRESERVATION_CANONICAL_PREFLIGHT_PASS_BUILD_NOT_RUN",
+    "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
+    "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+    "runtime_RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "Code_evidence_root": "/tmp/amasi-b8cc-m984905-release-z_p7n1zc",
+    "control": {
+      "commit": "8b0d692b2b69ddcaaee93f75a34c8795e280d45f",
+      "path": "MAIN-REHEARSAL-M984905.py",
+      "bytes": 6380,
+      "sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c",
+      "independent_static_report_sha256": "515f7414ea00dee1e9f18ebe85d8a91022ccd9d22cd98d2eb64c9b7553fd4ac5",
+      "logic_unchanged_from_existing_main_control": true
+    },
+    "actual_update": {
+      "phase": "update",
+      "invocations": 1,
+      "passed": true,
+      "started_utc": "2026-12-28T19:48:19.185129+00:00",
+      "finished_utc": "2026-12-28T19:48:20.353909+00:00",
+      "original_commands": 17,
+      "result_literal": "EXACT_D_FAST_FORWARD_PASSED_NOT_DEPLOYMENT",
+      "original_status_inactive_twice_before_FF": true,
+      "fresh_origin_exactM_tree_parents_EC_B_tracked_clean_verified": true
+    },
+    "first_pre_preservation_probe": {
+      "state": "FAIL_PRESERVED_NOT_RECAST_AS_PASS",
+      "original_loader_exit": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1710,
+      "stderr_sha256": "91d2c3295459c4e55156902b9cda5a68d5ebf496555908e4bab7da03a108671d",
+      "cause_observed": "Canonical loader refused existing backend/__pycache__; startup also diagnosed old ignored identity against changed worker source. No source patch or waiver was made. Root ran this probe before the known preservation step.",
+      "original_control_source_retained_later_without_reexecution": true
+    },
+    "readonly_inventory": {
+      "utc": "2026-12-28T19:53:16.742551+00:00",
+      "app_free_bytes": 753385472,
+      "tmp_free_bytes": 266043695104,
+      "backend_cache_directories": [
+        "backend/__pycache__"
+      ],
+      "old_node_modules_bytes": 408301603,
+      "old_node_modules_files": 70190,
+      "headroom_gate": "Observed appfree > measured old dependency file bytes + 128MiB; does not certify future disk availability"
+    },
+    "preservation": {
+      "utc": "2026-12-28T19:54:10.447133+00:00",
+      "backup": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M984905",
+      "paths": [
+        "backend/__pycache__",
+        "frontend/node_modules",
+        "frontend/build",
+        "frontend/.release",
+        "backend/release_identity.json"
+      ],
+      "original_status_inactive": true,
+      "HEAD_M_tracked_clean_and_selected_paths_not_tracked": true,
+      "all_five_same_filesystem_rename_device_inode_mode_size_preserved": true,
+      "old_identity_sha256": "116e2e86ff95ac2755365e631ba874d7154e721e08ada808d7c58cf31f2a398c",
+      "opaque_environment_bytes_before_after_equal": true,
+      "files_deleted": false,
+      "unrelated_files_or_source_patched": false
+    },
+    "post_preservation_canonical02": {
+      "utc": "2026-12-28T19:55:53.220695+00:00",
+      "original_status_exit": 0,
+      "active": false,
+      "original_loader_exit": 0,
+      "passed": true,
+      "source_manifest_file_counts": {
+        "frontend": 1507,
+        "backend": 1764,
+        "control": 372
+      },
+      "canonical_loader_includes_original_fullGit_validation": true,
+      "stdout_sha256": "1e86d863ac7a8302acc9e980032496d57c7795b7049401e4dc3a0ac71b7cd708",
+      "stderr_bytes": 130,
+      "stderr_sha256": "d2d89922d80d916254fee45e2f3158eb0d5e257886ff823bf0bec678b20182ba",
+      "stderr_not_zero_or_deleted": true,
+      "original_first_probe_failure_unchanged": true
+    },
+    "retrospective_UI_control_source_supplement": {
+      "bytes": 10120,
+      "sha256": "6409bc80ea512641e7bf3bc776eef6824a55cfad08a0eb539e96b80d1b3914d4",
+      "qualification": "Retained after execution from the same visible one-line source strings; not an originally executed script file or a subject rerun. Content-format validation pending raw capture."
+    },
+    "custody_qualification": "This committed record is a sanitized UI observation of original results, not a claim that full prebuild raw streams are already D/remote. Original streams remain at the explicit Code evidence root pending later capsule retrieval. Reviewed main control itself is durable in GitHub.",
+    "lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_CURRENT_M",
+    "live_application_release_acceptance": "NOT_PROVED",
+    "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
   }
 }

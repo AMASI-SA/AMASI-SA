@@ -1,6 +1,6 @@
 {
-  "state": "SOURCE_A23_OWNER_APPROVED_RELEASE_B_MERGED_NORMALLY_M984905_APP_NOT_UPDATED",
-  "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+  "state": "SOURCE_A23_APPROVED_M984905_CURRENT_CI_PASS_APP_FF_AND_CANONICAL_PASS_BUILD_PENDING",
+  "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
   "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -62,11 +62,11 @@
     "historical_snapshot_only": true,
     "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
-  "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
+  "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
   "source_R1_future_excluded": true,
   "new_B_created": true,
   "new_owner_publication_authorization": true,
-  "current_App_guard_and_deployed_version": "Original statusactivefalse/MainEC/clean/env observed read-only; deployed runtime not newly observed",
+  "current_App_guard_and_deployed_version": "Original app status inactive/MainM/canonicalpass after preservation; deployed runtime not newly observed",
   "browser_user_takeover": "RETURNED_CODE_CONNECTED",
   "production_changed_by_this_task": false,
   "terminal_source_CI_reported": {
@@ -164,7 +164,8 @@
     "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
     "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
     "owner_publication_authorization": "OWNER_APPROVED_EXACT_A23_B8CC3_M_NORMAL_MERGE",
-    "M_original_CI": "PENDING_OWN_COLLECTION"
+    "M_original_CI": "3WF_11JOBS_11CHECKS_ALL_SUCCESS_REQUIRED4_SUCCESS_NO_B_RESULT_TRANSFER",
+    "current_app": "FF_M_PRESERVED_CANONICAL_SOURCE_AND_FULLGIT_PASS_BUILD_NOT_RUN"
   },
   "actual_native_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
