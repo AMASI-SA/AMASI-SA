@@ -1,21 +1,9 @@
 {
-  "counts": {
-    "checks": {
-      "skipped": 6,
-      "success": 25
-    },
-    "jobs": {
-      "skipped": 6,
-      "success": 24
-    },
-    "workflows": {
-      "success": 12
-    }
-  },
   "next_safe_action": "Root may assess this separate R2 Draft source checkpoint. Any later integration/release must use current Production and its own exact A/B/original gates and separately concrete owner publication authorization.",
-  "phase": "FINAL_REVIEW_COMPLETE_REMOTE_PUBLISH_PENDING",
-  "pr": 2609,
-  "production_changed_by_reviewer": false,
+  "phase": "COMPLETE_QUALIFIED_INDEPENDENT_SOURCE_LOCAL_ORIGINAL_CI_REVIEW_REMOTE_VERIFIED",
+  "raw_and_report_commit": "81dae2aad3a7dbfdb3485e42bc8bb322b170cdcb",
   "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+  "source_or_production_changed_by_reviewer": false,
+  "source_pr": 2609,
   "verdict": "QUALIFIED_PASS_R2_03E_INDEPENDENT_SOURCE_LOCAL_AND_ORIGINAL_CI_REVIEW"
 }

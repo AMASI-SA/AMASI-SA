@@ -1,0 +1,58 @@
+{
+  "all_exact": true,
+  "commit": "81dae2aad3a7dbfdb3485e42bc8bb322b170cdcb",
+  "created_utc": "2026-12-28T03:48:06.757499+00:00",
+  "method": "fresh authenticated GitHub raw Contents GET pinned to immutable commit",
+  "rows": [
+    {
+      "bytes": 11621,
+      "git_blob": "4d7a1d3f6c6fc05d0082bb562483ebae3bf5c6d7",
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/FINAL-REPORT.json",
+      "remote_exact": true,
+      "sha256": "7467c0e80af24a7d7d13c76c7c65b076e19ce79e4dbfb645b7c3a6e544b0b046"
+    },
+    {
+      "bytes": 3799,
+      "git_blob": "555bcdd770e58c5874dfceedf27160dbba74e408",
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/FINAL-RISK.json",
+      "remote_exact": true,
+      "sha256": "0952fbf5c9c1cddc7e2b7f3ae435a15ccdb8551cbfecc079004cb2b7c1af5d20"
+    },
+    {
+      "bytes": 46997,
+      "git_blob": "b65f58d0d417f168ca5694718a1c068effb103bf",
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/FINAL-MANIFEST.json",
+      "remote_exact": true,
+      "sha256": "1ff662f2fbffadd28f25caa718834dc9b747963d2c92c531072c9b49df5c807d"
+    },
+    {
+      "bytes": 415,
+      "git_blob": "a20bfa770c97b4254e2c70e28a070e52cbb1979c",
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/RAW-BINDING.json",
+      "remote_exact": true,
+      "sha256": "41bb6d29c80fae40df2b27333b346c1428ca3e3bbc9c7ba7935894cfceb42002"
+    },
+    {
+      "bytes": 1136203,
+      "git_blob": "49de7628128b92c87f8a1829749d53423f7375ed",
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/R2-REVIEW-CI-01.zip",
+      "remote_exact": true,
+      "sha256": "8eabaa8d998759060f0a49dcd96c38d6d218c8e9c3646a0f43faec70b98091a6"
+    },
+    {
+      "bytes": 705,
+      "git_blob": "8f6301e419c8549ed9ade4b19bf835816e8c8524",
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/STATUS.json",
+      "remote_exact": true,
+      "sha256": "8f9e7a0155b4d367d874400586118bb15edc91f26913f42bac737bc4db91654d"
+    }
+  ],
+  "zip_audits": [
+    {
+      "all_hash_size_crc_exact": true,
+      "manifest_rows": 271,
+      "members": 272,
+      "path": "docs/operations/AMASI-R2-CONSERVATIVE-ROW-INDEPENDENT-REVIEW-20261228/R2-REVIEW-CI-01.zip"
+    }
+  ]
+}
