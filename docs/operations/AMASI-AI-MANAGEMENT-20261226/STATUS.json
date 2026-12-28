@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT982_ADOPTED_ORIGINAL_CI_HOST_QUALIFIED_MAIN_PREPARATION_READY_NOT_DEPLOYED",
+  "status": "CURRENT982_MAIN_BUILD_PEER_CLOSED_READY_ORIGINAL_PREPARE_NOT_PUBLISHED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "After this immutable checkpoint is pushed/read back, install the two exact current controls in the fresh private anchor and execute the pinned driver ONCE. Preserve first failure. Only a current exact governed build may proceed to original prepare/prepublish and one authorized publish.",
+  "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "7b968134f4862cc8378485d1330dbdd06720d604",
+  "last_remote_checkpoint": "85f24e80e0ef1a3c5f3af3a38d17bcc616983583",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT982_FROZEN_PREPARATION_ROOT_AND_STATIC_PEER_READY_ONE_ATTEMPT_NOT_RUN",
+  "current_checkpoint": "CURRENT982_ACTUAL_MAIN_BUILD_ONCE_BOTH_BOUNDED_PEERS_CLOSED_READY_ORIGINAL_PREPARE",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T21:05:26.408419+00:00",
+  "last_updated_utc": "2026-12-28T21:29:59.190535+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Current origin982 includes normally merged2625+2626 with direct human publication authority verified. Old Main984 build refusal and backups preserved; recoveryv1/v2 HELD unexecuted. Fresh original status20:53 inactive, /app984 trackedclean and freshorigin982. Current frozen driver+maincontrol independently reviewed, current build/publish/verify NOT_RUN.",
+    "Current982 original main update/build passed once; current generated/package map and actual execution peer reviews closed with qualifications. No lease/publish yet. Next original prepare/prepublish plus authorized publication and official runtime proof. Old984 failure and both unexecuted recoveries retained/held.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "7b968134f4862cc8378485d1330dbdd06720d604",
-  "checkpoint_recorded_utc": "2026-12-28T21:05:26.408419+00:00",
+  "checkpoint_parent_sha": "85f24e80e0ef1a3c5f3af3a38d17bcc616983583",
+  "checkpoint_recorded_utc": "2026-12-28T21:29:59.190535+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -7152,8 +7152,8 @@
     "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
   },
   "current_release_982": {
-    "state": "CURRENT982_ADOPTED_ORIGINAL_CI_HOST_QUALIFIED_MAIN_PREPARATION_READY_NOT_DEPLOYED",
-    "recorded_utc": "2026-12-28T21:05:26.408419+00:00",
+    "state": "CURRENT982_MAIN_BUILD_PEER_CLOSED_READY_ORIGINAL_PREPARE_NOT_PUBLISHED",
+    "recorded_utc": "2026-12-28T21:29:59.190535+00:00",
     "pins": {
       "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
       "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
@@ -7238,10 +7238,10 @@
       "recovery_v2_execution": 0,
       "recovery_state": "HELD_PRODUCTION_ORIGIN_ADVANCED_DO_NOT_EXECUTE"
     },
-    "current_driver_execution": 0,
+    "current_driver_execution": 1,
     "lease_prepare_prepub_publish_verify": 0,
     "live_current_release_acceptance": false,
-    "next_safe_action": "After this immutable checkpoint is pushed/read back, install the two exact current controls in the fresh private anchor and execute the pinned driver ONCE. Preserve first failure. Only a current exact governed build may proceed to original prepare/prepublish and one authorized publish.",
+    "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status.",
     "excluded": [
       "PR2627 stock-PDF source",
       "PR2624 Qoyod WIP",
@@ -7256,6 +7256,102 @@
       "production latency below2s unproved",
       "physical stock values and independent component_source_event_stale cause unproved",
       "actual full SAR15000 combined delivery cap unproved"
-    ]
+    ],
+    "actual_Main": {
+      "state": "CURRENT982_MAIN_BUILD_ONCE_PASSED_CUSTODY_AND_BOUNDED_PEER_REVIEWS_CLOSED_NOT_DEPLOYMENT",
+      "recorded_utc": "2026-12-28T21:29:59.190535+00:00",
+      "original_root": "/tmp/amasi-order2626-982f-release-79gf1dkb",
+      "driver_invocations": 1,
+      "outer_commands": 13,
+      "update_commands": 17,
+      "build_commands": 9,
+      "all_recorded_commands_exit0": true,
+      "original_inactive_observations": 6,
+      "generated_files_excluding_tracked_intent": 395,
+      "update": {
+        "phase": "update",
+        "deployment_D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+        "source_A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+        "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+        "started_utc": "2026-12-28T21:11:00.939361+00:00",
+        "lease_created": false,
+        "publication_clicked": false,
+        "source_only_import_claim": false,
+        "result": "EXACT_D_FAST_FORWARD_PASSED_NOT_DEPLOYMENT",
+        "passed": true,
+        "finished_utc": "2026-12-28T21:11:01.905727+00:00",
+        "commands": 17
+      },
+      "build": {
+        "phase": "build",
+        "deployment_D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+        "source_A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+        "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+        "started_utc": "2026-12-28T21:11:02.203656+00:00",
+        "lease_created": false,
+        "publication_clicked": false,
+        "source_only_import_claim": false,
+        "configured_public_client_origin": "https://mezansalla.com",
+        "cache_root": "/tmp/amasi-order2626-982f-release-79gf1dkb/cache",
+        "generated_regular_files": 395,
+        "result": "MAIN_GOVERNED_BUILD_PASSED_NOT_DEPLOYMENT",
+        "passed": true,
+        "finished_utc": "2026-12-28T21:12:43.232340+00:00",
+        "commands": 9
+      },
+      "result": {
+        "state": "CURRENT982_MAIN_UPDATE_PRESERVATION_BUILD_PASS_NOT_DEPLOYMENT",
+        "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+        "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+        "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+        "update_result_sha256": "3723ae64d0adf76fc23cecf1178715b8fe53b5887e64f30ddbae17a0e178795a",
+        "build_result_sha256": "3cee69ef24d93f2a235f04fce22496cfcd34b3bea20fdf0b4e033dc06217d839",
+        "generated_regular_files_dynamic": 395,
+        "lease_prepare_publish_business_write": false,
+        "package_counts_not_inferred_from_old_release": true,
+        "operation_lock_or_external_writer_exclusion": "NOT_CLAIMED",
+        "utc": "2026-12-28T21:12:43.264303+00:00"
+      },
+      "preservation": "same-object cache rename with exact two pyc files; other four fixed optional paths absent; old M984 backup untouched",
+      "original_raw": {
+        "bytes": 865279,
+        "sha256": "83ef8d1c4a86f8814563cbcc3e22cfd6a9f358ad6f2bf7aa0e9ae2892139b37b",
+        "members": 106,
+        "manifest_hashes": 105,
+        "manifest_sha256": "841feec27ca7c0fd82050ace7ffcb9236835d49be102b5b419e6598d4355fb88",
+        "custody": "one Chrome UI download, byte-exact private durable D copy; not a completed Git raw mirror"
+      },
+      "build_stdout": {
+        "bytes": 211843,
+        "sha256": "8e04e334a80a7838940fb630ba2233cec0318b726501fca4118babeef8a98925"
+      },
+      "build_stderr": {
+        "bytes": 10274,
+        "sha256": "35516bfaccf25dc4b1f397d9ef8b1dc436ca4da8e1b1e253eef21a87822fa60d",
+        "warning_lines_starting_warning": 59,
+        "qualification": "Nonempty retained startup identity-not-yet-materialized messages and existing Yarn/CSS/Vite warnings. No stderr-clean claim; original builder exit0 and final actual identity/proof separate."
+      },
+      "peer_reports": [
+        {
+          "role": "PACKAGE-MAP-PEER-REPORT.json",
+          "sha256": "15b2092692d09fb52d5432c2744a169a6a996d8ee54ef2cc5c73b21b18728a74",
+          "source": "D:\\CodexTaskEvidence\\AMASI\\CURRENT982_MAIN_COMPARISON_20261228\\r11_port_after_guard\\ACTUAL-01\\REPORT.json"
+        },
+        {
+          "role": "ACTUAL-EXECUTION-PEER-REPORT.json",
+          "sha256": "b851e04c65f56308b3fe2a89e920608901e283bea3433f4e4ff3fce4dff92326",
+          "source": "D:\\CodexTaskEvidence\\AMASI\\CURRENT982_ACTUAL_REVIEW_20261228\\shared_memory\\REPORT.json"
+        }
+      ],
+      "Root_actual_raw_hashes_namespace_commands_and_result_reviewed": true,
+      "Code_HTTP": "NOT_RUN",
+      "outer_host_Node": "24.19.0",
+      "actual_architecture": "aarch64",
+      "governed_Node": "22.23.2",
+      "governed_Yarn": "1.22.22",
+      "Cloud_Build_or_platform_snapshot_observed": false,
+      "lease_prepare_prepub_publish_verify": 0,
+      "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status."
+    }
   }
 }

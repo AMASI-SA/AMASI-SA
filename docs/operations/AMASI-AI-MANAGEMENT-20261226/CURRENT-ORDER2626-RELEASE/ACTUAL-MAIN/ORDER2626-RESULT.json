@@ -1,0 +1,13 @@
+{
+  "state": "CURRENT982_MAIN_UPDATE_PRESERVATION_BUILD_PASS_NOT_DEPLOYMENT",
+  "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "update_result_sha256": "3723ae64d0adf76fc23cecf1178715b8fe53b5887e64f30ddbae17a0e178795a",
+  "build_result_sha256": "3cee69ef24d93f2a235f04fce22496cfcd34b3bea20fdf0b4e033dc06217d839",
+  "generated_regular_files_dynamic": 395,
+  "lease_prepare_publish_business_write": false,
+  "package_counts_not_inferred_from_old_release": true,
+  "operation_lock_or_external_writer_exclusion": "NOT_CLAIMED",
+  "utc": "2026-12-28T21:12:43.264303+00:00"
+}

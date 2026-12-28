@@ -1,0 +1,95 @@
+{
+  "control_version": 3,
+  "M": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "phase": "original_main_build_passed_not_deployment",
+  "cache_preserved": true,
+  "preservation_progress": [
+    {
+      "source": "/app/backend/__pycache__",
+      "destination": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F/backend-__pycache__",
+      "present": true,
+      "deleted": false,
+      "state": "PRESERVED_SAME_OBJECT_NO_DELETION",
+      "tree_content_hash_claim": false,
+      "stat_before": [
+        66334,
+        171989,
+        16877,
+        4096,
+        1798487831731230814
+      ],
+      "uid": 0,
+      "gid": 0,
+      "cache_members": [
+        {
+          "name": "frontend_build_identity.cpython-311.pyc",
+          "bytes": 39622,
+          "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b",
+          "stat": [
+            66334,
+            171990,
+            33188,
+            39622,
+            1798487831719230814
+          ]
+        },
+        {
+          "name": "release_protocol_v5.cpython-311.pyc",
+          "bytes": 81278,
+          "sha256": "0f0d878a937676f7840913555a53dc4816aa58d4a34e33128851264fced9ed05",
+          "stat": [
+            66334,
+            171991,
+            33188,
+            81278,
+            1798487831731230814
+          ]
+        }
+      ],
+      "same_filesystem_inode_mode_size_mtime_preserved": true
+    },
+    {
+      "source": "/app/frontend/node_modules",
+      "destination": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F/frontend-node_modules",
+      "present": false,
+      "deleted": false,
+      "state": "ABSENT_OPTIONAL_NO_MOVE",
+      "tree_content_hash_claim": false
+    },
+    {
+      "source": "/app/frontend/build",
+      "destination": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F/frontend-build",
+      "present": false,
+      "deleted": false,
+      "state": "ABSENT_OPTIONAL_NO_MOVE",
+      "tree_content_hash_claim": false
+    },
+    {
+      "source": "/app/frontend/.release",
+      "destination": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F/frontend-.release",
+      "present": false,
+      "deleted": false,
+      "state": "ABSENT_OPTIONAL_NO_MOVE",
+      "tree_content_hash_claim": false
+    },
+    {
+      "source": "/app/backend/release_identity.json",
+      "destination": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F/backend-release_identity.json",
+      "present": false,
+      "deleted": false,
+      "state": "ABSENT_OPTIONAL_NO_MOVE",
+      "tree_content_hash_claim": false
+    }
+  ],
+  "update_invocations": 1,
+  "build_invocations": 1,
+  "lease_prepare_publish_business_write": false,
+  "evidence_root": "/tmp/amasi-order2626-982f-release-79gf1dkb",
+  "command_label": "original-main-build",
+  "command_index": 13,
+  "updated_utc": "2026-12-28T21:12:43.263842+00:00",
+  "update_result_sha256": "3723ae64d0adf76fc23cecf1178715b8fe53b5887e64f30ddbae17a0e178795a",
+  "preservation_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F",
+  "build_result_sha256": "3cee69ef24d93f2a235f04fce22496cfcd34b3bea20fdf0b4e033dc06217d839",
+  "generated_regular_files_dynamic": 395
+}

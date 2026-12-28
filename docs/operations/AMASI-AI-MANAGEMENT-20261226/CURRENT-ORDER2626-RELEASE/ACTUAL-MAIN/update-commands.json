@@ -1,0 +1,302 @@
+[
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:00.939373+00:00",
+    "finished_utc": "2026-12-28T21:11:01.059435+00:00",
+    "stdout_file": "update-01.stdout",
+    "stdout_bytes": 22,
+    "stdout_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "stderr_file": "update-01.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.059703+00:00",
+    "finished_utc": "2026-12-28T21:11:01.062669+00:00",
+    "stdout_file": "update-02.stdout",
+    "stdout_bytes": 28,
+    "stdout_sha256": "720ebc29856b5c8c07f283ce4dcea2fd589bfb50d46ad3aea36addedd146c906",
+    "stderr_file": "update-02.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.062927+00:00",
+    "finished_utc": "2026-12-28T21:11:01.076562+00:00",
+    "stdout_file": "update-03.stdout",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_file": "update-03.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.076859+00:00",
+    "finished_utc": "2026-12-28T21:11:01.080979+00:00",
+    "stdout_file": "update-04.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "84d62244c4b50ec4e6594bc7eefa86728f94feddcd558e44fb6faf59c1819d10",
+    "stderr_file": "update-04.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "fetch",
+      "--no-tags",
+      "origin",
+      "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.081280+00:00",
+    "finished_utc": "2026-12-28T21:11:01.612037+00:00",
+    "stdout_file": "update-05.stdout",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_file": "update-05.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "FETCH_HEAD"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.612359+00:00",
+    "finished_utc": "2026-12-28T21:11:01.616013+00:00",
+    "stdout_file": "update-06.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1",
+    "stderr_file": "update-06.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "origin/hotfix/prod-snap-meta-final"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.616351+00:00",
+    "finished_utc": "2026-12-28T21:11:01.619793+00:00",
+    "stdout_file": "update-07.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1",
+    "stderr_file": "update-07.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "982f3b7492ab8863963275a6c98ec95ba4b556cd^{tree}"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.620127+00:00",
+    "finished_utc": "2026-12-28T21:11:01.623970+00:00",
+    "stdout_file": "update-08.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "65e2d76673ee51e2f6a7bb421884fa2e6b87c6a36e449c8d0426627319e89b01",
+    "stderr_file": "update-08.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-list",
+      "--parents",
+      "-n",
+      "1",
+      "982f3b7492ab8863963275a6c98ec95ba4b556cd"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.624422+00:00",
+    "finished_utc": "2026-12-28T21:11:01.630137+00:00",
+    "stdout_file": "update-09.stdout",
+    "stdout_bytes": 123,
+    "stdout_sha256": "fffc05c15cec3ffcde12dc358340136901f12c2de0ae13360d6327bca0e8d2d7",
+    "stderr_file": "update-09.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.630499+00:00",
+    "finished_utc": "2026-12-28T21:11:01.731704+00:00",
+    "stdout_file": "update-10.stdout",
+    "stdout_bytes": 22,
+    "stdout_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "stderr_file": "update-10.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.732197+00:00",
+    "finished_utc": "2026-12-28T21:11:01.735295+00:00",
+    "stdout_file": "update-11.stdout",
+    "stdout_bytes": 28,
+    "stdout_sha256": "720ebc29856b5c8c07f283ce4dcea2fd589bfb50d46ad3aea36addedd146c906",
+    "stderr_file": "update-11.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.735654+00:00",
+    "finished_utc": "2026-12-28T21:11:01.744288+00:00",
+    "stdout_file": "update-12.stdout",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_file": "update-12.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.744675+00:00",
+    "finished_utc": "2026-12-28T21:11:01.747885+00:00",
+    "stdout_file": "update-13.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "84d62244c4b50ec4e6594bc7eefa86728f94feddcd558e44fb6faf59c1819d10",
+    "stderr_file": "update-13.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "merge",
+      "--ff-only",
+      "982f3b7492ab8863963275a6c98ec95ba4b556cd"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.748242+00:00",
+    "finished_utc": "2026-12-28T21:11:01.869009+00:00",
+    "stdout_file": "update-14.stdout",
+    "stdout_bytes": 1122,
+    "stdout_sha256": "7428862a7d8e441069557f2b458f5a9fc4e29dd31b6f5a8f40ea99129459e365",
+    "stderr_file": "update-14.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.869443+00:00",
+    "finished_utc": "2026-12-28T21:11:01.872753+00:00",
+    "stdout_file": "update-15.stdout",
+    "stdout_bytes": 28,
+    "stdout_sha256": "720ebc29856b5c8c07f283ce4dcea2fd589bfb50d46ad3aea36addedd146c906",
+    "stderr_file": "update-15.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.873157+00:00",
+    "finished_utc": "2026-12-28T21:11:01.892747+00:00",
+    "stdout_file": "update-16.stdout",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_file": "update-16.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:01.893182+00:00",
+    "finished_utc": "2026-12-28T21:11:01.896727+00:00",
+    "stdout_file": "update-17.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1",
+    "stderr_file": "update-17.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

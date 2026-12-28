@@ -1,0 +1,74 @@
+{
+  "verdict": "PASS_CURRENT982_GENERATED_RECORDS_AND_PACKAGE_VECTORS_ONLY",
+  "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+  "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "TREE": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+  "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "actual_records_input": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT982_MAIN_COMPARISON_20261228\\r11_port_after_guard\\CAPTURE-01\\main\\generated-file-records.json",
+    "bytes": 77439,
+    "sha256": "0e3411ecb7bccfc76d9413572d398839fef4ecf3d7f4f611a59b99206649ccd3"
+  },
+  "actual_generated_records": 395,
+  "both_current_Host_maps": [
+    {
+      "host_node": "20.20.2",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\HOST-20.20.2-REGULAR-RECORDS.json",
+      "bytes": 85142,
+      "sha256": "7b3cf0a8b492ff16f71e5901d1efadf650838824e080f847c52827fff8dda81f"
+    },
+    {
+      "host_node": "24.19.0",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\HOST-24.19.0-REGULAR-RECORDS.json",
+      "bytes": 85142,
+      "sha256": "7b3cf0a8b492ff16f71e5901d1efadf650838824e080f847c52827fff8dda81f"
+    }
+  ],
+  "both_Hosts_exact_paths_modes_sizes_hashes": true,
+  "tracked_intent_scope": {
+    "path": "release/release-intent-v5.json",
+    "expected_record": {
+      "path": "release/release-intent-v5.json",
+      "bytes": 1795096,
+      "sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120",
+      "mode": 420
+    },
+    "qualification": "Tracked intent is the396th Host regular record, deliberately absent from the395 generated-only Main records. This expected scope normalization is not an independent actualMain intent-body observation."
+  },
+  "package_vectors": {
+    "frontend": {
+      "file_count": 1900,
+      "package_tree_sha256": "d09ff5cd4de5e00228546ec2656e54476e4e28a65c0ab68263dbbcb8f0a1549a"
+    },
+    "backend": {
+      "file_count": 1765,
+      "package_tree_sha256": "62544aa0d4d13813e5df35fe97cf4e3cc27cbde6787c2c138583428fbfdf0e84"
+    }
+  },
+  "full_package_vector_files": "PACKAGE-VECTORS.json",
+  "actual_package_proof": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT982_MAIN_COMPARISON_20261228\\r11_port_after_guard\\ACTUAL-PACKAGE-PROOF-01.json",
+    "bytes": 1343,
+    "sha256": "59577e7f7e274b8206783c09043b23f750f3c82d439c12571e12a278ddaff33d"
+  },
+  "actual_package_proof_status": "SUPPLIED_AND_DETERMINISTIC_FIELDS_MATCH",
+  "expected_intent_input": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\STRUCTURE-01\\B-intent.stdout",
+    "bytes": 1795096,
+    "sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  },
+  "current_Host_report": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\REPORT.json",
+    "bytes": 19794,
+    "sha256": "77e065c806e6b12e6c730badd6e79aa43448a9973eabfea538e551fc1ce9a4c7"
+  },
+  "limits": [
+    "No archive/manifest/current command execution or raw stream custody acceptance from this records-only reader; those are separately checked on Root actual capture.",
+    "No old-M/native/CI execution is relabeled as actual Main. Full current source/tree/intent/guard/clean/lease trace must be established from actual commands.",
+    "No product/helper/SDK imports, network, subprocess, build, Code, guard or publication action by this reader.",
+    "Prior inherited-helper authorship disclosed; this is mechanical comparison, not independent semantic source approval."
+  ],
+  "utc": "2026-12-28T21:26:45.419828+00:00"
+}

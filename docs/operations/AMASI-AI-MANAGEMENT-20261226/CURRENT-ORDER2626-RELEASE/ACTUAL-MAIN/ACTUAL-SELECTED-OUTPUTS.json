@@ -1,0 +1,20 @@
+[
+  {
+    "path": "frontend/.release/reproducible-build.json",
+    "mode": "0o644",
+    "bytes": 1521,
+    "sha256": "064875ba61639f5ebfc87c5187ab663553dfe940c72d1296fd7456e8ea037818"
+  },
+  {
+    "path": "backend/release_identity.json",
+    "mode": "0o644",
+    "bytes": 619281,
+    "sha256": "1dc89c9ed3cb4f33116d881d3a894e18c0dcf0fa7fd775f08dc1c1664b00c83c"
+  },
+  {
+    "path": "release/release-intent-v5.json",
+    "mode": "0o644",
+    "bytes": 1795096,
+    "sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T21:28:37.828739+00:00",
+  "verdict": "QUALIFIED_CURRENT982_ACTUAL_ORCHESTRATION_EXECUTION_CUSTODY_PASS",
+  "material_findings_in_review_scope": [],
+  "scope": "Offline original current982 orchestration, command-stream, progress and custody review only. No package-map/source semantic/deployment acceptance; package maps are assigned to R11.",
+  "archive": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT982_MAIN_BUILD_ACTUAL_20261228\\root\\ORIGINAL-01\\CURRENT982-MAIN-RAW-01.zip",
+    "bytes": 865279,
+    "sha256": "83ef8d1c4a86f8814563cbcc3e22cfd6a9f358ad6f2bf7aa0e9ae2892139b37b",
+    "members": 106,
+    "capture_rows": 105,
+    "manifest_sha256": "841feec27ca7c0fd82050ace7ffcb9236835d49be102b5b419e6598d4355fb88",
+    "all106_CRC_and105_hashes_exact": true
+  },
+  "subject": {
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+    "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+    "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2"
+  },
+  "controls_to_execution": {
+    "input_main_6387_sha256": "3d5ea8976380df5d04793b2873b1ac2593094dc67cdf7627ba21f39887729073",
+    "input_driver_14842_sha256": "f5ef2185f3282464495695889ad251208e701007e0499829982bdbca181eb7fc",
+    "both_exact_frozen_inputs": true,
+    "main_control_copy_exact_input_body": true,
+    "prior_private_static_report_sha256": "b7c1011853ebc7bacd5d74612346a5e67ea4977fc5ea00efc8b93137b0aae7b0",
+    "bootstrap_recorded_exit": 0,
+    "bootstrap_recorded_sys_optimize": 0,
+    "input_marker_pointer_phase_dispatch_and_same_new_root_linked": true,
+    "one_recorded_driver_update_build_no_retry_within_trace": true,
+    "not_a_global_proof_of_unobserved_process_history": true
+  },
+  "actual_command_trace": {
+    "outer_records": 13,
+    "original_update_records": 17,
+    "original_build_records": 9,
+    "all39_recorded_command_exits": 0,
+    "every_stdout_stderr_size_hash_checked": true,
+    "aware_original_timestamps_ordered_and_nested": true,
+    "original_status_inactive_observations": 6,
+    "fetch": "One original explicit production refspec fetch; saved FETCH_HEAD/origin values equal current982.",
+    "update": "One merge --ff-only from J to D; saved HEAD/tree/ordered-parent/branch/clean outputs match frozen pins.",
+    "same_root_update_result_not_old_copy": true,
+    "before_preservation": "Postupdate branch/clean/HEAD/origin/tree/parents/intent gates and original inactive status, then immediate HEAD/clean and selected-path tracked absence.",
+    "build": "One original yarn build at /app/frontend, then original clean/HEAD/branch and inactive checks; newly generated identity matches current A/RG and tracked intent.",
+    "update_started_utc_original": "2026-12-28T21:11:00.939361+00:00",
+    "update_finished_utc_original": "2026-12-28T21:11:01.905727+00:00",
+    "build_started_utc_original": "2026-12-28T21:11:02.203656+00:00",
+    "build_finished_utc_original": "2026-12-28T21:12:43.232340+00:00"
+  },
+  "preservation_actual_receipts": {
+    "selected_fixed_optional_paths": 5,
+    "cache_directory_present_and_moved": 1,
+    "cache_regular_files": 2,
+    "cache_names": [
+      "frontend_build_identity.cpython-311.pyc",
+      "release_protocol_v5.cpython-311.pyc"
+    ],
+    "cache_same_filesystem_inode_mode_size_mtime_postcheck_recorded": true,
+    "bounded_cache_hashes_recorded": true,
+    "other_four_absent_no_move": [
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release",
+      "backend/release_identity.json"
+    ],
+    "all_deleted_flags_false": true,
+    "final_progress_matches_prebuild_provenance": true,
+    "old_backup_not_addressed_for_mutation_by_frozen_driver_or_recorded_commands": true,
+    "excluded_cache_tree_not_independently_rehashed_from_this_archive": true,
+    "same_object_receipt_not_full_recursive_backup_content_claim": true
+  },
+  "build_result_and_stderr": {
+    "original_yarn_exit": 0,
+    "yarn_stdout_bytes": 211843,
+    "yarn_stderr_bytes": 10274,
+    "yarn_stderr_sha256": "35516bfaccf25dc4b1f397d9ef8b1dc436ca4da8e1b1e253eef21a87822fa60d",
+    "stderr_nonempty_preserved": true,
+    "diagnostics": "Original stderr includes FileNotFoundError for absent generated release identity before final materialization and dependency/bundler warnings. Those bytes remain original; no error-free/empty-stderr claim. Final original command and phase results still exit0/pass with materialized current identity.",
+    "update_result_sha256": "3723ae64d0adf76fc23cecf1178715b8fe53b5887e64f30ddbae17a0e178795a",
+    "build_result_sha256": "3cee69ef24d93f2a235f04fce22496cfcd34b3bea20fdf0b4e033dc06217d839",
+    "outer_result_sha256": "5705f7a92ad492a547ac9f4c3403c5b2684f39f3fb410414d276060caf761719",
+    "outer_final_state": "CURRENT982_MAIN_UPDATE_PRESERVATION_BUILD_PASS_NOT_DEPLOYMENT",
+    "not_deployment": true
+  },
+  "dynamic_records": {
+    "generated_regular_records": 395,
+    "unique_paths": 395,
+    "tracked_intent_not_in_generated_records": true,
+    "tracked_intent_additional_bytes": 1795096,
+    "tracked_intent_sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120",
+    "three_selected_bodies_bytes_hashes_checked": true,
+    "generated_identity_exact_tracked_intent_runtime_identity": true,
+    "not_395_generated_body_rehash_or_complete_Host_package_comparison": true,
+    "no_old395_396_or_package_counts_borrowed": true
+  },
+  "bounds_and_independence": [
+    "This review uses original current982 controls/streams/results only. Old M/H09 outcomes, static readiness or helper tests are not new execution proof.",
+    "Original six inactive observations apply at their recorded times; they are not a fresh current lease observation or external-writer exclusion.",
+    "Original status may have its ordinary lock/read side effects. No prepare/prepublish/verify/abort/publish occurs in the recorded command trace.",
+    "No full cache-tree body, all generated bodies, package boundary equality, deployed source-body rehash or module-origin/cache-forensics claim is made here. R11 owns current package-map comparison.",
+    "No atomic preserve-to-build exclusion, cross-process writer lock, hard descendant-process cancellation, fatal-storage survival or future-state guarantee follows from this archive.",
+    "Raw capture remains local D input for this private review. This report makes no full remote original-archive custody claim.",
+    "Prior R4 source authorship is disclosed. I did not author these main controls; this data/custody review is not business-source semantic self-approval.",
+    "No Code, Git command, guard, source/SDK import, build, native/service/client, live HTTP, lease or production mutation by reviewer. No Root files edited.",
+    "No owner/live/publication/postpublish verification acceptance or new H09 execution permission is granted. Root remains sole operator under the unchanged release protocol."
+  ],
+  "reviewer_data_reader_qualification": {
+    "ad_hoc_inspection": "Initial list-vs-dict display assumption for ACTUAL-SELECTED-OUTPUTS failed; original tool transcript retained, not a target failure.",
+    "first_saved_reader_exit": 1,
+    "first_saved_reader_cause": "Reader expected bootstrap file key path; original key is name. Only reader corrected; exact original archive unchanged.",
+    "first_reader_and_stderr_preserved": true,
+    "second_saved_reader_exit": 0,
+    "second_saved_reader_stderr_bytes": 0,
+    "no_subject_rerun": true
+  },
+  "support": [
+    "DERIVATION.json",
+    "audit_actual.py",
+    "audit_actual_01.py",
+    "READER-01.stdout",
+    "READER-01.stderr",
+    "READER-02.stdout",
+    "READER-02.stderr"
+  ]
+}

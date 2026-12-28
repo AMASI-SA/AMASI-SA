@@ -1,0 +1,158 @@
+[
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:02.203670+00:00",
+    "finished_utc": "2026-12-28T21:11:02.317492+00:00",
+    "stdout_file": "build-01.stdout",
+    "stdout_bytes": 22,
+    "stdout_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "stderr_file": "build-01.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:02.317776+00:00",
+    "finished_utc": "2026-12-28T21:11:02.321217+00:00",
+    "stdout_file": "build-02.stdout",
+    "stdout_bytes": 28,
+    "stdout_sha256": "720ebc29856b5c8c07f283ce4dcea2fd589bfb50d46ad3aea36addedd146c906",
+    "stderr_file": "build-02.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:02.321501+00:00",
+    "finished_utc": "2026-12-28T21:11:02.330147+00:00",
+    "stdout_file": "build-03.stdout",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_file": "build-03.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:02.330466+00:00",
+    "finished_utc": "2026-12-28T21:11:02.333728+00:00",
+    "stdout_file": "build-04.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1",
+    "stderr_file": "build-04.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "yarn",
+      "build"
+    ],
+    "cwd": "/app/frontend",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:11:02.343237+00:00",
+    "finished_utc": "2026-12-28T21:12:43.068045+00:00",
+    "stdout_file": "build-05.stdout",
+    "stdout_bytes": 211843,
+    "stdout_sha256": "8e04e334a80a7838940fb630ba2233cec0318b726501fca4118babeef8a98925",
+    "stderr_file": "build-05.stderr",
+    "stderr_bytes": 10274,
+    "stderr_sha256": "35516bfaccf25dc4b1f397d9ef8b1dc436ca4da8e1b1e253eef21a87822fa60d"
+  },
+  {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:12:43.068767+00:00",
+    "finished_utc": "2026-12-28T21:12:43.072660+00:00",
+    "stdout_file": "build-06.stdout",
+    "stdout_bytes": 28,
+    "stdout_sha256": "720ebc29856b5c8c07f283ce4dcea2fd589bfb50d46ad3aea36addedd146c906",
+    "stderr_file": "build-06.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:12:43.073060+00:00",
+    "finished_utc": "2026-12-28T21:12:43.081631+00:00",
+    "stdout_file": "build-07.stdout",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_file": "build-07.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:12:43.082046+00:00",
+    "finished_utc": "2026-12-28T21:12:43.085561+00:00",
+    "stdout_file": "build-08.stdout",
+    "stdout_bytes": 41,
+    "stdout_sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1",
+    "stderr_file": "build-08.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "cwd": "/app",
+    "exit_code": 0,
+    "started_utc": "2026-12-28T21:12:43.085899+00:00",
+    "finished_utc": "2026-12-28T21:12:43.210012+00:00",
+    "stdout_file": "build-09.stdout",
+    "stdout_bytes": 22,
+    "stdout_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "stderr_file": "build-09.stderr",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,304 @@
+[
+  {
+    "label": "status-before-update",
+    "argv": [
+      "/usr/local/bin/python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:00.734920+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:00.899843+00:00",
+    "stdout": {
+      "file": "order2626-status-before-update.stdout",
+      "bytes": 22,
+      "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    },
+    "stderr": {
+      "file": "order2626-status-before-update.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "original-main-update",
+    "argv": [
+      "/usr/local/bin/python",
+      "-B",
+      "/tmp/amasi-order2626-982f-release-79gf1dkb/MAIN-REHEARSAL-982F3B.py",
+      "update",
+      "/tmp/amasi-order2626-982f-release-79gf1dkb"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:00.900532+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.917509+00:00",
+    "stdout": {
+      "file": "order2626-original-main-update.stdout",
+      "bytes": 536,
+      "sha256": "3723ae64d0adf76fc23cecf1178715b8fe53b5887e64f30ddbae17a0e178795a"
+    },
+    "stderr": {
+      "file": "order2626-original-main-update.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "after-update-branch",
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.918098+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.922796+00:00",
+    "stdout": {
+      "file": "order2626-after-update-branch.stdout",
+      "bytes": 28,
+      "sha256": "720ebc29856b5c8c07f283ce4dcea2fd589bfb50d46ad3aea36addedd146c906"
+    },
+    "stderr": {
+      "file": "order2626-after-update-branch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "after-update-clean",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.923247+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.956063+00:00",
+    "stdout": {
+      "file": "order2626-after-update-clean.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "file": "order2626-after-update-clean.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "after-update-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.956587+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.961243+00:00",
+    "stdout": {
+      "file": "order2626-after-update-head.stdout",
+      "bytes": 41,
+      "sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1"
+    },
+    "stderr": {
+      "file": "order2626-after-update-head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "after-update-origin",
+    "argv": [
+      "git",
+      "rev-parse",
+      "origin/hotfix/prod-snap-meta-final"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.961670+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.966185+00:00",
+    "stdout": {
+      "file": "order2626-after-update-origin.stdout",
+      "bytes": 41,
+      "sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1"
+    },
+    "stderr": {
+      "file": "order2626-after-update-origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "after-update-tree",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.966598+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.970932+00:00",
+    "stdout": {
+      "file": "order2626-after-update-tree.stdout",
+      "bytes": 41,
+      "sha256": "65e2d76673ee51e2f6a7bb421884fa2e6b87c6a36e449c8d0426627319e89b01"
+    },
+    "stderr": {
+      "file": "order2626-after-update-tree.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "after-update-parents",
+    "argv": [
+      "git",
+      "rev-list",
+      "--parents",
+      "-n",
+      "1",
+      "982f3b7492ab8863963275a6c98ec95ba4b556cd"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.971359+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:01.980083+00:00",
+    "stdout": {
+      "file": "order2626-after-update-parents.stdout",
+      "bytes": 123,
+      "sha256": "fffc05c15cec3ffcde12dc358340136901f12c2de0ae13360d6327bca0e8d2d7"
+    },
+    "stderr": {
+      "file": "order2626-after-update-parents.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "status-before-preservation",
+    "argv": [
+      "/usr/local/bin/python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:01.989673+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:02.104655+00:00",
+    "stdout": {
+      "file": "order2626-status-before-preservation.stdout",
+      "bytes": 22,
+      "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    },
+    "stderr": {
+      "file": "order2626-status-before-preservation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "head-immediately-before-preserve",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:02.105182+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:02.110425+00:00",
+    "stdout": {
+      "file": "order2626-head-immediately-before-preserve.stdout",
+      "bytes": 41,
+      "sha256": "13f0fdb72033990a91eecd0da561b4ed3c2c593d0a03cdad96d9376bb296cce1"
+    },
+    "stderr": {
+      "file": "order2626-head-immediately-before-preserve.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "clean-immediately-before-preserve",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:02.110865+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:02.143704+00:00",
+    "stdout": {
+      "file": "order2626-clean-immediately-before-preserve.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "file": "order2626-clean-immediately-before-preserve.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "selected-paths-not-tracked",
+    "argv": [
+      "git",
+      "ls-files",
+      "--",
+      "backend/__pycache__",
+      "frontend/node_modules",
+      "frontend/build",
+      "frontend/.release",
+      "backend/release_identity.json"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:02.144304+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:11:02.152692+00:00",
+    "stdout": {
+      "file": "order2626-selected-paths-not-tracked.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "file": "order2626-selected-paths-not-tracked.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "original-main-build",
+    "argv": [
+      "/usr/local/bin/python",
+      "-B",
+      "/tmp/amasi-order2626-982f-release-79gf1dkb/MAIN-REHEARSAL-982F3B.py",
+      "build",
+      "/tmp/amasi-order2626-982f-release-79gf1dkb"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:11:02.157489+00:00",
+    "exception_type": null,
+    "finished_utc": "2026-12-28T21:12:43.263084+00:00",
+    "stdout": {
+      "file": "order2626-original-main-build.stdout",
+      "bytes": 698,
+      "sha256": "3cee69ef24d93f2a235f04fce22496cfcd34b3bea20fdf0b4e033dc06217d839"
+    },
+    "stderr": {
+      "file": "order2626-original-main-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

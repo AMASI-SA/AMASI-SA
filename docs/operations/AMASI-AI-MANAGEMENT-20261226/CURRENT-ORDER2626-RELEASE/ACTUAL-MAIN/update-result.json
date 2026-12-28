@@ -1,0 +1,14 @@
+{
+  "phase": "update",
+  "deployment_D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "source_A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "started_utc": "2026-12-28T21:11:00.939361+00:00",
+  "lease_created": false,
+  "publication_clicked": false,
+  "source_only_import_claim": false,
+  "result": "EXACT_D_FAST_FORWARD_PASSED_NOT_DEPLOYMENT",
+  "passed": true,
+  "finished_utc": "2026-12-28T21:11:01.905727+00:00",
+  "commands": 17
+}
