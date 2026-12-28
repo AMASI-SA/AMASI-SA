@@ -1,0 +1,82 @@
+{
+  "state": "H09_PREPARED_FOR_ROOT_AND_PEER_EXACT_BYTE_REVIEW_NOT_NATIVE_RUN_READY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "source_clean_at_seal": true,
+  "source_edits": false,
+  "current_inputs": {
+    "harness": {
+      "path": "NATIVE-HARNESS-09-02.py",
+      "bytes": 93063,
+      "sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4"
+    },
+    "controller": {
+      "path": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "bytes": 5383,
+      "sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8"
+    },
+    "plan": {
+      "path": "NATIVE-PLAN-08-02.json",
+      "bytes": 21189,
+      "sha256": "7de542a2516d3d672b2b19d50f0960467ad913339e46644a94dffc77302459c6"
+    }
+  },
+  "planned_case_counts": {
+    "replica": 20,
+    "standalone": 1,
+    "unique_total": 21,
+    "source_calls_if_all21_complete": 22
+  },
+  "actual_current_native": {
+    "service_starts": 0,
+    "real_clients": 0,
+    "source_tool_calls": 0,
+    "native_cases": 0
+  },
+  "pure_helper_checks": {
+    "PASS": 12,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0,
+    "SDK_Source_modules_loaded": [],
+    "real_clients_services": 0,
+    "result_sha256": "a1e51cf4f9a9208340b6ee1fcdd509bd6603068e20ccef6c9f66bb1607084c7c",
+    "XML_sha256": "21b8f90682cc3d658777183e60878b89efe4ec7e779c442c3e35d05f6de9e869",
+    "scope": "Only test-double/helper state checks. No Mongo matching/snapshot/session/projection/source oracle, real16s/15s deadline or native scheduler-progress proof."
+  },
+  "preservation": {
+    "H08_unchanged": true,
+    "prior5failed_and06real3PASS_unchanged": true,
+    "H09candidate01_and10purePASS_preserved": true,
+    "only_candidate02_delta": "invoke_once serializes the original returned value before assertions with per-call hash/index and returns the same object. Capture failure is terminal observer/harness failure, no replay/normalization.",
+    "original_invoke_H06_observer_and14original_methods_AST_bytes_exact": true,
+    "all43other_H09methods_exact_candidate01_to02": true,
+    "outer04_normalized_AST_control_equal_outer03": true,
+    "outer03_bytes_unchanged": true,
+    "source_roles_SDK_constructor_guards_limits_URI_and20s_15s_unchanged": true
+  },
+  "active_instrumentation": {
+    "N13_N14_N17": "Same fixtureclient, separate normal explicit session, one tagged acknowledged update, registered worker callback gate, actual wire-order/session proof mandatory. Future/session settlement before cleanup.",
+    "N15": "Existing synthetic release value transition only; no new source/query patch.",
+    "N16": "Bounded real16s callback hold against original15s source deadline, not hard cancellation. All pending work joined before cleanup.",
+    "maxPool4": "Not an executor-progress proof; actual native run must demonstrate progress.",
+    "observer_errors_missing_trigger_ack_timeout_unsettled_work": "Harness FAIL, never inferred Source PASS or waived negative."
+  },
+  "N19": "Original mixed valid+array fixture stays unchanged. Bounded fixture-only actual-Mongo matching precondition and actual returned body type evidence precede Source RED. No normalization/waiver/source patch, no extra source call.",
+  "capture_qualifications": [
+    "N20/N21 decoded SDK replies are privately serialized ExtendedJSON, not original network BSON bytes.",
+    "N18 already-returned status body privately saved, no additional source call.",
+    "Every original source return retained before the case oracle; saving/observation failure makes the harness fail.",
+    "Original synthetic auth/release seams and namespace-parent imports remain qualified; no production HTTP/ChatGPT/startup/worker or owner activation proof.",
+    "New Source error traceback records contain no frame.locals; original H06 passive observer remains byte-exact and bounded."
+  ],
+  "unverified": [
+    "All21 H09 native cases including real MongoDB array matching, concurrent write isolation, caps/owner/generation/release/revocation/deadline and checksum outcomes.",
+    "Every source-cap boundary individually; the21case plan does not separately exhaust item/receipt/adoption/selected-byte maxima.",
+    "Physical quantities, stock valuation/cost eligibility, coverage/equivalence, current production/source A23/B/Cloud/CI acceptance."
+  ],
+  "preparation_first_failure": "Assembler01 failed AST indentation before writing a harness; original stderr/exit retained. Assembler02 wrote valid candidate01. Not a Source/native RED.",
+  "no_start_authority": true,
+  "required_next": "Root and independent actual-byte review, then a fresh explicit Root start decision with exact inputs and allowed IDs before any service/client.",
+  "created_utc": "2026-12-28T17:38:10.897903+00:00"
+}

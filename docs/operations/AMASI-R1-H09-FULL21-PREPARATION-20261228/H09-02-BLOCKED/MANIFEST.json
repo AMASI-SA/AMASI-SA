@@ -1,0 +1,92 @@
+{
+  "state": "H09_02_PREPARATION_CHECKPOINT_BLOCKED_STATIC_CHANGES_REQUESTED_NOT_NATIVE_RUN_READY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "files": [
+    {
+      "path": "NATIVE-HARNESS-09-02.PUBLIC-REDACTED.py",
+      "bytes": 93316,
+      "sha256": "d5c0212676d1d3977577f08d517d0aa86c16d9fba6a691628b1b651e9c94ecee",
+      "original_file": "NATIVE-HARNESS-09-02.py",
+      "original_bytes": 93063,
+      "original_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+      "original_availability": "D-only; not published",
+      "privacy_derived": true,
+      "derivation": "Added non-execution warning header and masked exactly two literal values; local reversal reproduces original exact bytes",
+      "redactions": [
+        {
+          "category": "explicit_uri",
+          "literal_occurrences": 1
+        },
+        {
+          "category": "synthetic_issuer",
+          "literal_occurrences": 1
+        }
+      ],
+      "approved_execution_input": false
+    },
+    {
+      "path": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "bytes": 5383,
+      "sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+      "original_file": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "original_exact_bytes": true,
+      "privacy_derived": false
+    },
+    {
+      "path": "READINESS-REPORT.json",
+      "bytes": 4771,
+      "sha256": "b146fd4581f2c7d849eec5afac9ad91ba1d412c43302a089a1f03194b1ee48fb",
+      "original_file": "H09-READINESS-REPORT-01.json",
+      "original_exact_bytes": true,
+      "privacy_derived": false
+    },
+    {
+      "path": "BLOCKED-REVIEW-ADDENDUM.json",
+      "bytes": 2003,
+      "sha256": "afcf65b3f644dc81c5cf08e07d405ca4636caeedb6bff9138a2ff64a56578edd",
+      "new_superseding_status": true
+    }
+  ],
+  "private_references": [
+    {
+      "file": "NATIVE-PLAN-08-02.json",
+      "bytes": 21189,
+      "sha256": "7de542a2516d3d672b2b19d50f0960467ad913339e46644a94dffc77302459c6",
+      "availability": "D-only; not uploaded or embedded"
+    },
+    {
+      "file": "PRIVATE-H09-INPUT-MANIFEST-11.json",
+      "bytes": 5683,
+      "sha256": "51ad0fa0e63f3800b9c4104a2a3a4359d17e5e1d1fa94bb971af4024d6ce5d01",
+      "availability": "D-only; not uploaded or embedded"
+    },
+    {
+      "file": "H09-PREPARATION-PRIVATE-RAW-01.zip",
+      "bytes": 207992,
+      "sha256": "b765d32fe1a18225d1f8c7a0ed177460cabeac7d329f2c4c59784c8dffb85a88",
+      "availability": "D-only; not uploaded or embedded"
+    }
+  ],
+  "planned_native_cases": 21,
+  "planned_replica_cases": 20,
+  "planned_standalone_cases": 1,
+  "planned_source_calls_if_full21_complete": 22,
+  "actual_H09_native_service_clients_source_calls_cases": 0,
+  "pure_helpers": {
+    "PASS": 12,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0,
+    "SDK_Source_modules_loaded": 0,
+    "not_native_source_or_runtime_acceptance": true,
+    "qualification": "Historical narrow helper12PASS; does not cover or waive the current-stage integration blocker."
+  },
+  "review_status": "Independent actual-byte review found a material inherited pre-stage allowlist blocker; Root instructed HOLD. BLOCKED-REVIEW-ADDENDUM supersedes the earlier readiness report status. Neither plan, prior purePASS nor Root static reading grants execution authority.",
+  "source_or_release_delta": false,
+  "no_start_publish_business_or_owner_activation_authority": true,
+  "private_plan_rawarchive_responses_sessions_UUID_values_uploaded": false,
+  "privacy_scan": "Exact private fixture UUID/database/tenant/issuer/subject/set-name/URI/owned-root values across all retained plans absent from all public files. Only names of fields/variables and source Git identities remain.",
+  "first_scan_refusal": "Initial broad scan refused before upload because two identity literal values existed in code; only the public code derivative masks them. Original D files and31-pin manifest remain unchanged.",
+  "known_blocker": "pre-N19 and the other new pre-case labels are rejected before Source invocation; no actual native attempt was made."
+}

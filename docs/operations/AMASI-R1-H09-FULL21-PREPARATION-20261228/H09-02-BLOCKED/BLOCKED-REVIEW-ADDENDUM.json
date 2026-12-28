@@ -1,0 +1,20 @@
+{
+  "state": "H09_02_HOLD_CHANGES_REQUESTED_STATIC_HARNESS_BLOCKER",
+  "frozen_original_harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+  "frozen_private_input_manifest_sha256": "51ad0fa0e63f3800b9c4104a2a3a4359d17e5e1d1fa94bb971af4024d6ce5d01",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "finding": {
+    "reporter": "Independent Shared static actual-byte review, confirmed and HOLD instructed by Root",
+    "caller": "Harness.run_case original line893 calls sdk_cached_capability with pre- plus every requested case ID",
+    "guard": "Inherited sdk_cached_capability original lines305-309 accepts only pre-N01/pre-N20/pre-N18 and bootstrap/poll labels",
+    "first_blocked_requested_stage": "pre-N19, third replica case after N01/N20; before array_identity_probe or Source invocation",
+    "effect": "New requested cases would be refused at a harness stage guard. This is statically demonstrated, not an actual native run, Mongo matching result or Source0b defect.",
+    "line_numbers": "Original D-only46acd harness; public privacy derivative adds a three-line warning header"
+  },
+  "actual_H09_native_service_clients_source_calls_cases": 0,
+  "historical_pure12PASS": "Narrow helper-state controls only; they did not test the inherited current pre-case allowlist and do not waive this integration blocker.",
+  "preservation": "Original46acd code, original31-pin manifest, readiness report and Root lead c478 checkpoint remain unchanged snapshots and are not start authority. The public readiness report predates this addendum; this HOLD status supersedes it.",
+  "next_step": "Separate narrow pre-stage allowlist successor preparation permitted for known requested21IDs/mode only; caps/role/server/TTL/20s/15s/queries stay fixed. Wait for remaining peer findings before sealing successor. No native run.",
+  "no_start_or_source_patch_authority": true,
+  "private_originals": "D-only; no private plan/raw responses/session/UUID values uploaded"
+}
