@@ -1,0 +1,182 @@
+{
+  "PR": {
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "draft": true,
+    "head": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "number": 2613,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2613"
+  },
+  "branch": "codex/amasi-r2-r3-campaign-source-20261228",
+  "canonical_candidate": {
+    "JSON_bytes": 1792038,
+    "JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "artifact": 18023721205,
+    "attempt": 1,
+    "independent_input_review_ref": "41df913ca030c6fa7a6f58a06215398445af16d1; reviewer supplied separate INPUT_ONLY PASS",
+    "job": 161512711644,
+    "packet": {
+      "all_size_hash_CRC_exact": true,
+      "bytes": 1977581,
+      "file": "CANDIDATE-RAW-01.zip",
+      "manifest_rows": 108,
+      "manifest_sha256": "c0cab5cd4a8fc94f587576f1e41598d93f0c92fc33cee09dee33a3c613235362",
+      "members": 109,
+      "report_sha256": "fd5ec1a32a0b52240ba35af05a211240625cb0758cecaa4def55626d5f56e132",
+      "sha256": "3b25d9818bbc6591756ad4f3f1b4827c1446bcbadc8ecb9bdb881f746554ad72"
+    },
+    "remote_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
+    "reported_RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "role": "INPUT_ONLY_NOT_B_OR_RELEASE",
+    "run": 52229148672
+  },
+  "five_exact_component_inputs": [
+    {
+      "Git_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+      "bytes": 48477,
+      "component": "R2",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "ref": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "Git_blob": "c852623f242623577f7eb61f37738f5baf405759",
+      "bytes": 46148,
+      "component": "R2",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "ref": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66"
+    },
+    {
+      "Git_blob": "5a6d0fc635613602f9392c325c90026af4ef241b",
+      "bytes": 43898,
+      "component": "R3",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "ref": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "Git_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "bytes": 35511,
+      "component": "R3",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "ref": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b"
+    },
+    {
+      "Git_blob": "b178463f0c0a16f4cc755de9eac08d0626ab26a7",
+      "bytes": 21610,
+      "component": "description",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "ref": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+      "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73"
+    }
+  ],
+  "fresh_production_pin": {
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "candidate_source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "explicit_refspec": "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/production",
+    "ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "observed_utc": "2026-12-28T05:28:59.887465+00:00",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "production_matches_candidate_base": true,
+    "qualification": "Read-only fetch updates private remote-tracking metadata only; no source checkout/reset/rebase/merge or /app/guard. Refresh again before any future A/B if production moves.",
+    "source_identity": "1406e1c0a6c762122e64a8628f1acea51a9ac97c 4fc673c381788443eeaae815b34bfd9d32e73075 465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_or_production_mutated": false,
+    "source_remote": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_tracked_untracked_clean": true
+  },
+  "intent_delta_and_history_after_D": "unchanged/empty",
+  "native": {
+    "75_new_are_subsets": true,
+    "groups": {
+      "authority": 84,
+      "descriptor": 1,
+      "executive": 45,
+      "hooks": 18,
+      "marketing": 58,
+      "owner": 31
+    },
+    "literal_clean237_P0FES": true,
+    "packet": {
+      "all_hash_size_CRC": true,
+      "bytes": 789606,
+      "file": "R2-R3-COMBINED-NATIVE-01.zip",
+      "manifest_rows": 85,
+      "manifest_sha256": "246bf2d30599b460ada6fb6c70fbad4cbd312287565d4b768ab820871db7267a",
+      "members": 86,
+      "report_sha256": "2cdd30e310af11046bf2746096a13d08e70b5e43408438e0a2194056a7dcb22c",
+      "sha256": "ff219ddaaa60468af91772cfbc191c0d822221558f0ccc892b81a864d7607c20"
+    },
+    "remote_commit": "5bb408ee70324fda2caa37d71c3f5a41fa41dec7"
+  },
+  "next_safe_action": "Continue separate original attempt1 B095 CI/Host20+24 custody after this handoff. Root alone controls Code/native rehearsal/guard/merge/publication/owner approval. Preserve all source/candidate/BCI/live layers and refresh production before any later release step.",
+  "original_sourceCI": {
+    "AMASI_literal_source": true,
+    "Gateway_PR_merge": "a9c7bd95323293b8b0a4f034ba67f66f0dfef671",
+    "PR_merge_complete_tree_equal_source": true,
+    "XML1538_P0FES": true,
+    "attempt1_only": true,
+    "counts": {
+      "checks": {
+        "skipped": 6,
+        "success": 25
+      },
+      "jobs": {
+        "skipped": 6,
+        "success": 24
+      },
+      "workflows": {
+        "success": 12
+      }
+    },
+    "independent_sourceCI_review": "shared_memory reviewing sealed packet separately; verdict is not asserted by this author",
+    "packet": {
+      "all_size_hash_CRC": true,
+      "bytes": 2105002,
+      "file": "R2-R3-SOURCE-CI-01.zip",
+      "manifest_rows": 215,
+      "manifest_sha256": "009aa659c313205c045f71b2f279a6f3a9062263ac342a4f05d93aade4364825",
+      "members": 216,
+      "report_sha256": "167a9ccb1177a9b4eef94ef19dd8c899a061b44016b3379cc6d21c9a947828e2",
+      "sha256": "f2aa1bd74958d29192471f21e9ce8afb5eacd36a453b225ab9f1884e6beb2ba2"
+    },
+    "remote_commit": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
+    "required4": "SUCCESS"
+  },
+  "outside5_records_exact_base": 7688,
+  "production_changed": false,
+  "qualifications": [
+    "237 target case IDs are subsets of first1392-case AMASI XML;75 newly reviewed R2/R3 cases are subsets again. Four XML1538 observations are not an additional unique-case sum.",
+    "Four original authority/owner/marketing/gateway joblogs retained with current source/PR merge tree. Other jobs have terminal metadata only; canonical Readiness has its separate source-candidate input closure.",
+    "Per-job exact OS/Python evidence retained; no uniform runner assumption. All retained XML zeroF/E/S, but6 conditional job/check skips are explicitly not executed coverage.",
+    "Readiness producer metadata aliases are exact already-acquired attempt1 completed API bytes, preserved with endpoint/receipt rather than duplicate GET; no current/latest attempt substituted.",
+    "Current candidate is INPUT_ONLY, with original unmasked canonical validation/upload proof and unretained Freeze stdout disclosed. No B/HostB/native production/runtimeHTTP or publish acceptance.",
+    "Source647 and component previous CI/native/reviews remain separate immutable inputs; no count/raw is used as this source proof.",
+    "Original real disposable Mongo uses deterministic clock/synthetic source and original flag/fence/provider HTTP fixtures; no actual owner activation, full trusted commitments producer or real provider/global physical SAR15000 cap.",
+    "Source-only Draft requires fresh latest-production reconciliation before any governed A/B/merge/publication; current base snapshot is recorded, not an eternal production pin.",
+    "Collector never imports repository modules, builds, dispatches/reruns/cancels Actions, alters source/CI/gates/flags/intent, or touches Code/app/leases/providers/business data."
+  ],
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_code_rewritten_after_freeze": false,
+  "successor_root_owned_B": {
+    "PR": 2614,
+    "branch": "codex/amasi-r2-r3-release-20261228",
+    "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "role": "Root-created intent-only WIP; not accepted as BCI/native/production by this source packet",
+    "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+  },
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-campaign-source-20261228\\AMASI-SA"
+}

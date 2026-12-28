@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-12-28T05:28:59.887465+00:00",
+  "explicit_refspec": "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/production",
+  "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "candidate_source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "production_matches_candidate_base": true,
+  "source_remote": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_identity": "1406e1c0a6c762122e64a8628f1acea51a9ac97c 4fc673c381788443eeaae815b34bfd9d32e73075 465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_tracked_untracked_clean": true,
+  "source_or_production_mutated": false,
+  "qualification": "Read-only fetch updates private remote-tracking metadata only; no source checkout/reset/rebase/merge or /app/guard. Refresh again before any future A/B if production moves."
+}

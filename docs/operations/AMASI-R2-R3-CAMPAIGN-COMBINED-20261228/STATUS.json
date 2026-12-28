@@ -20,6 +20,7 @@
     "role": "INPUT_ONLY",
     "run": 52229148672
   },
+  "candidate_remote": "c493701a5e5db86d9b469c9c5e4490b92186440b",
   "candidate_remote_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
   "changed_paths": [
     "backend/mezan_mcp/ads_decision_marketing.py",
@@ -47,11 +48,28 @@
     "required4": "SUCCESS"
   },
   "descriptor_check": "one string constant; all schema/other AST exactD",
+  "fresh_production_pin": {
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "candidate_source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "explicit_refspec": "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/production",
+    "ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "observed_utc": "2026-12-28T05:28:59.887465+00:00",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "production_matches_candidate_base": true,
+    "qualification": "Read-only fetch updates private remote-tracking metadata only; no source checkout/reset/rebase/merge or /app/guard. Refresh again before any future A/B if production moves.",
+    "source_identity": "1406e1c0a6c762122e64a8628f1acea51a9ac97c 4fc673c381788443eeaae815b34bfd9d32e73075 465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_or_production_mutated": false,
+    "source_remote": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_tracked_untracked_clean": true
+  },
+  "handoff": "HANDOFF.json",
   "native_integration": "237P/0FES literal clean1406; see REPORT-NATIVE/NATIVE-COVERAGE",
+  "native_remote": "5bb408ee70324fda2caa37d71c3f5a41fa41dec7",
   "native_remote_commit": "5bb408ee70324fda2caa37d71c3f5a41fa41dec7",
   "new_slices": "R2new17 +clock24+witness13+joint21 are subsets of237",
-  "next_safe_action": "Root reviews this current sourceCI and separate independent source/native/candidate findings, refreshes production, and alone decides any later B/Host/native path. No new publication authorization is implied.",
-  "phase": "DRAFT_SOURCE_ORIGINAL_CI_QUALIFIED_PASS_FINAL_PACKET_PENDING_REMOTE",
+  "next_safe_action": "Continue separate original attempt1 B095 CI/Host20+24 custody after this handoff. Root alone controls Code/native rehearsal/guard/merge/publication/owner approval. Preserve all source/candidate/BCI/live layers and refresh production before any later release step.",
+  "original_sourceCI_remote": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
+  "phase": "SOURCE_DRAFT_LOCAL_AND_ORIGINAL_CI_PASS_CANDIDATE_INPUT_REMOTE_VERIFIED_HANDOFF",
   "production_changed": false,
   "source_HEAD": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
   "source_inputs": {
@@ -61,6 +79,7 @@
   },
   "source_remote_ref_exact": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
   "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "successor_B_root_owned": "095d2d174608d20581c198865b2a01f153f97cd8 /Draft2614",
   "targeted_CI": "CI/TARGETED-01/REPORT.json",
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-campaign-source-20261228\\AMASI-SA"
 }
