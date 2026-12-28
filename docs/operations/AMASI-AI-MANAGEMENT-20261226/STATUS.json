@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "B5887_ALL_ORIGINAL_WORKFLOW_METADATA_PASS;OBSERVER_CODE_ENV_CORRECTION_INDEPENDENT_STATIC_PASS;NATIVE_RERUN_NEXT",
+  "status": "B5887_ALL_ORIGINAL_CI_PASS_INDEPENDENT_REVIEW_SEALED_NATIVE_ATTEMPT02_RUNNING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,7 +144,7 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Use this remotely frozen, independently reviewed helper successor in a new owned /tmp directory; fresh original inactive guard and exactJ82/clean are mandatory. Run the unchanged original B5887 build/package rehearsal and preserve complete results before any exact new publication request.",
+  "next_safe_action": "Observe only this owned launcher/evidence root; do not relaunch. Preserve final original raw outputs and review them independently. New exact merge/publication approval remains outstanding.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B5887_ALL_ORIGINAL_WORKFLOW_METADATA_PASS;OBSERVER_CODE_ENV_CORRECTION_INDEPENDENT_STATIC_PASS;NATIVE_RERUN_NEXT",
+  "current_checkpoint": "B5887_ALL_ORIGINAL_CI_PASS_INDEPENDENT_REVIEW_SEALED_NATIVE_ATTEMPT02_RUNNING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T00:08:39.420836+00:00",
+  "last_updated_utc": "2026-12-28T00:19:42.229421+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3022,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "d578878792f3be1ce0bb72c61805f525ba602a0a",
-  "checkpoint_recorded_utc": "2026-12-28T00:08:39.420836+00:00",
+  "checkpoint_parent_sha": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "checkpoint_recorded_utc": "2026-12-28T00:19:42.229421+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3268,5 +3268,34 @@
     "successor_helper_SHA256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
     "two_keys_only_AST_proven": true,
     "source_A_B_unchanged": true
-  }
+  },
+  "native_B5887_attempt02": {
+    "scope": "OBSERVED_NATIVE_LAUNCH_ONLY_NOT_BUILD_OR_DEPLOYMENT_ACCEPTANCE",
+    "recorded_utc": "2026-12-28T00:19:42.229421+00:00",
+    "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "launcher": "/tmp/amasi-b5887-launch-2d296yr4",
+    "monitor_pid": 4783,
+    "started_utc": "2026-12-28T00:18:51.007163+00:00",
+    "owned_evidence_root": "/tmp/amasi-v5-linux-rehearsal-skjxix6s",
+    "state_at_observation": "RUNNING",
+    "native_stderr_at_observation": "EMPTY",
+    "fresh_original_preflight": {
+      "observed_utc": "2026-12-28T00:18:14.209508+00:00",
+      "HEAD": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_clean": true,
+      "status_exit": 0,
+      "active": false
+    },
+    "qualification": "Values observed from native Code UI terminal; not independently downloaded raw archive yet. Earlier disconnected paste returned no input sent; no duplicate native launch. New browser tab restored IDE; dedicated Terminal2.",
+    "bootstrap_bytes": 3233,
+    "bootstrap_sha256": "75e049329e708c3d4b46f2238cb4e43f664a755f4473f9151db99999990e9fb0",
+    "production_changed": false,
+    "no_lease_prepare_or_publication": true,
+    "next": "Observe only this owned launcher/evidence root; do not relaunch. Preserve final original raw outputs and review them independently. New exact merge/publication approval remains outstanding."
+  },
+  "final_B_CI_independent_review_commit": "dc3eaaa8fc9cc71a180de49f17873a128cc13fe0"
 }

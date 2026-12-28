@@ -1,0 +1,28 @@
+{
+  "scope": "OBSERVED_NATIVE_LAUNCH_ONLY_NOT_BUILD_OR_DEPLOYMENT_ACCEPTANCE",
+  "recorded_utc": "2026-12-28T00:19:42.229421+00:00",
+  "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "launcher": "/tmp/amasi-b5887-launch-2d296yr4",
+  "monitor_pid": 4783,
+  "started_utc": "2026-12-28T00:18:51.007163+00:00",
+  "owned_evidence_root": "/tmp/amasi-v5-linux-rehearsal-skjxix6s",
+  "state_at_observation": "RUNNING",
+  "native_stderr_at_observation": "EMPTY",
+  "fresh_original_preflight": {
+    "observed_utc": "2026-12-28T00:18:14.209508+00:00",
+    "HEAD": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "status_exit": 0,
+    "active": false
+  },
+  "qualification": "Values observed from native Code UI terminal; not independently downloaded raw archive yet. Earlier disconnected paste returned no input sent; no duplicate native launch. New browser tab restored IDE; dedicated Terminal2.",
+  "bootstrap_bytes": 3233,
+  "bootstrap_sha256": "75e049329e708c3d4b46f2238cb4e43f664a755f4473f9151db99999990e9fb0",
+  "production_changed": false,
+  "no_lease_prepare_or_publication": true,
+  "next": "Observe only this owned launcher/evidence root; do not relaunch. Preserve final original raw outputs and review them independently. New exact merge/publication approval remains outstanding."
+}
