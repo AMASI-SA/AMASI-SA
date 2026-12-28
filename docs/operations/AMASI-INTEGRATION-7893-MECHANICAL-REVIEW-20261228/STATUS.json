@@ -1,0 +1,12 @@
+{
+  "CI_or_runtime_acceptance": false,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "next": "Seal raw/report/manifest and publish own evidence branch; independent immutable readback + canonical ledger; no source/PR/test action",
+  "phase": "MECHANICAL_REVIEW_QUALIFIED_PASS_SEALED_FOR_REMOTE_CUSTODY",
+  "report": "REPORT.json",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_or_production_modified": false,
+  "task": "INTEGRATION-7893-MECHANICAL-REVIEW-20261228",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "verdict": "QUALIFIED_PASS_MECHANICAL_SOURCE_COMPOSITION_ONLY"
+}

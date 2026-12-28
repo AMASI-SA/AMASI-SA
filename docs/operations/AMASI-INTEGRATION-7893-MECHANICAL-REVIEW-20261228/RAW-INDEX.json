@@ -1,0 +1,49 @@
+{
+  "archive": "INTEGRATION-7893-MECHANICAL-REVIEW-RAW-01.zip",
+  "bytes": 5356038,
+  "format": "concatenate_binary_parts_v1",
+  "manifest_rows": 229,
+  "members": 230,
+  "original_unmodified_archive": true,
+  "parts": [
+    {
+      "bytes": 1048576,
+      "order": 1,
+      "path": "raw-parts/RAW.part01",
+      "sha256": "71d72f6a82908d8073281561b0b7193eda671d218ee32587716e675f8fb40424"
+    },
+    {
+      "bytes": 1048576,
+      "order": 2,
+      "path": "raw-parts/RAW.part02",
+      "sha256": "17e1d1685ad00fe91cf7abb546c52e50417766a0a840108fd74882beaa634f83"
+    },
+    {
+      "bytes": 1048576,
+      "order": 3,
+      "path": "raw-parts/RAW.part03",
+      "sha256": "a0723e4fc4e9c03431c2ff484a7510b6adf41cc237c8bc5e746f7c49bf9fede5"
+    },
+    {
+      "bytes": 1048576,
+      "order": 4,
+      "path": "raw-parts/RAW.part04",
+      "sha256": "0a1f0da46da7defee7c2055e04678f424f42a3ad11d39167ad912e6089e621a1"
+    },
+    {
+      "bytes": 1048576,
+      "order": 5,
+      "path": "raw-parts/RAW.part05",
+      "sha256": "14990b8fc94a502d11bd39c5ef0ed294649df1fe97b4bc20c701140d43742827"
+    },
+    {
+      "bytes": 113158,
+      "order": 6,
+      "path": "raw-parts/RAW.part06",
+      "sha256": "680ff6d07e94b99b27bfc9ac028aa8baf2eb9e763ac9a566e6ebfb13653c8c34"
+    }
+  ],
+  "sha256": "8c81f4f51a8a451afc55c2add98eb4c9677e50b0437bd3035a681745e8bafeb1",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_verdict": "QUALIFIED_PASS_MECHANICAL_SOURCE_COMPOSITION_ONLY"
+}

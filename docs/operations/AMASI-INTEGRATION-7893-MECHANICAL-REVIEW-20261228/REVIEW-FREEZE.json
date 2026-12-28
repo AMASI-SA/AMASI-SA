@@ -1,0 +1,28 @@
+{
+  "all_hashes_CRC_pass": true,
+  "archive": "INTEGRATION-7893-MECHANICAL-REVIEW-RAW-01.zip",
+  "archive_bytes": 5356038,
+  "archive_sha256": "8c81f4f51a8a451afc55c2add98eb4c9677e50b0437bd3035a681745e8bafeb1",
+  "authorship_qualification": "Reviewer wrote Snap and prior A4/R3 source composition; runtime self-review acceptance is not claimed. This checks the separate integration author's exact transfer only.",
+  "manifest_rows": 229,
+  "manifest_sha256": "106062f65e4524fbeaf653174941f38cd84fb7a8bf287b27ef72972ea4b199c7",
+  "members": 230,
+  "production_action": false,
+  "report_sha256": "3730c321defa2a542b9daac1c2a3fcb96db8f6e94a41bf92cedb14565ba4ad23",
+  "risk_sha256": "4bb30bac850c6279d9c34ae52766a31289d85ecde7fa626968ce082d9594f779",
+  "runtime_tests_or_Actions_calls": false,
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_writes": false,
+  "static_Git_commands": {
+    "count": 71,
+    "exit0": 70,
+    "first_refusal_in_this_review": true,
+    "preserved_refusal_labels": [
+      "HEAD-intent-blob"
+    ],
+    "qualification": "One original shared-promisor missing intent blob refusal128 is retained. Recovery uses only native immutable Git object acquisition in reviewer-owned store. Earlier successful reads are replayed from hash-verified receipts, not reexecuted; no runtime tests or Actions calls."
+  },
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "verdict": "QUALIFIED_PASS_MECHANICAL_SOURCE_COMPOSITION_ONLY"
+}

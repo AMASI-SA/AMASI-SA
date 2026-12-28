@@ -1,0 +1,112 @@
+{
+  "all15byte_mode_type_blob_exact": true,
+  "all_four_component_sets_disjoint": true,
+  "all_paths_modify_only": true,
+  "base": {
+    "commit_hash_rederived": true,
+    "parents": [
+      "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+      "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    ],
+    "records": 7693,
+    "sha": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+    "tree_hash_reconstructed_from_all_records": true
+  },
+  "baseline_matches_observed_production": true,
+  "commands": {
+    "count": 71,
+    "exit0": 70,
+    "first_refusal_in_this_review": true,
+    "preserved_refusal_labels": [
+      "HEAD-intent-blob"
+    ],
+    "qualification": "One original shared-promisor missing intent blob refusal128 is retained. Recovery uses only native immutable Git object acquisition in reviewer-owned store. Earlier successful reads are replayed from hash-verified receipts, not reexecuted; no runtime tests or Actions calls."
+  },
+  "component_path_counts": {
+    "A4": 5,
+    "R4": 7,
+    "Snap": 2,
+    "fixture": 1
+  },
+  "component_pins": {
+    "A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "R4": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "Snap": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "fixture": "6ed0afd2d98ade632f7369476dad306cc20ffea8"
+  },
+  "engineering_quality_axis": "PASS for byte/mode/tree/scope/history preservation; runtime correctness and integrated behavior not adjudicated",
+  "findings": [],
+  "fresh_production_after": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "fresh_production_before": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "helper08": {
+    "all_records_bytes_modes_exact": true,
+    "manifest_blob": "1ace57d110b43d70ff2e2d8f851489b641b839fa",
+    "roles": 17,
+    "sha": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "unique_paths": 14
+  },
+  "intent_mode_type_blob_bytes_and_history_afterD465_exact": true,
+  "net_changed_paths": 15,
+  "next_safe_action": "Root assesses this qualified composition review alongside independent Snap correctness and literal integrated suite; source author preserves frozen7893; no PR/merge/publication from reviewer.",
+  "no_runtime_tests_or_Actions_calls": true,
+  "owned_review_evidence": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATION_7893_MECHANICAL_REVIEW_20261228\\r11_port_after_guard",
+  "preserved_records": 7678,
+  "production_changed_by_review": false,
+  "production_ref_advanced_during_review": false,
+  "public_git_remote_source_exact": true,
+  "recorded_utc": "2026-12-28T07:28:06.281205+00:00",
+  "risk": "RISK.json",
+  "shared_Git_store_read_only": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_A2_BASE82_REVIEW_20261228\\shared_memory\\source-independent.git",
+  "source": {
+    "commit_hash_rederived": true,
+    "parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+    ],
+    "records": 7693,
+    "sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+    "tree_hash_reconstructed_from_all_records": true
+  },
+  "specification_axis": "PASS within exact mechanical transfer contract",
+  "total_records": 7693,
+  "traceability": [
+    {
+      "evidence": "commit bytes hash + complete tree reconstruction",
+      "requirement": "Exact immutable head/tree/soleparent",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Actual component diffs vsD465, input/HEAD mode/type/blob and raw bytes",
+      "requirement": "15 disjoint modify-only component paths =5+7+2+1",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Both7693 complete raw trees and reconstructed root hashes",
+      "requirement": "7678 other records preserved",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Exact intent Git record/bytes + direct rev-list full-history + soleparent",
+      "requirement": "Intent and after-base history unchanged",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Hash-bound original helper manifest17roles + actual14Gitblob bytes/modes",
+      "requirement": "Approved helper08 14 unique entries preserved",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Explicit acceptance boundary; no suite/actions run here",
+      "requirement": "No self-acceptance of Snap correctness or transfer of old results",
+      "result": "QUALIFIED_SCOPE"
+    },
+    {
+      "evidence": "Writer original exit128 stderr/hash and successful A4 blob acquisition bytes",
+      "requirement": "Original promisor refusal preserved and correctly classified",
+      "result": "PASS_IO_QUALIFIED"
+    }
+  ],
+  "upstream_component_passes_not_adopted": true,
+  "verdict": "QUALIFIED_PASS_MECHANICAL_SOURCE_COMPOSITION_ONLY"
+}

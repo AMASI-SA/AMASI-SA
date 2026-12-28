@@ -1,0 +1,10 @@
+{
+  "I_O": "Writer original Git show refusal128 and this review's intent-blob refusal128 were preserved verbatim with standard blob:none/promisor and GIT_NO_LAZY_FETCH qualifications. Writer successful original native Git acquisition matches exact A4 bytes. The one missing intent blob was acquired through native Git in the reviewer-owned no-alternates promisor store and its raw Git hash verified; shared source store was not written. Successful earlier review reads were reused only from their hash-verified raw receipts; not reexecuted. These are I/O acquisition limitations, not product/test failures or object-corruption findings.",
+  "acceptance_type": "Mechanical immutable Git source transfer/composition only; not SourceCI, integration behavior, canonical candidate, Host, native Code, current deployment or publication acceptance.",
+  "execution": "No product import, pytest, Node/build, Actions API/dispatch/rerun/cancel, DB/provider/MCP/financial call or source/checkout change. Only Git immutable object reads and public Git ref metadata; own evidence writes.",
+  "helper08": "17 role rows/14 unique approved paths match the helper08 manifest by actual Git records and current bytes. No helper runner or entrypoint was executed.",
+  "history": "WIP intent full-history D465..7893 is directly empty and the sole parent is D465; this does not validate a future A/B release or all historical release protocol usage.",
+  "independence": "Reviewer authored Snap295 and previously assembled A4/R3 component sources. This review independently derives the new integration author's transfer/composition only and is not independent review of any component runtime correctness. Snap logic relies on metadata_capture_ff independent review74113e5abc86f722484d01a47ac07b170a107685.",
+  "mutable_main": "Production refs were observed before/after the review; no main/production update or lease was performed. Future releases require new freshness and exact candidate/source acceptance.",
+  "source_state": "WIP7893 frozen and soleparentD465; shared_memory separately executes the integrated suite. No component pass/count is transferred to this source."
+}
