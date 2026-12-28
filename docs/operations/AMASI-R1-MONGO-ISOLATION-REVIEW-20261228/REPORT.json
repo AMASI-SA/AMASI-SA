@@ -1,0 +1,134 @@
+{
+  "current_service_script_pins": {
+    "SERVICE-SCRIPTS-MANIFEST-04.json": {
+      "bytes": 687,
+      "name": "SERVICE-SCRIPTS-MANIFEST-04.json",
+      "private_D_only": true,
+      "sha256": "4e00de8e856013bf20b1289025a776917a867c7284d73ba93d1adea54b348035"
+    },
+    "START-OWNED-MONGO-04.ps1": {
+      "bytes": 11723,
+      "name": "START-OWNED-MONGO-04.ps1",
+      "private_D_only": true,
+      "sha256": "6968128b1b794d257022a841a1185204971980ed84a1c69abcebf2d3ad9871ca"
+    },
+    "STOP-OWNED-MONGO-04.ps1": {
+      "bytes": 8141,
+      "name": "STOP-OWNED-MONGO-04.ps1",
+      "private_D_only": true,
+      "sha256": "370c3dfb9b1fbe093892098b830b1c5d3c74b5920c51152498e658f6547044f5"
+    }
+  },
+  "disposition": "02 and03 remain frozen/unexecuted.04 supersedes their lifecycle guards for review only; no original failure or old parse evidence was erased.",
+  "engineering_quality_verdict": "Qualified static pass with explicit fail-closed errors, original process-handle ownership, no broad cleanup, preserved failures and source/version pins. Actual native behavior remains unproven here.",
+  "executions": {
+    "Code_CUA_provider_production_calls": 0,
+    "DB_connections": 0,
+    "MongoClient": 0,
+    "actual_listener_or_process_queries": 0,
+    "harness_cases": 0,
+    "mongod": 0,
+    "target_scripts": 0
+  },
+  "external_reference": {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/process-handles-and-identifiers",
+    "use": "Official Windows documentation distinguishes process handles retained until closed from numeric PID validity. This supports the ownership requirement; no native APIs were called by the reviewer."
+  },
+  "limits": [
+    "Static reading and PowerShell parse only: embedded C# was not compiled/invoked, no current port vacancy/process/binary runtime or Mongo topology was attested.",
+    "OS calls and filesystem state can fail/change after review; actual invocation must revalidate the exact approved hashes, paths, binary, source, slot and returned process/DB identities and retain any first failure.",
+    "The small fixed-path argv assumptions are explicit. No permission/global configuration/guard weakening, broad delete, foreign stop or data reuse is authorized by this report.",
+    "Root must review the frozen actual harness and Shared case/harness assessment before deciding any start. Harness coverage, native MQL/snapshot correctness and business-source semantics are outside this lifecycle review.",
+    "No production/Code/CUA/lease/provider/financial/advertising/publication or activation acceptance follows from this static verdict."
+  ],
+  "next": "Root alone decides whether to invoke the exact frozen04 service scripts after the actual harness and peer evidence are complete. This report does not start or authorize a service/client.",
+  "original02_findings": [
+    {
+      "confidence": "high static control-flow evidence",
+      "execution_blocking": true,
+      "id": "R1-MONGO-F01",
+      "location": "START-OWNED-MONGO-02.ps1:69,84,86-88; STOP-OWNED-MONGO-02.ps1:19-21",
+      "observation": "A child can be spawned before OS-READY exists. Startup failure only records PID/error and does not stop the original child; STOP requires OS-READY and has no usable fallback for that startup window.",
+      "root_disposition": "Root acknowledged material and required original child Process/handle cleanup before any receipt write.",
+      "severity": "medium"
+    },
+    {
+      "confidence": "high static control-flow evidence",
+      "execution_blocking": true,
+      "id": "R1-MONGO-F02",
+      "location": "STOP-OWNED-MONGO-02.ps1:27,34-36",
+      "observation": "Suppressed listener-query errors can yield an empty array and a false port_empty_after=true receipt.",
+      "root_disposition": "Root acknowledged material and required successful listener enumeration; query failure must not become empty.",
+      "severity": "medium"
+    }
+  ],
+  "plan_sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69",
+  "private_input_snapshots": "Ten exact input files retained privately on D; public metadata publishes only names, sizes, hashes and bounded review findings, not private plans/scripts/fixture identity contents.",
+  "recorded_utc": "2026-12-28T14:18:45.548109+00:00",
+  "requirement_matrix": [
+    {
+      "evidence": "START04:46-60,78-92; STOP04:45-52; exact fixed D root plus UUID-derived replica-db/standalone-db; reject existing phase data; standalone requires prior same-plan replica stop receipt.",
+      "requirement": "Absolute owned layout and fresh separate phase stores",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "START04:25,37-43,58-63,81; STOP04:25,35-41,49-58,74; data ancestors and binary leaf/ancestors reject redirects, READY/SPAWN redirect rejects before fallback.",
+      "requirement": "Reparse rejection",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "START04:64-67 checks 76216320 bytes, exact bcedfd09... SHA256 and PE FileVersion8.0.12; STOP04 rehashes actual exe. Reviewer did not execute or independently observe a server buildInfo.",
+      "requirement": "Private executable pin",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "START04/STOP04:8-21: empty only after successful .NET GetActiveTcpListeners. Positive endpoints require error-stopping CIM PID mapping and exact set matching; no query exception is changed to empty.",
+      "requirement": "Fresh slot and read-only listener identity",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "START04:93-105; fixed argv/loopback/port/cache/replset; Start-Process -WindowStyle Hidden; own redirected stdout/stderr/log; existing attempt outputs reject.",
+      "requirement": "Hidden owned launch and original logs",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "START04:103-144; original child object/handle is retained before listener/CIM. Any exception including SPAWN/READY write failure enters catch; child cleanup and bounded wait happen before failure-receipt write, whose own failure is separately emitted. Partial cleanup remains explicit.",
+      "requirement": "Spawn-to-receipt failure cleanup",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "START04:106-109,122-124; STOP04:54-82. PID/kernel creation/exe/hash/argv/dbpath recorded early. Missing/malformed/incomplete READY refusal is preserved before valid complete SPAWN fallback. Complete conflicting or redirected READY refuses without fallback.",
+      "requirement": "Durable ownership and failed READY fallback",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "STOP04:83-102; hold process handle and compare kernel GetProcessTimes creation, actual exe/full argv/hash, and creation again before Kill/WaitForExit on the same object. No Stop-Process by name or fresh numeric-PID kill.",
+      "requirement": "Stop only the exact owned lifetime",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "Parsed commands and direct reading show no filesystem deletion, service-name stop, default Mongo URI, env lookup, 27509 action, Mongo client, or DB operation in these service scripts. Only port27837 and the exact new phase stores are selected.",
+      "requirement": "Retain data/logs; no other service/default URI",
+      "result": "QUALIFIED_STATIC_PASS"
+    },
+    {
+      "evidence": "Only file reads/hash verification/copies and Parser.ParseFile occurred. The target scripts, Add-Type definition, binary, native cases and listener/process-query functions were not invoked by reviewer.",
+      "requirement": "No unauthorized execution acceptance",
+      "result": "PASS_REVIEW_BOUNDARY_ONLY"
+    }
+  ],
+  "source_or_Root_documents_modified": false,
+  "source_pin_from_reviewed_plan_not_runtime_attestation": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "specification_verdict": "The two material02 lifecycle gaps and the two residual03 conditions are addressed in the reviewed04 control flow; no remaining material finding within this bounded static review.",
+  "successor03_residuals": [
+    "Listener helper still treats every ObjectNotFound-category query error as an empty array; this does not satisfy the explicit no-error-means-empty instruction.",
+    "STOP selects READY by file existence. A partial or malformed READY receipt prevents use of a valid SPAWN receipt, relevant to the required receipt-write failure path."
+  ],
+  "verdict": "QUALIFIED_STATIC_ISOLATION_LIFECYCLE_PASS_SERVICE04_ONLY",
+  "verification": {
+    "actual_parse_errors": 0,
+    "frozen_input_hashes": 10,
+    "independent_PowerShell_parses": 6,
+    "initial_shell_observer_count_correction": "An initial empty-member projection reported1; the original parser JSON contains zero errors for the four02/03 scripts. The separate summary correction is retained, not a product/parser failure."
+  }
+}

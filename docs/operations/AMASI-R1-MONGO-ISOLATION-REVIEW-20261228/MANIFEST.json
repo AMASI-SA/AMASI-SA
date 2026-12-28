@@ -1,0 +1,26 @@
+{
+  "private_raw_uploaded": false,
+  "public_review_metadata_only": true,
+  "rows": [
+    {
+      "bytes": 9076,
+      "path": "REPORT.json",
+      "sha256": "75d051517e2c35d5ea502a3f6fe5da4490dfa481bd09d81a3a4040636d81b7ee"
+    },
+    {
+      "bytes": 2083,
+      "path": "INPUT-PINS.json",
+      "sha256": "200602127358e9a8a368d217d0bd914d60dcb68983128bc17dc9068e87a22b39"
+    },
+    {
+      "bytes": 4104,
+      "path": "PSPARSE-SUMMARY.json",
+      "sha256": "1d80c957b4478afd671cd321efaf9a752746c85c71771b2f72563c62e074bc61"
+    },
+    {
+      "bytes": 903,
+      "path": "STATUS.json",
+      "sha256": "b653ceb25daf4f036207c7f4b44a87e18a4af8a50df06f9822d2a51f66f2e082"
+    }
+  ]
+}

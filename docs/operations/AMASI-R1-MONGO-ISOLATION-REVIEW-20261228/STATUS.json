@@ -1,0 +1,20 @@
+{
+  "executions": {
+    "Code_CUA_provider_production_calls": 0,
+    "DB_connections": 0,
+    "MongoClient": 0,
+    "actual_listener_or_process_queries": 0,
+    "harness_cases": 0,
+    "mongod": 0,
+    "target_scripts": 0
+  },
+  "next": "Root alone decides whether to invoke the exact frozen04 service scripts after the actual harness and peer evidence are complete. This report does not start or authorize a service/client.",
+  "phase": "SERVICE04_QUALIFIED_STATIC_REVIEW_COMPLETE_NO_START_AUTHORITY",
+  "private_raw_D_only": true,
+  "report": "REPORT.json",
+  "source_or_Root_documents_modified": false,
+  "target_plan_sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69",
+  "target_source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "task": "R1_MONGO_ISOLATION_REVIEW_20261228",
+  "verdict": "QUALIFIED_STATIC_ISOLATION_LIFECYCLE_PASS_SERVICE04_ONLY"
+}

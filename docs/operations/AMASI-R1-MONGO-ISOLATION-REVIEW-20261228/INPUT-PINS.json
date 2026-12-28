@@ -1,0 +1,66 @@
+{
+  "author_originals_and_private_copies_all_byte_exact": true,
+  "files": [
+    {
+      "bytes": 17273,
+      "name": "NATIVE-PLAN-02.json",
+      "private_D_only": true,
+      "sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69"
+    },
+    {
+      "bytes": 8421,
+      "name": "START-OWNED-MONGO-02.ps1",
+      "private_D_only": true,
+      "sha256": "80067c797d2a14f7cb0575f67b93330daa353be8746ffe3b7ed9effdfbada1fd"
+    },
+    {
+      "bytes": 3331,
+      "name": "STOP-OWNED-MONGO-02.ps1",
+      "private_D_only": true,
+      "sha256": "2bb93f465a0b6b826eaea80626afc457e0fd78ed4de896eacc83fd817877ea64"
+    },
+    {
+      "bytes": 2005,
+      "name": "PRIVATE-PLAN-MANIFEST-02.json",
+      "private_D_only": true,
+      "sha256": "87209caf37b71c96fc56059260ffd7afe1eedaa6dc47334d1f57017c1270990e"
+    },
+    {
+      "bytes": 11387,
+      "name": "START-OWNED-MONGO-03.ps1",
+      "private_D_only": true,
+      "sha256": "57233e51478b3a84d0f423b90844d4fd61a0dea9d74e1a08fd56b02fd77e11d2"
+    },
+    {
+      "bytes": 5736,
+      "name": "STOP-OWNED-MONGO-03.ps1",
+      "private_D_only": true,
+      "sha256": "d766f4244cc2285b40c17060cf89c922cc812bcd364c8e09849d0b3987a68153"
+    },
+    {
+      "bytes": 1841,
+      "name": "SERVICE-SCRIPTS-MANIFEST-03.json",
+      "private_D_only": true,
+      "sha256": "b65d2f41701544f287245176b7e9dff6c3a464dfa7026b00a82f6d49d8ee8176"
+    },
+    {
+      "bytes": 11723,
+      "name": "START-OWNED-MONGO-04.ps1",
+      "private_D_only": true,
+      "sha256": "6968128b1b794d257022a841a1185204971980ed84a1c69abcebf2d3ad9871ca"
+    },
+    {
+      "bytes": 8141,
+      "name": "STOP-OWNED-MONGO-04.ps1",
+      "private_D_only": true,
+      "sha256": "370c3dfb9b1fbe093892098b830b1c5d3c74b5920c51152498e658f6547044f5"
+    },
+    {
+      "bytes": 687,
+      "name": "SERVICE-SCRIPTS-MANIFEST-04.json",
+      "private_D_only": true,
+      "sha256": "4e00de8e856013bf20b1289025a776917a867c7284d73ba93d1adea54b348035"
+    }
+  ],
+  "private_raw_D_only": true
+}

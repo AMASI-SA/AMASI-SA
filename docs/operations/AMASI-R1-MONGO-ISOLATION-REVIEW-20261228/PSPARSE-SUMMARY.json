@@ -1,0 +1,163 @@
+{
+  "actual_parse_error_count": 0,
+  "embedded_CSharp_invoked_or_compiled": false,
+  "observer_summary_correction": {
+    "actual_parse_error_count": 0,
+    "actual_parse_errors": [],
+    "prior_shell_summary_parse_error_count1_was_empty_member_enumeration_not_parser_evidence": true,
+    "scripts": 4,
+    "target_script_executions": 0
+  },
+  "scripts": [
+    {
+      "commands": [
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "git",
+        "Join-Path",
+        "New-Item",
+        "Out-Null",
+        "Set-Content",
+        "Start-Process",
+        "Start-Sleep",
+        "Test-Path",
+        "Where-Object"
+      ],
+      "name": "START-OWNED-MONGO-02.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    },
+    {
+      "commands": [
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-Process",
+        "Join-Path",
+        "Set-Content",
+        "Stop-Process",
+        "Test-Path",
+        "Wait-Process",
+        "Where-Object"
+      ],
+      "name": "STOP-OWNED-MONGO-02.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    },
+    {
+      "commands": [
+        "Add-Type",
+        "Assert-R1BinaryAncestors",
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-R1OwnedCreationFileTime",
+        "Get-R1TcpListenersStrict",
+        "git",
+        "Join-Path",
+        "New-Item",
+        "Out-Null",
+        "Set-Content",
+        "Start-Process",
+        "Start-Sleep",
+        "Test-Path",
+        "Where-Object",
+        "Write-Error"
+      ],
+      "name": "START-OWNED-MONGO-03.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    },
+    {
+      "commands": [
+        "Add-Type",
+        "Assert-R1BinaryAncestors",
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "ForEach-Object",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-Process",
+        "Get-R1OwnedCreationFileTime",
+        "Get-R1TcpListenersStrict",
+        "Join-Path",
+        "Set-Content",
+        "Split-Path",
+        "Test-Path",
+        "Where-Object"
+      ],
+      "name": "STOP-OWNED-MONGO-03.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    },
+    {
+      "commands": [
+        "Add-Type",
+        "Assert-R1BinaryAncestors",
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-R1OwnedCreationFileTime",
+        "Get-R1TcpListenersStrict",
+        "git",
+        "Join-Path",
+        "New-Item",
+        "Out-Null",
+        "Set-Content",
+        "Start-Process",
+        "Start-Sleep",
+        "Test-Path",
+        "Where-Object",
+        "Write-Error"
+      ],
+      "name": "START-OWNED-MONGO-04.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    },
+    {
+      "commands": [
+        "Add-Type",
+        "Assert-R1BinaryAncestors",
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "ForEach-Object",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-Process",
+        "Get-R1OwnedCreationFileTime",
+        "Get-R1TcpListenersStrict",
+        "Join-Path",
+        "Set-Content",
+        "Split-Path",
+        "Test-Path",
+        "Where-Object"
+      ],
+      "name": "STOP-OWNED-MONGO-04.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    }
+  ]
+}
