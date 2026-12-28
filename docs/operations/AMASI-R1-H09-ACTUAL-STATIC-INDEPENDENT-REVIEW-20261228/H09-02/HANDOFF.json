@@ -1,0 +1,17 @@
+{
+  "state": "CLOSED_CHANGES_REQUESTED_H09_02_PREPARATION_ONLY",
+  "packet_commit": "d4ef1a7a7ed31a7bd9a3ced1799c0b467aa87c5a",
+  "prefix": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-02/",
+  "report_sha256": "ba4d4e248a869b13f5d6b05516902e9a17189f235de16e91663e8d7bc5aff8a7",
+  "manifest_sha256": "6962b47c08b26623ffaac729adb890fc1792719730eea22de09de931cceed5d6",
+  "material_findings": 1,
+  "finding_id": "H09-02-F01",
+  "first_blocked_requested_ID": "N19",
+  "blocked_requested_IDs": 18,
+  "executed_H09_cases_by_reviewer": 0,
+  "no_additional_material_static_finding": true,
+  "old02_pin_and_history_preserved": true,
+  "source0b_future_outside_A23_B8cc3": true,
+  "next": "Review separately pinned narrow SDK stage-guard successor and matching plan/manifests; no import/run permission.",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8159308797"
+}
