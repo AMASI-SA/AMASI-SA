@@ -217,11 +217,12 @@ jobs:
           for suite, minimum in (('test_salla_customized_stock_acceptance', 2),
                                  ('test_operational_inventory_alibaba_purchase', 6),
                                  ('test_inventory_purchase_linked_returns', 5),
-                                 ('test_stock_order_files', 22),
-                                 ('test_supplier_custody_evidence', 3),
+                                 ('test_stock_order_files', 24),
+                                 ('test_supplier_custody_evidence.CustodyTests', 6),
                                  ('test_operational_inventory_mixed_bins', 5),
                                  ('test_salla_opening_stale_variant_definitions', 10)):
-              selected = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]
+              # JUnit includes the owning unittest class after the module.
+              selected = [c for c in cases if ('.' + c.get('classname', '')).endswith('.' + suite)]
               assert len(selected) >= minimum, suite + ' purchase/stock acceptance missing'
               assert not any(c.find('skipped') is not None for c in selected), suite + ' skipped'
           for suite, minimum in (('test_inventory_option_policy', 34),

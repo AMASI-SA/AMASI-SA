@@ -1,7 +1,7 @@
 {
   "task": "STANDALONE-RETURNS-20261227",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/stock-receipts-2590-integration-20261228",
+  "branch": "codex/stock-release-receipts-2620-v5-20261228",
   "code_checkpoint": "8acc5cf1bb6f5806e4cc319e5ccd4d2664c3cf01",
   "parent": "d1e8f1542d96079069f7c8d7a26056e1aed29d69",
   "base": "2364c6186b9d7c78938e2db895b367c15964e496",
@@ -63,7 +63,8 @@
     "Original mixed-cost read reproduced duplicate proof. Fixed read retains 2 distinct proofs and decrements only target lot.",
     "Synthetic checker PASS. Six custody tests PASS. Compile passed. No production writes.",
     "Isolated capability probe reproduced operational_financial_write_forbidden on original PDF insert. Nine checks passed with workflow-bound insert and scoped employee read. Full Mongo CI pending.",
-    "b4b308cb32b2a80d6f2c480a70ddfe0a780d9ec8: 2028 operational UI and 7794 eligibility checks green. Job 161752189310 passed stock upload on replica; 9699 passed, 1 new case failed while reading intentionally omitted history in Save. Changed test to use receiving-context by receipt ID. Await new exact-head CI."
+    "b4b308cb32b2a80d6f2c480a70ddfe0a780d9ec8: 2028 operational UI and 7794 eligibility checks green. Job 161752189310 passed stock upload on replica; 9699 passed, 1 new case failed while reading intentionally omitted history in Save. Changed test to use receiving-context by receipt ID. Await new exact-head CI.",
+    "PR #2620 B 1f8782e1d22f110bdc8fa880ba676cdd9448e50d job 161767798046 passed all 9700 operational cases, 115 demand and 16 shipping, but JUnit gate missed the class-qualified suite. Fixed exact match for all 6 CustodyTests and required all 24 stock tests. Both gates verified on official run 52306951134 artifacts. No runtime changes. New V5 candidate based on previous A to preserve intent-only ancestry. Production unchanged."
   ],
   "integration_pr": 2620,
   "pre_guard_fix": "a710208b46a8b1eed012d1aa5cef323b620efcf5",
