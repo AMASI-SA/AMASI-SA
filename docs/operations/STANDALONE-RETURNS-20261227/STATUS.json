@@ -56,11 +56,15 @@
   },
   "production_changed_by_task": false,
   "release": "Source integration. Exact previous results are historical. Await current CI, V5 intent, clean rehearsal and guarded deployment.",
-  "next": "Check exact PR source and isolated replica tests. Preserve live controls, stock file routing and financial writer.",
+  "next": "Validate final source with loopback CI, review V5 intent, rehearse and verify before handing off. No live accounting operations.",
   "previous_source": "63af22548af62f5a4453a2a3379786a2b265950b",
   "integration_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "integration_checks": [
     "Original mixed-cost read reproduced duplicate proof. Fixed read retains 2 distinct proofs and decrements only target lot.",
-    "Synthetic checker PASS. Six custody tests PASS. Compile passed. No production writes."
-  ]
+    "Synthetic checker PASS. Six custody tests PASS. Compile passed. No production writes.",
+    "Isolated capability probe reproduced operational_financial_write_forbidden on original PDF insert. Nine checks passed with workflow-bound insert and scoped employee read. Full Mongo CI pending."
+  ],
+  "integration_pr": 2620,
+  "pre_guard_fix": "a710208b46a8b1eed012d1aa5cef323b620efcf5",
+  "stock_shipping": "Workflow-bound append-only PDF insert and exact tenant role lookup. Added isolated operational replica upload/replay/negative tests. No carrier or supplier renderer changes."
 }

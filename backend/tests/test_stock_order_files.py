@@ -41,9 +41,10 @@ def test_only_service_charged():
     assert plan_preparation_allocations(products, picks[:1])[0]["line"]["cabinet_number"] == "024"
 
 
-async def fixture():
+async def fixture(db=None):
     from fulfillment_v2_routes import COMPONENT_LIFECYCLES, LEGACY_COMPONENT_COHORT
-    db = pytest.importorskip("mongomock_motor").AsyncMongoMockClient().test_db
+    if db is None:
+        db = pytest.importorskip("mongomock_motor").AsyncMongoMockClient().test_db
     await db[COMPONENT_LIFECYCLES].insert_one(dict(user_id="m", order_number="12345",
         state=LEGACY_COMPONENT_COHORT, accepted=True))
     o = order()
@@ -86,16 +87,26 @@ async def test_frozen_units_and_review_blocks():
 
 @pytest.mark.asyncio
 async def test_queue_upload_replay_and_reprint(monkeypatch):
+    await exercise_upload(monkeypatch)
+
+
+async def exercise_upload(monkeypatch, replica=None):
     import review_direct_preparation_sync as sync
     import preparation_piece_operations as pieces
     from PIL import Image
     from io import BytesIO
-    db, o, w = await fixture()
+    db, o, w = await fixture(replica)
     actor = {"id": "m", "role": "owner"}
     async def owner(db, user_id, callback):
         return await callback(db)
-    monkeypatch.setattr("operational_atomic.operational_owner", owner)
-    monkeypatch.setattr(sync, "operational_owner", owner)
+    if replica is None:
+        monkeypatch.setattr("operational_atomic.operational_owner", owner)
+        monkeypatch.setattr(sync, "operational_owner", owner)
+    else:
+        await db.mezan_role_assignments_v2.insert_one(dict(owner_user_id="m", user_id="picker",
+            warehouse_ids=["w"], fulfillment_responsibilities=["instant_ready"],
+            extra_permissions=["fulfillment.ready.read", "fulfillment.batch.claim"]))
+        actor.update(id="picker", role="employee", created_by="m")
     monkeypatch.setattr("order_engine.service.get_order", AsyncMock(return_value=o))
     monkeypatch.setattr(sync, "get_order", AsyncMock(return_value=o))
     monkeypatch.setattr("order_tracking_notes.enforce_stage_instructions", AsyncMock())
@@ -144,6 +155,33 @@ async def test_queue_upload_replay_and_reprint(monkeypatch):
         actor.clear()
         actor.update(id="foreign", role="owner")
         assert (await client.get(url)).status_code == 404
+
+
+def test_replica_stock_upload_and_immutable_pdf(monkeypatch):
+    from test_operational_balance_integration import run
+    from operational_atomic import operational_owner
+
+    async def scenario(db):
+        await exercise_upload(monkeypatch, db)
+        original = await db[stock.FILES].find_one({"user_id": "m"})
+        assert (await db[stock.WORKFLOWS].find_one({"user_id": "m"}))["stock_file"]["actor_id"] == "picker"
+        for change in ({"_id": "0"*32}, {"user_id": "other"}, {"stock_route": "mixed"},
+                       {"pdf": b"invalid"}, {"file_number": "wrong"}, {"extra": True}):
+            async def refused(scoped):
+                await scoped[stock.FILES].insert_one({**original, **change})
+            with pytest.raises(HTTPException) as err:
+                await operational_owner(db, "m", refused)
+            assert err.value.status_code == 409
+        for action in (
+            lambda s: s[stock.FILES].update_one({}, {"$set": {"pdf": b"new"}}),
+            lambda s: s[stock.FILES].delete_one({}),
+            lambda s: s.mezan_role_assignments_v2.find_one({"owner_user_id":"other","user_id":"picker"}),
+        ):
+            with pytest.raises(HTTPException):
+                await operational_owner(db, "m", action)
+        assert await db[stock.FILES].count_documents({}) == 1
+        assert await db[stock.FILES].find_one({}) == original
+    run(scenario)
 
 
 @pytest.mark.asyncio
