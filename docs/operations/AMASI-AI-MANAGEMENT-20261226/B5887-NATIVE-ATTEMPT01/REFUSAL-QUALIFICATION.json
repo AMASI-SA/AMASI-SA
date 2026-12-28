@@ -1,0 +1,27 @@
+{
+  "scope": "NATIVE_OBSERVER_PREFLIGHT_REFUSAL_BEFORE_BUILD_NOT_PRODUCT_GUARD_FAILURE",
+  "recorded_utc": "2026-12-27T23:59:53.763881+00:00",
+  "launcher": "/tmp/amasi-b5887-launch-c8x4h0xl",
+  "monitor_pid": 323549,
+  "started_utc": "2026-12-27T23:56:12.984064+00:00",
+  "finished_utc": "2026-12-27T23:56:13.068248+00:00",
+  "exit": 2,
+  "runner_commit": "c90cc6f6bd44e4b14238d5cf3039272c424a9d5c",
+  "runner_sha256": "f23ff4d84ab67a6c0bbe3169e6c24482b867f79e73b63ee90a0c0300a3c1538e",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "stderr_bytes": 121,
+  "stderr_sha256": "88bf15644d231a162a8e35185fe722a64229ade059d0e0e91af837ba7031b82c",
+  "stdout_bytes": 0,
+  "capture_method": "Verbatim complete stderr exposed by native terminal UI; independently printed native byte count/SHA256 matched byte-exact local copy. This is not a separately downloaded original archive.",
+  "refused_keys": [
+    "GIT_ASKPASS",
+    "PYTHONSTARTUP"
+  ],
+  "environment_key_values_read_or_logged": false,
+  "original_rehearsal_class_or_clone_or_build_started": false,
+  "main_source_lease_or_publication_changed": false,
+  "source_A_B_or_guard_modified": false,
+  "next": "Review only helper treatment of these two interactive-parent keys; keep actual main_env and original19key clone allowlist unchanged, all actual source/guard/build/CI/permissions gates unchanged; independently review before any successor execution."
+}

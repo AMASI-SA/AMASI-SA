@@ -1,0 +1,23 @@
+{
+  "scope": "Operational observer correction only; release/source/CI/guard/FS gates unchanged",
+  "official_sources": [
+    {
+      "url": "https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONSTARTUP",
+      "verified_behavior": "Startup file belongs to interactive prompt; parent and original guard script/-c invocations are noninteractive."
+    },
+    {
+      "url": "https://git-scm.com/docs/gitcredentials",
+      "verified_behavior": "Askpass is invoked to request credentials; main snapshot uses local Git commands only, while public clone uses neutral HOME, blank credential helper/core.askPass, no terminal prompt and original19-key child environment."
+    }
+  ],
+  "root_cause": "Observer rejected two existing Code terminal environment keys before constructing Rehearsal; not a native package/source/production guard failure.",
+  "correction_constraints": [
+    "Permit only presence of GIT_ASKPASS and PYTHONSTARTUP in real noninteractive parent",
+    "Preserve main_env values unchanged; do not clear host environment",
+    "Original19-key clone/outer-install allowlist remains exact and excludes both keys",
+    "Every existing GITHUB marker and other listed override refusal remains",
+    "Do not change source091/B5887/intent/loader/guard/permissions or raise a limit",
+    "Independent static review before successor execution; preserve first refusal"
+  ],
+  "status": "CANDIDATE_UNDER_REVIEW_NOT_EXECUTED"
+}
