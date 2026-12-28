@@ -1,0 +1,192 @@
+{
+  "verdict": "QUALIFIED_ORIGINAL_NATIVE_VERIFY_PASS_UI_LITERAL_AND_TOOL_ACCEPTANCE_LIMITS_RETAINED",
+  "source_checkpoint": "6349b8186a2da9c42ef3451c493a36b8f5497418",
+  "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "base_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "original_raw": {
+    "bytes": 264883,
+    "sha256": "f7de0e1d432f68ddd6f58f66770e3d636b8d39616c42ab909d52c54440238424",
+    "members": 18,
+    "verified_manifest_rows": 17,
+    "verified_streams": 8,
+    "all_CRC_hashes_verified": true,
+    "fresh_GitHub_HTTPS_readback_byte_exact": true,
+    "remote_Git_blob": "35d4e7425288e5907fd6ec0490093e82a579792f"
+  },
+  "four_original_receipts": {
+    "prepare": {
+      "argv": [
+        "python",
+        "-B",
+        "scripts/production_release_guard.py",
+        "prepare",
+        "--actor",
+        "AMASI-AI-MANAGEMENT-20261226-root"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-28T03:19:04.180324+00:00",
+      "finished_utc": "2026-12-28T03:19:08.945795+00:00",
+      "stdout_sha256": "c82450ca4773fe32ed24889e6768ada1aae7b0d671de1832e7508429510cd090",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepublish": {
+      "argv": [
+        "python",
+        "-B",
+        "scripts/production_release_guard.py",
+        "prepublish"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-28T03:21:54.175432+00:00",
+      "finished_utc": "2026-12-28T03:21:59.705536+00:00",
+      "stdout_sha256": "06308baa67c7366f8374b06a9f2d40b2be2e7c3cb779de56c76277b15e19e6f7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify": {
+      "argv": [
+        "python",
+        "-B",
+        "scripts/production_release_guard.py",
+        "verify",
+        "--url",
+        "https://mezansalla.com"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-28T03:39:23.281080+00:00",
+      "finished_utc": "2026-12-28T03:55:06.819040+00:00",
+      "stdout_bytes": 44122,
+      "stderr_bytes": 0,
+      "stdout_sha256": "c59fa10c57bf29da990b942cd6b34c6681d809cf12e6b17cd18442bf2e3e1e7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status-after-verify": {
+      "argv": [
+        "python",
+        "-B",
+        "scripts/production_release_guard.py",
+        "status"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-28T03:55:06.819354+00:00",
+      "finished_utc": "2026-12-28T03:55:06.940758+00:00",
+      "stdout_bytes": 22,
+      "stderr_bytes": 0,
+      "stdout_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original_verify_invocations": 1,
+  "internal_consecutive_checks": 3,
+  "outer_automatic_retries": false,
+  "native_verified": true,
+  "post_verify_status": {
+    "active": false,
+    "receipt_finished_utc": "2026-12-28T03:55:06.940758+00:00",
+    "wrapper_capture_finished_utc": "2026-12-28T03:55:06.940904+00:00",
+    "historical_not_a_current_lease_read": true
+  },
+  "source_summaries": {
+    "backend_runtime_source": {
+      "file_count": 1759,
+      "manifest_sha256": "7cc831d9ed50c74697a2398c1a74b058bc23d37e9ed97c1d1beaf4e7520488d9",
+      "tree_sha256": "5f9d51d9c26f5f33445befa0394e9dc2455f51613be1e7b860cf18522b4611ba",
+      "projection_tree_oid": "b0128798d4201594ad22b4c3d962239d7059c794",
+      "is_summary_not_files_array": true
+    },
+    "release_control_source": {
+      "file_count": 372,
+      "manifest_sha256": "3935a6265a6a509937b6f93debb364091e72166393870902e1313624180713df",
+      "tree_sha256": "ba2e50d0578d7636ba275eadf5841cc9a6f4d4b7247ec01af537910f3e68e193",
+      "projection_tree_oid": "d4babec1db8e7e6cb3ce6818d2ab309b00669b3d",
+      "is_summary_not_files_array": true
+    }
+  },
+  "critical_hashes_count": 6,
+  "prepare_runtime_identity_and_critical_hashes_equal_intent": true,
+  "frontend": {
+    "artifact_tree_sha256": "29d16b332c49a6ca3930a24c4f5e444c50f18b56a09665dd90c1a92df8683ff9",
+    "retained_first_probe_checked_request_labels": 788,
+    "original_source_loops": 3,
+    "nominal_checks_from_same_frontend_contract": 2364,
+    "qualification": "Source guard lines1692/1740 runs the full frontend verifier once in each of three checks. Lines1774-1776 return only the first observation's checked_request list. Thus788*3 is source-supported nominal verification coverage, not2364 retained raw HTTP records or per-probe wire traces.",
+    "shell_cache": [
+      {
+        "path": "/index.html",
+        "cache_control": "no-cache, no-store, must-revalidate",
+        "etag": "\"a1a0c12587623fd62d73b3b0e064cf4e\"",
+        "age": null,
+        "cf_cache_status": null,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/",
+        "cache_control": "no-cache, no-store, must-revalidate",
+        "etag": "\"a1a0c12587623fd62d73b3b0e064cf4e\"",
+        "age": null,
+        "cf_cache_status": null,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/snapchat-accounts",
+        "cache_control": "no-cache, no-store, must-revalidate",
+        "etag": null,
+        "age": null,
+        "cf_cache_status": null,
+        "content_type": "text/html; charset=utf-8"
+      }
+    ],
+    "service_workers": [
+      {
+        "path": "/service-worker.js",
+        "state": "retirement_payload_present",
+        "cache_control": "no-cache, no-store, must-revalidate, max-age=0",
+        "etag": "\"28bfda7be2133fb6650e9bd67f2dffd1\"",
+        "age": null,
+        "cf_cache_status": null,
+        "content_type": "application/javascript; charset=utf-8"
+      },
+      {
+        "path": "/sw.js",
+        "state": "retirement_payload_present",
+        "cache_control": "no-cache, no-store, must-revalidate, max-age=0",
+        "etag": "\"28bfda7be2133fb6650e9bd67f2dffd1\"",
+        "age": null,
+        "cf_cache_status": null,
+        "content_type": "application/javascript; charset=utf-8"
+      }
+    ]
+  },
+  "clock": {
+    "prepared_at": "2026-12-28T03:19:07.495190+00:00",
+    "boots": [
+      "2026-12-28T03:34:38.858554+00:00",
+      "2026-12-28T03:34:40.395831+00:00"
+    ],
+    "all_timezone_aware": true,
+    "satisfy_original_window": true,
+    "contract": "Original guard lines1734-1739 accepts boot >= prepared_at-5min and <= verification-now+5min. Both boots are after prepare and before the verify command started; they need not be within five minutes after preparation.",
+    "per_probe_boot_sequence_not_retained": true
+  },
+  "UI": {
+    "provenance": "Root's recorded observation in original verify-started/capture artifacts; no independent UI access by this reviewer.",
+    "literal": "green Deployment finished",
+    "displayed_time_Riyadh": "06:35 AM",
+    "event": "420470be-ea20-54ff-af1d-d61dbf7d9c11",
+    "version": "d15c0e3",
+    "ordinal": 100,
+    "old_version": "ea8afe3",
+    "old_version_moved_to_ordinal": 99,
+    "qualification": "The literal older Deployment Succeeded wording was not observed and the ordinal did not increase. This report does not relabel the UI text or manufacture a higher ordinal; native verification is reviewed separately from that visible protocol qualification."
+  },
+  "limits": [
+    "No original guard, Code command, build, test, lease, retry or production endpoint was executed by this review. Fresh HTTPS readback here is the immutable GitHub artifact, not a new live production probe.",
+    "Original stdout contains verifier assertions/metadata; raw HTTP wire response bodies/transactions are not retained in this archive.",
+    "-B/PYTHONDONTWRITEBYTECODE are write controls; source-only/fresh-prefix imports are not established or claimed.",
+    "Successful native identity/frontend verification is not a ChatGPT tool-suite, financial-export, actual cost/fee/attribution or worker-activation acceptance.",
+    "Root reports the connector executive descriptor still lacked view and was being updated; no ChatGPT suite call had been run at handoff. This review makes no such call or descriptor-change claim.",
+    "This is qualified original-proof review, not an assertion that the UI reproduced the exact legacy Succeeded/ordinal gate or that all postpublish business acceptance is complete."
+  ],
+  "finding": "No material mismatch found in the original native verify/identity/source-summary/clock/receipt bytes. UI wording/ordinal and unexecuted tool acceptance remain explicit qualifications."
+}
