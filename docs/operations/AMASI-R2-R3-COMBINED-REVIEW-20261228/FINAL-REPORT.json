@@ -1,0 +1,74 @@
+{
+  "verdict": "QUALIFIED_SOURCE_COMPOSITION_AND_ORIGINAL_NATIVE_REVIEW_PASS_CURRENT_CI_PENDING",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "DraftPR": 2613,
+  "material_findings": [],
+  "early_static_checkpoint": "71f17329d14dcf195415c39bbbf797b53237680d",
+  "early_static_report_retained_without_rewriting": true,
+  "source_scope": {
+    "changed_paths": 5,
+    "literal_component_blobs_modes": true,
+    "unchanged_other_records": 7688,
+    "intent_delta_or_history_after_D": false,
+    "old_R2_test_definitions_unchanged": 41,
+    "old_R3_test_definitions_unchanged": 33
+  },
+  "interaction_review": [
+    "R2 keeps unresolved attribution out of final campaign P&L/complete/efficiency/scale claims while preserving known facts and true established zero-order controls. Original duplicate-order handling and top-level gates remain.",
+    "Full decision reads receive the stricter campaign rows. Narrow financial_and_team still omits campaign/detail composition; unchanged canonical financial spend/integration reads remain. No authority conversion or new cross-module path was introduced.",
+    "R3 final dispatch uses dynamic now=None through I/O and rechecks permit/owner/grant/day/freshness after load/accounts/CAS. Witness fields must exist with nonnegative native integer values and a shaped digest; no unknown-as-zero default.",
+    "An acknowledged CAS which returns after expiry remains claimed/reserved without returned dispatch permission or automatic refund. Conservative liveness cost is explicit; no provider rollback/retraction guarantee.",
+    "The executive change is one descriptor string. Runtime/schema/full/narrow logic, fixed financial windows, security and public tool argument gates are unchanged."
+  ],
+  "native_input_review": {
+    "original_run_count": 1,
+    "passed_unique": 237,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "groups": {
+      "marketing": 58,
+      "authority": 84,
+      "native_hooks": 18,
+      "owner_routes": 31,
+      "executive": 45,
+      "descriptor": 1
+    },
+    "subsets_already_within_237": {
+      "R2_new": 17,
+      "clock_new": 24,
+      "witness_new": 13,
+      "joint_new": 21
+    },
+    "observed_source_module_file_bindings_checked_against_Git": 439,
+    "source_before_after_literal_clean": true,
+    "packet_bytes": 789606,
+    "packet_members": 86,
+    "manifest_hash_rows": 85,
+    "all_CRC_hashes_pass": true,
+    "raw_sha256": "ff219ddaaa60468af91772cfbc191c0d822221558f0ccc892b81a864d7607c20",
+    "original_native_report_sha256": "2cdd30e310af11046bf2746096a13d08e70b5e43408438e0a2194056a7dcb22c",
+    "original_native_manifest_sha256": "246bf2d30599b460ada6fb6c70fbad4cbd312287565d4b768ab820871db7267a",
+    "original_native_docs_commit": "5bb408ee70324fda2caa37d71c3f5a41fa41dec7",
+    "two_remote_original_metadata_files_byte_matched": true,
+    "raw_original_ZIP_verified_on_D_no_duplicate_acquisition": true
+  },
+  "evidence_limits": [
+    "Windows Python3.13.15 and local Mongo8.0.12 UUID fixtures; this is not original Linux/GitHub CI. Original fixtures declare synthetic installed fences/permits/budgets and provider HTTP doubles.",
+    "Read-only source review and original packet inspection only: reviewer ran no product tests, builds, loaders, database/client/provider/model/MCP/Code/UI operations.",
+    "START-OBSERVED is observed OS/file metadata during execution, not an emitted independent pre-exec UTC marker. Local monotonic test duration is not production performance.",
+    "Module-file/Git hash bindings are verified; no blanket source-only import/fresh-pycache-prefix claim is made.",
+    "Activation/reservation clock admission remains unchanged. The real collector still withholds BudgetEvidence for missing native commitments/lag. This batch does not activate authority, prove all-provider hard-cap/monetary units, or continuous worker liveness.",
+    "Prior D465 seven-transport results remain frozen: other-tool rejection FAIL_UNLOCALIZED, default/full parity INCONCLUSIVE under source drift, and stale descriptor exposure not fulfilled. A description change does not repair these by itself.",
+    "Original automatic CI for this exact new source is a separate pending gate. No previous component or D465 CI is relabelled as 1406 CI; no current CI verdict is made here."
+  ],
+  "release_authority": {
+    "source_A_or_B_created_by_reviewer": false,
+    "new_intent_or_lease": false,
+    "merge_or_publication_accepted": false,
+    "Production_changed_by_reviewer": false
+  },
+  "next_safe_action": "Review original attempt1 CI of Draft2613 at exact source1406 when frozen, preserve any failure, and reconcile then-current Production before any future A/B source acceptance. Root remains sole operator."
+}

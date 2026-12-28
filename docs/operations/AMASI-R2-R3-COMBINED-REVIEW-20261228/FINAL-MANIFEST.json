@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "path": "SOURCE-PROOF.json",
+      "bytes": 5476,
+      "sha256": "d99f51eaf2aee22a3006a18a61740663743cb8491d1330ae791ac30599df3575"
+    },
+    {
+      "path": "STATIC-REPORT.json",
+      "bytes": 5490,
+      "sha256": "57bdca51b8901cfcccf31aed870b3e93d79d6c9394b10d4c6ce11705d74e8726"
+    },
+    {
+      "path": "STATIC-MANIFEST.json",
+      "bytes": 431,
+      "sha256": "811a141790d4ab15a49fa29cd1d4d671878fff8a84435d0f12c5312863dbaa98"
+    },
+    {
+      "path": "NATIVE-EVIDENCE-REVIEW.json",
+      "bytes": 4098,
+      "sha256": "9c908587321c02b8e656a4b27372f547206857f3a0bcd5dc9c1758e776920176"
+    },
+    {
+      "path": "FINAL-REPORT.json",
+      "bytes": 4851,
+      "sha256": "3807a40b7b9267115555254ec963f2ab41123f44c67fc24a5b5663234a445e23"
+    }
+  ],
+  "current_source_CI_not_yet_reviewed": true,
+  "original_source_or_test_copies_not_published": true
+}

@@ -1,0 +1,77 @@
+{
+  "verdict": "QUALIFIED_ORIGINAL_NATIVE_INTEGRATION_EVIDENCE_PASS_NOT_CI_OR_RELEASE_ACCEPTANCE",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "original_packet": {
+    "bytes": 789606,
+    "sha256": "ff219ddaaa60468af91772cfbc191c0d822221558f0ccc892b81a864d7607c20",
+    "members": 86,
+    "verified_manifest_hash_rows": 85,
+    "all_CRC_hashes_match": true,
+    "report_sha256": "2cdd30e310af11046bf2746096a13d08e70b5e43408438e0a2194056a7dcb22c",
+    "manifest_sha256": "246bf2d30599b460ada6fb6c70fbad4cbd312287565d4b768ab820871db7267a"
+  },
+  "result": {
+    "original_exit": 0,
+    "unique_testcases": 237,
+    "passed": 237,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "groups": {
+      "test_mezan_mcp_ads_decision_marketing": 58,
+      "test_mezan_mcp_ai_ads_authority": 84,
+      "test_mezan_ai_ads_native_hooks": 18,
+      "test_ai_management_routes": 31,
+      "test_mezan_mcp_ai_executive": 45,
+      "test_mezan_mcp_ads_decision": 1
+    },
+    "subsets_not_added_to_total": {
+      "R2_new": 17,
+      "clock_new": 24,
+      "witness_new": 13,
+      "joint_new": 21
+    },
+    "all_collected_XML_and_711_stage_reports_agree": true
+  },
+  "source_binding": {
+    "before_after_literal_same_and_clean": true,
+    "five_changed_module_test_LF_hashes_match_immutable_Git": true,
+    "observed_module_file_bindings_independently_hash_checked": 439,
+    "unique_Git_paths": 439,
+    "all_five_target_paths_observed": true,
+    "module_file_bindings_are_not_a_global_fresh_pycache_prefix_proof": true
+  },
+  "environment": {
+    "OS": "Windows AMD64",
+    "Python": "3.13.15",
+    "Mongo": "8.0.12 owned loopback replica set",
+    "original_UUID_fixtures": true,
+    "command_style": "five full modules plus one explicit original scope test; --noconftest --import-mode=importlib; original fixture bodies unchanged",
+    "no_test_filter_or_reviewer_rerun": true,
+    "dotenv_external_DNS_external_socket_attempts": 0,
+    "provider_HTTP_doubles_and_synthetic_authority_installed_fences": true
+  },
+  "timestamp_and_performance_qualification": "The START artifact contains original OS/file timestamps observed during execution, not an independently emitted pre-exec UTC marker. Original monotonic wall time is a local test duration, not production PERF or provider timing.",
+  "preserved_first_qualifications": "Initial instruction CRLF-vs-LF bootstrap refusal and corrected docs ledger pointer were preserved in the original packet; no source/guard/assertion/limit modification was used to turn the native outcome green.",
+  "no_claims": [
+    "No Linux or GitHub CI acceptance.",
+    "No live owner activation, all-provider monetary commitment/lag proof, hard-cap guarantee, continuous worker operation, production merge or publication acceptance.",
+    "Reviewer executed no tests/builds/DB/provider/Code/MCP calls."
+  ],
+  "native_original_references": {
+    "COMMAND.json": "d618f16429659bad126fb2d4f385b4100e19b2f88cb1725248d145ef9758d8d2",
+    "START-OBSERVED.json": "02a36dd9d9d615cedf4ce3fc2d0c7ef1e319ce9d9bcd7ff15e0a1ea59fadaef3",
+    "RESULT.json": "aca5ca6284b6d4de9453ce98539d7b017b8f60ff9b426f95114764fd669288f0",
+    "junit.xml": "81f1fe07a74c396a7efbb0559d72cdd596ce8343af2aae2446901f92338d9c29",
+    "stdout.log": "16309ea2934da97182ebc246670b225b3201f0f71dfff4c0dd826735d84a4060",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AUDIT.json": "f4a65e42417238eb7a2985e0da84a513bcca2ff71de41762216bc97284ca9164",
+    "COLLECTED.json": "c262805472a1ed2bc0946fe98edcfbe504398dbe4bd8674bf2ac1e10a9849d79",
+    "REPORTS.json": "d58d1a9321eda937e4be8ad88edd58bc371e0688302862bdcdf23206f6ce7e0d",
+    "SOURCE-BEFORE.json": "c5ff97c8375b9dc2b54d72c4440b8c43a331b56b9b227112d195779774cda1a5",
+    "SOURCE-AFTER.json": "c5ff97c8375b9dc2b54d72c4440b8c43a331b56b9b227112d195779774cda1a5"
+  },
+  "source_review_material_findings": []
+}
