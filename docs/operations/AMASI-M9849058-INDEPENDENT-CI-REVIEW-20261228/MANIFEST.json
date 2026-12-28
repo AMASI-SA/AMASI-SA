@@ -1,0 +1,71 @@
+{
+  "scope": "Sanitized independent current M review only; no original raw CI archive uploaded by reviewer",
+  "payload_rows": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8690,
+      "sha256": "3c711b98701d112d31011fa814f837f86b9c0392ffeee902e4f3c6cfb67c6c18"
+    },
+    {
+      "path": "DERIVATION.json",
+      "bytes": 3858,
+      "sha256": "99436212029208553ca5d585787b11c2d60c329f34506c0f8a4fe6bb1970c2de"
+    },
+    {
+      "path": "SUPPLEMENTAL-CONTROLS.json",
+      "bytes": 1615,
+      "sha256": "256b4e44c001cf224450da1586f912afb6611552c84021ef8b1e7aabdc09f267"
+    },
+    {
+      "path": "SUPPLEMENTAL-IDENTITY.json",
+      "bytes": 755,
+      "sha256": "48bbd8477cc4d7f018a4ab5eaf7927ef833633dd961e17b47a535caec4c9ccb0"
+    },
+    {
+      "path": "READER-QUALIFICATIONS.json",
+      "bytes": 2065,
+      "sha256": "6aace5baa9365736b94ced3c9aab6f3774b288304aa3213af44dc97d50d019b3"
+    },
+    {
+      "path": "audit_M_current.py",
+      "bytes": 12373,
+      "sha256": "a51b9696e2ce1a741c1d4ea0f266d60b1415a20bbe141c803c5ddfa257aad134"
+    },
+    {
+      "path": "supplemental_M_controls.py",
+      "bytes": 4645,
+      "sha256": "760793a0a0161d4ef3f88072faa1a002e30354ba0a6d44d18b8d1aa7b06fe0bb"
+    },
+    {
+      "path": "audit_M_current_01.py",
+      "bytes": 12354,
+      "sha256": "aa5d75832b044e9c38f4e40e222afaf0bf6b6d27bc18c8c3596848ae1c13c991"
+    },
+    {
+      "path": "audit_M_current_02.py",
+      "bytes": 12344,
+      "sha256": "080e68637ea473cb4180f527879cf38c9aadaa96b7f84e97dcb2d818d037a6d7"
+    },
+    {
+      "path": "supplemental_M_controls_01.py",
+      "bytes": 4286,
+      "sha256": "144109087442995a19df114d85bbb5a9869e4dc1bdb656be8f5f06d371e2aa15"
+    },
+    {
+      "path": "READER-01.stderr",
+      "bytes": 425,
+      "sha256": "43845292a17ea282e80afe3ad0a10bf06473abb5487b884647a50e67c85ed62b"
+    },
+    {
+      "path": "READER-02.stderr",
+      "bytes": 701,
+      "sha256": "c2f41a845b6b5615684d88c5dfdc43a79c2cdf838878335610b19757e865dab6"
+    },
+    {
+      "path": "SUPPLEMENTAL-01.stderr",
+      "bytes": 450,
+      "sha256": "db585ce61ef67154c0c72bba29302378e6c0672740a34c683968849b3c9982fa"
+    }
+  ],
+  "rows": 13
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "Reviewer data-reader corrections only; no subject tests, imports, builds or original evidence changed",
+  "captured_reader_attempts": [
+    {
+      "name": "READER-01",
+      "exit": 1,
+      "cause": "Reader assumed normal REST commit wrapper commit.tree; original Git data endpoint has top-level tree. Corrected to the actual schema."
+    },
+    {
+      "name": "READER-02",
+      "exit": 1,
+      "cause": "Reader assumed contiguous cat <<. Original manual marker uses cat >> \"$GITHUB_STEP_SUMMARY\" <<EOF; exact original block is rebound to workflow."
+    },
+    {
+      "name": "READER-03",
+      "exit": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "SUPPLEMENTAL-01",
+      "exit": 1,
+      "cause": "Reader assumed frontend_build.files array. Original frontend_build is a summary with build_meta byte/hash reference; full generated files are in build-meta.files. Corrected using actual summary reference."
+    },
+    {
+      "name": "SUPPLEMENTAL-02",
+      "exit": 0,
+      "stderr_bytes": 0
+    }
+  ],
+  "first_versions_and_stderr_preserved_on_D": [
+    {
+      "path": "audit_M_current_01.py",
+      "bytes": 12354,
+      "sha256": "aa5d75832b044e9c38f4e40e222afaf0bf6b6d27bc18c8c3596848ae1c13c991"
+    },
+    {
+      "path": "audit_M_current_02.py",
+      "bytes": 12344,
+      "sha256": "080e68637ea473cb4180f527879cf38c9aadaa96b7f84e97dcb2d818d037a6d7"
+    },
+    {
+      "path": "READER-01.stderr",
+      "bytes": 425,
+      "sha256": "43845292a17ea282e80afe3ad0a10bf06473abb5487b884647a50e67c85ed62b"
+    },
+    {
+      "path": "READER-02.stderr",
+      "bytes": 701,
+      "sha256": "c2f41a845b6b5615684d88c5dfdc43a79c2cdf838878335610b19757e865dab6"
+    },
+    {
+      "path": "supplemental_M_controls_01.py",
+      "bytes": 4286,
+      "sha256": "144109087442995a19df114d85bbb5a9869e4dc1bdb656be8f5f06d371e2aa15"
+    },
+    {
+      "path": "SUPPLEMENTAL-01.stderr",
+      "bytes": 450,
+      "sha256": "db585ce61ef67154c0c72bba29302378e6c0672740a34c683968849b3c9982fa"
+    }
+  ],
+  "no_original_result_reclassified": true
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "Supplemental original current-M metadata and package control data checks only",
+  "registry_entries": 35,
+  "all_registry_original_exits_zero_and_saved_payload_hashes_exact": true,
+  "terminal_snapshot_calls": 8,
+  "all_terminal_snapshot_calls_zero": true,
+  "hosts": [
+    {
+      "host_node": "20.20.2",
+      "job_id": 161984525912,
+      "anchors": {
+        "loader": [
+          3520
+        ],
+        "full_git": [
+          3521
+        ],
+        "Gitless": [
+          3733
+        ],
+        "verify_packages": [
+          8494
+        ],
+        "HTTP_assertion": [
+          12488
+        ]
+      },
+      "runtime_identity_full_exact_intent": true,
+      "full_source_vectors_Git_mode_blob_bound": true,
+      "all392_build_metadata_file_bytes_hashes": true,
+      "public_files": 390,
+      "two_pass_proof_original_metadata_bytes_hashes": true,
+      "source_body_rehash_claim": false
+    },
+    {
+      "host_node": "24.19.0",
+      "job_id": 161984525920,
+      "anchors": {
+        "loader": [
+          3520
+        ],
+        "full_git": [
+          3521
+        ],
+        "Gitless": [
+          3735
+        ],
+        "verify_packages": [
+          8496
+        ],
+        "HTTP_assertion": [
+          12490
+        ]
+      },
+      "runtime_identity_full_exact_intent": true,
+      "full_source_vectors_Git_mode_blob_bound": true,
+      "all392_build_metadata_file_bytes_hashes": true,
+      "public_files": 390,
+      "two_pass_proof_original_metadata_bytes_hashes": true,
+      "source_body_rehash_claim": false
+    }
+  ],
+  "no_source_or_SDK_import_or_execution": true
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\CodexTaskEvidence\AMASI\M984905_CI_REVIEW_20261228\shared_memory\audit_M_current.py", line 29, in <module>
+    mc=jj(snap+'M-COMMIT.json');assert mc['sha']==M and [x['sha'] for x in mc['parents']]==[EC,B] and mc['commit']['tree']['sha']==T
+                                                                                                      ~~^^^^^^^^^^
+KeyError: 'commit'

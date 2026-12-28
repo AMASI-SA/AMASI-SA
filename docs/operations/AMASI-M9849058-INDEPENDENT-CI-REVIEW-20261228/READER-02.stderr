@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\CodexTaskEvidence\AMASI\M984905_CI_REVIEW_20261228\shared_memory\audit_M_current.py", line 97, in <module>
+    workflow=raw('HOST-01/current-M-source/.github/workflows/mezan-production-release.yml').decode();block=raw('MANUAL-JOB-01/EXACT-RELEASE-HANDOFF-BLOCK.txt').decode();assert 'cat <<' in block and 'GITHUB_STEP_SUMMARY' in block and 'release-handoff:' in workflow
+                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

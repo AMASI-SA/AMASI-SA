@@ -1,0 +1,22 @@
+[
+  {
+    "host": "20.20.2",
+    "runtime_identity_exact_intent": true,
+    "runtime_frontend_build_exact_intent": true,
+    "runtime_frontend_reproducibility_exact_intent": true,
+    "metadata_source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "metadata_files": 392,
+    "public_files": 390,
+    "proof_source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+  },
+  {
+    "host": "24.19.0",
+    "runtime_identity_exact_intent": true,
+    "runtime_frontend_build_exact_intent": true,
+    "runtime_frontend_reproducibility_exact_intent": true,
+    "metadata_source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "metadata_files": 392,
+    "public_files": 390,
+    "proof_source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+  }
+]

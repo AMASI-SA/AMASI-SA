@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T20:09:48.260314+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_M_ORIGINAL_CI_HOST_STRUCTURE_CUSTODY",
+  "material_findings": [],
+  "subject": {
+    "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+    "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05"
+  },
+  "reviewer_independence": {
+    "prior_R4_source_author": true,
+    "release_helper_author": false,
+    "scope": "Independent current original execution-data/custody/structure comparison, not independent semantic approval of previously authored R4 or helpers."
+  },
+  "immutable_inputs": {
+    "collector_final_report": {
+      "path": "FINAL-REPORT.json",
+      "bytes": 6067,
+      "sha256": "f75523286deff8301b688bc1ff50642cd09e3660f4a90fb46aa52c0896d991f7"
+    },
+    "collector_final_manifest": {
+      "path": "FINAL-MANIFEST.json",
+      "bytes": 67537,
+      "sha256": "753df774c359c3f3ae710bb249dbd94aa7fb6700848f4207eda90e60160efd9b"
+    },
+    "raw": {
+      "path": "M9849058-CI-01.zip",
+      "bytes": 23988625,
+      "sha256": "1a0495c9877b664c0dd3c8962d6823c1c835c37a0c401e95b1f4497a4950c143",
+      "members": 368,
+      "hash_rows": 367,
+      "all_CRC_hashes_and_local_copies_exact": true
+    },
+    "Host_report": {
+      "path": "REPORT.json",
+      "bytes": 19796,
+      "sha256": "0c097db18c38dae89915e585d5bce5890fc97a44c81a2ddbbea0a3cd7f2766f2"
+    },
+    "structure_report": {
+      "path": "REPORT.json",
+      "bytes": 2002,
+      "sha256": "40918555c46b3aaeabc5316cf28398dfc8493cb9a4363ebc452b30545c198e31"
+    },
+    "upstream_small_metadata_reported_commit": "f0e038eae69607c9fb504a8fbfcf868fc968b23d"
+  },
+  "current_original_CI": {
+    "event": "push",
+    "workflow_count": 3,
+    "all_success": true,
+    "all_attempt1": true,
+    "workflows": [
+      {
+        "run": 52370128074,
+        "name": "Security Gate"
+      },
+      {
+        "run": 52370128105,
+        "name": "Mezan Release Readiness"
+      },
+      {
+        "run": 52370128327,
+        "name": "CodeQL"
+      }
+    ],
+    "jobs": {
+      "success": 11
+    },
+    "checks": {
+      "success": 11
+    },
+    "required_contexts": {
+      "count": 4,
+      "app_id": 15368,
+      "all_success": true
+    },
+    "actual_literal_M_checkout_joblogs": 10,
+    "automatic_handoff_marker_without_checkout": 1,
+    "marker_job": 161986422199,
+    "marker_is_not_environment_approval_or_deployment": true,
+    "direct_joblogs_equal_original_runZIP_members": 11,
+    "runZIPs": 3,
+    "artifactZIPs": 4,
+    "current_API_head_size_digest_unexpired_all_bound": true,
+    "current_original_GET_registry_entries": 35,
+    "original_acquisition_failures": 0
+  },
+  "test_and_annotation_qualifications": {
+    "XML_files": 0,
+    "no_per_case_XML_or_fresh_A4_R4_ID_inventory_claim": true,
+    "no_B_20954_or_prior_native_results_transferred": true,
+    "original_quiet_contexts": [
+      "Frontend: 517 suites, 6021 tests",
+      "Security: 88 passed + 1 deselected; 26 unittest; 83 passed; 216 passed + 29 subtests; 57 passed + 104 skipped",
+      "Backend preflight: whole-module Ran 163 tests"
+    ],
+    "observations_not_additive_unique_case_totals": true,
+    "no_global_zero_skip_or_zero_warning_claim": true,
+    "annotations": {
+      "warning": 12,
+      "notice": 1
+    },
+    "current_warning_scope": "Original Node/Action and CodeQL deprecation warnings; manual notice is informational. No old B CodeQL state transition imported.",
+    "all_original_diagnostic_lines_retained": "Pre-generation missing-identity diagnostic text remains in original Host logs; successful step conclusions do not assert every log line or nested diagnostic is error-free."
+  },
+  "structure": {
+    "whole_leaf_records": 7709,
+    "A_and_B_raw_tree_records_independently_Merkle_reconstructed": true,
+    "actual_provider_M_tree_equals_B_tree": true,
+    "actual_M_ordered_parents": [
+      "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+    ],
+    "A_B_raw_commit_Git_OIDs_and_parent_lineage_verified": true,
+    "A_ancestor_M": true,
+    "A_to_M_original_compare_only_intent": true,
+    "nonintent_A_records_preserved": 7708,
+    "intent": {
+      "bytes": 1795097,
+      "sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+      "git_blob": "7a42def92284b1841afe2c130a275b327a99111a"
+    }
+  },
+  "current_M_Hosts": {
+    "actual_hosts": [
+      {
+        "host_node": "20.20.2",
+        "job": 161984525912,
+        "actual_M": true,
+        "generated_artifact": 18080104026,
+        "evidence_artifact": 18081945989,
+        "tar402_regular396_rederived": true,
+        "frontend1900_backend1765_rederived": true,
+        "HTTP_step14_inline_assertions_success_no_raw_bodies_or_counts": true
+      },
+      {
+        "host_node": "24.19.0",
+        "job": 161984525920,
+        "actual_M": true,
+        "generated_artifact": 18080103974,
+        "evidence_artifact": 18081326983,
+        "tar402_regular396_rederived": true,
+        "frontend1900_backend1765_rederived": true,
+        "HTTP_step14_inline_assertions_success_no_raw_bodies_or_counts": true
+      }
+    ],
+    "each_TAR_members": 402,
+    "each_regular_records": 396,
+    "regular_split": {
+      "generated": 395,
+      "tracked_intent": 1,
+      "frontend_build_regular": 393
+    },
+    "full_path_type_mode_size_bytes_hash_maps_equal_between_both_current_M_Hosts": true,
+    "package_counts": {
+      "frontend": 1900,
+      "backend": 1765
+    },
+    "frontend_digest": "c75a812329f5a7cb8c752d789c5657554c9c6c9ff77a2ab73d0cb66039eb5ef9",
+    "backend_digest": "6faa07ba876570a48163acaac0d30e7d1301492f7ad99eecb60539b36443d39b",
+    "full_package_vectors_and_proofs_equal": true,
+    "backend_runtime_identity_exact_full_tracked_intent": true,
+    "generated_build_metadata_files": 392,
+    "public_files": 390,
+    "all392_metadata_file_bytes_hashes_and_two_clean_pass_references_checked": true,
+    "full_source_vectors_Git_mode_blob_bound": true,
+    "current_M_loader_and_full_Git_validation_before_clean_clone_and_Gitless_execution": "Original current Host commands load_release_intent/verify_release_intent_git, then absent-generated checks, owned Git removal, adapter, frontend/proof/package verification and step14 assertions; steps all SUCCESS. See supplemental exact original line anchors.",
+    "environment": "Actual Linux x86_64 / outer Node20.20.2 or24.19.0 / Yarn1.22.22 / Python3.11.18; governed toolchain Node22.23.2, distinct from Emergent native aarch64.",
+    "HTTP": "Current M Host original inline assertions only; no separately retained raw HTTP bodies or actual request-count claim."
+  },
+  "source_body_and_provenance_qualification": "Three immutable protocol/workflow/adapter code bodies are rebound to exact current M tree/Git blobs (CRLF normalization explicit). Full intent source vectors are mode/blob bound to complete A/B trees; this is not a fresh rehash of every source body inside a deployed package. Existing byte-identical code cache is permitted input, not old Host/generated/execution evidence.",
+  "legacy_label_qualification": "PAYLOADS current_B_successful_GETs_reused_from_own_registry is a retained template field. All actual current run/job/artifact API heads, IDs, sizes/digests and logs bind M; same-current-M capture reuse is not prior B result adoption.",
+  "raw_availability_at_collector_and_peer_freeze": {
+    "full_original_raw_locally_verified_on_D": true,
+    "full_raw_remote_verified_at_collector_freeze": false,
+    "full_raw_mirror_independently_verified_by_this_review": false,
+    "note": "Separate upstream mirror was reported in progress; this review does not silently upgrade the historical D-only state. Own sanitized review remote custody is separate."
+  },
+  "actions_and_exclusions": {
+    "data_only_existing_files": true,
+    "new_Actions_GET_test_source_SDK_import_build_native_Code_HTTP_guard_lease_or_production_business_action": false,
+    "Root_docs_or_source_worktree_modified": false,
+    "not_acceptance_of_Root_app_build_deployment_live_business_or_postpublish_verify": true,
+    "not_new_owner_approval_or_activation_authority": true
+  },
+  "reader_corrections": "READER-QUALIFICATIONS.json preserves schema/heredoc reader failures and exact source versions; original execution evidence unchanged.",
+  "support": [
+    "DERIVATION.json",
+    "SUPPLEMENTAL-CONTROLS.json",
+    "SUPPLEMENTAL-IDENTITY.json",
+    "READER-QUALIFICATIONS.json"
+  ]
+}

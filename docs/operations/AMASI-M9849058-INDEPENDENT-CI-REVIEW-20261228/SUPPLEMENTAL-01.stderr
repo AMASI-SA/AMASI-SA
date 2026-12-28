@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\CodexTaskEvidence\AMASI\M984905_CI_REVIEW_20261228\shared_memory\supplemental_M_controls.py", line 29, in <module>
+    assert meta['artifact_tree_sha256']==i['frontend_build']['artifact_tree_sha256'] and meta['files']==i['frontend_build']['files']
+                                                                                                        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'files'

@@ -1,0 +1,106 @@
+{
+  "scope": "Current M original CI/Host/structure pure data review",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "A": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "raw_bytes": 23988625,
+  "raw_sha256": "1a0495c9877b664c0dd3c8962d6823c1c835c37a0c401e95b1f4497a4950c143",
+  "members": 368,
+  "hash_rows": 367,
+  "all_hashes_CRC": true,
+  "push_workflows3_success_attempt1": true,
+  "jobs11_checks11_success_required4_App15368": true,
+  "literal_M_checkout_logs": 10,
+  "automatic_manual_handoff_marker_no_checkout": 1,
+  "manual_marker_not_deploy_or_environment_approval": true,
+  "all11_direct_joblogs_equal_original_current_runZIP_members": true,
+  "runZIPs": 3,
+  "artifactZIPs": 4,
+  "XML_files": 0,
+  "XML_no_tests_inferred": true,
+  "quiet_summaries_original": [
+    {
+      "job": 161983849725,
+      "line": 5197,
+      "text": "2026-12-28T19:39:51.5401691Z Test Suites: 517 passed, 517 total"
+    },
+    {
+      "job": 161983849725,
+      "line": 5198,
+      "text": "2026-12-28T19:39:51.5402124Z Tests:       6021 passed, 6021 total"
+    },
+    {
+      "job": 161983850311,
+      "line": 885,
+      "text": "2026-12-28T19:37:30.6569524Z 88 passed, 1 deselected, 6 warnings in 8.13s"
+    },
+    {
+      "job": 161983850311,
+      "line": 925,
+      "text": "2026-12-28T19:37:33.5370052Z Ran 26 tests in 2.391s"
+    },
+    {
+      "job": 161983850311,
+      "line": 962,
+      "text": "2026-12-28T19:37:38.2106410Z 83 passed, 1 warning in 3.83s"
+    },
+    {
+      "job": 161983850311,
+      "line": 993,
+      "text": "2026-12-28T19:37:56.3498405Z 216 passed, 214 warnings, 29 subtests passed in 17.23s"
+    },
+    {
+      "job": 161983850311,
+      "line": 1017,
+      "text": "2026-12-28T19:37:59.3538946Z 57 passed, 104 skipped in 2.09s"
+    },
+    {
+      "job": 161983850522,
+      "line": 180,
+      "text": "2026-12-28T19:36:34.1352229Z Ran 163 tests in 3.616s"
+    }
+  ],
+  "annotations": {
+    "warning": 12,
+    "notice": 1
+  },
+  "source_M_tree7709_equals_B_by_full_B_tree_reconstruction_and_provider_M_metadata": true,
+  "A_tree_independently_reconstructed": true,
+  "A_ancestor_M_via_canonical_B_and_EC_B_M_parents": true,
+  "nonintent_A_records_preserved": 7708,
+  "A_to_M_only_intent_actual_compare": true,
+  "current_M_hosts": [
+    {
+      "host_node": "20.20.2",
+      "job": 161984525912,
+      "actual_M": true,
+      "generated_artifact": 18080104026,
+      "evidence_artifact": 18081945989,
+      "tar402_regular396_rederived": true,
+      "frontend1900_backend1765_rederived": true,
+      "HTTP_step14_inline_assertions_success_no_raw_bodies_or_counts": true
+    },
+    {
+      "host_node": "24.19.0",
+      "job": 161984525920,
+      "actual_M": true,
+      "generated_artifact": 18080103974,
+      "evidence_artifact": 18081326983,
+      "tar402_regular396_rederived": true,
+      "frontend1900_backend1765_rederived": true,
+      "HTTP_step14_inline_assertions_success_no_raw_bodies_or_counts": true
+    }
+  ],
+  "both_current_M_host_maps_packages_equal": true,
+  "frontend_package_digest": "c75a812329f5a7cb8c752d789c5657554c9c6c9ff77a2ab73d0cb66039eb5ef9",
+  "backend_package_digest": "6faa07ba876570a48163acaac0d30e7d1301492f7ad99eecb60539b36443d39b",
+  "immutable_source_code_cache_current_M_blob_binding_only_no_old_execution_or_generated_assets": true,
+  "legacy_current_B_reused_label_in_payload_is_not_B_asset_adoption": true,
+  "original_acquisition_errors": 0,
+  "raw_remote_at_collector_freeze": false,
+  "no_actions_GET_source_import_test_SDK_Code_build_HTTP_guard_or_lease_by_reviewer": true,
+  "prior_R4_author_not_helper_author_no_semantic_selfapproval": true
+}
