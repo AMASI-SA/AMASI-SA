@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_B8CC3_HOST_PEER_CLOSED_BCI_TERMINAL_CUSTODY_PENDING_NATIVE_NOT_RUN",
-  "recorded_utc": "2026-12-28T17:29:09.299683+00:00",
+  "state": "CURRENT_B8CC3_CI_HOST_STATIC_INPUT_GATES_CLOSED_CODE_CONNECTED_NATIVE_NOT_RUN",
+  "recorded_utc": "2026-12-28T17:55:55.771516+00:00",
   "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
   "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -69,14 +69,14 @@
     "remote_commit_connector_sha256": "5252dab9402144e7cefeb71ae8e52b464b0128d936fdfd403f749d5bbdccf4d7",
     "root_PR_connector_corroborated_exact_B_base_EC": true
   },
-  "BCI_Host_current": "CURRENT_HOST_CLOSED_BCI_TERMINAL_REPORTED_CUSTODY_AND_PEER_PENDING",
+  "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
   "actual_Code_rehearsal": "NOT_RUN",
-  "current_App_guard_state": "NOT_OBSERVED",
-  "manual_browser_takeover": "PENDING_NO_CUA_UNTIL_EXPLICIT_USER_HANDBACK",
+  "current_App_guard_state": "ORIGINAL_STATUS_UI_OBSERVED_ACTIVE_FALSE; temporal read only, frozen bootstrap must recheck",
+  "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
   "new_lease_publish_activation_business_write": false,
   "owner_publication_authorization": "NOT_REQUESTED",
   "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-  "next_safe_action": "Complete originalcurrentB CI custody and independentreview; currentHost20/24 closed with exact currentmaps. Review currentCode input bytes; clone-only native rehearsal only after explicituserhandback, actualoriginal inactiveguard, freshMainEC/branch/clean/supportedhost checks. H09full21 implementation/staticreview only until newRootstartdecision. Separate exactversion owner publication authorization remains absent; no oldpair/result transfer.",
+  "next_safe_action": "Execute reviewed currentB8cc3 clone-only native Code rehearsal ONCE with pinned302874/970853 bootstrap/capture after their own fresh originalinactiveguard/MainEC/clean/environment checks; preserve first failure and original streams, compare fullcurrent generated+intent maps to both currentHosts. No /app source/env mutation or lease. H09-02 has independent material static stage-allowlist blocker, new narrow successor preparation/review only, no R1native. Later separate exactversion owner publish authorization.",
   "current_Host_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
     "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -131,7 +131,7 @@
     "not_a_global_zero_skip_claim": true
   },
   "native_Code_input_preparation": {
-    "state": "CURRENT_PINNED_INPUTS_WIP_STATIC_REVIEW_PENDING_NOT_RUN",
+    "state": "CURRENT_A23_B8CC3_STATIC_INPUT_REVIEW_CLOSED_NOT_NATIVE_ACCEPTANCE",
     "directory": "NATIVE-INPUTS",
     "pins": {
       "BOOTSTRAP.py": "3028742c0904049fc5575d8b51dec77e7d18a298a871f68910c4ba1a48267f1e",
@@ -142,8 +142,75 @@
     },
     "full_normalized_bytes_and_AST_equal_prior_reviewed_controls": true,
     "historical7mockfixtures_not_rerun_or_native_acceptance": true,
-    "current_static_peer": "PENDING",
+    "current_static_peer": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4 @7d94a35aa933e691341efa301490a3cca3e9da81",
     "Code_guard_helper_source_or_business_executions": 0,
-    "all_plan_preconditions_still_required": true
+    "all_plan_preconditions_still_required": true,
+    "current_review_addendum": "NATIVE-INPUTS/CURRENT-REVIEW-ADDENDUM.json"
+  },
+  "current_BCI_acceptance": {
+    "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_CI_PEER_CLOSED",
+    "report_sha256": "67c7cc29019d6ba59737653d2b9d4be009bc2908ad7a601e92009068f81d2e8b",
+    "original_metadata_remote": "7d94a35aa933e691341efa301490a3cca3e9da81",
+    "independent_peer_closure": "5390a6524f382b58f259cce24a4a757fd8b750a9",
+    "peer_report_path": "docs/operations/AMASI-B8CC3-CURRENT-BCI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+    "peer_report_sha256": "7022245ba49481c96ad95a354df9d936dcfee7a05dd4bbd68bedfda2c7d43915",
+    "peer_report_Gitblob": "5ef4029b444e65a89179c89353b9d1eb0ad2733a",
+    "Root_fresh_remote_report_byte_SHA_and_GitOID_verified": true,
+    "attempt": 1,
+    "workflows": 19,
+    "success": 18,
+    "Creator_skipped": 1,
+    "jobs_success": 37,
+    "jobs_skipped": 6,
+    "checks_success": 38,
+    "checks_skipped": 6,
+    "required_success": 4,
+    "required_App": 15368,
+    "literal_B_checkouts": 19,
+    "tree_equivalent_merge_checkouts": 18,
+    "XML_parent_observations": 20954,
+    "XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "XML_header_surplus": 505,
+    "warnings": 39,
+    "quiet_skips_deselection_and_prior_R4_authorship_qualifications_retained": true,
+    "sourceCI_currentB_Host_Code_and_production_separate": true,
+    "failed_original_wholelog_GET_exit1_0B_then_one_separate_recovery_exit0": true,
+    "original_RAW_at_freeze": {
+      "bytes": 39548470,
+      "members": 1186,
+      "hashes": 1185,
+      "sha256": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+      "availability": "D-only at original freeze and peer timing; separate76part remote mirror in progress, no completed mirror claim"
+    },
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8159134473",
+    "later_full_RAW_remote_verified": {
+      "commit": "f3ab806d8ef8194e92f629df42c82da8d17bae47",
+      "parts": 76,
+      "HTTP200_size_SHA_GitOID_each": true,
+      "recombined_bytes": 39548470,
+      "recombined_sha256": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+      "members": 1186,
+      "manifest_hashes": 1185,
+      "nested_original_ZIP_CRC": 38,
+      "receipt_sha256": "0dedbee1de0f5c500bc0b370868677920290e7e6f96032ff7f57725dd7a7dc04",
+      "historical_freeze_and_peer_D_only_statements_unchanged": true
+    }
+  },
+  "actual_Code_readonly_observation": {
+    "file": "NATIVE-INPUTS/ACTUAL-CODE-OBSERVATION-01.json",
+    "sha256": "22f92c0dad53871518e2d37e13e40f64946df22f702b74c59cd384f8287517cf",
+    "HEAD_and_fresh_origin": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "host_Node": "24.19.0",
+    "Yarn": "1.22.22",
+    "platform": "Linux aarch64",
+    "guard_active": false,
+    "raw_stream_and_exit_qualification_retained": true,
+    "native_rehearsal": "NOT_RUN"
   }
 }

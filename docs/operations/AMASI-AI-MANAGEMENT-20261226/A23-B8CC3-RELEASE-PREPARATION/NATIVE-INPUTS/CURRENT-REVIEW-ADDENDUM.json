@@ -1,0 +1,18 @@
+{
+  "state": "CURRENT_A23_B8CC3_STATIC_INPUT_REVIEW_CLOSED_NOT_NATIVE_ACCEPTANCE",
+  "recorded_utc": "2026-12-28T17:55:55.771516+00:00",
+  "original_frozen_manifest_remains_temporally_PENDING_unchanged": true,
+  "current_input_manifest_sha256": "83a99e136524003fc6c3197a7a1fd6313cc6651abdbc981d551e9961a773b2ef",
+  "review_report_sha256": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4",
+  "metadata_remote_commit": "7d94a35aa933e691341efa301490a3cca3e9da81",
+  "metadata_remote_receipt_sha256": "886534610d31cac1ccb28a5d69e71b1fb967d5e898a3f18881ea9d557d837db2",
+  "17roles_14protectedpaths_literal_bodies_bound_EC_A23_B": true,
+  "normalized_fullbytes_and_AST_prior_controls_equal": true,
+  "reviewer_prior_generic_helper_authorship_disclosed": true,
+  "scope": "Independent Root input pin/delta and mechanical current Git bindings; no semantic self-approval of inherited helper. Prior independent helper review remains distinct.",
+  "static_RAW_remote_CRC": 56,
+  "static_RAW_member_hashes": 55,
+  "old_A6_A9C_stdout_prefix_labels_unchanged_only_diagnostic": true,
+  "native_Code_helper_executions": 0,
+  "no_owner_publication_authorization": true
+}

@@ -1,6 +1,6 @@
 {
-  "state": "H08_THREE_REAL_NATIVE_SMOKE_PASS_H09_PLAN_REVIEWED_IMPLEMENTATION_ONLY_NOT_RUN",
-  "recorded_utc": "2026-12-28T17:29:09.299683+00:00",
+  "state": "H08_THREE_NATIVE_SMOKE_PASS_H09_02_STATIC_BLOCKED_NEW_SUCCESSOR_PREP_ONLY",
+  "recorded_utc": "2026-12-28T17:55:55.771516+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Freeze actualH09 harness/controller/plan/13+pins and meaningful pure-helper gates; Root and independent exactbyte/control review then a fresh Rootstartdecision before any native execution. Keep Source0b915 unchanged, stopfirstunexpectedfailure and retain actualRED; no sourcefix/integration/publication without actual evidence and review.",
+  "next_safe_action": "Preserve H09-02 and prior Rootleadreport with explicit staticblocked addendum; await independent remaining findings, prepare separate narrow successor, review its exactbytes/newpins and new pure stageguard controls, then require a fresh Rootstartdecision. No native/service/client or Source0b change.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -234,15 +234,28 @@
   "current_release_source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "current_release_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
   "H09_full21_preparation": {
-    "state": "PLAN_REVIEW_CLOSED_IMPLEMENTATION_PREP_ONLY_NOT_READY_NOT_RUN",
+    "state": "H09_02_MATERIAL_STATIC_BLOCKER_NO_START_NEW_SUCCESSOR_PREP",
     "design_sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7",
     "design_peer": "4690c901623f7ebc1ece3f053b161ed8a5e2f2ae",
     "design_report_sha256": "3d57ec0d69202ae9fd83c3f79faace31049ef3b64e1aa6b1d5f52e5d1a823ef5",
     "case_scope": "21 total;20replica+1standalone;22sourcecalls including N18statuscontrol",
     "new_metadata_controller_required": true,
-    "actual_harness_plan_manifest_and_independent_byte_review": "PENDING",
+    "actual_harness_plan_manifest_and_independent_byte_review": "Frozen02 actual31pins reviewed byRoot; peerCHANGES_REQUESTED, noexecution",
     "native_executions": 0,
     "Root_start_decision": "NOT_GIVEN",
-    "N19_real_MQL_array_identifier_RED_must_not_be_normalized_or_waived": true
+    "N19_real_MQL_array_identifier_RED_must_not_be_normalized_or_waived": true,
+    "current_harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+    "input_manifest_sha256": "51ad0fa0e63f3800b9c4104a2a3a4359d17e5e1d1fa94bb971af4024d6ce5d01",
+    "frozen_current_pins": 31,
+    "pure_helper_checks": "12PASS0FES only; SDK/Source/realclient/service0; missed stage allowlist and are not native readiness",
+    "Root_lead_prior_report_sha256": "c478b0232efffd09a8287ad1bdb066dbc17f4e0b1b517ee4939d187fc5af4cb2",
+    "Root_lead_prior_report_scope": "Frozen earlier preliminary leadreview preserved; independent materialfinding supersedes readiness, never startauthority",
+    "independent_material_finding": {
+      "scope": "HARNESS_STATIC_BLOCKER_NOT_SOURCE_OR_MONGO_RED",
+      "code": "run_case893 calls sdk_cached_capability pre-ID, inherited305-309 allowlist accepts only N01/N20/N18; currentrequested third pre-N19 refuses before arrayprobe orsourcecall",
+      "requested_first_new_ID": "N19",
+      "new_successor": "Narrow fresh pre-stage whitelist and pure bad-ID/mode controls only; preserve all02/oldinputs",
+      "current_independent_review": "CONTINUES"
+    }
   }
 }
