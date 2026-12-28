@@ -1,0 +1,15 @@
+{
+  "state": "CLOSED_REVIEW_OF_FAILED_OBSERVER_ATTEMPT_NO_NATIVE_ACCEPTANCE",
+  "packet_commit": "89982b9ae7be750422156c3fffe44737ddedce3b",
+  "prefix": "docs/operations/AMASI-R1-H09-ACTUAL01-INDEPENDENT-REVIEW-20261228/",
+  "report_sha256": "664a806e8ab529949386ac5730516bc78c6850a71a746bd37770ce33dfd4cdae",
+  "manifest_sha256": "03473d551cfa97e28004887c606ad31e35b66114ad00fc17c13e6a49c96ec9fd",
+  "planned21_actual1_PASS0_FAIL1_notrun20": true,
+  "originalfailedattempt_preserved": true,
+  "7sequential_key_reuses_priorcompletion_before_laterstart": true,
+  "noSource_MQL_RED_or_SDKnormality_claim": true,
+  "cleanup_verified": true,
+  "repair_scope_only": "Outstanding-request map with exact terminal startSequence correlation and immutable journal/history, failclosed overlap/orphan/duplicate terminals; source/runtime/session/query/roles/clocks unchanged.",
+  "next": "A separate pinned observer successor and static review before any new Root start decision.",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8161122541"
+}
