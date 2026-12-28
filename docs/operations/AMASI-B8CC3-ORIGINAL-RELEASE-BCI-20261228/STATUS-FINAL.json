@@ -1,0 +1,11 @@
+{
+  "state": "CURRENT_B8CC3_ORIGINAL_CI_AND_REMOTE_BCI_RAW_COMPLETE_QUALIFIED",
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "Draft_PR": 2625,
+  "BCI_peer_closed": "5390a6524f382b58f259cce24a4a757fd8b750a9",
+  "Host_peer_closed": "e64302d59490254bacda0a6d39f7152d8e92b412",
+  "RAW_REMOTE_verified": true,
+  "source_B_unchanged": true,
+  "Code_guard_takeover_native_publication": "NOT_PERFORMED_BY_COLLECTOR",
+  "source_or_B_or_release_permission_from_this_status": false
+}

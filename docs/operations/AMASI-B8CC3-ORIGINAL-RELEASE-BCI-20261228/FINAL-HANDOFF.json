@@ -1,0 +1,118 @@
+{
+  "state": "CURRENT_B8CC3_ORIGINAL_CI_HOST_INPUTS_STATIC_INPUT_REVIEW_AND_BCI_RAW_CUSTODY_CLOSED_QUALIFIED",
+  "utc": "2026-12-28T17:56:31.733591+00:00",
+  "deployment_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "deployment_tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "source_A23_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "B_sole_parent": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "Draft_PR": 2625,
+  "current_BCI_REPORT_SHA256": "67c7cc29019d6ba59737653d2b9d4be009bc2908ad7a601e92009068f81d2e8b",
+  "current_BCI_MANIFEST_SHA256": "f409635e112cc4100ced791fd4bd55e6c41ed45f827a84803f9156c22cd12f3f",
+  "current_BCI_RAW": {
+    "archive": "B8CC3-CI-01.zip",
+    "archive_bytes": 39548470,
+    "archive_sha256": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+    "members": 1186,
+    "manifest_rows": 1185
+  },
+  "original_terminal_attempt1": {
+    "workflows": {
+      "skipped": 1,
+      "success": 18
+    },
+    "jobs": {
+      "skipped": 6,
+      "success": 37
+    },
+    "checks": {
+      "skipped": 6,
+      "success": 38
+    },
+    "required4_success": true,
+    "literalB_checkouts": 19,
+    "same_tree_PR_merge_checkouts": 18,
+    "merge": "97d418cd0dc2e3e472fce457cfb9b79e37f7876c",
+    "XML_testcase_observations": 20954,
+    "XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "XML_header_surplus": 505,
+    "not_unique_tests": true,
+    "warning_annotations": 39,
+    "artifactZIP": 20,
+    "runZIP": 18
+  },
+  "current_BCI_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9",
+  "peer_scope": "Qualified current CI data/custody/coverage only; original peer pending-upstream-RAW availability at freeze remains historically accurate.",
+  "current_Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
+  "Host": {
+    "literalB_jobs": [
+      161889117221,
+      161889117223
+    ],
+    "hostNode": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governedNode": "22.23.2",
+    "generated_plus_intent_regular_records": 396,
+    "generated_records": 395,
+    "tar_members": 402,
+    "frontend_package_records": 1900,
+    "backend_package_records": 1765,
+    "both_current_regular_map_SHA256": "b2edd9b4516b99b8edf6786134efc5e5623394a0ed1c82e9ee9f770aedfa63b2",
+    "HTTP_scope": "Original successful inline assertions only, no separately retained raw HTTP bodies/counts."
+  },
+  "metadata_checkpoint": "7d94a35aa933e691341efa301490a3cca3e9da81",
+  "metadata_readback_SHA256": "886534610d31cac1ccb28a5d69e71b1fb967d5e898a3f18881ea9d557d837db2",
+  "full_BCI_RAW_mirror_commit": "f3ab806d8ef8194e92f629df42c82da8d17bae47",
+  "full_BCI_RAW_mirror_tree": "164b6ad894d2208a74a532b31a6ba67d3b65b291",
+  "full_BCI_RAW_mirror_parts": 76,
+  "RAW_INDEX_path": "RAW-MIRROR/INDEX.json",
+  "full_BCI_RAW_REMOTE_verified": true,
+  "raw_readback_SHA256": "0dedbee1de0f5c500bc0b370868677920290e7e6f96032ff7f57725dd7a7dc04",
+  "raw_readback_rows": 1185,
+  "raw_CRC_members": 1186,
+  "nested_original_ZIP_CRC": 38,
+  "retained_original0B_negative_files": 1,
+  "static_operator_input_review": {
+    "REPORT_SHA256": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4",
+    "MANIFEST_SHA256": "f067aed2881ce5213f426fb1cb1432e6548de5429eaa6ef4abec83e28805f76c",
+    "verdict": "QUALIFIED_STATIC_PIN_CONTROL_GIT_BINDINGS_ONLY",
+    "roles": 17,
+    "unique_protected_paths": 14,
+    "Git_readonly_calls": 20,
+    "full_normalized_bytes_AST_equal": true,
+    "static_RAW_bytes": 119891,
+    "static_RAW_SHA256": "d237c7ee36aaed68e7b683227d1c392f63cbbac131251ad60470c095d0e31e43",
+    "static_RAW_remote_verified": true,
+    "inherited_helper_authorship_disclosed": true,
+    "target_Code_guard_helper_fixture_executions": 0,
+    "baseline_seven_mock_cases": "Historical only; not rerun or transferred."
+  },
+  "retained_first_failures": [
+    "Original freezer once: program exit1/push21 exit1; separate once-authorized no-delta normal push exit0. No program-success file fabricated; full original negotiation not reproduced by bounded pack proof.",
+    "One original run52342153267 archive GET0B/exit1 connection error, preserved with stderr and one successful same-endpoint recovery; no successful original payload re-downloaded.",
+    "After76successfulblobuploads, final local receipt command exceeded Windows argv length206. Previous receipt retained and new76receipt persisted through apply_patch; no blob repost, no CI failure."
+  ],
+  "separate_transport_diagnostic_RAW": {
+    "local_D_only": true,
+    "bytes": 2766614,
+    "SHA256": "255231ee2419aca876f14956ac10b7a4d611e9c97be8f8c3bab40fc9e79f2e01",
+    "metadata_and_recovery_report": "TRANSPORT-RECOVERY/ at docs3c082e33; not a claim that the separate diagnostic raw archive was mirrored with the BCI archive."
+  },
+  "remaining_limits": [
+    "Quiet skips/deselection and six skipped jobs retained; XML0SKIP is not global0SKIP.",
+    "No live production cold-read or account-wide monetary/lag completeness/hard-cap/continuous-authority claim.",
+    "SourceCI, BCI, actual Host, static operator input, actual Code/native and owner publication acceptance remain separate.",
+    "Fresh actual /app guard/Main/toolchain/environment and user handback were not observed or executed here; Root alone must enforce current gates."
+  ],
+  "no_source_B_workflow_or_business_mutation": true,
+  "no_Code_native_lease_merge_publish_activation": true,
+  "publication_authorization": false,
+  "next": "Root alone handles actual user handback, fresh live Main/guard fences and any authorized native/release/owner decision."
+}

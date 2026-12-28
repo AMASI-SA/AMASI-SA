@@ -1,0 +1,9 @@
+{
+  "state": "EXISTING_INDEPENDENT_TRANSPORT_RECOVERY_REVIEW_LINK_ONLY",
+  "packet": "de238d5f0f1d618cb653269ba28c720e3418f044",
+  "closure": "15fac69971cbe7f4a3eaa6bc0d1bd9e9bb16c3f2",
+  "report_path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "db9db4b3c0e50c619ad08ad51a191a976e563dcd05bbf9d5ee084fb0f547c250",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8157893820",
+  "qualification": "Original freezer program/push21 failed; separately authorized ordinary transport succeeded. Default minimal thin pack also succeeded, so local proof establishes a bounded lossless recovery representation, not exclusive cause/full original push negotiation. No new review, acquisition or execution for this link."
+}

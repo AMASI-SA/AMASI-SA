@@ -1,0 +1,12 @@
+{
+  "state": "CURRENT_ROOT_CREATED_OPERATOR_INPUT_DELTA_STATIC_REVIEW_AND_REMOTE_CUSTODY_CLOSED",
+  "REPORT_SHA256": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4",
+  "MANIFEST_SHA256": "f067aed2881ce5213f426fb1cb1432e6548de5429eaa6ef4abec83e28805f76c",
+  "metadata_commit": "7d94a35aa933e691341efa301490a3cca3e9da81",
+  "raw_blob": "d3150672f16b823dded4c63be36f161fc522fbe9",
+  "raw_bytes": 119891,
+  "raw_SHA256": "d237c7ee36aaed68e7b683227d1c392f63cbbac131251ad60470c095d0e31e43",
+  "all56CRC_55hashes_remote_verified": true,
+  "metadata_readback_SHA256": "886534610d31cac1ccb28a5d69e71b1fb967d5e898a3f18881ea9d557d837db2",
+  "scope": "Independent current Root input pin/control/body bindings only; inherited runner authored earlier and reviewed independently elsewhere. No helper/import/mocks/fixture/native/guard/Code/CUA execution or publication approval."
+}
