@@ -1,0 +1,37 @@
+{
+  "row_count": 6,
+  "rows": [
+    {
+      "bytes": 1350,
+      "path": "REVIEW-CONTRACT.json",
+      "sha256": "9f9c6dc86f64e1bb6c342e36d261004f04d25de201a7f45a95053c7b142bc64c"
+    },
+    {
+      "bytes": 5517,
+      "path": "RED-INDEPENDENT-PROOF.json",
+      "sha256": "86a1e591b59c114c57121a466811b198de5aea9e611d42f52a7c1270c59f0740"
+    },
+    {
+      "bytes": 4718,
+      "path": "SOURCE-ANCHORS.json",
+      "sha256": "a1b88ea61c4aad1c0944bb28e7324b8312bf787e9655fd09a970bf5412c236f6"
+    },
+    {
+      "bytes": 855,
+      "path": "RED-INPUT-REFERENCES.json",
+      "sha256": "87e6058834829f28dfae7bf06fb80562026fe6297916bcfbb0a66e887e6cfbef"
+    },
+    {
+      "bytes": 7969,
+      "path": "verify_red_data.py",
+      "sha256": "9635eceb6821e9188c954e8d54af8afa6b071975702f96fc023ba17c9bef6867"
+    },
+    {
+      "bytes": 5750,
+      "path": "seal_red_review.py",
+      "sha256": "ffdb180ef490ce3da17a3515ea729a921b5d48eeedd1dd2233a9d44cecec375f"
+    }
+  ],
+  "stage": "Original RED02/provider evidence only, future fix pending",
+  "target": "e9d8b1b3e9d399d006d64559496d56ab0068e487"
+}

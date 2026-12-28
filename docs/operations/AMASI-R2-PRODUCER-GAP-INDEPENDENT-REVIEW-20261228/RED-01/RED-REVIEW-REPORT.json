@@ -1,0 +1,144 @@
+{
+  "archive": {
+    "all_CRC_hashes": true,
+    "bytes": 12350,
+    "file": "RED-REVIEW-01.zip",
+    "hashrows": 6,
+    "members": 7,
+    "sha256": "6b80ae8b670524b99645bbe7c17a056db4e164e20e40b659e36ba3b1e0f1b6c9"
+  },
+  "confirmed_source_defect": "An original first-party journey may write flat marketing identity which later original backfill promotes via unique canonical identity matching; retained independent raw Salla campaign/provider may lose precedence. Synthetic repro only.",
+  "controls": "Three raw/legacy canonical positive controls PASS. Profit unknown/null is asserted before primary negative failures. Later assertions after first failures are not extra executed gates.",
+  "created_utc": "2026-12-28T09:27:19.935154+00:00",
+  "current_merchant_impact_proved": false,
+  "evidence_review_findings": [],
+  "future_proposed_artifacts": "FIX02 is data-only proposed, FIX03/addenda reported separately and not accepted as applied source by this checkpoint.",
+  "future_review_contract": "One qualified provider/source/campaign/name/hierarchy view must also feed original TikTok dispatch/native loader, while original owner/order/raw Salla/lines/profit and unmarked legacy matching remain intact. No widening monetary authority or live backfill.",
+  "inherited_source": "All8 responsible producer files exactD465; not introduced by7893/R4/Snap integration.",
+  "manifest_sha256": "b912ca63a1da1d52e5bdb1459b5d36ea74b09762cfd86ca8b06d4887e0b65899",
+  "native_or_publication_acceptance": false,
+  "observed_RED": "RED02=3F+3P/0E/S; provider RED03=1F+6deselected/0E/S, original exit1 preserved",
+  "original_custody": {
+    "all49hashes_and_CRC": true,
+    "bytes": 96446,
+    "members": 50,
+    "sha256": "cccc63501087483d2719902a954cd30d2be9c13ab72e2006a5602db60274d65a"
+  },
+  "proof_sha256": "86a1e591b59c114c57121a466811b198de5aea9e611d42f52a7c1270c59f0740",
+  "qualifications": [
+    "Git exports, not literal checkout execution.",
+    "Namespace package parents omit unrelated startup; original target file bytes preserved.",
+    "Original FakeDB reused with documented dotted/$nin/cursor length/limit protocol completion; no native Mongo semantics, concurrency or live owner authentication proof.",
+    "Synthetic stored event shape and manually seeded verified campaign identities; no native ingestion/provider attestation or current merchant impact proved.",
+    "Nested metadata negative is defensive synthetic mutation, not written by link_order_attribution.",
+    "Three negative primary assertions and provider assertion fail as shown; later assertions after first failure are not additional executed gates.",
+    "Profit unknown/null was asserted in the common backfill helper before the failures; no actual profit or business amount fabricated.",
+    "RED-01 sessionfinish hostname refusal/partial XML remains unaccepted, not relabeled completed RED.",
+    "RED04 routing is a separate later case set and not added to RED02/provider archive.",
+    "PROPOSED-FIX-02 is a proposed data artifact only; no applied source/GREEN/fix/native/publication acceptance."
+  ],
+  "review_method": "Independent local hashes/ZIP/XML/Git-data/AST and source reading only; no tests/rerun/Actions/network/business/DB/Code/source or Rootdocs changes. Own docs publication separate.",
+  "source_fix_acceptance": "PENDING_IMMUTABLE_SOURCE_FREEZE_AND_GREEN",
+  "source_mechanism_anchors": [
+    {
+      "function": "link_order_attribution",
+      "function_source_sha256": "023c65a3bb243b653c0cb0aaf665a683cfbbaf74abb13d284a8262f83e63de13",
+      "last_line": 567,
+      "line": 467,
+      "path": "backend/first_party_attribution/core.py",
+      "source_file_sha256": "5bc921084fdc5b5253552e1c613f953e02a9b757637560e6593871f41f74108e"
+    },
+    {
+      "function": "refresh_existing_orders_to_ledger",
+      "function_source_sha256": "b0dc0e4cfe7d5419de5301e54e036e5c1503ce498694a4f4d1a4438fd410f320",
+      "last_line": 256,
+      "line": 208,
+      "path": "backend/mezan_attribution_profit_bridge.py",
+      "source_file_sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767"
+    },
+    {
+      "function": "profit_facts_from_order",
+      "function_source_sha256": "e5e7013440401e7bb40800d597da025d8bcddb706b3fa8001df76a1f9d6589f6",
+      "last_line": 107,
+      "line": 76,
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "source_file_sha256": "3d2f958186b86db240cd1194a098ba55de2c656abbf04e102157ee1791d2d3d9"
+    },
+    {
+      "function": "sync_order_to_attribution_ledger",
+      "function_source_sha256": "7bf2251a95c932e6c7bbe409b1b65a2df3f6bb26ae1e2c10fedd2163a98390d8",
+      "last_line": 141,
+      "line": 110,
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "source_file_sha256": "3d2f958186b86db240cd1194a098ba55de2c656abbf04e102157ee1791d2d3d9"
+    },
+    {
+      "function": "_unique_identity_match",
+      "function_source_sha256": "b65f525a3e9bd9eec3df92ce1bdaca231461371c0d7aaf17530375643de03585",
+      "last_line": 127,
+      "line": 97,
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "source_file_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11"
+    },
+    {
+      "function": "_explicit_hierarchy",
+      "function_source_sha256": "b483e6ff228dae9988382b8170c2686f3e82bf865d36833e19febe182161e5c6",
+      "last_line": 140,
+      "line": 130,
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "source_file_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11"
+    },
+    {
+      "function": "_profit_payload",
+      "function_source_sha256": "b6cc071695acd61f68c175b94b1447b677dce2d43ead8205b12936b55ca12e5e",
+      "last_line": 244,
+      "line": 232,
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "source_file_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11"
+    },
+    {
+      "function": "build_order_attribution_ledger_row",
+      "function_source_sha256": "78eb4658ebbd1e03da74ad535e30220af70558d93dcd271047f62a95a65ede4c",
+      "last_line": 343,
+      "line": 247,
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "source_file_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11"
+    },
+    {
+      "function": "field_values",
+      "function_source_sha256": "61f3489091c3d341ee24260321bf17fbf80bc6169127c3312728fed31759dae8",
+      "last_line": 122,
+      "line": 118,
+      "path": "backend/salla_marketing_attribution.py",
+      "source_file_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0"
+    },
+    {
+      "function": "canonical_ad_platform",
+      "function_source_sha256": "e0e91884273eeb290e223192dfa00c4862d9ff498914fbc0973edf61468da21b",
+      "last_line": 193,
+      "line": 158,
+      "path": "backend/salla_marketing_attribution.py",
+      "source_file_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0"
+    },
+    {
+      "function": "canonical_marketing_source",
+      "function_source_sha256": "74135db7e6cb19467751050a227880873acd9e0d520b1fa014cbc9cf3b778a28",
+      "last_line": 236,
+      "line": 196,
+      "path": "backend/salla_marketing_attribution.py",
+      "source_file_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0"
+    },
+    {
+      "function": "campaign_id_candidates",
+      "function_source_sha256": "675e85ab20ec126b99c7b00862fc557d1343e7aac7cff43aaf746aca6e966272",
+      "last_line": 254,
+      "line": 239,
+      "path": "backend/salla_marketing_attribution.py",
+      "source_file_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0"
+    }
+  ],
+  "target": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "upstream_manifest_sha256": "2ebe74f30994212db2092ede36aecac9694e8efff4eff2ef1e749e51904a8c3f",
+  "upstream_report_sha256": "2ff079651f345d1da274796b854f9a27cbf77913c51cd3537fc9423d31ad12d9",
+  "verdict": "QUALIFIED_RED_SOURCE_PATH_REPRODUCTION_CONFIRMED_FIX_PENDING"
+}

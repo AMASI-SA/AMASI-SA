@@ -1,0 +1,6 @@
+{
+  "future_fix_native_publication_acceptance": false,
+  "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
+  "target": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "verdict": "QUALIFIED_RED_SOURCE_PATH_REPRODUCTION_CONFIRMED_FIX_PENDING"
+}
