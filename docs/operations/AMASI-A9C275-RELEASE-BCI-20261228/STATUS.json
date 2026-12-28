@@ -1,8 +1,10 @@
 {
-  "next": "Capture original current-B workflows without a fixed count, then prioritize actual Host20/24 payloads and provide their sealed subset for independent review. Full terminal BCI remains separate from SourceCI and native/publication acceptance.",
+  "final_report": "FINAL-REPORT.json",
+  "latest_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T123521941400Z",
+  "next": "Close independent current BCI review and remote original raw custody. Root alone owns current production reconciliation, actual native Code after owner handback, and any separately authorized concrete publication.",
   "no_App_guard_native_lease_publish_or_flags": true,
   "owner_Actions_GET": "r11_port_after_guard only",
-  "phase": "INITIAL_ORIGINAL_CURRENT_B_CI_CAPTURE",
+  "phase": "ORIGINAL_CURRENT_BCI_TERMINAL_LOCAL_QUALIFIED_PASS_SEALED_FOR_REVIEW",
   "pin": {
     "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
     "acceptance": "WIP_B_ORIGINAL_CI_CAPTURE_NOT_PUBLICATION_READY",

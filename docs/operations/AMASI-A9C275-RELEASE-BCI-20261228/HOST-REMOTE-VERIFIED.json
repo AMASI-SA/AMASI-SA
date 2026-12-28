@@ -1,0 +1,17 @@
+{
+  "acceptance": "Current original Host inputs only; no global BCI, actual native Cloud, raw HTTP response bodies, deployment, or paid authority acceptance.",
+  "all_remote_bytes_and_inner_hashes_CRC_exact": true,
+  "archive_bytes": 19035950,
+  "archive_sha256": "ee1a8239f0308fb41074bfa1891a572631793dc96c741a8552cbca2e6ddde385",
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "independent_Host_review": "22c9080bed6805977fa31c1717010831d1f73280",
+  "manifest_rows": 68,
+  "members": 69,
+  "metadata_commit": "9b4e19326a7bb355d22af879254b7dbe30b9f894",
+  "no_additional_GET_or_execution": true,
+  "parts": 19,
+  "raw_commit": "5397cd2f8be9dfbc6c32656ac47cddbcd4ab555c",
+  "recorded_utc": "2026-12-28T12:31:00.620228+00:00",
+  "remote_files": 26,
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}

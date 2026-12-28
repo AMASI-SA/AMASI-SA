@@ -1,0 +1,13 @@
+{
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "reviewer": "shared_memory",
+  "reported_commit": "22c9080bed6805977fa31c1717010831d1f73280",
+  "prefix": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/",
+  "actual_report_file": "HOST-REVIEW-REPORT.json",
+  "reported_report_sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8150125004",
+  "scope": "Qualified current original Host inputs only; not component semantic self-approval, global BCI, actual native Cloud, raw HTTP responses, deployment, or paid authority acceptance.",
+  "prebuild_diagnostics": "Three FNF prebuild diagnostics per Host remain explicit; fail-closed BOOT behavior and later package-health proof are separate observations.",
+  "authorship_boundary": "The reviewer disclosed earlier R4/integration authorship; this review is data/custody/Host-input verification, not new semantic approval of those components.",
+  "no_extra_GET_or_execution_requested": true
+}

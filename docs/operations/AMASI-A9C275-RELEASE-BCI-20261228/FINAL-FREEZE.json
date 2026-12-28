@@ -1,0 +1,15 @@
+{
+  "acceptance": "Current original BCI/Host inputs only; no actual native Cloud, deployment, activation, or paid authority acceptance.",
+  "all_published_hashes_CRC_exact": true,
+  "archive": "B-A9C275-CI-01.zip",
+  "archive_bytes": 41515864,
+  "archive_sha256": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7",
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "manifest_rows": 1329,
+  "manifest_sha256": "0cc83db856755351df7c4d11162a2a1753ac9699ed59e8830197b2de68805101",
+  "members": 1330,
+  "private_originals_query_redacted": 1,
+  "report_sha256": "5098570dd0e0cbd1a7564a1d97aff7a0e8c1ba3b5681d25af6f913fe25547478",
+  "risk_sha256": "bd129b2cb78ba7d7ecea25f16298756709313e475f0b5befab1f691a8025e000",
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}
