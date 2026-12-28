@@ -1,0 +1,43 @@
+{
+  "Production_changed": false,
+  "Root_current_instruction": "No component PR/CI or source changes. Root alone prepares integration source and fresh original CI.",
+  "consumer_review": "Root reports no finding on d3b; this is parent-provided review result, not an extra author execution",
+  "created_utc": "2026-12-28T07:14:31.523288+00:00",
+  "development_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "fixture_cleanup_separate": {
+    "custody_handoff_commit": "b869d34bec80921505d43a155fe6f33fd4672747",
+    "evidence_raw_commit": "1e5951ec91229d411eb5d538acad79099996fb8e",
+    "scope": "one original test fixture only; no change to d3b",
+    "source": "6ed0afd2d98ade632f7369476dad306cc20ffea8"
+  },
+  "frozen_local_evidence": {
+    "commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+    "manifest_sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0",
+    "prefix": "docs/operations/AMASI-R4-WORKER-LIVENESS-SOURCE-20261228/LOCAL-FINAL/",
+    "raw_zip_bytes": 729745,
+    "raw_zip_sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c",
+    "readback": "8 outer files/187CRC/186hashes passed",
+    "report_sha256": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a"
+  },
+  "independent_producer_review": {
+    "commit": "f7dc6745d30715479797548f7cf5881d088d08a9",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8142502168",
+    "manifest_sha256": "5b781ca99ed01ee634af65ad5b7f8d7b2401f59fdcc85dd3d8ca8fcc0143303e",
+    "report_sha256": "824671ac98c0ded089eaa509c0821c2343ea115836709b9c747d6b5cf3786baa",
+    "verdict": "qualified producer/source/custody PASS; no material findings; reviewer zero native reruns"
+  },
+  "limits": [
+    "One positive named-task sample proves neither continuous execution, task completion nor global replica absence; grants no authority or activation",
+    "Actual producer-to-Mongo-to-public case is narrow; seeded full/narrow cases cover positive public composition separately",
+    "No dedicated native worker process or LinuxCI/deploy acceptance",
+    "Original189 UUID drops +2 separate cleanup stay explicit; first WIP/RED failures and CRLF/LF distinctions unchanged",
+    "D465 dev source must be integrated while preserving B095/Snap/then-current Main, followed by fresh CI/candidate/release gates"
+  ],
+  "local_native": "FINAL-01 actual d3b:288P/0FES =57 new+108 preserved-owned+123 adjacent; Windows3.13.15 and owned disposable Mongo",
+  "next_safe_action": "Root integrates reviewed immutable inputs on then-current Main and owns further review/CI/release decisions; author source/evidence remain frozen.",
+  "scope": "4 runtime +3 existing test files, all other7686 records/intent exact",
+  "source_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
+  "source_parent_test_only": "fe5da432a76b2c200063950b1730a0f360e6137d",
+  "source_tree": "bef3c367844397a2a4d5f17c0e5194892b70274f"
+}

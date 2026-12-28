@@ -1,0 +1,65 @@
+{
+  "all_8_original_GitHub_responses_byte_and_blob_equal": true,
+  "commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+  "files": [
+    {
+      "Git_blob": "d51084af328a9b546aed8e4aa81b5f8b3a44b68c",
+      "bytes": 43198,
+      "path": "FINAL-TEST-IDENTITIES.json",
+      "sha256": "7a02ec71af1c18ce20705e0deedb874a871aaeda7bf9a39bf0ee8cd89905a089"
+    },
+    {
+      "Git_blob": "82d36737b0c6b92201812726e0bffb00f0d5a317",
+      "bytes": 1373,
+      "path": "FIXTURE-CALLER-ANCHOR-ADDENDUM.json",
+      "sha256": "96514bd7fc7f2bd454d6c1fd31845c5b92ba9881a9ce2491cbd71b40314788ca"
+    },
+    {
+      "Git_blob": "4dfd5f50d49c9d2f65947d2d2f3d6086cbc0e7d5",
+      "bytes": 851,
+      "path": "LOCAL-FINAL-CHECKPOINT-MANIFEST.json",
+      "sha256": "42506e35af5ae163a49e7393e4ed9888e6f46480223621edffd3d07c7cfc95a8"
+    },
+    {
+      "Git_blob": "3340111a3c95c7144172ed4c82ff039b362c4468",
+      "bytes": 33399,
+      "path": "LOCAL-FINAL-MANIFEST.json",
+      "sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0"
+    },
+    {
+      "Git_blob": "272ac4366c4a1fb06301f64495e601dee18cc660",
+      "bytes": 11528,
+      "path": "LOCAL-FINAL-REPORT.json",
+      "sha256": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a"
+    },
+    {
+      "Git_blob": "0f57d198bc92c7f7cd8ca05aa47c68216c8115b1",
+      "bytes": 729745,
+      "path": "R4-LOCAL-NATIVE-FINAL-01.zip",
+      "sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c"
+    },
+    {
+      "Git_blob": "cfa1fc7a9b9f7b36919635bfa8e0774566069ca4",
+      "bytes": 6579,
+      "path": "SOURCE-FREEZE.json",
+      "sha256": "611a47be3348e08bee96ddca66a2038149b519cd33d2680c4d459b148843c67a"
+    },
+    {
+      "Git_blob": "36998e49491416794f0e5845311f78cc8a5ea57c",
+      "bytes": 1526,
+      "path": "STATUS-LOCAL-FINAL.json",
+      "sha256": "7bb63c72e5bf6d02e79948d75680cd1b5e0894b53463f375709cd380146bd5cc"
+    }
+  ],
+  "finished_utc": "2026-12-28T07:04:15.646208+00:00",
+  "no_CI_or_test_repeated": true,
+  "prefix": "docs/operations/AMASI-R4-WORKER-LIVENESS-SOURCE-20261228/LOCAL-FINAL/",
+  "remote_original_zip": {
+    "all_CRC_and_hashes_match": true,
+    "bytes": 729745,
+    "data_hashes": 186,
+    "members": 187,
+    "sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c"
+  },
+  "remote_source_final_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+}
