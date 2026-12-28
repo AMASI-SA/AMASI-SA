@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-28T17:41:03.759267+00:00",
+  "reader_sha256": "2a911b6e0d030d2aef661743a2c7c2665a8829f3a74ddc6cd85b7c7a8b9f600f",
+  "exit": 0,
+  "elapsed": 3.926184399984777,
+  "stdout_bytes": 303,
+  "stdout_sha256": "e1bc777e0573c327e4be0d85a1657154f00ae0d327af2cb13277eb2ea4928440",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "change": "Original skipped Creator workflow has no attempt-detail/log keys; validate original skipped snapshot/capture tag and no logs/artifacts, do not infer execution."
+}

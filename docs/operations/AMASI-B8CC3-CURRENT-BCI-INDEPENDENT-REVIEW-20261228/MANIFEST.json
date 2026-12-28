@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "Sanitized independent current B8cc3 CI review packet; manifest excludes itself. Private raw/parameter inventory/stderr remain D-only.",
+  "member_count": 15,
+  "bytes": 95554,
+  "rows": [
+    {
+      "path": "REPORT.json",
+      "bytes": 7823,
+      "sha256": "7022245ba49481c96ad95a354df9d936dcfee7a05dd4bbd68bedfda2c7d43915"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 2116,
+      "sha256": "17e0e3a116e8db9fc8e663d4a5f4e2ae18d840869fd14d236c29eaa2cce2a516"
+    },
+    {
+      "path": "DERIVATION.json",
+      "bytes": 14677,
+      "sha256": "3ec7e62e684499946417e3ad98e36c07a8ea923a746b820c78c8e23fcc2a5c0a"
+    },
+    {
+      "path": "CURRENT-COVERAGE-QUALIFICATIONS.json",
+      "bytes": 14083,
+      "sha256": "977d23334bf0d2a30ddbf39a493d73f3bd38f76354f8fe40db41b6746ace4f40"
+    },
+    {
+      "path": "CURRENT-ACQUISITION-QUALIFICATION.json",
+      "bytes": 918,
+      "sha256": "c250a2996f99ab1b2b29efe40a701dc159dd9270cf47dfe720ea552795f33760"
+    },
+    {
+      "path": "CURRENT-FIXTURE-METRICS.json",
+      "bytes": 2735,
+      "sha256": "ae408adf5ea36d03125e3f74e693379e002ec37db799f80d6df63f32070c1533"
+    },
+    {
+      "path": "QUIET-LINE-BINDINGS.json",
+      "bytes": 8758,
+      "sha256": "fb3443527b8e06b2a280a53ce6819ffe9f0e4965e603fbb2e6250f3887e7b322"
+    },
+    {
+      "path": "ARCHIVE-BINDINGS.json",
+      "bytes": 6690,
+      "sha256": "5c9e0679d18cfbe8f340c86d8064ddcd992d8c8481704c09de38f5e2a46deee9"
+    },
+    {
+      "path": "REVIEWER-PARSER-QUALIFICATION.json",
+      "bytes": 2391,
+      "sha256": "cf9a254813a80e994c7fad6510a346b2833a470b9deab0496b83c955e47c9cb4"
+    },
+    {
+      "path": "REVIEWER-AUDIT-01.json",
+      "bytes": 409,
+      "sha256": "3ef227b67d5aed6b2eb80196f13dab646b403da5d43ee6d018a2f8e5490a7734"
+    },
+    {
+      "path": "REVIEWER-AUDIT-02.json",
+      "bytes": 584,
+      "sha256": "6cf23ee2a16b2442338e7de4a60421165c80f265ecdd157a7c0aebd1821d2ca9"
+    },
+    {
+      "path": "VERIFIER-INPUT-PORT.json",
+      "bytes": 415,
+      "sha256": "9fb2dadae334125f43965131cef5d138f808f10508fc150a535a144d8882edc8"
+    },
+    {
+      "path": "audit_current_ci.py",
+      "bytes": 13179,
+      "sha256": "ceb31cddb0cb9b152cc4d0b4b6d21601a55c8f18e621b540cd28a7aa3914d8a8"
+    },
+    {
+      "path": "audit_current_ci-02.py",
+      "bytes": 13250,
+      "sha256": "2a911b6e0d030d2aef661743a2c7c2665a8829f3a74ddc6cd85b7c7a8b9f600f"
+    },
+    {
+      "path": "qualify_current_ci.py",
+      "bytes": 7526,
+      "sha256": "4d839abb0f5bdb90da014d34e616ae0dbfb7492f0258af705c54e88208a3ba3e"
+    }
+  ]
+}

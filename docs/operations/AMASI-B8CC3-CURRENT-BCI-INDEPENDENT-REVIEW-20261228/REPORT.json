@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:48:49.357923+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_B8CC3_ORIGINAL_CI_EVIDENCE_ONLY",
+  "material_findings": [],
+  "reviewer": "shared_memory",
+  "independence": {
+    "prior_R4_author": true,
+    "semantic_R4_self_approval": false,
+    "scope": "Independent current-head CI custody, original execution identity, coverage and qualifications. No semantic acceptance of authored R4 or previously reviewed component outcomes."
+  },
+  "identity": {
+    "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+    "sole_parent_source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "source_A23_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "actual_PR_merge": "97d418cd0dc2e3e472fce457cfb9b79e37f7876c",
+    "actual_PR_merge_parents": [
+      "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+    ],
+    "actual_PR_merge_tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+    "Draft_PR": 2625,
+    "runtime_source_is_A23_not_deployment_B": true,
+    "release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "candidate_intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964"
+  },
+  "original_inputs": {
+    "collector_report_sha256": "67c7cc29019d6ba59737653d2b9d4be009bc2908ad7a601e92009068f81d2e8b",
+    "collector_manifest_sha256": "f409635e112cc4100ced791fd4bd55e6c41ed45f827a84803f9156c22cd12f3f",
+    "collector_risk_sha256": "1c5e460640985d0886de999586a41fe31e855f3063af15ca527a5131e4306e28",
+    "raw_filename": "B8CC3-CI-01.zip",
+    "raw_bytes": 39548470,
+    "raw_sha256": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+    "raw_members": 1186,
+    "raw_manifest_rows": 1185,
+    "all_member_bytes_hashes_and_CRC_verified": true,
+    "terminal_snapshot": "20261228T172719028750Z",
+    "payload_capture": "20261228T172752913048Z",
+    "audit": "20261228T172924298874Z"
+  },
+  "current_results": {
+    "workflow_counts": {
+      "success": 18,
+      "skipped": 1
+    },
+    "workflow_attempts": [
+      1
+    ],
+    "jobs": {
+      "success": 37,
+      "skipped": 6
+    },
+    "checks": {
+      "skipped": 6,
+      "success": 38
+    },
+    "required4_success": true,
+    "required_contexts": [
+      {
+        "context": "Backend preflight",
+        "app_id": 15368
+      },
+      {
+        "context": "Backend security contracts",
+        "app_id": 15368
+      },
+      {
+        "context": "Frontend build",
+        "app_id": 15368
+      },
+      {
+        "context": "Frontend dependency and CSP checks",
+        "app_id": 15368
+      }
+    ],
+    "required_check_job_ids": [
+      161887987498,
+      161887986978,
+      161887987153,
+      161887987346
+    ],
+    "actual_checkouts": {
+      "merge_equivalent": 18,
+      "literal": 19
+    },
+    "skipped_jobs_without_execution_proof": 6,
+    "original_joblogs_equal_current_original_runZIP_members": 37,
+    "original_archives": {
+      "run": 18,
+      "artifact": 20
+    },
+    "all_provider_API_sizes_server_digests_head_run_and_unexpired_bindings_verified": true,
+    "XML_files": 15,
+    "actual_XML_testcase_observations": 20954,
+    "XML_F_E_S": [
+      0,
+      0,
+      0
+    ],
+    "XML_suite_header_tests": 21459,
+    "header_surplus": 505,
+    "XML_counts_are_not_unique_tests_or_additive_across_contexts": true,
+    "warning_annotations": 39,
+    "CodeQL_same_check_transition": {
+      "id": 161889283794,
+      "early": "neutral",
+      "terminal": "success",
+      "annotations": 0
+    },
+    "original_quiet_summary_lines_bound": 54
+  },
+  "coverage": {
+    "modified_test_modules": 8,
+    "source_AST_bodies_rebound_to_current_Git_blob_OIDs": true,
+    "old_code_body_caches_reused_as_bytes_only_no_old_pass_transfer": true,
+    "A4_new_function_XML_observations": 75,
+    "R4_new_function_XML_observations": 57,
+    "all_new_function_XML_observations": 132,
+    "attribution_15_new_defs": "Current original 946-pass whole-batch/module command context only; no individual attribution XML.",
+    "Snap_17_new_defs": "Current original whole-module contexts 161PASS/3SKIP and 209PASS; no individual Snap XML.",
+    "charge_fixture": "Current original charge module has 71 XML observations. Cleanup changes an existing fixture, not a new test definition; individual generation-race caller XML was not established.",
+    "preflight_163": "Actual current original unittest whole-module count and command only; no per-node XML or shared Code/native rehearsal proof.",
+    "details": "CURRENT-COVERAGE-QUALIFICATIONS.json"
+  },
+  "retained_qualifications": [
+    "The Creator workflow is skipped. Six skipped jobs have no execution proof. XML 0SKIP is not a global zero-skip claim.",
+    "Quiet original contexts retain Snap MCP 481PASS/29SKIP, integration 161PASS/3SKIP, Security 57PASS/104SKIP and 88PASS/1deselected. Counts from overlapping contexts are not additive.",
+    "The same CodeQL check moved from NEUTRAL/configuration-missing to terminal SUCCESS without a rerun; CodeQL-specific 0 annotations is distinct from 39 global warnings.",
+    "One original whole-run-log GET returned 0 bytes/exit1. The original private stderr and zero-byte stdout remain preserved; one later same-endpoint recovery returned the complete current archive and matches its direct current joblogs. Empty generic unresolved lists do not erase this refusal.",
+    "No successful payload was downloaded again for this review, and no current CI retry was substituted. Earlier SourceCI, owned 661-case local suite and component tests are historical inputs only.",
+    "Fixture benchmarks and Jest artifact summaries are synthetic/current-checkout evidence only; they do not establish production cold-read latency, account completeness, campaign profitability or monetary hard caps.",
+    "The original freezer failed on push21. Separately reviewed normal transport recovery did not convert that original program failure into success. This CI packet concerns the recovered exact B, not a rerun freezer.",
+    "Current Host acceptance remains a separate qualified report. Actual shared Code native rehearsal, deployment, live tool acceptance, lease and publication decisions are outside this CI verdict.",
+    "Source import/module provenance beyond original current CI evidence is not claimed; no source-only cache or full-process-origin proof is inferred."
+  ],
+  "acquisition_qualification": "CURRENT-ACQUISITION-QUALIFICATION.json",
+  "reviewer_parser_qualification": "REVIEWER-PARSER-QUALIFICATION.json",
+  "availability": {
+    "original_full_RAW_remote_verified_at_collector_freeze": false,
+    "original_full_RAW_local_D_verified_by_reviewer": true,
+    "current_upstream_small_metadata_reported_remote_commit": "7d94a35aa933e691341efa301490a3cca3e9da81",
+    "small_metadata_availability_is_not_full_RAW_remote_custody": true,
+    "full_RAW_remote_receipt_available_to_reviewer_at_this_freeze": false,
+    "later_custody_receipts_must_append_without_rewriting_freeze_time": true
+  },
+  "privacy": {
+    "private_raw_stderr_and_full_XML_node_parameter_inventory_D_only": true,
+    "public_packet": "Sanitized flags, counts, source test names, hashes and source/CI identity bindings only.",
+    "no_private_business_identity_or_raw_response_publication": true
+  },
+  "subject_actions_by_reviewer": {
+    "Actions_GET": 0,
+    "payload_download": 0,
+    "tests": 0,
+    "source_import": 0,
+    "builds": 0,
+    "SDK_or_DB_clients": 0,
+    "Code_or_guard_or_lease": 0,
+    "source_changes": 0,
+    "publication_or_activation": 0,
+    "work": "Read existing immutable files with Python standard-library JSON/ZIP/hash/XML/AST readers; own docs publication only."
+  }
+}

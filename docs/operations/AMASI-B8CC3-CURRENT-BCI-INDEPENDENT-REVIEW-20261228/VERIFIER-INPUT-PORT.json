@@ -1,0 +1,8 @@
+{
+  "verifier_logic_reused_only": true,
+  "original_verifier_sha256": "fcdde0c3fa28961ddfc5b35dae0227ac63c91fa2a36407a88490d87a13fda809",
+  "current_verifier_sha256": "91db2c975ff035af98028cc6f3a5cbab891b021d68ea608421b79420d1318f7a",
+  "subject_execution_Git_network_or_Actions_calls": 0,
+  "current_API_logs_archives_XML_rederived": true,
+  "existing_test_body_caches_only_current_Git_blob_bound": true
+}

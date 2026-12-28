@@ -1,0 +1,39 @@
+{
+  "scope": "Reviewer data-reader qualifications; not product or CI failures.",
+  "first_reader": {
+    "utc": "2026-12-28T17:40:17.448486+00:00",
+    "script_sha256": "ceb31cddb0cb9b152cc4d0b4b6d21601a55c8f18e621b540cd28a7aa3914d8a8",
+    "exit": 1,
+    "elapsed": 2.5420928000239655,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 433,
+    "stderr_sha256": "276a4682fc3a9f98e5bc831b3b38cdd8ebadf7b4860af9e7422be4ecd95e1dc6"
+  },
+  "corrected_reader": {
+    "utc": "2026-12-28T17:41:03.759267+00:00",
+    "reader_sha256": "2a911b6e0d030d2aef661743a2c7c2665a8829f3a74ddc6cd85b7c7a8b9f600f",
+    "exit": 0,
+    "elapsed": 3.926184399984777,
+    "stdout_bytes": 303,
+    "stdout_sha256": "e1bc777e0573c327e4be0d85a1657154f00ae0d327af2cb13277eb2ea4928440",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "change": "Original skipped Creator workflow has no attempt-detail/log keys; validate original skipped snapshot/capture tag and no logs/artifacts, do not infer execution."
+  },
+  "first_reader_assumption": "The intentionally skipped Creator capture has no original_attempt_metadata or whole_run_logs keys. The first reader stopped with KeyError, as did one display-only schema inspection.",
+  "correction": "Only the data reader was changed. Validate the original terminal skipped snapshot and ORIGINAL_WORKFLOW_SKIPPED_NO_EXECUTION_PROOF tag; require no execution logs/artifacts instead of inventing attempt execution.",
+  "original_reader_and_stderr_preserved_on_D": true,
+  "current_reader_sha256": "2a911b6e0d030d2aef661743a2c7c2665a8829f3a74ddc6cd85b7c7a8b9f600f",
+  "qualification_reader_sha256": "4d839abb0f5bdb90da014d34e616ae0dbfb7492f0258af705c54e88208a3ba3e",
+  "initial_port_receipt_retained": {
+    "verifier_logic_reused_only": true,
+    "original_verifier_sha256": "fcdde0c3fa28961ddfc5b35dae0227ac63c91fa2a36407a88490d87a13fda809",
+    "current_verifier_sha256": "91db2c975ff035af98028cc6f3a5cbab891b021d68ea608421b79420d1318f7a",
+    "subject_execution_Git_network_or_Actions_calls": 0,
+    "current_API_logs_archives_XML_rederived": true,
+    "existing_test_body_caches_only_current_Git_blob_bound": true
+  },
+  "initial_port_hash_is_not_final_reader_hash": true,
+  "no_subject_test_import_CI_or_Actions_GET": true
+}

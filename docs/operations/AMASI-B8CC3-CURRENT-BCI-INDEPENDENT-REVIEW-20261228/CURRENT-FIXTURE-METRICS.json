@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "observations": [
+    {
+      "run": 52342153216,
+      "artifact": 18069983982,
+      "member": "operational-demand-read-benchmark.json",
+      "sha256": "c568c8ff179c8637298d057877917c74ee71b2ef07d26a90be74604cdd6c580e",
+      "selected_original_fixture_or_Jest_scalars": {
+        "cold_home_ms": 1794.2980679999891,
+        "first_useful_target_met": true,
+        "ready_target_met": true,
+        "health_equivalent_target_met": true,
+        "staff_bootstrap_target_met": true
+      },
+      "classification": "Synthetic/current-checkout fixture or Jest observations only; no production cold-read, profitability or account-completeness claim."
+    },
+    {
+      "run": 52342153216,
+      "artifact": 18069983982,
+      "member": "operational-demand-register-benchmark.json",
+      "sha256": "6671193085d444263a791c53c46babdef32ce8483444954c232bfefd459393bf",
+      "selected_original_fixture_or_Jest_scalars": {
+        "report_reduction_fraction": 0.95,
+        "cold_build_ms": 861.738146000107
+      },
+      "classification": "Synthetic/current-checkout fixture or Jest observations only; no production cold-read, profitability or account-completeness claim."
+    },
+    {
+      "run": 52342153216,
+      "artifact": 18069063924,
+      "member": "operational-frontend.json",
+      "sha256": "0d9b75070c61d669cd322aeb616145fb9c55eb98c61f7075e9f497402712ec1a",
+      "selected_original_fixture_or_Jest_scalars": {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 128,
+        "numPassedTests": 2030,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTotalTestSuites": 128,
+        "numTotalTests": 2030
+      },
+      "classification": "Synthetic/current-checkout fixture or Jest observations only; no production cold-read, profitability or account-completeness claim."
+    },
+    {
+      "run": 52342153294,
+      "artifact": 18070366558,
+      "member": "g47-frontend.json",
+      "sha256": "592dec05d2c0607072c007e9a2e4cb8c62a164cca777ba29e90d9b2052d4f5f0",
+      "selected_original_fixture_or_Jest_scalars": {
+        "numFailedTestSuites": 0,
+        "numFailedTests": 0,
+        "numPassedTestSuites": 18,
+        "numPassedTests": 242,
+        "numPendingTestSuites": 0,
+        "numPendingTests": 0,
+        "numTotalTestSuites": 18,
+        "numTotalTests": 242
+      },
+      "classification": "Synthetic/current-checkout fixture or Jest observations only; no production cold-read, profitability or account-completeness claim."
+    }
+  ],
+  "not_unique_or_additive_across_contexts": true,
+  "no_real_production_performance_or_business_truth": true
+}

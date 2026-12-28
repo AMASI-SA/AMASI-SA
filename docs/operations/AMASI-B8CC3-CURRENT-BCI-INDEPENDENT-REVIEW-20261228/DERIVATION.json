@@ -1,0 +1,370 @@
+{
+  "scope": "INDEPENDENT_ORIGINAL_CURRENT_B8CC3_BCI_DATA_ONLY_AUDIT",
+  "deployment_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "raw_bytes": 39548470,
+  "raw_sha256": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+  "raw_manifest_rows": 1185,
+  "raw_members": 1186,
+  "all_rows_hashes_CRC_verified": true,
+  "prior_R4_authorship_disclosed": true,
+  "semantic_R4_self_approval": false,
+  "raw_upstream_remote_verified_at_collector_freeze": false,
+  "workflow_counts": {
+    "success": 18,
+    "skipped": 1
+  },
+  "workflow_attempts": [
+    1
+  ],
+  "jobs": {
+    "success": 37,
+    "skipped": 6
+  },
+  "checks": {
+    "skipped": 6,
+    "success": 38
+  },
+  "required_contexts": [
+    {
+      "context": "Backend preflight",
+      "app_id": 15368
+    },
+    {
+      "context": "Backend security contracts",
+      "app_id": 15368
+    },
+    {
+      "context": "Frontend build",
+      "app_id": 15368
+    },
+    {
+      "context": "Frontend dependency and CSP checks",
+      "app_id": 15368
+    }
+  ],
+  "actual_checkouts": {
+    "merge_equivalent": 18,
+    "literal": 19
+  },
+  "skipped_no_execution_logs": 6,
+  "original_joblogs_equal_runZIPs": 37,
+  "original_archive_counts": {
+    "run": 18,
+    "artifact": 20
+  },
+  "XML": [
+    {
+      "run": 52342153216,
+      "artifact": 18069983982,
+      "path": "operational-backend.xml",
+      "sha256": "2cf84824d729707c1777c8ac66f3f79ad80b0ba80ceb8230f94af6092549af18",
+      "case_nodes": 9705,
+      "header_tests": 9878,
+      "difference": 173
+    },
+    {
+      "run": 52342153216,
+      "artifact": 18069983982,
+      "path": "operational-demand-read.xml",
+      "sha256": "2d6508346bba0ea24ce53b44a782e08fbe3ffc0d0f4d86999c1df69c9f22be3d",
+      "case_nodes": 115,
+      "header_tests": 115,
+      "difference": 0
+    },
+    {
+      "run": 52342153216,
+      "artifact": 18069072737,
+      "path": "operational-worker.xml",
+      "sha256": "034dc3665f0c4a626747bdea25e89bb2c44ed2432c5a7fab024db18e6d0a33d7",
+      "case_nodes": 4,
+      "header_tests": 4,
+      "difference": 0
+    },
+    {
+      "run": 52342153220,
+      "artifact": 18070787167,
+      "path": "eligibility-backend.xml",
+      "sha256": "f13c2c561607ff77c2f57079c123ba5e4330819cd04bd59207cea4768b8a0db1",
+      "case_nodes": 7794,
+      "header_tests": 7891,
+      "difference": 97
+    },
+    {
+      "run": 52342153267,
+      "artifact": 18069702100,
+      "path": "salla-tests.xml",
+      "sha256": "56fc813148fea279f0ec9c5086943c3ae46cf485938d61c4f754c177e4b16913",
+      "case_nodes": 113,
+      "header_tests": 123,
+      "difference": 10
+    },
+    {
+      "run": 52342153267,
+      "artifact": 18069702100,
+      "path": "tests.xml",
+      "sha256": "9457adafdddcf2d2991f19e33e5d82235e3445c1379f16d0f3795bf4d96bf6e3",
+      "case_nodes": 354,
+      "header_tests": 354,
+      "difference": 0
+    },
+    {
+      "run": 52342153294,
+      "artifact": 18071255067,
+      "path": "native-inventory.xml",
+      "sha256": "79d25a5669404288bf1383ac5d0027b426bf047cedc58d9dd10fbad3935d860f",
+      "case_nodes": 68,
+      "header_tests": 68,
+      "difference": 0
+    },
+    {
+      "run": 52342153294,
+      "artifact": 18070680479,
+      "path": "salla-products-projection.xml",
+      "sha256": "972b465a352a6be86ab41697535334fe4158c41fd63f0e7c912121e95aca5a12",
+      "case_nodes": 291,
+      "header_tests": 389,
+      "difference": 98
+    },
+    {
+      "run": 52342153294,
+      "artifact": 18070301523,
+      "path": "supplier-bundle.xml",
+      "sha256": "7dcb5e4ddc5d4cb63156ab8c12de145e9fe054602b1a4be14aaaed5e8e15b0ec",
+      "case_nodes": 120,
+      "header_tests": 120,
+      "difference": 0
+    },
+    {
+      "run": 52342153294,
+      "artifact": 18070086901,
+      "path": "g47-order-cost.xml",
+      "sha256": "7a7b8ca6a23e99839793b25a49ae16474c0c142e3c49f84330a0fac317f621d0",
+      "case_nodes": 436,
+      "header_tests": 436,
+      "difference": 0
+    },
+    {
+      "run": 52342153294,
+      "artifact": 18067999948,
+      "path": "g47-backend.xml",
+      "sha256": "4ab2095102385f0452e367b006852d856214345d1624f49657bddb80ec35d5bf",
+      "case_nodes": 359,
+      "header_tests": 486,
+      "difference": 127
+    },
+    {
+      "run": 52342153416,
+      "artifact": 18070631128,
+      "path": "amasi-ai-contracts.xml",
+      "sha256": "fb2793af10920d95b6b240e1d47ecf30be968f09905f74da22733fde196929d7",
+      "case_nodes": 1449,
+      "header_tests": 1449,
+      "difference": 0
+    },
+    {
+      "run": 52342153416,
+      "artifact": 18070631128,
+      "path": "amasi-fee-contracts.xml",
+      "sha256": "8b4328751674812addd4a1c6b82608ee941a22232acbaaf33bfb82f023f6b829",
+      "case_nodes": 33,
+      "header_tests": 33,
+      "difference": 0
+    },
+    {
+      "run": 52342153416,
+      "artifact": 18070631128,
+      "path": "amasi-owner-navigation.xml",
+      "sha256": "36959674c1f852978253ed67b669f7fb6e34819e380d0f044b8671403acc29d4",
+      "case_nodes": 20,
+      "header_tests": 20,
+      "difference": 0
+    },
+    {
+      "run": 52342153416,
+      "artifact": 18070631128,
+      "path": "amasi-native-inventory.xml",
+      "sha256": "59549588d9ee4cea219276ef479f119fc994427f03f52758242bf726857be3a8",
+      "case_nodes": 93,
+      "header_tests": 93,
+      "difference": 0
+    }
+  ],
+  "XML_node_observations": 20954,
+  "XML_F_E_S": [
+    0,
+    0,
+    0
+  ],
+  "XML_header_sum": 21459,
+  "XML_header_surplus": 505,
+  "not_unique_tests": true,
+  "fresh_source_AST_to_XML": [
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "baseline_blob": "ae5cceeedb6ae5b8592fb8e17cdf5104e879cf5f",
+      "source_blob": "850af85e3c744386f37eb8fe89810fd121c417bd",
+      "new_defs": 1,
+      "new_XML_case_observations": 2,
+      "module_XML_observations": 62,
+      "new_names": [
+        "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "baseline_blob": "39558d9631f076566fdbcd52123029cc611873b7",
+      "source_blob": "affae42c89cefc9202a4991627554381b90506d9",
+      "new_defs": 7,
+      "new_XML_case_observations": 21,
+      "module_XML_observations": 24,
+      "new_names": [
+        "test_r4_actual_task_native_owner_produces_one_bounded_proof_and_preserves_generic_heartbeat",
+        "test_r4_enabled_but_unbound_task_clears_previous_proof_instead_of_borrowing_config_owner",
+        "test_r4_generic_heartbeat_database_errors_are_not_hidden",
+        "test_r4_native_pipeline_keeps_dollar_owner_literal_and_never_renews_late_or_future_sample",
+        "test_r4_optional_authorization_cancellation_never_writes_a_post_cancel_pulse",
+        "test_r4_optional_proof_clears_on_binding_task_races_and_failure_without_changing_generic_jobs",
+        "test_r4_unbound_task_and_disabled_hook_never_invent_owner_proof"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "baseline_blob": "55db38ee126d7223d087347730d2a008ec59c73d",
+      "source_blob": "ddc7439faaa342934de82ca0aad12cdfc35917ae",
+      "new_defs": 15,
+      "new_XML_case_observations": 0,
+      "module_XML_observations": 0,
+      "new_names": [
+        "test_existing_native_tiktok_routing_without_marker_is_preserved",
+        "test_first_party_flat_campaign_is_not_financial_attribution",
+        "test_first_party_name_hint_does_not_become_canonical_inference",
+        "test_first_party_nested_campaign_is_not_reintroduced",
+        "test_first_party_record_does_not_change_original_direct_salla_source",
+        "test_first_party_timestamp_alone_cannot_authorize_flat_fields",
+        "test_marketing_evidence_selection_keeps_original_order_profit_facts",
+        "test_native_tiktok_loader_uses_raw_candidates_without_first_party_overlay",
+        "test_original_provider_is_not_overridden_by_first_party_projection",
+        "test_original_salla_campaign_wins_conflicting_first_party_projection",
+        "test_original_salla_nested_campaign_survives_first_party_record",
+        "test_present_first_party_marker_cannot_authorize_flat_fields",
+        "test_raw_hierarchy_wins_conflicting_first_party_hierarchy",
+        "test_raw_salla_identity_survives_null_and_timestamp_markers",
+        "test_raw_tiktok_route_survives_conflicting_first_party_provider"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "baseline_blob": "40fcbe79e357c370a774269706a518d43a044bd2",
+      "source_blob": "c852623f242623577f7eb61f37738f5baf405759",
+      "new_defs": 5,
+      "new_XML_case_observations": 17,
+      "module_XML_observations": 58,
+      "new_names": [
+        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit",
+        "test_r2_complete_attribution_preserves_known_and_true_empty_results",
+        "test_r2_missing_campaign_fx_does_not_invent_an_exchange_rate",
+        "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown",
+        "test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_facts"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "baseline_blob": "59e3c2c67d39a8ac23ea1c127d6528e8df2c7739",
+      "source_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "new_defs": 8,
+      "new_XML_case_observations": 58,
+      "module_XML_observations": 84,
+      "new_names": [
+        "test_combined_complete_witness_cas_miss_then_expiry_never_claims_or_refunds",
+        "test_combined_expiry_after_real_cas_and_concurrent_witness_loss_retains_uncertainty",
+        "test_combined_missing_witness_and_clock_boundary_preserve_reserved_claim",
+        "test_native_hook_clock_boundary_denies_after_await",
+        "test_native_hook_clock_boundary_keeps_explicit_test_time",
+        "test_stored_budget_proof_absent_current_evidence_still_blocks_reservation",
+        "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch",
+        "test_stored_budget_proof_missing_field_denies_before_dispatch_cas"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "baseline_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+      "source_blob": "7e95157ba843f6c298d3eaf77fc7f69c3c2d9790",
+      "new_defs": 10,
+      "new_XML_case_observations": 34,
+      "module_XML_observations": 79,
+      "new_names": [
+        "test_r4_actual_native_producer_row_is_read_by_public_consumer_in_the_same_owner_snapshot",
+        "test_r4_corrupt_native_bson_datetime_is_unknown_without_mutating_or_bypassing_budget",
+        "test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial",
+        "test_r4_observation_expiry_uses_read_time_after_native_await",
+        "test_r4_observation_never_swallows_shared_source_guards",
+        "test_r4_one_positive_replica_is_an_observation_not_all_replica_or_completion_proof",
+        "test_r4_optional_database_unavailability_is_unknown_but_expired_budget_still_fails",
+        "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries",
+        "test_r4_unknown_heartbeat_is_never_a_global_false_or_private_payload",
+        "test_r4_unverified_release_context_never_reads_heartbeat"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_operational_order_charge_export.py",
+      "baseline_blob": "9d69d2f4a181af0771acd37f142de61cc244ad18",
+      "source_blob": "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef",
+      "new_defs": 0,
+      "new_XML_case_observations": 0,
+      "module_XML_observations": 71,
+      "new_names": [],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    },
+    {
+      "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+      "baseline_blob": "15ec719fb93e45ea253c7850b24cc450adc5cb54",
+      "source_blob": "be710f6d726ba1b795a89db92573c775f00a2e18",
+      "new_defs": 17,
+      "new_XML_case_observations": 0,
+      "module_XML_observations": 0,
+      "new_names": [
+        "test_captured_catalog_bounded_maximum_rows_and_output",
+        "test_captured_catalog_checks_cumulative_input_budget_before_serialization",
+        "test_captured_catalog_checks_identity_types_before_equality",
+        "test_captured_catalog_complete_empty_and_invalid_generation_boundaries",
+        "test_captured_catalog_digest_is_frozen_before_that_response_save",
+        "test_captured_catalog_ignores_unselected_extras_and_binds_missing_zero_and_run",
+        "test_captured_catalog_json_string_escape_budget_matches_canonical_output",
+        "test_captured_catalog_keeps_original_cancellation",
+        "test_captured_catalog_later_api_failure_cannot_publish_positive_prefix",
+        "test_captured_catalog_metadata_does_not_change_original_empty_hierarchy_proof",
+        "test_captured_catalog_optional_unavailable_does_not_prevent_original_saves",
+        "test_captured_catalog_output_capacity_keeps_original_save_results",
+        "test_captured_catalog_preserves_original_sequence_and_non_authority",
+        "test_captured_catalog_rejects_input_before_copy_or_serialization",
+        "test_captured_catalog_separates_capture_from_partial_persistence",
+        "test_captured_catalog_serialization_failure_is_optional",
+        "test_captured_catalog_status_is_not_a_fourth_sync_entity"
+      ],
+      "body_cache_rehash_current_OIDs_no_old_outcome_transfer": true
+    }
+  ],
+  "fresh_A4_subset": 75,
+  "fresh_R4_subset": 57,
+  "warnings": {
+    "warning": 39
+  },
+  "CodeQL_same_check_transition": {
+    "id": 161889283794,
+    "early": "neutral",
+    "terminal": "success",
+    "annotations": 0
+  },
+  "quiet_context_count": 54,
+  "acquisition_errors": [],
+  "no_subject_import_test_build_CI_or_successful_payload_download": true
+}

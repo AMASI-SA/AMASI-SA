@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-28T17:40:17.448486+00:00",
+  "script_sha256": "ceb31cddb0cb9b152cc4d0b4b6d21601a55c8f18e621b540cd28a7aa3914d8a8",
+  "exit": 1,
+  "elapsed": 2.5420928000239655,
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 433,
+  "stderr_sha256": "276a4682fc3a9f98e5bc831b3b38cdd8ebadf7b4860af9e7422be4ecd95e1dc6"
+}

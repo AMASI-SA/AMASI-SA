@@ -1,0 +1,19 @@
+{
+  "endpoint_run": 52342153267,
+  "attempt": 1,
+  "original_exit": 1,
+  "original_stdout_bytes": 0,
+  "original_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "original_stderr_bytes": 126,
+  "original_stderr_sha256": "623ebb21b21e54ccda6dbec2385b3af910a72d47304d40fa76a186dc61763829",
+  "private_original_stderr_not_copied_to_public_review": true,
+  "contains_connection_word_only_no_cause_forensics": true,
+  "later_exit": 0,
+  "later_archive_bytes": 191256,
+  "later_archive_sha256": "249b9bd140d0d79ca5ca304393daef119e8fdff9737b9f4dd2d75a880544e17f",
+  "same_current_run_metadata_and_two_direct_joblogs_match": true,
+  "original_nested_refusal_retained": true,
+  "unresolved_payload_errors": 0,
+  "generic_latest_audit_empty_list_does_not_erase_original_failure": true,
+  "no_collector_auth_global_config_CI_environment_change_claimed_by_reviewer": true
+}
