@@ -1,0 +1,38 @@
+{
+  "helpers": [
+    {
+      "path": "snapshot_ci.py",
+      "bytes": 7652,
+      "sha256": "157062b814c848e379a75577398844e9dddadde9fd1319eb037411347991136b",
+      "template_byte_exact": true
+    },
+    {
+      "path": "audit_outputs.py",
+      "bytes": 16813,
+      "sha256": "cdb21c187d60c1631b62efffd015a68db7a4c9e1d01d2527742c94c91d7087b1",
+      "template_byte_exact": true
+    },
+    {
+      "path": "checkout_audit.py",
+      "bytes": 3610,
+      "sha256": "9109e73bd64da6819d8745e5513750c639cff5e14ba5266cd497e6c449583b3d",
+      "template_byte_exact": true
+    },
+    {
+      "path": "capture_host_payloads.py",
+      "sha256": "0a76bc08e4b5b884b1d8f207fa6789026f236a749dfa68cda772ecd78c053071",
+      "only_main_and_required_os_import_modified": true,
+      "scope": "Host-only filters and no whole-run archive GET; or private child Git env isolation. No repository code imported/executed."
+    },
+    {
+      "path": "bind_git.py",
+      "sha256": "817df31941c8b63b4391107eab189e507663236f8dd9edeb92f811cfed343972",
+      "only_main_and_required_os_import_modified": true,
+      "scope": "Host-only filters and no whole-run archive GET; or private child Git env isolation. No repository code imported/executed."
+    }
+  ],
+  "own_store_no_alternates": true,
+  "fresh_remote_ref_observation": "fca5c691189f9c5e70117a56cd1122a1452320dd\trefs/heads/codex/amasi-ai-financial-view-inventory8b-release-20261228\n8b5569ae2e08ea9294215f5b9b6843aee44ed5a8\trefs/heads/hotfix/prod-snap-meta-final\n",
+  "legacy_fields_qualification": "source_A2/A2 mean current A3 e460 as defined by this new contract, not historical A091.",
+  "old_snapshots_payloads_counts_or_verdicts_copied": false
+}

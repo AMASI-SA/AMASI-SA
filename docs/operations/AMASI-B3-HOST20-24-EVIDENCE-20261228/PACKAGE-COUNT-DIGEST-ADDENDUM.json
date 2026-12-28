@@ -1,0 +1,48 @@
+{
+  "B": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "all_counts_derived_from_current_B3_intent_tar_and_native_package_proof": true,
+  "hosts": [
+    {
+      "backend_package_digest_matches_independent_record_reconstruction": true,
+      "current_backend_manifest_records": 1759,
+      "current_intent_public_files": 390,
+      "derived_backend_package_records": 1760,
+      "derived_frontend_package_records": 1899,
+      "frontend_package_digest_matches_independent_record_reconstruction": true,
+      "generated_build_regular_files": 393,
+      "generated_tar_regular_files": 396,
+      "generated_tar_total_members": 402,
+      "host_node": "20.20.2",
+      "native_backend_package_count": 1760,
+      "native_frontend_package_count": 1899,
+      "native_proof_covers_counts_digests_and_original_verifier_success_not_a_new_package_execution": true,
+      "no_original_isolated_package_directory_dump_retained": true,
+      "source_frontend_records_ignored_by_original_copy_policy": [],
+      "source_frontend_records_included": 1506
+    },
+    {
+      "backend_package_digest_matches_independent_record_reconstruction": true,
+      "current_backend_manifest_records": 1759,
+      "current_intent_public_files": 390,
+      "derived_backend_package_records": 1760,
+      "derived_frontend_package_records": 1899,
+      "frontend_package_digest_matches_independent_record_reconstruction": true,
+      "generated_build_regular_files": 393,
+      "generated_tar_regular_files": 396,
+      "generated_tar_total_members": 402,
+      "host_node": "24.19.0",
+      "native_backend_package_count": 1760,
+      "native_frontend_package_count": 1899,
+      "native_proof_covers_counts_digests_and_original_verifier_success_not_a_new_package_execution": true,
+      "no_original_isolated_package_directory_dump_retained": true,
+      "source_frontend_records_ignored_by_original_copy_policy": [],
+      "source_frontend_records_included": 1506
+    }
+  ],
+  "no_old_counts_or_payloads_used": true,
+  "no_tests_builds_adapter_import_or_execution": true,
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "task": "AMASI-B3-HOST20-24-EVIDENCE-20261228"
+}

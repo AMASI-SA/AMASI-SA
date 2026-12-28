@@ -1,0 +1,44 @@
+[
+  {
+    "evidence": "Independent Git tree/sole-parent/full-history checks and byte-exact original candidate JSON",
+    "id": "HOST-01",
+    "requirement": "Exact B3/A3/J/RG/intent-only binding",
+    "result": "PASS_GIT_DATA"
+  },
+  {
+    "evidence": "Both raw checkout command stdout and original API attempt1/job/step metadata; independent actual commit tree API",
+    "id": "HOST-02",
+    "requirement": "Original literal B3 checkouts and first attempts",
+    "result": "PASS_ORIGINAL_CI"
+  },
+  {
+    "evidence": "Native environment/build objects, source workflow, original step success and retained logs",
+    "id": "HOST-03",
+    "requirement": "Original native20/24 Host, Gitless adapter, governed22.23.2/Yarn1.22.22",
+    "result": "PASS_ORIGINAL_CI_MODELED_GITLESS"
+  },
+  {
+    "evidence": "Four API digest-bound original ZIPs; each original tar SHA256/CRC/all member hashes and mode records; exact expected candidate records",
+    "id": "HOST-04",
+    "requirement": "Current tar membership/modes/proof/frontend/backend/intent identity",
+    "result": "PASS_OFFLINE_AUDIT"
+  },
+  {
+    "evidence": "Current source+generated tar record reconstruction independently matches both native package proof counts/digests",
+    "id": "HOST-05",
+    "requirement": "Current isolated package counts and record digests",
+    "result": "PASS_WITH_NO_FULL_PACKAGE_DUMP"
+  },
+  {
+    "evidence": "Original inline assertion source/log + successful native step + runtime log",
+    "id": "HOST-06",
+    "requirement": "HTTP MIME/exact metadata/query/Host/cache/SPA contracts",
+    "result": "QUALIFIED_PASS_NO_SEPARATE_RAW_RESPONSES"
+  },
+  {
+    "evidence": "Owned by root/R11 independently; outside this scoped packet",
+    "id": "HOST-07",
+    "requirement": "All SourceCI/BCI and actual native/published release",
+    "result": "NOT_CLAIMED"
+  }
+]

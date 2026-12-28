@@ -1,0 +1,17 @@
+{
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "MANIFEST_sha256": "f1be0833717b048d6d3d4ef03ff731139650e92b527a4e2b729837d0f42dc881",
+  "PACKAGE_ADDENDUM_sha256": "9ecbed7391c657ee94f1292a6dc81d26714284e9d6fab0be3136ec2f796cd7da",
+  "REPORT_sha256": "9ddbb017a1531e58ded8cd6159b07f0c4a450cf37d55d08660e78227e19921e8",
+  "ZIP": {
+    "CRC_PASS": true,
+    "all_manifest_members_verified": 220,
+    "bytes": 11315915,
+    "file": "HOST-B3-RAW-01.zip",
+    "members": 221,
+    "sha256": "c19bc8dd1c20069ba18b3c13259bba57524f05b7d1e34ccef34c05fa7191b236"
+  },
+  "acceptance_role": "HOST_LAYER_INPUT_ONLY_OTHER_RELEASE_LAYERS_SEPARATE",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "task": "AMASI-B3-HOST20-24-EVIDENCE-20261228"
+}
