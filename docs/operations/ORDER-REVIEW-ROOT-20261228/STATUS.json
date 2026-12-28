@@ -102,14 +102,16 @@
     "release_readiness_run": 52374304215,
     "release_readiness": "success; Node20 and Node24 Linux clean-clone adapter/package rehearsals passed",
     "source_intent_artifact": 18080084423,
-    "source_readiness_run": 52370841750
+    "source_readiness_run": 52370841750,
+    "production_merge_readiness_run": 52377893171,
+    "production_merge_readiness": "success on exact merge 982f3b7492ab8863963275a6c98ec95ba4b556cd"
   },
   "release_guard": "not_started; shared editor controlled by active AMASI-management chat; do not clear any lease",
   "deployment": "authorized; not_started; no change to /app by this task",
   "source_checkpoint_sha": "294892edd9c63e7b87c0f0fb4c68ca434e4828b8",
   "source_checkpoint_tree": "74d644811f2d25d30e92cc314dd534620112f536",
   "original_base_sha": "ec1c0e62de825a292f2e156717ec5b3f61449630",
-  "observed_at_utc": "2026-12-28T20:22:41.566632+00:00",
+  "observed_at_utc": "2026-12-28T20:27:49.781583+00:00",
   "source_branch": "codex/order-review-root-20261228",
   "release_source_sha": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
   "release_intent_commit": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
@@ -126,5 +128,16 @@
     ]
   },
   "canonical_ledger": "Issue #1006 cross-reference to PR #2626 verified. Issue comment capacity is exhausted; preserve unrelated body/comments. PR body is linked handoff record.",
-  "evidence_branch_policy": "Evidence only. Do not merge this status checkpoint into a frozen release or deploy it. Frozen source A and intent B remain on source branch unchanged."
+  "evidence_branch_policy": "Evidence only. Do not merge this status checkpoint into a frozen release or deploy it. Frozen source A and intent B remain on source branch unchanged.",
+  "last_publication_attempt": {
+    "authorized": true,
+    "shared_editor_claim": "refused; tab766761680 remains owned by chat01a2b2b2-703e-7933-827d-627d614c18df",
+    "owner_chat_state": "active; independently reviewing recovery procedure before building",
+    "app_status_run": false,
+    "app_mutated": false,
+    "lease_created": false,
+    "publish_clicked": false,
+    "runtime_source_git_sha": "4fb5e383117cc812996ed129bccc3e4b3ae3670c",
+    "runtime_is_candidate": false
+  }
 }
