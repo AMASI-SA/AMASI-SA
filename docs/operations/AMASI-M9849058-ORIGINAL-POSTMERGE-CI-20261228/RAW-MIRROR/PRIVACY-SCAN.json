@@ -1,0 +1,4 @@
+{
+  "findings": [],
+  "scope": "Narrow public credential/signedURL scan of current task metadata/stderr; original actual CI artifacts retained as original data."
+}
