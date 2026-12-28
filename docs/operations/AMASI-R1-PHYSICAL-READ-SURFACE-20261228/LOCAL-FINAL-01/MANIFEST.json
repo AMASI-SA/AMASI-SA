@@ -1,0 +1,21 @@
+{
+  "source": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+  "scope": "CA3_EVIDENCE_CUSTODY_NOT_FINAL_ACCEPTANCE",
+  "files": [
+    {
+      "path": "R1-CA3-LOCAL-EVIDENCE-01.zip",
+      "bytes": 122449,
+      "sha256": "b619410a6fa205a9b3d08f227e2ccea14d0340cf90020cda75e33db7c54c7ea9"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 7599,
+      "sha256": "a6018a2221dea766cc2c239184177dc7862b06de570f2602d80d7a38602044ec"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 6546,
+      "sha256": "b944d4512e596b35c56975538fb775ba936bc387591887af432fb6347688d61a"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "state": "FROZEN_CA3_LOCAL_EVIDENCE_PRESERVED_WITH_TWO_OPEN_ROOT_FINDINGS",
+  "source": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+  "tree": "03d391f0a8579ecac6c3d588189bb283fb0a765f",
+  "parent_WIP": "5d500d4e5b7b280b28c53ed78c2fccc32f3d8104",
+  "base_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
+  "behavior": "One opt-in product_evidence section on existing inventory tool resolves a narrow owner-bound native header chain and separately qualified saved-generation rows. It explains missing witnesses without computing stock quantities, granting coverage, rewriting data or creating a client/producer.",
+  "changed_paths": [
+    "backend/mezan_mcp/inventory_read.py",
+    "backend/mezan_mcp/inventory_evidence_read.py",
+    "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+  ],
+  "invariants": [
+    "Default/status/items supported behavior preserved; new selectors require explicit diagnostic section",
+    "Original auth/scopes/flags and generic DecisionDatabase allowlists unchanged",
+    "Current A6/B/Root/prod and release intent unchanged; source ancestry contains no new intent transition",
+    "Original native inventory test definitions AST preserved;10 new FakeDB cases and declared RED symbol-prefix port only",
+    "No financial/cost/quantity/projection/eligibility/stocktake writer logic altered; fixed operation/field reads only"
+  ],
+  "verification": {
+    "RED": "1F1P complete on immutable A6 exports; qualified stable-reader seam, auth/release stubs and namespace omission; checkpoint8ab8777",
+    "GREEN": {
+      "HEAD": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skips": 0,
+      "original_native_Mongo_cases_deselected": 3,
+      "new_FakeDB_cases": 10,
+      "old_pure_opt_in_case": 1,
+      "pytest_seconds": 7.2,
+      "outer_seconds": 9.156979399966076,
+      "stderr_bytes": 0
+    },
+    "bindings": {
+      "source_modules": 222,
+      "source_exec_records": 222,
+      "all_combined_unique_paths_rehashed_to_HEAD": 222,
+      "actual_source_packages_loaded": true,
+      "static_driver_modules_loaded": 126,
+      "client_attempts": 0,
+      "refusals": 0,
+      "guard_classes_still_installed": true,
+      "event_loop_bootstrap_before_guards": true
+    },
+    "public_schema": {
+      "actual_local_ASGI_tools_list_equals_actual_getter": true,
+      "tool_count_for_synthetic_profile": 27,
+      "other26definitions_serialized_byteexact": true,
+      "new_enum_and_product_selectors_accepted_and_routed": true,
+      "content_text_equals_structuredContent": true,
+      "third_runtime_schema_file_changed": false,
+      "auth_release_boundary_stubs": true
+    }
+  },
+  "first_failures_retained": [
+    {
+      "kind": "Original source feature RED",
+      "result": "1F1P; new diagnostic absent; not inventory data defect"
+    },
+    {
+      "kind": "Source commit preparation",
+      "result": "Original Git128 missing author identity preserved privately in SOURCE-WIP-01. Continuation used same-agent source249 identity in process only, with staged bytes unchanged; no reset/config change."
+    },
+    {
+      "kind": "Source patch preparation",
+      "result": "Initial Node JS parse refused before execution; no source patch/test ran. Exact classification retained."
+    },
+    {
+      "kind": "Public schema GREEN01 harness fixture",
+      "result": "Exit1/stderr1185B preserved. Its fake metadata recomputed observed_at between the two generation checks. Original response was not separately retained; same mechanism reproduced in GREEN02 as generation_changed, then fixture-only stable observed_at permitted the same frozen source. No product fix/rerun of successful unit suite."
+    }
+  ],
+  "limits": [
+    "Source/FakeDB/local ASGI acceptance only. No native Mongo query expression, real transaction/owner authorization, Linux CI, current live MCP/ChatGPT or deployment acceptance.",
+    "No quantities/stock coverage or source-current/revision equivalence follow from header scope completion. Native and saved observations remain separate; unknown is never zero.",
+    "3 original Mongo integration cases remain unexecuted locally. No SourceCI acquisition/dispatch/rerun or PR/release acceptance in this task.",
+    "App/auth/release are synthetic seams in these tests. Driver static imports do not imply connections; real client class constructors remained guarded.",
+    "B a9c and current release workflow are independent and untouched. No Code/CUA/lease/flags/provider/model/business action."
+  ],
+  "related_checkpoints": {
+    "contract": "d92f625e55e5d43eabe69de0a2773aa733958153",
+    "public_baseline_contract03": "de5f71e74b4731bcb1b7598d3f2c92675b27ce4d",
+    "RED": "8ab8777dec943babdcf7878fefb26ba4fbfaa568"
+  },
+  "next": "Static a9c/f1ce native-input review first; then independent RED and separately frozen successor if authorized. Do not expand ca3 source or edit A6/B.",
+  "acceptance": "Evidence custody only; not final source acceptance. Original author report remains byte-exact inside archive.",
+  "open_root_review_findings": {
+    "source": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+    "state": "ROOT_STATIC_REVIEW_FINDINGS_OPEN_REPRO_PENDING",
+    "findings": [
+      {
+        "id": "R1-CROSSWALK-01",
+        "reported_by": "root",
+        "requirement": "Documented native product crosswalk must be applied consistently to same-element item matching; no alias guessing.",
+        "reported_behavior": "location_headers accepts native product and Salla identifiers but _item_matches accepts literal native product only; receipt matching already accepts the documented keys.",
+        "independent_RED": "pending; original ca3 evidence retained unchanged"
+      },
+      {
+        "id": "R1-SAVED-CAP-02",
+        "reported_by": "root",
+        "requirement": "Incomplete optional saved branch must not cancel independently bounded native lookup when documented product/variant crosswalk is available; capacity/deadline/auth refusals remain mandatory.",
+        "reported_behavior": "Global canonical pages greater than5 trigger _Unproven before _native_links, blocking the independent narrow native branch.",
+        "independent_RED": "pending; no claim of observed production impact"
+      }
+    ],
+    "acceptance": "Not final R1 acceptance; no successor source edits or new test run in this checkpoint",
+    "priority": "Static f1ce native-input review before R1 successor work; A6/B unchanged"
+  }
+}
