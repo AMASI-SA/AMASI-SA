@@ -1,0 +1,67 @@
+{
+  "scope": "SOURCE_FLAGS_COUNTS_HASHES_AND_PROPOSAL_ONLY",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "private_business_IDs_excluded": true,
+  "files": [
+    {
+      "path": "CONTRACT.json",
+      "bytes": 464,
+      "sha256": "b95f0fea74e882cbfbd654d0c6bf7c47f1cbcfcf429d091e5da48614812762f2"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4433,
+      "sha256": "38ef2bc61bf1e36da2318ee9d8ba72c6c72188caf2d038cd4a80c7f819e95624"
+    },
+    {
+      "path": "STAGED-RUN-MANIFEST.json",
+      "bytes": 15022,
+      "sha256": "022eca99fe6b094a5a12864e9c8a6e48b6a31b003c546db3e1f334186b3d454e"
+    },
+    {
+      "path": "FLAGS-AND-IDENTITY.json",
+      "bytes": 3500,
+      "sha256": "f3ee2ed098458ba44b89c484fef234c50dd6746ab78d76f1cd045af31cd94ab9"
+    },
+    {
+      "path": "CURRENT-STATE-SANITIZED.json",
+      "bytes": 852,
+      "sha256": "a86d1c6e107d837bf1f2b8016d84f42e936ec3d1b4e293d8e23c5952dcdb853d"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 2837,
+      "sha256": "26a73d0d3e516737f70a89074d243d24395955fabf689fd26bb15a4eb4522b05"
+    },
+    {
+      "path": "NATIVE-PROOF-REUSE.json",
+      "bytes": 2381,
+      "sha256": "f24444e2b23ae8c30d2c4f12d2d14616f910440edf1b006e0c62a4b769e2b1a1"
+    },
+    {
+      "path": "MANIFEST-VALIDATION.json",
+      "bytes": 2768,
+      "sha256": "2e7110bc512acb50a19b4614b3f5d45e9697427cfe73f3caabb7d70509fa2240"
+    },
+    {
+      "path": "SOURCE-ANCHORS.json",
+      "bytes": 4052,
+      "sha256": "250f9b41ad6c0c6a801bb7c5d7c1f60aaf342a21e6e6d39ddd872e89a13c2795"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 898,
+      "sha256": "039b8e5b23f34d09ab68d3c47cc8c65210b38f4ea65ce07609e18a0a75a4643e"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 4492,
+      "sha256": "90c213a6560d06bba85de344c56cffde8393f2fbeb02ce1c245e5171b4996319"
+    },
+    {
+      "path": "ARTIFACT-BUILD-01-CLASSIFICATION.json",
+      "bytes": 562,
+      "sha256": "785bbee91b12584a09dfd23b392701fe2d42ebba45336d9d356ca793c4cace3d"
+    }
+  ]
+}

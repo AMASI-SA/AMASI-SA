@@ -1,0 +1,120 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "checks": [
+    {
+      "template_key": "budget_15m",
+      "kind": "saved_budget_review",
+      "effective_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 15
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "matched_original_validators": true
+    },
+    {
+      "template_key": "performance_hourly",
+      "kind": "saved_campaign_review",
+      "effective_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 60
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "matched_original_validators": true
+    },
+    {
+      "template_key": "campaigns_2h",
+      "kind": "saved_campaign_review",
+      "effective_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 120
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "matched_original_validators": true
+    },
+    {
+      "template_key": "yesterday_07",
+      "kind": "saved_finance_review",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 7,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "yesterday"
+      },
+      "matched_original_validators": true
+    },
+    {
+      "template_key": "inventory_12",
+      "kind": "saved_inventory_review",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 12,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "matched_original_validators": true
+    },
+    {
+      "template_key": "finance_13",
+      "kind": "saved_finance_review",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 13,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "matched_original_validators": true
+    },
+    {
+      "template_key": "digest_23",
+      "kind": "team_digest",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 23,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "matched_original_validators": true
+    }
+  ],
+  "templates": 7,
+  "kinds": 5,
+  "current_IDs_or_revisions_created": false,
+  "source_files_unchanged": 13,
+  "original_pure_functions_only": true,
+  "new_product_tests": false,
+  "native_suite_or_CI_rerun": false,
+  "audit": {
+    "network_attempts": 0,
+    "dotenv_attempts": 0
+  },
+  "exit": 0
+}

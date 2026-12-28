@@ -1,0 +1,9 @@
+{
+  "classification": "DOCUMENT_AUTHORING_TYPO_ONLY",
+  "error": "True is not defined",
+  "source_runtime_affected": false,
+  "partial_effect": "SOURCE-ANCHORS.json had been written; report object creation failed before REPORT write.",
+  "recovery": "Used JSON-encoded true boolean to write the report; no source, native test, live or flag action.",
+  "second_error": "Outer script SyntaxError from Markdown backticks in a template literal; tool body did not execute.",
+  "second_recovery": "Passed Markdown as JSON-encoded strings; no source/runtime action."
+}

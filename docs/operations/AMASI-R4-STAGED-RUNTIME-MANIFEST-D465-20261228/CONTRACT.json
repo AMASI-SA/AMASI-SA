@@ -1,0 +1,13 @@
+{
+  "task": "R4_STAGED_RUNTIME_MANIFEST_FROM_EXISTING_SOURCE",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_only": true,
+  "saved_readonly_inputs_only": true,
+  "no_live_calls": true,
+  "no_source_flag_or_deploy_changes": true,
+  "no_current_plan_or_schedule_IDs_generated": true,
+  "no_owner_approval_assumed": true,
+  "no_new_engine_or_heartbeat": true,
+  "private_identifiers_D_only": true,
+  "status": "SOURCE_AND_SAVED_EVIDENCE_PINNED"
+}

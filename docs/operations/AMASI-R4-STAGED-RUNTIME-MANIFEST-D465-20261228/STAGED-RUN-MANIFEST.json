@@ -1,0 +1,389 @@
+{
+  "task": "R4_STAGED_EXISTING_REVIEW_RUNTIME_MANIFEST",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "status": "REVIEWABLE_PROPOSAL_ONLY_NOT_EXECUTED",
+  "current_plan_id": null,
+  "current_plan_revision": null,
+  "current_schedule_ids": null,
+  "current_schedule_revisions": null,
+  "owner_approval": "NOT_CREATED_OR_INFERRED",
+  "current_state": {
+    "source_context": "Root saved post-D465 read-only calls plus root-reported owner UI; no new live observation by this agent",
+    "worker_effective_enabled": false,
+    "schedule_rows_observed": 0,
+    "team_memory_rows_observed": 0,
+    "native_execution_sample_rows": 2,
+    "native_execution_sample_total_unknown": true,
+    "native_execution_sample_is_our_action": false,
+    "memory_writes_effective_enabled_from_root_UI": false,
+    "prepared_plan_from_root_UI": false,
+    "advertising_authority_effective_enabled_from_root_UI": false,
+    "task_queue_counts": null,
+    "current_emergency_stop": null,
+    "current_plan_id": null,
+    "current_plan_revision": null,
+    "current_schedule_ids": null,
+    "current_schedule_revisions": null,
+    "root_saved_read_only": true,
+    "native_execution_more_available": true,
+    "root_original_body_hashes_kept_private_on_D": true
+  },
+  "templates": [
+    {
+      "template_key": "budget_15m",
+      "title": "مراقبة سقف الإنفاق والمخاطر",
+      "kind": "saved_budget_review",
+      "source_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 15
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "mezan_ads_budget_monitor",
+        "period": "Native daily monitor; handler passes no period arguments.",
+        "scope": "Saved spend/coverage monitor, not commitment proof, cap enforcement or ad control."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "marketing",
+      "effective_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 15
+      }
+    },
+    {
+      "template_key": "performance_hourly",
+      "title": "قراءة أداء الحملات وربط الطلبات المحفوظة",
+      "kind": "saved_campaign_review",
+      "source_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 60
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "mezan_campaign_profitability",
+        "period": "Explicit Riyadh today; days1.",
+        "scope": "First campaign page only, limit5. next_offset/coverage preserved; no automatic complete-catalog claim."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "marketing",
+      "effective_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 60
+      }
+    },
+    {
+      "template_key": "campaigns_2h",
+      "title": "مراجعة فرص الإيقاف والتوسع دون تنفيذ",
+      "kind": "saved_campaign_review",
+      "source_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 120
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "mezan_campaign_profitability",
+        "period": "Explicit Riyadh today; days1.",
+        "scope": "First campaign page only, limit5. next_offset/coverage preserved; no automatic complete-catalog claim."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "marketing",
+      "effective_schedule": {
+        "cadence": "interval",
+        "interval_minutes": 120
+      }
+    },
+    {
+      "template_key": "yesterday_07",
+      "title": "مراجعة النتائج المالية لليوم السابق",
+      "kind": "saved_finance_review",
+      "source_schedule": {
+        "cadence": "daily",
+        "hour": 7
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "yesterday"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "mezan_business_profitability",
+        "period": "Explicit Riyadh today or yesterday according to each existing template.",
+        "scope": "Preserves native unknown/incomplete financial fields and narrow margin qualifications; no accounting posting."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "finance",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 7,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      }
+    },
+    {
+      "template_key": "inventory_12",
+      "title": "مراجعة جاهزية نسخة المخزون ومصادرها",
+      "kind": "saved_inventory_review",
+      "source_schedule": {
+        "cadence": "daily",
+        "hour": 12
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "Existing inventory ready/generation metadata collection",
+        "period": "No inventory item calculation; source generation/readiness only.",
+        "scope": "complete=false and stock_refresh_started=false; no warehouse quantity refresh or balance write."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "pilot",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 12,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      }
+    },
+    {
+      "template_key": "finance_13",
+      "title": "مراجعة أرباح وتكاليف اليوم",
+      "kind": "saved_finance_review",
+      "source_schedule": {
+        "cadence": "daily",
+        "hour": 13
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "mezan_business_profitability",
+        "period": "Explicit Riyadh today or yesterday according to each existing template.",
+        "scope": "Preserves native unknown/incomplete financial fields and narrow margin qualifications; no accounting posting."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "finance",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 13,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      }
+    },
+    {
+      "template_key": "digest_23",
+      "title": "تلخيص نتائج المهام وحالات التعثر",
+      "kind": "team_digest",
+      "source_schedule": {
+        "cadence": "daily",
+        "hour": 23
+      },
+      "parameters": {
+        "days": 1,
+        "period_mode": "today"
+      },
+      "current_schedule_id": null,
+      "current_schedule_revision": null,
+      "state": "source_template_only",
+      "handler": {
+        "native_reader": "Existing task status collection",
+        "period": "Current saved nonterminal/failed task states; at most100.",
+        "scope": "Counts queued/running/retry_wait/failed, marks incomplete at bound; no LLM narrative or financial aggregation."
+      },
+      "paid_model_calls": false,
+      "provider_execution": false,
+      "financial_writes": false,
+      "advertising_writes": false,
+      "timezone": "Asia/Riyadh",
+      "proposed_wave": "pilot",
+      "effective_schedule": {
+        "cadence": "daily",
+        "hour": 23,
+        "minute": 0,
+        "weekday": 0,
+        "monthday": 1
+      }
+    }
+  ],
+  "phases": [
+    {
+      "phase": "0_offline_review",
+      "authorized_now": true,
+      "changes": "Only this source-pinned manifest, flags/identity checklist, cadence/handler table and exact later acceptance plan.",
+      "no_live_reads_or_writes": true,
+      "execution": false
+    },
+    {
+      "phase": "1_confirm_current_inputs",
+      "authorized_by_this_document": false,
+      "changes": "Later root read-only check of current owner/release mapping, native stop state and task queue counts/states; keep private IDs on D.",
+      "gate": "The saved schedule/activity samples do not establish queue emptiness, existing task authorization, or stop=false.",
+      "must_not_clear_or_rewrite_backlog": true
+    },
+    {
+      "phase": "2_prepare_only",
+      "authorized_by_this_document": false,
+      "requires": [
+        "Actual approval for the applicable configuration and native DB-write action.",
+        "Finance read route available; existing active native owner session; memory-write switch available."
+      ],
+      "native_route": "POST /ai-management/team/default-plan/prepare",
+      "body_shape": "{}",
+      "effects": "Stores/reuses exactly7 pending_owner_activation schedules and plan context; preparing/goal review never queues a task.",
+      "worker_may_remain_disabled": true,
+      "owner_activation": false,
+      "capture_afterward": [
+        "Real returned plan/schedule IDs and current revisions privately, no IDs calculated in advance.",
+        "Seven pending entries, unchanged task count, source goal-policy review and any namespace conflict."
+      ],
+      "stop_on_conflict": true
+    },
+    {
+      "phase": "3_enable_existing_worker_after_queue_review",
+      "authorized_by_this_document": false,
+      "requires": [
+        "Actual approval for worker/config/runtime resource consumption.",
+        "Backlog review completed; no assumption that empty activity means empty queue.",
+        "Reader identity maps to same active owner, release health verified; stop state understood."
+      ],
+      "effects": "Existing parent-managed background runner calls add_team_review_task/start_worker. Worker can enqueue due active schedules and claim existing eligible owner tasks.",
+      "restart_contract": "If disabled when child started, team task was not installed. Use established supervised lifecycle only; do not run the shared runner standalone or invent parent environment markers.",
+      "new_engine_or_heartbeat": false,
+      "shared_process_limit": "Other existing background jobs retain their own configuration. This plan makes no claim about their provider/model actions."
+    },
+    {
+      "phase": "4_owner_approves_exact_selected_revisions",
+      "authorized_by_this_document": false,
+      "native_route": "POST /ai-management/team/default-plan/activate",
+      "payload_values": {
+        "expected_plan_revision": null,
+        "selections": null,
+        "enable_event_catch_up": false
+      },
+      "gate": "Bind returned current plan revision and selected real schedule revisions; default-plan activation checks worker, finance identity/release, goal policy, owner, stop and source-template equality.",
+      "waves": [
+        {
+          "name": "pilot",
+          "new_template_keys": [
+            "digest_23",
+            "inventory_12"
+          ]
+        },
+        {
+          "name": "finance",
+          "new_template_keys": [
+            "yesterday_07",
+            "finance_13"
+          ]
+        },
+        {
+          "name": "marketing",
+          "new_template_keys": [
+            "budget_15m",
+            "performance_hourly",
+            "campaigns_2h"
+          ]
+        }
+      ],
+      "waves_are_proposals_only": true,
+      "wave_rule": "Each later wave needs current real revisions and owner selection; do not reuse stale revision approval. Unselected already-active schedules are not automatically paused.",
+      "event_catch_up_initially": false
+    },
+    {
+      "phase": "5_observe_completed_due_cycles",
+      "authorized_by_this_document": false,
+      "checks": [
+        "Saved real task status/result provenance and one corresponding append-only memory observation.",
+        "No permission/provider/accounting change; unknown financial data remains unknown.",
+        "Timeout/retry/failed states stay explicit, campaign/inventory bounds remain qualified.",
+        "Current stop/revocation pauses/fences future work; clearing stop does not auto-resurrect failed tasks or old paused schedules."
+      ],
+      "no_provider_or_paid_model_probe": true,
+      "no_ChatGPT_always_on_claim": true
+    }
+  ],
+  "persistent_runtime_contract": {
+    "existing_queue": true,
+    "existing_schedules": true,
+    "existing_transactional_checkpoint_memory_completion": true,
+    "task_attempt_limit": 3,
+    "lease_seconds": 60,
+    "handler_timeout_seconds": 30,
+    "worker_poll_seconds": 30,
+    "nominal_daily_cadence_if_all7_selected_and_steady": 136,
+    "cadence_qualification": "Nominal schedule slots, not guaranteed completed tasks/day. Only the latest due slot is considered; downtime is not a promise to replay every missed slot. Event catch-up remains false in this proposed rollout."
+  },
+  "cost_boundary": {
+    "paid_model_calls": false,
+    "provider_execution_from_handlers": false,
+    "financial_writes_from_handlers": false,
+    "advertising_writes_from_handlers": false,
+    "native_DB_writes": "Queue, leases, checkpoints, schedules/control and append-only observations are real writes; saved evidence reads consume DB/CPU/IO.",
+    "hosting_cost_zero_claim": false,
+    "hosting_compute_storage_cost": "Not priced or newly approved here. Any new hosting/resource commitment requires its actual reviewed terms.",
+    "paid_Campaign_AI_jobs": "Separate existing ownership and settings; not enabled or relabeled by this manifest."
+  },
+  "excluded_owner_only_work": {
+    "count": 7,
+    "queueable": false,
+    "examples": "Market research/product/content/creative/experiments/weekly strategy/monthly close remain owner-review items, not extra executable templates."
+  },
+  "no_source_or_flag_changes": true,
+  "no_live_calls": true,
+  "no_schedule_or_task_created": true,
+  "no_release_or_activation": true
+}

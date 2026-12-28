@@ -1,0 +1,81 @@
+{
+  "task": "R4_STAGED_RUNTIME_REVIEW_MANIFEST",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "verdict": "READY_FOR_ROOT_REVIEW_ONLY_NOT_RUNTIME_ACCEPTANCE",
+  "result": "Concrete staged manifest for all7 existing source templates, schedules/parameters, handler coverage, identity/flag gates and later acceptance. No new engine, task, schedule, ID, revision, permission or flag.",
+  "current_state": {
+    "saved_readonly_calls": 2,
+    "worker_enabled": false,
+    "schedule_rows": 0,
+    "team_record_rows": 0,
+    "historical_native_execution_sample_rows": 2,
+    "task_queue_counts": null,
+    "emergency_stop": null,
+    "owner_UI": "Root reported memory writes off, no prepared plan, prepare disabled, advertising authority off; not reopened by this agent."
+  },
+  "three_gates": [
+    "Prepare is a native DB write behind memory-write switch and active signed owner; saves7 pending schedules without enqueuing work.",
+    "Default-plan activation is a separate signed-owner transaction using real returned plan/schedule revisions and current goals, with worker/reader/release readiness.",
+    "Global worker enables the existing configured-owner queue consumer through existing supervision; eligible existing tasks may run before new default-plan activation."
+  ],
+  "important_contracts": [
+    "Team reads delegate to finance_read.enabled(); no separate team-read env switch.",
+    "Memory-write switch also exposes scope-bound MCP suggestion/enqueue/propose tools, not a prepare-only switch.",
+    "Empty schedule/activity samples do not prove empty task queue or stop=false. Inspect owner backlog before global enable.",
+    "No current IDs/revisions were generated. A prospective computed plan_id before preparation is not a persisted plan or owner approval.",
+    "Activating a subset leaves other active schedules active; later waves need current real revisions. Initial proposed event catch-up=false.",
+    "Runtime source A and deployment D465 have different roles; use root's approved release tuple rather than require source_git_sha=D465."
+  ],
+  "staging": "Paper review now; later bounded current-state review, approved prepare-only step, worker readiness after backlog review, owner-selected pilot/finance/marketing waves, then due-cycle observations. Mutating/configuration phases are not approved by this artifact.",
+  "effects_and_costs": {
+    "paid_model_calls": false,
+    "provider_execution_from_handlers": false,
+    "financial_or_advertising_writes_from_handlers": false,
+    "native_persistence": "Queue/schedules/claims/checkpoints/results/shared observations are real DB writes; evidence reads consume CPU/IO/storage.",
+    "hosting_cost_zero_asserted": false,
+    "new_financial_commitment": "None made. New hosting/resources need actual reviewed commercial terms.",
+    "other_jobs": "Unchanged and separately governed; no blanket no-write/no-cost claim about shared background jobs."
+  },
+  "native_proof": {
+    "commit": "1c7469aa898c37ff8f94c36d257ebc268b0b31cc",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skips": 0,
+    "archive_bytes": 191970,
+    "archive_members": 25,
+    "member_hashes": 24,
+    "sha256": "f7d57b28bdad87c2d53c859fd114954cf2746a6ba2550bc8bf44dbfa4c142d15",
+    "qualification": "Original Windows/native Mongo task recovery/transaction/cancellation/reconnect/dedup/retry/stop proof. Test worker flag=false. Not production prepare/activate, continuous scheduling, OS-crash proof or ChatGPT always-on."
+  },
+  "validation": {
+    "source_files": 13,
+    "templates": 7,
+    "allowlisted_kinds": 5,
+    "original_pure_schedule_parameter_validators": true,
+    "network_attempts": 0,
+    "dotenv_attempts": 0,
+    "new_tests": false,
+    "native_suite_or_CI_rerun": false,
+    "commands": [
+      {
+        "script": "ACQUIRE-01.py",
+        "exit": 0,
+        "tool_chunk": "81fe48"
+      },
+      {
+        "script": "VALIDATE-MANIFEST.py",
+        "exit": 0,
+        "tool_chunk": "0aa1b9"
+      }
+    ]
+  },
+  "live_actions": false,
+  "source_changed": false,
+  "flags_changed": false,
+  "DB_changed": false,
+  "production_changed": false,
+  "owner_approval_requested": false,
+  "next_safe_action": "Root reviews exact staged manifest alongside source candidate; prerequisite reads/configuration/native preparation/activation and resource commitments remain later explicit actions."
+}

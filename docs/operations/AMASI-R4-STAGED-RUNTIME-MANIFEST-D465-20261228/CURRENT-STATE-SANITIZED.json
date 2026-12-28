@@ -1,0 +1,21 @@
+{
+  "source_context": "Root saved post-D465 read-only calls plus root-reported owner UI; no new live observation by this agent",
+  "worker_effective_enabled": false,
+  "schedule_rows_observed": 0,
+  "team_memory_rows_observed": 0,
+  "native_execution_sample_rows": 2,
+  "native_execution_sample_total_unknown": true,
+  "native_execution_sample_is_our_action": false,
+  "memory_writes_effective_enabled_from_root_UI": false,
+  "prepared_plan_from_root_UI": false,
+  "advertising_authority_effective_enabled_from_root_UI": false,
+  "task_queue_counts": null,
+  "current_emergency_stop": null,
+  "current_plan_id": null,
+  "current_plan_revision": null,
+  "current_schedule_ids": null,
+  "current_schedule_revisions": null,
+  "root_saved_read_only": true,
+  "native_execution_more_available": true,
+  "root_original_body_hashes_kept_private_on_D": true
+}

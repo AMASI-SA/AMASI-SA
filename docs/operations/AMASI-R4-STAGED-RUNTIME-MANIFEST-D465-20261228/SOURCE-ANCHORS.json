@@ -1,0 +1,110 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "anchors": [
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "line": 25,
+      "contract": "Exactly7 existing defaults; separate7 owner-only nonqueueable review items."
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "line": 154,
+      "contract": "Prepare persists/reuses plan and pending schedules; does not enqueue work."
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "line": 205,
+      "contract": "Default-plan runtime readiness requires worker flag, finance read, approved matching configured reader, owner authorization and verified release."
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "line": 219,
+      "contract": "Exact owner-approved plan/schedule revision transaction, goals/template/stop checks, idempotent replay."
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "line": 367,
+      "contract": "Native signed-owner routes; memory-write flag gates prepare/activate, not MCP activation."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 54,
+      "contract": "Separate worker switch."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 92,
+      "contract": "Snapshot/majority+journal transaction, bounded commit retry, no callback replay for unknown-commit result."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 242,
+      "contract": "Atomic terminal task/result plus insert-only memory observation, owner/stop/schedule/lease fences."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 286,
+      "contract": "Read checkpoint reuse; bounded handler/attempt retry; no provider/model executor."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 359,
+      "contract": "Saved schedules initially pending_owner_activation with execution_authority=false."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 407,
+      "contract": "Due slots reuse existing queue; stop pauses schedules and fences tasks; no auto-resume."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 455,
+      "contract": "Saved budget/finance/campaign reader handlers; campaign limit5 and bounded coverage preserved."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 496,
+      "contract": "Inventory metadata only and bounded task-status digest; no source refresh."
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "line": 517,
+      "contract": "Existing30-second loop in managed process; configured-owner queue scope."
+    },
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "line": 66,
+      "contract": "Team read follows finance flag; separate memory-write switch and MCP write scope."
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "line": 261,
+      "contract": "Exact principal/config/active-owner/revocation mapping; verified release health."
+    },
+    {
+      "path": "backend/operational_finance_read_model.py",
+      "line": 54,
+      "contract": "Internal reader identity from deployment binding; no new owner generated."
+    },
+    {
+      "path": "backend/background_worker_runner.py",
+      "line": 77,
+      "contract": "Existing team worker hook under parent-managed shared process; no new runner/heartbeat."
+    },
+    {
+      "path": "backend/background_worker_process.py",
+      "line": 85,
+      "contract": "Existing parent owns child environment, pipe and restart/cooldown lifecycle."
+    },
+    {
+      "path": "frontend/src/pages/AMASIManagement.jsx",
+      "line": 276,
+      "contract": "Prepare resets selection; activate uses actual returned plan/schedule revisions."
+    },
+    {
+      "path": "frontend/src/pages/AMASIManagement.jsx",
+      "line": 406,
+      "contract": "Prepare disabled when memory writes unavailable; activation additionally needs worker, selections, fresh goals and no stop."
+    }
+  ]
+}

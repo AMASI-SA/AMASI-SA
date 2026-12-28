@@ -1,0 +1,35 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "evidence_commit": "1c7469aa898c37ff8f94c36d257ebc268b0b31cc",
+  "archive_bytes": 191970,
+  "archive_sha256": "f7d57b28bdad87c2d53c859fd114954cf2746a6ba2550bc8bf44dbfa4c142d15",
+  "members": 25,
+  "member_hashes_verified": 24,
+  "CRC_verified": true,
+  "cases": 10,
+  "all_cases_passed": true,
+  "case_names": [
+    "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
+    "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
+    "test_owner_and_other_jobs_are_isolated",
+    "test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
+    "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure",
+    "test_native_read_timeout_respects_last_attempt_bound",
+    "test_native_read_timeout_cannot_mutate_a_lost_lease",
+    "test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
+    "test_emergency_stop_fences_enqueues_claims_and_running_commits",
+    "test_cancel_after_real_memory_upsert_rolls_back_then_reclaims_once"
+  ],
+  "proof_scope": "Existing bounded native task recovery/transaction/cancellation/reconnect tests, not current owner preparation, activation or a continuously running worker.",
+  "report_sha256": "aaf6dc77c4c11e74d1efebeb3439023a3450b43813f81d3cbb1f336223835a02",
+  "worker_enabled_in_test_child": false,
+  "limitations": [
+    "No process was killed or restarted; Motor client reconnect and an actual asyncio Task.cancel boundary were tested.",
+    "No physical crash/power-loss/backup/corruption recovery or live network outage was injected.",
+    "Before a committed checkpoint, a read-only handler can execute again. At-most-one persisted terminal observation is not exactly-once handler execution or indefinite retry.",
+    "The selected native stop/clear cases prove task non-resurrection. Schedule pause/revision behavior remains source-supported from the prior audit rather than a new schedule-specific execution here.",
+    "Application insert-only note behavior is not database-role immutability or external-write protection.",
+    "No current production owner/release/worker configuration, live scheduled continuation or continuously running ChatGPT conversation was read or proved.",
+    "This is Windows native Mongo verification, not Linux CI, deployment or financial/advertising authority."
+  ]
+}

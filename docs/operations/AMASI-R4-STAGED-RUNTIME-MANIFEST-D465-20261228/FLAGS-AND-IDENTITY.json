@@ -1,0 +1,78 @@
+{
+  "scope": "Required names/contract only; no environment values read or changed",
+  "operator_switches": [
+    {
+      "name": "MEZAN_MCP_FINANCE_READ_ENABLED",
+      "requirement": "true for team read surface and native plan routes; independently gates finance authorization.",
+      "current_effective_team_reads": "Observed working in supplied saved calls; raw env value not read."
+    },
+    {
+      "name": "MEZAN_MCP_AI_MEMORY_WRITE_ENABLED",
+      "requirement": "true for native owner prepare/activate routes and MCP write exposure; independent from worker.",
+      "current_effective": "Root owner UI reported off.",
+      "expands_surface": "Also exposes memory-save/task-enqueue/schedule-proposal MCP tools, each still requiring write scope/owner binding. It is not a prepare-only switch."
+    },
+    {
+      "name": "MEZAN_AI_TEAM_WORKER_ENABLED",
+      "requirement": "true for the existing team runtime and default-plan activation readiness.",
+      "current_effective": false,
+      "warning": "Can process any already eligible owner tasks, not only newly selected templates. Audit backlog before enabling."
+    }
+  ],
+  "reader_configuration_keys": [
+    "MEZAN_MCP_OAUTH_ISSUER",
+    "MEZAN_MCP_FINANCE_OWNER_BINDING",
+    "MEZAN_MCP_REQUIRED_SCOPE"
+  ],
+  "reader_configuration_values": null,
+  "identity_contract": {
+    "binding_fields": [
+      "schema_version",
+      "issuer",
+      "subject",
+      "tenant_id",
+      "actor_id",
+      "enabled"
+    ],
+    "requirements": [
+      "schema1, enabled true; actor_id equals tenant_id; issuer/subject/tenant must match principal exactly.",
+      "DB OAuth binding may revoke finance_read access; active owner row is rechecked.",
+      "Worker internal configured_identity uses approved mapping only; no caller-selected owner or inferred tenant."
+    ],
+    "required_read_scopes": [
+      "Configured MEZAN_MCP_REQUIRED_SCOPE, default mezan:read",
+      "mezan:finance:read"
+    ],
+    "MCP_write_scope": "mezan:ai:memory:write",
+    "native_owner_session": "Signed existing application session; actor.id equals owner, role owner, currently active. MCP cannot self-approve schedules."
+  },
+  "release_contract": {
+    "requirements": [
+      "Verified runtime identity available, critical hashes match, frontend build verified.",
+      "Valid source Git SHA and deterministic rg5 release ID from original release health.",
+      "Use the root-approved deployment/source/runtime tuple and revalidate; D465 deployment SHA need not equal release source A."
+    ],
+    "current_expected_runtime_ID": null,
+    "current_expected_runtime_source": null,
+    "no_ID_generated": true
+  },
+  "not_required_or_not_to_change": [
+    {
+      "name": "MEZAN_FINANCE_READ_MODEL_ENABLED",
+      "reason": "Separate existing read-model worker flag. Default-plan _runtime_ready and configured_identity do not require it; preserve current approved setting."
+    },
+    {
+      "name": "MEZAN_MCP_AI_ADS_AUTHORITY_ENABLED",
+      "reason": "Advertising authority is separate; R4 review rollout must not enable it or change cap/permissions."
+    },
+    {
+      "name": "MEZAN_BACKGROUND_WORKER_PROCESS",
+      "reason": "Internal parent-owned child sentinel, not an operator enable shortcut."
+    },
+    {
+      "name": "MEZAN_BACKGROUND_PARENT_ID",
+      "reason": "Internal parent supervision identifier, not to invent/set manually."
+    }
+  ],
+  "no_separate_team_read_switch": "ai_team.enabled() delegates directly to finance_read.enabled()."
+}

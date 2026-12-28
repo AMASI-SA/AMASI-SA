@@ -1,0 +1,24 @@
+{
+  "task": "R4_STAGED_RUNTIME_REVIEW_MANIFEST",
+  "status": "REVIEWABLE_SOURCE_BOUND_MANIFEST_ONLY",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "templates": 7,
+  "owner_approval": "not_created_or_assumed",
+  "plan_id": null,
+  "plan_revision": null,
+  "schedule_ids": null,
+  "schedule_revisions": null,
+  "verification": {
+    "acquisition_exit": 0,
+    "pure_original_validator_exit": 0,
+    "source_files": 13,
+    "native_proof_existing_cases": 10,
+    "no_suite_rerun": true
+  },
+  "source_changed": false,
+  "live_calls": false,
+  "flags_changed": false,
+  "production_changed": false,
+  "remaining": "Current queue/stop/identity/release/process checks and actual owner/config/resource decisions; no approval requested by this agent.",
+  "next_safe_action": "Root reviews this frozen manifest after source candidate review; future changes remain separate concrete actions."
+}

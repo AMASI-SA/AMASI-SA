@@ -1,0 +1,80 @@
+[
+  {
+    "path": "backend/mezan_ai_team_runtime.py",
+    "bytes": 29811,
+    "sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/mezan_ai_team_plans.py",
+    "bytes": 23266,
+    "sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/mezan_mcp/ai_team.py",
+    "bytes": 27312,
+    "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/mezan_mcp/finance_read.py",
+    "bytes": 25970,
+    "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/operational_finance_read_model.py",
+    "bytes": 48351,
+    "sha256": "a9f8983d4671508beaed18283969f3d2d60ce5071966740bbcb47db387921713",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/ai_management_routes.py",
+    "bytes": 11147,
+    "sha256": "758bd6d96f0d054b46ea068c577ec7cbf4b8ffc0fb9dee5d47203511710b8afb",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/background_worker_runner.py",
+    "bytes": 5668,
+    "sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/background_worker_process.py",
+    "bytes": 6136,
+    "sha256": "b4c8434099c8c33974ac1ff47f1e79b0d1a435842098da6d7b5008d0d3bb636c",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/background_worker_runtime.py",
+    "bytes": 5321,
+    "sha256": "99866541c758b80de6cc2f0ea1753f251e71c5fcd1d8fe5ac4fd640b3680493c",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/server.py",
+    "bytes": 213606,
+    "sha256": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "frontend/src/pages/AMASIManagement.jsx",
+    "bytes": 49812,
+    "sha256": "a091c395ec5bb0a3667cc208af2d33fd1d789ce43a880dfa104974978da77a4b",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/tests/test_mezan_ai_team_plans.py",
+    "bytes": 21883,
+    "sha256": "72a75405c3f19868a47a2940fe6450d7a994463f209fb6bb6298b7f0e4d3c8fe",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  {
+    "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "bytes": 3127,
+    "sha256": "7e14afeadacc6253edd0a20bc5b42b53a61a0709175ba0e53c8c7a19f7f94ed7",
+    "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  }
+]
