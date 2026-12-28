@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_IMMUTABLE_SOURCE_AND_ORIGINAL_LOCAL_EVIDENCE_PASS",
+  "material_findings": [],
+  "source": {
+    "HEAD": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "paths": [
+      "backend/snapchat_v2/sync_pipeline.py",
+      "backend/tests/test_snapchat_native_data_sync_v2.py"
+    ],
+    "other_7691_records_and_intent_exact": true,
+    "intent_full_history_delta_empty": true,
+    "original_runtime_AST_exact_after_removing_only_added_capture": true,
+    "old_test_module_AST_prefix_exact": true
+  },
+  "reviewer": "metadata_capture_ff",
+  "contract_reference": {
+    "commit": "ab89112388bc511cdb025861355d2850a2925f60",
+    "sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+    "independent_contract_review_commit": "335ae7389758ea3e0bfbdf230787bcd84e4cf19b"
+  },
+  "observed_behavior": "Optional bounded metadata freezes each original required campaign/ad_squad response before its own save await, preserving original fetch/save order and original ad request/save. The global generation digest requires both validated captures and structural parent membership. Save acknowledgement and capture remain separate; missing or invalid later kinds cannot bless a positive prefix.",
+  "resource_review": {
+    "exact_built_in_types_and_fixed_projection": true,
+    "only_five_selected_raw_keys": true,
+    "no_arbitrary_provider_extra_traversal": true,
+    "nonfinite_nested_opaque_bool_or_oversized_selected_values_fail_before_canonical_copy_serializer": true,
+    "combined_rows_cap": 500,
+    "canonical_input_cap": 262144,
+    "manifest_output_cap": 65536,
+    "per_scalar_character_cap": 128,
+    "per_scalar_UTF8_cap": 512,
+    "selected_nodes_total_cap": 12000,
+    "selected_nodes_per_row_maximum": 23,
+    "max_selected_row_depth": 2,
+    "scope_and_generation_overhead_reserved": 8192,
+    "canonical_byte_bound": "Escaped JSON length upper bound includes fixed keys/separators and DEL127/non-ASCII/surrogate-pair escapes before canonical rows or sort-list creation. Bounded serialized output is checked again. Scalar integer/float estimates are conservative.",
+    "node_test_limit": "Negative node-budget case temporarily lowers MAX_NODES to100 to reach that branch. Actual500-row fixed projection has at most23nodes/row plus bounded header, below12000; no observed12000-node overflow or benchmark is claimed.",
+    "actual_GREEN": "Original registered module uses direct real capture class and production _sync_identities seam. Poisoned repr/deepcopy/equality and forbidden serializer are passed without preliminary deepcopy. XML/collection confirms all relevant final cases passed.",
+    "broader_limits": "These bounds apply to the optional selected capture, not to provider transport, pre-existing native sync row volume, process-wide peak memory or performance."
+  },
+  "capture_semantics": {
+    "counts_zero_only_complete_confirmed_empty_receipt": true,
+    "integer_counts_exclude_bool": true,
+    "request_counts_and_row_lengths_match": true,
+    "owner_account_run_mismatch_rejected_if_supplied": true,
+    "unique_ids_and_explicit_campaign_ad_squad_structure": true,
+    "scope_basis": "Existing server request context and projected response IDs, not independent provider asset discovery, signed provider atomicity or an all-account snapshot.",
+    "missing_raw_budget_fields_remain_missing_distinct_from_explicit_zero": true,
+    "kind_capture_digest_frozen_before_own_persistence_await": true,
+    "no_positive_global_digest_on_later_capture_failure": true,
+    "partial_persistence_failure_does_not_relabel_capture_as_persisted": true,
+    "original_cancellation_and_legacy_errors_statuses_calls_unchanged": true
+  },
+  "non_authority": {
+    "persisted_inventory_complete": false,
+    "provider_atomicity_proven": false,
+    "all_account_completeness_proven": false,
+    "budget_ownership_complete": false,
+    "authority_eligible": false,
+    "committed_remaining_native": null,
+    "reporting_lag_buffer_native": null,
+    "top_level_complete_flag_absent": true,
+    "original_budget_collector_byte_exact_D465": true,
+    "original_BudgetCollection_evidence_still_None": true,
+    "provider_permissions_flags_ledger_admission_release_intent_unchanged": true,
+    "hard_spend_cap_or_dispatch_authorization_proven": false
+  },
+  "consumer_review": {
+    "immutable_known_consumer_files": 6,
+    "empty_hierarchy_uses_fixed_three_LEVELS": true,
+    "complete_sync_run_uses_LEVEL_STATUS_FIELDS_not_identity_values": true,
+    "status_and_provenance_use_fixed_status_fields": true,
+    "frontend_run_summary_shallow_spread_no_fourth_entity_count_observed": true,
+    "original_backend_cases": "empty-hierarchy parity and complete_sync_run captured/invalid/capacity cases are in the same final registered cohort.",
+    "qualification": "Static exact source and local synthetic storage behavior; no browser/UI, arbitrary external consumer or reflection acceptance."
+  },
+  "native_custody": {
+    "literal_clean_HEAD": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "all_cases": 111,
+    "registered": 52,
+    "registered_original": 10,
+    "registered_added": 42,
+    "new_test_definitions": 17,
+    "adjacent": 59,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "wall_seconds": 12.308717200008687,
+    "actual_imported_source_modules_raw_and_Git_bound": 227,
+    "actual_product_import": "snapchat_v2.sync_pipeline from own literal C worktree",
+    "other_import_paths": "Existing immutable baseline on D, every audited source blob matched current source tree. These imports are not a full literal checkout of every file.",
+    "neighbor_and_helper_files": "Three adjacent test files and original tests.* helper are exact D465 bytes copied to D. They were not edited to resolve first imports.",
+    "raw_CRLF_and_Git_LF_bound_separately": true,
+    "JUnit_empty_registered_classname": "Original COLLECTED physical file and ::nodeids plus REPORTS call outcomes bind the52 registered cases; classname alone is empty.",
+    "stderr_empty_and_stdout_hash_bound": true,
+    "no_intermediate_counts_added": true,
+    "OS_Python": "Windows CPython3.13.15",
+    "boundary": "Full production module import and original test functions with synthetic provider/persistence fixtures. No real database, provider, worker process or budget-admission claim.",
+    "audit_external_socket_DNS_dotenv_attempts": 0,
+    "stdlib_socketpair_IPC_allowed": 75
+  },
+  "upstream": {
+    "evidence_commit": "076eec5936da0973058e74577de5728a6ac99359",
+    "report_sha256": "b2b0ca8c1a661bf0dbe809aeec56ed290ffaccd603f0785b16cae78c51e20113",
+    "manifest_sha256": "ae377e51baa83b176b9443204b3701dda91b23acd2e198b24707867dc95a912a",
+    "archive_sha256": "90a8116ec2789d80c2edf2f4d6ead005b7470a382fdcddc573d01d020b1c33f9",
+    "archive_bytes": 3536289,
+    "members": 334,
+    "all_333_hashes_and_CRC_verified": true,
+    "immutable_outer_files_Git_API_bound": 11,
+    "mutable_STATUS_excluded": true,
+    "raw_FINAL_metadata_source02_and_original_XML_preserved": true,
+    "no_duplicate_Actions_or_raw_archive_download": true
+  },
+  "retained_first_failures": [
+    "Contract RED01 was a Windows socketpair harness refusal, separate from product RED.",
+    "Product RED-NATIVE-01:22 expected missing-feature FAIL+12PASS; dirty input recorded, not literal final HEAD.",
+    "RED-ESCAPE-01:1 real DEL127 canonical-size FAIL+3PASS; raw runtime/hash/XML/log preserved, but full transient original test-file copy is absent and not reconstructed.",
+    "FULL-ADJACENT-01:109PASS+2 original tests.* fixture-import failures. Original helper supplied outside source, two cases then passed and final111 passed.",
+    "First literal source packager used a nonexistent shortened workflow basename; partial01 retained, corrected02 binds exact three original workflow bytes without source change."
+  ],
+  "reviewer_actions": {
+    "source_edits": 0,
+    "runtime_imports_or_tests": 0,
+    "DB_provider_live_CI_Actions_calls": 0,
+    "metadata_verifiers": [
+      {
+        "command": "VERIFY-SOURCE-NATIVE.py",
+        "exit": 0,
+        "toolchunk": "3066c5"
+      },
+      {
+        "command": "VERIFY-PACKET-CUSTODY.py",
+        "exit": 0,
+        "toolchunk": "855856"
+      },
+      {
+        "command": "VERIFY-AUTHORITY-UNCHANGED.py",
+        "exit": 0,
+        "toolchunk": "37b962"
+      }
+    ],
+    "first_reviewer_verifier_fail_preserved": "Assumed JUnit classname; corrected to original collection path binding. No source/test/evidence change or suite rerun."
+  },
+  "limits": [
+    "Source development acceptance only; no Linux CI, release candidate/B/Host/native deployment rehearsal or publication acceptance.",
+    "No live owner account or current provider facts were read or inferred. No persisted-inventory or account-wide money guarantees.",
+    "A future release must reconcile source onto current production and other reviewed changes, then obtain fresh source CI/candidate/B/native validation and separate owner publication approval."
+  ]
+}

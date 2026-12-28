@@ -1,0 +1,10 @@
+{
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "path": "backend/mezan_ai_ads_budget_evidence.py",
+  "sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e",
+  "D465_byte_exact": true,
+  "every_existing_BudgetCollection_return_evidence_None": true,
+  "return_count": 1,
+  "no_optional_manifest_consumed_as_authority": true,
+  "source_not_imported_or_executed": true
+}

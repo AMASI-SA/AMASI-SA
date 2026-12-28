@@ -1,0 +1,25 @@
+{
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "files": [
+    {
+      "path": "backend/snapchat_v2/sync_pipeline.py",
+      "bytes": 57581,
+      "Git_blob": "960bd557822ac5ce954cdff39f5242e4f1f01834",
+      "sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9"
+    },
+    {
+      "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+      "bytes": 39686,
+      "Git_blob": "be710f6d726ba1b795a89db92573c775f00a2e18",
+      "sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 11119,
+      "Git_blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    }
+  ]
+}

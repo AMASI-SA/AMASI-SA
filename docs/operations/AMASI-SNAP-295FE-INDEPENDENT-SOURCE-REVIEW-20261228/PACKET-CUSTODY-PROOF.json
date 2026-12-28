@@ -1,0 +1,154 @@
+{
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "upstream_evidence_commit": "076eec5936da0973058e74577de5728a6ac99359",
+  "upstream_archive_bytes": 3536289,
+  "upstream_archive_sha256": "90a8116ec2789d80c2edf2f4d6ead005b7470a382fdcddc573d01d020b1c33f9",
+  "upstream_manifest_sha256": "ae377e51baa83b176b9443204b3701dda91b23acd2e198b24707867dc95a912a",
+  "archive_members": 334,
+  "verified_member_hashes": 333,
+  "CRC_pass": true,
+  "no_pyc_members": true,
+  "embedded_manifest_equals_original_outer": true,
+  "final_raw_metadata_and_XML_bound": true,
+  "literal_source02_LF_equals_immutable_Git": true,
+  "original_remote_Git_API_bound_files": [
+    {
+      "path": "BOOTSTRAP.json",
+      "bytes": 1432,
+      "Git_blob": "42a5f6b99f68bda85e874e91ff0390f36740efed",
+      "sha256": "ed4cdceea685bd7946b53d4c1b4648db0d1da3c31b2462828a74a32c278bcfbc"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 55976,
+      "Git_blob": "ccdfac27d562b96e875e3ff7b32dec346fdbf562",
+      "sha256": "ae377e51baa83b176b9443204b3701dda91b23acd2e198b24707867dc95a912a"
+    },
+    {
+      "path": "NATIVE-FREEZE.json",
+      "bytes": 1023,
+      "Git_blob": "c571286b0a0a728d9da70c3186caf0e43e310542",
+      "sha256": "6f4607d49603056c6c2a62c7dd7bcabf3b4ec2b156a12f0b57dc0e22d282a40d"
+    },
+    {
+      "path": "RED-FREEZE.json",
+      "bytes": 833,
+      "Git_blob": "ba61e120e55ac479bc19b731c08bb90ac9d12989",
+      "sha256": "004322123b87f37a70d8c92baa0189dcbc04edb151d8cba080113fb64cc184a5"
+    },
+    {
+      "path": "RED-MANIFEST.json",
+      "bytes": 3430,
+      "Git_blob": "21c3ce602c79a674f9ccf4fb294da599b66cf107",
+      "sha256": "e10df9b445950ade2fd13afd202327728e8cfbbb435dc293d0b206238e1f5afa"
+    },
+    {
+      "path": "REGISTERED-RED-01.zip",
+      "bytes": 61600,
+      "Git_blob": "9aee94b95774e79218b293be17ac5d8710a308ce",
+      "sha256": "75e8d381298ec2ea11495605e6f221d6f590e387a4c19274625b804a6596546e"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 12876,
+      "Git_blob": "bf7491db848e67c0852095ecd59a4219cbc311fd",
+      "sha256": "b2b0ca8c1a661bf0dbe809aeec56ed290ffaccd603f0785b16cae78c51e20113"
+    },
+    {
+      "path": "RISK.json",
+      "bytes": 3912,
+      "Git_blob": "f21ddd7ff9614967b3ef558918df84c71e9e1c8c",
+      "sha256": "e0546fd09bef20eb13343ee262724b1196234b6d8a23c60e43be3795f627091b"
+    },
+    {
+      "path": "SNAP-CAPTURED-CATALOG-SOURCE-NATIVE-01.zip",
+      "bytes": 3536289,
+      "Git_blob": "79bccf72340b2999577db228e2f2d4ebd78fe1ba",
+      "sha256": "90a8116ec2789d80c2edf2f4d6ead005b7470a382fdcddc573d01d020b1c33f9"
+    },
+    {
+      "path": "SOURCE-FROZEN.json",
+      "bytes": 1471,
+      "Git_blob": "5beb6549170af11fbb810faf69d693e4f78d2951",
+      "sha256": "e6d6b057c3f68810de1d80ab2fc4f00424e6eb0d455e9b51c38cefde26f7bee0"
+    },
+    {
+      "path": "SOURCE-PUSH.json",
+      "bytes": 631,
+      "Git_blob": "ba2283557728546d1b737c3e7841c5b50ee96107",
+      "sha256": "4978143cdb44ebda647021cbaa63144a6f359ec976f22ca029cf5be26ed02b97"
+    }
+  ],
+  "mutable_STATUS_not_compared_or_accepted_as_evidence": true,
+  "phases": [
+    {
+      "phase": "RED-NATIVE-01",
+      "XML_sha256": "24b3ad5320ca045b38e74a57068f2856920453bfd7e63aff5eaee3d416c0343f",
+      "cases": 34,
+      "failures": 22,
+      "errors": 0,
+      "skips": 0,
+      "passes": 12
+    },
+    {
+      "phase": "RED-ESCAPE-01",
+      "XML_sha256": "bac7218cb755ee1b0616307ce89d37cb60cef093bcf3040c91c91c839b5639aa",
+      "cases": 4,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "passes": 3
+    },
+    {
+      "phase": "FULL-ADJACENT-01",
+      "XML_sha256": "b3fbb81471af0f78fc380ad461904d2e1f347971b89ae0269a781b5e81359edf",
+      "cases": 111,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "passes": 109
+    },
+    {
+      "phase": "ADJACENT-HELPER-CORRECTION-01",
+      "XML_sha256": "895b58d65a98302e8d5662430984a49b29e2a07eb428adeee1689b5b6b45dd92",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passes": 2
+    },
+    {
+      "phase": "LITERAL-HEAD-FULL-01",
+      "XML_sha256": "da80fee4d719121203bbb540c0a33c0765c7117c60b7821e41b49cf2ba18ee4a",
+      "cases": 111,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passes": 111
+    }
+  ],
+  "three_original_registered_workflow_members": [
+    {
+      "bytes": 5431,
+      "path": "LITERAL-SOURCE-02/.github/workflows/ads-auto-sync-5min-v2.yml",
+      "sha256": "89a91b78407d5312659689f0e0d4d8e02081282d0aa51295fa4250a499465606"
+    },
+    {
+      "bytes": 1884,
+      "path": "LITERAL-SOURCE-02/.github/workflows/latency-evidence.yml",
+      "sha256": "23aefcf3de2bc55e60616c5dcd43bd28a69185f71f506c0cb33188d6372da089"
+    },
+    {
+      "bytes": 4746,
+      "path": "LITERAL-SOURCE-02/.github/workflows/snapchat-integrations-v2.yml",
+      "sha256": "74f96c7f7ec7745083f00ef5c33d76cbfc53c68c006ab0db655dcca6f069d616"
+    }
+  ],
+  "intermediate_limitations": [
+    "RED/GREEN prior to final used recorded dirty inputs, not literal295 execution.",
+    "RED-ESCAPE whole transient test file was not copied; preserve existing hashes/XML/log/runtime without reconstruction.",
+    "First adjacent2 import failures retained; original D465 helper provided outside source, then2passed and final111passed.",
+    "First source packager partial01 with incorrect workflow basename retained; final02 has exact original names."
+  ],
+  "reviewer_tests_DB_CI_provider_calls": 0
+}

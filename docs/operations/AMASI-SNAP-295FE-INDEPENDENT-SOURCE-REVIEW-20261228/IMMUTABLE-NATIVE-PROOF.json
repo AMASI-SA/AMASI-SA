@@ -1,0 +1,93 @@
+{
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "two_exact_changed_paths": [
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
+  ],
+  "other_7691_records_and_intent_exact": true,
+  "intent_full_history_empty": true,
+  "original_runtime_AST_equal_after_removing_only_optional_capture": true,
+  "removed_new_AST_nodes": {
+    "new_import": 3,
+    "new_class": 1,
+    "capture_init": 1,
+    "capture": 1,
+    "begin_save": 1,
+    "saved": 1,
+    "failed": 1,
+    "summary_metadata": 1
+  },
+  "entire_old_test_AST_prefix_exact": true,
+  "new_test_function_definitions": 17,
+  "literal_clean_HEAD_original_run": true,
+  "native_windows_original_cases": 111,
+  "registered_cases": 52,
+  "registered_original_cases": 10,
+  "registered_new_cases": 42,
+  "adjacent_cases": 59,
+  "F_E_S": 0,
+  "wall_seconds": 12.308717200008687,
+  "actual_imported_source_modules_Git_and_raw_bound": 227,
+  "raw_CRLF_separate_from_Git_LF": true,
+  "product_module_actual_import_bound": true,
+  "original_stderr_empty_and_stdout_hash_bound": true,
+  "adjacent_copies_byte_exact_Git": [
+    {
+      "path": "backend/tests/test_snapchat_reporting_v2_entity_performance.py",
+      "sha256": "b2621830826de6caee8a073e8d1b746166b9052bed4c7daf275cb14314e3bd96",
+      "immutable_D465_copy": true
+    },
+    {
+      "path": "backend/tests/test_snapchat_reporting_v2_hourly_publish_heartbeat.py",
+      "sha256": "e344208775143a43f441169cd538569de27b3558056178e1b81f43737e568b2d",
+      "immutable_D465_copy": true
+    },
+    {
+      "path": "backend/tests/test_snapchat_reporting_v2_operational_hours.py",
+      "sha256": "233e6308efbe70e74441e652f5c25f79ed99bee910b2f6bdc47b9c874a5c2ab7",
+      "immutable_D465_copy": true
+    },
+    {
+      "path": "backend/tests/test_snapchat_reporting_v2_refresh_visibility.py",
+      "sha256": "4320fac9f53754a259fe48601771899926c93f01b3f17e521a12bd7f093ff3f3",
+      "immutable_D465_copy": true
+    }
+  ],
+  "consumer_source_bindings": [
+    {
+      "path": "backend/snapchat_v2/empty_hierarchy.py",
+      "sha256": "801864ff1963b4254c736824b9d9c1ff98d51c84b0f181e2c210834081f9f3a7",
+      "Git_blob": "ea845c9b4924046093e6fb57b20fb00fd4878a3f"
+    },
+    {
+      "path": "backend/snapchat_v2/sync_runs.py",
+      "sha256": "68e30fc55eb4bf3b6fea40c6cb0e0a89bfb41e756a47a0e2b2b38f9a853e77d0",
+      "Git_blob": "a6d16e6aeb9ef48c1af4725c431b77954e85a4e9"
+    },
+    {
+      "path": "backend/snapchat_v2/status.py",
+      "sha256": "3aed57ce9338d5145ac870ef46ae8d58b7611ee5e738d6efbcfbd39db3f9ce33",
+      "Git_blob": "763e181da3ad1a3774983c8759bd63643497c664"
+    },
+    {
+      "path": "backend/integrations_control_center/snapchat_readiness_provenance.py",
+      "sha256": "43fe728c3c9ae6eb3cd6035af0feed2d80440189b65009e47f9909b302046cc1",
+      "Git_blob": "1969b2cbcfc52471a9adb25ba608a36e7ad152f8"
+    },
+    {
+      "path": "frontend/src/pages/SnapchatV2Page.jsx",
+      "sha256": "1b8d2ab5e20d9383928402d937b2867a07861ffdc3fdf436c1de1afb0656dbd7",
+      "Git_blob": "5eb7de14935a1029d4fedb7f651dfa5d4f89b9f2"
+    },
+    {
+      "path": "frontend/src/lib/snapchatSyncRecovery.js",
+      "sha256": "05b08f1cd04b0c577473288f0e3f7ca8e1a9322e3601b9b8aa0568abe247dd37",
+      "Git_blob": "b80f8d065104b7afb934f3f698faa5e165b99a55"
+    }
+  ],
+  "audit_no_dotenv_external_socket_or_DNS_attempts": true,
+  "actual_suite_uses_test_doubles_not_Mongo_provider_or_native_worker": true,
+  "reviewer_runtime_import_test_CI_live_DB_calls": 0
+}

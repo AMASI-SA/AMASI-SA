@@ -1,0 +1,90 @@
+{
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "rows": [
+    {
+      "id": "SNAP01",
+      "requirement": "Preserve original fetch/save and all legacy AST",
+      "verdict": "PASS",
+      "source": "sync_pipeline.py:492-550; IMMUTABLE-NATIVE-PROOF",
+      "original_evidence": "test_captured_catalog_preserves_original_sequence_and_non_authority"
+    },
+    {
+      "id": "SNAP02",
+      "requirement": "Freeze each capture before own save and distinguish concurrent overwrite",
+      "verdict": "PASS_LOCAL_SYNTHETIC",
+      "source": "sync_pipeline.py:196-210,503-505",
+      "original_evidence": "test_captured_catalog_digest_is_frozen_before_that_response_save"
+    },
+    {
+      "id": "SNAP03",
+      "requirement": "Separate API capture and partial persistence",
+      "verdict": "PASS_LOCAL_SYNTHETIC",
+      "source": "sync_pipeline.py:215-229,249-252",
+      "original_evidence": "test_captured_catalog_separates_capture_from_partial_persistence"
+    },
+    {
+      "id": "SNAP04",
+      "requirement": "No positive prefix on later missing capture",
+      "verdict": "PASS",
+      "source": "sync_pipeline.py:231-243",
+      "original_evidence": "test_captured_catalog_later_api_failure_cannot_publish_positive_prefix"
+    },
+    {
+      "id": "SNAP05",
+      "requirement": "Complete empty/counts/bool/duplicates/scope/parent invalidity",
+      "verdict": "PASS",
+      "source": "sync_pipeline.py:125-178,237",
+      "original_evidence": "test_captured_catalog_complete_empty_and_invalid_generation_boundaries[11cases]"
+    },
+    {
+      "id": "SNAP06",
+      "requirement": "Malformed/scalar/type/depth guards before copy/serializer",
+      "verdict": "PASS_DIRECT_PRODUCT_SEAM",
+      "source": "sync_pipeline.py:88-111,132-198",
+      "original_evidence": "test_captured_catalog_rejects_input_before_copy_or_serialization[6cases]; checks_identity_types_before_equality[4cases]"
+    },
+    {
+      "id": "SNAP07",
+      "requirement": "Cumulative byte/node and output fail-closed",
+      "verdict": "PASS_QUALIFIED",
+      "source": "sync_pipeline.py:135-138,183-203,254-261",
+      "original_evidence": "checks_cumulative_input_budget_before_serialization[2cases]; bounded_maximum_rows_and_output; output_capacity_keeps_original_save_results"
+    },
+    {
+      "id": "SNAP08",
+      "requirement": "Escaping and raw missing-versus-zero digest distinction",
+      "verdict": "PASS",
+      "source": "sync_pipeline.py:97-98,196-201",
+      "original_evidence": "json_string_escape_budget_matches_canonical_output[4cases]; ignores_unselected_extras_and_binds_missing_zero_and_run"
+    },
+    {
+      "id": "SNAP09",
+      "requirement": "Cancellation and optional failure preserve original activity",
+      "verdict": "PASS",
+      "source": "Original method AST exact except additions",
+      "original_evidence": "keeps_original_cancellation[fetch/save]; optional_unavailable_does_not_prevent_original_saves; serialization_failure_is_optional"
+    },
+    {
+      "id": "SNAP10",
+      "requirement": "Metadata not treated as fourth entity",
+      "verdict": "PASS_KNOWN_CONSUMERS",
+      "source": "consumer-source six byte-bound files",
+      "original_evidence": "metadata_does_not_change_original_empty_hierarchy_proof; status_is_not_a_fourth_sync_entity[3cases]"
+    },
+    {
+      "id": "SNAP11",
+      "requirement": "No money/persisted/atomic/all-account authority from capture",
+      "verdict": "PASS",
+      "source": "sync_pipeline.py:244-252; AUTHORITY-UNCHANGED-PROOF",
+      "original_evidence": "_assert_captured_catalog_limits reused in original final cases; BudgetCollection(evidence=None) unchanged"
+    },
+    {
+      "id": "SNAP12",
+      "requirement": "Exact source/runtime/XML/archive/first-failure custody",
+      "verdict": "PASS_QUALIFIED",
+      "source": "IMMUTABLE-NATIVE-PROOF; PACKET-CUSTODY-PROOF",
+      "original_evidence": "111 unique nodes;52registered+59adjacent, no intermediate aggregation; dirty/intermediate-copy limitations retained"
+    }
+  ],
+  "reviewer_new_cases": 0
+}

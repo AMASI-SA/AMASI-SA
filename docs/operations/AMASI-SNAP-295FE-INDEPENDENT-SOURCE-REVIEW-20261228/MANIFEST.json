@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "files": [
+    {
+      "path": "AUTHORITY-UNCHANGED-PROOF.json",
+      "bytes": 401,
+      "sha256": "42a46e74371bd07cd3ea6fd19ef3249da5055a69ec64ece31e9e2d742b5ae3b6"
+    },
+    {
+      "path": "IMMUTABLE-NATIVE-PROOF.json",
+      "bytes": 3618,
+      "sha256": "24ecd5d7f5f04af0c7f9beceb333dd7c6b5ad532b46da5b398f8eec64f382e2a"
+    },
+    {
+      "path": "PACKET-CUSTODY-PROOF.json",
+      "bytes": 5456,
+      "sha256": "146ba2c6b0d604a12005f77f69781bc9564b50c98dbcdf4b25c345cafe8c38dc"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 4067,
+      "sha256": "8335f731771cc93f03c42e469fe0203b24cd94bcce5ffd507c514e297670172a"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 9141,
+      "sha256": "69c23b84ee678bd39a77ebccfa45ee1df9b5908890008f88f841f91847b5943e"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 4044,
+      "sha256": "c84f9896df94457cd8afa5a7b0d8093e1042694359b9cc79070a6db46573ddaa"
+    },
+    {
+      "path": "SNAP-295FE-REVIEW-RAW-01.zip",
+      "bytes": 100655,
+      "sha256": "c6c75cdb5469924928edd8e2cfaab3d7bdd2479139b50588da485d4d04e7813c"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 880,
+      "sha256": "239f8b43a4e2a82c1f7ec9e160a1b231feb8243ad04c0e9490b9b80223cfa51f"
+    }
+  ]
+}

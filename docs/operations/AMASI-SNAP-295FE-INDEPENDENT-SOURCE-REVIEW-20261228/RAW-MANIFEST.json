@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "source": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 9141,
+      "sha256": "69c23b84ee678bd39a77ebccfa45ee1df9b5908890008f88f841f91847b5943e"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 4044,
+      "sha256": "c84f9896df94457cd8afa5a7b0d8093e1042694359b9cc79070a6db46573ddaa"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 880,
+      "sha256": "239f8b43a4e2a82c1f7ec9e160a1b231feb8243ad04c0e9490b9b80223cfa51f"
+    },
+    {
+      "path": "IMMUTABLE-NATIVE-PROOF.json",
+      "bytes": 3618,
+      "sha256": "24ecd5d7f5f04af0c7f9beceb333dd7c6b5ad532b46da5b398f8eec64f382e2a"
+    },
+    {
+      "path": "PACKET-CUSTODY-PROOF.json",
+      "bytes": 5456,
+      "sha256": "146ba2c6b0d604a12005f77f69781bc9564b50c98dbcdf4b25c345cafe8c38dc"
+    },
+    {
+      "path": "AUTHORITY-UNCHANGED-PROOF.json",
+      "bytes": 401,
+      "sha256": "42a46e74371bd07cd3ea6fd19ef3249da5055a69ec64ece31e9e2d742b5ae3b6"
+    },
+    {
+      "path": "ACTUAL-MODULE-BINDINGS.json",
+      "bytes": 96597,
+      "sha256": "cc4d8bbc975cb79506cbb4be4edbe79a6de067ff84d35ceabd861ef2d69c21a3"
+    },
+    {
+      "path": "FINAL-TEST-IDENTITIES.json",
+      "bytes": 50816,
+      "sha256": "8265affe536a7da7b7aedbb051b4b25a54b0afcf445f33939b87dadbad31ac96"
+    },
+    {
+      "path": "FIRST-VERIFIER-CLASSIFICATION.json",
+      "bytes": 480,
+      "sha256": "7593ff2843fb62ff09072e5cb8ccd6ddb31f06bcb6c1ff7ae4d338172cf4fb56"
+    },
+    {
+      "path": "UPSTREAM-REMOTE-DIRECTORY.json",
+      "bytes": 17054,
+      "sha256": "8152e0831e230fc48f55d34c0e304ba172642b452cffa299e2ee1cc57387f58e"
+    },
+    {
+      "path": "VERIFY-SOURCE-NATIVE.py",
+      "bytes": 8303,
+      "sha256": "5eab2f050efbcd8b3e7770c65c4b4937c6eb406f2b707e3919ba85b7e1455586"
+    },
+    {
+      "path": "VERIFY-SOURCE-NATIVE-FIRST.py",
+      "bytes": 7810,
+      "sha256": "91def658b0b9a898d4d6feb60250df079b348426bd54b21059cce980859dbfb8"
+    },
+    {
+      "path": "VERIFY-PACKET-CUSTODY.py",
+      "bytes": 4319,
+      "sha256": "0ff39afe6c12a9e11d0f5a00968bdd23ea06c77033c69422df4680a527c9fa60"
+    },
+    {
+      "path": "VERIFY-AUTHORITY-UNCHANGED.py",
+      "bytes": 1363,
+      "sha256": "8d8ecaa6b560430c522e68bb4f120d328c5222e491ac428b1f85fe1539d9aaa0"
+    },
+    {
+      "path": "source/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "source/backend/snapchat_v2/sync_pipeline.py",
+      "bytes": 57581,
+      "sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9"
+    },
+    {
+      "path": "source/backend/tests/test_snapchat_native_data_sync_v2.py",
+      "bytes": 39686,
+      "sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1"
+    },
+    {
+      "path": "consumer-source/backend/integrations_control_center/snapchat_readiness_provenance.py",
+      "bytes": 24117,
+      "sha256": "43fe728c3c9ae6eb3cd6035af0feed2d80440189b65009e47f9909b302046cc1"
+    },
+    {
+      "path": "consumer-source/backend/snapchat_v2/empty_hierarchy.py",
+      "bytes": 5518,
+      "sha256": "801864ff1963b4254c736824b9d9c1ff98d51c84b0f181e2c210834081f9f3a7"
+    },
+    {
+      "path": "consumer-source/backend/snapchat_v2/status.py",
+      "bytes": 5146,
+      "sha256": "3aed57ce9338d5145ac870ef46ae8d58b7611ee5e738d6efbcfbd39db3f9ce33"
+    },
+    {
+      "path": "consumer-source/backend/snapchat_v2/sync_runs.py",
+      "bytes": 9263,
+      "sha256": "68e30fc55eb4bf3b6fea40c6cb0e0a89bfb41e756a47a0e2b2b38f9a853e77d0"
+    },
+    {
+      "path": "consumer-source/frontend/src/lib/snapchatSyncRecovery.js",
+      "bytes": 9778,
+      "sha256": "05b08f1cd04b0c577473288f0e3f7ca8e1a9322e3601b9b8aa0568abe247dd37"
+    },
+    {
+      "path": "consumer-source/frontend/src/pages/SnapchatV2Page.jsx",
+      "bytes": 45234,
+      "sha256": "1b8d2ab5e20d9383928402d937b2867a07861ffdc3fdf436c1de1afb0656dbd7"
+    }
+  ],
+  "upstream_raw_referenced_not_duplicated": true
+}
