@@ -1,0 +1,78 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "archive": {
+    "all_size_hash_CRC": true,
+    "bytes": 19514951,
+    "file": "HOST-RAW-01.zip",
+    "manifest_rows": 151,
+    "manifest_sha256": "9c51962cf40d0482fd08f1729d77ceda77ce68d8c6fdbf5d42643089a82a6900",
+    "members": 152,
+    "report_sha256": "e370fc20776adae220c3523c46ef3ed2537b893203a8768379f4a9b3b660a0e2",
+    "sha256": "ff3621abcafcc93010c5942b79506d1f8ba588412ad75b894fde77cd0ac9124a"
+  },
+  "part_bytes_max": 2097152,
+  "parts": [
+    {
+      "bytes": 2097152,
+      "offset": 0,
+      "path": "HOST-01/parts/part-0001.bin",
+      "sha256": "88650d0413f2c578ac01bf4de90a3829280e378641d5f9ad8491d11650269bf6"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 2097152,
+      "path": "HOST-01/parts/part-0002.bin",
+      "sha256": "adb751000995b2c77ee0e2656d3cefbbb9318ec50008978a1a946f2ae3e6c823"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 4194304,
+      "path": "HOST-01/parts/part-0003.bin",
+      "sha256": "ede5f713d6652f9379113aa6bac748a5984a065efa446c055c1d65aba144c943"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 6291456,
+      "path": "HOST-01/parts/part-0004.bin",
+      "sha256": "7601d0f6020f598801fce7dbc0f4919fc5f609c22d90bd85e0cd74fc37d7ef20"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 8388608,
+      "path": "HOST-01/parts/part-0005.bin",
+      "sha256": "4c5b6d2425132af5b5ceffc7c849ee8b52085e8b6d2ce182dc3522cb02869180"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 10485760,
+      "path": "HOST-01/parts/part-0006.bin",
+      "sha256": "ee5b39c473ea6ec99dfbf5b8a28235b6acef58eee03b8266ead2aded474f060b"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 12582912,
+      "path": "HOST-01/parts/part-0007.bin",
+      "sha256": "8466d0db4302dbfd2538107c96d569913b1097633ef5d420b85ac4b6f4b54990"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 14680064,
+      "path": "HOST-01/parts/part-0008.bin",
+      "sha256": "37b5e312952dc23a9a2c1ecdb1590e499dd273f5e77d98130965e42388feb1c8"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 16777216,
+      "path": "HOST-01/parts/part-0009.bin",
+      "sha256": "4c800cf9a7e20b50bb98f16f1c7a9de7292c892407b9fe7b605e4d2702ce9868"
+    },
+    {
+      "bytes": 640583,
+      "offset": 18874368,
+      "path": "HOST-01/parts/part-0010.bin",
+      "sha256": "569e7caa0eada3f0570a1a8267f9574bddde304cfb103d34af989a3bf53ef046"
+    }
+  ],
+  "role": "Original HOST-RAW-01.zip exact lossless parts, not standalone archives",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+}

@@ -1,0 +1,254 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "CI_original_run": 52232491479,
+  "RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "actual_checkout_proof": {
+    "GitHub_API_tree_readbacks_originally_captured": true,
+    "PR_merge_checkouts_never_relabeled_literal_B": true,
+    "actual_commit_objects": {
+      "095d2d174608d20581c198865b2a01f153f97cd8": {
+        "parents": [
+          "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+        ],
+        "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+      }
+    },
+    "independent_B_Git_binding_separate": "LATEST-GIT-BINDING.json",
+    "jobs": [
+      {
+        "attempt": 1,
+        "checkout": "LITERAL_B_EXACT_TREE",
+        "conclusion": "success",
+        "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "id": 161523705929,
+        "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+        "observations": [
+          {
+            "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+            "command_line": 3369,
+            "literal_B": true,
+            "parents": [
+              "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+            ],
+            "qualification": "LITERAL_B_EXACT_TREE",
+            "tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+            "value_line": 3370
+          }
+        ],
+        "raw_log": "payloads\\20261228T054335666478Z\\jobs\\161523705929.log",
+        "raw_log_sha256": "7dc0ec816b6bd082f21de8147c9d3ca42377aa6faa48b92f8c794decc24e0197",
+        "run": 52232491479,
+        "status": "completed"
+      },
+      {
+        "attempt": 1,
+        "checkout": "LITERAL_B_EXACT_TREE",
+        "conclusion": "success",
+        "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "id": 161523705950,
+        "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+        "observations": [
+          {
+            "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+            "command_line": 3369,
+            "literal_B": true,
+            "parents": [
+              "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+            ],
+            "qualification": "LITERAL_B_EXACT_TREE",
+            "tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+            "value_line": 3370
+          }
+        ],
+        "raw_log": "payloads\\20261228T054335666478Z\\jobs\\161523705950.log",
+        "raw_log_sha256": "886487e4486e9da25ec7f4765cedb0e64b7b38cda6d73fddc94a6e73edf2dd1d",
+        "run": 52232491479,
+        "status": "completed"
+      }
+    ],
+    "no_new_build_tests_or_source_changes": true,
+    "payloads": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\payloads\\20261228T054335666478Z\\PAYLOADS.json",
+    "pin": {
+      "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "PR": 2614,
+      "branch": "codex/amasi-r2-r3-release-20261228",
+      "parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "root_assignment": "Exact B WIP immutable pin supplied by root; no publication approval",
+      "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    "root_host_matrix_literal_B_requirement_is_stricter_than_ordinary_PR_tree_qualification": true
+  },
+  "candidate_JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "counts_derived_current": [
+    {
+      "backend_package_digest_matches_independent_record_reconstruction": true,
+      "current_backend_manifest_records": 1759,
+      "current_intent_public_files": 390,
+      "derived_backend_package_records": 1760,
+      "derived_frontend_package_records": 1899,
+      "frontend_package_digest_matches_independent_record_reconstruction": true,
+      "generated_build_regular_files": 393,
+      "generated_tar_regular_files": 396,
+      "generated_tar_total_members": 402,
+      "host_node": "20.20.2",
+      "native_backend_package_count": 1760,
+      "native_frontend_package_count": 1899,
+      "native_proof_covers_counts_digests_and_original_verifier_success_not_a_new_package_execution": true,
+      "no_original_isolated_package_directory_dump_retained": true,
+      "source_frontend_records_ignored_by_original_copy_policy": [],
+      "source_frontend_records_included": 1506
+    },
+    {
+      "backend_package_digest_matches_independent_record_reconstruction": true,
+      "current_backend_manifest_records": 1759,
+      "current_intent_public_files": 390,
+      "derived_backend_package_records": 1760,
+      "derived_frontend_package_records": 1899,
+      "frontend_package_digest_matches_independent_record_reconstruction": true,
+      "generated_build_regular_files": 393,
+      "generated_tar_regular_files": 396,
+      "generated_tar_total_members": 402,
+      "host_node": "24.19.0",
+      "native_backend_package_count": 1760,
+      "native_frontend_package_count": 1899,
+      "native_proof_covers_counts_digests_and_original_verifier_success_not_a_new_package_execution": true,
+      "no_original_isolated_package_directory_dump_retained": true,
+      "source_frontend_records_ignored_by_original_copy_policy": [],
+      "source_frontend_records_included": 1506
+    }
+  ],
+  "created_utc": "2026-12-28T05:48:12.248605+00:00",
+  "engineering_quality_verdict": "Exact current B checkout, current intent-only source split, original artifact API digest/CRC/source identity/package counts+digests/runtime steps bound without executing repository code",
+  "host_verdicts": [
+    {
+      "evidence_artifact": 18025475677,
+      "generated_artifact": 18025136044,
+      "host": "20.20.2",
+      "job": 161523705950,
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    },
+    {
+      "evidence_artifact": 18025755097,
+      "generated_artifact": 18024921584,
+      "host": "24.19.0",
+      "job": 161523705929,
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    }
+  ],
+  "material_findings": [],
+  "next_safe_action": "Root reviews early Host/native inputs and alone controls future Code rehearsal after fresh guard check; collector reuses these exact own early payloads for complete original BCI without duplicate GET.",
+  "original_HTTP_contract": {
+    "A4_B_only_changed_path": [
+      "release/release-intent-v5.json"
+    ],
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+    "legacy_label_qualification": "Original reused helper named dictionary labels B3/A3/A2; immutable exact current values remainB095/A41406/JD465. Normalized role labels are authoritative for this task, no old payload reused.",
+    "original_helper_report": "CURRENT-CONTRACT-SOURCE.json",
+    "sole_parents": {
+      "A4": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+      ],
+      "B": [
+        "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+      ]
+    },
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_contract": {
+      "CI_rehearsal_qualification": "Original Linux CI deliberately removes Git metadata and selected CI keys per reviewed workflow to model package deployment; not actual shared Emergent rehearsal or deployed acceptance.",
+      "HTTP_inline_contract_sha256": "73d99c6bf7beec3d878cd194cc7c50bdf500de30a889d29d23194f1ae3061273",
+      "HTTP_retention_limit": "Successful original enclosing step/script plus retained runtime startup log; no raw response/header traces or exact request/retry count retained.",
+      "HTTP_scope": [
+        "Plain and release-check-query metadata endpoints with JSON and wildcard Accept contexts.",
+        "Production and preview Host header metadata MIME/exact-body assertions.",
+        "Hashed asset immutable/year cache and SPA shell no-store/exact HTML assertions."
+      ],
+      "current_source_code_imported_or_executed": false,
+      "package_digest_rules_anchored_source_functions": [
+        {
+          "first_line": 138,
+          "last_line": 143,
+          "name": "_canonical_file_tree_sha256",
+          "source_sha256": "fa4d8fdea99a55d6d37e5974989d12ec2d701dcff95e328f3406d5517b93534e"
+        },
+        {
+          "first_line": 1410,
+          "last_line": 1476,
+          "name": "_file_records",
+          "source_sha256": "34c59475b576f0170d55bbacabf599efb3632e78f2f90710f13c3b9790cb82ea"
+        },
+        {
+          "first_line": 1538,
+          "last_line": 1723,
+          "name": "verify_package_boundaries",
+          "source_sha256": "b9a27070abf21bde871d700d4f227f3739f85ec802fcb29ed00ab19f7262cd30"
+        }
+      ],
+      "source_adapter_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "source_workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "task": "AMASI-R2-R3-B-HOST20-24-EVIDENCE-20261228"
+    }
+  },
+  "original_attempt": 1,
+  "production_changed": false,
+  "qualifications": [
+    "Actual CI tar402 members/396 regular files each includes395 generated records and tracked intent as396th. Full isolated package directory dump was not retained; original verifier supplies counts/digests/required records, independently reconstructed here.",
+    "HTTP claim is original unmasked inline assertion step success + retained startup/runtime log and immutable source script, not retained raw response/header trace or exact retry/request count.",
+    "SourceA41406 identity and B095 working checkout are intentionally different. Never re-label sourceCI/source/native/candidate results as current BCI or production.",
+    "Original Linux CI deliberately removes Git metadata/selected CI keys per reviewed workflow for the isolated adapter test; no Windows POSIX simulation or actual Emergent Cloud/native rehearsal claimed.",
+    "Legacy reused helper output keys A2/A3/B3 are retained only as legacy labels; normalized role record and exact immutable IDs are authoritative; no historical payload/count used.",
+    "All current B workflows are still separately collected; this early Host packet is not whole-BCI acceptance.",
+    "No local builds/tests/adapter imports, CI dispatch/rerun/cancel, Code/app/guard/lease, source/intent rewrite, provider/model/business writes, merge or publication by collector."
+  ],
+  "role": "QUALIFIED_CURRENT_B_ORIGINAL_HOST20_24_PASS_OTHER_BCI_PENDING",
+  "same_current_generated_records_both_Hosts": true,
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_binding": {
+    "A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "CI_checkout_is_separate_raw_log_proof_still_required": true,
+    "J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "all_other_source_blobs_materialized": false,
+    "backend_manifest_files": 1759,
+    "critical_files": 6,
+    "git_metadata_and_required_blobs_independently_fetched": true,
+    "intent_bytes": 1792038,
+    "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "no_alternates_or_old_cache": true,
+    "no_code_or_adapter_execution": true,
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\git-binding\\20261228T054209456655Z",
+    "pin": {
+      "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "PR": 2614,
+      "branch": "codex/amasi-r2-r3-release-20261228",
+      "parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "root_assignment": "Exact B WIP immutable pin supplied by root; no publication approval",
+      "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    "trees": {
+      "A4": {
+        "records": 7693,
+        "records_raw_sha256": "12a8a79918106ac4181748894126cb4a21ebd1a138b0f278d889775939c4ee90",
+        "sha": "4fc673c381788443eeaae815b34bfd9d32e73075"
+      },
+      "B": {
+        "records": 7693,
+        "records_raw_sha256": "364e50479b80895c1f749830b79dd67d24d4cfd332f577f6f7d5b21d7155a583",
+        "sha": "057b381ec56f89b7b81a45fe404f37870b64816d"
+      },
+      "J": {
+        "records": 7693,
+        "records_raw_sha256": "7d11a77e12c3f91b5729dd8f483f515eb15514d751dbd0af50bb38a05f51adce",
+        "sha": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e"
+      }
+    }
+  },
+  "specification_verdict": "Qualified original Linux CI Host package/runtimeHTTP contract PASS for this B; no native shared Code or deployed acceptance"
+}

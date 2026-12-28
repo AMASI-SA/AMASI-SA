@@ -25,6 +25,7 @@
     "sourceJ": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
   },
   "current_exact_B_workflow_count": 13,
+  "early_host": "HOST-01/REPORT.json",
   "first_Host_states": [
     {
       "conclusion": "success",
@@ -40,8 +41,9 @@
     }
   ],
   "first_snapshot": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T054203003134Z",
-  "next_safe_action": "Finish original2Hostlogs+4artifacts capture, derive current tar/package/HTTP proofs and publish early Host checkpoint; then collect full original attempt1 terminal BCI without duplicate Host GET.",
-  "phase": "B_GIT_BINDING_PASS_ORIGINAL_HOST_METADATA_SUCCESS_RAW_PENDING",
+  "next_safe_action": "Root reviews early Host/native inputs and alone controls future Code rehearsal after fresh guard check; collector reuses these exact own early payloads for complete original BCI without duplicate GET.",
+  "original_Runtime_HTTP_retention": "Source/step success/runtime log, no raw response/header traces",
+  "phase": "ORIGINAL_HOST_LAYER_QUALIFIED_PASS_RAW_SEALED_FULL_BCI_PENDING",
   "pin": {
     "B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "PR": 2614,
