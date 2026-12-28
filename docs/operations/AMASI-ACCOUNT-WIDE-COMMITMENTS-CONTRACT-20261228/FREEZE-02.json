@@ -1,0 +1,12 @@
+{
+  "all_rows_CRC_verified": true,
+  "archive": "CONTRACT-02-RAW.zip",
+  "bytes": 35459,
+  "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "manifest02_sha256": "777956604b71454c38765b4827346841d9724f947d1327b899deeadbc2bb816e",
+  "manifest_rows": 19,
+  "members": 20,
+  "original_packet_unchanged": "d0d914f56400e4fa92232b196331520353fa8edb",
+  "report02_sha256": "ebc89f46b57ecbaf2975dd7fb2665e44c1c73a9390d468f8f7794f54b06342b3",
+  "sha256": "d18f2f2044b125055165c968a798b090cdc740d0033f8b52f8a113e2f3c9df35"
+}

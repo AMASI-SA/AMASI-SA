@@ -1,0 +1,9 @@
+{
+  "current_source_changes": false,
+  "pending": [
+    "Implementation must prove rejection before serializer/deepcopy with instrumented or poisoned-input probes; missing-feature RED alone does not prove guard ordering",
+    "Existing selected field absence stays distinct fromzero; malformed required envelope/raw map/identity/counts unavailable",
+    "Native fixture/full existing-module run and future Linux CI remain required after actual source commit",
+    "API capture success and save acknowledgements never establish persisted complete inventory, provider atomicity, budget ownership or money"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "canonical_input_resource_contract": {
+    "allowed_values": "Existing JSON primitives only; bool cannot satisfy integer receipt/count/amount types. Monetary raw values are captured unqualified, never reduced or converted. Unsupported Python objects, nested raw values, nonfinite floats or oversized scalars are unavailable without repr/default=str/deepcopy.",
+    "byte_accounting": "Account for fixed canonical key/separator overhead plus bounded encoded scalar bytes, including canonical escapes, before serialization. Do not allocate a giant UTF8/string/JSON/deepcopy merely to measure it. Add a bounded serializer-output check as a second guard, not the first.",
+    "failure_semantics": "Optional unavailable/invalid/capacity state with fixed safe reason code; unknown count null, no generation digest. Keep original summaries/errors, fact-save calls, native status, retries and cancellation behavior. Do not catch BaseException or swallow original cancellation/resource exceptions.",
+    "future_test_requirement": "Instrument canonical serialization/copy seams or use poisoned values to prove they are not reached for oversized/nested/nonfinite/unserializable input. Source-only missing-feature RED does not itself prove memory/CPU guard correctness.",
+    "maximum_canonical_input_bytes": 262144,
+    "maximum_combined_rows": 500,
+    "maximum_manifest_output_bytes": 65536,
+    "maximum_selected_nodes_per_row": 24,
+    "maximum_selected_nodes_total": 12000,
+    "maximum_selected_scalar_UTF8_bytes": 512,
+    "maximum_selected_scalar_characters": 128,
+    "maximum_selected_structure_depth": 2,
+    "missing": "Missing required envelope/identity/receipt/count/raw-map shape makes the optional manifest unavailable. Optional native budget/schedule absence is preserved as missing, never0; it does not become ownership or money proof.",
+    "order": "Check exact built-in list/dict/scalar types, row/list lengths and allowed fixed fields first; check string character length before bounded UTF8 encoding, integer magnitude/finite float before conversion, and accumulated node/byte budgets before building copies or calling canonical serializer/hash.",
+    "selection": "Inspect only a fixed allowlist of already projected identity/status/parent fields and the five existing raw limit/schedule keys. Do not copy, enumerate, traverse or stringify arbitrary provider extras or the whole row/raw mapping."
+  },
+  "capture_validation": [
+    "Validate the original coverage status, confirmed_data/confirmed_no_data, expected_requests integer>0 (bool excluded), completed_requests equality, rows_received equality and list type. Missing or failed API responses remain unavailable, never confirmed empty.",
+    "Only an explicit complete confirmed_no_data API response can produce row_count0 and an empty captured-kind digest. Empty rows without that original proof stay unknown.",
+    "Validate unique nonempty projected identities, entity_type, request account, campaign self identity, required ad_squad campaign parent and parent membership. Malformed, duplicate, cross-account or orphan rows prevent a positive generation digest; do not filter bad rows then hash a prefix.",
+    "Canonical content binds the fixed existing projected identities, parent IDs, status and five existing raw budget/schedule fields. Preserve raw missing-versus-explicit-zero distinctions. No money parsing, sum, FX, remaining calculation or budget-unit qualification is introduced.",
+    "Hash an immutable copy or canonical bytes before the first persistence await. A partial save or concurrent overwrite cannot change what was captured or establish persisted completeness.",
+    "Record capture and persistence outcomes separately. A captured API response may remain captured after its save fails; that never means the generation was persisted, complete in storage or eligible for authority. No top-level complete=true is permitted.",
+    "The manifest is original-run metadata, not a replacement saved inventory. A later consumer would have to verify current facts against this generation under its own owner-bound snapshot; that consumer is outside this first scope."
+  ],
+  "implementation_acceptance_after_separate_authorization": [
+    "GREEN for the original RED expectations and existing original sync controls on a literal frozen implementation HEAD; retain the first RED and exact test-input deltas.",
+    "Add confirmed-empty, bad coverage/counts, duplicate/cross-account/orphan, partial persistence, concurrent overwrite, run/account mismatch, capacity and cancellation/resource cases. Assert no additional HTTP request, no source timestamp refresh and no changed original summaries/errors/leases.",
+    "Verify with original local/native fixtures that the manifest is stored through the same run summary and never accepted as persisted-inventory or monetary evidence; save original commands/import identities. Later Linux CI is separate.",
+    "No changes to collector evidence=None, monetary witness validation, flags, owner routes, provider permissions, financial writes or release intent. Reconcile onto fresh production before any future A/B.",
+    "Prove existing target module registration in original workflow bytes and execute resource boundary positives/negatives, cancellation and old module controls; no automatic workflow change or guard weakening."
+  ],
+  "manifest": {
+    "BudgetCollection_evidence": null,
+    "all_account_completeness_proven": false,
+    "api_capture": {
+      "entity_types": {
+        "kind": {
+          "canonical_digest": "digest for a valid complete captured kind; otherwise null",
+          "observed_row_count": "optional actually observed count, never a replacement for an unknown row_count",
+          "row_count": "nonnegative integer only for a complete valid API response; otherwise null",
+          "status": "captured | unavailable | invalid | capacity_unavailable"
+        }
+      },
+      "generation_digest": "canonical owner/account/run/required-types plus sorted per-kind content digests; null unless all required API captures and structural hierarchy validate",
+      "status": "captured | partial | invalid | capacity_unavailable"
+    },
+    "authority_eligible": false,
+    "budget_ownership_complete": false,
+    "committed_remaining_native": null,
+    "forbidden_top_level_complete_flag": true,
+    "hierarchy_structure_status": "validated | unproven | invalid; only campaign IDs and ad_squad parent membership, never budget ownership",
+    "key_in_identity_summary": "captured_catalog_generation",
+    "meaning": "captured_catalog_generation_only",
+    "persisted_inventory_complete": false,
+    "persistence": {
+      "entity_types": {
+        "kind": {
+          "rows_saved_reported": "explicit valid returned count or null",
+          "status": "reported_success | failed | not_attempted | unverified_ack"
+        }
+      },
+      "meaning": "Original sync_entities return/error observations only; not readback, transactional atomicity or proof of current saved contents"
+    },
+    "provider_atomicity_proven": false,
+    "reporting_lag_buffer_native": null,
+    "scope": {
+      "ad_account_id": "existing authorized request account",
+      "required_entity_types": [
+        "campaign",
+        "ad_squad"
+      ],
+      "sync_run_id": "current native run",
+      "user_id": "server-derived owner"
+    },
+    "scope_basis": "existing request context and projected response row identity; not independent provider atomicity or asset-discovery proof"
+  },
+  "monetary_producer_contract_future_only": {
+    "account_universe": "Exact canonical authority._current_accounts set, not a selected-account subset; failed/ambiguous/unavailable accounts block completeness instead of disappearing.",
+    "budget_hierarchy": "Prove resource ownership, CBO versus child ownership and all members. Shared Google budgets must be deduplicated by owned resource, not campaign ID. Parent and child daily/lifetime constraints must not be blindly added. Missing or unlimited is not zero.",
+    "lag": "A provider finalization watermark is temporal metadata. A fresh fetch timestamp, approximate refresh cadence, conversion watermark or SLO is not a monetary bound. Require a justified finite bound on unreported billable exposure for the same account/window/currency and a disjoint relation to remaining commitments, or keep null.",
+    "local_claims": "Reuse the existing authority CAS/day ledger and original proposals/native receipts. Never create a second reservation ledger. Unknown outcomes retain reservations; covered_execution_ids require original verified native readback, not catalogue-name matching or current balances.",
+    "required_bindings": [
+      "owner",
+      "policy revision",
+      "release/source identity",
+      "server observation time",
+      "source generation and raw completeness receipts",
+      "account metadata and native API contract version",
+      "exact source period",
+      "typed units/currency",
+      "explicit Mezan FX provenance and freshness"
+    ],
+    "scope_of_guarantee": "Existing managed-AI admission overlay only; local CAS does not fence another provider administrator or make a multi-request provider read atomic.",
+    "time_horizon": "Exact current Asia/Riyadh day and as_of. Split at native account-day resets and DST boundaries. A native daily average or entire lifetime ceiling is not an exact Riyadh remaining commitment. Do not prorate configuration by hours without a native contract."
+  },
+  "red": {
+    "inputs": "red/test_captured_catalog_contract.py and verified original _sync_identities/_current_campaign_catalog_scope AST; full product module never imported",
+    "limitations": "Synthetic provider/persistence/status seams; all awaits complete immediately without an event loop. No native worker, real DB, original full-module suite, actual provider account or live concurrency proof.",
+    "original": "RED-01 retained:11 harness failures before original body because Windows asyncio socketpair met the all-socket refusal; not a product failure",
+    "qualified_contract_red": "RED-02:9 requested new-contract expectations fail on the exact frozen original function;2 original controls pass; no errors or skips"
+  },
+  "root_decision": "Root accepts the limited direction only. Freeze this scope and original RED before any isolated source implementation; B095 remains frozen.",
+  "smallest_implementation": {
+    "bounds": "Positive optional manifest accepts at most500 combined campaign/ad_squad rows. Guard fixed-field canonical input types/depth/scalars and total bytes before any deep copy or serialization. No prefix on overflow. Original transport/source/sync limits and activity remain unchanged; manifest output<=64KiB.",
+    "expansion_rule": "Exactly sync_pipeline.py plus the existing registered test_snapchat_native_data_sync_v2.py; no new test module, helper module, workflow or additional source path without root scope review.",
+    "integration": "Build an optional compact manifest from the existing campaign/ad_squad fetch_entities response rows while _sync_identities owns them, before awaiting their persistence. Preserve the original per-kind summary and errors. Store the manifest only under summary.identity.captured_catalog_generation through the existing complete_sync_run summary publication.",
+    "required_entity_types": [
+      "campaign",
+      "ad_squad"
+    ],
+    "runtime_path": "backend/snapchat_v2/sync_pipeline.py",
+    "source_sufficiency": "Original complete page/count receipts and projected row identities/parent references are enough to attest this bounded captured batch. They are not enough for complete persisted inventory, a provider-atomic snapshot, all-account delivery coverage, CBO budget ownership or remaining/lag money.",
+    "test_path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+    "unchanged_original_activity": "The existing ad catalogue request, existing sync_entities calls and original native status/lease/fact lifecycle continue as before. No new provider request, reader, cache, collection, ledger, flag, refresh job or admission call."
+  },
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "state": "ROOT_REVIEW_CORRECTIONS_FROZEN_SCOPE_PROPOSAL_NO_RUNTIME_AUTHORIZATION",
+  "supersedes_scope_only": {
+    "contract01_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+    "immutable_remote": "d0d914f56400e4fa92232b196331520353fa8edb",
+    "reason": "Existing registered test module and explicit canonical-input resource guards required by root before implementation"
+  },
+  "title": "Captured Snapchat catalogue generation, not persisted inventory or monetary evidence",
+  "version": 2
+}

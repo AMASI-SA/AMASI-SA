@@ -1,0 +1,13 @@
+{
+  "CI_registration": "CI-REGISTRATION-02.json",
+  "contract01_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+  "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "observed_utc": "2026-12-28T06:42:11.107287+00:00",
+  "original_RED": "RED-02 remains frozen; resource cases added separately, no relabeling",
+  "root_review_constraints": [
+    "Use existing CI-registered test_snapchat_native_data_sync_v2.py and keep scope2 paths; no workflow change",
+    "Bound canonical input bytes/type/depth/large raw scalars before copying/serialization; invalid optional capture cannot alter original sync/cancellation"
+  ],
+  "scope_authorization": "Pending exact root approval after final checkpoint/readback",
+  "source_runtime_changed": false
+}

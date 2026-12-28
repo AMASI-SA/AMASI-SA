@@ -1,0 +1,102 @@
+{
+  "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "files": [
+    {
+      "bytes": 12915,
+      "path": "CONTRACT-CATALOGUE-CAPTURE-02.json",
+      "sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef"
+    },
+    {
+      "bytes": 821,
+      "path": "ADDENDUM-02.json",
+      "sha256": "bd80594b0dbf07c7adea88b2004977c8ede240b43d1486e2120069fbb8f59b6f"
+    },
+    {
+      "bytes": 6216,
+      "path": "CI-REGISTRATION-02.json",
+      "sha256": "10efdf85f84b8ac67390eda5f04501d284e51e4230a43c7a7d1cd2d62718e495"
+    },
+    {
+      "bytes": 3820,
+      "path": "REPORT-02.json",
+      "sha256": "ebc89f46b57ecbaf2975dd7fb2665e44c1c73a9390d468f8f7794f54b06342b3"
+    },
+    {
+      "bytes": 1563,
+      "path": "REPORT-02.md",
+      "sha256": "9181ae23ecc5055303d010f4d9500013d300876be167dbec50e0e9fcbdc28b4a"
+    },
+    {
+      "bytes": 619,
+      "path": "RISK-02.json",
+      "sha256": "293733bff621a84f7351642942049338132d9896163238a1ae17c3090f9e6d88"
+    },
+    {
+      "bytes": 39,
+      "path": "red02/pytest.ini",
+      "sha256": "aaabed120d2fb059160bb38bf8843dc0bbb6abca5f013dffb5228bfffb9a3404"
+    },
+    {
+      "bytes": 11258,
+      "path": "red02/test_captured_catalog_contract_v2.py",
+      "sha256": "d7fa8fb048184024594911c362ef6623b4df0dc9716dd3e4528ac3041eb494f6"
+    },
+    {
+      "bytes": 2725,
+      "path": "run_resource_red.py",
+      "sha256": "9911a824edd5f37ea9bd786c9beda4fab6f1ec449790717f45d6b96879b71635"
+    },
+    {
+      "bytes": 7081,
+      "path": "prepare_addendum02.py",
+      "sha256": "f9e2da6615b5fd46ed9e007e629daa92ffb2eace154770638317ed98fa401512"
+    },
+    {
+      "bytes": 5431,
+      "path": "registration-source/.github/workflows/ads-auto-sync-5min-v2.yml",
+      "sha256": "89a91b78407d5312659689f0e0d4d8e02081282d0aa51295fa4250a499465606"
+    },
+    {
+      "bytes": 1884,
+      "path": "registration-source/.github/workflows/latency-evidence.yml",
+      "sha256": "23aefcf3de2bc55e60616c5dcd43bd28a69185f71f506c0cb33188d6372da089"
+    },
+    {
+      "bytes": 4746,
+      "path": "registration-source/.github/workflows/snapchat-integrations-v2.yml",
+      "sha256": "74f96c7f7ec7745083f00ef5c33d76cbfc53c68c006ab0db655dcca6f069d616"
+    },
+    {
+      "bytes": 21834,
+      "path": "registration-source/backend/tests/test_snapchat_native_data_sync_v2.py",
+      "sha256": "b3416af041352117f3cfa15498dc238fe8934baf3c00f90bc3741bb0fa262fc4"
+    },
+    {
+      "bytes": 32422,
+      "path": "RED-03-RESOURCE/contracts.xml",
+      "sha256": "7f4dc6766dd4959ddf20281757c71142834928367cf4c4bfba0a0fdf178f4892"
+    },
+    {
+      "bytes": 1966,
+      "path": "RED-03-RESOURCE/REPORT.json",
+      "sha256": "b62461138fc099a016275c80e445be6034faed8e97006582410199033ba64492"
+    },
+    {
+      "bytes": 1249,
+      "path": "RED-03-RESOURCE/START.json",
+      "sha256": "5be43b29f4231c3e124394ee337c665ccc45f7a94652021367a010c9a5822912"
+    },
+    {
+      "bytes": 0,
+      "path": "RED-03-RESOURCE/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 29578,
+      "path": "RED-03-RESOURCE/stdout.log",
+      "sha256": "f5d9a2f3e901a0df62370906dfd7cb75d795606c2acbec8f8992373a5cef6fc3"
+    }
+  ],
+  "original_source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "original_source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+}

@@ -1,0 +1,41 @@
+{
+  "CI_actions": false,
+  "RED_contexts": {
+    "meaning": "Original frozen source lacks the new manifest; no native/implementation/resource-performance pass is inferred",
+    "original": "RED-02:9 feature expectations fail+2 original controls pass",
+    "resource": "RED-03-RESOURCE:9 new expectations fail,11 earlier cases deselected"
+  },
+  "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "implementation_scope_approved": false,
+  "next_safe_action": "Root reviews contract02 hash and completed remote readback before authorizing isolated source implementation; source remains untouched.",
+  "original_scope01": "Preserved immutable atd0d914f56400e4fa92232b196331520353fa8edb; its new-test filename proposal is superseded by this exact scope02",
+  "production_or_B_changed": false,
+  "recorded_utc": "2026-12-28T06:43:30.201822+00:00",
+  "resource_bounds": {
+    "allowed_values": "Existing JSON primitives only; bool cannot satisfy integer receipt/count/amount types. Monetary raw values are captured unqualified, never reduced or converted. Unsupported Python objects, nested raw values, nonfinite floats or oversized scalars are unavailable without repr/default=str/deepcopy.",
+    "byte_accounting": "Account for fixed canonical key/separator overhead plus bounded encoded scalar bytes, including canonical escapes, before serialization. Do not allocate a giant UTF8/string/JSON/deepcopy merely to measure it. Add a bounded serializer-output check as a second guard, not the first.",
+    "failure_semantics": "Optional unavailable/invalid/capacity state with fixed safe reason code; unknown count null, no generation digest. Keep original summaries/errors, fact-save calls, native status, retries and cancellation behavior. Do not catch BaseException or swallow original cancellation/resource exceptions.",
+    "future_test_requirement": "Instrument canonical serialization/copy seams or use poisoned values to prove they are not reached for oversized/nested/nonfinite/unserializable input. Source-only missing-feature RED does not itself prove memory/CPU guard correctness.",
+    "maximum_canonical_input_bytes": 262144,
+    "maximum_combined_rows": 500,
+    "maximum_manifest_output_bytes": 65536,
+    "maximum_selected_nodes_per_row": 24,
+    "maximum_selected_nodes_total": 12000,
+    "maximum_selected_scalar_UTF8_bytes": 512,
+    "maximum_selected_scalar_characters": 128,
+    "maximum_selected_structure_depth": 2,
+    "missing": "Missing required envelope/identity/receipt/count/raw-map shape makes the optional manifest unavailable. Optional native budget/schedule absence is preserved as missing, never0; it does not become ownership or money proof.",
+    "order": "Check exact built-in list/dict/scalar types, row/list lengths and allowed fixed fields first; check string character length before bounded UTF8 encoding, integer magnitude/finite float before conversion, and accumulated node/byte budgets before building copies or calling canonical serializer/hash.",
+    "selection": "Inspect only a fixed allowlist of already projected identity/status/parent fields and the five existing raw limit/schedule keys. Do not copy, enumerate, traverse or stringify arbitrary provider extras or the whole row/raw mapping."
+  },
+  "root_conditions_addressed": [
+    "Original Git proves existing module explicitly invoked in3 current workflows; no workflow edits",
+    "Canonical input type/depth/row/scalar/node/byte limits precede copy/serialization; output bound is only the second guard"
+  ],
+  "scope": [
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
+  ],
+  "source_runtime_edits": false,
+  "verdict": "ROOT_REVIEW_CORRECTIONS_FROZEN_DOCS_AND_QUALIFIED_RED_ONLY"
+}

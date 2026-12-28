@@ -1,22 +1,26 @@
 {
   "B095": "095d2d174608d20581c198865b2a01f153f97cd8",
   "D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-  "RED": "RED-02/REPORT.json",
+  "RED": "RED-03-RESOURCE/REPORT.json",
   "allowed": "Read-only source and existing evidence; official provider documentation if necessary; task-only docs/evidence",
-  "contract": "CONTRACT-CATALOGUE-CAPTURE-01.json",
-  "contract_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+  "contract": "CONTRACT-CATALOGUE-CAPTURE-02.json",
+  "contract_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
   "implementation_approved": false,
-  "next_safe_action": "Root reviews exact contract3816f74b and the original RED; only a separately authorized isolated implementation may modify the two proposed source/test paths on a fresh canonical production base. No B095 changes.",
-  "phase": "FROZEN_CONTRACT_AND_RED_REMOTE_VERIFIED_AWAITING_ROOT_IMPLEMENTATION_SCOPE",
+  "next_safe_action": "Root reviews contract02 hash and completed remote readback before authorizing isolated source implementation; source remains untouched.",
+  "phase": "CONTRACT02_CORRECTIONS_AND_RESOURCE_RED_FROZEN_REMOTE_PENDING",
   "production_changed": false,
   "prohibited": "No source/test/intent changes or live account/Code/main/guard/lease/advertising/financial actions",
   "remote_contract_commit": "d0d914f56400e4fa92232b196331520353fa8edb",
   "remote_custody_receipt": "REMOTE-CONTRACT-VERIFIED.json",
-  "report": "REPORT.json",
+  "report": "REPORT-02.json",
   "required": [
     "Four-platform reuse and missing-proof matrix",
     "Separate business-data gap from missing API contract and code defect",
     "Smallest next implementation scope and acceptance contract for root review"
+  ],
+  "scope": [
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
   ],
   "smallest_scope": "Two future source/test paths; captured catalogue generation only",
   "task": "ACCOUNT_WIDE_COMMITMENTS_CONTRACT_20261228"
