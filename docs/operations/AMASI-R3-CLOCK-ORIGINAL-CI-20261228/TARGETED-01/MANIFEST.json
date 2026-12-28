@@ -1,0 +1,457 @@
+{
+  "created_utc": "2026-12-28T02:56:44.580731+00:00",
+  "files": [
+    {
+      "bytes": 11119,
+      "path": "AGENTS.md",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "bytes": 4687,
+      "path": "audit.py",
+      "sha256": "1f158382964250733a195b1899605a940529c7d05910f088450ade5339d5a68d"
+    },
+    {
+      "bytes": 4827,
+      "path": "capture.py",
+      "sha256": "cb33e46c6139e2f77283de5e6de634cbe39af451116d4b235352502f84abf2a2"
+    },
+    {
+      "bytes": 1115,
+      "path": "COMMIT.json",
+      "sha256": "82ce216df3a873159d0f5106736d599ed5d6c9c1f7a0bfa4d2c912649f976202"
+    },
+    {
+      "bytes": 809,
+      "path": "CONTRACT.json",
+      "sha256": "1c7eac2f3b6947c161c32eed20afaee4ac3b955f72b9d36758fcfbfe2ea18d9b"
+    },
+    {
+      "bytes": 13207,
+      "path": "FILES.json",
+      "sha256": "f6c33cc5a1a0f50238ca3fe850699a7f1e299017676397828a47503ad94c6932"
+    },
+    {
+      "bytes": 1817,
+      "path": "INITIAL-COMMANDS.json",
+      "sha256": "80aec6bdb37971a564ef8cc3c68b9001e473d13245e15a6f7a7956c059a01725"
+    },
+    {
+      "bytes": 1436,
+      "path": "MORE-SOURCE-BINDINGS.json",
+      "sha256": "16568781e25be7b96d2137fb14297dd33e0301fa3a87284d4cfd03313259bf58"
+    },
+    {
+      "bytes": 387,
+      "path": "PIN.json",
+      "sha256": "793a5af67c00f5beb3c6e972c574f3fbceab55088f70fe7f917783c735552c13"
+    },
+    {
+      "bytes": 17732,
+      "path": "PR.json",
+      "sha256": "fd58cf80015e8e160d0359c3d1682de26e5d77a6d94368a16a51a1e559d1435f"
+    },
+    {
+      "bytes": 4184,
+      "path": "prepare.py",
+      "sha256": "6a5995d5627bd55cff2608f5bdc5eae310b603b5992ebfabfcca74be3668e06b"
+    },
+    {
+      "bytes": 373186,
+      "path": "proof/ALL-XML-CASES.json",
+      "sha256": "e26cd949b769e5a8a078c8d7332dd2e74abd05afe3216174f7e0055f0d95e765"
+    },
+    {
+      "bytes": 25513,
+      "path": "proof/amasi-ai-native-contracts.zip",
+      "sha256": "dec13808f89016706a7c9648f894b710c84ebfbbd9acddee510b7687d78a09d0"
+    },
+    {
+      "bytes": 626,
+      "path": "proof/amasi-ai-native-contracts.zip.receipt.json",
+      "sha256": "5c0b699937d3c5dacbc85548ced9c622a93749c02fc6c8dddc07f465fec9356d"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/amasi-ai-native-contracts.zip.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2028,
+      "path": "proof/ARTIFACT-BINDING.json",
+      "sha256": "021f7b7476dae64fbddef7d33c470255e4fdd6e859f516e0142053a5fe25165d"
+    },
+    {
+      "bytes": 858,
+      "path": "proof/CHECKOUT-AUDIT.json",
+      "sha256": "df77b4b6061880698b93399116c7d5101fbf56b29eb6b9a372fb48d1519bc44b"
+    },
+    {
+      "bytes": 21997,
+      "path": "proof/COVERAGE-AUDIT.json",
+      "sha256": "0e5351d896954c915d0f93508035dba5c8ad356fc8df4ee8a7cbb0e4f0f5217a"
+    },
+    {
+      "bytes": 9010,
+      "path": "proof/EXECUTION-EXCERPTS.json",
+      "sha256": "9c99b8688dc4dfd8d0adbe9a6193b76b11994574694e608dbde0009227e76ff9"
+    },
+    {
+      "bytes": 2600,
+      "path": "proof/git/2ac07d89879a7f41bf95a7307da1147efff2a5ca.json",
+      "sha256": "9e9d91a38db90714b74cb2b5e8af16d5eea2e2a5fa9d2d2905cc65319ca046f5"
+    },
+    {
+      "bytes": 665,
+      "path": "proof/git/2ac07d89879a7f41bf95a7307da1147efff2a5ca.json.receipt.json",
+      "sha256": "60bb48cb0e400a30882ffb9e924bd3426915ff2b5d34f37566db8996aa21f82c"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/git/2ac07d89879a7f41bf95a7307da1147efff2a5ca.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1115,
+      "path": "proof/git/fe107a42da8c8c47d2048800253d9ed822ef5a9b.json",
+      "sha256": "82ce216df3a873159d0f5106736d599ed5d6c9c1f7a0bfa4d2c912649f976202"
+    },
+    {
+      "bytes": 665,
+      "path": "proof/git/fe107a42da8c8c47d2048800253d9ed822ef5a9b.json.receipt.json",
+      "sha256": "1f366f8836fb4a144f09d2753921b2f9ed1be265678d53d2bd2b33e1ee67e464"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/git/fe107a42da8c8c47d2048800253d9ed822ef5a9b.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1487,
+      "path": "proof/LOG-BINDINGS.json",
+      "sha256": "a1b86b4bf52077347da6a5b531f4dffdeb1f5c91103fc9021ea60aea987f20ab"
+    },
+    {
+      "bytes": 28240,
+      "path": "proof/logs/52212011257/161457872608.log",
+      "sha256": "6dd430228cdf7424f153faa47222822ed748d13683c3a95562e6c7a53d6250e7"
+    },
+    {
+      "bytes": 629,
+      "path": "proof/logs/52212011257/161457872608.log.receipt.json",
+      "sha256": "344ab2f33688c65f8dcec2cfd209e1e04625f244990d18444c830ccd92c87862"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/logs/52212011257/161457872608.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34506,
+      "path": "proof/logs/52212011257/161457872915.log",
+      "sha256": "fa0897cad0204d726d3eb9cfa8cc74ae1878b45c35e63222922647418a8c802e"
+    },
+    {
+      "bytes": 629,
+      "path": "proof/logs/52212011257/161457872915.log.receipt.json",
+      "sha256": "931f2dceca2c08085938a3440be905b1e94340cd294540e41ed8c42218b8e483"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/logs/52212011257/161457872915.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3070360,
+      "path": "proof/logs/52212011257/161457873202.log",
+      "sha256": "6faed289b263fb7ef1807c80f87433c9395dda17f1d837603562a3ecf3ee3cce"
+    },
+    {
+      "bytes": 631,
+      "path": "proof/logs/52212011257/161457873202.log.receipt.json",
+      "sha256": "be69692fb772ca99138dd3f4642f82b2afd859bc401b1c4a6e87550d69730474"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/logs/52212011257/161457873202.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 61568,
+      "path": "proof/logs/52212011310/161457871510.log",
+      "sha256": "f1665ce2cfbd2ef1e5c73a507a3bd1eab3d3b252f37ea7040d28403f62f86151"
+    },
+    {
+      "bytes": 629,
+      "path": "proof/logs/52212011310/161457871510.log.receipt.json",
+      "sha256": "eaa0463d598d3c249fcf9e6c9a5b18a4f0eb4924254003c00fa43c7fbe843535"
+    },
+    {
+      "bytes": 0,
+      "path": "proof/logs/52212011310/161457871510.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 186520,
+      "path": "proof/xml/amasi-ai-contracts.xml",
+      "sha256": "284412c22f04d8ecf3d2271458140cf46e2c944e67899d18b9b6cff8c4b10b4e"
+    },
+    {
+      "bytes": 6439,
+      "path": "proof/xml/amasi-fee-contracts.xml",
+      "sha256": "19fd4cfa46a93d219a1a02eefa68e66c18d551ac53a2add0cdbdc2b68f2a30e0"
+    },
+    {
+      "bytes": 16648,
+      "path": "proof/xml/amasi-native-inventory.xml",
+      "sha256": "07cbc150208d843e0ea56b551e246d2a83f6930867d00aa894ad0f3ceb0dedf2"
+    },
+    {
+      "bytes": 3290,
+      "path": "proof/xml/amasi-owner-navigation.xml",
+      "sha256": "1f8d01d1e377f1dbe040b0620e4eb06c1908d6944f0a1a9bc3dc09462dfaa039"
+    },
+    {
+      "bytes": 4376,
+      "path": "proof.py",
+      "sha256": "fd8f756cfe58ec8cc2eb2af443da184c6ffcd533601fd28ba535ce206a60db75"
+    },
+    {
+      "bytes": 11764,
+      "path": "review/REPORT.json",
+      "sha256": "4228f1df8549c0ecdefa2be8d76e56051da6b49431c658d0bd361d5b8c445039"
+    },
+    {
+      "bytes": 17570,
+      "path": "review/REPORT.json.api.json",
+      "sha256": "12d1b9cc59a62b8263cd24ec3b383c9bcd41049458320259f5736a259a40a2bf"
+    },
+    {
+      "bytes": 717,
+      "path": "review/REPORT.json.api.json.receipt.json",
+      "sha256": "9737b5b122e75932cc0fb258cb628b39081a4b059562c0f8e1484491a33704da"
+    },
+    {
+      "bytes": 0,
+      "path": "review/REPORT.json.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 180,
+      "path": "review/STATUS.md",
+      "sha256": "de3f02df27990d530e8efe41cfdca9871bc8bd2867f6eca284e30a963aa1adf1"
+    },
+    {
+      "bytes": 1590,
+      "path": "review/STATUS.md.api.json",
+      "sha256": "b94ecb34d18d4265882fbf1fff415331325f2f571a81593e48c6ffe4720cbbbb"
+    },
+    {
+      "bytes": 712,
+      "path": "review/STATUS.md.api.json.receipt.json",
+      "sha256": "1f5a11e34ef22052896dedd87da991447317a46700c0be9f19719b62dd647443"
+    },
+    {
+      "bytes": 0,
+      "path": "review/STATUS.md.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7826,
+      "path": "source/.github__workflows__amasi-ai-management.yml",
+      "sha256": "38fc8e1ebc605b8b30424360fb92416b5128777ead964281d237906f8b47be78"
+    },
+    {
+      "bytes": 11931,
+      "path": "source/.github__workflows__amasi-ai-management.yml.api.json",
+      "sha256": "cc031850d90650146a7286b492a2b0fa2f654420d118d988515f40d0dc203db9"
+    },
+    {
+      "bytes": 712,
+      "path": "source/.github__workflows__amasi-ai-management.yml.api.json.receipt.json",
+      "sha256": "719de8500c63595f1c5af57c2b57999d577122f1881004205439cceb608c6281"
+    },
+    {
+      "bytes": 0,
+      "path": "source/.github__workflows__amasi-ai-management.yml.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6431,
+      "path": "source/.github__workflows__mezan-mcp-gateway-tests.yml",
+      "sha256": "438289c0e432ed72ef17a191fe8b76e119fdf5bc06aaeba2826bb7d2daed73ca"
+    },
+    {
+      "bytes": 10037,
+      "path": "source/.github__workflows__mezan-mcp-gateway-tests.yml.api.json",
+      "sha256": "86e69ff43ac08ecfd7a178c28b68bdea231505512fc2f982637d488d350ce2b1"
+    },
+    {
+      "bytes": 720,
+      "path": "source/.github__workflows__mezan-mcp-gateway-tests.yml.api.json.receipt.json",
+      "sha256": "f5ec9918a92dbb243ad0ba479facc5e5dbed970c37ac938c41b051bfc6c576fc"
+    },
+    {
+      "bytes": 0,
+      "path": "source/.github__workflows__mezan-mcp-gateway-tests.yml.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33985,
+      "path": "source/.github__workflows__mezan-production-release.yml",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "bytes": 48011,
+      "path": "source/.github__workflows__mezan-production-release.yml.api.json",
+      "sha256": "00e0a8406cba672ea179df63fb314130128ab365d41eeced106f136143afe06a"
+    },
+    {
+      "bytes": 722,
+      "path": "source/.github__workflows__mezan-production-release.yml.api.json.receipt.json",
+      "sha256": "2269b0f397765050aee0ac37237acab2cde78807ec7c148f8e315d4a93cd89de"
+    },
+    {
+      "bytes": 0,
+      "path": "source/.github__workflows__mezan-production-release.yml.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 43515,
+      "path": "source/ai_ads_authority.py",
+      "sha256": "5e50c86b33e8aa335403b102bd3730df69906fe0e92b928b46929cc5ee8fa46d"
+    },
+    {
+      "bytes": 61074,
+      "path": "source/ai_ads_authority.py.api.json",
+      "sha256": "24b51b82c58a4f1c6e750767928214cd2f06beb8dcc23428390246657f3904b0"
+    },
+    {
+      "bytes": 684,
+      "path": "source/ai_ads_authority.py.api.json.receipt.json",
+      "sha256": "23bd89396cfd289f6b3a6a33001715e2ca1f5c0d78f6d6f95607ec359ceda670"
+    },
+    {
+      "bytes": 0,
+      "path": "source/ai_ads_authority.py.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3128,
+      "path": "source/backend__tests__conftest.py",
+      "sha256": "7dbb7e2106844433e2b5dcfb6123c6ea94d4de437008c3c21636259c9099b72f"
+    },
+    {
+      "bytes": 5351,
+      "path": "source/backend__tests__conftest.py.api.json",
+      "sha256": "377114104958c1fbd9a8d9120745ff965ee03b0a6c66adcfb297b88431b82600"
+    },
+    {
+      "bytes": 679,
+      "path": "source/backend__tests__conftest.py.api.json.receipt.json",
+      "sha256": "c61eb5fe8e9cdab8b3ba07a805cc8eee1abe1b8ba295209730aecb88081b448f"
+    },
+    {
+      "bytes": 0,
+      "path": "source/backend__tests__conftest.py.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 18721,
+      "path": "source/baseline_test_mezan_mcp_ai_ads_authority.py",
+      "sha256": "568ef7329bd7e12ea3e71d49ac867497129e95f83653bc4fa683c5ee7e9590f7"
+    },
+    {
+      "bytes": 26999,
+      "path": "source/baseline_test_mezan_mcp_ai_ads_authority.py.api.json",
+      "sha256": "3107d15f6dc206db5222e0fbf34708c1611824491a1477bf182a6097aada91e0"
+    },
+    {
+      "bytes": 719,
+      "path": "source/baseline_test_mezan_mcp_ai_ads_authority.py.api.json.receipt.json",
+      "sha256": "f2bf41e0f6019e8537640e75293592c377d623c9e07d4b1be3d10e38b4efaab9"
+    },
+    {
+      "bytes": 0,
+      "path": "source/baseline_test_mezan_mcp_ai_ads_authority.py.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 17123,
+      "path": "source/test_ai_management_routes.py",
+      "sha256": "1b74c43d937f5b9f3fb3231441eb197b8588064157a6aba586580867b9a84371"
+    },
+    {
+      "bytes": 24753,
+      "path": "source/test_ai_management_routes.py.api.json",
+      "sha256": "32a50bf2980ab0579114f19b9e7bb33a2bc2fee5d75018b8e60a1b14edd69fca"
+    },
+    {
+      "bytes": 698,
+      "path": "source/test_ai_management_routes.py.api.json.receipt.json",
+      "sha256": "bcbfdd6b95fa74378fd37a172c8f4cccae31007ca7afdbfa9717b1d45a168a30"
+    },
+    {
+      "bytes": 0,
+      "path": "source/test_ai_management_routes.py.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 17448,
+      "path": "source/test_mezan_ai_ads_native_hooks.py",
+      "sha256": "02d294a806645b9533409abe0c43565f35eb55c0d6b8c389f2e4b78f9573f56e"
+    },
+    {
+      "bytes": 25234,
+      "path": "source/test_mezan_ai_ads_native_hooks.py.api.json",
+      "sha256": "780dc8742768a8f093b7198ef5019bf175dc888e688bb3fa9d2c5c554e797b00"
+    },
+    {
+      "bytes": 708,
+      "path": "source/test_mezan_ai_ads_native_hooks.py.api.json.receipt.json",
+      "sha256": "fcb2fa2c612878fc0db4234110cac53be3da693375a1da1477453e98e0c93f2f"
+    },
+    {
+      "bytes": 0,
+      "path": "source/test_mezan_ai_ads_native_hooks.py.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 25182,
+      "path": "source/test_mezan_mcp_ai_ads_authority.py",
+      "sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb"
+    },
+    {
+      "bytes": 35897,
+      "path": "source/test_mezan_mcp_ai_ads_authority.py.api.json",
+      "sha256": "f49dc227015b3a13c759948c3bd52895505afbd61d285d3242b9fbd8197f77b4"
+    },
+    {
+      "bytes": 710,
+      "path": "source/test_mezan_mcp_ai_ads_authority.py.api.json.receipt.json",
+      "sha256": "9c0d299bb2de6eb05b2ea9c9c342cd5c4bcb4b77dc4274e437993b4dd8b8cf00"
+    },
+    {
+      "bytes": 0,
+      "path": "source/test_mezan_mcp_ai_ads_authority.py.api.json.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2502,
+      "path": "SOURCE-BINDINGS.json",
+      "sha256": "d1fa8d22512bfbd08ecb17b0cfb14e2e45219fdbea8da10ed04e0100deddf7bf"
+    },
+    {
+      "bytes": 1286,
+      "path": "STATIC-TEST-MAP.json",
+      "sha256": "188f151bb994ace337c12a6cd61db5ca7d173cc302e34f08adb4eea012014c82"
+    },
+    {
+      "bytes": 3284,
+      "path": "terminal.py",
+      "sha256": "d3004a1651ef5ac7dd4c36bb6da003bf3f60b78154a080bc4c8f15c037d08bd7"
+    }
+  ],
+  "role": "targeted original R3 Linux proof, whole-CI terminal metadata pending",
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b"
+}

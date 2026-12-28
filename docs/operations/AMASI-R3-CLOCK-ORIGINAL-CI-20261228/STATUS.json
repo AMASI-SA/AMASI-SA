@@ -1,9 +1,9 @@
 {
   "attempts": "1 only",
-  "created_utc": "2026-12-28T02:52:51.465386+00:00",
+  "created_utc": "2026-12-28T05:52:51.465386+03:00",
   "initial_workflows": 12,
   "next_safe_action": "Wait for original exact-head workflows to become terminal, then acquire terminal run/jobs metadata once and targeted raw authority/native-hook/owner-route CI proof; preserve any first failure without rerun/fix.",
-  "phase": "WIP_ORIGINAL_CI_RUNNING",
+  "phase": "TARGETED_LINUXCI_PASS_WHOLE_CI_PENDING",
   "pr": 2608,
   "production_changed": false,
   "qualifications": [
@@ -13,5 +13,6 @@
   ],
   "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
   "source_changes_by_collector": false,
-  "task": "R3_CLOCK_BOUNDARY_ORIGINAL_CI_20261228"
+  "task": "R3_CLOCK_BOUNDARY_ORIGINAL_CI_20261228",
+  "targeted_report": "TARGETED-01/REPORT.json"
 }

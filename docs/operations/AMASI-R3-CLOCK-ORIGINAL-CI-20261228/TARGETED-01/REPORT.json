@@ -1,0 +1,60 @@
+{
+  "AMASI_four_XML_cases": 1237,
+  "AMASI_four_XML_failures_errors_skips": [
+    0,
+    0,
+    0
+  ],
+  "actual_AMASI_checkout": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "cohorts": {
+    "test_ai_management_routes": {
+      "cases": 31,
+      "errors": 0,
+      "failures": 0,
+      "pass": 31,
+      "skips": 0
+    },
+    "test_mezan_ai_ads_native_hooks": {
+      "cases": 18,
+      "errors": 0,
+      "failures": 0,
+      "pass": 18,
+      "skips": 0
+    },
+    "test_mezan_mcp_ai_ads_authority": {
+      "cases": 50,
+      "errors": 0,
+      "failures": 0,
+      "pass": 50,
+      "skips": 0
+    }
+  },
+  "created_utc": "2026-12-28T02:56:44.745189+00:00",
+  "gateway_checkout": "2ac07d89879a7f41bf95a7307da1147efff2a5ca",
+  "gateway_jobs": [
+    161457872608,
+    161457872915,
+    161457873202
+  ],
+  "gateway_merge_tree_equals_source": true,
+  "manifest_sha256": "e8ae7b51a3e39ae441357cdc5fcac1c7d90f8c5a1b11d94c83d51e3a92eb36da",
+  "material_targeted_findings": [],
+  "new_clock_cases": 24,
+  "new_clock_cases_pass": 24,
+  "no_collector_test_or_source_execution": true,
+  "no_full_R3_hard_cap_or_publication_acceptance": true,
+  "not_part_of_PR2607": true,
+  "original_AMASI_job": 161457871510,
+  "original_AMASI_run": 52212011310,
+  "production_changed": false,
+  "qualified_environment": "Ubuntu22.04/Python3.11/Mongo8.0.26 replica, deterministic clock seams, synthetic records and native provider test transports",
+  "raw_zip": {
+    "bytes": 520280,
+    "members": 91,
+    "sha256": "3e10598efb795ba99e75fed56af5e87dcabc347ad484eab023d50bcfd2bdde56"
+  },
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_review_and_windows_local_evidence_are_separate_inputs": true,
+  "verdict": "QUALIFIED_TARGETED_LINUXCI_PASS_WHOLE_CI_PENDING",
+  "whole_workflow_terminal_verdict": "pending"
+}
