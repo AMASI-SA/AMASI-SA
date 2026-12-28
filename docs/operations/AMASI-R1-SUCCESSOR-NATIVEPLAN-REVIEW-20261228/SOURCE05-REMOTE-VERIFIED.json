@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-28T13:30:47.110601+00:00",
+  "verdict": "SOURCE05_OWN6REMOTE_FILES11CRC10HASHES_EXACT",
+  "commit": "0499c94eff56638820436d1818df968778a8ffba",
+  "tree": "36b9bf689b6efac4b6c9ced093a27d98f787c620",
+  "prefix": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/REPORT.json",
+      "bytes": 6989,
+      "sha256": "aefeb28ee08add5e3718d063aea26546ff5780dae83cb999b371187058534d66",
+      "Git_blob": "177b109f0e279ffcc59215e59c0f3e2372025597"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/SOURCE-STATIC-05.json",
+      "bytes": 1341,
+      "sha256": "d4174ecce7c5308f7fd836829d0f2f0f4c746059842f596aee7c817d0147dc39",
+      "Git_blob": "526d5c3ce780c8fa8b9f987710afe66b89a27594"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/CUSTODY-05.json",
+      "bytes": 2910,
+      "sha256": "13cdaa15ebe622c5c6daf11e51c971448ef9ba83f8311055fa5d3d1a09c1c3e3",
+      "Git_blob": "b7600e696743ddeb18c9a54888340b161ecd932e"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/MANIFEST.json",
+      "bytes": 799,
+      "sha256": "b2be1f17729cfb9dd224fc3abddc083d42f4fbc686c9da66570e6161f251b943",
+      "Git_blob": "db5d3d0977ddd8bb42b69b54346e08f9252f40ac"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/FREEZE.json",
+      "bytes": 587,
+      "sha256": "cfea314c62367aa697c9ec8c4d23b5c21aa5f798675a2007178ae4d4624855e7",
+      "Git_blob": "0c8c742445e68617c494d59b362940c88052c659"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/SOURCE-05-REVIEW-RAW.zip",
+      "bytes": 26393,
+      "sha256": "6d3495434f6ed7c634a07dacd6bcafbe437125e5370750742cb86e183d86df38",
+      "Git_blob": "7b6a9ef95d9f65f83bbf7bc1c09bcdc8f0c9682c"
+    }
+  ],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "native_plan": "PENDING_NOT_RUN_NO_NATIVE_ACCEPTANCE"
+}

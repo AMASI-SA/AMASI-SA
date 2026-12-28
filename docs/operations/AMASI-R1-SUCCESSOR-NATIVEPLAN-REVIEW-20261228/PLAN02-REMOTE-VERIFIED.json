@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-28T13:41:39.525736+00:00",
+  "verdict": "PLAN02_OWN4REMOTE_FILES5CRC4HASHES_EXACT_PRIVATE_IDENTIFIERS_ABSENT",
+  "commit": "3c90a57abda1a99c53a7b87cbca440371f2f4edf",
+  "tree": "2cbdac56712c7f8155f5ed5b12e53faaece10d96",
+  "prefix": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/REPORT.json",
+      "bytes": 10062,
+      "sha256": "7f4decbc89394f88fdfe02f37bfe0563c33b6983fe7a4289cab1547e726c4729",
+      "Git_blob": "363fe1fbccb980453fc5a55bbaeb3542cef5a530"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/MANIFEST.json",
+      "bytes": 506,
+      "sha256": "560ec52516adf722c5747ec91c1f8b983f350155ac4e6cddaf5e94014f3dcd2e",
+      "Git_blob": "824e1b3efb180dc4bd0b98dc77cec311da2cbe2a"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/FREEZE.json",
+      "bytes": 582,
+      "sha256": "2555ca87db5898bfffba5673a964b9668451ee25e952eca4e38361abde581953",
+      "Git_blob": "44436b274bf8916c805796605395a6b31e4635ca"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/PLAN-02-REVIEW-RAW.zip",
+      "bytes": 11386,
+      "sha256": "05316aaa1e9bf597258f9287d9b88282982aa7402d7d1273d45f264e07b45fea",
+      "Git_blob": "3a9ef230e5cb6cb9a1aae1561517a43f4f8329c9"
+    }
+  ],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "all21cases_NOT_RUN_at_plan_freeze": true,
+  "native_harness_pending": true,
+  "no_service_client_or_test_by_reviewer": true,
+  "private_fixture_identifiers_not_copied": true
+}

@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-28T13:42:40.137222+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "sole_parent_rejected_b394": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "source_verdict": "QUALIFIED_PASS_SUCCESSOR_SOURCE_INPUT_ONLY",
+  "source_packet_commit": "0499c94eff56638820436d1818df968778a8ffba",
+  "source_freeze": {
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "verdict": "QUALIFIED_PASS_SUCCESSOR_SOURCE_INPUT_ONLY",
+    "REPORT_sha256": "aefeb28ee08add5e3718d063aea26546ff5780dae83cb999b371187058534d66",
+    "MANIFEST_sha256": "b2be1f17729cfb9dd224fc3abddc083d42f4fbc686c9da66570e6161f251b943",
+    "raw": {
+      "bytes": 26393,
+      "sha256": "6d3495434f6ed7c634a07dacd6bcafbe437125e5370750742cb86e183d86df38",
+      "members": 11,
+      "hash_rows": 10
+    },
+    "previous_b394_rejection_preserved": true,
+    "native_plan_execution_and_acceptance": "NOT_RUN_PENDING_SEPARATE_REVIEW"
+  },
+  "source_28P0FES_original3native_deselected_no_retest": true,
+  "all222imports222exec_currentGit_rehashed": true,
+  "original_b394_changes_requested_and_RED2F4P_not_rewritten": true,
+  "prior_review_a43": "a43afd016ac4a10c90364322c31a5c2116048506",
+  "native_plan_verdict": "QUALIFIED_PLAN_SCOPE_PASS_NOT_RUN_READY_HARNESS_PENDING",
+  "native_plan_packet_commit": "3c90a57abda1a99c53a7b87cbca440371f2f4edf",
+  "native_plan_freeze": {
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "verdict": "QUALIFIED_PLAN_SCOPE_PASS_NOT_RUN_READY_HARNESS_PENDING",
+    "REPORT_sha256": "7f4decbc89394f88fdfe02f37bfe0563c33b6983fe7a4289cab1547e726c4729",
+    "MANIFEST_sha256": "560ec52516adf722c5747ec91c1f8b983f350155ac4e6cddaf5e94014f3dcd2e",
+    "raw": {
+      "bytes": 11386,
+      "sha256": "05316aaa1e9bf597258f9287d9b88282982aa7402d7d1273d45f264e07b45fea",
+      "members": 5,
+      "hash_rows": 4
+    },
+    "all21cases_NOT_RUN_at_plan_freeze": true,
+    "native_harness_not_frozen_and_no_start_permission": true
+  },
+  "private_plan_sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69",
+  "private_manifest_sha256": "87209caf37b71c96fc56059260ffd7afe1eedaa6dc47334d1f57017c1270990e",
+  "current_plan_cases": 21,
+  "N20_nonempty_selected_pages_and_N21_integrity_planned": true,
+  "path_isolation_note_resolved_in_current_start_stop_bytes_only": true,
+  "actual_native_harness_frozen_and_reviewed": false,
+  "native_outcome_or_execution_permission_accepted": false,
+  "all21NOT_RUN_at_plan_freeze": true,
+  "Root_execution_decision_still_required": true,
+  "future_N19_or_any_RED_not_waived": true,
+  "own_6plus4remote_files_exact": true,
+  "source_readback_sha256": "b577595db93d5e898980d138801df35fbf28e8f785c0f6e2f06433200f694c91",
+  "plan_readback_sha256": "9daa3dfe900b8a199f3d224161cabdf3ee80a4c0cf0469b54b87e53268ebd97a",
+  "private_plan_fixture_UUID_owner_DB_fullargv_onD_only": true,
+  "no_source_Rootdocs_A6_B_intent_changes_or_tests_DB_service_Actions_Code_production_by_reviewer": true,
+  "prior_R4_author_disclosed_no_semantic_selfapproval": true,
+  "links": {
+    "source_report": "https://github.com/AMASI-SA/AMASI-SA/blob/0499c94eff56638820436d1818df968778a8ffba/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/REPORT.json",
+    "source_manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/0499c94eff56638820436d1818df968778a8ffba/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/SOURCE-05/MANIFEST.json",
+    "plan_report": "https://github.com/AMASI-SA/AMASI-SA/blob/3c90a57abda1a99c53a7b87cbca440371f2f4edf/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/REPORT.json",
+    "plan_manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/3c90a57abda1a99c53a7b87cbca440371f2f4edf/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/PLAN-02/MANIFEST.json",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8152181701"
+  }
+}
