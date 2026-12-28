@@ -1,0 +1,217 @@
+{
+  "archive": "B-E9D8-CI-01.zip",
+  "bytes": 35559506,
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "format": "concatenate_binary_parts_v1",
+  "manifest_rows": 1074,
+  "members": 1075,
+  "no_old_payload_reuse": true,
+  "parts": [
+    {
+      "bytes": 1048576,
+      "order": 1,
+      "path": "FINAL-RAW-PARTS/BCI.part001",
+      "sha256": "08a2a2a2d2225843d2e9cd825e35a1b07345c15c826b512db27d8992b477b759"
+    },
+    {
+      "bytes": 1048576,
+      "order": 2,
+      "path": "FINAL-RAW-PARTS/BCI.part002",
+      "sha256": "a9d356fcc98f96b8e9e8dbd2c2b0ab843b2e39414e8826c6cbceb0b96c8275a4"
+    },
+    {
+      "bytes": 1048576,
+      "order": 3,
+      "path": "FINAL-RAW-PARTS/BCI.part003",
+      "sha256": "88a8d18f4c61fe2db087e5d382d79fb44ea2d79b76aa8d27594c8fda2c88a00d"
+    },
+    {
+      "bytes": 1048576,
+      "order": 4,
+      "path": "FINAL-RAW-PARTS/BCI.part004",
+      "sha256": "9200ade24e7ad7b247c5f7d033a81db56aa673136da32f9230f199b742235bf2"
+    },
+    {
+      "bytes": 1048576,
+      "order": 5,
+      "path": "FINAL-RAW-PARTS/BCI.part005",
+      "sha256": "de26207f58ecd012a0cb33ac40d13d9707b50225203a0aa9ffe877f21984bbdf"
+    },
+    {
+      "bytes": 1048576,
+      "order": 6,
+      "path": "FINAL-RAW-PARTS/BCI.part006",
+      "sha256": "6e2e1e9650c600d0315c85570a3da4df78c9df6842c1bb863629164aa81f473c"
+    },
+    {
+      "bytes": 1048576,
+      "order": 7,
+      "path": "FINAL-RAW-PARTS/BCI.part007",
+      "sha256": "4099d5f6cb1320f89cb02d5ab61bfd7c8eb32118b336c4e496274e30f0685d56"
+    },
+    {
+      "bytes": 1048576,
+      "order": 8,
+      "path": "FINAL-RAW-PARTS/BCI.part008",
+      "sha256": "7d6d554f2ad47862fe01d945160f68f1337c40b039c8400361588a00ec6cee34"
+    },
+    {
+      "bytes": 1048576,
+      "order": 9,
+      "path": "FINAL-RAW-PARTS/BCI.part009",
+      "sha256": "17e7722740a84e5d8b25e9a05a61efa610c7806a25b5545143e79fc86f3c99b0"
+    },
+    {
+      "bytes": 1048576,
+      "order": 10,
+      "path": "FINAL-RAW-PARTS/BCI.part010",
+      "sha256": "ed47b0a9d992fb3dea0126cb63c368d85588574a32a960cf25e93908335b7ada"
+    },
+    {
+      "bytes": 1048576,
+      "order": 11,
+      "path": "FINAL-RAW-PARTS/BCI.part011",
+      "sha256": "849edc2a0baa7f406f018ef9ea94900f21461d3da1b7812f3b9ed7037bb8a954"
+    },
+    {
+      "bytes": 1048576,
+      "order": 12,
+      "path": "FINAL-RAW-PARTS/BCI.part012",
+      "sha256": "9a0afba3490ab874275574f80c3be329a060ea9af0581e7365575138ffd55bed"
+    },
+    {
+      "bytes": 1048576,
+      "order": 13,
+      "path": "FINAL-RAW-PARTS/BCI.part013",
+      "sha256": "bc2f0b27d058f32f7495de72da8602ab7c5d164c34726baaa15413155cd8e2b4"
+    },
+    {
+      "bytes": 1048576,
+      "order": 14,
+      "path": "FINAL-RAW-PARTS/BCI.part014",
+      "sha256": "5dc0b2412eea16fc345a2d31ac5547c6a58db9024e8105cba14b244fc4adb993"
+    },
+    {
+      "bytes": 1048576,
+      "order": 15,
+      "path": "FINAL-RAW-PARTS/BCI.part015",
+      "sha256": "2f8e55672d591e91d5d9fdf46be6dbb4498a4220d33757cba77ab995d9621f4b"
+    },
+    {
+      "bytes": 1048576,
+      "order": 16,
+      "path": "FINAL-RAW-PARTS/BCI.part016",
+      "sha256": "2f580c1b6c7b6a7499063a306c49ed337d2736464475eab862b12b0aeec0590a"
+    },
+    {
+      "bytes": 1048576,
+      "order": 17,
+      "path": "FINAL-RAW-PARTS/BCI.part017",
+      "sha256": "0f7666113a3a744165c86ed3cbe504d74b9f60310132c8c974052785e0515ad3"
+    },
+    {
+      "bytes": 1048576,
+      "order": 18,
+      "path": "FINAL-RAW-PARTS/BCI.part018",
+      "sha256": "bce6f6924ed7437d69fe184b3b2fa10ccce83be5e2fcdfe5f9bbca1ac1c236ad"
+    },
+    {
+      "bytes": 1048576,
+      "order": 19,
+      "path": "FINAL-RAW-PARTS/BCI.part019",
+      "sha256": "9671d8c76a0d863eadb602e58ceec9ef641092c81042fc0fdb993b44ddfa81fe"
+    },
+    {
+      "bytes": 1048576,
+      "order": 20,
+      "path": "FINAL-RAW-PARTS/BCI.part020",
+      "sha256": "06200c2a2fe8b5bc4c0d1ca1929b5009e110b74af6512a31bd9e270cdd3c53cd"
+    },
+    {
+      "bytes": 1048576,
+      "order": 21,
+      "path": "FINAL-RAW-PARTS/BCI.part021",
+      "sha256": "8383887c4bde4266a0dd80b7a6531c7a6f8d58a6aa0f34de7c27105c558ad0d0"
+    },
+    {
+      "bytes": 1048576,
+      "order": 22,
+      "path": "FINAL-RAW-PARTS/BCI.part022",
+      "sha256": "1730528706d497ddd7804ab912f28b9cd1987054c11fbbbfc31808fb3dc86ce9"
+    },
+    {
+      "bytes": 1048576,
+      "order": 23,
+      "path": "FINAL-RAW-PARTS/BCI.part023",
+      "sha256": "649cd7b84a14754af6fbc974bdcbeae51df8018df3b6c858f5bf5439206f21eb"
+    },
+    {
+      "bytes": 1048576,
+      "order": 24,
+      "path": "FINAL-RAW-PARTS/BCI.part024",
+      "sha256": "b3a68a22809656674e8a5ad090a2fa068d3dd1e9d4e15467c27b751d8595e25f"
+    },
+    {
+      "bytes": 1048576,
+      "order": 25,
+      "path": "FINAL-RAW-PARTS/BCI.part025",
+      "sha256": "fe888bb323067057b80007b12dc3ce778f64c2578b89031ff070ed43ebf22aa6"
+    },
+    {
+      "bytes": 1048576,
+      "order": 26,
+      "path": "FINAL-RAW-PARTS/BCI.part026",
+      "sha256": "144b1ca9784a289839ee6ba103bb8ef1d6edc95fb9493de7890b8393c90f77aa"
+    },
+    {
+      "bytes": 1048576,
+      "order": 27,
+      "path": "FINAL-RAW-PARTS/BCI.part027",
+      "sha256": "5b524026e65cd84c4cfaf2aab494c20d92ddb50457f633b770b6fa1c9be4dd4b"
+    },
+    {
+      "bytes": 1048576,
+      "order": 28,
+      "path": "FINAL-RAW-PARTS/BCI.part028",
+      "sha256": "901c5a4b3911c9df31526532c72018bff220cb96d48d2ccac1d28396e12829bc"
+    },
+    {
+      "bytes": 1048576,
+      "order": 29,
+      "path": "FINAL-RAW-PARTS/BCI.part029",
+      "sha256": "50ab156cbb159fbaa1bc4a3419f1cac1a0f300f90df2feb858454208862aede8"
+    },
+    {
+      "bytes": 1048576,
+      "order": 30,
+      "path": "FINAL-RAW-PARTS/BCI.part030",
+      "sha256": "2337cc9f3fb0bd281b43cd69e6218469120bcfb95805ffb6caa2764f562fb06f"
+    },
+    {
+      "bytes": 1048576,
+      "order": 31,
+      "path": "FINAL-RAW-PARTS/BCI.part031",
+      "sha256": "60f59d316cb70857d3b4d91e455b99a7772497f4cb5ebb91db94e681e8cd0584"
+    },
+    {
+      "bytes": 1048576,
+      "order": 32,
+      "path": "FINAL-RAW-PARTS/BCI.part032",
+      "sha256": "b415bba6a2ed586738e4590279a9a61f842f32709849dfb99a0fe48c52d9888c"
+    },
+    {
+      "bytes": 1048576,
+      "order": 33,
+      "path": "FINAL-RAW-PARTS/BCI.part033",
+      "sha256": "af73fd16b1d9318cec2c43fe59ed83538134021577dd6c946c84a0c7fc6791b2"
+    },
+    {
+      "bytes": 956498,
+      "order": 34,
+      "path": "FINAL-RAW-PARTS/BCI.part034",
+      "sha256": "8f7a9e03ab86641fd35b5900e1a6a5e8a4269bb95d08f265b63866e60502305e"
+    }
+  ],
+  "sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447"
+}

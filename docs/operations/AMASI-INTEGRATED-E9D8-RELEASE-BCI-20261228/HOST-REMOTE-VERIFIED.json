@@ -1,0 +1,17 @@
+{
+  "acceptance": "CurrentHost inputs only; no BCI/native/publish approval",
+  "all18parts_reassembled_exact": true,
+  "all25remote_files_exact": true,
+  "all48members47hashes_CRC_exact": true,
+  "archive_bytes": 17874007,
+  "archive_sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a",
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "independent_Host_review": "e1843fb63b107f7901ac9e82df0ee24834f55679",
+  "metadata_commit": "0ef11e1c21fb64a03759a16c00860442bd6a3fe9",
+  "no_new_GET": true,
+  "original_TCP_API_readback_refusal_retained": true,
+  "raw_commit": "9a1387390d56e74d7df4cf7e5b1d40402e0c7908",
+  "recorded_utc": "2026-12-28T09:17:00.410806+00:00",
+  "recovery": "Immutable publicHTTPS readback withoutref/token/config/sourcechange",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447"
+}

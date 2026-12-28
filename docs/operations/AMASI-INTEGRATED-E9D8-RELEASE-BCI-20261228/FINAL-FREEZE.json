@@ -1,0 +1,14 @@
+{
+  "acceptance": "Qualified original currentBCI/Host inputs only; no nativeCode/publication acceptance",
+  "all_hashes_CRC_exact": true,
+  "archive": "B-E9D8-CI-01.zip",
+  "archive_bytes": 35559506,
+  "archive_sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e",
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "manifest_rows": 1074,
+  "manifest_sha256": "525e0f7fc8080cd64e5215fef9b7ee64180bc81cb379911260b82192fc2daaaf",
+  "members": 1075,
+  "report_sha256": "d9ef77f8360d47328b0280b2ecccd7bc4717f4573859dab8e984f6a39c5758e5",
+  "risk_sha256": "e787bbda73282bdd6ab2b8d264ad97d45b61a0f2a71b1e0d3c7ee6075066ef08",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447"
+}
