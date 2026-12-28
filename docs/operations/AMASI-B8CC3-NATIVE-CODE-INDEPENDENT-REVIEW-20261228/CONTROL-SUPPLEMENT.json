@@ -1,0 +1,23 @@
+{
+  "scope": "Additional data-only control reading of the same original command journal; no helper or source execution",
+  "command_CWD_classification": {
+    "Main": 308,
+    "owned_isolated_root_or_descendant": 29,
+    "other": 0
+  },
+  "all_Main_argv_readonly_Git_or_original_guard_status": true,
+  "original_status_operation_lock_metadata_side_effect_not_hidden": true,
+  "original_loader_argv_AST_call_names": [
+    "load_release_intent",
+    "verify_release_intent_git"
+  ],
+  "original_loader_exit": 0,
+  "original_frontend_verify_exit": 0,
+  "original_package_verify_exit": 0,
+  "pinned_proof_check_requires_owned_Gitless_CWD_and_reads_original_source_functions": true,
+  "pinned_proof_check_asserts_runtime_identity_critical_hashes_source_summaries_and_isolated_health_payload": true,
+  "proof_check_is_not_application_startup_or_HTTP": true,
+  "own_337_sanitized_stream_trace_D_only_file": "SANITIZED-COMMAND-CROSSCHECK.json",
+  "own_337_trace_sha256": "9fd0f1d5d75beef0eba0e7fe394e6c610cbb24aa75ececc82b342f3b0dafbd18",
+  "publication_contains_only29critical_stream_hash_rows_not_raw_argv_stdout_or_stderr": true
+}

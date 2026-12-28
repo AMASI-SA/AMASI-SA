@@ -1,0 +1,15 @@
+{
+  "first_reader": "audit_native_current-01.py",
+  "first_reader_sha256": "933c9aa17217f22e2b99b5dae8ed03c24fc8c3319d7ed5499da43c69086be216",
+  "first_reader_exit": 1,
+  "tool_chunk": "67b563",
+  "failure": "Own data-reader assumed Host manifest rows was a list. The original rows field is integer44 and payload_rows holds the actual list.",
+  "correction": "Read actual payload_rows and require both count fields44; change only the reviewer reader. Original archive, source, helper, commands and CI were not altered or rerun.",
+  "corrected_reader": "audit_native_current.py",
+  "corrected_reader_sha256": "fbe5d316c8622c39f2cb925eb09204b619bb2291329a1635a514eece5bb6fceb",
+  "corrected_reader_exit": 0,
+  "corrected_tool_chunk": "5988d0",
+  "original_failure_preserved_in_reader_and_tool_record_not_subject_failure": true,
+  "separate_R11_plan02_qualification": "R11 removed a draft assumption equating the raw reproducibility file to its intent summary before any native reader execution. Raw proof equals the summary without its self proof_file record and matches both current Host TARs. This is not a native product failure.",
+  "raw_stderr_byte_file_claim": false
+}
