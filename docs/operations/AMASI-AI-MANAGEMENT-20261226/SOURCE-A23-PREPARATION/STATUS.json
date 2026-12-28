@@ -1,6 +1,6 @@
 {
-  "state": "SOURCE_A23_AND_B8CC3_CI_HOST_INPUT_PEERS_CLOSED_NATIVE_REHEARSAL_RUNNING_ONCE",
-  "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+  "state": "SOURCE_A23_B8CC3_CURRENT_CI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
+  "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
   "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -62,7 +62,7 @@
     "historical_snapshot_only": true,
     "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
-  "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
+  "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
   "source_R1_future_excluded": true,
   "new_B_created": true,
   "new_owner_publication_authorization": false,
@@ -162,7 +162,31 @@
     "PR": 2625,
     "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
     "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
-    "actual_Code": "Original frozen currentBOOTSTRAP invokedonce and helperlaunched; completion/raw/current396mapsreview pending",
-    "owner_publication_authorization": "NOT_REQUESTED"
+    "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
+    "owner_publication_authorization": "NOT_GRANTED_FOR_EXACT_A23_B8CC3"
+  },
+  "actual_native_acceptance": {
+    "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
+    "file": "NATIVE-INPUTS/ACTUAL-NATIVE-CLOSURE-01.json",
+    "sha256": "2ef58930b88c8220dc1bf85e1f3420e91d8587913efd0ed850a6acf66a91129b",
+    "original_exit": 0,
+    "finished_utc": "2026-12-28T18:13:22.766880+00:00",
+    "original_executions": 1,
+    "capture_and_UI_downloads": 1,
+    "full_original_archive_sha256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+    "full_original_archive_availability": "D-only; preserved without deletion",
+    "original_commands": 337,
+    "exit0": 335,
+    "intended_nonempty_diff_exit1": 2,
+    "Main_observations": 44,
+    "TAR_members": 402,
+    "regular_files": 396,
+    "frontend_package_records": 1900,
+    "backend_package_records": 1765,
+    "all_current_paths_bytes_modes_sizes_equal_both_current_Hosts": true,
+    "mechanical_closure": "5c62712150c62b33e4407847177dd057c3159639",
+    "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
+    "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+    "production_or_owner_acceptance": false
   }
 }

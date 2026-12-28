@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2607_COMPLETED_B8CC3_NATIVE_RUNNING_H09_03_PINNED_LOCAL_NATIVE_START_AUTHORIZED",
+  "status": "PR2607_COMPLETED_B8CC3_NATIVE_CLOSED_AWAITING_EXACT_OWNER_APPROVAL_H09_OBSERVER_REPAIR_PREPARATION",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval. Separately H09-03 one pinned localnative attempt per Rootdecision, stopfirstfailure and preserveactualRED; no Sourceedit before review.",
+  "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B8CC3_NATIVE_STARTED_ONCE_H09_03_STATIC_CLOSED_AND_LOCAL_NATIVE_AUTHORIZED",
+  "current_checkpoint": "B8CC3_ACTUAL_CODE_PACKAGE_AND_PEERS_CLOSED_H09_ACTUAL01_FAILURE_PRESERVED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T18:20:28.351060+00:00",
+  "last_updated_utc": "2026-12-28T19:26:06.736186+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "CurrentB8cc3 originalCI/Host/input gates closed and actualCode originalpreflightpassed/native launchedONCE, completion/fullraw/current396mapspeer pending; no exactownerpublishapproval. SeparateH09-03 fixedstaticstageblocker andpeerd37f closed, onelocalnative attempt authorized butnotrun atcheckpoint. Deployedversion notnewlyobserved.",
+    "Current A23/B8cc3 sourceCI, exact BCI, both current Hosts and actual Code build/package reviews closed. Exact owner merge/publication approval not granted; native HTTP NOT_RUN and deployed version not newly accepted. Separate H09 actual01 failed N01 observer with20 NOT_RUN, no Source RED; narrow successor preparation only.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "40f2e4b43e5239ae7a706f9b0f73af615b9ee54c",
-  "checkpoint_recorded_utc": "2026-12-28T17:01:44.304414+00:00",
+  "checkpoint_parent_sha": "5da9105f246edb8aec62054136a34a4213c62419",
+  "checkpoint_recorded_utc": "2026-12-28T19:26:06.736186+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -4518,8 +4518,8 @@
     "Root_native_rerun": false
   },
   "next_unified_source_preparation": {
-    "state": "SOURCE_A23_AND_B8CC3_CI_HOST_INPUT_PEERS_CLOSED_NATIVE_REHEARSAL_RUNNING_ONCE",
-    "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+    "state": "SOURCE_A23_B8CC3_CURRENT_CI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
+    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
     "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
     "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -4581,7 +4581,7 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
+    "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
     "new_owner_publication_authorization": false,
@@ -4681,13 +4681,37 @@
       "PR": 2625,
       "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
       "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
-      "actual_Code": "Original frozen currentBOOTSTRAP invokedonce and helperlaunched; completion/raw/current396mapsreview pending",
-      "owner_publication_authorization": "NOT_REQUESTED"
+      "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
+      "owner_publication_authorization": "NOT_GRANTED_FOR_EXACT_A23_B8CC3"
+    },
+    "actual_native_acceptance": {
+      "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
+      "file": "NATIVE-INPUTS/ACTUAL-NATIVE-CLOSURE-01.json",
+      "sha256": "2ef58930b88c8220dc1bf85e1f3420e91d8587913efd0ed850a6acf66a91129b",
+      "original_exit": 0,
+      "finished_utc": "2026-12-28T18:13:22.766880+00:00",
+      "original_executions": 1,
+      "capture_and_UI_downloads": 1,
+      "full_original_archive_sha256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+      "full_original_archive_availability": "D-only; preserved without deletion",
+      "original_commands": 337,
+      "exit0": 335,
+      "intended_nonempty_diff_exit1": 2,
+      "Main_observations": 44,
+      "TAR_members": 402,
+      "regular_files": 396,
+      "frontend_package_records": 1900,
+      "backend_package_records": 1765,
+      "all_current_paths_bytes_modes_sizes_equal_both_current_Hosts": true,
+      "mechanical_closure": "5c62712150c62b33e4407847177dd057c3159639",
+      "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
+      "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+      "production_or_owner_acceptance": false
     }
   },
   "unified_frozen_release_B": {
-    "state": "CURRENT_B8CC3_NATIVE_ISOLATED_REHEARSAL_LAUNCHED_ONCE_COMPLETION_PENDING",
-    "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+    "state": "CURRENT_B8CC3_SOURCE_CI_BCI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
+    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
     "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
     "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -4757,13 +4781,13 @@
       "root_PR_connector_corroborated_exact_B_base_EC": true
     },
     "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
-    "actual_Code_rehearsal": "LAUNCHED_ONCE_PENDING_COMPLETION_AND_RAW_PACKAGE_MAP_REVIEW",
-    "current_App_guard_state": "ORIGINAL_STATUS_UI_OBSERVED_ACTIVE_FALSE; temporal read only, frozen bootstrap must recheck",
+    "actual_Code_rehearsal": "PASS_ONCE_CURRENT_PACKAGE_MAPS_AND_BOTH_PEERS_CLOSED_QUALIFIED",
+    "current_App_guard_state": "44 bounded original native observations inactive/MainEC/clean; temporal, not a lease or future-state proof. A fresh original status is mandatory before later shared /app actions.",
     "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
     "new_lease_publish_activation_business_write": false,
-    "owner_publication_authorization": "NOT_REQUESTED",
+    "owner_publication_authorization": "NOT_GRANTED_FOR_THIS_EXACT_PAIR",
     "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-    "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
+    "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
     "current_Host_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
       "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -4815,7 +4839,9 @@
       "required_success": 4,
       "terminal_failure_observed": false,
       "collector_custody_and_independent_peer": "PENDING",
-      "not_a_global_zero_skip_claim": true
+      "not_a_global_zero_skip_claim": true,
+      "historical_snapshot_only": true,
+      "current_authoritative_state": "current_BCI_acceptance and original b411 handoff; original terminal snapshot is unchanged"
     },
     "native_Code_input_preparation": {
       "state": "CURRENT_A23_B8CC3_STATIC_INPUT_REVIEW_CLOSED_NOT_NATIVE_ACCEPTANCE",
@@ -4832,7 +4858,9 @@
       "current_static_peer": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4 @7d94a35aa933e691341efa301490a3cca3e9da81",
       "Code_guard_helper_source_or_business_executions": 0,
       "all_plan_preconditions_still_required": true,
-      "current_review_addendum": "NATIVE-INPUTS/CURRENT-REVIEW-ADDENDUM.json"
+      "current_review_addendum": "NATIVE-INPUTS/CURRENT-REVIEW-ADDENDUM.json",
+      "historical_static_review_only": true,
+      "current_execution_authoritative_state": "actual_native_acceptance; zero execution count in this earlier preparation object is temporal"
     },
     "current_BCI_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_CI_PEER_CLOSED",
@@ -4912,6 +4940,30 @@
       "exit": null,
       "startup_UI_metadata_not_full_RAW_acceptance": true,
       "pre_target_UI_SyntaxError_and_no_raw_stderr_qualification_retained": true
+    },
+    "actual_native_acceptance": {
+      "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
+      "file": "NATIVE-INPUTS/ACTUAL-NATIVE-CLOSURE-01.json",
+      "sha256": "2ef58930b88c8220dc1bf85e1f3420e91d8587913efd0ed850a6acf66a91129b",
+      "original_exit": 0,
+      "finished_utc": "2026-12-28T18:13:22.766880+00:00",
+      "original_executions": 1,
+      "capture_and_UI_downloads": 1,
+      "full_original_archive_sha256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+      "full_original_archive_availability": "D-only; preserved without deletion",
+      "original_commands": 337,
+      "exit0": 335,
+      "intended_nonempty_diff_exit1": 2,
+      "Main_observations": 44,
+      "TAR_members": 402,
+      "regular_files": 396,
+      "frontend_package_records": 1900,
+      "backend_package_records": 1765,
+      "all_current_paths_bytes_modes_sizes_equal_both_current_Hosts": true,
+      "mechanical_closure": "5c62712150c62b33e4407847177dd057c3159639",
+      "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
+      "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+      "production_or_owner_acceptance": false
     }
   },
   "R2_provenance_next_source_work": {
@@ -5633,8 +5685,8 @@
     "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
   },
   "R1_physical_read_surface_future": {
-    "state": "H08_THREE_NATIVE_PASS_H09_03_STATIC_FIX_PEER_CLOSED_ONE_NATIVE_ATTEMPT_AUTHORIZED_NOT_YET_RUN",
-    "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+    "state": "H08_THREE_CASE_PASS_H09_ACTUAL01_N01_OBSERVER_FAIL_20_NOT_RUN_SUCCESSOR_PREPARATION_ONLY",
+    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
     "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
     "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
     "excluded_from_current_release_B": true,
@@ -5675,7 +5727,7 @@
       "originals_preserved_no_blind_retry": true,
       "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
     },
-    "next_safe_action": "Operator may perform ONE exactlypinned H09-03/Plan08-03/outer04 attempt per Rootdecision; recheckall43pins andoriginalSDK/Source/binary/ownership/OSgates. Stopfirstfailure, save actualnativeprobe/type/returnedbody beforeSourceRED, latercasesNOTRUN, exactcleanup/STOP/freshOSempty. No Sourcefix/rerun/production/currentB acceptance from staticoroldtests.",
+    "next_safe_action": "Prepare only narrow H09 successor pending-map/startSequence repair using fresh private namespace; retain full original event journal and actual failure. No new native/Source execution before frozen byte review, independent peer and new Root decision. N19 not run; no Source bug proved.",
     "local_case_scope": {
       "replica": [
         "N01",
@@ -5868,14 +5920,14 @@
     "current_release_source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "current_release_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
     "H09_full21_preparation": {
-      "state": "H09_03_ROOT_AND_PEER_STATIC_CLOSED_ONE_NATIVE_ATTEMPT_AUTHORIZED",
+      "state": "H09_03_ONE_ACTUAL_ATTEMPT_CONSUMED_OBSERVER_FAILED_SUCCESSOR_PREPARATION_ONLY",
       "design_sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7",
       "design_peer": "4690c901623f7ebc1ece3f053b161ed8a5e2f2ae",
       "design_report_sha256": "3d57ec0d69202ae9fd83c3f79faace31049ef3b64e1aa6b1d5f52e5d1a823ef5",
       "case_scope": "21 total;20replica+1standalone;22sourcecalls including N18statuscontrol",
       "new_metadata_controller_required": true,
       "actual_harness_plan_manifest_and_independent_byte_review": "Current03 43pins/old31 preservation/fulloutsideassignmentbytesAST/Planmetadataonly/70CRC69hash verified; Root345a/peerd37f closed",
-      "native_executions": 0,
+      "native_executions": 1,
       "Root_start_decision": "R1-H09-FULL21-PREPARATION/ROOT-03-START-DECISION.json",
       "N19_real_MQL_array_identifier_RED_must_not_be_normalized_or_waived": true,
       "current_harness_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
@@ -5894,7 +5946,55 @@
         "new_successor": "Narrow fresh pre-stage whitelist and pure bad-ID/mode controls only; preserve all02/oldinputs",
         "current_independent_review": "7356ab5055123ad7fd8641be95fbc2addce58839 CHANGES_REQUESTED; F01 fixed only in03"
       },
-      "current03_F01": "STATIC_FIX_VERIFIED_NO_NATIVE_ACCEPTANCE"
+      "current03_F01": "Static stage-allowlist fix preserved; separate actual01 duplicate-monitor-key observer failure prevents acceptance",
+      "successor_repair_scope": "Outstanding-only pending map, immutable history, exact startSequence terminal/commit/writer correlation and pure failclosed controls; no Source, SDK, queries, budgets, sessions or return normalization change. New namespace/reviews/Rootdecision required."
+    },
+    "H09_actual01": {
+      "state": "H09_ACTUAL01_STOPPED_ON_N01_OBSERVER_FAILURE_NOT_SOURCE_RED",
+      "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+      "harness_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+      "original_attempts": 1,
+      "cases": {
+        "N01": "FAIL",
+        "PASS": 0,
+        "other20": "NOT_RUN",
+        "N19": "NOT_RUN",
+        "standalone": "NOT_RUN"
+      },
+      "XML": "One failed N01 plus one separate fatalObserverFailure error; not seven cases",
+      "observer_errors": 7,
+      "original_return_captured_before_oracle": true,
+      "original_return_sha256": "e32230afbb24863859513dea6deffed8eff02e36b1ea71ae1da8b6f6fff20cd8",
+      "actual_journal": {
+        "events": 168,
+        "started": 84,
+        "succeeded": 84,
+        "completed_key_reuses": 7,
+        "actual_overlap": 0,
+        "orphan_terminals": 0,
+        "pending": 0,
+        "no_SDK_normality_or_rootcause_claim": true
+      },
+      "source_API_and_wire_business_writes": 0,
+      "fixed9_collections_before_after_equal": true,
+      "Source24_modules_and24_exec_hashes_exact_clean": true,
+      "bootstrap1_closed_before_fixture1_maxlive1_sourcectors0_both_closed": true,
+      "exact_owned_UUID_drop_empty_STOP_and_fresh_OS_port_empty": true,
+      "private_original_RAW": {
+        "bytes": 395946,
+        "members": 204,
+        "hashes": 203,
+        "sha256": "4d7f9faebb67a153e6d54972ed87677f4daa9bb2f336d530f7fd683a50a60540",
+        "availability": "D-only"
+      },
+      "original_custody_report_sha256": "731e021bcb0ab9361bee636f6b9249396a78f1d69dc3dcaf4a3506d5c69c87e0",
+      "Root_review_sha256": "7fc7b3c625c59a1db4a8f4f025cd197f1b4d8c45e0c896fe909e5afec1fb5593",
+      "independent_closure": "ec8b5f0d449790c5ebd80adc0930dcee26bbab07",
+      "independent_report_sha256": "664a806e8ab529949386ac5730516bc78c6850a71a746bd37770ce33dfd4cdae",
+      "approved_outer04_sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+      "separate_actual_execution_orchestrator_sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557",
+      "new_native_permission": "NONE; prior one-attempt decision consumed; Plan03 namespace USED",
+      "no_Source_edit_or_retry_or_current_B_acceptance": true
     }
   },
   "production_advance_5c38": {
@@ -6116,8 +6216,8 @@
     "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
   },
   "next_source_A23": {
-    "state": "SOURCE_A23_AND_B8CC3_CI_HOST_INPUT_PEERS_CLOSED_NATIVE_REHEARSAL_RUNNING_ONCE",
-    "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+    "state": "SOURCE_A23_B8CC3_CURRENT_CI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
+    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
     "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
     "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -6179,7 +6279,7 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
+    "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
     "new_owner_publication_authorization": false,
@@ -6279,8 +6379,32 @@
       "PR": 2625,
       "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
       "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
-      "actual_Code": "Original frozen currentBOOTSTRAP invokedonce and helperlaunched; completion/raw/current396mapsreview pending",
-      "owner_publication_authorization": "NOT_REQUESTED"
+      "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
+      "owner_publication_authorization": "NOT_GRANTED_FOR_EXACT_A23_B8CC3"
+    },
+    "actual_native_acceptance": {
+      "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
+      "file": "NATIVE-INPUTS/ACTUAL-NATIVE-CLOSURE-01.json",
+      "sha256": "2ef58930b88c8220dc1bf85e1f3420e91d8587913efd0ed850a6acf66a91129b",
+      "original_exit": 0,
+      "finished_utc": "2026-12-28T18:13:22.766880+00:00",
+      "original_executions": 1,
+      "capture_and_UI_downloads": 1,
+      "full_original_archive_sha256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+      "full_original_archive_availability": "D-only; preserved without deletion",
+      "original_commands": 337,
+      "exit0": 335,
+      "intended_nonempty_diff_exit1": 2,
+      "Main_observations": 44,
+      "TAR_members": 402,
+      "regular_files": 396,
+      "frontend_package_records": 1900,
+      "backend_package_records": 1765,
+      "all_current_paths_bytes_modes_sizes_equal_both_current_Hosts": true,
+      "mechanical_closure": "5c62712150c62b33e4407847177dd057c3159639",
+      "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
+      "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+      "production_or_owner_acceptance": false
     }
   },
   "previous_unified_frozen_release_B_A6_on_D": {
@@ -6534,5 +6658,6 @@
       "CUA": "NO_CALLS_WHILE_USER_TAKEOVER_PENDING",
       "production_changed_by_this_task": false
     }
-  }
+  },
+  "current_release_owner_review_document": "A23-B8CC3-RELEASE-PREPARATION/OWNER-HANDOFF.ar.md"
 }

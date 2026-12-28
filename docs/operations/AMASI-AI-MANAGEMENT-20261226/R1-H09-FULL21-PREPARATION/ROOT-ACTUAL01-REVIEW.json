@@ -1,0 +1,47 @@
+{
+  "state": "ROOT_ACTUAL01_HARNESS_OBSERVER_FAILURE_CONFIRMED_NOT_SOURCE_RED",
+  "utc": "2026-12-28T19:18:11.970601+00:00",
+  "original_report_sha256": "731e021bcb0ab9361bee636f6b9249396a78f1d69dc3dcaf4a3506d5c69c87e0",
+  "private_archive": {
+    "bytes": 395946,
+    "sha256": "4d7f9faebb67a153e6d54972ed87677f4daa9bb2f336d530f7fd683a50a60540",
+    "members": 204,
+    "all203hash_and_CRC_verified": true,
+    "availability": "D-only no private values copied"
+  },
+  "actual_wire": {
+    "events": 168,
+    "started": 84,
+    "succeeded": 84,
+    "sequential_reuses": 7,
+    "all_previous_completions_precede_later_start": true,
+    "derived_overlap": 0,
+    "derived_orphan_terminal": 0,
+    "derived_pending": 0,
+    "no_claim_about_SDK_normality_or_cause": true
+  },
+  "one_original_return_file_hash_present": true,
+  "actual_cases": {
+    "N01": "FAIL",
+    "PASS": 0,
+    "other20": "NOT_RUN",
+    "N19_probe_and_Sourcecall": "NOT_RUN"
+  },
+  "XML_denominator": "One failed N01 plus one separate fatalObserverFailure error, not7cases",
+  "independent_actual_peer": "ec8b5f0d449790c5ebd80adc0930dcee26bbab07",
+  "peer_report_sha256": "664a806e8ab529949386ac5730516bc78c6850a71a746bd37770ce33dfd4cdae",
+  "approved_outer04_archive_member_sha256s": [
+    "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8"
+  ],
+  "controller_label_qualification": "Original report controller_sha1f84 is a separate execution orchestration controller; approved target outer04 remains distinct. Require explicit provenance naming/pins in successor packet, never conflate them.",
+  "repair_preparation_allowed": [
+    "Outstanding-only active map with immutable complete historical event journal",
+    "Correlate every terminal event to its exact startSequence, including failed events; reject real simultaneous duplicates/orphans/duplicate completions without history erasure",
+    "Clear a completed pending key before any active coordination callback can reenter; hold metadata locks only for bounded association, never across callback/writer wait",
+    "Update current correlation assertions to exact startSequence for commit and writer proofs so sequential reuse cannot borrow an old completion",
+    "Pure control checks for sequential reuse including same/different command or phase, actual7-group replay from private journal as data only, overlap/orphan/duplicate terminal failclosed and completed history retained",
+    "No Source0b, query, session/client role, SDK, budgets, HTTP, clock, fixture or original-return normalization changes"
+  ],
+  "current_execution_permission": "NONE; preparation only, new frozen inputs/independent review/Rootdecision required for any attempt",
+  "no_currentB_release_or_stockquantity_cost_coverage_or_owner_acceptance": true
+}

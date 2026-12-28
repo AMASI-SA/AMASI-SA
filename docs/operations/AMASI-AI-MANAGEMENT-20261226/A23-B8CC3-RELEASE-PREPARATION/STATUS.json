@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_B8CC3_NATIVE_ISOLATED_REHEARSAL_LAUNCHED_ONCE_COMPLETION_PENDING",
-  "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+  "state": "CURRENT_B8CC3_SOURCE_CI_BCI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
+  "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
   "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
   "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -70,13 +70,13 @@
     "root_PR_connector_corroborated_exact_B_base_EC": true
   },
   "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
-  "actual_Code_rehearsal": "LAUNCHED_ONCE_PENDING_COMPLETION_AND_RAW_PACKAGE_MAP_REVIEW",
-  "current_App_guard_state": "ORIGINAL_STATUS_UI_OBSERVED_ACTIVE_FALSE; temporal read only, frozen bootstrap must recheck",
+  "actual_Code_rehearsal": "PASS_ONCE_CURRENT_PACKAGE_MAPS_AND_BOTH_PEERS_CLOSED_QUALIFIED",
+  "current_App_guard_state": "44 bounded original native observations inactive/MainEC/clean; temporal, not a lease or future-state proof. A fresh original status is mandatory before later shared /app actions.",
   "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
   "new_lease_publish_activation_business_write": false,
-  "owner_publication_authorization": "NOT_REQUESTED",
+  "owner_publication_authorization": "NOT_GRANTED_FOR_THIS_EXACT_PAIR",
   "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-  "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
+  "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
   "current_Host_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
     "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -128,7 +128,9 @@
     "required_success": 4,
     "terminal_failure_observed": false,
     "collector_custody_and_independent_peer": "PENDING",
-    "not_a_global_zero_skip_claim": true
+    "not_a_global_zero_skip_claim": true,
+    "historical_snapshot_only": true,
+    "current_authoritative_state": "current_BCI_acceptance and original b411 handoff; original terminal snapshot is unchanged"
   },
   "native_Code_input_preparation": {
     "state": "CURRENT_A23_B8CC3_STATIC_INPUT_REVIEW_CLOSED_NOT_NATIVE_ACCEPTANCE",
@@ -145,7 +147,9 @@
     "current_static_peer": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4 @7d94a35aa933e691341efa301490a3cca3e9da81",
     "Code_guard_helper_source_or_business_executions": 0,
     "all_plan_preconditions_still_required": true,
-    "current_review_addendum": "NATIVE-INPUTS/CURRENT-REVIEW-ADDENDUM.json"
+    "current_review_addendum": "NATIVE-INPUTS/CURRENT-REVIEW-ADDENDUM.json",
+    "historical_static_review_only": true,
+    "current_execution_authoritative_state": "actual_native_acceptance; zero execution count in this earlier preparation object is temporal"
   },
   "current_BCI_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_CI_PEER_CLOSED",
@@ -225,5 +229,29 @@
     "exit": null,
     "startup_UI_metadata_not_full_RAW_acceptance": true,
     "pre_target_UI_SyntaxError_and_no_raw_stderr_qualification_retained": true
+  },
+  "actual_native_acceptance": {
+    "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
+    "file": "NATIVE-INPUTS/ACTUAL-NATIVE-CLOSURE-01.json",
+    "sha256": "2ef58930b88c8220dc1bf85e1f3420e91d8587913efd0ed850a6acf66a91129b",
+    "original_exit": 0,
+    "finished_utc": "2026-12-28T18:13:22.766880+00:00",
+    "original_executions": 1,
+    "capture_and_UI_downloads": 1,
+    "full_original_archive_sha256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+    "full_original_archive_availability": "D-only; preserved without deletion",
+    "original_commands": 337,
+    "exit0": 335,
+    "intended_nonempty_diff_exit1": 2,
+    "Main_observations": 44,
+    "TAR_members": 402,
+    "regular_files": 396,
+    "frontend_package_records": 1900,
+    "backend_package_records": 1765,
+    "all_current_paths_bytes_modes_sizes_equal_both_current_Hosts": true,
+    "mechanical_closure": "5c62712150c62b33e4407847177dd057c3159639",
+    "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
+    "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+    "production_or_owner_acceptance": false
   }
 }

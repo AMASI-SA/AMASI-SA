@@ -1,0 +1,169 @@
+{
+  "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
+  "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "intent_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "production_source_at_original_observations": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "B_tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "intent_bytes": 1795097,
+  "intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "execution": {
+    "original_exit": 0,
+    "finished_utc": "2026-12-28T18:13:22.766880+00:00",
+    "original_stdout_bytes": 358,
+    "original_stdout_sha256": "e9f605083890f63bb8c197b3af13031fce5eb86ed93f0af38480d8baade84470",
+    "original_stderr_bytes": 0,
+    "bootstrap_sha256": "3028742c0904049fc5575d8b51dec77e7d18a298a871f68910c4ba1a48267f1e",
+    "inherited_helper_runner_sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+    "reviewed_helper_successor_reference": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "original_runtime_file_manifest_retains_C90_parent_and_two_key_correction_provenance": true,
+    "pinned_proof_check_sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429",
+    "preflight9_commands_all_exit0_all_streams_bound": true,
+    "commands": 337,
+    "command_stream_references_all_verified": true,
+    "exit_counts": {
+      "0": 335,
+      "1": 2
+    },
+    "intentional_nonempty_diff_exit1": {
+      "86": "nonempty-J-A",
+      "118": "nonempty-A-B-intent"
+    },
+    "actual_platform": {
+      "system": "Linux",
+      "arch": "aarch64",
+      "hostNode": "24.19.0",
+      "hostYarn": "1.22.22",
+      "governedNode": "22.23.2",
+      "governedYarn": "1.22.22"
+    },
+    "original_canonical_loader_and_fullGit_validation": {
+      "exit": 0,
+      "actual_functions": [
+        "load_release_intent",
+        "verify_release_intent_git"
+      ],
+      "scope": "Original execution evidence with exact A23/EC/B/intent in the owned native clone, not reviewer execution or an independent dump of every source body."
+    },
+    "original_adapter_frozen_install_plain_build_frontend_packages_identity_assertions": {
+      "all_exit0": true,
+      "owned_Git_removed_during_identity_verification_and_restored_before_postbuild_B_check": true,
+      "postbuild_B_exact_and_tracked_clean": true
+    }
+  },
+  "original_bootstrap_and_helper_invocations": 1,
+  "original_CAPTURE_invocations": 1,
+  "original_UI_downloads": 1,
+  "original_result_literal": "ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT",
+  "custody": {
+    "original_archive_bytes": 5339146,
+    "original_archive_sha256": "c741b425c1c6f2095ddd97f2d93b21e8ed80630e0191d6176655a5ff3f0db691",
+    "original_members": 724,
+    "capture_payload_hashes": 723,
+    "native_manifest_rows": 691,
+    "native_manifest_bytes": 125994,
+    "native_manifest_sha256": "6ca73d63c760c8a76eb0576ddc7bd5dec8323c79027ba5d8519bbe5b4cd49d26",
+    "full_original_archive_availability": "D-only; original Downloads and durable D copy preserved; sanitized review subsets separately remote",
+    "download_receipt_sha256": "01073e86fb577f93595f38343060b3de39b324db5ad9dcbc3257c7fb70658357",
+    "Root_durable_copy_size_SHA_CRC_rechecked_for_this_checkpoint": true
+  },
+  "all_current_generated_and_packages": {
+    "tar_members": 402,
+    "directories": 6,
+    "regular_files": 396,
+    "generated_excluding_tracked_intent": 395,
+    "frontend_build_regular_files": 393,
+    "other_regular_files": [
+      "backend/release_identity.json",
+      "frontend/.release/reproducible-build.json",
+      "release/release-intent-v5.json"
+    ],
+    "buildmeta_files_rows": 392,
+    "public_files": 390,
+    "every_current_tar_path_mode_size_SHA_and_every_regular_byte_matches_both_actual_Host_generated_archives": true,
+    "current_Host_comparisons": [
+      {
+        "outer_host": "20.20.2",
+        "generated_artifact": 18069977467,
+        "evidence_artifact": 18070047236,
+        "tar_paths_modes_sizes_hashes_all402_equal": true,
+        "regular_file_bytes_all396_equal": true,
+        "full_package_proof_equal": true
+      },
+      {
+        "outer_host": "24.19.0",
+        "generated_artifact": 18069802193,
+        "evidence_artifact": 18069817216,
+        "tar_paths_modes_sizes_hashes_all402_equal": true,
+        "regular_file_bytes_all396_equal": true,
+        "full_package_proof_equal": true
+      }
+    ],
+    "frontend_package_records": 1900,
+    "frontend_package_digest": "c75a812329f5a7cb8c752d789c5657554c9c6c9ff77a2ab73d0cb66039eb5ef9",
+    "backend_package_records": 1765,
+    "backend_package_digest": "6faa07ba876570a48163acaac0d30e7d1301492f7ad99eecb60539b36443d39b",
+    "full_native_package_proof_JSON_equals_both_original_current_Host_evidence_proofs": true,
+    "source_A23_runtime_identity_not_deployment_B": true,
+    "backend_identity_raw_equals_intent_runtime_identity": true,
+    "full_reproducibility_proof_raw_equals_both_Hosts_and_summary_excluding_self_file_record": true,
+    "no_literal_raw_proof_equals_whole_intent_summary_claim": true
+  },
+  "Main_observations": {
+    "observations": 44,
+    "all_observed_branch_production_head_before_after_EC_tree_and_tracked_clean": true,
+    "all_observed_original_guard_inactive_no_incomplete_lease": true,
+    "command_CWD_classification": {
+      "Main": 308,
+      "owned_scope": 29,
+      "outside_known_scopes": 0
+    },
+    "Main_commands_only_readonly_Git_or_original_guard_status": true,
+    "status_operation_lock_metadata_side_effect_disclosed": true,
+    "Main_untracked_not_enumerated_or_modified_by_runner_claim_is_limited": true,
+    "not_atomic_mutation_exhaustiveness_lease_or_future_state_proof": true
+  },
+  "independent_reviews": {
+    "mechanical": {
+      "closure": "5c62712150c62b33e4407847177dd057c3159639",
+      "path": "docs/operations/AMASI-B8CC3-ORIGINAL-RELEASE-BCI-20261228/NATIVE-CODE-MECHANICAL-REVIEW-01/REPORT.json",
+      "report_sha256": "4e955f879b4bbe65f8ba928865325d4d46dd6186b51b094d535f341e44493fd9",
+      "actual_reader_report_sha256": "a5c68ee2b8ba134b96489a10b225f2cdd47464f8d78ab950e4fee1f01bf9d845",
+      "authorship": "Original generic helper author disclosed; mechanical comparison is not semantic self-approval",
+      "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8161265965"
+    },
+    "non_helper_author": {
+      "closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
+      "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "report_sha256": "5eef4e7695dea71ef81df841af7e6e1dfeb915f1bc3516d70864477207c57cb7",
+      "verdict": "QUALIFIED_CURRENT_B8CC3_NATIVE_DATA_CUSTODY_CONTROL_PASS",
+      "material_findings": [],
+      "authorship": "Not helper author; prior R4 authorship disclosed; no semantic self-approval",
+      "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8161372843"
+    }
+  },
+  "HTTP_and_live_acceptance": {
+    "native_Preview_runtime_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+    "CI_Host_inline_HTTP_context_stays_separate_not_transferred": true,
+    "no_raw_native_HTTP_responses_or_request_count": true,
+    "financial_provider_model_or_owner_business_acceptance": false,
+    "lease_prepare_publish_production_deployment_postpublish_live_acceptance": false,
+    "owner_publication_approval_not_requested_by_this_report": true
+  },
+  "qualifications": [
+    "This is an actual current B8cc3 native isolated build/package result, not a transfer of SourceCI, old A9/B095 artifacts, or H09 R1 results. H09 actual observer failure remains separate and unchanged.",
+    "Full generated bytes/modes and package digests are rederived from original native TAR and current intent, then compared directly against both original Host generated/evidence ZIPs. Source-body manifests and canonical/fullGit original execution are contextual evidence; the archive is not a full raw dump rehashed by this reviewer for every tracked source file.",
+    "The helper body is pinned and previously reviewed; it was not re-executed or semantically self-approved here. Original code-env correction provenance is retained. Standard module/cache origins or all child process/network behavior are not claimed as fully forensically proven.",
+    "Forty-four Main observations and read-only command surfaces do not establish an atomic lease, exhaustively unchanged filesystem, current APP state or all healthy replicas. The original status operation has its disclosed operation-lock metadata side effect.",
+    "Gitless identity/health/package assertions are filesystem/original function checks, not backend application startup, Preview/HTTP, deployed release or live business acceptance.",
+    "The two intentional diff exits1 remain intact. Own data-parser count/list correction and R11 pre-execution reproducibility-summary correction are retained separately; neither is an original native product failure.",
+    "First UI command had a Python SyntaxError before downloader/bootstrap/helper execution; retained as a UI-only failure without raw stderr. Corrected transport passed full downloader and target pins; original subject executed only once.",
+    "Original early pending observations and download receipt pending-review field remain frozen temporal records; this later closure supersedes current readiness only.",
+    "SourceCI, exact B CI, CI Hosts, Code build/package, H09 local inventory, deployed runtime and owner business acceptance are distinct evidence surfaces.",
+    "No shared /app source/environment update, release lease, prepare/prepublish/verify/publish, owner activation or production business write is authorized or performed by this closure."
+  ],
+  "owner_merge_publication_authorization": "NOT_GRANTED_FOR_THIS_EXACT_PAIR",
+  "next_safe_action": "Prepare concrete exact-version owner approval handoff; before any subsequent publication recheck fresh production source and original guard, preserve normal A/B ancestry, and follow original prepare/prepublish/new UI success/original verify-three protocol."
+}
