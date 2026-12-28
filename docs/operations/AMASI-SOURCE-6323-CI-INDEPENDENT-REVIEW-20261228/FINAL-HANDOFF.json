@@ -1,0 +1,73 @@
+{
+  "current_counts": {
+    "CodeQL_specific_annotations": 0,
+    "XML": "15files/20914parent observations/0FES/header surplus483",
+    "actual_checkouts": "17literal6323+18actualPRmerge8cd102_exacttreeD511",
+    "checks": "36S+6SKIP",
+    "jobs": "35S+6SKIP",
+    "required4": "SUCCESS",
+    "warnings": 37,
+    "workflows_success_attempt1": 18
+  },
+  "immutable_review_packet_commit": "94b05a358d3c837c10668f4d82feee00d6dcc69f",
+  "links": {
+    "archive": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/SOURCE-6323-CI-REVIEW-01.zip",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8148959921",
+    "manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+    "packet_commit": "https://github.com/AMASI-SA/AMASI-SA/commit/94b05a358d3c837c10668f4d82feee00d6dcc69f",
+    "report": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/FINAL-REVIEW-REPORT.json",
+    "reviewed_source": "https://github.com/AMASI-SA/AMASI-SA/commit/6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+  },
+  "not_authorized_or_performed": [
+    "Source or intent or Rootdocs edit",
+    "Actions GET/tests/builds/loaders/Code/business/provider calls",
+    "B creation/merge/publication/activation"
+  ],
+  "original_upstream_packet": {
+    "full_upstream_remote_transport_at_review_freeze": "pending collector, not assumed",
+    "local1041_hashes1042_CRC_verified": true,
+    "manifest_sha256": "cddce2c39a3be5f358395c2e2fa3904489e7df8d8c4d778530b3deb7b0b1bc49",
+    "raw_bytes": 25118653,
+    "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+    "report_sha256": "dc414e4bedbca1f9a1c5a12ffa10ae4225c1d60ac7853f18fda3f88a9cb05780"
+  },
+  "own_readback": {
+    "all15_inner_hashes_16CRCs": true,
+    "five_outer_files_exact": true,
+    "receipt_path": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/REMOTE-VERIFIED.json",
+    "receipt_sha256": "d0acde8eb9e292811d2b3e3da5a50d1cfd5c9e08f1b0d8cbb852d2493eed35e5"
+  },
+  "packet_pins": {
+    "archive": {
+      "bytes": 50098,
+      "file": "SOURCE-6323-CI-REVIEW-01.zip",
+      "hashes": 15,
+      "members": 16,
+      "sha256": "a13ad77c9176b7362520a71a53cbd37f37cbb4f382143f492c25b2371db804d2"
+    },
+    "manifest": {
+      "file": "MANIFEST.json",
+      "sha256": "5aa5dad897dcec3b11757a7f322f9c9f0685830570668827fc09f3529ca36a55"
+    },
+    "remote_prefix": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/",
+    "report": {
+      "file": "FINAL-REVIEW-REPORT.json",
+      "sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
+    },
+    "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+  },
+  "qualifications": [
+    "Prior R4/integration authorship disclosed; no semantic self-approval",
+    "Original quiet skips/deselection and first neutral/log transport failures preserved",
+    "Attribution19/Snap42 source-bound quiet whole-module execution, no per-node XML",
+    "No old GREEN249/Source7893/BCIe9d8/local661 accepted as current CI",
+    "Source native163/Host engine contracts not actual B Host/native or publication proof",
+    "No actual merchant profit/attribution/native data repair or worker activation/hardcap proof"
+  ],
+  "recorded_utc": "2026-12-28T11:38:09.706862+00:00",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_Draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2617",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "verdict": "QUALIFIED_PASS_CURRENT_A6_SOURCE_CI_EVIDENCE_ONLY"
+}

@@ -1,0 +1,60 @@
+{
+  "CI_release_boundary": "Qualified current A6 SourceCI evidence only; no B/native/publication/activation acceptance",
+  "archive": {
+    "all15inner_member_hashes_and_CRC": true,
+    "bytes": 50098,
+    "members": 16,
+    "sha256": "a13ad77c9176b7362520a71a53cbd37f37cbb4f382143f492c25b2371db804d2"
+  },
+  "branch": "codex/amasi-source-6323-ci-review-20261228",
+  "commit": "94b05a358d3c837c10668f4d82feee00d6dcc69f",
+  "five_files_byte_hash_and_Git_blob_exact": [
+    {
+      "Git_blob": "e37da3d25facca71133cc288e0b6f2c2fee0fc56",
+      "bytes": 13830,
+      "original_display_url": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/FINAL-REVIEW-REPORT.json",
+      "path": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/FINAL-REVIEW-REPORT.json",
+      "sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
+    },
+    {
+      "Git_blob": "a8ee5b0e0125b8abb024f08f2d03ae09e5b5035c",
+      "bytes": 2713,
+      "original_display_url": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "path": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "sha256": "5aa5dad897dcec3b11757a7f322f9c9f0685830570668827fc09f3529ca36a55"
+    },
+    {
+      "Git_blob": "8223c5f6208ae75750dba0e5bc6655c7473a76a8",
+      "bytes": 50098,
+      "original_display_url": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/SOURCE-6323-CI-REVIEW-01.zip",
+      "path": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/SOURCE-6323-CI-REVIEW-01.zip",
+      "sha256": "a13ad77c9176b7362520a71a53cbd37f37cbb4f382143f492c25b2371db804d2"
+    },
+    {
+      "Git_blob": "8723a768ce7d0adc29271b5c7d10210dde3e4c0c",
+      "bytes": 694,
+      "original_display_url": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/FREEZE.json",
+      "path": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/FREEZE.json",
+      "sha256": "8bca1bcb5999508ecf300c4e306eaa3ad502db98f806e6bef663a3f6399895a0"
+    },
+    {
+      "Git_blob": "831fd8b47885f1e72dc3df6d9c5de7ecc6fc73f9",
+      "bytes": 1728,
+      "original_display_url": "https://github.com/AMASI-SA/AMASI-SA/blob/94b05a358d3c837c10668f4d82feee00d6dcc69f/docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/REVIEW.md",
+      "path": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/REVIEW.md",
+      "sha256": "c765443f962386aefeca7deba31817272bb2aa3345eab057143c81371e729496"
+    }
+  ],
+  "original_CI_reacquisition_or_source_or_Rootdocs_changed": false,
+  "prefix": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/",
+  "publication_guard_first_error_qualification": {
+    "correction": "Use --quiet for the existence predicate, with the same expected-absent guard and all original scope checks retained.",
+    "independent_followup": "git show-ref --verify --quiet for the same new own evidence ref returns1 and no output, confirming absence.",
+    "kind": "Reviewer publication guard expectation error, not CI or product failure",
+    "no_source_CI_ref_or_frozen_review_packet_changed": true,
+    "observed": "Initial publisher asserted exit1 for nonquiet git show-ref --verify on an absent branch. Git reports absence as exit128 in that form; assertion stopped before read-tree/index/ref/commit/push."
+  },
+  "tree": "74f060abae331ffefa640463fb464157624b8eb4",
+  "verdict": "OWN_REVIEW_PUBLICATION_READBACK_PASS",
+  "verified_utc": "2026-12-28T11:36:59.401828+00:00"
+}
