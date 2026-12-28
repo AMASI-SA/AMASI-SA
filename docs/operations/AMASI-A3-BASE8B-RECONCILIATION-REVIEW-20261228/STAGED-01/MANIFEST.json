@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "BASELINE-INTERSECTION.json",
+      "bytes": 5722,
+      "sha256": "97ac1a1fcdaf2b79e32ad70813f1333a0553e43a0ad52a3ea6471c77d332db5c"
+    },
+    {
+      "path": "BASELINE-SCOPE-UNION-CONTRACT.json",
+      "bytes": 4468,
+      "sha256": "1a3fda45ac1a5cf4f629e0a706df1335b9b45494f7df77f04e04ba8c4ef73a21"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 663,
+      "sha256": "6dbde9bbb7e2398c2accdca5157b14b716d8e75ed2e03a364cd89a5167c0a2a9"
+    },
+    {
+      "path": "REVIEW-CONTRACT.json",
+      "bytes": 1686,
+      "sha256": "35add8f617f51197c091193e17c65f448512c54b25b5ad1daa7a7728c45af2cb"
+    },
+    {
+      "path": "review_A3_tree.py",
+      "bytes": 6498,
+      "sha256": "1bb3312185b730e2930b65b8d4f26458be417360395866115d171539a0980726"
+    },
+    {
+      "path": "STAGED-34EC-COMPOSITION.json",
+      "bytes": 9602,
+      "sha256": "982e0d85a2dd6a89c18d2196c2fe5e9c87b5b86c0dff4d682849acb33bd6f238"
+    },
+    {
+      "path": "STAGED-34EC-scope.py",
+      "bytes": 20633,
+      "sha256": "8c678ad605c0dac405a75f48db92cc29938c1d8e529a188f216c49606d00a6a1"
+    },
+    {
+      "path": "STAGED-AUDIT-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "STAGED-AUDIT-01.stdout",
+      "bytes": 1252,
+      "sha256": "9d022dab2e7e0d500caab5ef08f573fbee5751f50c98a0700dbd33f064bb9ff8"
+    }
+  ],
+  "report_SHA256": "6dbde9bbb7e2398c2accdca5157b14b716d8e75ed2e03a364cd89a5167c0a2a9"
+}

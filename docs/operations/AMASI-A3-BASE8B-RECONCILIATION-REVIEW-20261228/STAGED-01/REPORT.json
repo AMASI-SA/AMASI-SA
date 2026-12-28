@@ -1,0 +1,15 @@
+{
+  "phase": "STAGED_TREE_REVIEW_NOT_SOURCE_COMMIT_ACCEPTANCE",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "verdict": "PASS_STATIC_STAGED_COMPOSITION_PENDING_COMMIT_AND_FRESH_CI",
+  "record_count": 7693,
+  "outside20_exact8b": 7673,
+  "nonoverlap19_exact_A091_bytes_modes": true,
+  "whole_scope_module_AST_exact8b_after_only_two_original_financial_rows_removed": true,
+  "workflow_cases": 17,
+  "intent_bytes_modes_exact8b": true,
+  "source_commit_parent_and_intent_fullhistory": "PENDING_IMMUTABLE_COMMIT",
+  "old_source_B_native_proofs": "HISTORICAL_ONLY",
+  "material_findings": [],
+  "new_tests_source_or_live_operations": false
+}
