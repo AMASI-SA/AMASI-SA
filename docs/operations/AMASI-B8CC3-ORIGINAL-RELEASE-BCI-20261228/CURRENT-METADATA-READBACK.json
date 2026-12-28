@@ -1,0 +1,107 @@
+{
+  "state": "CURRENT_METADATA_AND_STATIC_RAW_REMOTE_READBACK_EXACT_BCI_RAW_STILL_D_ONLY",
+  "commit": "7d94a35aa933e691341efa301490a3cca3e9da81",
+  "tree": "6dcfa75b932f8f46d5ff6c32a63a17c33ddf81d3",
+  "sole_parent": "3c082e33d37ae61482115dc8f104d7e7bac60f36",
+  "verified_files": [
+    {
+      "relative": "CI/FINAL-REPORT.json",
+      "bytes": 15729,
+      "sha256": "67c7cc29019d6ba59737653d2b9d4be009bc2908ad7a601e92009068f81d2e8b",
+      "git_blob": "150e76560f84178b3e91e45499984cf3e69b7afb"
+    },
+    {
+      "relative": "CI/FINAL-RISK.json",
+      "bytes": 3914,
+      "sha256": "1c5e460640985d0886de999586a41fe31e855f3063af15ca527a5131e4306e28",
+      "git_blob": "34dc716d0bc9c7be5b199e50fb947155ff47a32e"
+    },
+    {
+      "relative": "CI/FINAL-MANIFEST.json",
+      "bytes": 221373,
+      "sha256": "f409635e112cc4100ced791fd4bd55e6c41ed45f827a84803f9156c22cd12f3f",
+      "git_blob": "6beb531d740cb243e180636acd170002442b8269"
+    },
+    {
+      "relative": "CI/FINAL-FREEZE.json",
+      "bytes": 786,
+      "sha256": "18263eaea11a684b7f8c887ef1569357143167a8d964f19b9b64f46b7dfa01d6",
+      "git_blob": "48176d453502013a76706b869f1bdde103de364b"
+    },
+    {
+      "relative": "CI/STATUS.json",
+      "bytes": 370,
+      "sha256": "d474bb6cafe10835458a73ace593b8fbb8c03e822948e1ffee0393af68af96e1",
+      "git_blob": "810a9510cd4c39feda6a1eea84b56f4ebb41a8ea"
+    },
+    {
+      "relative": "CI/ORIGINAL-ACQUISITION-REFUSALS.json",
+      "bytes": 3107,
+      "sha256": "b274e49163357e6b0ace906b97f1e8f0e592e01f4f296d6de848776baa63b62a",
+      "git_blob": "a8784fb64cff715be208a092a28773eb343f8c42"
+    },
+    {
+      "relative": "HOST-01/REPORT.json",
+      "bytes": 21887,
+      "sha256": "0b37066476a533f83904f308edaa9ccf41c830ac8367814f7552bdb7230ef825",
+      "git_blob": "8475d3080c76b79aeed74843bdc2eeee93302362"
+    },
+    {
+      "relative": "HOST-01/FREEZE.json",
+      "bytes": 582,
+      "sha256": "ed96852220db185c1f7ed1a89b553dc8c02926f6bce62ca6b54d306aa6d53308",
+      "git_blob": "04cfe119d2f894eab0cc19b7b44c03c79be837cd"
+    },
+    {
+      "relative": "HOST-01/MANIFEST.json",
+      "bytes": 8359,
+      "sha256": "39183f0e78337580158c005d8b5c4b925ded2aac3e3a1f4fd2bd340fc8623a77",
+      "git_blob": "59c46bdaa364fce9e7270e3e82e026ff6790afd1"
+    },
+    {
+      "relative": "HOST-01/HOST-20.20.2-REGULAR-RECORDS.json",
+      "bytes": 87916,
+      "sha256": "b2edd9b4516b99b8edf6786134efc5e5623394a0ed1c82e9ee9f770aedfa63b2",
+      "git_blob": "1b06f07617199cd679a6a28d5de12a8050dfa06d"
+    },
+    {
+      "relative": "HOST-01/HOST-24.19.0-REGULAR-RECORDS.json",
+      "bytes": 87916,
+      "sha256": "b2edd9b4516b99b8edf6786134efc5e5623394a0ed1c82e9ee9f770aedfa63b2",
+      "git_blob": "1b06f07617199cd679a6a28d5de12a8050dfa06d"
+    },
+    {
+      "relative": "STATIC-NATIVE-INPUT-REVIEW/REPORT.json",
+      "bytes": 5033,
+      "sha256": "997d4de897db4178d9cd64520d778e30f9c7d69a6b79258fb015b60b57b033a4",
+      "git_blob": "7b9f59943d39f06b757cf2c094a99ce498489954"
+    },
+    {
+      "relative": "STATIC-NATIVE-INPUT-REVIEW/MANIFEST.json",
+      "bytes": 9609,
+      "sha256": "f067aed2881ce5213f426fb1cb1432e6548de5429eaa6ef4abec83e28805f76c",
+      "git_blob": "4b2d756d67f33971c0b106dce1ee9eeed6126570"
+    },
+    {
+      "relative": "METADATA-AVAILABILITY.json",
+      "bytes": 5256,
+      "sha256": "4ee9337aa547c6818e98c7104fb656c61fede70b115e3871dd5cde18ce0dcc56",
+      "git_blob": "ff5ca788b0cccad60e75146ac83a868ee8fd7bdb"
+    },
+    {
+      "relative": "STATIC-NATIVE-INPUT-REVIEW/STATIC-01-RAW.zip",
+      "bytes": 119891,
+      "sha256": "d237c7ee36aaed68e7b683227d1c392f63cbbac131251ad60470c095d0e31e43",
+      "git_blob": "d3150672f16b823dded4c63be36f161fc522fbe9"
+    }
+  ],
+  "files": 15,
+  "full_leaf_records": 7729,
+  "all7709_B_records_preserved": true,
+  "docs_paths": 20,
+  "static_RAW_CRC_members": 56,
+  "static_RAW_hashes": 55,
+  "current_BCI_full_RAW_remote_verified": false,
+  "current_BCI_RAW_D_sealed_SHA": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+  "scope": "Docs transport only; no Actions GET, tests, helper/runtime import, native/lease/publication/activation or frozen source/B change."
+}

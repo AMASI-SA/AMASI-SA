@@ -1,0 +1,10 @@
+{
+  "state": "OWN_RECEIPT_WRITER_COMMAND_LENGTH_REFUSAL_AFTER_ALL76_BLOBS_SUCCEEDED",
+  "error": "exec_command failed: CreateProcess Rejected: Failed to create unified exec process: The filename or extension is too long. (os error 206)",
+  "original_task": "Final local checkpoint persistence after last batch",
+  "MCP_parts_successfully_uploaded": 76,
+  "parts_repeated": 0,
+  "CI_or_GitHub_payload_failure": false,
+  "previous_partial_receipt_preserved": true,
+  "recovery": "Use direct apply_patch for a NEW final receipt instead of shell argv; no blob request repeated. Full Git tree/ref and remote readback still pending."
+}
