@@ -1,6 +1,6 @@
 {
   "task": "QOYOD-PREPAID-RECOVERY-20261228",
-  "state": "WIP_BLOCKED",
+  "state": "WIP_DIAGNOSTIC_FIX",
   "scope": "Prepaid-only invoice recovery, reconciliation of verified existing invoices; COD deferred; no reservation mutation, no blind replay.",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/qoyod-prepaid-recovery-v5-20261228",
@@ -21,15 +21,21 @@
     "Need stage-level sanitized diagnostics for Salla full refresh and exact reason before fixing; missing items in order details alone does not prove items endpoint failure."
   ],
   "changed_files": [
-    "docs/operations/QOYOD-PREPAID-RECOVERY-20261228/STATUS.json"
+    "docs/operations/QOYOD-PREPAID-RECOVERY-20261228/STATUS.json",
+    "backend/salla_integration/sync.py",
+    "backend/integrations/qoyod_manual/auto_send.py",
+    "backend/integrations/qoyod_manual/send_jobs.py",
+    "backend/tests/test_qoyod_manual_send_jobs.py"
   ],
-  "tests": "No source change yet; no code tests claimed.",
+  "tests": "Python compile of all 4 modified files passed; isolated execution of actual extracted prewrite gate functions passed for stale_salla_snapshot and component_reconciliation_required, plus malformed/sensitive diagnostic suppression. Full pytest integration not run (isolated executor lacks pytest, pymongo, mongomock_motor; Emergent guard status pending).",
   "pr": "none",
   "ci": "not_started",
   "merge": "not_started",
   "release_guard": "status pending; do not take or clear another lease",
   "deployment": "none by this task",
   "production_changed": "no",
-  "next": "Wait for independent guard status active:false and current 404 audit to finish; fetch current production branch, compare exact intent and live identity, inspect sanitized Salla resync stage and fresh complete provider proof, implement regression test and narrow repair on task branch; only then protocol v5 rehearsal/merge/publish and verified prepaid send.",
-  "ledger": "Issue #1006 previously rejected comments due to limit; this task-specific WIP is remote checkpoint."
+  "next": "Run full focused test suite on isolated Git worktree after guard inactive; inspect live sanitized stage with a safe prewrite attempt only where prior failure was proven. Fix root cause then govern v5 release. No merge or publication of diagnostic-only WIP.",
+  "ledger": "Issue #1006 previously rejected comments due to limit; this task-specific WIP is remote checkpoint.",
+  "last_source_commit": "754b5b4dac4b8e9082ab05fdf84e5a75bec5f8e9",
+  "diagnostic_fix": "Preserve fixed Salla failure reason and stage through manual prepaid job refusal; whitelist fields only and never expose raw provider error. No change to financial gates or replay behavior. Added regression tests in project suite."
 }
