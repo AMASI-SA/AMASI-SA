@@ -1,0 +1,265 @@
+{
+  "A5_source_paths_preserved_as249": true,
+  "Git_object_index_refs_source_or_Rootdocs_writes": false,
+  "all249source_mode_type_blob_bytes_retained": true,
+  "all_other249_records_retained": 7692,
+  "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "current249_actual_release_history_afterD": [
+    "e9d8b1b3e9d399d006d64559496d56ab0068e487"
+  ],
+  "entrypoint_roles": 17,
+  "entrypoint_unique_paths": 14,
+  "entrypoints": [
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 27060,
+      "mode": "100644",
+      "oid": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d",
+      "path": "backend/frontend_build_identity.py",
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 6279,
+      "mode": "100644",
+      "oid": "ee4d95f2808f114435dfccef38b77276875cbb0b",
+      "path": "backend/release_identity.py",
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 61486,
+      "mode": "100644",
+      "oid": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+      "path": "backend/release_protocol_v5.py",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 4193,
+      "mode": "100644",
+      "oid": "6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0",
+      "path": "frontend/package.json",
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 4166,
+      "mode": "100644",
+      "oid": "327ea41b20dc49c6ce3597969b77774deed6c0d3",
+      "path": "frontend/scripts/build-entry.cjs",
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 1375,
+      "mode": "100644",
+      "oid": "40dd60ebc8d56a4a9d55f5902304ad8da21aa5df",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 4171,
+      "mode": "100644",
+      "oid": "63704e2148fc2fe745376bae6dc3e6eab8c4c339",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 3087,
+      "mode": "100644",
+      "oid": "606a98e1cbff3921019f912885b91fcd8b5895ce",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 11547,
+      "mode": "100644",
+      "oid": "95f82a70ae264d256745b0b219e098b14dd1e446",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 3255,
+      "mode": "100644",
+      "oid": "904fdc99e7fa19ce78f6ae43865aebffcb5f1a36",
+      "path": "frontend/vite.config.js",
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 75902,
+      "mode": "100644",
+      "oid": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 52209,
+      "mode": "100644",
+      "oid": "24ec1b60656aafe4bf1514df06592d8c108335e2",
+      "path": "scripts/frontend_release_toolchain.py",
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 68995,
+      "mode": "100644",
+      "oid": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252",
+      "path": "scripts/production_release_guard.py",
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "type": "blob"
+    },
+    {
+      "all_D_A5_B_249_planned_exact": true,
+      "bytes": 2769,
+      "mode": "100644",
+      "oid": "8d9a5c31963aba825dc4a1d8edebf0db92c00601",
+      "path": "scripts/verify_frontend_build.py",
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "type": "blob"
+    }
+  ],
+  "fix_intersection_with_A5_paths": [],
+  "fix_paths_vsB": [
+    "backend/mezan_attribution_ledger_sync.py",
+    "backend/mezan_attribution_order_ledger.py",
+    "backend/tests/test_mezan_attribution_order_ledger.py"
+  ],
+  "future_verification": [
+    "git rev-parse NEW_SHA^",
+    "git rev-parse NEW_SHA^{tree}",
+    "git diff --name-status 465bbdf65f34fec318e53338edc4eeaac5a3c1e9 NEW_SHA",
+    "git rev-list --full-history 465bbdf65f34fec318e53338edc4eeaac5a3c1e9..NEW_SHA -- release/release-intent-v5.json"
+  ],
+  "historical_intent_restored_exact": {
+    "bytes": 1792040,
+    "mode": "100644",
+    "oid": "c739e366474520da5808f5ce77b32955577e8a25",
+    "sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+    "type": "blob"
+  },
+  "inputs": {
+    "A5": {
+      "commit_hash_and_full_tree_hash_rederived": true,
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+      ],
+      "records": 7693,
+      "sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+    },
+    "B": {
+      "commit_hash_and_full_tree_hash_rederived": true,
+      "parents": [
+        "7893bd5328ae004617b9ee33ba721feda57ba447"
+      ],
+      "records": 7693,
+      "sha": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806"
+    },
+    "D465": {
+      "commit_hash_and_full_tree_hash_rederived": true,
+      "parents": [
+        "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+        "fca5c691189f9c5e70117a56cd1122a1452320dd"
+      ],
+      "records": 7693,
+      "sha": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e"
+    },
+    "FIX249E": {
+      "commit_hash_and_full_tree_hash_rederived": true,
+      "parents": [
+        "e9d8b1b3e9d399d006d64559496d56ab0068e487"
+      ],
+      "records": 7693,
+      "sha": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+      "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7"
+    }
+  },
+  "next": "Root checks independently closed source/COMPAT inputs, creates the new sole-parentD465 source separately, then verifies exact planned tree/parent/full-history before ordinary newSourceCI. Do not rewrite frozen249/B.",
+  "no_network_or_tests": true,
+  "not_Green_CI_native_or_publication_acceptance": true,
+  "only249_to_plan_difference": "release/release-intent-v5.json",
+  "outside_source_delta_records_exact_D465": 7675,
+  "planned_commit_created": false,
+  "planned_records": 7693,
+  "planned_release_history_qualification": "Actual249 includes B intent commit e9d8. Planned source must be a NEW single-parentD465 commit with intent exactlyD465: it then introduces no intent delta/history afterD and imports none of A5/B/fix ancestry. This is proven as a graph/content construction plan only; final SHA/parent/history require verification after Root creates it.",
+  "planned_sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "planned_tree_sha": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "recorded_utc": "2026-12-28T10:41:48.838841+00:00",
+  "rejected_future_B_intent": {
+    "bytes": 1792038,
+    "mode": "100644",
+    "oid": "8713ae5ec5eef0ca0aa561e879ae782a7d5c4289",
+    "sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "type": "blob"
+  },
+  "source_author_tests_not_adopted": [
+    {
+      "bytes": 2305,
+      "qualification": "Source author input only; no GREEN/COMPAT/runtime acceptance by this mechanical reviewer",
+      "sha256": "3b6aa69fbf56aeb385eaaef7e39654ab53845b8eef39cde7280a5001b758429f",
+      "source_path": "D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228\\metadata_capture_ff\\SOURCE-FROZEN.json"
+    },
+    {
+      "bytes": 2351,
+      "qualification": "Source author input only; no GREEN/COMPAT/runtime acceptance by this mechanical reviewer",
+      "sha256": "ff50ee190af91c504458f864d89c04220edddff489819265d1b311cc3e2eeff9",
+      "source_path": "D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228\\metadata_capture_ff\\SOURCE-REMOTE-REF.json"
+    },
+    {
+      "bytes": 188,
+      "qualification": "Source author input only; no GREEN/COMPAT/runtime acceptance by this mechanical reviewer",
+      "sha256": "928e27fd9eb2436af8e6b627066409fc561b1aabae0d37d596cae866fb51758d",
+      "source_path": "D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228\\metadata_capture_ff\\AST-PRESERVATION.json"
+    },
+    {
+      "bytes": 16865,
+      "qualification": "Source author input only; no GREEN/COMPAT/runtime acceptance by this mechanical reviewer",
+      "sha256": "e16f1cb7db160f21fe280e6d2b09bd07d7a1c0b9c0d394cde22f093396c46683",
+      "source_path": "D:\\CodexTaskEvidence\\AMASI\\R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228\\metadata_capture_ff\\COMPAT-02-VERIFIED.json"
+    }
+  ],
+  "source_changed_count": 18,
+  "source_changed_paths_vsD": [
+    "backend/background_worker_runner.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_attribution_ledger_sync.py",
+    "backend/mezan_attribution_order_ledger.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/mezan_mcp/ai_executive.py",
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "backend/tests/test_mezan_attribution_order_ledger.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
+  ],
+  "source_content_input": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "verdict": "QUALIFIED_MECHANICAL_TRANSFER_PLAN_VERIFIED_NOT_CREATED"
+}

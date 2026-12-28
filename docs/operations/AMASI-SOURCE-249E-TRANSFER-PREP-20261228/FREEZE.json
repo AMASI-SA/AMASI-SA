@@ -1,0 +1,11 @@
+{
+  "all_hashes_CRC_exact": true,
+  "archive_bytes": 5077584,
+  "archive_sha256": "cd149eede4a8c38523f5f3685730b33cd03f64de2fabd1702e84901bc6b45f6d",
+  "manifest_rows": 129,
+  "manifest_sha256": "074079e07185300995f9d83040b7f30d8b933be87167a4be4e302e74d29068de",
+  "members": 130,
+  "no_commit_or_branch_created": true,
+  "planned_tree_sha": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "report_sha256": "836d850b0616f4ba519535a6af562e6166bae37a8cc34e7e9786edfb784e4655"
+}

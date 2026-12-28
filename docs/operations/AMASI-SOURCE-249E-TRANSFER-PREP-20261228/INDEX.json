@@ -1,0 +1,40 @@
+{
+  "archive": "TRANSFER-PREP-01.zip",
+  "bytes": 5077584,
+  "format": "concatenate_binary_parts_v1",
+  "manifest_rows": 129,
+  "members": 130,
+  "parts": [
+    {
+      "bytes": 1048576,
+      "order": 1,
+      "path": "TRANSFER.part01",
+      "sha256": "2ddb7178079c2b26528ab1ea9ec8c5cd239d5439436879a07ec6282c66e2a0cf"
+    },
+    {
+      "bytes": 1048576,
+      "order": 2,
+      "path": "TRANSFER.part02",
+      "sha256": "4d219d1a892ba4938350ea824e51ffdca70301f2f0c28c207554002588787a3d"
+    },
+    {
+      "bytes": 1048576,
+      "order": 3,
+      "path": "TRANSFER.part03",
+      "sha256": "90108ae8d7d9fc86ef6eb0dcb8bb4498bd75a2b8e11c3f11c12b7a4a144ac382"
+    },
+    {
+      "bytes": 1048576,
+      "order": 4,
+      "path": "TRANSFER.part04",
+      "sha256": "7e7565be9fd60354509c8da96299f4aa7ee65ab3b6bfc0c049cbb2f4ac91f2f3"
+    },
+    {
+      "bytes": 883280,
+      "order": 5,
+      "path": "TRANSFER.part05",
+      "sha256": "4eeb85d3802dec52845b93acbaaadabbd0743ee6e8ce75014b6e4ab4357160db"
+    }
+  ],
+  "sha256": "cd149eede4a8c38523f5f3685730b33cd03f64de2fabd1702e84901bc6b45f6d"
+}
