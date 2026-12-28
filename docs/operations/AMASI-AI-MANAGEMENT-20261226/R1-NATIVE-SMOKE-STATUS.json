@@ -1,6 +1,6 @@
 {
-  "state": "FIRST_CURRENT_H09_04_ATTEMPT_CONSUMED_SDK_METADATA_PREFLIGHT_REFUSAL_NOT_SOURCE_RED",
-  "recorded_utc": "2026-12-28T23:04:53.537321+00:00",
+  "state": "CORRECTED_INTERPRETER_LOCAL_H09_04_ONE_ATTEMPT_PEER_CLOSED_NOT_RUN",
+  "recorded_utc": "2026-12-28T23:13:18.828597+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Freeze a NEW Root local decision and immutable controller/launcher with the historically successful existing native interpreter and explicit interpreter gate; retain all original Source/SDK/version checks. Independent review, remote checkpoint and separate exact RUN must precede one new attempt. Never rerun the consumed launcher. No Source patch or production action.",
+  "next_safe_action": "After this exact checkpoint is pushed, freshly API-confirmed/read back and logged, Root may issue one separate RUN for CALL-H09-04-ATTEMPT-02.py with the exact existing native interpreter. First unexpected failure stops later cases/modes; preserve original result/cleanup/exact owned STOP/fresh OS empty. No retry or source patch; never repeat current982 publication/verify.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -534,5 +534,103 @@
     "proposed_existing_correct_interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
     "no_current_new_attempt_authority": true,
     "next_safe_action": "Freeze a NEW Root local decision and immutable controller/launcher with the historically successful existing native interpreter and explicit interpreter gate; retain all original Source/SDK/version checks. Independent review, remote checkpoint and separate exact RUN must precede one new attempt. Never rerun the consumed launcher. No Source patch or production action."
+  },
+  "H09_04_environment_corrected_start_commitment": {
+    "state": "CORRECTED_INTERPRETER_LOCAL_H09_04_ONE_ATTEMPT_PEER_CLOSED_NOT_RUN",
+    "recorded_utc": "2026-12-28T23:13:18.828597+00:00",
+    "checkpoint_parent": "3488d77584b4d5f8429f2d89dc551a3a0c8cdc59",
+    "prior_consumed_authorization_and_first_refusal": "R1-H09-04-FIRST-REFUSAL/ROOT-ACCEPTANCE-01.json",
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "inputs": [
+      {
+        "role": "decision",
+        "filename": "ROOT-H09-FULL21-START-DECISION-03.json",
+        "bytes": 5981,
+        "sha256": "d7f23f260afa0b6ee75e39997fa7b8732df6a20925d4cd53643846c3e8688756",
+        "original_retention": "Private non-ephemeral D; no original fixture namespace body copied to Git."
+      },
+      {
+        "role": "controller",
+        "filename": "EXECUTE-H09-04-FULL21-AUTHORIZED-02.py",
+        "bytes": 13478,
+        "sha256": "1fc069d3a22dcb13db7ab27cca57863e33c57c3d5ce2c79ee4ac6361aa738d65",
+        "original_retention": "Private non-ephemeral D; no original fixture namespace body copied to Git."
+      },
+      {
+        "role": "launcher",
+        "filename": "LAUNCH-H09-04-02.py",
+        "bytes": 3342,
+        "sha256": "f498f8f93890ec3dbdf71e554583fa3ad29368cca7d29d8f4ea4214d7ec0e80c",
+        "original_retention": "Private non-ephemeral D; no original fixture namespace body copied to Git."
+      },
+      {
+        "role": "caller",
+        "filename": "CALL-H09-04-ATTEMPT-02.py",
+        "bytes": 2223,
+        "sha256": "4a20b8161c094d9c24c7e19f774607effc2cbe9db5f3fb0ded002dcaf0150709",
+        "original_retention": "Private non-ephemeral D; no original fixture namespace body copied to Git."
+      }
+    ],
+    "interpreter": {
+      "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "resolved_path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "prefix": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+      "bytes": 255200,
+      "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "expected_SDK_metadata_versions": {
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "basis": "Exact existing interpreter in prior successful limited3 actual receipts and later stdlib metadata/file provenance; no install or path/env rewrite."
+    },
+    "input_manifest79_sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3",
+    "controller_inverse_full_bytes_AST_to_consumed_controller_exact": true,
+    "controller_delta": "Three literal groups only: new output suffix, new decision filename, new decision SHA. No function/Source/SDK/query/lifecycle logic change.",
+    "launcher_delta": "Fresh LAUNCH02 and input pins plus explicit actual interpreter/prefix and executable byte/hash gate before capture/dispatch.",
+    "outside_caller": "New frozen actual caller source; one original dispatch, exclusive outside capture, preopened stdout/stderr and finally/exit receipt.",
+    "independent_peer": {
+      "verdict": "QUALIFIED_STATIC_READY_ENVIRONMENT_CORRECTION02_NO_OPEN_MATERIAL_FINDING_NOT_RUN",
+      "report_sha256": "993548095c96f4a04912224e0f61b763e68469f2505042fe6457c0b6f9f246d8",
+      "report_filename": "INDEPENDENT-READINESS-REPORT.json",
+      "scope": "Actual-byte static binding/lifecycle custody review only; not native execution."
+    },
+    "replica_cases": [
+      "N01",
+      "N20",
+      "N19",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16"
+    ],
+    "standalone_cases": [
+      "N18"
+    ],
+    "planned_source_calls_if_all_pass": 22,
+    "attempts_authorized": 1,
+    "current_corrected_caller_launcher_controller_invocations": 0,
+    "current_corrected_native_cases": 0,
+    "old_first_refusal_preserved": true,
+    "plan_namespace": "The unchanged Plan04 namespace was never allocated by the consumed preflight and remains absent. Only one actual service use is authorized after fresh original gates. No created/used namespace reuse.",
+    "fresh_roots_absent": true,
+    "production_changed": false,
+    "production_guard_provider_financial_or_inventory_actions_authorized": false,
+    "worker_memory_advertising_activation_authorized": false,
+    "quantity_cost_valuation_acceptance": false,
+    "next_safe_action": "After this exact checkpoint is pushed, freshly API-confirmed/read back and logged, Root may issue one separate RUN for CALL-H09-04-ATTEMPT-02.py with the exact existing native interpreter. First unexpected failure stops later cases/modes; preserve original result/cleanup/exact owned STOP/fresh OS empty. No retry or source patch; never repeat current982 publication/verify."
   }
 }

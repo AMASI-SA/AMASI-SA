@@ -1,0 +1,239 @@
+{
+  "verdict": "QUALIFIED_STATIC_READY_ENVIRONMENT_CORRECTION02_NO_OPEN_MATERIAL_FINDING_NOT_RUN",
+  "utc": "2026-12-28T23:12:07.512275+00:00",
+  "pins_file": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\CORRECTION-02\\PINS-02.json",
+  "pins_sha256": "bc9c8a1adbfd95eb3cbeec6d658c12073d40e59094c6a43803604b1006ecc61d",
+  "pins": [
+    {
+      "name": "decision",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\ROOT-H09-FULL21-START-DECISION-03.json",
+      "bytes": 5981,
+      "sha256": "d7f23f260afa0b6ee75e39997fa7b8732df6a20925d4cd53643846c3e8688756"
+    },
+    {
+      "name": "controller",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\EXECUTE-H09-04-FULL21-AUTHORIZED-02.py",
+      "bytes": 13478,
+      "sha256": "1fc069d3a22dcb13db7ab27cca57863e33c57c3d5ce2c79ee4ac6361aa738d65"
+    },
+    {
+      "name": "launcher",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\LAUNCH-H09-04-02.py",
+      "bytes": 3342,
+      "sha256": "f498f8f93890ec3dbdf71e554583fa3ad29368cca7d29d8f4ea4214d7ec0e80c"
+    },
+    {
+      "name": "caller",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\CALL-H09-04-ATTEMPT-02.py",
+      "bytes": 2223,
+      "sha256": "4a20b8161c094d9c24c7e19f774607effc2cbe9db5f3fb0ded002dcaf0150709"
+    }
+  ],
+  "frozen79_inputs_all_size_sha256_exact": true,
+  "input_manifest_sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3",
+  "controller_inverse_whole_bytes_AST_exact_to_b13": true,
+  "only_literal_groups": 3,
+  "occurrences": [
+    {
+      "old_count": 1,
+      "new_count": 1
+    },
+    {
+      "old_count": 3,
+      "new_count": 3
+    },
+    {
+      "old_count": 1,
+      "new_count": 1
+    }
+  ],
+  "all_original_Source_SDK_query_role_clock_cap_lifecycle_guards_and_case_oracles_unchanged": true,
+  "source_plan_harness_outer": "Unchanged through all79 exact pins; no test oracle or Source alteration.",
+  "launcher_review": {
+    "strict_executable_path_prefix_byte_count_hash_before_capture_and_dispatch": true,
+    "exact_expected_interpreter": {
+      "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "resolved_path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "prefix": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+      "bytes": 255200,
+      "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "expected_SDK_metadata_versions": {
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "basis": "Exact existing interpreter in prior successful limited3 actual receipts and later stdlib metadata/file provenance; no install or path/env rewrite."
+    },
+    "nonoptimized_required": true,
+    "exact_controller_and_decision_hashes_before_capture": true,
+    "fresh_exclusive_LAUNCH02": true,
+    "one_controller_subprocess_call": true,
+    "stdout_stderr_opened_before_child": true,
+    "spawn_exception_original_returncode_stream_hashes_retained_in_finally": true
+  },
+  "caller_review": {
+    "frozen_before_dispatch": true,
+    "strict_exact_caller_executable_and_nonoptimized": true,
+    "exact_launcher_hash": true,
+    "one_launcher_subprocess_call": true,
+    "new_exclusive_ATTEMPT02_capture": true,
+    "child_streams_opened_before_dispatch": true,
+    "spawn_exception_and_original_exit_retained": true,
+    "automatic_retry": false
+  },
+  "diagnostic_provenance": {
+    "report_sha256": "f033b11bf739c5cd856e571f79a1ac7b8c6693459f85a5f58b5938d4f9c6f6d1",
+    "manifest_sha256": "cc4b0e55874c3ea196476ec2f5071ff0e51808b66dde8426948be806ba663ce5",
+    "raw_sha256": "c5b2a00bb398841c2aa78e08d57052b5026b7b6f7d5a7d4ded25f57e58865c54",
+    "raw_bytes": 18759,
+    "CRC_members": 21,
+    "hash_rows": 20,
+    "all_three_original_stdlib_reader_exits": 0,
+    "SDK_imports_or_clients_Source_service_network_reported": 0,
+    "observations": {
+      "invoked-global-Python313": {
+        "interpreter": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "prefix": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313",
+        "packages": [
+          {
+            "package": "pymongo",
+            "state": "PRESENT",
+            "selected_version": "4.18.2",
+            "distribution_name": "pymongo",
+            "distribution_root": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages",
+            "metadata_files": [
+              {
+                "path": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\pymongo-4.18.2.dist-info\\METADATA",
+                "is_file": true,
+                "bytes": 10253,
+                "sha256": "3772eb956e5f10afa43016f4523cd956205d17500e47bf56a95b75167b00d763"
+              }
+            ]
+          },
+          {
+            "package": "motor",
+            "state": "ABSENT",
+            "exception_type": "PackageNotFoundError"
+          }
+        ]
+      },
+      "existing-reviewed-sdk-venv": {
+        "interpreter": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+        "prefix": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219",
+        "packages": [
+          {
+            "package": "pymongo",
+            "state": "PRESENT",
+            "selected_version": "4.20.3",
+            "distribution_name": "pymongo",
+            "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+            "metadata_files": [
+              {
+                "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\pymongo-4.20.3.dist-info\\METADATA",
+                "is_file": true,
+                "bytes": 10047,
+                "sha256": "b99e655fdc0a2db0278e21b6b966d78610bbc0fc0d13d84d1876e464f95f893f"
+              }
+            ]
+          },
+          {
+            "package": "motor",
+            "state": "PRESENT",
+            "selected_version": "3.7.1",
+            "distribution_name": "motor",
+            "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+            "metadata_files": [
+              {
+                "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\motor-3.7.1.dist-info\\METADATA",
+                "is_file": true,
+                "bytes": 21756,
+                "sha256": "efd7250ce60e745537369107eb841ffc7480b3b02d93e338ebfd6e20d7fa88c6"
+              }
+            ]
+          }
+        ]
+      },
+      "historically-successful-amasi-native-venv": {
+        "interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+        "prefix": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+        "packages": [
+          {
+            "package": "pymongo",
+            "state": "PRESENT",
+            "selected_version": "4.20.3",
+            "distribution_name": "pymongo",
+            "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+            "metadata_files": [
+              {
+                "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\pymongo-4.20.3.dist-info\\METADATA",
+                "is_file": true,
+                "bytes": 10047,
+                "sha256": "b99e655fdc0a2db0278e21b6b966d78610bbc0fc0d13d84d1876e464f95f893f"
+              }
+            ]
+          },
+          {
+            "package": "motor",
+            "state": "PRESENT",
+            "selected_version": "3.7.1",
+            "distribution_name": "motor",
+            "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+            "metadata_files": [
+              {
+                "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\motor-3.7.1.dist-info\\METADATA",
+                "is_file": true,
+                "bytes": 21756,
+                "sha256": "efd7250ce60e745537369107eb841ffc7480b3b02d93e338ebfd6e20d7fa88c6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "historical3_argv_receipts": [
+      {
+        "original_path": "AUTHORIZED-SMOKE-EXECUTION-06/replica-outer-capture/OUTER-START.json",
+        "sha256": "07d9264fc0463be0ff088480ab18b6098ce8638c16f4108c64a7331c45ee66bd",
+        "actual_argv0": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+      },
+      {
+        "original_path": "AUTHORIZED-SMOKE-EXECUTION-06/standalone-outer-capture/OUTER-START.json",
+        "sha256": "75b84aa65a97c69591f2e227b1255de86c7d705fca53e3fb9991cce6eb5c099e",
+        "actual_argv0": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+      },
+      {
+        "original_path": "AUTHORIZED-SMOKE-EXECUTION-06/replica-OUTER/BEFORE-PRIVATE.json",
+        "sha256": "c23717e04f887950dd90e1411dcb0adbf67397b9d8f3720a28360b1556e6604e",
+        "actual_argv0": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+      }
+    ],
+    "existing_pth_current_read_matches_diagnostic": true,
+    "qualification": "Later observations only, never reconstructed original failed-assert operands or native result acceptance."
+  },
+  "fresh_namespace_observation": {
+    "controller_output02": "ABSENT_AT_STATIC_REVIEW",
+    "launcher_capture02": "ABSENT_AT_STATIC_REVIEW",
+    "earliest_caller02": "ABSENT_AT_STATIC_REVIEW",
+    "unused_plan_service_root": "ABSENT_AT_STATIC_REVIEW"
+  },
+  "old_created_capture_namespaces_untouched": true,
+  "unused_plan_namespace_reuse": "Same plan service/database name is permitted only because the consumed refusal never reached OUT.mkdir or START and it is still absent. Original fresh service/path/process/port guards remain necessary when actually executed.",
+  "first_refusal_report_81f5_preserved": true,
+  "failure_checkpoint": "3488d77584b4d5f8429f2d89dc551a3a0c8cdc59",
+  "Root_reported_checkpoint_and_ledger_provenance": "Root states remote readback closed at2563#8167247019; no reviewer Git/connector lookup.",
+  "meaningful_risks_and_limits": [
+    "No new caller/launcher/controller/helper/Source/SDK/client/service/OS-listener/native/Code/guard execution or test has occurred. Future live SDK/Source/port/path/ownership gates can still refuse; metadata matching is not future native acceptance.",
+    "Caller identity/hash refusals precede its private ATTEMPT02 allocation. Their original early streams must remain in the Root/operator outer invocation capture; no claim is made that every pre-capture or fatal-storage failure can create private files. This fail-closed boundary is retained rather than silently weakened.",
+    "Fresh-path absence and file hashes are static observations, not hard exclusion of external writers or a process-tree kill guarantee. Original real gates recheck before any service activity.",
+    "Only existing per-child PYTHONDONTWRITEBYTECODE/PYTHONOPTIMIZE handling remains; no install, SDK pin waiver, PATH/PYTHONPATH/.pth or environment-file rewrite is introduced.",
+    "The decision retains a prepared-controller template hash as historical preparation context; exact authorized controller1fc... and decisiond7f... are separately bound by the frozen launcher/PINS, avoiding a self-referential hash claim.",
+    "Current982 deployment UI literal qualification is unrelated and unchanged."
+  ],
+  "next_authority": "New remote checkpoint/readback and separate exact RootRUN are still required. This static review grants no execution.",
+  "reviewer_actions": {
+    "subject_helper_Source_or_SDK_execution": 0,
+    "client_service_OSlistener": 0,
+    "Code_guard_Git_connector": 0,
+    "input_or_frozen_file_edits": 0
+  },
+  "native21_acceptance": "NOT_RUN"
+}
