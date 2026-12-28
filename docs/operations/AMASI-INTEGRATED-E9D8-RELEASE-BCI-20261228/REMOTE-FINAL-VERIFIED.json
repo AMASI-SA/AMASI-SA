@@ -1,0 +1,18 @@
+{
+  "acceptance": "Current original BCI/Host inputs only; nativeCode, publication and paid authority not established",
+  "all1075members1074hashes_CRC_exact": true,
+  "all34parts_reassembled_exact": true,
+  "all41remote_files_exact": true,
+  "archive_bytes": 35559506,
+  "archive_sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e",
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "independent_BCI_report_sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
+  "independent_BCI_review": "cf983d3d325320ff13ff17b1cf563f0aa2810d4a",
+  "metadata_commit": "e1fc5605840ea5f9e94391cdfc75f8fa0a01788a",
+  "method": "Original already-captured immutable GitHub readbacks independently reassembled and validated locally without another GET",
+  "prefix": "docs/operations/AMASI-INTEGRATED-E9D8-RELEASE-BCI-20261228/",
+  "raw_commit": "f4bcb1b9c37595cbe9062035882afc97e623d162",
+  "recorded_utc": "2026-12-28T09:38:58.221799+00:00",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_or_CI_or_B_or_production_changed": false
+}

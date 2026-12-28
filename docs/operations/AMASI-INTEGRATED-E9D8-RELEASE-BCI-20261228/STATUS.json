@@ -1,10 +1,14 @@
 {
   "Host_independent_review": "e1843fb63b107f7901ac9e82df0ee24834f55679 qualifiedHostonly",
+  "Host_raw_commit": "9a1387390d56e74d7df4cf7e5b1d40402e0c7908",
+  "final_BCI_raw_commit": "f4bcb1b9c37595cbe9062035882afc97e623d162",
   "final_report": "FINAL-REPORT.json",
+  "handoff": "HANDOFF.json",
+  "independent_BCI_review": "cf983d3d325320ff13ff17b1cf563f0aa2810d4a",
   "latest_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T090548511412Z",
-  "next": "Independent currentBCI review and full original remote raw custody. Root alone owns future actual native Code and any concrete release approval.",
+  "next": "Keep currentB e9d8/Draft2616 and its evidence frozen. Root reports a baselineD465/e9d8 R2 ledger/sync defect: the future isolated fix/newsource/newA/B is outside this packet. Do not rebuild, rerun, mutate thisB or execute nativeCode before owner handback. No publication readiness/approval is established by successful observed CI/Host custody.",
   "owner_Actions_GET": "r11_port_after_guard only",
-  "phase": "ORIGINAL_CURRENT_BCI_TERMINAL_QUALIFIED_PASS_LOCAL_RAW_SEALED_FOR_REVIEW",
+  "phase": "CURRENT_FROZEN_BCI_HOST_CUSTODY_CLOSED_QUALIFIED_PASS_RELEASE_HELD",
   "pin": {
     "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
     "acceptance": "WIP_B_ORIGINAL_CI_CAPTURE_NOT_PUBLICATION_READY",
@@ -21,6 +25,7 @@
     "source_candidate_as_input_only": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\candidate-early\\candidate-source.json"
   },
   "production_changed": false,
+  "release_status": "FROZEN_DRAFT_HELD_FOR_SEPARATE_R2_DEFECT_AND_OWNER_HANDBACK_APPROVAL",
   "reviewers": "shared_memory Host/currentBCI from captured bytes; metadata_capture_ff B lineage/native plan only",
   "task": "INTEGRATED-E9D8-RELEASE-BCI-20261228"
 }
