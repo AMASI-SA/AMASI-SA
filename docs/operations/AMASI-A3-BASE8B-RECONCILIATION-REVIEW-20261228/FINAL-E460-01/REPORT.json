@@ -1,0 +1,153 @@
+{
+  "phase": "INDEPENDENT_A3_E460_SOURCE_COMPOSITION_REVIEW",
+  "created_UTC": "2026-12-28T01:19:36.317952+00:00",
+  "verdict": "QUALIFIED_PASS_FOR_SOURCE_COMPOSITION_ONLY_FRESH_CI_AND_CANDIDATE_PENDING",
+  "material_findings": [],
+  "specification_verdict": "PASS for the requested direct-parent/source replay/baseline preservation/test-union/intent contract",
+  "engineering_quality_verdict": "No material integration inconsistency found in bounded Git/AST and shared-gateway/security inspection; no claim of complete runtime integration or new inventory-writer audit",
+  "identity": {
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+    "sole_parent_Production": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "baseline_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+    "branch": "codex/amasi-reconciled-a3-source-20261228",
+    "author_reported_Draft_PR": 2606,
+    "remote_source_branch_independently_exact": true,
+    "historical_source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "historical_B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "historical_A_and_B_not_ancestors_of_A3": true
+  },
+  "composition": {
+    "full_tree_path_mode_OID_Merkle_hash_recomputed": true,
+    "records": 7693,
+    "changed_paths_exactly_historical20": true,
+    "outside20_records_exact_new_baseline": 7673,
+    "nonoverlap_paths_exact_historical_A091_raw_bytes_and_modes": 19,
+    "source_or_metadata_rewritten_from_A091_history": false,
+    "all_new_inventory_gateway_security_workflows_frontend_scripts_preserved": true,
+    "scope_test_is_only_intersection": true,
+    "scope_test_added_workflow_rows_exact_historical_A091": 2,
+    "scope_test_combined_workflow_cases": 17,
+    "whole_module_AST_after_removing_only_two_rows_exact8b": true,
+    "all_purchase_helper_four_tests_and_seven_added_workflow_cases_retained": true,
+    "no_assertion_golden_limit_or_guard_weakening": true,
+    "new_baseline_scripts_amasi_ai_scope_profile_py_entire_blob_mode_preserved": true,
+    "intent": {
+      "record": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "42fbe4bce3515437231712702e2c73a583d65d07"
+      },
+      "bytes": 1792040,
+      "SHA256": "f7eb15818b45f3506e753bb0e58cbc78c718f0f35213ada66bb4635ab7d0cf32",
+      "exact8b_bytes_and_mode": true
+    },
+    "empty_intent_delta_and_full_history_after8b": true
+  },
+  "bounded_shared_interface_inspection": {
+    "production_delta_paths": 53,
+    "actual_intersection_with_source20": [
+      "backend/tests/test_amasi_ai_scope_profile.py"
+    ],
+    "security82_to8b_existing_functions_changed_only": [
+      "protected_resource_metadata"
+    ],
+    "security_change": "Conditional separate purchase read/write scope discovery; other existing auth/sanitizer function AST unchanged between the two baseline commits. Entire8b security record preserved in A3.",
+    "gateway_change": "New purchase descriptor/dispatch/error/OAuth branches retained exactly8b; existing financial-decision names not shadowed by purchase names.",
+    "purchase_and_financial_tool_names_disjoint": true,
+    "new_purchase_scope_profile_exact_branch53_path_contract_preserved": true,
+    "qualification": "Not an independent acceptance/re-audit of already merged inventory writers or permission policy. No permission/configuration change by reviewer."
+  },
+  "fresh_author_local_checks_reviewed_as_original_XML": {
+    "groups": [
+      {
+        "group": "scope",
+        "raw_XML_SHA256": "29fb37c8c2db4db9ab850d4a3e233fd22ce83e9ee86651589f6cb9f6ac63f7aa",
+        "bytes": 18061,
+        "counts": {
+          "parents": 96,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "suite_tests": 96,
+        "modules": {
+          "test_amasi_ai_scope_profile": 96
+        },
+        "stage": "Executed on worktree matching staged tree34ec with HEAD8b; resulting immutable e460 tree is exact. Not literal e460 checkout execution or Linux CI."
+      },
+      {
+        "group": "core",
+        "raw_XML_SHA256": "7859292654e598efcb66872a7df182b5ecf789226644d981825189490b904d0d",
+        "bytes": 39211,
+        "counts": {
+          "parents": 232,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "suite_tests": 232,
+        "modules": {
+          "test_mezan_mcp_ai_executive": 45,
+          "test_mezan_mcp_ads_decision_marketing": 41,
+          "test_operational_order_charge_export": 71,
+          "test_mezan_ai_team_plans": 17,
+          "test_mezan_mcp_ai_team": 57,
+          "test_mezan_mcp_purchases": 1
+        },
+        "stage": "Executed on worktree matching staged tree34ec with HEAD8b; resulting immutable e460 tree is exact. Not literal e460 checkout execution or Linux CI."
+      },
+      {
+        "group": "providers",
+        "raw_XML_SHA256": "5265f43ac64042242e7d35558f0738cde822feeee7bc59fe247be1751e63f54f",
+        "bytes": 61106,
+        "counts": {
+          "parents": 351,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "suite_tests": 351,
+        "modules": {
+          "test_ads_auto_sync_scheduler_v2": 90,
+          "test_meta_management_readiness": 106,
+          "test_tiktok_campaign_management": 155
+        },
+        "stage": "Executed on worktree matching staged tree34ec with HEAD8b; resulting immutable e460 tree is exact. Not literal e460 checkout execution or Linux CI."
+      }
+    ],
+    "total_disjoint_parent_nodes": 679,
+    "passing_subtest_header_delta": 0,
+    "FES": [
+      0,
+      0,
+      0
+    ],
+    "scope_cases": 96,
+    "core_cases": 232,
+    "provider_cases": 351,
+    "Windows_python": "3.13.15",
+    "NumPy": "2.4.6",
+    "native_UUID_loopback_Mongo_where_original_fixtures_use_it": true,
+    "execution_binding": "Author executed the modified worktree whose immutable staged input tree was34ec while HEAD remained8b. The later committed A3 tree equals that exact tree. This is not literal e460-checkout execution.",
+    "Linux_or_fresh_GitHub_CI_claim": false,
+    "tests_repeated_by_independent_reviewer": false,
+    "historical_A2_CI_results_reused_as_A3_results": false
+  },
+  "prior_frozen_packets": {
+    "Source_A091_B5887_CI_native": "Historical reviewed inputs only, not current A3/candidate/runtime acceptance. None modified.",
+    "prior_native_review_commit": "bc18cd7f92e14326ae23cd10cd62ddc1c41b361a",
+    "root_full_packet_fetch_timeout": "Transport qualification preserved; not rewritten as byte corruption or a source failure."
+  },
+  "qualifications_and_remaining_gates": [
+    "This is source-composition review, not complete SourceCI/candidate/B or publication acceptance. New source-specific CI must finish on exacte460/base8b with actual checkout and fresh artifacts/coverage.",
+    "New frontend source includes Production8b inventory changes. Historical A091/B5887 generated assets, RG0586 and native/Host proofs cannot bind the new A3 release. A new canonical candidate/runtime identity must be derived and reviewed.",
+    "The previous B5887 native41 snapshots described J82 at their recorded time; they do not establish current8b runtime, lease state or deployment. A Git Production merge is not deployment proof.",
+    "No new B or intent is created here. Original A/B/loader/Git/mode/package/Host/actual Cloud/authorization/lease/prepare/prepublish/deployment/verify3 and live read acceptance remain separate required layers.",
+    "Typed raw observations, source/G metadata or invoice markers remain non-authorizing and do not prove all-account spend, lag, fees/COGS, physical stock or charge/job completeness. Missing native evidence remains unknown.",
+    "Reviewer used own independent D Git store with no alternates and data/AST reads only. No test/build/loader execution, source edits, Code/app/lease/merge/publish/provider/model/business operation."
+  ],
+  "source_input_composition_contract_satisfied": true,
+  "fresh_SourceCI_or_candidate_accepted": false,
+  "B_or_merge_or_publication_authorized": false
+}
