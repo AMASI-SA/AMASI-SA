@@ -1,0 +1,13 @@
+{
+  "commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+  "tree": "0bee6162c53f85af937707b33a11a9846a15db78",
+  "independent_remote_only_Git_no_alternates_or_publisher_cache": true,
+  "bytes": 24574753,
+  "sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+  "CRC_all_valid": true,
+  "members": 1158,
+  "all_listed_member_hashes_verified": 1157,
+  "manifest_sha256": "72f662c8ffe2b5eb603d2571ce31a55ffaafe4e1f0790e657dce59d9a7422e50",
+  "report_sha256": "97f02c6ad09181688e37d33256ecd1aeb5c37ef2d7b3da43d6318f9b59013411",
+  "transport_failures_retained": "remote-final-verify/ attempts01,02; no source/CI changed"
+}

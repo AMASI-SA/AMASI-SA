@@ -1,0 +1,141 @@
+[
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "init",
+      "--bare",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:01.133708+00:00",
+    "ended_utc": "2026-12-28T00:20:01.273404+00:00",
+    "stdout_bytes": 141,
+    "stdout_sha256": "cca4425ed663b2ebf595522b571f129e47a7bf222601e184a9527655cd116aed",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/AMASI-SA/AMASI-SA.git"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:01.274096+00:00",
+    "ended_utc": "2026-12-28T00:20:01.338817+00:00",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:01.339313+00:00",
+    "ended_utc": "2026-12-28T00:20:01.397678+00:00",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:01.398136+00:00",
+    "ended_utc": "2026-12-28T00:20:01.460750+00:00",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git",
+      "fetch",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:01.461587+00:00",
+    "ended_utc": "2026-12-28T00:20:17.290239+00:00",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "20ba60d52b583730b358922815174ae53e9ecde7a1f29e3d102c28e970974a2e"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git",
+      "rev-parse",
+      "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c^{tree}"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:17.291184+00:00",
+    "ended_utc": "2026-12-28T00:20:17.363044+00:00",
+    "stdout_bytes": 41,
+    "stdout_sha256": "5dc1c31a31bdef4c26655b85d7965f19cc97b3cc317e3b144a8e133830f4edf4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "gc.auto=0",
+      "--git-dir",
+      "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\remote-git-verifier\\verify.git",
+      "show",
+      "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c:docs/operations/AMASI-B-HOST-EVIDENCE-20261228/FINAL-RAW.zip"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T00:20:17.364134+00:00",
+    "ended_utc": "2026-12-28T00:21:52.942732+00:00",
+    "stdout_bytes": 24574753,
+    "stdout_sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

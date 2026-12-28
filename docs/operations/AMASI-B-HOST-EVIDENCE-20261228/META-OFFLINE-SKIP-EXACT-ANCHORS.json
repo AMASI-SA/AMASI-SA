@@ -1,0 +1,11 @@
+[
+  {
+    "job": 161380035367,
+    "run": 52187757521,
+    "name": "Backend security contracts",
+    "line": 1022,
+    "summary": "2026-12-27T23:31:48.2049137Z 57 passed, 104 skipped in 1.55s",
+    "raw_log": "payloads\\20261227T233632302760Z\\jobs\\161380035367.log",
+    "sha256": "fb9f3b86c6c67fbcc166b719227ef0fb4c805aef0d4752689686b35fc34b30c5"
+  }
+]

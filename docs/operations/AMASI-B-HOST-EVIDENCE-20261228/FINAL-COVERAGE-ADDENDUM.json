@@ -1,0 +1,54 @@
+{
+  "kind": "APPEND_ONLY_COVERAGE_INTERPRETATION_NO_NEW_COLLECTION_OR_EXECUTION",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "frozen_report_sha256": "97f02c6ad09181688e37d33256ecd1aeb5c37ef2d7b3da43d6318f9b59013411",
+  "frozen_manifest_sha256": "72f662c8ffe2b5eb603d2571ce31a55ffaafe4e1f0790e657dce59d9a7422e50",
+  "frozen_raw_sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+  "all_frozen_files_unchanged": true,
+  "clarification": "20original JUnit files have0F/E/S, but this is NOT zero skipped observations across every original CI context. Offline/limited-context Meta104 and Google30 in2contexts are retained. Meta104 subsequently passes native XML; Google30 is included in no-skip whole-module native167P context. Do not treat duplicate skipped observations as unique unexecuted cases.",
+  "skip_contexts": [
+    {
+      "cohort": "Google",
+      "job": 161380035258,
+      "run": 52187757502,
+      "raw_log": "payloads\\20261227T233632302760Z\\jobs\\161380035258.log",
+      "raw_log_sha256": "8c26d1d5f9c1fddfbc7864e05e6bc89746312c93053bb56e0f92b4e4008427d5",
+      "summary_lines": [
+        {
+          "line": 185,
+          "value": "2026-12-27T23:27:07.9435396Z 96 passed, 30 skipped, 1 warning in 2.66s"
+        }
+      ]
+    },
+    {
+      "cohort": "Google",
+      "job": 161380035271,
+      "run": 52187757513,
+      "raw_log": "payloads\\20261227T233632302760Z\\jobs\\161380035271.log",
+      "raw_log_sha256": "5fce69d3ed5800b44b6d900a6994905841dd0f9f668eb2692fad0ea8e9ca1ccd",
+      "summary_lines": [
+        {
+          "line": 3432,
+          "value": "2026-12-27T23:26:04.8313092Z 694 passed, 30 skipped, 5 warnings, 48 subtests passed in 20.91s"
+        }
+      ]
+    }
+  ],
+  "other_qualifications": "TikTok115 is inferred from source AST plus unfiltered full-module927P context with no skips, not standalone per-case XML. All remaining scope/cold/production/HTTP limits are unchanged.",
+  "Meta_offline_skip_exact_anchors": [
+    {
+      "job": 161380035367,
+      "run": 52187757521,
+      "name": "Backend security contracts",
+      "line": 1022,
+      "summary": "2026-12-27T23:31:48.2049137Z 57 passed, 104 skipped in 1.55s",
+      "raw_log": "payloads\\20261227T233632302760Z\\jobs\\161380035367.log",
+      "sha256": "fb9f3b86c6c67fbcc166b719227ef0fb4c805aef0d4752689686b35fc34b30c5"
+    }
+  ],
+  "quiet_skipped_observations": {
+    "Google_same30_in2contexts": 60,
+    "Meta_offline104": 104,
+    "not_a_unique_unexecuted_test_count": true
+  }
+}

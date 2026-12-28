@@ -1,6 +1,6 @@
 {
   "task": "AMASI-B-HOST-EVIDENCE-20261228",
-  "phase": "FINAL_ORIGINAL_B_CI_CUSTODY_QUALIFIED_PASS_NOT_DEPLOYMENT_ACCEPTANCE",
+  "phase": "COLLECTION_COMPLETE_REMOTE_VERIFIED_APPEND_ONLY_COVERAGE_QUALIFICATION",
   "root": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard",
   "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
   "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
@@ -17,7 +17,7 @@
   "source_intent_lease_production_changed": false,
   "evidence_branch": "codex/amasi-b-host-ci-evidence-20261228",
   "canonical_ledger": "Issue2563 continuity fallback",
-  "next_safe": "Finish collector/static review and checkpoint preparation, then wait for root's exact B/PR; collect original CI immediately after binding, without rerun/build/live operations.",
+  "next_safe": "Root uses independent source/CI/candidate/native reviews and separate owner release authorization. No further collector code/test/build work required.",
   "B_tree": "6a14caaa447d7b1669381f73a323394612399129",
   "git_binding": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\git-binding\\20261227T232728227763Z\\BINDING.json",
   "git_source_records": 7679,
@@ -44,5 +44,15 @@
   "original_attempt_log_ZIPs": 21,
   "all_B_payloads_captured": true,
   "independent_global_review": "PENDING_ROOT_SHARED_MEMORY",
-  "publication_authorization": false
+  "publication_authorization": false,
+  "frozen_commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+  "frozen_report_sha256": "97f02c6ad09181688e37d33256ecd1aeb5c37ef2d7b3da43d6318f9b59013411",
+  "frozen_manifest_sha256": "72f662c8ffe2b5eb603d2571ce31a55ffaafe4e1f0790e657dce59d9a7422e50",
+  "frozen_RAW_sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+  "current_authoritative_addendum": "FINAL-COVERAGE-ADDENDUM.json",
+  "current_custody_receipt": "POST-FREEZE-CUSTODY.json",
+  "native_rehearsal": "Separate Root-owned actual build reported in progress; not this packet or collector acceptance",
+  "source_B_and_production_unchanged_by_collector": true,
+  "captured_STATUS_in_frozen4ec_RAW_not_rewritten": true,
+  "latest_repository_STATUS_updates_metadata_only": true
 }

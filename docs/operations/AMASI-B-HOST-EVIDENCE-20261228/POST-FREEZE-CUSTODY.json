@@ -1,0 +1,70 @@
+{
+  "kind": "POST_FREEZE_CUSTODY_AND_TRANSPORT_QUALIFICATION",
+  "frozen_commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+  "frozen_tree": "0bee6162c53f85af937707b33a11a9846a15db78",
+  "all_frozen_report_manifest_RAW_unchanged": true,
+  "full_remote_Git_readback": {
+    "commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+    "tree": "0bee6162c53f85af937707b33a11a9846a15db78",
+    "independent_remote_only_Git_no_alternates_or_publisher_cache": true,
+    "bytes": 24574753,
+    "sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+    "CRC_all_valid": true,
+    "members": 1158,
+    "all_listed_member_hashes_verified": 1157,
+    "manifest_sha256": "72f662c8ffe2b5eb603d2571ce31a55ffaafe4e1f0790e657dce59d9a7422e50",
+    "report_sha256": "97f02c6ad09181688e37d33256ecd1aeb5c37ef2d7b3da43d6318f9b59013411",
+    "transport_failures_retained": "remote-final-verify/ attempts01,02; no source/CI changed"
+  },
+  "Root_independent_confirmation": {
+    "manifest_rows_verified": 1157,
+    "outer_ZIP_members": 1158,
+    "valid_nested_ZIP_CRCs": 43,
+    "negative_zip_named_file": {
+      "path": "remote-verify/HOST-01-RAW.zip",
+      "bytes": 18,
+      "sha256": "4c0d2dd90b5233b31c708dbf4fb82091b353124893f16bdaf588ae8dfa291584",
+      "role": "Retained negative transport output, NEVER accepted as ZIP; original exit1/exactfalse and positive successor exit0/exacttrue receipts distinguish it"
+    },
+    "shared_memory_review_packets_commit_reported_by_root": "dc3eaaa8fc9cc71a180de49f17873a128cc13fe0",
+    "claims_attribution": "Root independently verified these facts and reported them to collector; no additional collection requested"
+  },
+  "failed_Contents_downloads_retained": [
+    {
+      "original_get_exit": "unverified from interrupted assertion path; stderr retained",
+      "raw_file_bytes": 13838033,
+      "raw_sha256": "3b4a93b16fb211b67b6da511ba126cef11453b03bffdd00fb6ed59f17db6e208",
+      "stderr_excerpt": "stream error: stream ID 1; CANCEL; received from peer\n",
+      "expected_sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+      "exact_commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+      "first_failure_preserved": true
+    },
+    {
+      "commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+      "tree": "0bee6162c53f85af937707b33a11a9846a15db78",
+      "parent": "3bcf429ae8d005a51e494ba9fa11d8c4bed2b4f0",
+      "argv": [
+        "C:\\Program Files\\GitHub CLI\\gh.exe",
+        "api",
+        "--method",
+        "GET",
+        "--allow-escape-sequences",
+        "-H",
+        "Accept: application/vnd.github.raw",
+        "repos/AMASI-SA/AMASI-SA/contents/docs/operations/AMASI-B-HOST-EVIDENCE-20261228/FINAL-RAW.zip?ref=4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c"
+      ],
+      "exit": 1,
+      "started_utc": "2026-12-28T00:16:20.953805+00:00",
+      "ended_utc": "2026-12-28T00:17:45.135369+00:00",
+      "HTTPS_transport": "HTTP1.1 GODEBUG=http2client=0 for this reader only; TLS/auth unchanged",
+      "first_partial_HTTP2_cancel_preserved": "ATTEMPT-01-FAILED.json",
+      "bytes": 15164154,
+      "sha256": "22e5737e6cd61b790c2b26f977c235a40b457d8d5ac40d8289a9a05535184dd0",
+      "exact_expected": false
+    }
+  ],
+  "partial_downloads_never_accepted_as_original": true,
+  "transport_resolution": "New independent Git verifier fetched exact remote commit without alternates/publisher cache, read full24574753bytes, exactSHA8fce4\u2026,1158CRC and1157member hashes. No further Contents retries.",
+  "coverage_addendum_sha256": "7ce65bad6da2ca66d0047b39aa80f8d4611e0f50a34e3318a79524b354699cf8",
+  "no_source_CI_or_runtime_change": true
+}
