@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "While manual browser takeover is pending, make no CUA calls or browser completion. Continue isolated R4 source implementation and conservative budget-evidence producer contract work. After explicit owner handback, inspect fresh Code/terminal state and original /app status, reconcile Main with fresh origin, preserve unrelated files, then execute the reviewed immutable isolated inputs once. BCI/Host/operator-input reviews and remote custody are closed; native and publication remain unexecuted and unapproved for B095.",
+  "next_safe_action": "Continue actualHEAD7893 integrated local verification, test-union review and immutable mechanical evidence closure. B095 remains frozen as fallback. While user manual browser takeover remains pending, make no CUA calls and emit no browser completion. After explicit Code handback, inspect original guard/actual Main/fresh origin before any rehearsal; no new publication or activation authorization exists.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -3812,9 +3812,9 @@
       "actual_readiness_document": "B3-465B-PRODUCTION-RELEASE/R4-LIVE-READINESS-QUALIFICATION.json"
     },
     "current_parallel_source_work": [
-      "R4 local288 source frozen and raw custody closed; independent producer/consumer review before CI/integration",
-      "Snap captured catalogue generation local48GREEN; existing summary.identity consumer compatibility check before freeze",
-      "One-file native charge fixture cleanup for original manual aclose path; separate source and owned local tests"
+      "Mechanical unified source composition of exact A4/R4/Snap/fixture inputs on fresh Main; integrated original tests before current CI",
+      "Independent immutable Snap295 source/artifact review; R4 and single-file cleanup reviews closed qualified",
+      "Source/custody handoffs only; B095 preserved and native Code execution still pending owner handback"
     ],
     "R3_combined": {
       "draft": 2612,
@@ -4186,15 +4186,15 @@
   },
   "active_agents_observed": {
     "count_including_lead": 4,
-    "lead": "source and release coordination, operator custody fixes, canonical status",
-    "r11_port_after_guard": "budget-evidence source contract after closing original BCI custody",
-    "shared_memory": "R4 owner/release-bound heartbeat source implementation; CI/Host independent reviews closed",
-    "metadata_capture_ff": "R4 independent producer/context review and RED evidence; operator input review closed",
+    "lead": "Source scope, fixture/static review, release coordination and canonical progress",
+    "shared_memory": "Unified source composition and current-HEAD native local regression union",
+    "r11_port_after_guard": "Independent Git composition/entrypoint/intent preservation review and custody closure",
+    "metadata_capture_ff": "Independent test-union/case-identity coverage review after closing Snap/R4 source reviews",
     "observation_only_not_background_liveness_guarantee": true
   },
   "R4_worker_liveness_source_work": {
     "contract": "R4-WORKER-LIVENESS-SOURCE-CONTRACT.json",
-    "state": "LOCAL_FINAL_288_PASS_CUSTODY_CLOSED_INDEPENDENT_REVIEW_PENDING",
+    "state": "LOCAL288_AND_QUALIFIED_INDEPENDENT_REVIEWS_CLOSED_INTEGRATION_INPUT_ONLY",
     "producer": "backend/background_worker_runner.py:heartbeat",
     "current_consumer_unknown_is_truthful": true,
     "implementation_started": true,
@@ -4235,7 +4235,7 @@
     "source_RED_independent_review": "955bdb3bf0a7e5d4cda191b0420d2d7c14fcfd15",
     "source_RED_independent_report_sha256": "110edb4d2f9237a2e898c38310e71a23cdfb6347477f939d2e2d57dc889df307",
     "source_RED_independent_manifest_sha256": "1a808da37b675afdda3402bd81adfd9529d29a6adb0f74133a09b26cef258d02",
-    "GREEN_and_implementation_acceptance": "LOCAL_FINAL_GREEN_PASSED_INDEPENDENT_REVIEW_PENDING",
+    "GREEN_and_implementation_acceptance": "QUALIFIED_LOCAL_SOURCE_INPUT_PASS_NOT_CURRENT_CI_LINUX_OR_DEPLOYMENT",
     "original_CI_test_registration_root_checked": [
       "amasi-ai-management.yml:98 executive",
       "amasi-ai-management.yml:117 runtime",
@@ -4297,7 +4297,11 @@
       "original_audit_rewritten_or_suite_rerun": false,
       "all_clean_original_audit_claim": false
     },
-    "publication_activation_or_CI": "NOT_RUN"
+    "publication_activation_or_CI": "NOT_RUN",
+    "producer_independent_review": "f7dc6745d30715479797548f7cf5881d088d08a9",
+    "producer_independent_REPORT_sha256": "824671ac98c0ded089eaa509c0821c2343ea115836709b9c747d6b5cf3786baa",
+    "producer_independent_MANIFEST_sha256": "5b781ca99ed01ee634af65ad5b7f8d7b2401f59fdcc85dd3d8ca8fcc0143303e",
+    "source_handoff_commit": "1afb8786f476217f560c15ae6833798e511cdbd1"
   },
   "R11_current_provider_continuity": {
     "evidence_commit": "26127db729affdf06fe68e161b3e59ae1a245b99",
@@ -4395,7 +4399,7 @@
     "reporting_lag_buffer_native": null,
     "BudgetCollection_evidence": null,
     "authority_eligible": false,
-    "source_head_frozen": "NOT_YET",
+    "source_head_frozen": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
     "live_provider_DB_production_Code_calls": 0,
     "B095_changed": false,
     "publication_or_activation_authorized": false,
@@ -4427,10 +4431,36 @@
       "dotenv_external_socket_DNS_observed": 0,
       "evidence_WIP_RED_checkpoint": "c96c7d6488f77c3f11da142009e10f43efce9481",
       "source_freeze_or_CI_acceptance": false
-    }
+    },
+    "source_tree": "57690836de125a065bcc80ac62db4d90e193ebc2",
+    "local_final": {
+      "passed": 111,
+      "module_cases": 52,
+      "adjacent_cases": 59,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "literal_clean_HEAD": true,
+      "module_original_cases": 10,
+      "module_new_cases": 42,
+      "test_identity_qualification": "JUnit classname empty for module52; original COLLECTED physical paths bind the cases. Author and independent reviewer preserve that qualification."
+    },
+    "independent_source_review": "IN_PROGRESS",
+    "component_PR_CI": "HELD_FOR_UNIFIED_SOURCE",
+    "source_archive": {
+      "bytes": 3536289,
+      "members": 334,
+      "rows": 333,
+      "sha256": "90a8116ec2789d80c2edf2f4d6ead005b7470a382fdcddc573d01d020b1c33f9"
+    },
+    "first_failure_history_retained": [
+      "Feature RED22 failures",
+      "WIP escape/DEL127 guard failures",
+      "Original helper-import environmental failures"
+    ]
   },
   "charge_fixture_cleanup_source_work": {
-    "state": "CONFIRMED_MANUAL_GENERATOR_CLEANUP_FIX_ASSIGNED_SEPARATE_SOURCE",
+    "state": "SOURCE_6ED_QUALIFIED_ROOT_REVIEW_PASS_INTEGRATION_INPUT_ONLY",
     "source_writer": "shared_memory",
     "intended_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-charge-fixture-cleanup-20261228/AMASI-SA",
     "intended_branch": "codex/amasi-charge-fixture-cleanup-20261228",
@@ -4441,6 +4471,73 @@
     "existing_original_caller": "test_public_mcp_uses_automatic_selected_charges_for_28mib_source_and_fences_generation, two generation_race cases",
     "verification": "Original manual reuse closure/owned Mongo namespace absence and both original caller cases; no new mirror tests or full288 rerun.",
     "production_changes_or_source_R4_edits": false,
-    "source_head_frozen": "NOT_YET"
+    "source_head_frozen": "NOT_YET",
+    "source_pin": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+    "source_tree": "968b7d7641685e1bd8ef280456d9ae6ce85d6656",
+    "evidence_commit": "1e5951ec91229d411eb5d538acad79099996fb8e",
+    "handoff_commit": "b869d34bec80921505d43a155fe6f33fd4672747",
+    "root_review": "CHARGE-FIXTURE-6ED-ROOT-REVIEW.json",
+    "independent_AST_unwrap_module_equal": true,
+    "unique_cases": 2,
+    "observations": 3,
+    "first_observer_exit1_retained": true,
+    "later_original_False_case_auto_drop_empty": true,
+    "Root_native_rerun": false
+  },
+  "next_unified_source_preparation": {
+    "state": "WIP7893_COMPOSED_MECHANICAL_REVIEW_LOCAL_PASS_INTEGRATED_TESTS_RUNNING",
+    "source_writer": "shared_memory",
+    "branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
+    "worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r2-r3-r4-catalog-source-20261228/AMASI-SA",
+    "components": {
+      "A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "R4": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+      "Snap": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+      "fixture": "6ed0afd2d98ade632f7369476dad306cc20ffea8"
+    },
+    "fresh_GitHub_production_base_required": true,
+    "expected_disjoint_path_counts": [
+      5,
+      7,
+      2,
+      1
+    ],
+    "component_passes_not_transferred_as_unified_acceptance": true,
+    "B095_fallback_preserved": true,
+    "Code_app_commands_or_publication": 0,
+    "worker_ad_flags_or_owner_authority_changed": false,
+    "rehearsal_helper_reuse_review": {
+      "original_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+      "REVIEWED_ENTRYPOINTS_bytes": 5345,
+      "REVIEWED_ENTRYPOINTS_sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb",
+      "unique_entrypoints": 14,
+      "component_path_intersection_expected": "NONE",
+      "actual_combined_source_entrypoint_comparison": "REQUIRED_BEFORE_NATIVE_INPUTS",
+      "generic_helper_code_change_planned": false,
+      "new_exact_source_B_RG_candidate_pins_required": true,
+      "existing_B095_inputs238_not_rewritten": true
+    },
+    "source_WIP": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "source_WIP_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "actual_disjoint_path_counts": [
+      5,
+      7,
+      2,
+      1
+    ],
+    "modify_only_paths": 15,
+    "outside_records_preserved": 7678,
+    "input_blob_mode_type_bytes_equal": true,
+    "intent_and_history_preserved": true,
+    "helper08_roles": 17,
+    "helper08_unique_entrypoints": 14,
+    "helper08_all_entries_exact_D": true,
+    "source_worktree_attached_and_clean": true,
+    "independent_mechanical_review": "LOCAL_PASS_REPORT_CLOSING",
+    "independent_test_union_review": "IN_PROGRESS",
+    "current_HEAD_integrated_results": "PENDING",
+    "new_candidate_B_or_PR_or_CI": "NOT_CREATED",
+    "native_Code_publication_or_flags": false
   }
 }

@@ -1,0 +1,28 @@
+{
+  "state": "QUALIFIED_SINGLE_FILE_FIXTURE_REVIEW_PASS_NOT_DEPLOYMENT",
+  "source_pin": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "source_tree": "968b7d7641685e1bd8ef280456d9ae6ce85d6656",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "only_path": "backend/tests/test_operational_order_charge_export.py",
+  "source_bytes": 50084,
+  "source_sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9",
+  "independent_AST_check": "Entire module including setup/assertions/callers/decorators is identical after unwrapping the one added try/finally around yield and the same original drop/client.close statements.",
+  "scope": "Manual generator.aclose now executes the original cleanup; no product runtime change or broad claim about normal pytest teardown.",
+  "evidence_commit": "1e5951ec91229d411eb5d538acad79099996fb8e",
+  "handoff_commit": "b869d34bec80921505d43a155fe6f33fd4672747",
+  "GitHub_fetched_REPORT_blob": "62f8ef39c40e8ed7a8454083903486017ef9d7ad",
+  "GitHub_fetched_HANDOFF_blob": "b393b1120fdfc43a08744fc50e75362be4c926b4",
+  "source_original_cases_passed": 2,
+  "source_unique_cases": 2,
+  "execution_observations": 3,
+  "evidence_qualification": [
+    "First command has2P/0FES XML but outer observer exit1 and no saved command-listener cleanup audit. Retain that failure.",
+    "Later one original False case has1P/exit0 and proves automatic drop of its exact owned UUID and empty state without harness cleanup.",
+    "Initial inline preparation SyntaxError is retained as setup failure, not product testcase failure.",
+    "Windows/Python3.13.15/owned local replica evidence; no LinuxCI or production claim."
+  ],
+  "reviewer_native_or_provider_calls": 0,
+  "material_runtime_finding": false,
+  "suitable_as_future_integrated_test_input": true,
+  "PR_merge_publish_or_activation_authorized": false
+}
