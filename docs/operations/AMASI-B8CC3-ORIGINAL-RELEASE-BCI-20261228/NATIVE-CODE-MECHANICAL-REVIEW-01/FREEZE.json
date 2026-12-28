@@ -1,0 +1,12 @@
+{
+  "state": "SANITIZED_CURRENT_NATIVE_REVIEW_SEALED_D_PENDING_PUBLIC_READBACK",
+  "REPORT_SHA256": "4e955f879b4bbe65f8ba928865325d4d46dd6186b51b094d535f341e44493fd9",
+  "MANIFEST_SHA256": "0e42e55bc242deabb5246de51b64a9b2ff614ec91ec06669d90c238c66b86b21",
+  "RAW_archive": "REVIEW-RAW-01.zip",
+  "RAW_bytes": 252591,
+  "RAW_SHA256": "bdc7f0910769dd8a98af95f44c746e38e03d7011dff91d457c2ee74c1394a64f",
+  "members": 16,
+  "hash_rows": 15,
+  "target_native_or_original_GETs_repeated": 0,
+  "original_root_input_RAW_republished": false
+}

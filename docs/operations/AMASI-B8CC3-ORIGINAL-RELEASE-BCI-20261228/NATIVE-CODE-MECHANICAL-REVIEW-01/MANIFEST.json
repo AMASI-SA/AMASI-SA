@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "path": "HOST-REFERENCES.json",
+      "bytes": 3710,
+      "sha256": "140e34e1260300c9af553cbd5016ede264a68d4e599c078816284de4c3f28c5f"
+    },
+    {
+      "path": "PLAN-02.json",
+      "bytes": 1249,
+      "sha256": "6bdf44c8f470f0378baf86106edf0bdd2f1016b32d8fd020059aac2c077615e5"
+    },
+    {
+      "path": "PREPARATION-LOOKUP-REFUSAL-01.json",
+      "bytes": 488,
+      "sha256": "bb17a11341d3cd028a59ec77171cb80a5495e026c86c7cd977722fb7a6d5b9dd"
+    },
+    {
+      "path": "READER02-EXECUTION/REPORT.json",
+      "bytes": 1083,
+      "sha256": "c7dff86fb178ffa63cb22b779894a4ac6bca066ac9139b74a2f4a4141b8294f0"
+    },
+    {
+      "path": "READER02-EXECUTION/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "READER02-EXECUTION/stdout",
+      "bytes": 413,
+      "sha256": "18acbcafe35f6f1d2730993ea929603dfabfb5f568e4fb9839da38da09653c2c"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 3685,
+      "sha256": "4e955f879b4bbe65f8ba928865325d4d46dd6186b51b094d535f341e44493fd9"
+    },
+    {
+      "path": "RISK.json",
+      "bytes": 1957,
+      "sha256": "15455ff3049774cb757a07868a24f05dea4184b0c164b0cea4e4b373a3fcff9c"
+    },
+    {
+      "path": "derived/NATIVE-BACKEND-PACKAGE-RECORDS.json",
+      "bytes": 284984,
+      "sha256": "79605144ec87f67b6a2c09cd6531b6766bba2f309c68b4c1a7c47b6048415904"
+    },
+    {
+      "path": "derived/NATIVE-FRONTEND-PACKAGE-RECORDS.json",
+      "bytes": 317741,
+      "sha256": "dd4944b815cd199bd227318fc596be32860dd42ac39909cfe4f7d4d8f7f18507"
+    },
+    {
+      "path": "derived/NATIVE-TAR-RECORDS.json",
+      "bytes": 85694,
+      "sha256": "8e7e3be170acac10b2f8415977304b95b09ff9a5bf36ffae5741ab71a38f7bb7"
+    },
+    {
+      "path": "derived/REPORT.json",
+      "bytes": 2058,
+      "sha256": "a5c68ee2b8ba134b96489a10b225f2cdd47464f8d78ab950e4fee1f01bf9d845"
+    },
+    {
+      "path": "derived/SANITIZED-COMMAND-TRACE.json",
+      "bytes": 247466,
+      "sha256": "e27e982ee7ec2bf210d1b211e7767d53bcbcf41d1a4727966eeb4118e7d97367"
+    },
+    {
+      "path": "derived/TRACE-CROSSCHECK.json",
+      "bytes": 3464,
+      "sha256": "9566119282ae8d46332f940d70dc9a747c7c3913f666d8d99e3f03a30240b11d"
+    },
+    {
+      "path": "reader02.py",
+      "bytes": 13243,
+      "sha256": "cd485ae6df96693b58a11bd72acd4042ab04ea3577627667df618560e018b097"
+    }
+  ],
+  "scope": "Sanitized mechanical review only; input full raw archive retained under Root D custody."
+}
