@@ -1,0 +1,52 @@
+{
+  "state": "OWNER_APPROVED_NORMAL_MERGE_COMPLETED_APP_AND_PUBLICATION_NOT_STARTED",
+  "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+  "owner_approval": {
+    "state": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_VERIFICATION",
+    "recorded_utc": "2026-12-28T19:35:37.072791+00:00",
+    "questionItemId": "[request_user_input_async,call_b46a367562f144e89c8f8048e621e9f5,0]",
+    "owner_answer": "أوافق على الدمج والنشر والتحقق",
+    "PR": 2625,
+    "A": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "frozen_owner_handoff_commit": "7cb51eae5048468d9e165af779ca83900ce50e06",
+    "activation_or_business_write_authorization": false,
+    "original_Code_preflight": {
+      "utc": "2026-12-28T19:34:42.940768+00:00",
+      "root": "/tmp/amasi-b8cc-approved-preflight-1zzktpxc",
+      "original_status_exit": 0,
+      "active": false,
+      "HEAD_and_fresh_origin": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_clean": true,
+      "no_app_source_env_or_lease_mutation": true
+    },
+    "next_safe_action": "Normal expected-head merge after fresh PR/base read, verify exact merge tree/parents and CI; only then fresh original guard and /app FF/build per protocol. No publish until prepare and immediate prepublish succeed."
+  },
+  "normal_merge": {
+    "PR": 2625,
+    "method": "merge",
+    "expected_head_sha": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+    "ordered_parents": [
+      "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+    ],
+    "GitHub_merge_success": true,
+    "fresh_API_tree_exact_approved_B": true,
+    "fresh_API_production_ref_exact_M": true,
+    "fresh_API_PR_merged_and_merge_commit_exact_M": true
+  },
+  "M_original_CI": "Read-only collection in progress, not B execution transferred",
+  "current_app": "Last fresh original premerge status inactive/HEAD EC/freshorigin EC/clean; /app not yet updated",
+  "release_lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_M",
+  "live_deployed_version": "NOT_NEWLY_OBSERVED",
+  "production_changed": {
+    "GitHub_production_branch": true,
+    "evidence": "Owner authorized normal merge API and fresh M tree/parents/production ref/PR readback",
+    "live_application_by_this_M_task": false
+  },
+  "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3."
+}

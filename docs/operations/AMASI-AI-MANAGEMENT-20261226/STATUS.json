@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2607_COMPLETED_B8CC3_NATIVE_CLOSED_AWAITING_EXACT_OWNER_APPROVAL_H09_OBSERVER_REPAIR_PREPARATION",
+  "status": "PR2625_OWNER_APPROVED_MERGED_M984905_M_CI_PENDING_APP_UNCHANGED_H09_REPAIR_PREP_ONLY",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
+  "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "B8CC3_ACTUAL_CODE_PACKAGE_AND_PEERS_CLOSED_H09_ACTUAL01_FAILURE_PRESERVED",
+  "current_checkpoint": "OWNER_APPROVED_M984905_TREE_EXACT_B_APP_AND_PUBLISH_NOT_STARTED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T19:26:06.736186+00:00",
+  "last_updated_utc": "2026-12-28T19:37:47.448315+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Current A23/B8cc3 sourceCI, exact BCI, both current Hosts and actual Code build/package reviews closed. Exact owner merge/publication approval not granted; native HTTP NOT_RUN and deployed version not newly accepted. Separate H09 actual01 failed N01 observer with20 NOT_RUN, no Source RED; narrow successor preparation only.",
+    "Owner explicitly approved exact A23/B8cc3; PR2625 normally merged as M984905 with exactB tree and EC+B parents. Original M CI collection pending; /app remains EC, no current lease/publish/verify. Native HTTP NOT_RUN, live deployed version not newly accepted. Separate H09 observer repair preparation only.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "5da9105f246edb8aec62054136a34a4213c62419",
-  "checkpoint_recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+  "checkpoint_parent_sha": "7cb51eae5048468d9e165af779ca83900ce50e06",
+  "checkpoint_recorded_utc": "2026-12-28T19:37:47.448315+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -4518,8 +4518,8 @@
     "Root_native_rerun": false
   },
   "next_unified_source_preparation": {
-    "state": "SOURCE_A23_B8CC3_CURRENT_CI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
-    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+    "state": "SOURCE_A23_OWNER_APPROVED_RELEASE_B_MERGED_NORMALLY_M984905_APP_NOT_UPDATED",
+    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
     "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
     "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -4581,10 +4581,10 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
+    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
-    "new_owner_publication_authorization": false,
+    "new_owner_publication_authorization": true,
     "current_App_guard_and_deployed_version": "Original statusactivefalse/MainEC/clean/env observed read-only; deployed runtime not newly observed",
     "browser_user_takeover": "RETURNED_CODE_CONNECTED",
     "production_changed_by_this_task": false,
@@ -4682,7 +4682,8 @@
       "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
       "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
       "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
-      "owner_publication_authorization": "NOT_GRANTED_FOR_EXACT_A23_B8CC3"
+      "owner_publication_authorization": "OWNER_APPROVED_EXACT_A23_B8CC3_M_NORMAL_MERGE",
+      "M_original_CI": "PENDING_OWN_COLLECTION"
     },
     "actual_native_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
@@ -4707,11 +4708,28 @@
       "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
       "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
       "production_or_owner_acceptance": false
+    },
+    "source_A_in_production_ancestry_via_merged_B": true,
+    "source_PR2623_remains_separate_draft": true,
+    "normal_merge": {
+      "PR": 2625,
+      "method": "merge",
+      "expected_head_sha": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "ordered_parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+      ],
+      "GitHub_merge_success": true,
+      "fresh_API_tree_exact_approved_B": true,
+      "fresh_API_production_ref_exact_M": true,
+      "fresh_API_PR_merged_and_merge_commit_exact_M": true
     }
   },
   "unified_frozen_release_B": {
-    "state": "CURRENT_B8CC3_SOURCE_CI_BCI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
-    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+    "state": "CURRENT_B8CC3_OWNER_APPROVED_NORMALLY_MERGED_M984905_CI_PENDING_APP_UNCHANGED",
+    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
     "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
     "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -4729,8 +4747,8 @@
     "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
     "PR_B": 2625,
     "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2625",
-    "PR_B_draft": true,
-    "unmerged": true,
+    "PR_B_draft": false,
+    "unmerged": false,
     "branch": "codex/amasi-after-stock-receipts-release-20261228",
     "source_CI_original_metadata": "a6a7aae02a696090d7d1263aef81ef209e7383fc",
     "source_CI_original_FULL_RAW": "9f469bbb68507b899851f0c32d22b0237348a2e1",
@@ -4782,12 +4800,12 @@
     },
     "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
     "actual_Code_rehearsal": "PASS_ONCE_CURRENT_PACKAGE_MAPS_AND_BOTH_PEERS_CLOSED_QUALIFIED",
-    "current_App_guard_state": "44 bounded original native observations inactive/MainEC/clean; temporal, not a lease or future-state proof. A fresh original status is mandatory before later shared /app actions.",
+    "current_App_guard_state": "Original premerge status19:34:42UTC activefalse/MainEC/clean/freshoriginEC; temporal. Fresh status mandatory before app FF. No current M lease or publish yet.",
     "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
     "new_lease_publish_activation_business_write": false,
-    "owner_publication_authorization": "NOT_GRANTED_FOR_THIS_EXACT_PAIR",
+    "owner_publication_authorization": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_ORIGINAL_VERIFICATION_EXACT_A23_B8CC3",
     "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-    "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
+    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
     "current_Host_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
       "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -4964,7 +4982,24 @@
       "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
       "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
       "production_or_owner_acceptance": false
-    }
+    },
+    "owner_approval_and_merge": "DEPLOYMENT-M984905/OWNER-APPROVAL-AND-MERGE-01.json",
+    "normal_merge": {
+      "PR": 2625,
+      "method": "merge",
+      "expected_head_sha": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "ordered_parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+      ],
+      "GitHub_merge_success": true,
+      "fresh_API_tree_exact_approved_B": true,
+      "fresh_API_production_ref_exact_M": true,
+      "fresh_API_PR_merged_and_merge_commit_exact_M": true
+    },
+    "current_M_original_CI": "IN_PROGRESS_READ_ONLY_COLLECTION; no B execution transferred"
   },
   "R2_provenance_next_source_work": {
     "state": "FIX_INCLUDED_IN_FROZEN_A6_B_A9C_NOT_PUBLISHED",
@@ -6216,8 +6251,8 @@
     "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
   },
   "next_source_A23": {
-    "state": "SOURCE_A23_B8CC3_CURRENT_CI_HOST_AND_ACTUAL_CODE_REVIEWS_CLOSED_AWAITING_EXACT_OWNER_AUTHORIZATION",
-    "recorded_utc": "2026-12-28T19:26:06.736186+00:00",
+    "state": "SOURCE_A23_OWNER_APPROVED_RELEASE_B_MERGED_NORMALLY_M984905_APP_NOT_UPDATED",
+    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
     "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
     "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
     "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -6279,10 +6314,10 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Concrete current A23/B8cc3 handoff is ready for separately authorized normal merge/publication; no owner approval for this pair yet. Recheck fresh original guard and production source before later /app actions. Actual current Code build/package and both independent reviews are closed; native HTTP NOT_RUN, no deployment/live acceptance. Independently prepare H09 observer successor without native execution until newly pinned reviews and Root decision.",
+    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
-    "new_owner_publication_authorization": false,
+    "new_owner_publication_authorization": true,
     "current_App_guard_and_deployed_version": "Original statusactivefalse/MainEC/clean/env observed read-only; deployed runtime not newly observed",
     "browser_user_takeover": "RETURNED_CODE_CONNECTED",
     "production_changed_by_this_task": false,
@@ -6380,7 +6415,8 @@
       "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
       "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
       "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
-      "owner_publication_authorization": "NOT_GRANTED_FOR_EXACT_A23_B8CC3"
+      "owner_publication_authorization": "OWNER_APPROVED_EXACT_A23_B8CC3_M_NORMAL_MERGE",
+      "M_original_CI": "PENDING_OWN_COLLECTION"
     },
     "actual_native_acceptance": {
       "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
@@ -6405,6 +6441,23 @@
       "non_helper_author_closure": "3a7dcfd79cccd12c3c1777f2b15135bad6398446",
       "native_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
       "production_or_owner_acceptance": false
+    },
+    "source_A_in_production_ancestry_via_merged_B": true,
+    "source_PR2623_remains_separate_draft": true,
+    "normal_merge": {
+      "PR": 2625,
+      "method": "merge",
+      "expected_head_sha": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "ordered_parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+      ],
+      "GitHub_merge_success": true,
+      "fresh_API_tree_exact_approved_B": true,
+      "fresh_API_production_ref_exact_M": true,
+      "fresh_API_PR_merged_and_merge_commit_exact_M": true
     }
   },
   "previous_unified_frozen_release_B_A6_on_D": {
@@ -6659,5 +6712,57 @@
       "production_changed_by_this_task": false
     }
   },
-  "current_release_owner_review_document": "A23-B8CC3-RELEASE-PREPARATION/OWNER-HANDOFF.ar.md"
+  "current_release_owner_review_document": "A23-B8CC3-RELEASE-PREPARATION/OWNER-HANDOFF.ar.md",
+  "current_release_owner_approval_and_merge": {
+    "state": "OWNER_APPROVED_NORMAL_MERGE_COMPLETED_APP_AND_PUBLICATION_NOT_STARTED",
+    "recorded_utc": "2026-12-28T19:37:47.448315+00:00",
+    "owner_approval": {
+      "state": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_VERIFICATION",
+      "recorded_utc": "2026-12-28T19:35:37.072791+00:00",
+      "questionItemId": "[request_user_input_async,call_b46a367562f144e89c8f8048e621e9f5,0]",
+      "owner_answer": "أوافق على الدمج والنشر والتحقق",
+      "PR": 2625,
+      "A": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+      "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "frozen_owner_handoff_commit": "7cb51eae5048468d9e165af779ca83900ce50e06",
+      "activation_or_business_write_authorization": false,
+      "original_Code_preflight": {
+        "utc": "2026-12-28T19:34:42.940768+00:00",
+        "root": "/tmp/amasi-b8cc-approved-preflight-1zzktpxc",
+        "original_status_exit": 0,
+        "active": false,
+        "HEAD_and_fresh_origin": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "branch": "hotfix/prod-snap-meta-final",
+        "tracked_clean": true,
+        "no_app_source_env_or_lease_mutation": true
+      },
+      "next_safe_action": "Normal expected-head merge after fresh PR/base read, verify exact merge tree/parents and CI; only then fresh original guard and /app FF/build per protocol. No publish until prepare and immediate prepublish succeed."
+    },
+    "normal_merge": {
+      "PR": 2625,
+      "method": "merge",
+      "expected_head_sha": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+      "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "ordered_parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+      ],
+      "GitHub_merge_success": true,
+      "fresh_API_tree_exact_approved_B": true,
+      "fresh_API_production_ref_exact_M": true,
+      "fresh_API_PR_merged_and_merge_commit_exact_M": true
+    },
+    "M_original_CI": "Read-only collection in progress, not B execution transferred",
+    "current_app": "Last fresh original premerge status inactive/HEAD EC/freshorigin EC/clean; /app not yet updated",
+    "release_lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_M",
+    "live_deployed_version": "NOT_NEWLY_OBSERVED",
+    "production_changed": {
+      "GitHub_production_branch": true,
+      "evidence": "Owner authorized normal merge API and fresh M tree/parents/production ref/PR readback",
+      "live_application_by_this_M_task": false
+    },
+    "next_safe_action": "Collect required original M CI gates and preserve checkpoint; before /app FF, fresh original status inactive and Git reconciliation; preserve unrelated files, build/identity verify, original prepare/prepublish then one publication and new explicit Deployment Succeeded plus original verify internal3."
+  }
 }
