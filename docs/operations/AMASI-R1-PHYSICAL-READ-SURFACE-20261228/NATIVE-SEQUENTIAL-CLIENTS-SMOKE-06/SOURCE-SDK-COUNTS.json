@@ -1,0 +1,1186 @@
+{
+  "state": "DERIVED_FROM_ATTEMPT06_ORIGINALS",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "phase_provenance": [
+    {
+      "mode": "replica",
+      "source_modules": 24,
+      "source_exec_records": 24,
+      "source_records_all_hashmatched": true,
+      "source_records_physical_Git_exact": 48,
+      "source_records_CRLF_normalized_only": 0,
+      "SDK_actual_bundle_matches_frozen_preflight": true,
+      "SDK_versions": {
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "XML": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "business_snapshots_before_after_equal": true,
+      "client_lifecycle_verified": true,
+      "source_constructors": 0,
+      "max_live": 1,
+      "refusals": 0,
+      "source_business_write_API_calls": 0,
+      "source_records": [
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "git_bytes": 31525,
+          "git_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/__init__.py",
+          "physical_bytes": 132,
+          "physical_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "git_bytes": 132,
+          "git_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "git_bytes": 31525,
+          "git_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "physical_bytes": 21610,
+          "physical_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "git_bytes": 21610,
+          "git_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "physical_bytes": 19821,
+          "physical_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "git_bytes": 19821,
+          "git_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "physical_bytes": 31971,
+          "physical_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "git_bytes": 31971,
+          "git_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "physical_bytes": 43898,
+          "physical_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "git_bytes": 43898,
+          "git_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "physical_bytes": 29338,
+          "physical_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "git_bytes": 29338,
+          "git_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "physical_bytes": 27312,
+          "physical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "git_bytes": 27312,
+          "git_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "physical_bytes": 11216,
+          "physical_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "git_bytes": 11216,
+          "git_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "physical_bytes": 25970,
+          "physical_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "git_bytes": 25970,
+          "git_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/gateway.py",
+          "physical_bytes": 25401,
+          "physical_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "git_bytes": 25401,
+          "git_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "physical_bytes": 26581,
+          "physical_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "git_bytes": 26581,
+          "git_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "physical_bytes": 5594,
+          "physical_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "git_bytes": 5594,
+          "git_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "physical_bytes": 23634,
+          "physical_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "git_bytes": 23634,
+          "git_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "physical_bytes": 25900,
+          "physical_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "git_bytes": 25900,
+          "git_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/products.py",
+          "physical_bytes": 33333,
+          "physical_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "git_bytes": 33333,
+          "git_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/purchases.py",
+          "physical_bytes": 28173,
+          "physical_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "git_bytes": 28173,
+          "git_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/security.py",
+          "physical_bytes": 18132,
+          "physical_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "git_bytes": 18132,
+          "git_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/services.py",
+          "physical_bytes": 32583,
+          "physical_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "git_bytes": 32583,
+          "git_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "physical_bytes": 25916,
+          "physical_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "git_bytes": 25916,
+          "git_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/operational_balance_archive.py",
+          "physical_bytes": 16600,
+          "physical_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "git_bytes": 16600,
+          "git_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/operational_balance_store.py",
+          "physical_bytes": 10580,
+          "physical_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "git_bytes": 10580,
+          "git_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "physical_bytes": 6216,
+          "physical_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "git_bytes": 6216,
+          "git_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/__init__.py",
+          "physical_bytes": 132,
+          "physical_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "git_bytes": 132,
+          "git_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/gateway.py",
+          "physical_bytes": 25401,
+          "physical_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "git_bytes": 25401,
+          "git_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/security.py",
+          "physical_bytes": 18132,
+          "physical_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "git_bytes": 18132,
+          "git_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/services.py",
+          "physical_bytes": 32583,
+          "physical_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "git_bytes": 32583,
+          "git_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "physical_bytes": 26581,
+          "physical_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "git_bytes": 26581,
+          "git_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "physical_bytes": 5594,
+          "physical_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "git_bytes": 5594,
+          "git_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "physical_bytes": 25970,
+          "physical_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "git_bytes": 25970,
+          "git_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/products.py",
+          "physical_bytes": 33333,
+          "physical_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "git_bytes": 33333,
+          "git_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/purchases.py",
+          "physical_bytes": 28173,
+          "physical_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "git_bytes": 28173,
+          "git_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "physical_bytes": 25916,
+          "physical_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "git_bytes": 25916,
+          "git_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "physical_bytes": 21610,
+          "physical_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "git_bytes": 21610,
+          "git_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "git_bytes": 31525,
+          "git_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "physical_bytes": 19821,
+          "physical_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "git_bytes": 19821,
+          "git_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "physical_bytes": 11216,
+          "physical_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "git_bytes": 11216,
+          "git_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "physical_bytes": 27312,
+          "physical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "git_bytes": 27312,
+          "git_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "git_bytes": 31525,
+          "git_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "physical_bytes": 43898,
+          "physical_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "git_bytes": 43898,
+          "git_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "physical_bytes": 31971,
+          "physical_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "git_bytes": 31971,
+          "git_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "physical_bytes": 29338,
+          "physical_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "git_bytes": 29338,
+          "git_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "physical_bytes": 25900,
+          "physical_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "git_bytes": 25900,
+          "git_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "physical_bytes": 23634,
+          "physical_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "git_bytes": 23634,
+          "git_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "physical_bytes": 6216,
+          "physical_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "git_bytes": 6216,
+          "git_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/operational_balance_store.py",
+          "physical_bytes": 10580,
+          "physical_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "git_bytes": 10580,
+          "git_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/operational_balance_archive.py",
+          "physical_bytes": 16600,
+          "physical_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "git_bytes": 16600,
+          "git_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        }
+      ]
+    },
+    {
+      "mode": "standalone",
+      "source_modules": 24,
+      "source_exec_records": 24,
+      "source_records_all_hashmatched": true,
+      "source_records_physical_Git_exact": 48,
+      "source_records_CRLF_normalized_only": 0,
+      "SDK_actual_bundle_matches_frozen_preflight": true,
+      "SDK_versions": {
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "XML": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "business_snapshots_before_after_equal": true,
+      "client_lifecycle_verified": true,
+      "source_constructors": 0,
+      "max_live": 1,
+      "refusals": 0,
+      "source_business_write_API_calls": 0,
+      "source_records": [
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "git_bytes": 31525,
+          "git_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/__init__.py",
+          "physical_bytes": 132,
+          "physical_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "git_bytes": 132,
+          "git_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "git_bytes": 31525,
+          "git_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "physical_bytes": 21610,
+          "physical_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "git_bytes": 21610,
+          "git_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "physical_bytes": 19821,
+          "physical_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "git_bytes": 19821,
+          "git_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "physical_bytes": 31971,
+          "physical_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "git_bytes": 31971,
+          "git_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "physical_bytes": 43898,
+          "physical_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "git_bytes": 43898,
+          "git_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "physical_bytes": 29338,
+          "physical_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "git_bytes": 29338,
+          "git_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "physical_bytes": 27312,
+          "physical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "git_bytes": 27312,
+          "git_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "physical_bytes": 11216,
+          "physical_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "git_bytes": 11216,
+          "git_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "physical_bytes": 25970,
+          "physical_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "git_bytes": 25970,
+          "git_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/gateway.py",
+          "physical_bytes": 25401,
+          "physical_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "git_bytes": 25401,
+          "git_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "physical_bytes": 26581,
+          "physical_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "git_bytes": 26581,
+          "git_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "physical_bytes": 5594,
+          "physical_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "git_bytes": 5594,
+          "git_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "physical_bytes": 23634,
+          "physical_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "git_bytes": 23634,
+          "git_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "physical_bytes": 25900,
+          "physical_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "git_bytes": 25900,
+          "git_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/products.py",
+          "physical_bytes": 33333,
+          "physical_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "git_bytes": 33333,
+          "git_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/purchases.py",
+          "physical_bytes": 28173,
+          "physical_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "git_bytes": 28173,
+          "git_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/security.py",
+          "physical_bytes": 18132,
+          "physical_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "git_bytes": 18132,
+          "git_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/services.py",
+          "physical_bytes": 32583,
+          "physical_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "git_bytes": 32583,
+          "git_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "physical_bytes": 25916,
+          "physical_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "git_bytes": 25916,
+          "git_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/operational_balance_archive.py",
+          "physical_bytes": 16600,
+          "physical_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "git_bytes": 16600,
+          "git_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/operational_balance_store.py",
+          "physical_bytes": 10580,
+          "physical_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "git_bytes": 10580,
+          "git_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_modules",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "physical_bytes": 6216,
+          "physical_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "git_bytes": 6216,
+          "git_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/__init__.py",
+          "physical_bytes": 132,
+          "physical_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "git_bytes": 132,
+          "git_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/gateway.py",
+          "physical_bytes": 25401,
+          "physical_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "git_bytes": 25401,
+          "git_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/security.py",
+          "physical_bytes": 18132,
+          "physical_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "git_bytes": 18132,
+          "git_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/services.py",
+          "physical_bytes": 32583,
+          "physical_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "git_bytes": 32583,
+          "git_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "physical_bytes": 26581,
+          "physical_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "git_bytes": 26581,
+          "git_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "physical_bytes": 5594,
+          "physical_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "git_bytes": 5594,
+          "git_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "physical_bytes": 25970,
+          "physical_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "git_bytes": 25970,
+          "git_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/products.py",
+          "physical_bytes": 33333,
+          "physical_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "git_bytes": 33333,
+          "git_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/purchases.py",
+          "physical_bytes": 28173,
+          "physical_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "git_bytes": 28173,
+          "git_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "physical_bytes": 25916,
+          "physical_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "git_bytes": 25916,
+          "git_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "physical_bytes": 21610,
+          "physical_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "git_bytes": 21610,
+          "git_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "git_bytes": 31525,
+          "git_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "physical_bytes": 19821,
+          "physical_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "git_bytes": 19821,
+          "git_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "physical_bytes": 11216,
+          "physical_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "git_bytes": 11216,
+          "git_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "physical_bytes": 27312,
+          "physical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "git_bytes": 27312,
+          "git_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "physical_bytes": 31525,
+          "physical_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "git_bytes": 31525,
+          "git_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "physical_bytes": 43898,
+          "physical_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "git_bytes": 43898,
+          "git_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "physical_bytes": 31971,
+          "physical_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "git_bytes": 31971,
+          "git_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "physical_bytes": 29338,
+          "physical_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "git_bytes": 29338,
+          "git_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "physical_bytes": 25900,
+          "physical_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "git_bytes": 25900,
+          "git_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "physical_bytes": 23634,
+          "physical_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "git_bytes": 23634,
+          "git_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "physical_bytes": 6216,
+          "physical_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "git_bytes": 6216,
+          "git_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/operational_balance_store.py",
+          "physical_bytes": 10580,
+          "physical_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "git_bytes": 10580,
+          "git_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        },
+        {
+          "record_kind": "source_exec_records",
+          "path": "backend/operational_balance_archive.py",
+          "physical_bytes": 16600,
+          "physical_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "git_bytes": 16600,
+          "git_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "physical_exact_Git": true,
+          "CRLF_to_LF_only_equals_Git": true
+        }
+      ]
+    }
+  ],
+  "native_results": [
+    {
+      "mode": "replica",
+      "actual_cases": [
+        {
+          "id": "N01",
+          "state": "PASS",
+          "elapsed_seconds": 0.455802800017409,
+          "business_collections_before_after_equal": true,
+          "wire": {
+            "source_commands": 18,
+            "native_transaction_finds": 11,
+            "source_business_writes": 0,
+            "actual_snapshot_commit_observed": true
+          },
+          "source_command_names": {
+            "commitTransaction": 1,
+            "find": 17
+          },
+          "source_client_role_fixture_only": true
+        },
+        {
+          "id": "N20",
+          "state": "PASS",
+          "elapsed_seconds": 0.3937048999941908,
+          "business_collections_before_after_equal": true,
+          "wire": {
+            "source_commands": 19,
+            "native_transaction_finds": 12,
+            "source_business_writes": 0,
+            "actual_snapshot_commit_observed": true
+          },
+          "source_command_names": {
+            "commitTransaction": 1,
+            "find": 18
+          },
+          "source_client_role_fixture_only": true
+        }
+      ],
+      "START_outer_STOP_exits": [
+        0,
+        0,
+        0
+      ],
+      "exact_owned_process_STOP": true,
+      "fresh_OS_listener_enumeration_succeeded_and_empty": true,
+      "client_roles": {
+        "bootstrap": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        },
+        "fixture": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        }
+      },
+      "max_live_clients": 1,
+      "source_constructors": 0,
+      "fixture_binding_checks": {
+        "fixture_only": true,
+        "distinct_bootstrap_delegate": true,
+        "db_name_exact": true,
+        "bootstrap_close_returned_before_fixture": true
+      },
+      "scoped_fixture_drop_verified_empty": true,
+      "source_business_write_API_calls": 0,
+      "source_wire_business_writes": 0,
+      "refusals": 0,
+      "native_RESULT_sha256": "7e4b893551efa4aaa9ef9b40f486c37159f62919603b0507e906d300ed74a4b9",
+      "AUDIT_private_sha256": "92c241c417cdb86d9fd18f8464612d93de5fe91eab8f246d30a57755ca01620c",
+      "XML_sha256": "a305401ae1de8530d1f4804380f24debf397c8bf255524723061515c6c5bedcc",
+      "SDK_runtime_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+      "wire_private_sha256": "43dab1f6cd77e55a1c0aea50254cfee4f30e0461ae86605b621a0f7a9b0cda55"
+    },
+    {
+      "mode": "standalone",
+      "actual_cases": [
+        {
+          "id": "N18",
+          "state": "PASS",
+          "elapsed_seconds": 0.1179260999779217,
+          "business_collections_before_after_equal": true,
+          "wire": {
+            "source_commands": 11,
+            "native_transaction_finds": 1,
+            "source_business_writes": 0,
+            "actual_snapshot_commit_observed": false
+          },
+          "source_command_names": {
+            "abortTransaction": 1,
+            "find": 10
+          },
+          "source_client_role_fixture_only": true,
+          "expected_standalone_refusal": {
+            "type": "OperationFailure",
+            "code": 20
+          },
+          "status_control_passed_before_actual_native_refusal": true
+        }
+      ],
+      "START_outer_STOP_exits": [
+        0,
+        0,
+        0
+      ],
+      "exact_owned_process_STOP": true,
+      "fresh_OS_listener_enumeration_succeeded_and_empty": true,
+      "client_roles": {
+        "bootstrap": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        },
+        "fixture": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        }
+      },
+      "max_live_clients": 1,
+      "source_constructors": 0,
+      "fixture_binding_checks": {
+        "fixture_only": true,
+        "distinct_bootstrap_delegate": true,
+        "db_name_exact": true,
+        "bootstrap_close_returned_before_fixture": true
+      },
+      "scoped_fixture_drop_verified_empty": true,
+      "source_business_write_API_calls": 0,
+      "source_wire_business_writes": 0,
+      "refusals": 0,
+      "native_RESULT_sha256": "c1999c08888b179b15e3810fe5728b9a82186f36786bb0304563214801e29aa6",
+      "AUDIT_private_sha256": "e811f2af38ec3bdd4fc3a5545f92a6dd69b8387dff2da17fdddf04b5a9c1e244",
+      "XML_sha256": "5920cf8201eddd76f64b5049c79355f7584e5ab558ec7ba5a649a88d385dcce7",
+      "SDK_runtime_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+      "wire_private_sha256": "750faf1671ad8fae099e25636b187240b08f23c4bca9b3a92dd89a9caefc682b"
+    }
+  ],
+  "scope": "Local Windows/source-fixture evidence only. Source modules/exec-file and SDK callable/module witnesses are not a full-process bytecode proof."
+}

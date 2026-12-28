@@ -1,0 +1,221 @@
+{
+  "state": "QUALIFIED_LOCAL_NATIVE_SMOKE_3_PASS_0_FAIL_ERROR_SKIP",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "root_decision_sha256": "c4d7ee267771dad40bf2d642d70718bf662590da00c6a36a2e5e98f44173013c",
+  "input_manifest_sha256": "d83c0b10a88c65eb1d1f2c2a488d1407d6c23c3faffc331f0e2003bc184d3328",
+  "controller_sha256": "10696afeb107813e4761530f573466cef0835885e14f1f46d34c253365a58f99",
+  "controller_result_sha256": "420149067d76030b799bf71975ec6437d4b73552a01ca242b76ff1f0bb61ada7",
+  "native_scope": [
+    "N01",
+    "N20",
+    "N18"
+  ],
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_not_implemented_not_run": 18
+  },
+  "phases": [
+    {
+      "mode": "replica",
+      "actual_cases": [
+        {
+          "id": "N01",
+          "state": "PASS",
+          "elapsed_seconds": 0.455802800017409,
+          "business_collections_before_after_equal": true,
+          "wire": {
+            "source_commands": 18,
+            "native_transaction_finds": 11,
+            "source_business_writes": 0,
+            "actual_snapshot_commit_observed": true
+          },
+          "source_command_names": {
+            "commitTransaction": 1,
+            "find": 17
+          },
+          "source_client_role_fixture_only": true
+        },
+        {
+          "id": "N20",
+          "state": "PASS",
+          "elapsed_seconds": 0.3937048999941908,
+          "business_collections_before_after_equal": true,
+          "wire": {
+            "source_commands": 19,
+            "native_transaction_finds": 12,
+            "source_business_writes": 0,
+            "actual_snapshot_commit_observed": true
+          },
+          "source_command_names": {
+            "commitTransaction": 1,
+            "find": 18
+          },
+          "source_client_role_fixture_only": true
+        }
+      ],
+      "START_outer_STOP_exits": [
+        0,
+        0,
+        0
+      ],
+      "exact_owned_process_STOP": true,
+      "fresh_OS_listener_enumeration_succeeded_and_empty": true,
+      "client_roles": {
+        "bootstrap": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        },
+        "fixture": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        }
+      },
+      "max_live_clients": 1,
+      "source_constructors": 0,
+      "fixture_binding_checks": {
+        "fixture_only": true,
+        "distinct_bootstrap_delegate": true,
+        "db_name_exact": true,
+        "bootstrap_close_returned_before_fixture": true
+      },
+      "scoped_fixture_drop_verified_empty": true,
+      "source_business_write_API_calls": 0,
+      "source_wire_business_writes": 0,
+      "refusals": 0,
+      "native_RESULT_sha256": "7e4b893551efa4aaa9ef9b40f486c37159f62919603b0507e906d300ed74a4b9",
+      "AUDIT_private_sha256": "92c241c417cdb86d9fd18f8464612d93de5fe91eab8f246d30a57755ca01620c",
+      "XML_sha256": "a305401ae1de8530d1f4804380f24debf397c8bf255524723061515c6c5bedcc",
+      "SDK_runtime_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+      "wire_private_sha256": "43dab1f6cd77e55a1c0aea50254cfee4f30e0461ae86605b621a0f7a9b0cda55"
+    },
+    {
+      "mode": "standalone",
+      "actual_cases": [
+        {
+          "id": "N18",
+          "state": "PASS",
+          "elapsed_seconds": 0.1179260999779217,
+          "business_collections_before_after_equal": true,
+          "wire": {
+            "source_commands": 11,
+            "native_transaction_finds": 1,
+            "source_business_writes": 0,
+            "actual_snapshot_commit_observed": false
+          },
+          "source_command_names": {
+            "abortTransaction": 1,
+            "find": 10
+          },
+          "source_client_role_fixture_only": true,
+          "expected_standalone_refusal": {
+            "type": "OperationFailure",
+            "code": 20
+          },
+          "status_control_passed_before_actual_native_refusal": true
+        }
+      ],
+      "START_outer_STOP_exits": [
+        0,
+        0,
+        0
+      ],
+      "exact_owned_process_STOP": true,
+      "fresh_OS_listener_enumeration_succeeded_and_empty": true,
+      "client_roles": {
+        "bootstrap": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        },
+        "fixture": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        }
+      },
+      "max_live_clients": 1,
+      "source_constructors": 0,
+      "fixture_binding_checks": {
+        "fixture_only": true,
+        "distinct_bootstrap_delegate": true,
+        "db_name_exact": true,
+        "bootstrap_close_returned_before_fixture": true
+      },
+      "scoped_fixture_drop_verified_empty": true,
+      "source_business_write_API_calls": 0,
+      "source_wire_business_writes": 0,
+      "refusals": 0,
+      "native_RESULT_sha256": "c1999c08888b179b15e3810fe5728b9a82186f36786bb0304563214801e29aa6",
+      "AUDIT_private_sha256": "e811f2af38ec3bdd4fc3a5545f92a6dd69b8387dff2da17fdddf04b5a9c1e244",
+      "XML_sha256": "5920cf8201eddd76f64b5049c79355f7584e5ab558ec7ba5a649a88d385dcce7",
+      "SDK_runtime_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+      "wire_private_sha256": "750faf1671ad8fae099e25636b187240b08f23c4bca9b3a92dd89a9caefc682b"
+    }
+  ],
+  "SDK_actual_versions": {
+    "pymongo": "4.20.3",
+    "motor": "3.7.1"
+  },
+  "SDK_bundle_matches_frozen_no_client_preflight": true,
+  "source_modules_and_exec_records_per_mode": {
+    "module_files": 24,
+    "exec_file_records": 24,
+    "all_bytes_exact_recorded_hash_and_Git": true
+  },
+  "source_clean_before_and_after": true,
+  "no_source_edits_or_repeated_native_attempt": true,
+  "private_archive": {
+    "filename": "SEQUENTIAL-CLIENTS-SMOKE-PRIVATE-RAW-06.zip",
+    "bytes": 384800,
+    "sha256": "72c7cd1822192fa69bacb63ebec9be633d86319d7d888ed39fa146f8f713cb93",
+    "members": 248,
+    "manifest_rows": 247,
+    "CRC_all_member_hashes_verified": true,
+    "published": false
+  },
+  "previous_five_failed_attempts": "Remain failed and independently frozen; no retrospective cache/pooled-connection flag inference",
+  "qualification": [
+    "Only three approved local cases, not the full21-case plan or concurrent mutation/whole negative matrix.",
+    "Synthetic auth/release seams; local ASGI N01 and source direct N20/N18 do not prove production HTTP/ChatGPT/runtime activation.",
+    "Native transactions commit observed for N01/N20; quantities and financial inventory coverage are not proved.",
+    "Standalone status control passed before real OperationFailure20; no unsupported fallback was used.",
+    "Normal sequential bootstrap-close-fixture lifecycle succeeded; this does not establish private connection flags from previous failed attempts.",
+    "Source API and wire observations prove no business writes in tested read windows; fixture seeding/scoped cleanup writes are separate and explicit.",
+    "20s setup/admission deadline and15s source deadline retained; neither is a hard external cancellation guarantee.",
+    "Recorded SDK module/callable/file provenance and source exec/file witnesses are bounded observations, not formal full-process/cache provenance.",
+    "Two postrun metadata-reader assumptions failed before the corrected read-only derivation; both classifications retained. No native result changed or rerun."
+  ],
+  "current_production_A23_B_Cloud_Linux_CI_or_owner_acceptance": false,
+  "private_originals_location": "Owned D-only attempt06 checkpoint; no fixture UUID/database/tenant or raw logs in this public report",
+  "created_utc": "2026-12-28T16:38:12.005682+00:00"
+}
