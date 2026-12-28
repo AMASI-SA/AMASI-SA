@@ -1,0 +1,18 @@
+{
+  "6parts_reassembled_bytes": 5356038,
+  "all14immutable_files_exact": true,
+  "all230members229hashes_CRC_exact": true,
+  "archive_sha256": "8c81f4f51a8a451afc55c2add98eb4c9677e50b0437bd3035a681745e8bafeb1",
+  "both_original_HTTP401_responses_preserved": true,
+  "branch": "codex/amasi-integration-7893-mechanical-review-20261228",
+  "commit": "afc2ff1c42c39a5fc4c739d355ba9b5f3bde515a",
+  "method": "Existing immutable public HTTPS readbacks reassembled and independently parsed locally without another GET",
+  "prefix": "docs/operations/AMASI-INTEGRATION-7893-MECHANICAL-REVIEW-20261228/",
+  "recorded_utc": "2026-12-28T07:39:38.658180+00:00",
+  "review_acceptance_type": "Mechanical immutable Git source composition only",
+  "runtime_or_Actions_reexecution": false,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_or_production_modified": false,
+  "transport_CRC_and_all_rows_exact": true,
+  "transport_selected_rows": 62
+}
