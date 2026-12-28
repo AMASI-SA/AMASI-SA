@@ -1,0 +1,65 @@
+{
+  "PR": {
+    "fresh_CI": "R11 owns original collector; this handoff claims no CI outcome",
+    "number": 2615,
+    "owner": "Root opened Draft before local result; author attached only"
+  },
+  "Production_changed_by_author": false,
+  "coverage": "Original590deduplicated union +whole71fixture; within661 the75A4/57R4/42Snap new subsets, descriptor1 and generation_race2 are present, no component-pass transfer",
+  "created_utc": "2026-12-28T07:44:47.558193+00:00",
+  "independent_union_result_review": {
+    "commit": "79f19b1d7e838579a1d28ca2a647e761e20def8e",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8143212620",
+    "manifest_sha256": "f3bfcec021b93499349c066fb3d012603e62cabe9c1f44d511ed0d38d238db37",
+    "report_sha256": "e8c306cc17507eead0533c71277683305790f16236b847eb4076dd3dfe456ea1",
+    "verdict": "qualified current661test union/localpytest with original wrapperexit1; reviewer did zero test/DB/collection/Actions calls"
+  },
+  "inputs": {
+    "A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "R4": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "Snap": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+    "fixture": "6ed0afd2d98ade632f7369476dad306cc20ffea8"
+  },
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8143134604",
+  "limits": [
+    "Windows local own-replica/ASGI/MockTransport/controlledTask evidence; not LinuxCI/native release/loader/build/Cloud proof",
+    "No continuous worker/completion/all-replica absence/authority, no fullR3 hardcap or actualcampaignprofit/fee/COGS attribution claim",
+    "Author did not change A4/B095/Rootdocs or perform Code/lease/activation/provider/production/merge/publication actions",
+    "Root owns then-current Main reconciliation and subsequent sourceCI/candidate/B/native/publication decisions"
+  ],
+  "mechanical_review": {
+    "commit": "afc2ff1c42c39a5fc4c739d355ba9b5f3bde515a",
+    "manifest_sha256": "106062f65e4524fbeaf653174941f38cd84fb7a8bf287b27ef72972ea4b199c7",
+    "report_sha256": "3730c321defa2a542b9daac1c2a3fcb96db8f6e94a41bf92cedb14565ba4ad23",
+    "scope": "qualified mechanical byte/mode/tree transfer only; reviewer authorship of A4/Snap disclosed, no runtime self-approval or test run"
+  },
+  "native_result": "Original661unique/16modules:661P0FES, pytest_exit0; original post-test observer_exit1 retained. Current source/import snapshots unchanged,595imports matchHEAD.",
+  "next_safe_action": "Root assesses frozen7893 with original CI and input reviews. Source author remains read-only; no further source changes or test reruns without material reason.",
+  "observer": "383originaldrops; original380empty checks +exact3postrun read-onlyempty checks after proving original UUID creators. Finite prefix omission retained as exit1/stderr; no cleanup write/source or original harness/AUDIT edit/rerun.",
+  "physical_C_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-r4-catalog-source-20261228\\AMASI-SA",
+  "preservation": "all7678 other7693records +intent/fullhistory +helper08 17roles14paths unchanged",
+  "private_D_only_raw": {
+    "bytes": 3598749,
+    "file": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_R4_CATALOG_INTEGRATION_20261228\\shared_memory\\INTEGRATION-7893-PRIVATE-RAW-01.zip",
+    "hashrows": 341,
+    "manifest_sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e",
+    "members": 342,
+    "no_full_private_raw_remote_claim": true,
+    "not_uploaded": true,
+    "sha256": "0e8d49491c4d6477e46769b7fefa5375f0b6496ac81387aaf65a3826033fcca5"
+  },
+  "public_evidence": {
+    "commit": "e7aed1e4eb8f993e735e76e2e9092cab8c3e470f",
+    "manifest_sha256": "ed2978fa5cb5a643a1fdfd2c3aacdc4d613762bb3c2c5982f1114dcf99e42d8c",
+    "prefix": "docs/operations/AMASI-R2-R3-R4-CATALOG-INTEGRATION-20261228/NATIVE-01/",
+    "remote_readback": "all8outer byte/Gitblob +55CRC/54hashes pass",
+    "report_sha256": "c12b3cbe18138bf8818a6f1af031cd1458f54077c9726a4f7b3caf4e8b87e69c",
+    "zip_bytes": 651927,
+    "zip_sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9"
+  },
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
+  "source_state": "frozen WIP exact mechanically composed15paths; clean; no source edits after pin",
+  "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+}

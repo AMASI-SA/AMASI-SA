@@ -1,0 +1,65 @@
+{
+  "all8_original_remote_files_byte_Git_blob_equal": true,
+  "evidence_commit": "e7aed1e4eb8f993e735e76e2e9092cab8c3e470f",
+  "files": [
+    {
+      "Git_blob": "d0e8d15d98dda3e3af1f66c4f9de7a296bde9477",
+      "bytes": 8917,
+      "path": "FINAL-REPORT.json",
+      "sha256": "c12b3cbe18138bf8818a6f1af031cd1458f54077c9726a4f7b3caf4e8b87e69c"
+    },
+    {
+      "Git_blob": "c1484ff83ed9d8b21b771428258c9898511a55bf",
+      "bytes": 10237,
+      "path": "PUBLIC-MANIFEST.json",
+      "sha256": "ed2978fa5cb5a643a1fdfd2c3aacdc4d613762bb3c2c5982f1114dcf99e42d8c"
+    },
+    {
+      "Git_blob": "5e76837409bd101e8da16f71b1a564832e929288",
+      "bytes": 651927,
+      "path": "INTEGRATION-7893-PUBLIC-EVIDENCE-01.zip",
+      "sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9"
+    },
+    {
+      "Git_blob": "b5ca973fb581af7d13f2b5b58e4477911ad0ef6b",
+      "bytes": 54841,
+      "path": "PRIVATE-RAW-MANIFEST.json",
+      "sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e"
+    },
+    {
+      "Git_blob": "64c7e240df9273da36a6dfbc364ea0af73097005",
+      "bytes": 2323,
+      "path": "OBSERVER-EXIT1-QUALIFICATION.json",
+      "sha256": "7fb245debf4d8e38508e6b658ed159355ec914c65c14cebeb0a33550d7ecf13c"
+    },
+    {
+      "Git_blob": "1c5c77a67296645a89a3b9c1386426a920d4a618",
+      "bytes": 1227,
+      "path": "FINAL-STATUS.json",
+      "sha256": "5115b68a404ef26765c69d2403ceb7552fbc302252815d51cd17134f843f5d84"
+    },
+    {
+      "Git_blob": "771d8a827d12dc96038489b5e88bbba3a3f41074",
+      "bytes": 189837,
+      "path": "CURRENT-CASE-IDENTITIES.json",
+      "sha256": "8f6d493ae19442a4d42eacf1d4dfb688569f8ed37a90183a558ddf4d78998d45"
+    },
+    {
+      "Git_blob": "4b5c9a4412e640322443e3570d39645afdcfa847",
+      "bytes": 403587,
+      "path": "AUDIT-PUBLIC-SUMMARY.json",
+      "sha256": "4fdc45a19f7b586904b9cce9868dbd6f84a410d6a87e5cd0822bac869deaac8e"
+    }
+  ],
+  "finished_utc": "2026-12-28T07:39:01.404886+00:00",
+  "no_test_collection_CI_or_production_operation_repeated": true,
+  "original661P_and_outer_exit1_preserved": true,
+  "private_original_AUDIT_and_full_private_archive_not_uploaded": true,
+  "public_zip": {
+    "all54_member_hashes_and_CRC": true,
+    "bytes": 651927,
+    "members": 55,
+    "sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9"
+  },
+  "source_commit": "7893bd5328ae004617b9ee33ba721feda57ba447"
+}
