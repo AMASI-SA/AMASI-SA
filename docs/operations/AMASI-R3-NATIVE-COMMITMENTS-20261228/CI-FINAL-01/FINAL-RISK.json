@@ -1,0 +1,52 @@
+{
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "scope": "SOURCE_WIP_CI_ONLY_NOT_RELEASE",
+  "skipped_jobs": [
+    {
+      "run": 52219380717,
+      "workflow": "Snapchat Settings Management V2",
+      "job": 161481616780,
+      "name": "Frontend Snapchat settings tests and build"
+    },
+    {
+      "run": 52219380717,
+      "workflow": "Snapchat Settings Management V2",
+      "job": 161481616951,
+      "name": "Backend settings and zero-write regressions"
+    },
+    {
+      "run": 52219380708,
+      "workflow": "Snapchat Direct Active Publication",
+      "job": 161481638243,
+      "name": "Publication backend and existing write guards"
+    },
+    {
+      "run": 52219380708,
+      "workflow": "Snapchat Direct Active Publication",
+      "job": 161481638462,
+      "name": "Publication frontend and existing media flow"
+    },
+    {
+      "run": 52219380679,
+      "workflow": "Mezan Release Readiness",
+      "job": 161481903633,
+      "name": "Emergent manual redeploy required"
+    },
+    {
+      "run": 52219380679,
+      "workflow": "Mezan Release Readiness",
+      "job": 161481903796,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
+    }
+  ],
+  "skipped_job_reason_evidence": "Original job API conclusion is skipped; workflow conditions are in immutable source. Do not count skipped jobs as executed tests.",
+  "native_XML_skips": 0,
+  "source_clock_PR2608_not_combined": true,
+  "global_native_proofs_or_hardcap_not_proven": true,
+  "only4_target_job_checkouts_proven": true,
+  "other_job_bodies_not_independently_inspected": true,
+  "digest_presence_schema_only": true,
+  "source_immutable": true,
+  "production_changed": false,
+  "next": "Parent reviews source and independent reviewer output, then explicitly composes with clock and reruns fresh combined verification in a future source; no merge/pub/activation from this checkpoint."
+}

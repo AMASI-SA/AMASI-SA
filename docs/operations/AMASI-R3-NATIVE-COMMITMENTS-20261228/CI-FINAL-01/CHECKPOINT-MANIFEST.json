@@ -1,0 +1,41 @@
+{
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "scope": "COMPLETE_FINAL_SOURCE_CI_CHECKPOINT_EXCLUDING_THIS_MANIFEST",
+  "files": [
+    {
+      "path": "FINAL-MANIFEST.json",
+      "bytes": 40557,
+      "sha256": "28919a74303f2e3d0478d84fdc0363e48379eae60527e824d7a3e21e66700cc8"
+    },
+    {
+      "path": "FINAL-RAW-VALIDATION.json",
+      "bytes": 316,
+      "sha256": "6425fefd65b497fc333c7c73890f490f1be3f2ab1ae794a5fba995bb24aa317c"
+    },
+    {
+      "path": "FINAL-REPORT.json",
+      "bytes": 16810,
+      "sha256": "80e47c76c74c8e2d557bc1958ef669aa2c6df32e2aab0914488553e3732e7011"
+    },
+    {
+      "path": "FINAL-RISK.json",
+      "bytes": 1910,
+      "sha256": "c3b578797e9d4b4197565fb343eade7053454cf0d85891c4b506c3a11d4b0c13"
+    },
+    {
+      "path": "FINAL-TERMINAL.json",
+      "bytes": 7049,
+      "sha256": "1f664ea336f5e5bc1f5b1cf6ce720c76fafdb0867afdeee023968e7b1f659c7c"
+    },
+    {
+      "path": "R3-NATIVE-PROOF-CI-01.zip",
+      "bytes": 551847,
+      "sha256": "ff548cd8fd2e1edc6376a406236d704ad9b60f1b556bba6a0bb2401e75773bfb"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1397,
+      "sha256": "88999d638c656a4cc066d7b0d51e07d575fa34ca1ae5ae3cd331401478e33a19"
+    }
+  ]
+}
