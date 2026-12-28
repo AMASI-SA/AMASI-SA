@@ -1,0 +1,19 @@
+diff --git a/backend/tests/test_operational_order_charge_export.py b/backend/tests/test_operational_order_charge_export.py
+index 9d69d2f4a181af0771acd37f142de61cc244ad18..9c9aa2efd1e4d763b67cfed52cb3e156c6572cef 100644
+--- a/backend/tests/test_operational_order_charge_export.py
++++ b/backend/tests/test_operational_order_charge_export.py
+@@ -124,9 +124,11 @@ async def h(mongo_uri, monkeypatch, request):
+     assert ready["native_report_generation"] == capture.generation
+     value = Harness((db, capture, principal))
+     value.before_source, value.failure_calls = before_source, failure_calls
+-    yield value
+-    await client.drop_database(name)
+-    client.close()
++    try:
++        yield value
++    finally:
++        await client.drop_database(name)
++        client.close()
+ 
+ 
+ async def publish(h):

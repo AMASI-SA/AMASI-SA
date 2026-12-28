@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-28T07:07:36.565605+00:00",
+  "HEAD": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "tree": "968b7d7641685e1bd8ef280456d9ae6ce85d6656",
+  "parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-charge-fixture-cleanup-20261228",
+  "only_path": "backend/tests/test_operational_order_charge_export.py",
+  "raw_sha256": "abf4ac5245f5cb8c77fc94966db0e888362d8c567602afb23a135337e156756f",
+  "Git_LF_sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9",
+  "Git_blob": "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef",
+  "all_original_AST_and_decorators_equal_after_unwrapping_only_new_try_finally": true,
+  "runtime_caller_flags_assertions_setup_unchanged": true,
+  "intent_history_empty": true,
+  "source_clean_and_remote_exact": true,
+  "R4_d3b_untouched": true,
+  "status": "WIP_SOURCE_FROZEN_BEFORE_ORIGINAL_TWO_CASES"
+}

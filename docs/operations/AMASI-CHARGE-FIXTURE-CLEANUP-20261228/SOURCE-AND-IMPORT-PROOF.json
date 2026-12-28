@@ -1,0 +1,41 @@
+{
+  "HEAD": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "R4_d3b_source_branch_unchanged": true,
+  "all_7692_other_records_byte_mode_blob_exact": true,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "caller_original_byte_exact": true,
+  "imported_modules": {
+    "mezan_mcp.ads_decision_read": {
+      "Git_LF_sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+      "actual_path": "D:\\CodexTaskEvidence\\AMASI\\R4_TASK_RETRY_MEMORY_VERIFICATION_20261228\\shared_memory\\source\\backend\\mezan_mcp\\ads_decision_read.py",
+      "matches_source_HEAD": true
+    },
+    "mezan_mcp.ads_order_cost_evidence": {
+      "Git_LF_sha256": "ff13e0b0be7ec31713aed9d4d1e185c224add362fda5d692684a70c936b75aee",
+      "actual_path": "D:\\CodexTaskEvidence\\AMASI\\R4_TASK_RETRY_MEMORY_VERIFICATION_20261228\\shared_memory\\source\\backend\\mezan_mcp\\ads_order_cost_evidence.py",
+      "matches_source_HEAD": true
+    },
+    "operational_finance_native_export": {
+      "Git_LF_sha256": "d3b02e7065fee30e7684a7017ac1e2c3d8102f4891800ad29f11faac8be359ba",
+      "actual_path": "D:\\CodexTaskEvidence\\AMASI\\R4_TASK_RETRY_MEMORY_VERIFICATION_20261228\\shared_memory\\source\\backend\\operational_finance_native_export.py",
+      "matches_source_HEAD": true
+    },
+    "operational_order_charge_export": {
+      "Git_LF_sha256": "b6211b746db5fcb4e9b63cf9b09a5fed42ff7704d6d8d5559c52a1fa10b95d56",
+      "actual_path": "D:\\CodexTaskEvidence\\AMASI\\R4_TASK_RETRY_MEMORY_VERIFICATION_20261228\\shared_memory\\source\\backend\\operational_order_charge_export.py",
+      "matches_source_HEAD": true
+    },
+    "tests.test_mezan_mcp_ads_decision": {
+      "Git_LF_sha256": "9b4ddcb884e1c3422fb011994aa43dbd20ef952f6ff17bbdd512aa79841044ff",
+      "actual_path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-charge-fixture-cleanup-20261228\\AMASI-SA\\backend\\tests\\test_mezan_mcp_ads_decision.py",
+      "matches_source_HEAD": true
+    },
+    "tests.test_operational_order_charge_export": {
+      "Git_LF_sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9",
+      "actual_path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-charge-fixture-cleanup-20261228\\AMASI-SA\\backend\\tests\\test_operational_order_charge_export.py",
+      "matches_source_HEAD": true
+    }
+  },
+  "source_only_path": "backend/tests/test_operational_order_charge_export.py",
+  "tree": "968b7d7641685e1bd8ef280456d9ae6ce85d6656"
+}

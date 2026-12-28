@@ -1,0 +1,18 @@
+{
+  "PR_CI_merge_publish": "not performed",
+  "R4_d3b_frozen": true,
+  "archive": {
+    "all_CRC_and_hashes_pass": true,
+    "bytes": 123043,
+    "file": "CHARGE-FIXTURE-CLEANUP-01.zip",
+    "hashrows": 52,
+    "members": 53,
+    "sha256": "eddb258aad4916a95640cc3f31e0e3537231961cca092e4318f72a26628e2699"
+  },
+  "manifest_sha256": "febf2a1ae55e63a491992cf3ccbb50d0c0b769d884e0ad9d1d2ce692a9230964",
+  "report_sha256": "3728732d7d144b5b4513121f49b72c6c0589734251805966ec4c9d7104348f43",
+  "source_HEAD": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "source_branch": "codex/amasi-charge-fixture-cleanup-20261228",
+  "source_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "status": "QUALIFIED_TEST_FIX_GREEN_AWAIT_ROOT_REVIEW_NO_PR_OR_CI"
+}
