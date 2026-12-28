@@ -1,0 +1,12 @@
+{
+  "scope": "Current982 CI/Host metadata only",
+  "metadata_remote_pending": true,
+  "full_raw_local_D": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\CURRENT982-CI-01.zip",
+  "full_raw_bytes": 24018019,
+  "full_raw_sha256": "81d8e89018ec34e10e41c99f0e34ff8f017d3977c3cadb5e955f11ad9908ab67",
+  "full_raw_remote_uploaded": false,
+  "full_raw_remote_verified": false,
+  "original_provider_artifacts_and_run_logs": "Captured and hash/digest/CRC verified locally; original GitHub service retention is separate from own task-docs mirror.",
+  "privacy_review": "Original acquisition stderr all empty. This checkpoint contains selected metadata and hashes, not a claim that the full archive is uploaded. No runtime credentials, environment identity values or private business fixtures are copied into the selected metadata.",
+  "source_and_B_qualification": "A Operational Balance cancellation retained; B18success+1skip within19. Neither supplies current982 execution results."
+}

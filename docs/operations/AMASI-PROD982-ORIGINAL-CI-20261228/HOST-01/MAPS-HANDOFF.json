@@ -1,0 +1,26 @@
+[
+  {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\HOST-20.20.2-REGULAR-RECORDS.json",
+    "bytes": 85142,
+    "sha256": "7b3cf0a8b492ff16f71e5901d1efadf650838824e080f847c52827fff8dda81f",
+    "count": 396
+  },
+  {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\HOST-24.19.0-REGULAR-RECORDS.json",
+    "bytes": 85142,
+    "sha256": "7b3cf0a8b492ff16f71e5901d1efadf650838824e080f847c52827fff8dda81f",
+    "count": 396
+  },
+  {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\HOST-20.20.2-TAR-RECORDS.json",
+    "bytes": 85694,
+    "sha256": "86b389a97900c89fd133a639586b891eec5f6a3ce6ebfeca09c019e6a9ad188f",
+    "count": 402
+  },
+  {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\PRODUCTION_982F_ORIGINAL_CI_20261228\\r11_port_after_guard\\HOST-01\\HOST-24.19.0-TAR-RECORDS.json",
+    "bytes": 85694,
+    "sha256": "86b389a97900c89fd133a639586b891eec5f6a3ce6ebfeca09c019e6a9ad188f",
+    "count": 402
+  }
+]

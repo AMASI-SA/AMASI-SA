@@ -1,0 +1,26 @@
+{
+  "role": "Context only; never adopted as current982 execution",
+  "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "A_workflows": {
+    "success": 15,
+    "cancelled": 1
+  },
+  "A_cancelled": [
+    {
+      "run": 52370841778,
+      "name": "Operational Balance Web",
+      "attempt": 1
+    }
+  ],
+  "A_not_claimed_full_SourceCI_pass": true,
+  "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+  "B_workflows": {
+    "success": 18,
+    "skipped": 1
+  },
+  "B_checks": {
+    "success": 35,
+    "skipped": 10
+  },
+  "original_owner_checkpoint_scope": "Source OperationalBalance cancellation explicitly retained; author describes final-B supersession without relabeling the cancelled source run."
+}

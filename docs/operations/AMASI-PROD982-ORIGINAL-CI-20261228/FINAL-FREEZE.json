@@ -1,0 +1,15 @@
+{
+  "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+  "REPORT_SHA256": "19a65fc3fe1367c29a184f991bdb2ea0723370a5bda544ab7156a49542bcc44c",
+  "RISK_SHA256": "b7a09c2bf2e81bf5f9f3f9a672b20cd7dcd56c0ab1c9dc618f2d3e17841bc88b",
+  "MANIFEST_SHA256": "706b380c11a4105656a61963222e6f756ec749064851cf3a83255c1738120508",
+  "RAW": "CURRENT982-CI-01.zip",
+  "RAW_bytes": 24018019,
+  "RAW_SHA256": "81d8e89018ec34e10e41c99f0e34ff8f017d3977c3cadb5e955f11ad9908ab67",
+  "members": 350,
+  "hash_rows": 349,
+  "all_CRC_hashes_verified": true,
+  "raw_remote_verified": false,
+  "acceptance": "Current982 CI/Host data only, no actualMain/native/publication acceptance."
+}

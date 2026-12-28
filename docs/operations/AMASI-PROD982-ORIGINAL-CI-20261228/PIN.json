@@ -1,0 +1,11 @@
+{
+  "deployment": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+  "source_A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "intent_B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+  "base_M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "PR": 2626,
+  "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "source_authorization": "Root reports direct owner messages verified for current2626; this collector does not independently claim those private messages.",
+  "scope": "Read-only actual current982 CI and Host payloads only; no Source/Actions mutation, build, Code or business activity."
+}
