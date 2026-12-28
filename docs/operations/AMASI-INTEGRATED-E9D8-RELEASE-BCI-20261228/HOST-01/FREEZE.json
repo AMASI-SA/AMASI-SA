@@ -1,0 +1,12 @@
+{
+  "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "all_hashes_CRC_exact": true,
+  "archive_bytes": 17874007,
+  "archive_sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a",
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "manifest_rows": 47,
+  "manifest_sha256": "3ac24e1190c2be0f2e89294a78a8683a0a61490e296a5a3c6427e92085f67609",
+  "members": 48,
+  "report_sha256": "7b7ae39f6ac9fa6469fb349f89d09930d98820ef91ebcea767db57f7fefbe6be",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447"
+}

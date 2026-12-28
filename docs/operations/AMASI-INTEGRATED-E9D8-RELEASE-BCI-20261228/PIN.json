@@ -1,0 +1,15 @@
+{
+  "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+  "acceptance": "WIP_B_ORIGINAL_CI_CAPTURE_NOT_PUBLICATION_READY",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "no_sourceCI_payloads_reused_as_B_results": true,
+  "release_PR": 2616,
+  "root_input_sha256": "90bbfa5ae1d3d33138025ee5a6ea8fc23f118c20996f213eff9ae6e5489f8258",
+  "runtime_release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_A5_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "source_candidate_JSON_bytes": 1792038,
+  "source_candidate_JSON_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+  "source_candidate_as_input_only": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\candidate-early\\candidate-source.json"
+}

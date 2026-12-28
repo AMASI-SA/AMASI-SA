@@ -1,0 +1,553 @@
+{
+  "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+  "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "all_original_artifact_digests_sizes_CRC_verified": true,
+  "all_regular_paths_modes_sizes_hashes_match_between_current_hosts": true,
+  "attempt": 1,
+  "current_B_protocol_adapter_workflow_blobs": {
+    ".github/workflows/mezan-production-release.yml": {
+      "bytes": 33985,
+      "git_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+      "mode": "100644",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "type": "blob"
+    },
+    "backend/release_protocol_v5.py": {
+      "bytes": 61486,
+      "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+      "mode": "100644",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "type": "blob"
+    },
+    "scripts/emergent_deployment_adapter.py": {
+      "bytes": 75902,
+      "git_blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+      "mode": "100644",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "type": "blob"
+    }
+  },
+  "deployment_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "full_BCI_nativeCode_or_publication_acceptance": false,
+  "hosts": [
+    {
+      "HTTP_qualification": "Original workflow assertion-step execution and package verifier success; raw HTTP response bodies/response counts are not retained and are not invented.",
+      "actual_checkouts": [
+        {
+          "command_line": 3386,
+          "sha": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+          "value_line": 3387
+        }
+      ],
+      "current_intent_public_files": 390,
+      "environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.NzV8wzWguF/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.NzV8wzWguF/repo/frontend",
+        "git_directory_present": true,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v20.20.2",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.NzV8wzWguF/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.NzV8wzWguF/repo/frontend"
+      },
+      "evidence_artifact": 18034692846,
+      "generated_artifact": 18034403476,
+      "generated_regular_records_file": "HOST-20.20.2-TAR-RECORDS.json",
+      "generated_tgz_sha256": "4bb8c2b0641c84b88859655406eb745cb1da713fe38a02ce8b2f8a4f64d5f3ef",
+      "host_node": "20.20.2",
+      "independently_rederived_backend_records": 1760,
+      "independently_rederived_frontend_records": 1899,
+      "job_id": 161608039898,
+      "job_log": "original-get\\job-161608039898.bin",
+      "job_log_sha256": "9c6709f39a6bf7cc1b33d830e3b47a35798a8355c280ab89de9ca79424ed4e96",
+      "job_source_metadata_head": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "original_evidence_ZIP_sha256": "bc651582174a8b37442874def6ca1df7983bc14aa69d0aa65ecabb7737518fec",
+      "original_generated_ZIP_sha256": "c5c8a23841d75a0267de7de1681fc5d9ac017127adb184a11a2746c8234ac12d",
+      "package": {
+        "backend": {
+          "file_count": 1760,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 617925,
+            "path": "release_identity.json",
+            "sha256": "bf7a82f10afff44acfeea5df177f3d02a6ca8d202e254f04b8d02491c22938f6"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "d8605e888124cc1f4378a9ea47723850884dcbcdadbeae5dc26bfc6ba48e7c5e",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "29d16b332c49a6ca3930a24c4f5e444c50f18b56a09665dd90c1a92df8683ff9",
+          "build_meta": {
+            "bytes": 612646,
+            "path": "build/build-meta.json",
+            "sha256": "32381f7593b066bce7fc3a60fef761b96c78039fdeabac04181e5452e19a4e57"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1899,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "ee3e742249db21b2341fcc20f0cac03728482e7d99ffec9bb4bfc7798322375a",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+        "schema_version": 1,
+        "source_git_sha": "7893bd5328ae004617b9ee33ba721feda57ba447"
+      },
+      "package_digests_exact": true,
+      "steps": [
+        {
+          "completed_at": "2026-12-28T08:42:40Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-28T08:42:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:42:56Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "started_at": "2026-12-28T08:42:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:42:56Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v5",
+          "number": 3,
+          "started_at": "2026-12-28T08:42:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:00Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 4,
+          "started_at": "2026-12-28T08:42:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:00Z",
+          "conclusion": "success",
+          "name": "Select an isolated release toolchain cache",
+          "number": 5,
+          "started_at": "2026-12-28T08:43:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:00Z",
+          "conclusion": "success",
+          "name": "Enable the runtime-observed Host Yarn version",
+          "number": 6,
+          "started_at": "2026-12-28T08:43:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:04Z",
+          "conclusion": "success",
+          "name": "Create a clean tracked-source clone",
+          "number": 7,
+          "started_at": "2026-12-28T08:43:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:04Z",
+          "conclusion": "success",
+          "name": "Prove generated release inputs are absent",
+          "number": 8,
+          "started_at": "2026-12-28T08:43:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:04Z",
+          "conclusion": "success",
+          "name": "Record sanitized Host adapter evidence",
+          "number": 9,
+          "started_at": "2026-12-28T08:43:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:43Z",
+          "conclusion": "success",
+          "name": "Rehearse a conservative outer Host frozen install",
+          "number": 10,
+          "started_at": "2026-12-28T08:43:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:43Z",
+          "conclusion": "success",
+          "name": "Emulate a Cloud Build checkout without Git metadata",
+          "number": 11,
+          "started_at": "2026-12-28T08:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:43Z",
+          "conclusion": "success",
+          "name": "Invoke the Emergent package adapter under the selected Host Node",
+          "number": 12,
+          "started_at": "2026-12-28T08:43:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:47Z",
+          "conclusion": "success",
+          "name": "Verify artifact, proof, identity, and package boundaries",
+          "number": 13,
+          "started_at": "2026-12-28T08:44:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:48Z",
+          "conclusion": "success",
+          "name": "Prove the governed runtime returns build metadata as JSON",
+          "number": 14,
+          "started_at": "2026-12-28T08:44:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:48Z",
+          "conclusion": "success",
+          "name": "Archive verified generated release outputs",
+          "number": 15,
+          "started_at": "2026-12-28T08:44:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:49Z",
+          "conclusion": "success",
+          "name": "Retain verified generated release outputs",
+          "number": 16,
+          "started_at": "2026-12-28T08:44:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:50Z",
+          "conclusion": "success",
+          "name": "Retain sanitized rehearsal evidence",
+          "number": 17,
+          "started_at": "2026-12-28T08:44:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 32,
+          "started_at": "2026-12-28T08:44:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v5",
+          "number": 33,
+          "started_at": "2026-12-28T08:44:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 34,
+          "started_at": "2026-12-28T08:44:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "started_at": "2026-12-28T08:44:50Z",
+          "status": "completed"
+        }
+      ],
+      "tar_regular_files": 396,
+      "tar_total_members": 402
+    },
+    {
+      "HTTP_qualification": "Original workflow assertion-step execution and package verifier success; raw HTTP response bodies/response counts are not retained and are not invented.",
+      "actual_checkouts": [
+        {
+          "command_line": 3386,
+          "sha": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+          "value_line": 3387
+        }
+      ],
+      "current_intent_public_files": 390,
+      "environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.MO7rEWqNFl/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.MO7rEWqNFl/repo/frontend",
+        "git_directory_present": true,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v24.19.0",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.MO7rEWqNFl/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.MO7rEWqNFl/repo/frontend"
+      },
+      "evidence_artifact": 18035546677,
+      "generated_artifact": 18034559265,
+      "generated_regular_records_file": "HOST-24.19.0-TAR-RECORDS.json",
+      "generated_tgz_sha256": "a772e8d2b1374944bf09d6bc84c971d8f673cbd63fc69b948bc40816f8c7a051",
+      "host_node": "24.19.0",
+      "independently_rederived_backend_records": 1760,
+      "independently_rederived_frontend_records": 1899,
+      "job_id": 161608039937,
+      "job_log": "original-get\\job-161608039937.bin",
+      "job_log_sha256": "cd70145bdd31e23f6f7b7783aee1923f6d15dd3a29abc264dc6761a59ea4f868",
+      "job_source_metadata_head": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "original_evidence_ZIP_sha256": "0b653704cb741e1835e1e8c4aedbadaebb2b2940f6556f91e6356b503f6c2c68",
+      "original_generated_ZIP_sha256": "68f4410e06182c19074306979822a9c3ea6f124fd3120260cac70edf3fb53b17",
+      "package": {
+        "backend": {
+          "file_count": 1760,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 617925,
+            "path": "release_identity.json",
+            "sha256": "bf7a82f10afff44acfeea5df177f3d02a6ca8d202e254f04b8d02491c22938f6"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "d8605e888124cc1f4378a9ea47723850884dcbcdadbeae5dc26bfc6ba48e7c5e",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "29d16b332c49a6ca3930a24c4f5e444c50f18b56a09665dd90c1a92df8683ff9",
+          "build_meta": {
+            "bytes": 612646,
+            "path": "build/build-meta.json",
+            "sha256": "32381f7593b066bce7fc3a60fef761b96c78039fdeabac04181e5452e19a4e57"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1899,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "ee3e742249db21b2341fcc20f0cac03728482e7d99ffec9bb4bfc7798322375a",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+        "schema_version": 1,
+        "source_git_sha": "7893bd5328ae004617b9ee33ba721feda57ba447"
+      },
+      "package_digests_exact": true,
+      "steps": [
+        {
+          "completed_at": "2026-12-28T08:42:40Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-28T08:42:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:42:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "started_at": "2026-12-28T08:42:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:42:57Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v5",
+          "number": 3,
+          "started_at": "2026-12-28T08:42:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:01Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 4,
+          "started_at": "2026-12-28T08:42:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:01Z",
+          "conclusion": "success",
+          "name": "Select an isolated release toolchain cache",
+          "number": 5,
+          "started_at": "2026-12-28T08:43:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:01Z",
+          "conclusion": "success",
+          "name": "Enable the runtime-observed Host Yarn version",
+          "number": 6,
+          "started_at": "2026-12-28T08:43:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:05Z",
+          "conclusion": "success",
+          "name": "Create a clean tracked-source clone",
+          "number": 7,
+          "started_at": "2026-12-28T08:43:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:05Z",
+          "conclusion": "success",
+          "name": "Prove generated release inputs are absent",
+          "number": 8,
+          "started_at": "2026-12-28T08:43:05Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:06Z",
+          "conclusion": "success",
+          "name": "Record sanitized Host adapter evidence",
+          "number": 9,
+          "started_at": "2026-12-28T08:43:05Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:38Z",
+          "conclusion": "success",
+          "name": "Rehearse a conservative outer Host frozen install",
+          "number": 10,
+          "started_at": "2026-12-28T08:43:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:43:38Z",
+          "conclusion": "success",
+          "name": "Emulate a Cloud Build checkout without Git metadata",
+          "number": 11,
+          "started_at": "2026-12-28T08:43:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:38Z",
+          "conclusion": "success",
+          "name": "Invoke the Emergent package adapter under the selected Host Node",
+          "number": 12,
+          "started_at": "2026-12-28T08:43:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:42Z",
+          "conclusion": "success",
+          "name": "Verify artifact, proof, identity, and package boundaries",
+          "number": 13,
+          "started_at": "2026-12-28T08:44:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:42Z",
+          "conclusion": "success",
+          "name": "Prove the governed runtime returns build metadata as JSON",
+          "number": 14,
+          "started_at": "2026-12-28T08:44:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:43Z",
+          "conclusion": "success",
+          "name": "Archive verified generated release outputs",
+          "number": 15,
+          "started_at": "2026-12-28T08:44:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:44Z",
+          "conclusion": "success",
+          "name": "Retain verified generated release outputs",
+          "number": 16,
+          "started_at": "2026-12-28T08:44:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:44Z",
+          "conclusion": "success",
+          "name": "Retain sanitized rehearsal evidence",
+          "number": 17,
+          "started_at": "2026-12-28T08:44:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:44Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 32,
+          "started_at": "2026-12-28T08:44:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:44Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v5",
+          "number": 33,
+          "started_at": "2026-12-28T08:44:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 34,
+          "started_at": "2026-12-28T08:44:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-28T08:44:45Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "started_at": "2026-12-28T08:44:45Z",
+          "status": "completed"
+        }
+      ],
+      "tar_regular_files": 396,
+      "tar_total_members": 402
+    }
+  ],
+  "no_build_tests_source_changes_or_Actions_extra_GET": true,
+  "no_old_Host_or_sourceCI_results_adopted": true,
+  "run": 52258727697,
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_A5_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "source_candidate_JSON_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+  "verdict": "QUALIFIED_PASS_CURRENT_B_HOST20_24_INPUTS_ONLY"
+}
