@@ -2,7 +2,7 @@
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "sourceCI_raw_all_uploaded": false,
   "sourceCI_raw_remote_verified": false,
-  "parts_branch_reachable_after_this_commit": 33,
+  "parts_branch_reachable_after_this_commit": 41,
   "total_parts": 46,
   "local_archive_verified": true,
   "independent_SourceCI_peer": "de9d71d221e21a47f1d024931d94b8158302f3f1 qualified current SourceCI-only; raw remote was pending at its freeze",
