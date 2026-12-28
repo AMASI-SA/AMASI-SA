@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-28T13:13:19.127292+00:00",
+  "verdict": "SIX_OWN_REVIEW_REMOTE_FILES_AND_RAW14CRC13HASHES_EXACT",
+  "commit": "48c0e527ba3814eaabe264b5f6ef2ed07876d72c",
+  "tree": "bbb70a89e2c1ac2f59f5cb789a8a04dd11339bae",
+  "branch": "codex/amasi-r1-b394-independent-review-20261228",
+  "prefix": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 10245,
+      "sha256": "9068c2a5e90bdaa6fe43f051e94e8b168051e9d2a649afd310fbd24f538f4e49",
+      "Git_blob": "9109759f0332cb3a709c5abb57c6866ef01b423b"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/REPORT.md",
+      "bytes": 4486,
+      "sha256": "33f5a02ae26553725734085a3331e27f9fc09c22be8962301ec72ee98acd95e3",
+      "Git_blob": "0e1a9dd39b58f932d09b638bbadde8f7fcb0b618"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/FINDING.json",
+      "bytes": 3311,
+      "sha256": "b5ab21d177853c047fe376cb6463217a330a9fe101a7e2775aa55e2cf9a6d80b",
+      "Git_blob": "0c2b6706a15fb41cee596337da1d984f558dcdb4"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 855,
+      "sha256": "32c88202322b31e01dfc17e6c2ea19de38e55e58c3c24b57e740bc6c0f817b5d",
+      "Git_blob": "69cd4053e0fe8b74767550559c493280c2c73e83"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/FREEZE.json",
+      "bytes": 475,
+      "sha256": "e155b7c43b26476dcb85da23bb1bef6c92ada7ac830be9ae88dda9f7b8e001f7",
+      "Git_blob": "92c799558145f058708f47e4c50efaa307064ec1"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/R1-B394-INDEPENDENT-REVIEW-01.zip",
+      "bytes": 58843,
+      "sha256": "01b3a16ad8f020283dea6e027a9c1e4465baa43f9ed7c044fe1494d52b3e3c1f",
+      "Git_blob": "e492bc3ef5eef21d9d511f9678d40a6867420fce"
+    }
+  ],
+  "CRC_members": 14,
+  "inner_hash_rows": 13,
+  "material_findings": 1,
+  "source_changes_or_tests_or_native_DB_by_reviewer": false
+}

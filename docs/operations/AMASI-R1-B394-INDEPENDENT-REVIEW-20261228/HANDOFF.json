@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-28T13:14:07.933395+00:00",
+  "verdict": "CHANGES_REQUESTED_BOUNDED_R1_DIAGNOSTIC_COMPLETENESS",
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "tree": "99676e731ad0b7d17d2a5fbd6eaa4c89d8f73851",
+  "sole_parent": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+  "base_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "future_branch_only": true,
+  "material_findings": [
+    "R1-MIXED-CANDIDATE-COMPLETENESS-01"
+  ],
+  "diagnostic_completeness_source_change_required": true,
+  "live_business_impact_proven": false,
+  "review_packet_commit": "48c0e527ba3814eaabe264b5f6ef2ed07876d72c",
+  "REPORT_sha256": "9068c2a5e90bdaa6fe43f051e94e8b168051e9d2a649afd310fbd24f538f4e49",
+  "MANIFEST_sha256": "32c88202322b31e01dfc17e6c2ea19de38e55e58c3c24b57e740bc6c0f817b5d",
+  "archive": {
+    "bytes": 58843,
+    "sha256": "01b3a16ad8f020283dea6e027a9c1e4465baa43f9ed7c044fe1494d52b3e3c1f",
+    "members": 14,
+    "hash_rows": 13
+  },
+  "all_six_remote_bytes_and_Git_blobs_exact": true,
+  "raw14CRC13hashes": true,
+  "readback_sha256": "dc347be7c857f566ae86935bfea533971ab307ecfba1e19594cf803064053665",
+  "links": {
+    "report": "https://github.com/AMASI-SA/AMASI-SA/blob/48c0e527ba3814eaabe264b5f6ef2ed07876d72c/docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/REPORT.json",
+    "finding": "https://github.com/AMASI-SA/AMASI-SA/blob/48c0e527ba3814eaabe264b5f6ef2ed07876d72c/docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/FINDING.json",
+    "manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/48c0e527ba3814eaabe264b5f6ef2ed07876d72c/docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8151418793"
+  },
+  "original_GREEN": "21P0FES/3 original native Mongo deselected; not repeated by reviewer",
+  "current222imports222exec_rehashed": true,
+  "native_MQL_session_owner_auth_public_b394_LinuxCI_release_or_stock_acceptance": false,
+  "no_source_Rootdocs_A6_B_intent_or_runtime_changes": true,
+  "no_tests_DB_service_Actions_GET_Code_build_loader_provider_or_live_tool_by_reviewer": true,
+  "prior_R4_authorship_disclosed_no_semantic_selfapproval": true,
+  "next": "Root and source author decide bounded successor/RED/native plan; no automatic patch or publication."
+}
