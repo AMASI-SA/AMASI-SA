@@ -1,0 +1,287 @@
+{
+  "phase": "FINAL_INDEPENDENT_SOURCE091_AND_B5887_ORIGINAL_CI_REVIEW",
+  "created_UTC": "2026-12-28T00:16:19.406553+00:00",
+  "verdict": "QUALIFIED_PASS_FOR_FROZEN_SOURCE_AND_B_CI_INPUTS_ONLY",
+  "material_blocker_in_reviewed_frozen_inputs": null,
+  "source": {
+    "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+    "sole_parent_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "reconciled_source_records": 7679,
+    "source_blob_modes_replayed_exact_from_reviewed50b": 20,
+    "other_J_records_preserved": 7659,
+    "Qoyod_code_test_frontend_records_preserved": 9,
+    "J_intent_and_source_history_preserved": true,
+    "prior_independent_source_report_SHA256": "94623730e050ef308df0e58df3987015d1c094581862ae159661baa2e10afe18",
+    "prior_independent_source_manifest_SHA256": "85bd1cfa3cc63330843f889b01381d8f7e7343134fe3fb58602fcd980e2923ce",
+    "prior_source_remote_commit": "886be26698ec8ab813d2fc6aaeaab405428462d6",
+    "original_source_CI": {
+      "workflows": 22,
+      "success": 21,
+      "Creator_original_conditional_SKIP": 1,
+      "checks_success": 38,
+      "checks_original_conditional_SKIP": 7,
+      "successful_actual_checkouts": 37,
+      "literal_A": 18,
+      "exact_A_tree_merge": 19,
+      "required_success": 4,
+      "XML_files": 20,
+      "XML_FES": [
+        0,
+        0,
+        0
+      ]
+    },
+    "local_Qoyod_original_module_previous_review": "25 parent methods +45 passing subtests, synthetic Windows only; not an additional fresh Linux/Production test claim."
+  },
+  "B": {
+    "commit": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "tree": "6a14caaa447d7b1669381f73a323394612399129",
+    "sole_parent_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "one_intent_only_path_after_A": true,
+    "paths_after_J": 21,
+    "intent_raw_SHA256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "intent_raw_bytes": 1788847,
+    "candidate_original_artifact": 18004919684,
+    "runtime": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+    "PR": 2605,
+    "draft": true,
+    "current_merge": "2d43abab557027d58593c4c0e5584412d7ed627d",
+    "merge_parents": [
+      "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "5887a5530eb903d02944d77cc3e0d888ec046b90"
+    ],
+    "all7679_merge_tree_records_exact_B": true
+  },
+  "original_B_terminal": {
+    "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "governed_source_A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "merge": "2d43abab557027d58593c4c0e5584412d7ed627d",
+    "base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "workflow_count": 22,
+    "workflow_conclusions": {
+      "success": 21,
+      "skipped": 1
+    },
+    "checks": {
+      "skipped": 6,
+      "success": 40
+    },
+    "check_count": 46,
+    "jobs": {
+      "success": 39,
+      "skipped": 6
+    },
+    "job_count": 45,
+    "checkout_count": 39,
+    "checkout_types": {
+      "LITERAL_B": 20,
+      "B_TREE_EQUIVALENT_PR_MERGE": 19
+    },
+    "required": [
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757505/job/161380035862",
+        "name": "Frontend build",
+        "state": "SUCCESS",
+        "workflow": "Mezan Production Release"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757521/job/161380035703",
+        "name": "Frontend dependency and CSP checks",
+        "state": "SUCCESS",
+        "workflow": "Security Gate"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757505/job/161380035654",
+        "name": "Backend preflight",
+        "state": "SUCCESS",
+        "workflow": "Mezan Production Release"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757521/job/161380035367",
+        "name": "Backend security contracts",
+        "state": "SUCCESS",
+        "workflow": "Security Gate"
+      }
+    ],
+    "all_attempts_one": true,
+    "same_repo_PR": true,
+    "artifact_count": 21,
+    "run_ZIP_count": 21,
+    "JUnit_files": 20,
+    "any_JUnit_FES": false,
+    "CodeQL_aggregate": {
+      "id": 161382541878,
+      "state": "success",
+      "head": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "annotations": 0
+    },
+    "no_new_tests_or_CI_or_source_action": true
+  },
+  "original_skipped_B_jobs": [
+    {
+      "id": 161381189496,
+      "run": 52187757588,
+      "name": "Publication backend and existing write guards"
+    },
+    {
+      "id": 161381190034,
+      "run": 52187757588,
+      "name": "Publication frontend and existing media flow"
+    },
+    {
+      "id": 161380075071,
+      "run": 52187757472,
+      "name": "reviewed-candidate"
+    },
+    {
+      "id": 161380181110,
+      "run": 52187757452,
+      "name": "Backend settings and zero-write regressions"
+    },
+    {
+      "id": 161380181416,
+      "run": 52187757452,
+      "name": "Frontend Snapchat settings tests and build"
+    },
+    {
+      "id": 161383529617,
+      "run": 52187757505,
+      "name": "Emergent manual redeploy required"
+    }
+  ],
+  "custody": {
+    "peer_final_report_SHA256": "97f02c6ad09181688e37d33256ecd1aeb5c37ef2d7b3da43d6318f9b59013411",
+    "peer_final_manifest_SHA256": "72f662c8ffe2b5eb603d2571ce31a55ffaafe4e1f0790e657dce59d9a7422e50",
+    "all1157_listed_member_hashes_verified": true,
+    "original_raw_ZIP_SHA256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+    "original_raw_ZIP_bytes": 24574753,
+    "original_raw_ZIP_members": 1158,
+    "original_raw_ZIP_CRC": "PASS",
+    "all21_artifact_API_digest_size_head_same_repo_and_CRC_verified": true,
+    "all21_original_attempt1_run_ZIP_computed_SHA_and_CRC_verified": true,
+    "run_ZIP_API_server_digest_claim": false,
+    "peer_evidence_commit": "4ec4bbdcd742c055f1360c090f0128d1ee0b2d6c",
+    "peer_remote_head_verified_by_peer_receipt": true,
+    "peer_remote_raw_download_independently_repeated_here": false,
+    "independent_source_and_B_stores_no_alternates": true
+  },
+  "native_Host_and_loader": {
+    "prior_independent_Host_report_SHA256": "18514a8afee0069ebc9a4e5024dce2c3b1f2ae5929de7908f119046c29a18533",
+    "prior_Host_manifest_SHA256": "d0f01c1af376204475e0efb31da0c518fc7bff1a059be1571295791c96d27c13",
+    "prior_Host_remote_commit": "adf8d16bb278016afeadfd1c04b6c6f73ca084d6",
+    "actual_Host20_job": 161382754529,
+    "actual_Host24_job": 161382754558,
+    "both_literal_B_clean_clone_Gitless_dispatcher_full_original_loader_and_Git_and_package_and_JSON_MIME_step_success": true,
+    "unchanged_Host_timeout_minutes": 45,
+    "generated_regular_records_each_host": 395,
+    "all395_path_mode_size_hash_records_exact_between_hosts_and_intent": true,
+    "frontend_package_records": 1895,
+    "backend_package_records": 1757,
+    "both_package_tree_record_digests_rederived_as_data": true,
+    "whole_five_module_native_preflight_tests": 163,
+    "whole_affected_identity_module_methods": 31,
+    "per_node_native163_XML_or_verbose_claim": false,
+    "Source_A_Host_compatibility10_not_substituted_for_actual_B_rehearsals": true
+  },
+  "fresh_B_coverage": {
+    "main_XML_parents": 1286,
+    "main_XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "Meta_actual_XML_total": 106,
+    "Meta_new_actual_XML": 104,
+    "Snap_new_actual_XML": 19,
+    "executive_optional_view_new_actual_XML": 27,
+    "F01_plan_and_team_total_actual_XML": 74,
+    "native_charge_export_total_actual_XML": 71,
+    "fee_XML": 33,
+    "owner_navigation_XML": 20,
+    "native_inventory_XML": 93,
+    "native_86MiB_case_originally_executed": true,
+    "RSS_unique_original_cases": [
+      0,
+      1000
+    ],
+    "RSS_execution_nodes_across_three_XML_contexts": 6,
+    "all_four_original_stocktake_cases_executed": true,
+    "Google_new_source_bound_cases": 30,
+    "Google_whole_file_native_batch_passed": 167,
+    "TikTok_new_source_bound_cases": 115,
+    "TikTok_whole_file_native_batch_passed": 927,
+    "Google_TikTok_per_node_XML_retained": false,
+    "all20_original_XML_zero_FES": true,
+    "global_unique_test_sum_claim": false,
+    "passing_subtests": "Per-file exact header deltas validated against original producer summary; not counted twice as parent methods.",
+    "new_Google_offline_skipped_executions": 60,
+    "new_Meta_offline_skipped_executions": 104,
+    "Security_original_deselected": 1,
+    "Security_filter_unchanged": "not test_success_cache_survives_fresh_database_client"
+  },
+  "fresh_B_performance": [
+    {
+      "artifact": 18007219589,
+      "member": "operational-demand-read-benchmark.json",
+      "bytes": 13624,
+      "SHA256": "1b00fa98dfef3eba248d95906daa76eec98d1d3cd9aaf414722e4ad1aaf303ad",
+      "values": {
+        "environment": "isolated loopback Mongo; ASGI transport; no browser/network timing",
+        "cold_home_ms": 1605.4837679998855,
+        "cold_home_measurement": "first HTTP 200; readiness checked every 250ms alongside light-route probes; not browser paint",
+        "home_ready_p95_ms": 10.502703999918594,
+        "first_useful_target_met": true,
+        "ready_target_met": true
+      }
+    },
+    {
+      "artifact": 18007219589,
+      "member": "operational-demand-register-benchmark.json",
+      "bytes": 1757,
+      "SHA256": "9ea750ccd99887007fbd3a17ee3965498eef84496536e33d2c064373ff6c08fb",
+      "values": {
+        "environment": "isolated loopback Mongo; ASGI; in-process builder test seam for exact work counts; no browser/network timing",
+        "financial_results_equal": true,
+        "source_unchanged": true,
+        "report_reduction_fraction": 0.95
+      }
+    }
+  ],
+  "current_CodeQL": {
+    "aggregate": {
+      "id": 161382541878,
+      "state": "success",
+      "head": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "annotations": 0
+    },
+    "both_python_and_Javascript_uploads_complete_with_current_merge_checkouts": true,
+    "old_alert_free_claim": false
+  },
+  "qualifications": [
+    "All original B workflows are terminal, with the six original conditional job skips and one Security exclusion retained. The20 XML files having zero F/E/S does not erase60 Google or104 Meta skipped executions in other offline contexts.",
+    "Google30/TikTok115 are bound to exact unchanged source plus unfiltered native whole-file167/927 passing batches, without per-node XML. Meta104/Snap19/executive27 are matched to new XML nodes.",
+    "Whole five-unit native163 includes the exact31 identity methods; there is no individual verbose/XML trace for every method or subtest.",
+    "Fresh isolated B first-useful timing is1605.4837679998855ms with target=true and ready target=true. ASGI+loopback synthetic timing is not browser paint/Production performance and does not retroactively close historical PERF-1.",
+    "Native Mongo cases use genuine disposable UUID fixtures and existing declared resource inputs. No Production cgroup, real provider, financial-data completeness or live-cost correctness claim.",
+    "Host package digests and all395 generated records are reproduced as data, with canonical Linux loader execution established from original native command/step receipts. This reviewer did not rerun a loader, emulate POSIX modes, or retry the historical NTFS canonical limitation.",
+    "HTTP exact-body/MIME/cache assertions ran natively, but raw HTTP response/header traffic was not retained. No actual Emergent Cloud argv/install/snapshot-order claim.",
+    "R/G metadata, raw provider fields, timestamps or Qoyod invoice/payment markers do not confer advertising authority, complete delayed spend, fees/COGS, or inventory proof. Missing native proofs remain unknown.",
+    "Previous failed sources, Windows diagnostics, reviewer parser/selection mistakes and original collector path/media errors remain preserved. No CI rerun, waived assertion, changed limit, new fixture flag, source mutation or hidden failure."
+  ],
+  "remaining_release_conditions": [
+    "Root must reconcile the then-current Production and exact intended deployment before any merge/publication decision; this fresh Git observation is time-bounded.",
+    "Any active lease remains owned by its actor. This review neither inspected live status nor permits clearing or bypassing it.",
+    "All original native deployment rehearsal/build, source/intent/current-HEAD/mode/manifests, prepare/prepublish gates remain required on the actual governed workspace.",
+    "Explicit authorization and the mandatory observed deployment-success plus original verify3 exact deployment/source/RG are separate from source and B CI acceptance.",
+    "Post-publication financial/inventory acceptance must use approved read-only flow and keep strict unknowns; no live acceptance was performed here."
+  ],
+  "Production_fresh_Git_observed_at_review_seal": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "source_or_tests_or_intent_or_permissions_changed": false,
+  "new_tests_or_builds_or_loaders_or_CI_or_live_operations": false,
+  "release_merge_publication_approved_by_this_review": false
+}
