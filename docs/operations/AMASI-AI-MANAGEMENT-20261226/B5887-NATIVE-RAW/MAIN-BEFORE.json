@@ -1,0 +1,14 @@
+{
+  "acceptable": true,
+  "branch": "hotfix/prod-snap-meta-final",
+  "guard": {
+    "active": false
+  },
+  "head_after": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "head_before": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "label": "before-clone",
+  "tracked_status_after": "",
+  "tracked_status_before": "",
+  "tree": "0a6ef6ab20f4d3306c93f071aae6a6423d90382e",
+  "utc": "2026-12-28T00:18:51.124767+00:00"
+}

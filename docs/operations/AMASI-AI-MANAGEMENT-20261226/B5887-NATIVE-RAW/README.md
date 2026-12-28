@@ -1,0 +1,7 @@
+Original Code native rehearsal evidence for frozen A091/B5887 on J82.
+
+The one original run exited0. This packet retains its full original649-file manifest,316 command/log records,41 main-state snapshots and generated package inputs. Native Linux aarch64/Node24.19.0 dispatches the unchanged reviewed adapter, governed Node22.23.2/Yarn1.22.22, Gitless plain yarn build and two clean builds. The original frontend, package, loader/Git and identity checks passed. Main snapshots were inactive/J82/clean, observation rather than an atomic lease.
+
+Root verified all660 capture records,649 original records and661 ZIP CRCs, exact frozen intent, all395 generated file byte/mode records against both original CI Host artifacts and complete package proofs (Frontend1895/Backend1757). Of the395 generated regular files,392 are Frontend build files; the remaining3 are the reproducibility proof, Backend identity and tracked intent. Metadata files391 include the two source-bound header files; public-file manifest389 excludes them.
+
+Scope: qualified original isolated build/package evidence only. No Preview/HTTP, actual Emergent Cloud snapshot handoff, merge/publication approval or live ChatGPT financial/inventory acceptance is proved here. Independent native raw review remains separate. The preserved C90 environment preflight refusal remains a first attempt; this helper changes only the two reviewed parent-environment presence checks.

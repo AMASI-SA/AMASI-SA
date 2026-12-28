@@ -1,0 +1,63 @@
+{
+  "scope": "ROOT_ORIGINAL_NATIVE_BUILD_PACKAGE_EVIDENCE_ACCEPTANCE_NOT_DEPLOYMENT",
+  "verdict": "QUALIFIED_PASS",
+  "A": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+  "archive_sha256": "77d9b0c6abb47218fce4b30645d4a2527ffbede578c695b3469747562a924ca4",
+  "all316_command_records_and_log_digests_validated": true,
+  "expected_git_diff_nonempty_exits": [
+    {
+      "index": 79,
+      "label": "nonempty-J-A",
+      "expected_exit": 1
+    },
+    {
+      "index": 111,
+      "label": "nonempty-A-B-intent",
+      "expected_exit": 1
+    }
+  ],
+  "all41_original_main_snapshots_inactive_J82_clean": true,
+  "actual_native_host": {
+    "version": "24.19.0",
+    "platform": "linux",
+    "arch": "arm64",
+    "execPath": "/usr/bin/node"
+  },
+  "native_Python": "3.11.18",
+  "gitless_plain_yarn_build_native_exit": 0,
+  "original_loader_git_frontend_package_identity_commands_exit0": true,
+  "intent_bytes_exact_frozen_B": true,
+  "two_clean_builds_exact_proof": true,
+  "generated_regular_records": 395,
+  "frontend_regular_files": 392,
+  "buildmeta_file_rows": 391,
+  "buildmeta_public_file_rows": 389,
+  "cross_original_CI_Host_proofs": [
+    {
+      "original_Host": "20.20.2",
+      "artifact": "18007057550",
+      "all395_byte_and_mode_records_equal_native": true,
+      "complete_original_package_proof_equal": true
+    },
+    {
+      "original_Host": "24.19.0",
+      "artifact": "18006309362",
+      "all395_byte_and_mode_records_equal_native": true,
+      "complete_original_package_proof_equal": true
+    }
+  ],
+  "package_counts": {
+    "frontend": 1895,
+    "backend": 1757
+  },
+  "helper_bytes_match_reviewed08f8": true,
+  "Preview_HTTP": "NOT_RUN_BY_EXPLICIT_SCOPE",
+  "actual_Cloud_snapshot_install_build_and_production_verification": "PENDING_SEPARATELY_AUTHORIZED_RELEASE",
+  "postpublication_ChatGPT_finance_inventory_acceptance": "PENDING",
+  "main_state_observation_not_lease_or_atomic_fence": true,
+  "recorded_utc": "2026-12-28T00:44:22.711146+00:00",
+  "production_changed": false
+}

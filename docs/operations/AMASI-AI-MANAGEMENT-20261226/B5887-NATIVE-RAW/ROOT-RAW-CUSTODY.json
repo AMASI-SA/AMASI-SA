@@ -1,0 +1,13 @@
+{
+  "scope": "ORIGINAL_NATIVE_DOWNLOAD_AND_BYTE_CUSTODY_ONLY_NOT_DEPLOYMENT",
+  "local_raw": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\native-attempt02\\NATIVE-B5887-RAW.zip",
+  "archive_bytes": 5299178,
+  "archive_sha256": "77d9b0c6abb47218fce4b30645d4a2527ffbede578c695b3469747562a924ca4",
+  "members": 661,
+  "capture_rows_verified": 660,
+  "original_rows_verified": 649,
+  "all_CRC_pass": true,
+  "recorded_utc": "2026-12-28T00:40:55.722786+00:00",
+  "source": "Native Code Explorer Download normal UI; browser download event did not fire but complete Windows Downloads file acquired and exact native printed pins matched",
+  "production_changed": false
+}
