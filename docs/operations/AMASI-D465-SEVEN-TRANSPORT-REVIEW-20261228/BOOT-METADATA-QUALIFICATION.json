@@ -1,0 +1,9 @@
+{
+  "status": "BOOT_DIFFERENCE_PRESERVED_NOT_NORMALIZED",
+  "distinct_boot_stamps": 2,
+  "all_match_previously_retained_original_D465_verify_boots": true,
+  "default_and_explicit_full_boot_equal": true,
+  "source_RG_equal_in_all_five": true,
+  "previous_independent_verify_review_commit": "3981e97d3eda38957c1aa4d7ad2aadc01893330c",
+  "release_objects_not_claimed_byte_identical_across_all_five": true
+}
