@@ -40,6 +40,42 @@ STOCKOUT_POLICIES = {
 }
 DEFAULT_LOW_STOCK_THRESHOLD = 3
 
+# Facts used to distinguish unlimited service work from warehouse picking.
+# Keep the approval snapshot and its configuration fence on these same fields.
+DIRECT_ASSEMBLY_CATALOG_FIELDS = frozenset({
+    "product_type", "type", "unlimited_quantity", "is_infinite", "status",
+    "deleted", "deleted_at", "archived", "is_deleted", "is_archived",
+    "raw_salla.type", "raw_salla.product_type", "raw_salla.unlimited_quantity", "raw_salla.is_infinite",
+})
+
+
+def nonstock_service_assembly(product, profile=None, physical_review=None):
+    """Only proven unlimited service work may skip finished-product stock.
+
+    Actual lots and the current classification are checked by the caller.
+    Missing/contradictory catalog facts or a physical override keep the stock
+    requirement. Component/material reservations remain independent.
+    """
+    from salla_stock_opening import service_candidate
+
+    if not service_candidate(product):
+        return False
+    raw = product.get("raw_salla")
+    raw = raw if isinstance(raw, dict) else {}
+    unlimited = [row.get(field) for row in (product, raw) for field in ("unlimited_quantity", "is_infinite")]
+    if not any(value is True for value in unlimited) or any(value is not None and value is not True for value in unlimited):
+        return False
+    if (profile or {}).get("inventory_policy") not in (None, "", INVENTORY_POLICY_FINISHED_GOODS_UNLIMITED):
+        return False
+    if physical_review is not None and (
+        physical_review.get("physical") is not False
+        or type(physical_review.get("revision")) is not int or physical_review["revision"] < 1
+        or physical_review.get("product") != product["mezan_product_id"]
+        or physical_review.get("provider_id") != str(product["salla_product_id"])
+    ):
+        return False
+    return True
+
 _COD_MARKERS = {
     "cod",
     "cash on delivery",

@@ -1,6 +1,6 @@
 import React,{act} from 'react';
 import {createRoot} from 'react-dom/client';
-import SallaOpenings from './SallaOpenings';
+import SallaOpenings,{reviewRows} from './SallaOpenings';
 import {operationalApi as api} from './api';
 
 jest.mock('react-router-dom',()=>({Link:({children,to})=><a href={to}>{children}</a>}));
@@ -117,4 +117,103 @@ test('a failed live count check after successful classification keeps the catalo
   expect(findButton('مراجعة')).toBeTruthy();
   expect(api.previewStandaloneInventory).not.toHaveBeenCalled();
   expect(api.saveStandaloneInventory).not.toHaveBeenCalled();
+});
+
+const valuationIssue='inventory_valuation_reconciliation_required';
+const heldNecklace=(quantity=118)=>({id:'mpv2_1008190362',name:'قلادة روز بالاسم حسب الطلب',sku:'AMS11889',
+  salla_counts:[{opening:'gold-opening',variant:'gold',label:'ذهبي',quantity,initial:118,approved:true,approved_quantity:118}]});
+const necklaceLot=(patch={})=>({id:'gold-lot',kind:'product',product_id:'mpv2_1008190362',variant_id:'gold',
+  warehouse_name:'المستودع',location_code:'251',physical:118,reserved:0,held:118,available:0,
+  availability_issues:[valuationIssue],...patch});
+
+test('a Salla count change preserves the valuation hold and reports only the unexplained three units',async()=>{
+  api.sallaReview.mockResolvedValue(catalog(heldNecklace()));
+  api.inventoryAvailability.mockResolvedValue({items:[necklaceLot()],source:'warehouse_locations',read_only:true});
+  await render();
+  expect(host.querySelector('tbody').textContent).toContain('موقوف للتقييم');
+  expect(host.querySelector('tbody').textContent).not.toContain('فرق في الكمية');
+  api.sallaReview.mockResolvedValue(catalog(heldNecklace(115)));
+  await click('إعادة القراءة');
+  const row=host.querySelector('tbody tr');
+  expect(row.textContent).toContain('موقوف للتقييم');
+  expect(row.textContent).toContain('فرق في الكمية');
+  expect(row.querySelector('bdi').textContent).toBe('-3');
+  expect(row.textContent).not.toContain('+115');
+  await click('فحص الفرق');
+  expect(dialog().textContent).toContain('الفرق في الكمية');
+  expect(dialog().textContent).toContain('القطع الموقوفة مسجلة بالفعل');
+  expect(api.previewStandaloneInventory).not.toHaveBeenCalled();
+  expect(api.saveStandaloneInventory).not.toHaveBeenCalled();
+});
+
+test('the valuation filter includes held stock with a simultaneous quantity difference',async()=>{
+  api.sallaReview.mockResolvedValue(catalog(heldNecklace(115)));
+  api.inventoryAvailability.mockResolvedValue({items:[necklaceLot()],source:'warehouse_locations',read_only:true});
+  await render();
+  await select(host.querySelector('[aria-label="حالة المخزون"]'),'7');
+  expect(host.querySelectorAll('tbody tr')).toHaveLength(1);
+  expect(host.querySelector('tbody').textContent).toContain('AMS11889');
+  await select(host.querySelector('[aria-label="حالة المخزون"]'),'4');
+  expect(host.querySelectorAll('tbody tr')).toHaveLength(1);
+});
+
+test('quantity comparison excludes reservations and includes held pieces across lots',()=>{
+  const lots=[necklaceLot({physical:100,reserved:2,held:98}),
+    necklaceLot({id:'other-lot',physical:18,reserved:0,held:0,available:18,availability_issues:[]})];
+  const [same]=reviewRows([heldNecklace(116)],lots);
+  expect(same.quantityDifference).toBe(0);
+  expect(same.state).toBe(7);
+  const [short]=reviewRows([heldNecklace(113)],lots);
+  expect(short.quantityDifference).toBe(-3);
+  expect(short.state).toBe(4);
+  expect(short.available).toBe(18);
+  expect(short.held).toBe(98);
+});
+
+test('ordinary available stock still matches Salla after reservations',()=>{
+  const [row]=reviewRows([heldNecklace(115)],[necklaceLot({reserved:3,held:0,available:115,availability_issues:[]})]);
+  expect(row.quantityDifference).toBe(0);
+  expect(row.state).toBe(1);
+  const [short]=reviewRows([heldNecklace(114)],[necklaceLot({reserved:3,held:0,available:115,availability_issues:[]})]);
+  expect(short.quantityDifference).toBe(-1);
+});
+
+test('unknown or inconsistent stock does not turn a hold into a proven match or a made-up difference',()=>{
+  for(const changed of [{held:null},{reserved:null},{physical:117},{physical:NaN},{available:null}]){
+    const [row]=reviewRows([heldNecklace(115)],[necklaceLot(changed)]);
+    expect(row.state).toBe(6);
+    expect(row.quantityDifference).toBeNull();
+  }
+  const [otherHold]=reviewRows([heldNecklace()],[necklaceLot({availability_issues:['stock_condition_reconciliation_required']})]);
+  expect(otherHold.state).toBe(6);
+  expect(otherHold.quantityDifference).toBe(0);
+  // Opposing errors in two lots must not cancel into a proven stock total.
+  const [inconsistent]=reviewRows([heldNecklace(118)],[necklaceLot({physical:117}),
+    necklaceLot({id:'other-lot',physical:1,held:0,available:0,availability_issues:[]})]);
+  expect(inconsistent.state).toBe(6);
+  expect(inconsistent.quantityDifference).toBeNull();
+});
+
+test('two approved colors keep separate quantities and warn before changing their shared physical classification',async()=>{
+  const bracelet={...product(true),id:'mpv2_1526914315',name:'إسوارة زهور زرقاء',sku:'AMS10011',salla_counts:[
+    {opening:'silver-opening',variant:'silver',label:'فضي',quantity:41,approved:true,approved_quantity:41},
+    {opening:'gold-opening',variant:'gold',label:'ذهبي',quantity:44,approved:true,approved_quantity:44}]};
+  const lots=bracelet.salla_counts.map(c=>necklaceLot({id:c.opening,product_id:bracelet.id,variant_id:c.variant,
+    physical:c.quantity,available:c.quantity,held:0,availability_issues:[]}));
+  api.sallaReview.mockResolvedValue(catalog(bracelet));
+  api.inventoryAvailability.mockResolvedValue({items:lots,source:'warehouse_locations',read_only:true});
+  await render();
+  const rows=[...host.querySelectorAll('tbody tr')];
+  expect(rows).toHaveLength(2);
+  expect(rows.map(r=>r.children[2].textContent)).toEqual(['41','44']);
+  expect(rows.map(r=>r.children[7].textContent)).toEqual(['41','44']);
+  expect(rows.every(r=>r.textContent.includes('متطابق'))).toBe(true);
+  await click('إعادة تصنيف كخدمة');
+  expect(dialog().textContent).toContain('جميع ألوانه وخياراته');
+  expect(dialog().querySelector('[role="alert"]').textContent).toContain('يوقف إتاحة');
+  expect(findButton('تأكيد إعادة التصنيف كخدمة')).toBeTruthy();
+  expect(api.sallaDecision).not.toHaveBeenCalled();
+  await click('إلغاء');
+  expect(api.sallaDecision).not.toHaveBeenCalled();
+  expect(host.querySelectorAll('tbody tr')).toHaveLength(2);
 });

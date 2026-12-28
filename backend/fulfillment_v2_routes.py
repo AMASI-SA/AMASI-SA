@@ -946,6 +946,8 @@ async def build_order_fulfillment_decision(
     }
     product_ids = {_product_id(item) for item in order.items}
     product_ids.discard("")
+    from product_fulfillment_rules import DIRECT_ASSEMBLY_CATALOG_FIELDS, nonstock_service_assembly
+    from salla_stock_opening import physical_key, service_candidate
     products = await db[PRODUCTS].find(
         {
             "user_id": user_id,
@@ -958,11 +960,18 @@ async def build_order_fulfillment_decision(
             "mezan_preparation_routes_v1": 1,
             "sku": 1,
             "name": 1,
+            **dict.fromkeys(DIRECT_ASSEMBLY_CATALOG_FIELDS, 1),
         },
     ).to_list(length=max(1, len(product_ids)))
     products_by_salla = {
         _text(row.get("salla_product_id")): row for row in products
     }
+    physical_keys = [physical_key(user_id, product) for product in products if service_candidate(product)]
+    physical_reviews = await db["mezan_salla_opening_reviews_v1"].find(
+        {"user_id": user_id, "_id": {"$in": physical_keys}},
+        {"_id": 1, "product": 1, "provider_id": 1, "physical": 1, "revision": 1},
+    ).to_list(length=max(1, len(physical_keys))) if physical_keys else []
+    physical_by_key = {row["_id"]: row for row in physical_reviews}
     profiles = await db[PRODUCT_OPERATION_PROFILES].find(
         {
             "user_id": user_id,
@@ -1085,13 +1094,22 @@ async def build_order_fulfillment_decision(
                    if _text(getattr(item, "order_item_id", None)) in supplier_bundles else {}),
             }
         elif direct_assembly:
-            # This is a stocked warehouse product. It skips supplier and
-            # preparation custody but still reserves/deducts real inventory.
+            # Assembly is a work destination, not proof of warehouse stock.
+            # Unlimited services retain that destination without inventing a
+            # product reservation; physical overrides/lots keep the stock gate.
+            nonstock = (not classification["requires_branch_inventory"]
+                and nonstock_service_assembly(product, profile,
+                    physical_by_key.get(physical_key(user_id, product)) if service_candidate(product) else None)
+                and len(locations) < 20000 and len(existing_reservations) < 50000)
+            if nonstock:
+                identifiers = {product_id, _text(product.get("mezan_product_id")),
+                               _text(product.get("sku")), _text(getattr(item, "sku", None))} - {""}
+                nonstock = not any(row["identifiers"] & identifiers for row in stock_rows)
             classification = {
                 **classification,
                 "resolved_type": FULFILLMENT_TYPE_INSTANT,
                 "requires_preparation": False,
-                "requires_branch_inventory": True,
+                "requires_branch_inventory": not nonstock,
                 "forcing_services": [],
                 "supplier_export_eligible": False,
                 "direct_assembly": True,
