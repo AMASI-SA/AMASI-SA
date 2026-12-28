@@ -1,0 +1,32 @@
+{
+  "state": "LOCAL_B_FROZEN_VALID_PROGRAM_PUSH_FAILED_TRANSPORT_PENDING",
+  "utc": "2026-12-28T16:33:34.050357+00:00",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "local_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "sole_parent": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "index_clean": true,
+  "tree_records": 7709,
+  "other_records_preserved": 7708,
+  "changed_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "intent_bytes": 1795097,
+  "intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "intent_Git_blob": "7a42def92284b1841afe2c130a275b327a99111a",
+  "runtime_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "original_program": {
+    "invocations": 1,
+    "exit": 1,
+    "Git_calls": 21,
+    "first20exit0": true,
+    "push_exit": 1,
+    "failure": "Missing promised blob c739e366474520da5808f5ce77b32955577e8a25 during Git push packing with lazy fetch disabled; original logs retained.",
+    "source_pure_helpers_and_intent_only_commit_steps": true,
+    "no_success_or_rerun_claim": true
+  },
+  "remote_B": "UNKNOWN_NOT_ASSUMED",
+  "ROOT_FROZEN_B_INPUTS_program_final_file": "NOT_WRITTEN_BECAUSE_PROGRAM_STOPPED_AT_PUSH",
+  "next": "Read remote ref and diagnose bounded exact-commit transport. Do not rerun program/rewriteB/clearenv/missing-ok/masshydrate/force. Separate Root technical recovery decision required.",
+  "Code_guard_lease_publish_or_business_write": false
+}
