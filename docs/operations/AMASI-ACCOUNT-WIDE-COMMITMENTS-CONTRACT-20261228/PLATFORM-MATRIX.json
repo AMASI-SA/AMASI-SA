@@ -1,0 +1,55 @@
+{
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "all_rows_are_static_source_findings_not_live_account_status": true,
+  "platforms": [
+    {
+      "platform": "snapchat",
+      "existing": ["snapchat_v2.client.fetch_entities -> entities.sync_entities -> sync_pipeline._sync_identities -> sync_runs summary", "mezan_snapchat_entity_facts_v2 contains raw five limit/schedule fields, parents, active and sync_run_id", "committed_totals publishes only completed historical account-day/per-hierarchy observed spend", "native entities catalogue also preserves pacing_level/shared_properties/child CBO properties in a different source", "snapchat_freshness_impl_v6 already captures finalized_data_end_time separately from conversion_data_processed_end_time"],
+      "ownership": "Parent IDs and individual campaign/ad_squad limits exist. Canonical raw facts do not preserve all Smart Budget pacing/ownership semantics. Different catalogue rows cannot be cross-joined into a single proof without common provenance.",
+      "coverage": "Original V2 response has pages/count receipts and same run summary. Saved entities are updated one-by-one then stale rows are marked; partial writes or a later run can mix stored generations. A completed captured batch is not atomic saved inventory. Native and selected-account paths do not by themselves prove the entire authority account universe.",
+      "period": "Existing native account-local and Riyadh hour/day helpers exist. Daily and lifetime limits and schedule resets remain distinct. Historical totals do not represent future remaining exposure.",
+      "currency": "Limit fields use microcurrency; current raw values preserve field identity. Native currency/timezone and explicit Mezan FX must qualify each account; no hardcoded reporting FX is admission evidence.",
+      "hierarchy_dedup": "Campaign cap plus child budgets are overlapping constraints. Capture graph edges; do not add them. Smart Budget campaign pacing may own the budget and child values/constraints may mirror it.",
+      "lag": "A finalization watermark can qualify the historical finalized portion, not a monetary ceiling for the unfinalized interval. Existing freshness aggregation is often conversion-oriented and is independently overwritten per account; no automatic same-generation join.",
+      "classification": "Existing reusable producer machinery; missing generation-consumption/budget-ownership contract and monetary lag proof. No live missing-business-data conclusion; no confirmed fail-open bug.",
+      "nearest_step": "Captured-generation manifest inside the original V2 identity summary, explicitly non-authoritative and separate from save outcomes. No new read API or ledger."
+    },
+    {
+      "platform": "tiktok",
+      "existing": ["tiktok_native_hierarchy._pages validates bounded page/total counts and _entities validates IDs/parents", "Per-kind entity snapshot and per-kind/day facts are atomically replaced after complete reads", "Campaign/adgroup snapshots preserve budget and budget_mode", "tiktok_campaign_management already reads Smart+ budget_optimize_on and budget_auto_adjust_strategy for a specific native proposal", "R11 raw scale_budget_setting observer is already present and deliberately schema/semantics-unqualified"],
+      "ownership": "Hierarchy snapshots lack complete CBO/automatic-budget ownership and schedule semantics; proposal-local Smart+ state is not all-account evidence. Do not infer ownership from duplicate budget amounts or a campaign name.",
+      "coverage": "Atomic per kind/day is not atomic across campaign and adgroup, accounts or provider time. Common observed_at does not prove one provider snapshot. Snapshot completeness is constrained by requested formats/statuses and native response bounds.",
+      "period": "Saved account day/timezone reporting exists; canonical budget entities omit start/end/schedule fields. Dynamic daily, daily and total modes cannot be mapped to Riyadh remaining exposure by name alone.",
+      "currency": "Native budget/currency provenance must be qualified; use explicit current Mezan FX. Existing source display rates are not a monetary admission contract.",
+      "hierarchy_dedup": "Require campaign versus adgroup budget owner, CBO flag, parent membership and auto-adjust/dynamic mode qualification. No campaign+adgroup sum.",
+      "lag": "No same-source monetary reporting-lag bound is published. The official delayed Net Cost metric is a different metric and cannot establish the lag of the saved basic spend reader.",
+      "classification": "Missing producer fields and native API semantic/coverage contract; actual account data/permissions not inspected. No confirmed fail-open bug.",
+      "nearest_step": "After the first Snap contract, qualify and retain existing hierarchy ownership/schedule source fields with a cross-kind generation contract; do not duplicate the R11 raw Smart+ observer."
+    },
+    {
+      "platform": "meta",
+      "existing": ["meta_campaign_reporting fetches a campaign catalogue, then saves metadata only for campaign insight rows", "meta_management_readiness already reads campaigns/adsets/ads with budget fields", "That readiness _graph_list returns a bounded list without a complete-page manifest; reaching500 is not all-account proof", "R11 SDK25 account spend_cap/amount_spent observer already performs two bounded reads and local binding checks"],
+      "ownership": "Current combined saved source is campaign performance metadata, not a complete campaign+adset budget catalogue. Need CBO/Advantage campaign versus adset ownership and cap-counter epoch. Paused/removed prior delivery and zero-performance campaigns cannot disappear from exposure coverage.",
+      "coverage": "Selected-account discovery/readiness is not exact authority account-set coverage. Stats-only saved rows may omit zero-performance campaigns; a readiness list cap is not completeness.",
+      "period": "Campaign/adset schedules and the account spending-cap/reset counter have different horizons from a Riyadh day. amount_spent is not automatically daily spend or an accounting balance.",
+      "currency": "Saved SAR/USD budget conversion is explicitly restricted; raw SDK25 observer leaves units/zero semantics unqualified. Current official reference is v27 and documents read/write unit differences and0=no cap; that is not by itself a pinned v25 qualification.",
+      "hierarchy_dedup": "Campaign and adset budgets may be alternative/shared controls, not independent additive commitments. Require original owner and schedule/counter basis before reduction.",
+      "lag": "No native monetary lag witness is published. spend_cap/amount_spent difference without documented counter/reset/units and external-mutation scope is not the missing lag proof.",
+      "classification": "Missing complete saved catalogue and pinned monetary API contract; business status unknown. Correct existing observer refusal is not a programming defect.",
+      "nearest_step": "Qualify the pinned SDK25 account-cap semantics and bounded existing readiness pagination before any full catalogue producer; no version upgrade or permission change in this task."
+    },
+    {
+      "platform": "google",
+      "existing": ["google_ads_automation_plan.read_google_automation_inventory is already unsegmented and includes zero-delivery non-removed campaigns", "GoogleAdsClient and compatible_read expose bounded selectable-field and account metadata checks", "google_ads_snapshot is a complete action-local campaign snapshot, not an account catalogue", "Original proposals/fences/creation ledger track managed operations and original verified ownership", "Workspace FACTSETS are atomically saved period reports; period-filtered metrics can omit zero-performance campaigns", "R11 Google configuration observation reuses the strict exclusive CUSTOM_PERIOD lifetime helper, but stores only a safe diagnostic capsule"],
+      "ownership": "Native average budgets may be shared by resource; current generic display item projection drops resource ownership/shared-reference details. The existing exclusive lifetime helper rejects shared/daily/duplicate budgets and is deliberately non_atomic.",
+      "coverage": "Reuse the original unsegmented reader, not a date-filtered report or a single campaign snapshot. Its non-removed scope is insufficient to prove unreported prior removed-campaign spend; metadata version/selectability and finite bounds must hold. The local creation ledger covers owned operations only.",
+      "period": "DAILY is average daily, CUSTOM_PERIOD is lifetime with native start/end. Neither means exact current Riyadh remaining money without an explicit same-period bound.",
+      "currency": "Native micros and account currency/timezone are already read. Strict current Mezan FX required. Daily budgets and whole lifetime caps are not actual spend or supplier/provider fees.",
+      "hierarchy_dedup": "Deduplicate shared campaign_budget.resource_name across all members and validate reference_count/explicitly_shared. Never sum one shared budget for every campaign. Existing exclusive lifetime helper only proves the narrow diagnostic partition it returns.",
+      "lag": "Official cost freshness is an SLO with temporary delays and later adjustments, not a finite currency amount. Full lifetime cap diagnostics are non-independent and externally mutable; do not promote them to separate remaining+lag money or admission authority.",
+      "classification": "Reusable native inventory/ledger exists; missing all-scope budget resource graph and monetary lag/atomicity contract. Source does not show that account business data is actually missing.",
+      "nearest_step": "Later extend/reuse the original inventory ownership projection under a separately bounded scope; do not rebuild R11 or use FACTSETS as all-account commitment evidence."
+    }
+  ]
+}

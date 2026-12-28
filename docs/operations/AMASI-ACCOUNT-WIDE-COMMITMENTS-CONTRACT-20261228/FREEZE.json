@@ -1,0 +1,12 @@
+{
+  "all_member_hashes_and_CRC_verified": true,
+  "archive": "CONTRACT-RED-SOURCE-01.zip",
+  "archive_STATUS": "Exact frozen phase snapshot; later external handoffSTATUS may advance without changing this ZIP",
+  "bytes": 380679,
+  "contract_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+  "manifest_rows": 82,
+  "manifest_sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0",
+  "members": 83,
+  "report_sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25",
+  "sha256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04"
+}

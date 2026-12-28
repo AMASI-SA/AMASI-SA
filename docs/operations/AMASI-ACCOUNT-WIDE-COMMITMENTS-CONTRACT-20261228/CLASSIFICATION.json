@@ -1,0 +1,34 @@
+{
+  "business_data": {
+    "owner_intervention_required_now": false,
+    "required_but_not_claimed_missing": [
+      "canonical complete expected account set",
+      "current connected authorization/selection coverage",
+      "native currency/timezone and unambiguous identities",
+      "current documented Mezan FX",
+      "current actual native limits/schedules and report-finalization state"
+    ],
+    "status": "NOT_INSPECTED_LIVE"
+  },
+  "existing_native_state_reuse": {
+    "Google_creation_ledger": "Original owned proposal/native correlation and paused creation reservations, not all-provider remaining commitment",
+    "Snap_committed_totals": "Atomic completed historical spend publication, not future remaining commitments",
+    "Snap_finalized_time": "Temporal finalization metadata, not a currency-valued lag bound",
+    "shared_AI_CAS": "Reuse existing day high-water observations and reserved/dispatch_claimed/uncertain claims; original receipts control reconciliation"
+  },
+  "missing_API_or_producer_contract": {
+    "items": [
+      "complete captured-generation metadata cannot be treated as atomic persisted inventory",
+      "budget owner/CBO/shared-resource graph is not complete in combined saved inputs",
+      "exact native day/period and monetary unit/counter version semantics are not universally qualified",
+      "no finite same-window monetary reporting-lag bound is published",
+      "non-atomic external provider mutation remains outside the local CAS fence"
+    ],
+    "status": "CONFIRMED_SOURCE_GAPS"
+  },
+  "programming_bug": {
+    "confirmed_fail_open_bug": false,
+    "current_evidence_None": "Correct fail-closed behavior; not a bug to remove",
+    "new_feature_gap": "captured_catalog_generation is not published by the original function, directly demonstrated by9 requested contract failures; this is the bounded implementable producer increment"
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "files": [
+    {
+      "bytes": 1364,
+      "path": "STATUS.json",
+      "sha256": "622d97439d3352caae08e6b9eb4e07e3d603346aaff03caa7b6e1c9bc46fba2c"
+    },
+    {
+      "bytes": 3255,
+      "path": "REPORT.json",
+      "sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25"
+    },
+    {
+      "bytes": 7469,
+      "path": "REPORT.md",
+      "sha256": "f7555b7beaeeef91bffbc04de8e0e828c6584789ff69860a0721c19c7acc36cd"
+    },
+    {
+      "bytes": 1587,
+      "path": "RISK.json",
+      "sha256": "83a5eaec2d5f3244f664ddb934d0e0f194d5066e5c5c734db6401113b93e3ae6"
+    },
+    {
+      "bytes": 1929,
+      "path": "CLASSIFICATION.json",
+      "sha256": "9b541f0f3fa5e79bf5f26b9f8a1358c44e31be319cf9e7eef33ac92b4c5775aa"
+    },
+    {
+      "bytes": 9651,
+      "path": "CONTRACT-CATALOGUE-CAPTURE-01.json",
+      "sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58"
+    },
+    {
+      "bytes": 9949,
+      "path": "PLATFORM-MATRIX.json",
+      "sha256": "0bd0ee86f2e88562eced4a06400de22822155f6bdd2d55305e77ea5897d03098"
+    },
+    {
+      "bytes": 5150,
+      "path": "OFFICIAL-DOCS.json",
+      "sha256": "0d36a933583371a126be116c7e877042e4a650538ab3ab670c69dcb1546acbf2"
+    },
+    {
+      "bytes": 14491,
+      "path": "SOURCE-ANCHORS.json",
+      "sha256": "3639f1aec38d03d702348947d00588f970ef10123f64f53b63a66f1eabd7395f"
+    },
+    {
+      "bytes": 114474,
+      "path": "SOURCE-INVENTORY.json",
+      "sha256": "8591c64b2a962231f33a745af2a7bff6f651acbb77c4ba187eeaef5908bf929f"
+    },
+    {
+      "bytes": 4912,
+      "path": "SOURCE-SUPPLEMENT.json",
+      "sha256": "703ba54b5613c52f69d2ba394dc1440455f57f99983ffaae96e07fbbea104f91"
+    },
+    {
+      "bytes": 3867,
+      "path": "SOURCE-NATIVE-DEPENDENCIES.json",
+      "sha256": "5fb0e2bb13ef79ca378fce91d5299038bed8d57b47ba81d570b42faf9af4166b"
+    },
+    {
+      "bytes": 64757,
+      "path": "SOURCE-READ-COMMANDS.json",
+      "sha256": "3ec5dfd6df4937eb902ad133d97643332b9f1da06bd62464f26b6937bef200f2"
+    },
+    {
+      "bytes": 19217,
+      "path": "SUPPLEMENT-READ-COMMANDS.json",
+      "sha256": "60a2baedd5476710513c8d750e9644568af3e10f8f783d2c49c81a5784cd8ff9"
+    },
+    {
+      "bytes": 16285,
+      "path": "NATIVE-DEPENDENCY-READ-COMMANDS.json",
+      "sha256": "0d866613e34aa7709ddaf517793b8d351bab928bfd70d488b3913791ea5f73fb"
+    },
+    {
+      "bytes": 530,
+      "path": "SOURCE-FIRST-READ-ERROR.json",
+      "sha256": "9c21e3a227c88904ab21b2d4d644896ca7199fe48e7e7531952059c99302be6f"
+    },
+    {
+      "bytes": 63221,
+      "path": "SOURCE-FIRST-READ-COMMANDS.json",
+      "sha256": "cf984e0b5fdc8851a43895974670e757244c540ee75202f09fd132420c91e913"
+    },
+    {
+      "bytes": 5654,
+      "path": "gather_source.py",
+      "sha256": "7d39cb7e18bde022d3ae4953e7b651f31314c8c32eb70e7419fcc4f9b253d21e"
+    },
+    {
+      "bytes": 2088,
+      "path": "gather_supplement.py",
+      "sha256": "d3416561e4fff4d145c74cb858c4923c2ade69885721508246831c6cb8e95add"
+    },
+    {
+      "bytes": 2106,
+      "path": "gather_native_dependencies.py",
+      "sha256": "517070f791b2f82f3da076e4c13ee378aba570d10f63ecbfb0ccd167c0064ea8"
+    },
+    {
+      "bytes": 39,
+      "path": "red/pytest.ini",
+      "sha256": "aaabed120d2fb059160bb38bf8843dc0bbb6abca5f013dffb5228bfffb9a3404"
+    },
+    {
+      "bytes": 9273,
+      "path": "red/test_captured_catalog_contract.py",
+      "sha256": "a4e6d7258d6de9c5da5a2d6f3a5bc2c2a36556308bed22c78030480452db5c19"
+    },
+    {
+      "bytes": 3905,
+      "path": "run_red.py",
+      "sha256": "1828b8969c84dec6b20d37f5e24938bccc2e026b908a1b9a1401b2e81b759239"
+    },
+    {
+      "bytes": 11119,
+      "path": "source/AGENTS.md",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "bytes": 16153,
+      "path": "source/backend/mezan_ai_ads_budget_evidence.py",
+      "sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e"
+    },
+    {
+      "bytes": 11803,
+      "path": "source/backend/mezan_ai_ads_exposure_evidence.py",
+      "sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520"
+    },
+    {
+      "bytes": 43898,
+      "path": "source/backend/mezan_mcp/ai_ads_authority.py",
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "bytes": 48477,
+      "path": "source/backend/mezan_mcp/ads_decision_marketing.py",
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "bytes": 18973,
+      "path": "source/backend/mezan_mcp/ads_decision_sources.py",
+      "sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9"
+    },
+    {
+      "bytes": 6568,
+      "path": "source/backend/integrations_control_center/ads_platform_hourly.py",
+      "sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412"
+    },
+    {
+      "bytes": 117460,
+      "path": "source/backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd"
+    },
+    {
+      "bytes": 37649,
+      "path": "source/backend/integrations_control_center/google_ads_snapshot.py",
+      "sha256": "85d051aa88b1e20045a7b28e18e4921cbaead56233452d126000b7df833d287e"
+    },
+    {
+      "bytes": 5718,
+      "path": "source/backend/integrations_control_center/google_ads_budget_storage_readiness.py",
+      "sha256": "d85af13a24ac266bf3e5d76cc078594813a7f2ca8ac061a0af1ccfcafa97cbc7"
+    },
+    {
+      "bytes": 9924,
+      "path": "source/backend/integrations_control_center/google_ads_storage_commit_readiness.py",
+      "sha256": "807feda51595da05c6b4a5b30ef1972eb5ca5f85e193347001a6b9759df4223d"
+    },
+    {
+      "bytes": 22639,
+      "path": "source/backend/integrations_control_center/google_ads_workspace.py",
+      "sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31"
+    },
+    {
+      "bytes": 14810,
+      "path": "source/backend/integrations_control_center/google_ads_client.py",
+      "sha256": "d43bd74475ea074f801613de57df12dc5dfaab95a161ba0648a93732e7f1582c"
+    },
+    {
+      "bytes": 38412,
+      "path": "source/backend/integrations_control_center/google_ads_reporting.py",
+      "sha256": "bb1baf9373fbce2fc024ce618bec59fabf6c5464ec2fafa90e4f3461c4d8874e"
+    },
+    {
+      "bytes": 46302,
+      "path": "source/backend/integrations_control_center/google_ads_management.py",
+      "sha256": "f36695a60eaed4b3ea06771786d4f26a48b08cc60a8b62fb828f078e193adc9a"
+    },
+    {
+      "bytes": 22828,
+      "path": "source/backend/integrations_control_center/meta_management_readiness.py",
+      "sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+    },
+    {
+      "bytes": 16176,
+      "path": "source/backend/integrations_control_center/meta_campaign_reporting.py",
+      "sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a"
+    },
+    {
+      "bytes": 1361,
+      "path": "source/backend/integrations_control_center/meta_native_guard.py",
+      "sha256": "c6e51a6ebf68311430977921c6b3e89761cecd32506f8510b82c46a207640acc"
+    },
+    {
+      "bytes": 7497,
+      "path": "source/backend/integrations_control_center/snapchat_campaign_catalog_refresh.py",
+      "sha256": "ae42a39e2ab211e19e6838430534ce48af82d7a0455e477458d5d2ec076085d3"
+    },
+    {
+      "bytes": 40110,
+      "path": "source/backend/integrations_control_center/snapchat_account_hourly_refresh.py",
+      "sha256": "121edb94a46700a3d7b2180cb37fea5bf8cb9e1352bbdcd1357dc33af4341b65"
+    },
+    {
+      "bytes": 12212,
+      "path": "source/backend/integrations_control_center/snapchat_native_account_day.py",
+      "sha256": "e1cae6ae71b7133933d481e75f254db966f6b8292025eb099d0106cc35fbaf25"
+    },
+    {
+      "bytes": 6678,
+      "path": "source/backend/integrations_control_center/snapchat_native_selected_reads.py",
+      "sha256": "7358260d4065a1e74db044d8ad2b6a3ebf463ae837274497b894c49218148dd0"
+    },
+    {
+      "bytes": 34468,
+      "path": "source/backend/integrations_control_center/snapchat_native_entities_sync.py",
+      "sha256": "95e9abd4d15c3b879132a4c756730d1d6413a1ba5ab9a589f9e05c975d457c71"
+    },
+    {
+      "bytes": 1745,
+      "path": "source/backend/integrations_control_center/snapchat_native_guard.py",
+      "sha256": "819dc4aa0e4117a63bd6624f79da68ba18cb5d1d9ecc040d3a62387933216bfd"
+    },
+    {
+      "bytes": 26671,
+      "path": "source/backend/integrations_control_center/tiktok_native_hierarchy.py",
+      "sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+    },
+    {
+      "bytes": 49599,
+      "path": "source/backend/integrations_control_center/tiktok_campaign_management.py",
+      "sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6"
+    },
+    {
+      "bytes": 20801,
+      "path": "source/backend/integrations_control_center/tiktok_spend_guard.py",
+      "sha256": "789a57f14bd993a8dd5eb37ddccd1de16e211ba2e00e2a55c7b6c9fa405eacff"
+    },
+    {
+      "bytes": 15880,
+      "path": "source/backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59"
+    },
+    {
+      "bytes": 14238,
+      "path": "source/backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "sha256": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898"
+    },
+    {
+      "bytes": 9430,
+      "path": "source/backend/tests/test_google_ads_budget_storage_readiness.py",
+      "sha256": "fc8e6123e0337b1efa5f9b475afd1cac5783b905a3b17f8d8f98c01928bbd04c"
+    },
+    {
+      "bytes": 32771,
+      "path": "source/backend/tests/test_google_ads_workspace.py",
+      "sha256": "7e3efd45599dda42a624eb7cffe1e9d83268c2054cc3a39f6cf1f37b584cff60"
+    },
+    {
+      "bytes": 27208,
+      "path": "source/backend/integrations_control_center/google_ads_automation_creation_contract.py",
+      "sha256": "1626c336207247dfea5c78c23890fe4c4acf8a951b695ba05b6ec61d253580a0"
+    },
+    {
+      "bytes": 6617,
+      "path": "source/backend/integrations_control_center/google_ads_automation_plan.py",
+      "sha256": "f6a6c627d704e8c058c48981afb789cede1f04c973e66e449a6fe16bacaf2a08"
+    },
+    {
+      "bytes": 30520,
+      "path": "source/backend/integrations_control_center/google_ads_automation_creation_authority.py",
+      "sha256": "7a10250868389dbc513e58af3516a10cd6ad4bc2884ce74c31b48d5c6167d1fa"
+    },
+    {
+      "bytes": 28418,
+      "path": "source/backend/integrations_control_center/google_ads_automation_authority.py",
+      "sha256": "907f04da515cd80ccf556299dce158423f5c8d7a2797d47150ace0dab8f2d3a5"
+    },
+    {
+      "bytes": 27580,
+      "path": "source/backend/integrations_control_center/snapchat_native_data_common.py",
+      "sha256": "ab712d3a9ef5995a91bab0201ebb9af20e2d80e1a5af278d705a078df4c15eee"
+    },
+    {
+      "bytes": 37317,
+      "path": "source/backend/integrations_control_center/tiktok_native_reporting.py",
+      "sha256": "edccb50cb8f56f3f33a194ecd66dad047e5c517edbeadb8b882dc65774809560"
+    },
+    {
+      "bytes": 14932,
+      "path": "source/backend/integrations_control_center/meta_account_selection.py",
+      "sha256": "7a412721a37767712de22e739f0052599afa9a19a2757376378575460837a3c5"
+    },
+    {
+      "bytes": 31693,
+      "path": "source/backend/integrations_control_center/snapchat_account_selection.py",
+      "sha256": "85a571fcd84765aff3e01a1da68a63f285b3eb4ff396b2eaaa0987d9cdc51483"
+    },
+    {
+      "bytes": 18654,
+      "path": "source/backend/integrations_control_center/google_account_selection.py",
+      "sha256": "3a0fd5b7fe68431f7414642c6fc9d50b1b3f2b09ba6bbf46a39ae79487a4c145"
+    },
+    {
+      "bytes": 6156,
+      "path": "source/backend/snapchat_v2/entities.py",
+      "sha256": "dff7b44946738596f8dbd67788f8125ae17016fe364d6b260b94a9018b4782b4"
+    },
+    {
+      "bytes": 90822,
+      "path": "source/backend/snapchat_v2/client.py",
+      "sha256": "e874d5773cb86ccfba55db7cd08a0f3fc4e08b94014b0a5862846aa207873a7a"
+    },
+    {
+      "bytes": 45472,
+      "path": "source/backend/snapchat_v2/sync_pipeline.py",
+      "sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7"
+    },
+    {
+      "bytes": 9263,
+      "path": "source/backend/snapchat_v2/sync_runs.py",
+      "sha256": "68e30fc55eb4bf3b6fea40c6cb0e0a89bfb41e756a47a0e2b2b38f9a853e77d0"
+    },
+    {
+      "bytes": 6378,
+      "path": "source/backend/snapchat_v2/committed_totals.py",
+      "sha256": "9c55c9f4f521aceb201c3ff4ee67a5c86fc412b5103f5c02c7eae698269b32f7"
+    },
+    {
+      "bytes": 15893,
+      "path": "source/backend/snapchat_v2/operational_hours.py",
+      "sha256": "7ceaf72f34acf7b0591d3c59116b1abc0d6caaa7633f8d7a271809479f841d81"
+    },
+    {
+      "bytes": 13878,
+      "path": "source/backend/integrations_control_center/snapchat_freshness_impl_v6.py",
+      "sha256": "3827cd52545a75117f52b69f25f5365fab97a9140f87f11e3e147e086dcaba57"
+    },
+    {
+      "bytes": 40921,
+      "path": "source/backend/integrations_control_center/snapchat_intraday_waste_monitor.py",
+      "sha256": "cca3a6c178c4492a8d2c12c49edb59ca85ddfc35bbcb09ccb02ae22aac2633a0"
+    },
+    {
+      "bytes": 33788,
+      "path": "RED-01/contracts.xml",
+      "sha256": "c98eccaafecdd9e2f6d705f2c208305515b42ce0944ee1dc75e77a05e130f054"
+    },
+    {
+      "bytes": 824,
+      "path": "RED-01/FIRST-ERROR.json",
+      "sha256": "b9f02cc7886d6f4dc180d42a68488e8c36729cc6e6ecd6384869603effb40fea"
+    },
+    {
+      "bytes": 3256,
+      "path": "RED-01/RUNNER-INPUT-FIRST.py",
+      "sha256": "4fdaeef120fbe4f75b10a42b63fb3a76934989ebb5bb5424e4f13efd345ff689"
+    },
+    {
+      "bytes": 1935,
+      "path": "RED-01/stderr.log",
+      "sha256": "4b13ab22fa5da5cd89b304a08b9c1606296a4518bbf02c29c1e6f26f3ada7fc1"
+    },
+    {
+      "bytes": 34986,
+      "path": "RED-01/stdout.log",
+      "sha256": "686c09b2264a4ab77289d8d80c0b99c6e901aec152bb8207c6d70e4686678efc"
+    },
+    {
+      "bytes": 8881,
+      "path": "RED-01/TEST-INPUT-FIRST.py",
+      "sha256": "31c10cbc41e3887eb46aa2c61ddd45892eb56858ba9abb582e9934e3a18164a8"
+    },
+    {
+      "bytes": 18463,
+      "path": "RED-02/contracts.xml",
+      "sha256": "c8adef862e4ead1d5a9f34f7dc197af8dc000a4f052947ab16978e4e973a4a88"
+    },
+    {
+      "bytes": 3644,
+      "path": "RED-02/REPORT.json",
+      "sha256": "56b9e9fc8097ded0756486987eed0d91c267189d5b7897781b0d2ba525556be3"
+    },
+    {
+      "bytes": 1321,
+      "path": "RED-02/START.json",
+      "sha256": "37559f3215abdace12810b9087273cc18ec398c85fc5d4778db92c8d6451dd36"
+    },
+    {
+      "bytes": 0,
+      "path": "RED-02/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15188,
+      "path": "RED-02/stdout.log",
+      "sha256": "bbaa94dd061d1d5049897e0ac878915f68f572fc8991c52bd835844f8e720084"
+    }
+  ],
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+}

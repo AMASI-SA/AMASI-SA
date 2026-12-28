@@ -1,0 +1,297 @@
+{
+  "AST_parse_only_modules": 47,
+  "all_source_files": 48,
+  "files": [
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_ai_ads_budget_evidence.py#L151",
+      "D_B_exact": true,
+      "end_line": 257,
+      "line": 151,
+      "name": "collect_budget_evidence",
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "source_sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_ai_ads_exposure_evidence.py#L181",
+      "D_B_exact": true,
+      "end_line": 234,
+      "line": 181,
+      "name": "read_google_billable_media_lifetime_upper_bound",
+      "path": "backend/mezan_ai_ads_exposure_evidence.py",
+      "source_sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ai_ads_authority.py#L225",
+      "D_B_exact": false,
+      "end_line": 240,
+      "line": 225,
+      "name": "_validate_budget",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "source_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ai_ads_authority.py#L243",
+      "D_B_exact": false,
+      "end_line": 258,
+      "line": 243,
+      "name": "_current_accounts",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "source_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ai_ads_authority.py#L376",
+      "D_B_exact": false,
+      "end_line": 378,
+      "line": 376,
+      "name": "_active_claims",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "source_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ai_ads_authority.py#L381",
+      "D_B_exact": false,
+      "end_line": 392,
+      "line": 381,
+      "name": "_day_summary",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "source_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ai_ads_authority.py#L599",
+      "D_B_exact": false,
+      "end_line": 666,
+      "line": 599,
+      "name": "reserve_native_action",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "source_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ai_ads_authority.py#L782",
+      "D_B_exact": false,
+      "end_line": 822,
+      "line": 782,
+      "name": "reconcile_reservation",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "source_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/mezan_mcp/ads_decision_marketing.py#L195",
+      "D_B_exact": false,
+      "end_line": 278,
+      "line": 195,
+      "name": "_budget_observations",
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "source_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/ads_auto_sync_scheduler.py#L1406",
+      "D_B_exact": true,
+      "end_line": 1480,
+      "line": 1406,
+      "name": "_finish_google_configuration_observation",
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "source_sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/google_ads_workspace.py#L81",
+      "D_B_exact": true,
+      "end_line": 91,
+      "line": 81,
+      "name": "campaign_item",
+      "path": "backend/integrations_control_center/google_ads_workspace.py",
+      "source_sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/meta_management_readiness.py#L209",
+      "D_B_exact": true,
+      "end_line": 273,
+      "line": 209,
+      "name": "read_meta_account_cap_raw_observation",
+      "path": "backend/integrations_control_center/meta_management_readiness.py",
+      "source_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/meta_management_readiness.py#L276",
+      "D_B_exact": true,
+      "end_line": 316,
+      "line": 276,
+      "name": "_graph_list",
+      "path": "backend/integrations_control_center/meta_management_readiness.py",
+      "source_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/meta_campaign_reporting.py#L255",
+      "D_B_exact": true,
+      "end_line": 293,
+      "line": 255,
+      "name": "fetch_meta_campaign_catalog",
+      "path": "backend/integrations_control_center/meta_campaign_reporting.py",
+      "source_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/meta_campaign_reporting.py#L296",
+      "D_B_exact": true,
+      "end_line": 430,
+      "line": 296,
+      "name": "sync_meta_campaign_day",
+      "path": "backend/integrations_control_center/meta_campaign_reporting.py",
+      "source_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/tiktok_native_hierarchy.py#L64",
+      "D_B_exact": true,
+      "end_line": 99,
+      "line": 64,
+      "name": "_pages",
+      "path": "backend/integrations_control_center/tiktok_native_hierarchy.py",
+      "source_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/tiktok_native_hierarchy.py#L102",
+      "D_B_exact": true,
+      "end_line": 140,
+      "line": 102,
+      "name": "_entities",
+      "path": "backend/integrations_control_center/tiktok_native_hierarchy.py",
+      "source_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/tiktok_native_hierarchy.py#L192",
+      "D_B_exact": true,
+      "end_line": 268,
+      "line": 192,
+      "name": "_sync_tiktok_hierarchy",
+      "path": "backend/integrations_control_center/tiktok_native_hierarchy.py",
+      "source_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/google_ads_automation_creation_contract.py#L464",
+      "D_B_exact": true,
+      "end_line": 499,
+      "line": 464,
+      "name": "creation_campaign_ownership_verified",
+      "path": "backend/integrations_control_center/google_ads_automation_creation_contract.py",
+      "source_sha256": "1626c336207247dfea5c78c23890fe4c4acf8a951b695ba05b6ec61d253580a0"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/google_ads_automation_plan.py#L38",
+      "D_B_exact": true,
+      "end_line": 62,
+      "line": 38,
+      "name": "read_google_automation_inventory",
+      "path": "backend/integrations_control_center/google_ads_automation_plan.py",
+      "source_sha256": "f6a6c627d704e8c058c48981afb789cede1f04c973e66e449a6fe16bacaf2a08"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/google_ads_automation_creation_authority.py#L166",
+      "D_B_exact": true,
+      "end_line": 224,
+      "line": 166,
+      "name": "read_google_creation_state",
+      "path": "backend/integrations_control_center/google_ads_automation_creation_authority.py",
+      "source_sha256": "7a10250868389dbc513e58af3516a10cd6ad4bc2884ce74c31b48d5c6167d1fa"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/entities.py#L35",
+      "D_B_exact": true,
+      "end_line": 65,
+      "line": 35,
+      "name": "normalize_entity",
+      "path": "backend/snapchat_v2/entities.py",
+      "source_sha256": "dff7b44946738596f8dbd67788f8125ae17016fe364d6b260b94a9018b4782b4"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/entities.py#L68",
+      "D_B_exact": true,
+      "end_line": 142,
+      "line": 68,
+      "name": "sync_entities",
+      "path": "backend/snapchat_v2/entities.py",
+      "source_sha256": "dff7b44946738596f8dbd67788f8125ae17016fe364d6b260b94a9018b4782b4"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/client.py#L374",
+      "D_B_exact": true,
+      "end_line": 418,
+      "line": 374,
+      "name": "_pages",
+      "path": "backend/snapchat_v2/client.py",
+      "source_sha256": "e874d5773cb86ccfba55db7cd08a0f3fc4e08b94014b0a5862846aa207873a7a"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/client.py#L420",
+      "D_B_exact": true,
+      "end_line": 504,
+      "line": 420,
+      "name": "fetch_entities",
+      "path": "backend/snapchat_v2/client.py",
+      "source_sha256": "e874d5773cb86ccfba55db7cd08a0f3fc4e08b94014b0a5862846aa207873a7a"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/sync_pipeline.py#L64",
+      "D_B_exact": true,
+      "end_line": 86,
+      "line": 64,
+      "name": "_current_campaign_catalog_scope",
+      "path": "backend/snapchat_v2/sync_pipeline.py",
+      "source_sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/sync_pipeline.py#L273",
+      "D_B_exact": true,
+      "end_line": 336,
+      "line": 273,
+      "name": "_sync_identities",
+      "path": "backend/snapchat_v2/sync_pipeline.py",
+      "source_sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/sync_runs.py#L184",
+      "D_B_exact": true,
+      "end_line": 227,
+      "line": 184,
+      "name": "complete_sync_run",
+      "path": "backend/snapchat_v2/sync_runs.py",
+      "source_sha256": "68e30fc55eb4bf3b6fea40c6cb0e0a89bfb41e756a47a0e2b2b38f9a853e77d0"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/snapchat_v2/committed_totals.py#L31",
+      "D_B_exact": true,
+      "end_line": 102,
+      "line": 31,
+      "name": "publish_committed_totals",
+      "path": "backend/snapchat_v2/committed_totals.py",
+      "source_sha256": "9c55c9f4f521aceb201c3ff4ee67a5c86fc412b5103f5c02c7eae698269b32f7"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/snapchat_freshness_impl_v6.py#L93",
+      "D_B_exact": true,
+      "end_line": 112,
+      "line": 93,
+      "name": "extract_provider_freshness",
+      "path": "backend/integrations_control_center/snapchat_freshness_impl_v6.py",
+      "source_sha256": "3827cd52545a75117f52b69f25f5365fab97a9140f87f11e3e147e086dcaba57"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/snapchat_freshness_impl_v6.py#L115",
+      "D_B_exact": true,
+      "end_line": 221,
+      "line": 115,
+      "name": "summarize_conversion_freshness",
+      "path": "backend/integrations_control_center/snapchat_freshness_impl_v6.py",
+      "source_sha256": "3827cd52545a75117f52b69f25f5365fab97a9140f87f11e3e147e086dcaba57"
+    },
+    {
+      "B_link": "https://github.com/AMASI-SA/AMASI-SA/blob/095d2d174608d20581c198865b2a01f153f97cd8/backend/integrations_control_center/snapchat_freshness_impl_v6.py#L224",
+      "D_B_exact": true,
+      "end_line": 268,
+      "line": 224,
+      "name": "_capture_provider_freshness",
+      "path": "backend/integrations_control_center/snapchat_freshness_impl_v6.py",
+      "source_sha256": "3827cd52545a75117f52b69f25f5365fab97a9140f87f11e3e147e086dcaba57"
+    }
+  ],
+  "method": "Declared original Git bytes plus function line anchors; no full module import/execution",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+}

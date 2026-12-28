@@ -1,0 +1,41 @@
+{
+  "AST_parse_only": 47,
+  "D_B_different_in_declared_slice": [
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/mezan_mcp/ads_decision_marketing.py"
+  ],
+  "RED": {
+    "errors": 0,
+    "native_or_live_proof": false,
+    "old_controls_passed": 2,
+    "original_harness_refusal": "RED-01/FIRST-ERROR.json",
+    "qualified": "RED-02/REPORT.json",
+    "requested_new_contract_failures": 9,
+    "skips": 0
+  },
+  "contract_path": "CONTRACT-CATALOGUE-CAPTURE-01.json",
+  "contract_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+  "engineering_quality_verdict": "Design proposal only. Current complete-provider/remaining/lag/atomicity goal remains incomplete. Proposed capture metadata cannot grant authority and has positive/negative oracles; actual source implementation and native/Linux tests are pending separate authorization.",
+  "implementation_approved": false,
+  "matrix_sha256": "0bd0ee86f2e88562eced4a06400de22822155f6bdd2d55305e77ea5897d03098",
+  "next_safe_action": "Root reviews this frozen contract/hash and the original RED, then may authorize an isolated two-path implementation on a fresh production base. No B095 changes; collector evidence=None and all monetary/ownership/atomicity claims stay unqualified.",
+  "original_R11": "Seven provider/test/workflow paths already retained byte-exact; source continuity proof previously sealed at26127db729affdf06fe68e161b3e59ae1a245b99. No R11 reimplementation.",
+  "production_changed": false,
+  "qualifications": [
+    "First declared nonexistent test path refused at local Git read exit128 and original receipt is retained; corrected from exact Git tree.",
+    "First RED harness hit Windows asyncio internal loopback socketpair refusal before product body; original11F/5warnings retained. Corrected harness executes the same exact frozen function AST with immediate synthetic awaits, no event loop; sockets/DNS remain denied.",
+    "Only two exact original functions are executed through synthetic seams;48 source files/47 AST parses are source inspection, not47 passing software tests.",
+    "Current Meta official reference isv27 while the raw source contract isv25; inaccessible pinned docs and unreadable TikTok pages remain explicit. No semantic upgrade inferred.",
+    "No live account, provider, financial, current-production, native worker, Mongo, real persistence or concurrency proof was obtained. No CI acquisition/rerun/dispatch/cancel.",
+    "No source/test/intent/B/main/Code/guard/lease/permission/flag/business mutation. All new files are isolated task evidence and tests onD."
+  ],
+  "recorded_utc": "2026-12-28T06:37:46.559756+00:00",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_bytes": 1214092,
+  "source_changed": false,
+  "source_files": 48,
+  "specification_verdict": "Four-platform existing-path and missing-proof matrix, business/API/code classification, minimal producer scope and original RED delivered. No implementation or monetary witness accepted.",
+  "task": "ACCOUNT_WIDE_COMMITMENTS_CONTRACT_20261228",
+  "verdict": "FROZEN_READ_ONLY_CONTRACT_AND_QUALIFIED_SOURCE_RED_READY_FOR_ROOT_SCOPE_REVIEW"
+}

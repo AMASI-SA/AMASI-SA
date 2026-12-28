@@ -1,0 +1,29 @@
+{
+  "matrix": [
+    {
+      "guard": "Separate API and persistence outcomes; no generic complete flag; persisted_inventory_complete and provider_atomicity_proven alwaysfalse; overwrite and partial-save negative oracles",
+      "risk": "Capture confused with complete saved inventory"
+    },
+    {
+      "guard": "No money reducer in first scope; budget_ownership_complete=false; remaining/lag null; retain existing evidence=None",
+      "risk": "Nested/shared budgets or daily/lifetime values become fabricated money"
+    },
+    {
+      "guard": "Exact original receipt/count/identity/parent validation; unknown count null; only explicit confirmed-empty can be0; no prefix after500 overflow",
+      "risk": "Missing/invalid rows converted to zero or filtered away"
+    },
+    {
+      "guard": "Use existing fetched rows and summary publication only; no API/cache/collection/fence/flag change; preserve original fields, errors and cancellation",
+      "risk": "Duplicate reader/ledger or changed native lifecycle"
+    },
+    {
+      "guard": "Non-atomic/external mutation and exact managed-AI scope remain explicit; no activation/hard-cap claim",
+      "risk": "Local CAS presented as provider atomicity or hard spending ceiling"
+    },
+    {
+      "guard": "Frozen original failure/harness qualifications and version/readability limits are preserved; implementation/native/Linux tests pending",
+      "risk": "Contract RED or official docs mistaken for native/provider acceptance"
+    }
+  ],
+  "scope": "Source-only contract; no implementation acceptance"
+}
