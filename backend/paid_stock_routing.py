@@ -57,7 +57,7 @@ async def intake_rows(db, owner, order):
     for identity in identities:
         key = product_key(identity)
         item = items.get(identity.order_item_id)
-        if not item or not item.order_item_id:
+        if not item or not item.order_item_id or not key.startswith('product:'):
             conflict("stock_identity_changed")
         assignment = assignments.get(key) or {}
         employee = assignment.get("assigned_employee_id")

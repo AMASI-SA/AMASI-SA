@@ -7,7 +7,7 @@ import fulfillment_v2_routes as f
 import option_preparation_policy as policy
 import preparation_piece_operations as pieces
 import stock_order_files as files
-import test_g47_component_lifecycle_integration as fixture
+from tests import test_g47_component_lifecycle_integration as fixture
 from order_review_export_controls import ASSIGNMENT_DEFAULTS
 from order_review_product_defaults import DEFAULTS
 from option_preparation_plan import READY, INTERNAL, SUPPLIER
@@ -26,7 +26,7 @@ class PaidIntake(unittest.IsolatedAsyncioTestCase):
         await self.db[fixture.PRODUCT_BINDINGS].delete_many({"user_id": "owner"})
         self.payload = self.source_payload(number="paid-test")
         self.payload.update(payment_method="mada", payment_status="paid")
-        self.payload["amounts"]["paid"] = {"amount": 100, "currency": "SAR"}
+        self.payload["paid_amount"] = 100
         self.selector = {"user_id": "owner", "order_number": "paid-test"}
         product = await self.db[f.PRODUCTS].find_one({"user_id": "owner", "salla_product_id": "p"})
         options = policy._catalog(product)["options"]
@@ -143,3 +143,74 @@ class PaidIntake(unittest.IsolatedAsyncioTestCase):
     async def test_disabled(self):
         with patch.dict(os.environ, {"MEZAN_STOCK_ORDER_FILES_V1": "0"}):
             await self.check_review()
+
+    async def test_upload_then_assembly_must_include_service(self):
+        await self.add_card(INTERNAL)
+        w = await self.check_waiting()
+        root = "/preparation-work-v1/stock-files"
+        self.context["permissions"].update({"fulfillment.ready.read", "fulfillment.batch.claim"})
+        self.context["responsibilities"].add("instant_ready")
+        queue = await self.client.get(root + "/orders?scope=full")
+        self.assertEqual(queue.status_code, 200, queue.text)
+        self.assertEqual(queue.json()["waiting_count"], 1)
+        picks = files.units(w)
+        body = dict(scope="full", order_number="paid-test", revision=w["revision"],
+                    unit_ids=[u["piece_id"] for u in picks], client_request_id="synthetic-request")
+        calls = []
+
+        async def provider(db, **kw):
+            if await kw["reserve_dispatch"]():
+                calls.append("status")
+            kw["confirmed_order"]["status"] = {"slug": "in_progress", "name": "قيد التنفيذ"}
+            return "sent", None
+
+        with patch.object(files, "render", return_value=b"%PDF-synthetic"), patch.object(
+                pieces, "_sync_salla_in_progress", provider):
+            response = await self.client.post(root, json=body)
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()["salla_sync"], "sent")
+            self.assertEqual((await self.client.post(root, json=body)).json(), response.json())
+        self.assertEqual(calls, ["status"])
+        self.assertEqual(await self.db[files.FILES].count_documents(self.selector), 1)
+
+        async def ready(piece_id):
+            async def mark(scoped):
+                return await pieces._mark_virtual_assembly_piece_ready(
+                    scoped, user_id="owner", actor_id="owner", actor_name="Synthetic",
+                    piece_id=piece_id, client_request_id="ready-" + piece_id)
+            return await f.operational_owner(self.db, "owner", mark)
+
+        for pick in picks:
+            self.assertFalse((await ready(pick["direct_piece_id"]))["progress"]["order_completed"])
+        pending = await self.db[f.WORKFLOWS].find_one(self.selector)
+        self.assertEqual(pending["stage"], "in_progress")
+        self.assertFalse(pending.get("shipping_print_batch_id"))
+        card = next(i for i in pending["items"] if not i.get("stock_pick"))
+        result = await ready(card["direct_assembly_piece_ids"][0])
+        self.assertTrue(result["progress"]["order_completed"], result["progress"])
+
+    async def test_missing_address(self):
+        self.payload.pop("shipping_address")
+        await self.check_review()
+
+    async def test_not_fully_paid(self):
+        self.payload.update(paid_amount=60, remaining_amount=40)
+        await self.check_review()
+
+    async def test_stale_policy(self):
+        await self.db[f.PRODUCTS].update_one({"salla_product_id": "p"},
+            {"$set": {policy.FIELD + ".token": "obsolete"}})
+        await self.check_review()
+
+    async def test_physical_card_cannot_skip_stock(self):
+        await self.add_card(INTERNAL)
+        await self.db[f.PRODUCTS].update_one({"salla_product_id": "card"},
+            {"$set": {"unlimited_quantity": False}})
+        await self.check_review()
+
+    async def test_saved_internal_work_on_stock(self):
+        await self.db[ASSIGNMENT_DEFAULTS].insert_one(dict(user_id="owner", product_key="product:p",
+                                                          preparation_route=INTERNAL))
+        w = await self.check_waiting()
+        self.assertEqual(w["items"][0]["option_plan"]["route"], INTERNAL)
+        self.assertTrue(w["items"][0]["stock_pick"])
