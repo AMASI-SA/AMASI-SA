@@ -1,0 +1,25 @@
+{
+  "state": "H07_PLAN06_REMOTE_READBACK_PASS",
+  "sha": "b3271abe9e22c645b42741f056485e026e132cb0",
+  "tree": "9394e2887da9cb2c75af4dc3a61ff117719bd861",
+  "parent": "86df63507d099285a3d0e7f2572e337f113828ba",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H07-PLAN06/REPORT.json",
+      "bytes": 7535,
+      "sha256": "58f421c8d8e5cb0b9270dcd7d7d2c01e8f3df1b2893d71325305476bad27b245",
+      "git_blob": "aa28a39801875164bee2f50003cd1e16cff2831b",
+      "exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H07-PLAN06/MANIFEST.json",
+      "bytes": 175,
+      "sha256": "ec665c77b803a04a7ab356897f11c73aac4d9c4742559fc2b398e03ebdde2b2a",
+      "git_blob": "00673eb989ae6ffe331705130cce14294317fc8d",
+      "exact": true
+    }
+  ],
+  "only_requested_two_docs_changed": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8155214782"
+}
