@@ -1,5 +1,5 @@
 {
-  "state": "CURRENT_B_CI_HOST_INPUT_GATES_CLOSED_NATIVE_CODE_NOT_RUN_NOT_PUBLICATION_READY",
+  "state": "FROZEN_A9C_HOLD_PRODUCTION_ADVANCED_FRESH_SOURCE_PAIR_REQUIRED",
   "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
@@ -166,5 +166,47 @@
   "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
   "new_lease_publish_activation_or_live_business_write": false,
   "R1_feature_scope": "Future independent branch only, not included in this B.",
-  "next_safe_action": "WAIT for explicit user Code/terminal handback; no CUA while takeover pending. Then obtain fresh original /app status and current Main/origin/environment, run exactly reviewed owned clone-only native rehearsal once and preserve first failure. Compare all generated/intent maps to both currenta9c Host originals. Only after actual native/production reconciliation request separate owner merge/publish authorization. No new lease/publish/flags/business write authorized."
+  "next_safe_action": "Complete fresh source integration and current sourceCI/candidate/new intent B/BCI/Host/static reviews. Only then, after explicit Code handback and original inactive guard/current branch+origin+environment checks, run reviewed clone-only native rehearsal. Later exact-version owner authorization required to merge/publish.",
+  "production_reconciliation": {
+    "state": "PRODUCTION_GIT_ADVANCED_FRESH_SOURCE_REQUIRED_OLD_PAIR_HOLD",
+    "recorded_utc": "2026-12-28T14:42:10.804763+00:00",
+    "remote_branch": "hotfix/prod-snap-meta-final",
+    "old_base_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "new_production_M": "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+    "new_tree": "be80c7c2e7fac2706ed290a995cdee284999a9d1",
+    "new_commit_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "acf01f88cd40a82134006749dcc5602f0b13d171"
+    ],
+    "merged_PR": 2619,
+    "compare": {
+      "status": "ahead",
+      "ahead": 5,
+      "behind": 0,
+      "changed_paths": 18,
+      "nonintent_paths": 17,
+      "new_scope": "Inventory purchase precision, FX and independent non-posting drafts; code/frontend/tests/workflow/docs and new release intent.",
+      "source_A6_paths": 18,
+      "all_A6_changes_modify_only": true,
+      "A6_path_intersections_with_new_production": []
+    },
+    "evidence": "Fresh GitHub connector GET production ref, immutable commit and D...M compare; oldA6 source paths independently read from actual Git. This is GitHub source evidence only, not /app or deployed runtime proof.",
+    "frozen_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "frozen_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "PR2618": {
+      "draft": true,
+      "unmerged": true,
+      "head_unchanged": true,
+      "body_updated_with_production_reconciliation_hold": true,
+      "actual_Code_rehearsal": "NOT_RUN",
+      "publication_authorization": false
+    },
+    "source_successor": "Prepare fresh source on sole parent newM preserving every newM record except exact18 reviewed A6 source blob/mode replacements if independently confirmed disjoint. Preserve newM intent unchanged. No oldA6/B rebase/amend/squash. Root must review actual plan/tree before push or DraftPR.",
+    "acceptance_transfer": "Old exact-source CI/Host/candidate/static input evidence remains historical for oldpair; no transfer as current successor CI/candidate/native/owner acceptance.",
+    "current_original_guard_or_app_or_live_version": "UNKNOWN_NOT_OBSERVED",
+    "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
+    "next_safe_action": "Complete fresh source integration and current sourceCI/candidate/new intent B/BCI/Host/static reviews. Only then, after explicit Code handback and original inactive guard/current branch+origin+environment checks, run reviewed clone-only native rehearsal. Later exact-version owner authorization required to merge/publish.",
+    "production_changed_by_this_task": false,
+    "no_merge_publish_lease_abort_activation_business_write": true
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "state": "FIRST_NATIVE_SERVICE_SETUP_FAILED_BEFORE_CLIENT_SUCCESSOR_PREPARATION",
-  "recorded_utc": "2026-12-28T14:28:30.762764+00:00",
+  "state": "TWO_NATIVE_SETUP_ATTEMPTS_STOPPED_BEFORE_SOURCE_CASES",
+  "recorded_utc": "2026-12-28T14:42:10.804763+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -40,9 +40,10 @@
       "member_hashes": 69,
       "sha256": "b34c2f71b633b35e748853040c44a2f3af68aeb956954265e092487398931c8c"
     },
-    "originals_preserved_no_blind_retry": true
+    "originals_preserved_no_blind_retry": true,
+    "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Prepare minimal START05/STOP05 deleting only unsupported argument, with new Plan03 owned fixture namespace/data paths. Keep source/harness04/outer03/fixture02 exact. Re-review successor pins/delta and obtain Root technical start decision before any new local start/client.",
+  "next_safe_action": "Preserve attempt02 and freeze H05 immediate bootstrap reply custody plus strict known replSetName/replSet validation rejecting mismatched/conflicting/nonstring values, preserving all other boundaries. Use new Plan04 owned identity and review exact inputs/compatibility before new Root local-start decision. Source0b915/fixture02/outer03/START05/STOP05 unchanged.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -57,5 +58,42 @@
   "full21_or_concurrent_isolation_acceptance": false,
   "Code_or_current_release_or_production_acceptance": false,
   "production_changed_by_this_milestone": false,
-  "privacy": "Private fixture UUID/database/tenant and raw OS/runtime/collection logs remain only on D; sanitized evidence does not substitute for native case execution."
+  "privacy": "Private fixture UUID/database/tenant and raw OS/runtime/collection logs remain only on D; sanitized evidence does not substitute for native case execution.",
+  "attempt02": {
+    "START05_exit": 0,
+    "outer_exit": 1,
+    "STOP05_exit": 0,
+    "exact_owned_STOP_verified": true,
+    "fresh_DOTNET_listener_empty": true,
+    "fixture_clients": 1,
+    "actual_bootstrap_started_commands": [
+      "buildInfo",
+      "getCmdLineOpts",
+      "hello"
+    ],
+    "actual_bootstrap_succeeded_commands": 3,
+    "source_imports_exec_reads_writes": 0,
+    "native_case_results": [],
+    "JUnit": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "sha256": "f6c0bfab95c56c1ba2163bb49002e817f5950335d6faafd1f6676f130eb0406b"
+    },
+    "failure": "Harness setup Refusal: Actual set argv differs. No Source RED.",
+    "native_server_log_replication_keys": [
+      "oplogSizeMB",
+      "replSet"
+    ],
+    "log_set_value_matches_reviewed_plan": true,
+    "getCmdLineOpts_raw_reply_retained": false,
+    "qualification": "Actual command replies succeeded, but BOOTSTRAP-PRIVATE.json was assigned after the refusing assertion and is empty. Log option shape is not a direct getCmdLineOpts reply claim.",
+    "sanitized_result_sha256": "aad8907d2cd94859228f0534f5d99972cb3d7cd1b96006a829cd3f2cf5aa79d0",
+    "classification_sha256": "10a784aa4f6afcf1bafa1a7327f05e57acad227563a149e6fed0540e450806b0",
+    "source_clean_after": true,
+    "standalone": "NOT_RUN",
+    "no_blind_retry": true
+  },
+  "current_A6_B_state": "HOLD_ON_PRODUCTION_ADVANCE_TO5C38_NOT_NATIVE_OR_PUBLICATION_READY"
 }
