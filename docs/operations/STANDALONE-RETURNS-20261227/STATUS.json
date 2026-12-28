@@ -62,7 +62,8 @@
   "integration_checks": [
     "Original mixed-cost read reproduced duplicate proof. Fixed read retains 2 distinct proofs and decrements only target lot.",
     "Synthetic checker PASS. Six custody tests PASS. Compile passed. No production writes.",
-    "Isolated capability probe reproduced operational_financial_write_forbidden on original PDF insert. Nine checks passed with workflow-bound insert and scoped employee read. Full Mongo CI pending."
+    "Isolated capability probe reproduced operational_financial_write_forbidden on original PDF insert. Nine checks passed with workflow-bound insert and scoped employee read. Full Mongo CI pending.",
+    "b4b308cb32b2a80d6f2c480a70ddfe0a780d9ec8: 2028 operational UI and 7794 eligibility checks green. Job 161752189310 passed stock upload on replica; 9699 passed, 1 new case failed while reading intentionally omitted history in Save. Changed test to use receiving-context by receipt ID. Await new exact-head CI."
   ],
   "integration_pr": 2620,
   "pre_guard_fix": "a710208b46a8b1eed012d1aa5cef323b620efcf5",

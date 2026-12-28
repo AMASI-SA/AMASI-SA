@@ -196,7 +196,12 @@ def test_split_landed_cost_lots_require_exact_proof_and_preserve_shared_bin():
                       'tax':'0','purchase_configuration':{'state':'ready','selections':[],
                       'inputs':[],'deferred_option_ids':[]}}]},clock=NOW)
         received = await save(db,OWNER,purchase['id'],await command(db,purchase,quantity=5))
-        lots = received['invoice']['receipt_history'][0]['lines']
+        # Save responses intentionally omit history. Read it through the same
+        # receiving-context projection as the UI, and identify the exact batch.
+        assert 'receipt_history' not in received['invoice']
+        snapshot = await context(db, OWNER, purchase['id'])
+        batch, = (r for r in snapshot['invoice']['receipt_history'] if r['id'] == received['receipt_id'])
+        lots = batch['lines']
         assert [(l['unit_cost'],l['returnable_quantity']) for l in lots]==[('12.52',2),('12.51',3)]
         assert lots[0]['proof_id']!=lots[1]['proof_id'] and lots[0]['line_id']==lots[1]['line_id']
         path=f"{BASE}/inventory-purchases/{purchase['id']}/receipts/{received['receipt_id']}/returns"
