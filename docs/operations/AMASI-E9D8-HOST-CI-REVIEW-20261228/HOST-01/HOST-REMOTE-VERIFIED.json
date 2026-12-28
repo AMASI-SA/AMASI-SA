@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-28T09:02:50.961941+00:00",
+  "commit": "6ce02b78494443f83323eca7f04836a51d3266ee",
+  "tree": "5948612be23e91f4cba352ad8c9f6779155a35d9",
+  "branch": "codex/amasi-e9d8-host-ci-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json",
+      "local": "HOST-REVIEW-REPORT.json",
+      "bytes": 8496,
+      "sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81",
+      "git_blob": "ab662dcc679fa113363b5a081e1fa6c6023c7683",
+      "remote_exact": true,
+      "API_response_sha256": "af3ad74b46e90beeaf3b67f5096dc8014fd26ce98e425ddd8cadce811e38e979"
+    },
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-MANIFEST.json",
+      "local": "HOST-REVIEW-MANIFEST.json",
+      "bytes": 2439,
+      "sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+      "git_blob": "33d3c4d2919358e2c21628e8d3d082d7459f01fe",
+      "remote_exact": true,
+      "API_response_sha256": "c16d691af5e7d0992b043bbaca0e7a2cb6671cd1d889d5a1d7582cb50ef57379"
+    },
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-01.zip",
+      "local": "HOST-REVIEW-01.zip",
+      "bytes": 586157,
+      "sha256": "d91c73c6d67fb197d526439aa16db376d858371b4b75adc7ea940981d2eae881",
+      "git_blob": "d5faba16331b149e1d4af991645d5d4bbe82b324",
+      "remote_exact": true,
+      "API_response_sha256": "a3652efaa76c7a225ed667cb2bf615be40735592671c85208a2cec4c63d577ff"
+    },
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-STATUS.json",
+      "local": "HOST-REVIEW-STATUS.json",
+      "bytes": 259,
+      "sha256": "8615842af011cacaee678d232f76726c86ec7c89678685754b54075dcafe937b",
+      "git_blob": "3a669542f3598d63d597469a689b681bb48f96f0",
+      "remote_exact": true,
+      "API_response_sha256": "d316fba3404d4fdb717ee991e79d6c630cda8ed79aefecbf9890a720042099be"
+    }
+  ],
+  "verdict": "PASS_EXACT_REMOTE_HOST_REVIEW_PACKET",
+  "four_file_bytes_sizes_Git_blobs": true,
+  "review_ZIP14members13hashrows_CRC": true,
+  "only_own_docs_GitHub_file_GETs": true,
+  "no_Actions_GET_test_or_build": true,
+  "global_BCI_native_or_publication_acceptance": false
+}

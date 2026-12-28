@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-28T09:03:21.466564+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_E9D8_HOST20_24_ONLY",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+  "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "PR": 2616,
+  "own_review_packet_commit": "6ce02b78494443f83323eca7f04836a51d3266ee",
+  "report_sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81",
+  "manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+  "own_archive": {
+    "all_CRC_hashes_verified": true,
+    "bytes": 586157,
+    "file": "HOST-REVIEW-01.zip",
+    "hashrows": 13,
+    "members": 14,
+    "sha256": "d91c73c6d67fb197d526439aa16db376d858371b4b75adc7ea940981d2eae881"
+  },
+  "original_archive": {
+    "all_CRC_size_hash_names_match": true,
+    "all_hashrows": 47,
+    "bytes": 17874007,
+    "members": 48,
+    "sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a"
+  },
+  "readback_sha256": "65442848d4ac40e034dddfacd2e2a6e8fcbf9bad8eb6127a21ac49bfc72ab965",
+  "four_remote_files_exact": true,
+  "counts": {
+    "backend_package_records_each": 1760,
+    "build_meta_file_rows_each": 392,
+    "directories_each": 6,
+    "frontend_build_regular_each": 393,
+    "frontend_package_records_each": 1899,
+    "generated_regular_excluding_tracked_intent": 395,
+    "public_rows_each": 390,
+    "regular_each": 396,
+    "tar_members_each": 402
+  },
+  "HTTP_rawresponses_requestcount_retained": false,
+  "global_BCI_native_Cloud_publication_activation_acceptance": false,
+  "previous_source_authorship_disclosed": true,
+  "candidate_input_and_SourceCI_results_not_adopted_as_B_Host_pass": true,
+  "material_findings": []
+}
