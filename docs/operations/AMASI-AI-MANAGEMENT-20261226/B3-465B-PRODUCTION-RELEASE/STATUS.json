@@ -1,5 +1,5 @@
 {
-  "state": "AUTHORIZED_MERGED_APP_FAST_FORWARDED_NOT_BUILT_NOT_PUBLISHED",
+  "state": "AUTHORIZED_MERGED_MAIN_BUILD_PASSED_NOT_PREPARED_NOT_PUBLISHED",
   "PR": 2607,
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
@@ -27,7 +27,7 @@
   "deployed_runtime_changed_by_this_task": false,
   "last_Main_state_is_historical": "Native rehearsal final02:17:44Z mainJ/clean/inactive; must freshly run original status before any /app change.",
   "release_actor": "AMASI-AI-MANAGEMENT-20261226-root",
-  "next_safe_action": "In Chrome Code /app run original guard status. Only if inactive and tracked-clean on production branch, fetch and fast-forward to exact origin deployment D without reset/stash/clean; preserve unrelated/untracked files. Run actual governed /app build and validate intent before prepare. Then prepare/prepublish adjacent to one publish, newer explicit success + original verify-three/inactive, fresh ChatGPT bounded plan. Never repeat old successful publish/verify or isolated native test.",
+  "next_safe_action": "After independent raw review, run original prepare and inspect exact D/A3/RG. Immediately before one publication run original prepublish. New explicit UI success + one original verify command with internal3 are mandatory.",
   "main_rehearsal_plan": {
     "state": "WIP_AUTHORIZED_EXACT_D_MAIN_UPDATE_AND_BUILD_NOT_EXECUTED",
     "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -64,5 +64,39 @@
     "raw_evidence_root": "/tmp/amasi-b3-d465-release-m_j4pelj",
     "operator_checkpoint": "3a08b968af4eb009292bb8c6aa29caeb2e41a33c",
     "next_safe_action": "Run build phase exactly once; original yarn build in /app/frontend without lease."
+  },
+  "main_build": {
+    "zip_bytes": 496979,
+    "zip_sha256": "b4e6e57e3c06a3a338c030229def53bf95d10ebb0741f498780cee1b6db41c7f",
+    "members": 68,
+    "manifest_rows_verified": 67,
+    "commands_verified": 26,
+    "all_command_stream_hashes_verified": 52,
+    "all_command_exits_zero": true,
+    "original_yarn_build_exit": 0,
+    "finished_utc": "2026-12-28T03:12:22.485465+00:00",
+    "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "generated_records": 395,
+    "frontend_package_files": 1899,
+    "backend_package_files": 1760,
+    "no_lease_or_publication": true
+  },
+  "main_generated_comparison": {
+    "state": "MAIN_GENERATED_RECORDS_EXACTLY_MATCH_BOTH_B3_HOSTS_AND_ISOLATED_NATIVE",
+    "main_generated_regular_files": 395,
+    "additional_bound_tracked_intent_file": 1,
+    "comparison_records": 396,
+    "all_bytes_sha256_and_modes_equal": true,
+    "host_artifacts": [
+      18013317037,
+      18011884168
+    ],
+    "qualification": "Main records contain generated files; the reviewed tracked intent is the 396th Host/native tar record. Full build bytes are not all retained in this main raw packet; original commands, deterministic proofs, exact records and the generated meta/proof/identity are retained."
+  },
+  "publication_baseline": {
+    "ui_publish_number": 100,
+    "ui_version": "ea8afe3"
   }
 }

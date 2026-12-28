@@ -1,0 +1,12 @@
+{
+  "state": "MAIN_GENERATED_RECORDS_EXACTLY_MATCH_BOTH_B3_HOSTS_AND_ISOLATED_NATIVE",
+  "main_generated_regular_files": 395,
+  "additional_bound_tracked_intent_file": 1,
+  "comparison_records": 396,
+  "all_bytes_sha256_and_modes_equal": true,
+  "host_artifacts": [
+    18013317037,
+    18011884168
+  ],
+  "qualification": "Main records contain generated files; the reviewed tracked intent is the 396th Host/native tar record. Full build bytes are not all retained in this main raw packet; original commands, deterministic proofs, exact records and the generated meta/proof/identity are retained."
+}
