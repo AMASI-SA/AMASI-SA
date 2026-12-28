@@ -1,0 +1,18 @@
+{
+  "phase": "FROZEN_COMPLETE_ORIGINAL_B_CI_CUSTODY_NOT_PUBLISH_AUTHORIZATION",
+  "report": "FINAL-REPORT.json",
+  "report_sha256": "97f02c6ad09181688e37d33256ecd1aeb5c37ef2d7b3da43d6318f9b59013411",
+  "manifest": "FINAL-MANIFEST.json",
+  "manifest_sha256": "72f662c8ffe2b5eb603d2571ce31a55ffaafe4e1f0790e657dce59d9a7422e50",
+  "raw_zip": "FINAL-RAW.zip",
+  "raw_zip_bytes": 24574753,
+  "raw_zip_sha256": "8fce4ba47a0e35b732a47eb8d2576cdd620c5e3064425baa845d5b94e2fce322",
+  "raw_members": 1158,
+  "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "B_tree": "6a14caaa447d7b1669381f73a323394612399129",
+  "synthetic_PR_merge": "2d43abab557027d58593c4c0e5584412d7ed627d",
+  "workflow_21_success_1_conditional_skip": true,
+  "required4success": true,
+  "localbuild_nativeCloud_lease_calls": 0
+}

@@ -1,0 +1,21 @@
+# Original B5887 CI evidence
+
+This task collected original GitHub Actions evidence, without rerunning CI, executing source/tests/adapter/build locally, opening Emergent/Cloud, using a lease or performing business/provider/model writes. It does not authorize merge/publication or replace actual Emergent/production proof. The collector previously contributed source; this is custody/CI verification, not independent source acceptance.
+
+The exact source is A2=091045b7643c8d8bad9c1b0b2e6126646312d92f, J=82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f, B=5887a5530eb903d02944d77cc3e0d888ec046b90, Btree6a14caaa447d7b1669381f73a323394612399129, RG=rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d. Intent JSON SHA2562f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858 is exact tracked B. A2 candidate artifact18004919684 remains a separately reviewed INPUT; its source-CI run is not relabeled as B evidence.
+
+Fresh independent source.git has no alternates/old source cache. It fetched full commit/tree metadata plus needed blobs, proved full-history no intent J..A, nonempty intent-only A..B, and7679 full tree records. Specific source test blobs were independently retrieved and verified against those Git OIDs. It does not claim every source blob was independently byte-rehashed by this collector.
+
+Actual checkout evidence distinguishes literal B from synthetic PR merge2d43abab557027d58593c4c0e5584412d7ed627d, whose tree is exactly B and parents are J82/B. Per-job actual command/output lines and Git API objects are retained. No-checkout conditional jobs remain explicit.
+
+Both original Host jobs used literal B and actual Linux x86_64 Host20.20.2/24.19.0; governed compiler Node22.23.2/Yarn1.22.22. Their395generated file content/mode records match, with exact intent/proof/identity and source-bound _headers/_headers.json. Outer ZIP/tar hashes legitimately differ because containers include metadata. Package proof counts are Frontend1895/Backend1757. Original HTTP step14 succeeds; script and runtime logs are retained, but there is no independent retained raw response/header trace or actual production proof.
+
+Final report and manifest bind raw API pages, argv/exit/stdout/stderr receipts, original job logs, original attempt ZIPs, artifact ZIPs/member CRC/SHA, original XMLs, source/checkout/loader and offline audit records. Large duplicated extracted member files need not be repacked: original ZIPs contain their exact bytes, and manifests retain original names/CRC/hash and reversible short-path maps. No original byte stream is truncated. A manifest may refer to a local mapped member also recoverable from its archived original ZIP.
+
+Acquisition timestamps are append-only. Continuations only join current task SAME-B immutable job/artifact IDs after validating stored byte hashes against current source/API digests; this does not reuse any prior-source CI/Git cache. Missing completions are newly downloaded. Previous failures stay in the original capture. No CI test execution is repeated by these offline readers.
+
+First offline assumptions/errors are preserved: command-prefix parser,2NON_PUBLIC_BUILD_FILES tied to source manifest, own-helper import path,3Windows long-path materializations, and gh raw+json response transform. Original raw ZIPs were intact; all were reindexed/CRC-checked offline through short names without OS permission changes, native-loader emulation or redownload. The native Windows0666 loader limitation remains unwaived.
+
+JUnit observations are reported per artifact/context, never summed into a fictitious unique global count. Meta104/Snap19/newExecutive27 are XML case-level. Charge71/Executive45/scope65 are module totals. Google30 is tied to full-module167P/no-skip context, while30skips in2other contexts remain disclosed. TikTok115 is tied to its full-module927P/no-skip context. Original quiet suites have no separate per-case XML; expected case totals also derive from exact source deltas, not invented standalone log summaries.
+
+Root alone owns native rehearsal and any later authorized release after the original lease owner finishes. Before actual ChatGPT acceptance, the connected schema must expose view and an actual financial_and_team call must succeed; catalogue-only/server substitution is insufficient. No such calls occur in this evidence task.

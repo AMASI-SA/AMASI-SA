@@ -1,0 +1,1028 @@
+{
+  "task": "AMASI-B-HOST-EVIDENCE-20261228",
+  "phase": "FINAL_ORIGINAL_B_CI_CUSTODY_QUALIFIED_PASS_NOT_DEPLOYMENT_ACCEPTANCE",
+  "pin": {
+    "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+    "tree": "6a14caaa447d7b1669381f73a323394612399129",
+    "PR": 2605,
+    "branch": "codex/amasi-ai-financial-view-qoyod82-release-20261228",
+    "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "root_authorization": "Original B CI collection only; no rerun/build/Cloud/live business/lease/merge/publish"
+  },
+  "contract": {
+    "task": "AMASI-B-HOST-EVIDENCE-20261228",
+    "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "source_tree": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f",
+    "runtime_release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+    "candidate_JSON_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "candidate_artifact_id": 18004919684,
+    "candidate_acceptance_role": "INPUT_ONLY_SOURCE_CI_PENDING_SEPARATE_REVIEW",
+    "deployment_B": null,
+    "PR": null,
+    "execution_gate": "Do not start actual B collection until root supplies exact immutable B/PR. Do not edit source or intent. SourceCI may remain pending; B can be WIP only.",
+    "repository": "AMASI-SA/AMASI-SA",
+    "workflow_path": ".github/workflows/mezan-production-release.yml",
+    "host_nodes": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governed_toolchain": {
+      "node": "22.23.2",
+      "yarn": "1.22.22"
+    },
+    "public_client_origin": "https://mezansalla.com",
+    "independent_git": "source.git; newly initialized, no alternate/object cache/shared checkout",
+    "required_evidence": [
+      "Original exact-B workflow/attempt/job/step/API metadata with pagination",
+      "Actual checkout/tree and source/intent-only binding",
+      "Full original raw argv/job logs and artifact bytes, advertised digests/expiry/ZIP CRC/member SHA",
+      "Generated tar member modes/hashes and exact B intent/candidate/proof/backend identity/frontend artifact binding",
+      "Actual original Host20/24 toolchain/adapter/environment/package proof",
+      "Original CI runtime HTTP/MIME/cache assertions and runtime logs, qualified by actual retention"
+    ],
+    "not_authorized": [
+      "Cloud/UI/app/live business calls",
+      "Lease/prepare/prepublish/verify/abort",
+      "Local/native build or adapter invocation",
+      "CI rerun/cancel/waiver or hiding original attempts",
+      "Source/intent changes, merge or publication",
+      "Unowned cleanup, mode/POSIX emulation, global Git changes"
+    ],
+    "limits": [
+      "Original Linux CI evidence is not actual Emergent rehearsal or deployed acceptance",
+      "Do not invent raw HTTP response bodies/headers if original workflow retained only assertion scripts, step success and runtime logs",
+      "Do not claim per-command exit values absent from original logs; distinguish enclosing step exit/success",
+      "Preserve failed/skipped/conditional/missing/expired artifacts and all original attempts",
+      "A successful HostB layer does not make incomplete sourceCI or candidate review pass"
+    ]
+  },
+  "source_binding": {
+    "A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+    "CI_checkout_is_separate_raw_log_proof_still_required": true,
+    "J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "RG": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+    "all_other_source_blobs_materialized": false,
+    "backend_manifest_files": 1756,
+    "critical_files": 6,
+    "git_metadata_and_required_blobs_independently_fetched": true,
+    "intent_bytes": 1788847,
+    "intent_sha256": "2f31add3b96e8c2b06dd3c7f43a5c7e8f2f1eb49fdad4bb5a8d458e4d62d4858",
+    "no_alternates_or_old_cache": true,
+    "no_code_or_adapter_execution": true,
+    "path": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\git-binding\\20261227T232728227763Z",
+    "pin": {
+      "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "PR": 2605,
+      "branch": "codex/amasi-ai-financial-view-qoyod82-release-20261228",
+      "root_authorization": "Original B CI collection only; no rerun/build/Cloud/live business/lease/merge/publish",
+      "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+      "source_J": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "tree": "6a14caaa447d7b1669381f73a323394612399129"
+    },
+    "trees": {
+      "A2": {
+        "records": 7679,
+        "records_raw_sha256": "c116997f00eef43fdc2bfea7ed51c808e916714339708b76848e4865880f66ba",
+        "sha": "60f0d6c17fd92e6f7353d00fd7d99aee659a5c6f"
+      },
+      "B": {
+        "records": 7679,
+        "records_raw_sha256": "3fa9840902d4f9523f5eee47a45306d1a6c01a202b257586d2e9118f6bd84e60",
+        "sha": "6a14caaa447d7b1669381f73a323394612399129"
+      },
+      "J": {
+        "records": 7679,
+        "records_raw_sha256": "b68f7ac28a8cf6efd5fdd8fcbc2e0212edbf4d631ad32ba604be9077bf806633",
+        "sha": "0a6ef6ab20f4d3306c93f071aae6a6423d90382e"
+      }
+    }
+  },
+  "workflow_counts": {
+    "total": 22,
+    "success": 21,
+    "conditional_skipped": 1,
+    "attempts": "all1"
+  },
+  "job_counts": {
+    "success": 39,
+    "skipped": 6
+  },
+  "job_logs_captured": 39,
+  "conditional_skipped_jobs": [
+    {
+      "id": 161383529617,
+      "name": "Emergent manual redeploy required",
+      "run": 52187757505
+    },
+    {
+      "id": 161381189496,
+      "name": "Publication backend and existing write guards",
+      "run": 52187757588
+    },
+    {
+      "id": 161381190034,
+      "name": "Publication frontend and existing media flow",
+      "run": 52187757588
+    },
+    {
+      "id": 161380075071,
+      "name": "reviewed-candidate",
+      "run": 52187757472
+    },
+    {
+      "id": 161380181110,
+      "name": "Backend settings and zero-write regressions",
+      "run": 52187757452
+    },
+    {
+      "id": 161380181416,
+      "name": "Frontend Snapchat settings tests and build",
+      "run": 52187757452
+    }
+  ],
+  "check_run_counts": {
+    "skipped": 6,
+    "success": 40
+  },
+  "extra_success_check": "CodeQL aggregate; full check metadata retained",
+  "required_gates": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757505/job/161380035862",
+      "name": "Frontend build",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757521/job/161380035703",
+      "name": "Frontend dependency and CSP checks",
+      "state": "SUCCESS",
+      "workflow": "Security Gate"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757505/job/161380035654",
+      "name": "Backend preflight",
+      "state": "SUCCESS",
+      "workflow": "Mezan Production Release"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52187757521/job/161380035367",
+      "name": "Backend security contracts",
+      "state": "SUCCESS",
+      "workflow": "Security Gate"
+    }
+  ],
+  "payloads_index": "D:\\CodexTaskEvidence\\AMASI\\B_HOST_EVIDENCE_20261228\\r11_port_after_guard\\continuations\\20261228T000104430664Z\\PAYLOADS.json",
+  "artifacts": 21,
+  "original_attempt_log_ZIPs": 21,
+  "original_payload_acquisition_errors_current": [],
+  "original_prior_materialization_errors_retained_and_reindexed": "CHECKER-AND-PATH-FIRST-QUALIFICATIONS.json / OFFLINE-RUN-LOG-INDEX-02.json",
+  "actual_checkout_counts": {
+    "LITERAL_B_EXACT_TREE": 20,
+    "LOG_NOT_CAPTURED_PENDING_OR_SKIPPED": 6,
+    "OTHER_CHECKOUT_TREE_EQUIVALENT_B_NOT_LITERAL_B": 19
+  },
+  "actual_checkout_commits": {
+    "2d43abab557027d58593c4c0e5584412d7ed627d": {
+      "parents": [
+        "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+        "5887a5530eb903d02944d77cc3e0d888ec046b90"
+      ],
+      "tree": "6a14caaa447d7b1669381f73a323394612399129"
+    },
+    "5887a5530eb903d02944d77cc3e0d888ec046b90": {
+      "parents": [
+        "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+      ],
+      "tree": "6a14caaa447d7b1669381f73a323394612399129"
+    }
+  },
+  "Host_proof": [
+    {
+      "HTTP_proof": "Original executed inline assertion script + step success + retained runtime log; no raw response/header trace was retained by this workflow",
+      "actual_build_environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.nEQcIq1sCY/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.nEQcIq1sCY/repo/frontend",
+        "git_directory_present": false,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v20.20.2",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.nEQcIq1sCY/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.nEQcIq1sCY/repo/frontend"
+      },
+      "actual_checkouts": [
+        {
+          "actual_checkout": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+          "command_line": 3344,
+          "literal_B": true,
+          "value_line": 3345
+        }
+      ],
+      "deployment_acceptance": false,
+      "environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.nEQcIq1sCY/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.nEQcIq1sCY/repo/frontend",
+        "git_directory_present": true,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v20.20.2",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.nEQcIq1sCY/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.nEQcIq1sCY/repo/frontend"
+      },
+      "evidence_artifact": 18007631166,
+      "generated_artifact": 18007057550,
+      "generated_file_records_fingerprint": "929ef52ba9ad2c59a7962b3568c02155d2e3bb6a47f768256624abb3081acd28",
+      "host_node": "20.20.2",
+      "job_candidates": [
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 161382754529,
+          "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+          "run": 52187757505,
+          "status": "completed"
+        }
+      ],
+      "job_id": 161382754529,
+      "notes": [],
+      "original_HTTP_step": {
+        "completed_at": "2026-12-27T23:33:54Z",
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "started_at": "2026-12-27T23:33:53Z",
+        "status": "completed"
+      },
+      "package": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616784,
+            "path": "release_identity.json",
+            "sha256": "aa987e3ad488ed17334b355817001a82e5428b22492fc93e5d4e41b5eced74fb"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "b31aac6f67c66b9eb45290742ea1a5708460046452e267641b6e074ea76eb03a",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "eba46311f35bb828c07614de8bd9cd408a5c7bcffa2291aae7f3d9c1cde18f1d",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "349b53c4f048229fa384bfd821200395e68d2ac5d37108bdf8320255fbc2eb0b"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "37cc55f85d81187f84d57d5c250c1d9792d44cef47310a98ad015e8889e2d08c",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+        "schema_version": 1,
+        "source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+      },
+      "package_limit": "Original package verifier proof includes counts/digests/required records; generated tar is not a full isolated Backend/Frontend package dump",
+      "per_command_exits": "Enclosing original unmasked step success and original subprocess behavior; no invented separately logged exit values",
+      "raw_job_log": {
+        "bytes": 1155000,
+        "path": "payloads\\20261227T233632302760Z\\jobs\\161382754529.log",
+        "sha256": "4e31cbf0d5703f3a40a771888f98ab89bf2eee43096f2b30e61de0b9c7b15eba"
+      },
+      "run_id": 52187757505,
+      "runtime_log": {
+        "bytes": 517,
+        "path": "payloads\\20261227T233632302760Z\\artifacts\\18007631166\\members\\mezan-governed-runtime.log",
+        "sha256": "ab69385dd0e6b121131655e9e35b862e47e477b60eb9e87346600af70483d153"
+      },
+      "upload_artifact_ids_observed": [
+        18007057550,
+        18007631166
+      ],
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    },
+    {
+      "HTTP_proof": "Original executed inline assertion script + step success + retained runtime log; no raw response/header trace was retained by this workflow",
+      "actual_build_environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.PMToWmHd6E/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.PMToWmHd6E/repo/frontend",
+        "git_directory_present": false,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v24.19.0",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.PMToWmHd6E/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.PMToWmHd6E/repo/frontend"
+      },
+      "actual_checkouts": [
+        {
+          "actual_checkout": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+          "command_line": 3344,
+          "literal_B": true,
+          "value_line": 3345
+        }
+      ],
+      "deployment_acceptance": false,
+      "environment": {
+        "architecture": "x86_64",
+        "backend_root": "/tmp/tmp.PMToWmHd6E/repo/backend",
+        "configured_package_build_command": "cd frontend && yarn build",
+        "declared_backend_package_root": "backend",
+        "declared_frontend_package_root": "frontend",
+        "declared_frontend_static_root": "frontend/build",
+        "frontend_root": "/tmp/tmp.PMToWmHd6E/repo/frontend",
+        "git_directory_present": true,
+        "governed_build_command": "governed-toolchain exec -- yarn --cwd frontend build:release",
+        "governed_install_command": "governed-toolchain exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive",
+        "host_node": "v24.19.0",
+        "host_python": "3.11.18",
+        "host_yarn": "1.22.22",
+        "kind": "emergent_cloud_build_evidence_v1",
+        "outer_build_command_observed": false,
+        "outer_install_command": null,
+        "outer_install_command_observed": false,
+        "platform_snapshot_workspace_shared_observed": false,
+        "repository_root": "/tmp/tmp.PMToWmHd6E/repo",
+        "schema_version": 1,
+        "source_roots_declared_co_parented": true,
+        "system": "Linux",
+        "working_directory": "/tmp/tmp.PMToWmHd6E/repo/frontend"
+      },
+      "evidence_artifact": 18007107831,
+      "generated_artifact": 18006309362,
+      "generated_file_records_fingerprint": "929ef52ba9ad2c59a7962b3568c02155d2e3bb6a47f768256624abb3081acd28",
+      "host_node": "24.19.0",
+      "job_candidates": [
+        {
+          "attempt": 1,
+          "conclusion": "success",
+          "id": 161382754558,
+          "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+          "run": 52187757505,
+          "status": "completed"
+        }
+      ],
+      "job_id": 161382754558,
+      "notes": [],
+      "original_HTTP_step": {
+        "completed_at": "2026-12-27T23:34:08Z",
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "started_at": "2026-12-27T23:34:07Z",
+        "status": "completed"
+      },
+      "package": {
+        "backend": {
+          "file_count": 1757,
+          "git_directory_present": false,
+          "health_verified": true,
+          "identity": {
+            "bytes": 616784,
+            "path": "release_identity.json",
+            "sha256": "aa987e3ad488ed17334b355817001a82e5428b22492fc93e5d4e41b5eced74fb"
+          },
+          "isolated_verified": true,
+          "package_tree_sha256": "b31aac6f67c66b9eb45290742ea1a5708460046452e267641b6e074ea76eb03a",
+          "runtime_root": "backend",
+          "sibling_frontend_present": false
+        },
+        "frontend": {
+          "artifact_tree_sha256": "eba46311f35bb828c07614de8bd9cd408a5c7bcffa2291aae7f3d9c1cde18f1d",
+          "build_meta": {
+            "bytes": 611292,
+            "path": "build/build-meta.json",
+            "sha256": "349b53c4f048229fa384bfd821200395e68d2ac5d37108bdf8320255fbc2eb0b"
+          },
+          "content_type_contract": "application/json",
+          "file_count": 1895,
+          "isolated_runtime_artifact_verified": true,
+          "package_tree_sha256": "37cc55f85d81187f84d57d5c250c1d9792d44cef47310a98ad015e8889e2d08c",
+          "runtime_root": "frontend",
+          "static_root": "frontend/build"
+        },
+        "kind": "mezan_release_package_boundary_proof_v1",
+        "release_id": "rg5-0586209a735d34ab9452d2c23bb32802ea9cde892401aa1dbb670197dd2d0d7d",
+        "schema_version": 1,
+        "source_git_sha": "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+      },
+      "package_limit": "Original package verifier proof includes counts/digests/required records; generated tar is not a full isolated Backend/Frontend package dump",
+      "per_command_exits": "Enclosing original unmasked step success and original subprocess behavior; no invented separately logged exit values",
+      "raw_job_log": {
+        "bytes": 1155353,
+        "path": "payloads\\20261227T233632302760Z\\jobs\\161382754558.log",
+        "sha256": "026f625253f6e4e93890d218c6071a662efdfeace6f2e3e10bd1f29ea90cc3a1"
+      },
+      "run_id": 52187757505,
+      "runtime_log": {
+        "bytes": 522,
+        "path": "payloads\\20261227T233632302760Z\\artifacts\\18007107831\\members\\mezan-governed-runtime.log",
+        "sha256": "bdf3ed2278831f367385e8bc4876252f3c0e01889fd3bc7d73f6e9c42267d497"
+      },
+      "upload_artifact_ids_observed": [
+        18006309362,
+        18007107831
+      ],
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    }
+  ],
+  "Host_generated_content_mode_records_equal": true,
+  "generated_files_each_Host": 395,
+  "cohorts": [
+    {
+      "name": "Meta",
+      "static_new_cases": 104,
+      "XML_new_cases": {
+        "error": 0,
+        "failure": 0,
+        "passed": 104,
+        "skipped": 0
+      },
+      "whole_module_contexts": [
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 497,
+              "value": "2026-12-27T23:34:30.3313577Z 1286 passed, 5 warnings in 327.57s (0:05:27)"
+            },
+            {
+              "line": 516,
+              "value": "2026-12-27T23:34:32.0773384Z 33 passed in 0.83s"
+            },
+            {
+              "line": 535,
+              "value": "2026-12-27T23:34:38.9815527Z 20 passed in 6.46s"
+            },
+            {
+              "line": 555,
+              "value": "2026-12-27T23:34:54.8332487Z 93 passed in 15.26s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 440,
+              "value": "2026-12-27T23:29:01.4537946Z ##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+            }
+          ],
+          "job": 161380035126,
+          "log_file": "continuations\\20261227T234939277447Z\\jobs\\161380035126.log",
+          "log_sha256": "f78dd141907ee18cf347f5b726f13e33d345f13c9e1b0b3f167c24b7cdac1f14",
+          "name": "native-contracts",
+          "run": 52187757461
+        }
+      ],
+      "qualification": "XML case-level proof where available; quiet whole-module summaries are enclosing suites, not invented standalone cohort totals. Preserve skipped contexts separately."
+    },
+    {
+      "name": "Google",
+      "static_new_cases": 30,
+      "XML_new_cases": {
+        "error": 0,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0
+      },
+      "whole_module_contexts": [
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 185,
+              "value": "2026-12-27T23:27:07.9435396Z 96 passed, 30 skipped, 1 warning in 2.66s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 162,
+              "value": "2026-12-27T23:27:04.4336101Z ##[group]Run python -m pytest tests/test_snapchat_campaign_catalog_refresh_v1.py tests/test_snapchat_account_delivery_refresh_v1.py tests/test_ads_auto_sync_scheduler_v2.py tests/test_snapchat_account_timezone_manager_v1.py -q --tb=short"
+            }
+          ],
+          "job": 161380035258,
+          "log_file": "payloads\\20261227T233632302760Z\\jobs\\161380035258.log",
+          "log_sha256": "8c26d1d5f9c1fddfbc7864e05e6bc89746312c93053bb56e0f92b4e4008427d5",
+          "name": "delivery-catalog-contract",
+          "run": 52187757502
+        },
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 383,
+              "value": "2026-12-27T23:27:27.1532886Z 167 passed in 14.01s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 364,
+              "value": "2026-12-27T23:27:12.6068565Z ##[group]Run pytest -q tests/test_ads_auto_sync_scheduler_v2.py tests/test_ads_auto_sync_global_lease_mongo.py tests/test_ads_scheduler_completion_cadence.py tests/test_snapchat_background_responsiveness.py tests/test_snapchat_manual_spend_refresh.py tests/test_snapchat_account_hourly_refresh_v2.py tests/test_snapchat_dashboard_summary_v2.py tests/test_snapchat_native_data_sync_v2.py tests/test_snapchat_native_tracking_diagnostics_v2.py::test_optional_signal_readiness_403_is_partial_without_false_zero tests/test_snapchat_native_tracking_diagnostics_v2.py::test_required_pixel_401_raises_reauth_and_writes_no_tracking_facts tests/test_snapchat_refresh_token_rotation_race.py"
+            }
+          ],
+          "job": 161380035622,
+          "log_file": "payloads\\20261227T233632302760Z\\jobs\\161380035622.log",
+          "log_sha256": "b02965393d654dd309de59e157f1954425b8bc96abe676ab0ecd634d5b56dd64",
+          "name": "backend-contract",
+          "run": 52187757527
+        },
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 3432,
+              "value": "2026-12-27T23:26:04.8313092Z 694 passed, 30 skipped, 5 warnings, 48 subtests passed in 20.91s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 3385,
+              "value": "2026-12-27T23:25:42.5631339Z ##[group]Run python -m pytest -q --tb=short tests/test_dashboard_four_platform_spend_v1.py tests/test_dashboard_tiktok_native_spend_basis.py tests/test_dashboard_snapchat_spend_issue_727.py tests/test_google_ads_reporting_v1.py tests/test_dashboard_ads_hourly_spend_v1.py tests/test_dashboard_ads_account_results.py tests/test_dashboard_ads_costs.py tests/test_dashboard_dated_payment_fees.py tests/test_dashboard_ads_periods.py tests/test_dashboard_runtime_source_contract.py tests/test_dashboard_tiktok_source_proof_review.py tests/test_dashboard_card_snapshots.py tests/test_payment_method_setup.py tests/test_payment_method_fee_status.py tests/test_awaiting_payment_cohort.py tests/test_payment_method_setup_routes.py tests/test_dashboard_bundle_cost_authority.py tests/test_snapchat_reporting_v2_account_display.py tests/test_tiktok_scheduler_hourly.py tests/test_ads_auto_sync_scheduler_v2.py"
+            }
+          ],
+          "job": 161380035271,
+          "log_file": "payloads\\20261227T233632302760Z\\jobs\\161380035271.log",
+          "log_sha256": "5fce69d3ed5800b44b6d900a6994905841dd0f9f668eb2692fad0ea8e9ca1ccd",
+          "name": "backend-contract",
+          "run": 52187757513
+        }
+      ],
+      "qualification": "XML case-level proof where available; quiet whole-module summaries are enclosing suites, not invented standalone cohort totals. Preserve skipped contexts separately."
+    },
+    {
+      "name": "TikTok",
+      "static_new_cases": 115,
+      "XML_new_cases": {
+        "error": 0,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0
+      },
+      "whole_module_contexts": [
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 288,
+              "value": "2026-12-27T23:27:49.0718714Z 927 passed, 3 warnings in 49.07s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 242,
+              "value": "2026-12-27T23:26:59.0706637Z ##[group]Run python -B -m pytest -p no:cacheprovider -q --tb=short tests/test_tiktok_native_hierarchy.py tests/test_tiktok_native_attribution_mongo.py tests/test_tiktok_native_insights.py tests/test_tiktok_native_insights_routes.py tests/test_tiktok_campaign_products.py tests/test_amasi_storefront.py tests/test_tiktok_management_routes.py tests/test_tiktok_ad_builder.py tests/test_tiktok_child_management.py tests/test_tiktok_features.py tests/test_tiktok_spend_guard.py tests/test_campaign_ai_tiktok_periodic.py tests/test_tiktok_campaign_management.py tests/test_tiktok_creator_accounts.py tests/test_tiktok_content_routes.py tests/test_tiktok_content_publishing.py tests/test_tiktok_file_publishing.py tests/test_tiktok_post_copy.py tests/test_tiktok_comments_routes.py tests/test_tiktok_comments_ingress.py tests/test_tiktok_comment_replies.py tests/test_customer_intelligence_inbox.py tests/test_customer_intelligence_channel_gateway.py tests/test_customer_intelligence_reply_suggestions.py tests/test_mezan_attribution_ledger_sync.py tests/test_mezan_attribution_order_ledger.py tests/test_tiktok_hierarchy_mongo_performance.py tests/test_tiktok_native_reporting.py tests/test_tiktok_multi_advertiser.py tests/test_tiktok_binding_summary_review.py tests/test_dashboard_tiktok_source_proof_review.py tests/test_ad_daily_close_proof.py tests/test_operational_balance_tiktok_authority_quarantine.py tests/test_tiktok_integrations_v2.py tests/test_unified_ads_manager_phase1.py tests/test_ads_auto_sync_tiktok.py"
+            }
+          ],
+          "job": 161380036195,
+          "log_file": "payloads\\20261227T233632302760Z\\jobs\\161380036195.log",
+          "log_sha256": "f8368046c54583002ac7c06db4cb8cfa0390ad3acd3faa76709cb1bcc853e76e",
+          "name": "native-reporting-contract",
+          "run": 52187757705
+        }
+      ],
+      "qualification": "XML case-level proof where available; quiet whole-module summaries are enclosing suites, not invented standalone cohort totals. Preserve skipped contexts separately."
+    },
+    {
+      "name": "Snap",
+      "static_new_cases": 19,
+      "XML_new_cases": {
+        "error": 0,
+        "failure": 0,
+        "passed": 19,
+        "skipped": 0
+      },
+      "whole_module_contexts": [
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 497,
+              "value": "2026-12-27T23:34:30.3313577Z 1286 passed, 5 warnings in 327.57s (0:05:27)"
+            },
+            {
+              "line": 516,
+              "value": "2026-12-27T23:34:32.0773384Z 33 passed in 0.83s"
+            },
+            {
+              "line": 535,
+              "value": "2026-12-27T23:34:38.9815527Z 20 passed in 6.46s"
+            },
+            {
+              "line": 555,
+              "value": "2026-12-27T23:34:54.8332487Z 93 passed in 15.26s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 440,
+              "value": "2026-12-27T23:29:01.4537946Z ##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+            }
+          ],
+          "job": 161380035126,
+          "log_file": "continuations\\20261227T234939277447Z\\jobs\\161380035126.log",
+          "log_sha256": "f78dd141907ee18cf347f5b726f13e33d345f13c9e1b0b3f167c24b7cdac1f14",
+          "name": "native-contracts",
+          "run": 52187757461
+        }
+      ],
+      "qualification": "XML case-level proof where available; quiet whole-module summaries are enclosing suites, not invented standalone cohort totals. Preserve skipped contexts separately."
+    },
+    {
+      "name": "Executive",
+      "static_new_cases": 27,
+      "XML_new_cases": {
+        "error": 0,
+        "failure": 0,
+        "passed": 27,
+        "skipped": 0
+      },
+      "whole_module_contexts": [
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 497,
+              "value": "2026-12-27T23:34:30.3313577Z 1286 passed, 5 warnings in 327.57s (0:05:27)"
+            },
+            {
+              "line": 516,
+              "value": "2026-12-27T23:34:32.0773384Z 33 passed in 0.83s"
+            },
+            {
+              "line": 535,
+              "value": "2026-12-27T23:34:38.9815527Z 20 passed in 6.46s"
+            },
+            {
+              "line": 555,
+              "value": "2026-12-27T23:34:54.8332487Z 93 passed in 15.26s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 440,
+              "value": "2026-12-27T23:29:01.4537946Z ##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+            }
+          ],
+          "job": 161380035126,
+          "log_file": "continuations\\20261227T234939277447Z\\jobs\\161380035126.log",
+          "log_sha256": "f78dd141907ee18cf347f5b726f13e33d345f13c9e1b0b3f167c24b7cdac1f14",
+          "name": "native-contracts",
+          "run": 52187757461
+        }
+      ],
+      "qualification": "XML case-level proof where available; quiet whole-module summaries are enclosing suites, not invented standalone cohort totals. Preserve skipped contexts separately."
+    },
+    {
+      "name": "Charge",
+      "static_new_cases": 44,
+      "XML_new_cases": {
+        "error": 0,
+        "failure": 0,
+        "passed": 44,
+        "skipped": 0
+      },
+      "whole_module_contexts": [
+        {
+          "conclusion": "success",
+          "enclosing_test_summaries": [
+            {
+              "line": 497,
+              "value": "2026-12-27T23:34:30.3313577Z 1286 passed, 5 warnings in 327.57s (0:05:27)"
+            },
+            {
+              "line": 516,
+              "value": "2026-12-27T23:34:32.0773384Z 33 passed in 0.83s"
+            },
+            {
+              "line": 535,
+              "value": "2026-12-27T23:34:38.9815527Z 20 passed in 6.46s"
+            },
+            {
+              "line": 555,
+              "value": "2026-12-27T23:34:54.8332487Z 93 passed in 15.26s"
+            }
+          ],
+          "full_module_command_lines": [
+            {
+              "line": 440,
+              "value": "2026-12-27T23:29:01.4537946Z ##[group]Run python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_ai_ads_budget_evidence.py backend/tests/test_mezan_ai_ads_exposure_evidence.py backend/tests/test_snapchat_native_budget_observations.py backend/tests/test_meta_management_readiness.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_native_ads_hourly_evidence.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_mezan_budget_catalogue_capacity.py backend/tests/test_mezan_mcp_ads_inventory.py backend/tests/test_mezan_mcp_ads_platforms.py backend/tests/test_mezan_mcp_google_conversion_diagnostics.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_operational_preparation_cpu_budget.py backend/tests/test_operational_finance_native_export.py backend/tests/test_operational_order_charge_export.py backend/tests/test_operational_order_charge_supervision.py backend/tests/test_mezan_ai_team_runtime.py backend/tests/test_mezan_ai_team_worker_hook.py backend/tests/test_mezan_ai_team_plans.py backend/tests/test_mezan_mcp_ai_team.py backend/tests/test_mezan_mcp_ai_market.py backend/tests/test_mezan_mcp_ai_market_gateway.py backend/tests/test_verify_amasi_ai_mcp.py backend/tests/test_amasi_ai_scope_profile.py backend/tests/test_operational_monitor_worker_service.py backend/tests/test_ai_management_routes.py backend/tests/test_web_page_catalog_security.py backend/tests/test_review_acceptance_requirements.py backend/tests/test_mezan_mcp_ai_ads_authority.py backend/tests/test_mezan_ai_ads_native_hooks.py"
+            }
+          ],
+          "job": 161380035126,
+          "log_file": "continuations\\20261227T234939277447Z\\jobs\\161380035126.log",
+          "log_sha256": "f78dd141907ee18cf347f5b726f13e33d345f13c9e1b0b3f167c24b7cdac1f14",
+          "name": "native-contracts",
+          "run": 52187757461
+        }
+      ],
+      "qualification": "XML case-level proof where available; quiet whole-module summaries are enclosing suites, not invented standalone cohort totals. Preserve skipped contexts separately."
+    }
+  ],
+  "JUnit_file_count": 20,
+  "JUnit_counts_by_file": [
+    {
+      "artifact": 18007865595,
+      "name": "operational-worker-results",
+      "path": "operational-worker.xml",
+      "sha256": "82373854569fdcad2c7764785a710cbd96f644dcc2cdb6c48253b058535b5615",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007219589,
+      "name": "operational-backend-results",
+      "path": "operational-backend.xml",
+      "sha256": "5bafcc880d7bc507d0d5711a2b427b57db663c1d8598d405ea3f2178b40ad6d1",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 9641,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007219589,
+      "name": "operational-backend-results",
+      "path": "operational-demand-read.xml",
+      "sha256": "4d76fa455347b98bf63eebf399a7943a7aca7314bc522ba974563af6a3589295",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 115,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18008081959,
+      "name": "eligibility-backend-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "eligibility-backend.xml",
+      "sha256": "e6aea1d080a86d393a6968109b1f7d78b9cfd285c4b951bd7b6323e1186350aa",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 7794,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006279609,
+      "name": "review-completion-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "review-completion.xml",
+      "sha256": "79e1db63c829fd0dab876b1ce09155745f434258e173d83a5e62f0e212f3350e",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 1082,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006279609,
+      "name": "review-completion-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "android-operations.xml",
+      "sha256": "d9253612e2fa280f0ab7d71634196e9e5b075861b64da5cf21548c821a4d67f7",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 356,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006279609,
+      "name": "review-completion-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "review-acceptance-guard.xml",
+      "sha256": "55145c150f92d69aba9e7244fdcad7ff68700495955b061adccf95fda1509cd0",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006279609,
+      "name": "review-completion-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "source-snapshot.xml",
+      "sha256": "fd20fc5212f2bfb695adb735077f077d55caa1207427755393abd0ddb17029c7",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 139,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006279609,
+      "name": "review-completion-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "preparation-refresh-recovery.xml",
+      "sha256": "31dcd8354bf4671d52a4341d4a29517cc29e97ae37452b87fcfbb7e67e0a07e2",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 35,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006912089,
+      "name": "background-workers-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "salla-tests.xml",
+      "sha256": "a65783264d9914db645b7b1af3b6a16fbe1b0f68316d76e499be49c5bf0197b5",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 113,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006912089,
+      "name": "background-workers-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "tests.xml",
+      "sha256": "f778e738ebba3fb0b62157307757840f525cb93893be4755c2bb23b1d52fbe8d",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 354,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007866114,
+      "name": "amasi-ai-native-contracts",
+      "path": "amasi-ai-contracts.xml",
+      "sha256": "ce35ebce1130e349503eabfa39702f32aafadeb9d54a85d1a3da44460f478455",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 1286,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007866114,
+      "name": "amasi-ai-native-contracts",
+      "path": "amasi-fee-contracts.xml",
+      "sha256": "106e712cb85b2bb84b840c5401d09bcd03e31991076f97c4bd1080e3e5450248",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 33,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007866114,
+      "name": "amasi-ai-native-contracts",
+      "path": "amasi-owner-navigation.xml",
+      "sha256": "4e01be93e242527423b4c1536fe04c70e35cb30d2dfdbd3b824cce1fa7ca8586",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 20,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007866114,
+      "name": "amasi-ai-native-contracts",
+      "path": "amasi-native-inventory.xml",
+      "sha256": "6da1fc464f9def96a9a5ed314b5569c180d38153964802c67986ebe9117cb5af",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 93,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007795782,
+      "name": "native-inventory-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "native-inventory.xml",
+      "sha256": "37020ede32a005c4af3a1b346564eaa8ccc010ab492e8a67ff391e7075616504",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 68,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007765539,
+      "name": "salla-products-projection-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "salla-products-projection.xml",
+      "sha256": "ead8a5d3d1e534a2ea16522cc89e73eb32bbc2d3de36a911ec467b754c7a5103",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 291,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18007496210,
+      "name": "supplier-bundle-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "supplier-bundle.xml",
+      "sha256": "a8b1c8048d79ff2dfc4a69f73864c969f3bb4f1908feb957ab98ce3ab85f55f8",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 120,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006799515,
+      "name": "g47-order-cost-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "g47-order-cost.xml",
+      "sha256": "542df646ed0dcf5189a4d2f1d1c8aa80f26f5e2ac98ae8d7bfe351e9a3fb39eb",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 436,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": 18006024162,
+      "name": "g47-backend-5887a5530eb903d02944d77cc3e0d888ec046b90",
+      "path": "g47-backend.xml",
+      "sha256": "9d9fa1c7ab5820c69918f2a20555e68727edd126b13eb3b2491a3493f0517907",
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 359,
+        "skipped": 0
+      }
+    }
+  ],
+  "global_unique_test_count_claimed": false,
+  "canonical_B_loader_receipt": "B-ORIGINAL-LOADER-RECEIPT.json",
+  "host_remote_raw_readback": "remote-verify/HOST-01-REMOTE-VERIFIED-02.json; exact21,910,539B/SHA27cbaad8\u2026/770members/allCRC",
+  "specification_verdict": "QUALIFIED_PASS_ORIGINAL_B_CI_AND_BYTE_CUSTODY",
+  "quality_verdict": "QUALIFIED_PASS_EVIDENCE_LIMITS_EXPLICIT_INDEPENDENT_REVIEW_SEPARATE",
+  "risks": "RISK-FINAL.json",
+  "source_author_independence_qualification": "Collector previously contributed R11/view source; not independent source approval",
+  "source_review_candidate_input_native_Emergent_and_postpublish_ChatGPT_acceptance": "Separate layers; no relabeling or completion claim",
+  "no_CI_rerun_cancel_dispatch_waiver_or_source_patch": true,
+  "native_Cloud_build_tests_adapter_loader_calls_by_collector": 0,
+  "source_intent_merge_lease_production_business_changes": false,
+  "next_safe": "Root/independent reviewer audits frozen packet, then root alone handles any separately authorized native rehearsal/release. Do not merge/publish/clear leases from this packet."
+}

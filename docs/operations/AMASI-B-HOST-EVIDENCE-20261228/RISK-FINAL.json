@@ -1,0 +1,18 @@
+{
+  "assessment": "B_CI_BYTE_CUSTODY_AND_EXECUTION_EVIDENCE_ONLY",
+  "specification": "Qualified original B CI/Host evidence pass; no deployment acceptance",
+  "quality": "Raw evidence and corrected offline readers verified; independent global review remains separate",
+  "risks": [
+    {"risk": "CI checkout identity overstated", "control": "Record actual full Git log output for each job;20 literal B and19 synthetic merge checkouts qualified by identical tree; synthetic SHA never relabeled literal B", "residual": "Different Git HEAD metadata can affect Git-aware code; exact Host matrix separately used literal B"},
+    {"risk": "Quiet suite total mislabeled as cohort count", "control": "Meta104/Snap19/newExecutive27 case-level XML; Google30/TikTok115 source AST delta tied to unfiltered full-module original contexts; publish enclosing167P/927P totals accurately", "residual": "No standalone per-case XML for Google/TikTok. Preserve30 Google skips in2other contexts; retain cold/coverage qualifications"},
+    {"risk": "Artifact or source mismatch", "control": "Independent fresh Git graph, exact B tree/intent SHA/A/J/RG; API source/digest/size, ZIP CRC/member SHA and all generated file records; actual loader/package receipts", "residual": "Collector does not independently materialize/hash every source blob; original Linux validators and separate source-review/binder proofs remain distinct"},
+    {"risk": "Evidence transport/parser errors hidden", "control": "First checkout-prefix and nonpublic-header parser assumptions, stdin import error,3MAX_PATH materialization failures and gh raw+json media failure retained. Corrected readers consume unchanged original bytes; ZIPs reindexed offline into short names", "residual": "Outer Windows evidence-container modes are not native Linux package mode proof; actual original Linux tar modes are separately inspected"},
+    {"risk": "Missing original HTTP trace overstated", "control": "Original executed inline HTTP assertion source, original step14 success and runtime log retained; exact assertions include JSON/MIME/hosts/cache/SPA", "residual": "Workflow did not retain independent raw HTTP response/header traces. This is original CI assertion evidence, not an invented network capture"},
+    {"risk": "Package-boundary evidence confused with full package dump", "control": "Original verifier emits counts/digests/required members and isolated health flags; archive395generated files checked exactly", "residual": "Generated tar is not a full isolated Backend/Frontend package source listing and does not prove platform snapshot ordering"},
+    {"risk": "CI confused with native Emergent or production", "control": "Actual CI Linux x86_64/Host20+24/governed22 recorded; no collector build/loader/Cloud/lease/business calls", "residual": "Real Emergent ARM64 rehearsal, owner authorization, original release gates, actual ChatGPT view exposure and production verification are NOT performed here"},
+    {"risk": "Source author self-review mistaken for independent acceptance", "control": "This agent contributed source R11/view earlier and is collecting/byte-auditing CI, not issuing independent source approval", "residual": "Root/shared_memory independent reviews and owner release decisions remain separate"}
+  ],
+  "no_source_test_limit_flag_or_guard_changes": true,
+  "no_CI_rerun_cancel_dispatch_or_waiver": true,
+  "no_merge_publish_or_lease_authority": true
+}

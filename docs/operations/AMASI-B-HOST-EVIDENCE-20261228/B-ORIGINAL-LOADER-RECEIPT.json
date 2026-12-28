@@ -1,0 +1,86 @@
+{
+  "B": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "source_A2": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "job": 161380035862,
+  "run": 52187757505,
+  "raw_log_file": "payloads\\20261227T233632302760Z\\jobs\\161380035862.log",
+  "raw_log_sha256": "4e324ac7f175fb7faaa9f04e43adc7f76b868733a8cd0bfb6ffd0b0fd3c0780a",
+  "call_source_anchors": [
+    {
+      "line": 3858,
+      "value": "2026-12-27T23:31:43.5721362Z \u001b[36;1m    load_release_intent,\u001b[0m"
+    },
+    {
+      "line": 3859,
+      "value": "2026-12-27T23:31:43.5721630Z \u001b[36;1m    verify_release_intent_git,\u001b[0m"
+    },
+    {
+      "line": 3862,
+      "value": "2026-12-27T23:31:43.5722308Z \u001b[36;1mintent = load_release_intent()\u001b[0m"
+    },
+    {
+      "line": 3865,
+      "value": "2026-12-27T23:31:43.5723277Z \u001b[36;1mverify_release_intent_git(intent)\u001b[0m"
+    },
+    {
+      "line": 3994,
+      "value": "2026-12-27T23:31:43.5766129Z \u001b[36;1mfrom scripts.emergent_deployment_adapter import load_release_intent\u001b[0m"
+    },
+    {
+      "line": 3996,
+      "value": "2026-12-27T23:31:43.5766753Z \u001b[36;1mprint(load_release_intent()[\"source_git_sha\"])\u001b[0m"
+    }
+  ],
+  "original_steps": [
+    {
+      "completed_at": "2026-12-27T23:31:48Z",
+      "conclusion": "success",
+      "name": "Classify reviewed B or source candidate A",
+      "number": 8,
+      "started_at": "2026-12-27T23:31:43Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T23:32:04Z",
+      "conclusion": "success",
+      "name": "Build production frontend twice and retain verified build B",
+      "number": 9,
+      "started_at": "2026-12-27T23:31:48Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T23:32:05Z",
+      "conclusion": "success",
+      "name": "Verify retained frontend artifact and reproducibility proof",
+      "number": 10,
+      "started_at": "2026-12-27T23:32:04Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T23:32:05Z",
+      "conclusion": "skipped",
+      "name": "Freeze a candidate reviewed intent from the source commit",
+      "number": 11,
+      "started_at": "2026-12-27T23:32:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T23:32:05Z",
+      "conclusion": "skipped",
+      "name": "Retain the candidate reviewed intent",
+      "number": 12,
+      "started_at": "2026-12-27T23:32:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-27T23:32:05Z",
+      "conclusion": "success",
+      "name": "Prove install and build leave the worktree clean",
+      "number": 13,
+      "started_at": "2026-12-27T23:32:05Z",
+      "status": "completed"
+    }
+  ],
+  "reviewed_intent_branch_proof": "Host20/24 executed successfully under needs.frontend-build.outputs.reviewed_intent==true; source-candidate-only Freeze/Retain steps11/12 skipped for B",
+  "no_local_loader_or_build_invocation": true
+}
