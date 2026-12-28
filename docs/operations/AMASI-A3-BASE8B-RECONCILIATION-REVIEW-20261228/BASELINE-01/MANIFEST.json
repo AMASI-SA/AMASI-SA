@@ -1,0 +1,82 @@
+{
+  "phase": "PREPARED_BASELINE_CONTRACT_PENDING_IMMUTABLE_A3",
+  "files": [
+    {
+      "path": "BASE82-TO-OLD-A091-SCOPE-TEST.patch",
+      "bytes": 2215,
+      "sha256": "431a9bb94e962f8a54103793a1853989b7b3cf324effa9d62d271e2a3a63e6e7"
+    },
+    {
+      "path": "BASE82-TO-PROD8B-SCOPE-TEST.patch",
+      "bytes": 5950,
+      "sha256": "ea565318e9db0f545414b3dad88d1da0259b7cc74381bae795317d551e3f562b"
+    },
+    {
+      "path": "BASELINE-backend_mezan_mcp_gateway.py.patch",
+      "bytes": 9794,
+      "sha256": "dcb8f88a944d3f1c6b7f1718f291c4210c5b7456dd2b092f451f70727725740c"
+    },
+    {
+      "path": "BASELINE-backend_mezan_mcp_security.py.patch",
+      "bytes": 2212,
+      "sha256": "90aec674893dbd590637b3527bc4f826a8a5251d7449b2568cf2b716fb49d768"
+    },
+    {
+      "path": "BASELINE-INTERSECTION.json",
+      "bytes": 5722,
+      "sha256": "97ac1a1fcdaf2b79e32ad70813f1333a0553e43a0ad52a3ea6471c77d332db5c"
+    },
+    {
+      "path": "BASELINE-SCOPE-UNION-CONTRACT.json",
+      "bytes": 4468,
+      "sha256": "1a3fda45ac1a5cf4f629e0a706df1335b9b45494f7df77f04e04ba8c4ef73a21"
+    },
+    {
+      "path": "BASELINE-scripts_amasi_ai_scope_profile.py.patch",
+      "bytes": 7268,
+      "sha256": "526f82c771686e9ba2ff249424e690a0c6f83267659918d1b8bc14a3d086a70d"
+    },
+    {
+      "path": "immutable-inputs/OLD-A091/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "immutable-inputs/OLD-A091/backend/tests/test_amasi_ai_scope_profile.py",
+      "bytes": 16850,
+      "sha256": "04634f96ad4dfe1f1ea76ee0cae548fbe43b85ed6dec7c14df7bb1d43079a9cf"
+    },
+    {
+      "path": "immutable-inputs/OLD-A091/scripts/amasi_ai_scope_profile.py",
+      "bytes": 10588,
+      "sha256": "82d26c59206bffee100df7bf6b5691af37523fa536b3514c2e87f47a579bbe9f"
+    },
+    {
+      "path": "immutable-inputs/PROD8B/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "immutable-inputs/PROD8B/backend/tests/test_amasi_ai_scope_profile.py",
+      "bytes": 20329,
+      "sha256": "4725ce1736ff2011b38c41604604a36bc1a36a3ee38a18cc954687406055db53"
+    },
+    {
+      "path": "immutable-inputs/PROD8B/scripts/amasi_ai_scope_profile.py",
+      "bytes": 15225,
+      "sha256": "860f2d87424ac1aefeb9e48d89ce42a020df58da80312737df7192e4c8573530"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 1326,
+      "sha256": "2b4537048efade5283141b09dca433395e1c80105ead5b24f89c9dd8bdd54e44"
+    },
+    {
+      "path": "REVIEW-CONTRACT.json",
+      "bytes": 1686,
+      "sha256": "35add8f617f51197c091193e17c65f448512c54b25b5ad1daa7a7728c45af2cb"
+    }
+  ],
+  "file_count": 15,
+  "report_SHA256": "2b4537048efade5283141b09dca433395e1c80105ead5b24f89c9dd8bdd54e44"
+}

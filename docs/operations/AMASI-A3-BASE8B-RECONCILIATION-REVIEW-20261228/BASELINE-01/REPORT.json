@@ -1,0 +1,23 @@
+{
+  "phase": "PREPARED_BASELINE_CONTRACT_PENDING_IMMUTABLE_A3",
+  "UTC": "2026-12-28T01:03:50.810486+00:00",
+  "baseline": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "baseline_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+  "baseline_first_parent": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "baseline_changed_paths": 53,
+  "historical_A091_changed_paths": 20,
+  "intersection": [
+    "backend/tests/test_amasi_ai_scope_profile.py"
+  ],
+  "expected_scope_test_union": "Full8b test module plus exactly two original A091 workflow-decorator cases; all purchase definitions/seven new purchase rows and all assertions preserved.",
+  "expected_whole_workflow_cases_after_union": 17,
+  "nonoverlap19_must_match_A091": true,
+  "outside20_must_match8b_including_new_inventory_security_gateway_script_frontend_and_intent": true,
+  "intent_delta_and_full_history_after8b_must_be_empty": true,
+  "old_CI_B_native_current_acceptance_reused": false,
+  "actual_A3_commit_available_and_reviewed": false,
+  "material_findings_in_bounded_baseline_inspection": [],
+  "qualification": "Preparation only. No source-input or publication acceptance. Fresh A3/Candidate/CI still required. Git production merge is not deployed-runtime evidence.",
+  "new_tests_builds_or_live_calls": false,
+  "source_writes": false
+}
