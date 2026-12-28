@@ -1,0 +1,50 @@
+{
+  "id": "H09-02-F01",
+  "severity": "BLOCKING_HARNESS_PREPARATION_DEFECT",
+  "status": "CHANGES_REQUESTED",
+  "file": "NATIVE-HARNESS-09-02.py",
+  "lines": [
+    305,
+    309,
+    893
+  ],
+  "title": "Expanded case loop still uses the three-case H08 SDK sample-stage allowlist",
+  "evidence": {
+    "harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+    "plan_sha256": "7de542a2516d3d672b2b19d50f0960467ad913339e46644a94dffc77302459c6",
+    "call_argument": "'pre-' + case",
+    "allowed_fixed_stage_names": [
+      "fixture-hello",
+      "pre-N01",
+      "pre-N18",
+      "pre-N20",
+      "pre-init",
+      "standalone-hello"
+    ],
+    "blocked_requested_ids": [
+      "N19",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16"
+    ],
+    "first_blocked_actual_requested_id": "N19"
+  },
+  "trigger": "run_case calls sdk_cached_capability(pre-<case>) for every selected case. The helper accepts only pre-N01, pre-N20 and pre-N18 plus fixed bootstrap/poll stages.",
+  "effect": "With the frozen order N01,N20,N19,..., pre-N19 is rejected at line309 before N19 array_identity_probe or the source invocation. Eighteen requested IDs cannot reach their native source cases. This is an unconditional static integration mismatch, not an executed native RED or source-product failure.",
+  "narrow_repair_contract": "Create a separately pinned successor admitting exactly the current mode case IDs for pre-case sampling, while retaining exact stage typing, fixed bootstrap stages, role/client/endpoint binding, replica readiness, 205-sample/8192-byte/one-server caps and original clocks. Add a small no-SDK pure guard control for all requested IDs and unknown/wrong-mode stages. Preserve H09-02 and its blocked verdict.",
+  "no_source_R1_patch_or_native_rerun_requested": true
+}

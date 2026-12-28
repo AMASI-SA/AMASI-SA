@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "Sanitized independent actual H09-02 static review; private inputs remain D-only. Manifest excludes itself.",
+  "members": 7,
+  "bytes": 35018,
+  "rows": [
+    {
+      "path": "REPORT.json",
+      "bytes": 9132,
+      "sha256": "ba4d4e248a869b13f5d6b05516902e9a17189f235de16e91663e8d7bc5aff8a7"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 1597,
+      "sha256": "3b08521e944106044bb7057082f1ac4a5cd775519c6a93bb5c2c2f2272df9124"
+    },
+    {
+      "path": "FINDING-H09-02-F01.json",
+      "bytes": 1976,
+      "sha256": "b4469c1f7a449ad3e2b6a743a17b1fb1e06f3a09e9bd81589e06c0398d3165a7"
+    },
+    {
+      "path": "STATIC-DERIVATION.json",
+      "bytes": 10236,
+      "sha256": "c9f87e6eef54469c9faf84ac8db7889b21b53439300889ee7810fcfc4258ed05"
+    },
+    {
+      "path": "REVIEWER-DATA-READER-QUALIFICATION.json",
+      "bytes": 941,
+      "sha256": "df6ca1bc033740a32d8cf2510b367ec33d1ea5df58afe0f88c2885dc83d7f6ff"
+    },
+    {
+      "path": "audit_h09_static-01.py",
+      "bytes": 5568,
+      "sha256": "844449e4aef012406b4c1d50a8b23698e24eb71bf51d8a760782b6ef22c65118"
+    },
+    {
+      "path": "audit_h09_static.py",
+      "bytes": 5568,
+      "sha256": "fe6dba3d57c979c119508a465a523cd7d4905a0a40054998f957406cc39a05f0"
+    }
+  ]
+}

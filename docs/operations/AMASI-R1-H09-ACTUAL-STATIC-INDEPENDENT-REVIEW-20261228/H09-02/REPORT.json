@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:56:02.766873+00:00",
+  "verdict": "CHANGES_REQUESTED_FROZEN_H09_02_PREPARATION_ONLY",
+  "scope": "Independent actual frozen harness/plan/controller static review. No execution authority and no future source or native acceptance.",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "separate_from_current_A23_B8cc3_release": true,
+  "input_pins": {
+    "harness": {
+      "file": "NATIVE-HARNESS-09-02.py",
+      "bytes": 93063,
+      "sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4"
+    },
+    "outer": {
+      "file": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "bytes": 5383,
+      "sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8"
+    },
+    "plan": {
+      "file": "NATIVE-PLAN-08-02.json",
+      "bytes": 21189,
+      "sha256": "7de542a2516d3d672b2b19d50f0960467ad913339e46644a94dffc77302459c6"
+    },
+    "manifest_sha256": "51ad0fa0e63f3800b9c4104a2a3a4359d17e5e1d1fa94bb971af4024d6ce5d01"
+  },
+  "custody": {
+    "all31_current_pins_verified": true,
+    "private_preparation_archive_bytes": 207992,
+    "private_preparation_archive_sha256": "b765d32fe1a18225d1f8c7a0ed177460cabeac7d329f2c4c59784c8dffb85a88",
+    "archive_members": 85,
+    "archive_hash_rows": 84,
+    "all_hashes_and_CRC": true,
+    "private_RAW_not_published": true
+  },
+  "material_findings": [
+    {
+      "id": "H09-02-F01",
+      "severity": "BLOCKING_HARNESS_PREPARATION_DEFECT",
+      "status": "CHANGES_REQUESTED",
+      "file": "NATIVE-HARNESS-09-02.py",
+      "lines": [
+        305,
+        309,
+        893
+      ],
+      "title": "Expanded case loop still uses the three-case H08 SDK sample-stage allowlist",
+      "evidence": {
+        "harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+        "plan_sha256": "7de542a2516d3d672b2b19d50f0960467ad913339e46644a94dffc77302459c6",
+        "call_argument": "'pre-' + case",
+        "allowed_fixed_stage_names": [
+          "fixture-hello",
+          "pre-N01",
+          "pre-N18",
+          "pre-N20",
+          "pre-init",
+          "standalone-hello"
+        ],
+        "blocked_requested_ids": [
+          "N19",
+          "N02",
+          "N03",
+          "N04",
+          "N05",
+          "N06",
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11",
+          "N12",
+          "N21",
+          "N13",
+          "N14",
+          "N15",
+          "N17",
+          "N16"
+        ],
+        "first_blocked_actual_requested_id": "N19"
+      },
+      "trigger": "run_case calls sdk_cached_capability(pre-<case>) for every selected case. The helper accepts only pre-N01, pre-N20 and pre-N18 plus fixed bootstrap/poll stages.",
+      "effect": "With the frozen order N01,N20,N19,..., pre-N19 is rejected at line309 before N19 array_identity_probe or the source invocation. Eighteen requested IDs cannot reach their native source cases. This is an unconditional static integration mismatch, not an executed native RED or source-product failure.",
+      "narrow_repair_contract": "Create a separately pinned successor admitting exactly the current mode case IDs for pre-case sampling, while retaining exact stage typing, fixed bootstrap stages, role/client/endpoint binding, replica readiness, 205-sample/8192-byte/one-server caps and original clocks. Add a small no-SDK pure guard control for all requested IDs and unknown/wrong-mode stages. Preserve H09-02 and its blocked verdict.",
+      "no_source_R1_patch_or_native_rerun_requested": true
+    }
+  ],
+  "reviewed_controls_no_additional_material_finding": {
+    "lifecycle": "Normal bootstrap1 closes with exact delegate receipt before fixture1; max live1, source constructors0. Actual delegate/URI/role/admin allowlist guards and frozen SDK114225 origin bundle precede construction. Uncertain construction/close does not authorize a replacement.",
+    "preservation": "14 inherited Harness methods are byte+AST exact H08, including constructor/driver/SDK readiness/ASGI invoke guards. Setup, snapshot, listener, case loop and cleanup intentionally add current observation/coordination state; they are not called unchanged.",
+    "N13_N14_N17": "A real registered monitor success event must follow the first catalog transaction find. Key includes case, role, connection and request; callback thread must differ from event-loop thread. Short metadata lock is released before the sole run_coroutine_threadsafe future waits up to2s. Same fixture client uses a distinct normal explicit writer session, one exact tagged update and exact declared BSON snapshot diff. Actual order and session identities are checked before PASS.",
+    "N15": "Only the existing synthetic release getter value changes after the actual read event; strict transition/read ordering is checked. This is no real release or startup proof.",
+    "N16": "Actual callback hold is16s against the unchanged15s source deadline; source attempt elapsed time and expected typed timeout are checked. Pending original callback is joined. This is not hard cancellation or per-server maxTimeMS proof.",
+    "settlement_cleanup": "The original callback and original writer future/session must settle before exact UUID drop, both role closes and guard restoration. Caller cancellation is shielded until settlement; no cancellation/replacement/retry is used to invent progress. Failure to trigger, ACK, settle, observe or save is terminal harness failure.",
+    "N19": "After the stage blocker is fixed in a new pin, a bounded fixture-only actual MQL same-element/owner/product/variant probe must prove malformed-array matching before one original source invocation. Actual returned projected type is witnessed. No value normalization, fake query response or source patch is present; real source RED must remain RED.",
+    "N12_N20_N21": "N12 records actual projected BSON bytes before expecting the original capacity refusal. N20/N21 capture actual decoded SDK firstBatch privately as ExtendedJSON and recompute the original canonical checksum; no raw network BSON-byte claim. N18 retains its already returned status body without an extra call.",
+    "case_accounting": "20 replica IDs plus standaloneN18 are21 unique planned cases and22 source-call attempts if all complete. Each normal case permits one source invocation; N18 status+product permits two. The first non-PASS stops later cases; requested/executed/not-run IDs remain distinct in child and outer metadata.",
+    "no_reader_writes": "Pre-send API fences admit only exact UUID/fixed collections and original owner-bound source find/find_one; source raw DB commands/business writes are refused. Actual source wire commands, transaction identity, limits and maxTimeMS must be observed. Fixture writes are explicitly separate, not falsely counted as zero total DB writes.",
+    "outer04": "The outer launches one pinned child and captures streams, source before/after and actual child-result metadata. Its legacy three-case scope labels are replaced with current requested/executed IDs; it does not manufacture combined full21 or release acceptance."
+  },
+  "qualifications": [
+    "No H09 SDK, source, client, service, DB, helper or native case was imported or run by this reviewer. All current native results remain NOT_RUN.",
+    "The twelve original pure helper PASS results bind to H09-02 and were read from their actual XML/results. They exercise test-double state gates, not MongoDB MQL/snapshot/driver scheduling or real16s timing, and did not cover the inherited pre-case stage allowlist.",
+    "maxPoolSize4 is not an executor-progress proof; a2s ACK can conservatively fail. Original pending work must settle before cleanup, without a hard-cancel guarantee.",
+    "Synthetic auth/release boundaries, namespace imports and SDK file-origin records are limited fixtures, not production owner/Cloud/HTTP/ChatGPT or full-process-cache provenance proof.",
+    "Twenty-one cases do not individually exhaust every item/receipt/adoption/selected-byte cap. No physical quantity, valuation, eligibility, stock authority, coverage equivalence or business store effect is established.",
+    "Prior five failed native attempts remain failed; the later three-case H08 calibration remains separate and is not transferred to H09. No retrospective cause is inferred from new observations.",
+    "Root lead reportc478 was earlier preparation-only evidence. Its controls do not override this exact-byte stage integration finding or authorize execution."
+  ],
+  "reviewer_data_reader_qualification": "REVIEWER-DATA-READER-QUALIFICATION.json",
+  "next_gate": "A separately frozen narrow successor and matching plan/manifest require static delta review, then a new explicit Root decision before any execution. This report grants no invocation permission.",
+  "private_data_policy": "Public packet contains only flags/counts/hashes/public source IDs/case IDs/line anchors; no synthetic actor/owner/issuer/database names, raw plan, SDK origin paths, service receipts or raw exception payloads are published."
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Own data reader, not subject execution",
+  "first_reader_preserved": "audit_h09_static-01.py",
+  "first_reader_sha256": "844449e4aef012406b4c1d50a8b23698e24eb71bf51d8a760782b6ef22c65118",
+  "first_reader_exit": 1,
+  "tool_chunk": "9417e1",
+  "failure": "Own list incorrectly included snapshot among the 14 methods expected byte-exact to H08. Snapshot intentionally adds saved deep copies for the declared mutation oracle.",
+  "correction": "Select the actual unchanged mutation method in the 14-member preservation list; retain reviewed snapshot change separately. No harness/input/evidence changed.",
+  "corrected_reader": "audit_h09_static.py",
+  "corrected_reader_sha256": "fe6dba3d57c979c119508a465a523cd7d4905a0a40054998f957406cc39a05f0",
+  "corrected_reader_exit": 0,
+  "tool_chunk_corrected": "51b929",
+  "raw_stderr_byte_capture_claim": false,
+  "no_subject_code_imports_calls_tests_SDK_clients_DB_or_services": true
+}
