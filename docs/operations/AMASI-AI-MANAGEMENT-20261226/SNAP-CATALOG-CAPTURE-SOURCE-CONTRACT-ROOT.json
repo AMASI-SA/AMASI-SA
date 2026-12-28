@@ -56,5 +56,7 @@
   "live_provider_DB_production_Code_calls": 0,
   "B095_changed": false,
   "publication_or_activation_authorized": false,
-  "fresh_origin_reconciliation_required_before_creation": true
+  "fresh_origin_reconciliation_required_before_creation": true,
+  "freeze_order_clarification": "Freeze each response before its own original persistence await, preserving the existing per-kind fetch/save order. Accumulate bounded canonical records/digests; a later failed or oversized kind prevents a positive combined generation. No provider activity reordering.",
+  "GREEN_guard_provenance": "Instrument the new product serialization/copy seam itself. Existing RED harness deepcopy and missing-manifest assertions do not prove guard order or memory performance."
 }

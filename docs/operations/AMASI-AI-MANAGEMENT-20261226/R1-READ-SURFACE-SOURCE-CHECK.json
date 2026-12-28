@@ -1,0 +1,61 @@
+{
+  "state": "SOURCE_ONLY_NATIVE_READ_SURFACE_CHECK_NO_EXECUTION",
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "selected_authenticated_production_DB_handle_or_HTTP_surface": null,
+  "surfaces": [
+    {
+      "source": "backend/product_fulfillment_routes.py:277",
+      "route": "GET /products-v2/{product_id}/operations",
+      "selection": "EXCLUDED",
+      "reason": "Calls ensure_product_fulfillment_indexes before reading; not a strict no-side-effect diagnostic path."
+    },
+    {
+      "source": "backend/product_inventory_receipt_routes.py:617",
+      "route": "GET /inventory-v2/purchase-receiving/catalog",
+      "selection": "EXCLUDED",
+      "reason": "Delegated early branch lists up to30 posted receipts without the exact product/lot predicate; fallback invokes ensure_inventory_receipt_indexes and a broader catalogue. Neither substitutes for all-status exact witness queries."
+    },
+    {
+      "source": "backend/warehouse_location_routes.py:331",
+      "route": "GET /locations under existing warehouse router",
+      "selection": "NOT_SELECTED",
+      "reason": "Has bounded location limit but no exact product/variant selector and returns full item bodies plus grouped counts. Does not meet the current narrow/privacy plan."
+    },
+    {
+      "source": "backend/warehouse_location_v2_routes.py:224",
+      "route": "GET /locations/scan/{barcode} under existing V2 router",
+      "selection": "CONDITIONAL_ONLY_NOT_READY",
+      "reason": "Reads one owner-bound barcode document without a visible writer in the route body. Requires a verified exact native location barcode and body/privacy admission first; no such witness is established."
+    },
+    {
+      "source": "backend/inventory_stocktake_routes.py:70",
+      "route": "GET /inventory-v2/stocktakes/{count_id}",
+      "selection": "CONDITIONAL_ONLY_NOT_READY",
+      "reason": "Only after an exact original adjustment receipt links the count; full response may include unrelated lines/audit text, so header/line bounds must be established first."
+    },
+    {
+      "source": "backend/runtime_mongo.py:34",
+      "surface": "main_client_options",
+      "selection": "NOT_A_DB_HANDLE_OR_CONNECTION_FACTORY",
+      "reason": "Provides pool/time bounds only; importing it does not establish an authenticated native read surface."
+    }
+  ],
+  "execution_requirements": [
+    "Fresh original guard and reviewed source-file identities after explicit Code handback.",
+    "Existing authenticated owner/read context and native authorization result, with no server/startup import or environment dump.",
+    "Prove actual production data-source binding; a matching /app Git source alone does not prove that its development DB is the production DB.",
+    "Keep actual IDs, native bodies and all quantities/costs private on D. No automatic HTTP or DB probe, refresh, index creation, writer or inferred zero."
+  ],
+  "Code_DB_provider_HTTP_calls": 0,
+  "source_bug_or_business_stock_absence_proven": false,
+  "stocktake_selector_alignment": {
+    "original_loader": "inventory_stocktake_service._load:175-179",
+    "canonical_query": {
+      "_id": "<EXACT_RECEIPT_SOURCE_ID>",
+      "user_id": "<AUTHORIZED_OWNER>"
+    },
+    "native_create": "create_count:282 writes both _id and id with the same value; an id selector is not proven defective for canonical newly-created records.",
+    "execution_alignment": "Use the exact _id loader predicate for a later bounded header probe, and validate any id alias if present. No alias guessing, no data repair."
+  }
+}
