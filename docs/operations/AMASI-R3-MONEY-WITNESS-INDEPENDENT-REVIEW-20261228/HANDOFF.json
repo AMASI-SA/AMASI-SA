@@ -1,0 +1,58 @@
+{
+  "RED_parent": "6b009666e02cc2195068effa19837f82a2982dea",
+  "author_native": "13P subset24P, same13 RED8F5P; realMongo UUID fixtures; actual D465/RED dirty pinned product bytes, not literal9c orLinuxCI",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r3-money-witness-review-20261228",
+  "created_utc": "2026-12-28T04:20:17.202984+00:00",
+  "dependencies": [
+    "Clock#2608 not integrated or tested jointly; explicit future same-file composition/new tests required",
+    "Native collector remains evidence=None; no native producer, activation bridge, actual account coverage/lag, provider ability or physical hard cap established"
+  ],
+  "independent_local": "82P0FES on exactGit product blob, read/accounts/CAS/setup seams; no nativeDB, no clock cases, no .env/DNS/external network",
+  "next_safe_action": "Root may assess this SourceDraft only. Keep clock integration as explicit future dependency and native producer/authority goal blocked until complete evidence exists; future release needs its own exact source/intent/original gates and concrete owner authorization.",
+  "no_Code_guard_lease_provider_MCP_liveDB_merge_or_publication": true,
+  "prefix": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/",
+  "raw_and_report_commit": "57ec5bbcd9ecdb5324e826a6584f67b3957f4822",
+  "raw_archive": {
+    "bytes": 1058459,
+    "manifest_rows": 94,
+    "manifest_sha256": "d722bcc278792a7eec7b7d8470ec0b6e5ecdc6167364b80f73583edddfb74ae5",
+    "members": 95,
+    "report_sha256": "1349e56e65ed9ac7113d800d68620f039d9a6fa2009d2952a09f2e7174408632",
+    "risk_sha256": "3289496fd71da66aea703fa41009103df2c60bb7b386abc054a63a9ad2570312",
+    "sha256": "f5ac73b4b650fa1b65081505ef88d50c75d4110e66be65a6b55a5a1827675915"
+  },
+  "readback": {
+    "all_bytes_hashes_CRC_exact": true,
+    "files": 6,
+    "members": 95,
+    "receipt_sha256": "d2c4a468ece5bf5f5791aee312036c3315fa1c383b9a8d3089317e33b7cf6dd2",
+    "rows": 94
+  },
+  "reused_original_CI": {
+    "all235hashes236members_CRC_exact": true,
+    "collector_commit": "45a2a91cf6070deb24756083f9b29d88643f38f5",
+    "counts": {
+      "checks": {
+        "skipped": 6,
+        "success": 25
+      },
+      "jobs": {
+        "skipped": 6,
+        "success": 24
+      },
+      "workflows": {
+        "success": 12
+      }
+    },
+    "environment_exception_retained": true,
+    "fourXML1476P0FES": true,
+    "native39_new13subset": true,
+    "reviewer_CI_GET_or_rerun": false
+  },
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "source_or_production_changed_by_reviewer": false,
+  "source_pr": 2610,
+  "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50",
+  "verdict": "QUALIFIED_PASS_9C2_STORED_NATIVE_BUDGET_WITNESS_FIX_INDEPENDENT_REVIEW"
+}

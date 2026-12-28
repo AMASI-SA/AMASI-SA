@@ -1,0 +1,58 @@
+{
+  "all_exact": true,
+  "commit": "57ec5bbcd9ecdb5324e826a6584f67b3957f4822",
+  "created_utc": "2026-12-28T04:19:24.973429+00:00",
+  "method": "fresh authenticated GitHub raw Contents GET pinned to immutable commit",
+  "rows": [
+    {
+      "bytes": 9915,
+      "git_blob": "3fa4afc70c41522cfc70537b55d1e867526a753a",
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/FINAL-REPORT.json",
+      "remote_exact": true,
+      "sha256": "1349e56e65ed9ac7113d800d68620f039d9a6fa2009d2952a09f2e7174408632"
+    },
+    {
+      "bytes": 4154,
+      "git_blob": "a5badc73eaa3f40d069971a87a06824b13a5c011",
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/FINAL-RISK.json",
+      "remote_exact": true,
+      "sha256": "3289496fd71da66aea703fa41009103df2c60bb7b386abc054a63a9ad2570312"
+    },
+    {
+      "bytes": 15946,
+      "git_blob": "788237789eba15b8a2653b8dbfd892dc2e04432c",
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/FINAL-MANIFEST.json",
+      "remote_exact": true,
+      "sha256": "d722bcc278792a7eec7b7d8470ec0b6e5ecdc6167364b80f73583edddfb74ae5"
+    },
+    {
+      "bytes": 413,
+      "git_blob": "68bf54e89877bef960907e69fb0a4d961bdaa87d",
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/RAW-BINDING.json",
+      "remote_exact": true,
+      "sha256": "b8919975d6ff783b59a14427f6e4becc66256ab0496d23345607f0dca848fd73"
+    },
+    {
+      "bytes": 1058459,
+      "git_blob": "ce0d4b2b9f53d686065ef5d2fa0e7679478e095b",
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/MONEY-WITNESS-REVIEW-01.zip",
+      "remote_exact": true,
+      "sha256": "f5ac73b4b650fa1b65081505ef88d50c75d4110e66be65a6b55a5a1827675915"
+    },
+    {
+      "bytes": 592,
+      "git_blob": "b1d6ffd25005c75f92fd654cf643b8b3ba62c7be",
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/STATUS.json",
+      "remote_exact": true,
+      "sha256": "d8d5217c4de43ae599e9213e302c59c274ccbf08565fd2ee3b4e230c5deec334"
+    }
+  ],
+  "zip_audits": [
+    {
+      "all_hash_size_crc_exact": true,
+      "manifest_rows": 94,
+      "members": 95,
+      "path": "docs/operations/AMASI-R3-MONEY-WITNESS-INDEPENDENT-REVIEW-20261228/MONEY-WITNESS-REVIEW-01.zip"
+    }
+  ]
+}
