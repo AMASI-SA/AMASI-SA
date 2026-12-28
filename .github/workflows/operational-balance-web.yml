@@ -63,6 +63,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
           git rev-parse HEAD > operational-source-sha.txt
           git rev-parse HEAD^{tree} > operational-source-tree.txt
+      - name: Check stock upload and split-cost receipt linkage before full suite
+        run: >-
+          python -B -m pytest --noconftest -q --asyncio-mode=auto --tb=short
+          backend/tests/test_inventory_purchase_linked_returns.py::test_split_landed_cost_lots_require_exact_proof_and_preserve_shared_bin
+          backend/tests/test_stock_order_files.py::test_replica_stock_upload_and_immutable_pdf
       - name: Run operational contracts
         run: >-
           python -B -m pytest --noconftest -q
@@ -94,6 +99,9 @@ jobs:
           backend/tests/test_product_fulfillment_rules.py
           backend/tests/test_inventory_payment_allocation_lineage.py
           backend/tests/test_customer_inventory_unified_activity.py
+          backend/tests/test_inventory_purchase_linked_returns.py
+          backend/tests/test_stock_order_files.py
+          backend/tests/test_supplier_custody_evidence.py
           backend/tests/test_operational_inventory_purchase_receipts.py
           backend/tests/test_operational_inventory_mixed_bins.py
           backend/tests/test_salla_opening_stale_variant_definitions.py
@@ -208,6 +216,9 @@ jobs:
               assert any(suite in c.get('classname', '') for c in cases), suite + ' not collected'
           for suite, minimum in (('test_salla_customized_stock_acceptance', 2),
                                  ('test_operational_inventory_alibaba_purchase', 6),
+                                 ('test_inventory_purchase_linked_returns', 5),
+                                 ('test_stock_order_files', 22),
+                                 ('test_supplier_custody_evidence', 3),
                                  ('test_operational_inventory_mixed_bins', 5),
                                  ('test_salla_opening_stale_variant_definitions', 10)):
               selected = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]

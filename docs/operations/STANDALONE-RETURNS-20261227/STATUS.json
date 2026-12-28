@@ -1,0 +1,71 @@
+{
+  "task": "STANDALONE-RETURNS-20261227",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/stock-receipts-2590-integration-20261228",
+  "code_checkpoint": "8acc5cf1bb6f5806e4cc319e5ccd4d2664c3cf01",
+  "parent": "d1e8f1542d96079069f7c8d7a26056e1aed29d69",
+  "base": "2364c6186b9d7c78938e2db895b367c15964e496",
+  "changed_files": [
+    "backend/operational_inventory_purchase_returns.py",
+    "backend/operational_inventory_purchase_receipts.py",
+    "backend/operational_supplier_adjustments.py",
+    "backend/operational_inventory_projection.py",
+    "backend/operational_balance_routes.py",
+    "backend/operational_opening_inventory.py",
+    "backend/tests/test_inventory_purchase_linked_returns.py",
+    "frontend/src/pages/operational/api.js",
+    "frontend/src/pages/operational/InventoryPurchaseReceipts.jsx",
+    "frontend/src/pages/operational/PurchaseReturn.jsx",
+    "frontend/src/pages/operational/InventoryPurchaseReceipts.test.jsx"
+  ],
+  "scope": "Original receipt lot, exact physical exit, existing operational supplier credit and draft-only handoff. Retain original financial writer. No shipping, assignment PDF, bank or ERP settings changed.",
+  "verification": [
+    {
+      "cmd": "python -m pytest -q backend/tests/test_inventory_purchase_linked_returns.py backend/tests/test_operational_inventory_purchase_receipts.py backend/tests/test_operational_balance_supplier_adjustments.py backend/tests/test_operational_balance_inventory_projection.py backend/tests/test_operational_balance_standalone_inventory.py backend/tests/test_operational_inventory_payment_allocation.py",
+      "scope": "Standalone on production source base, synthetic MongoDB loopback replica set, no real inventory",
+      "exit": 0,
+      "passed": 153
+    },
+    {
+      "cmd": "python -m pytest -q backend/tests/test_inventory_purchase_linked_returns.py backend/tests/test_supplier_custody_evidence.py backend/tests/test_supplier_warehouse_cycle.py backend/tests/test_physical_receipt_financial_adoption.py backend/tests/test_supplier_native_invoice_v2.py::test_real_concurrent_close_and_replay_commit_one_invoice_no_legacy",
+      "scope": "Combined source with employee custody and an additional lab capture of the 2+3 scenario to generate example.json. Includes four cases covered above.",
+      "exit": 0,
+      "passed": 29,
+      "subtests_passed": 25
+    },
+    {
+      "cmd": "CI=true python scripts/frontend_release_toolchain.py exec -- yarn --cwd frontend test --watchAll=false --runInBand --runTestsByPath src/pages/operational/{InventoryPurchaseReceipts.test.jsx,InventoryPurchases.test.jsx,SupplierAdjustments.test.jsx,inventoryPurchaseWorkflow.test.js}",
+      "exit": 0,
+      "passed": 129
+    },
+    {
+      "cmd": "python docs/operations/STANDALONE-RETURNS-20261227/check_example.py",
+      "exit": 0
+    }
+  ],
+  "mobile": {
+    "repo": "AMASI-SA/amasi-mobile",
+    "pr": 414,
+    "source": "28ca3fe344f947cfb1786b37cbbb327a3116eeec",
+    "auth_assertions": "e53768a04483139225bdccc7e76cd4d1016f4acd",
+    "signed_build_run": 52133200412,
+    "installed": "unverified",
+    "merged": "b1f05fb8a2c7a39e2d01f958d48a8258547ddadc",
+    "artifact_id": 17987257591,
+    "artifact_apk_sha256": "a7999df1c424dc5c582d4eb0426427b809106f390a042809cd60a5b15ccbeafd"
+  },
+  "production_changed_by_task": false,
+  "release": "Source integration. Exact previous results are historical. Await current CI, V5 intent, clean rehearsal and guarded deployment.",
+  "next": "Validate final source with loopback CI, review V5 intent, rehearse and verify before handing off. No live accounting operations.",
+  "previous_source": "63af22548af62f5a4453a2a3379786a2b265950b",
+  "integration_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "integration_checks": [
+    "Original mixed-cost read reproduced duplicate proof. Fixed read retains 2 distinct proofs and decrements only target lot.",
+    "Synthetic checker PASS. Six custody tests PASS. Compile passed. No production writes.",
+    "Isolated capability probe reproduced operational_financial_write_forbidden on original PDF insert. Nine checks passed with workflow-bound insert and scoped employee read. Full Mongo CI pending.",
+    "b4b308cb32b2a80d6f2c480a70ddfe0a780d9ec8: 2028 operational UI and 7794 eligibility checks green. Job 161752189310 passed stock upload on replica; 9699 passed, 1 new case failed while reading intentionally omitted history in Save. Changed test to use receiving-context by receipt ID. Await new exact-head CI."
+  ],
+  "integration_pr": 2620,
+  "pre_guard_fix": "a710208b46a8b1eed012d1aa5cef323b620efcf5",
+  "stock_shipping": "Workflow-bound append-only PDF insert and exact tenant role lookup. Added isolated operational replica upload/replay/negative tests. No carrier or supplier renderer changes."
+}
