@@ -1,0 +1,333 @@
+{
+  "status": "SEALED_SOURCE_CI_ORIGINAL_BYTES_AND_SCOPE_VERIFIED",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "archive": {
+    "bytes": 2105002,
+    "sha256": "f2aa1bd74958d29192471f21e9ce8afb5eacd36a453b225ab9f1884e6beb2ba2",
+    "members": 216,
+    "manifest_rows": 215,
+    "all_CRC_hashes_match": true,
+    "report_sha256": "167a9ccb1177a9b4eef94ef19dd8c899a061b44016b3379cc6d21c9a947828e2",
+    "manifest_sha256": "009aa659c313205c045f71b2f279a6f3a9062263ac342a4f05d93aade4364825"
+  },
+  "counts": {
+    "workflows_total": 12,
+    "workflows_success": 12,
+    "jobs_total": 30,
+    "jobs_success": 24,
+    "jobs_skipped": 6,
+    "checks_total": 31,
+    "checks_success": 25,
+    "checks_skipped": 6,
+    "required_checks": 4,
+    "required_success": 4
+  },
+  "all_raw_runs_attempt1_pull_request_same_repo_head": true,
+  "run_ids": [
+    52229148649,
+    52229148652,
+    52229148653,
+    52229148667,
+    52229148672,
+    52229148674,
+    52229148675,
+    52229148716,
+    52229148738,
+    52229148758,
+    52229148781,
+    52229148790
+  ],
+  "captured_job_steps_have_no_failure_or_cancel_conclusion": true,
+  "PR": {
+    "number": 2613,
+    "draft": true,
+    "same_repo": true,
+    "head": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "merge_equivalent": "a9c7bd95323293b8b0a4f034ba67f66f0dfef671",
+    "merge_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    ],
+    "complete_source_merge_tree_equal": true
+  },
+  "CodeQL": {
+    "extra_aggregate_check_id": 161513339980,
+    "status": "success",
+    "annotations_count": 0,
+    "coverage_qualification": "Current source-head aggregate/job metadata; analysis raw logs/SARIF not retained/reproved here."
+  },
+  "skips": [
+    {
+      "run_id": 52229148652,
+      "job_id": 161512916389,
+      "job_key": "frontend-tests",
+      "name": "Frontend Snapchat settings tests and build",
+      "condition": "needs.scope-guard.outputs.run_tests == 'true'",
+      "conclusion": "skipped",
+      "not_executed_coverage": true
+    },
+    {
+      "run_id": 52229148652,
+      "job_id": 161512916851,
+      "job_key": "backend-tests",
+      "name": "Backend settings and zero-write regressions",
+      "condition": "needs.scope-guard.outputs.run_tests == 'true'",
+      "conclusion": "skipped",
+      "not_executed_coverage": true
+    },
+    {
+      "run_id": 52229148674,
+      "job_id": 161512855556,
+      "job_key": "backend",
+      "name": "Publication backend and existing write guards",
+      "condition": "needs.scope.outputs.applicable == 'true'",
+      "conclusion": "skipped",
+      "not_executed_coverage": true
+    },
+    {
+      "run_id": 52229148674,
+      "job_id": 161512856625,
+      "job_key": "frontend",
+      "name": "Publication frontend and existing media flow",
+      "condition": "needs.scope.outputs.applicable == 'true'",
+      "conclusion": "skipped",
+      "not_executed_coverage": true
+    },
+    {
+      "run_id": 52229148672,
+      "job_id": 161513131626,
+      "job_key": "emergent-node20-rehearsal",
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "condition": "needs.frontend-build.outputs.reviewed_intent == 'true'",
+      "conclusion": "skipped",
+      "not_executed_coverage": true
+    },
+    {
+      "run_id": 52229148672,
+      "job_id": 161513133030,
+      "job_key": "release-handoff",
+      "name": "Emergent manual redeploy required",
+      "condition": "github.event_name == 'push'",
+      "conclusion": "skipped",
+      "not_executed_coverage": true
+    }
+  ],
+  "workflow_source_byte_bindings": [
+    {
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "Git_blob": "7adfdac4b8a634d07b20f46d60effac1bfea44b0",
+      "sha256": "c1c1df05d057049c8b9ac18c20f676752d0685125044d2e0498ee53fcd0d7416"
+    },
+    {
+      "path": ".github/workflows/snapchat-campaign-publication.yml",
+      "Git_blob": "9db56c34f6430e8808e497833a3d787fd4de3381",
+      "sha256": "8bbbc98b8d8a887c0fbf348fc3b7703fffd287d781fbfb496abd9fe8989a0e91"
+    },
+    {
+      "path": ".github/workflows/mezan-production-release.yml",
+      "Git_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    }
+  ],
+  "four_retained_regression_job_logs": [
+    {
+      "path": "proof/logs/52229148667/161512711048.log",
+      "run_id": 52229148667,
+      "job_id": 161512711048,
+      "sha256": "8f08d28b12d63243d5e554d0219fcfbd865afdd71e7ad0774626ad349e7d1254",
+      "actual_checkout": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "checkout_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+      "pytest_batch_pass_observations": [
+        1392,
+        33,
+        20,
+        93
+      ],
+      "observed_CPython": [
+        "3.12.16"
+      ],
+      "observed_OS_blocks": [
+        [
+          "Ubuntu",
+          "22.04.5",
+          "LTS"
+        ]
+      ]
+    },
+    {
+      "path": "proof/logs/52229148781/161512710905.log",
+      "run_id": 52229148781,
+      "job_id": 161512710905,
+      "sha256": "7023f2e22754455a413b74d32a5f53f61d1a4dc4f5597c3a215383a4a4315d39",
+      "actual_checkout": "a9c7bd95323293b8b0a4f034ba67f66f0dfef671",
+      "checkout_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+      "pytest_batch_pass_observations": [
+        226
+      ],
+      "observed_CPython": [
+        "3.12.16"
+      ],
+      "observed_OS_blocks": [
+        [
+          "Ubuntu",
+          "22.04.5",
+          "LTS"
+        ]
+      ]
+    },
+    {
+      "path": "proof/logs/52229148781/161512711176.log",
+      "run_id": 52229148781,
+      "job_id": 161512711176,
+      "sha256": "cade2485bc1f8be735697baaf5e99354681d717fbce4d3922fb9e741506bb252",
+      "actual_checkout": "a9c7bd95323293b8b0a4f034ba67f66f0dfef671",
+      "checkout_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+      "pytest_batch_pass_observations": [
+        38
+      ],
+      "observed_CPython": [
+        "3.11.18"
+      ],
+      "observed_OS_blocks": [
+        [
+          "Ubuntu",
+          "26.04.1",
+          "LTS"
+        ]
+      ]
+    },
+    {
+      "path": "proof/logs/52229148781/161512711253.log",
+      "run_id": 52229148781,
+      "job_id": 161512711253,
+      "sha256": "a70a05d9e8f80af2e5968fdd89fe90e40d35448ddd2ddf3388127ce0d90dc14b",
+      "actual_checkout": "a9c7bd95323293b8b0a4f034ba67f66f0dfef671",
+      "checkout_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+      "pytest_batch_pass_observations": [
+        335
+      ],
+      "observed_CPython": [
+        "3.12.16"
+      ],
+      "observed_OS_blocks": [
+        [
+          "Ubuntu",
+          "22.04.5",
+          "LTS"
+        ]
+      ]
+    }
+  ],
+  "targeted_regression_actual_checkout_count": {
+    "literal_source": 1,
+    "PR_merge_same_tree": 3
+  },
+  "separate_Readiness_producer_log": {
+    "path": "canonical-linux/161512711644.log",
+    "sha256": "eab02773734bd02f2c19d0148be74bce65a5b85040c7bd27aa642272e962a538",
+    "actual_checkout": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_candidate_only_not_B_rehearsal": true
+  },
+  "other_successful_jobs_outside_targeted_regression_audit": 20,
+  "successful_jobs_without_full_rawlogs_in_this_packet": 19,
+  "nested_ZIP_integrity": [
+    {
+      "path": "candidate-early/original-artifact-18023721205.zip",
+      "members": 1,
+      "all_CRC_pass": true,
+      "sha256": "f77cfab4857eb243e2c9f3ff65416c125dd2a4d46a04e70c45a2f328dad33406"
+    },
+    {
+      "path": "proof/amasi-ai-native-contracts.zip",
+      "members": 4,
+      "all_CRC_pass": true,
+      "sha256": "3c8a4aaa66ba0001ab792ac6251daa111006e55b7e780a8f185389b5dd1813de"
+    },
+    {
+      "path": "TARGETED-01/TARGETED-RAW.zip",
+      "members": 61,
+      "all_CRC_pass": true,
+      "sha256": "80d375f89e848667597c256765801db9730434482cce3c4014f0a91f0d81a57d"
+    }
+  ],
+  "original_GET_receipts_verified": 52,
+  "Readiness_API_aliases_byte_equal_original_GETs": 3,
+  "AMASI_artifact": {
+    "id": 18023817358,
+    "run_id": 52229148667,
+    "provider_digest_matches": true,
+    "bytes": 29947,
+    "sha256": "3c8a4aaa66ba0001ab792ac6251daa111006e55b7e780a8f185389b5dd1813de",
+    "CRC_members": 4
+  },
+  "XML": {
+    "observations": 1538,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "files": [
+      {
+        "member": "amasi-fee-contracts.xml",
+        "testcase_observations": 33,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "8414dd03826ee9650f53b2da0b7a727acce56202f60a8e57957ef3d79e11bfa4"
+      },
+      {
+        "member": "amasi-owner-navigation.xml",
+        "testcase_observations": 20,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "855d1245d4554f5e5eafb085572b9c3c93b71bcf6f096947e8c9df51b7bac3f7"
+      },
+      {
+        "member": "amasi-ai-contracts.xml",
+        "testcase_observations": 1392,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "23566f78a8e2b0612e55230f3203a880acff938d22c4ec851b6174838d54fee6"
+      },
+      {
+        "member": "amasi-native-inventory.xml",
+        "testcase_observations": 93,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "sha256": "efdb83120f0993debf0c75600222bf5be610866fb310237af6504ff23c7fc926"
+      }
+    ],
+    "not_claimed_as_global_unique_experiments": true
+  },
+  "current_native237_identity_corpus_in_main1392_XML": true,
+  "matched_corpus_groups": {
+    "test_mezan_mcp_ai_ads_authority": 84,
+    "test_mezan_mcp_ai_executive": 45,
+    "test_mezan_mcp_ads_decision": 1,
+    "test_mezan_mcp_ads_decision_marketing": 58,
+    "test_mezan_ai_ads_native_hooks": 18,
+    "test_ai_management_routes": 31
+  },
+  "new75_subsets_not_extra_results": {
+    "R2_new": 17,
+    "clock_new": 24,
+    "witness_new": 13,
+    "joint_new": 21
+  },
+  "source_candidate": {
+    "artifact_id": 18023721205,
+    "source_bound": true,
+    "provider_digest_and_CRC_match": true,
+    "source_A_only": true,
+    "candidate_acceptance_not_granted": true,
+    "B_or_Host_rehearsal_not_reviewed": true
+  },
+  "template_code_origin_not_result_reuse": true,
+  "source647_PR2612_results_used_for1406_verdict": false,
+  "reviewer_Actions_GET_dispatch_cancel_rerun_tests_build_loader_DB_MCP_Code_calls": 0
+}

@@ -1,0 +1,116 @@
+{
+  "verdict": "QUALIFIED_ORIGINAL_SOURCE_CI_REVIEW_PASS_WITH_RETENTION_LIMITS",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "DraftPR": 2613,
+  "material_findings": [],
+  "original_attempt": 1,
+  "source_CI_counts": {
+    "workflows": 12,
+    "workflows_success": 12,
+    "jobs": 30,
+    "jobs_success": 24,
+    "jobs_conditional_skipped": 6,
+    "checks": 31,
+    "checks_success": 25,
+    "checks_conditional_skipped": 6,
+    "required_checks_success": 4
+  },
+  "scope_and_identity": {
+    "raw_all12_run_metadata_head_source": true,
+    "all_runs_pull_request_same_repository": true,
+    "PR_head_base_same_repository_and_expected_base": true,
+    "raw_all30_job_metadata_current_source_attempt1": true,
+    "PR_merge": "a9c7bd95323293b8b0a4f034ba67f66f0dfef671",
+    "PR_merge_parents_are_D465_and1406": true,
+    "complete_merge_tree_equals_source_tree": true,
+    "retained_regression_actual_checkouts": {
+      "literal1406": 1,
+      "synthetic_PR_merge_same_tree": 3
+    },
+    "additional_Readiness_producer_log_literal1406": true,
+    "successful_jobs_without_full_rawlogs": 19,
+    "other_jobs_actual_checkout_not_independently_proved_from_terminal_metadata_alone": true
+  },
+  "fresh_execution_evidence": {
+    "AMASI_run": 52229148667,
+    "AMASI_job": 161512711048,
+    "original_artifact": 18023817358,
+    "provider_digest_matches_original_ZIP": true,
+    "four_original_XML": {
+      "main_contracts": 1392,
+      "fee_contracts": 33,
+      "owner_navigation": 20,
+      "native_inventory": 93,
+      "total_case_observations": 1538,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "current_native237_exact_case_IDs_all_pass_in_main1392": true,
+    "current_new75_are_subsets": {
+      "R2": 17,
+      "clock": 24,
+      "witness": 13,
+      "joint": 21
+    },
+    "not_summed_as_additional_unique_experiments": true,
+    "three_gateway_quiet_log_batches": [
+      226,
+      38,
+      335
+    ],
+    "gateway_quiet_counts_not_individual_XML_or_added_unique_total": true,
+    "retained_job_environments": "Per original logs: Ubuntu22.04.5/CPython3.12.16 and Ubuntu26.04.1/CPython3.11.18. No uniform-OS or uniform-Python claim.",
+    "native_fixture_qualification": "Original local-Mongo/deterministic clock/synthetic installed-fence/permit/provider HTTP fixture semantics remain; no live authority, owner activation, physical monetary cap or worker execution is proved."
+  },
+  "skip_review": {
+    "count": 6,
+    "original_unmodified_source_conditions_bound_to1406": true,
+    "SettingsV2_scope_dependents": 2,
+    "DirectPublication_scope_dependents": 2,
+    "source_A_Host_matrix_placeholder": 1,
+    "manual_push_handoff_on_PR": 1,
+    "not_counted_as_executed_coverage": true,
+    "scope_job_output_values_not_reconstructed_without_raw_stdout": true
+  },
+  "CodeQL": {
+    "workflow_current_source_attempt1": true,
+    "extra_aggregate_success": true,
+    "aggregate_annotations_count": 0,
+    "raw_analysis_logs_SARIF_and_per_job_analysis_refs_not_retained_or_reproved_here": true
+  },
+  "custody": {
+    "archive_bytes": 2105002,
+    "archive_members": 216,
+    "manifest_rows": 215,
+    "all_original_hashes_and_CRC_pass": true,
+    "nested_ZIPs_CRC_pass": 3,
+    "archive_sha256": "f2aa1bd74958d29192471f21e9ce8afb5eacd36a453b225ab9f1884e6beb2ba2",
+    "original_report_sha256": "167a9ccb1177a9b4eef94ef19dd8c899a061b44016b3379cc6d21c9a947828e2",
+    "original_manifest_sha256": "009aa659c313205c045f71b2f279a6f3a9062263ac342a4f05d93aade4364825",
+    "original_author_remote_commit": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
+    "Readiness_metadata_aliases_byte_equal_original_GET_bytes": 3,
+    "no_synthetic_attempt_or_current_latest_substitution": true
+  },
+  "not_proved_or_not_granted": [
+    "Full raw job/checkout/test-node audit for the other19 successful jobs. Their final original metadata/step conclusions are preserved; no absent per-node counts or global zero-skips claim is invented.",
+    "Unretained scope-output stdout, full transient-status history, CodeQL raw analysis/SARIF/ref bindings, or every unretained test batch/deselection. The six skipped jobs are not a waiver or passing test execution.",
+    "Source candidate acceptance: only current source/artifact/digest/CRC binding was checked. Full governed Git/manifests/critical/RG candidate-input review remains separate; canonical source-candidate closure retains its stated Freeze-stdout qualification.",
+    "B has not been formed/reviewed by this packet. Source-A engine/dispatcher compatibility and skipped HostB job are not B clean-clone Host20/24 evidence.",
+    "No current latest-Production/guard/Code/runtime/publication/owner-activation or financial-business acceptance. Captured baseD465 is not an eternal production pin.",
+    "Previous647/#2612 CI results are not used for1406. Reused collector templates are code provenance only; all accepted run/artifact/log/XML identities are current1406.",
+    "Prior D465 live transport/exposure/data limitations remain independent. Source CI does not refresh a host descriptor or relabel an observed live negative failure."
+  ],
+  "no_cancel_rerun_qualification": "All12 captured original runs are attempt1, all30 job conclusions are success/skipped, all retained original acquisition receipts are GET/exit0, and no cancelled/timed-out/failure conclusion occurs. This describes the captured cohort and evidence, not an uncaptured global API history.",
+  "reviewer_actions": {
+    "Actions_GET": 0,
+    "dispatch_cancel_rerun": 0,
+    "tests_builds_loaders": 0,
+    "source_CI_flag_timeout_guard_intent_PR_changes": 0,
+    "DB_MCP_provider_model_UI_Code_or_lease_calls": 0,
+    "Git_evidence_and_immutable_workflow_reads_only": true
+  },
+  "next_safe_action": "Use this as qualified original source-CI evidence for exact1406. Keep candidate/B/native/publication decisions separate, reconcile then-current Production before a later source handoff, and retain all original skips/limits."
+}

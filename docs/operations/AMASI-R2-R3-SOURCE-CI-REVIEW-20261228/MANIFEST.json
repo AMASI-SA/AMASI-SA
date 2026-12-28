@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 6094,
+      "sha256": "47c5c70102e2d51b3789cfd7d48c91ae29d656c1fd8a215246263609da050095"
+    },
+    {
+      "path": "EVIDENCE-PROOF.json",
+      "bytes": 10776,
+      "sha256": "8feac1c1350fc7195bca5811f64077fc1226ac2fe3d8ce617b0f0c893cf7443a"
+    }
+  ],
+  "raw_logs_XML_archives_and_source_inputs_not_republished": true,
+  "source_CI_only_not_B_or_runtime_acceptance": true
+}
