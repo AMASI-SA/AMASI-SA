@@ -1,0 +1,18 @@
+{
+  "state": "SANITIZED_BLOCKED_PREPARATION_CLOSURE_ONLY",
+  "files": [
+    {
+      "path": "HANDOFF.json",
+      "bytes": 1496,
+      "sha256": "e60ab760ce9997019b9f6f5dc2f5bb33a6eab5a1210f188b3034d4398bb5f924"
+    },
+    {
+      "path": "REMOTE-VERIFIED.json",
+      "bytes": 2601,
+      "sha256": "4cc1364c9225358d48933a0161a8b1a4759d4cd89e312f6bb40b71b3f84ca8ff"
+    }
+  ],
+  "packet_commit": "8a19ccd6ded5168454683336e423ef9a64135d0a",
+  "no_start_authority": true,
+  "actual_H09_native0": true
+}

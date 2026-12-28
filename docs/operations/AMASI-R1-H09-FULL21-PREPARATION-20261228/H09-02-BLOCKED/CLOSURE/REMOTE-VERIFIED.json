@@ -1,0 +1,51 @@
+{
+  "state": "FRESH_FIVE_FILE_REMOTE_READBACK_EXACT_H09_02_BLOCKED_NOT_NATIVE_ACCEPTANCE",
+  "head": "8a19ccd6ded5168454683336e423ef9a64135d0a",
+  "tree": "2b684f72b5b18e86f2f757eeb78e72333e7d61c2",
+  "prefix": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/NATIVE-HARNESS-09-02.PUBLIC-REDACTED.py",
+      "bytes": 93316,
+      "sha256": "d5c0212676d1d3977577f08d517d0aa86c16d9fba6a691628b1b651e9c94ecee",
+      "Git_blob_sha1": "78a80f779416158eb38a19595a6c37da8d2824d9",
+      "remote_decoded_exact_prepared_bytes": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "bytes": 5383,
+      "sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+      "Git_blob_sha1": "00c8d94656bb3a9203ba85660e1d502ab043addc",
+      "remote_decoded_exact_prepared_bytes": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/READINESS-REPORT.json",
+      "bytes": 4771,
+      "sha256": "b146fd4581f2c7d849eec5afac9ad91ba1d412c43302a089a1f03194b1ee48fb",
+      "Git_blob_sha1": "5ed7c2ac2b30601f1c2a8e527543c7df44dadb4f",
+      "remote_decoded_exact_prepared_bytes": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/BLOCKED-REVIEW-ADDENDUM.json",
+      "bytes": 2003,
+      "sha256": "afcf65b3f644dc81c5cf08e07d405ca4636caeedb6bff9138a2ff64a56578edd",
+      "Git_blob_sha1": "fa2e0ac90b625f96a2dfb645aaece99e74d8103b",
+      "remote_decoded_exact_prepared_bytes": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/MANIFEST.json",
+      "bytes": 4094,
+      "sha256": "eca6f5472d7c84ef739cd672ad49b5e083008e462ecb0531ecb125fd58038025",
+      "Git_blob_sha1": "f7bc2c5d23b8604d019f5278bbace5526136ec59",
+      "remote_decoded_exact_prepared_bytes": true
+    }
+  ],
+  "public_manifest_rows_verified": 4,
+  "private_values_absent": true,
+  "published_code_is_declared_privacy_derivative_not_execution_input": true,
+  "original_D_harness46acd_and31pins51ad_exact_unchanged": true,
+  "private_plans_archives_responses_sessions_UUID_values_not_uploaded": true,
+  "actual_H09_native_service_clients_source_calls_cases": 0,
+  "current_blocker": "Inherited pre-case label allowlist rejects pre-N19 before native matching probe/source call. No Source0b/Mongo RED or start authority.",
+  "no_helper_rerun": true
+}

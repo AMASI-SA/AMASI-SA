@@ -1,0 +1,18 @@
+{
+  "state": "H09_02_BLOCKED_PREPARATION_PUBLICATION_CLOSED_NO_NATIVE_AUTHORITY",
+  "packet_commit": "8a19ccd6ded5168454683336e423ef9a64135d0a",
+  "prefix": "docs/operations/AMASI-R1-H09-FULL21-PREPARATION-20261228/H09-02-BLOCKED/",
+  "remote_readback_receipt_sha256": "4cc1364c9225358d48933a0161a8b1a4759d4cd89e312f6bb40b71b3f84ca8ff",
+  "public_manifest_sha256": "eca6f5472d7c84ef739cd672ad49b5e083008e462ecb0531ecb125fd58038025",
+  "blocked_addendum_sha256": "afcf65b3f644dc81c5cf08e07d405ca4636caeedb6bff9138a2ff64a56578edd",
+  "published_code_derivative_sha256": "d5c0212676d1d3977577f08d517d0aa86c16d9fba6a691628b1b651e9c94ecee",
+  "original_harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
+  "original_harness_and_private31pins": "D-only unchanged; public derivative is not an execution input",
+  "private_plans_raw_archives_responses_sessions_UUID_values_published": false,
+  "native_service_clients_source_calls_cases": 0,
+  "helper_rerun": false,
+  "status": "CHANGES_REQUESTED static stage allowlist only; first blocked pre-N19 before source call. No Source0b/Mongo RED, no start authority.",
+  "independent_review_closure": "7356ab5055123ad7fd8641be95fbc2addce58839",
+  "independent_review_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8159308797",
+  "next": "Narrow separate03 preparation only, no caps/role/server/TTL/clock/query relaxation; exact-byte peer/Root review and fresh Root decision before any native run."
+}
