@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:24:58.727Z",
+  "scope": "Own documentation publication only; current Host/source/artifact evidence unchanged.",
+  "first_phase": "Six immutable documentation blobs attempted before any tree/commit/ref. Orchestration stopped at HOST8 blob mismatch; underlying first per-call failure response not retained, so no cause or authorization inference.",
+  "recovery": {
+    "existing_expected_blobs_read": 6,
+    "existing_found_byte_exact_decoded_bodies": 5,
+    "proven_absent_HTTP404": [
+      "VERIFIER-INPUT-PORT.json"
+    ],
+    "created_only_proven_absent_blob": 1,
+    "new_blob_sha": "7b00bd8f4c95fc5a3c8fff432e98f852e2ff7bfb",
+    "no_repost_of_five_successes": true,
+    "normalized_Git_blob_fetch_returns_decoded_file_body_not_SHA_wrapper": true
+  },
+  "outcome": {
+    "all6_exact_base64_file_readbacks": true,
+    "normal_own_docs_branch_CAS": true,
+    "subject_Source_CI_or_Host_changes": false
+  },
+  "retained_local_first_refusal": "PUBLISH-FIRST-REFUSAL-01.json"
+}

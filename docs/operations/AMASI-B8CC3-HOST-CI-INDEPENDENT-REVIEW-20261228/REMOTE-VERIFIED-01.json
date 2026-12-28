@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:24:13.955Z",
+  "commit": "a8d3eb555df816f4315cee5552ed14a541c40b3f",
+  "parent": "4690c901623f7ebc1ece3f053b161ed8a5e2f2ae",
+  "tree": "3f806f83622d6d9e9ff859dfad75bf2a13f43a53",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 12755,
+      "sha256": "f92c85aecbbdc198eebc441e5a4532a1486e7174bf5bcb6ae0bafd7995d98099",
+      "Git_blob": "a0cbad4548073af6c30e705704979df78d3ae7dc",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 792,
+      "sha256": "15d2c496be0186c0c46c6cdc56868e6da87baa83f4b37898d46064388f27eb0b",
+      "Git_blob": "a7cee897e4289babd08774dbd4bdf9ec9b4fd360",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/HOST-PROOF-01.json",
+      "bytes": 16299,
+      "sha256": "2d599aa461260e99ec7d41307fa7f98411afbdf0ec3831cfdd35a7025933df81",
+      "Git_blob": "4ff2ff50ff5296c9b7a76b32bef6cd24b5e4778c",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/EXECUTION-CONTEXT.json",
+      "bytes": 2839,
+      "sha256": "9d1440181c992e3e926c5c2429e3c2e9503ee16153959ffa4c9997c3a43c210d",
+      "Git_blob": "4616b65cf62fe120f35faf1a60bf4eaceed8843f",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/VERIFIER-INPUT-PORT.json",
+      "bytes": 499,
+      "sha256": "a32f49fabf04cea6daf661dde1fc9c87b7315f3108cece44fc1d9d242bf9a74c",
+      "Git_blob": "7b00bd8f4c95fc5a3c8fff432e98f852e2ff7bfb",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/REVIEWER-AUDIT-01.json",
+      "bytes": 409,
+      "sha256": "93a3e97fda98fa3fb94f13ffef8b7897430fd6f28bd16915b4a3d6c1b6e9f4b7",
+      "Git_blob": "3bd3a24969db2ccecb2197ddddec0404e41ba8bf",
+      "byte_equal": true
+    }
+  ],
+  "only_six_review_docs_added": true,
+  "current_Host_only_no_global_BCI_or_native_Code_or_release_acceptance": true
+}

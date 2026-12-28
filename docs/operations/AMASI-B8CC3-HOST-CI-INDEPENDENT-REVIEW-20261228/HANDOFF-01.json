@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:24:58.727Z",
+  "packet_commit": "a8d3eb555df816f4315cee5552ed14a541c40b3f",
+  "report_path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "f92c85aecbbdc198eebc441e5a4532a1486e7174bf5bcb6ae0bafd7995d98099",
+  "manifest_sha256": "15d2c496be0186c0c46c6cdc56868e6da87baa83f4b37898d46064388f27eb0b",
+  "verdict": "QUALIFIED_CURRENT_B8CC3_HOST20_24_ONLY_PASS",
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "current_run": 52342153348,
+  "current_counts": {
+    "tar": 402,
+    "regular": 396,
+    "generated_excluding_intent": 395,
+    "public": 390,
+    "frontend_package": 1900,
+    "backend_package": 1765
+  },
+  "outer_Host_nodes": [
+    "20.20.2",
+    "24.19.0"
+  ],
+  "governed_build_Node": "22.23.2",
+  "all6readback_byte_equal": true,
+  "raw_HTTP_bodies_or_request_counts_claimed": false,
+  "no_BCI_native_Code_or_production_acceptance": true,
+  "reviewer_no_tests_builds_Source_imports_or_Artifact_Actions_GET": true,
+  "prior_R4_authorship_disclosed_no_semantic_self_approval": true,
+  "ledger": {
+    "id": 8158426343,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8158426343"
+  }
+}
