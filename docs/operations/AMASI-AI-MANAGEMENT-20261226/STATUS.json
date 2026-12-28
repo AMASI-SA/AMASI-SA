@@ -1,9 +1,9 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "A3_E460_B3_FCA5_FROZEN_WIP_ORIGINAL_SOURCE_AND_B_HOST_CI_IN_PARALLEL",
+  "status": "PR2607_PUBLISHED_VERIFY3_CLOSED_INITIAL_INVENTORY_AND_CHATGPT_HOST_SMOKE_QUALIFIED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
-  "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
+  "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "merged_source_checkpoint": "0cd4bf7b5b47932a0a274f14e1be73880b7674f6",
   "production_changed": true,
   "production_evidence": {
@@ -136,18 +136,14 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Original Pillow13.0.0 advisory triage was superseded by native backport in production Git commit3070770bea, merged and verified by exact0701 security CI; deployed identity not verified by this task",
-    "User explicitly approved the three frontend security upgrades; production Git already merged them in420a17e78a, with newer locked Axios1.23.0 preserved instead of downgrading to proposed1.22.0",
-    "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact0701 AMASI contracts passed587 cases, later integration requires fresh CI",
-    "Production supervisor3s cleanup corrected after real-child reproduction; finance+charge now share8s within unchanged180s job budget, with ready preservation and native EOF cleanup;9 CI-style local cases passed",
-    "Frozen dashboard gate repaired with independently reviewed additive native metadata oracle; exactf3 full164 runtime gate and exact9965 check pass, new source still requires fresh CI",
-    "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
-    "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
+    "Current Codex transport declaration lacksview; fresh ChatGPT UI smoke works but full7raw controls remainNOT_RUN.",
+    "Saved catalogue color-value/variant references do not align;2colorcasesNOT_RUN; no physical/catalogue stock or valuation fabrication.",
+    "Financial/physical data remain incomplete; netprofit/valuation and productionPERF1under2s/hard15000ceiling/continuousChatGPTworker are not certified."
   ],
-  "next_safe_action": "Collect original terminal SourceCI and B3/Host evidence concurrently; metadata ownsBHost,R11ownsSourceCI/globalBCI,shared reviews candidate/Bstructure and finalCI,root coordinates. Do not run /app/lease/publish while inventory owner operates. Fresh inactive guard and completion of existing operation are required before one new native B3 rehearsal; new publication approval only after all exact-version gates.",
+  "next_safe_action": "Do not repeat PR2607 merge/publication/verify. Preserve the user draft in the ChatGPT test. Finish offline inventory review and complete seven raw financial controls only with an actual updated host declaration. Continue independent R2/R3/R4 source work; any future publication needs its own concrete authorization and fresh release gates.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
+  "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -403,9 +399,9 @@
     "evidence_sha256": "50e35146ede893ddceed90a4b895ef55fe005800ce000c8f7e9fda4556cddf83",
     "next": "repeat affected genuine-RS integration on the newly assembled consumed fix, then Linux resource checks"
   },
-  "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
-  "release_candidate_source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
-  "release_candidate_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+  "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
+  "release_candidate_source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "release_candidate_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
   "ci_493298": {
     "state": "SUPERSEDED_AFTER_INVENTORY_COLLECTION_ERROR;NOT_A_RELEASE_PASS",
     "source": "493298060d712e93c289000506e5cdad5ed0452e",
@@ -898,7 +894,7 @@
     "live_calls": 0,
     "runtime_financial_acceptance": false
   },
-  "release_handoff_document": "R1-A4-B-INTENT-HANDOFF.json",
+  "release_handoff_document": "B3-465B-PRODUCTION-RELEASE/STATUS.json",
   "shared_deployment_observation": {
     "remote_context": "Linux bash in /app via code-server",
     "official_status_command_executed": true,
@@ -1380,8 +1376,8 @@
       "release_checks": "d7a69debaca693ac3f6307d47b4fe59f862fbe392cbb219c8544b6550e8aff60"
     }
   },
-  "release_candidate_deployment": "6c6613330906ceeaf68631d02439695115f66d60",
-  "release_candidate_deployment_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+  "release_candidate_deployment": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "release_candidate_deployment_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
   "release_handoff_A3_historical_document": "RELEASE-HANDOFF-B.md",
   "prepublication_connected_baseline": {
     "document": "R1-PREPUBLISH-CONNECTED-BASELINE.json",
@@ -1480,7 +1476,7 @@
     "only_metadata_read_env_omitted": true
   },
   "production_git_changed": true,
-  "live_application_changed_by_this_task": null,
+  "live_application_changed_by_this_task": true,
   "production_git_merge": {
     "recorded_utc": "2026-12-27T00:41:37.206063+03:00",
     "PR": 2576,
@@ -1600,29 +1596,12 @@
     "manifest_sha256": "c7736369126bc9123d654152cce17eb5dc47075d886c8b87bb50cf9a1b9262cb"
   },
   "production_release_lease": {
-    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
-    "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
-    "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
-    "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
-    "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
-    "protocol_version": 5,
-    "prepared_at": "2026-12-27T00:55:36.655955+03:00",
-    "native_prepare_exit": 0,
-    "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
-    "status_active": "true immediately beforeverify2; expectednativecloseonlyafter3success",
-    "publish_started": true,
-    "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
-    "critical_file_hashes": {
-      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
-      "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
-      "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3",
-      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
-      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
-      "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
-    },
-    "durable_document": "R1-PREPARED-LEASE.json"
+    "last_root_owned_deployment": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "original_status_active_after_verify": false,
+    "observed_utc": "2026-12-28T03:55:06.940904+00:00",
+    "qualification": "This is the completed root lease, not a promise that another chat has not since acquired a new lease; always fresh status before /app operations."
   },
-  "live_application_status": "New UI publish100th2c2281b succeeded; public8tools contracts passed; official verify3 result unknown because preview workspace returned502. No financial data acceptance yet.",
+  "live_application_status": "PR2607 published as new UIversiond15c0e3; original verify command once/internal3 passed and own lease closed.10SDK inventory reads passed with data qualifications; fresh ChatGPT view smoke UIqualified; current Codex raw7suite notrun.",
   "production_deployment": {
     "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
     "project": "salla-analytics",
@@ -2122,7 +2101,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T01:33:30.926043+00:00",
+  "last_updated_utc": "2026-12-28T04:34:54.448010+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2198,11 +2177,9 @@
     "irreversible_production_write": false
   },
   "production_git_current": {
-    "head": "2f3bbc45747ab70c1d76d5b912529916abacb364",
-    "PR": 2577,
-    "subject": "Stock preparation per-order picking/review gates/idempotent confirmation",
-    "scope": "Fresh origin Git merge observed; no claim of publication or verify3 for this new source",
-    "new_source_base_for_next_candidate": "2f3bbc45747ab70c1d76d5b912529916abacb364"
+    "last_fresh_fetch_head": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "observed_in_this_checkpoint": true,
+    "runtime_source_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12"
   },
   "next_source_integration": {
     "state": "ALL_SOURCE05_ORIGINAL_CI_PASSED;HISTORICAL_ONLY_ONBFD_AFTER_PRODUCTION_ADVANCE",
@@ -2404,11 +2381,9 @@
     }
   },
   "current_blockers": [
-    "Fresh combined source must preserve production82 Qoyod update; new source CI, candidate and B/package verification are pending. Prior50b CI/candidate are historical inputs only.",
-    "Historical actual COGS, direct expense, attribution, physical valuation and currency evidence remain incomplete; do not substitute catalogue estimates.",
-    "Global trusted spend and future commitment evidence remain incomplete; no verified hard15000SAR aggregate daily cap or live campaign execution authority.",
-    "Continuous worker and schedules remain inactive in last read-only observation; no signed owner activation or heartbeat has been proven.",
-    "New exact A/B publication requires separately authorized publish after concrete final CI/review/native rehearsal; no new B, merge, release lease, /app mutation or publication has occurred."
+    "Current Codex transport declaration lacksview; fresh ChatGPT UI smoke works but full7raw controls remainNOT_RUN.",
+    "Saved catalogue color-value/variant references do not align;2colorcasesNOT_RUN; no physical/catalogue stock or valuation fabrication.",
+    "Financial/physical data remain incomplete; netprofit/valuation and productionPERF1under2s/hard15000ceiling/continuousChatGPTworker are not certified."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -3397,5 +3372,186 @@
     "actual_Cloud_and_postpublish_finance_inventory": "NOT_RUN",
     "publication_authorization": "NOT_REQUESTED",
     "production_changed_by_root": false
+  },
+  "historical_active_headers_before_PR2607_completion": {
+    "status": "A3_E460_B3_FCA5_FROZEN_WIP_ORIGINAL_SOURCE_AND_B_HOST_CI_IN_PARALLEL",
+    "next_safe_action": "Collect original terminal SourceCI and B3/Host evidence concurrently; metadata ownsBHost,R11ownsSourceCI/globalBCI,shared reviews candidate/Bstructure and finalCI,root coordinates. Do not run /app/lease/publish while inventory owner operates. Fresh inactive guard and completion of existing operation are required before one new native B3 rehearsal; new publication approval only after all exact-version gates.",
+    "release_candidate_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2576",
+    "release_candidate_source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+    "release_candidate_tree": "0172d285d08d3ddac6a230e3a8cac10916e3efa0",
+    "release_candidate_deployment": "6c6613330906ceeaf68631d02439695115f66d60",
+    "release_candidate_deployment_tree": "9bd517afbe85e42d360f3e9ed4b661376db754f9",
+    "release_handoff_document": "R1-A4-B-INTENT-HANDOFF.json",
+    "live_application_status": "New UI publish100th2c2281b succeeded; public8tools contracts passed; official verify3 result unknown because preview workspace returned502. No financial data acceptance yet.",
+    "production_release_lease": {
+      "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+      "deployment_git_sha": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+      "source_git_sha": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+      "source_base_git_sha": "14ff3e48641983090b51736b68c5cfc74ced8454",
+      "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+      "protocol_version": 5,
+      "prepared_at": "2026-12-27T00:55:36.655955+03:00",
+      "native_prepare_exit": 0,
+      "prepare_json_sha256": "5d079cac0fc11d9f0420bca2ec6a891d41d52d3610c7b2d8cc5afb264454a724",
+      "status_active": "true immediately beforeverify2; expectednativecloseonlyafter3success",
+      "publish_started": true,
+      "native_file": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7/prepare-M8fc7.json",
+      "critical_file_hashes": {
+        "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+        "integrations/qoyod_manual/routes.py": "557be63e50dbb9998df5b6cb4d794e98e5c2dc307e125827323901cbf7fe12d3",
+        "integrations/qoyod_manual/send.py": "8409e6fb14de3574c3a38689c1a832f2c5a53a04dc80a74ca22f0910b4a797d3",
+        "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+        "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+        "server.py": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+      },
+      "durable_document": "R1-PREPARED-LEASE.json"
+    },
+    "production_deployment": {
+      "state": "UI_EXPLICIT_SUCCESS_NATIVE_VERIFY_RUNNING_NOT_YET_ACCEPTED",
+      "project": "salla-analytics",
+      "url": "https://mezansalla.com",
+      "own_browser_tab": "766759434",
+      "ui_started_local": "Dec27 12:59AM Asia/Riyadh",
+      "ui_latest_stage": "Deployment finished Dec27 01:11 AM Asia/Riyadh",
+      "prior_ui_baseline": "100th publish6de77dc; Deployment finished Dec26 23:36",
+      "actual_final_Publish_changes_clicks": 1,
+      "initial_Republish_click": "opened confirmation panel only",
+      "confirmation": "Free republishes; correct mezansalla.com destination",
+      "prepublish_before_initial_and_final_buttons": {
+        "executions": 2,
+        "both_native_exit": 0,
+        "both_ready_to_publish": true,
+        "both_json_sha256": "b9e306347601ba8b170ffca4adc44cd5c0ab914a26ed4caf3f77a006c58cc1e8",
+        "source": "9feab1e9f053b0c03422b56beba5b3fede7adcf1",
+        "deployment": "8fc7e79a8c13e95d45b878a783f38c75696a30f6",
+        "release_id": "rg5-dbcc5c2a3a34966c9eb5f33c4b2836e5b688acb6cf89d746b8b6a1497957f332",
+        "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+        "native_files": [
+          "prepublish-M8fc7-1.json",
+          "prepublish-M8fc7-2.json"
+        ]
+      },
+      "own_prepared_lease_still_active_expected": true,
+      "UI_new_explicit_Deployment_Succeeded": false,
+      "official_verify3_executed": "ONE_ORIGINAL_INVOCATION_RESULT_UNKNOWN_AFTER_WORKSPACE502",
+      "financial_stateful_reports_or_provider_writes": false,
+      "do_not_reclick_publish": true,
+      "actual_Cloud_build_argv_cwd_or_package_snapshot_order_not_observed": true,
+      "durable_document": "R1-PUBLISH-STARTED.json",
+      "UI_new_explicit_success": true,
+      "UI_explicit_success_literal": "Deployment successful",
+      "durable_latest_document": "R1-WORKSPACE-502-VERIFY-UNKNOWN.json",
+      "UI_current_published_version": "100th2c2281b"
+    },
+    "production_git_current": {
+      "head": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+      "PR": 2577,
+      "subject": "Stock preparation per-order picking/review gates/idempotent confirmation",
+      "scope": "Fresh origin Git merge observed; no claim of publication or verify3 for this new source",
+      "new_source_base_for_next_candidate": "2f3bbc45747ab70c1d76d5b912529916abacb364"
+    },
+    "current_blockers": [
+      "Fresh combined source must preserve production82 Qoyod update; new source CI, candidate and B/package verification are pending. Prior50b CI/candidate are historical inputs only.",
+      "Historical actual COGS, direct expense, attribution, physical valuation and currency evidence remain incomplete; do not substitute catalogue estimates.",
+      "Global trusted spend and future commitment evidence remain incomplete; no verified hard15000SAR aggregate daily cap or live campaign execution authority.",
+      "Continuous worker and schedules remain inactive in last read-only observation; no signed owner activation or heartbeat has been proven.",
+      "New exact A/B publication requires separately authorized publish after concrete final CI/review/native rehearsal; no new B, merge, release lease, /app mutation or publication has occurred."
+    ],
+    "blockers": [
+      "Original Pillow13.0.0 advisory triage was superseded by native backport in production Git commit3070770bea, merged and verified by exact0701 security CI; deployed identity not verified by this task",
+      "User explicitly approved the three frontend security upgrades; production Git already merged them in420a17e78a, with newer locked Axios1.23.0 preserved instead of downgrading to proposed1.22.0",
+      "Transient stop/activation commit conflict corrected with same-transaction unknown acknowledgement retry; exact0701 AMASI contracts passed587 cases, later integration requires fresh CI",
+      "Production supervisor3s cleanup corrected after real-child reproduction; finance+charge now share8s within unchanged180s job budget, with ready preservation and native EOF cleanup;9 CI-style local cases passed",
+      "Frozen dashboard gate repaired with independently reviewed additive native metadata oracle; exactf3 full164 runtime gate and exact9965 check pass, new source still requires fresh CI",
+      "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
+      "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
+    ]
+  },
+  "base_commit_semantics": "Historical root task branch starting base, not the current production source of truth.",
+  "latest_release_status_document": "B3-465B-PRODUCTION-RELEASE/STATUS.json",
+  "latest_verified_original_release_evidence_commit": "6349b8186a2da9c42ef3451c493a36b8f5497418",
+  "latest_independent_guard_review_commit": "3981e97d3eda38957c1aa4d7ad2aadc01893330c",
+  "latest_actual_checks": {
+    "state": "CHATGPT_HOST_SMOKE_UI_QUALIFIED_PASS_NOT_COMPLETE_RAW_CONTROL_SUITE",
+    "observed_utc": "2026-12-28T04:34:54.448010+00:00",
+    "entry_point": "Official Try in chat on existing Mezan plugin",
+    "prompt_requests": 1,
+    "maximum_requested_business_calls": 1,
+    "observed_integration_use_markers": 1,
+    "original_host_rpc_request_response_retained": false,
+    "exact_host_rpc_count_independently_audited": false,
+    "observed_assistant_rendered_fields": {
+      "view": "financial_and_team",
+      "read_only": true,
+      "unknown_is_zero": false,
+      "authority_granted_by_this_view": false,
+      "complete": false,
+      "release": {
+        "source_git_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+        "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-28T03:34:40.395831+00:00"
+      }
+    },
+    "observed_financial_windows_Riyadh_end_exclusive": {
+      "today": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "yesterday": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "month_to_date": [
+        "2026-12-01",
+        "2026-12-29"
+      ]
+    },
+    "period_interpretation": "These financials windows are canonical by design; selected historical dates belong to period/detail links. The other assistant called this a bug; that interpretation is not adopted. Full original period field was not captured from raw transport here.",
+    "no_additional_prompt_sent_or_draft_modified": true,
+    "frozen_seven_core_controls_executed": 0,
+    "current_codex_declaration_view_present": false,
+    "no_schema_injection_or_raw_server_financial_substitute": true,
+    "private_ui_observation_sha256": "62bca3fc8e8cc2228492a6178e824b077c68be4bcb687c8cea5f9bc9ed2e1d8c",
+    "inventory_actual_calls": 10,
+    "inventory_raw_transport_export_retained_privately": true,
+    "inventory_saved_snapshot_epoch_count": 1,
+    "inventory_availability_epoch_count": 1,
+    "inventory_groups_use_different_epochs": true,
+    "whole10_single_epoch_claim": false,
+    "variant_color_cases": "NOT_RUN_SAVED_REFERENCE_MISMATCH",
+    "independent_guard_review": "3981e97d3eda38957c1aa4d7ad2aadc01893330c"
+  },
+  "latest_workstream_rollup": {
+    "R1": "Published/originalverify3closed/initialactualchecksqualified;raw7corecontrolsnotrun",
+    "R2": {
+      "draft": 2609,
+      "head": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "independent_review": "f89b51550540e15744885f0eed3acba3c7dc66a6",
+      "state": "SourceCI12SUCCESS,reviewqualifiedPASS,notmergedorpublished"
+    },
+    "R3_clock": {
+      "draft": 2608,
+      "head": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+      "state": "IndependentCI/reviewdone;combinedcandidateworkinprogress"
+    },
+    "R3_witness": {
+      "draft": 2610,
+      "head": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+      "independent_review": "f21cf8927d2630b90bfe0f50461b3757edb9f1ff",
+      "state": "SourceCI12SUCCESS,reviewqualifiedPASS,nohardcaporactivation"
+    },
+    "R4": {
+      "proof_commit": "1c7469aa898c37ff8f94c36d257ebc268b0b31cc",
+      "native_cases_passed": 10,
+      "source_patch_needed": false,
+      "qualification": "Async cancellation/reconnect atomicity,notprocesskillorChatGPTalwayson"
+    },
+    "current_parallel_source_work": [
+      "R3 clock+witness composition on own branch",
+      "Executiveperioddescription-onlyclarification",
+      "Offlineactualinventoryreview"
+    ]
   }
 }

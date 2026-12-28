@@ -1,0 +1,52 @@
+{
+  "state": "CHATGPT_HOST_SMOKE_UI_QUALIFIED_PASS_NOT_COMPLETE_RAW_CONTROL_SUITE",
+  "observed_utc": "2026-12-28T04:34:54.448010+00:00",
+  "entry_point": "Official Try in chat on existing Mezan plugin",
+  "prompt_requests": 1,
+  "maximum_requested_business_calls": 1,
+  "observed_integration_use_markers": 1,
+  "original_host_rpc_request_response_retained": false,
+  "exact_host_rpc_count_independently_audited": false,
+  "observed_assistant_rendered_fields": {
+    "view": "financial_and_team",
+    "read_only": true,
+    "unknown_is_zero": false,
+    "authority_granted_by_this_view": false,
+    "complete": false,
+    "release": {
+      "source_git_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+      "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-28T03:34:40.395831+00:00"
+    }
+  },
+  "observed_financial_windows_Riyadh_end_exclusive": {
+    "today": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "yesterday": [
+      "2026-12-27",
+      "2026-12-28"
+    ],
+    "month_to_date": [
+      "2026-12-01",
+      "2026-12-29"
+    ]
+  },
+  "period_interpretation": "These financials windows are canonical by design; selected historical dates belong to period/detail links. The other assistant called this a bug; that interpretation is not adopted. Full original period field was not captured from raw transport here.",
+  "no_additional_prompt_sent_or_draft_modified": true,
+  "frozen_seven_core_controls_executed": 0,
+  "current_codex_declaration_view_present": false,
+  "no_schema_injection_or_raw_server_financial_substitute": true,
+  "private_ui_observation_sha256": "62bca3fc8e8cc2228492a6178e824b077c68be4bcb687c8cea5f9bc9ed2e1d8c",
+  "inventory_actual_calls": 10,
+  "inventory_raw_transport_export_retained_privately": true,
+  "inventory_saved_snapshot_epoch_count": 1,
+  "inventory_availability_epoch_count": 1,
+  "inventory_groups_use_different_epochs": true,
+  "whole10_single_epoch_claim": false,
+  "variant_color_cases": "NOT_RUN_SAVED_REFERENCE_MISMATCH",
+  "independent_guard_review": "3981e97d3eda38957c1aa4d7ad2aadc01893330c"
+}
