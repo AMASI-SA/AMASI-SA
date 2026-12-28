@@ -1,0 +1,10 @@
+{
+  "source": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "phase": "CLOSED_LOCAL_AND_REMOTE_CUSTODY_AWAIT_ROOT_REVIEW",
+  "first_observer_failure_retained": true,
+  "unique_original_cases_passed": 2,
+  "focused_repeat_cleanup_proven": true,
+  "no_PR_CI_merge_publish": true,
+  "R4_d3b_untouched": true,
+  "Production_changed": false
+}

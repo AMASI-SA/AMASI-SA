@@ -1,0 +1,59 @@
+{
+  "all_7_outer_files_byte_Git_blob_equal": true,
+  "evidence_commit": "1e5951ec91229d411eb5d538acad79099996fb8e",
+  "files": [
+    {
+      "Git_blob": "7002040023f2f290491b567aa59574bfbb4d56db",
+      "bytes": 123043,
+      "path": "CHARGE-FIXTURE-CLEANUP-01.zip",
+      "sha256": "eddb258aad4916a95640cc3f31e0e3537231961cca092e4318f72a26628e2699"
+    },
+    {
+      "Git_blob": "91ae25a03fb2a6d4fd08d35a0c251bdb404c3954",
+      "bytes": 8288,
+      "path": "MANIFEST.json",
+      "sha256": "febf2a1ae55e63a491992cf3ccbb50d0c0b769d884e0ad9d1d2ce692a9230964"
+    },
+    {
+      "Git_blob": "ef0dbbbd25a97f1e1cc29fa3664694c22b3b8658",
+      "bytes": 811,
+      "path": "PATCH.diff",
+      "sha256": "a813faf757b9190faceff911230962686959b73795627fe4e6b5ba77d27d5e29"
+    },
+    {
+      "Git_blob": "62f8ef39c40e8ed7a8454083903486017ef9d7ad",
+      "bytes": 4552,
+      "path": "REPORT.json",
+      "sha256": "3728732d7d144b5b4513121f49b72c6c0589734251805966ec4c9d7104348f43"
+    },
+    {
+      "Git_blob": "86e4f05e55e56ea5c025894b8e850f36f315540f",
+      "bytes": 2496,
+      "path": "SOURCE-AND-IMPORT-PROOF.json",
+      "sha256": "82bd25bc39a66127d3efb21374bb73753baf59b2d4b06e801586d4c010604fdb"
+    },
+    {
+      "Git_blob": "813d652d6a760d8af24b53351fbc771350582707",
+      "bytes": 903,
+      "path": "SOURCE-FREEZE.json",
+      "sha256": "aa71b81f093bc4d279245134cf4acd0dd16ce0a02345aab71f64413f0d54266e"
+    },
+    {
+      "Git_blob": "6241f0b09b18c225551c4dfa51205d2ee5fb879c",
+      "bytes": 767,
+      "path": "STATUS.json",
+      "sha256": "5256c8453a2d82af3d4aa80cb2d713296157062026e58050f7cb88a794a425e7"
+    }
+  ],
+  "finished_utc": "2026-12-28T07:11:52.564271+00:00",
+  "no_CI_test_or_data_repeated_during_readback": true,
+  "raw_archive": {
+    "all_52_hashes_and_CRC": true,
+    "bytes": 123043,
+    "members": 53,
+    "sha256": "eddb258aad4916a95640cc3f31e0e3537231961cca092e4318f72a26628e2699"
+  },
+  "source_Git_LF_sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9",
+  "source_commit": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "source_file_remote_byte_Git_blob_equal": true
+}

@@ -1,0 +1,30 @@
+{
+  "Production_changed": false,
+  "R4": {
+    "author_action": "Root instructed hold: no PR/CI or source edits before unified acceptance",
+    "evidence_commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+    "independent_review_closed_at": "f7dc6745d30715479797548f7cf5881d088d08a9",
+    "qualification": "Actual producer\u2192Mongo\u2192public integration is narrow; full and narrow positives also have seeded-proof cases. No dedicated worker process or Linux CI/deployment proof.",
+    "review_report_sha256": "824671ac98c0ded089eaa509c0821c2343ea115836709b9c747d6b5cf3786baa",
+    "review_verdict": "qualified producer/source/custody PASS, no material findings; zero reviewer native runs",
+    "unchanged_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+  },
+  "created_utc": "2026-12-28T07:13:17.570408+00:00",
+  "evidence_commit": "1e5951ec91229d411eb5d538acad79099996fb8e",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8142503639",
+  "manifest_sha256": "febf2a1ae55e63a491992cf3ccbb50d0c0b769d884e0ad9d1d2ce692a9230964",
+  "next_safe_action": "Root reviews the one-path cleanup source independently; subsequent integration/source-CI decisions are separate. Leave R4 and approved release branches unchanged.",
+  "only_source_path": "backend/tests/test_operational_order_charge_export.py",
+  "raw_members_hashes": "53 /52 +CRC",
+  "raw_zip_bytes": 123043,
+  "raw_zip_sha256": "eddb258aad4916a95640cc3f31e0e3537231961cca092e4318f72a26628e2699",
+  "remote_readback": "7 outer evidence files and actual source Git blob; all52 inner hashes/53CRC pass",
+  "report_sha256": "3728732d7d144b5b4513121f49b72c6c0589734251805966ec4c9d7104348f43",
+  "source_HEAD": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+  "source_branch": "codex/amasi-charge-fixture-cleanup-20261228",
+  "source_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_tree": "968b7d7641685e1bd8ef280456d9ae6ce85d6656",
+  "state": "source/evidence frozen awaiting Root review; no PR or CI requested/created",
+  "task": "isolated original manual charge fixture close cleanup",
+  "verification": "2 unique original cases PASS; first outer observer failed after tests and is retained; one original False case repeated to observe same UUID automatic drop and empty state. No harness cleanup writes."
+}
