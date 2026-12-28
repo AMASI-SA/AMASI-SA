@@ -1,0 +1,27 @@
+{
+  "state": "QUALIFIED_READ_PLAN_REVIEW_ONLY_NATIVE_CONTEXT_UNRESOLVED",
+  "plan_commit": "a5d87bf129b64caf073a2c2a022d71a07ef57c6d",
+  "plan_path": "docs/operations/AMASI-R1-AMS11889-ORIGINAL-READ-PLAN-20261228/READ-PLAN.json",
+  "plan_GitHub_fetched_blob": "7c4edba9f1aea7449617081abca8fac9653b7757",
+  "plan_author_reported_sha256": "53cf6b4339007a6b8e667d74fd3ab4d4b3a53cbd9107ea09dfc9858a07d3e092",
+  "independent_root_source_checks": [
+    "inventory_read COLLECTION/PAGES, original checksum/page_key/validate_rows and owner/generation model match the named original surfaces.",
+    "fulfillment_v2_routes._inventory_evidence_queries matches exact owner, bounded location/receipt references and opening-inventory adoption witnesses without status filtering.",
+    "operational_inventory_projection.identity requires exact native catalogue membership and selected variant membership; parent/provider quantity is not a substitute.",
+    "inventory_stocktake_service COUNTS is mz2_inventory_stocktakes; current count follows only a linked original adjustment witness."
+  ],
+  "accepted_constraints": [
+    "No execution now; guard/owner/release/source validation before any later native read.",
+    "No server/startup/service import, projection rebuild, refresh, provider call, stock or financial write, alias repair or source-bug conclusion from different observation times.",
+    "Lossy receipt/item projections are header evidence only and cannot be passed to a full eligibility compiler.",
+    "Sentinels, caps, timeouts, generation drift or incomplete enumeration remain unknown."
+  ],
+  "unresolved_execution_prerequisites": [
+    "Identify an existing authorized native read handle/surface after Code handback. The source plan does not establish that such a handle currently exists; do not improvise a server import or dump environment.",
+    "The global canonical-page cap5 is conservative and may stop that branch on a large catalogue. Do not raise caps or infer absence; any independent native-item continuation needs a separately recorded bounded addendum."
+  ],
+  "code_defect_proven": false,
+  "native_DB_Code_or_provider_calls": 0,
+  "business_data_in_this_record": false,
+  "execution_or_source_repair_approval": false
+}

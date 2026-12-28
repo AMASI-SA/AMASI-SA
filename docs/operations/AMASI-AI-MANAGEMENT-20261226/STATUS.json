@@ -4206,7 +4206,15 @@
     "existing_test_files": 3,
     "actual_source_frozen": "NOT_YET",
     "native_Mongo_proof": "NOT_YET",
-    "production_or_worker_activation": false
+    "production_or_worker_activation": false,
+    "source_scope_checkpoint": "ceb009556a66ae9159888f4036410d3799391c9a",
+    "source_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r4-worker-liveness-source-20261228/AMASI-SA",
+    "source_edits_at_scope_freeze": 0,
+    "native_RED_tests_status": "IN_PROGRESS",
+    "producer_RED_checkpoint": "3e01338c2fa17fc85ac214ee2a85a2eb2a7cf86f",
+    "producer_RED_report_sha256": "08b8beec52aedd84905b4b1a13c9ee8e1d5d079af913d64893301d999545f47a",
+    "producer_RED_result": "ONE_ORIGINAL_CONTROL_PASS_ONE_EXPECTED_MISSING_PROOF_FAILURE_NO_ERRORS",
+    "producer_RED_scope": "MOCKED_ORIGINAL_PULSE_NO_NATIVE_WORKER_OR_DB_CONNECTION"
   },
   "R11_current_provider_continuity": {
     "evidence_commit": "26127db729affdf06fe68e161b3e59ae1a245b99",
@@ -4214,5 +4222,27 @@
     "evidence_sha256": "a78c8067d7b23dbdc68086b899437e1be3e99ffa3a41e80e8674555165fbd214",
     "original_seven_paths_exact_D465_B095": true,
     "next_source_work": "Account-wide commitment and monetary reporting-lag producer contract; no source edits or live account calls yet."
+  },
+  "R1_next_readonly_source_trace": {
+    "state": "QUALIFIED_PLAN_PREPARED_NATIVE_CONTEXT_UNRESOLVED_NOT_RUN",
+    "actor": "metadata_capture_ff",
+    "prior_closed_diagnostic": "068d7839d27ff08c0e6e5e54f2827f8d977a5150",
+    "scope": "Existing owner/product/variant to stocktake/batch/item witness read path; small bounded projections; no alias guessing, refresh, writes, services or live calls.",
+    "Code_or_DB_execution": "NOT_RUN",
+    "actual_product_variant_IDs_amounts_or_PII_in_Git": false,
+    "plan_commit": "a5d87bf129b64caf073a2c2a022d71a07ef57c6d",
+    "plan_sha256": "53cf6b4339007a6b8e667d74fd3ab4d4b3a53cbd9107ea09dfc9858a07d3e092",
+    "root_review": "R1-AMS11889-READ-PLAN-ROOT-REVIEW.json",
+    "DB_surface_established": false,
+    "source_repair_or_business_zero_claim": false
+  },
+  "R3_next_budget_evidence_source_work": {
+    "state": "PRODUCER_CONTRACT_MATRIX_IN_PROGRESS",
+    "actor": "r11_port_after_guard",
+    "existing_R11_seven_paths_reimplemented": false,
+    "commitments_complete": false,
+    "reporting_lag_complete": false,
+    "evidence": "NONE_UNTIL_ORIGINAL_WITNESSES_PROVEN",
+    "live_account_calls_source_changes_or_activation": false
   }
 }

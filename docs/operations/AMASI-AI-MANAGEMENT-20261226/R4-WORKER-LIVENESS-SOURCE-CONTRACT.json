@@ -47,7 +47,11 @@
     "Positive native producer-to-consumer observation with actual owner/release binding.",
     "Foreign owner/release, missing/old/future/invalid proof, replica ambiguity and mutation controls.",
     "Disabled optional hook and failed optional lookup preserve existing native heartbeat/jobs without new authority.",
-    "Existing executive, task runtime, background hook and shared source-budget regressions."
+    "Existing executive, task runtime, background hook and shared source-budget regressions.",
+    "Deny aggregation escape from the heartbeat-only collection; proof projection is nine explicit nested fields rather than the full generic document.",
+    "Post-await Task/flag/owner/release changes remove or withhold proof without affecting generic heartbeat.",
+    "A failed pulse after a successful pulse removes the original proof in actual Mongo, preserving generic fields.",
+    "Delayed writes cannot renew sample age or expiry; source read capacity/deadline/tenant errors still propagate."
   ],
   "scope_status": "One source writer shared_memory; metadata_capture_ff independent producer review. No changes to frozen A4/B095.",
   "current_B095_unchanged": true,
@@ -85,5 +89,15 @@
     "backend/mezan_mcp/ai_executive.py",
     "backend/mezan_mcp/ads_decision_sources.py"
   ],
-  "test_scope": "Three existing worker/runtime/executive test files; original native Mongo fixtures and existing regressions. No production worker activation."
+  "test_scope": "Three existing worker/runtime/executive test files; original native Mongo fixtures and existing regressions. No production worker activation.",
+  "source_scope_checkpoint": "ceb009556a66ae9159888f4036410d3799391c9a",
+  "source_worktree": "C:/Users/amasi/.codex/worktrees/mezan-amasi-r4-worker-liveness-source-20261228/AMASI-SA",
+  "source_scope_checkpoint_observation": {
+    "fresh_origin_FETCH_HEAD_tracking_D465": true,
+    "checkout_attached_to_chat": true,
+    "source_edits_at_scope_freeze": 0,
+    "native_RED_tests_status": "IN_PROGRESS",
+    "own_native_Mongo": "127.0.0.1:27509/nativeChargeRecovery",
+    "production_worker_activation": false
+  }
 }
