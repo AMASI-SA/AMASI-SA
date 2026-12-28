@@ -76,6 +76,8 @@ export const operationalApi = {
   inventoryPurchaseDraft: (id,config = {}) => data(api.get(`${base}/inventory-purchase-drafts/${encodeURIComponent(id)}`,config)),
   saveInventoryPurchaseDraft: body => data(api.post(`${base}/inventory-purchase-drafts`,body)),
   inventoryPurchaseReceivingContext: (id, config = {}) => data(api.get(`${base}/inventory-purchases/${encodeURIComponent(id)}/receiving-context`,config)),
+  previewPurchaseReturn: (id,rid,body) => data(api.post(`${base}/inventory-purchases/${encodeURIComponent(id)}/receipts/${encodeURIComponent(rid)}/returns/preview`,body)),
+  savePurchaseReturn: (id,rid,body) => data(api.post(`${base}/inventory-purchases/${encodeURIComponent(id)}/receipts/${encodeURIComponent(rid)}/returns/save`,body)),
   previewInventoryPurchaseReceipt: (id,body) => data(api.post(`${base}/inventory-purchases/${encodeURIComponent(id)}/receipts/preview`,body)),
   saveInventoryPurchaseReceipt: (id,body) => data(api.post(`${base}/inventory-purchases/${encodeURIComponent(id)}/receipts/save`,body)),
   inventoryPurchasePaymentCandidates: (supplier,config = {}) => data(api.get(`${base}/inventory-purchase-payment-candidates`,{...config,params:{...config.params,supplier_id:supplier}})),

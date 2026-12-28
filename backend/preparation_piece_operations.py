@@ -1963,6 +1963,9 @@ async def _receive_preparation_piece_impl(
             "progress": progress,
         }
 
+    if piece.get("supplier_receiving_history"):
+        from supplier_custody_evidence import require_handoff
+        await require_handoff(db, user_id, piece)
     blocker = preparation_receipt_blocker(piece)
     if blocker:
         detail: dict[str, Any] = {"code": blocker}
@@ -4292,6 +4295,9 @@ async def _mark_assembly_piece_ready_in_transaction(
             "piece": _assembly_piece_public(piece),
             "progress": progress,
         }
+    if piece.get("supplier_receiving_history"):
+        from supplier_custody_evidence import require_handoff
+        await require_handoff(db, user_id, piece)
     blocker = assembly_piece_blocker(piece)
     optional_receipt = (preparation_optional
                         and assembly_direct_preparation_receipt_eligible(piece))
