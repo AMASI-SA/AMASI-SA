@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "fetch",
+      "--no-tags",
+      "origin",
+      "+refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "rev-parse",
+      "FETCH_HEAD"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "rev-parse",
+      "refs/remotes/origin/hotfix/prod-snap-meta-final"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "refs/heads/hotfix/prod-snap-meta-final"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fed778b1dc7aca7dfea8139bbddefb73b5a70dedb042feadfc5c22618bdf1659"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-remote",
+      "--exit-code",
+      "origin",
+      "refs/heads/codex/amasi-r2-r3-release-20261228"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "bca026737b1c0dd333408c0f3cd5ed11bc4afb6cf873331094445c0c5f710d54"
+  }
+]

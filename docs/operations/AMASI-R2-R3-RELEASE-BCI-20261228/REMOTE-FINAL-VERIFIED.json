@@ -1,0 +1,399 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "ZIP_members": 918,
+  "all_manifest_rows_and_CRC": true,
+  "all_remote_parts_and_metadata_byte_exact": true,
+  "manifest_rows": 917,
+  "method": "Existing successful original immutable GitHub Contents raw readbacks, individually receipt/hash-bound; no repeated GET, source/CI/native/build/guard/lease or archive rewrite",
+  "nested_ZIP_CRC_checks": [
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18023554032/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18023703700/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 4,
+      "path": "payloads/20261228T055540406376Z/artifacts/18023829315/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18023913162/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18023913650/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18024342539/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18024414949/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 6,
+      "path": "payloads/20261228T055540406376Z/artifacts/18024599971/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 2,
+      "path": "payloads/20261228T055540406376Z/artifacts/18024921584/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 16,
+      "path": "payloads/20261228T055540406376Z/artifacts/18024982010/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 12,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025096230/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 2,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025136044/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 12,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025236504/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025256888/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 4,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025475677/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025505865/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 2,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025740348/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 4,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025755097/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 1,
+      "path": "payloads/20261228T055540406376Z/artifacts/18025795219/artifact.zip"
+    },
+    {
+      "CRC": true,
+      "members": 7,
+      "path": "payloads/20261228T055540406376Z/run-52232491435-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 43,
+      "path": "payloads/20261228T055540406376Z/run-52232491454-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 34,
+      "path": "payloads/20261228T055540406376Z/run-52232491460-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 16,
+      "path": "payloads/20261228T055540406376Z/run-52232491470-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 96,
+      "path": "payloads/20261228T055540406376Z/run-52232491479-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 22,
+      "path": "payloads/20261228T055540406376Z/run-52232491481-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 7,
+      "path": "payloads/20261228T055540406376Z/run-52232491485-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 22,
+      "path": "payloads/20261228T055540406376Z/run-52232491487-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 35,
+      "path": "payloads/20261228T055540406376Z/run-52232491520-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 15,
+      "path": "payloads/20261228T055540406376Z/run-52232491525-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 61,
+      "path": "payloads/20261228T055540406376Z/run-52232491540-attempt-1/original-logs.zip"
+    },
+    {
+      "CRC": true,
+      "members": 12,
+      "path": "payloads/20261228T055540406376Z/run-52232491630-attempt-1/original-logs.zip"
+    }
+  ],
+  "parts": 18,
+  "prefix": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/",
+  "reassembled_bytes": 35888427,
+  "reassembled_local_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\REMOTE-REASSEMBLED-FINAL.zip",
+  "reassembled_sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b",
+  "remote_branch": "codex/amasi-r2-r3-release-ci-evidence-20261228",
+  "remote_commit": "49a03705c4a2352bce216c60f8840f6404003fe1",
+  "remote_files": [
+    {
+      "bytes": 19361,
+      "exact": true,
+      "git_blob": "21268e5121e75e67293831fa6f8307b1765152cd",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-REPORT.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-0.raw",
+      "sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94"
+    },
+    {
+      "bytes": 2201,
+      "exact": true,
+      "git_blob": "b2c43a3f1a64d9703631820fadbb80921f656d9a",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-RISK.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-1.raw",
+      "sha256": "c8d8208795e8107ce4bf0beef8817380c86b7d0c884aac5155012839d9e8f930"
+    },
+    {
+      "bytes": 479,
+      "exact": true,
+      "git_blob": "7cbbf711705241cca8a8cb3be483e92b0fc61bab",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-COUNTS.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-2.raw",
+      "sha256": "971db85c1f01551c2c550afe77ebba4d8f22cdb265d562e07492481571c9a46e"
+    },
+    {
+      "bytes": 439,
+      "exact": true,
+      "git_blob": "799f8caf97553fffa34b97ea805486f0242ff421",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-FREEZE.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-3.raw",
+      "sha256": "2b38753a90244066af2e44e976b51b582d478516406b378965b0de6c4b021bcb"
+    },
+    {
+      "bytes": 204762,
+      "exact": true,
+      "git_blob": "0d68ca8747921e4ad0b5555b2a0603a0ee29431f",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-MANIFEST.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-4.raw",
+      "sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da"
+    },
+    {
+      "bytes": 766,
+      "exact": true,
+      "git_blob": "411a08af5aa39ea2b0cdc5348e941c7ce75a3797",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-PINS.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-5.raw",
+      "sha256": "21bcd0e2b0afe3acb6814c93b3f0457cac77a75cdd4cd51f0e61dff7ae8bcbc1"
+    },
+    {
+      "bytes": 3061,
+      "exact": true,
+      "git_blob": "3dc931eb2b7831426e15f43d7900bb60f23ee70c",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FINAL-SNAPSHOT-STATUS.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-6.raw",
+      "sha256": "0cb7b34289f9306577a246537c597c527254aa6b5e31b99160743a0fba80ccb9"
+    },
+    {
+      "bytes": 1141,
+      "exact": true,
+      "git_blob": "c718d728b3dfae9b11b406e1bd5762e172376944",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/FREEZE-STATUS-CLASSIFICATION.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-7.raw",
+      "sha256": "10790e856f935f061fdfa62d662c9c500baaa6ca8a51a9ae118c5bb5f9b469f1"
+    },
+    {
+      "bytes": 4336,
+      "exact": true,
+      "git_blob": "8d6b0ca15bd5843c16bc8d6fadb000f1e96ec077",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/INDEX.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-8.raw",
+      "sha256": "e454704ce95add7389e1ca533eb5c1b0193b645ad8eb7ae9537fc4dcbe71d3a9"
+    },
+    {
+      "bytes": 3745,
+      "exact": true,
+      "git_blob": "8379cdc9683ffc3cd3960b2881ad96e0ad61195b",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/STATUS.json",
+      "retained_remote_response": "transport/FINAL-BCI/readback-9.raw",
+      "sha256": "109700a6d270813706245243a6b391918b8c57d429c365c772bb3d33a382ccb3"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "ea827d05fa776ca19a7e16c53ba5614e9eae8154",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0001.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-10.raw",
+      "sha256": "96cd2d79e8e1033dfb08036ae791ddd0eff20aaf14293f6d330790707d55e4ca"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "2b30ee835c6f0cfe6412064b39b8577d21ef8fd0",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0002.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-11.raw",
+      "sha256": "1000316058b173ad96340dec546ccdb3eedf4ef34b5af97506191204004e368e"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "77cb67ca120b1324be5aa7ca41ea48821cffc042",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0003.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-12.raw",
+      "sha256": "996df1bff4b4b2ab5f461d6963ed964fba3717ad42c9a923e23b249b9b9df747"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "a79e245057e0593394b9ffd51bf0200a5e8b5b8c",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0004.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-13.raw",
+      "sha256": "dfad7ba7c14ee2fa4a5aa704e95f2fab688c4e70b6dc9a5ab9236a3220c851c0"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "6d5ae447a5c8679242d1dafe78554bfecc739d86",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0005.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-14.raw",
+      "sha256": "52d98814ca77c138ef80a5d0e30c9e26d16c4ab8ba958bf412feaf48cfb94ce8"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "b127d9e607f33b3d77a09cd4bc3afd6df14f4662",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0006.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-15.raw",
+      "sha256": "0c55b167519e63af7fcd423e1af61495950930e1e599c20866f9658aff5ef5ad"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "ee94c9ed68ccfedcc79c49207e50e23f3c0b5665",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0007.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-16.raw",
+      "sha256": "dd796d2fcb1234c0fa8c811d0340afc13f880b6cc2664d8fac6d7234da94f0fa"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "ac3f4061295292c7917bf0e006122114a71c5009",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0008.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-17.raw",
+      "sha256": "03e5562582e635526539b403113603f97ccaabaab17ee591cf761811969d9db6"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "9ac5c609280946fe58dd63ed7ec7ecdb86bfdb71",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0009.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-18.raw",
+      "sha256": "63695f1256a4bfdd438a1061d4eacf5c377635da2f554d9ffc65dcf2c48ddeb1"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "77995faad4f9155351798e9aa17a2363905b2bf6",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0010.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-19.raw",
+      "sha256": "e67477040972e5d26ec92f4ca831cc6040a4edbf1bc5b6e359e07bf882bf6ff5"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "35b549ae3d9350a33d1b456a314effc438fc708c",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0011.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-20.raw",
+      "sha256": "9fe96b96584acdb4c048f892dd02f2758081e71e8d44a7d1b7f218729d2310dc"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "146b4aecc0677ab2f76d76c71356aac05cf9e33b",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0012.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-21.raw",
+      "sha256": "84a92d12bac9129ca27dc3750bfc7c533cfa82a074ce950ca53ca3dc0b28bd50"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "f0002b0597d51e8354e816ce3c7100fc345e1b54",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0013.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-22.raw",
+      "sha256": "7d64f12225e0e7f04e2112863943384be3e7134f69e2a428eb2c20d72b8a8bfe"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "a66154dbbcfe485821b90ef7f56bf18146f8fab6",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0014.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-23.raw",
+      "sha256": "0922f505a1c99f35c7495c8ceac14438ba745c61c073a6ae82b67cfe4070416c"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "9032c40718c4c74bd3942f7ad26895a8a13fd8a5",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0015.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-24.raw",
+      "sha256": "3fb3f44e9880987423926d8ecd60df5cdb82796b67395d56640e3cdb5dc63ec1"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "394a04c433b02005b6f310978fe747897d00f130",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0016.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-25.raw",
+      "sha256": "a7dfbddb2a4c81fdbdabd1c5da04837101e6eca6992754a7e9430744340c1203"
+    },
+    {
+      "bytes": 2097152,
+      "exact": true,
+      "git_blob": "7e697b89054779989ee2eb95467c5964334d5f0b",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0017.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-26.raw",
+      "sha256": "109ca296261a40f23c6566abd203d37f3c49e4ff74efe944dc1d5344ffd3ff11"
+    },
+    {
+      "bytes": 236843,
+      "exact": true,
+      "git_blob": "a46ceb4f2dfdd0df361e87ec1a54e6196ed570d1",
+      "path": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/part-0018.bin",
+      "retained_remote_response": "transport/FINAL-BCI/readback-27.raw",
+      "sha256": "9f5faaf0a02a91110f1b728c76ae3e8734c54499a48800f677e785d0deed75a2"
+    }
+  ],
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+}

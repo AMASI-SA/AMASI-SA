@@ -1,5 +1,5 @@
 {
-  "CI_and_Host": "Pending original API/log/artifact/checkout/package/runtimeHTTP proof",
+  "CI_and_Host": "Original exact-head attempt1 terminal cohort, raw payloads, checkout/package evidence and all18 remote parts independently reassembled and verified",
   "Git_binding": {
     "B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "actual_trees": {
@@ -24,7 +24,9 @@
     "sourceA4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
     "sourceJ": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
   },
+  "R11_source_continuity": "R11-PROVIDER-CONTINUITY-01.json",
   "actual_deployment_git_sha": null,
+  "archive_STATUS_qualification": "The raw ZIP retains the original earlier STATUS snapshot; FINAL-SNAPSHOT-STATUS.json and FREEZE-STATUS-CLASSIFICATION.json pin and disclose it. This external final STATUS advances continuity without rewriting the frozen raw archive.",
   "counts": {
     "XML_outcomes": {
       "passed": 20390
@@ -69,9 +71,12 @@
   ],
   "first_snapshot": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T054203003134Z",
   "freeze": "FINAL-FREEZE.json",
-  "next_safe_action": "Root may review this exact original BCI/Host packet and independent findings. Recheck canonical production and original guard/main before root-only native rehearsal; no merge or publication permission implied.",
+  "independent_Host_review": "bec8659a83057cfd533e230170112fc5a323aa3d",
+  "independent_global_review": "b573da3a02a7e3e5271f3b12b90f052dd914ca3a",
+  "next_safe_action": "Root-only native rehearsal after access returns and fresh original guard/main/canonical checks. Frozen B/source remain unchanged. Merge/publication approval and actual verify/live acceptance are separate.",
+  "observed_utc": "2026-12-28T06:16:13.919990+00:00",
   "original_Runtime_HTTP_retention": "Source/step success/runtime log, no raw response/header traces",
-  "phase": "FINAL_CURRENT_BCI_HOST_QUALIFIED_PASS_SEALED_REMOTE_PENDING",
+  "phase": "COMPLETE_ORIGINAL_BCI_HOST_CUSTODY_REMOTE_VERIFIED_QUALIFIED_PASS",
   "pin": {
     "B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "PR": 2614,
@@ -83,12 +88,15 @@
     "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
   },
   "production_changed": false,
+  "production_metadata_at_handoff": "FINAL-HANDOFF-PINS.json",
   "publisher_template": {
     "current_sha256": "c842da721b081bb4497de1bb5f7f5f1022a3cd673348ccb51d3458e5d117f0f5",
     "path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_COMBINED_SOURCE_20261228\\r11_port_after_guard\\publish_docs.py",
     "sha256": "fe07ec129bb4a7a4aa470edc24c9bc9ee9a67320d1e6fbdf7f1b48d05dfd4ab2"
   },
   "release_original_run_id": 52232491479,
+  "remote_final_commit": "49a03705c4a2352bce216c60f8840f6404003fe1",
+  "remote_final_custody": "REMOTE-FINAL-VERIFIED.json",
   "report": "FINAL-REPORT.json",
   "risk": "FINAL-RISK.json",
   "source_layers": "Source1406 native237/CI1538/candidate input are separate frozen proof, not BCI"

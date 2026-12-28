@@ -1,0 +1,17 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_branch": "codex/amasi-r2-r3-release-20261228",
+  "B_frozen_unchanged": true,
+  "B_remote": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "all_production_observations_equal": true,
+  "canonical_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "expected_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "must_refresh_original_main_guard_and_canonical_before_native_or_publication": true,
+  "observed_utc": "2026-12-28T06:16:13.914895+00:00",
+  "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "production_matches_source_J": true,
+  "raw_commands": "FINAL-METADATA-01/COMMANDS.json",
+  "scope": "Own private bare Git remote-tracking metadata only; no checkout or main/Code/app/guard/lease/production mutation",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+}

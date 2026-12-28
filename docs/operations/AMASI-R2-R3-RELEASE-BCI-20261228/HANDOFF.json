@@ -1,0 +1,102 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "CI_rerun_dispatch_cancel": false,
+  "Draft_PR": 2614,
+  "Host_records": "HOST-RECORDS-01/MANIFEST.json",
+  "Host_records_remote_commit": "7be48888dedf649e3588ab6efe6c3b703ced72cb",
+  "INDEX_sha256": "e454704ce95add7389e1ca533eb5c1b0193b645ad8eb7ae9537fc4dcbe71d3a9",
+  "R11_continuity": {
+    "path": "R11-PROVIDER-CONTINUITY-01.json",
+    "sha256": "a78c8067d7b23dbdc68086b899437e1be3e99ffa3a41e80e8674555165fbd214"
+  },
+  "XML_outcomes_observations_not_unique_tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 20390,
+    "skips": 0
+  },
+  "actual_checkout_counts": {
+    "literal_B": 16,
+    "original_merge_tree_B": 10,
+    "skipped_no_log": 6
+  },
+  "all_original_attempt1": true,
+  "archive": {
+    "all_size_hash_CRC_exact": true,
+    "bytes": 35888427,
+    "file": "B095-CI-01.zip",
+    "manifest_rows": 917,
+    "manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+    "members": 918,
+    "no_source_CI_or_archive_rewrite": true,
+    "report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+    "sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b"
+  },
+  "check_counts": {
+    "skipped": 6,
+    "success": 27
+  },
+  "early_Host_remote_commit": "563d986ea17f7f7d9c65104adc4333f4f8a8165b",
+  "expected_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "fresh_B_AMASI_cohorts": "237 expected native IDs and75 new IDs proven as subsets of current B XML, not source CI reuse",
+  "full_packet_remote_commit": "49a03705c4a2352bce216c60f8840f6404003fe1",
+  "independent_Host_review": "bec8659a83057cfd533e230170112fc5a323aa3d",
+  "independent_global_review": "b573da3a02a7e3e5271f3b12b90f052dd914ca3a",
+  "job_counts": {
+    "skipped": 6,
+    "success": 26
+  },
+  "main_app_guard_lease_provider_business_actions": false,
+  "manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+  "merge_or_publication_approval": false,
+  "original_merge": "adc24aa0e670c307d0116c1febad32b949de9c02",
+  "production_metadata": {
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "B_branch": "codex/amasi-r2-r3-release-20261228",
+    "B_frozen_unchanged": true,
+    "B_remote": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "all_production_observations_equal": true,
+    "canonical_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "expected_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "must_refresh_original_main_guard_and_canonical_before_native_or_publication": true,
+    "observed_utc": "2026-12-28T06:16:13.914895+00:00",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "production_matches_source_J": true,
+    "raw_commands": "FINAL-METADATA-01/COMMANDS.json",
+    "scope": "Own private bare Git remote-tracking metadata only; no checkout or main/Code/app/guard/lease/production mutation",
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+  },
+  "raw_counts": {
+    "JUnit_XML": 13,
+    "artifact_ZIPs": 19,
+    "joblogs": 26,
+    "run_ZIPs": 12
+  },
+  "recorded_utc": "2026-12-28T06:16:13.920270+00:00",
+  "remote_INDEX": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/RAW-PARTS/INDEX.json",
+  "remote_branch": "codex/amasi-r2-r3-release-ci-evidence-20261228",
+  "remote_custody_receipt": "REMOTE-FINAL-VERIFIED.json",
+  "remote_parts": 18,
+  "remote_prefix": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/",
+  "report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+  "required_four": "all success",
+  "retained_qualifications": [
+    "Quiet104 and29 skipped executions stay separate; Security88 passed plus1 deselected;163 native preflight whole-module only, no per-node proof.",
+    "CodeQL deprecation annotations prevent claiming globally zero annotations; no material CI failure was hidden or rerun.",
+    "Synthetic cold1369.3766ms is not production latency.",
+    "Host HTTP proof is original assertion-step success/runtime logs, without raw HTTP responses/headers/retry counts.",
+    "396 regular Host records include395 generated files plus tracked release intent;402 total tar entries. No isolated complete package-directory dump.",
+    "Archive917 hashes apply to archived members, including its earlier STATUS. Snapshot qualification is retained without archive rewriting.",
+    "No actual Emergent native execution, deploymentB acceptance, authority activation, complete producer, combinedSAR15000 nativehardcap or always-on proof."
+  ],
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_or_frozen_B_changed_by_collector": false,
+  "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "verdict": "QUALIFIED_PASS_ORIGINAL_CURRENT_BCI_HOST_CUSTODY_ONLY",
+  "workflow_counts": {
+    "skipped_Creator": 1,
+    "success": 12
+  }
+}
