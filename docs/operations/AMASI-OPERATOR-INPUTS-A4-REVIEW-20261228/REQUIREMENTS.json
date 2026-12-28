@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "requirement": "Preserve original first review",
+      "status": "PASS_CFA1_REJECTION_UNCHANGED"
+    },
+    {
+      "requirement": "Preserve timeout/spawn/nonzero evidence before refusal",
+      "status": "PASS_OI01_CLOSED_IN_238382"
+    },
+    {
+      "requirement": "Bind both completion streams before parse",
+      "status": "PASS_OI02_CLOSED_IN_238382"
+    },
+    {
+      "requirement": "No helper/environment/argv/native-gate scope expansion",
+      "status": "PASS_AST_AND_HASH_BOUND"
+    },
+    {
+      "requirement": "Genuine native runtime/publication acceptance",
+      "status": "NOT_RUN_NOT_CLAIMED"
+    }
+  ]
+}

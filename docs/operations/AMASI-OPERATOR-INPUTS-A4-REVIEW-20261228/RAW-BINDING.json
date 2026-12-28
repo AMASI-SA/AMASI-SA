@@ -1,0 +1,12 @@
+{
+  "path": "RAW-REVIEW-01.zip",
+  "bytes": 58386,
+  "sha256": "46e2c791c6b01b3e09376dab319f2e6693ece32f16f0e6711664f50c1cefbeba",
+  "members": 38,
+  "member_hashes_verified": 37,
+  "CRC_passed": true,
+  "original_CFA1_report_and_manifest_unchanged": true,
+  "actual_operator_helper_native_execution": false,
+  "synthetic_extracted_stream_probe_cases": 3,
+  "no_business_data": true
+}

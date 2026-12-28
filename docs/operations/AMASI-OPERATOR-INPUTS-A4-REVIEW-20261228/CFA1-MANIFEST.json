@@ -1,0 +1,81 @@
+{
+  "reviewed_commit": "cfa1b0b165fd7e4f3ddbe9d5337c6f2e93b1279e",
+  "scope": "Static source and byte evidence only; none of operator inputs executed",
+  "files": [
+    {
+      "path": "original/BOOTSTRAP.py",
+      "bytes": 7800,
+      "sha256": "4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6"
+    },
+    {
+      "path": "original/CAPTURE.py",
+      "bytes": 4792,
+      "sha256": "a57ab98d363f290c5f9ecce8ed73a32cf2049fde11f9432721f37a192845470b"
+    },
+    {
+      "path": "original/PLAN.json",
+      "bytes": 1349,
+      "sha256": "4b2b4d595e0937868f1e8cc13ff03eaa5d6c0a5782d44f7df4d2cab6a1cb887f"
+    },
+    {
+      "path": "original/INPUT-MANIFEST.json",
+      "bytes": 665,
+      "sha256": "485f7554b0c171c24cc8d2ee668166447cffa9069019e2aeb09e8553b514aa9c"
+    },
+    {
+      "path": "helper/linux_rehearsal.py",
+      "bytes": 24271,
+      "sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457"
+    },
+    {
+      "path": "helper/proof_check.py",
+      "bytes": 4331,
+      "sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429"
+    },
+    {
+      "path": "helper/RUNTIME-FILES-MANIFEST.json",
+      "bytes": 766,
+      "sha256": "9d13877a713bd75d7c4925246bcd056b2e4ed0fa4350ebceb6ea2083cca07a03"
+    },
+    {
+      "path": "helper/REVIEWED-ENTRYPOINTS.json",
+      "bytes": 5345,
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    },
+    {
+      "path": "prior/launch_isolated_native_fca5.py",
+      "bytes": 3234,
+      "sha256": "87fdb7cb56a2ff4bdd721c27daf4280211035cdcba464935c05ed2c000afb7aa"
+    },
+    {
+      "path": "prior/native_preflight_and_launch_fca5.py",
+      "bytes": 2980,
+      "sha256": "6e6d308a634eacee1ecc9e51dd8db889a9ace70df8ab95f5e6f61c1bc72ad58b"
+    },
+    {
+      "path": "MONITOR-EXTRACTED.py",
+      "bytes": 724,
+      "sha256": "c263ca0bf0aadd57843da072192eed864b71a597d09cc3f62f9a77e60f0fca76"
+    },
+    {
+      "path": "STATIC-REVIEW-RESULT.json",
+      "bytes": 1464,
+      "sha256": "896ba512a5bbee681e117ad2967728af97943bffdf9ff0daf54978ac8b370820"
+    },
+    {
+      "path": "SOURCE-ENTRYPOINT-PROOF.json",
+      "bytes": 16372,
+      "sha256": "771d9339658e3e34b18858372a90f16e045fab66ea66a32a5d29b746bf34aee9"
+    },
+    {
+      "path": "WRAPPER-DELTA.diff",
+      "bytes": 7041,
+      "sha256": "88cd1d46e4e187d612b54324931ab63555c71d0dd843193764016bfbb5c1398f"
+    },
+    {
+      "path": "CFA1-REPORT.json",
+      "bytes": 4121,
+      "sha256": "8034e72ae4cf519169443fa7ebcd65d45a1877e47c5b77c76b312b511cc829a8"
+    }
+  ]
+}

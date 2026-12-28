@@ -1,0 +1,65 @@
+{
+  "task": "STATIC_OPERATOR_INPUT_REVIEW_CFA1",
+  "reviewed_commit": "cfa1b0b165fd7e4f3ddbe9d5337c6f2e93b1279e",
+  "verdict": "CHANGES_REQUIRED_OPERATOR_CUSTODY_ONLY_NOT_RUN",
+  "findings": [
+    {
+      "id": "OI-01",
+      "priority": "P2",
+      "file": "BOOTSTRAP.py",
+      "function": "preflight_run",
+      "issue": "subprocess.run(timeout=45,capture_output=True) completes before command receipt/raw streams are written. TimeoutExpired or process-spawn failure bypasses that recording; outer refusal stores only error summary. Partial original stdout/stderr and full attempted-command timing/argv are not retained in PREFLIGHT-COMMANDS.",
+      "required_delta": "Record attempted argv/start/deadline before invocation and retain original timeout/spawn-failure streams/metadata before refusing. Keep exit fail-closed; do not retry or clear the owned attempt."
+    },
+    {
+      "id": "OI-02",
+      "priority": "P2",
+      "file": "CAPTURE.py",
+      "issue": "Completion exit/argv are checked but native.stdout/native.stderr are never compared against monitor-recorded bytes/SHA256 in COMPLETION.json before parsing or capture. Archive hashes bind current capture-time bytes only, not the monitor receipt.",
+      "required_delta": "Validate both original native stream files against their recorded completion sizes/hashes before stdout parsing and success capture. Any mismatch must refuse without rewriting originals."
+    }
+  ],
+  "passed": {
+    "original_input_manifest_members": 3,
+    "generic_helper_files_exact": 4,
+    "generic_helper_changed": false,
+    "nested_monitor_AST_equal_prior_fca5": true,
+    "entrypoint_paths_each": 14,
+    "immutable_Git_entrypoint_comparisons_D_A_B": 42,
+    "preflight_guard_entrypoints_equal_helper": 3,
+    "explicit_A_J_B_RG_candidate_argv": true,
+    "host_node_gate": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "host_yarn_gate": "1.22.22",
+    "clone_install_original_allowlist_keys": 19,
+    "main_environment_preserved": true,
+    "optional_Git_Python_keys_not_forwarded_to_clone_install": true,
+    "no_environment_clearing": true,
+    "no_abort_prepare_publish_or_Main_source_updates_in_wrapper": true,
+    "no_duplicate_prefix_retry": true,
+    "only_owned_tmp_paths_written": true,
+    "capture_relative_path_fences_member_hashes_zip_CRC_no_overwrite": true
+  },
+  "contract_qualifications": [
+    "All runtime gates are future checks. No original status/HEAD/clean/ls-remote result, native shell, build, package, CloudBuild or publication was observed by this review.",
+    "Main tracked source and untracked files are not updated/deleted by these wrappers. Original guard status may write its disclosed operation-lock metadata; bitwise Git metadata immutability is not claimed.",
+    "Generic runner independently rechecks original Main status/HEAD/clean/reviewed entrypoints before clone and during owned work; all underlying guard/build/loader helpers remain unchanged.",
+    "The success-only capture is not a failure archive or deployment acceptance. On first native/preflight failure, retain the owned prefix/raw files and checkpoint the original error; no automatic rerun.",
+    "Prior fca5 wrapper preflight included prior inventory-owner receipt checks; new preflight instead gates current D465 source/entrypoints/guard/fresh-origin and references completed prior verification custody in capture. It does not repeat historical verify or create authority.",
+    "The planned record count is an expectation for later comparison with current original Host packages, not an observed native result."
+  ],
+  "scope": {
+    "originals_imported_or_executed": false,
+    "AST_only": true,
+    "reviewer_local_Git_reads": true,
+    "actual_native_actions": 0,
+    "Code_or_CUA": false,
+    "lease_or_flags_or_business_writes": false,
+    "source_A_B_edits": false,
+    "original_files_modified": false
+  },
+  "static_result_sha256": "896ba512a5bbee681e117ad2967728af97943bffdf9ff0daf54978ac8b370820",
+  "next": "Root acknowledged both findings and will issue immutable successor inputs. Re-review successor delta only; keep cfa1 findings unchanged."
+}

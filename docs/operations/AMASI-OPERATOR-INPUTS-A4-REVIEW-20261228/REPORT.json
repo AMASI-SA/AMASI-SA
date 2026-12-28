@@ -1,0 +1,68 @@
+{
+  "task": "INDEPENDENT_OPERATOR_INPUT_REVIEW_A4_B095",
+  "prior_input_commit": "cfa1b0b165fd7e4f3ddbe9d5337c6f2e93b1279e",
+  "successor_input_commit": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "verdict": "QUALIFIED_OPERATOR_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+  "prior_verdict_preserved": "CHANGES_REQUIRED_OPERATOR_CUSTODY_ONLY_NOT_RUN",
+  "findings": [
+    {
+      "id": "OI-01",
+      "prior": "OPEN_IN_CFA1",
+      "successor": "CLOSED",
+      "reason": "Original operator bytes and empty ledger are saved before preflight. Captured timeout/spawn/nonzero cases retain attempted argv, timestamps, elapsed duration, failure type and exact available stdout/stderr bytes/lengths/hashes before refusing. Exception identity is re-raised; nonzero stays rejected.",
+      "evidence": "Author extracted preflight fixtures cover success/nonzero/timeout/spawn, including non-UTF8 and NUL bytes. The operator module and actual subprocess are not executed by those fixtures."
+    },
+    {
+      "id": "OI-02",
+      "prior": "OPEN_IN_CFA1",
+      "successor": "CLOSED",
+      "reason": "Both stream files must be regular nonsymlink files whose bytes/size/SHA256 match COMPLETION before stdout parsing. Tampering is refused.",
+      "evidence": "Author tests exercise matching and changed streams; independent extracted-block probes additionally reject same-length stdout and stderr corruption with a positive control."
+    }
+  ],
+  "scope_verified": {
+    "input_manifest_members_successor": 5,
+    "unchanged_generic_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "unchanged_generic_helper_files": 4,
+    "unchanged_main_guard_entrypoints": 3,
+    "immutable_source_base_B_entrypoint_matches_reused": 42,
+    "unchanged_entrypoint_paths_each": 14,
+    "unchanged_exact_A_J_B_RG_candidate_argv": true,
+    "unchanged_monitor_AST_and_bytes": true,
+    "unchanged_main_environment_and_clone_install_allowlist": true,
+    "unchanged_capture_path_fences_CRC_and_no_overwrite": true,
+    "remaining_operator_AST_equal_after_scoped_delta": true,
+    "remaining_capture_AST_equal_after_scoped_delta": true
+  },
+  "verification": {
+    "author_fixtures_reviewed": 7,
+    "author_fixtures_independently_rerun": false,
+    "independent_extracted_validation_cases": 3,
+    "independent_cases_passed": 3,
+    "independent_real_subprocess_attempts": 0,
+    "independent_network_attempts": 0,
+    "independent_dotenv_attempts": 0,
+    "operator_module_executed": false,
+    "generic_helper_module_executed": false,
+    "Code_CUA_app_lease_flags_or_business_actions": false,
+    "review_delta_exit": 0,
+    "tool_chunk": "9558d6"
+  },
+  "fixture_meaning_and_limits": [
+    "Four author preflight cases compile only the extracted preflight_run function with a fake subprocess namespace. They prove custody and refusal/return behavior for supplied fake results and exceptions, not actual process timeouts or production guard behavior.",
+    "Three author stream cases execute only the extracted validation block. Their negative cases change both size and hash. The independent three-case supplement holds lengths fixed and tests the hash rejection path using synthetic files.",
+    "All input entrypoint/argv/monitor/host/environment contracts outside the named custody changes were compared by AST and original helper hashes. The frozen 42 D/A/B Git comparisons from the prior review remain applicable because those pins and helper bytes are unchanged.",
+    "Source/guard/loader/build/proof helpers are unchanged. Main source and untracked files are not modified by the wrappers; the original status operation-lock metadata qualification remains.",
+    "The source plan is PREPARED/NOT_RUN; no current Main status, fresh production ref, native Node/build result, CloudBuild or package equivalence was observed by this review. Those remain genuine future native gates.",
+    "A successful native rehearsal or capture would not authorize deployment. Success capture is not a first-failure archive; raw owned prefixes and first errors must be retained without automatic retry.",
+    "Abrupt host/process death while output is in memory is outside these caught-exception fixtures and is not claimed as crash durability."
+  ],
+  "original_first_review": {
+    "report_sha256": "8034e72ae4cf519169443fa7ebcd65d45a1877e47c5b77c76b312b511cc829a8",
+    "manifest_sha256": "1b42496faf7ebb7e1c8214b9c88ec0eff56f27b71d19f4030236f23b654574cb",
+    "not_rewritten": true
+  },
+  "retained_reviewer_correction": "Fixture report basename was VERIFY-STATIC-FIXTURES-REPORT.json, not REPORT.json in the author control root. The failed path lookup was classified; original inputs and all tests were untouched.",
+  "production_changed": false,
+  "publication_approval_granted": false
+}

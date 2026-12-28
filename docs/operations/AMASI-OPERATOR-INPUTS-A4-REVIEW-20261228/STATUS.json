@@ -1,0 +1,10 @@
+{
+  "reviewed_input_commit": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "verdict": "QUALIFIED_OPERATOR_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+  "open_findings": 0,
+  "prior_CFA1_findings_retained": true,
+  "operator_and_helper_native_run_by_reviewer": false,
+  "actual_release_or_publication_accepted": false,
+  "source_or_intent_modified": false,
+  "next": "Root alone may consider these prepared operator inputs after manual Code handback and fresh original runtime gates. No deployment approval is inferred."
+}

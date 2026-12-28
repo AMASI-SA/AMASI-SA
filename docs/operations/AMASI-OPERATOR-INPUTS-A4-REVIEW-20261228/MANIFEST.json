@@ -1,0 +1,44 @@
+{
+  "scope": "Independent operator-input-only review; no native/deployment acceptance",
+  "prior_input_commit": "cfa1b0b165fd7e4f3ddbe9d5337c6f2e93b1279e",
+  "successor_input_commit": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "files": [
+    {
+      "path": "CFA1-REPORT.json",
+      "bytes": 4121,
+      "sha256": "8034e72ae4cf519169443fa7ebcd65d45a1877e47c5b77c76b312b511cc829a8"
+    },
+    {
+      "path": "CFA1-MANIFEST.json",
+      "bytes": 2576,
+      "sha256": "1b42496faf7ebb7e1c8214b9c88ec0eff56f27b71d19f4030236f23b654574cb"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4778,
+      "sha256": "173deb6707b778eb27d9d59428192fee2cd7a67731ff74dad9f92f33c2490dbe"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 651,
+      "sha256": "26a15a63bb8917501826358f3618f90246ff641cb62a441abab8a226a61dd9b8"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 528,
+      "sha256": "3d91f14ae9ecb9480b249411bc834d3db8976175db507146360318b344d9f410"
+    },
+    {
+      "path": "RAW-REVIEW-01.zip",
+      "bytes": 58386,
+      "sha256": "46e2c791c6b01b3e09376dab319f2e6693ece32f16f0e6711664f50c1cefbeba"
+    },
+    {
+      "path": "RAW-BINDING.json",
+      "bytes": 385,
+      "sha256": "77c79b83ac45a8a4a1f963279ef3993b893359675fd08464777e0a55bab3eb87"
+    }
+  ],
+  "source_or_intent_mutation": false,
+  "original_operator_or_helper_run": false
+}
