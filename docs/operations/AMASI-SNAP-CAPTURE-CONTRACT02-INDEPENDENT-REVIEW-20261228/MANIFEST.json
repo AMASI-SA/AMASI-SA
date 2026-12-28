@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "contract_commit": "ab89112388bc511cdb025861355d2850a2925f60",
+  "files": [
+    {
+      "path": "CONTRACT-02-BYTE-PROOF.json",
+      "bytes": 441,
+      "sha256": "a6775fd62f39267d1387f7446edd731acfe55e7d9fd262170a1d95bc860c11c3"
+    },
+    {
+      "path": "CUSTODY-01.json",
+      "bytes": 6379,
+      "sha256": "e54e33686dc3b2d51a3aec48d5679e0ed0685ff8d04ea31cca812231cbc4ff2d"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 3461,
+      "sha256": "28c96dd9586b094a1ca822aa276ce7f0ad72674dfaa378928e70e9d162677f6f"
+    },
+    {
+      "path": "REMOTE-ORIGINAL-CUSTODY.json",
+      "bytes": 1527,
+      "sha256": "290af009156eaa0ad369e7db560a30b63df57d7739ca75e32156a672fbe3a5d3"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 5776,
+      "sha256": "576fd1c8178f887e951a69699a0e063cfc0b166a086d544e04ee932367ee7669"
+    },
+    {
+      "path": "SNAP-CONTRACT-REVIEW-RAW-01.zip",
+      "bytes": 48762,
+      "sha256": "3951afa1778b930a8ff3d7e9efe84bf1f9cd4ab20e820fe402a83e5f1ce994f4"
+    },
+    {
+      "path": "XML-SOURCE-REGISTRATION-PROOF.json",
+      "bytes": 5779,
+      "sha256": "51e4f4d15c9829ea48deb087e3edec039e001f501ec33d73f292afb5b040af85"
+    }
+  ]
+}

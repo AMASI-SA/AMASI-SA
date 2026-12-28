@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_CONTRACT_AND_RED_CUSTODY_REVIEW_ONLY",
+  "contract": {
+    "commit": "ab89112388bc511cdb025861355d2850a2925f60",
+    "sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+    "prior_commit": "d0d914f56400e4fa92232b196331520353fa8edb",
+    "frozen_original_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "frozen_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "original_sync_pipeline_sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7"
+  },
+  "reviewer": "metadata_capture_ff",
+  "scope": "Contract02, exact frozen original source and original source-only RED evidence. No implementation runtime WIP was inspected or accepted.",
+  "material_blockers": [],
+  "meaning": "An optional bounded captured API-generation receipt. It does not attest current persisted inventory, provider atomicity, all-account coverage, budget ownership, remaining native commitments or reporting-lag money. BudgetCollection.evidence remains null; no daily SAR cap or dispatch authorization follows.",
+  "required_semantics": [
+    "Counts zero only with original complete confirmed_no_data receipt and exact typed matching request/count fields. Failed, absent, malformed or ambiguous inputs retain unknown/null and no positive generation.",
+    "Identity/account/run/type consistency, unique IDs, campaign self identity and ad_squad parent membership required before positive complete-generation digest. This hierarchy is structural, not CBO or budget ownership.",
+    "Fixed allowlisted selected fields preserve absent versus explicit zero raw schedule/budget fields without monetary conversion or summation. Arbitrary provider extras are neither traversed nor copied.",
+    "Preserve per-kind campaign fetch/save, ad_squad fetch/save and existing ad activity. Freeze each response before its own save await, using accumulated combined resource bounds. Do not fetch all kinds early or publish a positive prefix when later capture fails.",
+    "Capture and persistence outcomes remain separate. Save failure may leave an API capture receipt but never persisted-complete or authority-eligible status. Cancellation/native resource errors must preserve original behavior."
+  ],
+  "resource_limits": {
+    "combined_rows": 500,
+    "input_bytes": 262144,
+    "manifest_bytes": 65536,
+    "structure_depth": 2,
+    "selected_nodes_per_row": 24,
+    "total_selected_nodes": 12000,
+    "scalar_characters": 128,
+    "scalar_UTF8_bytes": 512,
+    "ordering": "Exact built-in type/length/magnitude and fixed-field guards, bounded UTF8 and canonical escape/overhead accounting before offending copy/serialization/hash. Output check is a second bound, not a substitute for input guards."
+  },
+  "original_RED": {
+    "phase01": {
+      "failures": 11,
+      "classification": "Windows all-socket harness refused asyncio socketpair before original method body; not product failures."
+    },
+    "phase02": {
+      "failures": 9,
+      "controls_passed": 2,
+      "errors": 0,
+      "skips": 0,
+      "classification": "Original extracted methods do not publish the requested optional manifest. Assertions after missing manifest were not reached."
+    },
+    "resource_phase03": {
+      "failures": 9,
+      "deselected_original": 11,
+      "errors": 0,
+      "skips": 0,
+      "classification": "Missing-manifest failures only; resource tests do not yet demonstrate guard ordering, CPU or memory behavior."
+    },
+    "execution_limits": "Author extracted/compiled only original _sync_identities and _current_campaign_catalog_scope AST with synthetic immediate awaitables. No full-module import, event-loop/native worker, real database, provider request or live concurrency proof. Reviewer executed none."
+  },
+  "source_registration": {
+    "original_registered_module": "backend/tests/test_snapchat_native_data_sync_v2.py",
+    "workflow_count": 3,
+    "frozen_D_and_B_byte_exact": true,
+    "original_contract_definitions_preserved_in_resource_source": 14,
+    "static_registration_only": true,
+    "original_workflow_execution_claim": false
+  },
+  "clarifications_resolved_with_author": [
+    "Per-response freeze before its own save await, accumulated bounds and old fetch/save order preserved. A later invalid kind must leave overall generation_digest null.",
+    "RED harness deepcopies before product. Future GREEN poison/spies must reach product seam directly without an initial deepcopy; existing missing-feature RED is insufficient for guard-order acceptance."
+  ],
+  "custody": {
+    "packet02": {
+      "bytes": 35459,
+      "members": 20,
+      "hashed_members": 19,
+      "SHA256": "d18f2f2044b125055165c968a798b090cdc740d0033f8b52f8a113e2f3c9df35"
+    },
+    "packet01": {
+      "bytes": 380679,
+      "members": 83,
+      "hashed_members": 82,
+      "SHA256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04"
+    },
+    "all_listed_member_sizes_hashes_and_CRC_verified": true,
+    "no_raw_repair_or_original_evidence_rewrite": true
+  },
+  "implementation_review_not_performed": true,
+  "reviewer_source_edits": 0,
+  "reviewer_tests": 0,
+  "reviewer_Actions_GETs": 0,
+  "reviewer_live_or_DB_or_provider_calls": 0,
+  "next_acceptance": "A separately frozen implementation needs direct product resource/poison, confirmed-empty/invalid hierarchy, partial save/race, cancellation and original registered-module controls on its own exact HEAD. Native fixture and later Linux CI are distinct. No approval of B095 or a future release is implied.",
+  "documentation_EOL": "Original CRLF contract bytes retained exactly inside RAW archive. Outer LF byte-proof references original hash; initial diff-check refusal is retained. No original rewriting or whitespace gate exception."
+}

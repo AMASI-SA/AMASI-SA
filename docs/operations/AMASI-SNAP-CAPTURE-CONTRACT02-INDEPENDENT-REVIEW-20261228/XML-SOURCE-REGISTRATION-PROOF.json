@@ -1,0 +1,86 @@
+{
+  "XML_results": [
+    {
+      "phase": "01",
+      "cases": 11,
+      "counts": {
+        "passed": 0,
+        "failure": 11,
+        "error": 0,
+        "skipped": 0
+      },
+      "first_failure_messages": [
+        "AssertionError: Network or DNS is outside this source-only contract RED"
+      ]
+    },
+    {
+      "phase": "02",
+      "cases": 11,
+      "counts": {
+        "passed": 2,
+        "failure": 9,
+        "error": 0,
+        "skipped": 0
+      },
+      "first_failure_messages": [
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'_campaign_catalog_scope': {'ad_account_id': 'synthetic-account', 'campaign_ids': ['campaign-0', 'campaign-1', 'campa..._data', 'expected_requests': 1, 'rows_received': 501, ...}, 'rows_received': 501, 'rows_saved': 501, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'_campaign_catalog_scope': {'ad_account_id': 'synthetic-account', 'campaign_ids': ['campaign-A']}, 'ad': {'coverage':...firmed_data', 'expected_requests': 1, 'rows_received': 1, ...}, 'rows_received': 1, 'rows_saved': 1, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'ad': {'coverage': {'completed_requests': 1, 'data_state': 'confirmed_no_data', 'expected_requests': 1, 'rows_receive...firmed_data', 'expected_requests': 1, 'rows_received': 2, ...}, 'rows_received': 2, 'rows_saved': 2, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'ad': {'coverage': {'completed_requests': 1, 'data_state': 'confirmed_no_data', 'expected_requests': 1, 'rows_receive...s_staled': 0}, 'campaign': {'coverage': {'data_state': 'unknown_incomplete', 'status': 'incomplete'}, 'rows_saved': 0}}"
+      ]
+    },
+    {
+      "phase": "03_RESOURCE",
+      "cases": 9,
+      "counts": {
+        "passed": 0,
+        "failure": 9,
+        "error": 0,
+        "skipped": 0
+      },
+      "first_failure_messages": [
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'_campaign_catalog_scope': {'ad_account_id': 'synthetic-account', 'campaign_ids': ['campaign-0-xxxxxxxxxxxxxxxxxxxxxx..._data', 'expected_requests': 1, 'rows_received': 249, ...}, 'rows_received': 249, 'rows_saved': 249, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'_campaign_catalog_scope': {'ad_account_id': 'synthetic-account', 'campaign_ids': ['campaign-A']}, 'ad': {'coverage':...firmed_data', 'expected_requests': 1, 'rows_received': 1, ...}, 'rows_received': 1, 'rows_saved': 1, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'ad': {'coverage': {'completed_requests': 1, 'data_state': 'confirmed_no_data', 'expected_requests': 1, 'rows_receive...firmed_data', 'expected_requests': 1, 'rows_received': 2, ...}, 'rows_received': 1, 'rows_saved': 1, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'ad': {'coverage': {'completed_requests': 1, 'data_state': 'confirmed_no_data', 'expected_requests': 1, 'rows_receive...med_data', 'expected_requests': True, 'rows_received': 1, ...}, 'rows_received': 1, 'rows_saved': 1, 'rows_staled': 0}}",
+        "AssertionError: NEW_CONTRACT_NOT_PUBLISHED_BY_ORIGINAL_FROZEN_SOURCE\nassert 'captured_catalog_generation' in {'ad': {'coverage': {'completed_requests': 1, 'data_state': 'confirmed_no_data', 'expected_requests': 1, 'rows_receive...s_staled': 0}, 'campaign': {'coverage': {'data_state': 'unknown_incomplete', 'status': 'incomplete'}, 'rows_saved': 0}}"
+      ]
+    }
+  ],
+  "resource_old_deselected": 11,
+  "registered_original_module_and_3workflows_exact_D_B": [
+    {
+      "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+      "sha256": "89a91b78407d5312659689f0e0d4d8e02081282d0aa51295fa4250a499465606",
+      "D465_B095_exact": true,
+      "static_registration_not_CI_execution": true
+    },
+    {
+      "path": ".github/workflows/latency-evidence.yml",
+      "sha256": "23aefcf3de2bc55e60616c5dcd43bd28a69185f71f506c0cb33188d6372da089",
+      "D465_B095_exact": true,
+      "static_registration_not_CI_execution": true
+    },
+    {
+      "path": ".github/workflows/snapchat-integrations-v2.yml",
+      "sha256": "74f96c7f7ec7745083f00ef5c33d76cbfc53c68c006ab0db655dcca6f069d616",
+      "D465_B095_exact": true,
+      "static_registration_not_CI_execution": true
+    },
+    {
+      "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+      "sha256": "b3416af041352117f3cfa15498dc238fe8934baf3c00f90bc3741bb0fa262fc4",
+      "D465_B095_exact": true,
+      "static_registration_not_CI_execution": true
+    }
+  ],
+  "frozen_original_sync_pipeline_sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7",
+  "original_functions_only_compiled_by_author": [
+    "SyncPipeline._sync_identities",
+    "_current_campaign_catalog_scope"
+  ],
+  "reviewer_compiled_or_executed_source": false,
+  "original_contract_test_definition_AST_preserved_in_resource_file": 14,
+  "source_order": "For each kind: fetch then its save await, campaign/ad_squad/ad in existing order. Capture freeze applies before that response own save; retain accumulated combined bounds.",
+  "resource_limit_inference": "All resource RED failures stop at absent optional manifest, not guard-order/memory/CPU verification. Harness copies precede product seam."
+}

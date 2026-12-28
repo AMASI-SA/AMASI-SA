@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "contract_commit": "ab89112388bc511cdb025861355d2850a2925f60",
+  "files": [
+    {
+      "path": "CONTRACT-REVIEW-REPORT.json",
+      "bytes": 5776,
+      "sha256": "576fd1c8178f887e951a69699a0e063cfc0b166a086d544e04ee932367ee7669"
+    },
+    {
+      "path": "CONTRACT-02.json",
+      "bytes": 12915,
+      "sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef"
+    },
+    {
+      "path": "EOL-FIRST-REJECTION-CLASSIFICATION.json",
+      "bytes": 450,
+      "sha256": "7e993b54cba947a79430fa8a90e8b670705e09f9bc37641987af10462373279f"
+    },
+    {
+      "path": "CUSTODY-01.json",
+      "bytes": 6379,
+      "sha256": "e54e33686dc3b2d51a3aec48d5679e0ed0685ff8d04ea31cca812231cbc4ff2d"
+    },
+    {
+      "path": "XML-SOURCE-REGISTRATION-PROOF.json",
+      "bytes": 5779,
+      "sha256": "51e4f4d15c9829ea48deb087e3edec039e001f501ec33d73f292afb5b040af85"
+    },
+    {
+      "path": "REMOTE-ORIGINAL-CUSTODY.json",
+      "bytes": 1527,
+      "sha256": "290af009156eaa0ad369e7db560a30b63df57d7739ca75e32156a672fbe3a5d3"
+    },
+    {
+      "path": "UPSTREAM-REMOTE-DIRECTORY-01.json",
+      "bytes": 24888,
+      "sha256": "d6d13b85968a9ac9cbe64b4978698463b66f5df090ceac8d3ab483472daa8053"
+    },
+    {
+      "path": "UPSTREAM-REMOTE-DIRECTORY-02.json",
+      "bytes": 6596,
+      "sha256": "479ae4df76fc833c47b7a5043c88f503dd11a49bd1b48d404b5b1b6aeb7bd833"
+    },
+    {
+      "path": "REVIEW-CHECKPOINT.json",
+      "bytes": 2199,
+      "sha256": "f4d969e7ea2cae4ee89c626aab2ed6c6f0571b5e55c6a9711d96771348aa07b0"
+    },
+    {
+      "path": "PARTIAL-MANIFEST.json",
+      "bytes": 716,
+      "sha256": "37b347ad371ddbfd47627d3e483614433c8c9abdb98dd80f64c53b4efeeea81c"
+    },
+    {
+      "path": "VERIFY-CUSTODY.py",
+      "bytes": 2266,
+      "sha256": "a7d7122117d4e519eaecbea4e2104863fabd95163f68c057886c1f8ee29a2b4c"
+    },
+    {
+      "path": "VERIFY-SEMANTIC-PROOF.py",
+      "bytes": 4113,
+      "sha256": "7ebf73f2c765c0d4fed6899a57fe8768c4ebcb1d101142e1deec7616ddd8790e"
+    },
+    {
+      "path": "packet01/red/test_captured_catalog_contract.py",
+      "bytes": 9273,
+      "sha256": "a4e6d7258d6de9c5da5a2d6f3a5bc2c2a36556308bed22c78030480452db5c19"
+    },
+    {
+      "path": "packet02/red02/test_captured_catalog_contract_v2.py",
+      "bytes": 11258,
+      "sha256": "d7fa8fb048184024594911c362ef6623b4df0dc9716dd3e4528ac3041eb494f6"
+    },
+    {
+      "path": "packet01/source/backend/snapchat_v2/sync_pipeline.py",
+      "bytes": 45472,
+      "sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7"
+    },
+    {
+      "path": "packet02/registration-source/.github/workflows/ads-auto-sync-5min-v2.yml",
+      "bytes": 5431,
+      "sha256": "89a91b78407d5312659689f0e0d4d8e02081282d0aa51295fa4250a499465606"
+    },
+    {
+      "path": "packet02/registration-source/.github/workflows/latency-evidence.yml",
+      "bytes": 1884,
+      "sha256": "23aefcf3de2bc55e60616c5dcd43bd28a69185f71f506c0cb33188d6372da089"
+    },
+    {
+      "path": "packet02/registration-source/.github/workflows/snapchat-integrations-v2.yml",
+      "bytes": 4746,
+      "sha256": "74f96c7f7ec7745083f00ef5c33d76cbfc53c68c006ab0db655dcca6f069d616"
+    },
+    {
+      "path": "packet02/registration-source/backend/tests/test_snapchat_native_data_sync_v2.py",
+      "bytes": 21834,
+      "sha256": "b3416af041352117f3cfa15498dc238fe8934baf3c00f90bc3741bb0fa262fc4"
+    }
+  ],
+  "implementation_review": false
+}

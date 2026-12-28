@@ -1,0 +1,38 @@
+{
+  "files": [
+    {
+      "path": "CONTRACT-RED-SOURCE-01.zip",
+      "commit": "d0d914f56400e4fa92232b196331520353fa8edb",
+      "bytes": 380679,
+      "Git_blob": "676e9e2324796f80b58d2aea2a4a09f017679859",
+      "sha256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04",
+      "API_directory_bound": true
+    },
+    {
+      "path": "CONTRACT-02-RAW.zip",
+      "commit": "ab89112388bc511cdb025861355d2850a2925f60",
+      "bytes": 35459,
+      "Git_blob": "9317dd27615028a77a3f18ad8fb9ac3f4c2cf186",
+      "sha256": "d18f2f2044b125055165c968a798b090cdc740d0033f8b52f8a113e2f3c9df35",
+      "API_directory_bound": true
+    },
+    {
+      "path": "CONTRACT-CATALOGUE-CAPTURE-02.json",
+      "commit": "ab89112388bc511cdb025861355d2850a2925f60",
+      "bytes": 12915,
+      "Git_blob": "5df3e6f35d74fec7f1fad7450f513636e60298f3",
+      "sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+      "API_directory_bound": true
+    },
+    {
+      "path": "MANIFEST-02.json",
+      "commit": "ab89112388bc511cdb025861355d2850a2925f60",
+      "bytes": 3510,
+      "Git_blob": "08f5381a7d36a5274482ccc7e935ba1d0824f134",
+      "sha256": "777956604b71454c38765b4827346841d9724f947d1327b899deeadbc2bb816e",
+      "API_directory_bound": true
+    }
+  ],
+  "original_archives_reused_locally_no_duplicate_download": true,
+  "byte_binding": "Independent immutable GitHub directory blob OID and size compared to exact local original bytes; original ZIP CRC/member SHA checks separately retained."
+}

@@ -1,0 +1,7 @@
+{
+  "upstream_commit": "ab89112388bc511cdb025861355d2850a2925f60",
+  "raw_original_bytes": 12915,
+  "raw_original_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "original_CRLF_bytes_retained_in_review_RAW_zip": true,
+  "outer_contract_copy_omitted": "git diff --check rejects each preserved CRLF line. No whitespace gate override or original-byte rewriting; outer LF metadata references archived original."
+}
