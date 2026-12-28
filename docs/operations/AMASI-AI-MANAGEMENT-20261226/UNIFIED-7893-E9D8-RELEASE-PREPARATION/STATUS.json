@@ -1,5 +1,5 @@
 {
-  "state": "B_WIP_FOR_CURRENT_BCI_HOST_AND_NATIVE_NOT_PUBLICATION_READY",
+  "state": "B_FROZEN_STATIC_AND_HOST_REVIEW_QUALIFIED_BCI_AND_NATIVE_PENDING",
   "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
@@ -45,7 +45,69 @@
   "PR_B": 2616,
   "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2616",
   "PR_B_draft": true,
-  "current_B_CI_Host": "RUNNING_NOT_ACCEPTED",
+  "current_B_CI_Host": {
+    "BCI_state": "ORIGINAL_TERMINAL_SUMMARY_FULL_CUSTODY_AND_REVIEW_PENDING",
+    "latest_collector_observation_utc": "2026-12-28T09:05:48Z",
+    "actual_workflow_counts_at_that_observation": {
+      "success": 17,
+      "skipped": 1,
+      "running": 0
+    },
+    "running_workflow_at_that_observation": null,
+    "skipped_workflow": "Creator",
+    "no_failure_reported_at_that_observation": true,
+    "collector": "r11_port_after_guard",
+    "Host_independent_review": {
+      "utc": "2026-12-28T09:03:21.466564+00:00",
+      "verdict": "QUALIFIED_PASS_CURRENT_E9D8_HOST20_24_ONLY",
+      "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+      "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+      "PR": 2616,
+      "own_review_packet_commit": "6ce02b78494443f83323eca7f04836a51d3266ee",
+      "report_sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81",
+      "manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+      "own_archive": {
+        "all_CRC_hashes_verified": true,
+        "bytes": 586157,
+        "file": "HOST-REVIEW-01.zip",
+        "hashrows": 13,
+        "members": 14,
+        "sha256": "d91c73c6d67fb197d526439aa16db376d858371b4b75adc7ea940981d2eae881"
+      },
+      "original_archive": {
+        "all_CRC_size_hash_names_match": true,
+        "all_hashrows": 47,
+        "bytes": 17874007,
+        "members": 48,
+        "sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a"
+      },
+      "readback_sha256": "65442848d4ac40e034dddfacd2e2a6e8fcbf9bad8eb6127a21ac49bfc72ab965",
+      "four_remote_files_exact": true,
+      "counts": {
+        "backend_package_records_each": 1760,
+        "build_meta_file_rows_each": 392,
+        "directories_each": 6,
+        "frontend_build_regular_each": 393,
+        "frontend_package_records_each": 1899,
+        "generated_regular_excluding_tracked_intent": 395,
+        "public_rows_each": 390,
+        "regular_each": 396,
+        "tar_members_each": 402
+      },
+      "HTTP_rawresponses_requestcount_retained": false,
+      "global_BCI_native_Cloud_publication_activation_acceptance": false,
+      "previous_source_authorship_disclosed": true,
+      "candidate_input_and_SourceCI_results_not_adopted_as_B_Host_pass": true,
+      "material_findings": []
+    },
+    "Host_review_remote_readback_commit": "e1843fb63b107f7901ac9e82df0ee24834f55679",
+    "Host_review_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json",
+    "Host_original_raw_remote_closure": "PENDING_COLLECTOR_NOT_ASSUMED",
+    "HTTP_evidence": "Original inline assertions and successful original step only; no raw responses or exact request count retained."
+  },
   "source_PR": 2615,
   "source_original_CI_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
   "source_CI_handoff": "87a9c7e9fbbc91230c3e6e991fe4c93c9340a43f",
@@ -53,8 +115,45 @@
   "source_candidate_input_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
   "actual_freeze_program_review": "8aea1b24209532d637d0bdc4113fe4a4b8fd03c9",
   "native_inputs": "NATIVE-INPUTS/INPUT-MANIFEST.json",
-  "native_input_review": "PENDING",
+  "native_input_review": {
+    "task": "NATIVE_INPUTS_E9D_STATIC_REVIEW_20261228",
+    "verdict": "QUALIFIED_STATIC_OPERATOR_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+    "findings": [],
+    "input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+    "review_commit": "6e8ed20f0a08ca506f4cb94b8c5497163b17947d",
+    "prefix": "docs/operations/AMASI-NATIVE-INPUTS-E9D-STATIC-REVIEW-20261228/",
+    "report_sha256": "80b20a496e4ad3b900b926de18b9006f0f627b039f60030c2c6ecf094d0b9a0a",
+    "manifest_sha256": "22da704d1f56f5b0164610f3c837da5b0cf58eeaf081e9d62e82ac1d072f41b4",
+    "raw_zip_bytes": 84191,
+    "raw_zip_members": 34,
+    "raw_zip_hashes": 33,
+    "raw_zip_sha256": "957a3437f51aa109b1c1b98d96ba3c890b7f4a82c0d1a45fb222d142c9c9aeef",
+    "readback_sha256": "c5bcb9fa960c6b2f77c7b87a59c9f58b6db48f99a14bdb71f763b2e4334cc3a5",
+    "ledger_comment": 8145107930,
+    "state": "PREPARED_NOT_RUN_WAITING_CODE_MANUAL_HANDBACK",
+    "operator_or_helper_or_author_fixtures_executed": false,
+    "production_changed": false
+  },
   "actual_app_status_or_rehearsal": "NOT_RUN",
-  "browser_manual_takeover": "PENDING",
-  "previous_B095_fallback_unchanged": true
+  "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
+  "previous_B095_fallback_unchanged": true,
+  "actual_freeze_receipt_review": {
+    "ref": "fb1632fcac8b8872695952c2a430c9f532ea3b1b",
+    "prefix": "docs/operations/AMASI-B-E9D-ACTUAL-FREEZE-REVIEW-20261228/",
+    "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "verdict": "QUALIFIED_ACTUAL_B_FREEZE_RECEIPTS_AND_LINEAGE_PASS",
+    "report_sha256": "f8b3c2aa49f0905fab7a98589ecf8cb9ffd51242a1479faebba8b6e1e04c9dd0",
+    "manifest_sha256": "028fc107aa0db3eba676e32f29b08da76ee8e13a877112ba28f195d545a87ecf",
+    "raw_zip_sha256": "afecbb94b8933e719c283ea35015a72aca89ca70dbbe6bb17e0e2f92412bbc94",
+    "readback_sha256": "b75def123fa9acaf62095ebba853ff8c5524a2e471782a118900f68c0b8a6802",
+    "ledger_comment": 8144990781,
+    "limits": [
+      "No source-only or full NTFS loader execution claim.",
+      "No BCI/Host/native/Cloud/publication acceptance."
+    ]
+  },
+  "reviewed_native_inputs_immutable_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "native_input_original_PENDING_fields": "Historical state at input freeze; subsequent review is recorded here without changing reviewed input bytes.",
+  "next_safe_action": "Close original current-B BCI/Host raw remote custody and independent BCI review. Await explicit Code handback; then inspect original /app status, branch/HEAD/tracked cleanliness and fresh origin before the reviewed clone-only native rehearsal. No merge, lease or publish is currently authorized."
 }
