@@ -1,0 +1,120 @@
+{
+  "count_correction": "394 was an author prose typo only. Original tar bytes show396 regular records for each Host; no native394 result, product correction or waived mismatch occurred.",
+  "created_utc": "2026-12-28T06:00:39.993387+00:00",
+  "engineering_quality_verdict": "Both original attempt1 Host jobs and all four API-bound artifact archives support the current B095 clean-clone/Gitless package and inline HTTP contracts, with the explicit retention limits below.",
+  "immutable_inputs": {
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+    "PR": 2614,
+    "attempt": 1,
+    "base_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "collector_manifest_sha256": "9c51962cf40d0482fd08f1729d77ceda77ce68d8c6fdbf5d42643089a82a6900",
+    "collector_parts_index_sha256": "7774c2b3a415638f91af6b97d35ae27cf6498dba1120afbd287095d326a0b8bf",
+    "collector_remote_commit_reported": "563d986ea17f7f7d9c65104adc4333f4f8a8165b",
+    "collector_remote_custody_qualification": "Peer reports fresh remote10-part readback to identical raw ZIP; this review independently authenticated local sealed original bytes without repeating acquisition.",
+    "collector_remote_prefix": "docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/",
+    "collector_report_sha256": "e370fc20776adae220c3523c46ef3ed2537b893203a8768379f4a9b3b660a0e2",
+    "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "original_snapshot_hashes": {
+      "pr.json": "336a950b8e5acd7c1ff75ad1eabbc6421f0ef4e33cec17c2b9578f9678523338",
+      "run-52232491479-attempt-1-jobs-page1.json": "f62f040beae2bac3fe92685d64db8436a3cb5caffc46e88a0b44a8761dd40c41",
+      "run-52232491479-attempt-1.json": "8b1452cb535d7d847a5159f8931ead3cd81cb7ef6d50284f374a8cb849779dde"
+    },
+    "raw_archive": {
+      "all_CRC_size_hash_names_verified": true,
+      "bytes": 19514951,
+      "manifest_rows": 151,
+      "members": 152,
+      "sha256": "ff3621abcafcc93010c5942b79506d1f8ba588412ad75b894fde77cd0ac9124a"
+    },
+    "run": 52232491479,
+    "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "same_repository_original_PR_event_confirmed": true,
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_A4_tree": "4fc673c381788443eeaae815b34bfd9d32e73075"
+  },
+  "independent_checks": [
+    "All151 closure row hashes/sizes, all152 ZIP members, unique paths and CRC authenticated.",
+    "All four original provider ZIP API digests/sizes/current B+run IDs, CRC and original mapped member bytes authenticated.",
+    "Full7693-record J/A4/B Git tree OIDs reconstructed; B commit hash/sole A4 parent authenticated; A4..B only tracked intent, all7692 other rows identical.",
+    "All3637 scoped source path/mode/blob bindings and canonical metadata/projection OIDs match current A4/B; all6 critical source blobs rehashed. RG rederived from exact canonical identity core.",
+    "Both actual raw job checkout logs contain literal B095; original source validates native loader/full Git before making an isolated B clone. Every original step7..17 is SUCCESS.",
+    "Each tar402 entries =396 regular+6 directories. All396 regular path/bytes/SHA256/mode records match between the two Host artifacts;395 excludes the tracked intent.",
+    "Each tar has393 frontend/build regular files, native build-meta392 file rows including both nonpublic headers, and390 public rows. Headers were byte-hashed and Git-blob bound to the current tracked source.",
+    "Native identity, complete frontend metadata and two-clean reproducibility proof match current intent/A4/RG; both native package proof JSON documents are identical.",
+    "Frontend package1899 =1506 current source +393 generated build records; backend1760 =1759 current runtime source +1 generated identity. Both native package tree digests match independent reconstruction.",
+    "Both native Host environments are Linux x86_64/Python3.11.18 with Host Node20.20.2 or24.19.0; governed reproducible build uses Node22.23.2/Yarn1.22.22. Host45-minute timeout is unchanged.",
+    "Original inline HTTP assertions cover exact JSON/MIME for plain/query metadata and production/preview Host headers, hashed-asset cache policy and exact SPA/no-store. Step14SUCCESS and runtime startup logs are retained."
+  ],
+  "independent_proof": {
+    "bytes": 12620,
+    "path": "INDEPENDENT-HOST-PROOF.json",
+    "sha256": "5f9438b19684573c3b6e172434e57e2693c4ad3d6b1ff897911e28c1f4a37ea6"
+  },
+  "material_findings": [],
+  "next_safe_action": "Root may combine this bounded Host review with separately frozen final BCI and later original native/release gates; this report grants no merge/publication/activation approval.",
+  "retention_and_acceptance_limits": [
+    "Host-only closure. No independent global BCI verdict is made here, and previous source/B/Host evidence is not reused as this result.",
+    "Package record digest uses the original path/size/SHA256 policy and does not contain modes; this review separately compared every actual tar regular mode and byte record.",
+    "No original complete isolated package directory dump retained. Package digests reconstructed from current manifest metadata plus generated bytes; source blob contents beyond critical6/actual generated headers were not all materialized or rehashed locally.",
+    "No raw HTTP response/header trace or exact request/retry count retained. Original unmasked inline-script/step success supports assertion coverage only.",
+    "Linux CI deliberately removes clone Git metadata and selected CI keys under the unchanged original workflow; this is not native shared Emergent/ARM or live deployed acceptance.",
+    "Legacy A2/A3/B3 helper labels are preserved original code labels only; all reviewed immutable identities and payloads are current A41406/B095/JD465.",
+    "No tests, builds, archived code, adapters, loaders, Actions GET, dispatch, rerun, cancellation, Code/app/guard/lease, source/intent/permission changes or business/provider operations performed by reviewer."
+  ],
+  "reviewer_oracle_history": [
+    {
+      "attempt": "AUDIT-01",
+      "auditor": {
+        "bytes": 23106,
+        "path": "AUDIT-01-original-auditor.py",
+        "sha256": "9963f175266a68eb24f2f94b5cea586d44add56dd7e7d9e68879be92e3284ecd"
+      },
+      "cause": "Reviewer guessed mezan-release-readiness.yml; exact current Git blob maps to original .github/workflows/mezan-production-release.yml.",
+      "raw": {
+        "bytes": 550,
+        "path": "AUDIT-01.stderr.txt",
+        "sha256": "ac9669686702638b454045f711100dc49b8c90bc5b63f5afac994131fce70dc3"
+      },
+      "result": "LOCAL_REVIEWER_PATH_ERROR"
+    },
+    {
+      "attempt": "AUDIT-02",
+      "auditor": {
+        "bytes": 23201,
+        "path": "AUDIT-02-original-auditor.py",
+        "sha256": "be131a168a9860cbd24d788047d1e91e8fde82ec1163bbfd42779090e30c8f4e"
+      },
+      "cause": "Reviewer compared full build-meta.source with intent frontend_build.source summary; actual complete source files were separately and exactly bound to intent.frontend_source. Corrected the source-summary comparison only.",
+      "raw": {
+        "bytes": 368,
+        "path": "AUDIT-02.stderr.txt",
+        "sha256": "ce5597c8c98c345b4756421dd970bc5be7ee0f8bc61dc9ec999d21b8827e015f"
+      },
+      "result": "LOCAL_REVIEWER_SCHEMA_COMPARISON_ERROR"
+    },
+    {
+      "attempt": "AUDIT-03",
+      "auditor": {
+        "bytes": 23333,
+        "path": "audit_host_data.py",
+        "sha256": "4e47ddbc491565525b41012980aeac452a091351e276be39941c2abafd238476"
+      },
+      "result": "PASS_DATA_ONLY",
+      "stderr": {
+        "bytes": 0,
+        "path": "AUDIT-03.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 283,
+        "path": "AUDIT-03.stdout.txt",
+        "sha256": "7750cac3ae4151698f1398ce7be147527e93052eb916e1ba1e0812e9e85d75cf"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "specification_verdict": "The requested396 regular byte/mode records and1899/1760 package digests were independently rederived from sealed original bytes. This does not accept global BCI, native shared Code rehearsal, merge, publication, live finance, worker activation or hard-cap authority.",
+  "task": "Independent original B095 Host20/24 evidence review",
+  "verdict": "QUALIFIED_PASS_HOST_INPUTS_ONLY"
+}

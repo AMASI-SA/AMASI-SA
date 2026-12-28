@@ -1,0 +1,272 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "Git_record_binding": {
+    "A4_B_only_intent_and_all_7692_nonintent_records_identical": true,
+    "B_commit_hash_and_sole_parent_reconstructed": true,
+    "J_A4_intent_unchanged_and_retained_history_empty": true,
+    "all_other_source_blobs_rehashed": false,
+    "all_three_full_tree_OIDs_reconstructed": true,
+    "critical6_raw_bytes_rehashed_against_Git_and_intent": {
+      "frontend_build_identity.py": {
+        "bytes": 27060,
+        "git_blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d",
+        "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+      },
+      "integrations/qoyod_manual/routes.py": {
+        "bytes": 28927,
+        "git_blob": "fbba6d7222b0d1aeb17a1369ed92ea64887c62fe",
+        "sha256": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232"
+      },
+      "integrations/qoyod_manual/send.py": {
+        "bytes": 153956,
+        "git_blob": "f4c24594ca2e1c4b242a317660efb733199674fb",
+        "sha256": "80ecb18680e9bbee3647e8286d8963fcf129997ee185d3d830155dfd8d02796a"
+      },
+      "release_identity.py": {
+        "bytes": 6279,
+        "git_blob": "ee4d95f2808f114435dfccef38b77276875cbb0b",
+        "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d"
+      },
+      "release_protocol_v5.py": {
+        "bytes": 61486,
+        "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+        "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+      },
+      "server.py": {
+        "bytes": 213606,
+        "git_blob": "bcad4f50c7dfea5399e68e12a7687b48dc10b157",
+        "sha256": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+      }
+    },
+    "records_per_full_tree": 7693,
+    "scoped_record_total": 3637,
+    "scoped_records": {
+      "backend_runtime_source": {
+        "all_path_mode_git_blob_bindings_match_A_and_B": true,
+        "canonical_metadata_sha256": "f656088d5d7a97aaae0f5123f58819046aa5d0580ac234e24cb00befe5260c97",
+        "projection_tree_oid": "b2eabc8dd545c037dd362f721acf0ae3bb271d57",
+        "records": 1759
+      },
+      "frontend_source": {
+        "all_path_mode_git_blob_bindings_match_A_and_B": true,
+        "canonical_metadata_sha256": "ec3efcc9243608b3b7b8e8f160b843efaba7a1320e853abd98f74397ee3a2a38",
+        "projection_tree_oid": "c3ef9bab026e65bd6fcf720a2e7f485c66a3f39f",
+        "records": 1506
+      },
+      "release_control_source": {
+        "all_path_mode_git_blob_bindings_match_A_and_B": true,
+        "canonical_metadata_sha256": "ba2e50d0578d7636ba275eadf5841cc9a6f4d4b7247ec01af537910f3e68e193",
+        "projection_tree_oid": "d4babec1db8e7e6cb3ce6818d2ab309b00669b3d",
+        "records": 372
+      }
+    }
+  },
+  "author_count_typo_qualification": "A prior author prose typo394 was corrected; both original tar artifacts contain396 regular entries. No native394 result or data correction exists.",
+  "both_Hosts_complete_396_regular_byte_mode_records_identical": true,
+  "both_Hosts_native_package_proofs_identical": true,
+  "created_utc": "2026-12-28T05:59:19.442198+00:00",
+  "four_original_artifact_archives": [
+    {
+      "API_digest_head_and_run_match": true,
+      "all_CRC_hash_size_and_mapped_bytes_match": true,
+      "bytes": 4096650,
+      "id": 18025136044,
+      "members": 2,
+      "sha256": "33c7963459483a3430a95450762cfb5fa869198306395fb9f11f5c67a4780495"
+    },
+    {
+      "API_digest_head_and_run_match": true,
+      "all_CRC_hash_size_and_mapped_bytes_match": true,
+      "bytes": 65419,
+      "id": 18025475677,
+      "members": 4,
+      "sha256": "b485728442ab5438009c69d01df7aefd33eef9328617ab7825bc6d4250071e50"
+    },
+    {
+      "API_digest_head_and_run_match": true,
+      "all_CRC_hash_size_and_mapped_bytes_match": true,
+      "bytes": 4094944,
+      "id": 18024921584,
+      "members": 2,
+      "sha256": "ae9e72dae396838ae8a009851b53bf24551cf602db4fad512fbe8aad15205f2b"
+    },
+    {
+      "API_digest_head_and_run_match": true,
+      "all_CRC_hash_size_and_mapped_bytes_match": true,
+      "bytes": 65425,
+      "id": 18025755097,
+      "members": 4,
+      "sha256": "0e20aed6cb5b1069f97a69c391c8b7bf5d68968025a21746eb4593c3a90ab258"
+    }
+  ],
+  "hosts": [
+    {
+      "Git_verifier_command_line": 3477,
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "all_generated_records_and_required_identity_meta_proof_bindings_match": true,
+      "all_tar_directory_modes": "0755",
+      "all_tar_regular_modes": "0644",
+      "architecture": "x86_64",
+      "attempt": 1,
+      "backend_package_records": 1760,
+      "backend_package_tree_sha256": "35f914bb6eb32df03304f71f596e19b33c048966e74d8066234701ee7030aff2",
+      "build_meta_file_rows": 392,
+      "checkout_command_line": 3369,
+      "checkout_value_line": 3370,
+      "directories": 6,
+      "evidence_artifact": 18025475677,
+      "frontend_build_regular_files": 393,
+      "frontend_package_records": 1899,
+      "frontend_package_tree_sha256": "d42e1c5115062b1f4256cc4b258675db0d2fc1ffff3813db9c839d06247dd974",
+      "frontend_source_records": 1506,
+      "generated_artifact": 18025136044,
+      "generated_files_excluding_tracked_intent": 395,
+      "generated_regular_byte_mode_map_sha256": "e8ab06996b29d8cbe0cdff50ff3566574e64bb3e497986370208d34d0cda00da",
+      "governed_build_toolchain": {
+        "node": "22.23.2",
+        "vite": "8.2.6",
+        "yarn": "1.22.22"
+      },
+      "host_node": "20.20.2",
+      "host_python": "3.11.18",
+      "job": 161523705950,
+      "job_conclusion": "success",
+      "loader_command_line": 3476,
+      "native_package_proof_sha256": "097f594d67582313df0ba426dc90cbeb05d869e30faaa9087926eb8ae22d6531",
+      "original_HTTP_step": {
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "raw_HTTP_responses_retained": false,
+        "request_count_proven": false,
+        "runtime_log_sha256": "c21978d52c5c1d9ea0fad6a9719ed4ad620f8d021115c4cda5d159c4df6f9b18"
+      },
+      "package_command_line": 8450,
+      "public_files": 390,
+      "raw_log_sha256": "886487e4486e9da25ec7f4765cedb0e64b7b38cda6d73fddc94a6e73edf2dd1d",
+      "regular_files": 396,
+      "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+      "source_identity": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "steps_7_through_17_all_success": true,
+      "system": "Linux",
+      "tar_gz_sha256": "6041161bead923272b7f418f6a2216406795b444af472bf258b858be4a010965",
+      "tar_members": 402
+    },
+    {
+      "Git_verifier_command_line": 3477,
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "all_generated_records_and_required_identity_meta_proof_bindings_match": true,
+      "all_tar_directory_modes": "0755",
+      "all_tar_regular_modes": "0644",
+      "architecture": "x86_64",
+      "attempt": 1,
+      "backend_package_records": 1760,
+      "backend_package_tree_sha256": "35f914bb6eb32df03304f71f596e19b33c048966e74d8066234701ee7030aff2",
+      "build_meta_file_rows": 392,
+      "checkout_command_line": 3369,
+      "checkout_value_line": 3370,
+      "directories": 6,
+      "evidence_artifact": 18025755097,
+      "frontend_build_regular_files": 393,
+      "frontend_package_records": 1899,
+      "frontend_package_tree_sha256": "d42e1c5115062b1f4256cc4b258675db0d2fc1ffff3813db9c839d06247dd974",
+      "frontend_source_records": 1506,
+      "generated_artifact": 18024921584,
+      "generated_files_excluding_tracked_intent": 395,
+      "generated_regular_byte_mode_map_sha256": "e8ab06996b29d8cbe0cdff50ff3566574e64bb3e497986370208d34d0cda00da",
+      "governed_build_toolchain": {
+        "node": "22.23.2",
+        "vite": "8.2.6",
+        "yarn": "1.22.22"
+      },
+      "host_node": "24.19.0",
+      "host_python": "3.11.18",
+      "job": 161523705929,
+      "job_conclusion": "success",
+      "loader_command_line": 3476,
+      "native_package_proof_sha256": "097f594d67582313df0ba426dc90cbeb05d869e30faaa9087926eb8ae22d6531",
+      "original_HTTP_step": {
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "raw_HTTP_responses_retained": false,
+        "request_count_proven": false,
+        "runtime_log_sha256": "da72b0da285973c9eeb3c4e71a4b66a138775c5193464ef7590bdbfbd1a37c99"
+      },
+      "package_command_line": 8452,
+      "public_files": 390,
+      "raw_log_sha256": "7dc0ec816b6bd082f21de8147c9d3ca42377aa6faa48b92f8c794decc24e0197",
+      "regular_files": 396,
+      "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+      "source_identity": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "steps_7_through_17_all_success": true,
+      "system": "Linux",
+      "tar_gz_sha256": "897687c5b462781009347604af2112187d6587620438f1cdaabecaa44ef39709",
+      "tar_members": 402
+    }
+  ],
+  "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "original_manifest_sha256": "9c51962cf40d0482fd08f1729d77ceda77ce68d8c6fdbf5d42643089a82a6900",
+  "original_raw": {
+    "all_CRC_size_hash_names_verified": true,
+    "bytes": 19514951,
+    "manifest_rows": 151,
+    "members": 152,
+    "sha256": "ff3621abcafcc93010c5942b79506d1f8ba588412ad75b894fde77cd0ac9124a"
+  },
+  "original_report_sha256": "e370fc20776adae220c3523c46ef3ed2537b893203a8768379f4a9b3b660a0e2",
+  "release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "result": "QUALIFIED_PASS_ORIGINAL_B095_HOST20_24_DATA_AND_CONTRACT_ONLY",
+  "retention_limits": [
+    "No original isolated package directory dump; package digests reconstructed from current source manifest metadata plus actual generated tar bytes.",
+    "All3637 scoped Git path/mode/blob records and critical6 raw byte hashes verified; other source blob contents not all materialized by this closure.",
+    "HTTP proof is original inline assertion step success and runtime log, not raw response/header capture or exact request count.",
+    "Linux x86_64 CI clean-clone/Gitless simulation; no shared Code/native Cloud/deployed or global BCI acceptance."
+  ],
+  "review_method": "Independent stdlib parsing of sealed JSON/ZIP/TAR/Git object records; no archived/repository code imported or executed; no network or acquisition",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_A4_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_J_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "source_contract": {
+    "adapter_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+    "all_three_bytes_bound_to_current_Git": true,
+    "function_anchors": {
+      "_canonical_file_tree_sha256": {
+        "first_line": 138,
+        "last_line": 143,
+        "source_sha256": "fa4d8fdea99a55d6d37e5974989d12ec2d701dcff95e328f3406d5517b93534e"
+      },
+      "_file_records": {
+        "first_line": 1410,
+        "last_line": 1476,
+        "source_sha256": "34c59475b576f0170d55bbacabf599efb3632e78f2f90710f13c3b9790cb82ea"
+      },
+      "canonical_identity_core": {
+        "first_line": 1108,
+        "last_line": 1118,
+        "source_sha256": "7417c9105c7d3071caefa0795a09156ed30b249af6d7b227993a858a78b432ae"
+      },
+      "canonical_source_records_sha256": {
+        "first_line": 344,
+        "last_line": 352,
+        "source_sha256": "e994cb89f90fb95fe5743d95ff1bf5ad45ea093083e6e8cd1271679022fb4d2e"
+      },
+      "deterministic_release_id": {
+        "first_line": 1121,
+        "last_line": 1125,
+        "source_sha256": "c8987917834fdc33747d688e13c5863fd66899c72de62e30e68a50fab1b64cb8"
+      },
+      "verify_package_boundaries": {
+        "first_line": 1538,
+        "last_line": 1723,
+        "source_sha256": "b9a27070abf21bde871d700d4f227f3739f85ec802fcb29ed00ab19f7262cd30"
+      }
+    },
+    "original_Host_timeout_minutes": 45,
+    "protocol_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+    "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+  },
+  "tar_archive_byte_hashes_not_assumed_identical": true
+}

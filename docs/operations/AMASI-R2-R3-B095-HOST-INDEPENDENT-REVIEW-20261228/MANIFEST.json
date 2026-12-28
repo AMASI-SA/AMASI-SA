@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "bytes": 8558,
+      "path": "REPORT.json",
+      "sha256": "083658ec45e8f9aafa2ef143fe91d8a2efd99ae4ac0e6cb4569c6a939c12b89d"
+    },
+    {
+      "bytes": 12620,
+      "path": "INDEPENDENT-HOST-PROOF.json",
+      "sha256": "5f9438b19684573c3b6e172434e57e2693c4ad3d6b1ff897911e28c1f4a37ea6"
+    }
+  ],
+  "private_original_archives_reuploaded": false,
+  "schema_version": 1,
+  "task": "Independent original B095 Host20/24 evidence review"
+}
