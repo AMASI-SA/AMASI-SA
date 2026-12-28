@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_CURRENT_CANDIDATE_INPUT_ONLY_PASS",
+  "source": {
+    "HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
+    "intent_branch": "hotfix/prod-snap-meta-final",
+    "sole_parent_is_base": true,
+    "prior_release_source_ancestor_base_and_delta_intent_only": true,
+    "current_source_preserves_base_intent_and_full_history_empty": true,
+    "fresh_source_and_production_refs": {
+      "refs/heads/codex/amasi-r2-r3-r4-catalog-source-20261228": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "refs/heads/hotfix/prod-snap-meta-final": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+    },
+    "origin_expected_and_own_store_no_alternates": true
+  },
+  "input": {
+    "artifact_id": 18030738105,
+    "name": "release-v5-reviewed-intent-candidate",
+    "producer_run": 52248809527,
+    "attempt": 1,
+    "job": 161574999327,
+    "JSON_bytes": 1792038,
+    "JSON_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "ZIP_bytes": 511335,
+    "ZIP_sha256": "e58f53631406cd26046ed20cc725fbfe956bb22d8627b1c80cbaf15e072749af",
+    "sole_ZIP_member": "release-intent-v5.json",
+    "sole_member_exact_original_JSON": true,
+    "ZIP_CRC_and_provider_digest_match": true,
+    "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e"
+  },
+  "validation": {
+    "original_exact_current_base_unchanged_protocol_helper_files": 8,
+    "helpers_global_or_source_patch": false,
+    "original_pure_validator_functions": [
+      "validate_source_manifest",
+      "_source_proof",
+      "_validate_frontend_evidence",
+      "_reviewed_client_environment",
+      "_assert_client_environment_binding",
+      "source_manifest_summary",
+      "canonical_identity_core",
+      "deterministic_release_id",
+      "build_source_manifest"
+    ],
+    "all_current_source_records": 3637,
+    "record_counts": {
+      "backend": 1759,
+      "release_control": 372,
+      "frontend": 1506
+    },
+    "all_path_mode_Git_OID_bytes_SHA256_exact": true,
+    "source_base_records_rebuilt_and_diff_projection_manifests_exact": true,
+    "critical_files_all6_rehashed": true,
+    "frontend_declared_build_reproducibility_source_and_runtime_identity_internally_match": true,
+    "client_environment_exact": {
+      "REACT_APP_BACKEND_URL": {
+        "present": true,
+        "value": "https://mezansalla.com"
+      }
+    },
+    "RG_recomputed_by_unmodified_original_canonical_identity_helpers": true,
+    "selected_source_blobs_hydrated_from_authorized_Git_origin": 5
+  },
+  "native_Linux_provenance": {
+    "actual_literal_checkout": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "checkout_raw_log_lines": [
+      3381,
+      3382
+    ],
+    "runner_OS_excerpt": [
+      "Ubuntu",
+      "26.04.1",
+      "LTS",
+      "##[endgroup]"
+    ],
+    "host_Python_version_not_asserted_from_missing_setup_marker": true,
+    "workflow": ".github/workflows/mezan-production-release.yml",
+    "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "canonical_loader_definition_sha256": "ff249a8cedaaedb58d0489f3987de60e0c30a0e5cac5866d6b1432004dbf09b3",
+    "canonical_loader_definition_lines": [
+      1250,
+      1299
+    ],
+    "canonical_call_raw_log_line": 8762,
+    "strict_shell_no_continue_on_error_or_swallowed_loader_exception": true,
+    "no_inline_candidate_write_after_validation": true,
+    "Freeze11_then_adjacentUpload12_same_file_path_success": true,
+    "steps": [
+      {
+        "number": 11,
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:35:11Z",
+        "completed_at": "2026-12-28T07:35:14Z"
+      },
+      {
+        "number": 12,
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:35:14Z",
+        "completed_at": "2026-12-28T07:35:16Z"
+      }
+    ],
+    "whole_original_joblog_bytes": 903087,
+    "whole_original_joblog_sha256": "d296ddb48bd3ab4eefd301aee5e82cfef356a68ccfd5372d82cd65b9f32a44ea",
+    "Freeze_stdout_redirected_not_separately_retained": true,
+    "JSON_hash_not_directly_printed_in_Freezestep": true,
+    "custody": "Original same-path Freeze/canonical load and immediately adjacent upload, successful original Linux steps, artifact ID/provider ZIP digest and exact sole JSON member. Do not claim a separately retained Freeze.stdout or direct printed JSON hash."
+  },
+  "first_CLI_failure_retained": {
+    "initial_stdout_bytes": 0,
+    "initial_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial_stderr_bytes": 99,
+    "initial_stderr_sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467",
+    "correction_scope": "CLI --allow-escape-sequences output handling only; original job run/attempt unchanged, no CI rerun."
+  },
+  "upstream_custody": {
+    "remote_commit": "2be799af237f64f4a7eb3ce8f7dd6916b6c5f5dc",
+    "prefix": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/",
+    "original_raw_archive_bytes": 1798205,
+    "original_raw_archive_sha256": "607882c65f2626e2045d18b8ba5769e1a8288348cf625b65eb722bda272049d6",
+    "original_manifest_sha256": "cc0a9d3079e55f05d56f8dedf811e8591b4a6ecba084ce8e790ace1edfff7c54",
+    "members": 26,
+    "all25member_hashes_and_CRC_pass": true,
+    "six_original_remote_files_Git_mode_blob_and_bytes_verified": true,
+    "two_remote_parts_reassemble_exact_original_RAW": true,
+    "growing_root_GET_REGISTRY_not_treated_as_frozen": true,
+    "archived_registry_and_candidate_early_frozen_copy_exact": true,
+    "no_duplicate_Actions_artifact_or_joblog_GETs_by_reviewer": true
+  },
+  "separate_local_test_review": {
+    "evidence_commit": "79f19b1d7e838579a1d28ca2a647e761e20def8e",
+    "pytest661_passed_original_wrapper_exit1_retained": true,
+    "not_substituted_for_current_SourceCI_or_candidate_provenance": true
+  },
+  "reviewer_actions": {
+    "whole_load_candidate_release_intent_locally_executed": false,
+    "permission_shim_POSIX_emulation_or_CI_environment_emulation": false,
+    "build_test_or_Actions_calls": 0,
+    "B_freeze_or_source_or_lease_or_production_mutations": false,
+    "metadata_checks": [
+      {
+        "file": "PREFLIGHT-HELPERS.py",
+        "exit": 0,
+        "toolchunk": "73f640"
+      },
+      {
+        "file": "REVIEW-SEMANTICS-01.py",
+        "exit": 0,
+        "toolchunk": "4ae613"
+      },
+      {
+        "file": "VERIFY-PROVENANCE-01.py",
+        "exit": 0,
+        "toolchunk": "16dae3"
+      },
+      {
+        "file": "VERIFY-REMOTE-CLOSURE.py",
+        "exit": 0,
+        "toolchunk": "104709"
+      }
+    ]
+  },
+  "limits": [
+    "Input qualification only. Overall current SourceCI gates and any new B/Host/native rehearsal remain separate; no publication or owner approval inferred.",
+    "Windows full canonical loader was not run. Git-record modes are validated from immutable objects without changing NTFS permissions; original Linux canonical-loader custody supports native acceptance.",
+    "Frontend artifact and A/B proof metadata are validated by unchanged original helpers and original native producer flow. No actual Cloud Build package handoff or deployed runtime was observed.",
+    "Original Freeze stdout is redirected and not retained separately. Original job log, strict workflow, successful steps and same-path upload establish the stated chain.",
+    "Whole-source/current local tests are separate qualified evidence. Component or earlier candidate/CI outputs were not relabeled as current acceptance."
+  ],
+  "next": "Root may review this exact input for a new intent-only B WIP under the original protocol, subject to remaining source-CI and independent release requirements. Reviewer creates no B.",
+  "production_changed": false
+}

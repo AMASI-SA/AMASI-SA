@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "files": [
+    {
+      "path": "CANDIDATE-INPUT-REVIEW-RAW-01.zip",
+      "bytes": 691599,
+      "sha256": "e74d5112b7df4d6da2c004034d5a48f31aa57c96c6140ece37029fe067f21880"
+    },
+    {
+      "path": "CANDIDATE-SEMANTIC-REVIEW.json",
+      "bytes": 2319,
+      "sha256": "844f0fd7dfabab9d3d89e386a39b51961485caf0283326c96ea593e72140a7a5"
+    },
+    {
+      "path": "ORIGINAL-LINUX-LOADER-PROVENANCE.json",
+      "bytes": 2893,
+      "sha256": "76f07d23244bf4cfad3f587c21f7079479b16ea66e0eb2b2361cb2049af12c14"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 4198,
+      "sha256": "bb5fc6b0460c837fd8e8b7252451f312772dabf71be21e5a993c23a7dff91e90"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 8050,
+      "sha256": "3e31ec273c74eb060eb0586496d3239c45ba7fb24208687c9f5809c48853617a"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1881,
+      "sha256": "39a6a101b236cd554f60832e1b3633c0348af9a5b1f8357311087ca8b8bf142c"
+    },
+    {
+      "path": "UPSTREAM-REMOTE-CLOSURE-PROOF.json",
+      "bytes": 2180,
+      "sha256": "2c75324c819e4c57e6d4e81d2a64eed9e4f2cdcdc70e7a527e65aea7cff1b683"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "upstream_commit": "2be799af237f64f4a7eb3ce8f7dd6916b6c5f5dc",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/STATUS.json",
+      "bytes": 2694,
+      "sha256": "bbe2d4d46dc6034de266b6d761b2f53b4abda5312cf90a66015d773219361290",
+      "Git_blob": "ea68449d934f90266234c9b14137f992f2283e83"
+    },
+    {
+      "path": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/CANDIDATE-CLOSURE-01/REPORT.json",
+      "bytes": 1667,
+      "sha256": "649e844fae1da6bee48ef0728a569fafddbaab1bcf6b2801cd4b46b99353b64e",
+      "Git_blob": "94c12c7a2094a954f44631feb1e80e9a690dc4fd"
+    },
+    {
+      "path": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/CANDIDATE-CLOSURE-01/MANIFEST.json",
+      "bytes": 4842,
+      "sha256": "cc0a9d3079e55f05d56f8dedf811e8591b4a6ecba084ce8e790ace1edfff7c54",
+      "Git_blob": "10994e677c0fd901a72d45c6c1be9d19cb1f50f8"
+    },
+    {
+      "path": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/CANDIDATE-CLOSURE-01/INDEX.json",
+      "bytes": 704,
+      "sha256": "091aac9b81bbd5155ac0c93bb9b3e92b5ac14ae6d7256c4fa2fc370c48960f7d",
+      "Git_blob": "581ff027e28570b6698e5ca5ce464659953dc3b6"
+    },
+    {
+      "path": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/CANDIDATE-CLOSURE-01/CANDIDATE.part01",
+      "bytes": 1048576,
+      "sha256": "91a9a6ecbd84f7d308feb7480bcbc3f0e9f9768cbedc9bfe0285932ac5f1f9b1",
+      "Git_blob": "82a921764685b42fecd190e15e03000612d20864"
+    },
+    {
+      "path": "docs/operations/AMASI-INTEGRATED-7893-SOURCE-CI-20261228/CANDIDATE-CLOSURE-01/CANDIDATE.part02",
+      "bytes": 749629,
+      "sha256": "e3aff2036bf69a33b1d9fac7bf4fc932566ae420034808324330d4c3539126e2",
+      "Git_blob": "99af14f837b3c62446ed29d50336d60778eda8bf"
+    }
+  ],
+  "six_original_remote_raw_files_bound_to_freshly_fetched_immutable_Git_tree": true,
+  "two_parts_reassemble_original_archive_exact": true,
+  "all26members25hashes_CRC": true,
+  "frozen_registry_inside_archive_bound_not_growing_root_registry": true,
+  "no_extra_Actions_or_artifact_GET": true,
+  "Git_metadata_fetch_only": true
+}

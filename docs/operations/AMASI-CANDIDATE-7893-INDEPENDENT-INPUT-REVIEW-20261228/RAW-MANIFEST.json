@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "role": "CURRENT_ORIGINAL_CANDIDATE_INPUT_ONLY",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8050,
+      "sha256": "3e31ec273c74eb060eb0586496d3239c45ba7fb24208687c9f5809c48853617a"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1881,
+      "sha256": "39a6a101b236cd554f60832e1b3633c0348af9a5b1f8357311087ca8b8bf142c"
+    },
+    {
+      "path": "CANDIDATE-SEMANTIC-REVIEW.json",
+      "bytes": 2319,
+      "sha256": "844f0fd7dfabab9d3d89e386a39b51961485caf0283326c96ea593e72140a7a5"
+    },
+    {
+      "path": "ORIGINAL-LINUX-LOADER-PROVENANCE.json",
+      "bytes": 2893,
+      "sha256": "76f07d23244bf4cfad3f587c21f7079479b16ea66e0eb2b2361cb2049af12c14"
+    },
+    {
+      "path": "UPSTREAM-REMOTE-CLOSURE-PROOF.json",
+      "bytes": 2180,
+      "sha256": "2c75324c819e4c57e6d4e81d2a64eed9e4f2cdcdc70e7a527e65aea7cff1b683"
+    },
+    {
+      "path": "GIT-RECORD-BYTE-PROOF.json",
+      "bytes": 2003312,
+      "sha256": "eff28e6016f461949730d226f627aa26ddfe0b821f2edf46d4567e531e517ac8"
+    },
+    {
+      "path": "OBJECT-PRESENCE.json",
+      "bytes": 177,
+      "sha256": "e0df01f29e089c346c1bedea5c00c9f3ae2a7fb3530eca35c4e0314f0c5d8afa"
+    },
+    {
+      "path": "ORIGINAL-HELPER-PINS.json",
+      "bytes": 2577,
+      "sha256": "abbd5d01184124ea3d4e502f177d8f64db0ae720e19562b9ee478ce363eeceeb"
+    },
+    {
+      "path": "TEMPLATE-PARAMETERS.json",
+      "bytes": 728,
+      "sha256": "07bacbc343e00bf355705bd3b150a94ecc74259b313b4dc0eb8cd3a84ef9e74b"
+    },
+    {
+      "path": "UPSTREAM-CLOSURE-PROOF.json",
+      "bytes": 438,
+      "sha256": "6b06ac65457f12727e295421344bc18e048910c706d2968eeb2fb192ed486057"
+    },
+    {
+      "path": "REVIEW-01-GIT-COMMANDS.json",
+      "bytes": 6177,
+      "sha256": "f6de1293d35c46778037364586232fe627bb576ff84674297194e6cbec7d125e"
+    },
+    {
+      "path": "PROVENANCE-GIT-COMMANDS.json",
+      "bytes": 693,
+      "sha256": "08747ef9130afd8eebb51fce62d996ef5074dc67493f59744bcfbc708d3980ab"
+    },
+    {
+      "path": "PREFLIGHT-HELPERS.py",
+      "bytes": 1606,
+      "sha256": "145819d822d50bc2e59559b2635bd6752dc4d23f3aecd285cb5c7a56c5c82e6d"
+    },
+    {
+      "path": "REVIEW-SEMANTICS-01.py",
+      "bytes": 12947,
+      "sha256": "f71878c492b70ffd60471309fb92e0d4a534012cccc94a0d070b52b490473d46"
+    },
+    {
+      "path": "VERIFY-PROVENANCE-01.py",
+      "bytes": 8295,
+      "sha256": "ddf1f2d13acd288aebc347531d43e787e375bc75345fe46924e3f3b6107543b6"
+    },
+    {
+      "path": "VERIFY-REMOTE-CLOSURE.py",
+      "bytes": 2846,
+      "sha256": "4caa370af245a8a94ec8ead6997dcd131c8b5953f4f1aeb9c3ed32804209ab4e"
+    },
+    {
+      "path": "source/.github/workflows/mezan-production-release.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "source/backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+    },
+    {
+      "path": "source/backend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d"
+    },
+    {
+      "path": "source/backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "path": "source/scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "source/scripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e"
+    },
+    {
+      "path": "source/scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    },
+    {
+      "path": "source/scripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36"
+    }
+  ],
+  "upstream_original_JSON_ZIP_log_API_referenced_not_duplicated": true
+}

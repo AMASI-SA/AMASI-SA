@@ -1,0 +1,60 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "rows": [
+    {
+      "id": "C01",
+      "requirement": "Original artifact/API/run/job/sole JSON bytes",
+      "result": "PASS",
+      "evidence": "CANDIDATE-SEMANTIC-REVIEW.json"
+    },
+    {
+      "id": "C02",
+      "requirement": "Current source/tree/base/lineage/intent full-history",
+      "result": "PASS",
+      "evidence": "CANDIDATE-SEMANTIC-REVIEW.json; GIT-RECORD-BYTE-PROOF.json"
+    },
+    {
+      "id": "C03",
+      "requirement": "All3637source entries mode/path/OID/bytes/SHA",
+      "result": "PASS",
+      "evidence": "GIT-RECORD-BYTE-PROOF.json"
+    },
+    {
+      "id": "C04",
+      "requirement": "Native source/base projection manifests and critical6",
+      "result": "PASS",
+      "evidence": "GIT-RECORD-BYTE-PROOF.json"
+    },
+    {
+      "id": "C05",
+      "requirement": "Client origin/frontend source/build/repro/RG canonical identity",
+      "result": "PASS_ORIGINAL_PURE_VALIDATORS",
+      "evidence": "CANDIDATE-SEMANTIC-REVIEW.json"
+    },
+    {
+      "id": "C06",
+      "requirement": "Actual literal checkout and Linux canonical loader11/upload12",
+      "result": "PASS_QUALIFIED_ORIGINAL_LOGS",
+      "evidence": "ORIGINAL-LINUX-LOADER-PROVENANCE.json"
+    },
+    {
+      "id": "C07",
+      "requirement": "First ANSI CLI read refusal and lack of separate Freeze stdout",
+      "result": "RETAINED_LIMITATIONS",
+      "evidence": "ORIGINAL-LINUX-LOADER-PROVENANCE.json"
+    },
+    {
+      "id": "C08",
+      "requirement": "Remote6files/2parts/RAW26/25CRC and frozen registry",
+      "result": "PASS",
+      "evidence": "UPSTREAM-REMOTE-CLOSURE-PROOF.json"
+    },
+    {
+      "id": "C09",
+      "requirement": "Full NTFS loader/build/Host/Cloud/SourceCI overall",
+      "result": "NOT_PERFORMED_OR_ACCEPTED",
+      "evidence": "REPORT.json limits"
+    }
+  ],
+  "role": "INPUT_ONLY"
+}

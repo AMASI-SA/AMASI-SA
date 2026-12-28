@@ -1,0 +1,65 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "candidate_JSON_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+  "candidate_ZIP_sha256": "e58f53631406cd26046ed20cc725fbfe956bb22d8627b1c80cbaf15e072749af",
+  "original_JSON_ZIP_equal": true,
+  "ZIP_CRC": true,
+  "artifact_ID": 18030738105,
+  "producer_run": 52248809527,
+  "attempt": 1,
+  "job": 161574999327,
+  "original_native_steps": [
+    {
+      "number": 11,
+      "name": "Freeze a candidate reviewed intent from the source commit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "name": "Retain the candidate reviewed intent",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "raw_log_sha256": "d296ddb48bd3ab4eefd301aee5e82cfef356a68ccfd5372d82cd65b9f32a44ea",
+  "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "original_pure_validator_calls": [
+    "validate_source_manifest",
+    "_source_proof",
+    "_validate_frontend_evidence",
+    "_reviewed_client_environment",
+    "_assert_client_environment_binding",
+    "source_manifest_summary",
+    "canonical_identity_core",
+    "deterministic_release_id",
+    "build_source_manifest"
+  ],
+  "all_source_records_rehashed": [
+    {
+      "scope": "backend_runtime_source",
+      "records": 1759,
+      "all_bytes_sha256_mode_blob_paths_exact": true
+    },
+    {
+      "scope": "release_control_source",
+      "records": 372,
+      "all_bytes_sha256_mode_blob_paths_exact": true
+    },
+    {
+      "scope": "frontend_source",
+      "records": 1506,
+      "all_bytes_sha256_mode_blob_paths_exact": true
+    }
+  ],
+  "critical_files_rehashed": 6,
+  "previous_source_ancestor_and_intent_pair": true,
+  "base_to_A_intent_full_history_empty": true,
+  "original_protocol_helpers_unmodified": true,
+  "whole_load_candidate_locally_executed": false,
+  "local_platform_limit": "Windows NTFS mode boundary is unchanged; no permission shim, global patch or POSIX emulation. Whole canonical loader acceptance is assessed from the original Linux producer invocation/steps, separately.",
+  "source_CI_overall_or_B_Host_acceptance": false,
+  "CloudBuild_observed": false
+}
