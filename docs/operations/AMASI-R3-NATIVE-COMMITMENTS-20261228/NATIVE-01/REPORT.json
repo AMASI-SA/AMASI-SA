@@ -1,0 +1,93 @@
+{
+  "task": "AMASI-R3-NATIVE-COMMITMENTS-20261228",
+  "status": "VERIFIED_LOCAL_FIX_FROZEN_SOURCE_WIP_NOT_RELEASE_ACCEPTED",
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "source_tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50",
+  "RED_parent": "6b009666e02cc2195068effa19837f82a2982dea",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r3-native-budget-proof-20261228",
+  "confirmed_defect": "After a valid synthetic native reservation, loss of any required stored actual/remaining/lag monetary field or source_digest did not deny final dispatch. Missing monetary fields became zero in exposure summation; digest was not revalidated. Both final fence and production automated hook advanced CAS to dispatch_claimed. No current-owner/Production occurrence is established.",
+  "required_contract": [
+    "BudgetEvidence/_validate_budget requires all3 nonnegative monetary amounts, complete coverage and64hex source_digest.",
+    "_apply_observation atomically stores canonical integer halalas and source_digest alongside source time/accounts.",
+    "Final dispatch must not authorize when this stored witness is incomplete."
+  ],
+  "fix": "Inside require_native_write only, require a matching digest and all3 present nonnegative integer halala fields (bool rejected; BSON Int64 preserved), then sum indexed values without zero defaults before final CAS.",
+  "scope": {
+    "product": "backend/mezan_mcp/ai_ads_authority.py",
+    "tests": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+    "product_numstat": "7add/2del",
+    "tests_numstat": "75add/0del",
+    "changed_existing_product_functions": [
+      "require_native_write"
+    ],
+    "all_other_product_AST_constants_and_original_test_AST_equal_D465": true,
+    "cap_permissions_provider_and_clock_logic_changed": false,
+    "intent_full_history_empty": true
+  },
+  "verification": {
+    "RED_01": {
+      "exit": 1,
+      "counts": {
+        "passed": 5,
+        "failure": 8,
+        "error": 0,
+        "skipped": 0
+      },
+      "seconds": 9.00080069998512,
+      "expected_failure": "8 missing-field/entrypoint combinations advanced dispatch CAS; no setup errors or skips."
+    },
+    "GREEN_01": {
+      "exit": 0,
+      "counts": {
+        "passed": 13,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "seconds": 7.346629500039853,
+      "same_RED_test_bytes": true
+    },
+    "GREEN_RELATED_02": {
+      "exit": 0,
+      "counts": {
+        "passed": 24,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "seconds": 16.47665640001651,
+      "scope": "13 new cases plus11 original monetary/coverage/once-only/defensive/collector cases, including multi-platform saved collection and evidence=None."
+    },
+    "unique_green_cases": 24,
+    "not_37_distinct_cases": true,
+    "network_external_attempts": 0,
+    "env_file_opens": 0,
+    "production_env_loaded": false,
+    "diff_check_exit": 0,
+    "source_remote_ref_and_two_blob_bytes_exact": true,
+    "source_binding_qualification": "Local captures ran with D465/RED HEAD and exact pinned dirty product/test bytes;9c2 commits those same blobs. Do not label the local runs as literal9c2 checkouts or LinuxCI."
+  },
+  "limits": [
+    "Synthetic fault injection into an isolated original real-Mongo UUID fixture, with fixed NOW and fixture-installed fence declarations; no live provider ability or affected owner is proved.",
+    "Current combined native collector still always returns evidence=None: complete remaining commitments and monetary reporting-lag proofs for all accounts/platforms are absent. Diagnostic Google lifetime ceilings remain non-atomic and non-authoritative.",
+    "No native proof producer/activation bridge/endpoint, cap change, FX assumption, refund or recovery was introduced; a refused claim stays reserved before CAS.",
+    "Draft clock#2608/fe107 remains unchanged and is NOT included in this D465 branch. These two changes touch the same function/test file; explicit future composition and fresh joint verification are required. The known clock fix is not replaced.",
+    "No physical global hard spending cap, actual account coverage/lag/future provider mutation fencing, automated ad authority or current runtime activation is established.",
+    "Tests cover absent required fields and valid native int/BSON Int64 witnesses; they are not an exhaustive corruption/migration suite.",
+    "Diagnostic summary handling for malformed stored rows was not changed; this patch governs final dispatch only."
+  ],
+  "raw": {
+    "file": "R3-NATIVE-PROOF-RAW-01.zip",
+    "bytes": 38769,
+    "sha256": "d61c71283fb6b643757c865ec174aa330b35a3fc7e4c00dddd7fb1b812fc644b",
+    "members": 39,
+    "listed_members": 38,
+    "manifest_sha256": "d151e3a514e67a72be3450b96c44f7afba65435f5ca6db045d33fc165b343469",
+    "all_size_hash_crc_pass": true
+  },
+  "new_PR_and_CI": "Root requested Draft for this immutable9c2 after this evidence checkpoint. PR/CI are pending here; never reuse clock CI as acceptance for this source.",
+  "production_changed": false,
+  "Code_lease_flags_live_business_provider_model_actions": false,
+  "next_safe_action": "Push documentation checkpoint, open Draft for exactly9c2, attach it and collect the original first-attempt CI read-only without source changes/rerun/dispatch/cancel."
+}

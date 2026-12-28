@@ -1,0 +1,43 @@
+{
+  "scope": "FRESH_REMOTE_SOURCE_COMMIT_AND_BLOB_BINDING_ONLY",
+  "head": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50",
+  "RED_parent": "6b009666e02cc2195068effa19837f82a2982dea",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r3-native-budget-proof-20261228",
+  "provider_commit_metadata": [
+    {
+      "label": "GREEN",
+      "sha": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+      "parent": "6b009666e02cc2195068effa19837f82a2982dea",
+      "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "api_sha256": "4adef6aae852fd0765210536fbccf9de47971dddb007c49dfb2f991bff19b26e"
+    },
+    {
+      "label": "RED",
+      "sha": "6b009666e02cc2195068effa19837f82a2982dea",
+      "parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "tree": "8236552aea069f7ca55743620e5d2febac9597bf",
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "api_sha256": "8462bceec2c457a932f0b3ee960119cad4e229facef132694fe9069157b4919a"
+    }
+  ],
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "git_blob": "20db21e201abd8fd5c72d8d29426f2ba190d40e7",
+      "bytes": 43127,
+      "sha256": "e2f52f4b89910bdf49277604f7567bd39aac036f2bb95396980269915eee5410"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "git_blob": "537a0ca210364b5b85d94f3a018cea48ae299d84",
+      "bytes": 23057,
+      "sha256": "7422bbb8df4ede77a1a8d4984fe173d6d70144d6f0646dfe889bf827739fa01f"
+    }
+  ],
+  "all_source_remote_bytes_exact": true,
+  "all_parents_paths_and_tree_exact": true,
+  "no_LinuxCI_or_live_acceptance_claim": true
+}

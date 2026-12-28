@@ -1,0 +1,196 @@
+{
+  "scope": "SYNTHETIC_WINDOWS_LOOPBACK_EVIDENCE_NOT_LINUXCI_OR_LIVE",
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "files": [
+    {
+      "path": "CONTRACT.json",
+      "bytes": 3888,
+      "sha256": "915a70103967b29da96d4b6e2c933b59771157c07159b048694cd127ba58e86a"
+    },
+    {
+      "path": "FINAL-TWO-FILE.patch",
+      "bytes": 6420,
+      "sha256": "aea9456d59a3618f82508af15f554029fb7a3bfa26af9b13342dda405dce86bd"
+    },
+    {
+      "path": "GREEN-01/NETWORK-ENV-AUDIT.json",
+      "bytes": 179,
+      "sha256": "6be103ac5cf8e715bcae4329a87cf79911a72ff13358357ef47d60c2f84ca8db"
+    },
+    {
+      "path": "GREEN-01/RESULT.json",
+      "bytes": 3212,
+      "sha256": "c6d9420c4ed8d49d9bae01e5e281566fd2ef3c337ca751dd3c323a568c148188"
+    },
+    {
+      "path": "GREEN-01/START.json",
+      "bytes": 2367,
+      "sha256": "b4ea2534ba3f5d4b1a4f835942e4ad131329c1d865688ddab4c48a019e4af3ed"
+    },
+    {
+      "path": "GREEN-01/pytest.xml",
+      "bytes": 2695,
+      "sha256": "9178c9ed9c7f74f2cd7dca1b6945a18e1ed76dc205421f09b0e66247df78b381"
+    },
+    {
+      "path": "GREEN-01/source.patch",
+      "bytes": 1437,
+      "sha256": "d08b82d9b0b32809fa2214e862a79f701865dd8a7382f4019cab64d78f926298"
+    },
+    {
+      "path": "GREEN-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "GREEN-01/stdout.txt",
+      "bytes": 574,
+      "sha256": "974e4fdcfbb199b092b0fe7892a3cf52544135c70b246cf5069e59430901c81a"
+    },
+    {
+      "path": "GREEN-LOCAL-COMMIT.json",
+      "bytes": 1283,
+      "sha256": "3b313d3d976ad50023fbf55098c983adc8070a54ae79b3d0184d7536ee09fab8"
+    },
+    {
+      "path": "GREEN-RELATED-02/NETWORK-ENV-AUDIT.json",
+      "bytes": 179,
+      "sha256": "a8af68162057dcd56fd2555d40ef5181e49e3ff65829cdeb8b7a2985aaf49905"
+    },
+    {
+      "path": "GREEN-RELATED-02/RESULT.json",
+      "bytes": 5271,
+      "sha256": "e3a1886bb8823e09ae97d303e41e914a0ff5d4dc092523fa48ca49afd697594e"
+    },
+    {
+      "path": "GREEN-RELATED-02/START.json",
+      "bytes": 3585,
+      "sha256": "1edf13322a1e84accbebbe7aa3df47f8ca9a1dab17ff074df9aad4b9542adff7"
+    },
+    {
+      "path": "GREEN-RELATED-02/pytest.xml",
+      "bytes": 4478,
+      "sha256": "21484618f2514a44c1ffec43184a80eb04bd86a457ae0c00a6a0d676397644d7"
+    },
+    {
+      "path": "GREEN-RELATED-02/source.patch",
+      "bytes": 1437,
+      "sha256": "d08b82d9b0b32809fa2214e862a79f701865dd8a7382f4019cab64d78f926298"
+    },
+    {
+      "path": "GREEN-RELATED-02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "GREEN-RELATED-02/stdout.txt",
+      "bytes": 575,
+      "sha256": "668c2666c62b937a81cfef10e115d07369923680096a0ca920c94b862f7eb9c5"
+    },
+    {
+      "path": "INITIAL-REMOTE-VERIFIED.json",
+      "bytes": 903,
+      "sha256": "8594ca3cc9a584fb24e0a3a82ae4ddef1e50434ce7e6648970b10b26531e593d"
+    },
+    {
+      "path": "PYTEST_OWNED_LOOPBACK_ONLY.py",
+      "bytes": 1530,
+      "sha256": "caa4a1e06b468c629290798d96249d8514a2e47fb1a11f304ae3b5df15bf342e"
+    },
+    {
+      "path": "RED-01/NETWORK-ENV-AUDIT.json",
+      "bytes": 179,
+      "sha256": "6be103ac5cf8e715bcae4329a87cf79911a72ff13358357ef47d60c2f84ca8db"
+    },
+    {
+      "path": "RED-01/RESULT.json",
+      "bytes": 5752,
+      "sha256": "b72532a8456b400572f263b84df21b69de0e4db9cf0761c8785288b4e55a65c4"
+    },
+    {
+      "path": "RED-01/START.json",
+      "bytes": 2361,
+      "sha256": "73d714b6831707ccb1bbc7c13f49d988b769f44f915ce49c0baabea9bc53fb6e"
+    },
+    {
+      "path": "RED-01/pytest.xml",
+      "bytes": 25709,
+      "sha256": "5910fdf1957ca936703e980eca821dd2a99d732656d2855e45e7b1fe58d215d2"
+    },
+    {
+      "path": "RED-01/source.patch",
+      "bytes": 4983,
+      "sha256": "830718fc5e5ffd5d3b75fb510de4a565a62bb370c9f757994343db9c72c3a8ac"
+    },
+    {
+      "path": "RED-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-01/stdout.txt",
+      "bytes": 22925,
+      "sha256": "fce0d9150c5f8be1bfc86d00dd633821de42cca58227c61368df096c17e0f356"
+    },
+    {
+      "path": "RED-LOCAL-COMMIT.json",
+      "bytes": 619,
+      "sha256": "b1116212d30129b561972192c7a8c07ff30bf7a8f21b7346087ca6d52d84cb36"
+    },
+    {
+      "path": "REGRESSION-TESTS-RED.py",
+      "bytes": 4336,
+      "sha256": "7e81a255e79a05c9dbd390a512e473bc76667c49f143fb0323d5f1e56cd5ff97"
+    },
+    {
+      "path": "RUN-TESTS-RELATED.py",
+      "bytes": 4048,
+      "sha256": "b8bc17178e32ba3d7da3e597c62e78cc4226c63bec42139c185d6ef9d50e46bf"
+    },
+    {
+      "path": "RUN-TESTS.py",
+      "bytes": 3926,
+      "sha256": "8b6b06bdaa5863b9235696d55c90a26138b1f6fdd0817f9b072203f092791a79"
+    },
+    {
+      "path": "SCOPE-PROOF.json",
+      "bytes": 1303,
+      "sha256": "7f333e5a717f9212259b479ed2947eb28c41a9b5efa68d92db79a186161409f3"
+    },
+    {
+      "path": "SETUP-CLASSIFICATION.json",
+      "bytes": 253,
+      "sha256": "84708ed41b7e81c1825b9610e931c038dc7943f21d4a08b5ee6568f08a8a18be"
+    },
+    {
+      "path": "SOURCE-PIN.json",
+      "bytes": 3664,
+      "sha256": "f558c8c18c24ea6a9fe6fee07c509d43c32ed37fc8403d4cef462761049b080e"
+    },
+    {
+      "path": "SOURCE-PUSH.json",
+      "bytes": 752,
+      "sha256": "201ebc93954b51e9db041384d9e32e34644f327e944e2510542d01f1321af79a"
+    },
+    {
+      "path": "SOURCE-REMOTE-REF.json",
+      "bytes": 1329,
+      "sha256": "6b5f93b3b4d3509800c6e8bd0ebde638ec5774652064ed21863946640dce20a9"
+    },
+    {
+      "path": "SOURCE-REMOTE-VERIFIED.json",
+      "bytes": 1730,
+      "sha256": "c111d1088c5016fb3b74822b1f536bc471503bffe1245fe5cb66d10b9c207202"
+    },
+    {
+      "path": "VERIFY-SCOPE.py",
+      "bytes": 2727,
+      "sha256": "164c9df82782ab408e2048915e183894a8373940d9a5184667c06aa121c146dd"
+    },
+    {
+      "path": "WORKTREE-BASELINE.json",
+      "bytes": 936,
+      "sha256": "30c775c48fc9ceba13dadc001a214a98dc6d21877ac4f7145e428094f1440d92"
+    }
+  ]
+}
