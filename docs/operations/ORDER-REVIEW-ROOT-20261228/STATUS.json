@@ -1,9 +1,9 @@
 {
   "task_id": "ORDER-REVIEW-ROOT-20261228",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/order-review-root-20261228",
+  "branch": "codex/order-review-release-evidence-20261228",
   "base_sha": "9849058d6adee3ccbc99c2e92decf06c365c263e",
-  "state": "release_candidate_verification_in_progress",
+  "state": "merged_publication_blocked_shared_terminal",
   "authority": {
     "isolated_branch_commit_push": true,
     "merge": true,
@@ -81,24 +81,50 @@
     }
   ],
   "remaining": [
-    "Identify the exact displayed-approval rejection boundary in the live failing case; repeated GET fingerprints are stable, and integration trace contains no matching record.",
-    "Do not claim the original first-order failure is fixed without its exact response and successful candidate verification.",
-    "Map first activation to a verified Emergent publish instead of equating platform publish identifiers with Git commits.",
-    "Complete independent review and CI before any separately authorized integration/release.",
-    "Canonical release handoff will be linked to the reviewed PR; preserve unrelated Issue #1006 content and capacity limits."
+    "Obtain accessible shared /app terminal without stealing another chat tab or clearing its lease.",
+    "Publish the reviewed merged candidate only after all v5 gates pass.",
+    "Identify exact component_source_event_stale boundary; not claimed fixed.",
+    "Do not claim original first-order error fixed without exact response.",
+    "First activation-to-Emergent-publish attribution remains unproven."
   ],
   "risks": [
-    "Approval snapshot schema now includes new semantic facts. A pre-existing pending approval cannot silently adopt changed facts and may require explicit reapproval.",
-    "No quantity, valuation, classification, source order, financial or provider data was changed on Production.",
-    "No fix in this branch has been deployed."
+    "Pending approvals with changed semantic facts may require explicit reapproval.",
+    "Runtime has not been changed by this task.",
+    "Other shared release is in progress; its workspace must not be treated as this candidate."
   ],
-  "next_safe_action": "Run fresh scoped verification, review the exact diff, open the PR against current Production, freeze source A / intent-only B after source readiness, require final CI, then merge and perform /app status, rehearsal, prepare/prepublish and verified publication. Stop at another owner lease or inaccessible /app.",
+  "next_safe_action": "After the current shared-editor owner finishes, obtain /app terminal and run python scripts/production_release_guard.py status. Continue only when inactive; fresh-fetch reviewed production, verify exact deployment tree/source and rehearse matching frozen intent before own prepare/prepublish, publication and UI plus three-probe verification.",
   "unrelated_work_preserved": "Original shared checkout, other chats' worktrees, Mongo server and databases, Emergent workspace and release leases.",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2626",
-  "ci": "PR checks pending on final source after current-base integration",
-  "release_guard": "not_started; shared /app editor new-tab load blocked and existing tab owned by another chat",
-  "deployment": "authorized_by_user; not_started",
+  "ci": {
+    "final_B_passed_checks": 35,
+    "pending": 0,
+    "failed": 0,
+    "release_readiness_run": 52374304215,
+    "release_readiness": "success; Node20 and Node24 Linux clean-clone adapter/package rehearsals passed",
+    "source_intent_artifact": 18080084423,
+    "source_readiness_run": 52370841750
+  },
+  "release_guard": "not_started; shared editor controlled by active AMASI-management chat; do not clear any lease",
+  "deployment": "authorized; not_started; no change to /app by this task",
   "source_checkpoint_sha": "294892edd9c63e7b87c0f0fb4c68ca434e4828b8",
   "source_checkpoint_tree": "74d644811f2d25d30e92cc314dd534620112f536",
-  "original_base_sha": "ec1c0e62de825a292f2e156717ec5b3f61449630"
+  "original_base_sha": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "observed_at_utc": "2026-12-28T20:22:41.566632+00:00",
+  "source_branch": "codex/order-review-root-20261228",
+  "release_source_sha": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "release_intent_commit": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+  "production_merge_sha": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "intent_sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120",
+  "merge": {
+    "method": "merge",
+    "merged_at": "2026-12-28T20:20:47Z",
+    "tree_equals_intent_commit": true,
+    "source_is_ancestor": true,
+    "diff_after_source": [
+      "release/release-intent-v5.json"
+    ]
+  },
+  "canonical_ledger": "Issue #1006 cross-reference to PR #2626 verified. Issue comment capacity is exhausted; preserve unrelated body/comments. PR body is linked handoff record.",
+  "evidence_branch_policy": "Evidence only. Do not merge this status checkpoint into a frozen release or deploy it. Frozen source A and intent B remain on source branch unchanged."
 }
