@@ -28,14 +28,30 @@
     "backend/tests/test_qoyod_manual_send_jobs.py"
   ],
   "tests": "Python compile of all 4 modified files passed; isolated execution of actual extracted prewrite gate functions passed for stale_salla_snapshot and component_reconciliation_required, plus malformed/sensitive diagnostic suppression. Full pytest integration not run (isolated executor lacks pytest, pymongo, mongomock_motor; Emergent guard status pending).",
-  "pr": "none",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2624 (Draft, do not merge)",
   "ci": "not_started",
   "merge": "not_started",
-  "release_guard": "status pending; do not take or clear another lease",
+  "release_guard": "Independent terminal still waiting for status result; concurrent release verification may be holding lock; no inactive status observed.",
   "deployment": "none by this task",
   "production_changed": "no",
   "next": "Run full focused test suite on isolated Git worktree after guard inactive; inspect live sanitized stage with a safe prewrite attempt only where prior failure was proven. Fix root cause then govern v5 release. No merge or publication of diagnostic-only WIP.",
   "ledger": "Issue #1006 previously rejected comments due to limit; this task-specific WIP is remote checkpoint.",
   "last_source_commit": "754b5b4dac4b8e9082ab05fdf84e5a75bec5f8e9",
-  "diagnostic_fix": "Preserve fixed Salla failure reason and stage through manual prepaid job refusal; whitelist fields only and never expose raw provider error. No change to financial gates or replay behavior. Added regression tests in project suite."
+  "diagnostic_fix": "Preserve fixed Salla failure reason and stage through manual prepaid job refusal; whitelist fields only and never expose raw provider error. No change to financial gates or replay behavior. Added regression tests in project suite.",
+  "latest_review": {
+    "total": 199,
+    "confirmed_sent": 43,
+    "verified_after_interruption": 5,
+    "already_complete": 2,
+    "existing_invoice_rounding_unsettled": 4,
+    "ineligible_payment": 1,
+    "ineligible_status": 6,
+    "current_hold_outside_original_product_failure": 138,
+    "ready_to_resume": 0
+  },
+  "reconciliation": {
+    "prior_snapshot_unsent": 601,
+    "prior_snapshot_repair_markers": 0,
+    "fresh_full_scan": "started from owner UI; pending, no financial sends; no result claimed"
+  }
 }
