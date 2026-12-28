@@ -1,0 +1,108 @@
+{
+  "task": "STATIC_SELECTED_VARIANT_PHYSICAL_COVERAGE_DIAGNOSTIC",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "verdict": "DATA_QUALIFICATION_NO_REPRODUCED_SOURCE_DEFECT",
+  "material_findings": [],
+  "observed": {
+    "retained_availability_records": 2,
+    "snapshot_complete": true,
+    "update_state": "ready",
+    "last_error_code": null,
+    "both_known_observed_and_final_four_fields_null": true,
+    "missing_data_only_physical_inventory_coverage_unproven": true,
+    "prior_independent_identity_review": "9382cf551fba391aeb083d5d3a15f7be3c76d363",
+    "prior_identity_report_sha256": "196b4a92043a5132c60e641a4310564fe7b11160328dbf4d0ef7d798cc19421d"
+  },
+  "deduction": [
+    "The completed and fresh generation is a saved observation, not proof that every catalogue variant has physical stock coverage.",
+    "For a successfully validated nonempty selected group, each physical field is a non-null numeric string and total produces a known physical subtotal. Both known_observed_quantities.physical values are null, so the consumer had no validated exact selected-variant rows, under this pinned code. This is not an inference that physical stock is zero or absent in the business.",
+    "A global source warning alone would hide final quantities while preserving a known subtotal from matching rows. It does not by itself explain these all-null pre-gate subtotals. The availability envelope does not retain warning_count, so its actual value is not inferred.",
+    "The raw observations do not expose owner-scoped native occupancy, receipts, saved catalogue crosswalk or generation pages. They cannot distinguish no native lot, parent-only or other-variant lots, excluded ambiguous identity, or a stored crosswalk mismatch. No one of those business causes is claimed as proven."
+  ],
+  "contract_trace": [
+    {
+      "anchor": "backend/mezan_mcp/ads_decision_sources.py:197",
+      "contract": "Catalogue is user_id-owner scoped; product, SKU and exact variant selectors are combined. Required mezan/salla IDs and variants.id survive the projection."
+    },
+    {
+      "anchor": "backend/mezan_mcp/ads_decision_reports.py:79",
+      "contract": "Read ready inventory status, prove all canonical page headers, validate selected page IDs/checksums/rows in a Mongo read snapshot, then recheck the same generation. Match source product by mezan_product_id and exact variant alias."
+    },
+    {
+      "anchor": "backend/mezan_mcp/ads_decision_reports.py:193",
+      "contract": "Known selected catalogue variant may produce an empty physical group. Never borrow aggregate product rows, another variant, provider quantity or prior generation."
+    },
+    {
+      "anchor": "backend/mezan_mcp/ads_decision_reports.py:203",
+      "contract": "Keep observed subtotal separate; final quantities require rows, a fresh complete snapshot and zero global source warnings. Row physical completeness further requires all four values known."
+    },
+    {
+      "anchor": "backend/mezan_mcp/inventory_read.py:112",
+      "contract": "Producer uses the original native projection, validates exact row schema and non-null physical values, aliases with the same owner-plus-string-ID helper and publishes pages only through the atomic ready pointer."
+    },
+    {
+      "anchor": "backend/operational_inventory_projection.py:49",
+      "contract": "Read only owner-scoped physical collections. Catalogue is selected from identities in warehouse occupancy. Full occupancy survives projection; provider quantity is excluded from ordinary native reads."
+    },
+    {
+      "anchor": "backend/operational_inventory_projection.py:74",
+      "contract": "Require a unique native product and exact saved variant membership. Unresolved product identity or quantity is skipped with a warning; it is not silently mapped by label."
+    },
+    {
+      "anchor": "backend/operational_inventory_projection.py:234",
+      "contract": "Build quantities from warehouse occupancy, original receipts and reservations/consumption. Blocked receipt evidence keeps physical stock as held; a receipt veto alone does not remove an otherwise resolved physical row."
+    },
+    {
+      "anchor": "backend/fulfillment_v2_routes.py:329",
+      "contract": "Eligibility uses current posted receipt or original adoption proof, exact owner/location/warehouse/lot/product/configuration/variant and quantity bounds. Negative condition/valuation/receipt states veto saleability."
+    },
+    {
+      "anchor": "backend/salla_stock_opening.py:55",
+      "contract": "stock_option_source is a guarded read-only catalogue option-identity recovery from one complete identified cached SKU snapshot. It does not create physical occupancy, a receipt or valuation, and cannot turn live option binding into physical coverage."
+    },
+    {
+      "anchor": "backend/mezan_mcp/finance_read.py:261",
+      "contract": "One explicitly configured, enabled owner; actor_id equals tenant_id, stored principal binding and live owner status are checked. Inventory status and decision/catalogue share that authorized owner. Actual private binding documents were not inspected here."
+    },
+    {
+      "anchor": "backend/mezan_mcp/finance_projection.py:46",
+      "contract": "Producer and consumer share alias(owner, str(value)); no distinct owner/ID normalization defect is demonstrated by the pinned paths."
+    }
+  ],
+  "native_evidence_needed": [
+    "Read-only reconciliation first: exact native product crosswalk and selected variant IDs, then same-owner warehouse occupancy and ready-generation rows. Retain generation/observation and selected page/header evidence; reject aggregate or other-variant substitution. This task performs none of those live reads.",
+    "If matching physical lots are missing in the original authority, use the existing authorized original receipt/preparation/opening/stocktake process only after its business evidence and approvals are valid. An option identity, provider commerce quantity or saved catalogue refresh is insufficient.",
+    "A proven lot needs owner, native product and exact variant, active warehouse/location, finite nonnegative explicit quantity, lot/receipt identity and matching configuration. Saleable availability additionally needs receipt eligibility, valid condition/valuation state and reconciled ordinary plus bundle/component reservations.",
+    "Let the existing producer publish a new atomic native observation; consumer acceptance still requires fresh matching generation, canonical pages, no global warnings and known per-row quantities. Do not patch snapshot counts or weaken the warning/identity gates.",
+    "Explicit proven zero stock is distinct from a missing row. Inventory valuation additionally requires original authoritative moving-weighted-average cost evidence; operational opening cost is not accounting valuation. Neither zero stock nor value is established here."
+  ],
+  "existing_tests_inspected_not_run": [
+    {
+      "file": "backend/tests/test_mezan_mcp_ads_inventory.py",
+      "cases": [
+        "test_public_known_variant_keeps_exact_stock_or_unknown",
+        "test_source_warning_preserves_subtotals_but_withholds_complete_stock",
+        "test_public_variant_lookup_retains_every_catalogue_fence",
+        "test_missing_relevant_page_is_not_a_partial_stock_total",
+        "test_generation_change_after_page_read_is_rejected"
+      ],
+      "scope": "Existing native fixtures cover string/integer/BSON variant identity and absent/other-variant/aggregate/selected/explicit-zero cases. Names and source inspected only; no new execution or prior CI acceptance claimed."
+    },
+    {
+      "file": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "scope": "Original unknown-cost versus opening valuation and generation/source read boundaries inspected only."
+    }
+  ],
+  "reviewer_actions": {
+    "source_edits": false,
+    "product_tests_added_or_run": false,
+    "live_MCP_provider_DB_calls": 0,
+    "cache_refresh": false,
+    "flags_changed": false,
+    "CI_build_or_suite": false,
+    "source_Git_objects_only": true
+  },
+  "qualification": "This establishes the current consumer-visible evidence gap, not the absence of business stock, the contents of native DB records or a reproduced consumer/owner/projection bug. No RED/GREEN or patch is justified from these originals alone.",
+  "next": "Root may retain DATA_QUALIFICATION and, when separately authorized, perform a bounded read-only native-row/crosswalk reconciliation. No new service or parallel inventory engine is proposed.",
+  "privacy": "Private business IDs, concrete generation/date values and all quantities/costs remain on D; public report contains flags, hashes, source anchors and structural record counts only."
+}

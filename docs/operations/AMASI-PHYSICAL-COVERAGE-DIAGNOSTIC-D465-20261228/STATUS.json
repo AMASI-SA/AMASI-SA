@@ -1,0 +1,10 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "verdict": "DATA_QUALIFICATION_NO_REPRODUCED_SOURCE_DEFECT",
+  "source_changed": false,
+  "production_changed": false,
+  "stock_or_zero_or_value_proven": false,
+  "live_calls": 0,
+  "tests_run": 0,
+  "checkpoint": "Sanitized static audit; no runtime patch"
+}

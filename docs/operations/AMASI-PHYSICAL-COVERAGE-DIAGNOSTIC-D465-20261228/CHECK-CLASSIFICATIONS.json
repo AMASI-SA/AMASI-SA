@@ -1,0 +1,9 @@
+{
+  "original_retained_selector_correction": {
+    "classification": "REVIEWER_TOOL_NAME_SELECTOR_ONLY",
+    "first_exit": 0,
+    "first_matching_observations": 0,
+    "reason": "Saved tool symbol can be bare; corrected selector to original symbol instead of requiring a namespace separator.",
+    "product_or_input_changed": false
+  }
+}

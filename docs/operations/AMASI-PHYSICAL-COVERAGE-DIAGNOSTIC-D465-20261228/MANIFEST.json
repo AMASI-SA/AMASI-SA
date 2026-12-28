@@ -1,0 +1,41 @@
+{
+  "scope": "Sanitized static physical-coverage qualification only",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8746,
+      "sha256": "f7084afd8e76288bed1b36c87542a655d8f4859e519d25c6c7f219a842dc2053"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1028,
+      "sha256": "dbbc8b45527e433544143d91877856acff75c67e364d3f8033ae23ec566821f7"
+    },
+    {
+      "path": "OBSERVED-NULL-GATES.json",
+      "bytes": 1163,
+      "sha256": "9201f35bb134c047f0f566a34adbb1ff12a52d84215163d78a3cce758e36a5b5"
+    },
+    {
+      "path": "SOURCE-ANCHORS.json",
+      "bytes": 6361,
+      "sha256": "5b57929b18fba50a7a13377da513abcda58b7ce812f315d033b6d978321fed3e"
+    },
+    {
+      "path": "CHECK-CLASSIFICATIONS.json",
+      "bytes": 338,
+      "sha256": "36eaeb1bf5ee150f2c62926be2794f30d2dcf21e0f0ba72d7dd4b58e3151be07"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 319,
+      "sha256": "9e962583cb36c598718ed525188aa6b1803127e99867866ebc868fc97c9c33db"
+    }
+  ],
+  "private_token_scan_passed": true,
+  "source_files_exact": 13,
+  "retained_current_group_input_files_unchanged": 10,
+  "source_or_live_changes": false,
+  "tests_executed": false
+}

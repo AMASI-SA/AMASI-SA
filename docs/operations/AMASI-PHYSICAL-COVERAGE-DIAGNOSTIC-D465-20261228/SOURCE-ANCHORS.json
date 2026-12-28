@@ -1,0 +1,251 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "bytes": 18973,
+      "sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "functions": [
+        {
+          "function": "catalogue",
+          "line": 197,
+          "end_line": 222
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "bytes": 22448,
+      "sha256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+      "functions": [
+        {
+          "function": "inventory_availability",
+          "line": 79,
+          "end_line": 238
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "bytes": 23915,
+      "sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214",
+      "functions": [
+        {
+          "function": "validate_rows",
+          "line": 86,
+          "end_line": 109
+        },
+        {
+          "function": "project_native",
+          "line": 112,
+          "end_line": 172
+        },
+        {
+          "function": "source_projection",
+          "line": 196,
+          "end_line": 228
+        },
+        {
+          "function": "build_once",
+          "line": 231,
+          "end_line": 331
+        },
+        {
+          "function": "read_ready",
+          "line": 334,
+          "end_line": 430
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/operational_inventory_projection.py",
+      "bytes": 25535,
+      "sha256": "fa0d102e31d325556be2acc528ff9b98d3918223b6eff0f5892ef70017c8a8de",
+      "functions": [
+        {
+          "function": "records",
+          "line": 49,
+          "end_line": 64
+        },
+        {
+          "function": "identity",
+          "line": 74,
+          "end_line": 86
+        },
+        {
+          "function": "_projection",
+          "line": 120,
+          "end_line": 146
+        },
+        {
+          "function": "_project_rows",
+          "line": 234,
+          "end_line": 391
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/fulfillment_v2_routes.py",
+      "bytes": 160050,
+      "sha256": "8ee71bafcde102257a51756d46897e87afb6da74d2392c050528215e28ed8d0a",
+      "functions": [
+        {
+          "function": "_load_inventory_evidence",
+          "line": 219,
+          "end_line": 265
+        },
+        {
+          "function": "_inventory_receipt_matches",
+          "line": 310,
+          "end_line": 326
+        },
+        {
+          "function": "_inventory_eligibility",
+          "line": 329,
+          "end_line": 414
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/salla_stock_opening.py",
+      "bytes": 14255,
+      "sha256": "edcab5394bf135b4f190242b6bb7b6d463f5a219dc3724796975761ac979300e",
+      "functions": [
+        {
+          "function": "stock_option_source",
+          "line": 55,
+          "end_line": 101
+        },
+        {
+          "function": "normalize_variants",
+          "line": 104,
+          "end_line": 141
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "bytes": 25970,
+      "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "functions": [
+        {
+          "function": "authorize",
+          "line": 261,
+          "end_line": 297
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/mezan_mcp/finance_projection.py",
+      "bytes": 11216,
+      "sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+      "functions": [
+        {
+          "function": "alias",
+          "line": 46,
+          "end_line": 48
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "bytes": 31525,
+      "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "functions": [
+        {
+          "function": "number",
+          "line": 50,
+          "end_line": 59
+        },
+        {
+          "function": "money",
+          "line": 62,
+          "end_line": 64
+        },
+        {
+          "function": "total",
+          "line": 67,
+          "end_line": 69
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/inventory_receipt_service.py",
+      "bytes": 2931,
+      "sha256": "8c8add44097c7f91127c47eb8468fce2b03a77675c71336132f5518d0e6264d8",
+      "functions": [
+        {
+          "function": "place_inventory_receipt",
+          "line": 13,
+          "end_line": 97
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/opening_inventory_service.py",
+      "bytes": 21964,
+      "sha256": "dd2254c54c4a0c18e500b1903e0b431db4ead4b02e24a08324b8614fa9db5c5f",
+      "functions": [
+        {
+          "function": "import_opening_inventory",
+          "line": 267,
+          "end_line": 289
+        },
+        {
+          "function": "approve_opening_inventory",
+          "line": 292,
+          "end_line": 360
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_inventory.py",
+      "bytes": 15196,
+      "sha256": "931b4d03725f3e31d237cd339f89935777458ce50c39ccf81a1e1c7016d2ee94",
+      "functions": [
+        {
+          "function": "test_public_known_variant_keeps_exact_stock_or_unknown",
+          "line": 176,
+          "end_line": 203
+        },
+        {
+          "function": "test_source_warning_preserves_subtotals_but_withholds_complete_stock",
+          "line": 124,
+          "end_line": 128
+        },
+        {
+          "function": "test_public_variant_lookup_retains_every_catalogue_fence",
+          "line": 208,
+          "end_line": 217
+        }
+      ],
+      "Git_exact": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "bytes": 5748,
+      "sha256": "f1e5273806fab3e3345ac47cb4c125e7571b13bffae290d1d53e8a87b10bd9bb",
+      "functions": [
+        {
+          "function": "test_unknown_cost_is_not_zero_and_opening_is_not_valuation",
+          "line": 70,
+          "end_line": 82
+        }
+      ],
+      "Git_exact": true
+    }
+  ],
+  "executed_source_functions": false,
+  "tests_executed": false
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "STATIC_SELECTED_VARIANT_PHYSICAL_COVERAGE_DIAGNOSTIC",
+  "rows": [
+    {
+      "requirement": "Explain current null gate",
+      "result": "PASS_NO_VALIDATED_EXACT_SELECTED_ROWS_VISIBLE",
+      "limit": "No underlying native DB absence claim"
+    },
+    {
+      "requirement": "Separate global warning from selected-row gap",
+      "result": "PASS_GLOBAL_WARNING_ALONE_NOT_SUFFICIENT",
+      "limit": "Actual warning_count unretained and not inferred"
+    },
+    {
+      "requirement": "Review owner, IDs and projection",
+      "result": "NO_DETERMINISTIC_DEFECT_PROVEN",
+      "limit": "Actual owner/catalogue/occupancy documents not read"
+    },
+    {
+      "requirement": "Reuse native inventory and option source",
+      "result": "PASS_EXISTING_NATIVE_CONTRACT_MAPPED",
+      "limit": "No writer/activation/projection rewrite"
+    },
+    {
+      "requirement": "Patch only proven bug",
+      "result": "NO_PATCH_NO_NEW_TESTS",
+      "limit": "Business/native evidence must precede any correction"
+    }
+  ]
+}

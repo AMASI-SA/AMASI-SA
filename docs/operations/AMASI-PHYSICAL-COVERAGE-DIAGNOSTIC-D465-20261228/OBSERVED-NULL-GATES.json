@@ -1,0 +1,48 @@
+[
+  {
+    "case_alias": "availability_1",
+    "snapshot_complete": true,
+    "update_state": "ready",
+    "last_error_code": null,
+    "known_observed_fields_present": true,
+    "known_observed_null_pattern": {
+      "physical": true,
+      "reserved": true,
+      "held": true,
+      "available": true
+    },
+    "final_null_pattern": {
+      "physical": true,
+      "reserved": true,
+      "held": true,
+      "available": true
+    },
+    "missing_data": [
+      "physical_inventory_coverage_unproven"
+    ],
+    "row_source": "native_physical_inventory:verified_generation"
+  },
+  {
+    "case_alias": "availability_2",
+    "snapshot_complete": true,
+    "update_state": "ready",
+    "last_error_code": null,
+    "known_observed_fields_present": true,
+    "known_observed_null_pattern": {
+      "physical": true,
+      "reserved": true,
+      "held": true,
+      "available": true
+    },
+    "final_null_pattern": {
+      "physical": true,
+      "reserved": true,
+      "held": true,
+      "available": true
+    },
+    "missing_data": [
+      "physical_inventory_coverage_unproven"
+    ],
+    "row_source": "native_physical_inventory:verified_generation"
+  }
+]
