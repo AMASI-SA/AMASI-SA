@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:12:04.400180+00:00",
+  "plan_sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7",
+  "plan_bytes": 38987,
+  "manifest_sha256": "3700f1242daef2e35ba6a5412ed2c960b7d42d51849836af397ab3b866194b00",
+  "manifest_files_verified": 3,
+  "fixed_inputs": [
+    {
+      "path": "NATIVE-HARNESS-08-02.py",
+      "sha256": "c9544143ceec513f65f5c257295cf5bdf56e00a12ec5c8edf64681f7d396cbf5",
+      "matched": true
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d",
+      "matched": true
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc",
+      "matched": true
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e",
+      "matched": true
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5",
+      "matched": true
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "matched": true
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "bytes": 25900,
+      "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+      "matched": true
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "bytes": 23634,
+      "sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+      "matched": true
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "bytes": 25970,
+      "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "matched": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "bytes": 19821,
+      "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "matched": true
+    }
+  ],
+  "case_matrix": [
+    {
+      "id": "N01",
+      "fixture_name": "real_snapshot_native_id",
+      "mode": "replica",
+      "intended_oracle": "Native item/receipt/stocktake chain1; saved selected count0; snapshot proof true; quantities null and all coverage/equivalence false",
+      "evidence_contract": "Real computed catalog sizes/dotted bodies, same source lsid/txnNumber, actual successful snapshot commit, unchanged owner/projection/query limits",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N02",
+      "fixture_name": "real_snapshot_salla_string_crosswalk",
+      "mode": "replica",
+      "intended_oracle": "Documented external string accepted with exact chain1 and no name/alias guessing",
+      "evidence_contract": "Original catalog crosswalk then unchanged product-key $in/typed variant MQL and transaction commit",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N03",
+      "fixture_name": "real_snapshot_salla_integer_crosswalk",
+      "mode": "replica",
+      "intended_oracle": "Documented external BSON integer accepted while request variant stays string; chain1",
+      "evidence_contract": "Actual BSON types retained privately, original _typed rules, native transaction commit",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N04",
+      "fixture_name": "opening_adoption_bounded_projection",
+      "mode": "replica",
+      "intended_oracle": "Native item1/receipt1/stocktake0 because source_type is opening_inventory; structural adoption only",
+      "evidence_contract": "Original all-status reference/adoption $or and bounded $cond/$size/$slice projection; no cost/eligibility compiler",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N05",
+      "fixture_name": "same_element_and_owner_fences",
+      "mode": "replica",
+      "intended_oracle": "Unknown/native counts null; reason native_item_scope_unproven; no witness borrowing",
+      "evidence_contract": "Owner+same-element $elemMatch excludes both decoys; no occupancy body query after empty target headers",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N06",
+      "fixture_name": "mixed_product_conflict_unknown",
+      "mode": "replica",
+      "intended_oracle": "Unknown/native counts null despite otherwise valid item; reason native_item_scope_unproven",
+      "evidence_contract": "Actual mixed target body returned; no partial-positive chain from first valid item",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N07",
+      "fixture_name": "mixed_variant_conflict_unknown",
+      "mode": "replica",
+      "intended_oracle": "Unknown/native counts null despite valid target; reason native_item_scope_unproven",
+      "evidence_contract": "Both variant fields returned unchanged; source must treat selected-axis ambiguity conservatively",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N08",
+      "fixture_name": "known_unrelated_items_do_not_poison",
+      "mode": "replica",
+      "intended_oracle": "Native chain exactly1 remains proven; unrelated product/variant conflicts do not poison selected scope",
+      "evidence_contract": "Original target query and actual bodies/receipt/stocktake transaction chain",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N09",
+      "fixture_name": "large_saved_scope_independent_native",
+      "mode": "replica",
+      "intended_oracle": "Saved scope false and count null; independent narrow native chain may be true/1; enumeration false and reason canonical_page_scope_incomplete",
+      "evidence_contract": "No canonical page scan in source_read after original5-page prescreen; native branch still runs",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N10",
+      "fixture_name": "variant_array_prescreen_cap",
+      "mode": "replica",
+      "intended_oracle": "Unknown/native counts null; reason selected_variant_unresolved",
+      "evidence_contract": "Actual computed variant length exceeds8; no variants.id body or location query after prescreen",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N11",
+      "fixture_name": "location_sentinel_cap",
+      "mode": "replica",
+      "intended_oracle": "Unknown/native counts null; reason diagnostic_scope_capacity_unproven",
+      "evidence_contract": "Real maximum+1 sentinel returns3 against cap2; no occupancy body read after sentinel",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N12",
+      "fixture_name": "actual_native_byte_cap",
+      "mode": "replica",
+      "intended_oracle": "Original HTTP503 finance_mcp_decision_source_capacity; no successful or partial-positive payload",
+      "evidence_contract": "Receipt source_line_id is actually projected; bounded reply metadata shows returned BSON bytes crossing original262144 native cap; no response alteration",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N13",
+      "fixture_name": "snapshot_concurrent_fixture_mutation",
+      "mode": "replica",
+      "intended_oracle": "Original coherent native chain1 from snapshot; fresh fixture read sees changed receipt link; exact declared diff only",
+      "evidence_contract": "Strict wire order catalog success<fixture update success<next source transaction find; source lsid/txn stable and writer lsid distinct; no source writes/extra source toolcall",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N14",
+      "fixture_name": "generation_drift_after_await",
+      "mode": "replica",
+      "intended_oracle": "Original finance_mcp_inventory_generation_changed; no success/partial-positive payload",
+      "evidence_contract": "Initial ready tuple old, acknowledged owner-bound fixture write new, original closing metadata read sees drift",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N15",
+      "fixture_name": "release_drift_after_await",
+      "mode": "replica",
+      "intended_oracle": "Original HTTP409 finance_mcp_release_changed; unchanged business collections; no partial result",
+      "evidence_contract": "Real source await precedes event-loop fixture release transition; closing original release comparison refuses; no live release action",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N16",
+      "fixture_name": "deadline_after_real_await",
+      "mode": "replica",
+      "intended_oracle": "Original15s clock fails closed with real TimeoutError or HTTP503 finance_mcp_read_timeout/finance_mcp_decision_read_timeout; no success",
+      "evidence_contract": "Pending real await>=15s; source timeout/constants/query unchanged; callback completion and transaction/cursor/session cleanup joined; not hard-cancellation or server-maxTimeMS proof",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N17",
+      "fixture_name": "owner_binding_revoked_during_read",
+      "mode": "replica",
+      "intended_oracle": "Original HTTP403 finance_mcp_binding_revoked from closing authorize; no success/partial result",
+      "evidence_contract": "Opening authorize succeeds; acknowledged exact binding write; original closing binding read refuses; scopes/env/principal unchanged",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N18",
+      "fixture_name": "real_standalone_unsupported",
+      "mode": "standalone",
+      "intended_oracle": "Status snapshot_complete true, then actual native unsupported transaction/session refusal with no fallback",
+      "evidence_contract": "Actual OperationFailure20 or original narrowly qualified ConfigurationError only; actual hello/set absence evidence and explicit status body saved; no false proof/commit",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N19",
+      "fixture_name": "mixed_malformed_native_identity_array",
+      "mode": "replica",
+      "intended_oracle": "If native probe proves malformed array intersects selected scope, source must remain unknown/counts null; complete/positive response is retained Source RED",
+      "evidence_contract": "Probe exact owner+specific malformed item+documented key $in+selected typed variant in same $elemMatch, limit2/maxTimeMS500; actual source body type witness; no normalization/query patch or extra source toolcall",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N20",
+      "fixture_name": "canonical_nonempty_selected_page",
+      "mode": "replica",
+      "intended_oracle": "Selected count1 under original owner/generation; native chain1; quantities null and coverage false",
+      "evidence_contract": "Actual selected_headers/selected_contents/row_ref/checksum paths; owner/generation decoys excluded; actual decoded successful canonical reply serialized D-only for independent postrun checksum and exact commit proof",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    },
+    {
+      "id": "N21",
+      "fixture_name": "canonical_checksum_mismatch_refuses",
+      "mode": "replica",
+      "intended_oracle": "Original HTTP503 finance_mcp_decision_inventory_snapshot_invalid; no optional swallow or partial native-positive result",
+      "evidence_contract": "Real canonical body and original checksum comparison; actual decoded successful canonical read reply serialized D-only, no later location branch or successful commit; functional integrity fixture, no live hash/cursor forgery",
+      "current_execution": "NOT_IMPLEMENTED_NOT_RUN"
+    }
+  ],
+  "replica_order": [
+    "N01",
+    "N20",
+    "N19",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N21",
+    "N13",
+    "N14",
+    "N15",
+    "N17",
+    "N16"
+  ],
+  "standalone_order": [
+    "N18"
+  ],
+  "actual_H09_executions": 0,
+  "source_call_count_if_complete": 22,
+  "prior_calibration_cases": [
+    "N01",
+    "N20",
+    "N18"
+  ],
+  "current_namespace_allocation": false,
+  "current_H09_implementation_reviewed": false,
+  "implementation_gates": [
+    {
+      "risk": "Active listener deadlock or fabricated product result",
+      "required": "One-shot trigger keyed by case/fixture role/known connection/request-id and original source transaction started+snapshot before matched catalog success. Callback thread differs from event-loop thread; no metadata lock while waiting; fixture writer phase remains explicit through session closure. Listener errors/timeouts are harness FAIL, never synthetic source errors or PASS.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    },
+    {
+      "risk": "Writer/session overlap or uncertain mutation",
+      "required": "Same existing verified fixture client; separate normal explicit writer session with distinct lsid; source lsid+txn stable. Strict ordered wire catalog success < acknowledged fixture update < next source txn find. maxPool4 permits capacity but does not prove executor progress;2s callback timeout remains harness FAIL.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    },
+    {
+      "risk": "Cleanup races pending executor work",
+      "required": "Retain and settle the single original writer future/session/callback before post-case acceptance, scoped drop/client close or restoring guards. No cancel-and-replace/update replay/new client. If settlement/close/order is uncertain preserve terminal harness failure and unresolved cleanup; no successful Source RED or full PASS. Concrete controller finally behavior remains an exact-byte review gate.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    },
+    {
+      "risk": "N16 clock assertion overclaim",
+      "required": "Actual16s callback hold leaves original15s source await/deadline untouched. Capture monotonic ordering/duration and original typed timeout, settle driver callback/session cleanup before final audit. No hard process cancellation, server maxTimeMS, executor availability or socket latency guarantee from this test.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    },
+    {
+      "risk": "N19 corrupt array precondition silently assumed",
+      "required": "Bounded fixture-only actual Mongo probe must prove the same selected item product/variant/owner intersection before source classification; actual decoded body retains BSON array type. Missing/failed match is harness/unproven, not PASS. Exactly one subsequent source call, no list/scalar normalization, no query patch. Unexpected source positive remains retained source RED before any source fix.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    },
+    {
+      "risk": "New reply observation changes source behavior or exceeds capture bounds",
+      "required": "N12 records bounded actual decoded BSON-byte/field-length metadata. N20/N21 persist bounded actual decoded selected-content reply ExtendedJSON on D; decoding/postrun functional checksum must preserve original field types. Any capture/truncation/privacy error is harness FAIL; no source-result mutation or extra call. N18 saves already returned status body only.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    },
+    {
+      "risk": "Fixed outer03 still describes old three-case slice",
+      "required": "RUN-NATIVE-SMOKE-03.py includes literal N01/N20/N18/remaining18 scope metadata. If it stays byte-exact, label that field as inherited legacy metadata and make new reviewed controller/harness actual ID sets authoritative; otherwise use explicitly approved metadata-only successor with new pin. Do not report that literal as current full21 proof or silently edit fixed outer bytes.",
+      "state": "LEGACY_METADATA_ALIGNMENT_REQUIRED_BEFORE_EXECUTION"
+    },
+    {
+      "risk": "Borrowing old green results or incomplete matrix coverage",
+      "required": "Fresh H09 implementation+Plan08/controller/input pins and separate Root start decision. Each selected case executes once; first unexpected failure leaves later cases/modes NOT_RUN. Earlier3 calibration is historical only;21 cases do not separately test every source cap boundary or all production/financial/stock behaviors.",
+      "state": "SPECIFIED_PLAN_ONLY_IMPLEMENTATION_UNVERIFIED"
+    }
+  ],
+  "reviewer_subject_SDK_client_service_database_source_or_test_actions": 0
+}
