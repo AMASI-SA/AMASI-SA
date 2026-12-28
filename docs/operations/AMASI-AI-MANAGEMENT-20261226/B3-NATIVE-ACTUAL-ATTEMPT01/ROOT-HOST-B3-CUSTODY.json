@@ -1,0 +1,48 @@
+{
+  "observed_utc": "2026-12-28T01:50:20.763217+00:00",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "packet_bytes": 11315915,
+  "packet_sha256": "c19bc8dd1c20069ba18b3c13259bba57524f05b7d1e34ccef34c05fa7191b236",
+  "CRC_PASS": true,
+  "members": 221,
+  "all_manifest_rows_verified": 220,
+  "original_artifacts": [
+    {
+      "artifact_id": 18014060227,
+      "sha256": "74445a6cf703910ea9d7e70a7a2d6bec9ae0f82cb315116e0cdc4d61fe176baf",
+      "members": 4,
+      "CRC_PASS": true
+    },
+    {
+      "artifact_id": 18013317037,
+      "sha256": "7928438df710b1394515e578e07528d2f58f6f68543a9bf7f4e809aeac7b78b1",
+      "members": 2,
+      "CRC_PASS": true
+    },
+    {
+      "artifact_id": 18012053629,
+      "sha256": "223464a0b0e604aa11a0e09c434ebe51866b356a91634db1231e1640e1172f39",
+      "members": 4,
+      "CRC_PASS": true
+    },
+    {
+      "artifact_id": 18011884168,
+      "sha256": "689bde0c5e59ea2a893c79c1ac6ea043e2c10adc73470f1dc1c8d4203b707f1a",
+      "members": 2,
+      "CRC_PASS": true
+    }
+  ],
+  "both_generated_tars_current_records_equal": true,
+  "current_generated_members": 402,
+  "current_generated_regular": 396,
+  "scope": "ROOT_DATA_CUSTODY_ONLY_NOT_NATIVE_DEPLOYMENT_OR_FULL_CI",
+  "limitations": [
+    "Original Linux CI deliberately models a Gitless deployment and removes selected CI keys per reviewed workflow; this is not shared Emergent execution.",
+    "Only Host20/24 original job logs and four artifacts (two pairs) are collected here; no whole-suite or remaining SourceCI/BCI verdict.",
+    "No JUnit files are expected/retained in this Host-only artifact scope; not a claim of zero source tests or zero skipped cases.",
+    "Original inline HTTP assertion step and runtime startup logs are retained; separate raw HTTP responses/headers and exact retry/request counts are absent.",
+    "Native package verifier proof supplies counts/digests/required identity/meta records; full isolated package directory dumps are not retained. Independently reconstructed current source+tar record counts/digests match the native proof.",
+    "Per-command numeric exit statuses are not invented; native evidence establishes original unmasked enclosing step success.",
+    "Archive ZIP/tar checks are data-only; no runner/adapter/build/test/Cloud/provider execution by this reviewer."
+  ]
+}

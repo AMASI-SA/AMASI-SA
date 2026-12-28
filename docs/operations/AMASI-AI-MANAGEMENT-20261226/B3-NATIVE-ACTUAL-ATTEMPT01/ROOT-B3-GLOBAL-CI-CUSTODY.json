@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-12-28T02:14:19.661774+00:00",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "packet_bytes": 50329922,
+  "packet_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+  "report_sha256": "bf6a5fd4973d9640d530c25bf8849cb84e1788e1739c3ca99c48c474fbfac8eb",
+  "manifest_sha256": "178b5fb7b085af746e4d86028040301e54548de1ed9d3dbb449b62e7ca5a4d02",
+  "ZIP_members": 1336,
+  "all_manifest_rows_verified": 1335,
+  "CRC_PASS": true,
+  "scope": "ROOT_RAW_PACKET_CUSTODY_ONLY_INDEPENDENT_GLOBAL_BCI_REVIEW_SEPARATE"
+}

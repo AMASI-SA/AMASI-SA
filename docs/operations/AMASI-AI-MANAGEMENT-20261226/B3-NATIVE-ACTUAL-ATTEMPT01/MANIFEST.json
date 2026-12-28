@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 61,
+      "sha256": "22106984a6c1274ead5c283789ca11d75b303658949aaa627698747e7b2d6160"
+    },
+    {
+      "path": "ROOT-A3-SOURCE-CI-CUSTODY.json",
+      "bytes": 641,
+      "sha256": "9fd316326b50d22ff3a3cfdb6e50d32545af02bcd8b32a1062b872349f01c8e1"
+    },
+    {
+      "path": "ROOT-B3-GLOBAL-CI-CUSTODY.json",
+      "bytes": 575,
+      "sha256": "8daa322dc3f88cd851d2c94fad6e73f09a37a262256cd81ac8711dd622d61353"
+    },
+    {
+      "path": "ROOT-HOST-B3-CUSTODY.json",
+      "bytes": 2372,
+      "sha256": "51b5d4f132c80a44e9c9b1fa9f4eda0d162a01ba97c829aaa0cf5dfb5c69950d"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1765,
+      "sha256": "0563ba4bd90a39fafa21c44339cf4627b8a331da0e762c9f7a17c8f0e753f5b5"
+    }
+  ]
+}
