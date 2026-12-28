@@ -1,0 +1,24 @@
+{
+  "input_ref": "f1ce9383258ed1790b3e00fe1a4bdfa8c8a554d4",
+  "scope": "STATIC_INPUT_ONLY",
+  "files": [
+    {
+      "path": "NATIVE-A9C-INPUT-STATIC-RAW-01.zip",
+      "bytes": 87809,
+      "sha256": "1875a67b0256f6918281bd17867b95f5e8bd1552a5e8b1114ba96092db610931"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 6035,
+      "sha256": "c1244f0ffa24d1bfe5baf4314530563a98a1b246d809c3693a360f06c96dca9b"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 7590,
+      "sha256": "935af57c73332adcc5e8b98ffb1dbe529d95485352b928ea78cf695a096032c6"
+    }
+  ],
+  "raw_members": 37,
+  "raw_hash_rows": 36,
+  "CRC_verified": true
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "task": "INDEPENDENT_STATIC_OPERATOR_INPUT_REVIEW_A6_A9C",
+  "input_commit": "f1ce9383258ed1790b3e00fe1a4bdfa8c8a554d4",
+  "baseline_input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "baseline_independent_review": "6e8ed20f0a08ca506f4cb94b8c5497163b17947d",
+  "approved_control_origin": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "verdict": "QUALIFIED_STATIC_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+  "specification_verdict": "PASS for the requested static delta, guard, custody and immutable source bindings.",
+  "engineering_verdict": "No material finding in current constant-only delta. Inherited observation and crash-durability limitations remain.",
+  "findings": [],
+  "state": "PREPARED_NOT_RUN_MANUAL_HANDBACK_PENDING",
+  "pins": {
+    "A": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+    "candidate_sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52"
+  },
+  "exact_inputs": {
+    "fresh_immutable_remote_files": 5,
+    "input_manifest_rows": 4,
+    "all_private_author_copies_byteequal": true,
+    "bootstrap_bytes": 8593,
+    "bootstrap_sha256": "9918e983f3efa3aad54127b1384720dc4489a65400692eb5748062e3dc4c9b68",
+    "capture_bytes": 5068,
+    "capture_sha256": "bdcb2f6cf7620a0781845bcb793b5407ab887a241e26b83a09caa7717843f34b"
+  },
+  "requirements": [
+    {
+      "check": "Only declared input changes",
+      "result": "STATIC_PASS",
+      "evidence": "INDEPENDENT-CONSTANT-DELTA-01.json and WRAPPER-DELTA-01.diff: after reversing exact A/B/RG/candidate, owned launch/archive/labels and bound bootstrap hash, both whole files are byte-equal and AST-equal to e735. No control or entrypoint bypass added."
+    },
+    {
+      "check": "Original Main and guard preflight",
+      "result": "STATIC_PASS_NOT_OBSERVED",
+      "evidence": "Unchanged preflight checks real Linux, canonical /app and three entrypoint byte hashes, then nine local command vectors: HEAD, production branch, tracked-clean, original guard status with active=false/incomplete=false, fresh production ls-remote, allowed Host Node/Yarn, and repeated HEAD/clean checks before download or native launch."
+    },
+    {
+      "check": "Current immutable release and entrypoints",
+      "result": "STATIC_PASS",
+      "evidence": "Read-only Git with no lazy fetch or optional locks: A6 treeD511/soleparentD465, Ba9c soleparentA6 and only intent delta, candidate raw SHA dc712 exact,7692 other source records unchanged. Fourteen unique paths/seventeen role entries match original helper records across D465/A6/B:42 mode/blob/size/SHA matches. AGENTS identical."
+    },
+    {
+      "check": "Exact argv and unchanged monitor",
+      "result": "STATIC_PASS",
+      "evidence": "15 argv elements bind actual A6/J/B/RG/candidate with Host Node solely from successful native preflight. Nested monitor whole bytes/AST and preflight function AST equal e735; native exit/streams are retained and completion binds argv and both stream sizes/SHA."
+    },
+    {
+      "check": "Generic helper and environments",
+      "result": "STATIC_PASS",
+      "evidence": "Four helper08 files and manifest are byte/hash exact. Main environment preserves inherited environment plus PYTHONDONTWRITEBYTECODE. GitHub/Git/Python/Node override refusals stay intact.19-key clone/install allowlist excludes GIT_ASKPASS/PYTHONSTARTUP; public clone explicitly empties credential.helper/core.askPass and uses GIT_TERMINAL_PROMPT=0. No environment clearing, CI simulation or POSIX emulation."
+    },
+    {
+      "check": "Owned roots and prior-attempt refusal",
+      "result": "STATIC_PASS_WITH_OBSERVATION_LIMIT",
+      "evidence": "Current launcher prefix is refused before creating a distinct /tmp directory. Helper owns separate rehearsal/clone. Capture fences resolved launcher/native roots and regular nonsymlink relative member paths, and uses an exclusive new archive. Main fetch/reset/cleanup/lease operations are absent."
+    },
+    {
+      "check": "Original failure custody",
+      "result": "STATIC_PASS",
+      "evidence": "Before preflight commands, exact operator bytes and empty command ledger are saved. preflight_run records argv/time/elapsed, native available stdout/stderr sizes/SHA for success/nonzero/timeout/spawn, then refuses/rethrows. AST unchanged from prior fix. No automatic retry or failure-to-success relabel."
+    },
+    {
+      "check": "Native stream binding before parse",
+      "result": "STATIC_PASS",
+      "evidence": "CAPTURE verifies native.stdout and native.stderr byte lengths/SHA against COMPLETION before parsing stdout. Native exit0 and LAUNCH/COMPLETION argv must agree; current result A/J/B/RG, manifest bytes and every native/preflight row are checked before exclusive ZIP creation and CRC/hash verification."
+    },
+    {
+      "check": "Historical fixture meaning",
+      "result": "HISTORICAL_ONLY_NOT_RERUN",
+      "evidence": "Seven original e735 extracted mocks and their bound inputs were reviewed, not executed or relabeled. Current input PLAN/manifest explicitly record0 current fixture/native executions. No actual worker/Main/guard/Cloud result is inferred."
+    },
+    {
+      "check": "No authority or publication action",
+      "result": "STATIC_PASS",
+      "evidence": "No prepare/prepublish/abort/publish, flag activation, provider/model/business or source/intent change introduced by delta. Original guard status may create its own operation-lock metadata, as previously disclosed; this review did not call it."
+    }
+  ],
+  "prior_findings": {
+    "preflight_failure_custody": "Remains closed; unchanged function AST.",
+    "COMPLETION_stream_binding": "Remains closed; unchanged exact binding block."
+  },
+  "verification": {
+    "metadata_verifier": "VERIFY-STATIC-01.py",
+    "exit": 0,
+    "tool_chunk": "c98b60",
+    "remote_files": 5,
+    "helper_files": 4,
+    "entrypoint_paths": 14,
+    "entrypoint_roles": 17,
+    "entrypoint_matches": 42,
+    "historical_fixture_cases_reviewed": 7,
+    "fixture_reruns": 0,
+    "operator_helper_extractedcontrol_imports_or_executions": 0,
+    "tests_build_loader_native_Code_CUA_actions": 0,
+    "Actions_or_business_API_calls": 0,
+    "Root_Git_objects_index_refs_config_mutations": 0,
+    "only_readonly_immutable_root_Git_and_own_evidence_writes": true
+  },
+  "limits": [
+    "Static exact-input and source-binding review only. Current Main/guard/Host/runtime/Cloud state was not observed. Future original preflight must pass genuinely.",
+    "Ordinary assertion-enabled Python is required. Caught-exception mocks do not prove crash durability on abrupt process/host death or evidence-write failure.",
+    "Repeated Main snapshots are observation, not an atomic lease/lock fence or publication authority. The helper observes Main again before/during/after owned work.",
+    "Success CAPTURE archives successful attempts only. Failed launcher/rehearsal inputs/streams must remain intact; no blind rerun. Download or monitor-start errors outside the preflight function do not produce a native success receipt.",
+    "No current fixture, operator, helper, full NTFS loader, shell, Linux build, native package/HTTP/CloudBuild or post-deploy proof was executed by this reviewer. Prior native/CI records are historical only.",
+    "Manual handback and Root-only control remain required. This review grants no owner publication approval."
+  ],
+  "production_changed": false
+}
