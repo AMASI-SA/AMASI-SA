@@ -1,6 +1,6 @@
 {
   "task": "AMASI-B3-ORIGINAL-TERMINAL-CI-20261228",
-  "state": "B3_FULL_TERMINAL_CI_AND_HOST_LOCAL_FROZEN; independent review and remote readback pending",
+  "state": "COMPLETE_ORIGINAL_B3_CI_AND_RAW_REMOTE_CUSTODY; independent B3 review/native/publication/actualChatGPT layers separate",
   "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
@@ -51,7 +51,7 @@
   "actual_ChatGPT_acceptance_calls": 0,
   "publication_authorization": "No exact new approval supplied; this evidence is not approval",
   "production_changed_by_this_agent": false,
-  "next": "Finish exact remote raw chunk publication/readback; shared independent B3 review; root alone handles actualCode/lease/merge/publication and actual tool acceptance.",
+  "next": "Root separate release approval/native/operator/deployment/verify3/actualChatGPT acceptance; no further CI/build/code action needed from collector.",
   "B3_raw_transport": {
     "branch": "codex/amasi-b3-terminal-ci-evidence-20261228",
     "raw_parts": 96,
@@ -61,5 +61,20 @@
     "actual_deployment_git_sha": null,
     "exact_new_publication_approval": false,
     "first_transport_HTTP401_preserved": true
+  },
+  "remote_readback": {
+    "commit": "b754afd497a5a67267cc5e855f463f5276ae2262",
+    "branch": "codex/amasi-b3-terminal-ci-evidence-20261228",
+    "independent_actual_remote_Git_bytes_verified": true,
+    "metadata_files_verified": 12,
+    "all96part_hashes_sizes": true,
+    "assembled_bytes": 50329922,
+    "assembled_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+    "members": 1336,
+    "manifest_rows_verified": 1335,
+    "CRC_all_valid": true,
+    "original_HTTP401_transport_and_recovery_retained": true,
+    "source_B3_tests_CI_or_deployment_changed": false,
+    "result": "PASS_COMPLETE_REMOTE_B3_CUSTODY"
   }
 }

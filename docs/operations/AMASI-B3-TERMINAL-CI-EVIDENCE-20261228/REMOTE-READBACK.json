@@ -1,0 +1,15 @@
+{
+  "commit": "b754afd497a5a67267cc5e855f463f5276ae2262",
+  "branch": "codex/amasi-b3-terminal-ci-evidence-20261228",
+  "independent_actual_remote_Git_bytes_verified": true,
+  "metadata_files_verified": 12,
+  "all96part_hashes_sizes": true,
+  "assembled_bytes": 50329922,
+  "assembled_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+  "members": 1336,
+  "manifest_rows_verified": 1335,
+  "CRC_all_valid": true,
+  "original_HTTP401_transport_and_recovery_retained": true,
+  "source_B3_tests_CI_or_deployment_changed": false,
+  "result": "PASS_COMPLETE_REMOTE_B3_CUSTODY"
+}

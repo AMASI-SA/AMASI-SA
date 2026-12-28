@@ -1,0 +1,53 @@
+{
+  "task": "AMASI-B3-ORIGINAL-TERMINAL-CI-20261228",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "sole_source_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "B3_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "PRs": {
+    "source": 2606,
+    "B3": 2607
+  },
+  "source_composition": "20source paths;19exactA091;scope full8b+2financial cases;7673outside exact8b;intent sourcehistory/delta empty. Source code frozen/remote.",
+  "local_checks": "679P0FES on exact staged tree; existing private Windows deps qualified; no Linux claim from local tests.",
+  "SourceCI": {
+    "raw_commit": "0d1db1d9ae644df9491606f58adacc2bca0f4ffa",
+    "transport_receipt_commit": "bcb7559df6a39e6622df9a5df1578d3692965dc2",
+    "raw_parts": 45,
+    "raw_bytes": 23270503,
+    "raw_sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+    "remote_reassembly_all1690hashes_1691CRC": "PASS",
+    "counts": "22WF21S+CreatorSKIP;44jobs37S+7SKIP;45checks38S+7SKIP;37logs/21runZIP/18artifactZIP/20XML22395P0FES observations;18literalSource+19PRmergeTreeSource",
+    "independent_review_commit": "199646f18d5785c3a7383c6c4415195d96fa6688"
+  },
+  "B3CI": {
+    "raw_commit": "b754afd497a5a67267cc5e855f463f5276ae2262",
+    "branch": "codex/amasi-b3-terminal-ci-evidence-20261228",
+    "raw_parts": 96,
+    "raw_bytes": 50329922,
+    "raw_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+    "index_sha256": "9e53c1b195c0b99c79255d625bb8f036a3859cd6393fe80377fccea8f66b9b89",
+    "remote_reassembly_all1335hashes_1336CRC": "PASS",
+    "counts": "22WF21S+CreatorSKIP;45jobs39S+6SKIP;46checks40S+6SKIP;39logs/21runZIP/21artifactZIP/20XML22395P0FES observations;20literalB3+19PRmergeTreeB3",
+    "cohort_limits": "Google30/Tik115 newcases supported by native167/927 fullmodule batches, no individual XML;Google60/Meta104 offline skips retained. Meta104/Snap19/Exec27 individually in nativeXML;charge71/F0174/scope96."
+  },
+  "Host_CI": {
+    "origin_commit": "6abbb7fc706d80e661b1feb4b012a88005b08a68",
+    "independent_review_commit": "8ab4d4bc246094487aa334cac2d7aaf3d0e04052",
+    "current_records": "402tar/396regular/390public;1899front/1760backend package records/digests;bothactualHost20/24 currentB3 raw verify",
+    "retention": "InlineactualHTTP assertion success+runtime logs;no separate rawresponse/header trace or whole isolatedpackage dump",
+    "reuse": "Original current2logs+4ZIPs byte-exact from metadata closure, no duplicateGET."
+  },
+  "postpublish_plan": {
+    "commit": "131da5d28d9e7c07741702e30957911e66423f98",
+    "exact_original7core_calls_unchanged": true,
+    "inventory_suite": "Actual descriptor-driven saved status/generation/physical availability and authorized private substitute cohort;NOT_RUN",
+    "B3_RG_candidate_bound": "INPUT_ONLY",
+    "actual_deployment_git_sha": null,
+    "actual_ChatGPT_calls": 0
+  },
+  "collector_actions": "Source authoring/testing/push/Draft and CI/raw/docs custody only;no CI rerun/waiver/Code/lease/merge/publication/provider/model/business action. Original transport stalls/401 and recoveries retained; no frozen archive byte changed.",
+  "author_independence": "Authored R11/view; source/Host/terminal independent reviews remain separate, never self-approval.",
+  "next_safe_action": "Root alone completes its separately evidenced native/operator layer, obtains exact new owner merge/publication approval, then original prepare/prepublish/deploy+verify3 and ACTUAL ChatGPT descriptors/7core/inventory acceptance. No public raw financial/customer data."
+}
