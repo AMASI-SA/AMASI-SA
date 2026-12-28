@@ -1,0 +1,24 @@
+{
+  "scope": "WIP_NEW_INTENT_ONLY_B3_NOT_SOURCECI_BCI_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+  "A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "B3_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "branch": "codex/amasi-ai-financial-view-inventory8b-release-20261228",
+  "source_PR": 2606,
+  "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "candidate_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+  "only_changed_after_A3": [
+    "release/release-intent-v5.json"
+  ],
+  "original_Git_validator_exit": 0,
+  "original_canonical_loader": "Original Linux SourceReadiness job161422017728; not rerun on Windows",
+  "source_CI_global": "PENDING_FINAL_CUSTODY",
+  "independent_candidate_review": "PENDING",
+  "B3_CI_and_Hosts": "NOT_STARTED_YET",
+  "native_Code_rehearsal": "NOT_STARTED",
+  "new_merge_publication_approval": "NOT_REQUESTED",
+  "production_changed": false,
+  "recorded_utc": "2026-12-28T01:28:28.810171+00:00",
+  "remote_ref_verified": true
+}

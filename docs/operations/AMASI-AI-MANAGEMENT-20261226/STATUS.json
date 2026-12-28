@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PRODUCTION8B_ADVANCED_A3_SOURCE_RECOMPOSITION_ACTIVE4_A2_B5887_HISTORICAL_INPUT",
+  "status": "A3_E460_B3_FCA5_FROZEN_WIP_ORIGINAL_SOURCE_AND_B_HOST_CI_IN_PARALLEL",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "cc98b15bbf3473687e4846ada731af686d12e78a",
@@ -144,8 +144,8 @@
     "ExactB gates passed; separately authorized production merge/publication and inactive shared /app guard are still required; existing platform Publishing operation was visible",
     "Any missing actual cost, direct expense, attribution, stock, currency or commitment proof remains unknown"
   ],
-  "next_safe_action": "Finish direct8b source composition and independent review concurrently, persist/push new source Draft and collect fresh original CI. Before any future native rehearsal, original shared/app guard must be inactive. Do not request/publish stale#2605.",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2605",
+  "next_safe_action": "Collect original terminal SourceCI and B3/Host evidence concurrently; metadata ownsBHost,R11ownsSourceCI/globalBCI,shared reviews candidate/Bstructure and finalCI,root coordinates. Do not run /app/lease/publish while inventory owner operates. Fresh inactive guard and completion of existing operation are required before one new native B3 rehearsal; new publication approval only after all exact-version gates.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "58f6a719e8f395f03aa70a7d2e32552ed9178017",
   "production_advance_cc98": {
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "PRODUCTION8B_ADVANCED_A3_SOURCE_RECOMPOSITION_ACTIVE4_A2_B5887_HISTORICAL_INPUT",
+  "current_checkpoint": "A3_E460_B3_FCA5_FROZEN_WIP_ORIGINAL_SOURCE_AND_B_HOST_CI_IN_PARALLEL",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T01:10:33.148546+00:00",
+  "last_updated_utc": "2026-12-28T01:33:30.926043+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3022,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "5326704698b3b7c1a890f1da876ab2124d641cf5",
-  "checkpoint_recorded_utc": "2026-12-28T01:10:33.148546+00:00",
+  "checkpoint_parent_sha": "08ffcea10e7c4535333256a6c1c67293d4e7265f",
+  "checkpoint_recorded_utc": "2026-12-28T01:33:30.926043+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3350,8 +3350,8 @@
     "new_baseline_overlap_with20_source_paths_pending_Git_audit": [
       "backend/tests/test_amasi_ai_scope_profile.py"
     ],
-    "A3": null,
-    "B3": null,
+    "A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
     "source_owner": "r11_port_after_guard",
     "baseline_audit_owner": "metadata_capture_ff",
     "independent_review_owner": "shared_memory",
@@ -3373,5 +3373,29 @@
     "author_reported_scope_profile": "96passed0FES, original local run; core public/native+purchase regression running on disposable MongoD27509",
     "author_reported_preservation": "20source paths;7673outside exact8b;19exactA091; independent staged-tree review no finding. Immutable source commit pending."
   },
-  "R4_existing_implementation_readiness_document": "R4-REUSE-READINESS.json"
+  "R4_existing_implementation_readiness_document": "R4-REUSE-READINESS.json",
+  "A3_e460_B3_fca5_WIP": {
+    "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "source_PR": 2606,
+    "J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "B": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "B_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+    "PR": 2607,
+    "branch": "codex/amasi-ai-financial-view-inventory8b-release-20261228",
+    "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "candidate_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+    "evidence_directory": "A3-E460-B3-FCA5-WIP",
+    "source_local_cohorts": "679P/0FES on Windows/current dependencies;96scope+232core/public/native/purchases+351providers; notLinuxCI",
+    "root_all3637_source_records_and_critical6_pass": true,
+    "original_linux_producer": "run52200842394/job161422017728/artifact18013080496 attempt1",
+    "source_independent_composition": "e830dcdf311ba59cb2cebeaad0ffb02ed4a797d5",
+    "candidate_independent_input": "60b1541775ae2104dc4a13bdc024a83f9ea63a09",
+    "original_Git_validator_exit": 0,
+    "source_CI_global_acceptance": "PENDING_FINAL_CUSTODY",
+    "B3_Host_and_CI": "PENDING",
+    "native_Code": "NOT_STARTED",
+    "actual_Cloud_and_postpublish_finance_inventory": "NOT_RUN",
+    "publication_authorization": "NOT_REQUESTED",
+    "production_changed_by_root": false
+  }
 }

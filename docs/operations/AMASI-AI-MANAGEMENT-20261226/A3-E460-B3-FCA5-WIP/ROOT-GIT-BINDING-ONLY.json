@@ -1,0 +1,29 @@
+{
+  "scope": "ROOT_A3_ORIGINAL_CANDIDATE_GIT_BINDING_ONLY_NOT_WINDOWS_CANONICAL_LOADER_OR_CI_ACCEPTANCE",
+  "A": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "run": 52200842394,
+  "job": 161422017728,
+  "artifact": 18013080496,
+  "zip_bytes": 511412,
+  "zip_sha256": "7564d017c4152e4a2c6c197d6ab7be7cf9b26aab3ded65a66aa263361dd2433d",
+  "json_bytes": 1792040,
+  "json_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+  "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "scoped_records_verified": 3637,
+  "section_counts": {
+    "backend_runtime_source": 1759,
+    "release_control_source": 372,
+    "frontend_source": 1506
+  },
+  "all_path_mode_type_gitblob_bytes_sha256_pass": true,
+  "critical6_source_bytes_pass": true,
+  "deterministic_RG_rederived": true,
+  "original_linux_job_sha256": "f910a700d02bb3deb035cf4b5a6a1abed2f52bdfe024ef6ba9e2598d9a5f18c9",
+  "canonical_loader": "Original Linux producer execution is separate provenance; no Windows loader run or mode emulation performed here",
+  "source_CI_global_acceptance": "PENDING",
+  "B3": "NOT_YET",
+  "recorded_utc": "2026-12-28T01:25:34.067842+00:00",
+  "production_changed": false
+}

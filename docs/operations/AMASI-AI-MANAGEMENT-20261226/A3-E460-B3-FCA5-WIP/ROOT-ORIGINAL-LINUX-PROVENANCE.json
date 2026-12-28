@@ -1,0 +1,47 @@
+{
+  "scope": "ORIGINAL_LINUX_PRODUCER_PROVENANCE_NOT_GLOBAL_SOURCECI_OR_B3_ACCEPTANCE",
+  "run": {
+    "id": 52200842394,
+    "head_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "path": ".github/workflows/mezan-production-release.yml"
+  },
+  "artifact": {
+    "id": 18013080496,
+    "bytes": 511412,
+    "digest": "sha256:7564d017c4152e4a2c6c197d6ab7be7cf9b26aab3ded65a66aa263361dd2433d",
+    "head_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12"
+  },
+  "job": {
+    "id": 161422017728,
+    "status": "completed",
+    "conclusion": "success",
+    "freeze_upload_steps": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-28T01:17:00Z",
+        "completed_at": "2026-12-28T01:17:03Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-28T01:17:03Z",
+        "completed_at": "2026-12-28T01:17:04Z"
+      }
+    ]
+  },
+  "original_job_sha256": "f910a700d02bb3deb035cf4b5a6a1abed2f52bdfe024ef6ba9e2598d9a5f18c9",
+  "original_canonical_loader_log_line": 8726,
+  "unretained_stdout_qualification": "Freeze stdout was redirected to RUNNER_TEMP and not retained by the sole-member intent ZIP. No complete freeze stdout is reconstructed or claimed.",
+  "original_actual_checkout": "e460 per original Git checkout/log receipt, independently reviewed by metadata and shared_memory",
+  "independent_candidate_commit": "60b1541775ae2104dc4a13bdc024a83f9ea63a09",
+  "root_canonical_loader_on_Windows": false,
+  "production_changed": false
+}

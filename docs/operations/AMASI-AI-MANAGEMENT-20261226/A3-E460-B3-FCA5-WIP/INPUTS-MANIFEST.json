@@ -1,0 +1,50 @@
+{
+  "scope": "WIP_SOURCE_AND_ORIGINAL_CANDIDATE_CUSTODY_NOT_SOURCECI_BCI_NATIVE_RELEASE_ACCEPTANCE",
+  "files": [
+    {
+      "path": "inputs/original-artifact-18013080496.zip",
+      "bytes": 511412,
+      "sha256": "7564d017c4152e4a2c6c197d6ab7be7cf9b26aab3ded65a66aa263361dd2433d"
+    },
+    {
+      "path": "inputs/original-linux-job-161422017728.log",
+      "bytes": 897538,
+      "sha256": "f910a700d02bb3deb035cf4b5a6a1abed2f52bdfe024ef6ba9e2598d9a5f18c9"
+    },
+    {
+      "path": "inputs/release-intent-v5.json",
+      "bytes": 1792040,
+      "sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460"
+    },
+    {
+      "path": "inputs/ROOT-GIT-BINDING-ONLY.json",
+      "bytes": 1318,
+      "sha256": "865a598782f8d585b5cdd1061e8938e142acf6809443407d8a1d198745c0f868"
+    },
+    {
+      "path": "inputs/ROOT-ORIGINAL-LINUX-PROVENANCE.json",
+      "bytes": 1801,
+      "sha256": "07e4ceb7cd609d0b4a3320c5238b6b273b1c68d529e7b6ac46c48912ae686c33"
+    },
+    {
+      "path": "ROOT-SOURCE-COMPOSITION.json",
+      "bytes": 1771,
+      "sha256": "11e29b4718372308febc889ab349105318acb6be1823c3086dcd04c5c76da526"
+    },
+    {
+      "path": "B3-FROZEN-WIP-RECEIPT.json",
+      "bytes": 1120,
+      "sha256": "fa4cb7a721bf6cf498e8f86f01e97f2426f7d75888c67120f76e8eb104cf399a"
+    },
+    {
+      "path": "B3-original-Git-validator.stdout",
+      "bytes": 31,
+      "sha256": "ad3a3ba8ce28a3141bc914ebfd523fa82c2b1c27d152847cfaf7b01a3bacf7c3"
+    },
+    {
+      "path": "B3-original-Git-validator.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
