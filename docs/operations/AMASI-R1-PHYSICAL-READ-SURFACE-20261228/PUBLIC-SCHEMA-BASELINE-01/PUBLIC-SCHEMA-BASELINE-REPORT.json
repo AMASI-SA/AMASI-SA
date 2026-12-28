@@ -1,0 +1,29 @@
+{
+  "state": "PUBLIC_SCHEMA_BASELINE_ONLY_BEFORE_PRODUCT_EDIT",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "contract_revision": 3,
+  "contract_sha256": "f2e7d1fd09c393358a17e8aa271c2603f5b8672a346cb2efd6202ec59243b321",
+  "actual_local_ASGI_tools_list_matches_actual_getter": true,
+  "profile_tool_count": 27,
+  "inventory_descriptor_count": 1,
+  "other_definitions_to_preserve": 26,
+  "new_arguments_rejected_before_request_DB": true,
+  "original_source_exec_hashes_verified": 20,
+  "full_namespace_loaded": true,
+  "refusals": 0,
+  "DB_client_attempts": 0,
+  "stderr_bytes": 0,
+  "source_worktree": {
+    "path": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r1-physical-evidence-reader-20261228\\AMASI-SA",
+    "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
+    "physical_C": true,
+    "full_index": 7693,
+    "clean": true,
+    "attached_to_chat": true
+  },
+  "runtime_paths_permitted": 2,
+  "third_schema_runtime_file_needed": false,
+  "scope": "LOCAL_ASGI_FAKE_DB_ONLY; no live MCP/ChatGPT/native-authority/database/provider acceptance",
+  "next": "Implement approved two runtime files and existing test module in independent source branch; freeze before GREEN. Actual B review preempts."
+}

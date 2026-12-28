@@ -1,0 +1,86 @@
+{
+  "scope": "PHYSICAL_SOURCE_LOCAL_PUBLIC_SCHEMA_BASELINE_ONLY",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "files": [
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-REPORT.json",
+      "bytes": 1285,
+      "sha256": "e52e17640af0f59922816b36f51fea3f2e9ddad90ac8ede6b5a60d41442fd9de"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-PROOF.json",
+      "bytes": 6935,
+      "sha256": "fdd300ea1ddaaa15be989b13fb4507670fa183ae549c6cee37b2aa41563ae256"
+    },
+    {
+      "path": "CONTRACT-WIP-03.json",
+      "bytes": 11059,
+      "sha256": "f2e7d1fd09c393358a17e8aa271c2603f5b8672a346cb2efd6202ec59243b321"
+    },
+    {
+      "path": "GET-BASELINE-PUBLIC-SCHEMA-01.py",
+      "bytes": 4431,
+      "sha256": "bad162e0230176ad06a72eaa1ad681b7aa316d1b0d8789644e20fced7b97a8ec"
+    },
+    {
+      "path": "RUN-PUBLIC-SCHEMA-BASELINE-01.py",
+      "bytes": 1851,
+      "sha256": "4ed7d3a6c5718899db4abbd8dc1e9831b0df7d78c612b08e83f6db7c6a101a48"
+    },
+    {
+      "path": "VERIFY-PUBLIC-SCHEMA-BASELINE.py",
+      "bytes": 2821,
+      "sha256": "09127fc446d54e5538baf9b85457c4f1a793d51628591c932142e21d8ffa0b80"
+    },
+    {
+      "path": "PREPARE-WORKTREE-01.py",
+      "bytes": 3227,
+      "sha256": "4d4fb1b79e073e07ac01aa05f15b5c58d52cb9a21261eb2b17299090c3b2d893"
+    },
+    {
+      "path": "WORKTREE-PREPARED.json",
+      "bytes": 928,
+      "sha256": "7c3ac91875a049a8383023fe1a0004a872bd50bf90bca8254f1a2f125c7e4b2a"
+    },
+    {
+      "path": "WORKTREE-PREPARE-COMMANDS.json",
+      "bytes": 5707,
+      "sha256": "2d923b60fba8e65d18cd8c446a427bb0ccd42b093447d42d2af9dfa9a9bf448d"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/OUTER-RESULT.json",
+      "bytes": 772,
+      "sha256": "eb48a450752b969c523d2685a94cc0d2c2f11d1300a5f4eec19422cfb9731dc3"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/RESULT.json",
+      "bytes": 5720,
+      "sha256": "7b8f2fff5adcb06974f658db4792cf210647cfb04306ca89ba9ff56f4f9cb6dc"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/START.json",
+      "bytes": 778,
+      "sha256": "73e347c027ac8cb68c3045460852fb16e49d5a6324a0df5d6d0967af4e8208b3"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/stdout.txt",
+      "bytes": 661,
+      "sha256": "1e887f191b520d50b7ae3b388c2930f547def59c513da67dc705f6cd651b3710"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/TOOLS-LIST.json",
+      "bytes": 56996,
+      "sha256": "2de45b2ecefbe30e1ff27af62b63db84aaf998df8adee9c638d1d922aede0138"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-01/UNSUPPORTED-NEW-ARGUMENTS.json",
+      "bytes": 128,
+      "sha256": "bf979f7d4bc72e3c972d96857c25eb3584c6d447e2916d8b092ac4776b0ba251"
+    }
+  ]
+}

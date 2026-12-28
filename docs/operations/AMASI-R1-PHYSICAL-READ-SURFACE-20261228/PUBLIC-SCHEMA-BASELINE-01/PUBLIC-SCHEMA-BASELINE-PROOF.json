@@ -1,0 +1,157 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "actual_clean_physical_checkout": true,
+  "source_exec_files": [
+    {
+      "path": "backend/mezan_mcp/__init__.py",
+      "Git_LF_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+      "raw_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b"
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "Git_LF_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+      "raw_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    {
+      "path": "backend/mezan_mcp/security.py",
+      "Git_LF_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+      "raw_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83"
+    },
+    {
+      "path": "backend/mezan_mcp/services.py",
+      "Git_LF_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+      "raw_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52"
+    },
+    {
+      "path": "backend/mezan_mcp/google_ads.py",
+      "Git_LF_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+      "raw_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d"
+    },
+    {
+      "path": "backend/mezan_mcp/google_ads_write.py",
+      "Git_LF_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+      "raw_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193"
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "Git_LF_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "raw_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4"
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "Git_LF_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+      "raw_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07"
+    },
+    {
+      "path": "backend/mezan_mcp/purchases.py",
+      "Git_LF_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+      "raw_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317"
+    },
+    {
+      "path": "backend/mezan_mcp/snapchat.py",
+      "Git_LF_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+      "raw_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "Git_LF_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+      "raw_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "Git_LF_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "raw_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "Git_LF_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "raw_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd"
+    },
+    {
+      "path": "backend/mezan_mcp/finance_projection.py",
+      "Git_LF_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+      "raw_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "Git_LF_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "raw_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc"
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "Git_LF_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "raw_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "Git_LF_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+      "raw_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_platforms.py",
+      "Git_LF_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+      "raw_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_market.py",
+      "Git_LF_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+      "raw_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "Git_LF_sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214",
+      "raw_sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214"
+    }
+  ],
+  "source_exec_count": 20,
+  "namespace_parent_omitted": false,
+  "actual_public_local_ASGI_tools_list_equals_unmodified_getter": true,
+  "tools_count_for_this_synthetic_flag_profile": 27,
+  "inventory_descriptor_occurrences": 1,
+  "other_descriptor_count_to_preserve": 26,
+  "actual_public_local_ASGI_new_args_rejected_before_request_DB": true,
+  "tool_names": [
+    "mezan_health",
+    "mezan_get_system_status",
+    "mezan_get_order",
+    "mezan_compare_order_with_salla",
+    "mezan_get_error_trace",
+    "mezan_list_recent_failures",
+    "mezan_qoyod_reconciliation",
+    "mezan_get_database_schema",
+    "mezan_finance_balances",
+    "mezan_finance_manifest",
+    "mezan_finance_records",
+    "mezan_inventory_snapshot",
+    "mezan_order_profitability",
+    "mezan_product_profitability",
+    "mezan_business_profitability",
+    "mezan_campaign_profitability",
+    "mezan_inventory_availability",
+    "mezan_ads_budget_monitor",
+    "mezan_ads_decision_dashboard",
+    "mezan_ai_executive_dashboard",
+    "mezan_ai_memory_search",
+    "mezan_ai_memory_get",
+    "mezan_ai_decisions_history",
+    "mezan_ai_experiments_history",
+    "mezan_ai_team_activity",
+    "mezan_ai_tasks",
+    "mezan_ai_schedules"
+  ],
+  "TOOLS_LIST_sha256": "2de45b2ecefbe30e1ff27af62b63db84aaf998df8adee9c638d1d922aede0138",
+  "rejected_response_sha256": "bf979f7d4bc72e3c972d96857c25eb3584c6d447e2916d8b092ac4776b0ba251",
+  "third_runtime_schema_file_needed": false,
+  "definition_chain": [
+    "inventory_read.descriptor",
+    "finance_read.descriptors",
+    "gateway.tool_descriptors",
+    "gateway tools/list"
+  ],
+  "limits": [
+    "Local ASGI/FakeDB only, not production/ChatGPT/MCP connector acceptance",
+    "Zero application clients/refusals after local event-loop bootstrap; no live DB/provider",
+    "All other26 definitions in this fixture must remain exact; count is observed, not copied from a previous profile"
+  ]
+}

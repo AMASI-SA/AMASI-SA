@@ -1,0 +1,31 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "scope": "PHYSICAL_SOURCE_LOCAL_PUBLIC_SCHEMA_BASELINE_ONLY",
+  "files": [
+    {
+      "path": "CONTRACT-WIP-03.json",
+      "bytes": 11059,
+      "sha256": "f2e7d1fd09c393358a17e8aa271c2603f5b8672a346cb2efd6202ec59243b321"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-PROOF.json",
+      "bytes": 6935,
+      "sha256": "fdd300ea1ddaaa15be989b13fb4507670fa183ae549c6cee37b2aa41563ae256"
+    },
+    {
+      "path": "PUBLIC-SCHEMA-BASELINE-REPORT.json",
+      "bytes": 1285,
+      "sha256": "e52e17640af0f59922816b36f51fea3f2e9ddad90ac8ede6b5a60d41442fd9de"
+    },
+    {
+      "path": "R1-PUBLIC-SCHEMA-BASELINE-RAW-01.zip",
+      "bytes": 26426,
+      "sha256": "6c3310a62963b3db321049698b468c4a1abeecec6b9e203b90bb5daea6e5beb6"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 2836,
+      "sha256": "f346ec36477d4adbb1bb5c6e84e04c4ee3cfc8e0b74925174812be7524c2ae12"
+    }
+  ]
+}
