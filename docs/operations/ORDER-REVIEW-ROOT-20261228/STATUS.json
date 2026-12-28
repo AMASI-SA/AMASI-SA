@@ -2,7 +2,7 @@
   "task_id": "ORDER-REVIEW-ROOT-20261228",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/order-review-root-20261228",
-  "base_sha": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "base_sha": "9849058d6adee3ccbc99c2e92decf06c365c263e",
   "state": "release_candidate_verification_in_progress",
   "authority": {
     "isolated_branch_commit_push": true,
@@ -68,6 +68,16 @@
       "scope": "syntax, status JSON and whitespace",
       "result": "Python AST parse, JSON parse and git diff --check passed",
       "exit_code": 0
+    },
+    {
+      "scope": "fresh release candidate before rebase; affected runtime source blobs unchanged by rebase",
+      "backend": "153 passed, 55 subtests passed, 2 existing deprecation warnings in 123.87s",
+      "frontend": "28 passed in 3 suites",
+      "exit_code": 0
+    },
+    {
+      "scope": "upstream integration",
+      "result": "Rebased before freezing any release intent onto reviewed Production #2625. Runtime and UI source blobs of this fix match the verified pre-rebase candidate. Added the exact new regression cases to existing real-Mongo CI with explicit no-skips evidence."
     }
   ],
   "remaining": [
@@ -84,10 +94,11 @@
   ],
   "next_safe_action": "Run fresh scoped verification, review the exact diff, open the PR against current Production, freeze source A / intent-only B after source readiness, require final CI, then merge and perform /app status, rehearsal, prepare/prepublish and verified publication. Stop at another owner lease or inaccessible /app.",
   "unrelated_work_preserved": "Original shared checkout, other chats' worktrees, Mongo server and databases, Emergent workspace and release leases.",
-  "pr": null,
-  "ci": "not_yet_observed_for_this_checkpoint",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2626",
+  "ci": "PR checks pending on final source after current-base integration",
   "release_guard": "not_started; shared /app editor new-tab load blocked and existing tab owned by another chat",
   "deployment": "authorized_by_user; not_started",
-  "source_checkpoint_sha": "88392d9226c5c5bcc2eae909e467790dc0d7041f",
-  "source_checkpoint_tree": "fe9f5d7bdbb19844a6e9b9b0af1295e1013c8ca8"
+  "source_checkpoint_sha": "294892edd9c63e7b87c0f0fb4c68ca434e4828b8",
+  "source_checkpoint_tree": "74d644811f2d25d30e92cc314dd534620112f536",
+  "original_base_sha": "ec1c0e62de825a292f2e156717ec5b3f61449630"
 }
