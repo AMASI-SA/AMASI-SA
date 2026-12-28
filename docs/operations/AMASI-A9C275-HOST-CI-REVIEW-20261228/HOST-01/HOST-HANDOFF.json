@@ -1,0 +1,59 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "HTTP_rawresponses_requestcount_retained": false,
+  "PR_Root_reported": 2618,
+  "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "candidate_input_SourceCI_or_previous_Host_results_not_adopted_as_current_Host_pass": true,
+  "counts": {
+    "TAR_total_members": 402,
+    "backend_package_records": 1760,
+    "build_meta_files_rows": 392,
+    "directories": 6,
+    "frontend_build_regular_files": 393,
+    "frontend_package_records": 1899,
+    "generated_regular_excluding_tracked_intent": 395,
+    "public_files_rows": 390,
+    "regular_files": 396
+  },
+  "current_prebuild_missing_identity_diagnostics_retained_and_bounded": true,
+  "five_remote_files_exact": true,
+  "global_BCI_native_Cloud_publication_activation_acceptance": false,
+  "links": {
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8150125004",
+    "manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/387eb5110a11a891b8f5adf71a34e95489729f4e/docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/MANIFEST.json",
+    "raw_review_archive": "https://github.com/AMASI-SA/AMASI-SA/blob/387eb5110a11a891b8f5adf71a34e95489729f4e/docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-01.zip",
+    "report": "https://github.com/AMASI-SA/AMASI-SA/blob/387eb5110a11a891b8f5adf71a34e95489729f4e/docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json"
+  },
+  "manifest_sha256": "f14cf7adf2a575793d6b34112adffc38dfa6b3fb67a85ccdcbafd66c600231cf",
+  "material_findings": [],
+  "original_archive": {
+    "all_CRC_size_hash_names_match": true,
+    "all_hashrows": 68,
+    "bytes": 19035950,
+    "members": 69,
+    "sha256": "ee1a8239f0308fb41074bfa1891a572631793dc96c741a8552cbca2e6ddde385"
+  },
+  "own_archive": {
+    "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "archive_bytes": 18794,
+    "archive_members": 5,
+    "archive_sha256": "e68e1087eedcf7ad917e79aa2a27d09e1a8e7047d7800d7c75665dd03333bf44",
+    "hash_rows": 4,
+    "manifest_sha256": "f14cf7adf2a575793d6b34112adffc38dfa6b3fb67a85ccdcbafd66c600231cf",
+    "own_publication_pending_at_seal": true,
+    "report_sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833",
+    "upstream_full_host_remote_custody_not_assumed": true
+  },
+  "own_review_packet_commit": "387eb5110a11a891b8f5adf71a34e95489729f4e",
+  "prior_R4_and_integration_authorship_disclosed": true,
+  "readback_sha256": "bbbfc8a7792e64161e2789556df8cc24828d464fd4de5cbdeb4d9b23e011fce3",
+  "report_sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833",
+  "semantic_self_approval": false,
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_A6_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "upstream_full_Host_remote_transfer_at_review_freeze": "not assumed complete; original local sealed69/68 capsule authenticated",
+  "utc": "2026-12-28T12:25:23.515327+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_A9C275_HOST20_24_EVIDENCE_ONLY"
+}

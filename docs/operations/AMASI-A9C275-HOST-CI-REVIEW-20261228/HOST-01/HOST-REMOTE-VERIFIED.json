@@ -1,0 +1,46 @@
+{
+  "5CRC4innerhashes": true,
+  "5outerfiles_byte_hash_Gitblob_exact": [
+    {
+      "Git_blob": "cb83e9087316c39cd7dd4b2688b3ba6790316300",
+      "bytes": 14810,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json",
+      "sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833"
+    },
+    {
+      "Git_blob": "a0d18da4a8738c9611a5939c971232e761931ea5",
+      "bytes": 840,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/MANIFEST.json",
+      "sha256": "f14cf7adf2a575793d6b34112adffc38dfa6b3fb67a85ccdcbafd66c600231cf"
+    },
+    {
+      "Git_blob": "9407240b4b1904c4b0c312b06fa9b4e41c9f0679",
+      "bytes": 18794,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-01.zip",
+      "sha256": "e68e1087eedcf7ad917e79aa2a27d09e1a8e7047d7800d7c75665dd03333bf44"
+    },
+    {
+      "Git_blob": "a3fccee789c33ec8f05ab3f310addcd97649e60b",
+      "bytes": 497,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/FREEZE.json",
+      "sha256": "e45cb4c7a3389c76314e259aadbc7578229f0fcd818dcf251ba44a85925a4a7e"
+    },
+    {
+      "Git_blob": "45ca28234c40ee55d481d4b0bd5151c971038613",
+      "bytes": 18202,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/HOST-PROOF-01.json",
+      "sha256": "987636ab17503179af46053fb30ac1d1bf84ac9cc1f3855ad6cd3f2477dec125"
+    }
+  ],
+  "Host_only_not_global_BCI_native_Code_pub_or_activation": true,
+  "archive_bytes": 18794,
+  "archive_sha256": "e68e1087eedcf7ad917e79aa2a27d09e1a8e7047d7800d7c75665dd03333bf44",
+  "branch": "codex/amasi-a9c275-host-ci-review-20261228",
+  "commit": "387eb5110a11a891b8f5adf71a34e95489729f4e",
+  "no_Actions_reacquisition_tests_build_loaders_or_source_or_Rootdocs_changes": true,
+  "prefix": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/",
+  "prior_R4_authorship_disclosed_no_semantic_self_approval": true,
+  "recorded_utc": "2026-12-28T12:23:50.357454+00:00",
+  "tree": "1d950762e602b3adbc61add3ffc60d29c68f7031",
+  "verdict": "OWN_CURRENT_A9C275_HOST_REVIEW_REMOTE_READBACK_PASS"
+}
