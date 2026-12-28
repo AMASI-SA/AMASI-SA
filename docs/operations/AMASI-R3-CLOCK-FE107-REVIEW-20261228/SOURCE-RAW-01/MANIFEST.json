@@ -1,0 +1,147 @@
+{
+  "REPORT_SHA256": "9223ab7ede401fcedabfbc9b9f36539a7226bf574d010fe346bcc0903658416c",
+  "files": [
+    {
+      "path": "AUDIT-01.stderr",
+      "bytes": 513,
+      "sha256": "2a4c9706f2db4c60910e18e9fd31c058f1c1a588985cb514f0aa83c9f324c2c2"
+    },
+    {
+      "path": "AUDIT-01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "AUDIT-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "AUDIT-02.stdout",
+      "bytes": 1033,
+      "sha256": "76b25d20338412a9a9adf12db16ec6924d9239c75442f061d97b5a098f849c92"
+    },
+    {
+      "path": "audit_R3_source_and_raw.py",
+      "bytes": 8916,
+      "sha256": "b4fc4e8a4bf56a00e73e7fc37bdc068869e0c4732a1645caf3606711583f276c"
+    },
+    {
+      "path": "audit_R3_source_and_raw_ATTEMPT01.py",
+      "bytes": 8854,
+      "sha256": "3f7a45ea89ccd0cf83bdbd6d5ecfb0983b2f49791d130aaea8daf91a5e999929"
+    },
+    {
+      "path": "CONSUMER-AND-FENCE-EXCERPTS.txt",
+      "bytes": 25564,
+      "sha256": "4817621c634a8a07402418b3cec57550589d746039f5745be04a8f489452659f"
+    },
+    {
+      "path": "Git/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/ai_ads_authority.py",
+      "bytes": 42744,
+      "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+    },
+    {
+      "path": "Git/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/test_mezan_mcp_ai_ads_authority.py",
+      "bytes": 18721,
+      "sha256": "568ef7329bd7e12ea3e71d49ac867497129e95f83653bc4fa683c5ee7e9590f7"
+    },
+    {
+      "path": "Git/ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee/ai_ads_authority.py",
+      "bytes": 42744,
+      "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+    },
+    {
+      "path": "Git/ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee/test_mezan_mcp_ai_ads_authority.py",
+      "bytes": 25182,
+      "sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb"
+    },
+    {
+      "path": "Git/fe107a42da8c8c47d2048800253d9ed822ef5a9b/ai_ads_authority.py",
+      "bytes": 43515,
+      "sha256": "5e50c86b33e8aa335403b102bd3730df69906fe0e92b928b46929cc5ee8fa46d"
+    },
+    {
+      "path": "Git/fe107a42da8c8c47d2048800253d9ed822ef5a9b/test_mezan_mcp_ai_ads_authority.py",
+      "bytes": 25182,
+      "sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb"
+    },
+    {
+      "path": "original-peer/FINAL-SOURCE-PROOF.json",
+      "bytes": 5147,
+      "sha256": "43e29f54090d464ed1b10f4afc3361d8fe4ce79adf76c783011e78e976007fb9"
+    },
+    {
+      "path": "original-peer/FINAL-TWO-FILE.patch",
+      "bytes": 11990,
+      "sha256": "01be495dbba09db4bd6974a25c7615c93239a454027458ea3ca41b15a643a5d1"
+    },
+    {
+      "path": "original-peer/MANIFEST.json",
+      "bytes": 31305,
+      "sha256": "c4fed42cbf48050497194bcb6abba52a926dfe27e45a14900c992a847a5690eb"
+    },
+    {
+      "path": "original-peer/PEER-RAW-INDEX.json",
+      "bytes": 4043,
+      "sha256": "3b9bfb13278dd9afae4c45dce1af50a4d689d63fa71aff78d792eacb5562fc66"
+    },
+    {
+      "path": "original-peer/PYTEST_OWNED_LOOPBACK_ONLY_02.py",
+      "bytes": 1530,
+      "sha256": "caa4a1e06b468c629290798d96249d8514a2e47fb1a11f304ae3b5df15bf342e"
+    },
+    {
+      "path": "original-peer/R3-CLOCK-EVIDENCE-01.zip",
+      "bytes": 154592,
+      "sha256": "4691725bc19d6e2b76d21fb4456795f2f2744e129cabb26734705f480b92a60b"
+    },
+    {
+      "path": "original-peer/RED-FREEZE.json",
+      "bytes": 1686,
+      "sha256": "24766889b293d73385ed4d8b04b54db2c1ef2f85a54b71f5bf1f6cef52590641"
+    },
+    {
+      "path": "original-peer/REPORT.json",
+      "bytes": 5216,
+      "sha256": "3dbee127df53a024b76aa6648a34030b91735434cfcce5e05cf27b3085216ed4"
+    },
+    {
+      "path": "original-peer/REPORT.md",
+      "bytes": 2080,
+      "sha256": "2e383a4c7a753f6497de98a50d298e17e586d33769caf046ffa220c8d1a46b5e"
+    },
+    {
+      "path": "original-peer/RUN_LOCAL_NATIVE_TESTS_05.py",
+      "bytes": 3785,
+      "sha256": "46a5fa2dd2097605ebf28bae7df592be8e36bf993d6cf443e5ebeb511481e02a"
+    },
+    {
+      "path": "original-peer/STATIC-CHANGE-SCOPE.json",
+      "bytes": 796,
+      "sha256": "01936e92d7d81474281ce084bb60564fb2faf9994a697428a3dcb74c308863ab"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 10457,
+      "sha256": "9223ab7ede401fcedabfbc9b9f36539a7226bf574d010fe346bcc0903658416c"
+    },
+    {
+      "path": "REVIEWER-FIRST-HEAD-QUALIFICATION.json",
+      "bytes": 545,
+      "sha256": "3bf6fbc8330ac92625a2081f76fc5856eecb437a0022c26fc0420624a6d75650"
+    },
+    {
+      "path": "SOURCE-AND-RAW-DERIVED.json",
+      "bytes": 30240,
+      "sha256": "ab22e083ff80dcbcf6eedea4a795a27191661401b4704d25bb7b390464e2bcaf"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 167,
+      "sha256": "be6b40db35a2de1f82daa582bc204f8789b72ee89d377db040018fc5748d2bbb"
+    }
+  ],
+  "file_count": 28,
+  "bytes": 506547
+}
