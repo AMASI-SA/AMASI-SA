@@ -57,7 +57,7 @@ async def fixture(db=None):
     await db.mezan_inventory_reservations_v2.insert_one(dict(user_id="m", order_number="12345",
         line_key="i", status="active", id="h", allocations=allocations, quantity=2))
     await db.warehouse_locations.insert_one(dict(user_id="m", id="a", warehouse_id="w",
-        cabinet_code="024", code="W-024-004"))
+        cabinet_code="024", code="W-024-004", display_code="024-10-1"))
     w = dict(user_id="m", order_number="12345", revision=1, stage="ready_to_ship",
              fulfillment_decision=decision, **await stock.classify(db, "m", o, decision))
     await db[stock.WORKFLOWS].insert_one(w)
@@ -143,6 +143,9 @@ async def exercise_upload(monkeypatch, replica=None):
         url = root+"/"+res.json()["batch_id"]+"/pdf"
         pdf = (await client.get(url)).content
         assert pdf.startswith(b"%PDF") and (await client.get(url)).content == pdf
+        import pymupdf
+        with pymupdf.open(stream=pdf, filetype="pdf") as doc:
+            assert len(doc[0].search_for("024-10-1")) == 2
         assert len(posts) == 1
         o.status = "in_progress"
         o.status_native = "قيد التنفيذ"

@@ -219,7 +219,9 @@ async def render(row, number, date):
                 total_products_in_order=len(row["units"]), image_bytes=photo, image_mime=mime,
                 shipping_company=row["shipping_company"], file_spec_fields=unit["specifications"],
                 barcode_payload="MEZAN-PIECE:"+unit["piece_id"]))
-    return await run_in_threadpool(render_stock_pdf, cards, [u["cabinet_number"] for u in row["units"]],
+    # Keep the exact frozen bin label, including leading zeroes and separators.
+    codes = [str(u.get("display_code") or "").strip() or u["cabinet_number"] for u in row["units"]]
+    return await run_in_threadpool(render_stock_pdf, cards, codes,
                                    file_number=number, file_date=date)
 
 

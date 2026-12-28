@@ -30,13 +30,16 @@ def render_stock_pdf(cards, cabinets, *, file_number, file_date):
                 # Only the gap below the serial and above the photo/QR.
                 center = x + w / 2
                 bottom = y + h - 7 * mm
-                text = _ar("رقم الدولاب " + str(code))
-                size = min(8.8, 46 * mm / pdfmetrics.stringWidth(text, bold, 1))
+                # Use a Latin font for ASCII bin codes. Arabic subset fonts may lack hyphens.
+                raw = str(code).strip()
+                font = "Helvetica-Bold" if raw.isascii() else bold
+                text = raw if raw.isascii() else _ar(raw)
+                size = min(10, 46 * mm / pdfmetrics.stringWidth(text, font, 1))
                 if size < 5:
                     raise ValueError("stock_cabinet_too_long")
                 labels.roundRect(center-24*mm, bottom, 48*mm, 4.1*mm, mm, fill=0)
-                labels.setFont(bold, size)
-                labels.drawCentredString(center, bottom + 1.3*mm, text)
+                labels.setFont(font, size)
+                labels.drawCentredString(center, bottom + 0.9*mm, text)
             labels.showPage()
             labels.save()
             with pymupdf.open(stream=buffer.getvalue(), filetype="pdf") as overlay:
