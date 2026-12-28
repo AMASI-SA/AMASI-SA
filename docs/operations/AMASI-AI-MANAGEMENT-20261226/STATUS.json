@@ -140,7 +140,7 @@
     "Saved catalogue color-value/variant references do not align;2colorcasesNOT_RUN; no physical/catalogue stock or valuation fabrication.",
     "Financial/physical data remain incomplete; netprofit/valuation and productionPERF1under2s/hard15000ceiling/continuousChatGPTworker are not certified."
   ],
-  "next_safe_action": "No repeat of PR2607 merge/publication/successful originalverify or financial cases. Preserve ChatGPT draft. Finish five-path R2/R3/description source candidate on fresh production, originalnative/CI and independentreview; prepare reviewed successor artifacts before any new publication approval. Prepare existing R4 configuration/owner-plan review without enabling flags or inventing native IDs/revisions.",
+  "next_safe_action": "Do not repeat completed PR2607 publish/verify or its financial cases. Preserve ChatGPT draft. Finish original B095 CI/Hosts and independentreviews; inspect original /app guard status before any isolated rehearsal and preserve Main/untracked files. No lease/merge/publish/activation before their gates and new concrete owner approval. Finish offline livecolor evidence review; keep null quantities and original saved cohort qualifications.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -2381,11 +2381,11 @@
     }
   },
   "current_blockers": [
-    "Current Codex advertised declaration lacks view although actual native dispatch and enum validation work; original fresh-schema gate not met.",
-    "Default/full raw parity INCONCLUSIVE with222 strict differences retained; wrong-tool property rejection FAIL_UNLOCALIZED, delivery to server unproven. No source regression or permissive-server claim.",
-    "Saved variant reference diagnosis closed without a justified patch. Two color cases remain NOT_RUN; authoritative source-field read plan prepared privately.",
-    "Worker_enabled=false, memory writes disabled, no prepared owner plan or registered schedules. Existing engine and native10proof are reusable; activation/configuration and live continuity are separate.",
-    "Source financial/physical completeness, productionPERF1 under2s and hard combinedSAR15000 delivery ceiling are not certified."
+    "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
+    "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
+    "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
+    "Next B095/PR2614 has not completed BCI/Hosts/isolatednative or release approval; production remains D465.",
+    "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -3651,6 +3651,126 @@
       "per_call_aware_clocks": 126,
       "positive_identities": 5,
       "positive_text_structured_equal": 5
+    },
+    "later_live_color_validation": {
+      "id": "LIVE-SALLA-OPTION-BINDING-DIAGNOSTIC-01",
+      "state": "QUALIFIED_TWO_COLOR_BOUND_READS_PHYSICAL_AVAILABILITY_UNPROVEN",
+      "native_calls": 4,
+      "provider_facing_tool_invocations": 2,
+      "variant_availability_calls": 2,
+      "caller_retries": 0,
+      "underlying_provider_HTTP_count_independently_audited": false,
+      "original_saved_inventory10_unchanged": true,
+      "separate_saved_replacement_diagnostic_calls": 2,
+      "explicit_live_option_value_to_variant_binding": true,
+      "distinct_variants": 2,
+      "provider_pagination_complete": true,
+      "parent_and_variant_identity_matches": true,
+      "availability": [
+        {
+          "case_id": "AVAIL_GOLD",
+          "color": "gold",
+          "transport": "returned",
+          "is_error": false,
+          "source_release_matches": true,
+          "read_only": true,
+          "unknown_is_zero": false,
+          "complete": false,
+          "returned_items": 1,
+          "body_keys": [
+            "read_only",
+            "currency",
+            "period",
+            "release",
+            "source_consistency",
+            "unknown_is_zero",
+            "generated_at",
+            "items",
+            "snapshot_generation",
+            "observed_at",
+            "snapshot_complete",
+            "update_state",
+            "last_error_code",
+            "complete",
+            "next_offset",
+            "sources",
+            "read_budget"
+          ],
+          "elapsed_ms": 5161,
+          "proof": {
+            "bytes": 9824,
+            "sha256": "419388a53bc0c0a8595edc03f6d842cce7fac9d7e1717392eef018fa964ae630"
+          }
+        },
+        {
+          "case_id": "AVAIL_SILVER",
+          "color": "silver",
+          "transport": "returned",
+          "is_error": false,
+          "source_release_matches": true,
+          "read_only": true,
+          "unknown_is_zero": false,
+          "complete": false,
+          "returned_items": 1,
+          "body_keys": [
+            "read_only",
+            "currency",
+            "period",
+            "release",
+            "source_consistency",
+            "unknown_is_zero",
+            "generated_at",
+            "items",
+            "snapshot_generation",
+            "observed_at",
+            "snapshot_complete",
+            "update_state",
+            "last_error_code",
+            "complete",
+            "next_offset",
+            "sources",
+            "read_budget"
+          ],
+          "elapsed_ms": 4056,
+          "proof": {
+            "bytes": 9829,
+            "sha256": "77a2f85f8ce4f261bb2057ea3b9ab1519cb5cba2b5ad2d7acfae4fba215d1c5e"
+          }
+        }
+      ],
+      "two_availability_reads_same_generation": true,
+      "variant_results": [
+        {
+          "color": "gold",
+          "matching_items": 1,
+          "physical": null,
+          "reserved": null,
+          "held": null,
+          "available": null,
+          "physical_inventory_complete": false,
+          "complete": false
+        },
+        {
+          "color": "silver",
+          "matching_items": 1,
+          "physical": null,
+          "reserved": null,
+          "held": null,
+          "available": null,
+          "physical_inventory_complete": false,
+          "complete": false
+        }
+      ],
+      "full_inventory_or_fulfillment_or_valuation_proven": false,
+      "no_cross_variant_quantity_or_zero_inference": true,
+      "provider_GETs_and_saved_observations_not_single_atomic_snapshot": true,
+      "provider_quantity_not_used_as_physical_authority": true,
+      "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+      "expected_runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+      "mutation_or_cache_refresh_operations": 0,
+      "flags_permissions_or_authority_changed": false,
+      "independent_review": "IN_PROGRESS",
+      "raw_IDs_quantities_prices_costs_private_D_only": true
     }
   },
   "latest_workstream_rollup": {
@@ -3875,11 +3995,52 @@
       "emergency_stop_proven_false": false,
       "queue_empty_observation_only": true
     },
-    "phased_manifest": "ce183a40cb0b01603cd794cd358d8d258f5c665c"
+    "phased_manifest": "ce183a40cb0b01603cd794cd358d8d258f5c665c",
+    "independent_staged_proposal_review": "99490691332c2121b4653985819bcd2f1ec284ef"
   },
   "replacement_option_diagnostic": {
-    "plan": "B3-465B-PRODUCTION-RELEASE/REPLACEMENT-SAVED-COLOR-DIAGNOSTIC-PLAN.json",
-    "execution": "PREPARED_NOT_RUN",
-    "original_inventory10_unchanged": true
+    "saved_plan_state": "STOP_DISJOINT_REFERENCE_AFTER2READS",
+    "later_live_diagnostic_state": "QUALIFIED_TWO_COLOR_BOUND_READS_PHYSICAL_AVAILABILITY_UNPROVEN",
+    "later_native_calls": 4,
+    "known_physical_quantities": false,
+    "independent_review": "IN_PROGRESS"
+  },
+  "next_release_pair": {
+    "state": "B_WIP_FOR_CI_AND_REHEARSAL_NOT_PUBLICATION_READY",
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+    "intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "intent_B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+    "B_sole_parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "B_changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "candidate_json_bytes": 1792038,
+    "candidate_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "original_source_CI_candidate_artifact": 18023721205,
+    "original_source_CI_candidate_run": 52229148672,
+    "source_CI_author_report": "12SUCCESS_attempt1_independent_review_in_progress",
+    "source_candidate_independent_input_review": "QUALIFIED_INPUT_PASS_closing_remote_record",
+    "original_loader_local_NTFS_claim": false,
+    "original_pure_client_environment_helpers_pass": true,
+    "pure_original_runtime_id_rederived": true,
+    "exact_candidate_bytes_copied_without_json_rewrite": true,
+    "remote_B_exact": true,
+    "production_mutated": false,
+    "lease_or_publish_or_activation": false,
+    "new_owner_publication_authorization": "NOT_REQUESTED",
+    "PR_B": 2614,
+    "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2614",
+    "PR_B_draft": true,
+    "source_CI_original_packet": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
+    "source_native_independent_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
+    "candidate_independent_input_review": "41df913ca030c6fa7a6f58a06215398445af16d1",
+    "B_CI": "RUNNING_OR_QUEUED_ORIGINALS",
+    "Host20_24": "PENDING",
+    "isolated_native_rehearsal": "NOT_RUN",
+    "publication_approval": "NOT_REQUESTED",
+    "production": "UNCHANGED_D465"
   }
 }

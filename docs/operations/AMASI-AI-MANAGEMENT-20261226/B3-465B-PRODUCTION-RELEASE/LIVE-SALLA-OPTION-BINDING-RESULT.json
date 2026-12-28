@@ -1,0 +1,120 @@
+{
+  "id": "LIVE-SALLA-OPTION-BINDING-DIAGNOSTIC-01",
+  "state": "QUALIFIED_TWO_COLOR_BOUND_READS_PHYSICAL_AVAILABILITY_UNPROVEN",
+  "native_calls": 4,
+  "provider_facing_tool_invocations": 2,
+  "variant_availability_calls": 2,
+  "caller_retries": 0,
+  "underlying_provider_HTTP_count_independently_audited": false,
+  "original_saved_inventory10_unchanged": true,
+  "separate_saved_replacement_diagnostic_calls": 2,
+  "explicit_live_option_value_to_variant_binding": true,
+  "distinct_variants": 2,
+  "provider_pagination_complete": true,
+  "parent_and_variant_identity_matches": true,
+  "availability": [
+    {
+      "case_id": "AVAIL_GOLD",
+      "color": "gold",
+      "transport": "returned",
+      "is_error": false,
+      "source_release_matches": true,
+      "read_only": true,
+      "unknown_is_zero": false,
+      "complete": false,
+      "returned_items": 1,
+      "body_keys": [
+        "read_only",
+        "currency",
+        "period",
+        "release",
+        "source_consistency",
+        "unknown_is_zero",
+        "generated_at",
+        "items",
+        "snapshot_generation",
+        "observed_at",
+        "snapshot_complete",
+        "update_state",
+        "last_error_code",
+        "complete",
+        "next_offset",
+        "sources",
+        "read_budget"
+      ],
+      "elapsed_ms": 5161,
+      "proof": {
+        "bytes": 9824,
+        "sha256": "419388a53bc0c0a8595edc03f6d842cce7fac9d7e1717392eef018fa964ae630"
+      }
+    },
+    {
+      "case_id": "AVAIL_SILVER",
+      "color": "silver",
+      "transport": "returned",
+      "is_error": false,
+      "source_release_matches": true,
+      "read_only": true,
+      "unknown_is_zero": false,
+      "complete": false,
+      "returned_items": 1,
+      "body_keys": [
+        "read_only",
+        "currency",
+        "period",
+        "release",
+        "source_consistency",
+        "unknown_is_zero",
+        "generated_at",
+        "items",
+        "snapshot_generation",
+        "observed_at",
+        "snapshot_complete",
+        "update_state",
+        "last_error_code",
+        "complete",
+        "next_offset",
+        "sources",
+        "read_budget"
+      ],
+      "elapsed_ms": 4056,
+      "proof": {
+        "bytes": 9829,
+        "sha256": "77a2f85f8ce4f261bb2057ea3b9ab1519cb5cba2b5ad2d7acfae4fba215d1c5e"
+      }
+    }
+  ],
+  "two_availability_reads_same_generation": true,
+  "variant_results": [
+    {
+      "color": "gold",
+      "matching_items": 1,
+      "physical": null,
+      "reserved": null,
+      "held": null,
+      "available": null,
+      "physical_inventory_complete": false,
+      "complete": false
+    },
+    {
+      "color": "silver",
+      "matching_items": 1,
+      "physical": null,
+      "reserved": null,
+      "held": null,
+      "available": null,
+      "physical_inventory_complete": false,
+      "complete": false
+    }
+  ],
+  "full_inventory_or_fulfillment_or_valuation_proven": false,
+  "no_cross_variant_quantity_or_zero_inference": true,
+  "provider_GETs_and_saved_observations_not_single_atomic_snapshot": true,
+  "provider_quantity_not_used_as_physical_authority": true,
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "expected_runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "mutation_or_cache_refresh_operations": 0,
+  "flags_permissions_or_authority_changed": false,
+  "independent_review": "IN_PROGRESS",
+  "raw_IDs_quantities_prices_costs_private_D_only": true
+}

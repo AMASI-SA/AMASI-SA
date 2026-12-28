@@ -15,7 +15,7 @@
   "native_cases_passed": 237,
   "native_failures_errors_skips": 0,
   "independent_source_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
-  "original_source_CI": "TEN_SUCCESS_TWO_RUNNING_LAST_AUTHOR_SNAPSHOT",
+  "original_source_CI": "12WORKFLOW_SUCCESS_ATTEMPT1_AUTHOR_CLOSED_INDEPENDENT_REVIEW_RUNNING",
   "candidate_intent_artifact": {
     "run": 52229148672,
     "attempt": 1,
@@ -29,6 +29,37 @@
     "qualification": "INPUT_ONLY_NOT_B_FREEZE_OR_DEPLOYMENT"
   },
   "B_intent": "NOT_CREATED",
-  "new_owner_publication_authorization": "NOT_REQUESTED_UNTIL_REVIEWABLE",
-  "new_deployment": "NOT_RUN"
+  "new_owner_publication_authorization": "NOT_REQUESTED",
+  "new_deployment": "NOT_RUN",
+  "state": "B_WIP_FOR_CI_AND_REHEARSAL_NOT_PUBLICATION_READY",
+  "intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "intent_B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "B_sole_parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "B_changed_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "candidate_json_bytes": 1792038,
+  "candidate_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "original_source_CI_candidate_artifact": 18023721205,
+  "original_source_CI_candidate_run": 52229148672,
+  "source_CI_author_report": "12SUCCESS_attempt1_independent_review_in_progress",
+  "source_candidate_independent_input_review": "QUALIFIED_INPUT_PASS_closing_remote_record",
+  "original_loader_local_NTFS_claim": false,
+  "original_pure_client_environment_helpers_pass": true,
+  "pure_original_runtime_id_rederived": true,
+  "exact_candidate_bytes_copied_without_json_rewrite": true,
+  "remote_B_exact": true,
+  "lease_or_publish_or_activation": false,
+  "PR_B": 2614,
+  "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2614",
+  "PR_B_draft": true,
+  "source_CI_original_packet": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
+  "source_native_independent_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
+  "candidate_independent_input_review": "41df913ca030c6fa7a6f58a06215398445af16d1",
+  "B_CI": "RUNNING_OR_QUEUED_ORIGINALS",
+  "Host20_24": "PENDING",
+  "isolated_native_rehearsal": "NOT_RUN",
+  "publication_approval": "NOT_REQUESTED",
+  "production": "UNCHANGED_D465"
 }
