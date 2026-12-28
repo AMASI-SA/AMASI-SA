@@ -1,0 +1,43 @@
+{
+  "id": "CODEX-NATIVE-SEVEN-TRANSPORT-01",
+  "execution": "PREPARED_NOT_RUN",
+  "frozen_plan_unmodified": true,
+  "frozen_case_arguments_unmodified": true,
+  "original_fresh_actual_descriptor_gate": "NOT_FULFILLED_IN_CODEX_DECLARATION",
+  "intended_evidence": "Exact seven argument sets executed once through the connected native tool, with original tool results retained privately. This is qualified transport evidence under an explicitly different exposure precondition.",
+  "does_not_claim": [
+    "The old Codex declaration was updated",
+    "Original frozen plan gate was satisfied",
+    "ChatGPT UI raw RPC custody",
+    "Whole financial data is complete",
+    "Production performance under two seconds"
+  ],
+  "prerequisite_evidence": {
+    "qualified_ChatGPT_UI_smoke": true,
+    "live_public_tools_list_has_view": true,
+    "separate_native_diagnostic_pass": true,
+    "exact_release_original_verify3_closed": true
+  },
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "canonical_frozen_core_calls_sha256": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
+  "serial": true,
+  "attempts_per_case": 1,
+  "automatic_retries": false,
+  "automatic_detail_calls": false,
+  "optional_case_executed": false,
+  "preserve_first_failures": true,
+  "unchanged_limit": 2,
+  "no_schema_injection": true,
+  "no_raw_server_financial_fallback": true,
+  "no_view_dropping": true,
+  "no_flag_cache_permission_or_authority_changes": true,
+  "stop_conditions": [
+    "A successful result carries a different source/release identity",
+    "A result/persistence failure prevents reliable raw custody",
+    "Unexpected write flags or authority grant"
+  ],
+  "raw_custody": "Private D evidence only; public records contain flags/counts/classifications/hashes.",
+  "financial_period_contract": "financials today/yesterday/month_to_date remain canonical Riyadh windows at each call. Selected historical dates apply to envelope/detail arguments."
+}

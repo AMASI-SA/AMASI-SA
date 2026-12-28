@@ -1,0 +1,23 @@
+{
+  "id": "CODEX-NATIVE-LEGACY-DECLARATION-DIAGNOSTIC-01",
+  "classification": "NARROW_NATIVE_TRANSPORT_DIAGNOSTIC_PASS_LEGACY_DECLARATION_REMAINS",
+  "attempts": 1,
+  "raw_bytes": 63242,
+  "raw_sha256": "ecfb61365aa56a08197fb3ee668008f7d9dfe08d138ff6b2beb7daa5a20c9449",
+  "elapsed_transport_ms": 12906,
+  "flags": {
+    "view": "financial_and_team",
+    "read_only": true,
+    "unknown_is_zero": false,
+    "complete": false,
+    "authority_granted_by_this_view": false,
+    "provider_writes": false,
+    "financial_writes": false,
+    "paid_model_calls": false
+  },
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "current_codex_declaration_refreshed": false,
+  "counts_toward_frozen_seven": false,
+  "raw_business_response_in_git": false
+}
