@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-28T18:15:38.798Z",
+  "scope": "Own H09-03 sanitized static-review docs only",
+  "commit": "2ff45bf474fd8ef0827000d820c105b685347088",
+  "tree": "9271f901c2a33e2dbd3cb912a750a305c9f1cec3",
+  "parent": "7356ab5055123ad7fd8641be95fbc2addce58839",
+  "prefix": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/",
+  "all5files_byte_GitOID_exact": true,
+  "files": [
+    {
+      "name": "H09-03-REPORT.json",
+      "ok": true,
+      "sha256": "924bea848149cbcd0407e2c165bbff33973a93b90886febe53345255cc2539ee",
+      "oid": "9939888a810271f71284061f2aceea2c60099600",
+      "bytes": 6492
+    },
+    {
+      "name": "H09-03-F01-RESOLUTION.json",
+      "ok": true,
+      "sha256": "d354abdd96d6e5ad99d670f17157c083235f9a46fc9c99a925937859dffa7903",
+      "oid": "94fccd524934ad427b57a83c2b756116f43c53d7",
+      "bytes": 521
+    },
+    {
+      "name": "H09-03-STATIC-DERIVATION.json",
+      "ok": true,
+      "sha256": "8607af941885acdfd1405296c94fd74e8f7073e57a6b97118f2407b32c448b4c",
+      "oid": "798b19681ff13e520abbd8fde068195a72f9cf95",
+      "bytes": 10213
+    },
+    {
+      "name": "audit_h09_03_static.py",
+      "ok": true,
+      "sha256": "427a3596400924a38b5e0efb751b08cb6cf0b4d17a2c701a6edaa814bb8f0da5",
+      "oid": "cb3b8da4982a091c793de1d2d83fcc35cf14c893",
+      "bytes": 6808
+    },
+    {
+      "name": "H09-03-MANIFEST.json",
+      "ok": true,
+      "sha256": "cb3cc1a83f31d400597ff27d83388355d2f5f3beb8338b5cb6ba8efada77ade0",
+      "oid": "38f0b629a0fc02c06b8e110241f6d36fea1c5ff3",
+      "bytes": 821
+    }
+  ],
+  "compare": {
+    "ok": true,
+    "status": "ahead",
+    "ahead_by": 1,
+    "files": [
+      {
+        "path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/H09-03-F01-RESOLUTION.json",
+        "status": "added",
+        "oid": "94fccd524934ad427b57a83c2b756116f43c53d7"
+      },
+      {
+        "path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/H09-03-MANIFEST.json",
+        "status": "added",
+        "oid": "38f0b629a0fc02c06b8e110241f6d36fea1c5ff3"
+      },
+      {
+        "path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/H09-03-REPORT.json",
+        "status": "added",
+        "oid": "9939888a810271f71284061f2aceea2c60099600"
+      },
+      {
+        "path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/H09-03-STATIC-DERIVATION.json",
+        "status": "added",
+        "oid": "798b19681ff13e520abbd8fde068195a72f9cf95"
+      },
+      {
+        "path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/audit_h09_03_static.py",
+        "status": "added",
+        "oid": "cb3b8da4982a091c793de1d2d83fcc35cf14c893"
+      }
+    ]
+  },
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8159805167",
+  "no_native_or_invocation_authority": true
+}

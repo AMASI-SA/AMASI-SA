@@ -1,0 +1,15 @@
+{
+  "state": "CLOSED_QUALIFIED_STATIC_PASS_SUCCESSOR03_ONLY",
+  "packet_commit": "2ff45bf474fd8ef0827000d820c105b685347088",
+  "prefix": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/",
+  "report_path": "docs/operations/AMASI-R1-H09-ACTUAL-STATIC-INDEPENDENT-REVIEW-20261228/H09-03/H09-03-REPORT.json",
+  "report_sha256": "924bea848149cbcd0407e2c165bbff33973a93b90886febe53345255cc2539ee",
+  "manifest_sha256": "cb3cc1a83f31d400597ff27d83388355d2f5f3beb8338b5cb6ba8efada77ade0",
+  "material_findings": 0,
+  "F01_resolved_in03_only": true,
+  "old02_changes_requested_closure": "7356ab5055123ad7fd8641be95fbc2addce58839",
+  "current03_pure_groups10_not_native": true,
+  "allH09native_NOT_RUN": true,
+  "next_gate": "New explicit Root exact-input start decision, not this static review.",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8159805167"
+}
