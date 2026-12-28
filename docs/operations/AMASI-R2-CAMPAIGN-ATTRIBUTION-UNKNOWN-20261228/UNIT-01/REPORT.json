@@ -1,0 +1,222 @@
+{
+  "status": "LOCAL_UNIT_GREEN_QUALIFIED_WIP_SOURCE_ONLY",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r2-campaign-attribution-unknown-20261228",
+  "source_commit": "Not created at this pre-commit freeze; subsequent source receipt must bind the exact LF hashes below.",
+  "scope": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+  ],
+  "source_files": {
+    "backend/mezan_mcp/ads_decision_marketing.py": {
+      "raw_sha256": "b527ed7feb8803977f75dd704092d4d88562c6372a26138f857fb8cfaf9891aa",
+      "LF_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+      "bytes": 49265
+    },
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": {
+      "raw_sha256": "b2b9b2121831b2c3592aa7bf273db3d52c059475152e0a11cd4821bc51854598",
+      "LF_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+      "bytes": 46999
+    }
+  },
+  "behavior": [
+    "Existing unresolved/ambiguous/scope-account attribution counters now prevent per-entity final P&L, aggregate native margin, row.complete and eligibility from being certified.",
+    "The explicit order_attribution_incomplete gap distinguishes coverage uncertainty from confirmed_order_costs_incomplete.",
+    "Known assigned Salla facts, purchased products, provider saved spend/metrics and separately named known native-margin subtotal remain available; no order or cost is redistributed.",
+    "An empty entity bucket with unresolved source orders has null financial totals. A truly empty source, known pending-only cohort and fully matched cohort preserve original known-zero/matched behavior.",
+    "Attribution-dependent ratios stay null under incomplete coverage. Unknown FX remains unknown; no conversion/attribution rate is invented."
+  ],
+  "acceptance": [
+    {
+      "requirement": "Prior regression replay",
+      "evidence": "Original 2FAIL+1PASS test AST preserved from116f; new baseline's full backend tree equals A3."
+    },
+    {
+      "requirement": "Strict-unknown and controls",
+      "evidence": "Same17 cases: unchanged D465 RED11FAIL+6PASS/0E/S -> edited source GREEN17PASS/0F/E/S."
+    },
+    {
+      "requirement": "Matched/default/true-empty compatibility",
+      "evidence": "Matched complete, genuinely empty, known pending and known filtered-other-campaign controls plus all old unit bodies unchanged."
+    },
+    {
+      "requirement": "Dedup/uncertainty/fact preservation",
+      "evidence": "Unattributed, inferred, ambiguous, duplicate ledger, duplicate fact, unavailable account, missing identity, partial known subtotal and unknown-FX cases."
+    },
+    {
+      "requirement": "No guard/query/scope changes",
+      "evidence": "19 other production definitions and all non-campaign module nodes AST-identical; campaign awaits/queries, owner/account/matching/dedup loop, top.complete AST unchanged. scale_readiness source untouched."
+    },
+    {
+      "requirement": "Affected regression",
+      "evidence": "Full marketing module55PASS+3nativeSKIP/0F/E; GREEN17 is a subset of55, not additional passes."
+    },
+    {
+      "requirement": "Adjacent finance/scale guards",
+      "evidence": "Original decision module30PASS+16nativeSKIP/0F/E; changed marketing module is lazy-imported and was not exercised by this adjacent no-Mongo invocation."
+    }
+  ],
+  "current_passing_unique": 85,
+  "current_native_cases_not_executed": 19,
+  "stages": {
+    "RED-02": {
+      "exit_code": 1,
+      "wall_seconds": 5.512169900001027,
+      "counts": {
+        "cases": 17,
+        "failures": 11,
+        "errors": 0,
+        "skips": 0,
+        "passed": 6
+      },
+      "stdout_sha256": "d908812ba9ee3d634c5253e5f0bfe957c242d7de4c2c2f038bdc5a9300057982",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GREEN-01": {
+      "exit_code": 0,
+      "wall_seconds": 3.348750100005418,
+      "counts": {
+        "cases": 17,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "passed": 17
+      },
+      "stdout_sha256": "7f66c759929f8a1ee6e4023ec45c036b1de1bbbf9bd9f88d3c4c981899278800",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "REGRESSION-01": {
+      "exit_code": 0,
+      "wall_seconds": 9.248868599999696,
+      "counts": {
+        "cases": 58,
+        "failures": 0,
+        "errors": 0,
+        "skips": 3,
+        "passed": 55
+      },
+      "stdout_sha256": "00c131e229f88193a7c36f9030d036a651f5c3d1511470f1aac83ab1d6bc6e0a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ADJACENT-01": {
+      "exit_code": 0,
+      "wall_seconds": 5.76289169996744,
+      "counts": {
+        "cases": 46,
+        "failures": 0,
+        "errors": 0,
+        "skips": 16,
+        "passed": 30
+      },
+      "stdout_sha256": "e8c4cb8e54ba80f7c430b3a03a520fe89676641fdc77fc88da2413d8793192a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "skip_details": {
+    "REGRESSION-01": [
+      {
+        "name": "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+        "reason": "disposable local Mongo replica set not configured"
+      },
+      {
+        "name": "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+        "reason": "disposable local Mongo replica set not configured"
+      },
+      {
+        "name": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+        "reason": "disposable local Mongo replica set not configured"
+      }
+    ],
+    "ADJACENT-01": [
+      {
+        "name": "test_product_tool_real_cost_authority_and_no_source_writes",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_read_database_rejects_mutation_cross_tenant_and_write_pipelines",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_business_exposes_native_order_margin_without_promoting_unknown_final_profit",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_validated_raw_salla_creation_time_survives_hydration_for_period_partition",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_executive_public_tool_uses_one_order_scan_for_all_periods_and_keeps_stock_gaps[False]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_executive_public_tool_uses_one_order_scan_for_all_periods_and_keeps_stock_gaps[True]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_missing_or_guessed_index_date_cannot_certify_zero_sales[index_date0]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_missing_or_guessed_index_date_cannot_certify_zero_sales[index_date1]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_missing_or_guessed_index_date_cannot_certify_zero_sales[index_date2]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_missing_or_guessed_index_date_cannot_certify_zero_sales[index_date3]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_missing_or_guessed_index_date_cannot_certify_zero_sales[index_date4]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_native_bson_and_salla_timezone_creation_find_orders_with_older_index_date[created0]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_native_bson_and_salla_timezone_creation_find_orders_with_older_index_date[created1]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_public_order_margin_uses_native_confirmed_shipping_and_accepted_fee_proof",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_public_mcp_uses_automatic_selected_charges_for_28mib_source_and_fences_generation[False]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      },
+      {
+        "name": "test_public_mcp_uses_automatic_selected_charges_for_28mib_source_and_fences_generation[True]",
+        "reason": "Set GOOGLE_ADS_TEST_MONGOD to the official disposable MongoDB binary"
+      }
+    ]
+  },
+  "environment": "Windows Python3.13.15; original in-memory fixtures and original tests with --noconftest/importlib. No Mongo URI/binary inherited, no DB/service/provider/HTTP/model/live calls. All stages audit zero external socket and .env attempts; stdlib socketpair IPC separately recorded.",
+  "preserved_first_checker_error": "Reviewer checker01 incorrectly assumed every adjacent test imports marketing. Its raw stage audit records null origin; TypeError Path(None) was a checker assumption failure, not a product/test failure. No tests rerun or assertions changed; checker01 source is retained.",
+  "invariants": {
+    "old_test_definitions_AST_equal": 41,
+    "prior_RED_test_AST_equal": true,
+    "top_complete_and_scale_guards_unchanged": true,
+    "queries_owner_scope_dedup_unchanged": true,
+    "A3_B3_D_root_or_intent_modified": false,
+    "requirements_workflows_flags_modified": false
+  },
+  "limits": [
+    "Unit evidence only, not native Mongo/public MCP/Linux CI or actual campaign profitability proof.",
+    "All19 local native cases are explicitly unexecuted; no skip waiver or coverage substitution. Fresh original CI and independent review remain required.",
+    "The conservative global unresolved-attribution flag withholds entity profitability because an unresolved order cannot safely be assigned to any campaign; known subsets are not discarded.",
+    "No new source A/B handoff, intent, deployment, lease, ads execution or merge authority."
+  ],
+  "next_safe_action": "Create a two-path WIP source commit from D465, bind Git LF bytes/AST to these tested raw inputs, then open a Draft PR. Preserve all original CI results; no rerun/guard edits.",
+  "raw_archive": {
+    "path": "R2-ATTRIBUTION-UNIT-01.zip",
+    "bytes": 136265,
+    "sha256": "b41ed40b4aa60203767435aeee96f14be05404bc5d2812bd6f3d6ac973f4ad97",
+    "members": 58,
+    "hash_rows": 57,
+    "all_CRC_hashes_verified": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 11133,
+      "sha256": "9b189345ea62aaef55ca216c7e0c5480a3b0a669ec2a3c7d9b3687733132cb71"
+    },
+    {
+      "path": "R2-ATTRIBUTION-UNIT-01.zip",
+      "bytes": 136265,
+      "sha256": "b41ed40b4aa60203767435aeee96f14be05404bc5d2812bd6f3d6ac973f4ad97"
+    }
+  ],
+  "count": 2,
+  "bytes": 147398
+}
