@@ -5,7 +5,7 @@ import {operationalApi as api,requestId} from './api';
 import {purchaseToday} from './inventoryPurchaseWorkflow';
 
 jest.mock('./api',()=>({
-  operationalApi:{entities:jest.fn(),inventoryPurchasePaymentCandidates:jest.fn(),saveInventoryPurchase:jest.fn(),movement:jest.fn(),saveInventoryPurchaseReceipt:jest.fn(),inventoryOptionRoles:jest.fn(),saveInventoryOptionRoles:jest.fn()},
+  operationalApi:{inventoryPurchaseDrafts:jest.fn(),inventoryPurchaseDraft:jest.fn(),saveInventoryPurchaseDraft:jest.fn(),entities:jest.fn(),inventoryPurchasePaymentCandidates:jest.fn(),saveInventoryPurchase:jest.fn(),movement:jest.fn(),saveInventoryPurchaseReceipt:jest.fn(),inventoryOptionRoles:jest.fn(),saveInventoryOptionRoles:jest.fn()},
   requestId:jest.fn(),messageFor:error=>error.message||'خطأ في API',
 }));
 
@@ -57,7 +57,7 @@ async function addNecklace(){await click('اختيار سلسال');await click(
 beforeEach(()=>{
   global.IS_REACT_ACT_ENVIRONMENT=true;localStorage.clear();jest.resetAllMocks();sequence=0;
   requestId.mockImplementation(()=> 'draft-request-'+(++sequence));onApprove=jest.fn();
-  api.entities.mockResolvedValue({items:[]});api.inventoryPurchasePaymentCandidates.mockResolvedValue({items:[]});
+  api.inventoryPurchaseDrafts.mockResolvedValue({items:[],next_offset:null});api.entities.mockResolvedValue({items:[]});api.inventoryPurchasePaymentCandidates.mockResolvedValue({items:[]});
   host=document.createElement('div');document.body.appendChild(host);root=createRoot(host);
 });
 afterEach(async()=>{await act(async()=>root.unmount());host.remove();});
@@ -255,4 +255,38 @@ test('a product with incomplete cached options can open classification and apply
   expect(persisted().editor).toMatchObject({quantity:'8',unit_price:'37.50',inventory_option_policy_revision:1});
   expect(host.querySelector('[aria-label="المقاس: سنتان"]')).not.toBeNull();
   expect(api.saveInventoryPurchase).not.toHaveBeenCalled();
+});
+
+test('independent server draft saves the precise USD line total without approval, payment, or receiving, then reopens',async()=>{
+  await render();
+  await input('عملة الفاتورة','USD');await input('سعر الصرف الفعلي (ريال لكل دولار)','3.770000');
+  await click('اختيار سلسال');await click('اللون: ذهبي');await input('الكمية — سلسال','150');
+  await input('طريقة إدخال السعر — سلسال','line_total');await input('إجمالي البند قبل الضريبة — سلسال','203.516000');
+  await click('حفظ الصنف في المسودة');
+  await input('الشحن','30.00');await input('الخصم','1.99');await input('رسوم الدفع','3.00');
+  expect(host.textContent).toContain('884.17');
+  api.saveInventoryPurchaseDraft.mockImplementation(async request=>({
+    draft_id:request.draft_id,revision:1,status:'draft',financial_effect:'none',physical_receipt_recorded:false,
+    payload:request.invoice,preview:{gross:'884.17',lines:[{...request.invoice.lines[0],name:'سلسال',unit_price:'5.115067',purchase_line_key:'canonical-server-key'}]}
+  }));
+  await click('حفظ مسودة مستقلة');
+  const request=api.saveInventoryPurchaseDraft.mock.calls[0][0];
+  expect(request.invoice.lines[0].line_total).toBe('203.516000');
+  expect(request.invoice.lines[0]).not.toHaveProperty('unit_price');
+  expect(request.invoice).toEqual(expect.objectContaining({invoice_currency:'USD',exchange_rate:'3.770000'}));
+  expect(api.saveInventoryPurchase).not.toHaveBeenCalled();expect(api.movement).not.toHaveBeenCalled();
+  expect(api.saveInventoryPurchaseReceipt).not.toHaveBeenCalled();expect(onApprove).not.toHaveBeenCalled();
+  expect(host.textContent).toContain('تم حفظ مسودة مستقلة بإجمالي 884.17');
+  const saved=await api.saveInventoryPurchaseDraft.mock.results[0].value;
+  api.inventoryPurchaseDrafts.mockResolvedValue({items:[{draft_id:saved.draft_id,supplier_name:'مورد تجريبي',invoice_number:'INV-TEST',gross:'884.17',status:'draft'}],next_offset:null});
+  api.inventoryPurchaseDraft.mockResolvedValue(saved);
+  await click('تحديث المسودات');await click('بدء فاتورة جديدة');await click('فتح مسودة INV-TEST');
+  expect(host.textContent).toContain('884.17');
+  expect(persisted().form.lines[0].line_total).toBe('203.516000');
+  expect(persisted().settings.receipt_mode).toBe('none');expect(persisted().settings.payment_mode).toBe('credit');
+  api.saveInventoryPurchaseDraft.mockImplementation(async request=>({...saved,revision:2,payload:request.invoice}));
+  await click('حفظ مسودة مستقلة');
+  const retry=api.saveInventoryPurchaseDraft.mock.calls[1][0];
+  expect(retry.expected_revision).toBe(1);expect(retry.invoice.lines[0]).not.toHaveProperty('purchase_line_key');
+  expect(retry.invoice.lines[0].line_total).toBe('203.516000');
 });

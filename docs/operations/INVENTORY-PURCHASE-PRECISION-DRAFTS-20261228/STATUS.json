@@ -1,0 +1,43 @@
+{
+  "task": "INVENTORY-PURCHASE-PRECISION-DRAFTS-20261228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/inventory-purchase-precision-drafts-20261228",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "state": "RELEASE AUTHORIZED: CI failures diagnosed; targeted frontend regressions pass; official full gates and v5 release pending",
+  "scope": [
+    "six-decimal purchase unit or line total",
+    "explicit USD-to-SAR rate",
+    "independent non-posting draft with CAS",
+    "synthetic 150-piece 884.17 SAR invoice"
+  ],
+  "evidence": {
+    "baseline": "3 intended failures: two-decimal rejection and absent line total/FX fields",
+    "backend": "31 passed (precision/draft isolation, Alibaba, MCP, purchase configuration); isolated mongomock/ASGI; 5 new acceptance cases",
+    "frontend": "183 passed in six targeted suites, including exact SAR/USD calculations and save/reopen/re-save draft UI. Local dependency cache from prior isolated checkout; official locked CI pending.",
+    "synthetic_SAR": {
+      "quantity": 150,
+      "unit_price": "5.123456",
+      "merchandise": "768.52",
+      "shipping": "100.00",
+      "discount": "4.35",
+      "payment_fee": "20.00",
+      "gross": "884.17"
+    },
+    "synthetic_USD": {
+      "quantity": 150,
+      "line_total": "203.516000",
+      "rate": "3.770000",
+      "merchandise_SAR": "767.26",
+      "shipping_SAR": "113.10",
+      "discount_SAR": "7.50",
+      "payment_fee_SAR": "11.31",
+      "gross_SAR": "884.17"
+    },
+    "additional_receipt_integration": "Local real MongoDB unavailable; extended receipt suite stopped after connection failures; official operational CI required. Pure exact receipt-cost lot reconciliation tested.",
+    "first_official_CI": "a81f8f1: Operational Balance Backend success; 13 workflows successful, 2 failed; frontend mock omitted independent draft list, browser fixture expected metadata layout without currency and lacked draft listing API. No product or finance logic change for these fixes.",
+    "release_regression": "181 targeted frontend tests passed, 4 suites; browser fixture preserves adjacent supplier fields and exercises SAR/USD conditional FX field; official browser/whole suite still required."
+  },
+  "production_changed": false,
+  "release": "User explicitly authorized merge/publish; do not merge until reviewed intent B, relevant CI, current base and fresh idle guard and clean-clone official adapter rehearsal are verified.",
+  "next": "Build source A and freeze v5 intent B against the currently published J; check official CI, actual Emergent rehearsal and fresh idle guard; use a normal merge and verify three official probes after one publish."
+}

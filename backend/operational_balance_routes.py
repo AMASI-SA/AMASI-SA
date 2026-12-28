@@ -397,12 +397,15 @@ class InventoryLine(Input):
     variant_id: str | None = Field(default=None, min_length=1, max_length=200)
     kind: Literal['product', 'component']
     quantity: int = Field(gt=0, le=100000, strict=True)
-    unit_price: str = Field(min_length=1, max_length=30)
+    unit_price: str | None = Field(default=None, min_length=1, max_length=30, exclude_if=lambda value: value is None)
+    line_total: str | None = Field(default=None, min_length=1, max_length=30, exclude_if=lambda value: value is None)
     tax: str = Field(min_length=1, max_length=30)
     personalizations: list[InventoryPersonalization | InventoryHistoricalPersonalization] = Field(default_factory=list, max_length=100)
 
 
 class InventoryPurchase(Request):
+    invoice_currency: Literal['SAR','USD'] | None = Field(default=None, exclude_if=lambda value: value is None)
+    exchange_rate: str | None = Field(default=None, min_length=1, max_length=30, exclude_if=lambda value: value is None)
     landed_costs: PurchaseLandedCosts | None = Field(default=None, exclude_if=lambda value: value is None)
     receipt_tracking_version: Literal[1] | None = None
     expected_session_scope: str = Field(min_length=64, max_length=64)
@@ -412,6 +415,12 @@ class InventoryPurchase(Request):
     invoice_date: str = Field(min_length=10, max_length=10)
     lines: list[InventoryLine] = Field(min_length=1, max_length=1000)
     note: str = Field(default='', max_length=1000)
+
+
+class InventoryPurchaseDraft(Input):
+    draft_id: str = Field(pattern=r'^[A-Za-z0-9_-]{8,160}$')
+    expected_revision: int = Field(ge=0, strict=True)
+    invoice: InventoryPurchase
 
 
 class InventoryPaymentAllocation(Request):
@@ -824,6 +833,31 @@ def make_operational_balance_router(db, current_user):
         from operational_inventory_purchase_receipts import enrich_purchase
         result = await save_purchase(db,owner,actor['id'],payload.model_dump(exclude_none=True),source=source)
         return await enrich_purchase(db,owner,result) if result.get('receipt_tracking_version') == 1 else result
+
+    @router.get('/inventory-purchase-drafts')
+    async def inventory_drafts(request: HttpRequest, offset: int = 0, limit: int = 50, user=Depends(current_user)):
+        async def read_page():
+            _, owner, _ = await scope(db,user,'move')
+            if not 0 <= offset <= 10000 or not 1 <= limit <= 100:
+                fail('inventory_purchase_draft_page_invalid', 'صفحة المسودات غير صالحة', 422)
+            from operational_inventory_purchase_drafts import list_drafts
+            return await list_drafts(db,owner,offset,limit)
+        return await run_visible_report_read(request,read_page)
+
+    @router.get('/inventory-purchase-drafts/{draft_id}')
+    async def inventory_draft(draft_id: str, request: HttpRequest, user=Depends(current_user)):
+        async def read_page():
+            _, owner, _ = await scope(db,user,'move')
+            from operational_inventory_purchase_drafts import load_draft
+            return await load_draft(db,owner,draft_id)
+        return await run_visible_report_read(request,read_page)
+
+    @router.post('/inventory-purchase-drafts')
+    async def inventory_draft_save(payload: InventoryPurchaseDraft, user=Depends(move_guard)):
+        actor, owner, source = await scope(db,user,'move')
+        from operational_inventory_purchase_drafts import save_draft
+        return await save_draft(db,owner,actor['id'],payload.draft_id,payload.expected_revision,
+                                payload.invoice.model_dump(exclude_none=True),source=source)
 
     @router.get('/inventory-purchase-payment-candidates')
     async def inventory_payment_candidates(request: HttpRequest, supplier_id: str, user=Depends(current_user)):

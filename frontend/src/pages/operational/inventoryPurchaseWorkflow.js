@@ -15,23 +15,53 @@ export function purchaseCents(value) {
   return amount;
 }
 export const purchaseMoney = value => (value/100).toFixed(2);
-export function purchaseTotals(lines, landedCosts) {
+const MAX_CENTS = 99999999999999n;
+const MICROS = 1000000n;
+export function purchaseMicros(value) {
+  if (!/^[0-9]{1,12}(\.[0-9]{1,6})?$/.test(String(value))) throw Error('أدخل مبلغًا بدقة ست منازل عشرية كحد أقصى.');
+  const [whole, fraction=''] = String(value).split('.');
+  const amount = BigInt(whole)*MICROS + BigInt(fraction.padEnd(6,'0'));
+  if (amount <= 0n) throw Error('أدخل مبلغًا أكبر من صفر.');
+  return amount;
+}
+function rateMicros(options={}) {
+  if ((options.invoice_currency || 'SAR') === 'SAR') {
+    if (options.exchange_rate && purchaseMicros(options.exchange_rate)!==MICROS) throw Error('سعر صرف الريال يجب أن يساوي 1.');
+    return MICROS;
+  }
+  if (options.invoice_currency !== 'USD' || !options.exchange_rate) throw Error('أدخل سعر الصرف الفعلي (ريال لكل دولار).');
+  return purchaseMicros(options.exchange_rate);
+}
+function sarCents(micros, rate) {
+  // Half-up to SAR cents, after multiplying the full source amount by FX.
+  const rounded = (micros*rate + 5000000000n)/10000000000n;
+  if (rounded > MAX_CENTS) throw Error('المبلغ أكبر من الحد المسموح.');
+  return Number(rounded);
+}
+function sourcePrice(line) {
+  const quantity = Number(line.quantity);
+  if (!Number.isSafeInteger(quantity) || quantity <= 0 || quantity > 100000) throw Error('الكمية يجب أن تكون عددًا صحيحًا موجبًا.');
+  const totalMode = line.price_basis === 'line_total' || (line.price_basis === undefined && line.line_total != null);
+  const value = totalMode ? line.line_total : line.unit_price;
+  if (totalMode ? !!line.unit_price : !!line.line_total) throw Error('أدخل سعر الوحدة أو إجمالي البند فقط.');
+  const amount = purchaseMicros(value);
+  const net=totalMode?amount:amount*BigInt(quantity);
+  if(net>999999999999999999n)throw Error('إجمالي البند أكبر من الحد المسموح.');
+  return {basis:totalMode?'line_total':'unit_price', value, net};
+}
+export function purchaseTotals(lines, landedCosts, options={}) {
+  const rate = rateMicros(options);
   const result = lines.reduce((total,line) => {
-    const quantity = Number(line.quantity);
-    if (!Number.isSafeInteger(quantity) || quantity <= 0 || quantity > 100000) throw Error('الكمية يجب أن تكون عددًا صحيحًا موجبًا.');
-    const price = purchaseCents(line.unit_price), tax = purchaseCents(line.tax);
-    if (price <= 0) throw Error('أدخل سعر وحدة أكبر من صفر.');
-    const net = quantity*price;
-    if (!Number.isSafeInteger(total.gross+net+tax)) throw Error('الإجمالي أكبر من الحد المسموح.');
+    const price = sourcePrice(line), net = sarCents(price.net, rate), tax = sarCents(BigInt(purchaseCents(line.tax))*10000n, rate);
+    if (net <= 0 || !Number.isSafeInteger(total.gross+net+tax) || BigInt(total.gross+net+tax)>MAX_CENTS) throw Error('إجمالي البند أو الفاتورة غير صالح.');
     return {net:total.net+net,tax:total.tax+tax,gross:total.gross+net+tax};
   }, {net:0,tax:0,gross:0});
   if (!landedCosts) return result;
-  const shipping = purchaseCents(landedCosts.shipping || '0');
-  const discount = purchaseCents(landedCosts.discount || '0');
-  const paymentFee = purchaseCents(landedCosts.payment_fee || '0');
+  const converted = key => sarCents(BigInt(purchaseCents(landedCosts[key] || '0'))*10000n,rate);
+  const shipping = converted('shipping'), discount = converted('discount'), paymentFee = converted('payment_fee');
   if (discount > result.net) throw Error('الخصم لا يتجاوز قيمة الأصناف قبل الضريبة.');
   const net = result.net + shipping + paymentFee - discount;
-  if (!Number.isSafeInteger(net + result.tax) || (lines.length && net <= 0)) throw Error('إجمالي تكلفة الشراء غير صالح.');
+  if (!Number.isSafeInteger(net + result.tax) || BigInt(net+result.tax)>MAX_CENTS || (lines.length && net <= 0)) throw Error('إجمالي تكلفة الشراء غير صالح.');
   return {...result,net,gross:net+result.tax};
 }
 function purchaseLandedCosts(value) {
@@ -48,12 +78,13 @@ function supplierProductUrl(value) {
   if (url.length > 2000 || parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) throw Error('أدخل رابط منتج المورد بصيغة HTTPS.');
   return url;
 }
-export function purchaseLinePayload(line) {
-  purchaseTotals([line]);
+export function purchaseLinePayload(line, options={}) {
+  purchaseTotals([line],null,options);
+  const price=sourcePrice(line);
   return {item_id:line.item_id || line.id,kind:line.kind,...inventoryVariant(line),
     ...(line.kind === 'product' ? {inventory_option_policy_revision:inventoryOptionPolicyRevision(line)} : {}),
     ...inventoryPersonalizations(line),...purchaseConfigurationPayload(line,{allowMissingLocation:true}),
-    quantity:Number(line.quantity),unit_price:line.unit_price,tax:line.tax,
+    quantity:Number(line.quantity),[price.basis]:price.value,tax:line.tax,
     ...(supplierProductUrl(line.supplier_product_url)?{supplier_product_url:supplierProductUrl(line.supplier_product_url)}:{})};
 }
 export function purchaseLineFingerprint(line) {
@@ -73,12 +104,22 @@ export const purchaseSettings = () => ({receipt_mode:'none',receipt_date:purchas
 
 // Freeze all request identities before the first write. An uncertain step is
 // resumed with exactly the same body, including its receipt preview hash.
-export function makePurchaseCommand(form, settings, scope, accounts, candidates, newId) {
+export function makePurchaseBody(form, scope, id) {
   if (!form.supplier_id || !form.invoice_number.trim() || !form.invoice_date || !form.lines.length) throw Error('اختر المورد وأكمل بيانات الفاتورة وأضف صنفًا إلى المسودة.');
   if (form.invoice_date > purchaseToday()) throw Error('تاريخ الفاتورة لا يكون في المستقبل.');
   const landedCosts = purchaseLandedCosts(form.landed_costs);
-  const totals = purchaseTotals(form.lines, landedCosts);
-  const lines = form.lines.map(purchaseLinePayload);
+  purchaseTotals(form.lines, landedCosts, form);
+  const lines = form.lines.map(line=>purchaseLinePayload(line,form));
+  return {supplier_id:form.supplier_id,invoice_number:form.invoice_number.trim(),invoice_date:form.invoice_date,lines,note:form.note || '',
+    ...(landedCosts?{landed_costs:landedCosts}:{}),
+    ...(form.invoice_currency==='USD'?{invoice_currency:'USD',exchange_rate:form.exchange_rate}:{}),
+    receipt_tracking_version:1,request_id:id,expected_session_scope:scope};
+}
+
+export function makePurchaseCommand(form, settings, scope, accounts, candidates, newId) {
+  const body = makePurchaseBody(form,scope,'review-only');
+  const totals = purchaseTotals(body.lines,body.landed_costs,body);
+  const lines = body.lines;
   if (!['none','partial','all'].includes(settings.receipt_mode)) throw Error('حدد حالة استلام البضاعة.');
   const quantities = form.lines.map(line => settings.receipt_mode === 'all' ? Number(line.quantity) : settings.receipt_mode === 'none' ? 0 : Number(settings.receipt_quantities[line.draft_key] || 0));
   if (quantities.some((quantity,index) => !Number.isSafeInteger(quantity) || quantity < 0 || quantity > lines[index].quantity)) throw Error('الكمية المستلمة يجب ألا تتجاوز الكمية المشتراة.');
@@ -104,8 +145,7 @@ export function makePurchaseCommand(form, settings, scope, accounts, candidates,
     payment.body = {...payment.body,request_id:newId(),expected_session_scope:scope};
   }
   return {type:'purchase',workflow_version:1,phase:'invoice',
-    body:{supplier_id:form.supplier_id,invoice_number:form.invoice_number.trim(),invoice_date:form.invoice_date,lines,note:form.note || '',...(landedCosts?{landed_costs:landedCosts}:{}),
-      receipt_tracking_version:1,request_id:newId(),expected_session_scope:scope},
+    body:{...body,request_id:newId()},
     receipt:settings.receipt_mode === 'none' ? null : {request_id:newId(),expected_session_scope:scope,receipt_date:settings.receipt_date,
       lines:quantities.map((quantity,index) => ({index,quantity,location_id:lines[index].location_id})).filter(line => line.quantity > 0),note:''},
     payment,invoice:null,receipt_result:null,payment_result:null};
@@ -175,16 +215,25 @@ export function validatePurchaseCommand(command,scope) {
   if(!validBody(body)||!body.supplier_id||!body.invoice_number||!Array.isArray(body.lines)||!body.lines.length||body.receipt_tracking_version!==1)invalid();
   const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
   if(!validDate(body.invoice_date)||body.invoice_date>purchaseToday())invalid();
-  const total=purchaseTotals(body.lines,body.landed_costs);
+  const total=purchaseTotals(body.lines,body.landed_costs,body);
   if(command.phase!=='invoice'&&!command.invoice)invalid();
   if(command.invoice){
     const invoice=command.invoice;
     if(!invoice.id||!invoice.obligation_id||invoice.supplier_id!==body.supplier_id||invoice.invoice_number!==body.invoice_number||invoice.invoice_date!==body.invoice_date||!Array.isArray(invoice.lines)||invoice.lines.length!==body.lines.length)invalid();
-    if(body.landed_costs && (purchaseCents(invoice.gross)!==total.gross || purchaseCents(invoice.net)!==total.net))invalid();
+    if(purchaseCents(invoice.gross)!==total.gross || purchaseCents(invoice.net)!==total.net || purchaseCents(invoice.tax)!==total.tax)invalid();
+    if(body.invoice_currency==='USD'&&(invoice.invoice_currency!=='USD'||purchaseMicros(invoice.exchange_rate)!==purchaseMicros(body.exchange_rate)))invalid();
     for(let index=0;index<body.lines.length;index++){
       const sent=body.lines[index],saved=invoice.lines[index];
       if(saved.item_id!==sent.item_id||saved.kind!==sent.kind||Number(saved.quantity)!==sent.quantity||(saved.variant_id||null)!==(sent.variant_id||null))invalid();
-      if(purchaseCents(saved.unit_price)!==purchaseCents(sent.unit_price)||purchaseCents(saved.tax)!==purchaseCents(sent.tax)||(saved.supplier_product_url||'')!==(sent.supplier_product_url||''))invalid();
+      const expected=sourcePrice(sent), expectedTotals=purchaseTotals([sent],null,body);
+      if(saved.price_basis){
+        if(saved.price_basis!==expected.basis||purchaseMicros(saved.source_line_total)!==expected.net||
+          (expected.basis==='unit_price'&&purchaseMicros(saved.source_unit_price)!==purchaseMicros(sent.unit_price))||
+          purchaseCents(saved.source_tax)!==purchaseCents(sent.tax))invalid();
+      }else if(expected.basis!=='unit_price'||body.invoice_currency==='USD'||body.exchange_rate!=null||String(sent.unit_price).split('.')[1]?.length>2||purchaseMicros(saved.unit_price)!==purchaseMicros(sent.unit_price))invalid();
+      if(purchaseCents(saved.tax)!==expectedTotals.tax||
+        purchaseCents(saved.merchandise_net??saved.net)!==expectedTotals.net||
+        (saved.supplier_product_url||'')!==(sent.supplier_product_url||''))invalid();
     }
   }
   if(command.receipt){

@@ -125,7 +125,8 @@ class Line(Input):
     inventory_option_policy_revision: int = Field(ge=0)
     location_id: str | None = Field(default=None, min_length=1, max_length=200)
     quantity: int = Field(gt=0, le=100000)
-    unit_price: str = Field(min_length=1, max_length=30)
+    unit_price: str | None = Field(default=None, min_length=1, max_length=30)
+    line_total: str | None = Field(default=None, min_length=1, max_length=30)
     tax: str = Field(min_length=1, max_length=30)
     supplier_product_url: str | None = Field(default=None, max_length=2000)
 
@@ -137,6 +138,8 @@ class LandedCosts(Input):
 
 
 class Purchase(Input):
+    invoice_currency: Literal["SAR", "USD"] | None = None
+    exchange_rate: str | None = Field(default=None, min_length=1, max_length=30)
     idempotency_key: str = Field(pattern=r"^[A-Za-z0-9_-]{8,128}$")
     supplier_id: str = Field(min_length=1, max_length=200)
     supplier_invoice_number: str = Field(min_length=1, max_length=160)
@@ -242,10 +245,12 @@ def supplier_output(row):
 def purchase_output(row):
     result = fields(row, "id", "invoice_id", "obligation_id", "supplier_id", "supplier_name",
                     "invoice_number", "supplier_invoice_number", "invoice_date", "currency",
+                    "invoice_currency", "exchange_rate", "source_landed_costs",
                     "net", "tax", "gross", "settled", "outstanding", "credit", "adjusted_gross",
                     "receipt_tracking_version", "physical_stock_status", "landed_costs", "merchandise_net", "receipt_basis")
     result["lines"] = [fields(line, "item_id", "kind", "name", "sku", "quantity", "unit", "unit_price",
                               "net", "tax", "gross", "landed_cost_allocation", "merchandise_net",
+                              "price_basis", "source_unit_price", "source_line_total", "source_tax",
                               "landed_unit_cost", "purchase_line_key", "location_id", "location_name",
                               "inventory_option_policy_revision", "returned_quantity", "remaining_quantity",
                               "supplier_product_url", "physical_stock_status") |
