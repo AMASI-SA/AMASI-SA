@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-28T09:29:23.788531+00:00",
+  "stage": "Original RED02/provider review, fix pending",
+  "verdict": "QUALIFIED_RED_SOURCE_PATH_REPRODUCTION_CONFIRMED_FIX_PENDING",
+  "target": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "own_packet_commit": "0ea175a8c64323278331b8a9e3ebbcbf8fb42964",
+  "exact_report_path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/RED-01/RED-REVIEW-REPORT.json",
+  "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
+  "manifest_sha256": "b912ca63a1da1d52e5bdb1459b5d36ea74b09762cfd86ca8b06d4887e0b65899",
+  "archive": {
+    "all_CRC_hashes": true,
+    "bytes": 12350,
+    "file": "RED-REVIEW-01.zip",
+    "hashrows": 6,
+    "members": 7,
+    "sha256": "6b80ae8b670524b99645bbe7c17a056db4e164e20e40b659e36ba3b1e0f1b6c9"
+  },
+  "four_remote_file_bytes_Gitblobs_CRC_exact": true,
+  "readback_sha256": "126ede442edb800a53da6f2c03b0c0d17f533153d67910405c06b4b86856f96f",
+  "original_evidence_review_findings": [],
+  "confirmed_bounded_synthetic_source_defect": true,
+  "source_fix_native_or_publication_acceptance": false,
+  "current_merchant_impact_proved": false,
+  "no_product_source_or_tests_changed_by_reviewer": true,
+  "next_safe_action": "Read separate RED04/05 addendum and actual immutable source fix only after writer freeze; no original tests/Actions rerun or live calls",
+  "production_changed": false
+}

@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-28T09:28:48.152976+00:00",
+  "commit": "0ea175a8c64323278331b8a9e3ebbcbf8fb42964",
+  "tree": "bae47b995d50ced24942f6f4e35219b7324453ad",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/RED-01/RED-REVIEW-REPORT.json",
+      "local": "RED-REVIEW-REPORT.json",
+      "bytes": 8119,
+      "sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
+      "git_blob": "3233a30b6f47f90efcea1d1c958c0d86734fc6c3",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/RED-01/RED-REVIEW-MANIFEST.json",
+      "local": "RED-REVIEW-MANIFEST.json",
+      "bytes": 1137,
+      "sha256": "b912ca63a1da1d52e5bdb1459b5d36ea74b09762cfd86ca8b06d4887e0b65899",
+      "git_blob": "bdf2eb8f52c9252cdc9519d0a5950902df6ce686",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/RED-01/RED-REVIEW-01.zip",
+      "local": "RED-REVIEW-01.zip",
+      "bytes": 12350,
+      "sha256": "6b80ae8b670524b99645bbe7c17a056db4e164e20e40b659e36ba3b1e0f1b6c9",
+      "git_blob": "447782c0fc4b1b5e9b7fee7d5da529fcbfa27c4a",
+      "remote_exact": true
+    },
+    {
+      "path": "docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/RED-01/RED-REVIEW-STATUS.json",
+      "local": "RED-REVIEW-STATUS.json",
+      "bytes": 282,
+      "sha256": "61dc73d6a369eeff3cbe98dc853d5c52c740f5f8988b6615e118e6dc6f0f0b98",
+      "git_blob": "cf0200a3c7a526959429f227788a88a38efd41d3",
+      "remote_exact": true
+    }
+  ],
+  "verdict": "PASS_EXACT_REMOTE_RED_REVIEW_PACKET",
+  "fix_or_native_or_publication_acceptance": false
+}
