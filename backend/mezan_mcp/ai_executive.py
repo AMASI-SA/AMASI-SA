@@ -25,6 +25,8 @@ EXECUTIONS = "mezan_campaign_ai_executions_v1"
 AUTHORITY = "mezan_ai_ads_authority_v1"
 STATE = "operational_balance_states_v1"
 FINANCE_MODEL = "operational_finance_read_models_v1"
+WORKER_STATUS = "background_worker_status"
+WORKER_PROOF_FIELDS = ("schema_version", "user_id", "source_git_sha", "release_id", "job_name", "running", "sampled_at", "stored_at", "expires_at")
 LIMIT = 10
 
 
@@ -36,6 +38,7 @@ def _projection(*fields):
 # permanent owner documents use owner_id and an exact _id, never user_id aliases.
 OWNER_DOCUMENTS = frozenset({STATE, FINANCE_MODEL})
 SAVED_PROJECTIONS = {
+    WORKER_STATUS: _projection(*("ai_team_saved_review." + name for name in WORKER_PROOF_FIELDS)),
     SETTINGS: _projection("user_id", "revision", "goals.daily_ads_cap_sar", "goals.monthly_min_profit_sar", "goals.ramadan_sales_goal_sar", "goals.ramadan_selling_days", "source", "updated_at"),
     TASKS: _projection("user_id", "task_id", "kind", "status", "created_at", "started_at", "finished_at", "next_attempt_at", "lease_until", "error_code"),
     MEMORY: _projection("user_id", "record_id", "record_type", "authority", "approval_status", "execution_authority", "created_at", "product_id", "campaign_id", "platform", "market_kind", "result.market_record.status"),
@@ -203,7 +206,65 @@ async def _balances(db, owner, release):
         "detail_tool": "mezan_finance_balances"}
 
 
-async def _team(db, owner, clock):
+def _worker_now():
+    return datetime.now(timezone.utc)
+
+
+async def _worker_observation(db, owner, release):
+    db.remaining_ms()
+    unknown = {"worker_is_running": None,
+        "worker_liveness_gap": "task_records_and_runtime_configuration_are_not_a_worker_heartbeat",
+        "worker_observation": None}
+    if (not isinstance(release, dict) or not isinstance(getattr(db, "release", None), dict)
+            or any(type(release.get(name)) is not str or db.release.get(name) != release[name]
+                   for name in ("source_git_sha", "release_id"))
+            or re.fullmatch(r"[a-f0-9]{40}", release["source_git_sha"]) is None
+            or re.fullmatch(r"rg5-[a-f0-9]{64}", release["release_id"]) is None):
+        return unknown
+    from pymongo.errors import PyMongoError
+    from bson.errors import InvalidBSON
+    try:
+        rows = await db[WORKER_STATUS].find({"ai_team_saved_review.user_id": owner,
+            "ai_team_saved_review.source_git_sha": release["source_git_sha"],
+            "ai_team_saved_review.release_id": release["release_id"]}).sort([
+                ("ai_team_saved_review.stored_at", -1)]).limit(LIMIT + 1).to_list(LIMIT + 1)
+    except (PyMongoError, InvalidBSON):
+        db.remaining_ms()
+        return {**unknown, "worker_liveness_gap": "saved_review_heartbeat_read_unavailable"}
+    # Do not turn a consumed/expired shared read budget into partial success.
+    db.remaining_ms()
+    clock = _worker_now()
+    if len(rows) > LIMIT:
+        return {**unknown, "worker_liveness_gap": "saved_review_heartbeat_page_incomplete"}
+    valid = []
+    for row in rows:
+        proof = row.get("ai_team_saved_review")
+        if (not isinstance(proof, dict) or set(proof) != set(WORKER_PROOF_FIELDS)
+                or type(proof.get("schema_version")) is not int or proof["schema_version"] != 1
+                or type(proof.get("running")) is not bool or proof["running"] is not True
+                or any(type(proof.get(name)) is not str for name in ("user_id", "source_git_sha", "release_id", "job_name"))
+                or proof["user_id"] != owner or proof["source_git_sha"] != release["source_git_sha"]
+                or proof["release_id"] != release["release_id"] or proof["job_name"] != "mezan-ai-team-saved-evidence"
+                or any(not isinstance(proof.get(name), datetime) for name in ("sampled_at", "stored_at", "expires_at"))):
+            continue
+        sampled, stored, expires = (_instant(proof[name], bson_utc=True) for name in ("sampled_at", "stored_at", "expires_at"))
+        if (sampled is None or stored is None or expires is None
+                or not sampled <= stored <= clock or not clock < expires
+                or (clock - sampled).total_seconds() >= 45 or (clock - stored).total_seconds() >= 45
+                or expires != min(sampled + timedelta(seconds=45), stored + timedelta(seconds=45))):
+            continue
+        valid.append((sampled, stored, expires))
+    if not valid:
+        return unknown
+    sampled, stored, expires = max(valid)
+    return {"worker_is_running": True, "worker_liveness_gap": None,
+        "worker_observation": {"source": WORKER_STATUS, "sampled_at": sampled.isoformat(),
+            "stored_at": stored.isoformat(), "expires_at": expires.isoformat(), "read_at": clock.isoformat(),
+            "basis": "native_named_saved_review_task_owner_and_release_bound_sample",
+            "continuous_execution_guaranteed": False, "task_completion_proven": False}}
+
+
+async def _team(db, owner, clock, release):
     blocked = await _page(db, TASKS, owner, {"$or": [{"status": {"$in": ["failed", "retry_wait"]}},
         {"status": "running", "lease_until": {"$lte": clock}}]},
         ("task_id", "kind", "status", "created_at", "next_attempt_at", "error_code"))
@@ -223,13 +284,14 @@ async def _team(db, owner, clock):
             **{field: "$recommendations." + field for field in ("recommendation_id", "provider", "campaign_id", "action", "execution_status")}}}, {"$limit": LIMIT + 1}]
     recommendations = await db[RECOMMENDATIONS].aggregate(pipeline).to_list(LIMIT + 1)
     control = await db[CONTROL].find_one({"user_id": owner})
+    worker = await _worker_observation(db, owner, release)
     return {"blocked_tasks": blocked, "experiment_proposals": proposals, "native_in_flight_actions": active,
         "running_experiments": None, "experiment_execution_source_gap": "no_native_link_from_experiment_proposal_to_verified_running_execution",
         "pending_owner_decisions": {"schedules": schedules, "instruction_requests": requests,
             "recommendations": {"source": RECOMMENDATIONS, "scope": "latest_native_recommendation_snapshot_only", "items": [{field: _saved_field(field, value) for field, value in row.items()} for row in recommendations[:LIMIT]],
                 "page_complete": len(recommendations) <= LIMIT, "next_offset": LIMIT if len(recommendations) > LIMIT else None}},
         "emergency_stop": control.get("emergency_stop") if control and type(control.get("emergency_stop")) is bool else None,
-        "worker_is_running": None, "worker_liveness_gap": "task_records_and_runtime_configuration_are_not_a_worker_heartbeat",
+        **worker,
         "detail_tools": ["mezan_ai_tasks", "mezan_ai_experiments_history", "mezan_ai_decisions_history", "mezan_ai_schedules"]}
 
 
@@ -243,7 +305,7 @@ async def build(db, owner, principal, *, facts, source_gaps, clock, release, sel
     periods = required_periods(stamp)
     financials = await _financials(db, owner, principal, facts, source_gaps, periods)
     balances = await _balances(db, owner, release)
-    team = await _team(db, owner, stamp)
+    team = await _team(db, owner, stamp, release)
     from ai_management_routes import DEFAULT_GOALS
     from . import ai_ads_authority
     from .ads_decision_marketing import ACCOUNTS
@@ -282,7 +344,7 @@ async def build(db, owner, principal, *, facts, source_gaps, clock, release, sel
         "zero_profit_target_basis": "break_even_not_a_percentage", "targets_grant_no_execution_authority": True}
     gaps = sorted(set(source_gaps) | set(balances["source_gaps"]) | set(progress["source_gaps"]) | set(goal_status["source_gaps"]) |
         ({authority["source_gap"]} if authority.get("source_gap") else set()) |
-        {team["experiment_execution_source_gap"], team["worker_liveness_gap"]})
+        {gap for gap in (team["experiment_execution_source_gap"], team["worker_liveness_gap"]) if gap is not None})
     result = {"financials": financials, "operational_balances": balances, "team": team, "integrations": integrations,
         "planning_goals": goal_status, "advertising_authority": authority, "monthly_goal_progress": progress,
         "selected_period_decision": selected_dashboard,
@@ -290,7 +352,7 @@ async def build(db, owner, principal, *, facts, source_gaps, clock, release, sel
             "sections": {"order_cohorts": all(value["cohort_complete"] for value in financials.values()),
                 "native_order_margin": month.get("native_order_margin_complete") is True, "business_net_profit": actual is not None,
                 "operational_balances": balances["complete"], "integrations_page": integrations["page_complete"],
-                "running_experiments": False, "worker_liveness": False},
+                "running_experiments": False, "worker_liveness": team["worker_is_running"] is True},
             "basis": "separate_cohort_cost_margin_balance_attribution_and_live_service_coverage"},
         "executive_observed_at": stamp.isoformat(), "executive_source_consistency": "financial_and_saved_context:caller_owner_bound_snapshot;selected_inventory:separate_native_generation_fence;no_live_provider_reads",
         "detail_tools": {"sales_and_profit": "mezan_business_profitability", "balances_and_obligations": "mezan_finance_balances", "advertising": "mezan_ads_decision_dashboard", "inventory": "mezan_inventory_availability", "tasks": "mezan_ai_tasks", "experiments": "mezan_ai_experiments_history", "owner_decisions": "mezan_ai_decisions_history"},

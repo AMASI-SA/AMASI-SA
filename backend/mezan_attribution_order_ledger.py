@@ -244,6 +244,21 @@ def _profit_payload(profit_facts: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def _marketing_evidence_order(order: dict[str, Any]) -> dict[str, Any]:
+    """Keep first-party journey projections out of financial order evidence.
+
+    Journey enrichment may overwrite flattened marketing fields. Once its
+    record is present, only the retained Salla payload supplies campaign
+    candidates; the existing identity matcher still qualifies those facts.
+    The original order and first-party records remain untouched.
+    """
+    if not any(key in order for key in (
+        "mezan_attribution", "first_party_attribution_updated_at",
+    )):
+        return order
+    return _dict(_dict(order.get("raw_by_source")).get("salla_direct"))
+
+
 def build_order_attribution_ledger_row(
     *,
     order: dict[str, Any],
@@ -258,10 +273,11 @@ def build_order_attribution_ledger_row(
     if not order_key:
         raise ValueError("order identity is required")
 
-    provider = _provider(canonical_ad_platform(order))
-    marketing_source = canonical_marketing_source(order)
-    id_candidates = campaign_id_candidates(order)
-    name_candidates = campaign_name_candidates(order)
+    marketing_order = _marketing_evidence_order(order)
+    provider = _provider(canonical_ad_platform(marketing_order))
+    marketing_source = canonical_marketing_source(marketing_order)
+    id_candidates = campaign_id_candidates(marketing_order)
+    name_candidates = campaign_name_candidates(marketing_order)
 
     identity, id_result = _unique_identity_match(
         id_candidates, identities, field="campaign_id", provider=provider
@@ -290,7 +306,7 @@ def build_order_attribution_ledger_row(
     campaign_id = _text(_dict(identity).get("campaign_id"), 160) or None
     campaign_name = _text(_dict(identity).get("campaign_name"), 240) or None
     account_id = _text(_dict(identity).get("account_id"), 160) or None
-    hierarchy = _explicit_hierarchy(order)
+    hierarchy = _explicit_hierarchy(marketing_order)
     lines = _extract_lines(order)
     product_links = _verified_product_links(campaign_id, lines, links)
 

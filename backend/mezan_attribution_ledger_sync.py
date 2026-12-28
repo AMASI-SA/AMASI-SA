@@ -14,7 +14,10 @@ from salla_marketing_attribution import canonical_ad_platform
 from integrations_control_center.campaign_product_associations import (
     CAMPAIGN_PRODUCT_LINK_COLLECTION,
 )
-from mezan_attribution_order_ledger import upsert_order_attribution_ledger
+from mezan_attribution_order_ledger import (
+    _marketing_evidence_order,
+    upsert_order_attribution_ledger,
+)
 
 
 async def _cursor_rows(cursor: Any, *, limit: int = 5000) -> list[dict[str, Any]]:
@@ -118,9 +121,10 @@ async def sync_order_to_attribution_ledger(
     Safe to call after every Salla/Mezan order upsert. The ledger write is
     idempotent on ``(user_id, order_key)``.
     """
-    if canonical_ad_platform(order) == "tiktok":
+    marketing_order = _marketing_evidence_order(order)
+    if canonical_ad_platform(marketing_order) == "tiktok":
         from integrations_control_center.tiktok_native_attribution import load_tiktok_order_evidence
-        identities, links = await load_tiktok_order_evidence(db, user_id, order)
+        identities, links = await load_tiktok_order_evidence(db, user_id, marketing_order)
     else:
         links = await load_verified_campaign_product_links(db, user_id)
         identities = campaign_identities_from_links(links)
