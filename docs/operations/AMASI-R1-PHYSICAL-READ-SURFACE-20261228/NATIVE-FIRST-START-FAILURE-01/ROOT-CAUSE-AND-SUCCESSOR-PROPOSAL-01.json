@@ -1,0 +1,17 @@
+{
+  "state": "ROOT_CAUSE_PLAN_ONLY_NO_SUCCESSOR_EDIT_OR_EXECUTION",
+  "observed_failure": "Pinned mongod8.0.12 rejected --nounixsocket and exited2 before listener/DB-ready. START04 line112 observed child exit; this is post-spawn service-bootstrap failure, not R1 product RED.",
+  "minimal_proposal": [
+    "If Root authorizes, preserve04 and create START05/STOP05 removing only --nounixsocket from exact start argv and matching expected stop argv.",
+    "Use a successor plan with fresh owned service/data paths; do not reuse or delete original attempt directories.",
+    "Keep source0b915, harness04, fixture02, outer03, one-loopback-client constraints, and N01/N20 then conditional N18 scope unchanged.",
+    "Freeze/review fresh script/plan/manifest pins and obtain Root successor execution decision before another start/client."
+  ],
+  "no_changes_performed": [
+    "No service-script/source/harness edits after failure",
+    "No second start or outer",
+    "No standalone execution",
+    "No DB client/reader/fixture execution",
+    "No deletion of first attempt files or other databases"
+  ]
+}

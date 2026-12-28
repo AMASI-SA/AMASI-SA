@@ -1,0 +1,15 @@
+{
+  "state": "SANITIZED_FIRST_START_FAILURE_ONLY_ORIGINAL_RAW_D_ONLY",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 2440,
+      "sha256": "73f0678f1c901083308a6c7392d6afb238c18d6a7ac0a904456e0797d26f51d4"
+    },
+    {
+      "path": "ROOT-CAUSE-AND-SUCCESSOR-PROPOSAL-01.json",
+      "bytes": 1100,
+      "sha256": "ecf622566791a7d7331a4a6d51455d5f38045b11b9a087dbece2c747a8da14f1"
+    }
+  ]
+}

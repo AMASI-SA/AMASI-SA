@@ -1,0 +1,66 @@
+{
+  "state": "LOCAL_NATIVE_SMOKE_NOT_REACHED_FIRST_SERVICE_START_FAILED",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "Root_start_decision_sha256": "83baab2c43a101b72a9a543872c64a027922673f394aa870d57109d52e259bae",
+  "input_manifest_sha256": "b5d5ddab5836ef70c2d0593b090ee9b2879b1e8cf7fe2860bd715ea59607b82e",
+  "approved_scope": [
+    "N01",
+    "N20",
+    "conditional_N18"
+  ],
+  "actual": {
+    "reviewed_START_script_invocations": 1,
+    "native_mongod_child_spawns": 1,
+    "child_exit": 2,
+    "outer_invocations": 0,
+    "harness_or_fixture_executions": 0,
+    "fixture_clients_or_connections": 0,
+    "native_cases_executed": 0,
+    "reviewed_STOP_script_invocations": 0,
+    "standalone_phase_invocations": 0
+  },
+  "cause": {
+    "stage": "POST_SPAWN_BEFORE_OS_READY",
+    "observed_argument_rejection": "--nounixsocket",
+    "START_observer_line": 112,
+    "no_product_RED_or_native_MQL_claim": true
+  },
+  "closure": {
+    "reviewed_START_original_child_cleanup_attempted": true,
+    "owned_child_exited": true,
+    "START_port_empty": true,
+    "START_cleanup_error_count": 0,
+    "separate_fresh_dotnet_port_empty_proven": true,
+    "source_after_exact_and_clean": true,
+    "no_other_process_DB_or_files_removed": true
+  },
+  "first_failure_preserved": true,
+  "retries": 0,
+  "N01_N20_N18": "NOT_RUN",
+  "other18": "NOT_IMPLEMENTED_NOT_RUN",
+  "private_original_archive": {
+    "bytes": 65706,
+    "sha256": "b34c2f71b633b35e748853040c44a2f3af68aeb956954265e092487398931c8c",
+    "members": 70,
+    "inner_hashes": 69,
+    "CRC_and_member_hashes_exact": true,
+    "location": "PRIVATE_D_ONLY"
+  },
+  "private_raw_manifest_sha256": "13c9a32b45a876c6c684c5221832a09cf1a975b6ad9fc15e8ecda090d4da4ddf",
+  "classification_sha256": "ef2b859b12a4cd5bf6a55937b740a139221a83a9bb04a081a8d0b0c8d348eba6",
+  "capture_result_sha256": "598ef041f161c0917ff1d41f12bbcb16a5c7ffc9e07d82b1280946fab1e818ef",
+  "service_child_stderr": {
+    "bytes": 182,
+    "sha256": "b7a84adfbbe6a9ed6cf990423ef5d36f3c070fc957809ed9089054fadc2b434b"
+  },
+  "START_stdout": {
+    "bytes": 1833,
+    "sha256": "3efc008dfa077669211ae6441c0533b3da2eefed343f1b1c0d2a1fca4df4a879"
+  },
+  "START_stderr": {
+    "bytes": 337,
+    "sha256": "8dccce369a146747c5450b64cfbf91f58a2811ea8b9e7d5a276d49104d10f7c1"
+  },
+  "source_quantity_coverage_native21_CI_Cloud_owner_or_release_acceptance": false
+}
