@@ -1,0 +1,189 @@
+{
+  "PR": 2613,
+  "engineering_quality_verdict": "Fresh source tree/mode/OID scoped graph3637 and critical6 byte bindings; original direct canonical loader unmasked in producer; no local loader or rebuild performed",
+  "material_findings": [],
+  "next_safe_action": "Root and independent reviewer inspect this exact immutable input and current SourceCI; root alone may later create B after appropriate gates and fresh-production reconciliation. No publication authorization implied.",
+  "producer": {
+    "JSON_hash_not_printed_by_original_step": true,
+    "acceptance_role": "INPUT_ONLY",
+    "actual_checkout_ID": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "archive_bytes": 511344,
+    "archive_sha256": "f77cfab4857eb243e2c9f3ff65416c125dd2a4d46a04e70c45a2f328dad33406",
+    "artifact_id": 18023721205,
+    "canonical_call": "load_candidate_release_intent(candidate_path,source_git_sha=SOURCE_GIT_SHA,source_base_git_sha=SOURCE_BASE_GIT_SHA)",
+    "canonical_call_line_1based": 8745,
+    "hash_custody": "Sole original ZIP member CRC/hash;original upload log digest/ID == API/digest == exact downloaded ZIP,adjacent original same-path Freeze/loader/upload steps.",
+    "job_id": 161512711644,
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52229148672/job/161512711644",
+    "log_freeze_block_lines_1based": [
+      8719,
+      8775
+    ],
+    "member_bytes": 1792038,
+    "member_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "member_source_base_git_sha": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "member_source_git_sha": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "no_AB_HostB_release_or_publication_acceptance": true,
+    "original_freeze_stdout": "Redirected to unretained RUNNER_TEMP freeze.log;not claimed as retained output",
+    "original_job_metadata_sha256": "b08f0c516d628c0f11840895bbd76b6d1fa10170b314702639164d7582ac281e",
+    "other_source_CI": "Collecting;Readiness input is not all-workflow or release acceptance",
+    "raw_original_job_log_bytes": 900539,
+    "raw_original_job_log_sha256": "eab02773734bd02f2c19d0148be74bce65a5b85040c7bd27aa642272e962a538",
+    "reviewer_executed_loader_build_or_CI_rerun": false,
+    "run_attempt": 1,
+    "run_id": 52229148672,
+    "runner": "Original Ubuntu log",
+    "schema_version": 2,
+    "server_digest_exact": true,
+    "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+    "steps_11_12": [
+      {
+        "completed_at": "2026-12-28T05:08:54Z",
+        "conclusion": "success",
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "number": 11,
+        "started_at": "2026-12-28T05:08:51Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-28T05:08:55Z",
+        "conclusion": "success",
+        "name": "Retain the candidate reviewed intent",
+        "number": 12,
+        "started_at": "2026-12-28T05:08:54Z",
+        "status": "completed"
+      }
+    ],
+    "subsequent_upload_same_path": true,
+    "unmasked_error_handling": "Original set-euo pipefail;steps11/12 SUCCESS;no swallowed canonical-loader error"
+  },
+  "production_changed": false,
+  "qualifications": [
+    "Original freeze stdout was redirected to RUNNER_TEMP freeze.log and not retained; do not claim it. Original canonical loader block/upload log, API and sole ZIP member are retained.",
+    "JSON member SHA256 was derived by custody from original sole artifact member; it was not printed independently by the original Freeze step.",
+    "Noncritical per-file SHA256 bytes were not all locally downloaded/rehashed; all scoped mode/path/Git OIDs match fresh Git, six critical byte SHA256 independently checked, original canonical loader validated current candidate.",
+    "Source-only Host20/24 engine/dispatcher jobs differ from later B clean-clone adapter/runtimeHTTP evidence; no HostB or production assertion.",
+    "Fresh current production observation remainsD465; any future Qoyod/inventory advancement requires reconciliation before A/B. Existing source1406 and component refs remain frozen.",
+    "R3 source647/native/CI are immutable separate inputs; current1406 native237/read-only review and incomplete SourceCI are separate acceptance layers.",
+    "Collector made read-only GitHub/Git queries and local evidence writes only; no source rewrite, repository module execution, loader/build/rerun/CI mutations, Code/app/lease/intent/B/merge/publication/provider/business writes."
+  ],
+  "raw_integrity": "Provider API artifact size/digest, sole ZIP-member CRC, original same-path Freeze/loader/upload adjacency and upload ID/digest verified",
+  "reported_runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "role": "INPUT_ONLY_CANONICAL_ORIGINAL_SOURCE_CANDIDATE",
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_anchors": {
+    "Freeze_has_unmasked_set_e_and_direct_loader_no_continue_or_except": true,
+    "Freeze_workflow_body_sha256": "ce5c089135d60cfc3f696b29c941102fe9235acd9a53c962f41a66736c0855bd",
+    "actual_source_branch": "codex/amasi-r2-r3-campaign-source-20261228",
+    "base_to_source_intent_fullhistory_empty": true,
+    "base_tree_entries": 7693,
+    "candidate_runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "canonical_function": {
+      "code_sha256": "fb37d2049b2e60e4aa2592cc88067d874ba7a4407eda3fd050b48803baf67119",
+      "end_line": 1299,
+      "line": 1250,
+      "path": "scripts/emergent_deployment_adapter.py"
+    },
+    "exact_source_records": [
+      {
+        "blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+        "bytes": 33985,
+        "local_member": "workflow-original.yml",
+        "mode": "100644",
+        "path": ".github/workflows/mezan-production-release.yml",
+        "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+        "type": "blob"
+      },
+      {
+        "blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+        "bytes": 75902,
+        "local_member": "adapter-original.py",
+        "mode": "100644",
+        "path": "scripts/emergent_deployment_adapter.py",
+        "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+        "type": "blob"
+      },
+      {
+        "blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+        "bytes": 11119,
+        "local_member": "SOURCE-AGENTS.md",
+        "mode": "100644",
+        "path": "AGENTS.md",
+        "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+        "type": "blob"
+      }
+    ],
+    "fresh_remote_production": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9\trefs/heads/hotfix/prod-snap-meta-final",
+    "intent_record_unchanged": true,
+    "scoped_record_bindings": {
+      "backend_runtime_source": {
+        "all_path_mode_blob_bindings_match_Git": true,
+        "individual_noncritical_SHA256_bytes_not_downloaded_or_rehashed": true,
+        "records": 1759
+      },
+      "frontend_source": {
+        "all_path_mode_blob_bindings_match_Git": true,
+        "individual_noncritical_SHA256_bytes_not_downloaded_or_rehashed": true,
+        "records": 1506
+      },
+      "release_control_source": {
+        "all_path_mode_blob_bindings_match_Git": true,
+        "individual_noncritical_SHA256_bytes_not_downloaded_or_rehashed": true,
+        "records": 372
+      }
+    },
+    "six_critical_byte_hashes": [
+      {
+        "bytes": 27060,
+        "git_blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d",
+        "path": "backend/frontend_build_identity.py",
+        "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+      },
+      {
+        "bytes": 28927,
+        "git_blob": "fbba6d7222b0d1aeb17a1369ed92ea64887c62fe",
+        "path": "backend/integrations/qoyod_manual/routes.py",
+        "sha256": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232"
+      },
+      {
+        "bytes": 153956,
+        "git_blob": "f4c24594ca2e1c4b242a317660efb733199674fb",
+        "path": "backend/integrations/qoyod_manual/send.py",
+        "sha256": "80ecb18680e9bbee3647e8286d8963fcf129997ee185d3d830155dfd8d02796a"
+      },
+      {
+        "bytes": 6279,
+        "git_blob": "ee4d95f2808f114435dfccef38b77276875cbb0b",
+        "path": "backend/release_identity.py",
+        "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d"
+      },
+      {
+        "bytes": 61486,
+        "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+        "path": "backend/release_protocol_v5.py",
+        "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+      },
+      {
+        "bytes": 213606,
+        "git_blob": "bcad4f50c7dfea5399e68e12a7687b48dc10b157",
+        "path": "backend/server.py",
+        "sha256": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307"
+      }
+    ],
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_base_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+    "source_mutated_or_loader_executed": false,
+    "source_store_no_alternates": true,
+    "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+    "source_tree_entries": 7693
+  },
+  "source_branch": "codex/amasi-r2-r3-campaign-source-20261228",
+  "source_inputs_and_original_raw_are_current": true,
+  "specification_verdict": "QUALIFIED_CANONICAL_INPUT_CUSTODY_PASS; not full SourceCI, B, HostB, native, publication or live-tool acceptance",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075"
+}

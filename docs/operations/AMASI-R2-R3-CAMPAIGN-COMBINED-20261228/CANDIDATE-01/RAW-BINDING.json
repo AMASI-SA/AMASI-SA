@@ -1,0 +1,10 @@
+{
+  "all_size_hash_CRC_exact": true,
+  "bytes": 1977581,
+  "file": "CANDIDATE-RAW-01.zip",
+  "manifest_rows": 108,
+  "manifest_sha256": "c0cab5cd4a8fc94f587576f1e41598d93f0c92fc33cee09dee33a3c613235362",
+  "members": 109,
+  "report_sha256": "fd5ec1a32a0b52240ba35af05a211240625cb0758cecaa4def55626d5f56e132",
+  "sha256": "3b25d9818bbc6591756ad4f3f1b4827c1446bcbadc8ecb9bdb881f746554ad72"
+}

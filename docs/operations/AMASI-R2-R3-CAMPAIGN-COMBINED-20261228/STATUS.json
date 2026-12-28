@@ -1,8 +1,25 @@
 {
   "CI": "R3#2612 original CI still independently collecting; no old CI classified as this composition proof",
   "CI_for_this_source": "not yet started/accepted; original647 CI separate",
+  "PR": {
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "draft": true,
+    "head": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "number": 2613,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2613"
+  },
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "branch": "codex/amasi-r2-r3-campaign-source-20261228",
+  "candidate": {
+    "JSON_bytes": 1792038,
+    "JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "artifact_id": 18023721205,
+    "attempt": 1,
+    "job": 161512711644,
+    "reported_RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "role": "INPUT_ONLY",
+    "run": 52229148672
+  },
   "changed_paths": [
     "backend/mezan_mcp/ads_decision_marketing.py",
     "backend/mezan_mcp/ads_decision_read.py",
@@ -12,9 +29,10 @@
   ],
   "descriptor_check": "one string constant; all schema/other AST exactD",
   "native_integration": "237P/0FES literal clean1406; see REPORT-NATIVE/NATIVE-COVERAGE",
+  "native_remote_commit": "5bb408ee70324fda2caa37d71c3f5a41fa41dec7",
   "new_slices": "R2new17 +clock24+witness13+joint21 are subsets of237",
-  "next_safe_action": "Freeze/read back native packet, open source Draft1406 after confirming current production, collect its original CI without rerun; root coordinates independent review and any later fresh A/B.",
-  "phase": "LOCAL_GREEN_FROZEN_FIVE_PATH_SOURCE_DRAFT_NEXT",
+  "next_safe_action": "Root and independent reviewer inspect this exact immutable input and current SourceCI; root alone may later create B after appropriate gates and fresh-production reconciliation. No publication authorization implied.",
+  "phase": "DRAFT_LOCAL_GREEN_CANONICAL_CANDIDATE_INPUT_FROZEN_SOURCECI_PENDING",
   "production_changed": false,
   "source_HEAD": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
   "source_inputs": {
