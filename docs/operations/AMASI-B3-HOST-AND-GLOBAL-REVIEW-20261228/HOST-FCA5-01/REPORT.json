@@ -1,0 +1,69 @@
+{
+  "created_UTC": "2026-12-28T02:01:50.976104+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_B3_ORIGINAL_HOST20_HOST24_LAYER_ONLY",
+  "material_findings": [],
+  "specification_verdict": "PASS exact-current B3 original Host20/24 layer requirements",
+  "engineering_quality_verdict": "PASS qualified original Linux clean-clone/Gitless/loader/Git/build/package/MIME evidence, without wider deployment acceptance",
+  "identity": {
+    "A": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "B": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124"
+  },
+  "peer_pins": {
+    "outer_packet_SHA256": "c19bc8dd1c20069ba18b3c13259bba57524f05b7d1e34ccef34c05fa7191b236",
+    "peer_REPORT_SHA256": "9ddbb017a1531e58ded8cd6159b07f0c4a450cf37d55d08660e78227e19921e8",
+    "peer_MANIFEST_SHA256": "f1be0833717b048d6d3d4ef03ff731139650e92b527a4e2b729837d0f42dc881"
+  },
+  "original_run": 52202674094,
+  "original_attempt": 1,
+  "original_literal_B_jobs": [
+    161428948351,
+    161428948345
+  ],
+  "independent_raw_integrity": "All220 current peer manifest bytes/hash plus221member CRC; all4 original Host artifact API digests/sizes/head/repository and nested CRCs verified. No acquisition/test/build/loader repetition.",
+  "current_generated_counts": {
+    "each_tar_members": 402,
+    "each_regular_files": 396,
+    "directories": 6,
+    "frontend_build_regular_files": 393,
+    "full_build_meta_file_rows": 392,
+    "public_files": 390,
+    "other_three_regular_files": [
+      "backend/release_identity.json",
+      "release/release-intent-v5.json",
+      "frontend/.release/reproducible-build.json"
+    ],
+    "all396_regular_content_and_POSIX_mode_records_equal_between_Hosts": true,
+    "frontend_package_records": 1899,
+    "backend_package_records": 1760
+  },
+  "execution_provenance": "Each actual literalB checkout original step7 succeeded with set-euo and native load_release_intent()+verify_release_intent_git(); original generated-absence/clean clone, outer install, Git metadata removal, plain yarn build dispatcher, full packages and inline HTTP steps7-17 all successful. The source branch/workflow and adapter are independently raw-Git authenticated.",
+  "actual_environments": {
+    "HostNodes": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "Python": "3.11.18",
+    "governed_Node": "22.23.2",
+    "governed_Yarn": "1.22.22",
+    "reviewed_B_only": true,
+    "original_timeout_minutes": 45
+  },
+  "package_proof": "Both current source+generated package record digests/counts independently rederived. Full buildmeta/identity/two-clean proof/exact raw tracked intent, public/nonpublic headers and all396 records verified; no original isolated package directory dump or new runtime execution.",
+  "HTTP_proof": "Original unmasked exact-source inline assertions with step14SUCCESS and retained startup logs: plain/query metadata MIME+exact bytes with JSON/wildcard Accept, production/preview Host contexts, immutable hashed asset, SPA shell HTML+no-store. No separate rawresponse/header trace or exact retry count retained.",
+  "source_and_structural_reviews": "e830composition /60bcanonicalINPUT /c1e8B3structural /199646f18d5785c3a7383c6c4415195d96fa6688terminalSourceCI remain separate immutable layers.",
+  "qualifications": [
+    "No oldA091/B5887 generated payloads or Host counts reused. Current packages1899/1760 and tariff402/396 derive currentB3 only.",
+    "CI clean-clone/Gitless rehearsal is not an actual shared Emergent native/Cloud run or published/live acceptance. Root is sole operator. No publication authorization is granted.",
+    "Global B3 CI remains a separate pending review layer at this phase; no SourceCI success substitutes for BCI.",
+    "No claim is made that every original command emits its own retained exit record; native loader/Git and assertions are bound to the original successful set-euo enclosing steps and exact source/log bodies.",
+    "Current raw evidence is Linux/x86_64; Windows canonical loader was not invoked, modes were not emulated/overridden. Actual aarch64 Code, if run, requires separate evidence.",
+    "No public financial/budget authority, financial proof completeness, inventory availability or production lease state follows from these build/Host outputs. Strict unknown semantics remain."
+  ],
+  "reviewer_first_oracle_error_preserved": true,
+  "actions": "Frozen raw APIs/logs/ZIP/TAR/JSON/Git bytes read only; own evidence creation/preservation only. No tests/builds/loaders/CI/network acquisition/Code/app/lease/provider/permission/source A/B actions.",
+  "BCI_global_native_Cloud_release_acceptance": false
+}

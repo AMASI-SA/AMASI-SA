@@ -1,0 +1,163 @@
+{
+  "REPORT_SHA256": "b7097c68fe846b6b67bd060a4e213092fcb0ae55637eed5066606be38a048707",
+  "files": [
+    {
+      "path": "audit_B3_hosts.py",
+      "bytes": 14002,
+      "sha256": "173aa722e666fe1a01b3b48148840b5f446bea2381e2ffb61dcbbe21f8ecb48c"
+    },
+    {
+      "path": "audit_B3_hosts_ATTEMPT01.py",
+      "bytes": 13863,
+      "sha256": "2552571bd9a8609247c0cb4b84ab29d94f2f3ad9a251083bf776d68522d70c61"
+    },
+    {
+      "path": "HOST-AUDIT-01.stderr",
+      "bytes": 486,
+      "sha256": "3542449034f8f0f36567254efc62d69ed7102d5bf1ea14e01685944dc58b1dc1"
+    },
+    {
+      "path": "HOST-AUDIT-01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HOST-AUDIT-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HOST-AUDIT-02.stdout",
+      "bytes": 1692,
+      "sha256": "6222b2f4979fa4d740888d19e8692edde5e449d117930ba12c110ee2b528671d"
+    },
+    {
+      "path": "HOST-B3-INDEPENDENT-DERIVED.json",
+      "bytes": 198249,
+      "sha256": "19deaeb78d0e3012e9ecd5981c88047550fe3cd4268736ec2c79156800bd0160"
+    },
+    {
+      "path": "original-data/161428948345.log",
+      "bytes": 1157540,
+      "sha256": "7ce0cd4c4f5e0bca4b932b94e3588860b0b9029f50fd9d67fc4753ca6cbf4ea7"
+    },
+    {
+      "path": "original-data/161428948351.log",
+      "bytes": 1157174,
+      "sha256": "b7277890df7d9b13722b42d0cc67d9cc4394710b096296e24f362b35e9237404"
+    },
+    {
+      "path": "original-data/artifact-18012053629/mezan-adapter-build-v5.log",
+      "bytes": 211938,
+      "sha256": "c7c1f86691621b477d2c438c8010f71a9867f03105cc74bb8f988566ba233825"
+    },
+    {
+      "path": "original-data/artifact-18012053629/mezan-adapter-environment-v5.json",
+      "bytes": 1102,
+      "sha256": "ed25e0a88e66005c086bfe3b19844c0df77b13e0c5cd287eb644d33eeaef1b4c"
+    },
+    {
+      "path": "original-data/artifact-18012053629/mezan-governed-runtime.log",
+      "bytes": 518,
+      "sha256": "df65afb8740cd12c9f2e5f40866cf459688083d3ce574fe05feef141199cc956"
+    },
+    {
+      "path": "original-data/artifact-18012053629/mezan-package-boundary-v5.json",
+      "bytes": 1278,
+      "sha256": "51df2e42bfd4b524e0a6ef2b092cd9064a454a5a3dcca09d2c3367f7eb2e5af3"
+    },
+    {
+      "path": "original-data/artifact-18014060227/mezan-adapter-build-v5.log",
+      "bytes": 211938,
+      "sha256": "aef17a369517e3878e18efb36b954007f974ba9f1e474dd3270fd9a208c544e7"
+    },
+    {
+      "path": "original-data/artifact-18014060227/mezan-adapter-environment-v5.json",
+      "bytes": 1102,
+      "sha256": "0dea1387a278a3dca99207f69651adfa1528d03561d8b4fbc29b71b804e67ab3"
+    },
+    {
+      "path": "original-data/artifact-18014060227/mezan-governed-runtime.log",
+      "bytes": 517,
+      "sha256": "51c7c7fd9afb9db0e2cf321ee5476893c108a0d1be79be597e19027bcbf6a491"
+    },
+    {
+      "path": "original-data/artifact-18014060227/mezan-package-boundary-v5.json",
+      "bytes": 1278,
+      "sha256": "51df2e42bfd4b524e0a6ef2b092cd9064a454a5a3dcca09d2c3367f7eb2e5af3"
+    },
+    {
+      "path": "original-data/contract-source/adapter-original.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "original-data/contract-source/HTTP-SOURCE-CONTRACT.txt",
+      "bytes": 4671,
+      "sha256": "b8005759d08bf3d2a6ce0f6546910e9947d04fafff4f96c8575a22dd8265bc2c"
+    },
+    {
+      "path": "original-data/contract-source/workflow-original.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "original-data/snapshots/20261228T013547014485Z/pr.json",
+      "bytes": 17642,
+      "sha256": "b1a0772ae6f63290f7a49423bd4e72db7dc0aae8a8dda216f0728d23da48019b"
+    },
+    {
+      "path": "original-data/snapshots/20261228T013547014485Z/run-52202674094-artifacts-page1.json",
+      "bytes": 3069,
+      "sha256": "314645130231c3877265f580c7c52300ee31c6611e5fb9ab482e1765312ac48d"
+    },
+    {
+      "path": "original-data/snapshots/20261228T013547014485Z/run-52202674094-attempt-1-jobs-page1.json",
+      "bytes": 21865,
+      "sha256": "0c2262e4fe2c4d9b87c441a4f6ef1931b019a13a9428b9b030ba4d805a3ae739"
+    },
+    {
+      "path": "original-data/snapshots/20261228T013547014485Z/run-52202674094-attempt-1.json",
+      "bytes": 12432,
+      "sha256": "54214e9ab4d8092383385d1d88925703e935244afbd4a6857e2225493583f8e6"
+    },
+    {
+      "path": "peer-inputs/FREEZE.json",
+      "bytes": 768,
+      "sha256": "faf324a545aedbf23de77fd0721c0beafe4a833e0eea0039f493bcceaad67391"
+    },
+    {
+      "path": "peer-inputs/MANIFEST.json",
+      "bytes": 41749,
+      "sha256": "f1be0833717b048d6d3d4ef03ff731139650e92b527a4e2b729837d0f42dc881"
+    },
+    {
+      "path": "peer-inputs/PACKAGE-COUNT-DIGEST-ADDENDUM.json",
+      "bytes": 2341,
+      "sha256": "9ecbed7391c657ee94f1292a6dc81d26714284e9d6fab0be3136ec2f796cd7da"
+    },
+    {
+      "path": "peer-inputs/REPORT.json",
+      "bytes": 21614,
+      "sha256": "9ddbb017a1531e58ded8cd6159b07f0c4a450cf37d55d08660e78227e19921e8"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4750,
+      "sha256": "b7097c68fe846b6b67bd060a4e213092fcb0ae55637eed5066606be38a048707"
+    },
+    {
+      "path": "REVIEWER-FIRST-ORACLE-CORRECTION.json",
+      "bytes": 610,
+      "sha256": "6e8910c8bdec3e0f915609765680a342aef4a2c8ecaaf730f35b0c5374607a17"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 138,
+      "sha256": "ef2453c56fed751b223b5e78835ecae0f692dd2a6be5783cbb42414b3171e835"
+    }
+  ],
+  "file_count": 31,
+  "bytes": 3214213,
+  "full_peer_raw_packet_pinned_not_duplicated": true
+}
