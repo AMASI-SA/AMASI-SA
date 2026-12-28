@@ -12,7 +12,7 @@
   ],
   "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
   "owner_authorization_received": true,
-  "owner_reply": "أوافق على الدمج والنشر والتحقق",
+  "owner_reply": "\u0623\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u062f\u0645\u062c \u0648\u0627\u0644\u0646\u0634\u0631 \u0648\u0627\u0644\u062a\u062d\u0642\u0642",
   "authorized_scope": "Normal merge and one publication of exact PR2607 A3/B3, original verify-three, fresh ChatGPT financial/inventory verification.",
   "no_advertising_or_worker_activation_in_scope": true,
   "GitHub_normal_merge_and_production_ref_verified": true,
@@ -27,5 +27,27 @@
   "deployed_runtime_changed_by_this_task": false,
   "last_Main_state_is_historical": "Native rehearsal final02:17:44Z mainJ/clean/inactive; must freshly run original status before any /app change.",
   "release_actor": "AMASI-AI-MANAGEMENT-20261226-root",
-  "next_safe_action": "In Chrome Code /app run original guard status. Only if inactive and tracked-clean on production branch, fetch and fast-forward to exact origin deployment D without reset/stash/clean; preserve unrelated/untracked files. Run actual governed /app build and validate intent before prepare. Then prepare/prepublish adjacent to one publish, newer explicit success + original verify-three/inactive, fresh ChatGPT bounded plan. Never repeat old successful publish/verify or isolated native test."
+  "next_safe_action": "In Chrome Code /app run original guard status. Only if inactive and tracked-clean on production branch, fetch and fast-forward to exact origin deployment D without reset/stash/clean; preserve unrelated/untracked files. Run actual governed /app build and validate intent before prepare. Then prepare/prepublish adjacent to one publish, newer explicit success + original verify-three/inactive, fresh ChatGPT bounded plan. Never repeat old successful publish/verify or isolated native test.",
+  "main_rehearsal_plan": {
+    "state": "WIP_AUTHORIZED_EXACT_D_MAIN_UPDATE_AND_BUILD_NOT_EXECUTED",
+    "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "operator_bytes": 6371,
+    "operator_sha256": "515180b927be3591bf66dc19d2c9b6ae788870935f957858df27d913e00c2a5d",
+    "initial_original_status_observed_utc": "2026-12-28T03:06:04.025743+00:00",
+    "initial_active": false,
+    "initial_head": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "initial_tracked_clean": true,
+    "evidence_root": "/tmp/amasi-b3-d465-release-m_j4pelj",
+    "actions": [
+      "original status and clean HEAD gates",
+      "fresh fetch, exact D/tree/ordered-parent checks, fast-forward only",
+      "separate original yarn build in /app/frontend, no lease",
+      "retain exact raw commands/exit/streams and generated file records"
+    ],
+    "no_claims": [
+      "No source-only imports",
+      "No publication or live verification yet",
+      "No advertising or worker activation"
+    ]
+  }
 }

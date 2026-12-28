@@ -1,0 +1,22 @@
+{
+  "state": "WIP_AUTHORIZED_EXACT_D_MAIN_UPDATE_AND_BUILD_NOT_EXECUTED",
+  "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "operator_bytes": 6371,
+  "operator_sha256": "515180b927be3591bf66dc19d2c9b6ae788870935f957858df27d913e00c2a5d",
+  "initial_original_status_observed_utc": "2026-12-28T03:06:04.025743+00:00",
+  "initial_active": false,
+  "initial_head": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "initial_tracked_clean": true,
+  "evidence_root": "/tmp/amasi-b3-d465-release-m_j4pelj",
+  "actions": [
+    "original status and clean HEAD gates",
+    "fresh fetch, exact D/tree/ordered-parent checks, fast-forward only",
+    "separate original yarn build in /app/frontend, no lease",
+    "retain exact raw commands/exit/streams and generated file records"
+  ],
+  "no_claims": [
+    "No source-only imports",
+    "No publication or live verification yet",
+    "No advertising or worker activation"
+  ]
+}
