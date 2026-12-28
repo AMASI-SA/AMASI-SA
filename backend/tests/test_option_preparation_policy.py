@@ -107,3 +107,76 @@ class PolicyTests(unittest.TestCase):
     def test_card_does_not_hide_shortage(self):
         with self.assertRaisesRegex(ValueError, "review_stock"):
             resolve(self.policy, {"كرت":"تهانينا"}, self.ids, 1, [])
+
+
+class DeclinedGiftPreparationTests(unittest.TestCase):
+    def setUp(self):
+        # Catalogue and owner routes from the failed AMS11889 review: the
+        # customer requests a gold, supplier-personalized name and declines a card.
+        options = [
+            dict(id="color", name="الون", stock_count_variant=True,
+                 values=[dict(id="gold", name="ذهبي"), dict(id="silver", name="فضي")]),
+            dict(id="name", name="الاسم", stock_identity=True),
+            dict(id="gift", name="هل تريد اضافه كرت اهداء",
+                 values=[dict(id="yes", name="نعم"), dict(id="no", name="لا")]),
+            dict(id="message", name="الكتابه على الكرت"),
+            dict(id="notes", name="ملاحظات"),
+        ]
+        rules = {"name": dict(route=SUPPLIER, physical=True),
+                 **{key: dict(route=INTERNAL, physical=False)
+                    for key in ("gift", "message", "notes")}}
+        self.policy = dict(build_policy(options, dict(default_route=READY, rules=rules)), revision=1)
+        self.ids = dict(salla_product_id="product", mezan_product_id="native_product")
+        self.specs = {"الاسم": "امال", "الون": "ذهبي", "هل تريد اضافه كرت اهداء": "لا"}
+        self.stock = dict(key="gold_name", partial_product_ids={"native_product"},
+                          specifications={"الاسم": "امال", "الون": "ذهبي"},
+                          preparation_state="ready_complete", remaining=1, warehouse_id="warehouse")
+
+    def test_declined_gift_does_not_block_supplier_personalization(self):
+        plan = resolve(self.policy, self.specs, self.ids, 1, [])
+        self.assertEqual(plan["route"], SUPPLIER)
+        self.assertFalse(plan["covered"])
+        self.assertEqual(self.specs["هل تريد اضافه كرت اهداء"], "لا")
+
+    def test_declined_gift_keeps_exact_ready_stock_ready(self):
+        plan = resolve(self.policy, self.specs, self.ids, 1, [self.stock])
+        self.assertEqual(plan["route"], READY)
+        self.assertEqual(plan["stock_quantity"], 1)
+        self.assertEqual(self.stock["remaining"], 1)
+
+    def test_declined_gift_preserves_partial_stock_supplier_suffix(self):
+        plan = resolve(self.policy, self.specs, self.ids, 3, [dict(self.stock, remaining=2)])
+        self.assertEqual(plan["route"], SUPPLIER)
+        self.assertEqual(plan["direct_prefix"], 2)
+        self.assertEqual(plan["stock_quantity"], 2)
+
+    def test_requested_gift_still_requires_internal_work(self):
+        specs = {**self.specs, "هل تريد اضافه كرت اهداء": "نعم"}
+        plan = resolve(self.policy, specs, self.ids, 1, [self.stock])
+        self.assertEqual(plan["route"], INTERNAL)
+        with self.assertRaisesRegex(ValueError, "mixed_work"):
+            resolve(self.policy, specs, self.ids, 1, [])
+
+    def test_physical_negative_choice_still_requires_its_configured_work(self):
+        policy = dict(build_policy([
+            dict(id="physical", name="نقش", values=[dict(id="yes", name="نعم"), dict(id="no", name="لا")])
+        ], dict(default_route=READY, rules={"physical": dict(route=SUPPLIER, physical=True)})), revision=1)
+        plan = resolve(policy, {"نقش": "لا"}, self.ids, 1, [])
+        self.assertEqual(plan["route"], SUPPLIER)
+        self.assertEqual(plan["physical"], {"نقش": "لا"})
+
+    def test_declined_gift_does_not_hide_stock_valuation_hold(self):
+        held = dict(self.stock, on_hand=1,
+                    eligibility_reason="inventory_valuation_reconciliation_required")
+        with self.assertRaisesRegex(ValueError, "inventory_valuation_reconciliation_required"):
+            resolve(self.policy, self.specs, self.ids, 1, [held])
+
+    def test_declined_gift_does_not_allow_wrong_physical_stock(self):
+        wrong = dict(self.stock, specifications={"الاسم": "اسم آخر", "الون": "ذهبي"})
+        plan = resolve(self.policy, self.specs, self.ids, 1, [wrong])
+        self.assertEqual(plan["route"], SUPPLIER)
+        self.assertFalse(plan["covered"])
+
+    def test_unknown_negative_option_still_blocks(self):
+        with self.assertRaisesRegex(ValueError, "unknown_option"):
+            resolve(self.policy, {**self.specs, "خيار غير معروف": "لا"}, self.ids, 1, [])

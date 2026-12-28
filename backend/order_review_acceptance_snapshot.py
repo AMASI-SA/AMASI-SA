@@ -46,7 +46,9 @@ async def acceptance_snapshot(db, *, user_id, order):
     # Invalid configuration remains distinct and will fail authoritative guards.
     products = await rows(PRODUCTS, {"user_id": user_id, "$or": [
         {key: {"$in": product_ids}} for key in ("id", "salla_product_id", "mezan_product_id")
-    ]}, "id salla_product_id mezan_product_id sku")
+    ]}, "id salla_product_id mezan_product_id sku " + " ".join(sorted(rules.DIRECT_ASSEMBLY_CATALOG_FIELDS)))
+    from salla_stock_opening import physical_key, service_candidate
+    physical_keys = [physical_key(user_id, product) for product in products if service_candidate(product)]
     # The component recipe resolves aliases to the product's canonical Salla
     # identity before loading bindings; freeze those same bindings/resources.
     resolved_ids = set(product_ids) | {
@@ -59,10 +61,12 @@ async def acceptance_snapshot(db, *, user_id, order):
                          "id salla_product_id mode resource_id quantity option_id value_id option_name value_name")
     resource_ids = sorted({str(row["resource_id"]) for row in links + options if row.get("resource_id")})
     return canonical({
-        "schema_version": 1, "config_version": int(config_version.get("version") or 0), "g47_inventory": config,
+        "schema_version": 2, "config_version": int(config_version.get("version") or 0), "g47_inventory": config,
         "product_rules": {key: getattr(rules, key) for key in (
             "PRODUCT_OPERATION_CHOICES_FROZEN", "FROZEN_FULFILLMENT_TYPE", "FROZEN_INVENTORY_POLICY")},
         "products": products,
+        "physical_classifications": await rows("mezan_salla_opening_reviews_v1",
+            {"user_id": user_id, "_id": {"$in": physical_keys}}, "product provider_id physical"),
         "profiles": await rows(rules.PRODUCT_OPERATION_PROFILES, query,
             "id salla_product_id fulfillment_type inventory_policy stockout_policy low_stock_threshold"),
         "product_bindings": links, "option_bindings": options,

@@ -105,7 +105,7 @@ def resolve(policy, specs, ids, quantity, stock):
     """Reserve a contiguous prefix of ready units and export only the suffix.
     Combinations requiring independent internal and supplier work stop review.
     """
-    from option_preparation_plan import plan_options, INTERNAL, SUPPLIER
+    from option_preparation_plan import declined_order_option, plan_options, INTERNAL, SUPPLIER
     from product_inventory_rules import canonical_specifications
 
     by_name = {o["name"]: o for o in policy["options"]}
@@ -114,6 +114,8 @@ def resolve(policy, specs, ids, quantity, stock):
         if name not in by_name:
             raise ValueError("unknown_option")
         opt = by_name[name]
+        if declined_order_option(opt, value):
+            continue
         selected.append(dict(id=opt["id"], name=name, value=value))
         if opt["physical"]:
             physical[name] = value
@@ -170,8 +172,9 @@ def resolve(policy, specs, ids, quantity, stock):
         from stock_order_files import enabled
         if not enabled():
             raise ValueError("external_work_on_stock")
+    active_names = {option["name"] for option in selected}
     if route == SUPPLIER and any(o["route"] == INTERNAL for o in by_name.values()
-                                 if o["name"] in specs and not o["physical"]):
+                                 if o["name"] in active_names and not o["physical"]):
         raise ValueError("mixed_work")
     return dict(route=route, physical=physical, covered=bool(covered),
                 stock_quantity=int(covered), direct_prefix=int(covered) if split else 0,
