@@ -1,0 +1,23 @@
+{
+  "RED": {
+    "JUnit": {
+      "cases": 34,
+      "errors": 0,
+      "failures": 22,
+      "skips": 0
+    },
+    "exit": 1,
+    "source_unchanged": true,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "cff0dc0153d83ee015db8d5a00b521e17ef80ec8d4c0a752265b39448813fdff",
+    "wall_seconds": 10.948864900041372
+  },
+  "archive": "REGISTERED-RED-01.zip",
+  "bytes": 61600,
+  "members": 21,
+  "network_audit": "0dotenv/0externalSocket/0DNS; stdlib IPC only; all imported baseline files match freshGitD",
+  "rows": 20,
+  "sha256": "75e8d381298ec2ea11495605e6f221d6f590e387a4c19274625b804a6596546e",
+  "source_runtime": "OriginalD465 byte/LF exact",
+  "tests": "Working source new cases in registered module; not literal clean sourceHEAD execution"
+}

@@ -1,0 +1,21 @@
+{
+  "Git_backing": "D:\\CodexTaskEvidence\\AMASI\\SNAP_CAPTURED_CATALOG_SOURCE_20261228\\r11_port_after_guard\\source.git",
+  "RED": "RED-NATIVE-01/RESULT.json",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "bootstrap": "BOOTSTRAP.json",
+  "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+  "next_safe_action": "Implement approved bounded optional capture in sync_pipeline.py only; retain original RED and registered module coverage",
+  "phase": "REGISTERED_MODULE_RED_VERIFIED_SOURCE_WIP",
+  "production_changed": false,
+  "result": "Original full registered module34cases:22 requested feature failures+12pass (10 old+2 cancellation controls);0errors/skips",
+  "root_authorization": "762417be63dd349891d818b56c7ddfbad6bacdeb:docs/operations/AMASI-AI-MANAGEMENT-20261226/SNAP-CATALOG-CAPTURE-SOURCE-CONTRACT-ROOT.json",
+  "root_owns": "AllCode/main/guard/lease/production/merge/publication; none from this task",
+  "source_head": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_paths": [
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
+  ],
+  "working_tree": "Only authorized test file dirty; runtime original; exact raw/LF inputs and patch frozen",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-captured-catalog-source-20261228\\AMASI-SA"
+}

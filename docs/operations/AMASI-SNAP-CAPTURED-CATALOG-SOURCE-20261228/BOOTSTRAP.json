@@ -1,0 +1,30 @@
+{
+  "B095_unchanged": true,
+  "Git_backing": "D:\\CodexTaskEvidence\\AMASI\\SNAP_CAPTURED_CATALOG_SOURCE_20261228\\r11_port_after_guard\\source.git",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-snap-captured-catalog-source-20261228",
+  "clean": true,
+  "fresh_fetch_tracking_ls_remote_exact": "BOOTSTRAP-01/COMMANDS.json",
+  "inputs": [
+    {
+      "Git_LF_sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7",
+      "bytes": 45472,
+      "checkout_sha256": "902ae38f7564df357b4c2778549be850befbd0aaa79ba186ebb06901fec87ca2",
+      "path": "backend/snapchat_v2/sync_pipeline.py"
+    },
+    {
+      "Git_LF_sha256": "b3416af041352117f3cfa15498dc238fe8934baf3c00f90bc3741bb0fa262fc4",
+      "bytes": 21834,
+      "checkout_sha256": "c364934142a25834388e58d2d3f3430039b130b56373586ad1dcaed503697171",
+      "path": "backend/tests/test_snapchat_native_data_sync_v2.py"
+    }
+  ],
+  "no_alternates": true,
+  "observed_utc": "2026-12-28T06:50:31.291908+00:00",
+  "qualifications": [
+    "Initial helper parse error and empty-index initialization are preserved; no application/source edits occurred",
+    "Own shallow depth1 filtered source store; full source tree records pinned, not release/history acceptance"
+  ],
+  "sparse": true,
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-snap-captured-catalog-source-20261228\\AMASI-SA"
+}

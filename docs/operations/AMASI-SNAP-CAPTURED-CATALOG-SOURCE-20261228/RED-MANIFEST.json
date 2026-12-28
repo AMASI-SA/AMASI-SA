@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "bytes": 1461,
+      "path": "STATUS.json",
+      "sha256": "eeede63fd03808a1b6196393f332022fb08b9837899ba1bd1fc2f8a1d581b1d2"
+    },
+    {
+      "bytes": 1432,
+      "path": "BOOTSTRAP.json",
+      "sha256": "ed4cdceea685bd7946b53d4c1b4648db0d1da3c31b2462828a74a32c278bcfbc"
+    },
+    {
+      "bytes": 244,
+      "path": "BOOTSTRAP-FIRST-ERROR.json",
+      "sha256": "65e95083bd24805e197b8406954fb5f92d1ffc43b83affa9ecc24236fab68332"
+    },
+    {
+      "bytes": 446,
+      "path": "BOOTSTRAP-INDEX-FIRST-ERROR.json",
+      "sha256": "dcdb152516fe1be13c4f4a906da5e900bd3247855ee50e7813341c13d6551304"
+    },
+    {
+      "bytes": 4244,
+      "path": "native_launcher.py",
+      "sha256": "1d6d532d0332b4131d276007903ecc108cf89c41bcd05677c993a0aff6aa4fae"
+    },
+    {
+      "bytes": 2651,
+      "path": "run_checks.py",
+      "sha256": "94172feb2d623f4ad05fccef1b5853660025556ec976783a0c91f713b79ae497"
+    },
+    {
+      "bytes": 55,
+      "path": "pytest.ini",
+      "sha256": "bda7a909340b6a797bc194a64092d27dfda893f358597e668567d0e903e23f6e"
+    },
+    {
+      "bytes": 46554,
+      "path": "RED-INPUT/sync_pipeline.py",
+      "sha256": "902ae38f7564df357b4c2778549be850befbd0aaa79ba186ebb06901fec87ca2"
+    },
+    {
+      "bytes": 33949,
+      "path": "RED-INPUT/test_snapchat_native_data_sync_v2.py",
+      "sha256": "925f95aaaec19b93ef46178ca3821d2821d99d54c95c95cdf599b27b811f5d1f"
+    },
+    {
+      "bytes": 11974,
+      "path": "RED-INPUT/WORKING-RED.patch",
+      "sha256": "32406eb756ae0f38da158b27e09dd00e492c9bba026eaf7b1dfda295bcbe78e8"
+    },
+    {
+      "bytes": 126493,
+      "path": "RED-NATIVE-01/AUDIT.json",
+      "sha256": "d0a7ed3d8f5d18bc52671212fb4b1c3afc4821cc2477cd7f9b2c47bab76e16e8"
+    },
+    {
+      "bytes": 12036,
+      "path": "RED-NATIVE-01/COLLECTED.json",
+      "sha256": "7f955479316daf15cb7d5ed11e87c006227aa91738236fc6ce0853797014cab1"
+    },
+    {
+      "bytes": 36543,
+      "path": "RED-NATIVE-01/junit.xml",
+      "sha256": "24b3ad5320ca045b38e74a57068f2856920453bfd7e63aff5eaee3d416c0343f"
+    },
+    {
+      "bytes": 19056,
+      "path": "RED-NATIVE-01/REPORTS.json",
+      "sha256": "8e3780351b5186d873f9a7aa78478fc800219678c7ae1b6111c0bc08f17f0e5e"
+    },
+    {
+      "bytes": 356,
+      "path": "RED-NATIVE-01/RESULT.json",
+      "sha256": "96a513ed41138ae0dae5d912bf7d2b8262d771fc6f2ef3477d6fb5490b674f13"
+    },
+    {
+      "bytes": 619,
+      "path": "RED-NATIVE-01/SOURCE-AFTER.json",
+      "sha256": "6dace68233e0683e849615833098d1ae23d1569f49b08a67d9d6a9349648a7c5"
+    },
+    {
+      "bytes": 619,
+      "path": "RED-NATIVE-01/SOURCE-BEFORE.json",
+      "sha256": "6dace68233e0683e849615833098d1ae23d1569f49b08a67d9d6a9349648a7c5"
+    },
+    {
+      "bytes": 2127,
+      "path": "RED-NATIVE-01/START.json",
+      "sha256": "f8edec8928de23534423dd37094d956a1107719f80d6af2aef8697b9d9907a5c"
+    },
+    {
+      "bytes": 0,
+      "path": "RED-NATIVE-01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35523,
+      "path": "RED-NATIVE-01/stdout.log",
+      "sha256": "cff0dc0153d83ee015db8d5a00b521e17ef80ec8d4c0a752265b39448813fdff"
+    }
+  ],
+  "source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "state": "WIP feature RED, not a passing product source"
+}
