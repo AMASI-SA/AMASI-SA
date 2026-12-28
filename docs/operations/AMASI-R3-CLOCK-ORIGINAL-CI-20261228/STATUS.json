@@ -1,0 +1,17 @@
+{
+  "attempts": "1 only",
+  "created_utc": "2026-12-28T02:52:51.465386+00:00",
+  "initial_workflows": 12,
+  "next_safe_action": "Wait for original exact-head workflows to become terminal, then acquire terminal run/jobs metadata once and targeted raw authority/native-hook/owner-route CI proof; preserve any first failure without rerun/fix.",
+  "phase": "WIP_ORIGINAL_CI_RUNNING",
+  "pr": 2608,
+  "production_changed": false,
+  "qualifications": [
+    "12 is the observed initial workflow count, not assumed final count",
+    "Static new-case count is not executed coverage",
+    "Prior source/local Windows evidence is an input, not this LinuxCI acceptance"
+  ],
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_changes_by_collector": false,
+  "task": "R3_CLOCK_BOUNDARY_ORIGINAL_CI_20261228"
+}

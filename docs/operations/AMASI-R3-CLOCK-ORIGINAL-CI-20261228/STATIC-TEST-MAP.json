@@ -1,0 +1,52 @@
+{
+  "baseline": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "created_utc": "2026-12-28T02:52:51.463066+00:00",
+  "execution_claim": false,
+  "new_test_families": [
+    {
+      "line": 456,
+      "name": "test_native_hook_clock_boundary_denies_after_await",
+      "parameters": [
+        {
+          "name": "boundary",
+          "values": [
+            "riyadh_day",
+            "budget_stale",
+            "owner_policy",
+            "agent_grant",
+            "native_policy"
+          ]
+        },
+        {
+          "name": "seam",
+          "values": [
+            "load",
+            "accounts",
+            "cas_retry",
+            "cas_committed"
+          ]
+        }
+      ],
+      "static_parametrized_cases": 20
+    },
+    {
+      "line": 479,
+      "name": "test_native_hook_clock_boundary_keeps_explicit_test_time",
+      "parameters": [
+        {
+          "name": "seam",
+          "values": [
+            "load",
+            "accounts",
+            "cas_retry",
+            "cas_committed"
+          ]
+        }
+      ],
+      "static_parametrized_cases": 4
+    }
+  ],
+  "original_top_level_definitions_unchanged": 33,
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "total_static_new_clock_cases": 24
+}

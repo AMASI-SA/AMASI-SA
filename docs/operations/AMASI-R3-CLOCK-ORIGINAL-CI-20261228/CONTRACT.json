@@ -1,0 +1,21 @@
+{
+  "allowed": [
+    "repository GitHub GETs",
+    "own D data readers",
+    "own docs-only evidence branch and continuity ledger"
+  ],
+  "baseline": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "expected_new_clock_cases_static": 24,
+  "full_R3_activation_reservation_or_global_hard_cap_acceptance": false,
+  "not_part_of": "PR2607 A3/B3 release",
+  "prohibited": [
+    "source/workflow changes",
+    "test/build execution",
+    "CI dispatch/rerun/cancel",
+    "Code/app/main/native/lease/paid/live/flags/provider/model/business writes",
+    "merge/publication"
+  ],
+  "scope": "Original automatic CI evidence only for final native dispatch clock checks after awaited I/O/CAS",
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "task": "R3_CLOCK_BOUNDARY_ORIGINAL_CI_20261228"
+}

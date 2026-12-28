@@ -1,0 +1,1 @@
+WIP: original automatic CI for exact R3 fe107. No test execution, source/workflow change, CI mutation, production or release action by collector. Targeted Linux evidence and final terminal verdict pending.
