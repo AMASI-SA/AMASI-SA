@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "state": "ORIGINAL_RED_ADDENDUM_FIX03_PROPOSED_NOT_APPLIED",
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "prior_frozen_RED": "5782279b442ec94ecc46b751f81be6a7268f0e92",
+  "routing": {
+    "folder": "RED-04-ROUTING",
+    "cases": 3,
+    "failures": 2,
+    "passed": 1,
+    "errors": 0,
+    "skips": 0,
+    "xml_sha256": "48c20f547658a35746bbacfe40edc91d62ad2eb872bbb2b6e560cf4d147ba226",
+    "failures_meaning": [
+      "Projected Meta hides original raw TikTok route.",
+      "Even when routed, original loader receives the overlaid order instead of raw candidates."
+    ],
+    "control": "Canonical TikTok without marker retains original route/order input.",
+    "native_loader": "Spy only. No actual native TikTok data reader, DB or provider runs."
+  },
+  "markers": {
+    "folder": "RED-05-MARKERS",
+    "cases": 6,
+    "failures": 6,
+    "passed": 0,
+    "errors": 0,
+    "skips": 0,
+    "xml_sha256": "0dad0d368f73d2efa227153dc120deafa33c89d445f27e11ff4a82f8bf74e83c",
+    "shapes": [
+      "empty object",
+      "partial object",
+      "list",
+      "string",
+      "explicit null",
+      "timestamp marker alone"
+    ],
+    "qualification": "Defensive synthetic input shapes, not asserted to be records the actual first-party producer wrote or present merchant data."
+  },
+  "binding": {
+    "all_runs_target_original_Git_exports": true,
+    "source_unchanged": true,
+    "namespace_startup_omission_retained": true,
+    "actual_runtime_modules_Git_bound": 7,
+    "network_socket_subprocess_dotenv_attempts": 0,
+    "database_driver_modules_loaded": 0,
+    "local_hostname_metadata_only": true,
+    "original_FakeDB_and_test_protocol_completion": true
+  },
+  "baseline": {
+    "proof": "BASELINE-D465-E9D8-PROOF.json",
+    "proof_sha256": "19f524b755f12aee2c860a41dc6fbe2d02dbfc6797c22b0b172290def1c2bfbb",
+    "responsible_producer_files": 8,
+    "mode_type_blob_exact": true,
+    "meaning": "Exercised defect path exists in D465 baseline; this is not current operating-file or merchant-data verification and does not claim #2616 introduced it."
+  },
+  "proposed_fix": {
+    "path": "PROPOSED-FIX-03.patch",
+    "bytes": 11918,
+    "sha256": "94f0214149bff868e81c82fddaf0229d54da44d024d3998abb6998b4bab19c5f",
+    "paths": [
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py"
+    ],
+    "behavior": "Single marketing evidence helper checks marker presence including updated_at, applies raw Salla view consistently to original matcher and TikTok routing/input. Full original order remains the identity/profit input to upsert. No first-party storage/writer/order of operations change.",
+    "applied": false,
+    "green": false,
+    "original_matcher_and_native_TikTok_implementation_unchanged": true
+  },
+  "limits": [
+    "All results are synthetic pure/FakeDB boundaries; no real DB, native public router, actual account attribution or live historical backfill is exercised.",
+    "Seven source runtime imports are audited. Test helper is the unchanged RED02 file included by exact SHA; no claim of complete process-level import attestation.",
+    "Prior RED01 observer/JUnit failure and docs diff-check failure remain separately retained. Original RED02+provider packet is immutable.",
+    "No source/B/release branch edit, owner activation, flags, lease, Code, CI rerun or publication occurred."
+  ],
+  "next": "Root reviews fix03 scope, then apply in an isolated future worktree with exact test/source provenance and same-case GREEN before compatibility checks.",
+  "production_changed": false
+}

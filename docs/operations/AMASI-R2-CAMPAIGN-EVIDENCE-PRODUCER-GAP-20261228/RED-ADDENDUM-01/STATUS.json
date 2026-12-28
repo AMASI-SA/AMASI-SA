@@ -1,0 +1,7 @@
+{
+  "state": "RED_ROUTING_AND_MARKER_ADDENDUM_SEALED_FIX03_PROPOSED",
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "source_edits": false,
+  "next": "Root review then isolated source worktree and exact-case GREEN",
+  "production_changed": false
+}

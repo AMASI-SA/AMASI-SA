@@ -1,0 +1,56 @@
+{
+  "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "target": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "responsible_files": [
+    {
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "baseline_record": "100644 blob 6d337f04c300fba1fdb662a401550dddd4cd464b\tbackend/mezan_attribution_order_ledger.py",
+      "current_record": "100644 blob 6d337f04c300fba1fdb662a401550dddd4cd464b\tbackend/mezan_attribution_order_ledger.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "baseline_record": "100644 blob 0952d247abfa2d63b9bdbc4f82d63efe07e07d68\tbackend/mezan_attribution_ledger_sync.py",
+      "current_record": "100644 blob 0952d247abfa2d63b9bdbc4f82d63efe07e07d68\tbackend/mezan_attribution_ledger_sync.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/mezan_attribution_profit_bridge.py",
+      "baseline_record": "100644 blob a7c84ca26a29ee0324bf7d15842cc2572e458bec\tbackend/mezan_attribution_profit_bridge.py",
+      "current_record": "100644 blob a7c84ca26a29ee0324bf7d15842cc2572e458bec\tbackend/mezan_attribution_profit_bridge.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/mezan_attribution_owner_routes.py",
+      "baseline_record": "100644 blob 8ee4f48ef629a16ae6743c1ea12ca1e71e6d5fff\tbackend/mezan_attribution_owner_routes.py",
+      "current_record": "100644 blob 8ee4f48ef629a16ae6743c1ea12ca1e71e6d5fff\tbackend/mezan_attribution_owner_routes.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/first_party_attribution/core.py",
+      "baseline_record": "100644 blob c128501c82cd91f15ef17db2b46f1395063d08c4\tbackend/first_party_attribution/core.py",
+      "current_record": "100644 blob c128501c82cd91f15ef17db2b46f1395063d08c4\tbackend/first_party_attribution/core.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/salla_marketing_attribution.py",
+      "baseline_record": "100644 blob 5df0bf29e8be2b4a429444a3fa44fd29187a4451\tbackend/salla_marketing_attribution.py",
+      "current_record": "100644 blob 5df0bf29e8be2b4a429444a3fa44fd29187a4451\tbackend/salla_marketing_attribution.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/salla_integration/webhook_order_sync.py",
+      "baseline_record": "100644 blob fbd33f68a2c1ad47515bcb7b58510153da23b106\tbackend/salla_integration/webhook_order_sync.py",
+      "current_record": "100644 blob fbd33f68a2c1ad47515bcb7b58510153da23b106\tbackend/salla_integration/webhook_order_sync.py",
+      "mode_type_blob_exact": true
+    },
+    {
+      "path": "backend/orders_db.py",
+      "baseline_record": "100644 blob 5177722470a72bd92d07969779e4b742df4579b0\tbackend/orders_db.py",
+      "current_record": "100644 blob 5177722470a72bd92d07969779e4b742df4579b0\tbackend/orders_db.py",
+      "mode_type_blob_exact": true
+    }
+  ],
+  "all8_unchanged": true,
+  "scope": "Defect path predates #2616 source integration. This is not current operating-file or merchant-data verification."
+}

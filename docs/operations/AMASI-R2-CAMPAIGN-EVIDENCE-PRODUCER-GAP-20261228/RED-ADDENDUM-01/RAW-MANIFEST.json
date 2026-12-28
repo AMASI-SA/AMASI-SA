@@ -1,0 +1,170 @@
+{
+  "files": [
+    {
+      "path": "REPORT-RED-ADDENDUM.json",
+      "bytes": 3660,
+      "sha256": "7a239dc05ed0a4749d3037864dfdb39bbb60ade867a6c54d0a6c05ef2effc65a"
+    },
+    {
+      "path": "ADDENDUM-CUSTODY-PROOF.json",
+      "bytes": 1222,
+      "sha256": "ee78fdcef8d8d9e8f5ca3b697fc24b25df2708d70a67ef1224e8c92633cb6ebe"
+    },
+    {
+      "path": "BASELINE-D465-E9D8-PROOF.json",
+      "bytes": 3071,
+      "sha256": "19f524b755f12aee2c860a41dc6fbe2d02dbfc6797c22b0b172290def1c2bfbb"
+    },
+    {
+      "path": "COMPARE-BASELINE.py",
+      "bytes": 1523,
+      "sha256": "b68cd83760f4cd264b75e1f0e7353eefdfabfe5530b490aab2f7ffff3faf300e"
+    },
+    {
+      "path": "PROPOSED-FIX-03.patch",
+      "bytes": 11918,
+      "sha256": "94f0214149bff868e81c82fddaf0229d54da44d024d3998abb6998b4bab19c5f"
+    },
+    {
+      "path": "RUN-RED-04-ROUTING.py",
+      "bytes": 2423,
+      "sha256": "81062f9f5134c5ba3dc05663d57423d14aa1160abd292010c81d5a60228c9885"
+    },
+    {
+      "path": "RUN-RED-05-MARKERS.py",
+      "bytes": 2427,
+      "sha256": "d833dbcfa981c00dab5e47ebef3c55a136ae04ba9efc60c5a3a26c7be1a33fc9"
+    },
+    {
+      "path": "R2-RED-PUBLISH-01-FAILURE-GIT.json",
+      "bytes": 9649,
+      "sha256": "671063cd77e6d7f46542e8158f70d4cef718fa900ad8a7a25822ddb28c832998"
+    },
+    {
+      "path": "R2-RED-PUBLISH-01-CLASSIFICATION.json",
+      "bytes": 448,
+      "sha256": "321e1655b69803689d711cd37c70a2dbef8e9c53ec4a892f572bc751853cd900"
+    },
+    {
+      "path": "SOURCE-INPUTS.json",
+      "bytes": 8038,
+      "sha256": "c1d0869aea8602964cce10e66425159f363f73c6b176a66d913f8751d414c0ef"
+    },
+    {
+      "path": "SOURCE-INPUTS-EXTRA.json",
+      "bytes": 1619,
+      "sha256": "b8d661c1ba9562fccc6eab7584e86917c70657e351ccd1ccc21494dc8575d19b"
+    },
+    {
+      "path": "SOURCE-INPUTS-REUSE.json",
+      "bytes": 1691,
+      "sha256": "270a1b4903935fb2d15a25fef678c8323689c0819fb1201633fbfed5778992bb"
+    },
+    {
+      "path": "SOURCE-INPUTS-FAKES.json",
+      "bytes": 1285,
+      "sha256": "3ef822c47daa708e16113a9247c191b79642af3893c5f9197eecf1aea87f6853"
+    },
+    {
+      "path": "RED-04-ROUTING/AUDIT.json",
+      "bytes": 1877,
+      "sha256": "4c60d7ac91b7951fbad363b02003cb4fd65d4ab8123ea2c556685f384571e4a7"
+    },
+    {
+      "path": "RED-04-ROUTING/conftest.py",
+      "bytes": 1541,
+      "sha256": "430d282b85f285284dbc7f0971d3c2247f28d4fa178c3affed297a71c92a05b4"
+    },
+    {
+      "path": "RED-04-ROUTING/pytest.xml",
+      "bytes": 3448,
+      "sha256": "48c20f547658a35746bbacfe40edc91d62ad2eb872bbb2b6e560cf4d147ba226"
+    },
+    {
+      "path": "RED-04-ROUTING/RESULT.json",
+      "bytes": 679,
+      "sha256": "a311868d482d6823c5f1cccb9729ba971f57996f42102a9420623b1f55017fd8"
+    },
+    {
+      "path": "RED-04-ROUTING/START.json",
+      "bytes": 13485,
+      "sha256": "027d7475454dbc4c877dcdf784074bc212732659a9229e4e44073e438a618f36"
+    },
+    {
+      "path": "RED-04-ROUTING/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-04-ROUTING/stdout.txt",
+      "bytes": 5029,
+      "sha256": "f8dac2af70c85865290534591592aa80f616a62b55af78612b1f63d45768f789"
+    },
+    {
+      "path": "RED-04-ROUTING/test_tiktok_routing_provenance.py",
+      "bytes": 3338,
+      "sha256": "108f3fd66ee1dce87b81a89fda2336ffae12a1c6384ac4b45a20f78775e0d04c"
+    },
+    {
+      "path": "RED-05-MARKERS/AUDIT.json",
+      "bytes": 1877,
+      "sha256": "4c60d7ac91b7951fbad363b02003cb4fd65d4ab8123ea2c556685f384571e4a7"
+    },
+    {
+      "path": "RED-05-MARKERS/conftest.py",
+      "bytes": 1541,
+      "sha256": "430d282b85f285284dbc7f0971d3c2247f28d4fa178c3affed297a71c92a05b4"
+    },
+    {
+      "path": "RED-05-MARKERS/pytest.xml",
+      "bytes": 6336,
+      "sha256": "0dad0d368f73d2efa227153dc120deafa33c89d445f27e11ff4a82f8bf74e83c"
+    },
+    {
+      "path": "RED-05-MARKERS/RESULT.json",
+      "bytes": 679,
+      "sha256": "945047d8aa2b5b4ffbf972b8516eac4b284c61275cf84002adbc147d54b01fcd"
+    },
+    {
+      "path": "RED-05-MARKERS/START.json",
+      "bytes": 13489,
+      "sha256": "141ddc6cffdd5bf1e35a6d1b6b6eeca6733c6168458efebd87f583ba82c6b1be"
+    },
+    {
+      "path": "RED-05-MARKERS/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-05-MARKERS/stdout.txt",
+      "bytes": 8120,
+      "sha256": "f7352a90c516258b0bb37eb0e8be81df2958db0376ebb36f14c96e3316ebea9c"
+    },
+    {
+      "path": "RED-05-MARKERS/test_first_party_marker_boundary.py",
+      "bytes": 1205,
+      "sha256": "0147baa52eefb6800bd2b43a7c52061676953f5f869dcbb0595d3013a8564966"
+    },
+    {
+      "path": "original-RED02-helper/test_attribution_provenance_boundary.py",
+      "bytes": 7435,
+      "sha256": "c0f1a057bd334ef8aafee38a5848be16e2fc874110091b94cec279cd972bbea8"
+    },
+    {
+      "path": "proposed-03/backend/mezan_attribution_order_ledger.py",
+      "bytes": 15682,
+      "sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4"
+    },
+    {
+      "path": "proposed-03/backend/mezan_attribution_ledger_sync.py",
+      "bytes": 5999,
+      "sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36"
+    },
+    {
+      "path": "proposed-03/backend/tests/test_mezan_attribution_order_ledger.py",
+      "bytes": 12540,
+      "sha256": "d339a2cbcd423e2fd9eb05ad725526191c5d0a3c3f86e88e026af5478f547267"
+    }
+  ],
+  "scope": "Original pure RED routing/marker addendum only; proposed fix not applied"
+}

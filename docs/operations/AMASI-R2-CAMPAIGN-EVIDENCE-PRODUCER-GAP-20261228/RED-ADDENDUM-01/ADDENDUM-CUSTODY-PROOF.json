@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "folder": "RED-04-ROUTING",
+      "cases": 3,
+      "failures": 2,
+      "names": [
+        "test_raw_tiktok_route_is_not_hidden_by_first_party_meta",
+        "test_native_loader_receives_original_raw_candidates_not_journey_overlay",
+        "test_existing_canonical_tiktok_route_without_first_party_is_preserved"
+      ],
+      "xml_sha256": "48c20f547658a35746bbacfe40edc91d62ad2eb872bbb2b6e560cf4d147ba226"
+    },
+    {
+      "folder": "RED-05-MARKERS",
+      "cases": 6,
+      "failures": 6,
+      "names": [
+        "test_present_first_party_marker_does_not_promote_flat_campaign[empty]",
+        "test_present_first_party_marker_does_not_promote_flat_campaign[partial]",
+        "test_present_first_party_marker_does_not_promote_flat_campaign[list]",
+        "test_present_first_party_marker_does_not_promote_flat_campaign[string]",
+        "test_present_first_party_marker_does_not_promote_flat_campaign[null]",
+        "test_updated_at_marker_alone_does_not_promote_flat_campaign"
+      ],
+      "xml_sha256": "0dad0d368f73d2efa227153dc120deafa33c89d445f27e11ff4a82f8bf74e83c"
+    }
+  ],
+  "all_stream_test_hashes_verified": true,
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487"
+}

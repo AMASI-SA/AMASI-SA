@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "path": "ADDENDUM-CUSTODY-PROOF.json",
+      "bytes": 1222,
+      "sha256": "ee78fdcef8d8d9e8f5ca3b697fc24b25df2708d70a67ef1224e8c92633cb6ebe"
+    },
+    {
+      "path": "BASELINE-D465-E9D8-PROOF.json",
+      "bytes": 3071,
+      "sha256": "19f524b755f12aee2c860a41dc6fbe2d02dbfc6797c22b0b172290def1c2bfbb"
+    },
+    {
+      "path": "PROPOSED-FIX-03-REF.json",
+      "bytes": 216,
+      "sha256": "185b816aa6cc7b13c5238c2f7455005b6ee22ffcdb512c0d5a9861cbe1e32cd6"
+    },
+    {
+      "path": "R2-RED-ADDENDUM-RAW-01.zip",
+      "bytes": 51250,
+      "sha256": "9d8ce54dc711f0842c4667966d491b0ab54f7990771eef91c200aed81133c4aa"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 5563,
+      "sha256": "3e34e81f19394ddbb4b08da66ff560f7d1cb0d494293a70e6ec5f5bcb30d127e"
+    },
+    {
+      "path": "REPORT-RED-ADDENDUM.json",
+      "bytes": 3660,
+      "sha256": "7a239dc05ed0a4749d3037864dfdb39bbb60ade867a6c54d0a6c05ef2effc65a"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 259,
+      "sha256": "078581bc6d268ac8b810df8f1ea1fac9d87c2445146061f0e2ce73395cf6b0a2"
+    }
+  ],
+  "zip_members": 34,
+  "inner_hashes": 33,
+  "CRC": true
+}
