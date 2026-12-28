@@ -1,0 +1,108 @@
+{
+  "verdict": "QUALIFIED_STAGED_PROPOSAL_REVIEW_NOT_EXECUTION_APPROVAL",
+  "manifest_commit": "ce183a40cb0b01603cd794cd358d8d258f5c665c",
+  "manifest_sha256": "022eca99fe6b094a5a12864e9c8a6e48b6a31b003c546db3e1f334186b3d454e",
+  "review_md_sha256": "90c213a6560d06bba85de344c56cffde8393f2fbeb02ce1c245e5171b4996319",
+  "source_baseline_D465": true,
+  "templates_count": 7,
+  "nominal_daily_schedule_slots_if_all_selected": 136,
+  "nominal_is_not_guaranteed_completed_tasks_or_RPC_count": true,
+  "permission_boundaries": {
+    "prepare_is_native_DB_write": true,
+    "prepare_is_owner_activation": false,
+    "prepare_enqueues_task": false,
+    "prepare_requires_native_owner_session_and_server_write_switch": true,
+    "MCP_memory_task_schedule_writes_require_actual_scope": "mezan:ai:memory:write",
+    "MCP_write_scope_alone_sufficient": false,
+    "ChatGPT_AllowAll_equivalent_to_OAuth_scope": false,
+    "ChatGPT_AllowAll_proves_server_write_switch_or_owner_activation": false,
+    "native_owner_prepare_activation_routes_use_native_owner_auth_not_MCP_OAuth_scope": true,
+    "global_worker_flag_independent": true,
+    "global_flag_or_configuration_proves_live_worker": false,
+    "ads_authority_activation_required_for_R4": false
+  },
+  "proposal_checks": {
+    "all_future_phases_authorized_by_document": false,
+    "owner_approval_created_or_inferred": false,
+    "actual_plan_schedule_IDs_or_revisions_invented": false,
+    "current_unknowns_in_manifest_preserved": true,
+    "templates_match_immutable_source": true,
+    "event_catch_up_proposed_false": true,
+    "unselected_existing_active_schedules_auto_paused": false,
+    "no_new_engine_heartbeat_or_MCP_activation_route": true
+  },
+  "queue_evidence": {
+    "root_host_call_count": 1,
+    "bytes": 1997,
+    "sha256": "0982f205f82d47898a744278a2ae49420a08ba6c5c3101a62890147cfccbb464",
+    "arguments_limit": 2,
+    "arguments_offset": 0,
+    "status_or_task_id_filters": false,
+    "visible_owner_task_rows": 0,
+    "next_offset_null": true,
+    "reported_worker_flag": false,
+    "read_only": true,
+    "text_JSON_structured_equal": true,
+    "source_A3_RG_match": true,
+    "stop_state_exposed": false,
+    "global_or_future_queue_emptiness_proven": false,
+    "active_schedule_set_proven": false,
+    "dedicated_worker_liveness_or_absence_proven": false,
+    "current_MCP_write_scope_proven": false,
+    "interpretation": "Only the captured owner-bound unfiltered queue response is empty at that observation. Historical manifest unknowns stay historical; the new read is a separate append-only qualification, not a rewritten manifest."
+  },
+  "qualifications": [
+    {
+      "classification": "PREPARE_REUSE_POSTCONDITION_IS_CONDITIONAL",
+      "finding": "The manifest's stores/reuses seven pending entries wording is valid for new source-created schedules, not a universal prepare postcondition. Existing unchanged-goal plans are returned, and matching schedules keep existing activation state. Preparing is not an automatic pause/reset. Inspect returned native states and revisions; do not force seven pending rows or overwrite a namespace conflict.",
+      "source": "mezan_ai_team_plans.py:154-175,182-201"
+    },
+    {
+      "classification": "WORKER_ENABLE_GATE_MUST_INCLUDE_ACTIVE_SCHEDULES_AND_ELIGIBLE_QUEUE",
+      "finding": "Starting the existing worker can enqueue every due active schedule for the configured owner and claim eligible old queued/retry/expired-running tasks, before the new plan selections are activated. The manifest acknowledges this and leaves unselected active schedules unchanged. The single empty queue read does not cover the active-schedule set or later races. All pre-existing eligible work must be classified/authorized before enabling; do not clear, retry, pause or resume it implicitly.",
+      "source": "mezan_ai_team_runtime.py:222-233,407-420,517-534"
+    },
+    {
+      "classification": "STOP_REMAINS_UNKNOWN",
+      "finding": "The queue response has no stop field. Prepare does not clear an existing true stop; its insert default is not evidence of prior stop=false. Activation rejects stop=true. Native stop pauses active schedules and fails/fences queued/running/retry work; clearing stop only clears control and does not resurrect those tasks or schedules. Clearing, if needed, is a distinct real owner action, not implied here.",
+      "source": "mezan_ai_team_plans.py:81-96;mezan_ai_team_runtime.py:377-436"
+    },
+    {
+      "classification": "CONFIGURATION_IS_NOT_LIVENESS",
+      "finding": "worker_enabled is an environment flag in the observed serving process. start_worker returns no task if disabled at child startup; adding/changing configuration alone does not prove a supervised team task was installed or completed work. Use the existing parent-managed lifecycle and later task/result plus memory evidence. Do not infer ChatGPT is continuously running or invent parent environment markers.",
+      "source": "background_worker_runner.py:77-87,107-114;mezan_ai_team_runtime.py:517-541"
+    },
+    {
+      "classification": "KNOWN_D465_MARKETING_SOURCE_LIMIT_NOT_NEW_R4_REGRESSION",
+      "finding": "The deployed D465 campaign reducer still has the previously demonstrated pre-R2 row-attribution qualification gap; its function equals the old8b version and differs from corrective03e06. The saved campaign handler copies row P&L/complete/status fields without repairing them. WIP1406 is not the deployed source in this evidence. Marketing-wave financial confidence must retain that known limitation or await the separately accepted/deployed correction; read-only storage is not a proof of actual campaign profit/loss.",
+      "source": "ads_decision_marketing.py:pre_R2_campaign_profitability;mezan_ai_team_runtime.py:483-492"
+    }
+  ],
+  "actual_later_decisions_not_requested_by_this_reviewer": [
+    "Any native preparation/control/schedule/plan DB-write action and any required server write-switch change, with the same active native owner. ChatGPT AllowAll is not that authorization or a substitute for the backend scope/flag checks.",
+    "Any existing-worker availability/configuration/supervised-lifecycle and hosting/resource commitment, after fresh stop/backlog/active-schedule review. Current zero queue evidence alone is insufficient.",
+    "Exact native owner selection of returned current plan and schedule revisions for the proposed waves. Payload placeholders are not executable IDs/revisions; stale approvals conflict instead of being reused. No automatic stop clearing or event catch-up activation.",
+    "Later actual completed due cycles and one corresponding source-bound append-only observation establish observed work only. Existing local R4 recovery evidence is not production/OS-kill/always-on ChatGPT evidence."
+  ],
+  "handler_and_cost_boundaries": {
+    "deterministic_saved_evidence_only": true,
+    "paid_model_calls_from_R4_handlers": false,
+    "provider_execution_from_R4_handlers": false,
+    "financial_or_advertising_writes_from_R4_handlers": false,
+    "native_queue_lease_checkpoint_schedule_control_memory_writes_are_real": true,
+    "hosting_cost_zero_proven": false,
+    "inventory_handler_is_generation_readiness_metadata_not_stock_refresh_or_valuation": true,
+    "campaign_handler_is_first_page_not_complete_catalogue": true,
+    "budget_monitor_is_not_commitment_or_hard_cap_proof": true,
+    "other_shared_background_jobs_not_newly_authorized_by_R4": true,
+    "original_retry_lease_handler_poll_bounds_unchanged": true
+  },
+  "reviewer_actions": {
+    "MCP_DB_provider_UI_Code_calls": 0,
+    "tests_or_old_R4_suite_repeated": 0,
+    "source_manifest_ID_revision_flag_or_permissions_changed": false,
+    "approval_prompt_sent": false,
+    "source_Git_reads_and_immutable_document_custody_only": true
+  },
+  "next_safe_state": "Remain at proposal/owner-review stage. Preserve the exact original plan and current unknowns. No execution, activation or configuration permission is granted by this review."
+}

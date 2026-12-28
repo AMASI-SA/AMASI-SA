@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 7989,
+      "sha256": "562640eee9eb2bec790639863f97e86326ac560dc0206074cd20b0e51d171598"
+    },
+    {
+      "path": "INPUT-AND-SOURCE-PROOF.json",
+      "bytes": 2616,
+      "sha256": "de475fbf062c671e1a1fe26d86b61a17b7e0ee74830376813114e03e719f89c5"
+    }
+  ],
+  "original_documents_queue_raw_and_business_data_excluded": true,
+  "report_is_flags_counts_hash_classification_only": true
+}

@@ -1,0 +1,69 @@
+{
+  "status": "STATIC_MANIFEST_AND_SINGLE_QUEUE_EVIDENCE_BOUND",
+  "manifest_commit": "ce183a40cb0b01603cd794cd358d8d258f5c665c",
+  "manifest_sha256": "022eca99fe6b094a5a12864e9c8a6e48b6a31b003c546db3e1f334186b3d454e",
+  "review_md_sha256": "90c213a6560d06bba85de344c56cffde8393f2fbeb02ce1c245e5171b4996319",
+  "source_Git_baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_files": [
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/mezan_ai_team_plans.py",
+      "sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/background_worker_runner.py",
+      "sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/ai_management_routes.py",
+      "sha256": "758bd6d96f0d054b46ea068c577ec7cbf4b8ffc0fb9dee5d47203511710b8afb",
+      "exact_D465": true
+    }
+  ],
+  "templates": 7,
+  "source_templates_match": true,
+  "nominal_schedule_slots_if_all7_steady": 136,
+  "nominal_is_not_completed_tasks_or_RPC_count": true,
+  "current_plan_schedule_IDs_revisions_null_preserved": true,
+  "future_phase_authorization_conferred": false,
+  "queue_evidence": {
+    "bytes": 1997,
+    "sha256": "0982f205f82d47898a744278a2ae49420a08ba6c5c3101a62890147cfccbb464",
+    "captured_host_calls": 1,
+    "caller_retry_count": 0,
+    "no_status_or_task_id_filters": true,
+    "visible_owner_tasks": 0,
+    "limit": 2,
+    "offset": 0,
+    "next_offset_is_null": true,
+    "reported_worker_flag": false,
+    "read_only": true,
+    "text_equals_structured": true,
+    "source_RG_match": true,
+    "stop_state_exposed": false,
+    "future_queue_or_worker_liveness_proven": false
+  },
+  "known_R2_source_qualification": {
+    "D465_campaign_function_AST_equals_8b": true,
+    "corrective_03e06_campaign_function_differs_and_is_not_deployed_D465": true,
+    "no_new_reproduction_or_test_run": true
+  },
+  "original_plan_or_data_changed": false,
+  "reviewer_MCP_DB_provider_UI_Code_calls": 0
+}
