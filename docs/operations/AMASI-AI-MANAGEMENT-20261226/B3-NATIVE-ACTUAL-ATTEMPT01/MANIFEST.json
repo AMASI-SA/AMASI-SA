@@ -7,6 +7,26 @@
       "sha256": "22106984a6c1274ead5c283789ca11d75b303658949aaa627698747e7b2d6160"
     },
     {
+      "path": "CAPTURE-MANIFEST.json",
+      "bytes": 122736,
+      "sha256": "8a353c456ebd2c7ced748e17acc48fc4c90c6cf8bc17af14267b8259acbfa6c2"
+    },
+    {
+      "path": "NATIVE-B3-FCA5-RAW-01.zip",
+      "bytes": 5311360,
+      "sha256": "186796911ed0f317253e14a0c1da1f8d3017afb1e20173e7cb8eb0c5bbe0f285"
+    },
+    {
+      "path": "ORIGINAL-MANIFEST.json",
+      "bytes": 115476,
+      "sha256": "c298e3364bb93ef1af075316cf7e77afbfc96ff5a3091595b8d76ec538b5cd4e"
+    },
+    {
+      "path": "ORIGINAL-RESULT.json",
+      "bytes": 790,
+      "sha256": "f704d5fde392627980b36fc28a7c7f1354c5647fd5db8ac70c9aad9f607e7a7f"
+    },
+    {
       "path": "ROOT-A3-SOURCE-CI-CUSTODY.json",
       "bytes": 641,
       "sha256": "9fd316326b50d22ff3a3cfdb6e50d32545af02bcd8b32a1062b872349f01c8e1"
@@ -22,9 +42,14 @@
       "sha256": "51b5d4f132c80a44e9c9b1fa9f4eda0d162a01ba97c829aaa0cf5dfb5c69950d"
     },
     {
+      "path": "ROOT-RAW-CUSTODY.json",
+      "bytes": 1544,
+      "sha256": "89b2f7ad6ced3558df30ef18bbdbdbc6ac648c3b6c4bc1e5113b60cd59d686f2"
+    },
+    {
       "path": "STATUS.json",
-      "bytes": 1765,
-      "sha256": "0563ba4bd90a39fafa21c44339cf4627b8a331da0e762c9f7a17c8f0e753f5b5"
+      "bytes": 2422,
+      "sha256": "8f1b2e362cd5f5a6153ed48d317a1a90b482368dd380f74e8fb1a0ef4ef5f95d"
     }
   ]
 }

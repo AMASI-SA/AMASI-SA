@@ -1,0 +1,17 @@
+{
+  "A": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "B": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "failure": null,
+  "financial_provider_model_calls": false,
+  "finished_utc": "2026-12-28T02:17:46.405617+00:00",
+  "lease_publish_operations": false,
+  "main_untracked_not_enumerated_or_modified": true,
+  "monitor_is_observation_not_lease_or_atomic_fence": true,
+  "observed_main_state_acceptable": true,
+  "original_status_operation_lock_side_effect_disclosed": true,
+  "preview_http_runtime_acceptance": "NOT_RUN_BY_EXPLICIT_SCOPE",
+  "result": "ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT",
+  "wrapper_performed_no_cleanup": true
+}
