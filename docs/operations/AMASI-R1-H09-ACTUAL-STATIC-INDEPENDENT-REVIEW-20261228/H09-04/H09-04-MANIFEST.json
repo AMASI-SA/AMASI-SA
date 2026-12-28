@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "Sanitized independent H09-04 preparation static review only; private input values/raw not published. Manifest excludes itself.",
+  "members": 5,
+  "bytes": 43923,
+  "rows": [
+    {
+      "path": "H09-04-REPORT.json",
+      "bytes": 8786,
+      "sha256": "7337eddc45d3b8490d7d50298911d479683a944d0fe3e75f1982234cdce80221"
+    },
+    {
+      "path": "H09-04-STATIC-DERIVATION.json",
+      "bytes": 16828,
+      "sha256": "0e7026b88389a0313a641f3fb0f620ef554cfb2d6697f52e7b13c47f97f50a09"
+    },
+    {
+      "path": "H09-04-READER-QUALIFICATION.json",
+      "bytes": 1386,
+      "sha256": "c71bfe13738606d2c66492453f4cb68d67b8f2bef631e086db06d9bf4c7dc2fe"
+    },
+    {
+      "path": "audit_h09_04_static-01.py",
+      "bytes": 8372,
+      "sha256": "90d354f93f34763c51d9bddb17ae2bcadd02d96f4d78f0ec00c70771149a3485"
+    },
+    {
+      "path": "audit_h09_04_static.py",
+      "bytes": 8551,
+      "sha256": "00a5081c22725549a4da6fba192c4b22711a3c41fcf2af2b6df72c269112f373"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T19:43:36.704913+00:00",
+  "verdict": "QUALIFIED_STATIC_READINESS_H09_04_PREPARATION_ONLY_NOT_START_AUTHORITY",
+  "material_findings": [],
+  "scope": "Independent actual frozen observer successor byte/delta/custody/control review; no source/helper/SDK import or runtime/native acceptance.",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "separate_from_current_A23_B8cc3_release_and_Root_operator": true,
+  "current_inputs": {
+    "harness": {
+      "file": "NATIVE-HARNESS-09-04.py",
+      "bytes": 98095,
+      "sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2"
+    },
+    "plan": {
+      "file": "NATIVE-PLAN-09-01.json",
+      "bytes": 23382,
+      "sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792"
+    },
+    "input_manifest13": {
+      "pins": 79,
+      "sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3"
+    },
+    "readiness_sha256": "5dfb37b6812255092732cc142e7df1ca57473737d26f06211c916a69bf3c33e4",
+    "custody_REPORT_sha256": "f3824d06ad618155ff3846a6976483f1eb3dbb200f132daf4c69ed001156cf95",
+    "private_RAW": {
+      "bytes": 224877,
+      "members": 82,
+      "rows": 81,
+      "sha256": "9712a27570bca5fab4ac5c336fdc6d421efa073bb7f02846d394b8a4cbe5581a",
+      "all_bytes_hashes_CRC_verified": true,
+      "private_D_only_not_published_by_peer": true
+    }
+  },
+  "mechanical_preservation": {
+    "changed_methods": [
+      "__init__",
+      "assert_coordination",
+      "audit_result",
+      "listener_event",
+      "record_wire",
+      "verify_wire"
+    ],
+    "added_method": "correlation_state",
+    "other38_exact_byte_and_AST": true,
+    "whole_module_reverse_only_declared_methods_restores03_bytes_and_AST": true,
+    "all79_pins_verified_and_all43_old_byte_pins_retained": true,
+    "original_manifest12_sha738492_and_03_bytes_preserved": true,
+    "Source_SDK_queries_returns_sessions_roles_source15s_bootstrap20s_and_caps_unchanged": true,
+    "new_private_identity_paths": [
+      "/fixture_database",
+      "/fixture_uuid",
+      "/modes/0/dbpath",
+      "/modes/0/replset",
+      "/modes/1/dbpath",
+      "/replica_set",
+      "/service_args_replica_extra/1",
+      "/service_root"
+    ],
+    "fresh_service_root_and_both_dbpaths_absent_at_review": true,
+    "common_evidence_parent_exists_unchanged_is_not_new_service_namespace": true,
+    "other_plan_fields_exact_except_state_and_preparation_metadata": true,
+    "case_order20replica1standalone_and22planned_sourcecalls_unchanged": true
+  },
+  "observer_control_review": {
+    "pending_only_map": "Only accepted outstanding starts occupy pending_events; every start and terminal remains in independent deep-copy journal/history snapshots. Sequential reuse is admitted only after the previous accepted terminal removes the pending entry.",
+    "terminal_correlation": "Both succeeded and failed events bind to the outstanding startSequence. Name/phase mismatch, overlapping key, orphan, duplicate terminal or explicitly stale supplied startSequence fails; ambiguous keys remain poisoned for acceptance.",
+    "reentry": "Atomic pending removal and immutable-by-convention history occur under the short lock before reply capture or active callback reentry. Callback/future waits remain outside that lock.",
+    "no_old_completion_borrowing": "Listener passes the locally correlated start object. Commit proof uses completed_starts at that exact startSequence; writer proof requires its exact startSequence and later ordered success. Old same-key historical completions cannot satisfy those lookups.",
+    "final_gate": "audit_result records incomplete pending/ambiguous/invalid correlation as observer failure; unchanged run fatal logic prevents mode PASS. The original journal is retained rather than suppressing the old error.",
+    "bounds": "This is observer accounting only. It does not add a source call, client, session, query retry, normalized return, flag, source patch or longer budget."
+  },
+  "actual_preparation_evidence_read_not_rerun": {
+    "current04_pure_groups_PASS": 12,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0,
+    "group_names": [
+      "sequential_same_command_phase_reuse",
+      "sequential_different_command_phase_reuse",
+      "overlapping_duplicate_failclosed_and_retained",
+      "orphan_and_duplicate_terminal_failclosed",
+      "stale_explicit_start_sequence_cannot_complete_new_start",
+      "terminal_name_phase_mismatch_failclosed",
+      "history_snapshots_are_not_mutable_aliases",
+      "pop_before_callback_reentry_and_no_lock_wait",
+      "old_commit_completion_cannot_be_borrowed",
+      "writer_assertion_uses_exact_start_sequence",
+      "pending_final_integrity_fails_closed",
+      "actual01_journal_data_only_replay"
+    ],
+    "SDK_Source_modules_clients_services_Source_calls": 0,
+    "meaningful_controls": "Sequential reuse for same/different command or phase; true overlap and retained invalid history; orphan/duplicate terminal; explicit stale startSequence; terminal name/phase mismatch; input/returned-row alias mutation; callback reentry without lock wait; old commit/writer completion rejection; pending final failure; original journal data replay.",
+    "independent_data_only_replay_crosscheck": {
+      "events": 168,
+      "links": 84,
+      "sequential_reuses": 7,
+      "keys": 77,
+      "pending": 0,
+      "payload_values_unchanged_except_observer_clock_sequence_thread_metadata": true,
+      "actual01_N01FAIL0PASS20NOTRUN_unchanged": true
+    },
+    "original168_payloads_preserved_except_observer_sequence_clock_thread_metadata": true,
+    "historical02_twelve_and03_ten_not_rerun_or_relabelled_current04": true,
+    "pure_or_data_replay_is_not_SDK_native_MQL_session_source_or_timing_acceptance": true
+  },
+  "provenance_and_authority": {
+    "current_runtime_outer04": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+    "outer04_sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+    "historical_actual01_top_level_controller_sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557",
+    "historical_top_level_controller_is_provenance_only_not_current_runtime_input": true,
+    "new_orchestration_controller_not_prepared_or_authorized": true,
+    "all_current04_native_cases": "NOT_RUN",
+    "current04_real_clients_services_Source_calls": 0,
+    "required_next": "New reviewed exact orchestration/controller and fresh explicit Root decision with current pins/IDs and owned path/port/process/source preconditions before any start/client."
+  },
+  "preserved_actual_failure": {
+    "actual01_peer": "ec8b5f0d449790c5ebd80adc0930dcee26bbab07",
+    "actual01_REPORT_sha256": "664a806e8ab529949386ac5730516bc78c6850a71a746bd37770ce33dfd4cdae",
+    "N01": "FAIL",
+    "PASS": 0,
+    "other20": "NOT_RUN",
+    "fatal": "ObserverFailure",
+    "N19_actual_probe_and_Source_call": "NOT_RUN",
+    "not_rerated_by_new_replay_or_static_review": true
+  },
+  "qualifications": [
+    "startSequence is an observer-local lifetime key, not an SDK/server request generation token. A tokenless same-key/same-name/same-phase terminal cannot carry an independently authenticated old generation; no universal stale-wire or SDK-normality guarantee is claimed.",
+    "History is protected from shared-reference mutation by deep copies and append-only code convention; it is not write-once storage.",
+    "Pure reentry controls demonstrate lock/bookkeeping behavior with test doubles, not native Motor scheduling progress. Existing2sACK/maxPool4/settlement constraints still require actual authorized proof, without hard cancellation or retries.",
+    "N19 actual MQL matching/source outcome, tenant/generation/release/deadline/cap cases and the full21 remain unexecuted on04. Any real source RED must remain RED before a separately reviewed fix.",
+    "The first author prep resolver failure is before plan write and is not native/Source RED; exact raw stderr was not separately retained. The reviewer count/annotation assumption correction is also a data-reader issue, not a subject outcome.",
+    "No current release, production, Cloud, business inventory quantity, coverage/valuation, financial authority or owner activation follows from this future R1 preparation review."
+  ],
+  "reviewer_actions": {
+    "target_helper_or_SDK_Source_imports": 0,
+    "subject_tests_native_clients_services_DB_network_Code_lease_or_production": 0,
+    "Source_or_Rootdocs_edits": 0,
+    "work": "Read existing AST/JSON/hash/XML/ZIP; independently compare old journal and author replay as data only; own private and sanitized docs."
+  },
+  "reader_qualification": "H09-04-READER-QUALIFICATION.json",
+  "start_or_retry_permission": false
+}

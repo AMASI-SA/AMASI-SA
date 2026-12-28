@@ -1,0 +1,503 @@
+{
+  "scope": "Static stdlib AST/JSON/hash/ZIP/XML plus old journal-to-replay data comparison only; no subject/helper/SDK import or run",
+  "harness04_sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2",
+  "harness03_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+  "changed_methods": [
+    "__init__",
+    "assert_coordination",
+    "audit_result",
+    "listener_event",
+    "record_wire",
+    "verify_wire"
+  ],
+  "added_methods": [
+    "correlation_state"
+  ],
+  "other38methods_byte_AST_exact": [
+    "arm_coordination",
+    "array_identity_probe",
+    "assert_canonical_reply",
+    "audit",
+    "capture_case_reply",
+    "close_fixture",
+    "close_role",
+    "construct_role",
+    "constructor_entry",
+    "coordinate_success",
+    "delegate_role",
+    "error_oracle",
+    "event_key",
+    "expected_mutation_snapshot",
+    "fixture_transition",
+    "install_driver_guards",
+    "invoke",
+    "invoke_once",
+    "join_owned_coordination",
+    "load_sdk_contract",
+    "mutation",
+    "observer_failure",
+    "original_error_record",
+    "patch",
+    "record_transition",
+    "refuse",
+    "restore",
+    "run",
+    "run_case",
+    "sdk_cached_capability",
+    "seed",
+    "settle_all_coordination",
+    "settle_coordination",
+    "setup",
+    "snapshot",
+    "source_assert",
+    "success_oracle",
+    "verify_server"
+  ],
+  "full_inverse03_module_bytes_AST_exact": true,
+  "current79pins_verified": [
+    {
+      "path": "AUTHORIZED-H09-FULL21-ATTEMPT-01/replica-outer-capture/native/WIRE-COMMANDS-PRIVATE.json",
+      "bytes": 134987,
+      "sha256": "8f371799123a111aabf08c73a9dbb4f11484512832413555d3514d9e4d5b3f44"
+    },
+    {
+      "path": "EXECUTE-ROOT-H09-FULL21-ATTEMPT-02.py",
+      "bytes": 13471,
+      "sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557"
+    },
+    {
+      "path": "EXECUTE-ROOT-H09-FULL21-ATTEMPT02-FREEZE.json",
+      "bytes": 551,
+      "sha256": "09c29de7acce29a4a7aa9a69cec4a0797e7941510d85fc1c57f1d5a4217d687d"
+    },
+    {
+      "path": "H08-TO-H09-CANDIDATE01.patch",
+      "bytes": 58802,
+      "sha256": "f10f1f98cf20904c6fce23bf8a9b4954952143dff3f78218b8d0e268f2d1c322"
+    },
+    {
+      "path": "H09-02-TO-03-STAGE-ALLOWLIST.patch",
+      "bytes": 868,
+      "sha256": "f7a99ac31fb333bdce7e11c475d6ce710a8c63766a9fb2f4bf00c47d8d966e11"
+    },
+    {
+      "path": "H09-03-READINESS-REPORT-01.json",
+      "bytes": 3125,
+      "sha256": "3fc5c7d3023a4c9bc1ba73e500e7e4088728da80b7454d024bb9bd7b46d23512"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS-01/RESULT.json",
+      "bytes": 5679,
+      "sha256": "bb4f0b9f54a09bf87edec77c2e05e519bd784d35d99c4552ae33edb0ce9902f8"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS-01/START.json",
+      "bytes": 314,
+      "sha256": "a38500c7dec033cee27c48536dec5b40aad3351cc9a48e638871be57ec01f01e"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS-01/junit.xml",
+      "bytes": 1269,
+      "sha256": "f24f8ff0afe0cc1dcb1d69738dab983d509f60ade89b490b2981cb9cf554fbc8"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/INPUT-FREEZE.json",
+      "bytes": 360,
+      "sha256": "6d17faec5d65bc7d5669e77b6f2ceadc9564d4ca2a8b2005a38c0c6890b539f0"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/RESULT.json",
+      "bytes": 326,
+      "sha256": "ed1629e828fcadad3ce4c396de0d1471dd79032369596698dbaaefdf6b9f7819"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "H09-03-STAGE-GUARDS01-CAPTURE/stdout.bin",
+      "bytes": 230,
+      "sha256": "c594a0f28c6cb0bcbcbd059ab1d8ecaba0d613c7378416a27c5ec3f063f12687"
+    },
+    {
+      "path": "H09-03-TO-04-OBSERVER-CORRELATION.patch",
+      "bytes": 18395,
+      "sha256": "273bda6e13cdfd10bc102f441d9941704701daa2b61ed0a78a38e37b5c37603f"
+    },
+    {
+      "path": "H09-04-CONTROLLER-PROVENANCE-01.json",
+      "bytes": 1043,
+      "sha256": "d049a496ca024d4401215cdd79f8cd2c6e6a7985cddde2d1f7e5756b491693e4"
+    },
+    {
+      "path": "H09-04-CORRELATION-PURE-01/ACTUAL01-REPLAY-PRIVATE.json",
+      "bytes": 156163,
+      "sha256": "bbd3514e13cfb86760f73fd3593109b34e2b32adac433d0542433ab8a8142415"
+    },
+    {
+      "path": "H09-04-CORRELATION-PURE-01/RESULT.json",
+      "bytes": 2677,
+      "sha256": "2737e08c7725ce98cf348963ea247327f171b551efed5b220ee3a89b84705397"
+    },
+    {
+      "path": "H09-04-CORRELATION-PURE-01/START.json",
+      "bytes": 271,
+      "sha256": "186f4139dc2ebd7d785d36939923e037f30523d6ef9b4b2a12f0c88ecbe03794"
+    },
+    {
+      "path": "H09-04-CORRELATION-PURE-01/junit.xml",
+      "bytes": 1656,
+      "sha256": "010d7c01554a0687c2d2f0355e3b8be0a0fc42263a631b1ed49c596de3c8af19"
+    },
+    {
+      "path": "H09-04-CORRELATION01-CAPTURE/INPUT-FREEZE.json",
+      "bytes": 358,
+      "sha256": "d731b794fdb63456aada5f515b244e7e311adbd5920cc6d9437fad15b652e39d"
+    },
+    {
+      "path": "H09-04-CORRELATION01-CAPTURE/RESULT.json",
+      "bytes": 326,
+      "sha256": "07f0c9a2b3aa557cddec4ed1b36f6d740e8953d4221d79d19cc1e14669a650e1"
+    },
+    {
+      "path": "H09-04-CORRELATION01-CAPTURE/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "H09-04-CORRELATION01-CAPTURE/stdout.bin",
+      "bytes": 592,
+      "sha256": "e4ed8485ca515f6076269870a17ffc24f0d5ac33797ebbd77d3fe58cf7a98ee7"
+    },
+    {
+      "path": "H09-04-OBSERVER-DELTA-PROOF-01.json",
+      "bytes": 1883,
+      "sha256": "db81f4f3caa2175c399d8631a53422819cb76bff6cf74b51e06637334cb276cd"
+    },
+    {
+      "path": "H09-04-OBSERVER-PARTS-01.txt",
+      "bytes": 4985,
+      "sha256": "20177a4308b1834046f81a93e2b89f5dfbcd3a3ec8ad0607969a5682a57e70a2"
+    },
+    {
+      "path": "H09-04-OBSERVER-PARTS-02.txt",
+      "bytes": 5127,
+      "sha256": "baeebc99a516c89c296056f00cbfafbffdd7cb6a5fa7bfcbc089df773cd2398e"
+    },
+    {
+      "path": "H09-04-PLAN-PREP01-CLASSIFICATION.json",
+      "bytes": 546,
+      "sha256": "14413bc958aa81630d1d56d6afac784bbcaecccd4012b33a0a0e263c9a536688"
+    },
+    {
+      "path": "H09-04-PLAN-PREP02-CAPTURE/INPUT-FREEZE.json",
+      "bytes": 183,
+      "sha256": "4cef9b23fc240c50ec4ff5211ad8672895f068dda12078ba3750dcea5fc69ffa"
+    },
+    {
+      "path": "H09-04-PLAN-PREP02-CAPTURE/RESULT.json",
+      "bytes": 326,
+      "sha256": "e55ed1d9e7ec3da5e21478c0e376f27cc89d60210cc27a9ead8a41ebe8a4df59"
+    },
+    {
+      "path": "H09-04-PLAN-PREP02-CAPTURE/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "H09-04-PLAN-PREP02-CAPTURE/stdout.bin",
+      "bytes": 639,
+      "sha256": "3d04136c4d493158da7a6b49e05843482232165e517a861ef3db135b65f0f652"
+    },
+    {
+      "path": "H09-ACTUAL01-OBSERVER-FAILURE-CUSTODY/MANIFEST.json",
+      "bytes": 404,
+      "sha256": "bc1d3c51e207a31b8b04782f568250693c568033b9920c8bc433672235f97e1d"
+    },
+    {
+      "path": "H09-ACTUAL01-OBSERVER-FAILURE-CUSTODY/REPORT.json",
+      "bytes": 5102,
+      "sha256": "731e021bcb0ab9361bee636f6b9249396a78f1d69dc3dcaf4a3506d5c69c87e0"
+    },
+    {
+      "path": "H09-ACTUAL01-SANITIZED-OBSERVATIONS.json",
+      "bytes": 15190,
+      "sha256": "c1fcec67c7cec981c989f794e4357c35adf2655408e10dd7605f5705fbcf3797"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-01.json",
+      "bytes": 3538,
+      "sha256": "a01d8a9e5761ff16be73265e8df64b914a6f33ab2d2ea783d4159f84345f0510"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-02.json",
+      "bytes": 1529,
+      "sha256": "5fa5153bed685f4b599d4a09cbe034d9589ae6c7fd36bbda65bb336f629ca319"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-03.json",
+      "bytes": 1093,
+      "sha256": "e174f10215ed76a585841c0ab8eda079b865d8a16060e4460449086a43366fae"
+    },
+    {
+      "path": "H09-CANDIDATE-FREEZE-04.json",
+      "bytes": 1904,
+      "sha256": "d6ad7609db1450ce5cdb96b140e58718fc3ca21609eb6a943fd2b159cfc5a0e6"
+    },
+    {
+      "path": "H09-CANDIDATE01-TO-02-RETURN-CAPTURE.patch",
+      "bytes": 1233,
+      "sha256": "10e57ab1bbd8297e935a69d86880847a5c99db44268a7272400ce232877ea0ed"
+    },
+    {
+      "path": "H09-FULL21-PLAN-01/PLAN.json",
+      "bytes": 38987,
+      "sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7"
+    },
+    {
+      "path": "H09-PURE-HELPERS-03/RESULT.json",
+      "bytes": 2034,
+      "sha256": "a1e51cf4f9a9208340b6ee1fcdd509bd6603068e20ccef6c9f66bb1607084c7c"
+    },
+    {
+      "path": "H09-PURE-HELPERS-03/START.json",
+      "bytes": 388,
+      "sha256": "9d948aadf45f93e55174b9535d508d9a6fc52ecf6dd992adddda323d15fa7505"
+    },
+    {
+      "path": "H09-PURE-HELPERS-03/junit.xml",
+      "bytes": 1384,
+      "sha256": "21b8f90682cc3d658777183e60878b89efe4ec7e779c442c3e35d05f6de9e869"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/INPUT-FREEZE.json",
+      "bytes": 314,
+      "sha256": "fd96ef2cfadf7d6845649e4a3cdd98778cb31321bb6885fc90eb60a8a5bd2f62"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/RESULT.json",
+      "bytes": 326,
+      "sha256": "a394ebdd785c89b3c2d334d64290ecc4e4494060e01bcd8e26ce5e778f9892bb"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "H09-PURE-HELPERS03-CAPTURE/stdout.bin",
+      "bytes": 130,
+      "sha256": "906af4bf032dae64281904d8bc9c1de5757e8cc5bf1f803e7a0c0a679207ca19"
+    },
+    {
+      "path": "H09-ROOT-AUTHORITY-CLARIFICATION-01.json",
+      "bytes": 877,
+      "sha256": "d11e7406d80e8684fa04af1f4f1cc6b0aa3e3b7535511345890a96de31487faf"
+    },
+    {
+      "path": "H09-SDK-PUBLIC-API-STATIC-01.json",
+      "bytes": 2515,
+      "sha256": "73d3bbf9ceb1e396a42a0f8c2e4c22465eadac09f45844d637c6c952d90f9760"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "NATIVE-HARNESS-09-03.py",
+      "bytes": 93173,
+      "sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9"
+    },
+    {
+      "path": "NATIVE-HARNESS-09-04.py",
+      "bytes": 98095,
+      "sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2"
+    },
+    {
+      "path": "NATIVE-PLAN-08-03.json",
+      "bytes": 21857,
+      "sha256": "882f285a9ec87d3b1daa8c84fb0ef1825113725908b584a5ab7d5f6e78220e3d"
+    },
+    {
+      "path": "NATIVE-PLAN-09-01.json",
+      "bytes": 23382,
+      "sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792"
+    },
+    {
+      "path": "OUTER03-TO-04-METADATA-DELTA.patch",
+      "bytes": 4589,
+      "sha256": "cc807598068fb5a5e97d1be8050578ab9cfcb842d9502e5b43da258fc43c3763"
+    },
+    {
+      "path": "OUTER04-METADATA-DELTA-PROOF-01.json",
+      "bytes": 753,
+      "sha256": "1635dee7f734e66d85e58c175b4bd97ae172327939be978ccdb581d89cddec51"
+    },
+    {
+      "path": "PLAN07-TO-08-DELTA-PROOF-01.json",
+      "bytes": 1550,
+      "sha256": "1eb6ff2556bb78a0cf94f320daba8af4fe8fb938696e81ec9d7a4cb4ddd190c1"
+    },
+    {
+      "path": "PLAN08-02-TO-03-METADATA-PROOF-01.json",
+      "bytes": 546,
+      "sha256": "1a4e35be16120f518498958f1002b14455e446db3663e39c58cded40a939d783"
+    },
+    {
+      "path": "PLAN08-03-TO-09-01-PROOF-01.json",
+      "bytes": 1365,
+      "sha256": "716c4a6b2b453f3baf3363a58689324d72cd37001958de2c4b7aa2a489d9dd40"
+    },
+    {
+      "path": "PLAN08-TO-08-02-METADATA-PROOF-01.json",
+      "bytes": 1529,
+      "sha256": "c9d4293903efdd79268e44e0ac931fc9c517963ba3d600d783dea4a5cc883789"
+    },
+    {
+      "path": "PREPARE-H09-04-OBSERVER-CODE-01.py",
+      "bytes": 6284,
+      "sha256": "92dbeaf30b7464bb716227bb1a0a2797868f3888e675521b3cc2b3278210cc5e"
+    },
+    {
+      "path": "PREPARE-H09-04-PLAN-PROOF-01.py",
+      "bytes": 9766,
+      "sha256": "c20ade60faaaa10292a6aefd51c54256e079dde9d14552c7c105f4c62751dea2"
+    },
+    {
+      "path": "PREPARE-H09-04-PLAN-PROOF-02.py",
+      "bytes": 9798,
+      "sha256": "a469d6c8db103cc8510d761fb6688cb5291461ff356e1b8635639007962f3095"
+    },
+    {
+      "path": "PRIVATE-H09-INPUT-MANIFEST-12.json",
+      "bytes": 8505,
+      "sha256": "738492c9a98235e631fbf473c9f6e9253c5b68172b6f0ef77d5df9d034df3fe4"
+    },
+    {
+      "path": "ROOT-H09-ACTUAL01-REVIEW-01/REPORT.json",
+      "bytes": 2771,
+      "sha256": "7fc7b3c625c59a1db4a8f4f025cd197f1b4d8c45e0c896fe909e5afec1fb5593"
+    },
+    {
+      "path": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+      "bytes": 5383,
+      "sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8"
+    },
+    {
+      "path": "SDK-PROVENANCE-HELPER-01.py",
+      "bytes": 4368,
+      "sha256": "92f935122c61aef89e243e715bf96b6130cd23a1282d46b5475f2b814285d9e9"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-01.py",
+      "bytes": 3604,
+      "sha256": "b11b15199c794663be01cc8abb6e781ea027d9e4886470c570b7b9a29fce0f45"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/RESULT.json",
+      "bytes": 797,
+      "sha256": "babbddaa9707bc05cff10da5849c0d5e46ee1a3fed406e9dd1d0be816e38d53b"
+    },
+    {
+      "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/SDK-ACTUAL-ORIGINS.json",
+      "bytes": 12345,
+      "sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369"
+    },
+    {
+      "path": "SEAL-H09-04-PREPARATION-01.py",
+      "bytes": 10228,
+      "sha256": "5ed38cc52de294f9116a0680b1d611fdb161f1749dd0a5f28d127eb53e019d4d"
+    },
+    {
+      "path": "SOURCE-H09-03-STATE-01.json",
+      "bytes": 226,
+      "sha256": "937ecc443cbdd3574ed181cbd8a57fb8e8eeb107dc5138726cc315456a30d0f0"
+    },
+    {
+      "path": "SOURCE-H09-04-STATE-01.json",
+      "bytes": 469,
+      "sha256": "45b3ba9daab309ba867e0e91063b30ed221c98a6b775e8798d2c7d0a3c3a6ad8"
+    },
+    {
+      "path": "SOURCE-H09-STATE-01.json",
+      "bytes": 215,
+      "sha256": "5ba23456940520075c2cd225af5594389c2cb85843136e8b002d9aec095a558b"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "VERIFY-H09-03-STAGE-GUARDS-01.py",
+      "bytes": 7850,
+      "sha256": "4da3e953459e0af5ea523d272bff519364d1b672eb554e8388174f4b4b825dcc"
+    },
+    {
+      "path": "VERIFY-H09-04-CORRELATION-01.py",
+      "bytes": 13470,
+      "sha256": "33d3337c8c758d9fe516d13f44264fae9daef3530244941afc3d8dbc55f3b4bc"
+    },
+    {
+      "path": "VERIFY-H09-PURE-HELPERS-03.py",
+      "bytes": 12432,
+      "sha256": "39ded36f86cb32429dcc8fadf05566c188945276381f369467a684a3a49ea477"
+    }
+  ],
+  "old43pins_unchanged": true,
+  "private_RAW": {
+    "bytes": 224877,
+    "sha256": "9712a27570bca5fab4ac5c336fdc6d421efa073bb7f02846d394b8a4cbe5581a",
+    "members": 82,
+    "rows": 81,
+    "all_hashes_CRC": true
+  },
+  "changed_private_identity_paths_only8": [
+    "/fixture_database",
+    "/fixture_uuid",
+    "/modes/0/dbpath",
+    "/modes/0/replset",
+    "/modes/1/dbpath",
+    "/replica_set",
+    "/service_args_replica_extra/1",
+    "/service_root"
+  ],
+  "new_service_and_dbpaths_absent_observed": true,
+  "common_evidence_parent_exists_unchanged_not_new_service_namespace": true,
+  "other_plan_values_except_state_and_preparation_metadata_exact": true,
+  "current_outer04_pinned_not_historical_orchestrator": true,
+  "pure_current12groups": [
+    "sequential_same_command_phase_reuse",
+    "sequential_different_command_phase_reuse",
+    "overlapping_duplicate_failclosed_and_retained",
+    "orphan_and_duplicate_terminal_failclosed",
+    "stale_explicit_start_sequence_cannot_complete_new_start",
+    "terminal_name_phase_mismatch_failclosed",
+    "history_snapshots_are_not_mutable_aliases",
+    "pop_before_callback_reentry_and_no_lock_wait",
+    "old_commit_completion_cannot_be_borrowed",
+    "writer_assertion_uses_exact_start_sequence",
+    "pending_final_integrity_fails_closed",
+    "actual01_journal_data_only_replay"
+  ],
+  "pure12_PASS_no_native_acceptance": true,
+  "data_only_actual_journal_crosscheck": {
+    "events": 168,
+    "links": 84,
+    "sequential_reuses": 7,
+    "keys": 77,
+    "pending": 0,
+    "payload_values_unchanged_except_observer_clock_sequence_thread_metadata": true,
+    "actual01_N01FAIL0PASS20NOTRUN_unchanged": true
+  },
+  "first_prep_failure_recorded_only_tool_stderr_not_exact_raw_claim": true,
+  "first_prep_classification_sha256": "14413bc958aa81630d1d56d6afac784bbcaecccd4012b33a0a0e263c9a536688",
+  "subject_and_network_actions_by_peer": 0
+}

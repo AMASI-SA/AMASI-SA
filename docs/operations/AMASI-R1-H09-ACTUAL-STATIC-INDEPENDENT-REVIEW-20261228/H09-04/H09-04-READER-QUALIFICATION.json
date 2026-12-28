@@ -1,0 +1,16 @@
+{
+  "scope": "Reviewer static data reader only; no target execution",
+  "first_reader_file": "audit_h09_04_static-01.py",
+  "first_reader_sha256": "90d354f93f34763c51d9bddb17ae2bcadd02d96f4d78f0ec00c70771149a3485",
+  "first_exit": 1,
+  "tool_chunk": "bcccad",
+  "assumption": "Dictionary equality for old43 rows included per-row qualification annotations. Eight old12 helper rows retain those annotations in the original manifest12; manifest13 copies only their path/bytes/SHA triplets and keeps explicit historical qualifications at top level.",
+  "correction": "Compare the actual path/bytes/SHA triplets and separately pin original manifest12 byte-for-byte. No evidence/input/source/harness changed.",
+  "old43_byte_triplets_preserved_and_original_manifest12_unchanged": true,
+  "corrected_reader_sha256": "00a5081c22725549a4da6fba192c4b22711a3c41fcf2af2b6df72c269112f373",
+  "corrected_exit": 0,
+  "corrected_tool_chunk": "fb726f",
+  "original_tool_stderr_not_independently_saved_raw_claim": true,
+  "author_first_preplan_failure": "Separate original prep resolver exit1 before plan write; original stderr exists as tool output only, not an exact raw stderr file. Script01 and classification remain frozen; resolver02 only joins NP-relative input paths under NP.",
+  "author_first_preplan_classification_sha256": "14413bc958aa81630d1d56d6afac784bbcaecccd4012b33a0a0e263c9a536688"
+}
