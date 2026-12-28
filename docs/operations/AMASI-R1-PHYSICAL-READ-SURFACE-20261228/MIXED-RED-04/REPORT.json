@@ -1,0 +1,41 @@
+{
+  "state": "CONFIRMED_MIXED_REPRO_ON_LITERAL_CLEAN_B394_WITH_EXTERNAL_TEST_INPUT",
+  "HEAD": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "tree": "99676e731ad0b7d17d2a5fbd6eaa4c89d8f73851",
+  "passed": 4,
+  "failed": 2,
+  "errors": 0,
+  "skips": 0,
+  "pytest_seconds": 4.11,
+  "stdout_sha256": "fc609a1219ba78e7235e94a06ee7392b6674dd2d5ca46d55187d28867097b837",
+  "stderr_bytes": 0,
+  "xml_sha256": "b19dfc542d62a922120e76b1317e47cc55c19aba1e8cddc4bdf0560a135ffb5d",
+  "audit_sha256": "1622ec26405513c8447da795f63d1ae180df06dc19297d498f49c6fb1ee0a4ba",
+  "external_test_sha256": "4ef9a62ba5b776aed9028f70372a9d3cde74db9d903ccebabf2a273533ba16b9",
+  "source_paths_rehashed": 222,
+  "refusals": 0,
+  "client_attempts": 0,
+  "actualclassguards": true,
+  "qualification": "Pure original request-reader/FakeDB; original source fixture imported from b394; new external test bytes separately bound. Auth/release are synthetic seams. No native Mongo/MQL/snapshot/HTTP/ChatGPT/CI acceptance; no production impact proved.",
+  "verdict": "CONFIRMED_MIXED_RED_ONLY_UNFIXED_B394",
+  "findings": [
+    "Ambiguous selected-product identity is silently skipped beside a valid item",
+    "Conflicting selected-variant identity is silently skipped beside a valid item"
+  ],
+  "unrelated_controls": [
+    "other-product",
+    "other-variant",
+    "product-conflict-on-other-variant",
+    "variant-conflict-on-other-product"
+  ],
+  "proposed_diff_sha256": "53f3ddc52bd56ad9dfa116862e0bc849f32d87cb932cf44623aacba04814005e",
+  "source_edits": 0,
+  "native_Mongo_client_or_server_operations": 0,
+  "metadata_wording_correction": "Initial template qualification named ca3; actual HEAD/tree/runner/audit and222 source bindings always b394. Original metadata script/proof retained; no test rerun.",
+  "peer_b394_review": {
+    "commit": "a43afd016ac4a10c90364322c31a5c2116048506",
+    "verdict": "CHANGES_REQUESTED",
+    "report_sha256": "9068c2a5e90bdaa6fe43f051e94e8b168051e9d2a649afd310fbd24f538f4e49",
+    "source": "Peer-reported reference only; no duplicate acquisition in this packet"
+  }
+}

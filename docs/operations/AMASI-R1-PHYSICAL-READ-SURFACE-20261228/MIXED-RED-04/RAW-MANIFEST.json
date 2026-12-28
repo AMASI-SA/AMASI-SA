@@ -1,0 +1,111 @@
+{
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "scope": "MIXED_RED_ONLY_ON_LITERAL_B394_EXTERNAL_INPUT",
+  "files": [
+    {
+      "path": "MIXED-RED-04-PROOF.json",
+      "bytes": 42190,
+      "sha256": "095a99f4520daaddb3066ac8822b898863bbc763864aead19d9f1cc72d127e37"
+    },
+    {
+      "path": "VERIFY-MIXED-RED-04.py",
+      "bytes": 3354,
+      "sha256": "d60a8363d93bb4fc14ee942b6f58541e589ab930411b9ba254ee3c54c2b2d3d2"
+    },
+    {
+      "path": "RUN-MIXED-RED-04.py",
+      "bytes": 2994,
+      "sha256": "cd49c0806e3084055502e4ff32e4ee5bc80b39c07fc011c7722ebba032d70d83"
+    },
+    {
+      "path": "FAKE-REVIEW-BOUNDARIES-HARNESS-02.py",
+      "bytes": 4526,
+      "sha256": "65bba67f334708c335fded36c1a12f4fab37c4383cf98b3ebeaac7d209e854bc"
+    },
+    {
+      "path": "VERIFY-MIXED-RED-04-INITIAL.py",
+      "bytes": 3353,
+      "sha256": "0fdb78b0a3ec891897de0361e0b91ed2571ae5f6fc958c6a186f2b4312d5ac79"
+    },
+    {
+      "path": "MIXED-RED-04-PROOF-INITIAL-QUALIFICATION.json",
+      "bytes": 42189,
+      "sha256": "b9c40c8ecb92a8472b0dfc8df109c20e1083bdf7fbe3a87e2137597405598125"
+    },
+    {
+      "path": "MIXED-RED-04-METADATA-CLASSIFICATION.json",
+      "bytes": 481,
+      "sha256": "03c5b2746c8b08b2b450b1bf5e37817858fe11c20ceee60d155911dcae7a9ea2"
+    },
+    {
+      "path": "PROPOSED-MIXED-05.diff",
+      "bytes": 2564,
+      "sha256": "53f3ddc52bd56ad9dfa116862e0bc849f32d87cb932cf44623aacba04814005e"
+    },
+    {
+      "path": "PROPOSED-MIXED-05-PROOF.json",
+      "bytes": 463,
+      "sha256": "d3ad139082abbab87822d22c65faaf43fe86238eff37c0376628762cdec67b61"
+    },
+    {
+      "path": "inventory_evidence_read-PROPOSED-MIXED-05.py",
+      "bytes": 23634,
+      "sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553"
+    },
+    {
+      "path": "MIXED-RED-04/AUDIT.json",
+      "bytes": 102565,
+      "sha256": "1622ec26405513c8447da795f63d1ae180df06dc19297d498f49c6fb1ee0a4ba"
+    },
+    {
+      "path": "MIXED-RED-04/COLLECTED.json",
+      "bytes": 742,
+      "sha256": "734bea96444b80bd644e28b0281db29e1b8a2e0c43f1fd51444f320f742c5988"
+    },
+    {
+      "path": "MIXED-RED-04/pytest.xml",
+      "bytes": 2902,
+      "sha256": "b19dfc542d62a922120e76b1317e47cc55c19aba1e8cddc4bdf0560a135ffb5d"
+    },
+    {
+      "path": "MIXED-RED-04/RESULT.json",
+      "bytes": 822,
+      "sha256": "98fb817e6a9bd4e5a3467ad1897a879e46cf87f121db971cd97074beb5b04418"
+    },
+    {
+      "path": "MIXED-RED-04/START.json",
+      "bytes": 2280,
+      "sha256": "c085f293846b3da88a529fc4998156414c967e85ad02779e0cab0e0df7956674"
+    },
+    {
+      "path": "MIXED-RED-04/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "MIXED-RED-04/stdout.txt",
+      "bytes": 2457,
+      "sha256": "fc609a1219ba78e7235e94a06ee7392b6674dd2d5ca46d55187d28867097b837"
+    },
+    {
+      "path": "MIXED-RED-04/test_r1_mixed_candidates.py",
+      "bytes": 2733,
+      "sha256": "4ef9a62ba5b776aed9028f70372a9d3cde74db9d903ccebabf2a273533ba16b9"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/inventory_evidence_read.py",
+      "bytes": 22906,
+      "sha256": "e7f61b72beed8f81c1dd8319e7e4b62c544ea515e34ca0a14550b252bc97a1c1"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/test_mezan_mcp_inventory_snapshot.py",
+      "bytes": 28736,
+      "sha256": "53168ab1dac6f1020ad290ffaf96395106e8edae6f827464de0f4e325908454a"
+    },
+    {
+      "path": "SOURCE-FREEZE-03/SOURCE-FROZEN.json",
+      "bytes": 1045,
+      "sha256": "d39869b18999b7cc9b752166b2055d0b6e48a1240e1378f6f36aa4c2960666c6"
+    }
+  ]
+}

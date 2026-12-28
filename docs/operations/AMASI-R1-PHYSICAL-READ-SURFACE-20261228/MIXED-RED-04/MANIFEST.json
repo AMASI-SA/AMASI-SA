@@ -1,0 +1,22 @@
+{
+  "scope": "QUALIFIED_MIXED_RED_ONLY",
+  "files": [
+    {
+      "path": "R1-MIXED-RED-04.zip",
+      "bytes": 86887,
+      "sha256": "9eb933fc82665617c9f4883e10ea8b358573d8483b718682263178bee1e3e946"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 3618,
+      "sha256": "fec48de4db0da91a617fad555dadd998fa6634390f70bb35584dd63d1e74ee5e"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 2076,
+      "sha256": "8e4e3e1d9dec2a518c118a5dbe9673c6ccf9a5d43283f4d263d635cbb8ae5059"
+    }
+  ],
+  "raw_members": 22,
+  "raw_hash_rows": 21
+}
