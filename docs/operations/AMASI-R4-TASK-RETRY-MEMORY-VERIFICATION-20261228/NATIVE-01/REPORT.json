@@ -1,0 +1,141 @@
+{
+  "verdict": "QUALIFIED_PASS_BOUNDED_NATIVE_TASK_RECOVERY_AND_TRANSACTION_BOUNDARIES",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "prior_static_audit": "60a5a37d341f69a9f6241495d1dd4b4abc2c5f23",
+  "prior_audit_files_equal_D465": true,
+  "plan_checkpoint": "aa702c16721d8ec3dec005f2d6e87aa548a0444f",
+  "counts": {
+    "cases": 10,
+    "failed": 0,
+    "errors": 0,
+    "skips": 0,
+    "passed": 10
+  },
+  "exit_code": 0,
+  "wall_seconds": 9.836995800025761,
+  "case_ids": [
+    "source.backend.tests.test_mezan_ai_team_runtime::test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_owner_and_other_jobs_are_isolated",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_unknown_commit_exhaustion_never_replays_work_or_claims_failure",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_native_read_timeout_respects_last_attempt_bound",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_native_read_timeout_cannot_mutate_a_lost_lease",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
+    "source.backend.tests.test_mezan_ai_team_runtime::test_emergency_stop_fences_enqueues_claims_and_running_commits",
+    "probes.test_completion_atomicity_external::test_cancel_after_real_memory_upsert_rolls_back_then_reclaims_once"
+  ],
+  "evidence": [
+    {
+      "contract": "Persisted identity/reconnect/dedup",
+      "tests": [
+        "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
+        "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup"
+      ],
+      "result": "Native UUID tasks keep their owner-bound lookup key across new Mongo clients; replay is one task/observation, sanitized text and unknown profit stay protected."
+    },
+    {
+      "contract": "Old claim fence/reclaim",
+      "tests": [
+        "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
+        "test_native_read_timeout_cannot_mutate_a_lost_lease",
+        "external cancellation probe"
+      ],
+      "result": "Fresh native token/attempt after explicit fixture lease expiry; old completion cannot write, checkpoint skips handler and completes once."
+    },
+    {
+      "contract": "Atomic completion plus memory",
+      "tests": [
+        "external cancellation probe"
+      ],
+      "result": "Actual task completed update and actual MEMORY upsert were both observed within the same native transaction, then the asyncio processing task was cancelled before commit. Both rolled back, earlier checkpoint persisted; new client/reclaim produced one result-equal note with no handler invocation."
+    },
+    {
+      "contract": "Unknown commit acknowledgement",
+      "tests": [
+        "test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
+        "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure"
+      ],
+      "result": "Original transaction-wrapper tests use actual Mongo commits plus injected acknowledgement errors; callback runs once, same-session commit retry/exhaustion remain bounded. Not actual network loss or a complete-specific lost-ACK test."
+    },
+    {
+      "contract": "Owner and stop/clear separation",
+      "tests": [
+        "test_owner_and_other_jobs_are_isolated",
+        "test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
+        "test_emergency_stop_fences_enqueues_claims_and_running_commits"
+      ],
+      "result": "Cross-owner task read/claim is excluded. Stop rejects new work and old completion; clear permits a new explicit enqueue but does not resurrect the failed retry task."
+    },
+    {
+      "contract": "Bounded retry",
+      "tests": [
+        "test_native_read_timeout_respects_last_attempt_bound"
+      ],
+      "result": "Native deadline failures exhaust the unchanged three attempts and produce no observation; original fixture advances only its own due timestamp, without waiting real minute-scale backoff."
+    }
+  ],
+  "atomicity_observation": {
+    "real_memory_upsert_reached": 1,
+    "both_writes_visible_inside_transaction": true,
+    "handler_calls": 0,
+    "rollback_preserved_checkpoint_without_result_or_memory": true,
+    "reconnected_client_reclaimed_with_new_token": true,
+    "old_claim_completion_rejected": true,
+    "final_attempts": 2,
+    "one_task_one_memory_same_result": true,
+    "unknown_net_profit_preserved": true,
+    "execution_authority": false,
+    "process_kill_or_live_continuation_proven": false
+  },
+  "environment": {
+    "OS": "Windows",
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "Mongo": {
+      "port": 27509,
+      "replicaSet": "nativeChargeRecovery",
+      "writable_primary": true,
+      "version": "8.0.12",
+      "existing_service_reconfigured": false,
+      "source": "owned replica metadata only"
+    },
+    "source_origin": "D:\\CodexTaskEvidence\\AMASI\\R4_TASK_RETRY_MEMORY_VERIFICATION_20261228\\shared_memory\\source\\backend\\mezan_ai_team_runtime.py",
+    "original_test_fixtures": true,
+    "worker_enabled_in_test_child": false
+  },
+  "isolation": {
+    "owned_port_only": 27509,
+    "UUID_databases": 10,
+    "all_successfully_dropped": true,
+    "no_remaining_own_collections": true,
+    "unexpected_database_names": [],
+    "external_or_other_port_connect_attempts": 0,
+    "dotenv_attempts": 0,
+    "R3_port27631_connected_or_reconfigured": false,
+    "existing_service_reconfigured_or_stopped": false
+  },
+  "source_unchanged_after_execution": {
+    "exported_files_checked": 1743,
+    "all_hashes_equal": true,
+    "product_or_original_tests_modified": false
+  },
+  "limits": [
+    "No process was killed or restarted; Motor client reconnect and an actual asyncio Task.cancel boundary were tested.",
+    "No physical crash/power-loss/backup/corruption recovery or live network outage was injected.",
+    "Before a committed checkpoint, a read-only handler can execute again. At-most-one persisted terminal observation is not exactly-once handler execution or indefinite retry.",
+    "The selected native stop/clear cases prove task non-resurrection. Schedule pause/revision behavior remains source-supported from the prior audit rather than a new schedule-specific execution here.",
+    "Application insert-only note behavior is not database-role immutability or external-write protection.",
+    "No current production owner/release/worker configuration, live scheduled continuation or continuously running ChatGPT conversation was read or proved.",
+    "This is Windows native Mongo verification, not Linux CI, deployment or financial/advertising authority."
+  ],
+  "finding": "No concrete product defect was observed within these ten bounded cases; no RED for a product fix and no product patch are proposed.",
+  "next_safe_action": "Retain the existing queue/claim/transaction design. Any broader live/runtime/OS-crash acceptance needs its own explicit task; this packet grants none.",
+  "raw_archive": {
+    "path": "R4-NATIVE-BOUNDED-01.zip",
+    "bytes": 191970,
+    "sha256": "f7d57b28bdad87c2d53c859fd114954cf2746a6ba2550bc8bf44dbfa4c142d15",
+    "members": 25,
+    "hash_rows": 24,
+    "all_CRC_and_hashes_verified": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 7706,
+      "sha256": "aaf6dc77c4c11e74d1efebeb3439023a3450b43813f81d3cbb1f336223835a02"
+    },
+    {
+      "path": "R4-NATIVE-BOUNDED-01.zip",
+      "bytes": 191970,
+      "sha256": "f7d57b28bdad87c2d53c859fd114954cf2746a6ba2550bc8bf44dbfa4c142d15"
+    }
+  ],
+  "count": 2,
+  "bytes": 199676
+}
