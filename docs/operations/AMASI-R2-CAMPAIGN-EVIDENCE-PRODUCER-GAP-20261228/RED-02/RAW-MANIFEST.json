@@ -1,0 +1,250 @@
+{
+  "scope": "Pure original source synthetic RED; no applied product fix",
+  "files": [
+    {
+      "path": "REPORT-RED.json",
+      "bytes": 5414,
+      "sha256": "2ff079651f345d1da274796b854f9a27cbf77913c51cd3537fc9423d31ad12d9"
+    },
+    {
+      "path": "RED-CUSTODY-PROOF.json",
+      "bytes": 2027,
+      "sha256": "0c474cccfb61669395518c4eee25ecea3e26f67d9347e29b41460bf3c09e790c"
+    },
+    {
+      "path": "TRUST-CONTRACT-02.json",
+      "bytes": 2875,
+      "sha256": "45a630229a1ddbd7219a5bdeb4dfcf78d5dc30d4e3f87d9b4d1a49485ae3fbe3"
+    },
+    {
+      "path": "STATUS-RED.json",
+      "bytes": 531,
+      "sha256": "8909535b7d763b7eca9e33057a7d2d652f6b500dd32ba53b110219e3605660a9"
+    },
+    {
+      "path": "VERIFY-RED-CUSTODY.py",
+      "bytes": 3507,
+      "sha256": "17d7b45481114906daa1eb52c8a724425ac17fdeb8aa9be320d1d7358480ed2d"
+    },
+    {
+      "path": "RUN-RED-01.py",
+      "bytes": 2427,
+      "sha256": "f3129726393013f2d95afffdfd659c1433d4cd14dabaf69303f4e346306da6b1"
+    },
+    {
+      "path": "RUN-RED-02.py",
+      "bytes": 2427,
+      "sha256": "cecc5ea18623ca1a55f2fa72420fe87ff5d1ef030221592a44b5a49fc66f4499"
+    },
+    {
+      "path": "RUN-RED-03-PROVIDER.py",
+      "bytes": 2508,
+      "sha256": "e036a1237e2385defd533f4e8b828d266800b7b304355886f00b792d91b48179"
+    },
+    {
+      "path": "RED-01-CLASSIFICATION.json",
+      "bytes": 751,
+      "sha256": "7a4e7e3c059c64c9cc296ba971b00a0285d2b7583c57c7f15be08f299273c5e5"
+    },
+    {
+      "path": "PROPOSED-FIX-01.patch",
+      "bytes": 5548,
+      "sha256": "74fa9c9645454b4daf369886c1a32c98057e4e956a9342075c2b01235de0597e"
+    },
+    {
+      "path": "PROPOSED-FIX-02.patch",
+      "bytes": 6276,
+      "sha256": "a65859fa9b10be94728b960e65a0c2ec2c4b39c0b2c7e18ffdc4169a7316c996"
+    },
+    {
+      "path": "SOURCE-INPUTS.json",
+      "bytes": 8038,
+      "sha256": "c1d0869aea8602964cce10e66425159f363f73c6b176a66d913f8751d414c0ef"
+    },
+    {
+      "path": "SOURCE-INPUTS-EXTRA.json",
+      "bytes": 1619,
+      "sha256": "b8d661c1ba9562fccc6eab7584e86917c70657e351ccd1ccc21494dc8575d19b"
+    },
+    {
+      "path": "SOURCE-INPUTS-REUSE.json",
+      "bytes": 1691,
+      "sha256": "270a1b4903935fb2d15a25fef678c8323689c0819fb1201633fbfed5778992bb"
+    },
+    {
+      "path": "SOURCE-INPUTS-FAKES.json",
+      "bytes": 1285,
+      "sha256": "3ef822c47daa708e16113a9247c191b79642af3893c5f9197eecf1aea87f6853"
+    },
+    {
+      "path": "SOURCE-MAP.json",
+      "bytes": 2534,
+      "sha256": "8590cf073c596eec96e4d14e9b8f1f4b7b628e913ff4cbc2dcb33f6a4e568a9f"
+    },
+    {
+      "path": "TRUST-CONTRACT.json",
+      "bytes": 2212,
+      "sha256": "58665752b0ebad87c10b19f307fce8eeab052f942dc74d5368d3055f8ee51815"
+    },
+    {
+      "path": "SAVED-INPUT-SHAPES.json",
+      "bytes": 2076,
+      "sha256": "d43929fdd7963c55e02cef8f98f9a8a84dcd3971b971fd2b5f68e31df87603c3"
+    },
+    {
+      "path": "RED-01/conftest.py",
+      "bytes": 1402,
+      "sha256": "43198ff420d94ac507606efd8696ec137e08da3115d0fb77cd1a0b4712e6c0b1"
+    },
+    {
+      "path": "RED-01/pytest.xml",
+      "bytes": 38,
+      "sha256": "86e0a4d4f900f574d917587d8767680fdedc64da8e542a31f08b5a06c3fe389b"
+    },
+    {
+      "path": "RED-01/RESULT.json",
+      "bytes": 547,
+      "sha256": "5e112a5acae5f66eed70a77ba1a817a98ba7115a5348b7eda55b25546e04ee6a"
+    },
+    {
+      "path": "RED-01/START.json",
+      "bytes": 13473,
+      "sha256": "1b56200fa23345855637fc0c1c34d71fe083c90f55f46f6aa62550220ee40354"
+    },
+    {
+      "path": "RED-01/stderr.txt",
+      "bytes": 5710,
+      "sha256": "4ca93c1f1f9f6838cc8e889c938a564d1dc4c3ee70fd012b20c730f49121d5da"
+    },
+    {
+      "path": "RED-01/stdout.txt",
+      "bytes": 79,
+      "sha256": "16a7980f6970ccaab41708ab480c9ff410719d801260eb21f33b2b3335dfa19a"
+    },
+    {
+      "path": "RED-01/test_attribution_provenance_boundary.py",
+      "bytes": 7435,
+      "sha256": "c0f1a057bd334ef8aafee38a5848be16e2fc874110091b94cec279cd972bbea8"
+    },
+    {
+      "path": "RED-02/AUDIT.json",
+      "bytes": 1877,
+      "sha256": "4c60d7ac91b7951fbad363b02003cb4fd65d4ab8123ea2c556685f384571e4a7"
+    },
+    {
+      "path": "RED-02/conftest.py",
+      "bytes": 1541,
+      "sha256": "430d282b85f285284dbc7f0971d3c2247f28d4fa178c3affed297a71c92a05b4"
+    },
+    {
+      "path": "RED-02/pytest.xml",
+      "bytes": 3630,
+      "sha256": "c43f1cd9518f4d2de9a09a3b9ca6357fcf2ba8645cf8cdefa22a1a6402470a9d"
+    },
+    {
+      "path": "RED-02/RESULT.json",
+      "bytes": 679,
+      "sha256": "1dad7b3ebf6e55afbe772c6d35b31a3aa8b1f41a4eaa86e16b06394f4f6ab4a5"
+    },
+    {
+      "path": "RED-02/START.json",
+      "bytes": 13473,
+      "sha256": "6542ffc50294fbb8d34eb3a7081c7c16c03a6b9e8372207027b3487ffe7b350b"
+    },
+    {
+      "path": "RED-02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-02/stdout.txt",
+      "bytes": 5177,
+      "sha256": "0b7b2021034044036314f689cb3a0f28fa9116253e09b55e581b5f568e01ba6e"
+    },
+    {
+      "path": "RED-02/test_attribution_provenance_boundary.py",
+      "bytes": 7435,
+      "sha256": "c0f1a057bd334ef8aafee38a5848be16e2fc874110091b94cec279cd972bbea8"
+    },
+    {
+      "path": "RED-03-PROVIDER/AUDIT.json",
+      "bytes": 1877,
+      "sha256": "4c60d7ac91b7951fbad363b02003cb4fd65d4ab8123ea2c556685f384571e4a7"
+    },
+    {
+      "path": "RED-03-PROVIDER/conftest.py",
+      "bytes": 1541,
+      "sha256": "430d282b85f285284dbc7f0971d3c2247f28d4fa178c3affed297a71c92a05b4"
+    },
+    {
+      "path": "RED-03-PROVIDER/pytest.xml",
+      "bytes": 1459,
+      "sha256": "196357c82bba3d9c3c69ffc2126bb9bd0e3c0bc880935e3e0c2d1b761423430e"
+    },
+    {
+      "path": "RED-03-PROVIDER/RESULT.json",
+      "bytes": 679,
+      "sha256": "8812aad542b1397ac19374ce46d5620ac83d4df80babe0d01ca7356c3b3fd254"
+    },
+    {
+      "path": "RED-03-PROVIDER/START.json",
+      "bytes": 13582,
+      "sha256": "ee0ed49a976c6818f1439869e6090b0155a7209f9eddc9c838bb65fdab1e2ed0"
+    },
+    {
+      "path": "RED-03-PROVIDER/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-03-PROVIDER/stdout.txt",
+      "bytes": 3725,
+      "sha256": "92bab8487da9b117052ddde798b18121d9e032787dde5ea2992e7c688abff9ea"
+    },
+    {
+      "path": "RED-03-PROVIDER/test_attribution_provenance_boundary.py",
+      "bytes": 8193,
+      "sha256": "088c6b8e5389f456863c72a7a21944ab27c0de49499738faa53e49ea41ffee2e"
+    },
+    {
+      "path": "immutable-source/backend/first_party_attribution/core.py",
+      "bytes": 22909,
+      "sha256": "5bc921084fdc5b5253552e1c613f953e02a9b757637560e6593871f41f74108e"
+    },
+    {
+      "path": "immutable-source/backend/mezan_attribution_ledger_sync.py",
+      "bytes": 5884,
+      "sha256": "3d2f958186b86db240cd1194a098ba55de2c656abbf04e102157ee1791d2d3d9"
+    },
+    {
+      "path": "immutable-source/backend/mezan_attribution_order_ledger.py",
+      "bytes": 14921,
+      "sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11"
+    },
+    {
+      "path": "immutable-source/backend/mezan_attribution_profit_bridge.py",
+      "bytes": 21476,
+      "sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767"
+    },
+    {
+      "path": "immutable-source/backend/salla_marketing_attribution.py",
+      "bytes": 18863,
+      "sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0"
+    },
+    {
+      "path": "immutable-source/backend/integrations_control_center/campaign_product_associations.py",
+      "bytes": 30164,
+      "sha256": "65211efad5b7b7ed4a5d39aa9eca8e9b163796b9ed2f7c855424cdc1ccd84fbb"
+    },
+    {
+      "path": "proposed-02/backend/mezan_attribution_order_ledger.py",
+      "bytes": 15627,
+      "sha256": "7ee5b45244e10b3254757baea1217526cf47f6d60dc8f22a1263c5c8defda7f0"
+    },
+    {
+      "path": "proposed-02/backend/tests/test_mezan_attribution_order_ledger.py",
+      "bytes": 8399,
+      "sha256": "f7924ab9acddc2905fd4f8f4087491237f2138e44916d9ff3f6770379a63b341"
+    }
+  ]
+}

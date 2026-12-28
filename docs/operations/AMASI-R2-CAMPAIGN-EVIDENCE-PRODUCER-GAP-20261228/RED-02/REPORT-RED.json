@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "task": "R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228",
+  "state": "RED_CONFIRMED_LIMITED_FIX_PROPOSED_NOT_APPLIED",
+  "verdict": "CONFIRMED_SYNTHETIC_FIRST_PARTY_TO_CANONICAL_TRUST_UPGRADE_DEFECT",
+  "target_source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "requirements": "TRUST-CONTRACT-02.json",
+  "findings": [
+    {
+      "id": "R2-PRODUCER-01",
+      "severity": "Medium: financial attribution confidence can be overstated",
+      "confidence": "High for the exercised original source path; present merchant impact unobserved",
+      "locations": [
+        "backend/first_party_attribution/core.py:467–562",
+        "backend/mezan_attribution_profit_bridge.py:208–255",
+        "backend/mezan_attribution_order_ledger.py:262–287"
+      ],
+      "mechanism": "Original first-party link uses a journey confidence and writes campaign_id/ad_platform_source to unified_orders. Original backfill passes the resulting document to the canonical builder. Candidate/provider extraction inspects flattened/nested fields before retained raw Salla, while canonical unique-ID matching does not distinguish journey provenance. Thus an unqualified first-party projection can become confirmed/decision_safe, or supersede an independent raw Salla campaign/provider.",
+      "reproduction": "Actual original link_order_attribution -> original refresh_existing_orders_to_ledger -> original sync/upsert/matcher, with original FakeDB and synthetic data only. RED02 fails negative flat provenance, conflicting canonical campaign, and defensive nested metadata. A separate provider case fails when Meta journey precedes raw Snapchat.",
+      "current_protection": "No costs or profit are fabricated by this test; ledger profit remains unknown/null. MCP still requires existing financial, currency, scope and global coverage gates. This is not an end-to-end automatic action bypass claim.",
+      "smallest_fix_direction": "Use a non-mutating marketing-evidence view sourced from retained raw Salla whenever a first-party record is present, then reuse the original provider/candidate/hierarchy matcher. Preserve first-party data and original canonical behavior without the marker. Do not reorder ingestion, raise confidence, write historical corrections, or call a provider."
+    }
+  ],
+  "results": {
+    "RED01": "Observed F.FF.., but JUnit hostname lookup was refused at observer sessionfinish; partial XML38B and original stderr5710B retained. Not accepted as completed RED counts.",
+    "RED02": {
+      "cases": 6,
+      "failures": 3,
+      "passed": 3,
+      "errors": 0,
+      "skips": 0,
+      "exit": 1,
+      "stderr_bytes": 0,
+      "test_sha256": "c0f1a057bd334ef8aafee38a5848be16e2fc874110091b94cec279cd972bbea8",
+      "xml_sha256": "c43f1cd9518f4d2de9a09a3b9ca6357fcf2ba8645cf8cdefa22a1a6402470a9d"
+    },
+    "provider_addendum": {
+      "cases": 1,
+      "failures": 1,
+      "passed": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit": 1,
+      "old_six_deselected": true,
+      "xml_sha256": "196357c82bba3d9c3c69ffc2126bb9bd0e3c0bc880935e3e0c2d1b761423430e"
+    }
+  },
+  "source_provenance": {
+    "context": "Immutable Git exports, not literal Git checkout execution",
+    "source_files_bound_before_and_after": 42,
+    "actual_imported_runtime_modules_bound": 7,
+    "package_initializers": "Namespace package parents avoid unrelated route/startup imports; no product module file was patched.",
+    "FakeDB": "Original first-party fixture; test-only dotted-field/$nin matcher and cursor length/limit protocol completion. Pure coroutine driver refuses any external-yield work.",
+    "source_unchanged": true,
+    "database_driver_modules_loaded": 0,
+    "network_socket_subprocess_dotenv_attempts": 0,
+    "only_allowed_socket_metadata": "socket.gethostname for genuine pytest JUnit metadata; no platform emulation",
+    "tokens_issued_or_verified": 0,
+    "warnings": "Five unused original fixture asyncio-mark warnings retained; no test setup error."
+  },
+  "proposed_diff": {
+    "path": "PROPOSED-FIX-02.patch",
+    "bytes": 6276,
+    "sha256": "a65859fa9b10be94728b960e65a0c2ec2c4b39c0b2c7e18ffdc4169a7316c996",
+    "runtime_path": "backend/mezan_attribution_order_ledger.py",
+    "existing_test_path": "backend/tests/test_mezan_attribution_order_ledger.py",
+    "runtime_or_worktree_applied": false,
+    "green_or_compatibility_run": false
+  },
+  "qualifications": [
+    "Nested metadata is an added defensive negative fixture, not a field the first-party producer itself wrote.",
+    "Seeded events are synthetic telemetry records, not actual account/provider attestations or native Salla observations.",
+    "The original canonical positive controls pass: raw Salla without first-party, raw Salla with a first-party record present, and existing flat canonical evidence without that marker.",
+    "No present merchant impact, live attribution coverage, native actual COGS, spend cap, permission change or current all-account financial truth is inferred.",
+    "Historical actual/expected COGS and R2 row-confidence corrections remain unchanged; no live backfill/repair or financial/provider action was performed.",
+    "Proposed fix is awaiting Root scope review before application and compatibility checks. No source/intent/B or release branch has changed."
+  ],
+  "prior_checkpoint": "d905581367126a58cb670719c10fe4b4adf56801",
+  "production_changed": false
+}

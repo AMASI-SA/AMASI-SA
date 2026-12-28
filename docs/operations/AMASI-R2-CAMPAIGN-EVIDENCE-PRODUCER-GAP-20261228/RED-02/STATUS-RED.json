@@ -1,0 +1,11 @@
+{
+  "task": "R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228",
+  "state": "RED_CONFIRMED_LIMITED_FIX_PROPOSED_NOT_APPLIED",
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "RED02": "3F3P0ES",
+  "provider_RED": "1F/6deselected",
+  "first_observer_failure_preserved": true,
+  "source_changes": false,
+  "next": "Root reviews proposed two-path scope. Create isolated future source worktree and apply only after this scope review; then same-case GREEN and relevant original compatibility checks.",
+  "production_changed": false
+}

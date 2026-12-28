@@ -1,0 +1,49 @@
+{
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "verified_source_inputs": 42,
+  "source_exports_unchanged": true,
+  "runs": [
+    {
+      "folder": "RED-02",
+      "cases": 6,
+      "failures": 3,
+      "passed": 3,
+      "errors": 0,
+      "skips": 0,
+      "names": [
+        "test_first_party_weak_flat_campaign_cannot_become_decision_safe_in_backfill",
+        "test_independent_raw_salla_campaign_remains_confirmed_without_first_party",
+        "test_raw_salla_campaign_wins_conflicting_first_party_flat_campaign",
+        "test_nested_candidate_cannot_reintroduce_unqualified_first_party_campaign",
+        "test_raw_salla_campaign_is_not_hidden_by_first_party_record",
+        "test_existing_flat_canonical_identity_without_first_party_marker_is_preserved"
+      ],
+      "xml_sha256": "c43f1cd9518f4d2de9a09a3b9ca6357fcf2ba8645cf8cdefa22a1a6402470a9d",
+      "audit_sha256": "4c60d7ac91b7951fbad363b02003cb4fd65d4ab8123ea2c556685f384571e4a7",
+      "actual_runtime_modules_Git_exact": 7,
+      "external_or_dotenv_attempts": 0,
+      "database_driver_modules_loaded": 0
+    },
+    {
+      "folder": "RED-03-PROVIDER",
+      "cases": 1,
+      "failures": 1,
+      "passed": 0,
+      "errors": 0,
+      "skips": 0,
+      "names": [
+        "test_original_raw_provider_wins_conflicting_first_party_provider"
+      ],
+      "xml_sha256": "196357c82bba3d9c3c69ffc2126bb9bd0e3c0bc880935e3e0c2d1b761423430e",
+      "audit_sha256": "4c60d7ac91b7951fbad363b02003cb4fd65d4ab8123ea2c556685f384571e4a7",
+      "actual_runtime_modules_Git_exact": 7,
+      "external_or_dotenv_attempts": 0,
+      "database_driver_modules_loaded": 0
+    }
+  ],
+  "RED01_retained_unaccepted_observer_result": true,
+  "RED01_and_RED02_test_bytes_exact": true,
+  "source_context": "Git byte exports, namespace package parents omit startup; not literal checkout execution",
+  "FakeDB_scope": "Original first-party FakeDB; dotted query/$nin and cursor length/limit protocol completed in test only",
+  "no_source_mutation_or_live_call": true
+}

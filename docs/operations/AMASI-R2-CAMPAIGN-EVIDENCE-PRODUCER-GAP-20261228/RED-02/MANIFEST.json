@@ -1,0 +1,43 @@
+{
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "files": [
+    {
+      "path": "R2-PROVENANCE-RED-RAW-01.zip",
+      "bytes": 96446,
+      "sha256": "cccc63501087483d2719902a954cd30d2be9c13ab72e2006a5602db60274d65a"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 8103,
+      "sha256": "33dc1ce0cb3f2ab5e24fd95e3d7eba3ecda4f3fafe53eb0bbc19e7ef04edf716"
+    },
+    {
+      "path": "RED-CUSTODY-PROOF.json",
+      "bytes": 2027,
+      "sha256": "0c474cccfb61669395518c4eee25ecea3e26f67d9347e29b41460bf3c09e790c"
+    },
+    {
+      "path": "REPORT-RED.json",
+      "bytes": 5414,
+      "sha256": "2ff079651f345d1da274796b854f9a27cbf77913c51cd3537fc9423d31ad12d9"
+    },
+    {
+      "path": "STATUS-RED.json",
+      "bytes": 531,
+      "sha256": "8909535b7d763b7eca9e33057a7d2d652f6b500dd32ba53b110219e3605660a9"
+    },
+    {
+      "path": "TRUST-CONTRACT-02.json",
+      "bytes": 2875,
+      "sha256": "45a630229a1ddbd7219a5bdeb4dfcf78d5dc30d4e3f87d9b4d1a49485ae3fbe3"
+    },
+    {
+      "path": "PROPOSED-FIX-02-REF.json",
+      "bytes": 217,
+      "sha256": "d121d4518d99b3ce87de4dd045a5eb2bd82ed0bf5d2cc7412f9cb4e8c7a65f6a"
+    }
+  ],
+  "zip_members": 50,
+  "inner_hashes": 49,
+  "CRC_verified": true
+}
