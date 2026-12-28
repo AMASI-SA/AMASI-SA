@@ -1,0 +1,163 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "cases": [
+    {
+      "id": "N01",
+      "name": "real_snapshot_native_id",
+      "implementation": "IMPLEMENTED_SMOKE_ONLY",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N02",
+      "name": "real_snapshot_salla_string_crosswalk",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N03",
+      "name": "real_snapshot_salla_integer_crosswalk",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N04",
+      "name": "opening_adoption_bounded_projection",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N05",
+      "name": "same_element_and_owner_fences",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N06",
+      "name": "mixed_product_conflict_unknown",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N07",
+      "name": "mixed_variant_conflict_unknown",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N08",
+      "name": "known_unrelated_items_do_not_poison",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N09",
+      "name": "large_saved_scope_independent_native",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N10",
+      "name": "variant_array_prescreen_cap",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N11",
+      "name": "location_sentinel_cap",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N12",
+      "name": "actual_native_byte_cap",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N13",
+      "name": "snapshot_concurrent_fixture_mutation",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N14",
+      "name": "generation_drift_after_await",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N15",
+      "name": "release_drift_after_await",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N16",
+      "name": "deadline_after_real_await",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N17",
+      "name": "owner_binding_revoked_during_read",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N18",
+      "name": "real_standalone_unsupported",
+      "implementation": "IMPLEMENTED_SMOKE_ONLY",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N19",
+      "name": "mixed_malformed_native_identity_array",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N20",
+      "name": "canonical_nonempty_selected_page",
+      "implementation": "IMPLEMENTED_SMOKE_ONLY",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    },
+    {
+      "id": "N21",
+      "name": "canonical_checksum_mismatch_refuses",
+      "implementation": "NOT_IMPLEMENTED_NOT_RUN",
+      "native_outcome": "NOT_RUN_AT_INPUT_FREEZE"
+    }
+  ],
+  "N01": {
+    "path": "Actual local ASGI tools/list and inventory tools/call, synthetic auth/release and actual fixture DB/original finance authorize.",
+    "assertions": [
+      "unique opt-in inventory schema",
+      "text/structured agreement",
+      "native structural count1",
+      "null diagnostic quantities and coverage/business-completion false",
+      "shared actual transaction find lsid/txnNumber/readConcern snapshot plus commit success",
+      "business collections unchanged"
+    ]
+  },
+  "N20": {
+    "path": "Original direct finance invocation over valid nonempty canonical page and decoy owner/generation pages.",
+    "assertions": [
+      "selected count1",
+      "at least3 actual page find commands including rows projection",
+      "page owner/generation predicates",
+      "original snapshot transaction and commit",
+      "null diagnostic quantities despite artificial saved physical7",
+      "business collections unchanged"
+    ]
+  },
+  "N18": {
+    "path": "Fresh separately started standalone: successful ordinary status calibrates before original opt-in session/transaction refusal.",
+    "accepted_refusals": [
+      "native OperationFailure code20",
+      "unsupported-session ConfigurationError exact message plus absent native session capability"
+    ],
+    "limits": "Failed raw commands/capability and underlying exception require actual result review; unrelated setup errors are FAIL, no query/session response fake."
+  },
+  "remaining": "No concurrent mutation/isolation, cap exhaustion, crosswalk/mixed/owner-revocation/release/generation/deadline/integrity negative acceptance from this smoke.",
+  "metadata_qualification": "AUDIT.executed_slice_ids is a hard-coded selector, not actual execution proof on bootstrap/calibration failure. Use CASE-RESULTS/JUnit/raw commands and final expected/actual set check."
+}

@@ -1,0 +1,21 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "harness04_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+  "verdict": "QUALIFIED_STATIC_PASS_HARNESS04_THREE_CASE_SMOKE_INPUT_ONLY",
+  "REPORT_sha256": "11959a35d6358d9e2898f5c17d6e17eef6a2841c659e237e207e4102aa15a51a",
+  "MANIFEST_sha256": "382b97675f2011990c48d3b7c984501fac510d913227fcb0f215696ac1c5d8b8",
+  "raw": {
+    "bytes": 17772,
+    "sha256": "e451179e743f838c6d112b89e280cf0c22622fecda9e0aa84f58efafe434096d",
+    "members": 9,
+    "hash_rows": 8
+  },
+  "implemented_cases": [
+    "N01",
+    "N18",
+    "N20"
+  ],
+  "remaining18_NOT_IMPLEMENTED": true,
+  "no_native_executed_by_reviewer": true,
+  "Root_start_decision_required": true
+}

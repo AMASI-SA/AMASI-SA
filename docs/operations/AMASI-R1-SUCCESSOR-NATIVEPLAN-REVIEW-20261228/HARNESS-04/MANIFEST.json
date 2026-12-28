@@ -1,0 +1,28 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 10066,
+      "sha256": "11959a35d6358d9e2898f5c17d6e17eef6a2841c659e237e207e4102aa15a51a"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4760,
+      "sha256": "36c4841d1622edd1f095c25fdbc4502210249d8a0052b05b6deccd98455d68f0"
+    },
+    {
+      "path": "CASE-MATRIX.json",
+      "bytes": 5899,
+      "sha256": "ad8d3dc8c2e5d3e23d23165b595987ecd22d02da191672c74c27f953ac8502aa"
+    },
+    {
+      "path": "HARNESS04-STATIC-REVIEW-01.zip",
+      "bytes": 17772,
+      "sha256": "e451179e743f838c6d112b89e280cf0c22622fecda9e0aa84f58efafe434096d"
+    }
+  ],
+  "raw_members": 9,
+  "raw_hash_rows": 8,
+  "all_CRC_hashes_verified": true
+}

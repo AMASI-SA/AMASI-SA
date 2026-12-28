@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-28T14:22:02.809465+00:00",
+  "verdict": "QUALIFIED_STATIC_PASS_HARNESS04_THREE_CASE_SMOKE_INPUT_ONLY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "private_input_manifest_sha256": "b5d5ddab5836ef70c2d0593b090ee9b2879b1e8cf7fe2860bd715ea59607b82e",
+  "smoke_manifest04_sha256": "12451a6b47fe8aa6d910a7efa84296f319e334b0d3976a039b59c49f3b20ecf0",
+  "harness04_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+  "outer03_sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc",
+  "fixture02_sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d",
+  "plan_sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69",
+  "material_findings_open_in_reviewed_slice": [],
+  "finding03": {
+    "id": "R1-HARNESS-CLOSE-03",
+    "scope": "Native evidence harness, not R1 production source",
+    "initial_harness_sha256": "90ebe7465f979e2227af49528065dfd4204a539a07a4c7d049a1cdf2bac75e43",
+    "file": "NATIVE-HARNESS-03.py",
+    "line": 339,
+    "finding": "close_fixture calls client.close only after process/drop/empty checks. An earlier exception bypasses explicit client close; run records cleanup fatal and restores guards without an alternate close.",
+    "false_PASS_observed_or_claimed": false,
+    "evidence": "Static source control flow only; no cleanup fault injection or client/service execution by reviewer.",
+    "successor_harness_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+    "successor_changed_method": "Harness.close_fixture only",
+    "closure": "try/finally attempts close in fixture_cleanup phase. If close also fails while the primary cleanup error is active, that original error remains and receives a secondary error-type note.",
+    "status": "CLOSED_IN_SUCCESSOR04_STATIC_INPUT_ONLY",
+    "runtime_cleanup_behavior_verified": false,
+    "original03_preserved": true
+  },
+  "custody": {
+    "utc": "2026-12-28T14:18:22.516601+00:00",
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "manifest_sha256": "b5d5ddab5836ef70c2d0593b090ee9b2879b1e8cf7fe2860bd715ea59607b82e",
+    "files": [
+      {
+        "path": "NATIVE-HARNESS-04.py",
+        "bytes": 36871,
+        "sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38"
+      },
+      {
+        "path": "RUN-NATIVE-SMOKE-03.py",
+        "bytes": 4129,
+        "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+      },
+      {
+        "path": "NATIVE-FIXTURE-DRAFT-02.py",
+        "bytes": 10052,
+        "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+      },
+      {
+        "path": "START-OWNED-MONGO-04.ps1",
+        "bytes": 11723,
+        "sha256": "6968128b1b794d257022a841a1185204971980ed84a1c69abcebf2d3ad9871ca"
+      },
+      {
+        "path": "STOP-OWNED-MONGO-04.ps1",
+        "bytes": 8141,
+        "sha256": "370c3dfb9b1fbe093892098b830b1c5d3c74b5920c51152498e658f6547044f5"
+      },
+      {
+        "path": "NATIVE-PLAN-02.json",
+        "bytes": 17273,
+        "sha256": "0baf2928623c8fe027315b8200c9773a23766146d7a488cadb55ac6828c60e69"
+      },
+      {
+        "path": "HARNESS-CLOSE-STATIC-PROOF-04.json",
+        "bytes": 1993,
+        "sha256": "337a313796243ffd00b098d38057992dd16220f914b5c320eea791c0b96ddabf"
+      },
+      {
+        "path": "SMOKE-SLICE-MANIFEST-04.json",
+        "bytes": 1617,
+        "sha256": "12451a6b47fe8aa6d910a7efa84296f319e334b0d3976a039b59c49f3b20ecf0"
+      },
+      {
+        "path": "SERVICE-SCRIPTS-MANIFEST-04.json",
+        "bytes": 687,
+        "sha256": "4e00de8e856013bf20b1289025a776917a867c7284d73ba93d1adea54b348035"
+      }
+    ],
+    "delta_vs03": "Harness.close_fixture only; all other AST nodes exact",
+    "cleanup_finding_03": "client.close skipped if process/drop/empty cleanup failed",
+    "closure_04_static": "finally attempts client close in cleanup phase even when the earlier cleanup refused; primary error retained and secondary close type noted",
+    "closure_04_executed": false,
+    "outer_and_fixture_byteexact03": true,
+    "implemented_cases": [
+      "N01",
+      "N18",
+      "N20"
+    ],
+    "remaining18": "NOT_IMPLEMENTED_NOT_RUN",
+    "source_or_subject_or_service_execution_by_reviewer": false,
+    "service04_OS_review": "Manifest binding only here; delegated independent scope belongs to R11",
+    "metadata_erratum": "Static-proof Smoke.close_fixture label corrected to actual Harness.close_fixture in separate preserved erratum; no code/manifest mutation."
+  },
+  "scope": {
+    "implemented": [
+      "N01",
+      "N18",
+      "N20"
+    ],
+    "planned21": 21,
+    "remaining18": "NOT_IMPLEMENTED_NOT_RUN",
+    "all_subject_and_service_executions_at_input_freeze_reported": 0,
+    "snapshot_concurrent_mutation": "NOT_IMPLEMENTED_NOT_PROVEN",
+    "full21_or_featurewide_native_acceptance": false
+  },
+  "checked_static_properties": {
+    "real_db_original_reads": "No FakeDB/session/query-response substitution. One explicit literal loopback fixture Motor client, original finance authorization using fixture documents, direct original source read path.",
+    "guards": "Actual client classes/synchronous delegates patched before Motor alias generation; source collection APIs only find/find_one with fixed namespace/owner/generation checks. API write guards run before dispatch; command listener complements them.",
+    "MQL_snapshot": "Computed/dotted projections and same-element queries remain from pinned source. Wire checks require bounded native find limit/maxTimeMS, one transaction lsid/txnNumber, actual snapshot read concern and successful commit for positives.",
+    "selected_page": "N20 exercises actual nonempty canonical/selected page contents and checks selected count1, exact owner/generation filters and no quantity promotion.",
+    "source_writes": "Fixed business collection BSON snapshots compared before/after; source-phase API/command writes refuse/fail. Seed/drop/control are separately labeled. These are planned instrumentation properties, not observed0writes yet.",
+    "failure_classification": "Positive calibration must pass; missing expected cases cannot pass mode result. N18 allows only narrow native unsupported error/capability combinations. Original errors retained, no hidden rerun.",
+    "bounds": "Original source deadline/caps unchanged; actual native find maxTimeMS<=500/limit<=6 checked. Fixture audit has32doc/2MiB caps. Exhaustion negatives not implemented.",
+    "cleanup04": "Only close_fixture changed. Explicit client close attempted in finally; primary cleanup exception retained if secondary close fails. No runtime fault injection or cleanup PASS claimed."
+  },
+  "required_for_actual_acceptance": [
+    "Root alone decides any start after integration and separate R11 service/OS review. Static PASS is not execution permission.",
+    "Use exactly reviewed source/plan/harness/fixture/outer/service inputs and fresh owned OS receipt; retain first actual failures without blind retry.",
+    "Review actual CASE-RESULTS/JUnit, raw MQL/session/commit/failure events, API/constructor guards, import/exec hashes, source state and UUID cleanup/stop receipts. Do not infer outcome from this review.",
+    "Do not count AUDIT.executed_slice_ids as actual coverage when a bootstrap/calibration failure prevented cases.",
+    "All private fixture identifiers/raw Mongo/ASGI/state data remain D-only; publish sanitized flags/counts/hash/classifications.",
+    "18unimplemented cases, including N19 malformed array and concurrent-isolation/cap/owner/drift negatives, remain unaccepted. Prior local28Fake or other source/B passes cannot substitute."
+  ],
+  "qualifications": [
+    "Source HEAD/tree/three physical source-file checks and recorded module origins/import/exec file hashes are file-level traces; no source-only/cache or full-process-origin proof.",
+    "Exact Motor asyncio framework path/hash unavailable. Planned dependency versions are metadata, not independently runtime-pinned here. Absent PHASE/CASE propagation fails bootstrap or required source-phase observations closed.",
+    "Outer capture has no independent global subprocess wall timeout; no whole-process hard wall-clock or production-performance guarantee accepted.",
+    "Native smoke remains local synthetic Windows Mongo scope. Source auth is original against fixture owner documents with synthetic Principal/release boundary; no real JWT/owner authority/ChatGPT/deployment or stock quantity/valuation acceptance.",
+    "Static proof incorrectly labeled Smoke.close_fixture; separate preserved erratum correctly identifies Harness.close_fixture. Code/manifest unchanged.",
+    "Reviewer path lookups for dependency/old export were absent; this is observer I/O limitation, not a harness/native/product failure.",
+    "No harness/test/driver import or DB/service/binary/Code/CI/Actions/provider/production operation by reviewer; no source/Rootdocs/A6/B/intent/lease changes.",
+    "Prior R4 author role disclosed; inherited R4 not semantically self-approved. Service04/OS scope belongs to R11; this report binds its input hashes only."
+  ],
+  "private_inputs_policy": "Frozen source scripts/fixture/plan/OS/private manifests stay D-only. Public packet has review data and hashes, no fixture UUID/database/owner/subject/receipt/raw command data.",
+  "links_to_prior_reviews": {
+    "source_plan_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c794ca8cf50e0c8038212ad000687592afd175f8/docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/HANDOFF.json",
+    "b394_rejection": "https://github.com/AMASI-SA/AMASI-SA/blob/a43afd016ac4a10c90364322c31a5c2116048506/docs/operations/AMASI-R1-B394-INDEPENDENT-REVIEW-20261228/REPORT.json"
+  }
+}
