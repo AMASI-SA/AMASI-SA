@@ -1,0 +1,62 @@
+{
+  "qualification": "The generic latest audit top-level empty list means no unresolved payload error; it does not erase the original zero-byte/exit1 connection failure retained here, in per-run payload and registry.",
+  "retained_original_failures": [
+    {
+      "endpoint": "actions/runs/52342153267/attempts/1/logs",
+      "original": {
+        "argv": [
+          "C:\\Program Files\\GitHub CLI\\gh.exe",
+          "api",
+          "--allow-escape-sequences",
+          "repos/AMASI-SA/AMASI-SA/actions/runs/52342153267/attempts/1/logs"
+        ],
+        "bytes": 0,
+        "elapsed_seconds": 12.232173599943053,
+        "endpoint": "actions/runs/52342153267/attempts/1/logs",
+        "exit": 1,
+        "method": "Original GET using process-local HTTP1 transport only; no CI environment, global configuration, dispatch/rerun/cancel/write",
+        "path": "original-get/run-52342153267-attempt1-logs.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "started_utc": "2026-12-28T17:07:43.307534+00:00",
+        "stderr_sha256": "623ebb21b21e54ccda6dbec2385b3af910a72d47304d40fa76a186dc61763829"
+      },
+      "resolved_by_successful_receipt": {
+        "argv": [
+          "C:\\Program Files\\GitHub CLI\\gh.exe",
+          "api",
+          "--allow-escape-sequences",
+          "repos/AMASI-SA/AMASI-SA/actions/runs/52342153267/attempts/1/logs"
+        ],
+        "bytes": 191256,
+        "elapsed_seconds": 7.194414700032212,
+        "endpoint": "actions/runs/52342153267/attempts/1/logs",
+        "exit": 0,
+        "method": "One explicit bounded GET recovery after original zero-byte receiver connection failure; same official endpoint/attempt/auth/processHTTP1. No workflow rerun, successful GET repetition or auth/config change.",
+        "original_transport_refusals": [
+          {
+            "argv": [
+              "C:\\Program Files\\GitHub CLI\\gh.exe",
+              "api",
+              "--allow-escape-sequences",
+              "repos/AMASI-SA/AMASI-SA/actions/runs/52342153267/attempts/1/logs"
+            ],
+            "bytes": 0,
+            "elapsed_seconds": 12.232173599943053,
+            "endpoint": "actions/runs/52342153267/attempts/1/logs",
+            "exit": 1,
+            "method": "Original GET using process-local HTTP1 transport only; no CI environment, global configuration, dispatch/rerun/cancel/write",
+            "path": "original-get/run-52342153267-attempt1-logs.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "started_utc": "2026-12-28T17:07:43.307534+00:00",
+            "stderr_sha256": "623ebb21b21e54ccda6dbec2385b3af910a72d47304d40fa76a186dc61763829"
+          }
+        ],
+        "path": "original-get/run-52342153267-attempt1-logs-connection-recovery-01.bin",
+        "sha256": "249b9bd140d0d79ca5ca304393daef119e8fdff9737b9f4dd2d75a880544e17f",
+        "started_utc": "2026-12-28T17:15:40.698790+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "unresolved": []
+}

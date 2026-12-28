@@ -1,0 +1,16 @@
+{
+  "all_CRC_hashes_verified": true,
+  "archive": "B8CC3-CI-01.zip",
+  "archive_bytes": 39548470,
+  "archive_sha256": "3506afcbb4c6ea4dbf99f3571c6211f3764646b69c3d3a73bb29f22243808c7a",
+  "deployment_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "manifest_rows": 1185,
+  "manifest_sha256": "f409635e112cc4100ced791fd4bd55e6c41ed45f827a84803f9156c22cd12f3f",
+  "members": 1186,
+  "raw_remote_verified": false,
+  "report_sha256": "67c7cc29019d6ba59737653d2b9d4be009bc2908ad7a601e92009068f81d2e8b",
+  "risk_sha256": "1c5e460640985d0886de999586a41fe31e855f3063af15ca527a5131e4306e28",
+  "scope": "Current original BCI/Host input evidence only, no native/pub acceptance",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f"
+}

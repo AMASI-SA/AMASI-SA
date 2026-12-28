@@ -1,0 +1,81 @@
+{
+  "verdict": "QUALIFIED_PASS_STATIC_CURRENT_OPERATOR_INPUT_PIN_CONTROL_REVIEW_ONLY",
+  "utc": "2026-12-28T17:29:09.412476+00:00",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "source_base_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "deployment_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "candidate_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "input_root": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A6-D511\\NATIVE-A23-B8CC3-INPUTS-01",
+  "input_manifest_sha256": "83a99e136524003fc6c3197a7a1fd6313cc6651abdbc981d551e9961a773b2ef",
+  "baseline_inputs_commit": "f1ce9383258ed1790b3e00fe1a4bdfa8c8a554d4",
+  "baseline_peer_review": "266a94f435cb275456d2e48e93c2dc8a066957cd",
+  "helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "helper_full_bytes_equal_pinned_cached_files": true,
+  "normalization": [
+    {
+      "path": "BOOTSTRAP.py",
+      "baseline_sha256": "9918e983f3efa3aad54127b1384720dc4489a65400692eb5748062e3dc4c9b68",
+      "current_sha256": "3028742c0904049fc5575d8b51dec77e7d18a298a871f68910c4ba1a48267f1e",
+      "exact_forward_replacements_full_bytes_equal": true,
+      "AST_equal": true
+    },
+    {
+      "path": "CAPTURE.py",
+      "baseline_sha256": "bdcb2f6cf7620a0781845bcb793b5407ab887a241e26b83a09caa7717843f34b",
+      "current_sha256": "9708531bff24e11940c34bc74dbcd9df005a1d6721a29169cd82c69996390184",
+      "exact_forward_replacements_full_bytes_equal": true,
+      "AST_equal": true
+    }
+  ],
+  "protected_bindings": {
+    "roles": 17,
+    "unique_paths": 14,
+    "EC_A23_B_records_and_literal_body_hashes_verified": true
+  },
+  "controls_read": [
+    {
+      "files": "BOOTSTRAP.py:4-73",
+      "finding": "Real Linux/owned launcher; literal /app EC, production branch, clean tracked state, original inactive and nonincomplete guard, fresh Main EC, supported actual host Node and Yarn; streams/TimeoutExpired are retained before parsing or launch."
+    },
+    {
+      "files": "BOOTSTRAP.py:77-111",
+      "finding": "Only four immutable hash/size-pinned helper inputs; exact current A/J/B/RG/candidate argv; owned detached monitor, completion streams; launched state explicitly not accepted."
+    },
+    {
+      "files": "CAPTURE.py:6-70",
+      "finding": "Owned paths; exit/argv/current result identities; stream hashes before JSON; row path/size/hash custody; bound exact bootstrap; exclusive archive and CRC; no source update, lease, publication or business operation."
+    },
+    {
+      "files": "linux_rehearsal.py:55-79,97-109,180-211,217-315",
+      "finding": "Inherited native OS/env rejection without clearing CI markers; allowlisted child environment excludes GIT_ASKPASS/PYTHONSTARTUP; original status monitor is observation not a lease; new private clone, exact intent-only source/package checks and actual governed yarn build/verify-packages. No Preview/runtime HTTP here."
+    }
+  ],
+  "current_host_comparison_inputs": [
+    {
+      "host": "20.20.2",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\B8CC3_RELEASE_BCI_20261228\\r11_port_after_guard\\HOST-01\\HOST-20.20.2-REGULAR-RECORDS.json",
+      "bytes": 87916,
+      "sha256": "b2edd9b4516b99b8edf6786134efc5e5623394a0ed1c82e9ee9f770aedfa63b2",
+      "regular_records": 396
+    },
+    {
+      "host": "24.19.0",
+      "path": "D:\\CodexTaskEvidence\\AMASI\\B8CC3_RELEASE_BCI_20261228\\r11_port_after_guard\\HOST-01\\HOST-24.19.0-REGULAR-RECORDS.json",
+      "bytes": 87916,
+      "sha256": "b2edd9b4516b99b8edf6786134efc5e5623394a0ed1c82e9ee9f770aedfa63b2",
+      "regular_records": 396
+    }
+  ],
+  "findings_material": [],
+  "qualifications": [
+    "No target helper/import/mock/fixture/native/CUA/Code/guard/provider/model execution in this review. Seven baseline mock cases are historical, not rerun or transferred.",
+    "I authored the original generic Linux runner earlier. This is independent review of Root-created current input pin/control delta and mechanical current Git/body bindings, not independent semantic re-approval of my inherited runner.",
+    "Current actual /app guard, environment, toolchain, Main drift and manual takeover handback remain unobserved here; Root must enforce them immediately before any authorized isolated rehearsal.",
+    "Host result contexts support package input maps only; native package bytes must later match BOTH current 396-record maps. No native/HTTP/publication/activation acceptance follows from this static PASS.",
+    "CAPTURE stdout prefixes still say A6_A9C at lines72-76, exactly inherited baseline diagnostic labels. Current archive name, argv, capture JSON and all result identity assertions are current; no body/identity ambiguity or consumer failure was observed."
+  ],
+  "review_writes": "Own D evidence only; read-only Git calls with GIT_NO_LAZY_FETCH=1; no source/B/Root inputs changes",
+  "target_execution_count": 0,
+  "publication_authorization": false
+}
