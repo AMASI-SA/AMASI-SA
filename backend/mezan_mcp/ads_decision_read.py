@@ -62,6 +62,8 @@ def descriptors(factory):
         ("mezan_ai_executive_dashboard", "AMASI executive decision dashboard",
          "Start here for a compact native financial, advertising, stock and team-status summary. Follow detailed tool links and coverage gaps. "
          "Unknown net profit/forecast/cash capacity never authorizes expansion or an experiment. "
+         "Financials cover native today/yesterday/month-to-date windows; custom dates scope the envelope and detail links, "
+         "so use those links rather than label financials as profit for the selected period. "
          "Optional financial_and_team returns financial and team summaries with advertising/stock details explicitly not requested.",
          {**period, **page, "view": {"type": "string", "enum": ["full", "financial_and_team"], "default": "full"}}),
     ]

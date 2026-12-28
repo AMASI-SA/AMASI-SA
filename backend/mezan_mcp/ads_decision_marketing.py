@@ -675,6 +675,9 @@ async def campaign_profitability(db, owner, period, order_facts, *, arguments=No
                 ("ad_id", str(attribution.get("ad_id") or "")))):
             continue
         buckets.setdefault(key, []).append(order)
+    # Unresolved orders cannot be distributed to an entity or certify its P&L.
+    attribution_complete = not (ambiguous or unattributed or scope_missing)
+    empty_total = Decimal(0) if attribution_complete else None
     links = await _read(db, LINKS, owner, {"campaign_id": {"$in": sorted({key[2] for key in buckets})}}) if buckets else []
     # Link rows are append-only events. Resolve the newest event before checking
     # active/verified; an old verified event cannot revive a detached product.
@@ -692,17 +695,18 @@ async def campaign_profitability(db, owner, period, order_facts, *, arguments=No
         account = accounts.get(key[:2]) or {}
         provider = _performance_summary(key, performance.get(key) or [], account, period)
         confirmed = [order for order in orders if order.get("confirmed") is True]
-        complete = all(order.get("complete") is True and _number(order.get("profit_before_ads_sar")) is not None for order in confirmed)
+        costs_complete = all(order.get("complete") is True and _number(order.get("profit_before_ads_sar")) is not None for order in confirmed)
+        complete = attribution_complete and costs_complete
         before = sum((_number(order["profit_before_ads_sar"]) for order in confirmed), Decimal(0)) if complete else None
-        revenue = _sum_optional(_number(order.get("revenue_sar")) for order in confirmed) if confirmed else Decimal(0)
-        ex_vat = _sum_optional(_number(order.get("revenue_ex_vat_sar")) for order in confirmed) if confirmed else Decimal(0)
+        revenue = _sum_optional(_number(order.get("revenue_sar")) for order in confirmed) if confirmed else empty_total
+        ex_vat = _sum_optional(_number(order.get("revenue_ex_vat_sar")) for order in confirmed) if confirmed else empty_total
         spend = _number(provider["spend_sar"])
         margin_values = [_number(order.get("order_margin_before_shared_operating_expenses_sar")) for order in confirmed]
-        margin_complete = bool(confirmed) and all(order.get("native_order_margin_complete") is True for order in confirmed) and all(value is not None for value in margin_values)
+        margin_complete = attribution_complete and bool(confirmed) and all(order.get("native_order_margin_complete") is True for order in confirmed) and all(value is not None for value in margin_values)
         native_margin = sum(margin_values, Decimal(0)) if margin_complete else None
         after = before - spend if before is not None and spend is not None else None
-        product_cost = _sum_optional(_number(order.get("product_cost_sar")) for order in confirmed) if confirmed else Decimal(0)
-        execution_cost = _sum_optional(_number(order.get("execution_cost_sar")) for order in confirmed) if confirmed else Decimal(0)
+        product_cost = _sum_optional(_number(order.get("product_cost_sar")) for order in confirmed) if confirmed else empty_total
+        execution_cost = _sum_optional(_number(order.get("execution_cost_sar")) for order in confirmed) if confirmed else empty_total
         roi_cost = (product_cost + execution_cost + spend if product_cost is not None
                     and execution_cost is not None and spend is not None else None)
         purchased = {}
@@ -729,8 +733,10 @@ async def campaign_profitability(db, owner, period, order_facts, *, arguments=No
             advertised.append({"product_id": link.get("product_id"), "variant_id": link.get("product_variant_id")})
         statuses = Counter(str(order.get("status_category") or "unknown") for order in orders)
         gaps = list(provider["gaps"])
-        if not complete:
+        if not costs_complete:
             gaps.append("confirmed_order_costs_incomplete")
+        if not attribution_complete:
+            gaps.append("order_attribution_incomplete")
         if confirmed and ex_vat is None:
             gaps.append("confirmed_order_vat_basis_incomplete")
         if key[:2] in duplicates:
@@ -754,11 +760,11 @@ async def campaign_profitability(db, owner, period, order_facts, *, arguments=No
             "native_order_margin_complete": margin_complete, "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
             "margin_missing_data": sorted({gap for order in confirmed for gap in order.get("margin_missing_data", [])}),
             "expense_coverage_gaps": sorted({gap for order in confirmed for gap in order.get("expense_coverage_gaps", [])}),
-            "cost_per_confirmed_order_sar": _money(spend / len(confirmed)) if spend is not None and confirmed else None,
+            "cost_per_confirmed_order_sar": _money(spend / len(confirmed)) if attribution_complete and spend is not None and confirmed else None,
             "customer_acquisition_cost_sar": None,
-            "roas": float(ex_vat / spend) if ex_vat is not None and spend is not None and spend > 0 else None,
+            "roas": float(ex_vat / spend) if attribution_complete and ex_vat is not None and spend is not None and spend > 0 else None,
             "roi": float(after / roi_cost) if after is not None and roi_cost is not None and roi_cost > 0 else None,
-            "conversion_rate": float(Decimal(len(confirmed)) / _number(provider["clicks"])) if _number(provider["clicks"]) is not None
+            "conversion_rate": float(Decimal(len(confirmed)) / _number(provider["clicks"])) if attribution_complete and _number(provider["clicks"]) is not None
                 and _number(provider["clicks"]) > 0 else None,
             "conversion_rate_basis": "salla_confirmed_orders_per_provider_click_not_unique_customer_rate",
             "complete": proven, "eligible_to_scale": proven and after is not None and after > 0 and bool(confirmed),
