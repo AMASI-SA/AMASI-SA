@@ -9,12 +9,21 @@
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "candidate_requires_latest_production_reconciliation_before_A_B": true,
   "current_source_CI": {
-    "all_terminal": false,
     "failures": [],
-    "run_count": 12,
-    "snapshot_utc": "2026-12-28T04:44:34.137829+00:00",
-    "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
-    "terminal_count": 2
+    "pending": [
+      {
+        "id": 52226244233,
+        "name": "Operational Balance Web",
+        "status": "in_progress"
+      },
+      {
+        "id": 52226244141,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress"
+      }
+    ],
+    "terminal_workflows": 10,
+    "workflows": 12
   },
   "evidence_branch": "codex/amasi-r3-clock-witness-evidence-20261228",
   "full_native": "133P/0FES literal clean647;84authority+18hooks+31owner;37 original new subset+21joint",
@@ -22,12 +31,13 @@
   "interaction_result": "21P/0FES; actual exact frozen bytes; see qualification",
   "native_packet_remote_bytes_readback": true,
   "native_packet_remote_commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f",
-  "next_safe_action": "Read original attempt1 CI metadata/logs/JUnit for647; no rerun/dispatch/cancel; report any first failure. No source edit without new immutable head. No merge/publication.",
+  "next_safe_action": "Preserve targeted proof remotely; wait for remaining2 original workflows, then freeze full terminal metadata/checks and limited raw packet. No rerun/source changes/merge/pub.",
   "original_new_cases_preserved": 37,
-  "phase": "DRAFT_SOURCE_FROZEN_LOCAL_GREEN_ORIGINAL_CI_RUNNING",
+  "phase": "DRAFT_LOCAL_GREEN_TARGETED_ORIGINAL_LINUX_CI_PASS_GLOBAL_2_PENDING",
   "production_changed": false,
   "source_HEAD": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
   "source_branch": "codex/amasi-r3-clock-witness-combined-20261228",
   "source_tree": "af126710b5435ef66310125ff216be7aa4f76774",
+  "targeted_CI_packet": "CI/TARGETED-01/TARGETED-RAW.zip",
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-witness-combined-20261228\\AMASI-SA"
 }

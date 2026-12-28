@@ -1,0 +1,81 @@
+{
+  "AMASI_4_XML_status": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 1521,
+    "skips": 0
+  },
+  "AMASI_4_XML_suites": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 1375,
+      "xml": "amasi-ai-contracts.xml"
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 33,
+      "xml": "amasi-fee-contracts.xml"
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 20,
+      "xml": "amasi-owner-navigation.xml"
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 93,
+      "xml": "amasi-native-inventory.xml"
+    }
+  ],
+  "PR": 2612,
+  "actual_checkout_and_environment": "proof/CHECKOUT-AUDIT.json and EXECUTION-EXCERPTS.json; exact source plus tree-equivalent PR merge, original per-job OS/Python lines",
+  "all37_original_component_plus21_joint_cases_PASS": true,
+  "cohorts": {
+    "authority": 84,
+    "clock_new": 24,
+    "interaction_new": 21,
+    "native_hooks": 18,
+    "owner_routes": 31,
+    "witness_new": 13
+  },
+  "created_utc": "2026-12-28T04:54:43.771533+00:00",
+  "global_current_state": {
+    "failures": [],
+    "pending": [
+      {
+        "id": 52226244233,
+        "name": "Operational Balance Web",
+        "status": "in_progress"
+      },
+      {
+        "id": 52226244141,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress"
+      }
+    ],
+    "terminal_workflows": 10,
+    "workflows": 12
+  },
+  "production_changed": false,
+  "qualifications": [
+    "133 targeted cases are subsets of AMASI1375; component37 and joint21 are subsets of authority84; all4XML total1521 observations.",
+    "No complete CI acceptance until remaining Operational Balance Web/Stock Eligibility reach terminal; no conditional Host/manual skip execution claim.",
+    "Original environment differs across jobs, including Gateway Ubuntu26/Python3.11; retain actual logs instead of a uniform environment assertion.",
+    "Own unsealed data-auditor re-entry hit existing-output guard before duplicate GET; fixed by receipt-verified byte reuse, retained as AUDIT-DERIVATION-FIRST-ERROR. Not source/test or original CI failure.",
+    "Windows local/source review229 remains a separate layer; current source producer still evidence=None and no owner activation or real provider global hard-cap acceptance.",
+    "GET-only custody; no repository imports/Actions mutations/Code/lease/provider/live/business/merge/publication."
+  ],
+  "raw_scope": "4 original joblogs +AMASI1ZIP/4XML +original selected workflow metadata/GET receipts; no new tests/builds/reruns",
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "targeted_material_findings": [],
+  "tree": "af126710b5435ef66310125ff216be7aa4f76774",
+  "verdict": "QUALIFIED_TARGETED_ORIGINAL_LINUX_CI_PASS_WHOLE_CI_PENDING"
+}

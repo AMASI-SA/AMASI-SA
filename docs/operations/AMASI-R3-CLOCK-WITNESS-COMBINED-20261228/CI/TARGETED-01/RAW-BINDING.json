@@ -1,0 +1,10 @@
+{
+  "all_hash_size_CRC_pass": true,
+  "bytes": 371282,
+  "file": "TARGETED-RAW.zip",
+  "manifest_rows": 68,
+  "manifest_sha256": "0a22db1ecf0ca921b4280a201ccee0391c0021810772710a8aea31afa90977ec",
+  "members": 69,
+  "report_sha256": "2397c183a62d817cf6dc644d4c5078fe48d849c49590dde7cd92ee6ee477430a",
+  "sha256": "50a536dba45eeeab93a18acaadc4c4698ad7bad0a75abc71dc7ef322aff32af8"
+}
