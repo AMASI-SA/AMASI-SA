@@ -1,6 +1,6 @@
 {
-  "state": "H08_THREE_NATIVE_SMOKE_PASS_H09_02_STATIC_BLOCKED_NEW_SUCCESSOR_PREP_ONLY",
-  "recorded_utc": "2026-12-28T17:55:55.771516+00:00",
+  "state": "H08_THREE_NATIVE_PASS_H09_03_STATIC_FIX_PEER_CLOSED_ONE_NATIVE_ATTEMPT_AUTHORIZED_NOT_YET_RUN",
+  "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Preserve H09-02 and prior Rootleadreport with explicit staticblocked addendum; await independent remaining findings, prepare separate narrow successor, review its exactbytes/newpins and new pure stageguard controls, then require a fresh Rootstartdecision. No native/service/client or Source0b change.",
+  "next_safe_action": "Operator may perform ONE exactlypinned H09-03/Plan08-03/outer04 attempt per Rootdecision; recheckall43pins andoriginalSDK/Source/binary/ownership/OSgates. Stopfirstfailure, save actualnativeprobe/type/returnedbody beforeSourceRED, latercasesNOTRUN, exactcleanup/STOP/freshOSempty. No Sourcefix/rerun/production/currentB acceptance from staticoroldtests.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -234,28 +234,32 @@
   "current_release_source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "current_release_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
   "H09_full21_preparation": {
-    "state": "H09_02_MATERIAL_STATIC_BLOCKER_NO_START_NEW_SUCCESSOR_PREP",
+    "state": "H09_03_ROOT_AND_PEER_STATIC_CLOSED_ONE_NATIVE_ATTEMPT_AUTHORIZED",
     "design_sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7",
     "design_peer": "4690c901623f7ebc1ece3f053b161ed8a5e2f2ae",
     "design_report_sha256": "3d57ec0d69202ae9fd83c3f79faace31049ef3b64e1aa6b1d5f52e5d1a823ef5",
     "case_scope": "21 total;20replica+1standalone;22sourcecalls including N18statuscontrol",
     "new_metadata_controller_required": true,
-    "actual_harness_plan_manifest_and_independent_byte_review": "Frozen02 actual31pins reviewed byRoot; peerCHANGES_REQUESTED, noexecution",
+    "actual_harness_plan_manifest_and_independent_byte_review": "Current03 43pins/old31 preservation/fulloutsideassignmentbytesAST/Planmetadataonly/70CRC69hash verified; Root345a/peerd37f closed",
     "native_executions": 0,
-    "Root_start_decision": "NOT_GIVEN",
+    "Root_start_decision": "R1-H09-FULL21-PREPARATION/ROOT-03-START-DECISION.json",
     "N19_real_MQL_array_identifier_RED_must_not_be_normalized_or_waived": true,
-    "current_harness_sha256": "46acd7567d36287605344c0536445f8d47dd6df7e4d9b18391f2d48ef76e57f4",
-    "input_manifest_sha256": "51ad0fa0e63f3800b9c4104a2a3a4359d17e5e1d1fa94bb971af4024d6ce5d01",
-    "frozen_current_pins": 31,
-    "pure_helper_checks": "12PASS0FES only; SDK/Source/realclient/service0; missed stage allowlist and are not native readiness",
+    "current_harness_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+    "input_manifest_sha256": "738492c9a98235e631fbf473c9f6e9253c5b68172b6f0ef77d5df9d034df3fe4",
+    "frozen_current_pins": 43,
+    "pure_helper_checks": "03new10groups/21modeacceptedIDs/13negativeexamples, testdoubleonly; old02twelve not rerun or transferred",
     "Root_lead_prior_report_sha256": "c478b0232efffd09a8287ad1bdb066dbc17f4e0b1b517ee4939d187fc5af4cb2",
     "Root_lead_prior_report_scope": "Frozen earlier preliminary leadreview preserved; independent materialfinding supersedes readiness, never startauthority",
-    "independent_material_finding": {
+    "Root_current03_static_report_sha256": "345a92a573f415ac3937e7202cec6729f8230b57275a6528d211a37fef164629",
+    "current03_independent_closure": "d37ffbbf20e1e55c06d298200215416e94679b75",
+    "current03_independent_report_sha256": "924bea848149cbcd0407e2c165bbff33973a93b90886febe53345255cc2539ee",
+    "old02_material_finding_preserved": {
       "scope": "HARNESS_STATIC_BLOCKER_NOT_SOURCE_OR_MONGO_RED",
       "code": "run_case893 calls sdk_cached_capability pre-ID, inherited305-309 allowlist accepts only N01/N20/N18; currentrequested third pre-N19 refuses before arrayprobe orsourcecall",
       "requested_first_new_ID": "N19",
       "new_successor": "Narrow fresh pre-stage whitelist and pure bad-ID/mode controls only; preserve all02/oldinputs",
-      "current_independent_review": "CONTINUES"
-    }
+      "current_independent_review": "7356ab5055123ad7fd8641be95fbc2addce58839 CHANGES_REQUESTED; F01 fixed only in03"
+    },
+    "current03_F01": "STATIC_FIX_VERIFIED_NO_NATIVE_ACCEPTANCE"
   }
 }

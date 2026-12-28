@@ -1,6 +1,6 @@
 {
-  "state": "SOURCE_A23_INPUT_CI_CLOSED_CURRENT_B8CC3_CI_HOST_INPUT_PEERS_CLOSED_NATIVE_PENDING",
-  "recorded_utc": "2026-12-28T17:55:55.771516+00:00",
+  "state": "SOURCE_A23_AND_B8CC3_CI_HOST_INPUT_PEERS_CLOSED_NATIVE_REHEARSAL_RUNNING_ONCE",
+  "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
   "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -62,7 +62,7 @@
     "historical_snapshot_only": true,
     "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
-  "next_safe_action": "Execute reviewed currentB8cc3 clone-only native Code rehearsal ONCE with pinned302874/970853 bootstrap/capture after their own fresh originalinactiveguard/MainEC/clean/environment checks; preserve first failure and original streams, compare fullcurrent generated+intent maps to both currentHosts. No /app source/env mutation or lease. H09-02 has independent material static stage-allowlist blocker, new narrow successor preparation/review only, no R1native. Later separate exactversion owner publish authorization.",
+  "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
   "source_R1_future_excluded": true,
   "new_B_created": true,
   "new_owner_publication_authorization": false,
@@ -162,7 +162,7 @@
     "PR": 2625,
     "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
     "BCI_custody_and_peer": "5390a6524f382b58f259cce24a4a757fd8b750a9 qualifiedclosed; later fullRAWremote f3ab806d8ef8194e92f629df42c82da8d17bae47 verified",
-    "actual_Code": "NOT_RUN",
+    "actual_Code": "Original frozen currentBOOTSTRAP invokedonce and helperlaunched; completion/raw/current396mapsreview pending",
     "owner_publication_authorization": "NOT_REQUESTED"
   }
 }

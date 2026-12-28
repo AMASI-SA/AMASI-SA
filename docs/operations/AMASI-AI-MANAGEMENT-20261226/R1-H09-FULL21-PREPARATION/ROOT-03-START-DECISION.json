@@ -1,0 +1,83 @@
+{
+  "state": "ROOT_AUTHORIZED_ONE_LOCAL_NATIVE_H09_03_FULL21_ATTEMPT_ONLY_NOT_PRODUCTION",
+  "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "harness_file": "NATIVE-HARNESS-09-03.py",
+  "harness_bytes": 93173,
+  "harness_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+  "controller_file": "RUN-NATIVE-FULL21-CAPTURE-04.py",
+  "controller_sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+  "private_plan_file": "NATIVE-PLAN-08-03.json",
+  "private_plan_sha256": "882f285a9ec87d3b1daa8c84fb0ef1825113725908b584a5ab7d5f6e78220e3d",
+  "private_input_manifest_file": "PRIVATE-H09-INPUT-MANIFEST-12.json",
+  "private_input_manifest_sha256": "738492c9a98235e631fbf473c9f6e9253c5b68172b6f0ef77d5df9d034df3fe4",
+  "current_pins_to_recheck": 43,
+  "Root_lead_static_report_sha256": "345a92a573f415ac3937e7202cec6729f8230b57275a6528d211a37fef164629",
+  "independent_current03_closure": "d37ffbbf20e1e55c06d298200215416e94679b75",
+  "independent_current03_report_sha256": "924bea848149cbcd0407e2c165bbff33973a93b90886febe53345255cc2539ee",
+  "Root_fresh_remote_peer_bytes_hash_verified": true,
+  "old02_7356_CHANGES_REQUESTED_preserved": true,
+  "requested_replica_ids": [
+    "N01",
+    "N20",
+    "N19",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N21",
+    "N13",
+    "N14",
+    "N15",
+    "N17",
+    "N16"
+  ],
+  "requested_standalone_ids": [
+    "N18"
+  ],
+  "planned_case_counts": {
+    "replica": 20,
+    "standalone": 1,
+    "total_unique": 21,
+    "source_calls_if_all_complete": 22
+  },
+  "actual_at_decision": {
+    "service_starts": 0,
+    "real_clients": 0,
+    "source_calls": 0,
+    "native_cases": 0
+  },
+  "OS_port27837_fresh_read": {
+    "state": "FRESH_OS_PORT_READ_ONLY",
+    "utc": "2026-12-28T18:19:03.6514204Z",
+    "port": 27837,
+    "listeners": 0,
+    "success": true,
+    "network_client_or_service_started": false
+  },
+  "exact_pinned_START05_sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e",
+  "exact_pinned_STOP05_sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5",
+  "mongod8_0_12_sha256": "bcedfd096af9c15f9c046aa83011f0d32b33d57c08a80426e87afc70a0abc67e",
+  "bounds": [
+    "Same exact pinned native SDK environment/provenance and private Plan08-03 only; recheck43pins/source/binary/unusedownedroot/kernelPID/listener and ownership before any service/client",
+    "Replicamode START once, original outer04/harness03 once; at most bootstrap1 then fixture1, normal exactclose+receipt before handoff,liveMax1/sourcectors0",
+    "Stopfirstunexpectedfailure, mark laterIDs/modes NOTRUN, no source retry/normalization/replay or fixture/schema waiver",
+    "Standalone START once only if all20replicaPASS, exactfixturecleanup/roleclose/ownedSTOP and fresh successful OSempty gate passed",
+    "Registered active fixture synchronization only as reviewed, sameclient distinct writer session; settle/join all pending callbacks/writers/session work before exactUUIDcleanup/close/restore",
+    "Zero Source businessAPI/wirewrites; seed/controlled fixturemutation/drop are separate owned synthetic test data only;9collectionsequality or singledeclaredmutation exact",
+    "N19 must retain bounded actualMongo matching probe, actualarraytypewitness and original returned result before classifying SourceRED",
+    "No Source0b edits until retained actualRED and Root review. No further native rerun without new frozenreviewed inputs/Rootdecision",
+    "Retain original streams/caseXML/SDK/source/role/wire/snapshot/OS receipts privatelyD and publish only privacy-scanned sanitized custody",
+    "No other databases/files/services, old5failed/h08threePASS/current CodeA23B/prod/lease/env/provider/ad/financial/business action or owneractivation"
+  ],
+  "owner_or_current_release_acceptance": false,
+  "no_actual_private_namespace_values_in_this_public_decision": true
+}

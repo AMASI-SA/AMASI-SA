@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_B8CC3_CI_HOST_STATIC_INPUT_GATES_CLOSED_CODE_CONNECTED_NATIVE_NOT_RUN",
-  "recorded_utc": "2026-12-28T17:55:55.771516+00:00",
+  "state": "CURRENT_B8CC3_NATIVE_ISOLATED_REHEARSAL_LAUNCHED_ONCE_COMPLETION_PENDING",
+  "recorded_utc": "2026-12-28T18:20:28.351060+00:00",
   "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
   "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -70,13 +70,13 @@
     "root_PR_connector_corroborated_exact_B_base_EC": true
   },
   "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
-  "actual_Code_rehearsal": "NOT_RUN",
+  "actual_Code_rehearsal": "LAUNCHED_ONCE_PENDING_COMPLETION_AND_RAW_PACKAGE_MAP_REVIEW",
   "current_App_guard_state": "ORIGINAL_STATUS_UI_OBSERVED_ACTIVE_FALSE; temporal read only, frozen bootstrap must recheck",
   "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
   "new_lease_publish_activation_business_write": false,
   "owner_publication_authorization": "NOT_REQUESTED",
   "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-  "next_safe_action": "Execute reviewed currentB8cc3 clone-only native Code rehearsal ONCE with pinned302874/970853 bootstrap/capture after their own fresh originalinactiveguard/MainEC/clean/environment checks; preserve first failure and original streams, compare fullcurrent generated+intent maps to both currentHosts. No /app source/env mutation or lease. H09-02 has independent material static stage-allowlist blocker, new narrow successor preparation/review only, no R1native. Later separate exactversion owner publish authorization.",
+  "next_safe_action": "Monitor ONLY original currentCode launch; no rerun. On success capture original archive with reviewed970853capture, retrieve exactbytes and independently compare all currentgenerated+intent paths/bytes/sizes/modes to BOTH current396Hostmaps. Preserve firstfailure. No publication until actualcurrentnative closes and later owner exactversion approval.",
   "current_Host_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
     "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -212,5 +212,18 @@
     "guard_active": false,
     "raw_stream_and_exit_qualification_retained": true,
     "native_rehearsal": "NOT_RUN"
+  },
+  "current_original_BCI_final_handoff": "b411bad4c4829166d06cc2c8039eb99a3dc2e915",
+  "actual_native_start_observation": {
+    "file": "NATIVE-INPUTS/ACTUAL-NATIVE-START-OBSERVATION-01.json",
+    "sha256": "ee4010c07112594af1c67f15c583acbfcac370dd9041ceeef332ba2083ddfaef",
+    "started_utc": "2026-12-28T18:09:47.288338+00:00",
+    "original_BOOTSTRAP_invocations": 1,
+    "isolated_helper_launches_reported": 1,
+    "frozen_own_fresh_original_guard_inactive_MainEC_clean_host24_Yarn12222_aarch64_preflight_passed": true,
+    "completion": null,
+    "exit": null,
+    "startup_UI_metadata_not_full_RAW_acceptance": true,
+    "pre_target_UI_SyntaxError_and_no_raw_stderr_qualification_retained": true
   }
 }

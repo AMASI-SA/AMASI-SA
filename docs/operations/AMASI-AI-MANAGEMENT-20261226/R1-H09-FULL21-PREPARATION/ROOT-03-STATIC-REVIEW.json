@@ -1,0 +1,33 @@
+{
+  "state": "ROOT_LEAD_QUALIFIED_STATIC_H09_03_DELTA_REVIEW_PASS_PENDING_PEER_CLOSURE_NOT_START_AUTHORITY",
+  "utc": "2026-12-28T18:15:43.384504+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "source_clean": true,
+  "current_manifest_sha256": "738492c9a98235e631fbf473c9f6e9253c5b68172b6f0ef77d5df9d034df3fe4",
+  "current43pins_exact": 43,
+  "old31pins_unchanged_exact": 31,
+  "current_harness_bytes": 93173,
+  "current_harness_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+  "single_known_stage_assignment_only": true,
+  "reversing_assignment_restores02_full_bytes_and_AST": true,
+  "new_stage_scope": "Fixed bootstrap stages and original poll branch preserved; pre-ID requires current fixture role, requestedID and currentmodeknownID. Does not bypass original role/client identity/TTL/server/205/8192/20s/15s/query/overwrite/cap checks.",
+  "Plan02_to03_only_H09_preparation_metadata_changed": true,
+  "outer04_byte_exact": true,
+  "private_archive": {
+    "bytes": 127413,
+    "members": 70,
+    "hashes": 69,
+    "sha256": "af1e694b84b18c56b68d78d16f8ebe06ad0e6cd1ff07c9ea08758cd52e35f204",
+    "CRC_and_all_hashes_independently_verified": true,
+    "availability": "D-only no publicRAW claim"
+  },
+  "old02_CHANGES_REQUESTED_peer": "7356ab5055123ad7fd8641be95fbc2addce58839",
+  "F01_current03_status": "STATIC_FIX_VERIFIED_ONLY_NO_NATIVE_RUN",
+  "current_pure_scope": "10 new stageguard test-double groups with21mode-correct accepted IDs and13negative examples; no SDK/Source/client/service; old12 results not rerun or transferred",
+  "actual_native_service_clients_source_calls": 0,
+  "material_findings": [],
+  "independence": "Root lead review, not independent peer or independent semantic approval of prior plan",
+  "next": "Wait actual current independent03 closure then new exact43pin Rootstartdecision; preserve first actualnative RED before any Source0b fix",
+  "no_native_Code_currentB_production_stockquantity_cost_or_owner_acceptance": true
+}
