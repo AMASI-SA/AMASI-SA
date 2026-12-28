@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:13:47.554Z",
+  "packet_commit": "e8c098f518636e77050c7a6655bdb0b2cd074dc7",
+  "report_path": "docs/operations/AMASI-R1-H09-FULL21-PLAN-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "3d57ec0d69202ae9fd83c3f79faace31049ef3b64e1aa6b1d5f52e5d1a823ef5",
+  "manifest_sha256": "4a638982d30848b7413f760a4cd6f839dc050d505dd20739adeb9bb32cb05393",
+  "verdict": "QUALIFIED_DESIGN_PREPARATION_PASS_NOT_IMPLEMENTATION_OR_START_AUTHORIZATION",
+  "input_plan_sha256": "8c5334690419ad828aaab8204f8fe3749e350c072d0aef11aa6f3197d400bca7",
+  "input_manifest_sha256": "3700f1242daef2e35ba6a5412ed2c960b7d42d51849836af397ab3b866194b00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "planned_ids": 21,
+  "H09_executions_at_plan_freeze": 0,
+  "private_identity_allocated_at_plan_freeze": false,
+  "implementation_reviewed": false,
+  "eight_exact_implementation_gates_documented": true,
+  "legacy_outer03_three_case_literal_requires_explicit_alignment_or_qualification": true,
+  "three_review_files_byte_exact": true,
+  "reviewer_subject_SDK_DB_or_network_acquisitions": 0,
+  "ledger": {
+    "id": 8158121077,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8158121077"
+  }
+}

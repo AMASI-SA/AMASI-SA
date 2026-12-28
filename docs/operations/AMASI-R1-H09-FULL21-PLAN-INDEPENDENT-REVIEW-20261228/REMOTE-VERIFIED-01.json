@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:13:07.866Z",
+  "commit": "e8c098f518636e77050c7a6655bdb0b2cd074dc7",
+  "parent": "15fac69971cbe7f4a3eaa6bc0d1bd9e9bb16c3f2",
+  "tree": "f8f11d73abd849b98e20dc0b355f7adea8290d2e",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PLAN-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 9423,
+      "sha256": "3d57ec0d69202ae9fd83c3f79faace31049ef3b64e1aa6b1d5f52e5d1a823ef5",
+      "Git_blob": "be715ccc1f431c035248948d0359c39014b600c5",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PLAN-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 317,
+      "sha256": "4a638982d30848b7413f760a4cd6f839dc050d505dd20739adeb9bb32cb05393",
+      "Git_blob": "6f9de9e212e761355a1deb66e01bac937911e628",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-H09-FULL21-PLAN-INDEPENDENT-REVIEW-20261228/DERIVATION.json",
+      "bytes": 16588,
+      "sha256": "4d80e481dd0710329b024f3d8c49b87a94a60bf3dba4b6ec57dec1ef359acf3a",
+      "Git_blob": "7bd4bcf474260f0203e2bbc832621458c8ae9603",
+      "byte_equal": true
+    }
+  ],
+  "only_three_review_docs_added": true,
+  "H09_implementation_or_execution_accepted": false
+}
