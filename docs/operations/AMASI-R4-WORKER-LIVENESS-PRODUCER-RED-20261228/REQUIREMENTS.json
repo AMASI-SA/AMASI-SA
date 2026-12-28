@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "requirement": "Reuse existing native heartbeat",
+      "result": "SOURCE_CONFIRMED"
+    },
+    {
+      "requirement": "Preserve generic/Qoyod/TTL/cadence in original diagnostic",
+      "result": "CONTROL_PASS"
+    },
+    {
+      "requirement": "Demonstrate missing proof surface",
+      "result": "EXPECTED_RED_ONLY_FIELD_ABSENT"
+    },
+    {
+      "requirement": "Bound actual Task context and clocks",
+      "result": "ROOT_UNIFIED_SCHEMA_PENDING_IMPLEMENTATION"
+    },
+    {
+      "requirement": "Native producer-consumer acceptance or activation",
+      "result": "NOT_RUN_NOT_AUTHORIZED_BY_THIS_EVIDENCE"
+    }
+  ]
+}

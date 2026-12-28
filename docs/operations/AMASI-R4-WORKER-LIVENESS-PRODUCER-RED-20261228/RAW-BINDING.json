@@ -1,0 +1,12 @@
+{
+  "path": "RAW-DIAGNOSTIC-01.zip",
+  "bytes": 30105,
+  "sha256": "0fe6ae5ca909c23fcf99cec0c632a5b71c7e981759f999125973ab27a0eb4df7",
+  "members": 20,
+  "member_hashes_verified": 19,
+  "CRC_passed": true,
+  "source_only_tests": "1PASS_1EXPECTED_FAIL_0ERROR_0SKIP",
+  "source_patch": false,
+  "worktree_created": false,
+  "real_worker_DB_or_provider": false
+}

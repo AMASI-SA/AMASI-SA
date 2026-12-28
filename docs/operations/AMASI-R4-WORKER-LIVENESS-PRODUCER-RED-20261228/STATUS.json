@@ -1,0 +1,10 @@
+{
+  "task": "R4_PRODUCER_SCOPE_AND_ORIGINAL_MOCKED_PULSE_RED",
+  "state": "DIAGNOSTIC_RED_SAVED_NO_IMPLEMENTATION",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "original_mocked_pulse_tests": "1PASS_1EXPECTED_FAIL_0ERROR_0SKIP",
+  "root_single_author": "/root/shared_memory",
+  "no_worktree_or_source_patch": true,
+  "next": "Wait for immutable R4 implementation; review independently without editing its source.",
+  "production_changed": false
+}

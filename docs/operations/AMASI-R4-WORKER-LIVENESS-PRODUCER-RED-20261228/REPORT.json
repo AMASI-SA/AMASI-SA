@@ -1,0 +1,87 @@
+{
+  "task": "R4_PRODUCER_SCOPE_AND_ORIGINAL_MOCKED_PULSE_RED",
+  "state": "DIAGNOSTIC_RED_SAVED_NO_IMPLEMENTATION",
+  "examined_source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "original_contract_commit": "aae3980499666aaf32cf329602f3df559c5bbcf8",
+  "original_contract_sha256": "32ca4faac799c39f17e46fab980947ba479d917af6b2fc7d72024786ef4245a7",
+  "current_consumer_unknown_is_truthful": true,
+  "existing_reuse": {
+    "producer": "backend/background_worker_runner.py:heartbeat",
+    "collection": "background_worker_status",
+    "native_interval_seconds": 10,
+    "native_expiry_seconds": 45,
+    "native_clock": "MongoDB $$NOW",
+    "named_saved_review_task": "mezan-ai-team-saved-evidence",
+    "no_new_loop_worker_queue_lease_or_collection": true
+  },
+  "source_gap": {
+    "producer": "Original generic heartbeat publishes jobs and Qoyod liveness but no AI-specific owner/release-bound proof.",
+    "context": "mezan_ai_team_runtime.run captures configured_identity().tenant_id once. configured_identity parses native configuration; a later heartbeat reread cannot assign that old Task to a different newly configured owner.",
+    "reader": "Current executive returns worker_is_running=null with an explicit gap, which is correct for current evidence."
+  },
+  "diagnostic_red": {
+    "test_file": "RED-ORIGINAL-PULSE.py",
+    "original_heartbeat_sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+    "original_mocked_pulses": 1,
+    "tests": 2,
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "harness_exit": 1,
+    "wrapper_exit": 0,
+    "control": "Exact existing generic job flags, Qoyod three-field projection, $$NOW fields, parent selector/upsert,45s TTL expression and10s sleep are preserved.",
+    "only_expected_failure": "Missing nested ai_team_saved_review field.",
+    "test_kind": "Function-only original source extracted by AST, synthetic task objects, in-memory DB, controlled Qoyod import and terminating fake sleep. No event loop or heartbeat task is started.",
+    "limits": "This diagnostic proves the absent feature surface only. It does not authorize or validate an unbound Task and is not the future positive owner/release acceptance fixture. Future GREEN must use the actual trusted captured Task context.",
+    "inner_network_subprocess_dotenv_attempts": 0,
+    "isolated_python_test_harness_started": true,
+    "source_or_environment_flags_modified": false
+  },
+  "root_unified_schema_proposal": {
+    "status": "Root unified nine fields and appointed a single implementation author; no implementation by this reviewer.",
+    "field": "ai_team_saved_review",
+    "keys": [
+      "schema_version",
+      "user_id",
+      "source_git_sha",
+      "release_id",
+      "job_name",
+      "running",
+      "sampled_at",
+      "stored_at",
+      "expires_at"
+    ],
+    "job_name": "Fixed saved-review task only; never generic job list or pipeline details.",
+    "owner_release": "Immutable memory-only context from the same actual Task when run captures its owner/principal and validated source/release identity; revalidate exact captured binding before positive proof.",
+    "time": "sampled_at UTC literal after all awaits and Task recheck; stored_at Mongo $$NOW; expires_at=min(sampled_at+45s,stored_at+45s). Reader checks both sample/storage freshness and expiry with a current clock after awaits.",
+    "failure": "Each disabled/unavailable/ambiguous/failed AI-binding pulse removes any old AI proof in the same existing heartbeat update; generic renewal cannot refresh an old proof.",
+    "projection": "Owner predicate on original nested user_id and a strict AI-proof whitelist through existing DecisionDatabase snapshot and budgets. No parent identifiers, generic job names, pipeline data, messages, payloads or credentials."
+  },
+  "producer_scope_for_single_author": [
+    "Tiny native Task-context capture in mezan_ai_team_runtime.run with no queue/claim/handler/authority changes.",
+    "Optional bounded proof construction and old-proof clearing in the existing background_worker_runner heartbeat update. Keep all generic/Qoyod/stock startup, shutdown, flags, job data, interval and TTL behavior.",
+    "Existing hook/unit fixtures plus genuine native producer-to-reader cases when implementation is separately frozen; no new worker/heartbeat service."
+  ],
+  "required_before_GREEN_not_run": [
+    "Actual same Task owner/principal/source/RG capture; old Task plus new configured owner/release must not be relabeled.",
+    "Disabled or failed optional lookup after a valid pulse removes old proof while preserving original general/Qoyod update; cancellation/shutdown still propagates.",
+    "Sample after awaited lookups and Task recheck; delayed DB write cannot renew a stale sample; future/stale/invalid proof remains unknown.",
+    "Native Mongo pipeline literal handling of owner/source/release/job/sample data, plus stored clock and expiry bounds.",
+    "Positive public full and financial/team views; optional gap=None must not enter a mixed sorted set.",
+    "Consumer source row/byte/deadline guards and counters remain authoritative; no raw DB/new session or swallowing capacity/timeout failures.",
+    "Foreign owner/release, absent/malformed/old/future proofs, missing/duplicate Task and replica uncertainty remain unknown; never global absence false from one process."
+  ],
+  "ownership": {
+    "single_implementation_author": "/root/shared_memory",
+    "this_agent": "Evidence-only now; independent producer/context/clock/clear-old-proof/Mongo review after immutable freeze",
+    "source_worktree_created": false,
+    "source_edits": false,
+    "partial_patch_shared": false
+  },
+  "privacy": "All runtime inputs in this diagnostic are synthetic; no live owner identifiers, business data, amounts or credentials.",
+  "native_DB_provider_or_Code_actions": false,
+  "activation_or_publication_authority": false,
+  "unified_contract_commit": "48a4fb6c3c360ccc7a87b585aa4a93864551d075",
+  "unified_contract_sha256": "b978048df2313d56fbd875c202f54b2d39111997aa0eadcf6f50db4066f9eb82"
+}

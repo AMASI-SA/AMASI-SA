@@ -1,0 +1,39 @@
+{
+  "scope": "R4 independent producer diagnostic and agreed contract only; not an implementation or native liveness acceptance",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "base_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "unified_contract_commit": "48a4fb6c3c360ccc7a87b585aa4a93864551d075",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 6092,
+      "sha256": "08b8beec52aedd84905b4b1a13c9ee8e1d5d079af913d64893301d999545f47a"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 649,
+      "sha256": "7965f1624906ce515ac9a36ceea469182e71bb16d1d22c8873e27f59858827f5"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 462,
+      "sha256": "3e552a771aa4412fb5461e38692e91342cad1c25e0a4df7148a1d52597a9b479"
+    },
+    {
+      "path": "UNIFIED-SOURCE-CONTRACT.json",
+      "bytes": 5988,
+      "sha256": "b978048df2313d56fbd875c202f54b2d39111997aa0eadcf6f50db4066f9eb82"
+    },
+    {
+      "path": "RAW-DIAGNOSTIC-01.zip",
+      "bytes": 30105,
+      "sha256": "0fe6ae5ca909c23fcf99cec0c632a5b71c7e981759f999125973ab27a0eb4df7"
+    },
+    {
+      "path": "RAW-BINDING.json",
+      "bytes": 360,
+      "sha256": "c7c7f2fc381cd3665275f2bb9b66c647727233f3100c944576270a15bf309d4d"
+    }
+  ],
+  "source_or_intent_mutation": false
+}
