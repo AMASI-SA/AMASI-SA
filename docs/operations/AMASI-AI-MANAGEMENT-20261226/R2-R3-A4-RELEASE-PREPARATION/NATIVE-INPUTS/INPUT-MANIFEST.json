@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "path": "BOOTSTRAP.py",
+      "bytes": 7800,
+      "sha256": "4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6"
+    },
+    {
+      "path": "CAPTURE.py",
+      "bytes": 4792,
+      "sha256": "a57ab98d363f290c5f9ecce8ed73a32cf2049fde11f9432721f37a192845470b"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1349,
+      "sha256": "4b2b4d595e0937868f1e8cc13ff03eaa5d6c0a5782d44f7df4d2cab6a1cb887f"
+    }
+  ],
+  "execution": "NOT_RUN",
+  "static_checks": [
+    "operator AST",
+    "nested monitor AST",
+    "capture AST",
+    "actual JSON newline literals",
+    "preflight capture paths bounded to owned launcher"
+  ]
+}

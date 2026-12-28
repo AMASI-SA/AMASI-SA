@@ -115,6 +115,8 @@
   "expected_runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
   "mutation_or_cache_refresh_operations": 0,
   "flags_permissions_or_authority_changed": false,
-  "independent_review": "IN_PROGRESS",
-  "raw_IDs_quantities_prices_costs_private_D_only": true
+  "independent_review": "9382cf551fba391aeb083d5d3a15f7be3c76d363",
+  "raw_IDs_quantities_prices_costs_private_D_only": true,
+  "physical_coverage_diagnosis": "068d7839d27ff08c0e6e5e54f2827f8d977a5150",
+  "provider_page": 1
 }

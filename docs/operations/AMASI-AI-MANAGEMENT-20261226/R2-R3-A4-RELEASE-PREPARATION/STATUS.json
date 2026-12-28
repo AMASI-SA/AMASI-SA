@@ -57,9 +57,32 @@
   "source_CI_original_packet": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
   "source_native_independent_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
   "candidate_independent_input_review": "41df913ca030c6fa7a6f58a06215398445af16d1",
-  "B_CI": "RUNNING_OR_QUEUED_ORIGINALS",
-  "Host20_24": "PENDING",
+  "B_CI": "13 workflows in first current author snapshot, collecting originals; no assumed22 count",
+  "Host20_24": "AUTHOR_ORIGINALS_SUCCESS_RECORDS_READY_INDEPENDENT_REVIEW_RUNNING",
   "isolated_native_rehearsal": "NOT_RUN",
   "publication_approval": "NOT_REQUESTED",
-  "production": "UNCHANGED_D465"
+  "production": "UNCHANGED_D465",
+  "source_CI_independent_review": "6f3b500bb8969d6382870675bdc92af5a6fb3102",
+  "Code_access": {
+    "state": "WAITING_OWNER_MANUAL_RESTORE",
+    "fresh_project_tab": true,
+    "project": "Salla Analytics",
+    "observed": "Agent sleeping then Resuming, Code pane loading; new direct Code tab did not load",
+    "resume_clicked_once": true,
+    "current_original_guard_status": "NOT_READ",
+    "current_Main_HEAD": "NOT_READ",
+    "CLI_or_native_rehearsal_commands_executed": 0,
+    "takeover_requested": true,
+    "no_new_lease_or_publication": true,
+    "credit_banner_observed_but_causal_claim_or_purchase": false
+  },
+  "native_operator_inputs": {
+    "path": "NATIVE-INPUTS/INPUT-MANIFEST.json",
+    "state": "PREPARED_NOT_RUN",
+    "generic_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "wrapper_sha256": "4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6",
+    "static_AST_pass": true,
+    "independent_review": "PENDING"
+  },
+  "next_safe_action": "While manual browser takeover is pending, make no CUA calls and do not emit browser completion. Finish BCI/Host original evidence and independent reviews. After explicit owner handback, obtain fresh Code/terminal state, run original /app status and preserve Main before using the reviewed isolated operator. No merge/publication/activation authorization has been requested for B095."
 }

@@ -140,7 +140,7 @@
     "Saved catalogue color-value/variant references do not align;2colorcasesNOT_RUN; no physical/catalogue stock or valuation fabrication.",
     "Financial/physical data remain incomplete; netprofit/valuation and productionPERF1under2s/hard15000ceiling/continuousChatGPTworker are not certified."
   ],
-  "next_safe_action": "Do not repeat completed PR2607 publish/verify or its financial cases. Preserve ChatGPT draft. Finish original B095 CI/Hosts and independentreviews; inspect original /app guard status before any isolated rehearsal and preserve Main/untracked files. No lease/merge/publish/activation before their gates and new concrete owner approval. Finish offline livecolor evidence review; keep null quantities and original saved cohort qualifications.",
+  "next_safe_action": "While manual browser takeover is pending, make no CUA calls and do not emit browser completion. Finish BCI/Host original evidence and independent reviews. After explicit owner handback, obtain fresh Code/terminal state, run original /app status and preserve Main before using the reviewed isolated operator. No merge/publication/activation authorization has been requested for B095.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -3769,8 +3769,10 @@
       "expected_runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
       "mutation_or_cache_refresh_operations": 0,
       "flags_permissions_or_authority_changed": false,
-      "independent_review": "IN_PROGRESS",
-      "raw_IDs_quantities_prices_costs_private_D_only": true
+      "independent_review": "9382cf551fba391aeb083d5d3a15f7be3c76d363",
+      "raw_IDs_quantities_prices_costs_private_D_only": true,
+      "physical_coverage_diagnosis": "068d7839d27ff08c0e6e5e54f2827f8d977a5150",
+      "provider_page": 1
     }
   },
   "latest_workstream_rollup": {
@@ -4003,7 +4005,7 @@
     "later_live_diagnostic_state": "QUALIFIED_TWO_COLOR_BOUND_READS_PHYSICAL_AVAILABILITY_UNPROVEN",
     "later_native_calls": 4,
     "known_physical_quantities": false,
-    "independent_review": "IN_PROGRESS"
+    "independent_review": "9382cf551fba391aeb083d5d3a15f7be3c76d363"
   },
   "next_release_pair": {
     "state": "B_WIP_FOR_CI_AND_REHEARSAL_NOT_PUBLICATION_READY",
@@ -4041,6 +4043,28 @@
     "Host20_24": "PENDING",
     "isolated_native_rehearsal": "NOT_RUN",
     "publication_approval": "NOT_REQUESTED",
-    "production": "UNCHANGED_D465"
+    "production": "UNCHANGED_D465",
+    "source_CI_independent_review": "6f3b500bb8969d6382870675bdc92af5a6fb3102",
+    "Code_access": {
+      "state": "WAITING_OWNER_MANUAL_RESTORE",
+      "fresh_project_tab": true,
+      "project": "Salla Analytics",
+      "observed": "Agent sleeping then Resuming, Code pane loading; new direct Code tab did not load",
+      "resume_clicked_once": true,
+      "current_original_guard_status": "NOT_READ",
+      "current_Main_HEAD": "NOT_READ",
+      "CLI_or_native_rehearsal_commands_executed": 0,
+      "takeover_requested": true,
+      "no_new_lease_or_publication": true,
+      "credit_banner_observed_but_causal_claim_or_purchase": false
+    },
+    "native_operator_inputs": {
+      "path": "NATIVE-INPUTS/INPUT-MANIFEST.json",
+      "state": "PREPARED_NOT_RUN",
+      "generic_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+      "wrapper_sha256": "4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6",
+      "static_AST_pass": true,
+      "independent_review": "PENDING"
+    }
   }
 }

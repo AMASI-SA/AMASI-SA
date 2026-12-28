@@ -1,0 +1,22 @@
+{
+  "state": "PREPARED_NOT_RUN_CODE_MANUAL_ACCESS_PENDING",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "reused_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "reused_generic_runner_sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+  "fresh_original_Main_status_required": true,
+  "allowed_actual_host_nodes": [
+    "20.20.2",
+    "24.19.0"
+  ],
+  "no_marker_or_environment_clearing": true,
+  "no_Main_source_update_or_untracked_deletion": true,
+  "no_lease_prepare_publish_or_business_calls": true,
+  "no_native_or_guard_command_executed_yet": true,
+  "success_capture_is_not_deployment_or_approval": true,
+  "failure_rule": "Preserve all raw launch/preflight/native files and checkpoint the first failure; no automatic rerun or reconstruction. CAPTURE success path is used only after original exit0 and final success.",
+  "expected_compare": "After genuine native success, compare its all396 generated/intent records with both original Host packages; no inference from metadata alone."
+}
