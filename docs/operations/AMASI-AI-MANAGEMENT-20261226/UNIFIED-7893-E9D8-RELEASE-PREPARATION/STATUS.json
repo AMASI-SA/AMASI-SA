@@ -1,5 +1,5 @@
 {
-  "state": "B_FROZEN_STATIC_AND_HOST_REVIEW_QUALIFIED_BCI_AND_NATIVE_PENDING",
+  "state": "QUALIFIED_CURRENT_B_CI_HOST_INPUTS_FROZEN_R2_PROVENANCE_AND_CODE_HOLD",
   "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
@@ -46,7 +46,7 @@
   "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2616",
   "PR_B_draft": true,
   "current_B_CI_Host": {
-    "BCI_state": "ORIGINAL_TERMINAL_SUMMARY_FULL_CUSTODY_AND_REVIEW_PENDING",
+    "BCI_state": "QUALIFIED_INDEPENDENT_BCI_HOST_INPUT_PASS_ORIGINAL_RAW_REMOTE_CLOSURE_PENDING",
     "latest_collector_observation_utc": "2026-12-28T09:05:48Z",
     "actual_workflow_counts_at_that_observation": {
       "success": 17,
@@ -105,8 +105,48 @@
     },
     "Host_review_remote_readback_commit": "e1843fb63b107f7901ac9e82df0ee24834f55679",
     "Host_review_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/HOST-01/HOST-REVIEW-REPORT.json",
-    "Host_original_raw_remote_closure": "PENDING_COLLECTOR_NOT_ASSUMED",
-    "HTTP_evidence": "Original inline assertions and successful original step only; no raw responses or exact request count retained."
+    "Host_original_raw_remote_closure": "CLOSED_9a1387390d56e74d7df4cf7e5b1d40402e0c7908",
+    "HTTP_evidence": "Original inline assertions and successful original step only; no raw responses or exact request count retained.",
+    "independent_BCI_review": "cf983d3d325320ff13ff17b1cf563f0aa2810d4a",
+    "independent_BCI_report_path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-REPORT.json",
+    "independent_BCI_report_sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
+    "independent_BCI_manifest_sha256": "d0eb9ee56c530adeff352e7f5efbc7fe9c8c13b7b38f1163b7dfff66ce040e96",
+    "actual_jobs": {
+      "success": 35,
+      "skipped": 6
+    },
+    "actual_checks": {
+      "success": 36,
+      "skipped": 6
+    },
+    "required_success": 4,
+    "actual_checkouts": {
+      "literal_B": 19,
+      "merge_tree_equivalent": 16
+    },
+    "XML": {
+      "files": 15,
+      "parent_testcase_nodes": 20914,
+      "F_E_S": [
+        0,
+        0,
+        0
+      ],
+      "header_total": 21397,
+      "subtest_surplus": 483,
+      "not_unique_experiment_count": true
+    },
+    "warnings": 37,
+    "quiet_skips_and_deselections_retained": true,
+    "original_BCI_metadata_commit": "e1fc5605840ea5f9e94391cdfc75f8fa0a01788a",
+    "original_BCI_raw_zip_sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e",
+    "original_BCI_raw_zip_bytes": 35559506,
+    "original_BCI_raw_zip_members": 1075,
+    "original_BCI_raw_zip_hashrows": 1074,
+    "original_BCI_raw_remote_commit": "PENDING_NOT_ASSUMED",
+    "fixture_benchmark_cold_ms": 1379.5547889999398,
+    "fixture_four_target_flags_true_not_production_latency": true,
+    "independent_review_no_material_finding_scope": "Current official CI/Host custody and coverage only; subsequent separately reproduced R2 provenance defect is a distinct source-readiness hold."
   },
   "source_PR": 2615,
   "source_original_CI_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
@@ -155,5 +195,11 @@
   },
   "reviewed_native_inputs_immutable_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
   "native_input_original_PENDING_fields": "Historical state at input freeze; subsequent review is recorded here without changing reviewed input bytes.",
-  "next_safe_action": "Close original current-B BCI/Host raw remote custody and independent BCI review. Await explicit Code handback; then inspect original /app status, branch/HEAD/tracked cleanliness and fresh origin before the reviewed clone-only native rehearsal. No merge, lease or publish is currently authorized."
+  "next_safe_action": "Close sole collector current-B raw remote custody. Complete the isolated R2 provenance successor source/GREEN and independent review, then compose a new exact source/intent pair with fresh production reconciliation. Preserve #2616/A5/B unchanged as a reviewed baseline, not publication ready. Browser takeover remains pending: no CUA until explicit user handback; original /app status before any future native action. No new publication or activation authorized.",
+  "R2_provenance_publication_hold": "R2-PROVENANCE-REPAIR-STATUS.json",
+  "R2_hold_red_refs": [
+    "5782279b442ec94ecc46b751f81be6a7268f0e92",
+    "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f"
+  ],
+  "native_input_acceptance_scope": "Exact frozen e735 inputs for A5/B only; no transfer to any successor source or B."
 }

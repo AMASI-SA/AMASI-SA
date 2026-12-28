@@ -1,0 +1,93 @@
+{
+  "state": "FUTURE_SOURCE_249E_FROZEN_ORIGINAL_GREEN_AND_INDEPENDENT_REVIEW_PENDING",
+  "source_under_test": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "responsible_eight_product_files_inherited_blob_mode_type_exact": true,
+  "red_packet_commit": "5782279b442ec94ecc46b751f81be6a7268f0e92",
+  "red_packet_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/RED-02/",
+  "red_report": "REPORT-RED.json",
+  "red_report_sha256": "2ff079651f345d1da274796b854f9a27cbf77913c51cd3537fc9423d31ad12d9",
+  "addendum_commit": "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f",
+  "addendum_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/RED-ADDENDUM-01/",
+  "addendum_report": "REPORT-RED-ADDENDUM.json",
+  "addendum_report_sha256": "7a239dc05ed0a4749d3037864dfdb39bbb60ade867a6c54d0a6c05ef2effc65a",
+  "original_observations": {
+    "RED01": "Observer refused local JUnit hostname metadata; partial XML and stderr retained, not a completed RED tally.",
+    "RED02": {
+      "failed": 3,
+      "passed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    "RED03_PROVIDER": {
+      "failed": 1,
+      "passed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "old_six_deselected": true,
+      "exit": 1
+    },
+    "RED04_ROUTING": {
+      "failed": 2,
+      "passed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    "RED05_MARKERS": {
+      "failed": 6,
+      "passed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    }
+  },
+  "finding": "Original first-party journey projection can be promoted to canonical confirmed/decision_safe by later backfill and precede independent raw Salla campaign/provider evidence. Routing and loader inputs can also follow the projection.",
+  "current_protection": "No profit/cost is fabricated by these tests; canonical profit remains unknown. Existing scope, financial and global coverage guards remain independent. No end-to-end action bypass demonstrated.",
+  "fix_scope_reviewed": {
+    "patch03_sha256": "94f0214149bff868e81c82fddaf0229d54da44d024d3998abb6998b4bab19c5f",
+    "paths": [
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py"
+    ],
+    "behavior": "One non-mutating raw Salla marketing view when any first-party marker is present; reuse original matcher and TikTok routing/loader with that same view. Preserve original order identity/profit input.",
+    "native_TikTok_matcher_cost_and_first_party_writer_unchanged": true,
+    "Root_scope_review": "NO_MATERIAL_SCOPE_FINDING_APPLY_ISOLATED_THEN_FREEZE_AND_VERIFY",
+    "final_source_and_GREEN": "SOURCE_FROZEN_GREEN_NOT_RUN_AT_THIS_CHECKPOINT",
+    "independent_semantic_reviewer": "shared_memory"
+  },
+  "qualifications": [
+    "Git exports with namespace parents and original FakeDB protocol completions, not a literal checkout/startup/native DB execution.",
+    "Nested metadata and malformed markers are defensive fixtures, not fields claimed to have been written by the actual first-party producer.",
+    "Routing tests use a native-loader boundary spy; actual TikTok native reader did not run.",
+    "No current merchant-data impact, historical correction, actual profit, provider authority or automatic-action bypass is inferred."
+  ],
+  "current_release_2616": "FROZEN_BASELINE_QUALIFIED_CI_HOST_NOT_PUBLICATION_READY_R2_HOLD",
+  "frozen_source_or_intent_edited": false,
+  "Code_native_or_lease_or_publish_or_activation_or_live_backfill": false,
+  "next": "Finish isolated future source and original same-case GREEN plus appropriate existing whole-module compatibility, freeze it and obtain independent review. Only then compose a fresh successor source with current production reconciliation; never amend/rebase frozen A5/B or transfer its CI/native inputs as successor acceptance.",
+  "independent_RED_02_provider_review": {
+    "commit": "a44fe025e97a9750fd569e6db57c9a3d540e85f8",
+    "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
+    "manifest_sha256": "b912ca63a1da1d52e5bdb1459b5d36ea74b09762cfd86ca8b06d4887e0b65899",
+    "scope": "Original RED02/provider custody and reproduced source path only; no fix/native/merchant acceptance."
+  },
+  "frozen_future_source": {
+    "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7",
+    "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "branch": "codex/amasi-r2-attribution-provenance-20261228",
+    "changed_paths": [
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py"
+    ],
+    "other_tracked_entries_mode_type_blob_preserved": 7690,
+    "intent_and_release_history_unchanged": true,
+    "frozen_before_GREEN": true,
+    "source_writer": "metadata_capture_ff",
+    "source_not_composed_into_new_release_pair": true
+  }
+}
