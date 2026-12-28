@@ -1,0 +1,31 @@
+{
+  "state": "OWNER_AUTHORIZED_NORMAL_MERGE_COMPLETED_NOT_PUBLISHED",
+  "PR": 2607,
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "authorized_B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "parents": [
+    "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "fca5c691189f9c5e70117a56cd1122a1452320dd"
+  ],
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "owner_authorization_received": true,
+  "owner_reply": "أوافق على الدمج والنشر والتحقق",
+  "authorized_scope": "Normal merge and one publication of exact PR2607 A3/B3, original verify-three, fresh ChatGPT financial/inventory verification.",
+  "no_advertising_or_worker_activation_in_scope": true,
+  "GitHub_normal_merge_and_production_ref_verified": true,
+  "source_or_intent_bytes_changed_after_approval": false,
+  "lease_prepared": false,
+  "prepublish_passed": false,
+  "publish_click_performed": false,
+  "original_verify_started": false,
+  "original_verify_success": false,
+  "actual_new_financial_or_inventory_tool_calls": 0,
+  "Git_production_branch_advanced": true,
+  "deployed_runtime_changed_by_this_task": false,
+  "last_Main_state_is_historical": "Native rehearsal final02:17:44Z mainJ/clean/inactive; must freshly run original status before any /app change.",
+  "release_actor": "AMASI-AI-MANAGEMENT-20261226-root",
+  "next_safe_action": "In Chrome Code /app run original guard status. Only if inactive and tracked-clean on production branch, fetch and fast-forward to exact origin deployment D without reset/stash/clean; preserve unrelated/untracked files. Run actual governed /app build and validate intent before prepare. Then prepare/prepublish adjacent to one publish, newer explicit success + original verify-three/inactive, fresh ChatGPT bounded plan. Never repeat old successful publish/verify or isolated native test."
+}

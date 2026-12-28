@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 61,
+      "sha256": "22106984a6c1274ead5c283789ca11d75b303658949aaa627698747e7b2d6160"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 2062,
+      "sha256": "82a883c3c99abfc0821b0dfbd327b4dbc665d51a0c950fd163954df039dab548"
+    }
+  ]
+}

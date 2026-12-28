@@ -1,5 +1,5 @@
 {
-  "state": "READY_FOR_SEPARATE_OWNER_MERGE_AND_PUBLICATION_DECISION",
+  "state": "OWNER_AUTHORIZED_MERGED_NOT_PUBLISHED",
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
   "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
@@ -7,8 +7,8 @@
   "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
   "intent_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
   "PR": 2607,
-  "draft": true,
-  "owner_merge_or_publication_approval_received": false,
+  "draft": false,
+  "owner_merge_or_publication_approval_received": true,
   "production_changed_by_this_release_task": false,
   "scope": "Financial/team executive-view and reviewed bounded read/export/saved-platform-evidence fixes, preserving inventory/Qoyod baseline. No advertising/worker activation.",
   "source_CI": {
@@ -76,5 +76,9 @@
     "actual_new_release_calls": 0,
     "actual_deployment_D": null
   },
-  "next_safe_action": "Obtain separate exact owner authorization for normal merge/publication of PR2607 B3 from A3. Then preserve ancestry/tree, perform fresh inactive guard and actual /app FF+governed rehearsal, prepare/prepublish, one publish, explicit newer success plus original verify3/inactive, then fresh ChatGPT plan. No old approval reused."
+  "next_safe_action": "In Chrome Code /app run original guard status. Only if inactive and tracked-clean on production branch, fetch and fast-forward to exact origin deployment D without reset/stash/clean; preserve unrelated/untracked files. Run actual governed /app build and validate intent before prepare. Then prepare/prepublish adjacent to one publish, newer explicit success + original verify-three/inactive, fresh ChatGPT bounded plan. Never repeat old successful publish/verify or isolated native test.",
+  "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "PR_merged": true,
+  "Git_production_branch_advanced": true,
+  "deployed_runtime_changed_by_this_task": false
 }
