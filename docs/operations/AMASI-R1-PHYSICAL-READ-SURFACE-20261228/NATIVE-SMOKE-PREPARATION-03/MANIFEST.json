@@ -1,0 +1,23 @@
+{
+  "scope": "SANITIZED_NOT_RUN_NATIVE_SMOKE_PREPARATION",
+  "files": [
+    {
+      "path": "NATIVE-SMOKE-PREPARATION-CODE-03.zip",
+      "bytes": 25455,
+      "sha256": "641d8012a42f638d4269ca912e2a9b273dceec9899c277a1ae91d60475a26f06"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 1224,
+      "sha256": "98a457a24ac372388d8b69ae18f34ff32ef175d0bd1c1a8edfc54d6f7b916901"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 3707,
+      "sha256": "85e95ad006763dc94a03fe1119e9b577e0cefd80f5a29057a1a567e7c6594409"
+    }
+  ],
+  "raw_members": 8,
+  "raw_hash_rows": 7,
+  "privacy_scan_exact_private_identifiers_absent": true
+}

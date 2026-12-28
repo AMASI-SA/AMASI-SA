@@ -1,0 +1,40 @@
+{
+  "scope": "GENERIC_CODE_AND_SANITIZED_PREPARATION_ONLY_NO_PRIVATE_PLAN_OR_LOGS",
+  "files": [
+    {
+      "path": "NATIVE-HARNESS-03.py",
+      "bytes": 36535,
+      "sha256": "90ebe7465f979e2227af49528065dfd4204a539a07a4c7d049a1cdf2bac75e43"
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "bytes": 4129,
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-04.ps1",
+      "bytes": 11723,
+      "sha256": "6968128b1b794d257022a841a1185204971980ed84a1c69abcebf2d3ad9871ca"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-04.ps1",
+      "bytes": 8141,
+      "sha256": "370c3dfb9b1fbe093892098b830b1c5d3c74b5920c51152498e658f6547044f5"
+    },
+    {
+      "path": "SMOKE-SLICE-MANIFEST-03.json",
+      "bytes": 1439,
+      "sha256": "5faeb11fd8406d1738e2028e7de6f9ffa59f4123526da207c9d3807fd33f059a"
+    },
+    {
+      "path": "SERVICE-SCRIPTS-MANIFEST-04.json",
+      "bytes": 687,
+      "sha256": "4e00de8e856013bf20b1289025a776917a867c7284d73ba93d1adea54b348035"
+    }
+  ]
+}
