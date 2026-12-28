@@ -1,0 +1,45 @@
+{
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "no_checkout_source_git_config_or_network_mutation": true,
+  "no_old_sourceCI_acceptance_adopted": true,
+  "records": {
+    ".github/workflows/mezan-production-release.yml": {
+      "bytes": 33985,
+      "git_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+      "mode": "100644",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "type": "blob"
+    },
+    "AGENTS.md": {
+      "bytes": 11119,
+      "git_blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "mode": "100644",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "type": "blob"
+    },
+    "backend/release_protocol_v5.py": {
+      "bytes": 61486,
+      "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+      "mode": "100644",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "type": "blob"
+    },
+    "release/release-intent-v5.json": {
+      "bytes": 1792040,
+      "git_blob": "74bc39cc1df235de3d03360372985c1ebcbe9c04",
+      "mode": "100644",
+      "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+      "type": "blob"
+    },
+    "scripts/emergent_deployment_adapter.py": {
+      "bytes": 75902,
+      "git_blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+      "mode": "100644",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "type": "blob"
+    }
+  },
+  "sole_parent_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "store": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\root-source.git"
+}

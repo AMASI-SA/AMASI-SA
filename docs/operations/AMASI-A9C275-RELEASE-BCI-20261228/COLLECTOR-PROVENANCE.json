@@ -1,0 +1,44 @@
+[
+  {
+    "changes": "Explicit current B/source A6/tree/PR labels and bounded data-only CLI; no registry, run metadata, payload, or old acceptance copied.",
+    "output": "acquire.py",
+    "output_sha256": "5a7b9086a4485ca7b9157f39ebd231572ecfcbd8b2064765293768fcb16ff9fa",
+    "template": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\acquire.py",
+    "template_sha256": "73e3bd4a11d82968b565ef1e95a63cbd6afe62c5a394eec27feb0ac4d544f5ec"
+  },
+  {
+    "changes": "Explicit current B/source A6/tree/PR labels and bounded data-only CLI; no registry, run metadata, payload, or old acceptance copied.",
+    "output": "capture_snapshot.py",
+    "output_sha256": "479eeea12931f4de74365d36900438bef14e78ed412acbe4021311c4913b9167",
+    "template": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\capture_snapshot.py",
+    "template_sha256": "c6c267e94c4d2752576ebd19d918f2072e997474cd53c79baeed6992538ea1d2"
+  },
+  {
+    "changes": "Explicit current B/source A6/tree/PR labels and bounded data-only CLI; no registry, run metadata, payload, or old acceptance copied.",
+    "output": "capture_snapshot_v2.py",
+    "output_sha256": "0bcf6d951be2fea3cd60517f8ef4cf6bfaeee0b48a66855c802b0c9a98c4a0dd",
+    "template": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\capture_snapshot_v2.py",
+    "template_sha256": "5ef475545b97d3b2bb1a9f6ba792a82a29a226fb091f3d2ec6b719c70f33b6f2"
+  },
+  {
+    "changes": "Explicit current B/source A6/tree/PR labels and bounded data-only CLI; no registry, run metadata, payload, or old acceptance copied.",
+    "output": "capture_completed.py",
+    "output_sha256": "e1eacbf611dc8a2b46ad3c70b218bf3fed5c179d9fdf5f7a5ec96fa7ff8cde69",
+    "template": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\capture_completed.py",
+    "template_sha256": "1ca591c1418b549fd95d76bd6c0075e17773d1fa5f912d57a1f7f98333d90cad"
+  },
+  {
+    "changes": "Explicit current B/source A6/tree/PR labels and bounded data-only CLI; no registry, run metadata, payload, or old acceptance copied.",
+    "output": "audit_current.py",
+    "output_sha256": "47839152e299645f8519cf89eb5c46c6af9b2c8d9ff89ac3ca323115e2b6651a",
+    "template": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\audit_current.py",
+    "template_sha256": "fad219b981e1b9722de8950f4caa9dbdfe4850b3bde9fffa1fe830801df14154"
+  },
+  {
+    "changes": "Explicit current B/source A6/tree/PR labels and bounded data-only CLI; no registry, run metadata, payload, or old acceptance copied.",
+    "output": "summarize_latest.py",
+    "output_sha256": "4a6fb55e3b8d3aa5170fae757d09e5aec92ba492e96820ba94fa50c992e0117f",
+    "template": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_E9D8_RELEASE_BCI_20261228\\r11_port_after_guard\\summarize_latest.py",
+    "template_sha256": "7fd032d0c6ab993666042948047c74cfa3ac8a58dabfc6b76dc5ee3a0034b50a"
+  }
+]
