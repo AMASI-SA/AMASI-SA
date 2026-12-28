@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:57:11.746Z",
+  "commit": "2dd029b845f81c038a9996dc7d8a21905b51722b",
+  "parent": "e630173a5e69cc7036f9bebc96c13c6a458a6e8a",
+  "tree": "ccd6fcbb24e1378409b779198b7db2e0b5142f02",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-SMOKE06-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 8915,
+      "sha256": "835cce1e145afd5f8e54939a27471d4191c1ddff970cac0e2178be74f816e289",
+      "Git_blob": "fd651dbc30a14980a505b2b7b4a4bb77616e052c",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-SMOKE06-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 493,
+      "sha256": "ed46c8a7946f00d90dbe7c7c58f1bd63071444bacb36d3085265186a48629ad5",
+      "Git_blob": "8cdd682cd22858b8feacac0f0f23a769f13bba42",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-SMOKE06-INDEPENDENT-REVIEW-20261228/PUBLIC-DERIVATION.json",
+      "bytes": 33368,
+      "sha256": "d6e0e195eb1f19064c835e343da31cb60d683d44b3736507a8f1299ac17a5b9f",
+      "Git_blob": "640e7c7590dda6b4dce0a279950b2c61234767f7",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-SMOKE06-INDEPENDENT-REVIEW-20261228/REVIEWER-PARSER-QUALIFICATION.json",
+      "bytes": 1356,
+      "sha256": "d1bfa90060c44c4d7890eb1a3e83b3a67c51e9749b5edf5649f2f46a46635f84",
+      "Git_blob": "ef7e4b0b51c29b8122de5366fbdc490bb6b05925",
+      "byte_equal": true
+    }
+  ],
+  "compare_only_four_review_docs": true,
+  "private_raw_published": false,
+  "no_reviewer_native_or_DB_or_source_SDK_execution": true,
+  "private_plan_identity_matches_in_four_public_docs": 0,
+  "XML_case_IDs_equal_original_results": {
+    "replica": [
+      "N01",
+      "N20"
+    ],
+    "standalone": [
+      "N18"
+    ]
+  }
+}

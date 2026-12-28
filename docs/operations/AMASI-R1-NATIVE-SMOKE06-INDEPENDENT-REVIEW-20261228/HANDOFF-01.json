@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:57:51.386Z",
+  "packet_commit": "2dd029b845f81c038a9996dc7d8a21905b51722b",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "report_path": "docs/operations/AMASI-R1-NATIVE-SMOKE06-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "835cce1e145afd5f8e54939a27471d4191c1ddff970cac0e2178be74f816e289",
+  "manifest_sha256": "ed46c8a7946f00d90dbe7c7c58f1bd63071444bacb36d3085265186a48629ad5",
+  "ledger": {
+    "id": 8157682964,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8157682964"
+  },
+  "verdict": "QUALIFIED_ACTUAL_NATIVE_THREE_CASE_SMOKE_PASS",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "counts": {
+    "pass": 3,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "remaining_not_run": 18
+  },
+  "private_raw_on_D_only": {
+    "bytes": 384800,
+    "sha256": "72c7cd1822192fa69bacb63ebec9be633d86319d7d888ed39fa146f8f713cb93",
+    "members": 248,
+    "hashes": 247
+  },
+  "four_public_files_readback_exact": true,
+  "private_identity_scan_matches": 0,
+  "source_tests_SDK_clients_DB_native_or_production_runs_by_reviewer": 0,
+  "previous_failures_preserved": true,
+  "reviewer_data_parser_two_initial_assumptions_preserved": true,
+  "successful_wire_reply_bodies_and_separate_N18_status_body_not_retained": true,
+  "current_A23_B_or_full21_or_stock_authority_or_release_acceptance": false,
+  "new_invocation_permission": false
+}
