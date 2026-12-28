@@ -7,6 +7,8 @@ import os
 import signal
 import sys
 import threading
+from time import monotonic
+from datetime import datetime, timedelta, timezone
 
 
 async def parent_closed(wake_event, assembly_wake_event=None, read_wake_event=None):
@@ -34,16 +36,77 @@ async def parent_closed(wake_event, assembly_wake_event=None, read_wake_event=No
     await closed.wait()
 
 
+async def _saved_review_observation(db, tasks):
+    """Authorize only the captured native Task; failure cannot stop other jobs."""
+    try:
+        import mezan_ai_team_runtime as team
+        from operational_finance_read_model import configured_identity
+        from mezan_mcp import finance_read
+        if not team.worker_enabled():
+            return None
+        selected = [task for task in tasks if isinstance(task, asyncio.Task)
+                    and task.get_name() == team.SAVED_REVIEW_JOB_NAME]
+        if len(selected) != 1:
+            return None
+        task = selected[0]
+        context = team.saved_review_context(task)
+        if context is None or configured_identity() != context.principal:
+            return None
+        release = finance_read.release_identity()
+        if (release["source_git_sha"], release["release_id"]) != (context.source_git_sha, context.release_id):
+            return None
+        deadline = monotonic() + 1
+        owner = await asyncio.wait_for(finance_read.authorize(db, context.principal, deadline=deadline), timeout=1)
+        if monotonic() >= deadline:
+            return None
+        # Sampling happens after all optional I/O, on the same still-live Task.
+        current = [candidate for candidate in tasks if isinstance(candidate, asyncio.Task)
+                   and candidate.get_name() == team.SAVED_REVIEW_JOB_NAME]
+        checked_release = finance_read.release_identity()
+        if (current != [task] or team.saved_review_context(task) is not context
+                or owner != context.user_id or not team.worker_enabled()
+                or configured_identity() != context.principal
+                or (checked_release["source_git_sha"], checked_release["release_id"])
+                != (context.source_git_sha, context.release_id)):
+            return None
+        sampled = datetime.now(timezone.utc)
+        return {"schema_version": 1, "user_id": context.user_id,
+            "source_git_sha": context.source_git_sha, "release_id": context.release_id,
+            "job_name": team.SAVED_REVIEW_JOB_NAME, "running": True, "sampled_at": sampled}
+    except asyncio.CancelledError:
+        raise
+    except Exception:
+        return None
+
+
+def _saved_review_expression(observation):
+    if observation is None:
+        return "$$REMOVE"
+    sample = observation["sampled_at"]
+    expiry = sample + timedelta(seconds=45)
+    # Strings and dates from configuration/context remain literal data. A slow
+    # write never turns an expired sample into a fresh observation.
+    return {"$cond": [{"$and": [
+        {"$gte": ["$$NOW", {"$literal": sample}]},
+        {"$lt": ["$$NOW", {"$literal": expiry}]},
+    ]}, {"$mergeObjects": [{"$literal": observation}, {
+        "stored_at": "$$NOW",
+        "expires_at": {"$min": [{"$literal": expiry}, {"$add": ["$$NOW", 45000]}]},
+    }]}, "$$REMOVE"]}
+
+
 async def heartbeat(db, tasks):
     from integrations.qoyod.worker import liveness
     parent_id = os.environ['MEZAN_BACKGROUND_PARENT_ID']
     while True:
         pipeline = liveness()
+        observation = await _saved_review_observation(db, tasks)
         await db.background_worker_status.update_one({'_id': parent_id}, [{'$set': {
             'updated_at': '$$NOW', 'expires_at': {'$add': ['$$NOW', 45000]},
             'jobs': {task.get_name(): not task.done() for task in tasks},
             'qoyod_pipeline': {key: pipeline.get(key) for key in
                                ('running', 'last_run_at', 'last_run_ok')},
+            'ai_team_saved_review': _saved_review_expression(observation),
         }}], upsert=True)
         await asyncio.sleep(10)
 

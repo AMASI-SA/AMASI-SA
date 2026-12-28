@@ -23,6 +23,34 @@ async def db(mongo_uri):
     client.close()
 
 
+from tests.test_mezan_mcp_finance_read import h
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("release_available", [True, False])
+async def test_r4_actual_run_captures_immutable_context_without_requiring_optional_release(h, monkeypatch, release_available):
+    from tests.test_mezan_ai_team_worker_hook import _r4_actual_review_task
+    from mezan_mcp import finance_read
+    from fastapi import HTTPException
+    expected = finance_read.release_identity()
+    if not release_available:
+        def unavailable():
+            raise HTTPException(503, {"code": "finance_mcp_release_unverified"})
+        monkeypatch.setattr(finance_read, "release_identity", unavailable)
+    async with _r4_actual_review_task(monkeypatch, h.db) as task:
+        context = runtime.saved_review_context(task)
+        assert not task.done()
+        if release_available:
+            assert context.user_id == h.identity.tenant_id
+            assert context.principal == h.identity
+            assert context.source_git_sha == expected["source_git_sha"]
+            assert context.release_id == expected["release_id"]
+            with pytest.raises(AttributeError):
+                context.user_id = "other-owner"
+        else:
+            assert context is None
+
+
 @pytest.mark.asyncio
 async def test_enqueue_is_idempotent_and_does_not_dispatch_provider_work(db):
     a, b = await asyncio.gather(*[runtime.enqueue(db, "owner-a", "saved_budget_review", "same-request", {"days": 1}) for _ in range(2)])
