@@ -161,3 +161,158 @@ async def test_r4_unbound_task_and_disabled_hook_never_invent_owner_proof(h, mon
     finally:
         task.cancel()
         await asyncio.gather(task, return_exceptions=True)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change", ["owner", "release", "configuration_unavailable", "release_unavailable", "binding_disabled", "owner_disabled", "flag", "duplicate",
+    "after_owner", "after_release", "after_done", "after_context", "after_flag", "after_deadline", "timeout"])
+async def test_r4_optional_proof_clears_on_binding_task_races_and_failure_without_changing_generic_jobs(h, monkeypatch, change):
+    from copy import deepcopy
+    from dataclasses import replace
+    import json
+    import time
+    from mezan_mcp import finance_read
+    async with _r4_actual_review_task(monkeypatch, h.db) as task:
+        first = await _r4_pulse(monkeypatch, h.db, [task])
+        assert first["ai_team_saved_review"]["running"] is True
+        captured = team.saved_review_context(task)
+        tasks, extra, callback = [task], None, []
+
+        async def mutate(kind):
+            nonlocal extra
+            if kind == "owner":
+                other = {**h.binding, "actor_id": "r4-other-owner", "tenant_id": "r4-other-owner"}
+                await h.db.users.insert_one({"id": "r4-other-owner", "role": "owner"})
+                monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps(other))
+            elif kind == "release":
+                value = {**deepcopy(finance_read.release_identity()), "source_git_sha": "c" * 40, "release_id": "rg5-" + "d" * 64}
+                monkeypatch.setattr(finance_read, "release_identity", lambda: value)
+            elif kind == "binding_disabled":
+                monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps({**h.binding, "enabled": False}))
+            elif kind == "configuration_unavailable":
+                monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", "not-json")
+            elif kind == "release_unavailable":
+                from fastapi import HTTPException
+                def unavailable():
+                    raise HTTPException(503, {"code": "finance_mcp_release_unverified"})
+                monkeypatch.setattr(finance_read, "release_identity", unavailable)
+            elif kind == "owner_disabled":
+                await h.db.users.update_one({"id": h.identity.tenant_id}, {"$set": {"disabled": True}})
+            elif kind == "flag":
+                monkeypatch.setenv("MEZAN_AI_TEAM_WORKER_ENABLED", "false")
+            elif kind == "duplicate":
+                extra = asyncio.create_task(asyncio.Event().wait(), name=task.get_name())
+                tasks.append(extra)
+            elif kind == "done":
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+            elif kind == "context":
+                task._mezan_saved_review_context = replace(captured)
+            elif kind == "deadline":
+                monkeypatch.setattr(runner, "monotonic", lambda: time.monotonic() + 2)
+
+        try:
+            if change.startswith("after_"):
+                original = finance_read.authorize
+                async def after(*args, **kwargs):
+                    owner = await original(*args, **kwargs)
+                    callback.append(True)
+                    await mutate(change.removeprefix("after_"))
+                    return owner
+                monkeypatch.setattr(finance_read, "authorize", after)
+            elif change == "timeout":
+                async def stalled(*args, **kwargs):
+                    callback.append(True)
+                    await asyncio.Event().wait()
+                monkeypatch.setattr(finance_read, "authorize", stalled)
+            else:
+                await mutate(change)
+            began = time.monotonic()
+            second = await _r4_pulse(monkeypatch, h.db, tasks)
+            if change.startswith("after_") or change == "timeout":
+                assert callback == [True], "The native authorization/race callback was never reached"
+            assert time.monotonic() - began < 5
+            assert "ai_team_saved_review" not in second
+            assert second["jobs"] == {t.get_name(): not t.done() for t in tasks}
+            assert second["qoyod_pipeline"] == first["qoyod_pipeline"]
+            assert (second["expires_at"] - second["updated_at"]).total_seconds() == 45
+            assert captured.user_id == h.identity.tenant_id
+        finally:
+            if extra is not None:
+                extra.cancel()
+                await asyncio.gather(extra, return_exceptions=True)
+
+
+@pytest.mark.asyncio
+async def test_r4_optional_authorization_cancellation_never_writes_a_post_cancel_pulse(h, monkeypatch):
+    from mezan_mcp import finance_read
+    async with _r4_actual_review_task(monkeypatch, h.db) as task:
+        first = await _r4_pulse(monkeypatch, h.db, [task])
+        entered = asyncio.Event()
+        async def blocked(*args, **kwargs):
+            entered.set()
+            await asyncio.Event().wait()
+        monkeypatch.setattr(finance_read, "authorize", blocked)
+        pulse = asyncio.create_task(_r4_pulse(monkeypatch, h.db, [task]))
+        await asyncio.wait_for(entered.wait(), timeout=2)
+        pulse.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await pulse
+        assert await h.db.background_worker_status.find_one({"_id": first["_id"]}) == first
+
+
+@pytest.mark.asyncio
+async def test_r4_native_pipeline_keeps_dollar_owner_literal_and_never_renews_late_or_future_sample(h, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import json
+    literal_owner = "$r4-literal-owner"
+    await h.db.users.insert_one({"id": literal_owner, "role": "owner"})
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps({**h.binding, "tenant_id": literal_owner, "actor_id": literal_owner}))
+    async with _r4_actual_review_task(monkeypatch, h.db) as task:
+        first = await _r4_pulse(monkeypatch, h.db, [task])
+        assert first["ai_team_saved_review"]["user_id"] == literal_owner
+        observation = {k: v for k, v in first["ai_team_saved_review"].items() if k not in {"stored_at", "expires_at"}}
+        for seconds in (-46, 10):
+            changed = {**observation, "sampled_at": datetime.now(timezone.utc) + timedelta(seconds=seconds)}
+            await h.db.background_worker_status.update_one({"_id": first["_id"]}, [{"$set": {
+                "updated_at": "$$NOW", "expires_at": {"$add": ["$$NOW", 45000]},
+                "ai_team_saved_review": runner._saved_review_expression(changed)}}])
+            row = await h.db.background_worker_status.find_one({"_id": first["_id"]})
+            assert "ai_team_saved_review" not in row
+            assert (row["expires_at"] - row["updated_at"]).total_seconds() == 45
+        current = {**observation, "sampled_at": datetime.now(timezone.utc) - timedelta(seconds=10)}
+        await h.db.background_worker_status.update_one({"_id": first["_id"]}, [{"$set": {"ai_team_saved_review": runner._saved_review_expression(current)}}])
+        row = await h.db.background_worker_status.find_one({"_id": first["_id"]})
+        proof = row["ai_team_saved_review"]
+        assert proof["user_id"] == literal_owner
+        assert (proof["expires_at"] - proof["sampled_at"]).total_seconds() == 45
+        assert (proof["expires_at"] - proof["stored_at"]).total_seconds() < 36
+
+
+@pytest.mark.asyncio
+async def test_r4_generic_heartbeat_database_errors_are_not_hidden(monkeypatch):
+    monkeypatch.delenv("MEZAN_AI_TEAM_WORKER_ENABLED", raising=False)
+    monkeypatch.setenv("MEZAN_BACKGROUND_PARENT_ID", "r4-control-parent")
+    async def failed(*args, **kwargs):
+        raise RuntimeError("synthetic generic heartbeat failure")
+    db = SimpleNamespace(background_worker_status=SimpleNamespace(update_one=failed))
+    with pytest.raises(RuntimeError, match="generic heartbeat failure"):
+        await runner.heartbeat(db, [])
+
+
+@pytest.mark.asyncio
+async def test_r4_enabled_but_unbound_task_clears_previous_proof_instead_of_borrowing_config_owner(h, monkeypatch):
+    async with _r4_actual_review_task(monkeypatch, h.db) as actual:
+        first = await _r4_pulse(monkeypatch, h.db, [actual])
+        assert first["ai_team_saved_review"]["running"] is True
+        assert team.worker_enabled() is True
+        unbound = asyncio.create_task(asyncio.Event().wait(), name=actual.get_name())
+        try:
+            assert team.saved_review_context(unbound) is None
+            second = await _r4_pulse(monkeypatch, h.db, [unbound])
+            assert "ai_team_saved_review" not in second
+            assert second["jobs"] == {unbound.get_name(): True}
+            assert second["qoyod_pipeline"] == first["qoyod_pipeline"]
+        finally:
+            unbound.cancel()
+            await asyncio.gather(unbound, return_exceptions=True)

@@ -1,5 +1,6 @@
 """Bounded native-source adapter for decision reads. No DB/provider mutation API."""
 import asyncio
+import re
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import time
@@ -154,7 +155,17 @@ class DecisionCollection:
     def _query(self, query):
         # Internal callers cannot drop or replace the bound owner constraint.
         from .ai_executive import OWNER_DOCUMENTS
-        if self.name in OWNER_DOCUMENTS:
+        if self.name == "background_worker_status":
+            release = self.parent.release
+            allowed = (isinstance(query, dict) and isinstance(release, dict)
+                and query.get("ai_team_saved_review.user_id") == self.parent.owner
+                and type(release.get("source_git_sha")) is str
+                and type(release.get("release_id")) is str
+                and re.fullmatch(r"[a-f0-9]{40}", release["source_git_sha"]) is not None
+                and re.fullmatch(r"rg5-[a-f0-9]{64}", release["release_id"]) is not None
+                and query.get("ai_team_saved_review.source_git_sha") == release["source_git_sha"]
+                and query.get("ai_team_saved_review.release_id") == release["release_id"])
+        elif self.name in OWNER_DOCUMENTS:
             allowed = isinstance(query, dict) and query.get("_id") == self.parent.owner and query.get("owner_id") == self.parent.owner
         else:
             allowed = isinstance(query, dict) and query.get("user_id") == self.parent.owner
@@ -173,6 +184,8 @@ class DecisionCollection:
         return rows[0] if rows else None
 
     def aggregate(self, pipeline, **kwargs):
+        if self.name == "background_worker_status":
+            fail("pipeline_denied", 403)
         allowed = {"$match", "$project", "$limit", "$sort", "$group", "$unwind", "$addFields", "$set", "$count"}
         if not pipeline or set(pipeline[0]) != {"$match"}:
             fail("pipeline_denied", 403)
