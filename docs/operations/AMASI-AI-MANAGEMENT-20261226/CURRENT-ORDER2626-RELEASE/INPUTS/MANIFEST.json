@@ -1,0 +1,77 @@
+{
+  "state": "CURRENT982_INPUTS_FROZEN_PREPARATION_ONLY_ROOT_PEER_REVIEW_REQUIRED_NOT_RUN",
+  "files": [
+    {
+      "path": "COMPLETE-CURRENT982-PREPARATION-02.py",
+      "bytes": 23566,
+      "sha256": "f4a6f42226721dcfd29dc8fdc17424a065c8eec9360090963defdc044d54100a"
+    },
+    {
+      "path": "CURRENT982-DRIVER-HELPER-REUSE-PROOF-01.json",
+      "bytes": 2866,
+      "sha256": "b567df163382b2e63e1bd29587798e0736e37c994db0801c08ca3f45d7d8d3e0"
+    },
+    {
+      "path": "CURRENT982-IMMUTABLE-SOURCE-PINS-02.json",
+      "bytes": 3985,
+      "sha256": "948408534b935460ae1dc9a1206f051cdd9f37ce096bf8298dd4be388298a568"
+    },
+    {
+      "path": "FREEZE-CURRENT982-CONTROLS-01.py",
+      "bytes": 5503,
+      "sha256": "26113b571f92209c034516e0ce25a2efcfb715e940eb00a4ac680e67264764cd"
+    },
+    {
+      "path": "MAIN-CONTROL-982F3B-DELTA-PROOF-01.json",
+      "bytes": 2224,
+      "sha256": "9e7c0067b94fe48ea407a510caa7e36e6aade1b61fc7a1617102bbe8a284c185"
+    },
+    {
+      "path": "MAIN-CONTROL-M984905-TO-982F3B.patch",
+      "bytes": 2099,
+      "sha256": "c6c800e84495934ae3ba45f0d0994fb9e0750d4aff66fafd3541a1ba7f0e6225"
+    },
+    {
+      "path": "MAIN-REHEARSAL-982F3B.py",
+      "bytes": 6387,
+      "sha256": "3d5ea8976380df5d04793b2873b1ac2593094dc67cdf7627ba21f39887729073"
+    },
+    {
+      "path": "originals/MAIN-BUILD-RECOVERY-02-v2-HELPER-CONTROLS.json",
+      "bytes": 1186,
+      "sha256": "aaa3eb309eba735e3f989457e8fb766cc73ee103842499176e7c8eca5fa54f65"
+    },
+    {
+      "path": "originals/MAIN-BUILD-RECOVERY-02-v2.py",
+      "bytes": 9548,
+      "sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e"
+    },
+    {
+      "path": "originals/MAIN-REHEARSAL-M984905.py",
+      "bytes": 6380,
+      "sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c"
+    },
+    {
+      "path": "PREPARATION01-CLASSIFICATION.json",
+      "bytes": 763,
+      "sha256": "d71ae1830519e42d619fca4cae0a27e8977472a20ac6d89f48064ca01199f863"
+    },
+    {
+      "path": "PREPARE-ORDER2626-982F-01.py",
+      "bytes": 14842,
+      "sha256": "f5ef2185f3282464495695889ad251208e701007e0499829982bdbca181eb7fc"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 5406,
+      "sha256": "5ae53c3ba615a0ab00d53b508cc16259d174dd5db5948e0cddcc7eeb3e9d253e"
+    },
+    {
+      "path": "V2-TO-CURRENT982-DRIVER-01.patch",
+      "bytes": 21830,
+      "sha256": "dcdcb5f6b0302a77d126710b4b1e6dc29591d5af63bc49d6884ac6d5fce50f27"
+    }
+  ],
+  "new_target_execution": 0,
+  "no_current_H09_or_release_Source_mutation": true
+}

@@ -76,7 +76,7 @@
   "new_lease_publish_activation_business_write": false,
   "owner_publication_authorization": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_ORIGINAL_VERIFICATION_EXACT_A23_B8CC3",
   "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-  "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
+  "next_safe_action": "Historical2625 merge and exact source evidence retained. Do not run old recovery. Continue current982 release in CURRENT-ORDER2626-RELEASE/STATUS.json.",
   "current_Host_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
     "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -529,5 +529,7 @@
     "collector_final_handoff": "9fd9e683a85c2050406305be7cc01615e646e3ef",
     "collector_mirror_receipt_sha256": "e0146cb627c8e00aada2dd0264539c33ba4533f63651dcf5a57b89db2aa90a6c",
     "source_body_prior_authorship_no_XML_skips_and_no_Code_acceptance_qualifications_retained": true
-  }
+  },
+  "current_successor_release_document": "CURRENT-ORDER2626-RELEASE/STATUS.json",
+  "old_M984_recovery_state": "HELD_ORIGIN_ADVANCED_EXECUTIONS_ZERO"
 }

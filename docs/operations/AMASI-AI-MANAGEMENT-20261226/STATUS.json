@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PR2625_APPROVED_M984905_FIRST_BUILD_REFUSAL_PRESERVED_RECOVERY02_V2_READY",
+  "status": "CURRENT982_ADOPTED_ORIGINAL_CI_HOST_QUALIFIED_MAIN_PREPARATION_READY_NOT_DEPLOYED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
+  "next_safe_action": "After this immutable checkpoint is pushed/read back, install the two exact current controls in the fresh private anchor and execute the pinned driver ONCE. Preserve first failure. Only a current exact governed build may proceed to original prepare/prepublish and one authorized publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
+  "last_remote_checkpoint": "7b968134f4862cc8378485d1330dbdd06720d604",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "RECOVERY02_V2_BYTES_CONTROLS_AND_PEER_CLOSED_ROOT_ONE_MAIN_BUILD_AUTHORIZED",
+  "current_checkpoint": "CURRENT982_FROZEN_PREPARATION_ROOT_AND_STATIC_PEER_READY_ONE_ATTEMPT_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T20:17:04.740124+00:00",
+  "last_updated_utc": "2026-12-28T21:05:26.408419+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Exact A23/B8cc owner approval and M merge/currentCI/independentMCI remain closed. AppFF and postpreservation canonical02 passed, but original Mainbuild01 refused recreatedbytecode before governedbuild. Two19:57cachefiles observed, writerunknown. Recovery02 prepared with fresh gates/immediate bounded preservation; no current lease/pub/verify/liveacceptance. Recoveryv1 static F1 preserved/unexecuted; separatev2 failure-custody fixes and5local helper controls passed, independentactual-v2-byte review closed F1 and Root authorized one attempt; v2main/recoveryexecution0.",
+    "Current origin982 includes normally merged2625+2626 with direct human publication authority verified. Old Main984 build refusal and backups preserved; recoveryv1/v2 HELD unexecuted. Fresh original status20:53 inactive, /app984 trackedclean and freshorigin982. Current frozen driver+maincontrol independently reviewed, current build/publish/verify NOT_RUN.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "9635a6c5a2bc2da93b5e2566b1ad6e698d4c7166",
-  "checkpoint_recorded_utc": "2026-12-28T20:17:04.740124+00:00",
+  "checkpoint_parent_sha": "7b968134f4862cc8378485d1330dbdd06720d604",
+  "checkpoint_recorded_utc": "2026-12-28T21:05:26.408419+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3476,7 +3476,7 @@
     ]
   },
   "base_commit_semantics": "Historical root task branch starting base, not the current production source of truth.",
-  "latest_release_status_document": "A23-B8CC3-RELEASE-PREPARATION/STATUS.json",
+  "latest_release_status_document": "CURRENT-ORDER2626-RELEASE/STATUS.json",
   "latest_verified_original_release_evidence_commit": "6349b8186a2da9c42ef3451c493a36b8f5497418",
   "latest_independent_guard_review_commit": "3981e97d3eda38957c1aa4d7ad2aadc01893330c",
   "latest_actual_checks": {
@@ -6603,7 +6603,7 @@
       "historical_snapshot_only": true,
       "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
     },
-    "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
+    "next_safe_action": "Historical merged source: old recoveryv1/v2 HELD. Follow CURRENT-ORDER2626-RELEASE/STATUS.json; do not execute old M984 recovery.",
     "source_R1_future_excluded": true,
     "new_B_created": true,
     "new_owner_publication_authorization": true,
@@ -6749,7 +6749,8 @@
       "fresh_API_tree_exact_approved_B": true,
       "fresh_API_production_ref_exact_M": true,
       "fresh_API_PR_merged_and_merge_commit_exact_M": true
-    }
+    },
+    "current_successor_release_document": "CURRENT-ORDER2626-RELEASE/STATUS.json"
   },
   "previous_unified_frozen_release_B_A6_on_D": {
     "state": "FROZEN_A9C_HOLD_SECOND_PRODUCTION_ADVANCE_EC1_NEW_PAIR_REQUIRED",
@@ -7149,5 +7150,112 @@
     "lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_CURRENT_M",
     "live_application_release_acceptance": "NOT_PROVED",
     "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
+  },
+  "current_release_982": {
+    "state": "CURRENT982_ADOPTED_ORIGINAL_CI_HOST_QUALIFIED_MAIN_PREPARATION_READY_NOT_DEPLOYED",
+    "recorded_utc": "2026-12-28T21:05:26.408419+00:00",
+    "pins": {
+      "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+      "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+      "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+      "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+      "intent_bytes": 1795096,
+      "intent_sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+    },
+    "merged_PRs": [
+      2625,
+      2626
+    ],
+    "D_ordered_parents": [
+      "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "aaa55411e3bbea040a38478f0f65bf1db6f6416f"
+    ],
+    "D_tree_equals_B": true,
+    "B_sole_parent_A": true,
+    "J_ancestor_A": true,
+    "A_immediate_parent": "58967d71e83f36a9e3ae1d7d9092d3ea29ab0898",
+    "own_PR2625_all18_paths_preserved_exact": true,
+    "new_source_or_guard_patch_or_composition_needed": false,
+    "current_CI": {
+      "metadata_commit": "652c84ab3f7e0b03cd70df87013ed32969ca9b5e",
+      "workflows_success": 3,
+      "jobs_success": 11,
+      "checks_success": 11,
+      "required_success": 4,
+      "literal_D_checkouts": 10,
+      "original_XML_files": 0,
+      "no_XML_is_not_zero_tests": true,
+      "A_OperationalBalanceWeb_cancelled_retained": true,
+      "B_runs_total": 19,
+      "B_success": 18,
+      "B_Creator_skip": 1,
+      "B_check_success": 35,
+      "B_check_skip": 10,
+      "current_D_results_not_inherited_from_A_B_or_old_M": true
+    },
+    "current_Host": {
+      "nodes": [
+        "20.20.2",
+        "24.19.0"
+      ],
+      "governed_node": "22.23.2",
+      "governed_yarn": "1.22.22",
+      "tar_records": 402,
+      "regular_files": 396,
+      "generated_files_excluding_intent": 395,
+      "frontend_package_files": 1900,
+      "backend_package_files": 1765,
+      "current_regular_map_sha256": "7b3cf0a8b492ff16f71e5901d1efadf650838824e080f847c52827fff8dda81f",
+      "actual_Code_build_or_production_proof": false
+    },
+    "publication_authority": {
+      "direct_human_current_release_publication_verified": true,
+      "private_receipt_sha256": "11c4e0403bc4a7ba8fad718ae6f2bbddb8b2ef10db0ce61331e4cddf98a89ab5",
+      "private_chat_records_not_copied_to_Git": true
+    },
+    "original_Code_observation": {
+      "utc": "2026-12-28T20:53:51.767905+00:00",
+      "original_guard_active": false,
+      "guard_exit": 0,
+      "app_HEAD": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "fresh_origin": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "production_branch": true,
+      "tracked_clean": true,
+      "original_Code_root": "/tmp/amasi-order2626-adoption-preflight-2lqopn3q",
+      "original_raw_custody": "CODE_TMP_NOT_YET_EXPORTED",
+      "old_recovery_v1_executions": 0,
+      "old_recovery_v2_executions": 0,
+      "lease_prepare_publish_verify_by_current_attempt": 0,
+      "not_continuous_lock_or_deployed_runtime_acceptance": true
+    },
+    "old_M984": {
+      "first_build_exit": 1,
+      "reason": "prepackaged backend bytecode recreated after preservation; actual writer unknown",
+      "original_failure_and_backup_preserved": true,
+      "recovery_v1_execution": 0,
+      "recovery_v2_execution": 0,
+      "recovery_state": "HELD_PRODUCTION_ORIGIN_ADVANCED_DO_NOT_EXECUTE"
+    },
+    "current_driver_execution": 0,
+    "lease_prepare_prepub_publish_verify": 0,
+    "live_current_release_acceptance": false,
+    "next_safe_action": "After this immutable checkpoint is pushed/read back, install the two exact current controls in the fresh private anchor and execute the pinned driver ONCE. Preserve first failure. Only a current exact governed build may proceed to original prepare/prepublish and one authorized publish.",
+    "excluded": [
+      "PR2627 stock-PDF source",
+      "PR2624 Qoyod WIP",
+      "R1 H09 execution",
+      "worker activation",
+      "memory writes",
+      "advertising activation",
+      "production business writes"
+    ],
+    "remaining_qualifications": [
+      "Code HTTP current not run",
+      "production latency below2s unproved",
+      "physical stock values and independent component_source_event_stale cause unproved",
+      "actual full SAR15000 combined delivery cap unproved"
+    ]
   }
 }

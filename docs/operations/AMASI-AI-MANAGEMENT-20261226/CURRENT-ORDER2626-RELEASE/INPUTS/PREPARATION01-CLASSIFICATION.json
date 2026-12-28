@@ -1,0 +1,14 @@
+{
+  "state": "OVERSTRICT_STATIC_PREPARATION_ASSERTION_NOT_TARGET_FAILURE",
+  "first_script": {
+    "path": "FREEZE-CURRENT982-CONTROLS-01.py",
+    "bytes": 5503,
+    "sha256": "26113b571f92209c034516e0ce25a2efcfb715e940eb00a4ac680e67264764cd"
+  },
+  "exit": 1,
+  "cause": "Extra immediate-parent A==J assertion was not part of the original maincontrol or required source-base ancestry contract. Actual A parent is58967d71e83f36a9e3ae1d7d9092d3ea29ab0898.",
+  "raw_stderr_availability": "Original tool output only, not independently retained as raw stream.",
+  "new_maincontrol_and_exact_inverse_proof_already_written_before_failure": true,
+  "continuation": "Verify J ancestor of A; preserve actual parent unchanged.",
+  "target_or_project_source_execution": 0
+}

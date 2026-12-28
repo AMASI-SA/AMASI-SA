@@ -62,7 +62,7 @@
     "historical_snapshot_only": true,
     "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
-  "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
+  "next_safe_action": "Historical2625 merge and exact source evidence retained. Do not run old recovery. Continue current982 release in CURRENT-ORDER2626-RELEASE/STATUS.json.",
   "source_R1_future_excluded": true,
   "new_B_created": true,
   "new_owner_publication_authorization": true,
@@ -208,5 +208,7 @@
     "fresh_API_tree_exact_approved_B": true,
     "fresh_API_production_ref_exact_M": true,
     "fresh_API_PR_merged_and_merge_commit_exact_M": true
-  }
+  },
+  "current_successor_release_document": "CURRENT-ORDER2626-RELEASE/STATUS.json",
+  "old_M984_recovery_state": "HELD_ORIGIN_ADVANCED_EXECUTIONS_ZERO"
 }

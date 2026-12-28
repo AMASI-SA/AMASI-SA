@@ -1,0 +1,47 @@
+--- MAIN-REHEARSAL-M984905.py
++++ MAIN-REHEARSAL-982F3B.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Owner-authorized M984905 main-workspace update/build; no lease or publish."""
++"""Prepared current ORDER2626/982F main-workspace update/build; no lease or publish."""
+ import datetime
+ import hashlib
+ import json
+@@ -8,20 +8,20 @@
+ import subprocess
+ import sys
+ 
+-D = "9849058d6adee3ccbc99c2e92decf06c365c263e"
+-J = "ec1c0e62de825a292f2e156717ec5b3f61449630"
+-B = "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+-A = "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+-TREE = "f31f76f298388b3621c024db54c2e9d553dbc41f"
+-RG = "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05"
+-INTENT = "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964"
++D = "982f3b7492ab8863963275a6c98ec95ba4b556cd"
++J = "9849058d6adee3ccbc99c2e92decf06c365c263e"
++B = "aaa55411e3bbea040a38478f0f65bf1db6f6416f"
++A = "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07"
++TREE = "959fe1976aea89377b7a2407deb8d1bb6bda82b7"
++RG = "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2"
++INTENT = "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+ BRANCH = "hotfix/prod-snap-meta-final"
+ ROOT = Path("/app")
+ phase, evidence_arg = sys.argv[1:]
+ assert phase in {"update", "build"}
+ evidence = Path(evidence_arg)
+ assert evidence.is_dir() and evidence.resolve() == evidence
+-assert evidence.parent == Path("/tmp") and evidence.name.startswith("amasi-b8cc-m984905-release-")
++assert evidence.parent == Path("/tmp") and evidence.name.startswith("amasi-order2626-982f-release-")
+ started = evidence / (phase + "-started.json")
+ with started.open("x") as stream:
+     json.dump({"pid": os.getpid(), "phase": phase, "deployment_D": D,
+@@ -77,7 +77,7 @@
+     return intent
+ 
+ 
+-result = {"phase": phase, "deployment_D": D, "source_A23": A, "runtime_release_id": RG,
++result = {"phase": phase, "deployment_D": D, "source_A": A, "runtime_release_id": RG,
+           "started_utc": now(), "lease_created": False, "publication_clicked": False,
+           "source_only_import_claim": False}
+ try:

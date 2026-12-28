@@ -1,0 +1,91 @@
+{
+  "state": "CURRENT982_INPUTS_FROZEN_PREPARATION_ONLY_ROOT_PEER_REVIEW_REQUIRED_NOT_RUN",
+  "current_pins": {
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "TREE": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+    "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "INTENT": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  },
+  "current_maincontrol": {
+    "path": "MAIN-REHEARSAL-982F3B.py",
+    "bytes": 6387,
+    "sha256": "3d5ea8976380df5d04793b2873b1ac2593094dc67cdf7627ba21f39887729073"
+  },
+  "driver": {
+    "path": "PREPARE-ORDER2626-982F-01.py",
+    "bytes": 14842,
+    "sha256": "f5ef2185f3282464495695889ad251208e701007e0499829982bdbca181eb7fc"
+  },
+  "source_pins": {
+    "path": "CURRENT982-IMMUTABLE-SOURCE-PINS-02.json",
+    "bytes": 3985,
+    "sha256": "948408534b935460ae1dc9a1206f051cdd9f37ce096bf8298dd4be388298a568"
+  },
+  "originals_docs_commit": "7b968134f4862cc8378485d1330dbdd06720d604",
+  "original_maincontrol_bytes_sha256": {
+    "path": "originals/MAIN-REHEARSAL-M984905.py",
+    "bytes": 6380,
+    "sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c"
+  },
+  "original_v2_driver": {
+    "path": "originals/MAIN-BUILD-RECOVERY-02-v2.py",
+    "bytes": 9548,
+    "sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e"
+  },
+  "maincontrol_delta": "Literal pins, owned evidence prefix and source_A metadata only; full inverse bytes/AST exact. No guard, phase, command or validation logic changes.",
+  "driver_helper_reuse": "now byte-exact; run and record_failure byte/AST-exact after declared metadata-label reversal only. Existing5case controls apply to original v2 only; not a new-driver test result.",
+  "new_driver_order": [
+    "New private /tmp input anchor and exclusive attempt marker; allocate fresh same-prefix evidence root and immediately retain pointer in anchor.",
+    "Original inactive status before any /app mutation.",
+    "Invoke unchanged reviewed current maincontrol update exactly once; require its actual passed update-result from THIS evidence root, no old result copy.",
+    "Fresh actual inactive/exact current HEAD/branch/origin/tree/parents/intent/clean gates before preservation.",
+    "Exclusive new preservation root; ALL five subtrees untracked; real/resolved source and preservation parents; existing paths only via same-filesystem rename, inode/mode/size/mtime proof, opaque current cache/file hashes, partial-progress receipts.",
+    "Immediately invoke unchanged maincontrol build once in SAME evidence root; outer streaming retention allows1800s, original per-process PYTHONDONTWRITEBYTECODE=1 and -B.",
+    "Retain original update/build streams and return codes/hashes, own stage/progress/failure receipts. A first failure ends attempt with no retry/prepare/publish."
+  ],
+  "preservation_paths": [
+    "backend/__pycache__",
+    "frontend/node_modules",
+    "frontend/build",
+    "frontend/.release",
+    "backend/release_identity.json"
+  ],
+  "preservation_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-ORDER2626-982F",
+  "input_anchor": "/tmp/amasi-order2626-982f-input-01",
+  "input_anchor_must_be_fresh_private_real_owned_and_preinstalled_by_Root": true,
+  "current_cache_expected_names": [
+    "frontend_build_identity.cpython-311.pyc",
+    "release_protocol_v5.cpython-311.pyc"
+  ],
+  "limits": [
+    "All current982 update/preservation/build/guard/Code/target execution counts are0. No live/current package counts or success is inferred.",
+    "New main orchestration and preservation helpers are unexecuted; Root plus R11 actual-byte review is required before any target invocation.",
+    "Directory moves preserve the same filesystem object, not a recursively hashed content-tree claim. File/cache hashes are bounded; no hard atomic exclusion of external writers is claimed.",
+    "1800s outer timeout preserves original emitted streams; it is not a hard descendant process-tree cancellation or fatal OS/storage survival guarantee.",
+    "If the fresh input anchor is untrusted, no fallback file is written there; the Root launcher must retain original early stdout/stderr.",
+    "No Source/env/requirements edit, cache deletion, foreign lease clear, helper/source startup, new H09 authority, or publication action.",
+    "A-source immediate parent is58967d..., not J; original extra static assertion failure is retained, corrected to true J ancestry without modifying current Source or maincontrol logic."
+  ],
+  "proofs": [
+    {
+      "path": "MAIN-CONTROL-982F3B-DELTA-PROOF-01.json",
+      "bytes": 2224,
+      "sha256": "9e7c0067b94fe48ea407a510caa7e36e6aade1b61fc7a1617102bbe8a284c185"
+    },
+    {
+      "path": "CURRENT982-DRIVER-HELPER-REUSE-PROOF-01.json",
+      "bytes": 2866,
+      "sha256": "b567df163382b2e63e1bd29587798e0736e37c994db0801c08ca3f45d7d8d3e0"
+    },
+    {
+      "path": "PREPARATION01-CLASSIFICATION.json",
+      "bytes": 763,
+      "sha256": "d71ae1830519e42d619fca4cae0a27e8977472a20ac6d89f48064ca01199f863"
+    }
+  ],
+  "next": "Root and R11 independent static actual-byte review. No target invocation by author; Root sole operator and current authorization owner.",
+  "utc": "2026-12-28T20:55:00.749769+00:00"
+}

@@ -1,0 +1,107 @@
+{
+  "state": "CURRENT982_ADOPTED_ORIGINAL_CI_HOST_QUALIFIED_MAIN_PREPARATION_READY_NOT_DEPLOYED",
+  "recorded_utc": "2026-12-28T21:05:26.408419+00:00",
+  "pins": {
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+    "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+    "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "intent_bytes": 1795096,
+    "intent_sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  },
+  "merged_PRs": [
+    2625,
+    2626
+  ],
+  "D_ordered_parents": [
+    "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "aaa55411e3bbea040a38478f0f65bf1db6f6416f"
+  ],
+  "D_tree_equals_B": true,
+  "B_sole_parent_A": true,
+  "J_ancestor_A": true,
+  "A_immediate_parent": "58967d71e83f36a9e3ae1d7d9092d3ea29ab0898",
+  "own_PR2625_all18_paths_preserved_exact": true,
+  "new_source_or_guard_patch_or_composition_needed": false,
+  "current_CI": {
+    "metadata_commit": "652c84ab3f7e0b03cd70df87013ed32969ca9b5e",
+    "workflows_success": 3,
+    "jobs_success": 11,
+    "checks_success": 11,
+    "required_success": 4,
+    "literal_D_checkouts": 10,
+    "original_XML_files": 0,
+    "no_XML_is_not_zero_tests": true,
+    "A_OperationalBalanceWeb_cancelled_retained": true,
+    "B_runs_total": 19,
+    "B_success": 18,
+    "B_Creator_skip": 1,
+    "B_check_success": 35,
+    "B_check_skip": 10,
+    "current_D_results_not_inherited_from_A_B_or_old_M": true
+  },
+  "current_Host": {
+    "nodes": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governed_node": "22.23.2",
+    "governed_yarn": "1.22.22",
+    "tar_records": 402,
+    "regular_files": 396,
+    "generated_files_excluding_intent": 395,
+    "frontend_package_files": 1900,
+    "backend_package_files": 1765,
+    "current_regular_map_sha256": "7b3cf0a8b492ff16f71e5901d1efadf650838824e080f847c52827fff8dda81f",
+    "actual_Code_build_or_production_proof": false
+  },
+  "publication_authority": {
+    "direct_human_current_release_publication_verified": true,
+    "private_receipt_sha256": "11c4e0403bc4a7ba8fad718ae6f2bbddb8b2ef10db0ce61331e4cddf98a89ab5",
+    "private_chat_records_not_copied_to_Git": true
+  },
+  "original_Code_observation": {
+    "utc": "2026-12-28T20:53:51.767905+00:00",
+    "original_guard_active": false,
+    "guard_exit": 0,
+    "app_HEAD": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "fresh_origin": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "production_branch": true,
+    "tracked_clean": true,
+    "original_Code_root": "/tmp/amasi-order2626-adoption-preflight-2lqopn3q",
+    "original_raw_custody": "CODE_TMP_NOT_YET_EXPORTED",
+    "old_recovery_v1_executions": 0,
+    "old_recovery_v2_executions": 0,
+    "lease_prepare_publish_verify_by_current_attempt": 0,
+    "not_continuous_lock_or_deployed_runtime_acceptance": true
+  },
+  "old_M984": {
+    "first_build_exit": 1,
+    "reason": "prepackaged backend bytecode recreated after preservation; actual writer unknown",
+    "original_failure_and_backup_preserved": true,
+    "recovery_v1_execution": 0,
+    "recovery_v2_execution": 0,
+    "recovery_state": "HELD_PRODUCTION_ORIGIN_ADVANCED_DO_NOT_EXECUTE"
+  },
+  "current_driver_execution": 0,
+  "lease_prepare_prepub_publish_verify": 0,
+  "live_current_release_acceptance": false,
+  "next_safe_action": "After this immutable checkpoint is pushed/read back, install the two exact current controls in the fresh private anchor and execute the pinned driver ONCE. Preserve first failure. Only a current exact governed build may proceed to original prepare/prepublish and one authorized publish.",
+  "excluded": [
+    "PR2627 stock-PDF source",
+    "PR2624 Qoyod WIP",
+    "R1 H09 execution",
+    "worker activation",
+    "memory writes",
+    "advertising activation",
+    "production business writes"
+  ],
+  "remaining_qualifications": [
+    "Code HTTP current not run",
+    "production latency below2s unproved",
+    "physical stock values and independent component_source_event_stale cause unproved",
+    "actual full SAR15000 combined delivery cap unproved"
+  ]
+}

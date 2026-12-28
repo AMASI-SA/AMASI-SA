@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T21:00:54.311466+00:00",
+  "verdict": "BOUNDED_STATIC_READINESS_CURRENT982_PREPARATION_ONLY",
+  "material_findings": [],
+  "scope": "Independent actual frozen-byte static review of current 982F main control and new update/preservation/build orchestrator. Private local report only, no execution or invocation permission.",
+  "subject_pins": {
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "TREE": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+    "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "INTENT": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  },
+  "input_manifest": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_MAIN_PREPARATION_20261228\\metadata_capture_ff\\MANIFEST.json",
+    "bytes": 2569,
+    "sha256": "1c6db0ae0c2b8cb2c83bb93e041f2ccd48eedfa5542d25838601b27d8bb3b46c"
+  },
+  "input_report": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_MAIN_PREPARATION_20261228\\metadata_capture_ff\\REPORT.json",
+    "bytes": 5406,
+    "sha256": "5ae53c3ba615a0ab00d53b508cc16259d174dd5db5948e0cddcc7eeb3e9d253e"
+  },
+  "main_control": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_MAIN_PREPARATION_20261228\\metadata_capture_ff\\MAIN-REHEARSAL-982F3B.py",
+    "bytes": 6387,
+    "sha256": "3d5ea8976380df5d04793b2873b1ac2593094dc67cdf7627ba21f39887729073"
+  },
+  "new_driver": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_MAIN_PREPARATION_20261228\\metadata_capture_ff\\PREPARE-ORDER2626-982F-01.py",
+    "bytes": 14842,
+    "sha256": "f5ef2185f3282464495695889ad251208e701007e0499829982bdbca181eb7fc"
+  },
+  "byte_and_AST_checks": {
+    "all14_manifest_files_exact": true,
+    "main_control_10_literal_pin_prefix_metadata_substitutions_inverse_fullbytes_AST_equal_old_6380_ebf": true,
+    "original_old_control_exact_previous_Root_copy": true,
+    "now_run_record_failure_inverse_declared_metadata_fullbytes_AST_equal_v2": true,
+    "new_main_and_preservation_logic_NOT_RUN": true,
+    "historical_five_v2_helper_controls_not_new_driver_test_results": true
+  },
+  "actual_immutable_local_Git_checks": {
+    "read_only_no_lazy_fetch_no_optional_lock_calls": 22,
+    "J_A_B_D_commit_tree_parents_match_pinned_records": true,
+    "B_sole_parent_A": true,
+    "D_ordered_parents_J_B_and_tree_B": true,
+    "J_ancestor_A": true,
+    "A_immediate_parent_is_58967_not_J": true,
+    "intent_bytes": 1795096,
+    "intent_hash_and_runtime_A_J_RG_exact": true,
+    "eight_relevant_source_bodies_modes_Git_OIDs_exact": true,
+    "not_fresh_origin_or_remote_ref_observation": true
+  },
+  "main_control_semantics": [
+    "Only update/build phases, exclusive phase-start marker in real fresh /tmp evidence root; source-only-import claim explicitly false.",
+    "Original status requires active=false. Update requires production branch, clean tracked files and allowed HEAD J or D; explicit production refspec fetch must yield exact D in FETCH_HEAD and origin tracking, reviewed tree and ordered parents.",
+    "Second original inactive/unchanged local HEAD gate precedes optional merge --ff-only; exact intent bytes and A/J/RG are required after update.",
+    "Build requires same-root actual update passed for D and current D/clean/branch/inactive gates, exact current intent, original yarn build with own evidence cache and public client origin https://mezansalla.com.",
+    "Postbuild original clean/inactive checks and generated identity A/RG must pass. Generated file records are dynamic and exclude the tracked intent; no prior 395/396 or old package counts are used as a result.",
+    "No prepare/prepublish/lease clear/publish/verify, provider, business write or R1/H09 action is added."
+  ],
+  "new_driver_semantics": [
+    "Input anchor is fixed under /tmp, real/resolved, current-uid owned and private; script parent must be this anchor. Control copy is byte/hash pinned. Root must install this fresh private input anchor; its actual target state was not observed by this reviewer.",
+    "Exclusive attempt marker precedes allocation of a new mkdtemp evidence root; exclusive early root pointer plus printed pointer are retained before application commands.",
+    "First application command is original status requiring active=false. The original status may have its normal lock/read side effects; this is not a claim that status itself is filesystem-pure.",
+    "Exactly one original update dispatch occurs before preservation, in the same new evidence root. Its newly generated update-result must pass D/A/RG and no-lease/no-publication checks; no old update result is copied.",
+    "After update, production branch/tracked-clean/head/origin/tree/ordered parents/current intent are checked; original inactive, immediate HEAD and tracked-clean checks precede preservation. Freshness is as of the original explicit update fetch, not a continuous remote lock.",
+    "All five fixed paths must be untracked. APP/backend/frontend and source parents are real/resolved; preservation parent must be real, destination is newly exclusive, and existing targets must have expected file/directory type and same device.",
+    "Optional absent targets are recorded without movement. Existing backend cache must have exactly the two declared bounded regular pyc files; identity is a bounded regular file. Atomic same-filesystem rename preserves the same object; inode/mode/size/mtime plus bounded file/cache hashes are checked, with progress before and after each move.",
+    "The whole frontend/.release is preserved, alongside backend cache, frontend node_modules/build and backend identity. No source, environment/requirements file patch, recursive delete, old backup move, lease clear or external service action is present.",
+    "After preservation, the original build is dispatched once in the same evidence root with 1800s outer timeout. The unchanged original build repeats its own inactive/HEAD/clean/intent gates. A first failure ends the attempt; no retry or automatic restoration is performed.",
+    "Original streams are opened exclusively before spawn; timeout/spawn/nonzero failures retain emitted streams and hashes, then rethrow. Progress/failure receipts retain partial preservation; a failed attempt can leave some selected paths in the owned backup and requires operator review."
+  ],
+  "limits": [
+    "All current subject driver/control/guard/update/build/Code/SDK/client/lease/publish execution counts remain zero in this review; static analysis is not current runtime acceptance.",
+    "Existing v1/v2 recovery scripts remain unexecuted and held. Historical v2 five-case helper results establish only the identical helper provenance, not the new orchestrator.",
+    "Original assert-based gates retain the previously approved ordinary nonoptimized Python execution precondition; this review does not provide a fresh interpreter/environment observation.",
+    "No operation lock, exclusion of an external writer, atomic preserve-to-build interval, recursive directory content hash, or hard descendant process-tree timeout cancellation is claimed.",
+    "Renames preserve opaque directory objects, not a whole-tree content-integrity proof. The immutable-source prechecks and later original release gates remain separate.",
+    "Fatal OS loss/complete storage failure may defeat final evidence retention; untrusted-anchor failure writes no fallback there, so the Root launcher must retain the earliest original streams.",
+    "Initial overstrict preparation A-direct-parent assertion failed before target execution and remains classified; its original stderr exists only in the tool transcript. The corrected J-ancestor contract preserves actual A parent and source bytes.",
+    "Parent reports direct current owner authorization; this reviewer did not inspect project chat/UI or grant authorization. Current CI/Host/package/native/deployment/postpublish gates are separate, with no old result transfer. H09 execution authority remains NONE."
+  ],
+  "reviewer_reader_qualification": {
+    "first_private_static_reader_exit": 1,
+    "cause": "Reviewer overstrict blanket ImportFrom refusal included legitimate standard-library pathlib import. Corrected to an exact stdlib import whitelist; original reader and stderr retained. No target input or product change.",
+    "second_private_static_reader_exit": 0,
+    "stderr_bytes": 0,
+    "no_target_import_or_helper_execution": true
+  },
+  "independence": "Prior R4 source author, not main-control/helper author. This review covers exact preparation/control bytes and bounded orchestration semantics, not semantic self-approval of business source.",
+  "own_actions": "Existing local files, Python stdlib AST/hash parsing and immutable local Git read commands only. No Root/source edits, Git ref writes/fetch, Actions GET, tests, SDK/source imports, guard, /app, service, Code, lease or production action.",
+  "support": [
+    "DERIVATION.json",
+    "GIT-READONLY-CALLS.json",
+    "derive_static.py",
+    "STATIC-01.stderr",
+    "derive_static_01.py",
+    "STATIC-02.stdout",
+    "STATIC-02.stderr"
+  ]
+}

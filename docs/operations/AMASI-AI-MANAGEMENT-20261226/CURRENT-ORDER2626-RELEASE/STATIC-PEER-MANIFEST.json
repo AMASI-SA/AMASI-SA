@@ -1,0 +1,50 @@
+{
+  "private_only_no_Git_or_publication": true,
+  "rows": [
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\REPORT.json",
+      "bytes": 9272,
+      "sha256": "b7c1011853ebc7bacd5d74612346a5e67ea4977fc5ea00efc8b93137b0aae7b0"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\DERIVATION.json",
+      "bytes": 1562,
+      "sha256": "038d7c098903f5508c1f8cbefa41717396dbb6685a911b033685ae81774c6fdc"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\GIT-READONLY-CALLS.json",
+      "bytes": 10287,
+      "sha256": "20858ea70b32b03cc152eabc49fca0e3000cfd7118380557a5ba99a8f98507de"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\derive_static.py",
+      "bytes": 6935,
+      "sha256": "ae4ca0374798da58f5ce80b26f9667970fcf6f008b26c603b8c2333cc545b640"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\derive_static_01.py",
+      "bytes": 6760,
+      "sha256": "b6f4fea8ca320c13cc75068a7c7a9baf88117d03c03672a16b150a52965837b7"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\STATIC-01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\STATIC-01.stderr",
+      "bytes": 311,
+      "sha256": "81f7ebc1ba15745fc22b8ef50f20fe86590dc7284896fc126b5f0db3b5a2878e"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\STATIC-02.stdout",
+      "bytes": 128,
+      "sha256": "dfa1c674e46821e953a9f71c235dcb2f4c78a4eb002050c1fb751e0b3b36e3ec"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\CURRENT_982_STATIC_REVIEW_20261228\\shared_memory\\STATIC-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

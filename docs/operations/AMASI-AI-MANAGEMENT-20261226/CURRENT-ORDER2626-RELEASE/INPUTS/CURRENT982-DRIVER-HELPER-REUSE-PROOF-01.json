@@ -1,0 +1,79 @@
+{
+  "state": "STATIC_EXACT_V2_HELPER_LOGIC_WITH_DECLARED_METADATA_LABELS_ONLY",
+  "base_driver": {
+    "path": "originals/MAIN-BUILD-RECOVERY-02-v2.py",
+    "bytes": 9548,
+    "sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e"
+  },
+  "current_driver": {
+    "path": "PREPARE-ORDER2626-982F-01.py",
+    "bytes": 14842,
+    "sha256": "f5ef2185f3282464495695889ad251208e701007e0499829982bdbca181eb7fc"
+  },
+  "helpers": [
+    {
+      "name": "now",
+      "original_sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+      "current_sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9",
+      "byte_exact_without_metadata_changes": true,
+      "full_bytes_and_AST_equal_after_only_metadata_label_reversal": true,
+      "metadata_substitutions": []
+    },
+    {
+      "name": "run",
+      "original_sha256": "99bd0e8c0f3e955be214844bff65d4ddd918d1dca7b6f106072c14f8ba55a541",
+      "current_sha256": "edda6c571cbf1fc73a6ab7670d50a1a4bf535c2b847cd25ec0eb78d1077ec588",
+      "byte_exact_without_metadata_changes": false,
+      "full_bytes_and_AST_equal_after_only_metadata_label_reversal": true,
+      "metadata_substitutions": [
+        {
+          "old": "RECOVERY02-COMMANDS.json",
+          "new": "ORDER2626-COMMANDS.json",
+          "count": 2
+        },
+        {
+          "old": "recovery02-",
+          "new": "order2626-",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "record_failure",
+      "original_sha256": "3f793f0c2692f3f71739537e7fee786bdf860a4312fe28a3fbe7507cbe51e8c4",
+      "current_sha256": "bee41bfde7cfb4b882f67af4957b482406d7e4a38b408e179be2359de97bcb83",
+      "byte_exact_without_metadata_changes": false,
+      "full_bytes_and_AST_equal_after_only_metadata_label_reversal": true,
+      "metadata_substitutions": [
+        {
+          "old": "RECOVERY02_PRE_EXEC_EXCEPTION_NO_SUCCESS_CLAIM",
+          "new": "ORDER2626_PRE_EXEC_EXCEPTION_NO_SUCCESS_CLAIM",
+          "count": 1
+        },
+        {
+          "old": "RECOVERY02-FAILURE-",
+          "new": "ORDER2626-FAILURE-",
+          "count": 1
+        },
+        {
+          "old": "M984_RECOVERY02_EXCEPTION ",
+          "new": "ORDER2626_982F_EXCEPTION ",
+          "count": 1
+        },
+        {
+          "old": "'old_root'",
+          "new": "'input_anchor'",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "same_stream_open_before_spawn_timeout_spawn_nonzero_rethrow_original_bytes_hashes": true,
+  "old_five_helper_tests_reference_only_not_current_execution": {
+    "path": "originals/MAIN-BUILD-RECOVERY-02-v2-HELPER-CONTROLS.json",
+    "bytes": 1186,
+    "sha256": "aaa3eb309eba735e3f989457e8fb766cc73ee103842499176e7c8eca5fa54f65"
+  },
+  "new_preservation_and_main_orchestration": "NOT_RUN_STATIC_REVIEW_REQUIRED",
+  "target_Code_service_Source_guard_or_driver_execution": 0
+}

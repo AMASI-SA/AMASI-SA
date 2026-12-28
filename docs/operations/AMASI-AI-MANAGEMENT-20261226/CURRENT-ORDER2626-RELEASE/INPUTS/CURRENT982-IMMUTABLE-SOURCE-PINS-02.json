@@ -1,0 +1,112 @@
+{
+  "state": "STATIC_GIT_ONLY_CURRENT_REVIEWED_PAIR",
+  "identities": {
+    "J": {
+      "sha": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+      "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+      "parents": [
+        "ec1c0e62de825a292f2e156717ec5b3f61449630",
+        "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+      ]
+    },
+    "A": {
+      "sha": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+      "tree": "65a4b0b706c88283fe89e8276acbd30576ce17c1",
+      "parents": [
+        "58967d71e83f36a9e3ae1d7d9092d3ea29ab0898"
+      ]
+    },
+    "B": {
+      "sha": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+      "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+      "parents": [
+        "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07"
+      ]
+    },
+    "D": {
+      "sha": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+      "parents": [
+        "9849058d6adee3ccbc99c2e92decf06c365c263e",
+        "aaa55411e3bbea040a38478f0f65bf1db6f6416f"
+      ]
+    }
+  },
+  "pins": {
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "TREE": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+    "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "INTENT": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  },
+  "J_ancestor_A": true,
+  "A_actual_parent_retained": [
+    "58967d71e83f36a9e3ae1d7d9092d3ea29ab0898"
+  ],
+  "intent_bytes": 1795096,
+  "intent_sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120",
+  "runtime_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "git_blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "scripts/production_release_guard.py",
+      "mode": "100644",
+      "git_blob": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    },
+    {
+      "path": "scripts/emergent_deployment_adapter.py",
+      "mode": "100644",
+      "git_blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "scripts/frontend_release_toolchain.py",
+      "mode": "100644",
+      "git_blob": "24ec1b60656aafe4bf1514df06592d8c108335e2",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e"
+    },
+    {
+      "path": "frontend/package.json",
+      "mode": "100644",
+      "git_blob": "6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0",
+      "bytes": 4193,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c"
+    },
+    {
+      "path": "frontend/scripts/build-entry.cjs",
+      "mode": "100644",
+      "git_blob": "327ea41b20dc49c6ce3597969b77774deed6c0d3",
+      "bytes": 4166,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8"
+    },
+    {
+      "path": "backend/frontend_build_identity.py",
+      "mode": "100644",
+      "git_blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+    },
+    {
+      "path": "backend/release_protocol_v5.py",
+      "mode": "100644",
+      "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    }
+  ],
+  "no_new_source_composition_or_guard_patch": true,
+  "target_source_imports_or_execution": 0,
+  "originals_docs_commit": "7b968134f4862cc8378485d1330dbdd06720d604"
+}

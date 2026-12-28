@@ -1,0 +1,68 @@
+{
+  "state": "PREPARATION_ONLY_LITERAL_PINS_PREFIX_METADATA",
+  "original": {
+    "path": "originals/MAIN-REHEARSAL-M984905.py",
+    "bytes": 6380,
+    "sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c"
+  },
+  "current": {
+    "path": "MAIN-REHEARSAL-982F3B.py",
+    "bytes": 6387,
+    "sha256": "3d5ea8976380df5d04793b2873b1ac2593094dc67cdf7627ba21f39887729073"
+  },
+  "declared_substitutions": [
+    {
+      "old": "Owner-authorized M984905 main-workspace update/build; no lease or publish.",
+      "new": "Prepared current ORDER2626/982F main-workspace update/build; no lease or publish.",
+      "count": 1
+    },
+    {
+      "old": "D = \"9849058d6adee3ccbc99c2e92decf06c365c263e\"",
+      "new": "D = \"982f3b7492ab8863963275a6c98ec95ba4b556cd\"",
+      "count": 1
+    },
+    {
+      "old": "J = \"ec1c0e62de825a292f2e156717ec5b3f61449630\"",
+      "new": "J = \"9849058d6adee3ccbc99c2e92decf06c365c263e\"",
+      "count": 1
+    },
+    {
+      "old": "B = \"8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e\"",
+      "new": "B = \"aaa55411e3bbea040a38478f0f65bf1db6f6416f\"",
+      "count": 1
+    },
+    {
+      "old": "A = \"a23f7b54e111e43ca751a4fa88ba265ffd0f381a\"",
+      "new": "A = \"ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07\"",
+      "count": 1
+    },
+    {
+      "old": "TREE = \"f31f76f298388b3621c024db54c2e9d553dbc41f\"",
+      "new": "TREE = \"959fe1976aea89377b7a2407deb8d1bb6bda82b7\"",
+      "count": 1
+    },
+    {
+      "old": "RG = \"rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05\"",
+      "new": "RG = \"rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2\"",
+      "count": 1
+    },
+    {
+      "old": "INTENT = \"3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964\"",
+      "new": "INTENT = \"fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120\"",
+      "count": 1
+    },
+    {
+      "old": "amasi-b8cc-m984905-release-",
+      "new": "amasi-order2626-982f-release-",
+      "count": 1
+    },
+    {
+      "old": "\"source_A23\"",
+      "new": "\"source_A\"",
+      "count": 1
+    }
+  ],
+  "full_inverse_bytes_and_AST_exact": true,
+  "all_control_logic_unchanged": true,
+  "update_build_or_target_execution": 0
+}

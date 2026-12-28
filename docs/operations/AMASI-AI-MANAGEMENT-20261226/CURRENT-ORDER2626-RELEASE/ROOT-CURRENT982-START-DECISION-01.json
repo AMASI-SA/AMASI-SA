@@ -1,0 +1,37 @@
+{
+  "state": "ROOT_AUTHORIZED_ONE_CURRENT982_PREPARATION_ATTEMPT_ONLY",
+  "utc": "2026-12-28T21:05:26.408419+00:00",
+  "pins": {
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "B": "aaa55411e3bbea040a38478f0f65bf1db6f6416f",
+    "tree": "959fe1976aea89377b7a2407deb8d1bb6bda82b7",
+    "runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "intent_bytes": 1795096,
+    "intent_sha256": "fdf0b17f25f1c842b59e671963aeda71d7d92348654881537dc254f04e4e2120"
+  },
+  "input_anchor": "/tmp/amasi-order2626-982f-input-01",
+  "driver": {
+    "name": "PREPARE-ORDER2626-982F-01.py",
+    "bytes": 14842,
+    "sha256": "f5ef2185f3282464495695889ad251208e701007e0499829982bdbca181eb7fc"
+  },
+  "main_control": {
+    "name": "MAIN-REHEARSAL-982F3B.py",
+    "bytes": 6387,
+    "sha256": "3d5ea8976380df5d04793b2873b1ac2593094dc67cdf7627ba21f39887729073"
+  },
+  "Root_actual_frozen_source_review": true,
+  "independent_static_peer_sha256": "b7c1011853ebc7bacd5d74612346a5e67ea4977fc5ea00efc8b93137b0aae7b0",
+  "direct_human_current_publication_authority_verified": true,
+  "private_authority_receipt_sha256": "11c4e0403bc4a7ba8fad718ae6f2bbddb8b2ef10db0ce61331e4cddf98a89ab5",
+  "source_patches_or_new_composition": false,
+  "invocations_consumed_at_checkpoint": 0,
+  "old_recoveries_HELD": true,
+  "failure_label_qualification": "Inherited PRE_EXEC_EXCEPTION state is a legacy label, not proof that no command ran. Actual progress, dispatch markers and original streams control failure classification.",
+  "on_first_failure": "Stop this attempt; retain partial preservation, original streams and actual counters. Diagnose before any separately reviewed successor.",
+  "scope": "One fresh-anchor current update/preserve/build. No lease or publish within driver; original package and production gates remain mandatory.",
+  "H09_authority": "NONE",
+  "external_writer_exclusion_or_hard_process_tree_cancellation": "NOT_CLAIMED"
+}
