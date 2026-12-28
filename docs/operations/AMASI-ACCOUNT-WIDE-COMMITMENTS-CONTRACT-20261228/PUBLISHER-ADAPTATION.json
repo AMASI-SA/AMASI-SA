@@ -1,0 +1,12 @@
+{
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "current_sha256": "870051a31dca9add37d0eb85e9394af9b06201afb66fd1a3474480dabd182aec",
+  "literal_changes_only": {
+    "BRANCH='codex/amasi-r2-r3-release-ci-evidence-20261228'": "BRANCH='codex/amasi-account-wide-commitments-contract-20261228'",
+    "PREFIX='docs/operations/AMASI-R2-R3-RELEASE-BCI-20261228/'": "PREFIX='docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/'",
+    "docs: current B095 original CI ": "docs: account-wide commitment read-only contract "
+  },
+  "prior_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\publish_docs.py",
+  "prior_sha256": "c842da721b081bb4497de1bb5f7f5f1022a3cd673348ccb51d3458e5d117f0f5",
+  "scope": "Own documentation branch only; no source/intent/B/main/production update"
+}

@@ -1,0 +1,1453 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:AGENTS.md"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:AGENTS.md"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "AGENTS.md"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "20c981e02b09718e197e440a03b4adfd3613e0edaf88f2de5a2bf6faee5a3736"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "AGENTS.md"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "20c981e02b09718e197e440a03b4adfd3613e0edaf88f2de5a2bf6faee5a3736"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0e387a1edc477d5428daaed5465c97f6ea3b374b04ee3a11e2ae380d550937e4"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0e387a1edc477d5428daaed5465c97f6ea3b374b04ee3a11e2ae380d550937e4"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e02dc33ea017f66438a0bf3aedc02ceedbebf101085ab8ba5a9ba30c38e66061"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e02dc33ea017f66438a0bf3aedc02ceedbebf101085ab8ba5a9ba30c38e66061"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "10484c6c37602a76805eadee16f63db210d9f0e5199d7d0f808c34b0024b30c5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1b0612fc034a2ece09392e4e9347ddbfa33a305aca775eaaac3ab3ff5586e3de"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/mezan_mcp/ads_decision_marketing.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/mezan_mcp/ads_decision_marketing.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/mezan_mcp/ads_decision_marketing.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8b47f8b8f37c3a95c70007a3da8e87dea5fd76e66d843f6685df0d86eeeaf162"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/mezan_mcp/ads_decision_marketing.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0090218278913e2feb73e98a71914d6569b7041d9c3434eb31efb656ca11ad8f"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/mezan_mcp/ads_decision_sources.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/mezan_mcp/ads_decision_sources.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/mezan_mcp/ads_decision_sources.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "262cc1985022646766282442648b5b55b2085e5c941f11ac0ccb23b1ec6bf9a9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/mezan_mcp/ads_decision_sources.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "262cc1985022646766282442648b5b55b2085e5c941f11ac0ccb23b1ec6bf9a9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/ads_platform_hourly.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/ads_platform_hourly.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/ads_platform_hourly.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "19381cb1c45c96b993c03705a576f7a21ffc0df1fcb03033a7794f70b1c72709"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/ads_platform_hourly.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "19381cb1c45c96b993c03705a576f7a21ffc0df1fcb03033a7794f70b1c72709"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/ads_auto_sync_scheduler.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/ads_auto_sync_scheduler.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e99ae34208e264d733392bcff45b61b1ad149f22f2fc177bc1c536ec7c001aed"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e99ae34208e264d733392bcff45b61b1ad149f22f2fc177bc1c536ec7c001aed"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_snapshot.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "85d051aa88b1e20045a7b28e18e4921cbaead56233452d126000b7df833d287e"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_snapshot.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "85d051aa88b1e20045a7b28e18e4921cbaead56233452d126000b7df833d287e"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_snapshot.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7b3fcc47f0e79d19b53feeea831ea19b69a069bc525d6ed0e2cf93c0ad21fd92"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_snapshot.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7b3fcc47f0e79d19b53feeea831ea19b69a069bc525d6ed0e2cf93c0ad21fd92"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d85af13a24ac266bf3e5d76cc078594813a7f2ca8ac061a0af1ccfcafa97cbc7"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d85af13a24ac266bf3e5d76cc078594813a7f2ca8ac061a0af1ccfcafa97cbc7"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "98eee699ae8e8eb27cffbee548b9a00658feb09556f9f65660f9b5c3ef6aeeba"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "98eee699ae8e8eb27cffbee548b9a00658feb09556f9f65660f9b5c3ef6aeeba"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_storage_commit_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "807feda51595da05c6b4a5b30ef1972eb5ca5f85e193347001a6b9759df4223d"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_storage_commit_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "807feda51595da05c6b4a5b30ef1972eb5ca5f85e193347001a6b9759df4223d"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_storage_commit_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6cb460028e94819d40a5b034359f5f38fd5d132a65d638d8f4b91981772f9763"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_storage_commit_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6cb460028e94819d40a5b034359f5f38fd5d132a65d638d8f4b91981772f9763"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_workspace.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_workspace.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_workspace.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "aebb6dd13286f97762d2705b582c3e5528d864a0280568b95389d893b4f81a70"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_workspace.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "aebb6dd13286f97762d2705b582c3e5528d864a0280568b95389d893b4f81a70"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_client.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d43bd74475ea074f801613de57df12dc5dfaab95a161ba0648a93732e7f1582c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_client.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d43bd74475ea074f801613de57df12dc5dfaab95a161ba0648a93732e7f1582c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_client.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "876f753b46942de73de3c13097d17ab7b54621cc12e7632a4f17f0628c8201d5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_client.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "876f753b46942de73de3c13097d17ab7b54621cc12e7632a4f17f0628c8201d5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "bb1baf9373fbce2fc024ce618bec59fabf6c5464ec2fafa90e4f3461c4d8874e"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "bb1baf9373fbce2fc024ce618bec59fabf6c5464ec2fafa90e4f3461c4d8874e"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fc014cf104150398b292858d9b99ef265b3eabe5ad24bb1ac16d2db38e029d82"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fc014cf104150398b292858d9b99ef265b3eabe5ad24bb1ac16d2db38e029d82"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/google_ads_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f36695a60eaed4b3ea06771786d4f26a48b08cc60a8b62fb828f078e193adc9a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/google_ads_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f36695a60eaed4b3ea06771786d4f26a48b08cc60a8b62fb828f078e193adc9a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/google_ads_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "63d231b88061c38643a1017caced85b7edc7c8e151f364c903712ff9ac3059d9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/google_ads_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "63d231b88061c38643a1017caced85b7edc7c8e151f364c903712ff9ac3059d9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/meta_management_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/meta_management_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/meta_management_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "22596477aedba57dd8d4b4a044f8195fadad1883d513f2fb0d33a1f31ac268eb"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/meta_management_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "22596477aedba57dd8d4b4a044f8195fadad1883d513f2fb0d33a1f31ac268eb"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/meta_campaign_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/meta_campaign_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/meta_campaign_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "899c7c26c189120efada15ac46fe822bc10e5090a794b609bfe4088a9919250c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/meta_campaign_reporting.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "899c7c26c189120efada15ac46fe822bc10e5090a794b609bfe4088a9919250c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/meta_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c6e51a6ebf68311430977921c6b3e89761cecd32506f8510b82c46a207640acc"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/meta_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c6e51a6ebf68311430977921c6b3e89761cecd32506f8510b82c46a207640acc"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/meta_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a18404214633e2b6c8bab07131490e772be65c72cd586ebdc8b7f58802acc3c6"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/meta_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a18404214633e2b6c8bab07131490e772be65c72cd586ebdc8b7f58802acc3c6"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/snapchat_campaign_catalog_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ae42a39e2ab211e19e6838430534ce48af82d7a0455e477458d5d2ec076085d3"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/snapchat_campaign_catalog_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ae42a39e2ab211e19e6838430534ce48af82d7a0455e477458d5d2ec076085d3"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/snapchat_campaign_catalog_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "bfec223b253dc16b524528cb384cb1ead2c9166987f3120bb078fc956dbee0ad"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/snapchat_campaign_catalog_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "bfec223b253dc16b524528cb384cb1ead2c9166987f3120bb078fc956dbee0ad"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/snapchat_account_hourly_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "121edb94a46700a3d7b2180cb37fea5bf8cb9e1352bbdcd1357dc33af4341b65"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/snapchat_account_hourly_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "121edb94a46700a3d7b2180cb37fea5bf8cb9e1352bbdcd1357dc33af4341b65"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/snapchat_account_hourly_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d6a63527fd12baab6d9e6f3ae4c69bb236ff9327ed4f3be0e060c11394983be9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/snapchat_account_hourly_refresh.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d6a63527fd12baab6d9e6f3ae4c69bb236ff9327ed4f3be0e060c11394983be9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/snapchat_native_account_day.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e1cae6ae71b7133933d481e75f254db966f6b8292025eb099d0106cc35fbaf25"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/snapchat_native_account_day.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e1cae6ae71b7133933d481e75f254db966f6b8292025eb099d0106cc35fbaf25"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/snapchat_native_account_day.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "9b5c67c2af36cd34732f8003254e35b9735d09550d3170af2f1719bc53fdd902"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/snapchat_native_account_day.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "9b5c67c2af36cd34732f8003254e35b9735d09550d3170af2f1719bc53fdd902"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/snapchat_native_selected_reads.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7358260d4065a1e74db044d8ad2b6a3ebf463ae837274497b894c49218148dd0"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/snapchat_native_selected_reads.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7358260d4065a1e74db044d8ad2b6a3ebf463ae837274497b894c49218148dd0"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/snapchat_native_selected_reads.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "3eef36944356e7c72411b808d1fad36cb9046138d5162d9704de08b8498056e5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/snapchat_native_selected_reads.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "3eef36944356e7c72411b808d1fad36cb9046138d5162d9704de08b8498056e5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/snapchat_native_entities_sync.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "95e9abd4d15c3b879132a4c756730d1d6413a1ba5ab9a589f9e05c975d457c71"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/snapchat_native_entities_sync.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "95e9abd4d15c3b879132a4c756730d1d6413a1ba5ab9a589f9e05c975d457c71"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/snapchat_native_entities_sync.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8e30c848a4a4a8b1540ad57cbae3856e0b44c9c5554be7d3de7187ef516c53a7"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/snapchat_native_entities_sync.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8e30c848a4a4a8b1540ad57cbae3856e0b44c9c5554be7d3de7187ef516c53a7"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/snapchat_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "819dc4aa0e4117a63bd6624f79da68ba18cb5d1d9ecc040d3a62387933216bfd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/snapchat_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "819dc4aa0e4117a63bd6624f79da68ba18cb5d1d9ecc040d3a62387933216bfd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/snapchat_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d75fd560588cf7819d691f06b87f8f96860fd90d5045ee7c7bc254f5682109ca"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/snapchat_native_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d75fd560588cf7819d691f06b87f8f96860fd90d5045ee7c7bc254f5682109ca"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/tiktok_native_hierarchy.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/tiktok_native_hierarchy.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/tiktok_native_hierarchy.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "73ae821609e3aedcafe492036739f1df91f5a17e77ed50806b1e044edec69eae"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/tiktok_native_hierarchy.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "73ae821609e3aedcafe492036739f1df91f5a17e77ed50806b1e044edec69eae"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/tiktok_campaign_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/tiktok_campaign_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/tiktok_campaign_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d7ae94ab135915967d4b69002833eadc6a8067a2ccb9cba3e8c1b38476f05dd5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/tiktok_campaign_management.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d7ae94ab135915967d4b69002833eadc6a8067a2ccb9cba3e8c1b38476f05dd5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/integrations_control_center/tiktok_spend_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "789a57f14bd993a8dd5eb37ddccd1de16e211ba2e00e2a55c7b6c9fa405eacff"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/integrations_control_center/tiktok_spend_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "789a57f14bd993a8dd5eb37ddccd1de16e211ba2e00e2a55c7b6c9fa405eacff"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/integrations_control_center/tiktok_spend_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d280782d34a22cd52c47df2306b63d83ba6bf203af58e26184bf1a0017ee2184"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/integrations_control_center/tiktok_spend_guard.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d280782d34a22cd52c47df2306b63d83ba6bf203af58e26184bf1a0017ee2184"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/tests/test_mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/tests/test_mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/tests/test_mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f96ffadfde05b1abc325bba14ae01c9d9b640e8ec06e6e99486e3a07354322e8"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/tests/test_mezan_ai_ads_budget_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f96ffadfde05b1abc325bba14ae01c9d9b640e8ec06e6e99486e3a07354322e8"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0aaa37608d315c5e607c840efcbea3be555340899830b2e09e5edb604069d341"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/tests/test_mezan_ai_ads_exposure_evidence.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0aaa37608d315c5e607c840efcbea3be555340899830b2e09e5edb604069d341"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/tests/test_google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fc8e6123e0337b1efa5f9b475afd1cac5783b905a3b17f8d8f98c01928bbd04c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "095d2d174608d20581c198865b2a01f153f97cd8:backend/tests/test_google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fc8e6123e0337b1efa5f9b475afd1cac5783b905a3b17f8d8f98c01928bbd04c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "--",
+      "backend/tests/test_google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0c9ff96b115c8b59ba442ca91667c5710e890552524cedefe2204b818848fbb2"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "ls-tree",
+      "095d2d174608d20581c198865b2a01f153f97cd8",
+      "--",
+      "backend/tests/test_google_ads_budget_storage_readiness.py"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0c9ff96b115c8b59ba442ca91667c5710e890552524cedefe2204b818848fbb2"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Git\\cmd\\git.exe",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\source.git",
+      "show",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9:backend/tests/test_google_ads_snapshot.py"
+    ],
+    "exit": 128,
+    "stderr_sha256": "c62b875e4e07730f58aa16a0a488f2a9d3d2b652b7c4ac99c9bc9654ecb19f55",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "phase": "local_immutable_source_inventory",
+  "exit": 128,
+  "path": "backend/tests/test_google_ads_snapshot.py",
+  "error": "Declared test path does not exist in D465; first source extraction stopped before publishing an inventory",
+  "original_command_receipts": "SOURCE-FIRST-READ-COMMANDS.json",
+  "correction": "Actual immutable Git tree lists test_google_ads_workspace.py; use that existing test module for bounded source inspection",
+  "application_execution_or_test_failure": false,
+  "source_or_CI_changed": false
+}

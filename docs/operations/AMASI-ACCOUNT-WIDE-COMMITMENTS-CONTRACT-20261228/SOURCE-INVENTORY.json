@@ -1,0 +1,4203 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "current_source_scope_only": true,
+  "files": [
+    {
+      "B_record": "100644 blob 0e0bbff4d9625f9323affae84b620a0cf12eb209\tAGENTS.md",
+      "D_B_exact": true,
+      "D_record": "100644 blob 0e0bbff4d9625f9323affae84b620a0cf12eb209\tAGENTS.md",
+      "D_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+      "bytes": 11119,
+      "definitions": [],
+      "path": "AGENTS.md",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "B_record": "100644 blob d8e59fd03030375a3183533dcb06cb652f04fb5c\tbackend/mezan_ai_ads_budget_evidence.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob d8e59fd03030375a3183533dcb06cb652f04fb5c\tbackend/mezan_ai_ads_budget_evidence.py",
+      "D_sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e",
+      "bytes": 16153,
+      "definitions": [
+        {
+          "end": 30,
+          "kind": "ClassDef",
+          "line": 28,
+          "name": "BudgetCollection"
+        },
+        {
+          "end": 46,
+          "kind": "ClassDef",
+          "line": 33,
+          "name": "_BudgetSnapshot"
+        },
+        {
+          "end": 67,
+          "kind": "FunctionDef",
+          "line": 66,
+          "name": "fail"
+        },
+        {
+          "end": 77,
+          "kind": "FunctionDef",
+          "line": 70,
+          "name": "_instant"
+        },
+        {
+          "end": 87,
+          "kind": "FunctionDef",
+          "line": 80,
+          "name": "_policy"
+        },
+        {
+          "end": 96,
+          "kind": "FunctionDef",
+          "line": 90,
+          "name": "_fingerprint"
+        },
+        {
+          "end": 105,
+          "kind": "AsyncFunctionDef",
+          "line": 99,
+          "name": "_accounts"
+        },
+        {
+          "end": 112,
+          "kind": "AsyncFunctionDef",
+          "line": 108,
+          "name": "_context"
+        },
+        {
+          "end": 130,
+          "kind": "FunctionDef",
+          "line": 115,
+          "name": "_fx"
+        },
+        {
+          "end": 138,
+          "kind": "FunctionDef",
+          "line": 133,
+          "name": "_digest"
+        },
+        {
+          "end": 148,
+          "kind": "FunctionDef",
+          "line": 141,
+          "name": "_sanitize_diagnostic"
+        },
+        {
+          "end": 257,
+          "kind": "AsyncFunctionDef",
+          "line": 151,
+          "name": "collect_budget_evidence"
+        },
+        {
+          "end": 38,
+          "kind": "FunctionDef",
+          "line": 35,
+          "name": "__init__"
+        },
+        {
+          "end": 46,
+          "kind": "FunctionDef",
+          "line": 40,
+          "name": "consume"
+        }
+      ],
+      "path": "backend/mezan_ai_ads_budget_evidence.py",
+      "sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e"
+    },
+    {
+      "B_record": "100644 blob c057f570031b4085b85a283ef134cb79b17b3050\tbackend/mezan_ai_ads_exposure_evidence.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob c057f570031b4085b85a283ef134cb79b17b3050\tbackend/mezan_ai_ads_exposure_evidence.py",
+      "D_sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520",
+      "bytes": 11803,
+      "definitions": [
+        {
+          "end": 50,
+          "kind": "FunctionDef",
+          "line": 49,
+          "name": "_fail"
+        },
+        {
+          "end": 56,
+          "kind": "FunctionDef",
+          "line": 53,
+          "name": "_aware"
+        },
+        {
+          "end": 60,
+          "kind": "FunctionDef",
+          "line": 59,
+          "name": "_clock"
+        },
+        {
+          "end": 85,
+          "kind": "FunctionDef",
+          "line": 63,
+          "name": "_observation"
+        },
+        {
+          "end": 99,
+          "kind": "FunctionDef",
+          "line": 88,
+          "name": "_integer"
+        },
+        {
+          "end": 103,
+          "kind": "FunctionDef",
+          "line": 102,
+          "name": "_identity"
+        },
+        {
+          "end": 118,
+          "kind": "FunctionDef",
+          "line": 106,
+          "name": "_metadata"
+        },
+        {
+          "end": 128,
+          "kind": "FunctionDef",
+          "line": 121,
+          "name": "_local_schedule"
+        },
+        {
+          "end": 173,
+          "kind": "FunctionDef",
+          "line": 131,
+          "name": "_project"
+        },
+        {
+          "end": 178,
+          "kind": "FunctionDef",
+          "line": 176,
+          "name": "_native_money"
+        },
+        {
+          "end": 234,
+          "kind": "AsyncFunctionDef",
+          "line": 181,
+          "name": "read_google_billable_media_lifetime_upper_bound"
+        }
+      ],
+      "path": "backend/mezan_ai_ads_exposure_evidence.py",
+      "sha256": "df2eb8ac9a7ff70066abeea1e1878dd39e51cc4cd1157a23daba448937cc5520"
+    },
+    {
+      "B_record": "100644 blob 5a6d0fc635613602f9392c325c90026af4ef241b\tbackend/mezan_mcp/ai_ads_authority.py",
+      "D_B_exact": false,
+      "D_record": "100644 blob b375f66fb3d19700b65a12aa922f8c0ed70479f1\tbackend/mezan_mcp/ai_ads_authority.py",
+      "D_sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89",
+      "bytes": 43898,
+      "definitions": [
+        {
+          "end": 64,
+          "kind": "FunctionDef",
+          "line": 58,
+          "name": "mcp_ai_origin"
+        },
+        {
+          "end": 68,
+          "kind": "FunctionDef",
+          "line": 67,
+          "name": "request_is_ai"
+        },
+        {
+          "end": 72,
+          "kind": "FunctionDef",
+          "line": 71,
+          "name": "enabled"
+        },
+        {
+          "end": 76,
+          "kind": "FunctionDef",
+          "line": 75,
+          "name": "_fail"
+        },
+        {
+          "end": 83,
+          "kind": "FunctionDef",
+          "line": 79,
+          "name": "_now"
+        },
+        {
+          "end": 94,
+          "kind": "FunctionDef",
+          "line": 86,
+          "name": "_instant"
+        },
+        {
+          "end": 104,
+          "kind": "FunctionDef",
+          "line": 97,
+          "name": "_number"
+        },
+        {
+          "end": 111,
+          "kind": "FunctionDef",
+          "line": 107,
+          "name": "_halalas"
+        },
+        {
+          "end": 115,
+          "kind": "FunctionDef",
+          "line": 114,
+          "name": "_sar"
+        },
+        {
+          "end": 120,
+          "kind": "FunctionDef",
+          "line": 118,
+          "name": "_digest"
+        },
+        {
+          "end": 124,
+          "kind": "FunctionDef",
+          "line": 123,
+          "name": "_control_id"
+        },
+        {
+          "end": 136,
+          "kind": "FunctionDef",
+          "line": 127,
+          "name": "installed_platform_fences"
+        },
+        {
+          "end": 140,
+          "kind": "ClassDef",
+          "line": 139,
+          "name": "StrictInput"
+        },
+        {
+          "end": 166,
+          "kind": "ClassDef",
+          "line": 143,
+          "name": "AgentGrant"
+        },
+        {
+          "end": 184,
+          "kind": "ClassDef",
+          "line": 169,
+          "name": "PolicyDraft"
+        },
+        {
+          "end": 200,
+          "kind": "ClassDef",
+          "line": 188,
+          "name": "BudgetEvidence"
+        },
+        {
+          "end": 222,
+          "kind": "ClassDef",
+          "line": 204,
+          "name": "NativePermit"
+        },
+        {
+          "end": 240,
+          "kind": "FunctionDef",
+          "line": 225,
+          "name": "_validate_budget"
+        },
+        {
+          "end": 258,
+          "kind": "AsyncFunctionDef",
+          "line": 243,
+          "name": "_current_accounts"
+        },
+        {
+          "end": 265,
+          "kind": "AsyncFunctionDef",
+          "line": 261,
+          "name": "_verified_budget"
+        },
+        {
+          "end": 270,
+          "kind": "FunctionDef",
+          "line": 268,
+          "name": "_permit_identity"
+        },
+        {
+          "end": 302,
+          "kind": "FunctionDef",
+          "line": 273,
+          "name": "_validate_permit"
+        },
+        {
+          "end": 314,
+          "kind": "AsyncFunctionDef",
+          "line": 305,
+          "name": "_owner_ui"
+        },
+        {
+          "end": 319,
+          "kind": "AsyncFunctionDef",
+          "line": 317,
+          "name": "_load"
+        },
+        {
+          "end": 325,
+          "kind": "FunctionDef",
+          "line": 322,
+          "name": "_base"
+        },
+        {
+          "end": 341,
+          "kind": "AsyncFunctionDef",
+          "line": 328,
+          "name": "_cas"
+        },
+        {
+          "end": 345,
+          "kind": "FunctionDef",
+          "line": 344,
+          "name": "_event"
+        },
+        {
+          "end": 353,
+          "kind": "FunctionDef",
+          "line": 348,
+          "name": "_activation_valid"
+        },
+        {
+          "end": 362,
+          "kind": "FunctionDef",
+          "line": 356,
+          "name": "_require_active"
+        },
+        {
+          "end": 373,
+          "kind": "FunctionDef",
+          "line": 365,
+          "name": "_grant_for"
+        },
+        {
+          "end": 378,
+          "kind": "FunctionDef",
+          "line": 376,
+          "name": "_active_claims"
+        },
+        {
+          "end": 392,
+          "kind": "FunctionDef",
+          "line": 381,
+          "name": "_day_summary"
+        },
+        {
+          "end": 403,
+          "kind": "FunctionDef",
+          "line": 395,
+          "name": "_apply_observation"
+        },
+        {
+          "end": 427,
+          "kind": "AsyncFunctionDef",
+          "line": 406,
+          "name": "read_status"
+        },
+        {
+          "end": 454,
+          "kind": "AsyncFunctionDef",
+          "line": 430,
+          "name": "prepare_policy"
+        },
+        {
+          "end": 486,
+          "kind": "AsyncFunctionDef",
+          "line": 457,
+          "name": "configure_from_draft"
+        },
+        {
+          "end": 517,
+          "kind": "AsyncFunctionDef",
+          "line": 489,
+          "name": "activate"
+        },
+        {
+          "end": 531,
+          "kind": "AsyncFunctionDef",
+          "line": 520,
+          "name": "revoke"
+        },
+        {
+          "end": 545,
+          "kind": "AsyncFunctionDef",
+          "line": 534,
+          "name": "emergency_stop"
+        },
+        {
+          "end": 553,
+          "kind": "AsyncFunctionDef",
+          "line": 548,
+          "name": "guard_required"
+        },
+        {
+          "end": 561,
+          "kind": "FunctionDef",
+          "line": 556,
+          "name": "_find_claim"
+        },
+        {
+          "end": 568,
+          "kind": "FunctionDef",
+          "line": 564,
+          "name": "_public_claim"
+        },
+        {
+          "end": 573,
+          "kind": "FunctionDef",
+          "line": 571,
+          "name": "native_operation_digest"
+        },
+        {
+          "end": 578,
+          "kind": "FunctionDef",
+          "line": 576,
+          "name": "legacy_campaign_proposal_id"
+        },
+        {
+          "end": 582,
+          "kind": "FunctionDef",
+          "line": 581,
+          "name": "_stored_permit"
+        },
+        {
+          "end": 596,
+          "kind": "FunctionDef",
+          "line": 585,
+          "name": "_restore_permit"
+        },
+        {
+          "end": 666,
+          "kind": "AsyncFunctionDef",
+          "line": 599,
+          "name": "reserve_native_action"
+        },
+        {
+          "end": 716,
+          "kind": "AsyncFunctionDef",
+          "line": 669,
+          "name": "enforce_native_dispatch"
+        },
+        {
+          "end": 731,
+          "kind": "FunctionDef",
+          "line": 719,
+          "name": "_recheck_native_dispatch_clock"
+        },
+        {
+          "end": 779,
+          "kind": "AsyncFunctionDef",
+          "line": 734,
+          "name": "require_native_write"
+        },
+        {
+          "end": 822,
+          "kind": "AsyncFunctionDef",
+          "line": 782,
+          "name": "reconcile_reservation"
+        },
+        {
+          "end": 853,
+          "kind": "FunctionDef",
+          "line": 825,
+          "name": "descriptors"
+        },
+        {
+          "end": 862,
+          "kind": "AsyncFunctionDef",
+          "line": 856,
+          "name": "invoke_authorized"
+        },
+        {
+          "end": 166,
+          "kind": "FunctionDef",
+          "line": 155,
+          "name": "validate_grant"
+        },
+        {
+          "end": 184,
+          "kind": "FunctionDef",
+          "line": 177,
+          "name": "validate_draft"
+        }
+      ],
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "B_record": "100644 blob 459172d2e124d60bbefe5ea38279ce01549c8a88\tbackend/mezan_mcp/ads_decision_marketing.py",
+      "D_B_exact": false,
+      "D_record": "100644 blob 221197310af0a9a3d01464206a16760a144c8cf5\tbackend/mezan_mcp/ads_decision_marketing.py",
+      "D_sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "bytes": 48477,
+      "definitions": [
+        {
+          "end": 34,
+          "kind": "FunctionDef",
+          "line": 33,
+          "name": "_projection"
+        },
+        {
+          "end": 86,
+          "kind": "FunctionDef",
+          "line": 79,
+          "name": "_number"
+        },
+        {
+          "end": 90,
+          "kind": "FunctionDef",
+          "line": 89,
+          "name": "_money"
+        },
+        {
+          "end": 98,
+          "kind": "FunctionDef",
+          "line": 93,
+          "name": "_instant"
+        },
+        {
+          "end": 104,
+          "kind": "FunctionDef",
+          "line": 101,
+          "name": "_platform"
+        },
+        {
+          "end": 109,
+          "kind": "FunctionDef",
+          "line": 107,
+          "name": "_permitted"
+        },
+        {
+          "end": 117,
+          "kind": "AsyncFunctionDef",
+          "line": 112,
+          "name": "_read"
+        },
+        {
+          "end": 143,
+          "kind": "AsyncFunctionDef",
+          "line": 120,
+          "name": "_context"
+        },
+        {
+          "end": 155,
+          "kind": "FunctionDef",
+          "line": 146,
+          "name": "_rate"
+        },
+        {
+          "end": 159,
+          "kind": "FunctionDef",
+          "line": 158,
+          "name": "_source_time"
+        },
+        {
+          "end": 183,
+          "kind": "FunctionDef",
+          "line": 162,
+          "name": "_provider_hour_complete"
+        },
+        {
+          "end": 187,
+          "kind": "FunctionDef",
+          "line": 186,
+          "name": "_serialize_time"
+        },
+        {
+          "end": 192,
+          "kind": "FunctionDef",
+          "line": 190,
+          "name": "_sum_optional"
+        },
+        {
+          "end": 278,
+          "kind": "AsyncFunctionDef",
+          "line": 195,
+          "name": "_budget_observations"
+        },
+        {
+          "end": 398,
+          "kind": "AsyncFunctionDef",
+          "line": 281,
+          "name": "budget_monitor"
+        },
+        {
+          "end": 504,
+          "kind": "AsyncFunctionDef",
+          "line": 401,
+          "name": "spend_for_period"
+        },
+        {
+          "end": 512,
+          "kind": "FunctionDef",
+          "line": 507,
+          "name": "_entity_key"
+        },
+        {
+          "end": 581,
+          "kind": "AsyncFunctionDef",
+          "line": 515,
+          "name": "_performance"
+        },
+        {
+          "end": 625,
+          "kind": "FunctionDef",
+          "line": 584,
+          "name": "_performance_summary"
+        },
+        {
+          "end": 788,
+          "kind": "AsyncFunctionDef",
+          "line": 628,
+          "name": "campaign_profitability"
+        },
+        {
+          "end": 206,
+          "kind": "AsyncFunctionDef",
+          "line": 199,
+          "name": "catalogue_rows"
+        },
+        {
+          "end": 614,
+          "kind": "FunctionDef",
+          "line": 612,
+          "name": "metric"
+        }
+      ],
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "B_record": "100644 blob 1eb17a7ce7b5fea1d9b297ed56e817c0dc4e2d90\tbackend/mezan_mcp/ads_decision_sources.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 1eb17a7ce7b5fea1d9b297ed56e817c0dc4e2d90\tbackend/mezan_mcp/ads_decision_sources.py",
+      "D_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "bytes": 18973,
+      "definitions": [
+        {
+          "end": 33,
+          "kind": "FunctionDef",
+          "line": 32,
+          "name": "fail"
+        },
+        {
+          "end": 87,
+          "kind": "ClassDef",
+          "line": 36,
+          "name": "DecisionDatabase"
+        },
+        {
+          "end": 147,
+          "kind": "ClassDef",
+          "line": 90,
+          "name": "DecisionCursor"
+        },
+        {
+          "end": 187,
+          "kind": "ClassDef",
+          "line": 150,
+          "name": "DecisionCollection"
+        },
+        {
+          "end": 222,
+          "kind": "AsyncFunctionDef",
+          "line": 197,
+          "name": "catalogue"
+        },
+        {
+          "end": 338,
+          "kind": "AsyncFunctionDef",
+          "line": 225,
+          "name": "load_facts"
+        },
+        {
+          "end": 48,
+          "kind": "FunctionDef",
+          "line": 38,
+          "name": "__init__"
+        },
+        {
+          "end": 53,
+          "kind": "FunctionDef",
+          "line": 50,
+          "name": "__getattr__"
+        },
+        {
+          "end": 60,
+          "kind": "FunctionDef",
+          "line": 55,
+          "name": "__getitem__"
+        },
+        {
+          "end": 66,
+          "kind": "FunctionDef",
+          "line": 62,
+          "name": "remaining_ms"
+        },
+        {
+          "end": 81,
+          "kind": "FunctionDef",
+          "line": 68,
+          "name": "consume"
+        },
+        {
+          "end": 87,
+          "kind": "FunctionDef",
+          "line": 83,
+          "name": "check_capacity"
+        },
+        {
+          "end": 92,
+          "kind": "FunctionDef",
+          "line": 91,
+          "name": "__init__"
+        },
+        {
+          "end": 96,
+          "kind": "FunctionDef",
+          "line": 94,
+          "name": "sort"
+        },
+        {
+          "end": 100,
+          "kind": "FunctionDef",
+          "line": 98,
+          "name": "limit"
+        },
+        {
+          "end": 104,
+          "kind": "FunctionDef",
+          "line": 102,
+          "name": "skip"
+        },
+        {
+          "end": 108,
+          "kind": "FunctionDef",
+          "line": 106,
+          "name": "hint"
+        },
+        {
+          "end": 112,
+          "kind": "FunctionDef",
+          "line": 110,
+          "name": "max_time_ms"
+        },
+        {
+          "end": 131,
+          "kind": "AsyncFunctionDef",
+          "line": 114,
+          "name": "to_list"
+        },
+        {
+          "end": 147,
+          "kind": "FunctionDef",
+          "line": 133,
+          "name": "__aiter__"
+        },
+        {
+          "end": 152,
+          "kind": "FunctionDef",
+          "line": 151,
+          "name": "__init__"
+        },
+        {
+          "end": 162,
+          "kind": "FunctionDef",
+          "line": 154,
+          "name": "_query"
+        },
+        {
+          "end": 169,
+          "kind": "FunctionDef",
+          "line": 164,
+          "name": "find"
+        },
+        {
+          "end": 173,
+          "kind": "AsyncFunctionDef",
+          "line": 171,
+          "name": "find_one"
+        },
+        {
+          "end": 187,
+          "kind": "FunctionDef",
+          "line": 175,
+          "name": "aggregate"
+        },
+        {
+          "end": 315,
+          "kind": "AsyncFunctionDef",
+          "line": 290,
+          "name": "prepare"
+        },
+        {
+          "end": 146,
+          "kind": "AsyncFunctionDef",
+          "line": 134,
+          "name": "iterate"
+        }
+      ],
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9"
+    },
+    {
+      "B_record": "100644 blob 2de2a8e1890f5553ae0695f9aa29009344e9592d\tbackend/integrations_control_center/ads_platform_hourly.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 2de2a8e1890f5553ae0695f9aa29009344e9592d\tbackend/integrations_control_center/ads_platform_hourly.py",
+      "D_sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412",
+      "bytes": 6568,
+      "definitions": [
+        {
+          "end": 27,
+          "kind": "FunctionDef",
+          "line": 23,
+          "name": "_timezone"
+        },
+        {
+          "end": 40,
+          "kind": "FunctionDef",
+          "line": 30,
+          "name": "local_hour_start_utc"
+        },
+        {
+          "end": 58,
+          "kind": "AsyncFunctionDef",
+          "line": 43,
+          "name": "ensure_platform_hourly_indexes"
+        },
+        {
+          "end": 159,
+          "kind": "AsyncFunctionDef",
+          "line": 61,
+          "name": "upsert_platform_hour"
+        }
+      ],
+      "path": "backend/integrations_control_center/ads_platform_hourly.py",
+      "sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412"
+    },
+    {
+      "B_record": "100644 blob c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602\tbackend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602\tbackend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "D_sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd",
+      "bytes": 117460,
+      "definitions": [
+        {
+          "end": 170,
+          "kind": "FunctionDef",
+          "line": 169,
+          "name": "_utcnow"
+        },
+        {
+          "end": 183,
+          "kind": "FunctionDef",
+          "line": 173,
+          "name": "_safe_ascii_identifier"
+        },
+        {
+          "end": 194,
+          "kind": "FunctionDef",
+          "line": 186,
+          "name": "_safe_exception_type"
+        },
+        {
+          "end": 239,
+          "kind": "FunctionDef",
+          "line": 197,
+          "name": "_safe_failure_location_values"
+        },
+        {
+          "end": 265,
+          "kind": "FunctionDef",
+          "line": 242,
+          "name": "_safe_failure_location"
+        },
+        {
+          "end": 269,
+          "kind": "FunctionDef",
+          "line": 268,
+          "name": "_iso"
+        },
+        {
+          "end": 284,
+          "kind": "FunctionDef",
+          "line": 272,
+          "name": "_parse_datetime"
+        },
+        {
+          "end": 292,
+          "kind": "FunctionDef",
+          "line": 287,
+          "name": "_bounded_int"
+        },
+        {
+          "end": 297,
+          "kind": "FunctionDef",
+          "line": 295,
+          "name": "auto_sync_enabled"
+        },
+        {
+          "end": 306,
+          "kind": "FunctionDef",
+          "line": 300,
+          "name": "interval_seconds"
+        },
+        {
+          "end": 315,
+          "kind": "FunctionDef",
+          "line": 309,
+          "name": "rolling_days"
+        },
+        {
+          "end": 324,
+          "kind": "FunctionDef",
+          "line": 318,
+          "name": "snapchat_account_refresh_timeout_seconds"
+        },
+        {
+          "end": 355,
+          "kind": "AsyncFunctionDef",
+          "line": 327,
+          "name": "_await_snapchat_account_refresh"
+        },
+        {
+          "end": 364,
+          "kind": "FunctionDef",
+          "line": 358,
+          "name": "startup_delay_seconds"
+        },
+        {
+          "end": 369,
+          "kind": "FunctionDef",
+          "line": 367,
+          "name": "riyadh_date_range"
+        },
+        {
+          "end": 391,
+          "kind": "FunctionDef",
+          "line": 372,
+          "name": "_tiktok_scheduler_state"
+        },
+        {
+          "end": 395,
+          "kind": "FunctionDef",
+          "line": 394,
+          "name": "_worker_id"
+        },
+        {
+          "end": 402,
+          "kind": "AsyncFunctionDef",
+          "line": 399,
+          "name": "_to_list"
+        },
+        {
+          "end": 449,
+          "kind": "AsyncFunctionDef",
+          "line": 405,
+          "name": "_targets"
+        },
+        {
+          "end": 498,
+          "kind": "AsyncFunctionDef",
+          "line": 452,
+          "name": "_active_run"
+        },
+        {
+          "end": 538,
+          "kind": "AsyncFunctionDef",
+          "line": 501,
+          "name": "_start_run"
+        },
+        {
+          "end": 640,
+          "kind": "FunctionDef",
+          "line": 541,
+          "name": "_safe_summary"
+        },
+        {
+          "end": 646,
+          "kind": "FunctionDef",
+          "line": 643,
+          "name": "_strict_nonnegative_int"
+        },
+        {
+          "end": 664,
+          "kind": "FunctionDef",
+          "line": 649,
+          "name": "_snapchat_coverage_complete"
+        },
+        {
+          "end": 723,
+          "kind": "FunctionDef",
+          "line": 667,
+          "name": "_snapchat_item_errors"
+        },
+        {
+          "end": 767,
+          "kind": "FunctionDef",
+          "line": 726,
+          "name": "_snapchat_financial_item_errors"
+        },
+        {
+          "end": 771,
+          "kind": "FunctionDef",
+          "line": 770,
+          "name": "_snapchat_item_complete"
+        },
+        {
+          "end": 775,
+          "kind": "FunctionDef",
+          "line": 774,
+          "name": "_snapchat_financial_item_complete"
+        },
+        {
+          "end": 815,
+          "kind": "FunctionDef",
+          "line": 778,
+          "name": "_snapchat_financial_run_coverage"
+        },
+        {
+          "end": 866,
+          "kind": "FunctionDef",
+          "line": 818,
+          "name": "_snapchat_run_coverage"
+        },
+        {
+          "end": 889,
+          "kind": "AsyncFunctionDef",
+          "line": 869,
+          "name": "_finish_run"
+        },
+        {
+          "end": 931,
+          "kind": "AsyncFunctionDef",
+          "line": 892,
+          "name": "_evaluate_snapchat_outcomes_after_sync"
+        },
+        {
+          "end": 960,
+          "kind": "AsyncFunctionDef",
+          "line": 934,
+          "name": "_record_error"
+        },
+        {
+          "end": 977,
+          "kind": "AsyncFunctionDef",
+          "line": 963,
+          "name": "_mark_needs_reauth"
+        },
+        {
+          "end": 1015,
+          "kind": "AsyncFunctionDef",
+          "line": 980,
+          "name": "_mark_snapchat_sync_unhealthy"
+        },
+        {
+          "end": 1096,
+          "kind": "AsyncFunctionDef",
+          "line": 1018,
+          "name": "_refresh_meta"
+        },
+        {
+          "end": 1125,
+          "kind": "FunctionDef",
+          "line": 1099,
+          "name": "_tiktok_hourly_account_days"
+        },
+        {
+          "end": 1173,
+          "kind": "AsyncFunctionDef",
+          "line": 1128,
+          "name": "_refresh_tiktok_dashboard_hours"
+        },
+        {
+          "end": 1274,
+          "kind": "AsyncFunctionDef",
+          "line": 1176,
+          "name": "_refresh_tiktok"
+        },
+        {
+          "end": 1293,
+          "kind": "FunctionDef",
+          "line": 1277,
+          "name": "_google_configuration_capsule"
+        },
+        {
+          "end": 1304,
+          "kind": "FunctionDef",
+          "line": 1296,
+          "name": "_google_configuration_time"
+        },
+        {
+          "end": 1354,
+          "kind": "FunctionDef",
+          "line": 1307,
+          "name": "_safe_google_configuration_observation"
+        },
+        {
+          "end": 1403,
+          "kind": "AsyncFunctionDef",
+          "line": 1357,
+          "name": "_google_configuration_binding"
+        },
+        {
+          "end": 1480,
+          "kind": "AsyncFunctionDef",
+          "line": 1406,
+          "name": "_finish_google_configuration_observation"
+        },
+        {
+          "end": 1568,
+          "kind": "AsyncFunctionDef",
+          "line": 1483,
+          "name": "_refresh_google"
+        },
+        {
+          "end": 2246,
+          "kind": "AsyncFunctionDef",
+          "line": 1571,
+          "name": "_refresh_snapchat"
+        },
+        {
+          "end": 2315,
+          "kind": "AsyncFunctionDef",
+          "line": 2249,
+          "name": "_snapchat_cadence_ready"
+        },
+        {
+          "end": 2483,
+          "kind": "AsyncFunctionDef",
+          "line": 2318,
+          "name": "run_auto_sync_cycle"
+        },
+        {
+          "end": 2487,
+          "kind": "FunctionDef",
+          "line": 2486,
+          "name": "_lease_expiry"
+        },
+        {
+          "end": 2522,
+          "kind": "AsyncFunctionDef",
+          "line": 2490,
+          "name": "_acquire_lease"
+        },
+        {
+          "end": 2526,
+          "kind": "ClassDef",
+          "line": 2525,
+          "name": "_SchedulerLeaseUnconfirmed"
+        },
+        {
+          "end": 2530,
+          "kind": "ClassDef",
+          "line": 2529,
+          "name": "_SchedulerCycleStalled"
+        },
+        {
+          "end": 2541,
+          "kind": "FunctionDef",
+          "line": 2533,
+          "name": "_live_lease"
+        },
+        {
+          "end": 2566,
+          "kind": "AsyncFunctionDef",
+          "line": 2544,
+          "name": "_renew_lease"
+        },
+        {
+          "end": 2591,
+          "kind": "AsyncFunctionDef",
+          "line": 2569,
+          "name": "_run_leased_cycle"
+        },
+        {
+          "end": 2635,
+          "kind": "AsyncFunctionDef",
+          "line": 2594,
+          "name": "_release_lease"
+        },
+        {
+          "end": 2672,
+          "kind": "AsyncFunctionDef",
+          "line": 2638,
+          "name": "auto_sync_loop"
+        },
+        {
+          "end": 2686,
+          "kind": "FunctionDef",
+          "line": 2675,
+          "name": "_safe_status_identifier"
+        },
+        {
+          "end": 2691,
+          "kind": "FunctionDef",
+          "line": 2689,
+          "name": "_safe_status_timestamp"
+        },
+        {
+          "end": 2787,
+          "kind": "FunctionDef",
+          "line": 2694,
+          "name": "_safe_provider_run_status"
+        },
+        {
+          "end": 2826,
+          "kind": "FunctionDef",
+          "line": 2790,
+          "name": "_safe_scheduler_provider_outcome"
+        },
+        {
+          "end": 2937,
+          "kind": "AsyncFunctionDef",
+          "line": 2829,
+          "name": "auto_sync_status"
+        },
+        {
+          "end": 2985,
+          "kind": "FunctionDef",
+          "line": 2940,
+          "name": "attach_ads_auto_sync_scheduler"
+        },
+        {
+          "end": 1631,
+          "kind": "AsyncFunctionDef",
+          "line": 1629,
+          "name": "release_manual_owner"
+        },
+        {
+          "end": 1639,
+          "kind": "FunctionDef",
+          "line": 1636,
+          "name": "observe_failure_stage"
+        },
+        {
+          "end": 2351,
+          "kind": "AsyncFunctionDef",
+          "line": 2335,
+          "name": "execute"
+        },
+        {
+          "end": 2364,
+          "kind": "AsyncFunctionDef",
+          "line": 2353,
+          "name": "_execute_admitted"
+        },
+        {
+          "end": 2400,
+          "kind": "AsyncFunctionDef",
+          "line": 2366,
+          "name": "_execute_provider"
+        },
+        {
+          "end": 2422,
+          "kind": "AsyncFunctionDef",
+          "line": 2408,
+          "name": "worker"
+        },
+        {
+          "end": 2575,
+          "kind": "FunctionDef",
+          "line": 2573,
+          "name": "progressed"
+        },
+        {
+          "end": 2955,
+          "kind": "AsyncFunctionDef",
+          "line": 2953,
+          "name": "ready_loop"
+        },
+        {
+          "end": 2962,
+          "kind": "AsyncFunctionDef",
+          "line": 2958,
+          "name": "read_status"
+        },
+        {
+          "end": 2973,
+          "kind": "AsyncFunctionDef",
+          "line": 2964,
+          "name": "start"
+        },
+        {
+          "end": 2982,
+          "kind": "AsyncFunctionDef",
+          "line": 2975,
+          "name": "stop"
+        },
+        {
+          "end": 1426,
+          "kind": "AsyncFunctionDef",
+          "line": 1423,
+          "name": "recheck"
+        }
+      ],
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd"
+    },
+    {
+      "B_record": "100644 blob 44bd1eaa2b03ea7bee057f3473be431591ab7725\tbackend/integrations_control_center/google_ads_snapshot.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 44bd1eaa2b03ea7bee057f3473be431591ab7725\tbackend/integrations_control_center/google_ads_snapshot.py",
+      "D_sha256": "85d051aa88b1e20045a7b28e18e4921cbaead56233452d126000b7df833d287e",
+      "bytes": 37649,
+      "definitions": [
+        {
+          "end": 46,
+          "kind": "FunctionDef",
+          "line": 36,
+          "name": "_merge_control"
+        },
+        {
+          "end": 63,
+          "kind": "FunctionDef",
+          "line": 49,
+          "name": "_sort_snapshot"
+        },
+        {
+          "end": 176,
+          "kind": "ClassDef",
+          "line": 66,
+          "name": "_ControlReader"
+        },
+        {
+          "end": 273,
+          "kind": "AsyncFunctionDef",
+          "line": 179,
+          "name": "snapshot"
+        },
+        {
+          "end": 283,
+          "kind": "FunctionDef",
+          "line": 276,
+          "name": "_carousel_references"
+        },
+        {
+          "end": 316,
+          "kind": "AsyncFunctionDef",
+          "line": 286,
+          "name": "_read_carousel_assets"
+        },
+        {
+          "end": 420,
+          "kind": "AsyncFunctionDef",
+          "line": 319,
+          "name": "_duplicate_controls"
+        },
+        {
+          "end": 55,
+          "kind": "FunctionDef",
+          "line": 50,
+          "name": "reference"
+        },
+        {
+          "end": 73,
+          "kind": "FunctionDef",
+          "line": 67,
+          "name": "__init__"
+        },
+        {
+          "end": 80,
+          "kind": "FunctionDef",
+          "line": 75,
+          "name": "gap"
+        },
+        {
+          "end": 106,
+          "kind": "AsyncFunctionDef",
+          "line": 82,
+          "name": "catalog"
+        },
+        {
+          "end": 142,
+          "kind": "FunctionDef",
+          "line": 108,
+          "name": "validate_rows"
+        },
+        {
+          "end": 176,
+          "kind": "AsyncFunctionDef",
+          "line": 144,
+          "name": "read"
+        },
+        {
+          "end": 223,
+          "kind": "AsyncFunctionDef",
+          "line": 207,
+          "name": "read"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_snapshot.py",
+      "sha256": "85d051aa88b1e20045a7b28e18e4921cbaead56233452d126000b7df833d287e"
+    },
+    {
+      "B_record": "100644 blob eb8e2264c3c0977b415efce204863d0149f438f2\tbackend/integrations_control_center/google_ads_budget_storage_readiness.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob eb8e2264c3c0977b415efce204863d0149f438f2\tbackend/integrations_control_center/google_ads_budget_storage_readiness.py",
+      "D_sha256": "d85af13a24ac266bf3e5d76cc078594813a7f2ca8ac061a0af1ccfcafa97cbc7",
+      "bytes": 5718,
+      "definitions": [
+        {
+          "end": 23,
+          "kind": "FunctionDef",
+          "line": 20,
+          "name": "_result"
+        },
+        {
+          "end": 109,
+          "kind": "AsyncFunctionDef",
+          "line": 26,
+          "name": "verify_budget_storage"
+        },
+        {
+          "end": 116,
+          "kind": "FunctionDef",
+          "line": 112,
+          "name": "attach_google_ads_budget_storage_readiness_routes"
+        },
+        {
+          "end": 79,
+          "kind": "AsyncFunctionDef",
+          "line": 38,
+          "name": "probe"
+        },
+        {
+          "end": 82,
+          "kind": "AsyncFunctionDef",
+          "line": 80,
+          "name": "bounded_probe"
+        },
+        {
+          "end": 95,
+          "kind": "FunctionDef",
+          "line": 90,
+          "name": "consume"
+        },
+        {
+          "end": 116,
+          "kind": "AsyncFunctionDef",
+          "line": 114,
+          "name": "verify"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_budget_storage_readiness.py",
+      "sha256": "d85af13a24ac266bf3e5d76cc078594813a7f2ca8ac061a0af1ccfcafa97cbc7"
+    },
+    {
+      "B_record": "100644 blob c72ad04253cc98775ec495f2695b66bb8a7ac5a2\tbackend/integrations_control_center/google_ads_storage_commit_readiness.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob c72ad04253cc98775ec495f2695b66bb8a7ac5a2\tbackend/integrations_control_center/google_ads_storage_commit_readiness.py",
+      "D_sha256": "807feda51595da05c6b4a5b30ef1972eb5ca5f85e193347001a6b9759df4223d",
+      "bytes": 9924,
+      "definitions": [
+        {
+          "end": 24,
+          "kind": "ClassDef",
+          "line": 23,
+          "name": "EmptyRequest"
+        },
+        {
+          "end": 27,
+          "kind": "FunctionDef",
+          "line": 27,
+          "name": "_clock"
+        },
+        {
+          "end": 37,
+          "kind": "FunctionDef",
+          "line": 30,
+          "name": "_result"
+        },
+        {
+          "end": 44,
+          "kind": "FunctionDef",
+          "line": 40,
+          "name": "_fail"
+        },
+        {
+          "end": 51,
+          "kind": "FunctionDef",
+          "line": 47,
+          "name": "_ack"
+        },
+        {
+          "end": 61,
+          "kind": "AsyncFunctionDef",
+          "line": 54,
+          "name": "_end"
+        },
+        {
+          "end": 65,
+          "kind": "FunctionDef",
+          "line": 64,
+          "name": "_check"
+        },
+        {
+          "end": 69,
+          "kind": "AsyncFunctionDef",
+          "line": 68,
+          "name": "_command"
+        },
+        {
+          "end": 78,
+          "kind": "AsyncFunctionDef",
+          "line": 72,
+          "name": "_find"
+        },
+        {
+          "end": 87,
+          "kind": "AsyncFunctionDef",
+          "line": 81,
+          "name": "_update"
+        },
+        {
+          "end": 90,
+          "kind": "FunctionDef",
+          "line": 90,
+          "name": "_slot_id"
+        },
+        {
+          "end": 98,
+          "kind": "FunctionDef",
+          "line": 93,
+          "name": "_valid_slot"
+        },
+        {
+          "end": 152,
+          "kind": "AsyncFunctionDef",
+          "line": 101,
+          "name": "_probe"
+        },
+        {
+          "end": 162,
+          "kind": "AsyncFunctionDef",
+          "line": 155,
+          "name": "_latest"
+        },
+        {
+          "end": 189,
+          "kind": "AsyncFunctionDef",
+          "line": 165,
+          "name": "_run"
+        },
+        {
+          "end": 201,
+          "kind": "FunctionDef",
+          "line": 192,
+          "name": "attach_google_ads_storage_commit_readiness_routes"
+        },
+        {
+          "end": 172,
+          "kind": "AsyncFunctionDef",
+          "line": 169,
+          "name": "original"
+        },
+        {
+          "end": 177,
+          "kind": "FunctionDef",
+          "line": 174,
+          "name": "consume"
+        },
+        {
+          "end": 196,
+          "kind": "AsyncFunctionDef",
+          "line": 194,
+          "name": "verify"
+        },
+        {
+          "end": 201,
+          "kind": "AsyncFunctionDef",
+          "line": 199,
+          "name": "latest"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_storage_commit_readiness.py",
+      "sha256": "807feda51595da05c6b4a5b30ef1972eb5ca5f85e193347001a6b9759df4223d"
+    },
+    {
+      "B_record": "100644 blob 57aeee047b62fb677a3aed6472d79b5ca60d8fb6\tbackend/integrations_control_center/google_ads_workspace.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 57aeee047b62fb677a3aed6472d79b5ca60d8fb6\tbackend/integrations_control_center/google_ads_workspace.py",
+      "D_sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31",
+      "bytes": 22639,
+      "definitions": [
+        {
+          "end": 26,
+          "kind": "FunctionDef",
+          "line": 19,
+          "name": "period"
+        },
+        {
+          "end": 36,
+          "kind": "AsyncFunctionDef",
+          "line": 29,
+          "name": "compatible_read"
+        },
+        {
+          "end": 53,
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "native_metrics"
+        },
+        {
+          "end": 78,
+          "kind": "FunctionDef",
+          "line": 61,
+          "name": "campaign_context"
+        },
+        {
+          "end": 91,
+          "kind": "FunctionDef",
+          "line": 81,
+          "name": "campaign_item"
+        },
+        {
+          "end": 189,
+          "kind": "AsyncFunctionDef",
+          "line": 94,
+          "name": "read_google_workspace"
+        },
+        {
+          "end": 240,
+          "kind": "AsyncFunctionDef",
+          "line": 192,
+          "name": "google_lookup"
+        },
+        {
+          "end": 48,
+          "kind": "FunctionDef",
+          "line": 41,
+          "name": "number"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_workspace.py",
+      "sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31"
+    },
+    {
+      "B_record": "100644 blob f1337f2d9baf2df57c555065960c0078ad8c5a06\tbackend/integrations_control_center/google_ads_client.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob f1337f2d9baf2df57c555065960c0078ad8c5a06\tbackend/integrations_control_center/google_ads_client.py",
+      "D_sha256": "d43bd74475ea074f801613de57df12dc5dfaab95a161ba0648a93732e7f1582c",
+      "bytes": 14810,
+      "definitions": [
+        {
+          "end": 27,
+          "kind": "FunctionDef",
+          "line": 26,
+          "name": "problem"
+        },
+        {
+          "end": 36,
+          "kind": "FunctionDef",
+          "line": 30,
+          "name": "identifier"
+        },
+        {
+          "end": 40,
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "gaql_string"
+        },
+        {
+          "end": 47,
+          "kind": "FunctionDef",
+          "line": 43,
+          "name": "owned_resource"
+        },
+        {
+          "end": 199,
+          "kind": "ClassDef",
+          "line": 50,
+          "name": "GoogleAdsClient"
+        },
+        {
+          "end": 217,
+          "kind": "FunctionDef",
+          "line": 202,
+          "name": "mutation_resource_names"
+        },
+        {
+          "end": 63,
+          "kind": "FunctionDef",
+          "line": 53,
+          "name": "__init__"
+        },
+        {
+          "end": 66,
+          "kind": "AsyncFunctionDef",
+          "line": 65,
+          "name": "close"
+        },
+        {
+          "end": 110,
+          "kind": "AsyncFunctionDef",
+          "line": 68,
+          "name": "request"
+        },
+        {
+          "end": 122,
+          "kind": "AsyncFunctionDef",
+          "line": 112,
+          "name": "search"
+        },
+        {
+          "end": 133,
+          "kind": "AsyncFunctionDef",
+          "line": 124,
+          "name": "account_metadata"
+        },
+        {
+          "end": 139,
+          "kind": "AsyncFunctionDef",
+          "line": 135,
+          "name": "mutate"
+        },
+        {
+          "end": 151,
+          "kind": "AsyncFunctionDef",
+          "line": 141,
+          "name": "field_metadata"
+        },
+        {
+          "end": 175,
+          "kind": "AsyncFunctionDef",
+          "line": 153,
+          "name": "fields_for_resource"
+        },
+        {
+          "end": 179,
+          "kind": "AsyncFunctionDef",
+          "line": 177,
+          "name": "campaign_snapshot"
+        },
+        {
+          "end": 189,
+          "kind": "AsyncFunctionDef",
+          "line": 181,
+          "name": "assets"
+        },
+        {
+          "end": 199,
+          "kind": "AsyncFunctionDef",
+          "line": 191,
+          "name": "verify_operations"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_client.py",
+      "sha256": "d43bd74475ea074f801613de57df12dc5dfaab95a161ba0648a93732e7f1582c"
+    },
+    {
+      "B_record": "100644 blob f1352cd78fa2fa3fa0db5ca3e6008ce314f45213\tbackend/integrations_control_center/google_ads_reporting.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob f1352cd78fa2fa3fa0db5ca3e6008ce314f45213\tbackend/integrations_control_center/google_ads_reporting.py",
+      "D_sha256": "bb1baf9373fbce2fc024ce618bec59fabf6c5464ec2fafa90e4f3461c4d8874e",
+      "bytes": 38412,
+      "definitions": [
+        {
+          "end": 62,
+          "kind": "ClassDef",
+          "line": 47,
+          "name": "GoogleAdsReportingError"
+        },
+        {
+          "end": 66,
+          "kind": "FunctionDef",
+          "line": 65,
+          "name": "_utcnow"
+        },
+        {
+          "end": 70,
+          "kind": "FunctionDef",
+          "line": 69,
+          "name": "_iso"
+        },
+        {
+          "end": 85,
+          "kind": "FunctionDef",
+          "line": 73,
+          "name": "_parse_datetime"
+        },
+        {
+          "end": 90,
+          "kind": "FunctionDef",
+          "line": 88,
+          "name": "google_ads_reporting_enabled"
+        },
+        {
+          "end": 95,
+          "kind": "FunctionDef",
+          "line": 93,
+          "name": "google_ads_api_version"
+        },
+        {
+          "end": 106,
+          "kind": "FunctionDef",
+          "line": 98,
+          "name": "_developer_token"
+        },
+        {
+          "end": 120,
+          "kind": "FunctionDef",
+          "line": 109,
+          "name": "_fx_to_sar"
+        },
+        {
+          "end": 133,
+          "kind": "AsyncFunctionDef",
+          "line": 123,
+          "name": "ensure_google_ads_reporting_indexes"
+        },
+        {
+          "end": 191,
+          "kind": "AsyncFunctionDef",
+          "line": 136,
+          "name": "_refresh_access_token"
+        },
+        {
+          "end": 216,
+          "kind": "AsyncFunctionDef",
+          "line": 194,
+          "name": "_credential"
+        },
+        {
+          "end": 228,
+          "kind": "ClassDef",
+          "line": 223,
+          "name": "GoogleBoundReadError"
+        },
+        {
+          "end": 453,
+          "kind": "FunctionDef",
+          "line": 231,
+          "name": "google_bound_read_session"
+        },
+        {
+          "end": 459,
+          "kind": "AsyncFunctionDef",
+          "line": 456,
+          "name": "_to_list"
+        },
+        {
+          "end": 517,
+          "kind": "AsyncFunctionDef",
+          "line": 462,
+          "name": "_accounts"
+        },
+        {
+          "end": 547,
+          "kind": "FunctionDef",
+          "line": 520,
+          "name": "_error_from_response"
+        },
+        {
+          "end": 589,
+          "kind": "AsyncFunctionDef",
+          "line": 550,
+          "name": "_search_stream"
+        },
+        {
+          "end": 617,
+          "kind": "AsyncFunctionDef",
+          "line": 592,
+          "name": "_account_metadata"
+        },
+        {
+          "end": 621,
+          "kind": "FunctionDef",
+          "line": 620,
+          "name": "_days"
+        },
+        {
+          "end": 905,
+          "kind": "AsyncFunctionDef",
+          "line": 624,
+          "name": "run_google_ads_reporting_sync"
+        },
+        {
+          "end": 62,
+          "kind": "FunctionDef",
+          "line": 48,
+          "name": "__init__"
+        },
+        {
+          "end": 228,
+          "kind": "FunctionDef",
+          "line": 226,
+          "name": "__init__"
+        },
+        {
+          "end": 254,
+          "kind": "FunctionDef",
+          "line": 253,
+          "name": "fail"
+        },
+        {
+          "end": 260,
+          "kind": "FunctionDef",
+          "line": 256,
+          "name": "timestamp"
+        },
+        {
+          "end": 442,
+          "kind": "AsyncFunctionDef",
+          "line": 263,
+          "name": "opened"
+        },
+        {
+          "end": 451,
+          "kind": "AsyncFunctionDef",
+          "line": 445,
+          "name": "bounded"
+        },
+        {
+          "end": 287,
+          "kind": "AsyncFunctionDef",
+          "line": 267,
+          "name": "cleanup"
+        },
+        {
+          "end": 292,
+          "kind": "FunctionDef",
+          "line": 289,
+          "name": "exact_snapshot"
+        },
+        {
+          "end": 282,
+          "kind": "AsyncFunctionDef",
+          "line": 276,
+          "name": "close_one"
+        },
+        {
+          "end": 339,
+          "kind": "AsyncFunctionDef",
+          "line": 329,
+          "name": "current"
+        },
+        {
+          "end": 371,
+          "kind": "ClassDef",
+          "line": 348,
+          "name": "SafeResponse"
+        },
+        {
+          "end": 425,
+          "kind": "ClassDef",
+          "line": 373,
+          "name": "ReadSession"
+        },
+        {
+          "end": 352,
+          "kind": "FunctionDef",
+          "line": 351,
+          "name": "__init__"
+        },
+        {
+          "end": 355,
+          "kind": "FunctionDef",
+          "line": 354,
+          "name": "__repr__"
+        },
+        {
+          "end": 359,
+          "kind": "FunctionDef",
+          "line": 358,
+          "name": "status_code"
+        },
+        {
+          "end": 364,
+          "kind": "FunctionDef",
+          "line": 362,
+          "name": "headers"
+        },
+        {
+          "end": 371,
+          "kind": "AsyncFunctionDef",
+          "line": 366,
+          "name": "aiter_bytes"
+        },
+        {
+          "end": 377,
+          "kind": "FunctionDef",
+          "line": 376,
+          "name": "__repr__"
+        },
+        {
+          "end": 381,
+          "kind": "FunctionDef",
+          "line": 380,
+          "name": "evidence_id"
+        },
+        {
+          "end": 384,
+          "kind": "AsyncFunctionDef",
+          "line": 383,
+          "name": "check_current"
+        },
+        {
+          "end": 395,
+          "kind": "AsyncFunctionDef",
+          "line": 386,
+          "name": "account_metadata"
+        },
+        {
+          "end": 406,
+          "kind": "AsyncFunctionDef",
+          "line": 397,
+          "name": "search"
+        },
+        {
+          "end": 425,
+          "kind": "AsyncFunctionDef",
+          "line": 409,
+          "name": "stream"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_reporting.py",
+      "sha256": "bb1baf9373fbce2fc024ce618bec59fabf6c5464ec2fafa90e4f3461c4d8874e"
+    },
+    {
+      "B_record": "100644 blob 20eac816b9324c09b53159f6c3d4da72175a7983\tbackend/integrations_control_center/google_ads_management.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 20eac816b9324c09b53159f6c3d4da72175a7983\tbackend/integrations_control_center/google_ads_management.py",
+      "D_sha256": "f36695a60eaed4b3ea06771786d4f26a48b08cc60a8b62fb828f078e193adc9a",
+      "bytes": 46302,
+      "definitions": [
+        {
+          "end": 36,
+          "kind": "FunctionDef",
+          "line": 35,
+          "name": "now"
+        },
+        {
+          "end": 40,
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "digest"
+        },
+        {
+          "end": 44,
+          "kind": "FunctionDef",
+          "line": 43,
+          "name": "public_proposal"
+        },
+        {
+          "end": 59,
+          "kind": "AsyncFunctionDef",
+          "line": 47,
+          "name": "ensure_google_management_indexes"
+        },
+        {
+          "end": 89,
+          "kind": "AsyncFunctionDef",
+          "line": 62,
+          "name": "principal"
+        },
+        {
+          "end": 102,
+          "kind": "AsyncFunctionDef",
+          "line": 92,
+          "name": "execution_permission"
+        },
+        {
+          "end": 112,
+          "kind": "AsyncFunctionDef",
+          "line": 105,
+          "name": "available_accounts"
+        },
+        {
+          "end": 129,
+          "kind": "AsyncFunctionDef",
+          "line": 115,
+          "name": "account_client"
+        },
+        {
+          "end": 139,
+          "kind": "FunctionDef",
+          "line": 132,
+          "name": "human_snapshot"
+        },
+        {
+          "end": 147,
+          "kind": "FunctionDef",
+          "line": 142,
+          "name": "immutable"
+        },
+        {
+          "end": 166,
+          "kind": "AsyncFunctionDef",
+          "line": 150,
+          "name": "record_event"
+        },
+        {
+          "end": 173,
+          "kind": "AsyncFunctionDef",
+          "line": 169,
+          "name": "get_proposal"
+        },
+        {
+          "end": 180,
+          "kind": "AsyncFunctionDef",
+          "line": 176,
+          "name": "_release_fence"
+        },
+        {
+          "end": 200,
+          "kind": "AsyncFunctionDef",
+          "line": 183,
+          "name": "_retail_offer_evidence"
+        },
+        {
+          "end": 206,
+          "kind": "AsyncFunctionDef",
+          "line": 203,
+          "name": "preview_google_action"
+        },
+        {
+          "end": 330,
+          "kind": "AsyncFunctionDef",
+          "line": 209,
+          "name": "_preview_google_action"
+        },
+        {
+          "end": 342,
+          "kind": "AsyncFunctionDef",
+          "line": 333,
+          "name": "_claim_fence"
+        },
+        {
+          "end": 348,
+          "kind": "AsyncFunctionDef",
+          "line": 345,
+          "name": "execute_google_proposal"
+        },
+        {
+          "end": 508,
+          "kind": "AsyncFunctionDef",
+          "line": 351,
+          "name": "_execute_google_proposal"
+        },
+        {
+          "end": 533,
+          "kind": "AsyncFunctionDef",
+          "line": 511,
+          "name": "_complete_google_action"
+        },
+        {
+          "end": 539,
+          "kind": "AsyncFunctionDef",
+          "line": 536,
+          "name": "reconcile_google_proposal"
+        },
+        {
+          "end": 595,
+          "kind": "AsyncFunctionDef",
+          "line": 542,
+          "name": "_reconcile_google_proposal"
+        },
+        {
+          "end": 578,
+          "kind": "FunctionDef",
+          "line": 573,
+          "name": "resources"
+        }
+      ],
+      "path": "backend/integrations_control_center/google_ads_management.py",
+      "sha256": "f36695a60eaed4b3ea06771786d4f26a48b08cc60a8b62fb828f078e193adc9a"
+    },
+    {
+      "B_record": "100644 blob 8d54c0c4efa8faa56d80efde5d0aae87ceddffde\tbackend/integrations_control_center/meta_management_readiness.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 8d54c0c4efa8faa56d80efde5d0aae87ceddffde\tbackend/integrations_control_center/meta_management_readiness.py",
+      "D_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+      "bytes": 22828,
+      "definitions": [
+        {
+          "end": 41,
+          "kind": "FunctionDef",
+          "line": 40,
+          "name": "_now"
+        },
+        {
+          "end": 52,
+          "kind": "FunctionDef",
+          "line": 44,
+          "name": "_safe_error"
+        },
+        {
+          "end": 103,
+          "kind": "AsyncFunctionDef",
+          "line": 55,
+          "name": "_graph_get"
+        },
+        {
+          "end": 107,
+          "kind": "ClassDef",
+          "line": 106,
+          "name": "_MetaRawUnavailable"
+        },
+        {
+          "end": 127,
+          "kind": "FunctionDef",
+          "line": 110,
+          "name": "_meta_raw_result"
+        },
+        {
+          "end": 137,
+          "kind": "FunctionDef",
+          "line": 130,
+          "name": "_meta_raw_now"
+        },
+        {
+          "end": 190,
+          "kind": "AsyncFunctionDef",
+          "line": 140,
+          "name": "_meta_raw_binding"
+        },
+        {
+          "end": 206,
+          "kind": "FunctionDef",
+          "line": 193,
+          "name": "_meta_raw_fields"
+        },
+        {
+          "end": 273,
+          "kind": "AsyncFunctionDef",
+          "line": 209,
+          "name": "read_meta_account_cap_raw_observation"
+        },
+        {
+          "end": 316,
+          "kind": "AsyncFunctionDef",
+          "line": 276,
+          "name": "_graph_list"
+        },
+        {
+          "end": 325,
+          "kind": "FunctionDef",
+          "line": 319,
+          "name": "_tasks_for_user"
+        },
+        {
+          "end": 407,
+          "kind": "AsyncFunctionDef",
+          "line": 328,
+          "name": "inspect_meta_management_readiness"
+        },
+        {
+          "end": 474,
+          "kind": "AsyncFunctionDef",
+          "line": 410,
+          "name": "read_meta_campaign_hierarchy"
+        },
+        {
+          "end": 494,
+          "kind": "FunctionDef",
+          "line": 475,
+          "name": "attach_meta_management_readiness_routes"
+        },
+        {
+          "end": 151,
+          "kind": "AsyncFunctionDef",
+          "line": 147,
+          "name": "unique"
+        },
+        {
+          "end": 484,
+          "kind": "AsyncFunctionDef",
+          "line": 482,
+          "name": "meta_management_readiness"
+        },
+        {
+          "end": 494,
+          "kind": "AsyncFunctionDef",
+          "line": 487,
+          "name": "meta_management_hierarchy"
+        },
+        {
+          "end": 241,
+          "kind": "AsyncFunctionDef",
+          "line": 235,
+          "name": "recheck"
+        }
+      ],
+      "path": "backend/integrations_control_center/meta_management_readiness.py",
+      "sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+    },
+    {
+      "B_record": "100644 blob db89d3192eb28ce4a43b9b13db97e1605aeb93ea\tbackend/integrations_control_center/meta_campaign_reporting.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob db89d3192eb28ce4a43b9b13db97e1605aeb93ea\tbackend/integrations_control_center/meta_campaign_reporting.py",
+      "D_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a",
+      "bytes": 16176,
+      "definitions": [
+        {
+          "end": 53,
+          "kind": "ClassDef",
+          "line": 38,
+          "name": "MetaCampaignReportingError"
+        },
+        {
+          "end": 67,
+          "kind": "FunctionDef",
+          "line": 56,
+          "name": "_action_value"
+        },
+        {
+          "end": 81,
+          "kind": "FunctionDef",
+          "line": 70,
+          "name": "_fx_to_sar"
+        },
+        {
+          "end": 91,
+          "kind": "FunctionDef",
+          "line": 84,
+          "name": "_minor_to_native"
+        },
+        {
+          "end": 130,
+          "kind": "FunctionDef",
+          "line": 94,
+          "name": "_graph_error"
+        },
+        {
+          "end": 146,
+          "kind": "FunctionDef",
+          "line": 133,
+          "name": "_hourly_paging_valid"
+        },
+        {
+          "end": 235,
+          "kind": "AsyncFunctionDef",
+          "line": 149,
+          "name": "_paged_get"
+        },
+        {
+          "end": 252,
+          "kind": "AsyncFunctionDef",
+          "line": 238,
+          "name": "ensure_meta_campaign_reporting_indexes"
+        },
+        {
+          "end": 293,
+          "kind": "AsyncFunctionDef",
+          "line": 255,
+          "name": "fetch_meta_campaign_catalog"
+        },
+        {
+          "end": 430,
+          "kind": "AsyncFunctionDef",
+          "line": 296,
+          "name": "sync_meta_campaign_day"
+        },
+        {
+          "end": 53,
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "__init__"
+        }
+      ],
+      "path": "backend/integrations_control_center/meta_campaign_reporting.py",
+      "sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a"
+    },
+    {
+      "B_record": "100644 blob 24e089a509334dd2363c27d0e98b4dc374bf9cff\tbackend/integrations_control_center/meta_native_guard.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 24e089a509334dd2363c27d0e98b4dc374bf9cff\tbackend/integrations_control_center/meta_native_guard.py",
+      "D_sha256": "c6e51a6ebf68311430977921c6b3e89761cecd32506f8510b82c46a207640acc",
+      "bytes": 1361,
+      "definitions": [
+        {
+          "end": 43,
+          "kind": "FunctionDef",
+          "line": 22,
+          "name": "assert_meta_v2_is_legacy_independent"
+        }
+      ],
+      "path": "backend/integrations_control_center/meta_native_guard.py",
+      "sha256": "c6e51a6ebf68311430977921c6b3e89761cecd32506f8510b82c46a207640acc"
+    },
+    {
+      "B_record": "100644 blob ba8e3b70d3316c1cf724d17f14861d5c45b8e43f\tbackend/integrations_control_center/snapchat_campaign_catalog_refresh.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob ba8e3b70d3316c1cf724d17f14861d5c45b8e43f\tbackend/integrations_control_center/snapchat_campaign_catalog_refresh.py",
+      "D_sha256": "ae42a39e2ab211e19e6838430534ce48af82d7a0455e477458d5d2ec076085d3",
+      "bytes": 7497,
+      "definitions": [
+        {
+          "end": 39,
+          "kind": "FunctionDef",
+          "line": 38,
+          "name": "_safe_text"
+        },
+        {
+          "end": 62,
+          "kind": "FunctionDef",
+          "line": 42,
+          "name": "_normalized_catalog_error"
+        },
+        {
+          "end": 129,
+          "kind": "AsyncFunctionDef",
+          "line": 65,
+          "name": "refresh_snapchat_campaign_catalog"
+        },
+        {
+          "end": 195,
+          "kind": "AsyncFunctionDef",
+          "line": 132,
+          "name": "_refresh_with_campaign_catalog"
+        },
+        {
+          "end": 224,
+          "kind": "FunctionDef",
+          "line": 198,
+          "name": "install_snapchat_campaign_catalog_refresh"
+        },
+        {
+          "end": 220,
+          "kind": "AsyncFunctionDef",
+          "line": 204,
+          "name": "wrapped"
+        }
+      ],
+      "path": "backend/integrations_control_center/snapchat_campaign_catalog_refresh.py",
+      "sha256": "ae42a39e2ab211e19e6838430534ce48af82d7a0455e477458d5d2ec076085d3"
+    },
+    {
+      "B_record": "100644 blob f2197c432cdef81ac18a19427410ff7cb4716ff0\tbackend/integrations_control_center/snapchat_account_hourly_refresh.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob f2197c432cdef81ac18a19427410ff7cb4716ff0\tbackend/integrations_control_center/snapchat_account_hourly_refresh.py",
+      "D_sha256": "121edb94a46700a3d7b2180cb37fea5bf8cb9e1352bbdcd1357dc33af4341b65",
+      "bytes": 40110,
+      "definitions": [
+        {
+          "end": 68,
+          "kind": "ClassDef",
+          "line": 55,
+          "name": "AccountHourFetchResult"
+        },
+        {
+          "end": 145,
+          "kind": "FunctionDef",
+          "line": 80,
+          "name": "require_account_hour_fetch_result"
+        },
+        {
+          "end": 164,
+          "kind": "FunctionDef",
+          "line": 148,
+          "name": "_coverage"
+        },
+        {
+          "end": 192,
+          "kind": "FunctionDef",
+          "line": 167,
+          "name": "_incomplete_coverage_error"
+        },
+        {
+          "end": 199,
+          "kind": "FunctionDef",
+          "line": 195,
+          "name": "_aware_now"
+        },
+        {
+          "end": 203,
+          "kind": "FunctionDef",
+          "line": 202,
+          "name": "_floor_hour"
+        },
+        {
+          "end": 208,
+          "kind": "FunctionDef",
+          "line": 206,
+          "name": "_ceil_hour"
+        },
+        {
+          "end": 229,
+          "kind": "FunctionDef",
+          "line": 211,
+          "name": "_validated_account_timezone"
+        },
+        {
+          "end": 248,
+          "kind": "FunctionDef",
+          "line": 232,
+          "name": "snapchat_hourly_request_window"
+        },
+        {
+          "end": 270,
+          "kind": "FunctionDef",
+          "line": 251,
+          "name": "_riyadh_live_request_window"
+        },
+        {
+          "end": 310,
+          "kind": "FunctionDef",
+          "line": 273,
+          "name": "snapchat_account_request_window"
+        },
+        {
+          "end": 326,
+          "kind": "FunctionDef",
+          "line": 313,
+          "name": "snapchat_total_request_window"
+        },
+        {
+          "end": 351,
+          "kind": "FunctionDef",
+          "line": 329,
+          "name": "_subrequest_error"
+        },
+        {
+          "end": 359,
+          "kind": "FunctionDef",
+          "line": 354,
+          "name": "_finish_cpu_steps"
+        },
+        {
+          "end": 369,
+          "kind": "AsyncFunctionDef",
+          "line": 362,
+          "name": "_finish_cpu_steps_cooperatively"
+        },
+        {
+          "end": 376,
+          "kind": "FunctionDef",
+          "line": 373,
+          "name": "extract_account_hour_rows"
+        },
+        {
+          "end": 383,
+          "kind": "AsyncFunctionDef",
+          "line": 380,
+          "name": "extract_account_hour_rows_cooperative"
+        },
+        {
+          "end": 557,
+          "kind": "FunctionDef",
+          "line": 386,
+          "name": "_extract_account_hour_rows_steps"
+        },
+        {
+          "end": 730,
+          "kind": "AsyncFunctionDef",
+          "line": 560,
+          "name": "_fetch_account_hours"
+        },
+        {
+          "end": 740,
+          "kind": "FunctionDef",
+          "line": 734,
+          "name": "aggregate_account_hours_by_riyadh_day"
+        },
+        {
+          "end": 750,
+          "kind": "AsyncFunctionDef",
+          "line": 744,
+          "name": "aggregate_account_hours_cooperative"
+        },
+        {
+          "end": 781,
+          "kind": "FunctionDef",
+          "line": 753,
+          "name": "_aggregate_account_hours_steps"
+        },
+        {
+          "end": 791,
+          "kind": "FunctionDef",
+          "line": 785,
+          "name": "aggregate_campaign_hours_by_riyadh_day"
+        },
+        {
+          "end": 801,
+          "kind": "AsyncFunctionDef",
+          "line": 795,
+          "name": "aggregate_campaign_hours_cooperative"
+        },
+        {
+          "end": 842,
+          "kind": "FunctionDef",
+          "line": 804,
+          "name": "_aggregate_campaign_hours_steps"
+        },
+        {
+          "end": 860,
+          "kind": "FunctionDef",
+          "line": 845,
+          "name": "_day_provider_window"
+        },
+        {
+          "end": 1072,
+          "kind": "AsyncFunctionDef",
+          "line": 864,
+          "name": "refresh_snapchat_account_hours"
+        },
+        {
+          "end": 1088,
+          "kind": "AsyncFunctionDef",
+          "line": 1075,
+          "name": "flush_deferred_financial_fact_writes"
+        },
+        {
+          "end": 1094,
+          "kind": "FunctionDef",
+          "line": 1091,
+          "name": "discard_deferred_financial_fact_writes"
+        },
+        {
+          "end": 68,
+          "kind": "FunctionDef",
+          "line": 66,
+          "name": "__iter__"
+        }
+      ],
+      "path": "backend/integrations_control_center/snapchat_account_hourly_refresh.py",
+      "sha256": "121edb94a46700a3d7b2180cb37fea5bf8cb9e1352bbdcd1357dc33af4341b65"
+    },
+    {
+      "B_record": "100644 blob ba4f7eb48312fd484085fb049e5f29d45c282054\tbackend/integrations_control_center/snapchat_native_account_day.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob ba4f7eb48312fd484085fb049e5f29d45c282054\tbackend/integrations_control_center/snapchat_native_account_day.py",
+      "D_sha256": "e1cae6ae71b7133933d481e75f254db966f6b8292025eb099d0106cc35fbaf25",
+      "bytes": 12212,
+      "definitions": [
+        {
+          "end": 33,
+          "kind": "FunctionDef",
+          "line": 27,
+          "name": "validated_tz"
+        },
+        {
+          "end": 41,
+          "kind": "FunctionDef",
+          "line": 36,
+          "name": "_instant"
+        },
+        {
+          "end": 51,
+          "kind": "FunctionDef",
+          "line": 44,
+          "name": "_decimal"
+        },
+        {
+          "end": 57,
+          "kind": "FunctionDef",
+          "line": 54,
+          "name": "_sar"
+        },
+        {
+          "end": 64,
+          "kind": "FunctionDef",
+          "line": 60,
+          "name": "local_day_utc_range"
+        },
+        {
+          "end": 79,
+          "kind": "FunctionDef",
+          "line": 67,
+          "name": "sync_windows"
+        },
+        {
+          "end": 90,
+          "kind": "FunctionDef",
+          "line": 82,
+          "name": "required_local_date_range"
+        },
+        {
+          "end": 108,
+          "kind": "FunctionDef",
+          "line": 93,
+          "name": "normalize_hour_point"
+        },
+        {
+          "end": 162,
+          "kind": "FunctionDef",
+          "line": 111,
+          "name": "summarize_hours"
+        },
+        {
+          "end": 167,
+          "kind": "AsyncFunctionDef",
+          "line": 165,
+          "name": "_bulk"
+        },
+        {
+          "end": 265,
+          "kind": "AsyncFunctionDef",
+          "line": 170,
+          "name": "persist_account_local_campaign_facts"
+        }
+      ],
+      "path": "backend/integrations_control_center/snapchat_native_account_day.py",
+      "sha256": "e1cae6ae71b7133933d481e75f254db966f6b8292025eb099d0106cc35fbaf25"
+    },
+    {
+      "B_record": "100644 blob 83609dd58f42a06e65d99c0e72f1e69c63f41e24\tbackend/integrations_control_center/snapchat_native_selected_reads.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 83609dd58f42a06e65d99c0e72f1e69c63f41e24\tbackend/integrations_control_center/snapchat_native_selected_reads.py",
+      "D_sha256": "7358260d4065a1e74db044d8ad2b6a3ebf463ae837274497b894c49218148dd0",
+      "bytes": 6678,
+      "definitions": [
+        {
+          "end": 167,
+          "kind": "AsyncFunctionDef",
+          "line": 24,
+          "name": "selected_snapchat_performance_summary"
+        },
+        {
+          "end": 206,
+          "kind": "FunctionDef",
+          "line": 170,
+          "name": "attach_snapchat_native_selected_read_routes"
+        },
+        {
+          "end": 206,
+          "kind": "AsyncFunctionDef",
+          "line": 180,
+          "name": "read_selected_snapchat_performance_summary"
+        }
+      ],
+      "path": "backend/integrations_control_center/snapchat_native_selected_reads.py",
+      "sha256": "7358260d4065a1e74db044d8ad2b6a3ebf463ae837274497b894c49218148dd0"
+    },
+    {
+      "B_record": "100644 blob 7eefd57d7d7052ea1c4922b1543e794982719bab\tbackend/integrations_control_center/snapchat_native_entities_sync.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 7eefd57d7d7052ea1c4922b1543e794982719bab\tbackend/integrations_control_center/snapchat_native_entities_sync.py",
+      "D_sha256": "95e9abd4d15c3b879132a4c756730d1d6413a1ba5ab9a589f9e05c975d457c71",
+      "bytes": 34468,
+      "definitions": [
+        {
+          "end": 152,
+          "kind": "FunctionDef",
+          "line": 134,
+          "name": "_canonical_structured_value"
+        },
+        {
+          "end": 187,
+          "kind": "FunctionDef",
+          "line": 155,
+          "name": "_safe_provider_value"
+        },
+        {
+          "end": 203,
+          "kind": "FunctionDef",
+          "line": 190,
+          "name": "_identity"
+        },
+        {
+          "end": 225,
+          "kind": "FunctionDef",
+          "line": 206,
+          "name": "_normalized_control_value"
+        },
+        {
+          "end": 241,
+          "kind": "FunctionDef",
+          "line": 228,
+          "name": "_control_snapshot"
+        },
+        {
+          "end": 253,
+          "kind": "FunctionDef",
+          "line": 244,
+          "name": "_changed_control_fields"
+        },
+        {
+          "end": 281,
+          "kind": "FunctionDef",
+          "line": 256,
+          "name": "_change_fingerprint"
+        },
+        {
+          "end": 294,
+          "kind": "FunctionDef",
+          "line": 284,
+          "name": "_parse_datetime"
+        },
+        {
+          "end": 367,
+          "kind": "FunctionDef",
+          "line": 297,
+          "name": "_proposal_matches_change"
+        },
+        {
+          "end": 408,
+          "kind": "AsyncFunctionDef",
+          "line": 370,
+          "name": "_candidate_management_proposals"
+        },
+        {
+          "end": 439,
+          "kind": "AsyncFunctionDef",
+          "line": 411,
+          "name": "_matching_management_proposal"
+        },
+        {
+          "end": 474,
+          "kind": "AsyncFunctionDef",
+          "line": 442,
+          "name": "_record_provider_observed_change"
+        },
+        {
+          "end": 745,
+          "kind": "AsyncFunctionDef",
+          "line": 477,
+          "name": "_upsert_entity"
+        },
+        {
+          "end": 892,
+          "kind": "AsyncFunctionDef",
+          "line": 748,
+          "name": "_sync_entity_type"
+        },
+        {
+          "end": 925,
+          "kind": "AsyncFunctionDef",
+          "line": 895,
+          "name": "sync_snapchat_ad_entities"
+        },
+        {
+          "end": 957,
+          "kind": "AsyncFunctionDef",
+          "line": 928,
+          "name": "sync_snapchat_entities"
+        }
+      ],
+      "path": "backend/integrations_control_center/snapchat_native_entities_sync.py",
+      "sha256": "95e9abd4d15c3b879132a4c756730d1d6413a1ba5ab9a589f9e05c975d457c71"
+    },
+    {
+      "B_record": "100644 blob 288f298a39b0368cf6b3868e778ba56e95c3d365\tbackend/integrations_control_center/snapchat_native_guard.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 288f298a39b0368cf6b3868e778ba56e95c3d365\tbackend/integrations_control_center/snapchat_native_guard.py",
+      "D_sha256": "819dc4aa0e4117a63bd6624f79da68ba18cb5d1d9ecc040d3a62387933216bfd",
+      "bytes": 1745,
+      "definitions": [
+        {
+          "end": 47,
+          "kind": "FunctionDef",
+          "line": 19,
+          "name": "assert_snapchat_v2_is_legacy_independent"
+        }
+      ],
+      "path": "backend/integrations_control_center/snapchat_native_guard.py",
+      "sha256": "819dc4aa0e4117a63bd6624f79da68ba18cb5d1d9ecc040d3a62387933216bfd"
+    },
+    {
+      "B_record": "100644 blob b4d550360a98f67d40d75d2cdc295a10f0a4584d\tbackend/integrations_control_center/tiktok_native_hierarchy.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob b4d550360a98f67d40d75d2cdc295a10f0a4584d\tbackend/integrations_control_center/tiktok_native_hierarchy.py",
+      "D_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6",
+      "bytes": 26671,
+      "definitions": [
+        {
+          "end": 49,
+          "kind": "FunctionDef",
+          "line": 47,
+          "name": "_error"
+        },
+        {
+          "end": 61,
+          "kind": "FunctionDef",
+          "line": 52,
+          "name": "_number"
+        },
+        {
+          "end": 99,
+          "kind": "AsyncFunctionDef",
+          "line": 64,
+          "name": "_pages"
+        },
+        {
+          "end": 140,
+          "kind": "FunctionDef",
+          "line": 102,
+          "name": "_entities"
+        },
+        {
+          "end": 162,
+          "kind": "FunctionDef",
+          "line": 143,
+          "name": "_daily"
+        },
+        {
+          "end": 175,
+          "kind": "AsyncFunctionDef",
+          "line": 165,
+          "name": "hierarchy_refresh_due"
+        },
+        {
+          "end": 189,
+          "kind": "AsyncFunctionDef",
+          "line": 178,
+          "name": "sync_tiktok_hierarchy"
+        },
+        {
+          "end": 268,
+          "kind": "AsyncFunctionDef",
+          "line": 192,
+          "name": "_sync_tiktok_hierarchy"
+        },
+        {
+          "end": 278,
+          "kind": "AsyncFunctionDef",
+          "line": 271,
+          "name": "_read"
+        },
+        {
+          "end": 308,
+          "kind": "AsyncFunctionDef",
+          "line": 281,
+          "name": "_catalog_page"
+        },
+        {
+          "end": 322,
+          "kind": "AsyncFunctionDef",
+          "line": 311,
+          "name": "_page_facts"
+        },
+        {
+          "end": 334,
+          "kind": "FunctionDef",
+          "line": 325,
+          "name": "_totals"
+        },
+        {
+          "end": 351,
+          "kind": "AsyncFunctionDef",
+          "line": 337,
+          "name": "tiktok_workspace"
+        },
+        {
+          "end": 448,
+          "kind": "AsyncFunctionDef",
+          "line": 354,
+          "name": "_tiktok_workspace"
+        }
+      ],
+      "path": "backend/integrations_control_center/tiktok_native_hierarchy.py",
+      "sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6"
+    },
+    {
+      "B_record": "100644 blob c181d905004b9604f92ca21841be129e2fb3d7f2\tbackend/integrations_control_center/tiktok_campaign_management.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob c181d905004b9604f92ca21841be129e2fb3d7f2\tbackend/integrations_control_center/tiktok_campaign_management.py",
+      "D_sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+      "bytes": 49599,
+      "definitions": [
+        {
+          "end": 63,
+          "kind": "FunctionDef",
+          "line": 62,
+          "name": "_now"
+        },
+        {
+          "end": 67,
+          "kind": "FunctionDef",
+          "line": 66,
+          "name": "_problem"
+        },
+        {
+          "end": 72,
+          "kind": "FunctionDef",
+          "line": 70,
+          "name": "_digest"
+        },
+        {
+          "end": 84,
+          "kind": "FunctionDef",
+          "line": 75,
+          "name": "_money"
+        },
+        {
+          "end": 126,
+          "kind": "ClassDef",
+          "line": 87,
+          "name": "TikTokCampaignProposalInput"
+        },
+        {
+          "end": 131,
+          "kind": "ClassDef",
+          "line": 129,
+          "name": "TikTokCampaignApprovalInput"
+        },
+        {
+          "end": 135,
+          "kind": "FunctionDef",
+          "line": 134,
+          "name": "_enabled"
+        },
+        {
+          "end": 149,
+          "kind": "AsyncFunctionDef",
+          "line": 139,
+          "name": "_admission"
+        },
+        {
+          "end": 158,
+          "kind": "AsyncFunctionDef",
+          "line": 152,
+          "name": "ensure_tiktok_management_indexes"
+        },
+        {
+          "end": 184,
+          "kind": "AsyncFunctionDef",
+          "line": 161,
+          "name": "_account"
+        },
+        {
+          "end": 282,
+          "kind": "ClassDef",
+          "line": 187,
+          "name": "TikTokCampaignProvider"
+        },
+        {
+          "end": 286,
+          "kind": "ClassDef",
+          "line": 285,
+          "name": "_ScalingRawUnavailable"
+        },
+        {
+          "end": 303,
+          "kind": "FunctionDef",
+          "line": 289,
+          "name": "_scaling_raw_result"
+        },
+        {
+          "end": 311,
+          "kind": "FunctionDef",
+          "line": 306,
+          "name": "_scaling_raw_now"
+        },
+        {
+          "end": 355,
+          "kind": "AsyncFunctionDef",
+          "line": 314,
+          "name": "_scaling_raw_binding"
+        },
+        {
+          "end": 400,
+          "kind": "FunctionDef",
+          "line": 358,
+          "name": "_scaling_raw_field"
+        },
+        {
+          "end": 473,
+          "kind": "AsyncFunctionDef",
+          "line": 403,
+          "name": "read_tiktok_smart_scaling_raw_observation"
+        },
+        {
+          "end": 477,
+          "kind": "FunctionDef",
+          "line": 476,
+          "name": "_deleted"
+        },
+        {
+          "end": 496,
+          "kind": "FunctionDef",
+          "line": 480,
+          "name": "_bounded_budget_mode"
+        },
+        {
+          "end": 511,
+          "kind": "FunctionDef",
+          "line": 499,
+          "name": "_financial_bound"
+        },
+        {
+          "end": 528,
+          "kind": "FunctionDef",
+          "line": 514,
+          "name": "_plan"
+        },
+        {
+          "end": 535,
+          "kind": "FunctionDef",
+          "line": 531,
+          "name": "_immutable"
+        },
+        {
+          "end": 539,
+          "kind": "FunctionDef",
+          "line": 538,
+          "name": "_public"
+        },
+        {
+          "end": 546,
+          "kind": "AsyncFunctionDef",
+          "line": 542,
+          "name": "_get"
+        },
+        {
+          "end": 557,
+          "kind": "AsyncFunctionDef",
+          "line": 549,
+          "name": "_event"
+        },
+        {
+          "end": 561,
+          "kind": "FunctionDef",
+          "line": 560,
+          "name": "_scope"
+        },
+        {
+          "end": 588,
+          "kind": "AsyncFunctionDef",
+          "line": 564,
+          "name": "_refresh_verified_metadata"
+        },
+        {
+          "end": 616,
+          "kind": "AsyncFunctionDef",
+          "line": 591,
+          "name": "_finalize_verified"
+        },
+        {
+          "end": 627,
+          "kind": "AsyncFunctionDef",
+          "line": 619,
+          "name": "_complete_verified"
+        },
+        {
+          "end": 673,
+          "kind": "AsyncFunctionDef",
+          "line": 630,
+          "name": "preview_tiktok_campaign"
+        },
+        {
+          "end": 698,
+          "kind": "FunctionDef",
+          "line": 676,
+          "name": "_matches"
+        },
+        {
+          "end": 791,
+          "kind": "AsyncFunctionDef",
+          "line": 701,
+          "name": "execute_tiktok_campaign"
+        },
+        {
+          "end": 817,
+          "kind": "AsyncFunctionDef",
+          "line": 794,
+          "name": "reconcile_tiktok_campaign"
+        },
+        {
+          "end": 850,
+          "kind": "FunctionDef",
+          "line": 820,
+          "name": "attach_tiktok_campaign_management_routes"
+        },
+        {
+          "end": 108,
+          "kind": "FunctionDef",
+          "line": 102,
+          "name": "text_fields"
+        },
+        {
+          "end": 126,
+          "kind": "FunctionDef",
+          "line": 111,
+          "name": "validate_action"
+        },
+        {
+          "end": 192,
+          "kind": "FunctionDef",
+          "line": 189,
+          "name": "__init__"
+        },
+        {
+          "end": 199,
+          "kind": "AsyncFunctionDef",
+          "line": 194,
+          "name": "close"
+        },
+        {
+          "end": 224,
+          "kind": "AsyncFunctionDef",
+          "line": 201,
+          "name": "_request"
+        },
+        {
+          "end": 235,
+          "kind": "AsyncFunctionDef",
+          "line": 226,
+          "name": "currency"
+        },
+        {
+          "end": 269,
+          "kind": "AsyncFunctionDef",
+          "line": 237,
+          "name": "read"
+        },
+        {
+          "end": 282,
+          "kind": "AsyncFunctionDef",
+          "line": 271,
+          "name": "write"
+        },
+        {
+          "end": 326,
+          "kind": "AsyncFunctionDef",
+          "line": 322,
+          "name": "unique"
+        },
+        {
+          "end": 393,
+          "kind": "FunctionDef",
+          "line": 372,
+          "name": "bounded"
+        },
+        {
+          "end": 826,
+          "kind": "AsyncFunctionDef",
+          "line": 824,
+          "name": "preview"
+        },
+        {
+          "end": 834,
+          "kind": "AsyncFunctionDef",
+          "line": 829,
+          "name": "history"
+        },
+        {
+          "end": 840,
+          "kind": "AsyncFunctionDef",
+          "line": 837,
+          "name": "get_proposal"
+        },
+        {
+          "end": 845,
+          "kind": "AsyncFunctionDef",
+          "line": 843,
+          "name": "execute"
+        },
+        {
+          "end": 850,
+          "kind": "AsyncFunctionDef",
+          "line": 848,
+          "name": "reconcile"
+        },
+        {
+          "end": 447,
+          "kind": "AsyncFunctionDef",
+          "line": 437,
+          "name": "recheck"
+        }
+      ],
+      "path": "backend/integrations_control_center/tiktok_campaign_management.py",
+      "sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6"
+    },
+    {
+      "B_record": "100644 blob 286446e63225afa4116f8c580899855c9dfb6a1b\tbackend/integrations_control_center/tiktok_spend_guard.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 286446e63225afa4116f8c580899855c9dfb6a1b\tbackend/integrations_control_center/tiktok_spend_guard.py",
+      "D_sha256": "789a57f14bd993a8dd5eb37ddccd1de16e211ba2e00e2a55c7b6c9fa405eacff",
+      "bytes": 20801,
+      "definitions": [
+        {
+          "end": 38,
+          "kind": "FunctionDef",
+          "line": 37,
+          "name": "now"
+        },
+        {
+          "end": 44,
+          "kind": "ClassDef",
+          "line": 41,
+          "name": "SpendRule"
+        },
+        {
+          "end": 63,
+          "kind": "ClassDef",
+          "line": 47,
+          "name": "SpendPolicyInput"
+        },
+        {
+          "end": 70,
+          "kind": "AsyncFunctionDef",
+          "line": 66,
+          "name": "indexes"
+        },
+        {
+          "end": 85,
+          "kind": "AsyncFunctionDef",
+          "line": 73,
+          "name": "metadata"
+        },
+        {
+          "end": 95,
+          "kind": "AsyncFunctionDef",
+          "line": 88,
+          "name": "current_policy"
+        },
+        {
+          "end": 136,
+          "kind": "AsyncFunctionDef",
+          "line": 98,
+          "name": "save_policy"
+        },
+        {
+          "end": 157,
+          "kind": "AsyncFunctionDef",
+          "line": 139,
+          "name": "fresh_spend"
+        },
+        {
+          "end": 215,
+          "kind": "AsyncFunctionDef",
+          "line": 160,
+          "name": "run_spend_guard"
+        },
+        {
+          "end": 266,
+          "kind": "AsyncFunctionDef",
+          "line": 218,
+          "name": "_check_rule"
+        },
+        {
+          "end": 292,
+          "kind": "FunctionDef",
+          "line": 269,
+          "name": "attach_spend_guard_routes"
+        },
+        {
+          "end": 63,
+          "kind": "FunctionDef",
+          "line": 56,
+          "name": "exact_authorization"
+        },
+        {
+          "end": 274,
+          "kind": "AsyncFunctionDef",
+          "line": 273,
+          "name": "read"
+        },
+        {
+          "end": 278,
+          "kind": "AsyncFunctionDef",
+          "line": 277,
+          "name": "save"
+        },
+        {
+          "end": 290,
+          "kind": "AsyncFunctionDef",
+          "line": 281,
+          "name": "history"
+        },
+        {
+          "end": 256,
+          "kind": "AsyncFunctionDef",
+          "line": 248,
+          "name": "authorize"
+        }
+      ],
+      "path": "backend/integrations_control_center/tiktok_spend_guard.py",
+      "sha256": "789a57f14bd993a8dd5eb37ddccd1de16e211ba2e00e2a55c7b6c9fa405eacff"
+    },
+    {
+      "B_record": "100644 blob 420b55f151fc540a6724cc30d7d45ab533c08342\tbackend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob 420b55f151fc540a6724cc30d7d45ab533c08342\tbackend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "D_sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59",
+      "bytes": 15880,
+      "definitions": [
+        {
+          "end": 43,
+          "kind": "AsyncFunctionDef",
+          "line": 26,
+          "name": "db"
+        },
+        {
+          "end": 79,
+          "kind": "AsyncFunctionDef",
+          "line": 46,
+          "name": "sources"
+        },
+        {
+          "end": 83,
+          "kind": "AsyncFunctionDef",
+          "line": 82,
+          "name": "collect"
+        },
+        {
+          "end": 87,
+          "kind": "AsyncFunctionDef",
+          "line": 86,
+          "name": "saved"
+        },
+        {
+          "end": 106,
+          "kind": "AsyncFunctionDef",
+          "line": 91,
+          "name": "test_collects_real_all_platform_spend_and_fx_but_does_not_mint_commitment_proof"
+        },
+        {
+          "end": 121,
+          "kind": "AsyncFunctionDef",
+          "line": 110,
+          "name": "test_nested_and_lifetime_budget_observations_are_never_summed_as_commitments"
+        },
+        {
+          "end": 135,
+          "kind": "AsyncFunctionDef",
+          "line": 125,
+          "name": "test_missing_accounts_and_missing_foreign_fx_are_unknown_not_zero_or_peg"
+        },
+        {
+          "end": 157,
+          "kind": "AsyncFunctionDef",
+          "line": 140,
+          "name": "test_incomplete_or_old_native_sources_cannot_support_admission"
+        },
+        {
+          "end": 181,
+          "kind": "AsyncFunctionDef",
+          "line": 162,
+          "name": "test_live_revocation_and_source_changes_after_snapshot_deny_output"
+        },
+        {
+          "end": 192,
+          "kind": "AsyncFunctionDef",
+          "line": 185,
+          "name": "test_explicit_zero_spend_and_forged_complete_fields_still_do_not_supply_native_bounds"
+        },
+        {
+          "end": 205,
+          "kind": "AsyncFunctionDef",
+          "line": 196,
+          "name": "test_wrong_owner_revision_and_naive_clock_are_rejected"
+        },
+        {
+          "end": 216,
+          "kind": "AsyncFunctionDef",
+          "line": 209,
+          "name": "test_source_digest_is_stable_for_same_saved_evidence_and_excludes_private_metadata"
+        },
+        {
+          "end": 229,
+          "kind": "AsyncFunctionDef",
+          "line": 220,
+          "name": "test_a_fresh_older_hour_cannot_hide_stale_current_hour_in_admission_witness"
+        },
+        {
+          "end": 239,
+          "kind": "AsyncFunctionDef",
+          "line": 233,
+          "name": "test_missing_native_policy_is_explicit_and_cannot_be_inferred_from_daily_cap_default"
+        },
+        {
+          "end": 251,
+          "kind": "AsyncFunctionDef",
+          "line": 243,
+          "name": "test_shared_read_capacity_denial_is_not_swallowed_as_a_usable_partial_witness"
+        },
+        {
+          "end": 262,
+          "kind": "AsyncFunctionDef",
+          "line": 255,
+          "name": "test_account_and_gap_lists_over_one_hundred_are_not_silently_truncated"
+        },
+        {
+          "end": 177,
+          "kind": "AsyncFunctionDef",
+          "line": 165,
+          "name": "source_then_change"
+        }
+      ],
+      "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+      "sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59"
+    },
+    {
+      "B_record": "100644 blob ce18fbb68b419a83b79a8527f3c0ae1de7d8c9f4\tbackend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob ce18fbb68b419a83b79a8527f3c0ae1de7d8c9f4\tbackend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "D_sha256": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898",
+      "bytes": 14238,
+      "definitions": [
+        {
+          "end": 32,
+          "kind": "FunctionDef",
+          "line": 19,
+          "name": "campaign_row"
+        },
+        {
+          "end": 82,
+          "kind": "ClassDef",
+          "line": 35,
+          "name": "NativeWire"
+        },
+        {
+          "end": 88,
+          "kind": "FunctionDef",
+          "line": 86,
+          "name": "wire"
+        },
+        {
+          "end": 98,
+          "kind": "AsyncFunctionDef",
+          "line": 91,
+          "name": "read_wire"
+        },
+        {
+          "end": 118,
+          "kind": "AsyncFunctionDef",
+          "line": 102,
+          "name": "test_native_total_campaigns_supply_limited_lifetime_ceiling_without_authority"
+        },
+        {
+          "end": 167,
+          "kind": "AsyncFunctionDef",
+          "line": 130,
+          "name": "test_incomplete_or_nonexclusive_native_bounds_fail_closed"
+        },
+        {
+          "end": 181,
+          "kind": "AsyncFunctionDef",
+          "line": 176,
+          "name": "test_native_compatibility_cannot_drop_a_bound_sensitive_field"
+        },
+        {
+          "end": 192,
+          "kind": "AsyncFunctionDef",
+          "line": 186,
+          "name": "test_source_metadata_and_original_observation_are_rechecked"
+        },
+        {
+          "end": 206,
+          "kind": "AsyncFunctionDef",
+          "line": 197,
+          "name": "test_observation_never_comes_from_missing_or_unbound_input"
+        },
+        {
+          "end": 220,
+          "kind": "AsyncFunctionDef",
+          "line": 211,
+          "name": "test_invalid_clock_denies_before_native_transport"
+        },
+        {
+          "end": 230,
+          "kind": "AsyncFunctionDef",
+          "line": 224,
+          "name": "test_integer_wire_values_remain_exact_and_private_payload_is_not_echoed"
+        },
+        {
+          "end": 238,
+          "kind": "AsyncFunctionDef",
+          "line": 234,
+          "name": "test_payload_budget_refuses_before_projecting_large_rows"
+        },
+        {
+          "end": 251,
+          "kind": "AsyncFunctionDef",
+          "line": 242,
+          "name": "test_client_scope_must_match_the_authorized_native_account"
+        },
+        {
+          "end": 262,
+          "kind": "AsyncFunctionDef",
+          "line": 258,
+          "name": "test_initial_native_metadata_denies_before_campaign_query"
+        },
+        {
+          "end": 272,
+          "kind": "AsyncFunctionDef",
+          "line": 266,
+          "name": "test_existing_transport_byte_limit_remains_effective"
+        },
+        {
+          "end": 289,
+          "kind": "AsyncFunctionDef",
+          "line": 276,
+          "name": "test_outer_deadline_cancels_native_read_without_retry"
+        },
+        {
+          "end": 48,
+          "kind": "FunctionDef",
+          "line": 37,
+          "name": "__init__"
+        },
+        {
+          "end": 51,
+          "kind": "FunctionDef",
+          "line": 50,
+          "name": "observation"
+        },
+        {
+          "end": 82,
+          "kind": "FunctionDef",
+          "line": 53,
+          "name": "respond"
+        },
+        {
+          "end": 284,
+          "kind": "AsyncFunctionDef",
+          "line": 280,
+          "name": "slow"
+        }
+      ],
+      "path": "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+      "sha256": "1ba06955283bbbaeffd24ad392e99b30454e395a8122172598df0b58f6e82898"
+    },
+    {
+      "B_record": "100644 blob e6b5880156cd9b0b3b7906cf1782efa79c0f15d8\tbackend/tests/test_google_ads_budget_storage_readiness.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob e6b5880156cd9b0b3b7906cf1782efa79c0f15d8\tbackend/tests/test_google_ads_budget_storage_readiness.py",
+      "D_sha256": "fc8e6123e0337b1efa5f9b475afd1cac5783b905a3b17f8d8f98c01928bbd04c",
+      "bytes": 9430,
+      "definitions": [
+        {
+          "end": 35,
+          "kind": "ClassDef",
+          "line": 14,
+          "name": "Session"
+        },
+        {
+          "end": 72,
+          "kind": "ClassDef",
+          "line": 38,
+          "name": "ProbeDB"
+        },
+        {
+          "end": 80,
+          "kind": "FunctionDef",
+          "line": 75,
+          "name": "mounted"
+        },
+        {
+          "end": 93,
+          "kind": "AsyncFunctionDef",
+          "line": 84,
+          "name": "test_owner_success_proves_write_then_abort_without_grant_or_saved_data"
+        },
+        {
+          "end": 103,
+          "kind": "AsyncFunctionDef",
+          "line": 98,
+          "name": "test_auth_failure_never_starts_database_probe"
+        },
+        {
+          "end": 123,
+          "kind": "AsyncFunctionDef",
+          "line": 108,
+          "name": "test_fail_closed_sanitized_bounded_probe"
+        },
+        {
+          "end": 131,
+          "kind": "AsyncFunctionDef",
+          "line": 127,
+          "name": "test_probes_never_reuse_document_or_session"
+        },
+        {
+          "end": 163,
+          "kind": "AsyncFunctionDef",
+          "line": 135,
+          "name": "test_delayed_abort_is_retained_bounds_concurrency_and_finishes_in_own_context"
+        },
+        {
+          "end": 194,
+          "kind": "AsyncFunctionDef",
+          "line": 167,
+          "name": "test_http_timeout_does_not_cancel_executor_backed_async_end_session_future"
+        },
+        {
+          "end": 15,
+          "kind": "FunctionDef",
+          "line": 15,
+          "name": "__init__"
+        },
+        {
+          "end": 16,
+          "kind": "AsyncFunctionDef",
+          "line": 16,
+          "name": "__aenter__"
+        },
+        {
+          "end": 17,
+          "kind": "AsyncFunctionDef",
+          "line": 17,
+          "name": "__aexit__"
+        },
+        {
+          "end": 20,
+          "kind": "AsyncFunctionDef",
+          "line": 18,
+          "name": "end_session"
+        },
+        {
+          "end": 24,
+          "kind": "FunctionDef",
+          "line": 21,
+          "name": "start_transaction"
+        },
+        {
+          "end": 35,
+          "kind": "AsyncFunctionDef",
+          "line": 25,
+          "name": "abort_transaction"
+        },
+        {
+          "end": 45,
+          "kind": "FunctionDef",
+          "line": 39,
+          "name": "__init__"
+        },
+        {
+          "end": 56,
+          "kind": "AsyncFunctionDef",
+          "line": 46,
+          "name": "abort_command"
+        },
+        {
+          "end": 58,
+          "kind": "AsyncFunctionDef",
+          "line": 58,
+          "name": "session"
+        },
+        {
+          "end": 61,
+          "kind": "AsyncFunctionDef",
+          "line": 59,
+          "name": "command"
+        },
+        {
+          "end": 64,
+          "kind": "FunctionDef",
+          "line": 62,
+          "name": "__getitem__"
+        },
+        {
+          "end": 72,
+          "kind": "AsyncFunctionDef",
+          "line": 65,
+          "name": "insert_one"
+        },
+        {
+          "end": 77,
+          "kind": "AsyncFunctionDef",
+          "line": 77,
+          "name": "current_user"
+        },
+        {
+          "end": 180,
+          "kind": "AsyncFunctionDef",
+          "line": 172,
+          "name": "session"
+        },
+        {
+          "end": 178,
+          "kind": "FunctionDef",
+          "line": 176,
+          "name": "end_session"
+        }
+      ],
+      "path": "backend/tests/test_google_ads_budget_storage_readiness.py",
+      "sha256": "fc8e6123e0337b1efa5f9b475afd1cac5783b905a3b17f8d8f98c01928bbd04c"
+    },
+    {
+      "B_record": "100644 blob bfd2eae4a0a8e3f0f75da3d4b98294567bc03502\tbackend/tests/test_google_ads_workspace.py",
+      "D_B_exact": true,
+      "D_record": "100644 blob bfd2eae4a0a8e3f0f75da3d4b98294567bc03502\tbackend/tests/test_google_ads_workspace.py",
+      "D_sha256": "7e3efd45599dda42a624eb7cffe1e9d83268c2054cc3a39f6cf1f37b584cff60",
+      "bytes": 32771,
+      "definitions": [
+        {
+          "end": 23,
+          "kind": "FunctionDef",
+          "line": 18,
+          "name": "retail_inventory"
+        },
+        {
+          "end": 53,
+          "kind": "FunctionDef",
+          "line": 27,
+          "name": "test_retail_offer_gate_refuses_ambiguous_or_unproved_identity"
+        },
+        {
+          "end": 71,
+          "kind": "AsyncFunctionDef",
+          "line": 57,
+          "name": "test_retail_lookup_preserves_full_official_v25_identity_and_known_stock"
+        },
+        {
+          "end": 80,
+          "kind": "AsyncFunctionDef",
+          "line": 76,
+          "name": "test_retail_lookup_cannot_hide_missing_required_native_field"
+        },
+        {
+          "end": 91,
+          "kind": "AsyncFunctionDef",
+          "line": 85,
+          "name": "test_retail_lookup_cannot_drop_an_unidentified_native_row"
+        },
+        {
+          "end": 103,
+          "kind": "ClassDef",
+          "line": 94,
+          "name": "Collection"
+        },
+        {
+          "end": 111,
+          "kind": "ClassDef",
+          "line": 106,
+          "name": "DB"
+        },
+        {
+          "end": 143,
+          "kind": "ClassDef",
+          "line": 114,
+          "name": "ReadClient"
+        },
+        {
+          "end": 150,
+          "kind": "FunctionDef",
+          "line": 146,
+          "name": "campaign_row"
+        },
+        {
+          "end": 178,
+          "kind": "AsyncFunctionDef",
+          "line": 158,
+          "name": "test_snapshot_preserves_targetless_smart_bidding_when_selected_optional_child_is_omitted"
+        },
+        {
+          "end": 195,
+          "kind": "FunctionDef",
+          "line": 181,
+          "name": "linked"
+        },
+        {
+          "end": 202,
+          "kind": "FunctionDef",
+          "line": 199,
+          "name": "test_missing_and_actual_zero_native_spend_remain_distinct"
+        },
+        {
+          "end": 210,
+          "kind": "FunctionDef",
+          "line": 205,
+          "name": "test_native_roas_is_based_on_provider_currency_and_never_divides_by_zero"
+        },
+        {
+          "end": 233,
+          "kind": "AsyncFunctionDef",
+          "line": 214,
+          "name": "test_workspace_carries_account_currency_timezone_source_scope_and_exact_period"
+        },
+        {
+          "end": 246,
+          "kind": "AsyncFunctionDef",
+          "line": 237,
+          "name": "test_incomplete_campaign_report_has_unknown_totals_and_no_authoritative_fact_write"
+        },
+        {
+          "end": 256,
+          "kind": "AsyncFunctionDef",
+          "line": 250,
+          "name": "test_complete_empty_report_publishes_empty_set_instead_of_stale_campaigns"
+        },
+        {
+          "end": 272,
+          "kind": "AsyncFunctionDef",
+          "line": 260,
+          "name": "test_multiple_linked_accounts_require_a_scope_instead_of_querying_first_account"
+        },
+        {
+          "end": 286,
+          "kind": "AsyncFunctionDef",
+          "line": 276,
+          "name": "test_an_explicit_inaccessible_account_is_never_replaced_by_another_linked_account"
+        },
+        {
+          "end": 296,
+          "kind": "AsyncFunctionDef",
+          "line": 290,
+          "name": "test_hotel_lookup_uses_real_invitation_resource_and_states_eligibility_limit"
+        },
+        {
+          "end": 301,
+          "kind": "FunctionDef",
+          "line": 299,
+          "name": "test_app_engagement_context_keeps_subtype_and_exact_conversion_resource"
+        },
+        {
+          "end": 310,
+          "kind": "AsyncFunctionDef",
+          "line": 305,
+          "name": "test_arabic_geo_query_and_dsa_language_code_use_provider_identities"
+        },
+        {
+          "end": 321,
+          "kind": "AsyncFunctionDef",
+          "line": 314,
+          "name": "test_missing_metric_value_is_not_a_zero_total_even_in_complete_report"
+        },
+        {
+          "end": 332,
+          "kind": "AsyncFunctionDef",
+          "line": 325,
+          "name": "test_required_metric_metadata_gap_fails_without_persisting_fabricated_facts"
+        },
+        {
+          "end": 344,
+          "kind": "AsyncFunctionDef",
+          "line": 336,
+          "name": "test_unlinked_account_never_reaches_provider_or_other_tenant_facts"
+        },
+        {
+          "end": 353,
+          "kind": "AsyncFunctionDef",
+          "line": 348,
+          "name": "test_no_linked_accounts_returns_empty_without_a_provider_call"
+        },
+        {
+          "end": 364,
+          "kind": "FunctionDef",
+          "line": 356,
+          "name": "test_raw_source_revision_is_stable_for_same_facts_and_changes_with_provider_setting"
+        },
+        {
+          "end": 370,
+          "kind": "FunctionDef",
+          "line": 368,
+          "name": "test_invalid_reversed_or_unbounded_period_rejected"
+        },
+        {
+          "end": 378,
+          "kind": "AsyncFunctionDef",
+          "line": 374,
+          "name": "test_snapshot_refuses_truncated_children_and_binds_campaign_identity"
+        },
+        {
+          "end": 389,
+          "kind": "AsyncFunctionDef",
+          "line": 382,
+          "name": "test_demand_gen_snapshot_requests_real_group_location_and_language_payloads"
+        },
+        {
+          "end": 398,
+          "kind": "AsyncFunctionDef",
+          "line": 393,
+          "name": "test_fresh_snapshot_never_accepts_a_foreign_customer_campaign_resource"
+        },
+        {
+          "end": 416,
+          "kind": "ClassDef",
+          "line": 401,
+          "name": "ControlClient"
+        },
+        {
+          "end": 428,
+          "kind": "FunctionDef",
+          "line": 419,
+          "name": "owned_control_rows"
+        },
+        {
+          "end": 436,
+          "kind": "AsyncFunctionDef",
+          "line": 432,
+          "name": "test_ordinary_snapshot_does_not_enumerate_controls_or_claim_duplicate_proof"
+        },
+        {
+          "end": 449,
+          "kind": "AsyncFunctionDef",
+          "line": 440,
+          "name": "test_duplicate_control_proof_reads_every_catalogued_source_attribute_and_assets"
+        },
+        {
+          "end": 457,
+          "kind": "AsyncFunctionDef",
+          "line": 453,
+          "name": "test_missing_catalog_cannot_turn_unread_controls_into_default_values"
+        },
+        {
+          "end": 474,
+          "kind": "AsyncFunctionDef",
+          "line": 461,
+          "name": "test_duplicate_proof_rejects_missing_catalog_identity_and_truncated_deep_reads"
+        },
+        {
+          "end": 483,
+          "kind": "AsyncFunctionDef",
+          "line": 478,
+          "name": "test_duplicate_controls_require_same_account_collection_and_campaign_parent"
+        },
+        {
+          "end": 498,
+          "kind": "AsyncFunctionDef",
+          "line": 487,
+          "name": "test_changed_resource_set_between_control_chunks_cannot_prove_complete_source"
+        },
+        {
+          "end": 513,
+          "kind": "AsyncFunctionDef",
+          "line": 502,
+          "name": "test_conflicting_settings_between_control_chunks_cannot_be_merged"
+        },
+        {
+          "end": 526,
+          "kind": "AsyncFunctionDef",
+          "line": 517,
+          "name": "test_non_v25_catalog_and_resource_limits_leave_explicit_proof_gap"
+        },
+        {
+          "end": 543,
+          "kind": "AsyncFunctionDef",
+          "line": 530,
+          "name": "test_carousel_asset_bodies_are_scoped_to_actual_frozen_card_references"
+        },
+        {
+          "end": 556,
+          "kind": "AsyncFunctionDef",
+          "line": 547,
+          "name": "test_snapshot_campaign_child_collection_and_composite_parent_must_match"
+        },
+        {
+          "end": 97,
+          "kind": "FunctionDef",
+          "line": 95,
+          "name": "__init__"
+        },
+        {
+          "end": 100,
+          "kind": "AsyncFunctionDef",
+          "line": 99,
+          "name": "create_index"
+        },
+        {
+          "end": 103,
+          "kind": "AsyncFunctionDef",
+          "line": 102,
+          "name": "update_one"
+        },
+        {
+          "end": 108,
+          "kind": "FunctionDef",
+          "line": 107,
+          "name": "__init__"
+        },
+        {
+          "end": 111,
+          "kind": "FunctionDef",
+          "line": 110,
+          "name": "__getitem__"
+        },
+        {
+          "end": 122,
+          "kind": "FunctionDef",
+          "line": 115,
+          "name": "__init__"
+        },
+        {
+          "end": 125,
+          "kind": "AsyncFunctionDef",
+          "line": 124,
+          "name": "account_metadata"
+        },
+        {
+          "end": 129,
+          "kind": "AsyncFunctionDef",
+          "line": 127,
+          "name": "field_metadata"
+        },
+        {
+          "end": 134,
+          "kind": "AsyncFunctionDef",
+          "line": 131,
+          "name": "search"
+        },
+        {
+          "end": 137,
+          "kind": "AsyncFunctionDef",
+          "line": 136,
+          "name": "campaign_snapshot"
+        },
+        {
+          "end": 140,
+          "kind": "AsyncFunctionDef",
+          "line": 139,
+          "name": "assets"
+        },
+        {
+          "end": 143,
+          "kind": "AsyncFunctionDef",
+          "line": 142,
+          "name": "close"
+        },
+        {
+          "end": 185,
+          "kind": "AsyncFunctionDef",
+          "line": 183,
+          "name": "available_accounts"
+        },
+        {
+          "end": 191,
+          "kind": "AsyncFunctionDef",
+          "line": 187,
+          "name": "account_client"
+        },
+        {
+          "end": 408,
+          "kind": "FunctionDef",
+          "line": 404,
+          "name": "__init__"
+        },
+        {
+          "end": 416,
+          "kind": "AsyncFunctionDef",
+          "line": 410,
+          "name": "fields_for_resource"
+        },
+        {
+          "end": 467,
+          "kind": "ClassDef",
+          "line": 462,
+          "name": "NoIdentity"
+        },
+        {
+          "end": 494,
+          "kind": "ClassDef",
+          "line": 489,
+          "name": "Drift"
+        },
+        {
+          "end": 509,
+          "kind": "ClassDef",
+          "line": 504,
+          "name": "Drift"
+        },
+        {
+          "end": 467,
+          "kind": "AsyncFunctionDef",
+          "line": 463,
+          "name": "fields_for_resource"
+        },
+        {
+          "end": 494,
+          "kind": "AsyncFunctionDef",
+          "line": 490,
+          "name": "search"
+        },
+        {
+          "end": 509,
+          "kind": "AsyncFunctionDef",
+          "line": 505,
+          "name": "search"
+        }
+      ],
+      "path": "backend/tests/test_google_ads_workspace.py",
+      "sha256": "7e3efd45599dda42a624eb7cffe1e9d83268c2054cc3a39f6cf1f37b584cff60"
+    }
+  ],
+  "first_read_qualification": "Initial declared test_google_ads_snapshot.py does not exist; safe local Git read exited128. Original command receipt retained as SOURCE-FIRST-READ-COMMANDS.json. Corrected declared test path from actual Git tree to test_google_ads_workspace.py; this is not a product/test/CI failure and no application code was executed.",
+  "network_calls": false,
+  "recorded_utc": "2026-12-28T06:21:42.952075+00:00",
+  "source_imports_or_execution": false
+}

@@ -1,0 +1,16 @@
+{
+  "B095": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "allowed": "Read-only source and existing evidence; official provider documentation if necessary; task-only docs/evidence",
+  "implementation_approved": false,
+  "next_safe_action": "Read declared saved producers, native ledgers/account snapshots and native read APIs before designing; do not repeat the implemented R11 paths",
+  "phase": "WIP_IMMUTABLE_SOURCE_REVIEW",
+  "production_changed": false,
+  "prohibited": "No source/test/intent changes or live account/Code/main/guard/lease/advertising/financial actions",
+  "required": [
+    "Four-platform reuse and missing-proof matrix",
+    "Separate business-data gap from missing API contract and code defect",
+    "Smallest next implementation scope and acceptance contract for root review"
+  ],
+  "task": "ACCOUNT_WIDE_COMMITMENTS_CONTRACT_20261228"
+}

@@ -1,0 +1,22 @@
+{
+  "R11": "Seven existing provider observation/test/workflow paths are already byte-exact in D465/B095; no repetition planned",
+  "not_in_scope": [
+    "Live provider/account calls",
+    "Source/test/config edits",
+    "Authority activation or native hard-cap proof",
+    "Code/main/guard/lease/merge/publish actions"
+  ],
+  "observed": "Existing combined collector already reads saved spend and individual settings in a bounded snapshot and explicitly returns evidence=None",
+  "outputs": "Platform matrix plus data/contract/defect classifications and a root-reviewed producer/read-only contract",
+  "pending": [
+    "Native source ledger/account snapshot and existing read API reuse per platform",
+    "Budget ownership/hierarchy and complete scope proof",
+    "Account-local/day/schedule/currency semantics",
+    "Monetary reporting-lag upper-bound admissibility",
+    "Separate business-data/API-contract/code defects",
+    "Smallest bounded implementation proposal and acceptance matrix for root"
+  ],
+  "phase": "WIP_NOT_APPROVED_FOR_IMPLEMENTATION",
+  "production_changed": false,
+  "source": "D465/B095 immutable source"
+}
