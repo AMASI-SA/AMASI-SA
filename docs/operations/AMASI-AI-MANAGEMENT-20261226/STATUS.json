@@ -2122,7 +2122,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T01:01:35.496353+00:00",
+  "last_updated_utc": "2026-12-28T01:10:33.148546+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3022,8 +3022,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "2d621d1c05c6731aa6ba5120a41f98fa2250f2e8",
-  "checkpoint_recorded_utc": "2026-12-28T01:01:35.496353+00:00",
+  "checkpoint_parent_sha": "5326704698b3b7c1a890f1da876ab2124d641cf5",
+  "checkpoint_recorded_utc": "2026-12-28T01:10:33.148546+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -3368,6 +3368,10 @@
     "live_production_runtime_and_lease": "Not inspected during this Git-only phase; inventory owner retains its operation. Never clear or rerun their deployment/verify.",
     "root_merge_publish_or_business_actions": false,
     "new_publication_approval_requested": false,
-    "next_safe": "Finish direct8b source composition and independent review concurrently, persist/push new source Draft and collect fresh original CI. Before any future native rehearsal, original shared/app guard must be inactive. Do not request/publish stale#2605."
-  }
+    "next_safe": "Finish direct8b source composition and independent review concurrently, persist/push new source Draft and collect fresh original CI. Before any future native rehearsal, original shared/app guard must be inactive. Do not request/publish stale#2605.",
+    "author_reported_staged_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+    "author_reported_scope_profile": "96passed0FES, original local run; core public/native+purchase regression running on disposable MongoD27509",
+    "author_reported_preservation": "20source paths;7673outside exact8b;19exactA091; independent staged-tree review no finding. Immutable source commit pending."
+  },
+  "R4_existing_implementation_readiness_document": "R4-REUSE-READINESS.json"
 }

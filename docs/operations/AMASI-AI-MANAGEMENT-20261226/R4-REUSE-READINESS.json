@@ -1,0 +1,65 @@
+{
+  "scope": "R4_EXISTING_IMPLEMENTATION_INSPECTION_NO_LIVE_ACTIVATION",
+  "recorded_utc": "2026-12-28T01:10:33.148546+00:00",
+  "source_input_A091_B5887_historical": "5887a5530eb903d02944d77cc3e0d888ec046b90",
+  "source_blob_bindings": {
+    "backend/mezan_ai_team_runtime.py": "4477e29ac47b87b18cdb41deb84f93fc4e2fc649",
+    "backend/mezan_ai_team_plans.py": "c83a173241e286ae57520f1370d46b7cd929d12f",
+    "backend/mezan_mcp/ai_team.py": "dfc5b00a8902bf3e30457010a7af395746b06949"
+  },
+  "A3_binding": "Pending immutable source; R11 preserves the existing source deltas, no new team runtime built from scratch.",
+  "existing_reusable_components": [
+    "durable tenant-scoped task queue, checkpoint, expiring claims, deduplication and bounded retries",
+    "append-only memory with separate owner instructions, native observations and suggestions",
+    "owner emergency stop and exact-revision transactional schedule activation",
+    "seven Riyadh read-only review/digest templates",
+    "existing application worker startup hook; no new queue/index/service or heartbeat is proposed"
+  ],
+  "worker_default_flag": {
+    "name": "MEZAN_AI_TEAM_WORKER_ENABLED",
+    "default_enabled": false,
+    "changed_by_root": false
+  },
+  "deterministic_task_kinds": [
+    "team_digest",
+    "saved_budget_review",
+    "saved_finance_review",
+    "saved_inventory_review",
+    "saved_campaign_review"
+  ],
+  "existing_review_schedule": [
+    "budget15m",
+    "performance_hourly",
+    "campaigns2h",
+    "yesterday07",
+    "inventory12",
+    "finance13",
+    "digest23"
+  ],
+  "native_owner_path": "Existing owner-authenticated plan router with expected_plan_revision and exact selections; configured reader identity must match active owner and verified release. MCP has no activation path. Do not fake a principal or bypass this route.",
+  "actual_discovered_ChatGPT_tools": [
+    "mezan_ai_memory_get",
+    "mezan_ai_memory_search",
+    "mezan_ai_team_activity"
+  ],
+  "tool_discovery_is_not_runtime_acceptance": true,
+  "last_historical_live_observation": {
+    "source_A": "47bb7fb4bf6036ada43e34bee0e4767648cfff4f",
+    "memory_records": 0,
+    "tasks": 0,
+    "worker_enabled": false,
+    "current_state_after_inventory_release": "NOT_REPROBED"
+  },
+  "postrelease_acceptance": [
+    "Complete separately authorized exact release, newer explicit deployment success, original verify3 and inactive guard first.",
+    "Read fresh actual owner-bound team/memory state and native plan/configuration readiness; preserve genuine missing configuration as a blocker.",
+    "Use the existing native owner activation flow for an exact reviewable selection, subject to the actual authorization/configuration; never enable advertising or paid-model authority from this source inspection.",
+    "Certify continuity using real durable queued/claimed/completed task and memory observations across scheduled slots, without adding a heartbeat or forcing a Production restart.",
+    "Keep actual finance, IDs and payloads private; saved suggestions never confer execution authority."
+  ],
+  "activation_paid_model_provider_financial_or_ad_actions": false,
+  "backend_task_continuity_is_not_automatic_ChatGPT_chat_turns": true,
+  "original_code_observation": "Native loop sleeps30s, checks owner availability and catches recoverable work errors; saved inventory review only reads the existing observation, never refreshes physical stock.",
+  "production_changed_by_root": false,
+  "next": "Reuse this engine and verify native configuration/owner plan after the financial source release. No speculative new engine or default flag change is justified by this inspection."
+}
