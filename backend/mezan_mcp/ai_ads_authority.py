@@ -695,6 +695,7 @@ async def enforce_native_dispatch(db, owner, *, platform, proposal_id, operation
         automated = native_binding is not None or origin is not None
     if automated is not True and not matching:
         return {"required": False}
+    current = _now(now)
     _require_active(row, current)
     if len(matching) != 1:
         _fail("ai_ads_server_execution_binding_required")
@@ -712,19 +713,36 @@ async def enforce_native_dispatch(db, owner, *, platform, proposal_id, operation
         if claim.get("state") != "reserved":
             _fail("ai_ads_dispatch_already_claimed")
         return {"required": True, "dispatch_claimed": False, "reservation_id": claim["reservation_id"]}
-    return {"required": True, **await require_native_write(db, owner, claim["reservation_id"], permit, now=current)}
+    return {"required": True, **await require_native_write(db, owner, claim["reservation_id"], permit, now=now)}
+
+
+def _recheck_native_dispatch_clock(row, owner, permit, day, bucket, now):
+    """Recheck time bounds after I/O without changing the reservation state."""
+    current = _now(now)
+    _validate_permit(permit, owner, current)
+    _require_active(row, current)
+    _grant_for(row, permit, current)
+    if day != current.astimezone(RIYADH).date().isoformat():
+        _fail("ai_ads_reservation_day_changed")
+    if permit.action not in DEFENSIVE_ACTIONS:
+        stamp = _instant(bucket.get("source_as_of"))
+        if stamp is None or not timedelta(0) <= current - stamp < timedelta(seconds=90):
+            _fail("ai_ads_budget_coverage_incomplete")
+    return current
 
 
 async def require_native_write(db, owner, reservation_id, permit, *, now=None):
     """One-shot final claim; native permission/proposal/floor checks still apply.
 
     A stop/revoke committed before this CAS wins. A claim acknowledged first may
-    finish; no software can retract an already-dispatched provider request.
+    finish while its time bounds remain valid. A late clock boundary refuses
+    dispatch but retains the claim; no uncertain reservation is refunded.
     """
     current = _now(now)
     _, identity = _validate_permit(permit, owner, current)
     for _ in range(16):
         previous = await _load(db, owner)
+        current = _now(now)
         _require_active(previous, current)
         _grant_for(previous, permit, current)
         day, bucket, claim = _find_claim(previous, reservation_id)
@@ -732,17 +750,15 @@ async def require_native_write(db, owner, reservation_id, permit, *, now=None):
             _fail("ai_ads_reservation_required")
         if claim["identity_digest"] != identity:
             _fail("ai_ads_operation_binding_changed")
-        if day != current.astimezone(RIYADH).date().isoformat():
-            _fail("ai_ads_reservation_day_changed")
         if claim["policy_revision"] != previous["revision"]:
             _fail("ai_ads_policy_revision_changed")
         if claim["state"] != "reserved":
             _fail("ai_ads_dispatch_already_claimed")
+        current = _recheck_native_dispatch_clock(previous, owner, permit, day, bucket, now)
         if permit.action not in DEFENSIVE_ACTIONS:
-            if {tuple(account) for account in bucket.get("source_accounts", [])} != await _current_accounts(db, owner):
-                _fail("ai_ads_budget_coverage_incomplete")
-            stamp = _instant(bucket.get("source_as_of"))
-            if stamp is None or not timedelta(0) <= current - stamp < timedelta(seconds=90):
+            accounts = await _current_accounts(db, owner)
+            current = _recheck_native_dispatch_clock(previous, owner, permit, day, bucket, now)
+            if {tuple(account) for account in bucket.get("source_accounts", [])} != accounts:
                 _fail("ai_ads_budget_coverage_incomplete")
             exposure = sum(bucket.get(key, 0) for key in (
                 "actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas"))
@@ -752,6 +768,7 @@ async def require_native_write(db, owner, reservation_id, permit, *, now=None):
         row = deepcopy(previous)
         row["days"][day]["claims"][reservation_id].update(state="dispatch_claimed", dispatch_claimed_at=current.isoformat())
         if await _cas(db, owner, previous, row):
+            _recheck_native_dispatch_clock(previous, owner, permit, day, bucket, now)
             return {"native_dispatch_claimed": True, "reservation_id": reservation_id,
                     "operation_digest": permit.operation_digest, "preserve_native_submission_floor": True}
     _fail("ai_ads_control_busy", 503)
