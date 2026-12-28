@@ -1,0 +1,279 @@
+{
+  "scope": "INDEPENDENT_ORIGINAL_CURRENT_A23_SOURCECI_DATA_ONLY_AUDIT",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "raw_bytes": 23617716,
+  "raw_sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+  "raw_manifest_rows": 1099,
+  "raw_members": 1100,
+  "all_rows_hashes_CRC_verified": true,
+  "workflow_counts": {
+    "success": 18
+  },
+  "workflow_attempts": [
+    1
+  ],
+  "jobs": {
+    "success": 35,
+    "skipped": 6
+  },
+  "checks": {
+    "success": 36,
+    "skipped": 6
+  },
+  "required_contexts": [
+    {
+      "context": "Backend preflight",
+      "app_id": 15368
+    },
+    {
+      "context": "Backend security contracts",
+      "app_id": 15368
+    },
+    {
+      "context": "Frontend build",
+      "app_id": 15368
+    },
+    {
+      "context": "Frontend dependency and CSP checks",
+      "app_id": 15368
+    }
+  ],
+  "actual_checkouts": {
+    "literal": 17,
+    "merge_equivalent": 18
+  },
+  "skipped_no_execution_logs": 6,
+  "original_joblogs_equal_runZIPs": 35,
+  "original_archive_counts": {
+    "run": 18,
+    "artifact": 17
+  },
+  "XML": [
+    {
+      "run": 52325626634,
+      "artifact": 18063252618,
+      "path": "eligibility-backend.xml",
+      "sha256": "cd626ba0528b2aadb473d6b92b68e8e17eb6ce0134a8f1133df08021f64fcae4",
+      "case_nodes": 7794,
+      "header_tests": 7891,
+      "difference": 97
+    },
+    {
+      "run": 52325626660,
+      "artifact": 18062643374,
+      "path": "amasi-ai-contracts.xml",
+      "sha256": "3c615af20c6181032af9bb13829d996d92cece8036609f501fc43342e56df7c8",
+      "case_nodes": 1449,
+      "header_tests": 1449,
+      "difference": 0
+    },
+    {
+      "run": 52325626660,
+      "artifact": 18062643374,
+      "path": "amasi-fee-contracts.xml",
+      "sha256": "379117b752e3b9c7d52f658f890a207d750fdc42332708524b79448510de59a0",
+      "case_nodes": 33,
+      "header_tests": 33,
+      "difference": 0
+    },
+    {
+      "run": 52325626660,
+      "artifact": 18062643374,
+      "path": "amasi-owner-navigation.xml",
+      "sha256": "948a24b542af9d56e524a5473cf355c6abdbfbd6327944a7f83e335b707714de",
+      "case_nodes": 20,
+      "header_tests": 20,
+      "difference": 0
+    },
+    {
+      "run": 52325626660,
+      "artifact": 18062643374,
+      "path": "amasi-native-inventory.xml",
+      "sha256": "a93093c813684cad3f69ebe2d1abe63a392b3d2d624793d2c823cff997768895",
+      "case_nodes": 93,
+      "header_tests": 93,
+      "difference": 0
+    },
+    {
+      "run": 52325626689,
+      "artifact": 18063301237,
+      "path": "g47-backend.xml",
+      "sha256": "8b1ab2d805d1edd78a854375205bb7b02dc608b2391bb0a632116df0e9d87861",
+      "case_nodes": 359,
+      "header_tests": 486,
+      "difference": 127
+    },
+    {
+      "run": 52325626689,
+      "artifact": 18062119892,
+      "path": "g47-order-cost.xml",
+      "sha256": "df76610bec177ab844beaca0ac81fffb4468f4750f2d22039ff2c2c248d3d0b7",
+      "case_nodes": 436,
+      "header_tests": 436,
+      "difference": 0
+    },
+    {
+      "run": 52325626689,
+      "artifact": 18061793598,
+      "path": "native-inventory.xml",
+      "sha256": "4e5c4e70bc4ad7fc07f70191ec1c42de16d90c2ab1e403eef31b49eb52d844f9",
+      "case_nodes": 68,
+      "header_tests": 68,
+      "difference": 0
+    },
+    {
+      "run": 52325626689,
+      "artifact": 18061478994,
+      "path": "supplier-bundle.xml",
+      "sha256": "6a3f038c252a272625d4612ae4f11696afbaad8cb8259a0adcbaef77de8bc654",
+      "case_nodes": 120,
+      "header_tests": 120,
+      "difference": 0
+    },
+    {
+      "run": 52325626689,
+      "artifact": 18061079277,
+      "path": "salla-products-projection.xml",
+      "sha256": "b92dcf6dece41c69709f0c69df6fea0a7c229178a84ed3c313037981dc6a9f4e",
+      "case_nodes": 291,
+      "header_tests": 389,
+      "difference": 98
+    },
+    {
+      "run": 52325626756,
+      "artifact": 18061233923,
+      "path": "salla-tests.xml",
+      "sha256": "771e9b2a11b3077e4ba9c10ea7213aaca09925dbb4f82723a8bec5c5946665e9",
+      "case_nodes": 113,
+      "header_tests": 123,
+      "difference": 10
+    },
+    {
+      "run": 52325626756,
+      "artifact": 18061233923,
+      "path": "tests.xml",
+      "sha256": "e6a21550e01fb3060fde0735191fd60d7b757c0a6c8a746bea4d1b9aebc5a319",
+      "case_nodes": 354,
+      "header_tests": 354,
+      "difference": 0
+    },
+    {
+      "run": 52325626796,
+      "artifact": 18064032026,
+      "path": "operational-backend.xml",
+      "sha256": "a37dfc44abd4569005e7261ba2099db1def99a33883ef67d3ab75023c9fa2b1a",
+      "case_nodes": 9705,
+      "header_tests": 9878,
+      "difference": 173
+    },
+    {
+      "run": 52325626796,
+      "artifact": 18064032026,
+      "path": "operational-demand-read.xml",
+      "sha256": "2ac01a178d7d58a549a6e9a163db3962b6b354187ed4cdaa7208a42b20628abb",
+      "case_nodes": 115,
+      "header_tests": 115,
+      "difference": 0
+    },
+    {
+      "run": 52325626796,
+      "artifact": 18063185845,
+      "path": "operational-worker.xml",
+      "sha256": "a9330e183e334bbbe39970153569f62bf0a57016e526020076ec049ba2e1c1ec",
+      "case_nodes": 4,
+      "header_tests": 4,
+      "difference": 0
+    }
+  ],
+  "XML_node_observations": 20954,
+  "XML_F_E_S": [
+    0,
+    0,
+    0
+  ],
+  "XML_header_sum": 21459,
+  "XML_header_surplus": 505,
+  "not_unique_tests": true,
+  "fresh_source_AST_to_XML": [
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "baseline_blob": "ae5cceeedb6ae5b8592fb8e17cdf5104e879cf5f",
+      "source_blob": "850af85e3c744386f37eb8fe89810fd121c417bd",
+      "new_defs": 1,
+      "new_XML_case_observations": 2,
+      "module_XML_observations": 62
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "baseline_blob": "39558d9631f076566fdbcd52123029cc611873b7",
+      "source_blob": "affae42c89cefc9202a4991627554381b90506d9",
+      "new_defs": 7,
+      "new_XML_case_observations": 21,
+      "module_XML_observations": 24
+    },
+    {
+      "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "baseline_blob": "55db38ee126d7223d087347730d2a008ec59c73d",
+      "source_blob": "ddc7439faaa342934de82ca0aad12cdfc35917ae",
+      "new_defs": 15,
+      "new_XML_case_observations": 0,
+      "module_XML_observations": 0
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "baseline_blob": "40fcbe79e357c370a774269706a518d43a044bd2",
+      "source_blob": "c852623f242623577f7eb61f37738f5baf405759",
+      "new_defs": 5,
+      "new_XML_case_observations": 17,
+      "module_XML_observations": 58
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "baseline_blob": "59e3c2c67d39a8ac23ea1c127d6528e8df2c7739",
+      "source_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "new_defs": 8,
+      "new_XML_case_observations": 58,
+      "module_XML_observations": 84
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "baseline_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+      "source_blob": "7e95157ba843f6c298d3eaf77fc7f69c3c2d9790",
+      "new_defs": 10,
+      "new_XML_case_observations": 34,
+      "module_XML_observations": 79
+    },
+    {
+      "path": "backend/tests/test_operational_order_charge_export.py",
+      "baseline_blob": "9d69d2f4a181af0771acd37f142de61cc244ad18",
+      "source_blob": "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef",
+      "new_defs": 0,
+      "new_XML_case_observations": 0,
+      "module_XML_observations": 71
+    },
+    {
+      "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+      "baseline_blob": "15ec719fb93e45ea253c7850b24cc450adc5cb54",
+      "source_blob": "be710f6d726ba1b795a89db92573c775f00a2e18",
+      "new_defs": 17,
+      "new_XML_case_observations": 0,
+      "module_XML_observations": 0
+    }
+  ],
+  "fresh_A4_subset": 75,
+  "fresh_R4_subset": 57,
+  "warnings": {
+    "warning": 37
+  },
+  "CodeQL_same_check_transition": {
+    "id": 161832795568,
+    "early": "neutral",
+    "terminal": "success",
+    "annotations": 0
+  },
+  "quiet_context_count": 54,
+  "acquisition_errors": [],
+  "no_subject_import_test_build_CI_or_successful_payload_download": true
+}

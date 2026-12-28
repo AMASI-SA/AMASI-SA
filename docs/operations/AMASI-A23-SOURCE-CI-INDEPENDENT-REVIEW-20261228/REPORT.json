@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:06:36.328280+00:00",
+  "verdict": "QUALIFIED_PASS_ORIGINAL_CURRENT_A23_SOURCECI_LOCAL_CUSTODY_AND_COVERAGE",
+  "material_findings": [],
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "Draft_PR": 2623,
+  "reviewer_role": "Reviewer authored prior R4 component. This is independent original-CI data/custody/source-binding/coverage review, not new semantic self-approval of R4 or transfer of local/component/history results.",
+  "current_original_counts": {
+    "workflows_success": 18,
+    "workflow_attempts": [
+      1
+    ],
+    "jobs_success": 35,
+    "jobs_conditional_skip": 6,
+    "checks_success": 36,
+    "checks_conditional_skip": 6,
+    "required_contexts_success": 4,
+    "warning_annotations": 37,
+    "actual_checkouts_literal_source": 17,
+    "actual_PR_merge_tree_equivalent": 18,
+    "merge_sha": "92577b42ae1a57233daafa5a08afcd0b2d74b8e2",
+    "merge_parents": [
+      "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+    ],
+    "all_successful_jobs_direct_log_equals_original_run_ZIP": 35,
+    "original_artifact_ZIPs": 17,
+    "original_whole_run_ZIPs": 18
+  },
+  "source_and_receipt_proof": [
+    "Parsed original terminal snapshot154833552676Z PR/runs/jobs/checks/required API bytes from sealed archive; all18 current source head/event/attempt1/terminal success, no rerun adopted.",
+    "Verified each of35 executed job actual git-log command/value lines against raw original direct log and exact original run-ZIP member;17literalA23 and18actualPRmerge. Merge original Git API tree equals independently reconstructed sourceee791; six skipped jobs have no execution-log proof.",
+    "Required four context names/app15368 and matching successful current-head check IDs independently verified;42check aggregate includes separate CodeQLcheck.",
+    "SameCodeQLcheck161832795568 retained firstNEUTRAL/configuration missing thenSUCCESS; specific0annotations is separate from37globalwarnings.",
+    "All17artifact APIs bind provider size/SHA256/head/run; all nested original artifact/run ZIP members map exact bytes/CRC/hashes. All15XML are read from their original artifact and match mapped retained bytes."
+  ],
+  "XML": {
+    "files": 15,
+    "testcase_node_observations": 20954,
+    "F_E_SKIP": [
+      0,
+      0,
+      0
+    ],
+    "suite_header_tests_sum": 21459,
+    "header_surplus": 505,
+    "qualification": "Nodes are repeated suite observations, not unique tests. Header surplus is separately retained per XML, not added as invented executed cases or assumed uniformly to be subtests. Zero skips applies only to these15XML, not all CI contexts.",
+    "details_sha256": "a4e5bd3bb42190e84f148476b7771828d9fb9cd166c2c8b2021e0371e992eeae"
+  },
+  "fresh_source_coverage": {
+    "AST_base": "ECec1c0e62de825a292f2e156717ec5b3f61449630",
+    "AST_source": "A23a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "all8_source_and_base_testmodule_Git_bodies_hashed_and_AST_parsed_no_import": true,
+    "new_A4_case_observations": 75,
+    "new_R4_case_observations": 57,
+    "cases_by_module": [
+      {
+        "path": "backend/tests/test_mezan_ai_team_runtime.py",
+        "baseline_blob": "ae5cceeedb6ae5b8592fb8e17cdf5104e879cf5f",
+        "source_blob": "850af85e3c744386f37eb8fe89810fd121c417bd",
+        "new_defs": 1,
+        "new_XML_case_observations": 2,
+        "module_XML_observations": 62
+      },
+      {
+        "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+        "baseline_blob": "39558d9631f076566fdbcd52123029cc611873b7",
+        "source_blob": "affae42c89cefc9202a4991627554381b90506d9",
+        "new_defs": 7,
+        "new_XML_case_observations": 21,
+        "module_XML_observations": 24
+      },
+      {
+        "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+        "baseline_blob": "55db38ee126d7223d087347730d2a008ec59c73d",
+        "source_blob": "ddc7439faaa342934de82ca0aad12cdfc35917ae",
+        "new_defs": 15,
+        "new_XML_case_observations": 0,
+        "module_XML_observations": 0
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "baseline_blob": "40fcbe79e357c370a774269706a518d43a044bd2",
+        "source_blob": "c852623f242623577f7eb61f37738f5baf405759",
+        "new_defs": 5,
+        "new_XML_case_observations": 17,
+        "module_XML_observations": 58
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "baseline_blob": "59e3c2c67d39a8ac23ea1c127d6528e8df2c7739",
+        "source_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+        "new_defs": 8,
+        "new_XML_case_observations": 58,
+        "module_XML_observations": 84
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+        "baseline_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+        "source_blob": "7e95157ba843f6c298d3eaf77fc7f69c3c2d9790",
+        "new_defs": 10,
+        "new_XML_case_observations": 34,
+        "module_XML_observations": 79
+      },
+      {
+        "path": "backend/tests/test_operational_order_charge_export.py",
+        "baseline_blob": "9d69d2f4a181af0771acd37f142de61cc244ad18",
+        "source_blob": "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef",
+        "new_defs": 0,
+        "new_XML_case_observations": 0,
+        "module_XML_observations": 71
+      },
+      {
+        "path": "backend/tests/test_snapchat_native_data_sync_v2.py",
+        "baseline_blob": "15ec719fb93e45ea253c7850b24cc450adc5cb54",
+        "source_blob": "be710f6d726ba1b795a89db92573c775f00a2e18",
+        "new_defs": 17,
+        "new_XML_case_observations": 0,
+        "module_XML_observations": 0
+      }
+    ],
+    "Meta_current_module_XML": {
+      "module": "test_meta_management_readiness",
+      "case_observations": 106,
+      "F_E_SKIP": [
+        0,
+        0,
+        0
+      ],
+      "separate_security_offline104skip_not_relabelled": true
+    },
+    "charge_current_whole_module_XML_observations": 71,
+    "decision_current_whole_module_XML_observations": 46,
+    "attribution": "Full current ledger_sync/order_ledger files occur in original unfiltered TikTok group job161831236772 line241; quiet946P line287.15new source functions do not have per-node XML; no invented per-node result or copy of old16/38 outcomes.",
+    "Snap": "Full current native_data_sync_v2 file occurs in Integrations group line342 and AdsAutoSync line366; quiet161P3SKIP and209P0SKIP.17new source functions lack per-node XML; historical111/42/52 observations are not counted as current passes.",
+    "preflight": "Original whole-module163 unittest result is source context, with no per-node XML, B Host/native Code or production claim."
+  },
+  "quiet_original_contexts": [
+    {
+      "run": 52325626666,
+      "job": 161831237467,
+      "line": 393,
+      "summary": "481 passed, 29 skipped, 6 warnings in 12.11s",
+      "line_sha256": "9dc4927b61e3f28092222047fd1277399e7377adb041dd46b4f6e79ee98f3bd1"
+    },
+    {
+      "run": 52325626680,
+      "job": 161831238346,
+      "line": 180,
+      "summary": "Ran 163 tests in 5.902s",
+      "line_sha256": "9a40c30007673fc81e3e8239d981b834667317d7c3b1c2ea6db836ce2aa5ca6f"
+    },
+    {
+      "run": 52325626687,
+      "job": 161831236772,
+      "line": 287,
+      "summary": "946 passed, 3 warnings in 42.14s",
+      "line_sha256": "12251fa455006f718d9e832b1119da806febe932528f6dd32edafc25875599a4"
+    },
+    {
+      "run": 52325626700,
+      "job": 161831236017,
+      "line": 366,
+      "summary": "161 passed, 3 skipped, 2 warnings in 7.21s",
+      "line_sha256": "a7d9d9203a543d0c939886b05109e6e8ebed2fe2445172ea4bd503d00b59f9a3"
+    },
+    {
+      "run": 52325626730,
+      "job": 161831236426,
+      "line": 384,
+      "summary": "209 passed in 19.35s",
+      "line_sha256": "558f797bcbdb1b9f6dadff9a997176f3331ae5b2ec7ad919d56b70078c0fd203"
+    },
+    {
+      "run": 52325626828,
+      "job": 161831236609,
+      "line": 275,
+      "summary": "38 passed in 0.90s",
+      "line_sha256": "088fc1870c659892c1617b87a3dea7a973c3b27fe09a0d666ad1c07a989c5ba7"
+    },
+    {
+      "run": 52325627327,
+      "job": 161831241579,
+      "line": 887,
+      "summary": "88 passed, 1 deselected, 6 warnings in 7.12s",
+      "line_sha256": "140e220458b0fbdd72d62d8fc264af404fb78cf3c801b96f7cb8e883dab6c65a"
+    },
+    {
+      "run": 52325627327,
+      "job": 161831241579,
+      "line": 1019,
+      "summary": "57 passed, 104 skipped in 1.52s",
+      "line_sha256": "19b0d12d71e6ae3ed612c395d00d26a317e970242fc1afe92423c78ea6c9dfe8"
+    }
+  ],
+  "skips_and_warnings": [
+    "SnapchatMCP481P29SKIP; Integrations161P3SKIP; Security57P104SKIP and separate88P1deselected retained exactly. Do not normalize these to old Google60 or claim global zero skips.",
+    "Six original conditional jobs are SourceReadiness adapter/manual publication, DirectPublication backend/frontend and SnapchatSettings backend/frontend. Workflow SUCCESS is not execution of these skipped jobs.",
+    "Source Host20/24 engine/dispatcher contract units are not exact-B clean-clone adapter/HTTP or native rehearsal proof.",
+    "37warning annotations and source log deprecations retained; no claim old/historical branch alerts are absent."
+  ],
+  "custody": {
+    "peer_REPORT_sha256": "7c394e1bd11b42389fe136e4ab86e815c13732a39652336627f2fbd46e964d46",
+    "peer_MANIFEST_sha256": "c9488abf6ea6ca53d394abd637b9ab52089b1ce358894a469513348dcdae2295",
+    "peer_RISK_sha256": "154ddf8f0e2b7dc0bf47c8d92b6a19ab4948f171eb8081679a534ff1abe8d21c",
+    "archive_bytes": 23617716,
+    "archive_sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+    "manifest_rows": 1099,
+    "members": 1100,
+    "all_local_rows_hashes_and_CRC": true,
+    "nested_original_ZIPs_all_CRC_and_record_bytes": true,
+    "current_acquisition_errors": 0,
+    "peer_raw_remote_at_review_freeze": "NOT_VERIFIED_LOCAL_SEALED_AVAILABLE_ONLY",
+    "no_new_successful_payload_download_or_Actions_GET_by_reviewer": true
+  },
+  "separation": [
+    "Current candidate/composition e4acea is separate input proof, including32locally unavailable unchanged EC source bodies; currentSourceCI outcomes do not retroactively create a full-body local input rehash.",
+    "Fixture timings, synthetic owner authorization, catalogue capture, stock/financial projections or CI status do not establish actual money/account completeness, always-on worker, production latency, remaining commitments or SAR15000 hard-cap.",
+    "FutureR1/source0b915/H08 SDK/client fixtures are outside this A23 SourceCI review; no outcome transferred in either direction.",
+    "A later Main advance requires reconciliation and fresh gates. This report is not READY attestation, B freeze, currentB/Host/native/Emergent/publication/activation/business acceptance.",
+    "A separate upcoming READY review must bind actual current SourceCI metadata/raw availability, this immutable peer checkpoint, candidate/composition/program and fresh refs; no raw-remote assertion is made here."
+  ],
+  "review_actions": {
+    "subject_import": false,
+    "tests_or_collection_or_build": false,
+    "CI_rerun_or_cancel_or_Actions_GET": false,
+    "Source_READY_B_Code_guard_lease_or_production_mutation": false,
+    "data_only_local_ZIP_JSON_XML_AST_Git_reads": true
+  },
+  "reviewer_parser_qualification_sha256": "f4ba30fb8096d7f42082856f4841eef2966dcae76db9165362f66dbad0f95671"
+}
