@@ -1,0 +1,38 @@
+[
+  {
+    "label": "RUNS",
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/actions/runs?head_sha=9849058d6adee3ccbc99c2e92decf06c365c263e&per_page=100&page=1"
+    ],
+    "exit": 0,
+    "stdout_sha256": "bfcd0f764afe64dd84ad3210addb1c4d89a5757411978c8f79eb01702de02a6d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "CHECKS",
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/commits/9849058d6adee3ccbc99c2e92decf06c365c263e/check-runs?per_page=100&page=1"
+    ],
+    "exit": 0,
+    "stdout_sha256": "48375f86696fc7c4c36aa7ae654e4ecf90f4342bc4ce28be4193ec5544237ceb",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PRODUCTION",
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/ref/heads/hotfix/prod-snap-meta-final"
+    ],
+    "exit": 0,
+    "stdout_sha256": "1b11bdc9660121b321674c0f594a862f6e91480ed433b1f0905e35d096fb8f5e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

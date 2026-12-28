@@ -1,0 +1,78 @@
+{
+  "state": "CURRENT_ORIGINAL_POSTMERGE_M_CI_STRUCTURE_AND_REMOTE_CUSTODY_COMPLETE_QUALIFIED",
+  "utc": "2026-12-28T20:06:52.919498+00:00",
+  "deployment_M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "ordered_parents": [
+    "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+  ],
+  "runtime_source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "reviewed_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "runtime_RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "owner_authorization": "Exact #2625 A23/B normal merge/publication/verification approved; actual release operator remains Root only. This evidence closure neither expands nor repeats authorization.",
+  "original_M_only": {
+    "workflows": {
+      "success": 3
+    },
+    "jobs": {
+      "success": 11
+    },
+    "checks": {
+      "success": 11
+    },
+    "required4_success": true,
+    "actual_checkout_counts": {
+      "LITERAL_M_EXACT_TREE": 10,
+      "NO_REPOSITORY_CHECKOUT_STEP_NOT_SOURCE_EXECUTION_PROOF": 1
+    },
+    "original_artifactZIP": 4,
+    "original_runZIP": 3,
+    "original_direct_logs_matches": 11,
+    "XML_files": 0,
+    "XML_interpretation": "No XML produced; do not copy B20954observations or report zero tests as pass.",
+    "annotation_levels": {
+      "notice": 1,
+      "warning": 12
+    },
+    "quiet_limits": "Actual M logs retain6021Frontendtests/517suites;Security88P1deselected,26unittest,83P,216P29subtests,57P104SKIP;preflight163wholemodule. Not per-node A4/R4 current XML."
+  },
+  "current_M_Hosts": "Both NEW M literal-checkout Host20.20.2/24.19.0 independently derive402TAR396regular and1900frontend1765backend complete package vectors/digests; only identical current-tree code blobs reused, not prior B generated/results.",
+  "structure_REPORT_SHA256": "40918555c46b3aaeabc5316cf28398dfc8493cb9a4363ebc452b30545c198e31",
+  "Host_REPORT_SHA256": "0c097db18c38dae89915e585d5bce5890fc97a44c81a2ddbbea0a3cd7f2766f2",
+  "original_current_M_REPORT_SHA256": "f75523286deff8301b688bc1ff50642cd09e3660f4a90fb46aa52c0896d991f7",
+  "original_current_M_MANIFEST_SHA256": "753df774c359c3f3ae710bb249dbd94aa7fb6700848f4207eda90e60160efd9b",
+  "full_raw_archive_bytes": 23988625,
+  "full_raw_archive_SHA256": "1a0495c9877b664c0dd3c8962d6823c1c835c37a0c401e95b1f4497a4950c143",
+  "full_raw_public_mirror_commit": "0cff20f88f6a9174b71041bd0a37d6abae663f04",
+  "full_raw_public_mirror_tree": "bdfc2fd4ae385858e8c52defbe1af8a61d9db32a",
+  "full_raw_parts": 46,
+  "raw_readback_SHA256": "e0146cb627c8e00aada2dd0264539c33ba4533f63651dcf5a57b89db2aa90a6c",
+  "all368CRC_367hashes_7nestedoriginalCRC_exact": true,
+  "full_M_raw_remote_verified": true,
+  "metadata_commit": "f0e038eae69607c9fb504a8fbfcf868fc968b23d",
+  "metadata_readback_SHA256": "bc3cc3c5691de980b4c9a2ec7f6f0f98667aa8407c5b7f01554736dc2a18ad8d",
+  "later_metadata_observation": {
+    "utc": "2026-12-28T20:03:34.762172+00:00",
+    "production_M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "workflow_count": 3,
+    "checks_count": 11,
+    "all_current_checks_success": true,
+    "new_workflow_ids": [],
+    "REPORT_SHA256": "9efbc016c6f9711e5723005b6971cb2af3cd92c55007fb191e5e25f56470d5c3",
+    "original_frozen_packet_unchanged": true
+  },
+  "manual_marker": "Original queued job completed SUCCESS automatically. SourceYAML717-750 only emits summary/heredoc and notice; no environment approval, deploy, extra runtime HTTP requirement or trigger by collector.",
+  "qualification": [
+    "Current-M push CI only, not imported Source/B/Host/native execution acceptance.",
+    "NativeRoot HTTP remains NOT_RUN. Current M Host original inline HTTP assertions are separate and raw HTTP bodies/counts not retained.",
+    "Original M acquisition no refusal; local CP1256 YAML display correction preserved, not CI/product failure.",
+    "Original Root native inputC741 remains Root D custody; prior helper authorship/nonhelper peer qualification unchanged.",
+    "Source/runtime costs/commitments/lag/always-on/SAR15000 delivery completeness not established by these CI results.",
+    "Original v5 App/status/FF/mainadapter/prepare/prepublish/singlepublication/explicitsuccess/threeprobes remain only Root steps."
+  ],
+  "source_PR_workflow_Code_App_lease_business_or_R1_actions_by_collector": false,
+  "production_deployment_success_claimed_by_collector": false,
+  "next": "Root continues the authorized original production protocol; this collector performs no runtime or publication step."
+}

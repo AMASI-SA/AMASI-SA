@@ -1,0 +1,10 @@
+{
+  "state": "CURRENT_M_CI_AND_FULL_REMOTE_CUSTODY_COMPLETE_QUALIFIED",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "raw_remote_verified": true,
+  "runtimeA23_and_deploymentM_distinct": true,
+  "last_observed_prod": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "no_source_or_App_change_by_collector": true,
+  "production_acceptance": "Root original live protocol only; not established by this CI/docs task."
+}

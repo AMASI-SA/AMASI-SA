@@ -1,0 +1,102 @@
+{
+  "utc": "2026-12-28T20:03:34.762172+00:00",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "current_production": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "workflow_count": 3,
+  "workflows": [
+    {
+      "id": 52370128074,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 52370128105,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 52370128327,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    }
+  ],
+  "checks_count": 11,
+  "checks": [
+    {
+      "id": 161986422199,
+      "name": "Emergent manual redeploy required",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161984525920,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161984525912,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983851393,
+      "name": "CodeQL (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983850867,
+      "name": "CodeQL (python)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983850600,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983850568,
+      "name": "Frontend build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983850522,
+      "name": "Backend preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983850311,
+      "name": "Backend security contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983850022,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161983849725,
+      "name": "Frontend dependency and CSP checks",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "new_workflow_ids_after_frozen_packet": [],
+  "all_current_checks_success": true,
+  "no_original_frozen_receipt_or_LATEST_modified": true,
+  "scope": "Later mutable GitHub metadata observation only, no binary/artifact re-download or original CI rerun."
+}
