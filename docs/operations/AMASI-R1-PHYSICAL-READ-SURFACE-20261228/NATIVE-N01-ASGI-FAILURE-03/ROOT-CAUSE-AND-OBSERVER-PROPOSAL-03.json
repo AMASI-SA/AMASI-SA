@@ -1,0 +1,13 @@
+{
+  "state": "PASSIVE_OBSERVER_PROPOSAL_ONLY_NO_EDIT_OR_NEW_RUN",
+  "confirmed_outcome": "N01 reached the actual local ASGI call and returned generic isError; the wrapper assertion failed. Gateway catches the upstream exception, so this original does not establish its cause or a source bug.",
+  "last_observed_stage": "Binding/users/snapshot metadata finds succeeded. Catalog find API attempted without a matching native find wire event.",
+  "minimal_proposal": [
+    "If Root authorizes, add observer-only source-frame exception event capture around the same ASGI call into bounded private D receipts; never frame.locals or raw business objects.",
+    "Pin previous tracer and restore in finally; no gateway/invoke/query/runtime-function replacement and no second call after failure.",
+    "Preserve exception propagation/return values/deadlines; observer save/trace failure must leave the test failed and state truncation/coverage limits.",
+    "Keep source0b915, fixture02, outer03, START05/STOP05 and three-case scope exact; fresh plan identity plus reviewed delta/pins and new Root decision before a new attempt."
+  ],
+  "source_or_harness_edits_after_actual_failure": 0,
+  "native_retry_after_failure": false
+}
