@@ -1,0 +1,65 @@
+{
+  "correct_original_AMASI_Python": "3.12.16",
+  "created_utc": "2026-12-28T02:58:31.596718+00:00",
+  "incorrect_initial_AMASI_Python": "3.11",
+  "initial_records_preserved": [
+    "TARGETED-01/REPORT.json qualified_environment",
+    "proof/COVERAGE-AUDIT.json native_runtime_proof",
+    "audit.py initial descriptive native_runtime_proof string",
+    "ledger2563 comment8137314785 and parent milestone text"
+  ],
+  "kind": "collector attribution correction; no source/CI/runtime change or rerun",
+  "original_execution_records": [
+    {
+      "job_id": 161457872608,
+      "line": 137,
+      "log": "proof/logs/52212011257/161457872608.log",
+      "python": "3.11.18",
+      "run_id": 52212011257,
+      "sha256": "6dd430228cdf7424f153faa47222822ed748d13683c3a95562e6c7a53d6250e7",
+      "text": "2026-12-28T02:47:18.8222999Z Successfully set up CPython (3.11.18)"
+    },
+    {
+      "job_id": 161457872915,
+      "line": 135,
+      "log": "proof/logs/52212011257/161457872915.log",
+      "python": "3.12.16",
+      "run_id": 52212011257,
+      "sha256": "fa0897cad0204d726d3eb9cfa8cc74ae1878b45c35e63222922647418a8c802e",
+      "text": "2026-12-28T02:47:36.2319180Z Successfully set up CPython (3.12.16)"
+    },
+    {
+      "job_id": 161457873202,
+      "line": 212,
+      "log": "proof/logs/52212011257/161457873202.log",
+      "python": "3.12.16",
+      "run_id": 52212011257,
+      "sha256": "6faed289b263fb7ef1807c80f87433c9395dda17f1d837603562a3ecf3ee3cce",
+      "text": "2026-12-28T02:48:07.0418768Z Successfully set up CPython (3.12.16)"
+    },
+    {
+      "job_id": 161457871510,
+      "line": 151,
+      "log": "proof/logs/52212011310/161457871510.log",
+      "python": "3.12.16",
+      "run_id": 52212011310,
+      "sha256": "f1665ce2cfbd2ef1e5c73a507a3bd1eab3d3b252f37ea7040d28403f62f86151",
+      "text": "2026-12-28T02:47:17.6752301Z Successfully set up CPython (3.12.16)"
+    }
+  ],
+  "reason": "Initial collector description assumed an older recipe before inspecting current original setup line; current source and actual log both prove3.12.16.",
+  "required_reading": "Apply this correction to Python-version prose in TARGETED-01; all original bytes, test identities, counts, hashes and results remain unchanged.",
+  "results_checkout_counts_and_no_rerun_unchanged": true,
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_recipe": {
+    "lines": [
+      {
+        "line": 64,
+        "text": "          python-version: '3.12'"
+      }
+    ],
+    "path": ".github/workflows/amasi-ai-management.yml",
+    "sha256": "38fc8e1ebc605b8b30424360fb92416b5128777ead964281d237906f8b47be78"
+  },
+  "targeted_packet_91b5_remains_frozen": true
+}
