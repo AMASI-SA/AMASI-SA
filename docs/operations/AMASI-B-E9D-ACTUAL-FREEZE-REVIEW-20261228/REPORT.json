@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_ACTUAL_B_FREEZE_RECEIPTS_AND_LINEAGE_PASS",
+  "findings": [],
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+  "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "PR_context": "Root reported Draft2616; no PR/BCI/Actions state queried in this review.",
+  "actual_root_operation": {
+    "reviewed_program_sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd",
+    "program_bytes": 6008,
+    "Root_execution_exit": 0,
+    "Root_execution_stderr_bytes": 0,
+    "Root_stdout_JSON_equals_written_record": true,
+    "all23Git_calls_match_reviewed_AST_order": true,
+    "all23Git_exit_codes": 0,
+    "all46stream_sizes_and_SHA256_verified": true,
+    "original_program_b92_not_executed": "Retained Root READY attestation; this actual23-call sequence matches correctedbcfd rather than old21-call structure.",
+    "actual_fresh_Main_fetch_FETCH_HEAD_lsremote_receipts": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "only_push": "origin HEAD:refs/heads/codex/amasi-r2-r3-r4-catalog-release-20261228",
+    "push_stderr_expected_GitHub_origin_and_branch": true,
+    "postpush_release_ref_equals_B": true
+  },
+  "B_contract": {
+    "sole_parent_source_A5": true,
+    "history_source_to_B_one_commit": true,
+    "only_modified_path": "release/release-intent-v5.json",
+    "intent_mode": "100644",
+    "unchanged_other_tracked_entries": 7692,
+    "mode_type_blob_all_other_entries_exact": true,
+    "candidate_original_Root_snapshot_Gitshow_stream_and_immutable_B_blob_exact": true,
+    "intent_bytes": 1792038,
+    "intent_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "intent_Git_blob": "8713ae5ec5eef0ca0aa561e879ae782a7d5c4289",
+    "source_git_sha_inside_intent": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "source_records_and_critical_source_preserved": "All governed source records remain identical to reviewed A5 because every non-intent tracked mode/type/blob is identical. No claim about untracked/ignored package contents."
+  },
+  "gate_binding": {
+    "Root_READY_equals_copied_closed_gates_record": true,
+    "source_ci_original_packet": "5d14be6b9a625d0b26afefab504ea68cf85dfa99",
+    "source_ci_metadata": "4debb4f20b6767fbf64dac5e2dca42cb746c95ce",
+    "source_ci_review": "97c3ff554dc03b1bbf3b5ddd0b412682f5c75f97",
+    "candidate_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96",
+    "local_review": "79f19b1d7e838579a1d28ca2a647e761e20def8e",
+    "mechanical_review": "afc2ff1c42c39a5fc4c739d355ba9b5f3bde515a",
+    "workflow17_required4_local661_and_original_wrapper1_qualification_retained": true,
+    "scope": "Root source-gates attestation matched exact provided immutable refs. This review did not rerun or recollect those CI/local tests.",
+    "owner_publication_authorization": "NOT_REQUESTED"
+  },
+  "helper_claims": {
+    "functional_checks_supported_by_successful_pinned_script_control_flow_and_result": true,
+    "independent_candidate_input_semantics_already_validated_at6218": true,
+    "full_local_NTFS_loader_claim": false,
+    "source_only_execution_claim": false,
+    "limitation": "No process-level module-origin/import audit is present. Ordinary repository helper imports and successful returned client-env/RG assertions are supported; do not present this as isolated source-only execution or full Windows canonical-loader evidence."
+  },
+  "original_receipt_hashes": {
+    "ROOT_FROZEN": "90bbfa5ae1d3d33138025ee5a6ea8fc23f118c20996f213eff9ae6e5489f8258",
+    "READY": "777f2553c38c4aa82e9e9b3464fcf0949613c1af5cdb45daf5081a2ccb488ec9",
+    "FREEZE_COMMANDS": "50945f7db57b142b89a660535cc070539637c3cdbc549c2c522a02a17f5dbaec",
+    "execution_stdout": "56963b3344b1b846fd9e2e6ef32f9ed5f32ec9b32cd79924896ba894c104257f",
+    "execution_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reviewer_actions": {
+    "Root_source_index_or_refs_written": 0,
+    "target_program_or_helpers_executed": 0,
+    "build_or_tests_run": 0,
+    "Actions_or_BCI_GETs": 0,
+    "Code_CUA_DB_provider_flag_lease_calls": 0,
+    "own_isolated_Git_object_reads_and_evidence_writes_only": true
+  },
+  "limits": [
+    "B freeze/lineage receipt acceptance only. BCI/Host20/24, native Code rehearsal, actual Cloud handoff, production verification and owner publication authorization remain separate.",
+    "All results here concern exact immutable source/B/candidate pins and original Root freeze data; no current financial, provider, inventory, worker-activation or all-account spend-cap facts are established.",
+    "Root performed the actual commit/push. Reviewer verified immutable Git outcomes and original streams without repeating that operation."
+  ],
+  "production_changed_by_reviewer": false,
+  "next": "Root prepares current-B native operator inputs for separate static delta/guard review; R11/shared own BCI/Host acquisition and review."
+}

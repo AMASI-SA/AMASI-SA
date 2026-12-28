@@ -1,0 +1,19 @@
+{
+  "A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "A_records": 7693,
+  "B_records": 7693,
+  "only_changed_path": "release/release-intent-v5.json",
+  "A_intent": {
+    "mode": "100644",
+    "type": "blob",
+    "Git_blob": "c739e366474520da5808f5ce77b32955577e8a25"
+  },
+  "B_intent": {
+    "mode": "100644",
+    "type": "blob",
+    "Git_blob": "8713ae5ec5eef0ca0aa561e879ae782a7d5c4289"
+  },
+  "unchanged_records": 7692,
+  "all_immutable_source_scopes_preserved_by_identical_blobs_and_modes": true
+}

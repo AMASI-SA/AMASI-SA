@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "files": [
+    {
+      "path": "ACTUAL-FREEZE-PROOF.json",
+      "bytes": 2488,
+      "sha256": "eb9d1806acb2c34bb8c083efea623b4dbcca3ae101b56930eb681930325e1920"
+    },
+    {
+      "path": "ACTUAL-FREEZE-RAW-01.zip",
+      "bytes": 559698,
+      "sha256": "afecbb94b8933e719c283ea35015a72aca89ca70dbbe6bb17e0e2f92412bbc94"
+    },
+    {
+      "path": "GIT-SOURCE-PRESERVATION.json",
+      "bytes": 555,
+      "sha256": "8031efcdbc1cb3c740c7c63d4d00fd83cb5867fc7a9546f5f5ba46683e0a8849"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 9977,
+      "sha256": "d1a0c068922e98c37dafb2c3faee8c601998725aab05be7eabd84baa455ae344"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 5163,
+      "sha256": "f8b3c2aa49f0905fab7a98589ecf8cb9ffd51242a1479faebba8b6e1e04c9dd0"
+    },
+    {
+      "path": "STREAM-BINDINGS.json",
+      "bytes": 9087,
+      "sha256": "e5729a1258454dac8482735589ad248273110fd5fcda230241343576189c8144"
+    }
+  ],
+  "raw_members": 60,
+  "raw_hashed_files": 59,
+  "raw_CRC_verified": true
+}

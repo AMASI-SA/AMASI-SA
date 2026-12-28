@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "scope": "B e9d8 actual freeze original receipt and independent immutable Git metadata review only",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 5163,
+      "sha256": "f8b3c2aa49f0905fab7a98589ecf8cb9ffd51242a1479faebba8b6e1e04c9dd0"
+    },
+    {
+      "path": "ACTUAL-FREEZE-PROOF.json",
+      "bytes": 2488,
+      "sha256": "eb9d1806acb2c34bb8c083efea623b4dbcca3ae101b56930eb681930325e1920"
+    },
+    {
+      "path": "GIT-SOURCE-PRESERVATION.json",
+      "bytes": 555,
+      "sha256": "8031efcdbc1cb3c740c7c63d4d00fd83cb5867fc7a9546f5f5ba46683e0a8849"
+    },
+    {
+      "path": "STREAM-BINDINGS.json",
+      "bytes": 9087,
+      "sha256": "e5729a1258454dac8482735589ad248273110fd5fcda230241343576189c8144"
+    },
+    {
+      "path": "IMMUTABLE-GIT-COMMANDS.json",
+      "bytes": 2846,
+      "sha256": "cc7e46f8b538ea7e48c0aee206f98dbf302acbfbe07090202b6469d41a1c1b1e"
+    },
+    {
+      "path": "VERIFY-ACTUAL-FREEZE.py",
+      "bytes": 9412,
+      "sha256": "8f73fcdbc3c16918dca91377653f519acc949e35405126977dead7594e3ee203"
+    },
+    {
+      "path": "original-receipts/freeze-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-01.stdout",
+      "bytes": 41,
+      "sha256": "66638cf94027304069b00bd21113548f4599c002775c6eef4ef31ae2cc3f7432"
+    },
+    {
+      "path": "original-receipts/freeze-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-02.stdout",
+      "bytes": 41,
+      "sha256": "730f52bee7027b1f722dedfdfd371c1f238f42b6935e28b51a6fdb96fd18aa62"
+    },
+    {
+      "path": "original-receipts/freeze-03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-03.stdout",
+      "bytes": 41,
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "path": "original-receipts/freeze-04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-04.stdout",
+      "bytes": 46,
+      "sha256": "5be89f4d2e72d5944e9a391a1b53cc12d9bddcf48dc0c695241eb279f151e781"
+    },
+    {
+      "path": "original-receipts/freeze-05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-05.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-06.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-07.stdout",
+      "bytes": 41,
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "path": "original-receipts/freeze-08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-08.stdout",
+      "bytes": 41,
+      "sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+    },
+    {
+      "path": "original-receipts/freeze-09.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-09.stdout",
+      "bytes": 80,
+      "sha256": "fed778b1dc7aca7dfea8139bbddefb73b5a70dedb042feadfc5c22618bdf1659"
+    },
+    {
+      "path": "original-receipts/freeze-10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-10.stdout",
+      "bytes": 41,
+      "sha256": "15d0ad7ed6913ebb67e023f1b0f735d9c6ff157ec13f58106e200c0d96f2fd0b"
+    },
+    {
+      "path": "original-receipts/freeze-11.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-11.stdout",
+      "bytes": 41,
+      "sha256": "15d0ad7ed6913ebb67e023f1b0f735d9c6ff157ec13f58106e200c0d96f2fd0b"
+    },
+    {
+      "path": "original-receipts/freeze-12.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-12.stdout",
+      "bytes": 31,
+      "sha256": "4bf1ca291f38e01b67696ca7b036c286824c943deebcf8c312209008205af990"
+    },
+    {
+      "path": "original-receipts/freeze-13.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-13.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-14.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-15.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-15.stdout",
+      "bytes": 178,
+      "sha256": "9921218ae7274827eb38d387898d3425d7d26e6cbb807461d48e2592600c7deb"
+    },
+    {
+      "path": "original-receipts/freeze-16.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-16.stdout",
+      "bytes": 41,
+      "sha256": "f530257ab4a3c12af7081dad9f0ee8fbdf7f7e243df5bc00607a4f1798997b4f"
+    },
+    {
+      "path": "original-receipts/freeze-17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-17.stdout",
+      "bytes": 41,
+      "sha256": "66638cf94027304069b00bd21113548f4599c002775c6eef4ef31ae2cc3f7432"
+    },
+    {
+      "path": "original-receipts/freeze-18.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-18.stdout",
+      "bytes": 31,
+      "sha256": "4bf1ca291f38e01b67696ca7b036c286824c943deebcf8c312209008205af990"
+    },
+    {
+      "path": "original-receipts/freeze-19.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-19.stdout",
+      "bytes": 1792038,
+      "sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437"
+    },
+    {
+      "path": "original-receipts/freeze-20.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-20.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-21.stderr",
+      "bytes": 609,
+      "sha256": "2bd58b3ca0ed9c21d1b14e129065ebf11314889a038ecd6ae97e72dc694d28cb"
+    },
+    {
+      "path": "original-receipts/freeze-21.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-22.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-22.stdout",
+      "bytes": 98,
+      "sha256": "e9c7d502d1f0402a80e9d5cd8750964a17e0368693683ae5f13da56467b5432a"
+    },
+    {
+      "path": "original-receipts/freeze-23.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/freeze-23.stdout",
+      "bytes": 41,
+      "sha256": "02b044a51941dd7f48d1cabe3eb2984d89cfbe4211ccb2d7db43b5af591d7fa9"
+    },
+    {
+      "path": "original-receipts/FREEZE-B-7893-01.py",
+      "bytes": 6008,
+      "sha256": "bcfd1fc339c85acc6103bf32a72cc8dee89862abec75582ea1de29691ab419bd"
+    },
+    {
+      "path": "original-receipts/FREEZE-COMMANDS.json",
+      "bytes": 10097,
+      "sha256": "50945f7db57b142b89a660535cc070539637c3cdbc549c2c522a02a17f5dbaec"
+    },
+    {
+      "path": "original-receipts/FREEZE-EXECUTION-01.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "original-receipts/FREEZE-EXECUTION-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-receipts/FREEZE-EXECUTION-01.stdout",
+      "bytes": 2216,
+      "sha256": "56963b3344b1b846fd9e2e6ef32f9ed5f32ec9b32cd79924896ba894c104257f"
+    },
+    {
+      "path": "original-receipts/READY-TO-FREEZE-B.json",
+      "bytes": 1175,
+      "sha256": "777f2553c38c4aa82e9e9b3464fcf0949613c1af5cdb45daf5081a2ccb488ec9"
+    },
+    {
+      "path": "original-receipts/ROOT-FROZEN-B-INPUTS.json",
+      "bytes": 2347,
+      "sha256": "90bbfa5ae1d3d33138025ee5a6ea8fc23f118c20996f213eff9ae6e5489f8258"
+    }
+  ]
+}
