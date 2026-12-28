@@ -1,0 +1,35 @@
+{
+  "task": "QOYOD-PREPAID-RECOVERY-20261228",
+  "state": "WIP_BLOCKED",
+  "scope": "Prepaid-only invoice recovery, reconciliation of verified existing invoices; COD deferred; no reservation mutation, no blind replay.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/qoyod-prepaid-recovery-v5-20261228",
+  "base_deployment_commit": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "live_source": "4fb5e383117cc812996ed129bccc3e4b3ae3670c",
+  "live_release": "rg5-9f2d58cb5537c50a21f570dca89de86c2590f81e4f3f0c5105867724a66168ad",
+  "protocol": 5,
+  "verification": [
+    "Mezan inventory status verified live identity exactly matches GitHub release intent at base commit.",
+    "Live exception filter showed three known-method non-COD rows; GET-only Salla comparisons matched paid totals and status for all three, but line items were not included in order details response.",
+    "Prior attempts on those three refused authoritative Salla refresh; no repeat attempted.",
+    "Historical 404 recovery displays 50/199 complete and 149 remaining; read-only audit initiated but UI reports active operation hold.",
+    "Release guard status read in independent terminal still waiting; no inactive result confirmed."
+  ],
+  "diagnosis": [
+    "Reference review admission requires complete unexpired historical evidence, same owner, candidate and exact hold; execution repeats live Salla payment/accounting and Qoyod exact reference checks.",
+    "404 is not proof of absent invoice; do not relax expiry or replay unknown jobs.",
+    "Need stage-level sanitized diagnostics for Salla full refresh and exact reason before fixing; missing items in order details alone does not prove items endpoint failure."
+  ],
+  "changed_files": [
+    "docs/operations/QOYOD-PREPAID-RECOVERY-20261228/STATUS.json"
+  ],
+  "tests": "No source change yet; no code tests claimed.",
+  "pr": "none",
+  "ci": "not_started",
+  "merge": "not_started",
+  "release_guard": "status pending; do not take or clear another lease",
+  "deployment": "none by this task",
+  "production_changed": "no",
+  "next": "Wait for independent guard status active:false and current 404 audit to finish; fetch current production branch, compare exact intent and live identity, inspect sanitized Salla resync stage and fresh complete provider proof, implement regression test and narrow repair on task branch; only then protocol v5 rehearsal/merge/publish and verified prepaid send.",
+  "ledger": "Issue #1006 previously rejected comments due to limit; this task-specific WIP is remote checkpoint."
+}
