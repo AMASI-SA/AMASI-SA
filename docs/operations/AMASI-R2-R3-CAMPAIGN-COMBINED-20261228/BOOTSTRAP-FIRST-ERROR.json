@@ -1,0 +1,14 @@
+{
+  "cause": "The pin was SHA256 of the prior Windows CRLF worktree checkout. Fresh Git show returned canonical LF bytes from the same immutable D465 AGENTS blob.",
+  "correction": "Compare complete normalized prior instruction bytes; reread exact D instructions, preserve all initial receipts, resume only owned store and fresh explicit production refspec.",
+  "current_Git_LF_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+  "exception": "AssertionError: Applicable instructions changed; read before mutation",
+  "exit": 1,
+  "full_content_exact_after_checkout_line_ending_normalization": true,
+  "prior_LF_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+  "prior_raw_sha256": "a33e5e41b5572b31af8d2e9123734f26d1c328489193ed95766f74a64af9e377",
+  "product_source_or_original_CI_failure": false,
+  "stage": "Before new worktree creation, after successful fresh source fetch",
+  "tool_chunk": "85aca8",
+  "worktree_existed_at_refusal": false
+}

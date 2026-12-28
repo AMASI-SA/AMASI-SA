@@ -1,0 +1,26 @@
+{
+  "CI": "R3#2612 original CI still independently collecting; no old CI classified as this composition proof",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r2-r3-campaign-source-20261228",
+  "changed_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "descriptor_check": "one string constant; all schema/other AST exactD",
+  "native_integration": "pending; original component successes remain inputs only",
+  "next_safe_action": "Freeze/push early WIP source checkpoint, preserve dedicated task status/ledger, then original marketing/authority/native-hook/owner/descriptor integration tests on owned disposable Mongo only. No intent/B/merge/pub/activation.",
+  "phase": "WIP_FIVE_PATH_SOURCE_COMPOSED_SYNTAX_ONLY_NATIVE_PENDING",
+  "production_changed": false,
+  "source_HEAD": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_inputs": {
+    "R2": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "R3": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "description": "9aa58cadf95202bdcda6f08a992e279b116ca737"
+  },
+  "source_remote_ref_exact": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-campaign-source-20261228\\AMASI-SA"
+}

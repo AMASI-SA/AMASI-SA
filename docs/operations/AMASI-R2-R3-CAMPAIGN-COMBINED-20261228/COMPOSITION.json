@@ -1,0 +1,91 @@
+{
+  "AST_5_valid": true,
+  "all_component_diffs_only_approved_paths": true,
+  "all_other_records_protected": 7688,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "base_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "component_scopes": {
+    "R2": [
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    ],
+    "R3": [
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "description": [
+      "backend/mezan_mcp/ads_decision_read.py"
+    ]
+  },
+  "diff_check_exit": 0,
+  "five_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "fresh_production_proof": {
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "after_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "explicit_refspec": "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "future_A_B_requires_latest_production_reconciliation": true,
+  "inputs": [
+    {
+      "Git_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+      "bytes": 48477,
+      "component": "R2",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "ref": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "Git_blob": "c852623f242623577f7eb61f37738f5baf405759",
+      "bytes": 46148,
+      "component": "R2",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "ref": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+      "sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66"
+    },
+    {
+      "Git_blob": "5a6d0fc635613602f9392c325c90026af4ef241b",
+      "bytes": 43898,
+      "component": "R3",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "ref": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "Git_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "bytes": 35511,
+      "component": "R3",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "ref": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b"
+    },
+    {
+      "Git_blob": "b178463f0c0a16f4cc755de9eac08d0626ab26a7",
+      "bytes": 21610,
+      "component": "description",
+      "exact_reviewed_input_bytes": true,
+      "mode": "100644",
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "ref": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+      "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73"
+    }
+  ],
+  "intent_unchanged_full_history_after_base": true,
+  "old_heads_or_branches_rewritten": false,
+  "pairwise_intersection": [],
+  "test_result": "not yet run on this new composition"
+}

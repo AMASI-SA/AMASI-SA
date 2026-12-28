@@ -1,0 +1,25 @@
+{
+  "AGENTS_Git_LF_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+  "R2": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+  "R3": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r2-r3-campaign-source-20261228",
+  "description": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+  "fresh_production_proof": {
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "after_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "explicit_refspec": "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "future_A_B_requires_latest_production_reconciliation": true,
+  "source_inputs": {
+    "D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9 9cb29e1376b03fb0f2381a6db14e51b5db7ba93e 8b5569ae2e08ea9294215f5b9b6843aee44ed5a8 fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "R2": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1 f097b99cf601904f0146ac1a5299544273edd810 465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "R3": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041 af126710b5435ef66310125ff216be7aa4f76774 0a807510dd40b6344f32ea03ac22eea75946c066",
+    "description": "9aa58cadf95202bdcda6f08a992e279b116ca737 c8fa6d2c9ed5c09f1a441e1a25ac3a47012e062a 465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "source_only": "five approved source paths; no intent/B/app/guard/merge/pub/activation",
+  "store": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_COMBINED_SOURCE_20261228\\r11_port_after_guard\\source.git",
+  "task": "R2_R3_COMBINED_SOURCE_20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-campaign-source-20261228\\AMASI-SA"
+}

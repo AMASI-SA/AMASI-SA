@@ -1,0 +1,20 @@
+{
+  "all_outside_five_records_exact_D": true,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "changed_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "future_A_B_requires_latest_production_reconciliation": true,
+  "identity": "1406e1c0a6c762122e64a8628f1acea51a9ac97c 4fc673c381788443eeaae815b34bfd9d32e73075 465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "phase": "EARLY-WIP",
+  "production_matches_task_base": true,
+  "production_observed": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "publication_or_merge_authorized": false,
+  "remote_ref_exact": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tests": "not yet run",
+  "zero_intent_history": true
+}
