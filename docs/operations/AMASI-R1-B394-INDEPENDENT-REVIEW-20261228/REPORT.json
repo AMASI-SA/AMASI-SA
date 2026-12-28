@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-28T13:12:04.544959+00:00",
+  "verdict": "CHANGES_REQUESTED_BOUNDED_R1_DIAGNOSTIC_COMPLETENESS",
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "tree": "99676e731ad0b7d17d2a5fbd6eaa4c89d8f73851",
+  "sole_parent": "ca3e88de341649929c678a4bf1b4419c0183bf0e",
+  "base_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "future_branch_only_not_in_current_A6_B_a9c275": true,
+  "material_findings": [
+    {
+      "id": "R1-MIXED-CANDIDATE-COMPLETENESS-01",
+      "severity": "P2",
+      "status": "SOURCE_FINDING_REQUIRES_BOUNDED_CORRECTION",
+      "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+      "title": "A conflicting crosswalk candidate can be skipped while the remaining native witness branch is reported complete",
+      "file": "backend/mezan_mcp/inventory_evidence_read.py",
+      "primary_line": 314,
+      "anchors": {
+        "same_element_candidate_query": "123-129",
+        "matcher_rejects_conflicting_native_identifier": "186-196",
+        "rejected_candidate_is_silently_skipped": "314-321",
+        "coverage_only_checks_retained_selected_pairs": "355-383",
+        "positive_scope_promotion": "420-422",
+        "single_conflicting_item_test": "backend/tests/test_mezan_mcp_inventory_snapshot.py:506-511"
+      },
+      "requirements": "CONTRACT-WIP-03 reader ambiguity and partial-positive clauses require a candidate with ambiguous/conflicting identity to keep the affected native branch unknown; structural success grants no inventory authority.",
+      "static_path_example": [
+        "Use one valid catalog identity/crosswalk and a valid matching location, warehouse and receipt chain.",
+        "The same location has a second item whose product_id belongs to that catalog crosswalk and whose native mezan_product_id points to a different native product; its variant still matches.",
+        "The existing product OR predicate admits this location/candidate. _item_matches returns false for the conflicting item, and _native_links continues without recording the ambiguity.",
+        "A valid first item keeps selected nonempty; only its retained receipt references are queried and covered. The branch returns counts and inspect_product sets native_witness_scope_complete and native_snapshot_proven true."
+      ],
+      "evidence_kind": "Immutable source control-flow review, not a newly executed RED or native Mongo observation.",
+      "author_clarification": "Metadata author explicitly confirmed the present matcher skips the conflicting item and a remaining valid chain may complete; the current21 observations cover a lone conflicting item, not the mixed valid+conflicting candidate.",
+      "bounded_acceptance_contract": [
+        "If an item is a candidate via the documented selected crosswalk/variant but its explicit native/product identity conflicts, keep that native branch unknown with null native counts.",
+        "Keep clearly unrelated products/variants outside the selected scope; do not broaden to a whole inventory scan or compiler.",
+        "Retain the valid fully matched case and existing null quantities/no-authority semantics; retain owner/session/release/generation, row/byte/time limits and read-only behavior.",
+        "Use an original-fixture mixed-candidate RED and matching positive control before a source successor. Native MQL/session evidence remains separately required."
+      ],
+      "impact_limits": [
+        "No customer/live inventory observation or store impact demonstrated.",
+        "Top complete/data_complete and inventory_coverage_proven remain false; physical/reserved/held/available stay null. The finding concerns native diagnostic scope completeness, not a proven wrong stock quantity, valuation or authority grant.",
+        "No source edits, test execution, DB client, provider/Actions/Code/lease or production operation performed by this review."
+      ]
+    }
+  ],
+  "independently_verified": {
+    "data_custody": "PASS_QUALIFIED_NOT_SEMANTIC_ACCEPTANCE",
+    "Git_records": 7694,
+    "net_paths_vs_A6": [
+      "backend/mezan_mcp/inventory_evidence_read.py",
+      "backend/mezan_mcp/inventory_read.py",
+      "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+    ],
+    "unchanged_existing_A6_records": 7691,
+    "added_helper": 1,
+    "public_inventory_read_AST_delta_vs_A6": [
+      "descriptor",
+      "read_ready"
+    ],
+    "all_other_public_inventory_read_definitions_preserved": true,
+    "public_inventory_read_byte_mode_equal_ca3": true,
+    "helper_AST_delta_vs_ca3": [
+      "_item_matches",
+      "_native_links",
+      "inspect_product"
+    ],
+    "intent_and_intent_full_history_unchanged": true,
+    "archive": {
+      "label": "R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip",
+      "bytes": 270519,
+      "sha256": "cd76f7a0363a19d1b0ebb24ebb853b3882a2487fe19834de96a5d6c8f7081a7e",
+      "members": 27,
+      "hash_rows": 26,
+      "CRC_and_hashes": true
+    },
+    "nested_archives": [
+      {
+        "label": "R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip!CHECKPOINT-LOCAL-FINAL-01/R1-CA3-LOCAL-EVIDENCE-01.zip",
+        "bytes": 122449,
+        "sha256": "b619410a6fa205a9b3d08f227e2ccea14d0340cf90020cda75e33db7c54c7ea9",
+        "members": 46,
+        "hash_rows": 45,
+        "CRC_and_hashes": true
+      },
+      {
+        "label": "R1-B394-LOCAL-SOURCE-EVIDENCE-03.zip!CHECKPOINT-REVIEW-RED-02/R1-REVIEW-RED-02.zip",
+        "bytes": 72613,
+        "sha256": "e42fef723947845a1cda543c2d2a252c92c8ba28ebf4a34502db7687af1f4f24",
+        "members": 20,
+        "hash_rows": 19,
+        "CRC_and_hashes": true
+      }
+    ],
+    "original_b394_GREEN_observation": {
+      "XML_testcase_nodes": 21,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "stdout_deselected_original_native": 3,
+      "pytest_exit": 0,
+      "outer_exit": 0,
+      "elapsed_seconds": 8.12736829998903,
+      "literal_clean_head_before_after_recorded": true,
+      "source_imports": 222,
+      "source_exec_records": 222,
+      "unique_current_Git_paths_rehashed": 222,
+      "client_construction_attempts": 0,
+      "refusals": 0,
+      "real_client_class_guards_recorded": true,
+      "namespace_startup_omitted": false,
+      "XML_sha256": "c609a594df6783ab27d5493539086b71f1d724a9c3fd0b179e1c112224911941",
+      "AUDIT_sha256": "f1e112cabf24f719e115ffc8231d5103309c0b86a6c0fa7ee7eeb606aae1e5dc"
+    },
+    "original_ca3_RED": "3F+4P retained separately; no test repeated by reviewer",
+    "source_auth_and_scopes": "Unchanged finance_read.authorize requires existing finance/general scopes, explicit owner binding, active native owner; caller cannot choose owner.",
+    "fixed_private_reader": "Only statically fixed operation call sites; no generic MCP/raw DB surface, client, allowlist, producer or permission change.",
+    "bounds": "Existing15s deadline and DecisionCursor byte/row/closure behavior;500ms per query;256KiB native and1MiB selected-content projected-byte caps; sentinels preserved.",
+    "snapshot_and_fences": "Existing request client snapshot session; no unavailable-session fallback; owner/ready/release/age/deadline rechecked after reads.",
+    "unknown_no_authority": "Physical/reserved/held/available remain null; coverage/equivalence/quantity-evidence flags false and top business completion false."
+  },
+  "source_anchors": {
+    "auth": "backend/mezan_mcp/finance_read.py:261-310",
+    "gateway_schema_validation": "backend/mezan_mcp/gateway.py:204-218,376",
+    "request_deadline_owner_generation": "backend/mezan_mcp/inventory_read.py:341-380",
+    "late_owner_ready_release_age_response_fences": "backend/mezan_mcp/inventory_read.py:433-455",
+    "native_fixed_budgeted_operations": "backend/mezan_mcp/inventory_evidence_read.py:64-160",
+    "same_request_snapshot_and_error_propagation": "backend/mezan_mcp/inventory_evidence_read.py:402-429",
+    "original_shared_billing_and_close": "backend/mezan_mcp/ads_decision_sources.py:63-147"
+  },
+  "qualifications": [
+    "Current21 XML nodes are local FakeDB/synthetic auth/release tests;3 original native Mongo cases deselected. Real Mongo MQL/session/transactions, tenant authorization and current physical data are not accepted.",
+    "Current222 import records and222 exec records were independently rehashed as data to b394 Git. Zero recorded constructors/refusals and126 loaded driver definitions do not turn this into native DB proof.",
+    "27-tool profile/other26 preserved is prior ca3 local ASGI evidence plus current byte preservation, not a live or newly executed b394 tool count.",
+    "Finding is static mixed-candidate control flow, acknowledged by source author. No new RED execution or proven live data impact; valid+conflicting case absent from current21 observations.",
+    "No inventory quantity, availability-to-sell, valuation, completed coverage, source-currency/equivalence or owner authority follows from structural headers.",
+    "No new tests/collection, DB client/service, socket/provider/liveMCP, Actions GET, build, loader, Code/UI, source/Rootdocs edit, lease or deployment action by reviewer.",
+    "Prior R4 source authorship is disclosed; this review is independent of R1 authorship and does not semantically reapprove the inherited R4 component.",
+    "A6/B a9c275, original CI and publication acceptance are untouched. This future source input must be corrected and independently verified before integration."
+  ],
+  "upstream_evidence": {
+    "commit": "f05c6d27b7254d057b1b1ced8ef568e3485fdfe5",
+    "prefix": "docs/operations/AMASI-R1-PHYSICAL-READ-SURFACE-20261228/REVIEW-SUCCESSOR-03/",
+    "REPORT_sha256": "dd5f824f6afa07c93bec0759e66bc8ad8aab42c2bf8aed5af3903023dea57715",
+    "MANIFEST_sha256": "55e6e9ba878542efac4bd91ba7dc6709980f06c7af5be054fcb78e0e0eef7b24",
+    "independent_local_zip_hash_CRC_and_current_Git_binding": true,
+    "upstream_remote_readback": "Reported closed by author; reviewer performed no repeat acquisition."
+  },
+  "next": "Author-owned immutable bounded correction and regression/native-query verification after Root scope decision; no automatic source/PR/publication action."
+}

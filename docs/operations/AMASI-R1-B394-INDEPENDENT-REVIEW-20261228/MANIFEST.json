@@ -1,0 +1,29 @@
+{
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "verdict": "CHANGES_REQUESTED_BOUNDED_R1_DIAGNOSTIC_COMPLETENESS",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 10245,
+      "sha256": "9068c2a5e90bdaa6fe43f051e94e8b168051e9d2a649afd310fbd24f538f4e49"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4486,
+      "sha256": "33f5a02ae26553725734085a3331e27f9fc09c22be8962301ec72ee98acd95e3"
+    },
+    {
+      "path": "FINDING.json",
+      "bytes": 3311,
+      "sha256": "b5ab21d177853c047fe376cb6463217a330a9fe101a7e2775aa55e2cf9a6d80b"
+    },
+    {
+      "path": "R1-B394-INDEPENDENT-REVIEW-01.zip",
+      "bytes": 58843,
+      "sha256": "01b3a16ad8f020283dea6e027a9c1e4465baa43f9ed7c044fe1494d52b3e3c1f"
+    }
+  ],
+  "raw_members": 14,
+  "raw_hash_rows": 13,
+  "all_CRC_and_hashes": true
+}

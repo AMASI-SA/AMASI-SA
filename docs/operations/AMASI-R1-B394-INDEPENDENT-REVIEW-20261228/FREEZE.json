@@ -1,0 +1,13 @@
+{
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "REPORT_sha256": "9068c2a5e90bdaa6fe43f051e94e8b168051e9d2a649afd310fbd24f538f4e49",
+  "MANIFEST_sha256": "32c88202322b31e01dfc17e6c2ea19de38e55e58c3c24b57e740bc6c0f817b5d",
+  "archive": {
+    "bytes": 58843,
+    "sha256": "01b3a16ad8f020283dea6e027a9c1e4465baa43f9ed7c044fe1494d52b3e3c1f",
+    "members": 14,
+    "hash_rows": 13
+  },
+  "qualified_source_review_only": true,
+  "material_findings": 1
+}

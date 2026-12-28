@@ -1,0 +1,37 @@
+{
+  "id": "R1-MIXED-CANDIDATE-COMPLETENESS-01",
+  "severity": "P2",
+  "status": "SOURCE_FINDING_REQUIRES_BOUNDED_CORRECTION",
+  "source": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "title": "A conflicting crosswalk candidate can be skipped while the remaining native witness branch is reported complete",
+  "file": "backend/mezan_mcp/inventory_evidence_read.py",
+  "primary_line": 314,
+  "anchors": {
+    "same_element_candidate_query": "123-129",
+    "matcher_rejects_conflicting_native_identifier": "186-196",
+    "rejected_candidate_is_silently_skipped": "314-321",
+    "coverage_only_checks_retained_selected_pairs": "355-383",
+    "positive_scope_promotion": "420-422",
+    "single_conflicting_item_test": "backend/tests/test_mezan_mcp_inventory_snapshot.py:506-511"
+  },
+  "requirements": "CONTRACT-WIP-03 reader ambiguity and partial-positive clauses require a candidate with ambiguous/conflicting identity to keep the affected native branch unknown; structural success grants no inventory authority.",
+  "static_path_example": [
+    "Use one valid catalog identity/crosswalk and a valid matching location, warehouse and receipt chain.",
+    "The same location has a second item whose product_id belongs to that catalog crosswalk and whose native mezan_product_id points to a different native product; its variant still matches.",
+    "The existing product OR predicate admits this location/candidate. _item_matches returns false for the conflicting item, and _native_links continues without recording the ambiguity.",
+    "A valid first item keeps selected nonempty; only its retained receipt references are queried and covered. The branch returns counts and inspect_product sets native_witness_scope_complete and native_snapshot_proven true."
+  ],
+  "evidence_kind": "Immutable source control-flow review, not a newly executed RED or native Mongo observation.",
+  "author_clarification": "Metadata author explicitly confirmed the present matcher skips the conflicting item and a remaining valid chain may complete; the current21 observations cover a lone conflicting item, not the mixed valid+conflicting candidate.",
+  "bounded_acceptance_contract": [
+    "If an item is a candidate via the documented selected crosswalk/variant but its explicit native/product identity conflicts, keep that native branch unknown with null native counts.",
+    "Keep clearly unrelated products/variants outside the selected scope; do not broaden to a whole inventory scan or compiler.",
+    "Retain the valid fully matched case and existing null quantities/no-authority semantics; retain owner/session/release/generation, row/byte/time limits and read-only behavior.",
+    "Use an original-fixture mixed-candidate RED and matching positive control before a source successor. Native MQL/session evidence remains separately required."
+  ],
+  "impact_limits": [
+    "No customer/live inventory observation or store impact demonstrated.",
+    "Top complete/data_complete and inventory_coverage_proven remain false; physical/reserved/held/available stay null. The finding concerns native diagnostic scope completeness, not a proven wrong stock quantity, valuation or authority grant.",
+    "No source edits, test execution, DB client, provider/Actions/Code/lease or production operation performed by this review."
+  ]
+}
