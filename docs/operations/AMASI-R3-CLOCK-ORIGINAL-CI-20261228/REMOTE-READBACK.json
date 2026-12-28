@@ -1,0 +1,72 @@
+{
+  "all_exact": true,
+  "commit": "e7dab710adf9d2c07fe69a1a4187f4a0eec3b8e2",
+  "created_utc": "2026-12-28T03:07:06.761042+00:00",
+  "method": "fresh authenticated GitHub raw Contents GET pinned to immutable commit",
+  "rows": [
+    {
+      "bytes": 12270,
+      "git_blob": "5d43b287ad34f3d9239d37cccfb24e9ecd043851",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/FINAL-REPORT.json",
+      "remote_exact": true,
+      "sha256": "5ad087385d36c7aabea9aba463318dd7f34ca02e164a5f4c0a431ab74727855b"
+    },
+    {
+      "bytes": 2522,
+      "git_blob": "387852061fd9205911c3a58fd405da0b6ec79e65",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/FINAL-RISK.json",
+      "remote_exact": true,
+      "sha256": "692c096df5064618f9f364a1e7ac961864a4153b0d80798098935c6683544676"
+    },
+    {
+      "bytes": 52487,
+      "git_blob": "431b151f8d148fc48787f47c2203e12f54841aa9",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/FINAL-MANIFEST.json",
+      "remote_exact": true,
+      "sha256": "fa704ab7e4e6c8f64f9b5ee99ed7486141f5ee82b7484752baafab8ed0b653c8"
+    },
+    {
+      "bytes": 476,
+      "git_blob": "15368ff2421409e51b72b9acf7c7be78d73685c5",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/RAW-BINDING.json",
+      "remote_exact": true,
+      "sha256": "08d5035320ea5d837f3f4d5899a50606459311873183cdee97ed28db4de82480"
+    },
+    {
+      "bytes": 1255218,
+      "git_blob": "218d4b98c8778a3a8b8d380331fb166a4f3801e7",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/R3-CI-01.zip",
+      "remote_exact": true,
+      "sha256": "2000a3dda2b288432a63f08708fb98ee14d117484426ce66be9a2faea716ce22"
+    },
+    {
+      "bytes": 2735,
+      "git_blob": "89b1b569d25b659d467a6822e091fe66742beb78",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/ENVIRONMENT-CORRECTION-01.json",
+      "remote_exact": true,
+      "sha256": "bc8115cab546d9536470adec908189417059df335a9510e8c95a12e91ee8f809"
+    },
+    {
+      "bytes": 829,
+      "git_blob": "0c9950413a00bcbbab5d27cba099be6408188c48",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/STATUS.json",
+      "remote_exact": true,
+      "sha256": "30a838393f470dd21a71146065a5d4b6f5c3af769cefb1be90fa9e1e6c04d303"
+    },
+    {
+      "bytes": 354,
+      "git_blob": "1ef79ecef479b8cafc6d693050b4a94ee808dd5f",
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/STATUS.md",
+      "remote_exact": true,
+      "sha256": "addc983848b7ee218778ea071e8f8e7249a702d4e4d55bd84e879c297eed088f"
+    }
+  ],
+  "zip_audits": [
+    {
+      "all_hash_size_crc_exact": true,
+      "manifest_rows": 297,
+      "members": 298,
+      "path": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/R3-CI-01.zip"
+    }
+  ]
+}

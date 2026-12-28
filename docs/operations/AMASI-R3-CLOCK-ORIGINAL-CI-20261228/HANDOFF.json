@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "checks": {
+      "skipped": 6,
+      "success": 25
+    },
+    "jobs": {
+      "skipped": 6,
+      "success": 24
+    },
+    "workflows": {
+      "success": 12
+    }
+  },
+  "created_utc": "2026-12-28T03:07:53.774136+00:00",
+  "evidence_branch": "codex/amasi-r3-clock-ci-evidence-20261228",
+  "external_production_change_report": {
+    "deployment_git_sha": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "independently_live_probed_by_this_agent": false,
+    "meaning": "Separate owner-approved A3/B3 normal merge, excluding R3; root owns Code/main/build/publication. Merge report alone is not deployment completion.",
+    "merge_pr": 2607,
+    "reported_by": "parent root message after original CI final capture"
+  },
+  "first_environment_description_retained_and_corrected": "TARGETED-01 initial3.11 prose and COVERAGE descriptive string preserved. Apply ENVIRONMENT-CORRECTION-01, commitc215d008ede3acf50c86c6db91fb528ce1ca83d4, source64/log151 prove3.12.16. No rerun.",
+  "full_R3_activation_reservation_global_hardcap_or_release_acceptance": false,
+  "next_safe_action": "Remain available to root; no source/Code/CI changes. Any future R3 integration must reconcile then-current Production465 or later and receive its own complete original gates; this is8b-based WIP CI only.",
+  "not_part_of_release_pr2607": true,
+  "prefix": "docs/operations/AMASI-R3-CLOCK-ORIGINAL-CI-20261228/",
+  "production_changed_by_this_R3_task": false,
+  "raw": {
+    "all_size_hash_crc_pass": true,
+    "bytes": 1255218,
+    "manifest_rows": 297,
+    "manifest_sha256": "fa704ab7e4e6c8f64f9b5ee99ed7486141f5ee82b7484752baafab8ed0b653c8",
+    "members": 298,
+    "report_sha256": "5ad087385d36c7aabea9aba463318dd7f34ca02e164a5f4c0a431ab74727855b",
+    "risk_sha256": "692c096df5064618f9f364a1e7ac961864a4153b0d80798098935c6683544676",
+    "sha256": "2000a3dda2b288432a63f08708fb98ee14d117484426ce66be9a2faea716ce22",
+    "zip": "R3-CI-01.zip"
+  },
+  "raw_and_report_commit": "e7dab710adf9d2c07fe69a1a4187f4a0eec3b8e2",
+  "remote_custody": {
+    "all_exact": true,
+    "all_size_hash_crc_exact": true,
+    "manifest_rows": 297,
+    "metadata_files": 8,
+    "method": "fresh authenticated GitHub raw Contents GET pinned to immutable commit",
+    "receipt": "REMOTE-READBACK.json",
+    "receipt_sha256": "9794681cff98115b03f99b9d6e52c385d8b03c478aee675835ede71476fdc7aa",
+    "zip_members": 298
+  },
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_correctness_review_input": "4d57b8c0a1e57791f8aa86b57185ae2c2bd6e6c5 is a separate source/raw/local review, not this collector's independent test execution.",
+  "source_pr": 2608,
+  "source_pr_draft_at_final_capture": true,
+  "source_tree": "f933a6fc53550ef53705d09dc478045b8d90aa92",
+  "targeted_execution": "Original AMASI literalfe107 /CPython3.12.16 /Mongo8.0.26: clock24 subset authority50; nativehooks18; owner routes31; fourXML1237P0FES. Gateway3jobs tree-equivalent PR merge2ac07.",
+  "task": "R3_CLOCK_BOUNDARY_ORIGINAL_CI_20261228",
+  "tested_source_baseline": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "verdict": "QUALIFIED_ORIGINAL_LINUX_CI_PASS_FOR_FE107_CLOCK_WIP_ONLY"
+}

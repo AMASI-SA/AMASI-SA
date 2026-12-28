@@ -12,13 +12,22 @@
       "success": 12
     }
   },
-  "created_utc": "2026-12-28T03:05:56.287982+00:00",
-  "environment_correction": "ENVIRONMENT-CORRECTION-01.json",
-  "next_safe_action": "Root may review this separate R3 WIP CI checkpoint. Future source integration must reconcile then-current production and obtain its own source/build/intent/native/publication gates; no merge or publication authorization is implied.",
-  "phase": "FINAL_ORIGINAL_LINUXCI_QUALIFIED_PASS_REMOTE_PUBLICATION_PENDING",
-  "pr": 2608,
-  "production_changed": false,
+  "created_utc": "2026-12-28T03:07:53.775148+00:00",
+  "external_root_merge_report": {
+    "deployment_git_sha": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "independently_live_probed_by_this_agent": false,
+    "meaning": "Separate owner-approved A3/B3 normal merge, excluding R3; root owns Code/main/build/publication. Merge report alone is not deployment completion.",
+    "merge_pr": 2607,
+    "reported_by": "parent root message after original CI final capture"
+  },
+  "handoff": "HANDOFF.json",
+  "next_safe_action": "Remain available to root; no source/Code/CI changes. Any future R3 integration must reconcile then-current Production465 or later and receive its own complete original gates; this is8b-based WIP CI only.",
+  "phase": "COMPLETE_QUALIFIED_ORIGINAL_R3_CI_CUSTODY_REMOTE_VERIFIED",
+  "production_changed_by_this_R3_task": false,
+  "raw_and_report_commit": "e7dab710adf9d2c07fe69a1a4187f4a0eec3b8e2",
+  "readback": "REMOTE-READBACK.json",
   "report": "FINAL-REPORT.json",
-  "risk": "FINAL-RISK.json",
-  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b"
+  "source": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "source_pr": 2608,
+  "tested_baseline": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8"
 }
