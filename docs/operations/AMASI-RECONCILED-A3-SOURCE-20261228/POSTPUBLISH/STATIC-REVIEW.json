@@ -5,9 +5,12 @@
   "core_count": 7,
   "core_hash": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
   "no_actual_calls": true,
-  "all_runtime_inputs_pending": true,
+  "all_runtime_inputs_pending": false,
   "inventory_case_templates": 7,
   "runtime_slot_argument_validation": "Required after private binding against actual fresh descriptor; no placeholder is a valid actual request.",
   "source_read_method": "Immutable Git bytes + AST only; no module import/factory/router/producer startup.",
-  "write_flags_or_activation": false
+  "write_flags_or_activation": false,
+  "frozen_B3_RG_candidate_inputs_bound": true,
+  "actual_deployment_still_unbound": true,
+  "actual_calls": 0
 }

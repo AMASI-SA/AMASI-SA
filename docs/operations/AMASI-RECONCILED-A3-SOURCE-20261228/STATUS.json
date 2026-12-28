@@ -7,7 +7,7 @@
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-reconciled-a3-20261228\\AMASI-SA",
   "verified": "fresh production exact8b; 20source paths; sole overlap union; 19exactoldsource;7673outside exactnewbase;intent unchanged",
   "local_tests": "679P/0FES on exact staged source tree:96scope+232core+351providers. Local Windows dependency versions differ from pinned LinuxCI; qualifications explicit.",
-  "ci": "Original source snapshot22attempt1; latestprogress16S+5RUNNING+CreatorSKIP; no terminal acceptance yet. Metadata agent separately owns early candidate18013080496/canonicaljob161422017728 acquisition; terminal collector will reuse verified current-source bytes instead of duplicateGET.",
+  "ci": "SourceCI original raw partial acquired19successful runs/35successful jobs/16artifacts; errors0,2external current-source payloads reused. Latest progress20S+1RUNNING+CreatorSKIP. Final terminal metadata/acquisition/audit pending. B3 full terminal collection will follow SourceCI; metadata exclusively acquires EARLY Host20/24 original payloads.",
   "history": "A091/B5887 frozen historical INPUT ONLY; never reused as current acceptance",
   "production_changed_by_this_agent": "no",
   "next": "Bind independent review to frozen source commit, collect original new-source CI APIs/logs/artifacts/XML/actual checkouts; candidate INPUT ONLY. No B/intent/merge/lease/publish.",
@@ -23,7 +23,14 @@
     "exact_original_core_calls": 7,
     "core_hash": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
     "inventory": "Separate descriptor-driven saved status/generation + atmost2pages + private approved substitute cohort/individual option availability; max12inventorycalls. No live calls or flags/owner changes.",
-    "B3_RG_candidate_deployment": "PENDING_BINDING_BY_ROOT",
+    "B3_RG_candidate_deployment": {
+      "B3_input": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+      "RG_input": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+      "candidate_json_sha256_input": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+      "actual_deployment_git_sha": null,
+      "actual_acceptance": "NOT_RUN",
+      "publication_approval": "No exact new approval supplied"
+    },
     "actual_calls": 0
   }
 }

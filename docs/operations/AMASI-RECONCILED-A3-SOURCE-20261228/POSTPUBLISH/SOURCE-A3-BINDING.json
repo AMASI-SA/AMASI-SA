@@ -3,14 +3,14 @@
   "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
   "PR": 2606,
-  "deployment_B3": null,
+  "deployment_B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
   "deployment_git_sha": null,
-  "runtime_release_id": null,
-  "canonical_candidate_sha256": null,
-  "candidate_artifact_id": null,
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "canonical_candidate_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+  "candidate_artifact_id": 18013080496,
   "current_source_CI_acceptance": "PENDING_ORIGINAL_TERMINAL_AUDIT",
-  "current_B_Host_CI": "NOT_CREATED_BY_THIS_PLAN",
-  "original_publish_authorization": "NOT_GRANTED_BY_THIS_PLAN",
+  "current_B_Host_CI": "EARLY_ORIGINAL_COLLECTION_IN_PROGRESS_BY_METADATA; no acceptance yet",
+  "original_publish_authorization": "No exact new publication approval supplied; this plan grants none",
   "original_verify3": "NOT_RUN",
   "actual_ChatGPT_descriptors": "NOT_CAPTURED",
   "actual_runtime_calls": 0,
@@ -140,5 +140,8 @@
     "backend/mezan_mcp/gateway.py": {},
     "backend/mezan_mcp/security.py": {},
     "scripts/amasi_ai_scope_profile.py": {}
-  }
+  },
+  "deployment_B3_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "input_binding_role": "FROZEN_INPUT_ONLY; source/B/Host/native/publication/actualChatGPT acceptance are separate",
+  "B3_PR": 2607
 }

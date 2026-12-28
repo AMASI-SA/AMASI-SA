@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "CASES.json",
-      "bytes": 5188,
-      "sha256": "8425df8d310560060fc76cbe17fff4001cfdafe9e54d23da9244eddae90b109b"
+      "bytes": 5485,
+      "sha256": "28524744468efff78ea545a64c08a57e4a4d434c2cbc6e529168debd0480c4bf"
     },
     {
       "path": "INPUT-HISTORICAL-CASES.json",
@@ -18,20 +18,22 @@
     },
     {
       "path": "PLAN.md",
-      "bytes": 7033,
-      "sha256": "c3b7a5cf3ab52c5a17c269544d96923a7291f0a80788ad7964c8b3ddd5832b94"
+      "bytes": 7512,
+      "sha256": "731609c9f276b1cd1491aeab9a8b4addb902994f7bf6d701482c854996bff3ab"
     },
     {
       "path": "SOURCE-A3-BINDING.json",
-      "bytes": 5071,
-      "sha256": "9179e96b53cb309bc1ee338363a16c796d7c2a6f05515cafd654514d59b96e92"
+      "bytes": 5534,
+      "sha256": "cf708802931060052b1d71bba22f9955d73fddbf8716e89f13417b53c84ed8af"
     },
     {
       "path": "STATIC-REVIEW.json",
-      "bytes": 673,
-      "sha256": "39abd1fc2df4cde2a5af50dcb074fa3de271b3e4ba6956ffbf5963bc084083f1"
+      "bytes": 788,
+      "sha256": "06f27aa2fe9763dcc435f2803324487cfe9e8b36ad3f55800a3a6e7e0372b0a3"
     }
   ],
   "execution": "NOT_RUN",
-  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12"
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "B3_input": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "actual_deployment_git_sha": null
 }
