@@ -1,0 +1,65 @@
+{
+  "task": "AMASI-B3-ORIGINAL-TERMINAL-CI-20261228",
+  "state": "B3_FULL_TERMINAL_CI_AND_HOST_LOCAL_FROZEN; independent review and remote readback pending",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "sourceCI_remote_commit": "0d1db1d9ae644df9491606f58adacc2bca0f4ffa",
+  "sourceCI_transport": "Exact original23MB sourceCI archive stored as45immutableGitblobparts+INDEX; no source/result change",
+  "final_B3_freeze": {
+    "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+    "REPORT_sha256": "bf6a5fd4973d9640d530c25bf8849cb84e1788e1739c3ca99c48c474fbfac8eb",
+    "RISK_sha256": "b9affb3a0df353ab7dfbd6d9eb3aa109150a8d99b63eec533c41c1b27523b3e7",
+    "MANIFEST_sha256": "178b5fb7b085af746e4d86028040301e54548de1ed9d3dbb449b62e7ca5a4d02",
+    "RAW": {
+      "file": "B3-CI-01.zip",
+      "bytes": 50329922,
+      "sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+      "members": 1336,
+      "manifest_rows": 1335,
+      "CRC_and_all_hashes_verified": true
+    },
+    "counts": {
+      "workflows": 22,
+      "workflow_success": 21,
+      "workflow_Creator_conditional_skip": 1,
+      "original_attempts": [
+        1
+      ],
+      "jobs": 45,
+      "successful_job_logs": 39,
+      "conditional_job_skips": 6,
+      "checks": 46,
+      "successful_checks": 40,
+      "conditional_check_skips": 6,
+      "required4": "SUCCESS",
+      "successful_attempt_raw_ZIPs": 21,
+      "artifact_ZIPs": 21,
+      "XML_packets": 20,
+      "XML_case_observations_passed": 22395,
+      "XML_failure_error_skip": 0,
+      "literal_B3_checkouts": 20,
+      "PR_merge_tree_equivalent_checkouts": 19,
+      "same_source_current_Host_payloads_reused": 6
+    },
+    "state": "LOCAL_FROZEN; remote raw transport next; no release approval"
+  },
+  "actual_deployment_git_sha": null,
+  "actual_native_Code": "Not performed by this agent; root owns separate operation",
+  "actual_ChatGPT_acceptance_calls": 0,
+  "publication_authorization": "No exact new approval supplied; this evidence is not approval",
+  "production_changed_by_this_agent": false,
+  "next": "Finish exact remote raw chunk publication/readback; shared independent B3 review; root alone handles actualCode/lease/merge/publication and actual tool acceptance.",
+  "B3_raw_transport": {
+    "branch": "codex/amasi-b3-terminal-ci-evidence-20261228",
+    "raw_parts": 96,
+    "index": "docs/operations/AMASI-B3-TERMINAL-CI-EVIDENCE-20261228/RAW-PARTS/INDEX.json",
+    "raw_bytes": 50329922,
+    "raw_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+    "actual_deployment_git_sha": null,
+    "exact_new_publication_approval": false,
+    "first_transport_HTTP401_preserved": true
+  }
+}

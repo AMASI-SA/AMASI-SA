@@ -1,0 +1,199 @@
+{
+  "task": "AMASI-B3-ORIGINAL-TERMINAL-CI-20261228",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "sole_parent_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "PR": 2607,
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "candidate_JSON_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+  "specification_verdict": "PASS_ORIGINAL_TERMINAL_B3_CI_AND_HOST_CUSTODY",
+  "quality_verdict": "QUALIFIED; independent complete B3 review pending",
+  "actual_native_Code_or_deployment_acceptance": false,
+  "publication_approval": false,
+  "counts": {
+    "workflows": 22,
+    "workflow_success": 21,
+    "workflow_Creator_conditional_skip": 1,
+    "original_attempts": [
+      1
+    ],
+    "jobs": 45,
+    "successful_job_logs": 39,
+    "conditional_job_skips": 6,
+    "checks": 46,
+    "successful_checks": 40,
+    "conditional_check_skips": 6,
+    "required4": "SUCCESS",
+    "successful_attempt_raw_ZIPs": 21,
+    "artifact_ZIPs": 21,
+    "XML_packets": 20,
+    "XML_case_observations_passed": 22395,
+    "XML_failure_error_skip": 0,
+    "literal_B3_checkouts": 20,
+    "PR_merge_tree_equivalent_checkouts": 19,
+    "same_source_current_Host_payloads_reused": 6
+  },
+  "required_checks": [
+    {
+      "name": "Backend preflight",
+      "id": 161427885685,
+      "conclusion": "success"
+    },
+    {
+      "name": "Frontend build",
+      "id": 161427885640,
+      "conclusion": "success"
+    },
+    {
+      "name": "Backend security contracts",
+      "id": 161427885344,
+      "conclusion": "success"
+    },
+    {
+      "name": "Frontend dependency and CSP checks",
+      "id": 161427885066,
+      "conclusion": "success"
+    }
+  ],
+  "actual_PR_merge_checkout": "8f4e4e93a80afffe8341e1001877d6fc88b08a77",
+  "actual_PR_merge_parents": [
+    "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "fca5c691189f9c5e70117a56cd1122a1452320dd"
+  ],
+  "actual_PR_merge_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "lineage": "Independent fresh no-alternates Git store:7693records each J/A3/B3;8b..A3 full-history intentempty;A3->B3 intentonly exact1792040B candidate; source/base/RG/publicorigin verified. Actual checkout logs and GitAPI trees separately bound.",
+  "source_binding_path": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\git-binding\\20261228T020406437969Z\\BINDING.json",
+  "Host_layer": {
+    "original_release_run": 52202674094,
+    "Host20_job": 161428948351,
+    "Host24_job": 161428948345,
+    "actual_literal_B3": true,
+    "platform": "Actual original Linux CI; Host20.20.2/24.19.0, governedNode22.23.2/Yarn1.22.22",
+    "generated_tar_members_each": 402,
+    "generated_regular_mode_size_hash_records_each": 396,
+    "public_build_files": 390,
+    "build_regular_files": 393,
+    "frontend_package_records": 1899,
+    "backend_package_records": 1760,
+    "regular_records_equal_between_Hosts_and_current_candidate": true,
+    "package_counts_and_record_digests_rederived": true,
+    "HTTP": "Original successful inline runtime JSON/MIME/SPA/cache assertion step and retained governed runtime log; no separate rawHTTP response/header trace retained. This is CI, not actual Emergent/deployed acceptance.",
+    "package_retention": "Native verifier count/digest/required-member and isolated Gitless identity/health success; no full isolated package directory dump.",
+    "origin_commit": "6abbb7fc706d80e661b1feb4b012a88005b08a68",
+    "origin_manifest_sha256": "f1be0833717b048d6d3d4ef03ff731139650e92b527a4e2b729837d0f42dc881",
+    "origin_raw_sha256": "c19bc8dd1c20069ba18b3c13259bba57524f05b7d1e34ccef34c05fa7191b236",
+    "reuse": "Current two Host logs+fouroriginalZIPs copied byte-exact after220originrows/221CRC checks and matched fresh own original B3 API; no duplicate Host GETs. Original first publication-client timeout and successful origin readback remain transport qualifications."
+  },
+  "cohorts": [
+    {
+      "name": "Meta",
+      "static_new": 104,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 104,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "Google",
+      "static_new": 30,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "TikTok",
+      "static_new": 115,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "Snap",
+      "static_new": 19,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 19,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "Executive",
+      "static_new": 27,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 27,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "Charge",
+      "static_new": 44,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 44,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "TeamPlans",
+      "static_new": 6,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "TeamGateway",
+      "static_new": 46,
+      "new_XML": {
+        "error": 0,
+        "failure": 0,
+        "passed": 46,
+        "skipped": 0
+      }
+    }
+  ],
+  "module_totals": {
+    "test_meta_management_readiness": 106,
+    "test_mezan_mcp_ads_decision_marketing": 41,
+    "test_mezan_mcp_ai_executive": 45,
+    "test_operational_order_charge_export": 71,
+    "test_mezan_ai_team_plans": 17,
+    "test_mezan_mcp_ai_team": 57,
+    "test_amasi_ai_scope_profile": 96
+  },
+  "quiet_qualifications": {
+    "Google": "30new in original whole-module native167P/noSKIP at job161427885283 line383; ADS_LEASE_TEST_MONGO_PORT27017 plus committed realMotor loopbackfixture. No percaseXML. Offline30SKIP twice retained:161427885213/185 and161427884902/3436,60skip observations.",
+    "TikTok": "115new in original full-module native927P/noSKIP at job161427884364 line286; explicitTEST_TIKTOK_MONGO_URL. No percaseXML or fabricated115P standalone total.",
+    "Meta": "104new individual nativeXML PASS/106module; original offline57P104SKIP job161427885344 line1016 retained.",
+    "all_XML_no_skips_is_not_global_no_skip_claim": true
+  },
+  "evidence_paths": {
+    "LATEST-SNAPSHOT.json": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T015202131024Z\\SNAPSHOT.json",
+    "LATEST-PAYLOADS.json": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\payloads\\20261228T015724031817Z\\PAYLOADS.json",
+    "LATEST-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\audits\\20261228T015724031817Z-20261228T020552126139Z\\REPORT.json",
+    "LATEST-CHECKS-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\check-audit\\20261228T020636284683Z\\REPORT.json",
+    "LATEST-CHECKOUT-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\checkout-audit\\20261228T020552087804Z\\REPORT.json",
+    "LATEST-COHORT-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\cohort-audit\\20261228T020725568938Z\\REPORT.json"
+  },
+  "coverage_context_addendum": "COVERAGE-CONTEXTS.json",
+  "package_count_digest_addendum": "PACKAGE-COUNT-DIGEST-ADDENDUM.json",
+  "no_rerun_cancel_dispatch_waiver_tests_build_adapter_Code_lease_or_business_action_by_collector": true,
+  "author_qualification": "R11/view source author; this data-only custody is not independent source/B3 approval. SourceCI and Host independent reviews are separate; shared review of this terminal packet pending.",
+  "historical_A091_B5887": "Frozen INPUT ONLY; no old payload or current acceptance reused.",
+  "next": "Independent complete B3 review; root alone handles actual nativeCode/merge/lease and separately authorized publish; original verify3 and actualChatGPT financial7/inventory cases remain required."
+}

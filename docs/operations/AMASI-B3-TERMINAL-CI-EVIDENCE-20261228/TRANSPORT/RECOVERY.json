@@ -1,0 +1,25 @@
+{
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "raw_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+  "original_errors": [
+    {
+      "part": "docs/operations/AMASI-B3-TERMINAL-CI-EVIDENCE-20261228/RAW-PARTS/part-014.bin",
+      "error": "('part-014', 1, 'gh: Bad credentials (HTTP 401)\\n')"
+    }
+  ],
+  "recovered_parts": [
+    {
+      "part": 14,
+      "path": "docs/operations/AMASI-B3-TERMINAL-CI-EVIDENCE-20261228/RAW-PARTS/part-014.bin",
+      "local_file": "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\B3-CHUNK-TRANSPORT\\part-014.bin",
+      "offset": 7340032,
+      "bytes": 524288,
+      "sha256": "a71a404760af8417ba1796c6abff4b563a94420fb6413bdfedd76ba3d1ce3432",
+      "expected_git_blob": "c268076c846d968ad1e2bab8ec4e732ba17e8707",
+      "git_blob": "c268076c846d968ad1e2bab8ec4e732ba17e8707",
+      "first_HTTP401_retained": "part-014.receipt.json / stdout / stderr unchanged",
+      "recovery": "One same immutableblob recovery after original401; no CI/source/archive change. Fresh lookup before retry retained."
+    }
+  ],
+  "no_source_test_CI_archive_or_guard_changes": true
+}

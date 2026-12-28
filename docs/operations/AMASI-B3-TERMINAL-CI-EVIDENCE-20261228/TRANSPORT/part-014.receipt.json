@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "C:\\Program Files\\GitHub CLI\\gh.exe",
+    "api",
+    "--method",
+    "POST",
+    "--allow-escape-sequences",
+    "repos/AMASI-SA/AMASI-SA/git/blobs",
+    "--input",
+    "D:\\CodexTaskEvidence\\AMASI\\B3_TERMINAL_CI_20261228\\r11_port_after_guard\\B3-CHUNK-TRANSPORT\\part-014.input.json"
+  ],
+  "exit": 1,
+  "timed_out": false,
+  "started_utc": "2026-12-28T02:15:47.831251+00:00",
+  "ended_utc": "2026-12-28T02:16:24.145808+00:00",
+  "stdout_bytes": 95,
+  "stdout_sha256": "097cdf97d628ed836793aa34259cc3ebe886cf760875b47b5e37b068698b9aaf",
+  "stderr_bytes": 31,
+  "stderr_sha256": "33b0294298d5029730486a8c9671a03841dcf76b0b8afc686b0279a10cb55722"
+}
