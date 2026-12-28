@@ -1,0 +1,38 @@
+[
+  {
+    "id": "A3-01",
+    "requirement": "Producer binds exact e460/8b",
+    "evidence": "Original run/job/API attempt1 plus actual Ubuntu checkout log and independent source Git tree/sole parent",
+    "result": "PASS"
+  },
+  {
+    "id": "A3-02",
+    "requirement": "Original archive custody",
+    "evidence": "Artifact API size/digest == download == upload log digest/ID; sole ZIP member CRC/size/SHA",
+    "result": "PASS"
+  },
+  {
+    "id": "A3-03",
+    "requirement": "Original canonical Linux validation",
+    "evidence": "Successful step11 includes actual canonical call with set-euo pipefail; step12 uploads same candidate path; source originals byte anchored",
+    "result": "QUALIFIED_PASS_NO_LOCAL_LOADER"
+  },
+  {
+    "id": "A3-04",
+    "requirement": "Scope/critical Git source bindings",
+    "evidence": "3637 path/mode/blob bindings and six critical exact byte SHA256 matches; source root/base/frontend tree checked",
+    "result": "PASS_GIT_BINDING"
+  },
+  {
+    "id": "A3-05",
+    "requirement": "New RG and original intent ancestry",
+    "evidence": "RG6110c624... carried by original member; source direct parent8b; source intent unchanged/historyempty",
+    "result": "PASS_INPUT_DATA"
+  },
+  {
+    "id": "A3-06",
+    "requirement": "SourceCI/B3/release acceptance",
+    "evidence": "Separate tasks and future exact-head gates",
+    "result": "NOT_CLAIMED"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "task": "AMASI-RECONCILED-A3-ORIGINAL-CANDIDATE-20261228",
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "source_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "run_id": 52200842394,
+  "artifact_id": 18013080496,
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "status": "ORIGINAL_CANDIDATE_INPUT_ONLY",
+  "release_acceptance": false,
+  "sourceCI": "Separately collected by R11; no final verdict in this early packet."
+}

@@ -1,0 +1,16 @@
+{
+  "task": "AMASI-RECONCILED-A3-ORIGINAL-CANDIDATE-20261228",
+  "ZIP": {
+    "file": "CANDIDATE-A3-RAW-01.zip",
+    "bytes": 1976185,
+    "members": 109,
+    "sha256": "ee8ce68747b743c6cfecf2ac13c84640ec02a7902e40f933b29187f223487fcc",
+    "CRC_PASS": true,
+    "all_manifest_members_verified": 108
+  },
+  "REPORT_sha256": "8db39a370de91b37eb24e930314f9cceebdee8144065aa8475ea2472f6e07a07",
+  "MANIFEST_sha256": "ae4363646d09bb6dbb7294575671297ee5ae982799877ba3f5bf2c00d5b5586f",
+  "SOURCE_ANCHORS_sha256": "a6da2cdba272646391a441965c703496df5df66e7610dd23a63cd44527db85f0",
+  "acceptance_role": "INPUT_ONLY",
+  "source_B_CI_Code_lease_or_provider_writes": false
+}

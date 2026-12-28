@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "task": "AMASI-RECONCILED-A3-ORIGINAL-CANDIDATE-20261228",
+  "verdict": "QUALIFIED_PASS_ORIGINAL_CANDIDATE_INPUT_ONLY",
+  "release_acceptance": false,
+  "source_CI_terminal_acceptance": false,
+  "producer": {
+    "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+    "source_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "run_id": 52200842394,
+    "run_attempt": 1,
+    "job_id": 161422017728,
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52200842394/job/161422017728",
+    "actual_checkout_ID": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "runner": "Original Ubuntu log",
+    "steps_11_12": [
+      {
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-28T01:17:00Z",
+        "completed_at": "2026-12-28T01:17:03Z"
+      },
+      {
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-28T01:17:03Z",
+        "completed_at": "2026-12-28T01:17:04Z"
+      }
+    ],
+    "raw_original_job_log_bytes": 897538,
+    "raw_original_job_log_sha256": "f910a700d02bb3deb035cf4b5a6a1abed2f52bdfe024ef6ba9e2598d9a5f18c9",
+    "original_job_metadata_sha256": "1a29253219930055f38f327109ac17862922667dbf53c0d9555189ae65203736",
+    "canonical_call_line_1based": 8726,
+    "log_freeze_block_lines_1based": [
+      8700,
+      8756
+    ],
+    "canonical_call": "load_candidate_release_intent(candidate_path,source_git_sha=SOURCE_GIT_SHA,source_base_git_sha=SOURCE_BASE_GIT_SHA)",
+    "unmasked_error_handling": "Original set-euo pipefail;steps11/12 SUCCESS;no swallowed canonical-loader error",
+    "subsequent_upload_same_path": true,
+    "artifact_id": 18013080496,
+    "archive_bytes": 511412,
+    "archive_sha256": "7564d017c4152e4a2c6c197d6ab7be7cf9b26aab3ded65a66aa263361dd2433d",
+    "server_digest_exact": true,
+    "member_bytes": 1792040,
+    "member_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+    "member_source_git_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "member_source_base_git_sha": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "schema_version": 2,
+    "JSON_hash_not_printed_by_original_step": true,
+    "hash_custody": "Sole original ZIP member CRC/hash;original upload log digest/ID == API/digest == exact downloaded ZIP,adjacent original same-path Freeze/loader/upload steps.",
+    "original_freeze_stdout": "Redirected to unretained RUNNER_TEMP freeze.log;not claimed as retained output",
+    "acceptance_role": "INPUT_ONLY",
+    "other_source_CI": "Collecting;Readiness input is not all-workflow or release acceptance",
+    "reviewer_executed_loader_build_or_CI_rerun": false,
+    "no_AB_HostB_release_or_publication_acceptance": true
+  },
+  "source_anchors": {
+    "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+    "source_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "source_base_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+    "sole_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "actual_source_branch": "codex/amasi-reconciled-a3-source-20261228",
+    "source_tree_entries": 7693,
+    "base_tree_entries": 7693,
+    "intent_record_unchanged": true,
+    "base_to_source_intent_fullhistory_empty": true,
+    "exact_source_records": [
+      {
+        "path": ".github/workflows/mezan-production-release.yml",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+        "bytes": 33985,
+        "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+        "local_member": "workflow-original.yml"
+      },
+      {
+        "path": "scripts/emergent_deployment_adapter.py",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+        "bytes": 75902,
+        "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+        "local_member": "adapter-original.py"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+        "bytes": 11119,
+        "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+        "local_member": "SOURCE-AGENTS.md"
+      }
+    ],
+    "Freeze_workflow_body_sha256": "ce5c089135d60cfc3f696b29c941102fe9235acd9a53c962f41a66736c0855bd",
+    "Freeze_has_unmasked_set_e_and_direct_loader_no_continue_or_except": true,
+    "canonical_function": {
+      "path": "scripts/emergent_deployment_adapter.py",
+      "line": 1250,
+      "end_line": 1299,
+      "code_sha256": "fb37d2049b2e60e4aa2592cc88067d874ba7a4407eda3fd050b48803baf67119"
+    },
+    "candidate_runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "scoped_record_bindings": {
+      "backend_runtime_source": {
+        "records": 1759,
+        "all_path_mode_blob_bindings_match_Git": true,
+        "individual_noncritical_SHA256_bytes_not_downloaded_or_rehashed": true
+      },
+      "release_control_source": {
+        "records": 372,
+        "all_path_mode_blob_bindings_match_Git": true,
+        "individual_noncritical_SHA256_bytes_not_downloaded_or_rehashed": true
+      },
+      "frontend_source": {
+        "records": 1506,
+        "all_path_mode_blob_bindings_match_Git": true,
+        "individual_noncritical_SHA256_bytes_not_downloaded_or_rehashed": true
+      }
+    },
+    "six_critical_byte_hashes": [
+      {
+        "path": "backend/frontend_build_identity.py",
+        "bytes": 27060,
+        "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+        "git_blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+      },
+      {
+        "path": "backend/integrations/qoyod_manual/routes.py",
+        "bytes": 28927,
+        "sha256": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232",
+        "git_blob": "fbba6d7222b0d1aeb17a1369ed92ea64887c62fe"
+      },
+      {
+        "path": "backend/integrations/qoyod_manual/send.py",
+        "bytes": 153956,
+        "sha256": "80ecb18680e9bbee3647e8286d8963fcf129997ee185d3d830155dfd8d02796a",
+        "git_blob": "f4c24594ca2e1c4b242a317660efb733199674fb"
+      },
+      {
+        "path": "backend/release_identity.py",
+        "bytes": 6279,
+        "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+        "git_blob": "ee4d95f2808f114435dfccef38b77276875cbb0b"
+      },
+      {
+        "path": "backend/release_protocol_v5.py",
+        "bytes": 61486,
+        "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+        "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+      },
+      {
+        "path": "backend/server.py",
+        "bytes": 213606,
+        "sha256": "6e4b4014ca7d9f470f28f7b3b61742bd576e360416035985618eddefa58c4307",
+        "git_blob": "bcad4f50c7dfea5399e68e12a7687b48dc10b157"
+      }
+    ],
+    "source_mutated_or_loader_executed": false,
+    "source_store_no_alternates": true,
+    "fresh_remote_production": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8\trefs/heads/hotfix/prod-snap-meta-final"
+  },
+  "scope": "GET-only original GitHub producer/candidate collection, independent Git records and static canonical-source AST capture. No local loader/build/test execution.",
+  "first_metadata_qualification": {
+    "file": "INPUT-METADATA-CLASSIFICATION.json",
+    "classification": "Initial branch label in nonauthoritative input had a3/source word order transposed; original retained. Original API branch/Git identity independently establish the actual branch. Source SHA/tree/base and all collection assertions unaffected."
+  },
+  "limitations": [
+    "Original Freeze stdout was redirected to an unretained RUNNER_TEMP file; not claimed as retained evidence.",
+    "Candidate JSON SHA is independently derived from sole original ZIP member, not printed by original step. ZIP upload ID/digest and API/download equality supply custody.",
+    "All 3637 scoped path/mode/blob records match actual Git; individual noncritical byte SHA256 values were not separately downloaded or rehashed. Original successful Linux canonical step supplies original validation evidence.",
+    "Other SourceCI is owned separately; this packet does not declare it terminal or accepted.",
+    "Historical A091/B5887/50b inputs and reports remain unchanged.",
+    "This is source INPUT evidence; no B3 intent, production mutation, guard, lease, Cloud or runtime acceptance is performed by this agent."
+  ],
+  "files": {
+    "raw_original_API": "ci/candidate-early/ORIGINAL-RUN-API.json;ORIGINAL-ARTIFACTS-API.json",
+    "raw_job_metadata": "ci/canonical-linux/ORIGINAL-READINESS-JOBS.json",
+    "raw_original_job_log": "ci/canonical-linux/161422017728.log",
+    "raw_original_ZIP": "ci/candidate-early/original-artifact-18013080496.zip",
+    "raw_JSON_member": "ci/candidate-early/release-intent-v5.json",
+    "canonical_workflow_source": "ci/canonical-linux/workflow-original.yml",
+    "canonical_loader_source": "ci/canonical-linux/adapter-original.py",
+    "source_anchor_report": "ci/canonical-linux/SOURCE-ANCHORS.json"
+  },
+  "no_source_B_CI_Code_lease_or_provider_writes": true
+}
