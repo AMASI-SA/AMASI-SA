@@ -1,0 +1,107 @@
+{
+  "state": "N01_DRIVER_SESSION_CAPABILITY_REFUSAL_CACHE_CAUSE_UNPROVEN",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "Root_decision_sha256": "ea9377086923406e45083cef81aa4b60f687df2be23a033db1d7253e3fadc579",
+  "input_manifest_sha256": "59dfa9a951b63232b7f9e3cccef1dc4d11f46fee416a1811a27847ac8130f105",
+  "actual": {
+    "START_invocations": 1,
+    "START_exit": 0,
+    "outer_invocations": 1,
+    "outer_exit": 1,
+    "explicit_fixture_clients": 1,
+    "N01_results": 1,
+    "N01_failures": 1,
+    "N20_results": 0,
+    "N18_results": 0,
+    "fatal_setup_errors": 0,
+    "observed_source_modules": 24,
+    "observed_source_exec_file_records": 24,
+    "source_find_wire_started": 3,
+    "source_find_wire_succeeded": 3,
+    "source_business_write_API_calls": 0,
+    "source_native_catalog_find_API_attempts": 1,
+    "source_native_catalog_find_wire_events": 0,
+    "STOP_invocations": 1,
+    "STOP_exit": 0
+  },
+  "actual_XML": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "sha256": "119b05ab556a733c0e20a36d7125843cb54f077877bbeae561a299d025c4398c"
+  },
+  "failed_assertion": {
+    "file": "NATIVE-HARNESS-06.py",
+    "function": "invoke",
+    "line": 337,
+    "message": "Native local ASGI invocation refused",
+    "original_ASGI_envelope_sha256": "548e5aed9ade277455400463c1a4154e3403cda83c81da1447081536385acd8b",
+    "envelope_generic_isError": true,
+    "source_error_type_or_root_cause_unproven": true
+  },
+  "bootstrap": {
+    "actual_driver_ExtendedJSON_reply_retained": true,
+    "getCmdLineOpts_receipt_sha256": "3608401835266789dc183b9f895e137bca1eb3b6f3f417aac33ae101b2ab7f64",
+    "replication_name_field_shapes": {
+      "replSet": {
+        "type": "str",
+        "exact_expected_set": true
+      }
+    },
+    "held_server_identity_and_primary_verified": true,
+    "successful_replSetInitiate_reply_body_retained_separately": false,
+    "raw_network_reply_claim": false
+  },
+  "closure": {
+    "business_collections_before_after_equal": true,
+    "exact_fixture_UUID_drop_verified": true,
+    "remaining_collections": 0,
+    "no_other_DB_or_FS_deletion": true,
+    "client_close_without_cleanup_error": true,
+    "exact_owned_STOP_verified": true,
+    "separate_fresh_dotnet_empty_port_verified": true,
+    "source_after_exact_and_clean": true
+  },
+  "provenance_limit": "These are recorded source-path/import/exec-file hashes, not full process/dependency/cache exclusivity or bytecode identity proof.",
+  "selector_not_coverage": "Only RESULT cases/XML/wire qualify actual case execution, not AUDIT.executed_slice_ids selector.",
+  "N20_N18": "NOT_RUN",
+  "other18": "NOT_IMPLEMENTED_NOT_RUN",
+  "private_original_archive": {
+    "bytes": 431362,
+    "sha256": "b8ca507e0ea1b98c725b6dcdbd7cfa0dd6325a393af63390f9e30aba5c6f0478",
+    "members": 167,
+    "inner_hashes": 166,
+    "CRC_and_member_hashes_exact": true,
+    "location": "PRIVATE_D_ONLY"
+  },
+  "private_manifest_sha256": "0acc2f84e0831251728a8c15e05df91971e582f026e5b8b1ed825e99daae437f",
+  "raw_audit_sha256": "56a93844da8f4eb8837bb7fbc06f4ed9efbb2d237803798b93b2e00a04544b71",
+  "original_native_result_sha256": "d3eaf7a1c578d1dd641e2462b0bb914b456188e8c4fb2f22cb4104924806e97b",
+  "source_MQL_quantity_coverage_current_production_release_CI_or_owner_acceptance": false,
+  "driver_error": {
+    "exception_type": "pymongo.errors.ConfigurationError",
+    "message": "Sessions are not supported by this MongoDB deployment",
+    "unique_class_message_signatures": 1,
+    "propagation_frame_events": 9,
+    "source_origin_frame": "ads_decision_sources.DecisionCursor.to_list:122",
+    "cached_topology_or_connection_capability_retained": false
+  },
+  "observer": {
+    "installed": true,
+    "restored": true,
+    "source_frame_calls": 190,
+    "recorded_exception_events": 9,
+    "recorded_bytes": 2578,
+    "dropped_events": 0,
+    "truncated_messages": 0,
+    "internal_errors": 0,
+    "complete": true,
+    "current_thread_source_phase_only": true,
+    "byte_cap_is_serialized_record_payload_not_fullfile_or_memory": true
+  },
+  "observer_events_sha256": "0c360cc42cc8eb7af431e88154bc88c8674e19a5c85aeaed6f0c097bff69f678",
+  "observer_status_sha256": "81de7245e1c5d4a8312a3774da0ff14c4e148a526ccd9d5b5f42c993051cf8d9",
+  "earlier_N01_failure_preserved_separately": true
+}

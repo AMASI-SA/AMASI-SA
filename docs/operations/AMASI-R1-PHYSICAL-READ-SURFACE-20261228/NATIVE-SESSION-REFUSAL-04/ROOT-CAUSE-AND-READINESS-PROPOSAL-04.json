@@ -1,0 +1,12 @@
+{
+  "state": "READINESS_HYPOTHESIS_PLAN_ONLY_NO_EDIT_OR_NEW_RUN",
+  "confirmed_outcome": "N01 failed with ConfigurationError: explicit sessions were rejected before catalog command wire. Nine source exception events share that signature.",
+  "unproven_hypothesis": "Cached driver topology or connection capability after replica initialization with the same pre-init client. That cache was not recorded by the original. Server hello reply alone cannot prove it.",
+  "minimal_next_scope": [
+    "Read locally installed PyMongo4.20.3 public topology_description/logical_session_timeout_minutes definitions without importing a driver or creating a client.",
+    "Prepare a reviewed bootstrap-only successor plan to save actual public cached capability immediately before N01 and to wait bounded readiness from the same client if needed.",
+    "No second client, heartbeat override, forced cache/session values, driver/private state patches, source edits, source read-deadline changes, or PASS classification.",
+    "Preserve native04 and all earlier outcomes; new exact pins, fresh owned identity and Root execution decision required before any new native attempt."
+  ],
+  "native_retry_or_edit_after_failure": false
+}

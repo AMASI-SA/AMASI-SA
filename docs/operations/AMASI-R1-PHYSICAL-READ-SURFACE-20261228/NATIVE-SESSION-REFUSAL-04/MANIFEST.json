@@ -1,0 +1,15 @@
+{
+  "state": "SANITIZED_ORIGINAL_N01_FAILURE_ONLY_PRIVATE_RAW_D_ONLY",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 4354,
+      "sha256": "bcbb13f66697253dcaac470811ea0218864737900d078729b908f562c69706e3"
+    },
+    {
+      "path": "ROOT-CAUSE-AND-READINESS-PROPOSAL-04.json",
+      "bytes": 1215,
+      "sha256": "7029adf9076260dd4256d271dd3986720f1ee022fcad8fb1cd55d4701bcc3482"
+    }
+  ]
+}
