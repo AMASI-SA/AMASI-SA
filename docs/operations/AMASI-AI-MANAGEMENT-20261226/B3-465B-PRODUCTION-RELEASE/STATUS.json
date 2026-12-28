@@ -135,5 +135,32 @@
     "original_new_verify_calls": 0,
     "custody": "Actual Chrome UI observation; original prepublish raw streams retained in owned /tmp root pending full guard raw archive.",
     "next_safe_action": "Monitor this same publication until a newer explicit Deployment Succeeded or failure. Never repeat publish. Only after newer UI success run one original verify command internally3, preserve original output then require guard inactive."
-  }
+  },
+  "original_guard_raw": {
+    "state": "ORIGINAL_PREPARE_AND_PREPUBLISH_RAW_VERIFIED",
+    "zip_bytes": 243868,
+    "zip_sha256": "754d0fafe323d50d91893b4f3bddd4c81f2802cb0a0a02bcf8deec46f1136686",
+    "manifest_rows": 6,
+    "crc_members": 7,
+    "all_original_stream_hashes_match": true,
+    "original_results": {
+      "prepare": {
+        "exit_code": 0,
+        "started_utc": "2026-12-28T03:19:04.180324+00:00",
+        "finished_utc": "2026-12-28T03:19:08.945795+00:00",
+        "stdout_sha256": "c82450ca4773fe32ed24889e6768ada1aae7b0d671de1832e7508429510cd090",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "prepublish": {
+        "exit_code": 0,
+        "started_utc": "2026-12-28T03:21:54.175432+00:00",
+        "finished_utc": "2026-12-28T03:21:59.705536+00:00",
+        "stdout_sha256": "06308baa67c7366f8374b06a9f2d40b2be2e7c3cb779de56c76277b15e19e6f7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "publication_success_claim": false,
+    "original_verify_calls": 0
+  },
+  "independent_main_review_commit": "26bf5ba445ed64c25e56070124fe43c80f7e04a4"
 }
