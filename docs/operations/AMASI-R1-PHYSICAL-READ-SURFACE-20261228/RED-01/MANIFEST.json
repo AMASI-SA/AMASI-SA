@@ -1,0 +1,26 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "scope": "R1_QUALIFIED_RED_ONLY_NO_PRODUCT_CHANGE",
+  "files": [
+    {
+      "path": "R1-READ-SURFACE-RED-RAW-01.zip",
+      "bytes": 43073,
+      "sha256": "e5c0eaf62e4beaf17f069646419cb0d43694d7a122d15a9415cb25c5b8bb754b"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 3541,
+      "sha256": "02f86d955ef4d3806c35648c44cf15e30ef638227d639de036b0d3dd28ab5cdd"
+    },
+    {
+      "path": "RED-01-PROOF.json",
+      "bytes": 1647,
+      "sha256": "85f92a03cb54f82c60418d89b1087096255855ffbf539d3af5b0654bf9dd8f9b"
+    },
+    {
+      "path": "RED-REPORT-01.json",
+      "bytes": 2204,
+      "sha256": "5fc33cf9b4886cc344c5bf33692f325d1ed36e6385b6289555b82413d114f939"
+    }
+  ]
+}

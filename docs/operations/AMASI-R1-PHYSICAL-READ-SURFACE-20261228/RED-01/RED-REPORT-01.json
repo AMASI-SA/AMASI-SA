@@ -1,0 +1,32 @@
+{
+  "state": "QUALIFIED_ORIGINAL_SOURCE_RED_ONLY_NO_PRODUCT_CHANGE",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "contract_commit": "d92f625e55e5d43eabe69de0a2773aa733958153",
+  "contract_sha256": "3eed784ce7492fc883be092e65525cc918b222436585084b5cb178f627448464",
+  "result": {
+    "failed": 1,
+    "passed": 1,
+    "errors": 0,
+    "skips": 0,
+    "pytest_exit": 1,
+    "outer_elapsed_seconds": 2.616199099982623,
+    "stderr_bytes": 0
+  },
+  "meaning": "Feature gap only: unchanged stable finance_read.invoke/read_ready returns saved status, with no product_evidence branch. Default owner-fenced read-only status control passes. Public original descriptor also excludes new selectors/section; this is not a live public-validation bug.",
+  "execution_context": "Immutable Git exports A6, not literal checkout. Actual5 module imports/exec records and source/test/harness bytes verified.",
+  "boundaries": [
+    "Authorization and release are synthetic test boundary stubs; no native auth/runtime claim.",
+    "mezan_mcp namespace parent omits gateway-importing startup; no full HTTP/JSON-RPC or server startup run.",
+    "Standard local event loop bootstrapped before application imports/guards. After guards:0 client construction attempts/refusals; original actual PyMongo classes remain fenced; local gethostname only.",
+    "Original bounded metadata reader and timeout execute against FakeDB; no real DB/client/provider/MCP/Code/native worker/flags/lease or production writes.",
+    "No product worktree, source patch, native Mongo query/transaction, Linux CI, data absence, stock coverage or quantity-zero claim."
+  ],
+  "pins": {
+    "XML": "ff575fa0059b425e4e59b3ead77a78487a58bf9c548c72b2ffce2ec657134a2a",
+    "AUDIT": "4d2c4113473dda6a929e9b4fa305d4167be5987cb3d30cdaef80f01938419cd7",
+    "test": "c7a78786339fffe0e31030360d9a69394dbc88a98816e18fab5c4d80612448fa",
+    "harness": "c8a93c841c212dc5c19f99e4a99243d10f27bf4ff1e2c32a956ce20d076b21a3"
+  },
+  "next": "Await Root review of the two-runtime-path scope before product expansion. Fixed operation/field contract can be refined as data. Actual B review preempts R1."
+}

@@ -1,0 +1,111 @@
+{
+  "scope": "R1_QUALIFIED_RED_ONLY_NO_PRODUCT_CHANGE",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "files": [
+    {
+      "path": "RED-REPORT-01.json",
+      "bytes": 2204,
+      "sha256": "5fc33cf9b4886cc344c5bf33692f325d1ed36e6385b6289555b82413d114f939"
+    },
+    {
+      "path": "RED-01-PROOF.json",
+      "bytes": 1647,
+      "sha256": "85f92a03cb54f82c60418d89b1087096255855ffbf539d3af5b0654bf9dd8f9b"
+    },
+    {
+      "path": "RED-SOURCE-EXPORTS.json",
+      "bytes": 1740,
+      "sha256": "664a2faf872bf2010bb73757a0410f74525da4f34afee38e716b37ad656dc133"
+    },
+    {
+      "path": "EXPORT-RED-SOURCE.py",
+      "bytes": 1452,
+      "sha256": "4b5d6107d89b667b50a8215109c2eb87e863a219740c0b3b416a40ec78efd56a"
+    },
+    {
+      "path": "FAKE-READER-HARNESS-01.py",
+      "bytes": 4108,
+      "sha256": "c8a93c841c212dc5c19f99e4a99243d10f27bf4ff1e2c32a956ce20d076b21a3"
+    },
+    {
+      "path": "RUN-RED-01.py",
+      "bytes": 2539,
+      "sha256": "0a2bc6ea3a107b3c626aab9d72f99fd2a1d88f7a92ba9cce19ae21a9429a696c"
+    },
+    {
+      "path": "VERIFY-RED-01.py",
+      "bytes": 3674,
+      "sha256": "7d05ea3cf3cc9069a482e98713d8ea702b7b8243bf00f605649e96925dadf057"
+    },
+    {
+      "path": "red/test_product_evidence_surface.py",
+      "bytes": 4857,
+      "sha256": "c7a78786339fffe0e31030360d9a69394dbc88a98816e18fab5c4d80612448fa"
+    },
+    {
+      "path": "RED-01/AUDIT.json",
+      "bytes": 2600,
+      "sha256": "4d2c4113473dda6a929e9b4fa305d4167be5987cb3d30cdaef80f01938419cd7"
+    },
+    {
+      "path": "RED-01/COLLECTED.json",
+      "bytes": 265,
+      "sha256": "92f2a5ca8976327f1eca6ac5f74657b641c185b11c06b3200079e4a96a0f15ce"
+    },
+    {
+      "path": "RED-01/pytest.xml",
+      "bytes": 2094,
+      "sha256": "ff575fa0059b425e4e59b3ead77a78487a58bf9c548c72b2ffce2ec657134a2a"
+    },
+    {
+      "path": "RED-01/RESULT.json",
+      "bytes": 828,
+      "sha256": "a23e3fc64e7bc7affb2fab78ac03ddabcd66ddc1e38dfcb2782425b3569a9b5d"
+    },
+    {
+      "path": "RED-01/START.json",
+      "bytes": 3193,
+      "sha256": "9b4b34ea42c0a221ac11dc5ae97a986d13b7824606cc811ccb6c899fc84bbf32"
+    },
+    {
+      "path": "RED-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-01/stdout.txt",
+      "bytes": 2007,
+      "sha256": "5b9cc18b17453824b992383ee1d31fb412e6bbd35a57d91a772c024fad775044"
+    },
+    {
+      "path": "red-source/backend/mezan_mcp/__init__.py",
+      "bytes": 132,
+      "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b"
+    },
+    {
+      "path": "red-source/backend/mezan_mcp/finance_read.py",
+      "bytes": 25970,
+      "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4"
+    },
+    {
+      "path": "red-source/backend/mezan_mcp/inventory_read.py",
+      "bytes": 23915,
+      "sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214"
+    },
+    {
+      "path": "red-source/backend/operational_balance_archive.py",
+      "bytes": 16600,
+      "sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a"
+    },
+    {
+      "path": "red-source/backend/operational_balance_store.py",
+      "bytes": 10580,
+      "sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6"
+    },
+    {
+      "path": "red-source/backend/operational_financial_activity_runtime.py",
+      "bytes": 6216,
+      "sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2"
+    }
+  ]
+}

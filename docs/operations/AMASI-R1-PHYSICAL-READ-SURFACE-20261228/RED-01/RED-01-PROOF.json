@@ -1,0 +1,40 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "source_kind": "Immutable Git exports; not literal checkout",
+  "RED": {
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "skips": 0,
+    "pytest_exit": 1,
+    "complete": true,
+    "purpose": "Missing feature only: stable reader returns saved status instead of product_evidence branch"
+  },
+  "control": "Default saved status, owner-fenced metadata queries and readonly unchanged",
+  "public_schema_source": {
+    "properties": [
+      "section",
+      "expected_generation",
+      "offset",
+      "limit"
+    ],
+    "section_enum": [
+      "status",
+      "items"
+    ],
+    "original_public_gateway_would_reject_new_section_selectors": true,
+    "basis": "Original descriptor plus original gateway unsupported-arg/enum validator source; no HTTP invocation"
+  },
+  "five_source_import_and_exec_records_match_Git_exports": true,
+  "zero_client_attempts_refusals_after_guard": true,
+  "event_loop_bootstrap_before_guards": true,
+  "original_source_and_test_bytes_unchanged": true,
+  "namespace_parent_omitted": "mezan_mcp.__init__ imports gateway startup",
+  "authorization_release_seams_synthetic": true,
+  "no_auth_native_Mongo_HTTP_provider_scope_or_business_claim": true,
+  "XML_sha256": "ff575fa0059b425e4e59b3ead77a78487a58bf9c548c72b2ffce2ec657134a2a",
+  "AUDIT_sha256": "4d2c4113473dda6a929e9b4fa305d4167be5987cb3d30cdaef80f01938419cd7",
+  "test_sha256": "c7a78786339fffe0e31030360d9a69394dbc88a98816e18fab5c4d80612448fa",
+  "harness_sha256": "c8a93c841c212dc5c19f99e4a99243d10f27bf4ff1e2c32a956ce20d076b21a3"
+}
