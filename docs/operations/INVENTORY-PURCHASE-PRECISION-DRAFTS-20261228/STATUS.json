@@ -1,0 +1,15 @@
+{
+  "task": "INVENTORY-PURCHASE-PRECISION-DRAFTS-20261228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/inventory-purchase-precision-drafts-20261228",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "state": "WIP: backend slice verified; frontend integration in progress",
+  "scope": ["six-decimal purchase unit or line total", "explicit USD-to-SAR rate", "independent non-posting draft with CAS", "synthetic 150-piece 884.17 SAR invoice"],
+  "evidence": {
+    "baseline": "3 intended failures: two-decimal rejection and absent line total/FX fields",
+    "backend": "11 passed: precision/draft HTTP, prior Alibaba and MCP tests; PYTHONPATH=backend:backend/tests pytest --noconftest"
+  },
+  "production_changed": false,
+  "release": "No production lease, merge, publish, live invoice, receipt, payment, scope change, or financial posting.",
+  "next": "Complete frontend math, independent draft list/reopen UI, and regression tests; keep PR draft."
+}

@@ -16,6 +16,7 @@ from operational_balance_service import active_gate, entity, money, fmt
 from operational_balance_sources import rows, usable, instant
 from operational_inventory_identity import line_identity, compatible_payload
 from operational_financial_activity_runtime import prepare_in_thread, preparation_checkpoint, checked_rows
+from operational_inventory_purchase_precision import source_currency, precise, price_line, convert_costs, ZERO_COSTS
 
 
 def image_url(value):
@@ -281,12 +282,13 @@ def allocate_landed_costs(lines, costs):
 def normalize_purchase_payload(payload):
     payload = compatible_payload(payload)
     # Preserve old durable request hashes after optional schema insertion.
-    for key in ('supplier_invoice_number', 'receipt_tracking_version', 'landed_costs'):
+    for key in ('supplier_invoice_number', 'receipt_tracking_version', 'landed_costs', 'invoice_currency', 'exchange_rate'):
         if payload.get(key) is None:
             payload.pop(key, None)
     for line in payload['lines']:
-        if line.get('supplier_product_url') is None:
-            line.pop('supplier_product_url', None)
+        for key in ('supplier_product_url', 'unit_price', 'line_total'):
+            if line.get(key) is None:
+                line.pop(key, None)
     if 'receipt_tracking_version' in payload and (
             type(payload['receipt_tracking_version']) is not int or payload['receipt_tracking_version'] != 1):
         fail('inventory_receipt_tracking_invalid', 'إصدار تتبع الاستلام غير صالح', 422)
@@ -294,7 +296,8 @@ def normalize_purchase_payload(payload):
         costs = payload['landed_costs']
         if not isinstance(costs, dict) or set(costs) != {'shipping','discount','payment_fee'}:
             fail('inventory_purchase_landed_cost_invalid', 'حدد الشحن والخصم ورسوم الدفع بدقة', 422)
-    if ('landed_costs' in payload or any(l.get('supplier_product_url') is not None for l in payload['lines'])) and payload.get('receipt_tracking_version') != 1:
+    source_currency(payload)
+    if ('landed_costs' in payload or precise(payload) or any(l.get('supplier_product_url') is not None for l in payload['lines'])) and payload.get('receipt_tracking_version') != 1:
         fail('inventory_receipt_tracking_required', 'استخدم دورة شراء المخزون ذات الاستلام المنفصل', 422)
     return payload
 
@@ -362,6 +365,8 @@ async def compile_purchase(db, owner, actor, payload, state, stamp, source):
     from operational_purchase_metadata import products, locations, describe, require_inventory_option_policy
     tracked = payload.get('receipt_tracking_version') == 1
     landed = payload.get('landed_costs')
+    currency, rate = source_currency(payload)
+    exact = precise(payload)
     if tracked:
         bases={(p['kind'],p['id']):p for p in await products(db,owner,inventory_purchase=True)}
     else:
@@ -405,8 +410,8 @@ async def compile_purchase(db, owner, actor, payload, state, stamp, source):
         if identity in identities:fail('inventory_lines_invalid','اختر المنتجات دون تكرار البنود')
         identities.add(identity)
         personalizations = personalize(line, quantity, item)
-        unit_price = money(line['unit_price']); net = money(unit_price * quantity)
-        tax = money(line['tax'], zero=True); gross = money(net + tax)
+        unit_price, net, tax, price_metadata = price_line(line, quantity, rate, exact=exact)
+        gross = money(net + tax)
         values = {'net':net,'tax':tax,'gross':gross}
         for key, value in values.items():
             totals[key] += value
@@ -415,8 +420,12 @@ async def compile_purchase(db, owner, actor, payload, state, stamp, source):
             **({'supplier_product_url':url} if url is not None else {}),
             'personalizations':personalizations,
             'unallocated_quantity':quantity-sum(p['quantity'] for p in personalizations),
-            'unit_price':fmt(unit_price), **{key:fmt(value) for key,value in values.items()}})
+            'unit_price':unit_price, **price_metadata, **{key:fmt(value) for key,value in values.items()}})
     merchandise_net = totals['net']
+    if exact:
+        # Even zero charges require exact cent lots for later physical receipt.
+        # The financial obligation, credits and receipts continue to use SAR.
+        landed, source_landed = convert_costs(landed or ZERO_COSTS, rate)
     if landed is not None:
         normalized, totals, landed = allocate_landed_costs(normalized, landed)
     if automatic:
@@ -435,6 +444,9 @@ async def compile_purchase(db, owner, actor, payload, state, stamp, source):
         invoice['receipt_tracking_version'] = 1
     if landed is not None:
         invoice.update(landed_costs=landed, merchandise_net=fmt(merchandise_net))
+    if exact:
+        invoice.update(invoice_currency=currency, exchange_rate=format(rate, 'f'),
+                       source_landed_costs=source_landed)
     return invoice
 
 
