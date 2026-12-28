@@ -1,0 +1,833 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:55:08.749601+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "archive": {
+    "bytes": 384800,
+    "sha256": "72c7cd1822192fa69bacb63ebec9be633d86319d7d888ed39fa146f8f713cb93",
+    "members": 248,
+    "manifest_rows": 247,
+    "CRC_and_all_hashes": true
+  },
+  "modes": [
+    {
+      "mode": "replica",
+      "cases": [
+        {
+          "case": "N01",
+          "actual_PASS": true,
+          "source_commands": 18,
+          "native_find_count": 11,
+          "source_business_writes": 0,
+          "same_transaction_and_actual_snapshot_readConcern": true,
+          "commit_succeeded": true,
+          "nine_business_collection_snapshots_equal": true,
+          "wire_success_replies_not_retained": true,
+          "selected_rows": 0,
+          "page_query_count": 2,
+          "rows_projected": false,
+          "unknown_quantity_and_no_inventory_authority": true,
+          "private_native_identity_absent": true,
+          "actual_ASGI_single_source_tools_call_by_immutable_harness": true,
+          "actual_tools_list_count": 27,
+          "structured_and_text_equal": true,
+          "passive_observer_complete_restored": true
+        },
+        {
+          "case": "N20",
+          "actual_PASS": true,
+          "source_commands": 19,
+          "native_find_count": 12,
+          "source_business_writes": 0,
+          "same_transaction_and_actual_snapshot_readConcern": true,
+          "commit_succeeded": true,
+          "nine_business_collection_snapshots_equal": true,
+          "wire_success_replies_not_retained": true,
+          "selected_rows": 1,
+          "page_query_count": 3,
+          "rows_projected": true,
+          "unknown_quantity_and_no_inventory_authority": true,
+          "private_native_identity_absent": true
+        }
+      ],
+      "roles": {
+        "bootstrap": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        },
+        "fixture": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        }
+      },
+      "max_live": 1,
+      "source_constructors": 0,
+      "SDK_bundle_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+      "source_module_count": 24,
+      "source_exec_count": 24,
+      "source_witness_rows": [
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/__init__.py",
+          "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/gateway.py",
+          "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/products.py",
+          "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/purchases.py",
+          "sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/security.py",
+          "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/services.py",
+          "sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/operational_balance_archive.py",
+          "sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/operational_balance_store.py",
+          "sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/__init__.py",
+          "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/gateway.py",
+          "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/security.py",
+          "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/services.py",
+          "sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/products.py",
+          "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/purchases.py",
+          "sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/operational_balance_store.py",
+          "sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/operational_balance_archive.py",
+          "sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        }
+      ],
+      "same_owned_PID_and_plan_service_identity": true,
+      "exact_UUID_drop_and_zero_collections": true,
+      "exact_STOP_and_fresh_OS_empty": true,
+      "all_scoped_source_API_and_wire_business_writes_zero": true,
+      "local_only_synthetic_auth_release": true
+    },
+    {
+      "mode": "standalone",
+      "cases": [
+        {
+          "case": "N18",
+          "actual_PASS": true,
+          "source_commands": 11,
+          "native_find_count": 1,
+          "source_business_writes": 0,
+          "same_transaction_and_actual_snapshot_readConcern": true,
+          "commit_succeeded": false,
+          "nine_business_collection_snapshots_equal": true,
+          "wire_success_replies_not_retained": true
+        }
+      ],
+      "roles": {
+        "bootstrap": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        },
+        "fixture": {
+          "constructors": 1,
+          "constructor_returned": true,
+          "state": "closed",
+          "live": false,
+          "close_attempts": 1,
+          "close_method_returned": true,
+          "close_returned": true,
+          "verified_ready": true,
+          "close_receipt_written": true
+        }
+      },
+      "max_live": 1,
+      "source_constructors": 0,
+      "SDK_bundle_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+      "source_module_count": 24,
+      "source_exec_count": 24,
+      "source_witness_rows": [
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/__init__.py",
+          "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/gateway.py",
+          "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/products.py",
+          "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/purchases.py",
+          "sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/security.py",
+          "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/services.py",
+          "sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/operational_balance_archive.py",
+          "sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/operational_balance_store.py",
+          "sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_modules",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/__init__.py",
+          "sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/gateway.py",
+          "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/security.py",
+          "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/services.py",
+          "sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads.py",
+          "sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/google_ads_write.py",
+          "sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_read.py",
+          "sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/products.py",
+          "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/purchases.py",
+          "sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/snapchat.py",
+          "sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_read.py",
+          "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/finance_projection.py",
+          "sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_team.py",
+          "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_ai_team_runtime.py",
+          "sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_ads_authority.py",
+          "sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ads_platforms.py",
+          "sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/ai_market.py",
+          "sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_read.py",
+          "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/mezan_mcp/inventory_evidence_read.py",
+          "sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/operational_financial_activity_runtime.py",
+          "sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/operational_balance_store.py",
+          "sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        },
+        {
+          "kind": "source_exec_records",
+          "path": "backend/operational_balance_archive.py",
+          "sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+          "raw_equals_Git": true,
+          "CRLF_normalized_equals_Git": true
+        }
+      ],
+      "same_owned_PID_and_plan_service_identity": true,
+      "exact_UUID_drop_and_zero_collections": true,
+      "exact_STOP_and_fresh_OS_empty": true,
+      "all_scoped_source_API_and_wire_business_writes_zero": true,
+      "local_only_synthetic_auth_release": true
+    }
+  ],
+  "reviewer_subject_or_SDK_imports": 0,
+  "reviewer_database_network_or_test_calls": 0,
+  "read_only_Git_calls": 2,
+  "raw_private_on_D_only": true,
+  "all_controller_stream_receipts_verified": 56,
+  "native_cases": 3,
+  "not_run_cases": 18,
+  "no_new_invocation_permission": true,
+  "qualifications": [
+    "Only N01/N20/N18; full21 negative/mutation/limits matrix not covered.",
+    "CommandStarted commands plus terminal success/failure metadata are retained; no raw successful Mongo reply documents. N20 page-content acceptance is the original source functional result plus projection/fence/native-transaction evidence, not an independent retained wire-reply checksum rehash.",
+    "N18 positive status control is the original immutable harness admission assertion plus preceding successful metadata reads, not a separately retained status response body.",
+    "One ASGI product call in N01; tools/list is separate. Synthetic auth/release boundary; no external HTTP, ChatGPT, production or current A23/B acceptance.",
+    "SDK/source execution witnesses bounded, not complete source-only/cache/process provenance. No retrospective inference about the previous failed client connection flags.",
+    "Source20/15s contracts remain admission/read limits, not hard whole-process cancellation.",
+    "Fixture seed, audit and exact cleanup writes are explicitly outside zero source-read-window business writes."
+  ]
+}

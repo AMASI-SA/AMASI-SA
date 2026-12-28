@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8915,
+      "sha256": "835cce1e145afd5f8e54939a27471d4191c1ddff970cac0e2178be74f816e289"
+    },
+    {
+      "path": "PUBLIC-DERIVATION.json",
+      "bytes": 33368,
+      "sha256": "d6e0e195eb1f19064c835e343da31cb60d683d44b3736507a8f1299ac17a5b9f"
+    },
+    {
+      "path": "REVIEWER-PARSER-QUALIFICATION.json",
+      "bytes": 1356,
+      "sha256": "d1bfa90060c44c4d7890eb1a3e83b3a67c51e9749b5edf5649f2f46a46635f84"
+    }
+  ]
+}

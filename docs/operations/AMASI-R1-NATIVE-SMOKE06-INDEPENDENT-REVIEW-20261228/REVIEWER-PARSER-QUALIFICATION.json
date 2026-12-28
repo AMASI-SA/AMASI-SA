@@ -1,0 +1,32 @@
+{
+  "scope": "Reviewer data readers only; no native reruns or evidence changes.",
+  "originals": [
+    {
+      "capture": "REVIEWER-AUDIT-01",
+      "exit": 1,
+      "classification": "IndexError: reader assumed absolute path; original source audit uses relative backend path.",
+      "stderr_bytes": 378,
+      "stderr_sha256": "70d0ebcb6e4809f98914c92de7697aec730cd60871207ce7758122e7610bf481"
+    },
+    {
+      "capture": "REVIEWER-AUDIT-02",
+      "exit": 1,
+      "classification": "KeyError: reader assumed mode key; original plan uses name key.",
+      "stderr_bytes": 666,
+      "stderr_sha256": "7640e9b2c5d7e02e4293962f3a2c1a379328dd605fa92f1266f6aab3dcedf9cc"
+    }
+  ],
+  "corrected": {
+    "utc": "2026-12-28T16:55:08.866317+00:00",
+    "script_sha256": "90144cd1ab263637c4dbc6214da969daa280baff30035f8b79ca0692379bb40c",
+    "exit": 0,
+    "elapsed": 0.45789120002882555,
+    "stdout_bytes": 1691,
+    "stdout_sha256": "7962a0bb22802ae24369cdde6f2a09c52d7e9629be3cd3f1dbcb7e3dd9b8b612",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parser_change_only": "Plan modes uses original name key, not an assumed mode key; original reader failures preserved."
+  },
+  "original_private_native_archive_unchanged": true,
+  "subject_source_or_tests_or_clients_run_by_reviewer": 0
+}

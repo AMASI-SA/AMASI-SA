@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:56:10.809667+00:00",
+  "verdict": "QUALIFIED_ACTUAL_LOCAL_NATIVE_THREE_CASE_SMOKE_EVIDENCE_PASS_NOT_FULL21_OR_RELEASE_ACCEPTANCE",
+  "material_findings": [],
+  "target": {
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "harness_sha256": "c9544143ceec513f65f5c257295cf5bdf56e00a12ec5c8edf64681f7d396cbf5",
+    "plan_sha256": "83a78a295785c9ed95520e21a129c6a7e7bcf54dfce9c0d1b5ba0d51d064f71c",
+    "input_manifest_sha256": "d83c0b10a88c65eb1d1f2c2a488d1407d6c23c3faffc331f0e2003bc184d3328",
+    "prior_static_review": "5fd240161db3ec27b0c755a73ebbf274a2f2664f",
+    "controller_sha256": "10696afeb107813e4761530f573466cef0835885e14f1f46d34c253365a58f99",
+    "controller_result_sha256": "420149067d76030b799bf71975ec6437d4b73552a01ca242b76ff1f0bb61ada7"
+  },
+  "custody": {
+    "author_report_sha256": "4b4a3c510bb72ceb66e6697ef899196791870f070f893a20eb94b81cc27ff080",
+    "author_manifest_sha256": "79365e5d3c9d0e63f3469ee61aa812bf7ecbce4f9d18d424ca1106c322aca207",
+    "private_archive": {
+      "bytes": 384800,
+      "sha256": "72c7cd1822192fa69bacb63ebec9be633d86319d7d888ed39fa146f8f713cb93",
+      "members": 248,
+      "manifest_rows": 247,
+      "CRC_and_all_hashes": true
+    },
+    "controller_and_outer_stream_receipts_verified": 56,
+    "private_raw_published_by_reviewer": false
+  },
+  "actual_cases": [
+    {
+      "case": "N01",
+      "actual_PASS": true,
+      "source_commands": 18,
+      "native_find_count": 11,
+      "source_business_writes": 0,
+      "same_transaction_and_actual_snapshot_readConcern": true,
+      "commit_succeeded": true,
+      "nine_business_collection_snapshots_equal": true,
+      "wire_success_replies_not_retained": true,
+      "selected_rows": 0,
+      "page_query_count": 2,
+      "rows_projected": false,
+      "unknown_quantity_and_no_inventory_authority": true,
+      "private_native_identity_absent": true,
+      "actual_ASGI_single_source_tools_call_by_immutable_harness": true,
+      "actual_tools_list_count": 27,
+      "structured_and_text_equal": true,
+      "passive_observer_complete_restored": true
+    },
+    {
+      "case": "N20",
+      "actual_PASS": true,
+      "source_commands": 19,
+      "native_find_count": 12,
+      "source_business_writes": 0,
+      "same_transaction_and_actual_snapshot_readConcern": true,
+      "commit_succeeded": true,
+      "nine_business_collection_snapshots_equal": true,
+      "wire_success_replies_not_retained": true,
+      "selected_rows": 1,
+      "page_query_count": 3,
+      "rows_projected": true,
+      "unknown_quantity_and_no_inventory_authority": true,
+      "private_native_identity_absent": true
+    },
+    {
+      "case": "N18",
+      "actual_PASS": true,
+      "source_commands": 11,
+      "native_find_count": 1,
+      "source_business_writes": 0,
+      "same_transaction_and_actual_snapshot_readConcern": true,
+      "commit_succeeded": false,
+      "nine_business_collection_snapshots_equal": true,
+      "wire_success_replies_not_retained": true
+    }
+  ],
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_NOT_IMPLEMENTED_NOT_RUN": 18
+  },
+  "roles_and_SDK": {
+    "each_mode_bootstrap_constructors": 1,
+    "each_mode_fixture_constructors": 1,
+    "max_concurrent_live": 1,
+    "source_constructors": 0,
+    "both_roles_verified_returned_normally_closed_saved_receipt": true,
+    "fixture_source_binding_exact_distinct_from_closed_bootstrap": true,
+    "frozen_runtime_SDK_bundle_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+    "actual_recorded_PyMongo": "4.20.3",
+    "actual_recorded_Motor": "3.7.1",
+    "SDK_selected_origin_witnesses_not_complete_process_or_cache_proof": true
+  },
+  "source_origin": {
+    "per_mode_module_records": 24,
+    "per_mode_exec_records": 24,
+    "all_archived_physical_source_witnesses_match_recorded_file_hashes": true,
+    "all_normalized_source_blobs_match_independent_readonly_Git_0b_tree": true,
+    "literal_Git_commit_OID_and_tree_checked": true,
+    "raw_CRLF_vs_Git_LF_classification_preserved_per_record": true,
+    "original_before_after_HEAD_tree_and_empty_status_streams_verified": true,
+    "no_source_only_or_complete_cache_origin_claim": true
+  },
+  "wire_and_readonly": {
+    "source_API_business_writes": 0,
+    "source_wire_business_writes": 0,
+    "source_only_fixture_client_and_exact_owned_loopback_DB": true,
+    "native_query_maxTimeMS_positive_at_most500_and_limit_at_most6": true,
+    "same_session_and_transaction_snapshot_find_then_actual_commit_for_N01_N20": true,
+    "native_owner_and_canonical_owner_generation_filters_verified": true,
+    "MQL_selection_and_projection_executed_natively": true,
+    "successful_reply_bodies_retained": false,
+    "business_nine_collection_before_after_snapshots_equal_each_case": true,
+    "fixture_seed_audit_cleanup_writes_separate": true
+  },
+  "public_semantics": {
+    "N01_actual_local_ASGI_tools_list": true,
+    "N01_original_single_tools_call": true,
+    "synthetic_profile_tools_list_count": 27,
+    "product_evidence_and_sku_product_variant_schema_present_additionalProperties_false": true,
+    "MCP_isError_false_text_equals_structured": true,
+    "N20_original_selected_contents_path_query_count": 3,
+    "N20_rows_projection_and_selected_count1": true,
+    "N01_selected_count0_known_saved_scope_only": true,
+    "both_positive_results_quantities_null_and_coverage_authority_false": true,
+    "no_fixture_owner_product_location_receipt_stocktake_email_identity_in_positive_tool_bodies": true,
+    "no_external_HTTP_ChatGPT_or_real_business_proof": true
+  },
+  "standalone": {
+    "N18_original_status_control_gate_passed": true,
+    "preceding_metadata_find_requests_succeeded": true,
+    "actual_native_snapshot_find_failed_OperationFailure_code": 20,
+    "no_commit_or_fallback": true,
+    "separate_status_response_body_not_retained": true,
+    "not_misclassified_as_mock_or_ConfigurationError": true
+  },
+  "cleanup_and_OS": {
+    "per_mode_exact_UUID_drop": true,
+    "per_mode_remaining_collections": 0,
+    "client_close_original_receipts_and_no_other_DB_or_files_deleted": true,
+    "START_native_and_STOP_same_plan_PID_executable_dbpath_binary_identity_bound": true,
+    "binary_version": "8.0.12",
+    "binary_sha256": "bcedfd096af9c15f9c046aa83011f0d32b33d57c08a80426e87afc70a0abc67e",
+    "exact_owned_process_STOP_and_fresh_successful_OS_empty_listener_each_mode": true,
+    "standalone_started_after_replica_STOP_and_fresh_empty_observation": true,
+    "reviewer_no_live_process_or_port_calls": true
+  },
+  "qualifications": [
+    "Only N01/N20/N18; full21 negative/mutation/limits matrix not covered.",
+    "CommandStarted commands plus terminal success/failure metadata are retained; no raw successful Mongo reply documents. N20 page-content acceptance is the original source functional result plus projection/fence/native-transaction evidence, not an independent retained wire-reply checksum rehash.",
+    "N18 positive status control is the original immutable harness admission assertion plus preceding successful metadata reads, not a separately retained status response body.",
+    "One ASGI product call in N01; tools/list is separate. Synthetic auth/release boundary; no external HTTP, ChatGPT, production or current A23/B acceptance.",
+    "SDK/source execution witnesses bounded, not complete source-only/cache/process provenance. No retrospective inference about the previous failed client connection flags.",
+    "Source20/15s contracts remain admission/read limits, not hard whole-process cancellation.",
+    "Fixture seed, audit and exact cleanup writes are explicitly outside zero source-read-window business writes.",
+    "Actual27 tools is this synthetic auth profile observation, not a live deployment count or proof of other26 tools behavior.",
+    "All five earlier failed native attempts stay failed; sequential lifecycle success does not reconstruct their missing per-connection flags or establish an old source/cache cause.",
+    "Only source0b future R1. It is outside current A23/B, production release, financial quantities, stock authority, owner activation and Linux CI acceptance.",
+    "Author two postrun metadata-reader assumptions and reviewer two parser assumptions remain separate from native execution; corrected data-only derivations did not rerun or alter original cases."
+  ],
+  "reviewer_actions": {
+    "source_SDK_or_harness_imports": 0,
+    "tests_or_native_cases_or_clients_or_DB_network_or_services_or_Actions_GET": 0,
+    "source_Rootdocs_or_release_B_or_production_changes": 0,
+    "read_only_local_Git_operations": 2
+  },
+  "next": "No invocation permission. Full21 plan, additional native negatives/concurrent mutation/cap coverage and any current release acceptance require separate actual evidence and Root decisions."
+}
