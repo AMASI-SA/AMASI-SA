@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "wrong_ref": "codex/amasi-ai-financial-view-qoyod82-source-20261228",
+  "stderr": "fatal: couldn't find remote ref codex/amasi-ai-financial-view-qoyod82-source-20261228",
+  "effect": "No source/worktree mutation. Retried immutable source SHA and exact production branch; no CI rerun."
+}

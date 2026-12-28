@@ -1,0 +1,9 @@
+{
+  "exit": 1,
+  "phase": "pre-write scope file byte comparison after 19-path restore",
+  "reason": "Windows checkout CRLF differs from immutable LF Git blob; no scope source edit was made before assertion.",
+  "checkout_crlf_lines": 408,
+  "checkout_lf_lines": 408,
+  "normalized_checkout_equals_baseline": true,
+  "resolution": "Compose exact Git LF bytes from immutable new baseline plus exact old insertion; verify staged Git mode/type/OID records. No environment/config/CI changes."
+}

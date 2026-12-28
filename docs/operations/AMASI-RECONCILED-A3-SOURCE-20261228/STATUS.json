@@ -1,0 +1,15 @@
+{
+  "task": "AMASI-RECONCILED-A3-SOURCE-20261228",
+  "state": "WIP-STAGED-COMPOSITION-CHECKPOINT; not source acceptance",
+  "source_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "candidate_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "source_branch": "codex/amasi-reconciled-a3-source-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-reconciled-a3-20261228\\AMASI-SA",
+  "verified": "fresh production exact8b; 20source paths; sole overlap union; 19exactoldsource;7673outside exactnewbase;intent unchanged",
+  "local_tests": "Not run yet",
+  "ci": "No new source commit/push/PR/CI yet",
+  "history": "A091/B5887 frozen historical INPUT ONLY; never reused as current acceptance",
+  "production_changed_by_this_agent": "no",
+  "next": "Bounded actual local scope/executive/affected checks, independent staged source review, freeze one direct-parent8b source commit, normal push/Draft then collect new original CI.",
+  "limits": "No Code/app/live/lease/merge/B/intent/publish/provider/model/business actions."
+}

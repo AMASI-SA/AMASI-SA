@@ -1,0 +1,44 @@
+{
+  "state": "STAGED-CANDIDATE-NOT-FROZEN",
+  "base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "historical_source": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "candidate_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "all_records": 7693,
+  "outside_records_unchanged": 7673,
+  "exact_nonoverlap19": 19,
+  "unexpected_changes": [],
+  "nonoverlap_mismatches": [],
+  "overlap": [
+    "backend/tests/test_amasi_ai_scope_profile.py"
+  ],
+  "union": "Exact new baseline bytes plus exactly the historical three-line/two-case insertion; removal restores baseline byte-for-byte.",
+  "scope_modified_function": [
+    "test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr"
+  ],
+  "baseline_functions_preserved": 19,
+  "intent_unchanged": true,
+  "new_baseline_scope_script_unchanged": true,
+  "new_source_ancestry": "Commit not yet created; sole current HEAD8b."
+}

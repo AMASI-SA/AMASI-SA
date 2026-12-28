@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "path": "STATUS.json",
+      "size": 1062,
+      "sha256": "15fa518b79f610d514f16128325d9e12aaebbb7613ea61c091562b8c4544c405"
+    },
+    {
+      "path": "TASK-CONTRACT.json",
+      "size": 913,
+      "sha256": "a0db18fdcd674352b83b721f79cf7f83fa83122b3734278dae0e9345367e4e03"
+    },
+    {
+      "path": "COMPOSITION-INPUTS.json",
+      "size": 4628,
+      "sha256": "fac15d3cc66889083a959ca60677bab66210b91dcc2bb0cbf147ab05ac1fe0b4"
+    },
+    {
+      "path": "STAGED-COMPOSITION-REPORT.json",
+      "size": 2007,
+      "sha256": "74cc6d3034bec7b00aa1a4388af1644fa6c1ad3c6ce855c97e85f415bb4445e9"
+    },
+    {
+      "path": "SCOPE-UNION.diff",
+      "size": 1061,
+      "sha256": "d4f53d246df0c99e5868fc0e0a91e25b396e05a367030e521567ae2b32790418"
+    },
+    {
+      "path": "ORIGINAL-PORT-ASSERTION-FAILURE.json",
+      "size": 497,
+      "sha256": "400183235f06dcc9a5b78718b56bc0a1d326f2fc1034b08b8c06691415d76f39"
+    },
+    {
+      "path": "PRIOR-FETCH-REF-FAILURE.json",
+      "size": 308,
+      "sha256": "95919f5a5ee921196645ab93d1018cebf9662b237b1595a01f401603269f4836"
+    }
+  ],
+  "scope": "Small WIP metadata and exact scope union diff. Full local command/raw/tree records remain on D pending final archival."
+}
