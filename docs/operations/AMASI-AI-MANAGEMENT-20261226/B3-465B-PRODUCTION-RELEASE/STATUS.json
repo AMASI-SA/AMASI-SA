@@ -1,5 +1,5 @@
 {
-  "state": "ORIGINAL_PREPARED_NOT_PREPUBLISHED_NOT_PUBLISHED",
+  "state": "ONE_AUTHORIZED_PUBLICATION_IN_PROGRESS_NOT_VERIFIED",
   "PR": 2607,
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
@@ -118,5 +118,22 @@
     },
     "final_ui_action": "Publish changes button is visible; has not been clicked. Original prepublish is required immediately before the one authorized click.",
     "other_conversations_must_not_clear_this_lease": true
+  },
+  "publication": {
+    "state": "ONE_PUBLICATION_CLICK_OBSERVED_PUBLISHING_NOT_SUCCESS",
+    "recorded_utc": "2026-12-28T03:22:54.107065+00:00",
+    "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "original_prepublish_exit_code": 0,
+    "original_prepublish_started_utc": "2026-12-28T03:21:54.175432+00:00",
+    "final_ui_action": "Publish changes clicked exactly once after original prepublish exit0; UI shows disabled Publishing...",
+    "publish_clicks": 1,
+    "baseline_publish_number": 100,
+    "baseline_version": "ea8afe3",
+    "new_explicit_deployment_success_observed": false,
+    "original_new_verify_calls": 0,
+    "custody": "Actual Chrome UI observation; original prepublish raw streams retained in owned /tmp root pending full guard raw archive.",
+    "next_safe_action": "Monitor this same publication until a newer explicit Deployment Succeeded or failure. Never repeat publish. Only after newer UI success run one original verify command internally3, preserve original output then require guard inactive."
   }
 }
