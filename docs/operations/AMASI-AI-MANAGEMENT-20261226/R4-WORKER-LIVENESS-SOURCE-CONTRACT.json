@@ -1,5 +1,5 @@
 {
-  "state": "SOURCE_GAP_CONFIRMED_PROPOSAL_NOT_IMPLEMENTED",
+  "state": "SCOPE_APPROVED_SOURCE_IMPLEMENTATION_ASSIGNED_NOT_DEPLOYED",
   "examined_release_B": "095d2d174608d20581c198865b2a01f153f97cd8",
   "existing_producer": {
     "path": "backend/background_worker_runner.py",
@@ -24,7 +24,11 @@
     "Do not alter existing job startup, shutdown, flags, generic heartbeat interval, TTL or Qoyod/stock ownership fences.",
     "Only bind the specifically named saved-review task to the configured native owner and the validated current source SHA/release ID.",
     "If optional owner/release lookup is unavailable, omit the AI proof safely; it must not fail generic heartbeat or other native jobs.",
-    "Do not publish generic job names, pipeline details, parent identifiers, payloads, errors or credentials through the AI proof projection."
+    "Do not publish generic job names, pipeline details, parent identifiers, payloads, errors or credentials through the AI proof projection.",
+    "Bind the actual Task captured owner/source/release context, not only the current configured identity.",
+    "Immediately recheck Task/context/configuration after optional awaits and before sampling/writing.",
+    "Optional authorization uses the original bounded authorizer within a short deadline; cancellation propagates through the original shutdown path.",
+    "Encode data as literal values in the native aggregation pipeline; no owner value may become an expression."
   ],
   "consumer_constraints": [
     "Use the existing caller-owned DecisionDatabase snapshot, source projections and shared row/byte/deadline budgets; no raw DB or new session.",
@@ -33,7 +37,10 @@
     "Absence, disabled configuration, stale/future/invalid timestamps, missing task, different owner/release, errors or incomplete bounded enumeration remain unknown.",
     "Never infer that no worker exists across replicas from one false or missing process observation.",
     "Expose observation time, expiry/freshness basis and gap separately; a fresh heartbeat is not a guarantee of continuous execution or successful task results.",
-    "No provider/model/financial execution, instruction save, queue creation, flag enablement or permission expansion."
+    "No provider/model/financial execution, instruction save, queue creation, flag enablement or permission expansion.",
+    "Only the real nested ai_team_saved_review.user_id may own this specific collection; do not assign ownership to other generic heartbeat fields.",
+    "Validate sampled_at and stored_at with current time after awaits, both at most45seconds old, and require an unexpired valid min expiry.",
+    "A positive full and financial_and_team public result must tolerate worker_liveness_gap=None without weakening shared source errors or counters."
   ],
   "required_verification": [
     "Meaningful failing cases for the absent current feature before implementation.",
@@ -42,8 +49,41 @@
     "Disabled optional hook and failed optional lookup preserve existing native heartbeat/jobs without new authority.",
     "Existing executive, task runtime, background hook and shared source-budget regressions."
   ],
-  "scope_status": "Independent scope review requested after original BCI review; no source edits yet.",
+  "scope_status": "One source writer shared_memory; metadata_capture_ff independent producer review. No changes to frozen A4/B095.",
   "current_B095_unchanged": true,
   "live_calls_or_production_changes": 0,
-  "deployment_or_owner_activation_authorization": "NONE_FOR_THIS_PROPOSAL"
+  "deployment_or_owner_activation_authorization": "NONE_FOR_THIS_PROPOSAL",
+  "proposed_internal_proof": {
+    "field": "ai_team_saved_review",
+    "schema_version": 1,
+    "fields": [
+      "schema_version",
+      "user_id",
+      "source_git_sha",
+      "release_id",
+      "job_name",
+      "running",
+      "sampled_at",
+      "stored_at",
+      "expires_at"
+    ],
+    "job_name": "mezan-ai-team-saved-evidence",
+    "running_positive_only": true,
+    "user_and_release_binding": "Captured immutable context of the same actual asyncio Task inside run, validated against current authorized native configuration after awaits. Never infer an old Task owner from new configuration.",
+    "sampled_at": "Aware UTC literal after all optional awaits and immediate Task/context/configuration recheck.",
+    "stored_at": "MongoDB $$NOW in the original heartbeat pipeline",
+    "expires_at": "min(sampled_at+45seconds,stored_at+45seconds)",
+    "failed_or_disabled_pulse": "Remove old optional proof atomically in the same heartbeat update; do not renew an old sample with generic timestamps."
+  },
+  "source_writer": "shared_memory",
+  "independent_reviewer": "metadata_capture_ff",
+  "intended_source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "intended_source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
+  "runtime_path_limit": [
+    "backend/background_worker_runner.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ai_executive.py",
+    "backend/mezan_mcp/ads_decision_sources.py"
+  ],
+  "test_scope": "Three existing worker/runtime/executive test files; original native Mongo fixtures and existing regressions. No production worker activation."
 }

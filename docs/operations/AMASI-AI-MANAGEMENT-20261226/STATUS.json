@@ -51,7 +51,7 @@
       "tests": "root165 order/financial/executive/native-proof/consumer cases; root43 marketing/budget-collector cases; earlier400 CI contracts on21, suites overlap; no live financial match claimed",
       "open": [
         "A4 reuses original current profit engine and preserves known subtotals while final profit/ratio remain unknown on attribution coverage gaps.",
-        "Source237 native cases passed; original source12CI and B13workflow rollup sealed; independent BCI review is in progress.",
+        "Source237 native cases passed; original source12CI and B13workflow rollup sealed and independently reviewed qualified PASS. Actual isolated Code rehearsal remains NOT_RUN.",
         "No live campaign-profit acceptance for next A4/B095 before isolated native rehearsal and separately authorized deployment.",
         "Attribution coverage and historical actual costs remain data limitations; no causal profitability guarantee from ad platform attributed revenue."
       ]
@@ -81,12 +81,13 @@
       ]
     },
     "platform_completion": {
-      "state": "SIX_META_TIKTOK_READS_AND_GOOGLE_DIAGNOSTIC_LOCAL_VERIFIED",
+      "state": "ORIGINAL_R11_SEVEN_PROVIDER_OBSERVATION_PATHS_EXACT_IN_D465_AND_B095",
       "tests": "85 native/platform tests; 50 Google tests before root exact-catalog updates; root84 updated combined tests",
       "open": [
-        "Meta saved campaign observations are not live full ad hierarchy",
-        "provider-specific opt-in scopes and flags required",
-        "Google/Salla discrepancy cause still unproven"
+        "All seven original provider-observation runtime/test/workflow paths are byte/mode/blob-exact in D465 and B095; no reimplementation or port is pending for them.",
+        "Saved observations and raw per-account caps are not authoritative all-account budget coverage or remaining-commitment proof.",
+        "Collector still returns evidence=None; commitments_complete and reporting_lag_complete remain false with unknown monetary fields.",
+        "Provider-specific opt-in scopes/flags remain required; no advertising activation or hardSAR15000 cap certified."
       ]
     },
     "products_and_content": {
@@ -145,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "While manual browser takeover is pending, make no CUA calls and do not emit browser completion. Finish BCI/Host original evidence and independent reviews. After explicit owner handback, obtain fresh Code/terminal state, run original /app status and preserve Main before using the reviewed isolated operator. No merge/publication/activation authorization has been requested for B095.",
+  "next_safe_action": "While manual browser takeover is pending, make no CUA calls or browser completion. Continue isolated R4 source implementation and conservative budget-evidence producer contract work. After explicit owner handback, inspect fresh Code/terminal state and original /app status, reconcile Main with fresh origin, preserve unrelated files, then execute the reviewed immutable isolated inputs once. BCI/Host/operator-input reviews and remote custody are closed; native and publication remain unexecuted and unapproved for B095.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -3811,8 +3812,8 @@
       "actual_readiness_document": "B3-465B-PRODUCTION-RELEASE/R4-LIVE-READINESS-QUALIFICATION.json"
     },
     "current_parallel_source_work": [
-      "B095 original CI/Host custody and independent reviews",
-      "Static native operator custody fix and independent successor review; actual Code rehearsal pending manual restore"
+      "R4 existing-heartbeat owner/release-bound source implementation in a separate branch; no activation",
+      "R3 account-wide commitments and monetary reporting-lag producer contract; no invented complete evidence"
     ],
     "R3_combined": {
       "draft": 2612,
@@ -4024,7 +4025,6 @@
     "branch": "codex/amasi-r2-r3-release-20261228",
     "tracked_clean": true,
     "source_record_count": 7693,
-    "intent_still_previous_D465_blob": "c739e366474520da5808f5ce77b32955577e8a25",
     "new_intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "production_mutated": false,
     "local_build_or_lease_or_publish": false,
@@ -4049,7 +4049,7 @@
     "B_intent": "095d2d174608d20581c198865b2a01f153f97cd8",
     "new_owner_publication_authorization": "NOT_REQUESTED",
     "new_deployment": "NOT_RUN",
-    "state": "B_CI_SEALED_REVIEW_IN_PROGRESS_NATIVE_NOT_RUN_CODE_MANUAL_RESTORE_PENDING",
+    "state": "BCI_HOST_OPERATOR_INPUT_REVIEWS_CLOSED_NATIVE_NOT_RUN_CODE_MANUAL_RESTORE_PENDING",
     "intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "intent_B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
     "B_sole_parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
@@ -4075,7 +4075,7 @@
     "source_CI_original_packet": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
     "source_native_independent_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
     "candidate_independent_input_review": "41df913ca030c6fa7a6f58a06215398445af16d1",
-    "B_CI": "AUTHOR_ORIGINALS_SEALED_13WORKFLOWS_12SUCCESS_CREATOR_SKIP_INDEPENDENT_REVIEW_RUNNING",
+    "B_CI": "QUALIFIED_INDEPENDENT_PASS_AND_ORIGINAL_REMOTE_CUSTODY_CLOSED",
     "Host20_24": "QUALIFIED_INDEPENDENT_PASS_bec8659",
     "isolated_native_rehearsal": "NOT_RUN",
     "publication_approval": "NOT_REQUESTED",
@@ -4096,18 +4096,24 @@
     },
     "native_operator_inputs": {
       "path": "NATIVE-INPUTS/INPUT-MANIFEST.json",
-      "state": "STATIC_REVIEW_FIX01_SEVEN_FIXTURES_PASS_NOT_RUN",
+      "state": "QUALIFIED_INDEPENDENT_INPUT_PASS_NOT_RUN",
       "generic_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
       "wrapper_sha256": "12ca371c938099ff4dbed03a4948154a81bcc500e31cf6091f3dc5e6b9a13002",
       "static_AST_pass": true,
-      "independent_review": "SUCCESSOR_REVIEW_PENDING",
+      "independent_review": "e2e9173ebd19c70d4c90015ea51115c8d6ee3d0c",
       "capture_sha256": "34eb0ab77d03b01871989db81fa7d2c01b62437da46514e20856a01121e0c479",
       "seven_local_custody_fixtures_passed": true,
       "real_fixture_subprocess_or_network_calls": 0,
       "prior_static_review_sha256": "8034e72ae4cf519169443fa7ebcd65d45a1877e47c5b77c76b312b511cc829a8",
-      "helper08_unchanged": true
+      "helper08_unchanged": true,
+      "immutable_inputs_commit": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+      "independent_report_sha256": "173deb6707b778eb27d9d59428192fee2cd7a67731ff74dad9f92f33c2490dbe",
+      "independent_manifest_sha256": "6a245fba135ca24ce58066f4c9e82fb145a4db5060fe197148f7963558ec190e",
+      "independent_equal_length_mutation_fixture_cases": 3,
+      "input_plan_pending_marker_is_historical_to_frozen_reviewed_input": true,
+      "native_execution_acceptance": false
     },
-    "next_safe_action": "While manual browser takeover is pending, make no CUA calls and do not emit browser completion. Finish BCI/Host original evidence and independent reviews. After explicit owner handback, obtain fresh Code/terminal state, run original /app status and preserve Main before using the reviewed isolated operator. No merge/publication/activation authorization has been requested for B095.",
+    "next_safe_action": "While manual browser takeover is pending, make no CUA calls or browser completion. Continue isolated R4 source implementation and conservative budget-evidence producer contract work. After explicit owner handback, inspect fresh Code/terminal state and original /app status, reconcile Main with fresh origin, preserve unrelated files, then execute the reviewed immutable isolated inputs once. BCI/Host/operator-input reviews and remote custody are closed; native and publication remain unexecuted and unapproved for B095.",
     "Host_independent_review": "bec8659a83057cfd533e230170112fc5a323aa3d",
     "Host_independent_report_sha256": "083658ec45e8f9aafa2ef143fe91d8a2efd99ae4ac0e6cb4569c6a939c12b89d",
     "B_CI_original_custody": {
@@ -4136,17 +4142,77 @@
       "raw_zip_members": 918,
       "raw_zip_rows": 917,
       "raw_zip_sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b",
-      "author_remote_packet": "UPLOAD_READBACK_IN_PROGRESS",
-      "independent_review": "IN_PROGRESS",
-      "native_or_deployment_acceptance": false
+      "author_remote_packet": "49a03705c4a2352bce216c60f8840f6404003fe1",
+      "independent_review": "b573da3a02a7e3e5271f3b12b90f052dd914ca3a",
+      "native_or_deployment_acceptance": false,
+      "additional_qualifications": [
+        "quiet104 and29SKIP remain separately qualified",
+        "Security88P and1deselected",
+        "163unittest cases have whole-module rather than per-node identity",
+        "CodeQL language deprecation warnings; no global zero-annotations claim",
+        "synthetic cold1369.3766ms is not productionPERF1 proof"
+      ],
+      "author_handoff_commit": "26127db729affdf06fe68e161b3e59ae1a245b99",
+      "immutable_remote_raw_files_verified": 28,
+      "immutable_remote_handoff_files_verified": 16,
+      "inner_ZIPs_verified": 31,
+      "readback_raw_bytes": 35888427,
+      "readback_all_917_rows_and_918_CRC": true,
+      "author_handoff_sha256": "ededa03b5b00cb3e58051ac19240cf9e5c98a6b8bbaf5b95cd10b3f74dda7953",
+      "author_remote_receipt_sha256": "0ed346585bc6d8d1d764aac7ee1e969a97741a48dcf12df3e5dd7f972a8c3d62",
+      "ledger_comment": 8141296643
+    },
+    "B_CI_independent_review": "b573da3a02a7e3e5271f3b12b90f052dd914ca3a",
+    "B_CI_independent_report_sha256": "1bce8be241616bd8eb7ad42cd4269f5f16fbbab1ad7448f003eb76e68c946ec8",
+    "source_A4_inherited_intent_blob": "c739e366474520da5808f5ce77b32955577e8a25",
+    "PR_body_update_response": {
+      "PR": 2614,
+      "draft": true,
+      "merged": false,
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "changed_files": 6,
+      "body_exact_in_server_response": true,
+      "publication_approval": "NOT_REQUESTED"
+    },
+    "latest_original_Git_observation": {
+      "actor": "r11_port_after_guard",
+      "observed_utc": "2026-12-28T06:16:13Z",
+      "fresh_fetch_tracking_and_lsremote_production": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "B_remote": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "not_an_original_app_guard_status_or_lease": true
     }
   },
   "active_agents_observed": {
     "count_including_lead": 4,
     "lead": "source and release coordination, operator custody fixes, canonical status",
-    "r11_port_after_guard": "original BCI/Host evidence, readback, production metadata",
-    "shared_memory": "independent original BCI review; Host review closed",
-    "metadata_capture_ff": "independent native operator successor custody review",
+    "r11_port_after_guard": "budget-evidence source contract after closing original BCI custody",
+    "shared_memory": "R4 owner/release-bound heartbeat source implementation; CI/Host independent reviews closed",
+    "metadata_capture_ff": "R4 independent producer/context review and RED evidence; operator input review closed",
     "observation_only_not_background_liveness_guarantee": true
+  },
+  "R4_worker_liveness_source_work": {
+    "contract": "R4-WORKER-LIVENESS-SOURCE-CONTRACT.json",
+    "state": "APPROVED_SEVEN_PATH_SCOPE_SOURCE_IMPLEMENTATION_ASSIGNED",
+    "producer": "backend/background_worker_runner.py:heartbeat",
+    "current_consumer_unknown_is_truthful": true,
+    "implementation_started": false,
+    "B095_changed": false,
+    "live_calls_or_activation": 0,
+    "source_writer": "shared_memory",
+    "independent_reviewer": "metadata_capture_ff",
+    "intended_source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
+    "runtime_paths": 4,
+    "existing_test_files": 3,
+    "actual_source_frozen": "NOT_YET",
+    "native_Mongo_proof": "NOT_YET",
+    "production_or_worker_activation": false
+  },
+  "R11_current_provider_continuity": {
+    "evidence_commit": "26127db729affdf06fe68e161b3e59ae1a245b99",
+    "evidence_file": "R11-PROVIDER-CONTINUITY-01.json",
+    "evidence_sha256": "a78c8067d7b23dbdc68086b899437e1be3e99ffa3a41e80e8674555165fbd214",
+    "original_seven_paths_exact_D465_B095": true,
+    "next_source_work": "Account-wide commitment and monetary reporting-lag producer contract; no source edits or live account calls yet."
   }
 }
