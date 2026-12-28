@@ -1,6 +1,6 @@
 {
-  "state": "ACTUAL_N01_FAIL_SESSION_CAPABILITY_DIAGNOSTIC_FRESH_READINESS_PLAN_PENDING",
-  "recorded_utc": "2026-12-28T15:14:14.393960+00:00",
+  "state": "ACTUAL_CACHE_READY_N01_SESSION_FAILURE_TWO_ROLE_SETUP_PLAN_PENDING",
+  "recorded_utc": "2026-12-28T15:37:59.328107+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -43,7 +43,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Review H07/Plan06 preparation: only public cached topology snapshots on the SAME client before init/polls/N01, bounded replica readiness within original20s bootstrap clock. No client2, cache/session/heartbeat/source patches, read-deadline extension, query retry or unsupported positive. Standalone N18 retains real unsupported control. Fresh owned identity, exact-byte review and Root decision before any new start.",
+  "next_safe_action": "Plan-only review of normal admin-bootstrap then fresh source-fixture client lifecycle: admin client closed BEFORE one fixture/source client is constructed, no concurrency or source constructors, fixed endpoint/allowlists/roles/close-on-error, no private pool/cache/monitor/session patches or fallback after case failure. This explicitly changes internal one-total-client setup contract; source zero-client/one-fixture-client contract stays strict. Installed SDK literal error checks per-connection supports_sessions; actual old connection flags unobserved. No implementation/start until Root+peer exact scope review.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -153,6 +153,39 @@
       "hashes": 166,
       "sha256": "b8ca507e0ea1b98c725b6dcdbd7cfa0dd6325a393af63390f9e30aba5c6f0478"
     },
-    "no_source_bug_or_MQL_cause_certification": true
+    "no_source_bug_or_MQL_cause_certification": true,
+    "public_custody_commit": "2c0230128a2e3a02d95b9748e439c4fa02da3569"
+  },
+  "attempt05": {
+    "actual_cases": {
+      "N01": "FAIL",
+      "N20": "NOT_RUN",
+      "N18": "NOT_RUN"
+    },
+    "JUnit": "1FAIL/0ERROR/0SKIP",
+    "source_business_writes": 0,
+    "source_clean": true,
+    "business_unchanged_exact_UUID_drop_clientclose_owned_STOP_fresh_port_empty": true,
+    "observed_public_cache_samples": {
+      "total": 4,
+      "pre_init": null,
+      "first_ready": "replica-poll-2",
+      "pre_N01_positive_integer_identity_consistent": true,
+      "qualification": "Current public cache readiness is observed; it did not establish actual source session success or reconstruct earlier cache."
+    },
+    "same_upstream_exception_propagated_frames": 9,
+    "exception": "pymongo.errors.ConfigurationError: Sessions are not supported by this MongoDB deployment",
+    "observer_complete_restored": true,
+    "source_frame_calls": 186,
+    "recorded_bytes": 2578,
+    "observer_drops_errors": 0,
+    "result_sha256": "f7f608dd8d74b73e41325c3e8be439ebb7fce387a77ed2fe3c4a83153fb30237",
+    "XML_sha256": "25621cc25666b54717e2bb2103f9c41145fc2dd36c832ecb3c470ad5fdc6b84b",
+    "private_original_ZIP": {
+      "bytes": 433322,
+      "members": 169,
+      "hashes": 168,
+      "sha256": "438eb05699f6104580b052b7c39805bf4d728f1ccef8bd57440d94653c657ea7"
+    }
   }
 }

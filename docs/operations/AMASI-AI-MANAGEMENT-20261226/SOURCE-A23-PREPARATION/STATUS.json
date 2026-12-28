@@ -1,0 +1,70 @@
+{
+  "state": "SOURCE_A23_REMOTE_DRAFT2623_CURRENT_SOURCE_CI_IN_PROGRESS_NO_NEW_B",
+  "recorded_utc": "2026-12-28T15:37:59.328107+00:00",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "branch": "codex/amasi-after-stock-receipts-source-20261228",
+  "PR": 2623,
+  "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2623",
+  "draft": true,
+  "unmerged": true,
+  "remote_exact_corrobation": "Source writer normal push/lsremote exact and Root connector createPR returned exact source/head/base; no force or production ref write.",
+  "composition": {
+    "full_tree_and_index": 7709,
+    "exact_A6_modify_only_blobs_modes": 18,
+    "all_other_EC_records_exact": 7691,
+    "literal_sparse_physical_files": 35,
+    "clean": true,
+    "new_merged_inventory_fixes_preserved": [
+      "#2619",
+      "#2622"
+    ],
+    "EC_intent_bytes": 1795097,
+    "EC_intent_git_blob": "2930f69f955a7373bdc937a524c6e9975755e7a0",
+    "EC_intent_sha256": "666b2904b4b68363f47bfb4c5712138fca7e98f51c82f61bfd32e65a8ef2bb01",
+    "EC_intent_not_new_A23_intent": true
+  },
+  "independent_Root_review": {
+    "file": "ROOT-MECHANICAL-SOURCE-REVIEW.json",
+    "sha256": "1a10bc87ab4228871e5ac832bfc24a13d452bbfce891a1c8a5579386f06678c3",
+    "scope": "Actual Git/index/physical composition only; no Source semantic, currentCI, build, nativeCode or production acceptance.",
+    "frozen_report_remote_gate_placeholder": "Historical at report creation, closed separately by fresh Root Main readEC and writer immediate fresh fetch/FETCH_HEAD/tracking/lsremote before sourcepush."
+  },
+  "first_original_source_CI_snapshot": {
+    "utc": "2026-12-28T15:28:59.200465Z",
+    "workflow_attempt": 1,
+    "workflow_total": 18,
+    "success": 11,
+    "in_progress": 7,
+    "terminal_failure_observed": false,
+    "required": {
+      "success": 3,
+      "in_progress": 1
+    },
+    "jobs": 41,
+    "checks": 42,
+    "qualified": "Nonterminal original snapshot, not all-green/current-terminal proof. CodeQL first neutral and6skipped preserved."
+  },
+  "early_original_candidate_reported_by_collector": {
+    "run": 52325626680,
+    "job": 161831237693,
+    "artifact": 18063295608,
+    "zip_bytes": 511988,
+    "zip_sha256": "a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb",
+    "JSON_bytes": 1795097,
+    "JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "literal_source_checkout_log_anchor": "3406->3407",
+    "independent_input_review": "PENDING",
+    "terminal_source_CI": "PENDING",
+    "candidate_is_not_B_or_Code_or_publication_acceptance": true
+  },
+  "next_safe_action": "Collect original terminal SourceCI and original canonical candidate; independent current input/custody review. Only then freeze a new reviewed intent-only B from sourceA23 after fresh production-ref gate. OldA6/B#2618 remains unchanged/historical. No actual Code/native/lease/publish until exact current pair gates and explicit user handback; later separately authorized exact-version publish.",
+  "source_R1_future_excluded": true,
+  "new_B_created": false,
+  "new_owner_publication_authorization": false,
+  "current_App_guard_and_deployed_version": "NOT_OBSERVED",
+  "browser_user_takeover": "PENDING_NO_CUA",
+  "production_changed_by_this_task": false
+}

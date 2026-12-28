@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
+  "next_safe_action": "Collect original terminal SourceCI and original canonical candidate; independent current input/custody review. Only then freeze a new reviewed intent-only B from sourceA23 after fresh production-ref gate. OldA6/B#2618 remains unchanged/historical. No actual Code/native/lease/publish until exact current pair gates and explicit user handback; later separately authorized exact-version publish.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T15:14:14.393960+00:00",
+  "last_updated_utc": "2026-12-28T15:37:59.328107+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "eb1149c41f2f0254f08793cc891b813d85fb7da3",
-  "checkpoint_recorded_utc": "2026-12-28T15:14:14.393960+00:00",
+  "checkpoint_parent_sha": "ae3783997629cdad75e9898021670665ea32ad97",
+  "checkpoint_recorded_utc": "2026-12-28T15:37:59.328107+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -4518,140 +4518,74 @@
     "Root_native_rerun": false
   },
   "next_unified_source_preparation": {
-    "state": "SOURCE_CI_AND_INPUT_GATES_CLOSED_NEW_B_A9C_FROZEN",
-    "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
-    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
-    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-    "branch": "codex/amasi-management-attribution-source-20261228",
-    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-management-attribution-source-20261228\\AMASI-SA",
-    "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
-    "fixed_source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
-    "paths": [
-      "backend/background_worker_runner.py",
-      "backend/mezan_ai_team_runtime.py",
-      "backend/mezan_attribution_ledger_sync.py",
-      "backend/mezan_attribution_order_ledger.py",
-      "backend/mezan_mcp/ads_decision_marketing.py",
-      "backend/mezan_mcp/ads_decision_read.py",
-      "backend/mezan_mcp/ads_decision_sources.py",
-      "backend/mezan_mcp/ai_ads_authority.py",
-      "backend/mezan_mcp/ai_executive.py",
-      "backend/snapchat_v2/sync_pipeline.py",
-      "backend/tests/test_mezan_ai_team_runtime.py",
-      "backend/tests/test_mezan_ai_team_worker_hook.py",
-      "backend/tests/test_mezan_attribution_order_ledger.py",
-      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
-      "backend/tests/test_mezan_mcp_ai_ads_authority.py",
-      "backend/tests/test_mezan_mcp_ai_executive.py",
-      "backend/tests/test_operational_order_charge_export.py",
-      "backend/tests/test_snapchat_native_data_sync_v2.py"
-    ],
-    "paths_count": 18,
-    "other_D_records_preserved": 7675,
-    "all_249_records_except_intent_exact": 7692,
-    "intent_exact_D465": true,
-    "new_release_history": false,
-    "full_index_records": 7693,
-    "native_local_tests_literally_on_new_HEAD": "NOT_RUN; all source249 runtime/test bytes identical except historical intent",
-    "source249_GREEN16_COMPAT38_qualifications": "Separate original executions, not unique summed cases; namespace/pure FakeDB/loader spy/store-profit sentinel and earlier observer failures retained.",
-    "source249_original_green_compat_remote": "0569fe134ef7d6a37047df97a405d92b169d4961",
-    "independent_source_input_review": "CLOSED_QUALIFIED_SOURCE249_INPUT_PASS_36efa395667c2345ee27ddfbcce0a0c049ae27ad_NOT_A6_CI_ACCEPTANCE",
-    "fresh_current_HEAD_SourceCI": "PENDING",
-    "B_or_lease_native_Code_publish_activation": false,
-    "owner_publication_authorization": "NOT_REQUESTED",
-    "clean": true,
-    "initial_operator_failure": "Original composition script exit1 before push because worktree --no-checkout left index empty; all original commands and streams retained. Continuation initialized owned sparse index using read-tree -mu HEAD without changing commit/source.",
-    "source_PR": 2617,
-    "source_PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2617",
-    "source_PR_draft": true,
-    "original_SourceCI": {
-      "state": "CLOSED_QUALIFIED_CURRENT_A6_SOURCE_CI_ONLY",
-      "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
-      "workflow_success": 18,
-      "attempt": 1,
-      "required_success": 4,
-      "jobs": {
-        "success": 35,
-        "skipped": 6
-      },
-      "checks": {
-        "success": 36,
-        "skipped": 6
-      },
-      "actual_checkouts": {
-        "literal": 17,
-        "merge_tree_equal": 18
-      },
-      "XML": {
-        "files": 15,
-        "parent_observations": 20914,
-        "FES": [
-          0,
-          0,
-          0
-        ],
-        "header_surplus": 483
-      },
-      "new19_attribution_cases": "Fresh946Pwhole-module, no per-nodeXML; not importedCOMPAT38",
-      "quiet_warning_deselection_CodeQL_and_transport_qualifiers_retained": true,
-      "warnings": 37,
-      "raw_original_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
-      "metadata": "e0fa61c39922855e3f775422110517afa1e2d47c",
-      "handoff": "829ca7dfe79ac9babdae5d0a540346cc56b6b7fd",
-      "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
-      "raw_bytes": 25118653,
-      "raw_members": 1042,
-      "raw_hashrows": 1041,
-      "remote_outer_files": 31,
-      "parts": 24,
-      "remote_receipt_sha256": "3c02c3f111cfa709cad7e536f0cebbaf2aa9825dac20e9c68dfdf7ba867c7e3b",
-      "independent_review": "b5f237a530d60c78dead9f263a40b4079763ccd7",
-      "independent_report_sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
-    },
-    "actual_composition_review": "20decc97096293e9e5f75fd474062fccffd6f62d",
-    "source249_final_independent_review": {
-      "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
-      "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
-      "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
-      "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
-    },
-    "source249_original_local_final": {
-      "commit": "0569fe134ef7d6a37047df97a405d92b169d4961",
-      "report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
-      "manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be"
-    },
-    "source249_tests": {
-      "GREEN": 16,
-      "COMPAT": 38,
-      "F_E_S_each": [
-        0,
-        0,
-        0
+    "state": "SOURCE_A23_REMOTE_DRAFT2623_CURRENT_SOURCE_CI_IN_PROGRESS_NO_NEW_B",
+    "recorded_utc": "2026-12-28T15:37:59.328107+00:00",
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "branch": "codex/amasi-after-stock-receipts-source-20261228",
+    "PR": 2623,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2623",
+    "draft": true,
+    "unmerged": true,
+    "remote_exact_corrobation": "Source writer normal push/lsremote exact and Root connector createPR returned exact source/head/base; no force or production ref write.",
+    "composition": {
+      "full_tree_and_index": 7709,
+      "exact_A6_modify_only_blobs_modes": 18,
+      "all_other_EC_records_exact": 7691,
+      "literal_sparse_physical_files": 35,
+      "clean": true,
+      "new_merged_inventory_fixes_preserved": [
+        "#2619",
+        "#2622"
       ],
-      "not_unique54_or_current_A6_local_execution": true,
-      "COMPAT_modules": {
-        "ledger": 28,
-        "ledger_sync": 4,
-        "profit_bridge": 6
-      },
-      "bindings": "GREEN7 imports; COMPAT17 source/test imports and17exec paths raw/CRLF/LF/Git matched249",
-      "qualified_context": "WindowsPython3.13.15; namespace startup omitted; pure FakeDB/coroutine driver, native-loader spy and original store-profit unit sentinel; no native DB or monetary engine execution. GREEN setup header points to physical worktree while original test bodies/decorators match.",
-      "COMPAT01_retained": "37P1F observer rejected static PyMongo import, not relabeled product regression",
-      "COMPAT02_driver_observation": "103 PyMongo definitions loaded; actual synchronous/asynchronous MongoClient constructors guarded,0 attempts;0 socket/network/dotenv refusals; no zero-driver claim."
+      "EC_intent_bytes": 1795097,
+      "EC_intent_git_blob": "2930f69f955a7373bdc937a524c6e9975755e7a0",
+      "EC_intent_sha256": "666b2904b4b68363f47bfb4c5712138fca7e98f51c82f61bfd32e65a8ef2bb01",
+      "EC_intent_not_new_A23_intent": true
     },
-    "mechanical_planned_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
-    "mechanical_plan_report_sha256": "836d850b0616f4ba519535a6af562e6166bae37a8cc34e7e9786edfb784e4655",
-    "native_helper08_entrypoints": "17 roles/14 unique paths unchanged per independent transfer plan; exact future input pins and native proof still required",
-    "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
-    "current_original_App_guard_state": "NOT_OBSERVED_FOR_THIS_SOURCE",
-    "actual_App_rehearsal": "NOT_RUN",
-    "candidate_B_or_new_lease": "NOT_CREATED",
-    "next_safe_action": "Close exactB a9c Host/BCI originals and independent reviews plus new pinned native input static review. Await explicit user Code handback before CUA or original App status/Main/origin preflight and clone-only native rehearsal. Compare complete native maps to both currentB Host packages. No publish authorization or activation.",
-    "candidate_input_review": "bd9cb6ca4a438cd7dad3ba0e390a0aff13db43da",
-    "freeze_program_review": "9ed6045eb496c21450500441781bf552ffeab2a1",
-    "new_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
-    "new_B_PR": 2618,
-    "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
+    "independent_Root_review": {
+      "file": "ROOT-MECHANICAL-SOURCE-REVIEW.json",
+      "sha256": "1a10bc87ab4228871e5ac832bfc24a13d452bbfce891a1c8a5579386f06678c3",
+      "scope": "Actual Git/index/physical composition only; no Source semantic, currentCI, build, nativeCode or production acceptance.",
+      "frozen_report_remote_gate_placeholder": "Historical at report creation, closed separately by fresh Root Main readEC and writer immediate fresh fetch/FETCH_HEAD/tracking/lsremote before sourcepush."
+    },
+    "first_original_source_CI_snapshot": {
+      "utc": "2026-12-28T15:28:59.200465Z",
+      "workflow_attempt": 1,
+      "workflow_total": 18,
+      "success": 11,
+      "in_progress": 7,
+      "terminal_failure_observed": false,
+      "required": {
+        "success": 3,
+        "in_progress": 1
+      },
+      "jobs": 41,
+      "checks": 42,
+      "qualified": "Nonterminal original snapshot, not all-green/current-terminal proof. CodeQL first neutral and6skipped preserved."
+    },
+    "early_original_candidate_reported_by_collector": {
+      "run": 52325626680,
+      "job": 161831237693,
+      "artifact": 18063295608,
+      "zip_bytes": 511988,
+      "zip_sha256": "a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb",
+      "JSON_bytes": 1795097,
+      "JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+      "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+      "literal_source_checkout_log_anchor": "3406->3407",
+      "independent_input_review": "PENDING",
+      "terminal_source_CI": "PENDING",
+      "candidate_is_not_B_or_Code_or_publication_acceptance": true
+    },
+    "next_safe_action": "Collect original terminal SourceCI and original canonical candidate; independent current input/custody review. Only then freeze a new reviewed intent-only B from sourceA23 after fresh production-ref gate. OldA6/B#2618 remains unchanged/historical. No actual Code/native/lease/publish until exact current pair gates and explicit user handback; later separately authorized exact-version publish.",
+    "source_R1_future_excluded": true,
+    "new_B_created": false,
+    "new_owner_publication_authorization": false,
+    "current_App_guard_and_deployed_version": "NOT_OBSERVED",
+    "browser_user_takeover": "PENDING_NO_CUA",
+    "production_changed_by_this_task": false
   },
   "unified_frozen_release_B": {
     "state": "FROZEN_A9C_HOLD_SECOND_PRODUCTION_ADVANCE_EC1_NEW_PAIR_REQUIRED",
@@ -5624,7 +5558,7 @@
     "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
   },
   "R1_physical_read_surface_future": {
-    "state": "ACTUAL_N01_FAIL_SESSION_CAPABILITY_DIAGNOSTIC_FRESH_READINESS_PLAN_PENDING",
+    "state": "ACTUAL_CACHE_READY_N01_SESSION_FAILURE_TWO_ROLE_SETUP_PLAN_PENDING",
     "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
     "reported_WIP_head": "5d500d4e5b7b280b28c53ed78c2fccc32f3d8104",
     "contract": "d92f625e55e5d43eabe69de0a2773aa733958153",
@@ -5649,7 +5583,7 @@
       "original_native_cases_deselected": 3,
       "not_MQL_or_native_acceptance": true
     },
-    "native_plan": "Review H07/Plan06 preparation: only public cached topology snapshots on the SAME client before init/polls/N01, bounded replica readiness within original20s bootstrap clock. No client2, cache/session/heartbeat/source patches, read-deadline extension, query retry or unsupported positive. Standalone N18 retains real unsupported control. Fresh owned identity, exact-byte review and Root decision before any new start.",
+    "native_plan": "Plan-only review of normal admin-bootstrap then fresh source-fixture client lifecycle: admin client closed BEFORE one fixture/source client is constructed, no concurrency or source constructors, fixed endpoint/allowlists/roles/close-on-error, no private pool/cache/monitor/session patches or fallback after case failure. This explicitly changes internal one-total-client setup contract; source zero-client/one-fixture-client contract stays strict. Installed SDK literal error checks per-connection supports_sessions; actual old connection flags unobserved. No implementation/start until Root+peer exact scope review.",
     "source_excluded_from_currentB": true,
     "native_smoke_status_document": "R1-NATIVE-SMOKE-STATUS.json",
     "harness04_static_review": "040a7c0a78a7364b25e33e510308e7bafcc332d0",
@@ -5685,7 +5619,7 @@
       "originals_preserved_no_blind_retry": true
     },
     "native_case_acceptance": false,
-    "actual_native_cases": "Attempts03/04 each N01=FAIL, N20/N18 NOT_RUN;04 observed one session-capability exception through9frames, actual server helloTTL30 but old driver cache not captured.",
+    "actual_native_cases": "Attempts03/04/05 each N01=FAIL; N20/N18 NOT_RUN.05 cached readiness proved but explicit session still refused; underlying per-connection cause remains unobserved.",
     "source_bug_certified": false
   },
   "production_advance_5c38": {
@@ -5768,6 +5702,212 @@
     "next_release_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
     "current_App_guard_runtime_version": "NOT_OBSERVED",
     "CUA": "NO_CALLS_WHILE_USER_TAKEOVER_PENDING",
+    "production_changed_by_this_task": false
+  },
+  "previous_source_preparation_A6_on_D": {
+    "state": "SOURCE_CI_AND_INPUT_GATES_CLOSED_NEW_B_A9C_FROZEN",
+    "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-management-attribution-source-20261228",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-management-attribution-source-20261228\\AMASI-SA",
+    "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "fixed_source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "paths": [
+      "backend/background_worker_runner.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_attribution_ledger_sync.py",
+      "backend/mezan_attribution_order_ledger.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_read.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/mezan_mcp/ai_executive.py",
+      "backend/snapchat_v2/sync_pipeline.py",
+      "backend/tests/test_mezan_ai_team_runtime.py",
+      "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "backend/tests/test_mezan_attribution_order_ledger.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_executive.py",
+      "backend/tests/test_operational_order_charge_export.py",
+      "backend/tests/test_snapchat_native_data_sync_v2.py"
+    ],
+    "paths_count": 18,
+    "other_D_records_preserved": 7675,
+    "all_249_records_except_intent_exact": 7692,
+    "intent_exact_D465": true,
+    "new_release_history": false,
+    "full_index_records": 7693,
+    "native_local_tests_literally_on_new_HEAD": "NOT_RUN; all source249 runtime/test bytes identical except historical intent",
+    "source249_GREEN16_COMPAT38_qualifications": "Separate original executions, not unique summed cases; namespace/pure FakeDB/loader spy/store-profit sentinel and earlier observer failures retained.",
+    "source249_original_green_compat_remote": "0569fe134ef7d6a37047df97a405d92b169d4961",
+    "independent_source_input_review": "CLOSED_QUALIFIED_SOURCE249_INPUT_PASS_36efa395667c2345ee27ddfbcce0a0c049ae27ad_NOT_A6_CI_ACCEPTANCE",
+    "fresh_current_HEAD_SourceCI": "PENDING",
+    "B_or_lease_native_Code_publish_activation": false,
+    "owner_publication_authorization": "NOT_REQUESTED",
+    "clean": true,
+    "initial_operator_failure": "Original composition script exit1 before push because worktree --no-checkout left index empty; all original commands and streams retained. Continuation initialized owned sparse index using read-tree -mu HEAD without changing commit/source.",
+    "source_PR": 2617,
+    "source_PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2617",
+    "source_PR_draft": true,
+    "original_SourceCI": {
+      "state": "CLOSED_QUALIFIED_CURRENT_A6_SOURCE_CI_ONLY",
+      "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+      "workflow_success": 18,
+      "attempt": 1,
+      "required_success": 4,
+      "jobs": {
+        "success": 35,
+        "skipped": 6
+      },
+      "checks": {
+        "success": 36,
+        "skipped": 6
+      },
+      "actual_checkouts": {
+        "literal": 17,
+        "merge_tree_equal": 18
+      },
+      "XML": {
+        "files": 15,
+        "parent_observations": 20914,
+        "FES": [
+          0,
+          0,
+          0
+        ],
+        "header_surplus": 483
+      },
+      "new19_attribution_cases": "Fresh946Pwhole-module, no per-nodeXML; not importedCOMPAT38",
+      "quiet_warning_deselection_CodeQL_and_transport_qualifiers_retained": true,
+      "warnings": 37,
+      "raw_original_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
+      "metadata": "e0fa61c39922855e3f775422110517afa1e2d47c",
+      "handoff": "829ca7dfe79ac9babdae5d0a540346cc56b6b7fd",
+      "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+      "raw_bytes": 25118653,
+      "raw_members": 1042,
+      "raw_hashrows": 1041,
+      "remote_outer_files": 31,
+      "parts": 24,
+      "remote_receipt_sha256": "3c02c3f111cfa709cad7e536f0cebbaf2aa9825dac20e9c68dfdf7ba867c7e3b",
+      "independent_review": "b5f237a530d60c78dead9f263a40b4079763ccd7",
+      "independent_report_sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
+    },
+    "actual_composition_review": "20decc97096293e9e5f75fd474062fccffd6f62d",
+    "source249_final_independent_review": {
+      "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+      "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+      "manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+      "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
+    },
+    "source249_original_local_final": {
+      "commit": "0569fe134ef7d6a37047df97a405d92b169d4961",
+      "report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+      "manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be"
+    },
+    "source249_tests": {
+      "GREEN": 16,
+      "COMPAT": 38,
+      "F_E_S_each": [
+        0,
+        0,
+        0
+      ],
+      "not_unique54_or_current_A6_local_execution": true,
+      "COMPAT_modules": {
+        "ledger": 28,
+        "ledger_sync": 4,
+        "profit_bridge": 6
+      },
+      "bindings": "GREEN7 imports; COMPAT17 source/test imports and17exec paths raw/CRLF/LF/Git matched249",
+      "qualified_context": "WindowsPython3.13.15; namespace startup omitted; pure FakeDB/coroutine driver, native-loader spy and original store-profit unit sentinel; no native DB or monetary engine execution. GREEN setup header points to physical worktree while original test bodies/decorators match.",
+      "COMPAT01_retained": "37P1F observer rejected static PyMongo import, not relabeled product regression",
+      "COMPAT02_driver_observation": "103 PyMongo definitions loaded; actual synchronous/asynchronous MongoClient constructors guarded,0 attempts;0 socket/network/dotenv refusals; no zero-driver claim."
+    },
+    "mechanical_planned_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "mechanical_plan_report_sha256": "836d850b0616f4ba519535a6af562e6166bae37a8cc34e7e9786edfb784e4655",
+    "native_helper08_entrypoints": "17 roles/14 unique paths unchanged per independent transfer plan; exact future input pins and native proof still required",
+    "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
+    "current_original_App_guard_state": "NOT_OBSERVED_FOR_THIS_SOURCE",
+    "actual_App_rehearsal": "NOT_RUN",
+    "candidate_B_or_new_lease": "NOT_CREATED",
+    "next_safe_action": "Close exactB a9c Host/BCI originals and independent reviews plus new pinned native input static review. Await explicit user Code handback before CUA or original App status/Main/origin preflight and clone-only native rehearsal. Compare complete native maps to both currentB Host packages. No publish authorization or activation.",
+    "candidate_input_review": "bd9cb6ca4a438cd7dad3ba0e390a0aff13db43da",
+    "freeze_program_review": "9ed6045eb496c21450500441781bf552ffeab2a1",
+    "new_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "new_B_PR": 2618,
+    "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
+  },
+  "next_source_A23": {
+    "state": "SOURCE_A23_REMOTE_DRAFT2623_CURRENT_SOURCE_CI_IN_PROGRESS_NO_NEW_B",
+    "recorded_utc": "2026-12-28T15:37:59.328107+00:00",
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "branch": "codex/amasi-after-stock-receipts-source-20261228",
+    "PR": 2623,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2623",
+    "draft": true,
+    "unmerged": true,
+    "remote_exact_corrobation": "Source writer normal push/lsremote exact and Root connector createPR returned exact source/head/base; no force or production ref write.",
+    "composition": {
+      "full_tree_and_index": 7709,
+      "exact_A6_modify_only_blobs_modes": 18,
+      "all_other_EC_records_exact": 7691,
+      "literal_sparse_physical_files": 35,
+      "clean": true,
+      "new_merged_inventory_fixes_preserved": [
+        "#2619",
+        "#2622"
+      ],
+      "EC_intent_bytes": 1795097,
+      "EC_intent_git_blob": "2930f69f955a7373bdc937a524c6e9975755e7a0",
+      "EC_intent_sha256": "666b2904b4b68363f47bfb4c5712138fca7e98f51c82f61bfd32e65a8ef2bb01",
+      "EC_intent_not_new_A23_intent": true
+    },
+    "independent_Root_review": {
+      "file": "ROOT-MECHANICAL-SOURCE-REVIEW.json",
+      "sha256": "1a10bc87ab4228871e5ac832bfc24a13d452bbfce891a1c8a5579386f06678c3",
+      "scope": "Actual Git/index/physical composition only; no Source semantic, currentCI, build, nativeCode or production acceptance.",
+      "frozen_report_remote_gate_placeholder": "Historical at report creation, closed separately by fresh Root Main readEC and writer immediate fresh fetch/FETCH_HEAD/tracking/lsremote before sourcepush."
+    },
+    "first_original_source_CI_snapshot": {
+      "utc": "2026-12-28T15:28:59.200465Z",
+      "workflow_attempt": 1,
+      "workflow_total": 18,
+      "success": 11,
+      "in_progress": 7,
+      "terminal_failure_observed": false,
+      "required": {
+        "success": 3,
+        "in_progress": 1
+      },
+      "jobs": 41,
+      "checks": 42,
+      "qualified": "Nonterminal original snapshot, not all-green/current-terminal proof. CodeQL first neutral and6skipped preserved."
+    },
+    "early_original_candidate_reported_by_collector": {
+      "run": 52325626680,
+      "job": 161831237693,
+      "artifact": 18063295608,
+      "zip_bytes": 511988,
+      "zip_sha256": "a63c494ef58855668732cecc5aaaeccc93eca0ee75eac1078fa216425da1a8eb",
+      "JSON_bytes": 1795097,
+      "JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+      "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+      "literal_source_checkout_log_anchor": "3406->3407",
+      "independent_input_review": "PENDING",
+      "terminal_source_CI": "PENDING",
+      "candidate_is_not_B_or_Code_or_publication_acceptance": true
+    },
+    "next_safe_action": "Collect original terminal SourceCI and original canonical candidate; independent current input/custody review. Only then freeze a new reviewed intent-only B from sourceA23 after fresh production-ref gate. OldA6/B#2618 remains unchanged/historical. No actual Code/native/lease/publish until exact current pair gates and explicit user handback; later separately authorized exact-version publish.",
+    "source_R1_future_excluded": true,
+    "new_B_created": false,
+    "new_owner_publication_authorization": false,
+    "current_App_guard_and_deployed_version": "NOT_OBSERVED",
+    "browser_user_takeover": "PENDING_NO_CUA",
     "production_changed_by_this_task": false
   }
 }
