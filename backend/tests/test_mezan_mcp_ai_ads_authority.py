@@ -366,3 +366,78 @@ async def test_risk_increase_cannot_use_zero_or_missing_commitment(db):
     with pytest.raises(HTTPException) as error:
         await authority.reserve_native_action(db, "owner", permit(amount="0"), budget(), now=NOW)
     assert error_code(error) == "ai_ads_incremental_commitment_required"
+
+
+async def _stored_budget_proof_dispatch(db, claim, native_permit, operation, through_hook):
+    if through_hook:
+        return await authority.enforce_native_dispatch(
+            db, "owner", platform=native_permit.platform, proposal_id=native_permit.proposal_id,
+            operation=operation, automated=True, now=NOW)
+    return await authority.require_native_write(
+        db, "owner", claim["reservation_id"], native_permit, now=NOW)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("through_hook", [False, True], ids=["final-fence", "native-hook"])
+@pytest.mark.parametrize("missing_field", [
+    "actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas", "source_digest",
+])
+async def test_stored_budget_proof_missing_field_denies_before_dispatch_cas(db, missing_field, through_hook):
+    await activated(db)
+    operation = {"kind": "synthetic_native_budget_change", "fixture": "stored-budget-proof"}
+    native_permit = replace(permit("stored-proof-" + missing_field),
+        operation_digest=authority.native_operation_digest(operation))
+    claim = await authority.reserve_native_action(db, "owner", native_permit, budget(), now=NOW)
+    day = budget().day
+    query = {"_id": authority._control_id("owner"), "user_id": "owner"}
+    await db[authority.CONTROLS].update_one(query, {"$unset": {"days." + day + "." + missing_field: ""}})
+    before = await db[authority.CONTROLS].find_one(query)
+    assert missing_field not in before["days"][day]
+    denied = None
+    try:
+        await _stored_budget_proof_dispatch(db, claim, native_permit, operation, through_hook)
+    except HTTPException as error:
+        denied = error.detail["code"]
+    after = await db[authority.CONTROLS].find_one(query)
+    state = after["days"][day]["claims"][claim["reservation_id"]]["state"]
+    assert (denied, state, after["sequence"]) == (
+        "ai_ads_budget_coverage_incomplete", "reserved", before["sequence"]), (
+        "Missing stored native budget evidence must deny before CAS, never substitute zero",
+        missing_field, denied, state)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("through_hook", [False, True], ids=["final-fence", "native-hook"])
+@pytest.mark.parametrize("bson_int64", [False, True], ids=["native-int", "native-bson-int64"])
+async def test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch(db, through_hook, bson_int64):
+    from bson import Int64
+    await activated(db)
+    operation = {"kind": "synthetic_native_budget_change", "fixture": "stored-budget-proof-control"}
+    native_permit = replace(permit("stored-proof-valid"),
+        operation_digest=authority.native_operation_digest(operation))
+    claim = await authority.reserve_native_action(db, "owner", native_permit, budget(), now=NOW)
+    query = {"_id": authority._control_id("owner"), "user_id": "owner"}
+    day = budget().day
+    before = await db[authority.CONTROLS].find_one(query)
+    keys = ("actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas")
+    if bson_int64:
+        await db[authority.CONTROLS].update_one(query, {"$set": {
+            "days." + day + "." + key: Int64(before["days"][day][key]) for key in keys}})
+        decoded = await db[authority.CONTROLS].find_one(query)
+        assert all(isinstance(decoded["days"][day][key], Int64) for key in keys)
+    result = await _stored_budget_proof_dispatch(db, claim, native_permit, operation, through_hook)
+    after = await db[authority.CONTROLS].find_one(query)
+    assert result["native_dispatch_claimed"] is True
+    assert after["days"][day]["claims"][claim["reservation_id"]]["state"] == "dispatch_claimed"
+    assert all(after["days"][day][key] == before["days"][day][key] for key in keys)
+
+
+@pytest.mark.asyncio
+async def test_stored_budget_proof_absent_current_evidence_still_blocks_reservation(db):
+    await activated(db)
+    before = await db[authority.CONTROLS].find_one({"_id": authority._control_id("owner"), "user_id": "owner"})
+    with pytest.raises(HTTPException) as error:
+        await authority.reserve_native_action(db, "owner", permit("stored-proof-none"), None, now=NOW)
+    assert error_code(error) == "ai_ads_budget_coverage_incomplete"
+    after = await db[authority.CONTROLS].find_one({"_id": authority._control_id("owner"), "user_id": "owner"})
+    assert before == after
