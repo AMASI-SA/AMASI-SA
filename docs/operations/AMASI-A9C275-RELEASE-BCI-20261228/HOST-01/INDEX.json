@@ -1,0 +1,127 @@
+{
+  "acceptance": "Original current Host inputs only; no full BCI, actual native Cloud, or publication acceptance.",
+  "archive": "HOST-RAW-01.zip",
+  "bytes": 19035950,
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "format": "concatenate_binary_parts_v1",
+  "manifest_rows": 68,
+  "members": 69,
+  "parts": [
+    {
+      "bytes": 1048576,
+      "order": 1,
+      "path": "HOST-01/HOST.part001",
+      "sha256": "63787cc3c55804ecda494e2f9face4bdcc51d4e3c2245efe4f2f7348ab7173ca"
+    },
+    {
+      "bytes": 1048576,
+      "order": 2,
+      "path": "HOST-01/HOST.part002",
+      "sha256": "b89385afc1bf085d311b1f57c0ccd8e8506ef537286cb14297af52c9bf17805c"
+    },
+    {
+      "bytes": 1048576,
+      "order": 3,
+      "path": "HOST-01/HOST.part003",
+      "sha256": "2b61280e2fec2ad2a48eb6f06d9764e60911c3b31655f9be3b56091782742e6f"
+    },
+    {
+      "bytes": 1048576,
+      "order": 4,
+      "path": "HOST-01/HOST.part004",
+      "sha256": "8066bcece601309194163d4f4cb933637855a125dcbd0bf546bb5220e0eb274c"
+    },
+    {
+      "bytes": 1048576,
+      "order": 5,
+      "path": "HOST-01/HOST.part005",
+      "sha256": "0f1804076034f5ba7759af4f9a4ab955cd3752d154e84c4802a969d06a199649"
+    },
+    {
+      "bytes": 1048576,
+      "order": 6,
+      "path": "HOST-01/HOST.part006",
+      "sha256": "525c0a0c8c15520194d809e1744c9227a987464e05894f1404c485cfc196a18d"
+    },
+    {
+      "bytes": 1048576,
+      "order": 7,
+      "path": "HOST-01/HOST.part007",
+      "sha256": "0281fe6df0c4c899b44341219f3c2e7959c6a81e8771c3b6be45258977b1109c"
+    },
+    {
+      "bytes": 1048576,
+      "order": 8,
+      "path": "HOST-01/HOST.part008",
+      "sha256": "3b6b88e3457ba546cef81ce4fd7efcfa64c634d918758b4a4cfdb86ab58084e0"
+    },
+    {
+      "bytes": 1048576,
+      "order": 9,
+      "path": "HOST-01/HOST.part009",
+      "sha256": "f00c59df2eead60ba2fabe68dfd563973953a57ba4272ee99f86ab8803d9dc99"
+    },
+    {
+      "bytes": 1048576,
+      "order": 10,
+      "path": "HOST-01/HOST.part010",
+      "sha256": "77310b7518f6292fde5e48987f90d91d24bc09ddf52660fc25bdb9c96896f31f"
+    },
+    {
+      "bytes": 1048576,
+      "order": 11,
+      "path": "HOST-01/HOST.part011",
+      "sha256": "3e5e84428b93dcf842de45248f8715376ec59353f2d382abab15023a2a0a3001"
+    },
+    {
+      "bytes": 1048576,
+      "order": 12,
+      "path": "HOST-01/HOST.part012",
+      "sha256": "5950e17eaa47f979264185b5f23eb10b977b348e61571d6371ceece2625c1399"
+    },
+    {
+      "bytes": 1048576,
+      "order": 13,
+      "path": "HOST-01/HOST.part013",
+      "sha256": "7ac14067fce0c5b4cefa3525c5184bde1a1c1907acc0770ea0e9d7edd8deef70"
+    },
+    {
+      "bytes": 1048576,
+      "order": 14,
+      "path": "HOST-01/HOST.part014",
+      "sha256": "f7c340f9172fe9849da0e8489f139b419720f4d406b5b8a765ecd1d858052fd5"
+    },
+    {
+      "bytes": 1048576,
+      "order": 15,
+      "path": "HOST-01/HOST.part015",
+      "sha256": "ba5ca21462cd4dc1ae19eb1d8b43ab198c8e6698b92cfc30a743ef0e580daff7"
+    },
+    {
+      "bytes": 1048576,
+      "order": 16,
+      "path": "HOST-01/HOST.part016",
+      "sha256": "9010a63ca0b61b8da31a60f8a7e6daeca1c686a2c320142a722f5147be10947e"
+    },
+    {
+      "bytes": 1048576,
+      "order": 17,
+      "path": "HOST-01/HOST.part017",
+      "sha256": "ce26fac55fb17ec542b6e9679d6e405e98590113968e5fb70cfbb80d695431a5"
+    },
+    {
+      "bytes": 1048576,
+      "order": 18,
+      "path": "HOST-01/HOST.part018",
+      "sha256": "bd6e9acb6dccf7da29055e97c9f6f7d5e6adb1e73709e866bce656c59385cd11"
+    },
+    {
+      "bytes": 161582,
+      "order": 19,
+      "path": "HOST-01/HOST.part019",
+      "sha256": "4ee75b1a1f1249dae7863bfe1d5aba0ac3e7a8c04a0be8dcaf383cc57dfb6000"
+    }
+  ],
+  "sha256": "ee1a8239f0308fb41074bfa1891a572631793dc96c741a8552cbca2e6ddde385",
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}

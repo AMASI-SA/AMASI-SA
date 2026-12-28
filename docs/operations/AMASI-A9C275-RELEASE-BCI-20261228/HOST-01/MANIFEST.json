@@ -1,0 +1,348 @@
+{
+  "acceptance": "Original currentHost inputs only, separate from fullBCI/nativeCode/publish",
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "payload_rows": [
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/B-commit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 271,
+      "path": "B-SOURCE-ANCHORS/B-commit.stdout",
+      "sha256": "d895d188095a034abf79a0676e635a580e6594b16337342b976a8df5715d5b8c"
+    },
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/B-records.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 423,
+      "path": "B-SOURCE-ANCHORS/B-records.stdout",
+      "sha256": "78ab0618099c5975b6e6c8d176c8ce9170a7285ca53a4601ea41fdb34690dbd9"
+    },
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/blob-0.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33985,
+      "path": "B-SOURCE-ANCHORS/blob-0.stdout",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/blob-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11119,
+      "path": "B-SOURCE-ANCHORS/blob-1.stdout",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/blob-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 61486,
+      "path": "B-SOURCE-ANCHORS/blob-2.stdout",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/blob-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1792040,
+      "path": "B-SOURCE-ANCHORS/blob-3.stdout",
+      "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52"
+    },
+    {
+      "bytes": 0,
+      "path": "B-SOURCE-ANCHORS/blob-4.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 75902,
+      "path": "B-SOURCE-ANCHORS/blob-4.stdout",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "bytes": 4041,
+      "path": "B-SOURCE-ANCHORS/GIT-COMMANDS.json",
+      "sha256": "da06727673bc92b1d22d42e81462a14c45edd8276b92aae84e2314770b7eeafd"
+    },
+    {
+      "bytes": 1762,
+      "path": "B-SOURCE-ANCHORS/REPORT.json",
+      "sha256": "624b60640c9e8977baf8351ebc27fef4efe8f224ce0c2c0b87d85e5b2bffc2cd"
+    },
+    {
+      "bytes": 33985,
+      "path": "B-SOURCE-ANCHORS/source/.github/workflows/mezan-production-release.yml",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "bytes": 11119,
+      "path": "B-SOURCE-ANCHORS/source/AGENTS.md",
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "bytes": 61486,
+      "path": "B-SOURCE-ANCHORS/source/backend/release_protocol_v5.py",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "bytes": 1792040,
+      "path": "B-SOURCE-ANCHORS/source/release/release-intent-v5.json",
+      "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52"
+    },
+    {
+      "bytes": 75902,
+      "path": "B-SOURCE-ANCHORS/source/scripts/emergent_deployment_adapter.py",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "bytes": 3589,
+      "path": "COLLECTOR-PROVENANCE.json",
+      "sha256": "12d91e48fda17e5b2bd65126c0e81ab2574ddf7a34afb90b91240e659b7fe6de"
+    },
+    {
+      "bytes": 0,
+      "path": "HOST-01/B-commit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 271,
+      "path": "HOST-01/B-commit.stdout",
+      "sha256": "d895d188095a034abf79a0676e635a580e6594b16337342b976a8df5715d5b8c"
+    },
+    {
+      "bytes": 0,
+      "path": "HOST-01/B-protocol-records.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 276,
+      "path": "HOST-01/B-protocol-records.stdout",
+      "sha256": "455457e775065862b3205cbf1cd39414234433a119cf416ac138025b8f67659b"
+    },
+    {
+      "bytes": 788,
+      "path": "HOST-01/CURRENT-B-PROTOCOL.json",
+      "sha256": "5b0c44566dc802de32b0727aa1684b7fc5852c53bf203327aba1d53038f62b40"
+    },
+    {
+      "bytes": 33985,
+      "path": "HOST-01/current-B-source/.github/workflows/mezan-production-release.yml",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "bytes": 61486,
+      "path": "HOST-01/current-B-source/backend/release_protocol_v5.py",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "bytes": 75902,
+      "path": "HOST-01/current-B-source/scripts/emergent_deployment_adapter.py",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "bytes": 52548,
+      "path": "HOST-01/GET-REGISTRY-FROZEN.json",
+      "sha256": "a6e359dccfec373d66065b403e088fe7786370a1f4aeaff73c666b339dbcc087"
+    },
+    {
+      "bytes": 2890,
+      "path": "HOST-01/GIT-COMMANDS.json",
+      "sha256": "a69e163247d507e940424e20ff3b61f2f8677261b4493e5f5fba1c01d55e5b07"
+    },
+    {
+      "bytes": 88496,
+      "path": "HOST-01/HOST-20.20.2-TAR-RECORDS.json",
+      "sha256": "4689111afdf45e0f111e4798d1f0f90eeee6e96ec715caf24e4d2743796c210d"
+    },
+    {
+      "bytes": 88496,
+      "path": "HOST-01/HOST-24.19.0-TAR-RECORDS.json",
+      "sha256": "4689111afdf45e0f111e4798d1f0f90eeee6e96ec715caf24e4d2743796c210d"
+    },
+    {
+      "bytes": 21885,
+      "path": "HOST-01/REPORT.json",
+      "sha256": "c4c7dc0572546cb253d930110a8ff3a0c20ed02f113dff39e1be9a99b200b464"
+    },
+    {
+      "bytes": 1792040,
+      "path": "HOST-01/reviewed-source-A6-intent-input.json",
+      "sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52"
+    },
+    {
+      "bytes": 0,
+      "path": "HOST-01/source-blob-0.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33985,
+      "path": "HOST-01/source-blob-0.stdout",
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "bytes": 0,
+      "path": "HOST-01/source-blob-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 61486,
+      "path": "HOST-01/source-blob-1.stdout",
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "bytes": 0,
+      "path": "HOST-01/source-blob-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 75902,
+      "path": "HOST-01/source-blob-2.stdout",
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "bytes": 65415,
+      "path": "original-get/artifact-18048047559.bin",
+      "sha256": "6a1dd8d4e5ef8d3d5c0895a82fcbf3075070308efb792f5f45cea74512ca1ebf"
+    },
+    {
+      "bytes": 4096547,
+      "path": "original-get/artifact-18048522566.bin",
+      "sha256": "7bbf2389c10701040b57f0fd20dc0f011cf26cb26fc29afae627aeac8f525cbf"
+    },
+    {
+      "bytes": 4097016,
+      "path": "original-get/artifact-18048532783.bin",
+      "sha256": "7ad2f159b381e2199642c063f3a372dd0d8a79fef7ba362ce4e523406701b539"
+    },
+    {
+      "bytes": 65413,
+      "path": "original-get/artifact-18048532791.bin",
+      "sha256": "222464beeadd333abf64fcc4fc0a4510e7667f7d2d91773ccc4dac8055ecffb8"
+    },
+    {
+      "bytes": 1164757,
+      "path": "original-get/job-161715233203.bin",
+      "sha256": "fa4faa7187d868725596c470a8af46df3c83cd27712e29f2b0902526dc6dc3b4"
+    },
+    {
+      "bytes": 1165108,
+      "path": "original-get/job-161715233207.bin",
+      "sha256": "93cabf8771e36f5f95c0bc81ec9ab4e03ee9264d6fd3f7ee01fdfbcf8481b77b"
+    },
+    {
+      "bytes": 266289,
+      "path": "payload-captures/20261228T121018933317Z/PAYLOADS.json",
+      "sha256": "cefae5696043051bb311787069018477d98630bd44ea21f7a2c1eb68335aac78"
+    },
+    {
+      "bytes": 1102,
+      "path": "payloads/artifact-18048047559/mapped/00000-c51675bb8929.bin",
+      "sha256": "c51675bb8929ea3b0786a2d903562b00c920c283020df81b81fad637129a0981"
+    },
+    {
+      "bytes": 211938,
+      "path": "payloads/artifact-18048047559/mapped/00001-1e4d15c75ffd.bin",
+      "sha256": "1e4d15c75ffd997b5054a4c9cf9fa9561050f796fe412758c5658beb4585f54c"
+    },
+    {
+      "bytes": 1278,
+      "path": "payloads/artifact-18048047559/mapped/00002-ffd1786af460.bin",
+      "sha256": "ffd1786af460158ab78192e66de857628ea1842ef401a6ccdfef9551390c5e5c"
+    },
+    {
+      "bytes": 518,
+      "path": "payloads/artifact-18048047559/mapped/00003-336f6892b035.bin",
+      "sha256": "336f6892b035a8654b96bc6730c18e6d0a95a896f6d1f0363d9e9fa0baff65b7"
+    },
+    {
+      "bytes": 4102510,
+      "path": "payloads/artifact-18048522566/mapped/00000-671c6dd0c1be.bin",
+      "sha256": "671c6dd0c1be4d89d7ae9cb868f29202c0b4fcd0eb511504af8e23b0cd5021fb"
+    },
+    {
+      "bytes": 100,
+      "path": "payloads/artifact-18048522566/mapped/00001-b86ce3332c3f.bin",
+      "sha256": "b86ce3332c3fadda90ff239bc8ed91bff987adeebfe182ca52dcd3eab0dacd54"
+    },
+    {
+      "bytes": 4102576,
+      "path": "payloads/artifact-18048532783/mapped/00000-da140adf1cc5.bin",
+      "sha256": "da140adf1cc5e6a668cd8e7d7f54ff3256cb7eea01f7d66f6856fe7213f788ba"
+    },
+    {
+      "bytes": 100,
+      "path": "payloads/artifact-18048532783/mapped/00001-b839b807251a.bin",
+      "sha256": "b839b807251a8b796cb109d09867f50aa5177d86c207d916a719bf6a6a768361"
+    },
+    {
+      "bytes": 211938,
+      "path": "payloads/artifact-18048532791/mapped/00000-940bf774a09d.bin",
+      "sha256": "940bf774a09d0d997bbbc3a8d1a4bdda91fcbd417322e18892d8ffafc2d7a0b6"
+    },
+    {
+      "bytes": 1278,
+      "path": "payloads/artifact-18048532791/mapped/00001-ffd1786af460.bin",
+      "sha256": "ffd1786af460158ab78192e66de857628ea1842ef401a6ccdfef9551390c5e5c"
+    },
+    {
+      "bytes": 1102,
+      "path": "payloads/artifact-18048532791/mapped/00002-749b30b9beb7.bin",
+      "sha256": "749b30b9beb70fcb5b9604afe2b77683c8f815d48dd0920dd2db7aa8b86b914e"
+    },
+    {
+      "bytes": 517,
+      "path": "payloads/artifact-18048532791/mapped/00003-2924d88a9e07.bin",
+      "sha256": "2924d88a9e07efa1930217c46bd64d9103f40eda7df9472e1d441eaa44b14fa0"
+    },
+    {
+      "bytes": 971,
+      "path": "PIN.json",
+      "sha256": "ca59675f41e2e37341db6e560725e1b5fb380f87658daf628b56ea072a57000d"
+    },
+    {
+      "bytes": 4234,
+      "path": "ROOT-FROZEN-B-INPUTS.json",
+      "sha256": "a2cd9120ac7e8eb41d76895efbf0a259c75b9e85c5d219841a2ca196880ca79a"
+    },
+    {
+      "bytes": 11640,
+      "path": "seal_host.py",
+      "sha256": "33330e89aa8b74aa2607880f59cc0624d7f168d5f414ca42ec1e2477aca19ecc"
+    },
+    {
+      "bytes": 28282,
+      "path": "snapshots/20261228T120956009769Z/B-COMMIT.json",
+      "sha256": "c866b4dea8bf520e98f8caa4a4cf3a8c34d6101f17b5970aaf1837bc787893df"
+    },
+    {
+      "bytes": 21816,
+      "path": "snapshots/20261228T120956009769Z/JOBS-52291105375-PAGE-1.json",
+      "sha256": "74889f7cc6f47ede65769a1c6012214e30a7a4713009e596028282f0486bb511"
+    },
+    {
+      "bytes": 20233,
+      "path": "snapshots/20261228T120956009769Z/PR.json",
+      "sha256": "b7cb933360a194c622b31f21d406db9528f0a5ce91b53267ad1f1ab5f1ee493c"
+    },
+    {
+      "bytes": 623,
+      "path": "snapshots/20261228T120956009769Z/REQUIRED-STATUS.json",
+      "sha256": "3861ff1c3ab1afe0a8b61ea76135d2639eac82783a8578dc8a4c1082bb7875bd"
+    }
+  ],
+  "rows": 68,
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}
