@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 5378,
+      "sha256": "ed5a65f9ce46eb402d6fc527bbf95efbdccef52555749870e349e1cc10a5a017"
+    },
+    {
+      "path": "MAPPING.json",
+      "bytes": 8976,
+      "sha256": "4983d4862463490c30f08c2960fb85f1f19096c9f2861ef7577a953a799f0daf"
+    },
+    {
+      "path": "PUBLISH-PREPARE-QUALIFICATIONS.json",
+      "bytes": 850,
+      "sha256": "93d3d89fd495038ae8f8e5b9d0fb211aa4be171c97e63b941fee0d61899ab97c"
+    }
+  ]
+}

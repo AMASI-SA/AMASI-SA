@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T14:49:02.637393+00:00",
+  "verdict": "QUALIFIED_STATIC_H05_PLAN04_COMPATIBILITY_PASS",
+  "material_findings": [],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "private_manifest_sha256": "15eacf859add48d9426e8b08f0d63f6e96d10f681d7530e7f20e513dd1b8efd2",
+  "verified_input_count": 9,
+  "input_pins": [
+    {
+      "path": "NATIVE-PLAN-04.json",
+      "bytes": 17251,
+      "sha256": "c85e6a3ed5ad1780956f6032233a1a02bc0f74c0b43108ebb4340d914aa2b0f8"
+    },
+    {
+      "path": "NATIVE-HARNESS-05.py",
+      "bytes": 38124,
+      "sha256": "83a34b675c29dae8e4ca21a39d6133eb6a136563e98888b7902ceec6f225d1ca"
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "bytes": 4129,
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "SERVICE-SCRIPTS-MANIFEST-05.json",
+      "bytes": 854,
+      "sha256": "bfb3d97ccea6f7681ea4224ef40b5a33671c7fece78073e6f0f7385d26d8bf25"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-PROOF-06.json",
+      "bytes": 1454,
+      "sha256": "cbe3e0d5457dd80e4fff4c673c6b4abf6d6195f4cf956cba8be0ee0fbde33367"
+    },
+    {
+      "path": "SMOKE-SLICE-MANIFEST-06.json",
+      "bytes": 1478,
+      "sha256": "aea2edb3b543342c6118ea09f1100496ef80e56a14e8b1e723455e1412daeb70"
+    }
+  ],
+  "harness_delta": {
+    "only_method": "Harness.setup",
+    "all_bytes_outside_method_exact": true,
+    "all_other_AST_exact": true,
+    "before_sha256": "fc2eea350118f1e1aaf4c74bee7f12330ee136aeb5e1d22a90488f0114734b38",
+    "after_sha256": "83a34b675c29dae8e4ca21a39d6133eb6a136563e98888b7902ceec6f225d1ca",
+    "anchors": {
+      "immediate_read_replies": [
+        197,
+        202
+      ],
+      "known_set_keys_and_strict_checks": [
+        207,
+        214
+      ],
+      "hello_poll_receipts": [
+        218,
+        222
+      ],
+      "standalone_presence_refusal": 223
+    },
+    "reviewed_semantics": [
+      "buildInfo/getCmdLineOpts/initial hello and each poll driver replies saved before their identity/readiness assertions",
+      "replica requires at least one known key; every present value must be exact nonempty str equal reviewed set; missing/invalid/conflicting rejects",
+      "standalone rejects any known set option or any hello setName key",
+      "process, endpoint, database path, exact server version, driver/source read/write/wire/cleanup logic retained"
+    ]
+  },
+  "plan_delta_paths": [
+    "/fixture_database",
+    "/fixture_uuid",
+    "/modes/0/dbpath",
+    "/modes/0/replset",
+    "/modes/1/dbpath",
+    "/replica_set",
+    "/service_args_replica_extra/1",
+    "/service_root"
+  ],
+  "all_other_plan_values_exact": true,
+  "unchanged_outer_fixture_start_stop": true,
+  "implemented_slice_only": {
+    "replica": [
+      "N01",
+      "N20"
+    ],
+    "standalone": [
+      "N18"
+    ],
+    "other_18": "NOT_IMPLEMENTED_NOT_RUN"
+  },
+  "execution": {
+    "harness_imported": false,
+    "programs_run": false,
+    "service_started": false,
+    "database_clients_created": false,
+    "tests_repeated": false
+  },
+  "qualifications": [
+    "Root retains start authorization; this is static review only.",
+    "Recorded replies are native driver values serialized as Extended JSON; no raw network-byte claim. replSetInitiate successful response body is not separately retained by this delta.",
+    "Both earlier setup refusals remain original failures before native cases, not native feature outcomes.",
+    "No current native reply shape, snapshot isolation, full 21-case coverage, complete process-origin/cache proof, hard whole-process deadline, production authority or deployment acceptance established.",
+    "Exact dependency framework hashes remain unproven; existing fail-closed guard/wire behavior retained.",
+    "Plan namespace freshness/OS lifecycle gates require operator checks; service05 code bytes are unchanged from prior review."
+  ],
+  "root_static_proof_sha256": "ce7c2daaf7b69925419450afa6d2fc6a5b2f9e18792881794bbdbc34aae70ca5"
+}

@@ -1,0 +1,352 @@
+{
+  "new_production_changes": [
+    {
+      "path": ".github/workflows/operational-balance-web.yml",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "f99688c414411a0b7c37dd787a6c718028a8582d"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "6320f48d9cca2a1cb877997da10ed927b44f0b33"
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/purchases.py",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "5f098b773101307b143127f38361bb67caa67b37"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "2a722a2bbcfb5eb693dc86b51cd484f3a3a7d45f"
+      ]
+    },
+    {
+      "path": "backend/operational_balance_inventory.py",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "d978270bb607744bbd9a6779b1ffe8e603aa617e"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "3c7f39fbe495ca79d9920554e551fee432456b87"
+      ]
+    },
+    {
+      "path": "backend/operational_balance_routes.py",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "3cb5d459497ee5a1d9c320da11cea9eb1689145a"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "832976255e6120c197645d24e933dac2a9709837"
+      ]
+    },
+    {
+      "path": "backend/operational_inventory_purchase_drafts.py",
+      "status": "added",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "3f57436abaf19ef45d1f7244d1b238f95cf8c897"
+      ]
+    },
+    {
+      "path": "backend/operational_inventory_purchase_precision.py",
+      "status": "added",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "3e42ace79cc313c3f25b624118864d2d1916e655"
+      ]
+    },
+    {
+      "path": "backend/tests/test_inventory_purchase_precision_drafts.py",
+      "status": "added",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "1e335d1c5240da8a657e291f8eaa2c4bf572223b"
+      ]
+    },
+    {
+      "path": "docs/operations/INVENTORY-PURCHASE-PRECISION-DRAFTS-20261228/STATUS.json",
+      "status": "added",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c715e536b30fb14f6689d347ae2659d1052bb982"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchaseDraft.jsx",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "8d22ec111c7e2692c90643273aedaec0f98b299e"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "2820e3f3eb9b4d1ad2f414630f8fcd1ea5e79746"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchaseDraft.test.jsx",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "8a119fee938312f1689382f4fe931bf86f5703ca"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "959c9926dac4f1c02ecd79a3f8ce5321c5a0b5f4"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchases.jsx",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "f920c4ecb32e19d3ab71099a8d86002f7958036c"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "66b95b25d10dfdb7e0946c6be0213b4b0a44cd7a"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/InventoryPurchases.test.jsx",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "dd127a96b31d65b09e32a08c8357e79dd68a478e"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "fbe295efcc3b4e58aeb076d71c1a9182d452c9fb"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/OperationalBalances.test.jsx",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "24ebb17a53883482f4610381cb5454977eb22789"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "e0814bbf1a0a7b169e66a818c42405082df960e0"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/api.js",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "1ab1b8c4ebdddfbfe8abd48a27636ab1f6410dd2"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "5f7599e5084b1c7569a88878b38a3f3e5911d202"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/inventoryPurchaseWorkflow.js",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "7197524756b2a6ec4ffea78d8ad8cb0148c9a26e"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "fd85df03995682e8aefffcbaf360c159a2ea4f5f"
+      ]
+    },
+    {
+      "path": "frontend/src/pages/operational/inventoryPurchaseWorkflow.test.js",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "3a5256e966a5bbe80800d60e82c822b85c560db8"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "1b0e81a4344511e9d8d53ef44f22f4550d743be5"
+      ]
+    },
+    {
+      "path": "release/release-intent-v5.json",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "c739e366474520da5808f5ce77b32955577e8a25"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "f1245861154404395099829d04cbfc988d44f863"
+      ]
+    },
+    {
+      "path": "scripts/testing/inventory_purchase/browser.cjs",
+      "status": "modified",
+      "before": [
+        "100644",
+        "blob",
+        "e55fe28e400192b52f41f5b3deefe1f30378d8d4"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "f215506cebd32fa143a2e68a7de8ed8728e1c563"
+      ]
+    }
+  ],
+  "A6_paths": [
+    "backend/background_worker_runner.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_attribution_ledger_sync.py",
+    "backend/mezan_attribution_order_ledger.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/mezan_mcp/ai_executive.py",
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "backend/tests/test_mezan_attribution_order_ledger.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
+  ],
+  "future_R1_paths": [
+    "backend/mezan_mcp/inventory_evidence_read.py",
+    "backend/mezan_mcp/inventory_read.py",
+    "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+  ],
+  "intersections": {
+    "production_A6": [],
+    "production_R1": [],
+    "A6_R1": []
+  },
+  "current_production_core_records_unchanged": [
+    {
+      "path": ".github/workflows/mezan-production-release.yml",
+      "record": [
+        "100644",
+        "blob",
+        "3214c4b301df9622c3e9a8c8e687e5c7415b4205"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "record": [
+        "100644",
+        "blob",
+        "0e0bbff4d9625f9323affae84b620a0cf12eb209"
+      ]
+    },
+    {
+      "path": "backend/frontend_build_identity.py",
+      "record": [
+        "100644",
+        "blob",
+        "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+      ]
+    },
+    {
+      "path": "backend/integrations/qoyod_manual/routes.py",
+      "record": [
+        "100644",
+        "blob",
+        "fbba6d7222b0d1aeb17a1369ed92ea64887c62fe"
+      ]
+    },
+    {
+      "path": "backend/integrations/qoyod_manual/send.py",
+      "record": [
+        "100644",
+        "blob",
+        "f4c24594ca2e1c4b242a317660efb733199674fb"
+      ]
+    },
+    {
+      "path": "backend/release_identity.py",
+      "record": [
+        "100644",
+        "blob",
+        "ee4d95f2808f114435dfccef38b77276875cbb0b"
+      ]
+    },
+    {
+      "path": "backend/release_protocol_v5.py",
+      "record": [
+        "100644",
+        "blob",
+        "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+      ]
+    },
+    {
+      "path": "backend/server.py",
+      "record": [
+        "100644",
+        "blob",
+        "bcad4f50c7dfea5399e68e12a7687b48dc10b157"
+      ]
+    },
+    {
+      "path": "scripts/emergent_deployment_adapter.py",
+      "record": [
+        "100644",
+        "blob",
+        "ffc6d15a6aae6db7024a1fde26f02de76889480e"
+      ]
+    },
+    {
+      "path": "scripts/production_release_guard.py",
+      "record": [
+        "100644",
+        "blob",
+        "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252"
+      ]
+    }
+  ]
+}

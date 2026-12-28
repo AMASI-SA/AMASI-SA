@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T14:50:19.427063+00:00",
+  "verdict": "FRESH_SOURCE_COMPOSITION_AND_CURRENT_HEAD_GATES_REQUIRED",
+  "scope": "Independent Git/source-contract mapping only; no source, CI, native, business or deployment execution.",
+  "pins": {
+    "previous_production": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "production": "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+    "production_tree": "be80c7c2e7fac2706ed290a995cdee284999a9d1",
+    "production_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "acf01f88cd40a82134006749dcc5602f0b13d171"
+    ],
+    "A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "A6_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "historical_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "future_R1": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "future_R1_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3"
+  },
+  "observed_counts": {
+    "new_commits": 5,
+    "net_production_paths": 18,
+    "added": 4,
+    "deleted": 0,
+    "D_leaf_records": 7693,
+    "production_leaf_records": 7697,
+    "recursive_api_entries": 8285,
+    "A6_net_paths": 18,
+    "R1_net_paths_after_A6": 3
+  },
+  "integrity": {
+    "recursive_tree_not_truncated": true,
+    "root_and_all_subtrees_reconstructed": true,
+    "all_path_mode_object_changes_equal_original_compare": true,
+    "A6_and_R1_trees_reconstructed": true,
+    "current_ref_reobserved": true
+  },
+  "new_production_intent": {
+    "bytes": 1793176,
+    "sha256": "b7e6e3a60877945f4fd8bb7aa9116c9f8be2c5ae8aea78c953604e50cd772df8",
+    "git_blob": "f1245861154404395099829d04cbfc988d44f863",
+    "source_git_sha": "f01e65fbbb500f5e36a6ad1f58e411b29559fe16",
+    "source_base_git_sha": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "runtime_identity": {
+      "schema_version": 2,
+      "protocol_version": 5,
+      "kind": "mezan_runtime_release_identity_v5",
+      "branch": "hotfix/prod-snap-meta-final",
+      "release_id": "rg5-80372f377fae7f847ce82c9db910d20078d354ef3bcfce627d529adc42835e7a",
+      "source_git_sha": "f01e65fbbb500f5e36a6ad1f58e411b29559fe16",
+      "source_base_git_sha": "fca5c691189f9c5e70117a56cd1122a1452320dd"
+    },
+    "critical_count": 6,
+    "current_merge_tree_equals_inventory_B": true,
+    "inventory_B_sole_parent_is_declared_source": true,
+    "source_to_current_production_net_intent_only": true
+  },
+  "contract": {
+    "old_pair_historically_valid_not_rejected_by_definition": true,
+    "old_A6_is_not_descendant_of_new_production": true,
+    "current_candidate_resolver_anchor": "scripts/emergent_deployment_adapter.py:639 requires production HEAD ancestor of candidate source",
+    "deployment_pair_anchor": "scripts/emergent_deployment_adapter.py:871-875 requires deployment diff after source equal intent path only",
+    "intent_history_anchor": "scripts/emergent_deployment_adapter.py:682-700 requires source intent unchanged in net and full history after source base",
+    "conclusion": "Old A6/B may still validate their declared historical D-based pair, but cannot satisfy current production preservation. A union merge retaining the new 17 nonintent production changes adds governed content after A6 and does not retain the old exact intent-only deployment contract. Compose a fresh source on current production, preserve current production intent and all other records, produce current-source candidate and a new intent-only B, then collect fresh current-head gates.",
+    "immediate_sole_parent_requirement": "Clean sole-parent current-production composition is the chosen safe procedure; v5 itself uses ancestry and full-history predicates, not a universal immediate-parent rule."
+  },
+  "semantic_couplings": [
+    "New purchase editor/API and exact-price/FX helpers are shared inputs to inventory and finance readers despite zero literal intersections. Preserve invoice/source currency fields, SAR accounting conversion, owner/payment/receipt/version fences and browser/schema acceptance.",
+    "Non-posting purchase drafts are separate saved data with financial_effect none and physical_receipt_recorded false. A saved draft, preview, entered FX or invoice marker does not prove actual native fees, COGS, payment, stock observation, valuation, or campaign attribution.",
+    "Future R1 remains an opt-in unknown-preserving diagnostic read; do not transfer FakeDB or earlier source/native acceptance to new source."
+  ],
+  "qualifications": [
+    "No production deployment inferred from branch merge.",
+    "No old source/component CI/native result transferred as current source acceptance.",
+    "Read-only connector API bodies and local immutable Git data were parsed and hashed; no guard, resolver, loader, build, database or business tool executed.",
+    "No semantic review approval of new purchase implementation is claimed; this report maps preservation and integration requirements.",
+    "Local object-presence/path lookup refusals are reviewer I/O qualifications, not product failures."
+  ],
+  "mapping_sha256": "4983d4862463490c30f08c2960fb85f1f19096c9f2861ef7577a953a799f0daf",
+  "frozen_full_local_report": {
+    "bytes": 704273,
+    "sha256": "16f05b3a4224fe7ccd2676ea0ae77c9875553a8abc36fae643523a3e24039361",
+    "runtime_manifest_records_omitted_from_compact_copy": true
+  }
+}
