@@ -1,0 +1,10 @@
+{
+  "task": "INDEPENDENT_SAVED_LIVE_COLOR_BINDING_AND_NULL_AVAILABILITY_REVIEW",
+  "source_context": "D465",
+  "no_live_MCP_provider_or_DB_calls": true,
+  "no_source_patch": true,
+  "no_business_ID_quantity_cost_export": true,
+  "original_saved10_and_replacement2_excluded": true,
+  "native_tool_call_vs_HTTP_count_separate": true,
+  "expected_scope": "Original identity edges for two distinct selected variants plus nullable Mezan availability, never a stock quantity or value claim."
+}

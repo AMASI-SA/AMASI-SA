@@ -1,0 +1,80 @@
+{
+  "source_context": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "native_call_records": 4,
+  "attempts_each": 1,
+  "provider_facing_wrappers": 2,
+  "underlying_provider_HTTP_count_audited": false,
+  "content_text_structured_equal_all": true,
+  "approved_product_identity_anchor_used_only_for_ID": true,
+  "identity_binding": [
+    {
+      "color_case": "gold",
+      "exact_original_ID_membership": true,
+      "variant_parent_and_approved_product_SKU_match": true,
+      "unique_value_owner_and_one_to_one_related_arrays": true,
+      "root_private_binding_equal_original_resolver": true,
+      "label_confirmed_only_after_exact_ID_link": true,
+      "parent_embedded_SKU_identity_consistent": true
+    },
+    {
+      "color_case": "silver",
+      "exact_original_ID_membership": true,
+      "variant_parent_and_approved_product_SKU_match": true,
+      "unique_value_owner_and_one_to_one_related_arrays": true,
+      "root_private_binding_equal_original_resolver": true,
+      "label_confirmed_only_after_exact_ID_link": true,
+      "parent_embedded_SKU_identity_consistent": true
+    }
+  ],
+  "distinct_selected_variants": 2,
+  "variants_page": 1,
+  "total_pages_from_retained_total_and_limit": 1,
+  "returned_rows_equal_retained_total": true,
+  "terminal_page_complete": true,
+  "pagination_verified": true,
+  "first_page_terminal_no_prior_pages_needed": true,
+  "provider_observations_not_atomic": true,
+  "availability": [
+    {
+      "color_case": "gold",
+      "exact_product_variant_single_row": true,
+      "read_only": true,
+      "unknown_is_zero": false,
+      "complete": false,
+      "physical_inventory_complete": false,
+      "four_quantity_fields_all_null": true,
+      "stockout_and_slow_moving_not_inferred": true,
+      "supplier_capacity_not_proven": true,
+      "release_matches_D465_original_intent": true,
+      "period_matches_approved_half_open_Riyadh_window": true,
+      "physical_observation_separate_from_sales_period": true
+    },
+    {
+      "color_case": "silver",
+      "exact_product_variant_single_row": true,
+      "read_only": true,
+      "unknown_is_zero": false,
+      "complete": false,
+      "physical_inventory_complete": false,
+      "four_quantity_fields_all_null": true,
+      "stockout_and_slow_moving_not_inferred": true,
+      "supplier_capacity_not_proven": true,
+      "release_matches_D465_original_intent": true,
+      "period_matches_approved_half_open_Riyadh_window": true,
+      "physical_observation_separate_from_sales_period": true
+    }
+  ],
+  "same_inventory_generation_and_observed_at": true,
+  "same_approved_period": true,
+  "generation_and_private_release_values_exported": false,
+  "provider_quantity_or_prior_saved_quantity_borrowed": false,
+  "original_saved10_and_replacement2_included": false,
+  "all_10_current_input_files_unchanged": true,
+  "stock_quantity_availability_or_valuation_proven": false,
+  "no_product_patch_or_live_call": true,
+  "audit": {
+    "network_attempts": 0,
+    "dotenv_attempts": 0
+  },
+  "exit": 0
+}

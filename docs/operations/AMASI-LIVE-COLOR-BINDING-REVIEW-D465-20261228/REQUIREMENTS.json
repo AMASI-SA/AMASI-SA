@@ -1,0 +1,30 @@
+{
+  "scope": "INDEPENDENT_LIVE_COLOR_BINDING_AND_NULL_AVAILABILITY_REVIEW",
+  "rows": [
+    {
+      "requirement": "Exact original product/variant/option/value relationship without name/position inference",
+      "evidence": "VERIFIED-SANITIZED-RESULT.json",
+      "result": "PASS_TWO_DISTINCT_IDENTITIES"
+    },
+    {
+      "requirement": "Original input envelope, page and selector fidelity",
+      "evidence": "VERIFIED-SANITIZED-RESULT.json and SANITIZED-CUSTODY.json",
+      "result": "PASS_PAGE1_ROWS2_OF2"
+    },
+    {
+      "requirement": "Approved period, same inventory generation and D465 original release tuple",
+      "evidence": "Private original comparisons; public flags in VERIFIED-SANITIZED-RESULT.json",
+      "result": "PASS_WITH_SEPARATE_PROVIDER_OBSERVATIONS"
+    },
+    {
+      "requirement": "No missing-to-zero or quantity borrowing",
+      "evidence": "VERIFIED-SANITIZED-RESULT.json and source null gate",
+      "result": "PASS_ALL_FOUR_FIELDS_NULL"
+    },
+    {
+      "requirement": "Stock availability, zero balance, valuation or audited provider HTTP",
+      "evidence": "REPORT.json",
+      "result": "NOT_PROVEN_NOT_CLAIMED"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "task": "INDEPENDENT_LIVE_COLOR_BINDING_AND_NULL_AVAILABILITY_REVIEW",
+  "source_context": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "verdict": "QUALIFIED_IDENTITY_AND_NULLABILITY_PASS_NO_STOCK_CLAIM",
+  "material_findings": [],
+  "completed": [
+    "Two distinct selected variants have exact original product/parent/option/value edges, each resolving to one option and one value with the original source helper. Color labels were confirmed only after identity membership.",
+    "Four original saved native invocation records agree between content.text and structuredContent and show attempt1: two provider-facing product/variants wrappers and two Mezan availability reads.",
+    "Actual pagination is page1, limit2, returned2/total2, terminal complete=true and pagination_verified=true. Two-of-two describes records, not page2.",
+    "Both availability queries return one exact requested product/variant row, match their approved half-open Riyadh date window and share the same physical inventory generation and observation stamp.",
+    "Both availability envelopes match the original D465 intent's A3/runtime identity and preserve read_only=true, unknown_is_zero=false, complete=false and physical_inventory_complete=false.",
+    "physical/reserved/held/available remain null in both rows. No available, zero-stock, supplier-capacity, stockout, slow-moving or inventory-value conclusion is supported."
+  ],
+  "original_input_checks": {
+    "native_calls": 4,
+    "provider_facing_wrappers": 2,
+    "caller_attempts_each": 1,
+    "underlying_HTTP_count_audited": false,
+    "distinct_bound_variants": 2,
+    "availability_rows_each": 1,
+    "current_group_input_files_unchanged": 10,
+    "original_saved10_and_replacement2_excluded": true
+  },
+  "period_and_generation_contract": [
+    "Custom period affects the confirmed-sales/velocity window. The physical inventory observation is separately timestamped, not a historical stock balance for that window.",
+    "Only the two Mezan reads share an observed inventory generation. Provider product/variants observations are sequential, not an atomic snapshot with each other or with Mezan.",
+    "No numeric provider quantity, parent balance, historical saved result or replacement result was substituted into Mezan availability."
+  ],
+  "provenance_limits": [
+    "The two Mezan availability envelopes directly carry the matched release tuple. Product/variants wrappers do not embed a release tuple; their D465 attribution comes from the root acceptance context, not a fabricated field.",
+    "These are root-supplied retained native wrapper outputs. Actual underlying provider HTTP count/methods/incidental auth flow were not independently audited.",
+    "Native provider variant SKU can be absent; approved parent SKU consistency is checked, while selected variant binding uses original IDs, not a SKU suffix or array position.",
+    "No claim is made that older disjoint saved option snapshots were repaired. They remain separate evidence groups."
+  ],
+  "source_contract": {
+    "identity_resolver": "backend/salla_stock_opening.py:35",
+    "known_catalogue_identity_without_stock_rows": "backend/mezan_mcp/ads_decision_reports.py:193",
+    "null_gate_and_period_roles": "backend/mezan_mcp/ads_decision_reports.py:203",
+    "numeric_unknown_guard": "backend/mezan_mcp/ads_decision_reports.py:232",
+    "original_source_files_hashed": 5
+  },
+  "reviewer_actions": {
+    "live_MCP_calls": 0,
+    "provider_calls": 0,
+    "DB_calls": 0,
+    "source_changes": false,
+    "data_changes": false,
+    "suite_or_CI_rerun": false,
+    "new_product_tests": false,
+    "original_pure_resolver_only": true,
+    "network_attempts": 0,
+    "dotenv_attempts": 0
+  },
+  "retained_check_corrections": "Saved wrapper uses result, and original pagination page index is1. Reviewer-only envelope/page assumptions were corrected to exact originals; no source or input was changed.",
+  "execution": [
+    {
+      "script": "ACQUIRE-02.py",
+      "exit": 0,
+      "tool_chunk": "a3bafb"
+    },
+    {
+      "script": "VERIFY-02.py",
+      "exit": 0,
+      "tool_chunk": "c88d02"
+    },
+    {
+      "script": "CHECK-CUSTODY.py",
+      "exit": 0,
+      "tool_chunk": "5b03df"
+    }
+  ],
+  "privacy": "Business identifiers, concrete dates/generation values, raw provider quantities/prices/costs and full original payloads stay on D. Public evidence contains flags, structural counts and hashes only.",
+  "production_changed": false,
+  "next_safe_action": "Root may record exact selected-color identity/read-path acceptance with unproven physical availability. Keep inventory/source completion work separate; no source patch or live action is proposed by this review."
+}

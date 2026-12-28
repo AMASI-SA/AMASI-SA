@@ -1,0 +1,49 @@
+{
+  "scope": "Sanitized retained color-identity/nullability review only; not stock or valuation proof",
+  "source_context": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "files": [
+    {
+      "path": "CONTRACT.json",
+      "bytes": 488,
+      "sha256": "efcb707b7a4a29802d8c546a0b65d7922f3e6aa82c0ebcf9fbfbc82cf5b567a5"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4703,
+      "sha256": "196b4a92043a5132c60e641a4310564fe7b11160328dbf4d0ef7d798cc19421d"
+    },
+    {
+      "path": "VERIFIED-SANITIZED-RESULT.json",
+      "bytes": 3000,
+      "sha256": "1eb59e4518333dccbbeda5064dd3da01c1b94a84243fa269d7a4994c1f73d53b"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1169,
+      "sha256": "220193cbfb399d5d2da0384b2ace29da4e6a34ca04e5f6089ea0cae832cc8496"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 1096,
+      "sha256": "d758966708f344393b6ebcc9f9dd2c990b967dac1ee0b6eebe9299d1b74e4d50"
+    },
+    {
+      "path": "SANITIZED-CUSTODY.json",
+      "bytes": 1791,
+      "sha256": "069adc96bb554b66fb718c0456c9dbfc982d65c9d51c58c27b0ff42becb62671"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 673,
+      "sha256": "9bfb065fc6be18cd564dd391656b86704e43649e6dce853d3ca85289828b97c5"
+    },
+    {
+      "path": "CHECK-CLASSIFICATIONS.json",
+      "bytes": 688,
+      "sha256": "a04162727bb6abf9cda7665e39df9337a3abb15c66a8d87661a4e9872adbe5fe"
+    }
+  ],
+  "private_business_values_exported": false,
+  "private_ID_SKU_generation_and_period_token_scan_passed": true,
+  "source_or_live_changes": false
+}

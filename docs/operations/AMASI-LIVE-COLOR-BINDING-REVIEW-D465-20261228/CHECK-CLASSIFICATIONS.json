@@ -1,0 +1,16 @@
+{
+  "wrapper": {
+    "classification": "REVIEWER_ENVELOPE_EXPECTATION_ONLY",
+    "first_script_exit": 0,
+    "first_native_records": 0,
+    "reason": "New saved wrapper uses result rather than prior tool_result field; original4 records remain intact.",
+    "source_or_inputs_changed": false
+  },
+  "pagination": {
+    "classification": "REVIEWER_PAGINATION_SHORTHAND_EXPECTATION_ONLY",
+    "first_exit": 1,
+    "tool_chunk": "8b22d5",
+    "reason": "Actual retained page index is1; two of two refers to returned/total variant records. Original request/response agree. Corrected validator to actual metadata, not a provider or product defect.",
+    "source_or_inputs_changed": false
+  }
+}

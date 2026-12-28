@@ -1,0 +1,44 @@
+{
+  "scope": "Sanitized original saved evidence custody only",
+  "native_records": 4,
+  "native_input_hashes": [
+    {
+      "alias": "native_call_1",
+      "sha256": "419388a53bc0c0a8595edc03f6d842cce7fac9d7e1717392eef018fa964ae630",
+      "bytes": 9824,
+      "record_attempt": 1,
+      "original_MCP_payload_text_equals_structured": true
+    },
+    {
+      "alias": "native_call_2",
+      "sha256": "77a2f85f8ce4f261bb2057ea3b9ab1519cb5cba2b5ad2d7acfae4fba215d1c5e",
+      "bytes": 9829,
+      "record_attempt": 1,
+      "original_MCP_payload_text_equals_structured": true
+    },
+    {
+      "alias": "native_call_3",
+      "sha256": "802180da8ec1050cffd6ae774a4027cb7350b810d8ef391d5257f61dd02c307b",
+      "bytes": 33068,
+      "record_attempt": 1,
+      "original_MCP_payload_text_equals_structured": true
+    },
+    {
+      "alias": "native_call_4",
+      "sha256": "a1e880b33f1234556a418191a04c4188a82a055fe00b733fe2bcfeada69dcc67",
+      "bytes": 5398,
+      "record_attempt": 1,
+      "original_MCP_payload_text_equals_structured": true
+    }
+  ],
+  "retained_custody_hash_references_verified": 0,
+  "all_original_current_group_files_unchanged": true,
+  "business_IDs_values_filenames_not_exported": true,
+  "underlying_HTTP_authenticity_or_count_independently_audited": false,
+  "private_all10_custody_manifest": {
+    "bytes": 3896,
+    "sha256": "5201633916a864e2d3cf94f95a3fba425444dbb8b7b40baf1c625d2f4bc55290",
+    "file_names_exported": false
+  },
+  "retained_custody_reference_qualification": "Root proof blocks have no canonical path/file plus sha256 pairs; zero here counts those reference pairs only. Four file hashes were independently computed and all ten private input files matched their initial custody after reading. This does not authenticate underlying HTTP."
+}
