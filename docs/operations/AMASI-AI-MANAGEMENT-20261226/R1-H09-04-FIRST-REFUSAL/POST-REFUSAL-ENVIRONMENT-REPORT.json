@@ -1,0 +1,187 @@
+{
+  "state": "POST_REFUSAL_STDLIB_METADATA_AND_FILE_PROVENANCE_ONLY_NO_SUBJECT_RERUN",
+  "original_refusal_unchanged": {
+    "caller_launcher_controller_invocations": 1,
+    "SDK_metadata_gate": "AssertionError at verify_inputs36 before OUT.mkdir",
+    "native_cases": 0,
+    "NOT_RUN": 21,
+    "authorization_consumed": true,
+    "first_refusal_report_sha256": "3f200717e71d621934eaec37ec1982baec21d704c2e85dbe422b16dc4693f666"
+  },
+  "observations": {
+    "invoked-global-Python313": {
+      "interpreter": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "executable_bytes": 105696,
+      "executable_sha256": "85b71d8c6ec1905935f74be0c9869aae198d00e98f39df699ec66f9c5a84cecd",
+      "prefix": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313",
+      "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "packages": [
+        {
+          "package": "pymongo",
+          "state": "PRESENT",
+          "selected_version": "4.18.2",
+          "distribution_name": "pymongo",
+          "distribution_root": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages",
+          "metadata_files": [
+            {
+              "path": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\pymongo-4.18.2.dist-info\\METADATA",
+              "is_file": true,
+              "bytes": 10253,
+              "sha256": "3772eb956e5f10afa43016f4523cd956205d17500e47bf56a95b75167b00d763"
+            }
+          ]
+        },
+        {
+          "package": "motor",
+          "state": "ABSENT",
+          "exception_type": "PackageNotFoundError"
+        }
+      ],
+      "stdout_bytes": 1962,
+      "stdout_sha256": "4ed0e76856604722fb282d2e61b555c69e596bc2044fc4f14014f76df84a070b",
+      "SDK_modules_loaded": []
+    },
+    "existing-reviewed-sdk-venv": {
+      "interpreter": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Scripts\\python.exe",
+      "executable_bytes": 255200,
+      "executable_sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "prefix": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219",
+      "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "packages": [
+        {
+          "package": "pymongo",
+          "state": "PRESENT",
+          "selected_version": "4.20.3",
+          "distribution_name": "pymongo",
+          "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+          "metadata_files": [
+            {
+              "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\pymongo-4.20.3.dist-info\\METADATA",
+              "is_file": true,
+              "bytes": 10047,
+              "sha256": "b99e655fdc0a2db0278e21b6b966d78610bbc0fc0d13d84d1876e464f95f893f"
+            }
+          ]
+        },
+        {
+          "package": "motor",
+          "state": "PRESENT",
+          "selected_version": "3.7.1",
+          "distribution_name": "motor",
+          "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+          "metadata_files": [
+            {
+              "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\motor-3.7.1.dist-info\\METADATA",
+              "is_file": true,
+              "bytes": 21756,
+              "sha256": "efd7250ce60e745537369107eb841ffc7480b3b02d93e338ebfd6e20d7fa88c6"
+            }
+          ]
+        }
+      ],
+      "stdout_bytes": 2510,
+      "stdout_sha256": "ca28883918c80f6e6a08b7022aeca17b73714673812b1953ce4aafb065caefc9",
+      "SDK_modules_loaded": []
+    },
+    "historically-successful-amasi-native-venv": {
+      "interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "executable_bytes": 255200,
+      "executable_sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "prefix": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+      "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "packages": [
+        {
+          "package": "pymongo",
+          "state": "PRESENT",
+          "selected_version": "4.20.3",
+          "distribution_name": "pymongo",
+          "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+          "metadata_files": [
+            {
+              "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\pymongo-4.20.3.dist-info\\METADATA",
+              "is_file": true,
+              "bytes": 10047,
+              "sha256": "b99e655fdc0a2db0278e21b6b966d78610bbc0fc0d13d84d1876e464f95f893f"
+            }
+          ]
+        },
+        {
+          "package": "motor",
+          "state": "PRESENT",
+          "selected_version": "3.7.1",
+          "distribution_name": "motor",
+          "distribution_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+          "metadata_files": [
+            {
+              "path": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\motor-3.7.1.dist-info\\METADATA",
+              "is_file": true,
+              "bytes": 21756,
+              "sha256": "efd7250ce60e745537369107eb841ffc7480b3b02d93e338ebfd6e20d7fa88c6"
+            }
+          ]
+        }
+      ],
+      "stdout_bytes": 2611,
+      "stdout_sha256": "7e0fc73abe421a1da59b80eebe6cb670a57fefd2bbeb360689f0ac7bd70ea45a",
+      "SDK_modules_loaded": []
+    }
+  },
+  "frozen_provenance": {
+    "path": "SDK-PROVENANCE-PREFLIGHT-CAPTURE-01/native-free/SDK-ACTUAL-ORIGINS.json",
+    "sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+    "pymongo_metadata_expected": "4.20.3",
+    "motor_metadata_expected": "3.7.1",
+    "SDK_module_root": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+    "preflight_manifest_itself_does_not_record_sys_executable": true
+  },
+  "historical_successful_limited3_interpreter_receipts": [
+    {
+      "path": "AUTHORIZED-SMOKE-EXECUTION-06/replica-outer-capture/OUTER-START.json",
+      "bytes": 1942,
+      "sha256": "07d9264fc0463be0ff088480ab18b6098ce8638c16f4108c64a7331c45ee66bd",
+      "actual_recorded_interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+    },
+    {
+      "path": "AUTHORIZED-SMOKE-EXECUTION-06/standalone-outer-capture/OUTER-START.json",
+      "bytes": 1954,
+      "sha256": "75b84aa65a97c69591f2e227b1255de86c7d705fca53e3fb9991cce6eb5c099e",
+      "actual_recorded_interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+    },
+    {
+      "path": "AUTHORIZED-SMOKE-EXECUTION-06/replica-OUTER/BEFORE-PRIVATE.json",
+      "bytes": 1679,
+      "sha256": "c23717e04f887950dd90e1411dcb0adbf67397b9d8f3720a28360b1556e6604e",
+      "actual_recorded_interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe"
+    }
+  ],
+  "existing_path_provenance": {
+    "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Lib\\site-packages\\amasi-shared-native-tests.pth",
+    "bytes": 75,
+    "sha256": "ebb36d72c5e8ef586c6ec3d71d7d59f8326d884a658d91ac6d3441cb5d667445",
+    "existing_entry": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages",
+    "read_only_existing_not_added_or_rewritten": true
+  },
+  "interpretation": [
+    "The selected global Python313 distribution metadata currently differs from the frozen expected metadata. PyMongo4.18.2 differs from4.20.3; Motor absence is recorded separately with explicit PackageNotFoundError handling.",
+    "The original joint assertion did not retain observed version values. These are later observational reads under the same global interpreter/cwd/environment-copy context, not retroactively inserted original values. Short-circuiting means the original assertion alone never proves a Motor lookup occurred.",
+    "Both existing SDK venv and historically successful native venv currently select the frozen distribution versions and metadata roots. The historical native venv already contains a .pth entry exposing the reviewed SDK site; no path/package/environment file was changed.",
+    "The historical successful3 raw invocation receipts identify amasi-native-numpy246 as the actual test interpreter. Matching metadata alone in another venv is not proof of all Source dependencies or future native acceptance."
+  ],
+  "narrow_correction_direction": "In a NEW independently reviewed Root decision/launcher, use an explicitly pinned existing interpreter/environment matching frozen SDK provenance, with the historical amasi-native-numpy246 environment providing the prior actual limited3 invocation record. Retain all Source/SDK/version/role/query/clock/cap gates; no install, path rewrite, pin change or relaxed comparison. No new launcher or attempt is authorized by this diagnostic.",
+  "verification": {
+    "stdlib_metadata_reader_processes": 3,
+    "reader_exit0": 3,
+    "per_package_absence_caught": true,
+    "SDK_imported_modules": [],
+    "SDK_client_Source_service_network_or_subject_calls": 0,
+    "package_or_env_or_frozen_input_mutations": 0,
+    "new_launcher_or_native_attempts": 0
+  },
+  "scope_limits": [
+    "Metadata/file reads only; no SDK import or source startup. Exe hashes are file provenance, not native result proof.",
+    "Diagnostic -c starts with empty sys.path0 resolving to the same NP cwd; actual controller script sys.path0 is NP. Recorded full diagnostic sys.path remains private.",
+    "No Source/port gates were rerun or relabeled PASS; current original outcome remains consumed refusal/all21NOT_RUN.",
+    "Root separately reported an exploratory reader PackageNotFoundError; that Root-owned exploratory output is outside this diagnostic packet and is not substituted for the original refusal."
+  ],
+  "utc": "2026-12-28T23:02:22.515858+00:00"
+}

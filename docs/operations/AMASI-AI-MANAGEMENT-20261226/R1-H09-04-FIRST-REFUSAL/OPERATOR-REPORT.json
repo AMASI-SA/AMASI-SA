@@ -1,0 +1,110 @@
+{
+  "state": "FIRST_CURRENT_H09_04_ATTEMPT_CONSUMED_SDK_METADATA_PREFLIGHT_REFUSAL_NOT_SOURCE_RED",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "Root_checkpoint": "49bd4e9aea7f5e3ee2c596db886b70d6c01b82d2",
+  "Root_ledger_comment": 8167004847,
+  "first_original_result": {
+    "launcher_exit": 1,
+    "controller_exit": 1,
+    "stage": "verify_inputs line36: joint importlib.metadata distribution-version equality assertion",
+    "error_type": "AssertionError",
+    "before_controller_OUT_mkdir": true,
+    "controller_stderr_bytes": 1020,
+    "controller_stderr_sha256": "64ebebb546c0c62ab5f240e5e7318530256679068fa8513a9d1d6bdc683d946c",
+    "which_actual_metadata_version_not_recorded_by_original_assertion": true
+  },
+  "actual_invocations": {
+    "outside_caller": 1,
+    "launcher": 1,
+    "controller": 1,
+    "START": 0,
+    "STOP": 0,
+    "outer04": 0,
+    "harness": 0,
+    "Source_tool_calls": 0,
+    "SDK_client_constructors": 0,
+    "native_cases": 0
+  },
+  "actual_case_results": {
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 0,
+    "executed_ids": [],
+    "NOT_RUN": [
+      "N01",
+      "N20",
+      "N19",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16",
+      "N18"
+    ],
+    "not_run_count": 21,
+    "JUnit": "NOT_CREATED_NO_TEST_RUN"
+  },
+  "phase_evidence": {
+    "input_file_and_SDK_origin_file_hash_loops_reached_before_metadata_gate": true,
+    "actual_SDK_module_import_not_reached": true,
+    "controller_output_root_absent": true,
+    "new_service_root_absent": true,
+    "Source_Git_before_after": "NOT_REACHED",
+    "fresh_OS_port_empty": "NOT_REACHED_NOT_PASS",
+    "process_ownership_START_STOP": "NOT_REACHED_NO_SERVICE_CREATED",
+    "fixture_seed_mutation_snapshots_cleanup": "NOT_REACHED_NO_FIXTURE_CREATED",
+    "Source_writes_or_coverage_proof": "NOT_RUN_NO_SOURCE_EXECUTION"
+  },
+  "original_streams": {
+    "outside_launcher_stdout": {
+      "bytes": 938,
+      "sha256": "1d2f843d3f2a3f9f09c5f640491c020f58d3dd39c6504150f59a90b780734032"
+    },
+    "outside_launcher_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller_stdout": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\LAUNCH-01\\stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller_stderr": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\LAUNCH-01\\stderr.bin",
+      "bytes": 1020,
+      "sha256": "64ebebb546c0c62ab5f240e5e7318530256679068fa8513a9d1d6bdc683d946c"
+    }
+  },
+  "capture_layers": {
+    "outside_caller_result_sha256": "262722fed585d6f8aa316d6984eda67db03a51d48411951e4974dbdc60650a6e",
+    "launcher_result_sha256": "62785ddfedbfa17a297cc58a8976dff139698d3ba7a34724257b30395002b208",
+    "outside_caller_source_availability": "Original public exec input; not separately frozen as a file before invocation.",
+    "all_original_saved_streams_unchanged": true
+  },
+  "preservation": {
+    "all_historical_failures_and_original_inputs_unchanged": true,
+    "actual01_stays_N01FAIL_0PASS_20NOTRUN": true,
+    "no_retry_or_case_resume": true,
+    "authorization_consumed": true,
+    "raw_private_namespaces_available_D_only": true,
+    "Git_writes": 0,
+    "Source_SDK_packages_env_inputs_mutations": 0,
+    "Code_App_guard_lease_provider_business_actions": 0
+  },
+  "environment_diagnosis": "Separate stdlib metadata/file-read evidence will follow. No inferred package/version or repaired interpretation is added to this original refusal.",
+  "required_next": "Root immutable failed-attempt checkpoint and independent actual review before any corrected environment/new decision. No automatic rerun or gate weakening.",
+  "utc": "2026-12-28T22:59:28.360477+00:00"
+}

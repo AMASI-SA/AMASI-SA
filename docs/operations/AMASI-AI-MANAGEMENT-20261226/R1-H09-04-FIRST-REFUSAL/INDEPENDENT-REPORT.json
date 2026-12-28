@@ -1,0 +1,124 @@
+{
+  "verdict": "QUALIFIED_INDEPENDENT_FIRST_REFUSAL_CUSTODY_PASS_NATIVE_ACCEPTANCE_NOT_RUN",
+  "utc": "2026-12-28T23:01:51.888919+00:00",
+  "Root_checkpoint": "49bd4e9aea7f5e3ee2c596db886b70d6c01b82d2",
+  "Root_ledger_comment": 8167004847,
+  "original_earliest_caller_result": "D:\\CodexTaskEvidence\\AMASI\\H09_04_OPERATOR_CALLER_CAPTURE_20261228\\metadata_capture_ff\\ATTEMPT-01\\RESULT-PRIVATE.json",
+  "caller_result_sha256": "262722fed585d6f8aa316d6984eda67db03a51d48411951e4974dbdc60650a6e",
+  "original_caller_elapsed_seconds": 0.49885440000798553,
+  "actual_invocations": {
+    "outside_caller": 1,
+    "launcher": 1,
+    "controller": 1,
+    "START": 0,
+    "STOP": 0,
+    "outer04": 0,
+    "harness": 0,
+    "Source_tool_calls": 0,
+    "SDK_client_constructors": 0,
+    "native_cases": 0
+  },
+  "original_exit_chain": {
+    "caller": 1,
+    "launcher": 1,
+    "controller": 1
+  },
+  "direct_original_failure": {
+    "type": "AssertionError",
+    "file": "EXECUTE-H09-04-FULL21-AUTHORIZED-01.py",
+    "line": 36,
+    "function": "verify_inputs",
+    "caller_line": 64,
+    "before_output_root_mkdir": true,
+    "predicate": "Joint importlib.metadata version equality for pymongo and motor against frozen SDK provenance.",
+    "stderr_bytes": 1020,
+    "stderr_sha256": "64ebebb546c0c62ab5f240e5e7318530256679068fa8513a9d1d6bdc683d946c"
+  },
+  "failure_classification": "SDK_DISTRIBUTION_METADATA_ENVIRONMENT_PREFLIGHT_REFUSAL_NOT_SOURCE_OR_NATIVE_CASE_RED",
+  "minimal_evidenced_cause": "At least one metadata equality was false in the invoked interpreter environment. Original joint assertion did not record which operand or actual versions. No package-specific cause is inferred.",
+  "actual_invoked_interpreter": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "reviewed_SDK_provenance_context": {
+    "expected_versions": {
+      "pymongo": "4.20.3",
+      "motor": "3.7.1"
+    },
+    "first_module_paths": {
+      "pymongo": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\pymongo\\__init__.py",
+      "motor": "C:\\Users\\amasi\\.codex\\venvs\\mezan-snapchat-mcp-20261219\\Lib\\site-packages\\motor\\__init__.py"
+    },
+    "classification": "Frozen reviewed module-file paths and expected metadata only; not an actual-version lookup in the failed process."
+  },
+  "original_assertion_order": "Input/SDK-file hash loops precede line36, but verify_inputs never returned. Source Git-before/after and all service/port/native phases occur after OUT.mkdir and were not reached.",
+  "cases": {
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 0,
+    "NOT_RUN": [
+      "N01",
+      "N20",
+      "N19",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16",
+      "N18"
+    ],
+    "total_NOT_RUN": 21,
+    "JUnit": "NOT_CREATED_NOT_EXECUTED"
+  },
+  "gate_states": {
+    "controller_output_root": "ABSENT_CURRENT_READ_AND_NOT_CREATED_BY_ORIGINAL_CODE_PATH",
+    "new_service_root": "ABSENT_CURRENT_READ_AND_NOT_CREATED_BY_ORIGINAL_CODE_PATH",
+    "Source_Git_before_after": "NOT_REACHED",
+    "SDK_clients_or_constructors": "NOT_REACHED",
+    "START": "NOT_REACHED",
+    "outer04": "NOT_REACHED",
+    "harness": "NOT_REACHED",
+    "wire_or_settlement_or_cancellation": "NOT_REACHED",
+    "Source_reads_writes_or_row_coverage": "NOT_RUN",
+    "fixture_seed_UUID_cleanup": "NOT_REACHED",
+    "STOP_ownership_lifecycle": "NOT_REACHED_NOT_PASS",
+    "fresh_OS_port_empty": "NOT_REACHED_NOT_PASS"
+  },
+  "raw_archive": "D:\\CodexTaskEvidence\\AMASI\\H09_04_OPERATOR_CALLER_CAPTURE_20261228\\metadata_capture_ff\\ATTEMPT-01\\FIRST-REFUSAL-CUSTODY-01\\H09-04-FIRST-REFUSAL-RAW-01.zip",
+  "raw_bytes": 31561,
+  "raw_sha256": "456abbb7c3f4093479601dc07c34dd4ca5327bfade6441c0e6007ac8f825024f",
+  "namespace_CRC_members": 16,
+  "manifest_hash_rows": 15,
+  "all_raw_members_match_original_live_saved_files": true,
+  "raw_manifest_sha256": "a8a94367b3ce1067a49cc3e1d9830c2c9d9999955ffa85a10b640ac5e7c6e23f",
+  "author_sanitized_report_sha256": "3f200717e71d621934eaec37ec1982baec21d704c2e85dbe422b16dc4693f666",
+  "author_sanitized_counts_stage_notrun_classification_match_independent_original_review": true,
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "current_Source_state_acceptance": "NOT_REACHED_NO_GIT_QUERY_BY_REVIEWER",
+  "first_outcome_and_inputs_preserved": true,
+  "authorization_consumed_no_retry": true,
+  "reviewer_activity": {
+    "subject_helper_SDK_or_Source_imports": 0,
+    "service_or_client_or_OS_listener_lookups": 0,
+    "Git_or_connector_or_Code_or_guard": 0,
+    "Source_env_package_or_input_edits": 0
+  },
+  "environment_diagnosis": "Any later stdlib metadata lookup is a separate artifact. Root-reported supplementary PackageNotFoundError(motor) is not treated as the original failing operand.",
+  "qualification": [
+    "This is qualified independent custody/static failure-stage review, not native21 PASS, a Source failure, a cleanup PASS, a product regression or current deployment acceptance.",
+    "Outside caller code was a public exec input and not separately frozen as a file before invocation; saved request/result/streams and frozen launcher/controller are verified.",
+    "No claim of system-wide no-activity or fresh OS emptiness from absence of an owned output folder.",
+    "No repair, successor, pin waiver, retry or new authorization is performed or recommended here. Root failure checkpoint precedes any separately approved environment-corrected plan.",
+    "Current982 literal Deployment Succeeded qualification is unrelated and unchanged."
+  ]
+}

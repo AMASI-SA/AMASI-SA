@@ -1,0 +1,9 @@
+{
+  "state": "SEPARATE_ROOT_METADATA_READER_FAILED_NOT_SUBJECT_RUN",
+  "first_tool_chunk": "9f2278",
+  "reader_scope": "Standard-library importlib.metadata only; no SDK/Source/client/service invocation.",
+  "failure": "PackageNotFoundError(motor) before the planned aggregate JSON was printed.",
+  "original_raw_capture": "Public tool transcript retained; no separately saved original stdout/stderr bytes or invented hashes.",
+  "qualification": "This later reader is not the original controller assertion or proof of its failing operand. Meta diagnostic per-package absence handling is separate and succeeded.",
+  "subject_invocations": 0
+}

@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "After this checkpoint is pushed, freshly confirmed and logged, Root may issue one exact local RUN to metadata_capture_ff. Do not repeat current982 publish or verification.",
+  "next_safe_action": "Freeze a NEW Root local decision and immutable controller/launcher with the historically successful existing native interpreter and explicit interpreter gate; retain all original Source/SDK/version checks. Independent review, remote checkpoint and separate exact RUN must precede one new attempt. Never rerun the consumed launcher. No Source patch or production action.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "9189d6e412e79b40ead77bd0c987a7be62265ec4",
+  "last_remote_checkpoint": "49bd4e9aea7f5e3ee2c596db886b70d6c01b82d2",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T22:54:48.002021+00:00",
+  "last_updated_utc": "2026-12-28T23:04:53.537321+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "9189d6e412e79b40ead77bd0c987a7be62265ec4",
-  "checkpoint_recorded_utc": "2026-12-28T22:54:48.002021+00:00",
+  "checkpoint_parent_sha": "49bd4e9aea7f5e3ee2c596db886b70d6c01b82d2",
+  "checkpoint_recorded_utc": "2026-12-28T23:04:53.537321+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -7759,7 +7759,7 @@
     "functional_connected_read_calls_and_UI_catalogue_are_distinct": true
   },
   "latest_R1_H09_04_authorization_commitment": {
-    "state": "ROOT_ONE_EXACT_LOCAL_H09_04_ATTEMPT_AUTHORIZED_PEER_CLOSED_NOT_RUN",
+    "state": "CONSUMED_ONE_INVOCATION_PREFLIGHT_REFUSED_ALL21_NOT_RUN",
     "recorded_utc": "2026-12-28T22:54:48.002021+00:00",
     "checkpoint_parent": "9189d6e412e79b40ead77bd0c987a7be62265ec4",
     "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
@@ -7855,6 +7855,93 @@
     "quantity_cost_valuation_complete_inventory_acceptance": false,
     "campaign_worker_memory_activation_authorized": false,
     "prior_failure_preserved": "H09 actual01 N01 FAIL /0 PASS /20 NOT_RUN, N19 NOT_RUN; not a proven Source bug.",
-    "next_safe_action": "After this checkpoint is pushed, freshly confirmed and logged, Root may issue one exact local RUN to metadata_capture_ff. Do not repeat current982 publish or verification."
+    "next_safe_action": "Freeze a NEW Root local decision and immutable controller/launcher with the historically successful existing native interpreter and explicit interpreter gate; retain all original Source/SDK/version checks. Independent review, remote checkpoint and separate exact RUN must precede one new attempt. Never rerun the consumed launcher. No Source patch or production action.",
+    "authorization_consumed": true
+  },
+  "latest_R1_H09_04_first_refusal": {
+    "state": "FIRST_CURRENT_H09_04_ATTEMPT_CONSUMED_SDK_METADATA_PREFLIGHT_REFUSAL_NOT_SOURCE_RED",
+    "recorded_utc": "2026-12-28T23:04:53.537321+00:00",
+    "authorization_consumed": true,
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "actual_invocations": {
+      "outside_caller": 1,
+      "launcher": 1,
+      "controller": 1,
+      "START": 0,
+      "STOP": 0,
+      "outer04": 0,
+      "harness": 0,
+      "Source_tool_calls": 0,
+      "SDK_client_constructors": 0,
+      "native_cases": 0
+    },
+    "actual_case_results": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ERROR": 0,
+      "executed_ids": [],
+      "NOT_RUN": [
+        "N01",
+        "N20",
+        "N19",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N21",
+        "N13",
+        "N14",
+        "N15",
+        "N17",
+        "N16",
+        "N18"
+      ],
+      "not_run_count": 21,
+      "JUnit": "NOT_CREATED_NO_TEST_RUN"
+    },
+    "original_first_result": {
+      "launcher_exit": 1,
+      "controller_exit": 1,
+      "stage": "verify_inputs line36: joint importlib.metadata distribution-version equality assertion",
+      "error_type": "AssertionError",
+      "before_controller_OUT_mkdir": true,
+      "controller_stderr_bytes": 1020,
+      "controller_stderr_sha256": "64ebebb546c0c62ab5f240e5e7318530256679068fa8513a9d1d6bdc683d946c",
+      "which_actual_metadata_version_not_recorded_by_original_assertion": true
+    },
+    "Source_Git_before_after": "NOT_REACHED",
+    "STOP_cleanup_and_fresh_OS_port": "NOT_REACHED_NOT_PASS",
+    "original_RAW": {
+      "state": "FIRST_CURRENT_H09_04_ATTEMPT_CONSUMED_SDK_METADATA_PREFLIGHT_REFUSAL_NOT_SOURCE_RED",
+      "report_sha256": "3f200717e71d621934eaec37ec1982baec21d704c2e85dbe422b16dc4693f666",
+      "manifest_sha256": "a8a94367b3ce1067a49cc3e1d9830c2c9d9999955ffa85a10b640ac5e7c6e23f",
+      "raw_zip_bytes": 31561,
+      "raw_zip_sha256": "456abbb7c3f4093479601dc07c34dd4ca5327bfade6441c0e6007ac8f825024f",
+      "members": 16,
+      "hash_rows": 15,
+      "CRC_and_all_hashes_PASS": true,
+      "raw_D_only": true,
+      "no_success_or_environment_fix_claim": true
+    },
+    "Root_original_archive_review": {
+      "CRC_members": 16,
+      "hash_rows": 15,
+      "all_exact": true,
+      "zip_sha256": "456abbb7c3f4093479601dc07c34dd4ca5327bfade6441c0e6007ac8f825024f"
+    },
+    "independent_report_sha256": "81f5ade8d55922b18e991f83ffe1affe9d6bc848427ad13dea1ecbd18e9c2dda",
+    "post_refusal_environment_diagnosis_sha256": "f033b11bf739c5cd856e571f79a1ac7b8c6693459f85a5f58b5938d4f9c6f6d1",
+    "diagnostic_values_are_separate_later_observations": true,
+    "proposed_existing_correct_interpreter": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+    "no_current_new_attempt_authority": true,
+    "next_safe_action": "Freeze a NEW Root local decision and immutable controller/launcher with the historically successful existing native interpreter and explicit interpreter gate; retain all original Source/SDK/version checks. Independent review, remote checkpoint and separate exact RUN must precede one new attempt. Never rerun the consumed launcher. No Source patch or production action."
   }
 }

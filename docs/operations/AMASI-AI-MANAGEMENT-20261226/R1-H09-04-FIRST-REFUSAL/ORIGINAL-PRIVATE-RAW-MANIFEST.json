@@ -1,0 +1,82 @@
+{
+  "state": "FIRST_REFUSAL_ORIGINAL_CUSTODY",
+  "files": [
+    {
+      "path": "outside-caller/STARTED-PRIVATE.json",
+      "bytes": 1457,
+      "sha256": "dda3acd9c755005ee4e1ff3921d578b1089050ff0648f4df91c12c79c8421abb"
+    },
+    {
+      "path": "outside-caller/SPAWN-REQUEST-PRIVATE.json",
+      "bytes": 361,
+      "sha256": "10b3497d44710e12a008b1c65566d2437bd08de3b189fc4d6d0537bd72554cbf"
+    },
+    {
+      "path": "outside-caller/RESULT-PRIVATE.json",
+      "bytes": 1864,
+      "sha256": "262722fed585d6f8aa316d6984eda67db03a51d48411951e4974dbdc60650a6e"
+    },
+    {
+      "path": "outside-caller/launcher.stdout.bin",
+      "bytes": 938,
+      "sha256": "1d2f843d3f2a3f9f09c5f640491c020f58d3dd39c6504150f59a90b780734032"
+    },
+    {
+      "path": "outside-caller/launcher.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launcher-original/STARTED.json",
+      "bytes": 782,
+      "sha256": "25fc50d280ee73f73f178a6657333da23c0addb1d93e8d81bac5d9291b4c4e6c"
+    },
+    {
+      "path": "launcher-original/RESULT.json",
+      "bytes": 1391,
+      "sha256": "62785ddfedbfa17a297cc58a8976dff139698d3ba7a34724257b30395002b208"
+    },
+    {
+      "path": "launcher-original/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "launcher-original/stderr.bin",
+      "bytes": 1020,
+      "sha256": "64ebebb546c0c62ab5f240e5e7318530256679068fa8513a9d1d6bdc683d946c"
+    },
+    {
+      "path": "frozen-inputs/ROOT-H09-FULL21-START-DECISION-02.json",
+      "bytes": 3999,
+      "sha256": "8108816575a1e843a6bbb285ae17a81c82aef601f523440a47d8f8e1c1d55599"
+    },
+    {
+      "path": "frozen-inputs/EXECUTE-H09-04-FULL21-AUTHORIZED-01.py",
+      "bytes": 13478,
+      "sha256": "b13ad40114d6c3af4fb1407cd249689ae688381dcbde28712c49abde0ba6df2d"
+    },
+    {
+      "path": "frozen-inputs/PRIVATE-H09-INPUT-MANIFEST-13.json",
+      "bytes": 14361,
+      "sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3"
+    },
+    {
+      "path": "frozen-inputs/NATIVE-PLAN-09-01.json",
+      "bytes": 23382,
+      "sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792"
+    },
+    {
+      "path": "frozen-inputs/LAUNCH-H09-04-01.py",
+      "bytes": 2764,
+      "sha256": "e8baa613b402d380f53acb29129c2c226baef80d0b131e0eef990288e641694c"
+    },
+    {
+      "path": "frozen-inputs/SDK-ACTUAL-ORIGINS.json",
+      "bytes": 12345,
+      "sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369"
+    }
+  ],
+  "row_count": 15,
+  "raw_private_archive_availability": "D_ONLY_NO_GIT_PUBLICATION"
+}
