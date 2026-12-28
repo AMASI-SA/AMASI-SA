@@ -73,8 +73,51 @@ def rounded(value):
     return value.quantize(Decimal('.01'),rounding=ROUND_HALF_UP)
 
 
+def return_values(line,q):
+    # Use proven remaining amounts and the same last-unit rounding as the existing writer.
+    ratio = Decimal(q) / line['remaining_quantity']
+    gross = rounded(Decimal(line['remaining_gross']) * ratio)
+    net = min(gross, rounded(Decimal(line['remaining_net']) * ratio))
+    return {'net':fmt(net),'tax':fmt(gross-net),'gross':fmt(gross)}
+
+
+async def validate_source(db,owner,actor,view,payload,lines,day):
+    from operational_inventory_purchase_receipts import tracked, enrich_purchase
+    from operational_inventory_purchase_returns import check, origin, WRITER
+    from operational_inventory_purchase_receipts import records
+    event_id = payload.get('physical_return_id')
+    check(bool(event_id) == bool(payload.get('confirmed_values')), 'confirmation')
+    if view['invoice_kind'] != 'inventory' or not tracked(view):
+        check(not event_id,'family')
+        return {}
+    enriched = await enrich_purchase(db,owner,view)
+    pending = [e for e in enriched['return_history'] if not e['credit_id']]
+    available = {line_identity(l):l for l in enriched['lines']}
+    if not event_id:
+        check(not pending,'pending_credit')
+        # Preserve cancellations against quantities never received. Do not let
+        # this older financial-only route consume an already received unit.
+        check(all(l['quantity'] <= available[line_identity(l)]['pending_receipt_quantity']
+                  for l in lines),'receipt_required')
+        return {}
+    check(actor == owner and payload['kind'] == 'return' and len(lines)==1 and len(pending)==1,'owner')
+    event = pending[0]
+    line = available[line_identity(lines[0])]
+    check(event['id']==event_id and event['invoice_line_id']==line['line_id']
+          and day >= date.fromisoformat(event['return_date']) and event['quantity']==lines[0]['quantity']
+          and event['amounts']==payload['confirmed_values']=={k:lines[0][k] for k in ('net','tax','gross')},
+          'credit_mismatch')
+    batch = next(b for b in await records(db,owner,[view['id']]) if b['id']==event['receipt_id'])
+    await origin(db,owner,event,batch,batch['result']['lines'][int(event['source_line_id'])])
+    return {'physical_return_id':event_id,'financial_writer':WRITER,
+            **{k:event[k] for k in ('receipt_id','invoice_line_id','proof_id','location_id','warehouse_id','source_line_id')}}
+
+
 async def save_adjustment(db,owner,actor,payload,*,source='mezan2',clock=None):
     payload=compatible_payload(payload)
+    for k in ('physical_return_id','confirmed_values'):
+        if payload.get(k) is None:
+            payload.pop(k,None)
     stamp=clock or now()
     await claim_movement(db,owner,actor,{**payload,'_operation':'supplier_adjustment'})
     async def apply(state):
@@ -101,10 +144,8 @@ async def save_adjustment(db,owner,actor,payload,*,source='mezan2',clock=None):
                 line=next((l for l in view['lines'] if line_identity(l)==line_identity(requested)),None)
                 q=requested['quantity']
                 if line is None or type(q) is not int or q<=0 or q>line['remaining_quantity']:fail('supplier_return_quantity_exceeded','كمية الإرجاع تتجاوز المتبقي')
-                ratio=Decimal(q)/line['remaining_quantity']
-                gross=rounded(Decimal(line['remaining_gross'])*ratio)
-                net=min(gross,rounded(Decimal(line['remaining_net'])*ratio))
-                normalized.append({'item_id':line['item_id'],'kind':line['kind'],**variant_fields(line),'quantity':q,'net':fmt(net),'tax':fmt(gross-net),'gross':fmt(gross)})
+                normalized.append({'item_id':line['item_id'],'kind':line['kind'],**variant_fields(line),
+                                   'quantity':q,**return_values(line,q)})
         elif payload['kind']=='discount':
             if payload.get('lines'):fail('supplier_discount_lines_invalid','الخصم مبلغ ثابت على الفاتورة')
             amount=money(payload.get('amount')); remaining=Decimal(view['adjusted_gross'])
@@ -121,6 +162,7 @@ async def save_adjustment(db,owner,actor,payload,*,source='mezan2',clock=None):
         totals={key:sum((Decimal(l[key]) for l in normalized),Decimal(0)) for key in ('net','tax','gross')}
         if totals['gross']>Decimal(view['adjusted_gross']):fail('supplier_credit_exceeded','القيمة تتجاوز المتبقي')
         record={'id':digest(['supplier-adjustment',owner,invoice['id'],reference]),'invoice_id':invoice['id'],'supplier_id':invoice['supplier_id'],'kind':payload['kind'],'reference':reference,'business_date':day.isoformat(),'accepted':True,'lines':normalized,**{k:fmt(v) for k,v in totals.items()},'actor_id':actor,'recorded_at':stamp,'source':source,'note':payload.get('note','')}
+        record.update(await validate_source(db,owner,actor,view,payload,normalized,day))
         adjustments.append(record)
         from operational_balance_inventory import project_inventory
         from operational_balance_exchanges import project_exchanges

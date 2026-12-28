@@ -1,0 +1,532 @@
+{
+  "synthetic": true,
+  "read_path": "/api/operational-balances/inventory-purchases/55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db/receiving-context",
+  "after_receipts": {
+    "return_contract": "standalone_purchase_return_v1",
+    "financial_writer": "mezan_operational",
+    "erp_mode": "draft_only",
+    "erp_payable_allowed": false,
+    "erp_credit_allowed": false,
+    "invoice": {
+      "id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "obligation_id": "inventory-purchase:55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "supplier_id": "supplier",
+      "supplier_name": "المورد",
+      "invoice_number": "LAB-5",
+      "invoice_date": "2026-10-07",
+      "lines": [
+        {
+          "id": "product",
+          "kind": "product",
+          "name": "منتج افتتاحي",
+          "image_url": null,
+          "sku": "SKU1",
+          "unit": "piece",
+          "options": [],
+          "configuration_issues": [],
+          "selection_combinations": [],
+          "conditional_rules_verified": true,
+          "configuration_contract_version": 2,
+          "physical_option_ids": [],
+          "inventory_option_policy_revision": 0,
+          "purchase_configuration": {
+            "state": "ready",
+            "selections": [],
+            "inputs": []
+          },
+          "purchase_option_labels": [],
+          "deferred_option_labels": [],
+          "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+          "physical_stock_status": "received",
+          "item_id": "product",
+          "quantity": 5,
+          "personalizations": [],
+          "unallocated_quantity": 5,
+          "unit_price": "12.50",
+          "net": "62.50",
+          "tax": "9.38",
+          "gross": "71.88",
+          "returned_quantity": 0,
+          "remaining_quantity": 5,
+          "remaining_net": "62.50",
+          "remaining_tax": "9.38",
+          "remaining_gross": "71.88",
+          "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+          "physically_returned_quantity": 0,
+          "net_received_quantity": 5,
+          "received_quantity": 5,
+          "pending_receipt_quantity": 0
+        }
+      ],
+      "net": "62.50",
+      "tax": "9.38",
+      "gross": "71.88",
+      "currency": "SAR",
+      "actor_id": "owner",
+      "recorded_at": "2026-10-07T12:00:00+00:00",
+      "source": "mezan2",
+      "note": "",
+      "receipt_basis": "actual_supplier_invoice_operational_only",
+      "receipt_tracking_version": 1,
+      "invoice_kind": "inventory",
+      "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "adjustments": [],
+      "adjusted_gross": "71.88",
+      "settled": "0.00",
+      "outstanding": "71.88",
+      "credit": "0.00",
+      "physical_stock_status": "received",
+      "return_history": [],
+      "receipt_status": "received",
+      "receipt_remaining_lines": 0,
+      "can_receive": false,
+      "receipt_history": [
+        {
+          "id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+          "receipt_date": "2026-10-07",
+          "recorded_at": "2026-12-27T15:55:31.091743+00:00",
+          "note": "",
+          "lines": [
+            {
+              "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "name": "منتج افتتاحي",
+              "quantity": 3,
+              "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+              "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+              "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+              "source_line_id": "0",
+              "original_quantity": 3,
+              "unit": "piece",
+              "warehouse_id": "warehouse",
+              "location_id": "shelf",
+              "returnable_quantity": 3,
+              "location_name": "1-2-7 — Warehouse"
+            }
+          ]
+        },
+        {
+          "id": "3cfe17fa65f06254abc8ba25e5303f3796f911f14a845c83c7d9d4f4540f39cd",
+          "receipt_date": "2026-10-07",
+          "recorded_at": "2026-12-27T15:55:30.483560+00:00",
+          "note": "",
+          "lines": [
+            {
+              "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "name": "منتج افتتاحي",
+              "quantity": 2,
+              "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+              "receipt_id": "3cfe17fa65f06254abc8ba25e5303f3796f911f14a845c83c7d9d4f4540f39cd",
+              "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "proof_id": "5e9d880cff93eb85fd97428ed44cb3fd6ef2a4ad4002ef8c36f0b1f5d0e5b613",
+              "source_line_id": "0",
+              "original_quantity": 2,
+              "unit": "piece",
+              "warehouse_id": "warehouse",
+              "location_id": "shelf",
+              "returnable_quantity": 2,
+              "location_name": "1-2-7 — Warehouse"
+            }
+          ]
+        }
+      ]
+    },
+    "locations": [
+      {
+        "id": "shelf",
+        "name": "1-2-7",
+        "code": "S1",
+        "warehouse_id": "warehouse",
+        "warehouse_name": "Warehouse"
+      }
+    ],
+    "writer_disabled": false,
+    "operational_active": true,
+    "financial_effect": "none",
+    "fulfillment_eligible": false
+  },
+  "after_exit": {
+    "return_contract": "standalone_purchase_return_v1",
+    "financial_writer": "mezan_operational",
+    "erp_mode": "draft_only",
+    "erp_payable_allowed": false,
+    "erp_credit_allowed": false,
+    "invoice": {
+      "id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "obligation_id": "inventory-purchase:55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "supplier_id": "supplier",
+      "supplier_name": "المورد",
+      "invoice_number": "LAB-5",
+      "invoice_date": "2026-10-07",
+      "lines": [
+        {
+          "id": "product",
+          "kind": "product",
+          "name": "منتج افتتاحي",
+          "image_url": null,
+          "sku": "SKU1",
+          "unit": "piece",
+          "options": [],
+          "configuration_issues": [],
+          "selection_combinations": [],
+          "conditional_rules_verified": true,
+          "configuration_contract_version": 2,
+          "physical_option_ids": [],
+          "inventory_option_policy_revision": 0,
+          "purchase_configuration": {
+            "state": "ready",
+            "selections": [],
+            "inputs": []
+          },
+          "purchase_option_labels": [],
+          "deferred_option_labels": [],
+          "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+          "physical_stock_status": "received",
+          "item_id": "product",
+          "quantity": 5,
+          "personalizations": [],
+          "unallocated_quantity": 5,
+          "unit_price": "12.50",
+          "net": "62.50",
+          "tax": "9.38",
+          "gross": "71.88",
+          "returned_quantity": 0,
+          "remaining_quantity": 5,
+          "remaining_net": "62.50",
+          "remaining_tax": "9.38",
+          "remaining_gross": "71.88",
+          "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+          "physically_returned_quantity": 1,
+          "net_received_quantity": 4,
+          "received_quantity": 5,
+          "pending_receipt_quantity": 0
+        }
+      ],
+      "net": "62.50",
+      "tax": "9.38",
+      "gross": "71.88",
+      "currency": "SAR",
+      "actor_id": "owner",
+      "recorded_at": "2026-10-07T12:00:00+00:00",
+      "source": "mezan2",
+      "note": "",
+      "receipt_basis": "actual_supplier_invoice_operational_only",
+      "receipt_tracking_version": 1,
+      "invoice_kind": "inventory",
+      "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "adjustments": [],
+      "adjusted_gross": "71.88",
+      "settled": "0.00",
+      "outstanding": "71.88",
+      "credit": "0.00",
+      "physical_stock_status": "received",
+      "return_history": [
+        {
+          "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+          "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+          "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+          "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+          "source_line_id": "0",
+          "original_quantity": 3,
+          "unit": "piece",
+          "warehouse_id": "warehouse",
+          "location_id": "shelf",
+          "supplier_id": "supplier",
+          "reference": "EXIT-01",
+          "quantity": 1,
+          "return_date": "2026-10-08",
+          "amounts": {
+            "net": "12.50",
+            "tax": "1.88",
+            "gross": "14.38"
+          },
+          "currency": "SAR",
+          "event_type": "standalone_inventory_purchase_return",
+          "source_type": "standalone_inventory_purchase_receipt",
+          "financial_effect": "none",
+          "financial_writer": "mezan_operational",
+          "id": "c8d18ab678765a43b32c2f83fd6b1bed3ebc94f3b131aa551a94deaac40c822f",
+          "recorded_by": "owner",
+          "occurred_at": "2026-12-27T15:55:31.533369+00:00",
+          "credit_id": null
+        }
+      ],
+      "receipt_status": "received",
+      "receipt_remaining_lines": 0,
+      "can_receive": false,
+      "receipt_history": [
+        {
+          "id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+          "receipt_date": "2026-10-07",
+          "recorded_at": "2026-12-27T15:55:31.091743+00:00",
+          "note": "",
+          "lines": [
+            {
+              "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "name": "منتج افتتاحي",
+              "quantity": 3,
+              "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+              "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+              "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+              "source_line_id": "0",
+              "original_quantity": 3,
+              "unit": "piece",
+              "warehouse_id": "warehouse",
+              "location_id": "shelf",
+              "returnable_quantity": 2,
+              "location_name": "1-2-7 — Warehouse"
+            }
+          ]
+        },
+        {
+          "id": "3cfe17fa65f06254abc8ba25e5303f3796f911f14a845c83c7d9d4f4540f39cd",
+          "receipt_date": "2026-10-07",
+          "recorded_at": "2026-12-27T15:55:30.483560+00:00",
+          "note": "",
+          "lines": [
+            {
+              "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "name": "منتج افتتاحي",
+              "quantity": 2,
+              "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+              "receipt_id": "3cfe17fa65f06254abc8ba25e5303f3796f911f14a845c83c7d9d4f4540f39cd",
+              "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "proof_id": "5e9d880cff93eb85fd97428ed44cb3fd6ef2a4ad4002ef8c36f0b1f5d0e5b613",
+              "source_line_id": "0",
+              "original_quantity": 2,
+              "unit": "piece",
+              "warehouse_id": "warehouse",
+              "location_id": "shelf",
+              "returnable_quantity": 2,
+              "location_name": "1-2-7 — Warehouse"
+            }
+          ]
+        }
+      ]
+    },
+    "locations": [
+      {
+        "id": "shelf",
+        "name": "1-2-7",
+        "code": "S1",
+        "warehouse_id": "warehouse",
+        "warehouse_name": "Warehouse"
+      }
+    ],
+    "writer_disabled": false,
+    "operational_active": true,
+    "financial_effect": "none",
+    "fulfillment_eligible": false
+  },
+  "after_credit": {
+    "return_contract": "standalone_purchase_return_v1",
+    "financial_writer": "mezan_operational",
+    "erp_mode": "draft_only",
+    "erp_payable_allowed": false,
+    "erp_credit_allowed": false,
+    "invoice": {
+      "id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "obligation_id": "inventory-purchase:55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "supplier_id": "supplier",
+      "supplier_name": "المورد",
+      "invoice_number": "LAB-5",
+      "invoice_date": "2026-10-07",
+      "lines": [
+        {
+          "id": "product",
+          "kind": "product",
+          "name": "منتج افتتاحي",
+          "image_url": null,
+          "sku": "SKU1",
+          "unit": "piece",
+          "options": [],
+          "configuration_issues": [],
+          "selection_combinations": [],
+          "conditional_rules_verified": true,
+          "configuration_contract_version": 2,
+          "physical_option_ids": [],
+          "inventory_option_policy_revision": 0,
+          "purchase_configuration": {
+            "state": "ready",
+            "selections": [],
+            "inputs": []
+          },
+          "purchase_option_labels": [],
+          "deferred_option_labels": [],
+          "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+          "physical_stock_status": "received",
+          "item_id": "product",
+          "quantity": 5,
+          "personalizations": [],
+          "unallocated_quantity": 5,
+          "unit_price": "12.50",
+          "net": "62.50",
+          "tax": "9.38",
+          "gross": "71.88",
+          "returned_quantity": 1,
+          "remaining_quantity": 4,
+          "remaining_net": "50.00",
+          "remaining_tax": "7.50",
+          "remaining_gross": "57.50",
+          "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+          "physically_returned_quantity": 1,
+          "net_received_quantity": 4,
+          "received_quantity": 5,
+          "pending_receipt_quantity": 0
+        }
+      ],
+      "net": "62.50",
+      "tax": "9.38",
+      "gross": "71.88",
+      "currency": "SAR",
+      "actor_id": "owner",
+      "recorded_at": "2026-10-07T12:00:00+00:00",
+      "source": "mezan2",
+      "note": "",
+      "receipt_basis": "actual_supplier_invoice_operational_only",
+      "receipt_tracking_version": 1,
+      "invoice_kind": "inventory",
+      "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+      "adjustments": [
+        {
+          "id": "21492df6e5610fcd1603fe459086ee4976adfdeb6a600d45989e55145e616d06",
+          "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+          "supplier_id": "supplier",
+          "kind": "return",
+          "reference": "CN-01",
+          "business_date": "2026-10-09",
+          "accepted": true,
+          "lines": [
+            {
+              "item_id": "product",
+              "kind": "product",
+              "purchase_line_key": "30896968d59df8dd9d2ca2bd736aa4ec50738f2f6cbd2a0c6bcd0bfb32460110",
+              "quantity": 1,
+              "net": "12.50",
+              "tax": "1.88",
+              "gross": "14.38"
+            }
+          ],
+          "net": "12.50",
+          "tax": "1.88",
+          "gross": "14.38",
+          "actor_id": "owner",
+          "recorded_at": "2026-12-27T15:55:31.614633+00:00",
+          "source": "mezan2",
+          "note": "",
+          "physical_return_id": "c8d18ab678765a43b32c2f83fd6b1bed3ebc94f3b131aa551a94deaac40c822f",
+          "financial_writer": "mezan_operational",
+          "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+          "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+          "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+          "location_id": "shelf",
+          "warehouse_id": "warehouse",
+          "source_line_id": "0"
+        }
+      ],
+      "adjusted_gross": "57.50",
+      "settled": "0.00",
+      "outstanding": "57.50",
+      "credit": "0.00",
+      "physical_stock_status": "received",
+      "return_history": [
+        {
+          "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+          "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+          "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+          "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+          "source_line_id": "0",
+          "original_quantity": 3,
+          "unit": "piece",
+          "warehouse_id": "warehouse",
+          "location_id": "shelf",
+          "supplier_id": "supplier",
+          "reference": "EXIT-01",
+          "quantity": 1,
+          "return_date": "2026-10-08",
+          "amounts": {
+            "net": "12.50",
+            "tax": "1.88",
+            "gross": "14.38"
+          },
+          "currency": "SAR",
+          "event_type": "standalone_inventory_purchase_return",
+          "source_type": "standalone_inventory_purchase_receipt",
+          "financial_effect": "none",
+          "financial_writer": "mezan_operational",
+          "id": "c8d18ab678765a43b32c2f83fd6b1bed3ebc94f3b131aa551a94deaac40c822f",
+          "recorded_by": "owner",
+          "occurred_at": "2026-12-27T15:55:31.533369+00:00",
+          "credit_id": "21492df6e5610fcd1603fe459086ee4976adfdeb6a600d45989e55145e616d06"
+        }
+      ],
+      "receipt_status": "received",
+      "receipt_remaining_lines": 0,
+      "can_receive": false,
+      "receipt_history": [
+        {
+          "id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+          "receipt_date": "2026-10-07",
+          "recorded_at": "2026-12-27T15:55:31.091743+00:00",
+          "note": "",
+          "lines": [
+            {
+              "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "name": "منتج افتتاحي",
+              "quantity": 3,
+              "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+              "receipt_id": "a9a52f1edded6944ab5328b06c0ec8b8794ee2d89bc845d09ea7bdacd3ff30b5",
+              "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "proof_id": "7131b69fb4ac552d71fd3600c179913177e6f27ef7caed679193986ed3a961ce",
+              "source_line_id": "0",
+              "original_quantity": 3,
+              "unit": "piece",
+              "warehouse_id": "warehouse",
+              "location_id": "shelf",
+              "returnable_quantity": 2,
+              "location_name": "1-2-7 — Warehouse"
+            }
+          ]
+        },
+        {
+          "id": "3cfe17fa65f06254abc8ba25e5303f3796f911f14a845c83c7d9d4f4540f39cd",
+          "receipt_date": "2026-10-07",
+          "recorded_at": "2026-12-27T15:55:30.483560+00:00",
+          "note": "",
+          "lines": [
+            {
+              "line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "name": "منتج افتتاحي",
+              "quantity": 2,
+              "invoice_id": "55b3e25279232c9044947df17341f2e6e0180c9ae36eba835f26395b6f76a9db",
+              "receipt_id": "3cfe17fa65f06254abc8ba25e5303f3796f911f14a845c83c7d9d4f4540f39cd",
+              "invoice_line_id": "f0e63fa43799d78bb9e00b293ebe951e03f9b0de94dfa346316a336a5a243e5e",
+              "proof_id": "5e9d880cff93eb85fd97428ed44cb3fd6ef2a4ad4002ef8c36f0b1f5d0e5b613",
+              "source_line_id": "0",
+              "original_quantity": 2,
+              "unit": "piece",
+              "warehouse_id": "warehouse",
+              "location_id": "shelf",
+              "returnable_quantity": 2,
+              "location_name": "1-2-7 — Warehouse"
+            }
+          ]
+        }
+      ]
+    },
+    "locations": [
+      {
+        "id": "shelf",
+        "name": "1-2-7",
+        "code": "S1",
+        "warehouse_id": "warehouse",
+        "warehouse_name": "Warehouse"
+      }
+    ],
+    "writer_disabled": false,
+    "operational_active": true,
+    "financial_effect": "none",
+    "fulfillment_eligible": false
+  }
+}
