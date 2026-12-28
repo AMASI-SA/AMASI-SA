@@ -1,0 +1,29 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "sole_parent": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "changed_paths": [
+    "backend/mezan_mcp/inventory_evidence_read.py",
+    "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+  ],
+  "all_other_parent_records_exact": 7692,
+  "modes100644": true,
+  "helper_changed_defs": [
+    "_item_matches",
+    "_item_relation",
+    "_native_links"
+  ],
+  "factory_caps_budget_snapshot_inspect_product_and_all_other_defs_AST_exact": true,
+  "all_old_test_defs_AST_exact": true,
+  "new_test_module_defs": [
+    "r1_mixed_candidate",
+    "test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated",
+    "test_product_evidence_mixed_product_conflict_is_unproven",
+    "test_product_evidence_mixed_unrelated_records_do_not_poison_scope",
+    "test_product_evidence_mixed_variant_conflict_is_unproven"
+  ],
+  "private_matcher_rename_and_callsite_only": true,
+  "immutable_helper_matches_proposed_diff": true,
+  "subject_code_execution": false,
+  "static_conclusion": "Bounded tri-state relationship now refuses intersecting ambiguous candidates before any positive native-scope result; unrelated product/variant candidates remain excluded. GREEN and native evidence separately pending."
+}

@@ -1,0 +1,28 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 6989,
+      "sha256": "aefeb28ee08add5e3718d063aea26546ff5780dae83cb999b371187058534d66"
+    },
+    {
+      "path": "SOURCE-STATIC-05.json",
+      "bytes": 1341,
+      "sha256": "d4174ecce7c5308f7fd836829d0f2f0f4c746059842f596aee7c817d0147dc39"
+    },
+    {
+      "path": "CUSTODY-05.json",
+      "bytes": 2910,
+      "sha256": "13cdaa15ebe622c5c6daf11e51c971448ef9ba83f8311055fa5d3d1a09c1c3e3"
+    },
+    {
+      "path": "SOURCE-05-REVIEW-RAW.zip",
+      "bytes": 26393,
+      "sha256": "6d3495434f6ed7c634a07dacd6bcafbe437125e5370750742cb86e183d86df38"
+    }
+  ],
+  "raw_members": 11,
+  "raw_hash_rows": 10,
+  "CRC_and_hashes_all_verified": true
+}

@@ -1,0 +1,127 @@
+{
+  "utc": "2026-12-28T13:22:36.063245+00:00",
+  "verdict": "QUALIFIED_PASS_SUCCESSOR_0B915_SOURCE_INPUT_ONLY",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "sole_parent": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+  "previous_rejected_review": "a43afd016ac4a10c90364322c31a5c2116048506",
+  "previous_b394_verdict_unchanged": true,
+  "finding": "R1-MIXED-CANDIDATE-COMPLETENESS-01",
+  "finding_status": "CLOSED_IN_THIS_IMMUTABLE_SOURCE_AND_LOCAL_FAKE_DB_EVIDENCE_ONLY",
+  "material_findings": [],
+  "scope": {
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "sole_parent": "b39449c54595573bf02f19843825c5fa5fd88bbf",
+    "changed_paths": [
+      "backend/mezan_mcp/inventory_evidence_read.py",
+      "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+    ],
+    "all_other_parent_records_exact": 7692,
+    "modes100644": true,
+    "helper_changed_defs": [
+      "_item_matches",
+      "_item_relation",
+      "_native_links"
+    ],
+    "factory_caps_budget_snapshot_inspect_product_and_all_other_defs_AST_exact": true,
+    "all_old_test_defs_AST_exact": true,
+    "new_test_module_defs": [
+      "r1_mixed_candidate",
+      "test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated",
+      "test_product_evidence_mixed_product_conflict_is_unproven",
+      "test_product_evidence_mixed_unrelated_records_do_not_poison_scope",
+      "test_product_evidence_mixed_variant_conflict_is_unproven"
+    ],
+    "private_matcher_rename_and_callsite_only": true,
+    "immutable_helper_matches_proposed_diff": true,
+    "subject_code_execution": false,
+    "static_conclusion": "Bounded tri-state relationship now refuses intersecting ambiguous candidates before any positive native-scope result; unrelated product/variant candidates remain excluded. GREEN and native evidence separately pending."
+  },
+  "original_execution_data": {
+    "utc": "2026-12-28T13:21:49.425936+00:00",
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "state": "ORIGINAL_DATA_CUSTODY_PASS_NOT_NATIVE_ACCEPTANCE",
+    "current_GREEN": {
+      "actual_XML_nodes": 28,
+      "passed": 28,
+      "failed": 0,
+      "errors": 0,
+      "skips": 0,
+      "original_native_Mongo_deselected": 3,
+      "pytest_exit": 0,
+      "outer_exit": 0,
+      "elapsed_seconds": 6.7673578999820165,
+      "stderr_bytes": 0,
+      "HEAD_clean_before_after_recorded": true,
+      "XML_sha256": "7cc13dbdf5dc99d64749c9597543418485f417956978e4dabfa863730b0c3366",
+      "AUDIT_sha256": "b1a289a0280b9bc311a6b5b729f4524ecf503c1dfccb5e81684e70d3993bc626",
+      "source_modules": 222,
+      "exec_records": 222,
+      "current_Git_paths_rehashed": 222,
+      "client_construction_attempts": 0,
+      "refusals": 0,
+      "original_class_guards_still_installed": true,
+      "namespace_startup_omitted": false
+    },
+    "original_b394_RED": {
+      "passed": 4,
+      "failed": 2,
+      "errors": 0,
+      "skips": 0,
+      "outer_exit": 1,
+      "XML_sha256": "b19dfc542d62a922120e76b1317e47cc55c19aba1e8cddc4bdf0560a135ffb5d",
+      "AUDIT_sha256": "1622ec26405513c8447da795f63d1ae180df06dc19297d498f49c6fb1ee0a4ba",
+      "external_test_sha256": "4ef9a62ba5b776aed9028f70372a9d3cde74db9d903ccebabf2a273533ba16b9",
+      "literal_clean_b394_recorded": true,
+      "qualification": "External test input uses original b394 source fixture; synthetic owner/release/FakeDB, no native proof."
+    },
+    "external_RED_helper_and_all_case_bodies_decorators_AST_preserved_after_only_fixture_namespace_port": true,
+    "new_mixed_GREEN_case_ids": [
+      "::test_product_evidence_mixed_product_conflict_is_unproven",
+      "::test_product_evidence_mixed_variant_conflict_is_unproven",
+      "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[other-product]",
+      "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[other-variant]",
+      "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[product-conflict-on-other-variant]",
+      "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[variant-conflict-on-other-product]",
+      "::test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated"
+    ],
+    "all_old_test_definitions_AST_preserved": "SOURCE-STATIC-05.json",
+    "unchanged_snapshot_factory_caps_and_fences": "SOURCE-STATIC-05.json",
+    "subject_execution_or_test_collection_or_DB_by_reviewer": false,
+    "qualified_scope": "Data-only AST/Git/XML/stream review. Neither native MQL/session/auth, Linux CI/public HTTP, deployment nor live stock accepted.",
+    "Git_batch": {
+      "exit": 0,
+      "stdout_bytes": 4319360,
+      "stdout_sha256": "e64edefd402e48ecb439d5e6eb6ccc97c1649c2bd58b66f9fdbff654681c9171",
+      "stderr_bytes": 0,
+      "no_lazy_fetch_optional_locks": true
+    }
+  },
+  "semantics": {
+    "linked": "All product identifiers belong to the documented selected catalog crosswalk, any explicit nativeID equals the selected native product, and variant resolves to selected.",
+    "unrelated": "No selected product-key intersection, a known different variant, or conflicting variant keys that are all valid and none is selected. Resource/component handling unchanged.",
+    "ambiguous": "Candidate can intersect selected product/variant and has invalid/conflicting product identifiers or potentially selected variant conflict. _native_links raises _Unproven before retained-item counts can become positive.",
+    "consumer_result": "Native scope flag remains false and native counts null on that branch. Unrelated candidates are still skipped; valid controls keep their previous structural counts. Quantities/coverage/business authority never promoted."
+  },
+  "source_property_preservation": [
+    "private fixed factory and projections",
+    "byte/row/query/deadline caps",
+    "existing request-client snapshot and no fallback",
+    "generation/owner/release/age late fences",
+    "default/status/items/public schema",
+    "same tool/profile assembly; prior27tool profile is historical ca3 only"
+  ],
+  "native_plan": "NOT_RUN; final pinned plan pending at this source-review checkpoint",
+  "not_accepted": [
+    "Native Mongo MQL/session/transaction",
+    "Original3 native Mongo deselected cases",
+    "Current native owner authorization/production identity",
+    "Linux CI/public b394 or0b915 HTTP/ChatGPT",
+    "Inventory quantity/valuation/availability/coverage/source equivalence",
+    "Integration A6/B a9c275 or deployment/activation"
+  ],
+  "reviewer_actions": "Read-only immutable Git, AST, XML and original streams. No test/collection/client/service/DB/Actions/Code/production/source edits.",
+  "prior_R4_authorship": "Disclosed; inherited R4 not semantically self-approved."
+}

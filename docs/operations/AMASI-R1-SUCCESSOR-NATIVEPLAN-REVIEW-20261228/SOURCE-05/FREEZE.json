@@ -1,0 +1,14 @@
+{
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "verdict": "QUALIFIED_PASS_SUCCESSOR_SOURCE_INPUT_ONLY",
+  "REPORT_sha256": "aefeb28ee08add5e3718d063aea26546ff5780dae83cb999b371187058534d66",
+  "MANIFEST_sha256": "b2be1f17729cfb9dd224fc3abddc083d42f4fbc686c9da66570e6161f251b943",
+  "raw": {
+    "bytes": 26393,
+    "sha256": "6d3495434f6ed7c634a07dacd6bcafbe437125e5370750742cb86e183d86df38",
+    "members": 11,
+    "hash_rows": 10
+  },
+  "previous_b394_rejection_preserved": true,
+  "native_plan_execution_and_acceptance": "NOT_RUN_PENDING_SEPARATE_REVIEW"
+}

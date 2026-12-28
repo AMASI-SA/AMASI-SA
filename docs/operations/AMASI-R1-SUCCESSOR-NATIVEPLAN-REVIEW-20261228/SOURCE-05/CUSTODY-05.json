@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-28T13:21:49.425936+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "state": "ORIGINAL_DATA_CUSTODY_PASS_NOT_NATIVE_ACCEPTANCE",
+  "current_GREEN": {
+    "actual_XML_nodes": 28,
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "skips": 0,
+    "original_native_Mongo_deselected": 3,
+    "pytest_exit": 0,
+    "outer_exit": 0,
+    "elapsed_seconds": 6.7673578999820165,
+    "stderr_bytes": 0,
+    "HEAD_clean_before_after_recorded": true,
+    "XML_sha256": "7cc13dbdf5dc99d64749c9597543418485f417956978e4dabfa863730b0c3366",
+    "AUDIT_sha256": "b1a289a0280b9bc311a6b5b729f4524ecf503c1dfccb5e81684e70d3993bc626",
+    "source_modules": 222,
+    "exec_records": 222,
+    "current_Git_paths_rehashed": 222,
+    "client_construction_attempts": 0,
+    "refusals": 0,
+    "original_class_guards_still_installed": true,
+    "namespace_startup_omitted": false
+  },
+  "original_b394_RED": {
+    "passed": 4,
+    "failed": 2,
+    "errors": 0,
+    "skips": 0,
+    "outer_exit": 1,
+    "XML_sha256": "b19dfc542d62a922120e76b1317e47cc55c19aba1e8cddc4bdf0560a135ffb5d",
+    "AUDIT_sha256": "1622ec26405513c8447da795f63d1ae180df06dc19297d498f49c6fb1ee0a4ba",
+    "external_test_sha256": "4ef9a62ba5b776aed9028f70372a9d3cde74db9d903ccebabf2a273533ba16b9",
+    "literal_clean_b394_recorded": true,
+    "qualification": "External test input uses original b394 source fixture; synthetic owner/release/FakeDB, no native proof."
+  },
+  "external_RED_helper_and_all_case_bodies_decorators_AST_preserved_after_only_fixture_namespace_port": true,
+  "new_mixed_GREEN_case_ids": [
+    "::test_product_evidence_mixed_product_conflict_is_unproven",
+    "::test_product_evidence_mixed_variant_conflict_is_unproven",
+    "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[other-product]",
+    "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[other-variant]",
+    "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[product-conflict-on-other-variant]",
+    "::test_product_evidence_mixed_unrelated_records_do_not_poison_scope[variant-conflict-on-other-product]",
+    "::test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated"
+  ],
+  "all_old_test_definitions_AST_preserved": "SOURCE-STATIC-05.json",
+  "unchanged_snapshot_factory_caps_and_fences": "SOURCE-STATIC-05.json",
+  "subject_execution_or_test_collection_or_DB_by_reviewer": false,
+  "qualified_scope": "Data-only AST/Git/XML/stream review. Neither native MQL/session/auth, Linux CI/public HTTP, deployment nor live stock accepted.",
+  "Git_batch": {
+    "exit": 0,
+    "stdout_bytes": 4319360,
+    "stdout_sha256": "e64edefd402e48ecb439d5e6eb6ccc97c1649c2bd58b66f9fdbff654681c9171",
+    "stderr_bytes": 0,
+    "no_lazy_fetch_optional_locks": true
+  }
+}
