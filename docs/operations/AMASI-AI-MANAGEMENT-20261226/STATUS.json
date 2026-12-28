@@ -36,46 +36,48 @@
   "parallel_capacity_including_lead": 4,
   "workstreams": {
     "financial_capacity_and_inventory": {
-      "state": "LIVE_READS_PASS_97_PARTIES_4_SUMMARIES_BOUNDED_LARGE_ROOT_PAGES_9_SKUS_EXACT_VARIANTS;COVERAGE_STILL_PARTIAL",
+      "state": "PR2607_DEPLOYED_VERIFY3_CLOSED_QUALIFIED_CONNECTED_READS_PARTIAL_COVERAGE",
       "tests": "106 capacity tests; 74 native inventory tests; 12 native-export tests; 79 broader demand/export tests, overlapping suites; root integrated recheck required",
       "open": [
-        "Actual pages read under sameR18866/G/contentdigest/producer/runtime; closingstatusR18868 is distinct and never cross-aggregated.",
-        "Largest manifest-root113598731bytes permits verified selected-record pages; whole-root/fullaggregate/>100krecord walk not certified. Initial global_busy refusal retained; sequential opaque-cursor pass-through passed.",
-        "All9requestedSKUs and AMS10011 exactsilver/gold conjunctive controls read successfully; targetphysicalavailable/valuationcosts remainunknown. Three separately generation-bound savedphysicalrows readable.",
-        "Historical actual cost/charge proofs incomplete; native current-estimate UI cannot certify actual. Native charge outcome/recovery source fix in progress.",
-        "No production sourcefinancial/stock/providerwrites or legacyPOSTrefresh performed."
+        "Current financial_and_team day/week reads succeeded under explicit transport addendum; original connector descriptor exposure gate still unmet.",
+        "Default/full parity remains INCONCLUSIVE; other-tool negative control remains FAIL_UNLOCALIZED, not seven green cases.",
+        "Live Salla original option/value IDs bound two exact color variants; both native physical availability rows remain unknown under coverage proof gate.",
+        "Historical cost/charges and valid stocktake/batch ownership coverage remain incomplete; no current-catalog cost, provider stock or unknown-as-zero substitution.",
+        "Production cold-read target under2s, complete actual profit/valuation and whole-root throughput remain unproven."
       ]
     },
     "profitability_and_campaigns": {
-      "state": "LIVE_PRODUCT_BUSINESS_ORDER_READS_VALID_PARTIAL;THREE_GLOBAL_CAMPAIGN_DASHBOARD_FAILURES_REPRODUCED",
+      "state": "R2_UNCERTAINTY_FIX_SOURCE_AND_B_CI_PASS_NEXT_PR2614_NOT_DEPLOYED",
       "tests": "root165 order/financial/executive/native-proof/consumer cases; root43 marketing/budget-collector cases; earlier400 CI contracts on21, suites overlap; no live financial match claimed",
       "open": [
-        "Product/business/order read-only tools returned valid results with strict historical cost/profit null where proof is incomplete. Nine null SKU aggregates do not establish all individual lines lack actual evidence.",
-        "Native completed-order UI is explicitly a VAT-inclusive current-cost estimate, unlike strict historical actual MCP. No proven COGS reader defect and no current catalogue substitution.",
-        "Global campaignprofitability/adsdecisiondashboard/AIexecutivedashboard fail; Meta/TikTok and boundedSnap scopes pass only as diagnostics. Original5000per-query cap reproduced by5040weeklysyntheticrows; boundedwindow source fix in progress, preserving globalbytes/deadlines/caps.",
-        "Real post-fix global ChatGPT acceptance requires a later separately approved exact publication; no repeat of verifiedPR2589."
+        "A4 reuses original current profit engine and preserves known subtotals while final profit/ratio remain unknown on attribution coverage gaps.",
+        "Source237 native cases passed; original source12CI and B13workflow rollup sealed; independent BCI review is in progress.",
+        "No live campaign-profit acceptance for next A4/B095 before isolated native rehearsal and separately authorized deployment.",
+        "Attribution coverage and historical actual costs remain data limitations; no causal profitability guarantee from ad platform attributed revenue."
       ]
     },
     "shared_budget_and_delegation": {
-      "state": "INACTIVE_SAFETY_OVERLAY_WITH_OWNER_READ_ONLY_DIAGNOSTIC_LOCAL_TESTED",
+      "state": "R3_NATIVE_ADMISSION_CLOCK_AND_WITNESS_FIXES_COMBINED_B095_NOT_DEPLOYED_FLAGS_DISABLED",
       "tests": "97 current owner API/catalogue/collector cases passed;24 owner UI cases passed using existing compatible node_modules; earlier26 authority/432 native and68 MCP/Snap/Google cases overlap; fresh exact-head CI required",
       "open": [
-        "all AI_ADS_AUTHORITY_FENCE_VERSION platform flags intentionally unset",
-        "owner activation and trusted complete spend/commitment proof not enabled",
-        "real bounded collector passed21 cases but returns evidence=None: native commitment and monetary reporting-lag proof still absent",
-        "no guaranteed cap or actual campaign execution claimed"
+        "B095 combines original expiry/dispatch fencing and strict witness-presence/type validations; no authority or provider activation.",
+        "All per-platform opt-in fence flags and native owner authority remain disabled.",
+        "Existing collector returns evidence=None while account-wide commitment and monetary reporting-lag proofs are unavailable; actual SAR15000 aggregate delivery guarantee is not certified.",
+        "No production ad writes or financial commitments performed."
       ],
       "next_preparation_document": "R5-BUDGET-AUTHORITY-PREP.json",
       "actual_global_cap_enforcement_proven": false,
       "independent_R5_document": "R5-NATIVE-GOOGLE-CONFIGURATION-WIP.json"
     },
     "shared_memory_and_tasks": {
-      "state": "DEFAULT_PLAN_AND_REAL_PERIOD_REVIEWS_LOCAL_VERIFIED_PENDING_OWNER_CONFIGURATION",
+      "state": "EXISTING_ENGINE_NATIVE10_PASS_OWNER_READINESS_OBSERVED_DISABLED_NO_PLAN",
       "tests": "current runtime/team/plans44passes0skips including6 genuine reducer-to-task-and-memory margin cases; earlier bounded commit retry/lost acknowledgement,85 worker/profile/native monitor and43 owner catalogue cases passed; suites overlap",
       "open": [
-        "worker and writes disabled until native owner configuration/deployment",
-        "seven pending zero-cost schedules and real period reviews implemented; first-control-collection transient commit race fixed and independently passed",
-        "paid autonomous models not activated"
+        "Actual connected activity/schedules/task queue read-only observations returned empty current owner queues; worker enabled=false.",
+        "Owner page shows memory writes disabled, plan unprepared and disabled preparation button; no IDs/revisions invented.",
+        "Source-bound staged proposal and independent review exist; native scope/flags/stop/source/queue activation preflight still required.",
+        "No worker process liveness, ChatGPT always-on execution or zero hosting cost claim.",
+        "Ramadan goal is2500000SAR/18 selling days; calendar dates are not supplied and user question remains pending."
       ]
     },
     "platform_completion": {
@@ -97,11 +99,12 @@
       ]
     },
     "release": {
-      "state": "EXACT_D3ADE_PUBLISHED_ORIGINAL_VERIFY3_PASS_GUARD_INACTIVE;LIVE_ACCEPTANCE_IN_PROGRESS",
+      "state": "PR2607_D465_DEPLOYED_ORIGINAL_VERIFY_INTERNAL3_PASS_OWN_LEASE_INACTIVE_NEXT_B095_UNPUBLISHED",
       "open": [
-        "Fresh production/B/PR/CI and native idle guard required; no prior status is a lease reservation.",
-        "Preserve /app unrelated files, original rehearsal/prepare/prepublish/newer success/native verify3 and12tool acceptance are still mandatory.",
-        "R11 source input remains separate; no R11 B or advertising authority activation."
+        "PR2607 approved deployment is complete; original verify was run once internally3 and closed its exact lease; do not repeat publication or original verify.",
+        "Next DraftPR2614 B095/sourceA41406 remains unmerged and unapproved; original CI/Host review does not substitute for actual Code rehearsal.",
+        "Code manual takeover remains pending. No new original /app guard status read or native command has run for B095.",
+        "After Code returns, fresh original guard and origin/Main reconciliation are mandatory. Do not clear foreign leases or overwrite later production changes."
       ]
     },
     "owner_center": {
@@ -4137,5 +4140,13 @@
       "independent_review": "IN_PROGRESS",
       "native_or_deployment_acceptance": false
     }
+  },
+  "active_agents_observed": {
+    "count_including_lead": 4,
+    "lead": "source and release coordination, operator custody fixes, canonical status",
+    "r11_port_after_guard": "original BCI/Host evidence, readback, production metadata",
+    "shared_memory": "independent original BCI review; Host review closed",
+    "metadata_capture_ff": "independent native operator successor custody review",
+    "observation_only_not_background_liveness_guarantee": true
   }
 }

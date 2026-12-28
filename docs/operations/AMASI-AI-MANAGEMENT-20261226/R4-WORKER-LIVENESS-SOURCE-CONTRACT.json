@@ -1,0 +1,49 @@
+{
+  "state": "SOURCE_GAP_CONFIRMED_PROPOSAL_NOT_IMPLEMENTED",
+  "examined_release_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "existing_producer": {
+    "path": "backend/background_worker_runner.py",
+    "function": "heartbeat",
+    "collection": "background_worker_status",
+    "period_seconds": 10,
+    "expires_after_seconds": 45,
+    "clock": "MongoDB $$NOW",
+    "named_task": "mezan-ai-team-saved-evidence",
+    "existing_generic_status_has_owner_release_binding": false
+  },
+  "current_consumer": {
+    "path": "backend/mezan_mcp/ai_executive.py",
+    "function": "_team",
+    "worker_is_running": null,
+    "worker_liveness_gap": "task_records_and_runtime_configuration_are_not_a_worker_heartbeat",
+    "current_unknown_is_truthful_not_a_proven_bug": true
+  },
+  "requested_change": "Reuse the existing native heartbeat to expose bounded owner-and-release-bound saved-review task observations without activating a worker.",
+  "producer_constraints": [
+    "No second worker, loop, scheduler, lease mechanism or heartbeat collection.",
+    "Do not alter existing job startup, shutdown, flags, generic heartbeat interval, TTL or Qoyod/stock ownership fences.",
+    "Only bind the specifically named saved-review task to the configured native owner and the validated current source SHA/release ID.",
+    "If optional owner/release lookup is unavailable, omit the AI proof safely; it must not fail generic heartbeat or other native jobs.",
+    "Do not publish generic job names, pipeline details, parent identifiers, payloads, errors or credentials through the AI proof projection."
+  ],
+  "consumer_constraints": [
+    "Use the existing caller-owned DecisionDatabase snapshot, source projections and shared row/byte/deadline budgets; no raw DB or new session.",
+    "A global document may not be assigned to an owner by a reader alias; the native producer must actually save and validate owner/release binding.",
+    "Only a fresh valid observed named task with exact owner and source/release identity can supply a positive liveness observation.",
+    "Absence, disabled configuration, stale/future/invalid timestamps, missing task, different owner/release, errors or incomplete bounded enumeration remain unknown.",
+    "Never infer that no worker exists across replicas from one false or missing process observation.",
+    "Expose observation time, expiry/freshness basis and gap separately; a fresh heartbeat is not a guarantee of continuous execution or successful task results.",
+    "No provider/model/financial execution, instruction save, queue creation, flag enablement or permission expansion."
+  ],
+  "required_verification": [
+    "Meaningful failing cases for the absent current feature before implementation.",
+    "Positive native producer-to-consumer observation with actual owner/release binding.",
+    "Foreign owner/release, missing/old/future/invalid proof, replica ambiguity and mutation controls.",
+    "Disabled optional hook and failed optional lookup preserve existing native heartbeat/jobs without new authority.",
+    "Existing executive, task runtime, background hook and shared source-budget regressions."
+  ],
+  "scope_status": "Independent scope review requested after original BCI review; no source edits yet.",
+  "current_B095_unchanged": true,
+  "live_calls_or_production_changes": 0,
+  "deployment_or_owner_activation_authorization": "NONE_FOR_THIS_PROPOSAL"
+}
