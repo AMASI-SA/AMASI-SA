@@ -1,0 +1,72 @@
+{
+  "task": "AMASI-EXECUTIVE-DESCRIPTION-PERIODS-20261228",
+  "status": "SOURCE_WIP_VERIFIED_DESCRIPTION_ONLY",
+  "source": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+  "tree": "c8fa6d2c9ed5c09f1a441e1a25ac3a47012e062a",
+  "parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-executive-period-description-20261228",
+  "changed_path": "backend/mezan_mcp/ads_decision_read.py",
+  "behavior": "Clarifies interpretation: financials retain native today/yesterday/month-to-date windows. Custom dates scope the envelope and detail links, which should be used for reports for those dates; native summaries must not be labeled selected-period profit.",
+  "calculation_bug_fix_claimed": false,
+  "description_added": "Financials cover native today/yesterday/month-to-date windows; custom dates scope the envelope and detail links, so use those links rather than label financials as profit for the selected period. ",
+  "delta": {
+    "numstat": "2\t0\tbackend/mezan_mcp/ads_decision_read.py",
+    "one_executive_description_AST_Constant_only": true,
+    "all_other7692_tree_entries_blob_mode_type_equal_D465": true,
+    "no_source_tests_added": true
+  },
+  "verification": {
+    "AST_normalize_only_description_equal_base": true,
+    "original_getter_exit": 0,
+    "literal_getter_checkout": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+    "tool_count": 26,
+    "executive_instances": 1,
+    "changed_public_tool_keys": [
+      {
+        "name": "mezan_ai_executive_dashboard",
+        "keys": [
+          "description"
+        ]
+      }
+    ],
+    "all_other25_tools_exact": true,
+    "input_properties": 9,
+    "input_schema_equal": true,
+    "view": {
+      "type": "string",
+      "enum": [
+        "full",
+        "financial_and_team"
+      ],
+      "default": "full"
+    },
+    "all_defaults_limits_flags_security_annotations_equal": true,
+    "initialize_MCP_version_capabilities_equal": true,
+    "safety": {
+      "blocked_network_connects": 0,
+      "stdlib_loopback_IPC_connects": 1,
+      "env_file_opens": 0,
+      "DB_accesses": 0,
+      "auth_calls": 0
+    },
+    "source_remote_blob_bytes_exact": true,
+    "diff_check_exit": 0,
+    "base_getter_evidence": "89e55faeb43273d82293722136e6afe83ab42fe1"
+  },
+  "untouched": [
+    "financial calculations",
+    "period logic",
+    "schema/arguments/defaults/limits",
+    "MCP version/flags/permissions",
+    "sources2608/2610/2609 and r11 composition branch",
+    "Production/Code/app/lease/provider/live MCP"
+  ],
+  "limits": [
+    "The change is interpretation guidance, not a numeric correction or financial data completeness claim.",
+    "No new tests assert the wording; original getter and structural comparison are the validation.",
+    "No live ChatGPT/MCP response or future model interpretation was tested.",
+    "Standalone D465-based WIP; integration and release remain separately owned."
+  ],
+  "PR_at_evidence_freeze": "Draft creation follows this checkpoint; source remains frozen.",
+  "next": "Open a small Draft for this exact source and attach it; no merge/pub/live MCP."
+}

@@ -1,0 +1,26 @@
+{
+  "task": "AMASI-EXECUTIVE-DESCRIPTION-PERIODS-20261228",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_scope": [
+    "backend/mezan_mcp/ads_decision_read.py:descriptors executive description only"
+  ],
+  "branch": "codex/amasi-executive-period-description-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-executive-description-periods-20261228\\AMASI-SA",
+  "approved_outcome": "Clarify native financials today/yesterday/month-to-date windows and custom envelope/detail links. This is interpretation guidance, not a calculation defect fix.",
+  "sentence": "Financials cover native today/yesterday/month-to-date windows; custom dates scope the envelope and detail links, so use those links rather than label financials as profit for the selected period. ",
+  "source_anchors": [
+    "ai_executive.required_periods:63-72",
+    "ads_decision_read._financial_and_team_sections:150-174",
+    "ads_decision_read.descriptors:62-66"
+  ],
+  "verification": "Original public getter before/after with forbidden network/DB/auth; structural equality after normalizing only executive.description. Same9 properties/view enum/defaults, all other tools unchanged. AST only one description Constant differs; no new tests that mirror wording.",
+  "untouched": [
+    "schemas/arguments/defaults/limits/flags/MCP version",
+    "calculations and period logic",
+    "sources2608/2610/2609",
+    "r11 composition branch",
+    "Production/Code/lease/provider/live MCP"
+  ],
+  "checkpoint": "WIP source plus compact evidence before Draft/handoff; no merge/publish.",
+  "setup_classification": "First read-only PowerShell cat-file ^{commit} argument was parsed incorrectly and failed; no state changed. Subsequent object validation is done with structured Python argv."
+}

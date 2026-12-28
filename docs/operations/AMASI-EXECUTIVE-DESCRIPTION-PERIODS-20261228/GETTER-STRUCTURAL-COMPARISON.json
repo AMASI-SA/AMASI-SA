@@ -1,0 +1,41 @@
+{
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source": "9aa58cadf95202bdcda6f08a992e279b116ca737",
+  "tool_count": 26,
+  "executive_count": 1,
+  "public_JSONRPC_delta": [
+    {
+      "name": "mezan_ai_executive_dashboard",
+      "keys": [
+        "description"
+      ]
+    }
+  ],
+  "normalize_only_executive_description_yields_exact_before_response": true,
+  "schema_equal": true,
+  "input_property_count": 9,
+  "view": {
+    "type": "string",
+    "enum": [
+      "full",
+      "financial_and_team"
+    ],
+    "default": "full"
+  },
+  "all_arguments_defaults_limits_security_annotations_unchanged": true,
+  "initialize_MCP_version_and_capabilities_unchanged": true,
+  "all_other25_tools_exact": true,
+  "safety": {
+    "blocked_network_connects": 0,
+    "stdlib_loopback_IPC_connects": 1,
+    "env_file_opens": 0,
+    "DB_accesses": 0,
+    "auth_calls": 0
+  },
+  "schema_injected": false,
+  "new_source_tests": false,
+  "no_source_or_data_calculation_change": true,
+  "before_response_sha256": "1be2dad2d2f18b03392a0250c902e7d0d66bff7efbded41bd6e810397d54320b",
+  "after_response_sha256": "5c34d9ab158af5b91a831c151eddb25d28e89de19647541e43458a8c8b114ad0",
+  "baseline_evidence_commit": "89e55faeb43273d82293722136e6afe83ab42fe1"
+}
