@@ -1,0 +1,23 @@
+{
+  "archive": "CANDIDATE-RAW-01.zip",
+  "bytes": 1798205,
+  "format": "concatenate_binary_parts_v1",
+  "manifest_rows": 25,
+  "members": 26,
+  "parts": [
+    {
+      "bytes": 1048576,
+      "order": 1,
+      "path": "CANDIDATE-CLOSURE-01/CANDIDATE.part01",
+      "sha256": "91a9a6ecbd84f7d308feb7480bcbc3f0e9f9768cbedc9bfe0285932ac5f1f9b1"
+    },
+    {
+      "bytes": 749629,
+      "order": 2,
+      "path": "CANDIDATE-CLOSURE-01/CANDIDATE.part02",
+      "sha256": "e3aff2036bf69a33b1d9fac7bf4fc932566ae420034808324330d4c3539126e2"
+    }
+  ],
+  "sha256": "607882c65f2626e2045d18b8ba5769e1a8288348cf625b65eb722bda272049d6",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447"
+}

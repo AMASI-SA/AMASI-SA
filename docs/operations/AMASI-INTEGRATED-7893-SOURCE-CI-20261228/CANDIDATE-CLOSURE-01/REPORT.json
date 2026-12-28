@@ -1,0 +1,31 @@
+{
+  "acceptance": "CURRENT_SOURCE_CANDIDATE_INPUT_ONLY",
+  "all_hashes_CRC_exact": true,
+  "artifact_id": 18030738105,
+  "attempt": 1,
+  "candidate_JSON_bytes": 1792038,
+  "candidate_JSON_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+  "manifest_rows": 25,
+  "manifest_sha256": "cc0a9d3079e55f05d56f8dedf811e8591b4a6ecba084ce8e790ace1edfff7c54",
+  "members": 26,
+  "original_candidate_archive_bytes": 511335,
+  "original_candidate_archive_sha256": "e58f53631406cd26046ed20cc725fbfe956bb22d8627b1c80cbaf15e072749af",
+  "original_log_checkout": [
+    {
+      "command_line": 3381,
+      "sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "value_line": 3382
+    }
+  ],
+  "producer_job": 161574999327,
+  "producer_log_sha256": "d296ddb48bd3ab4eefd301aee5e82cfef356a68ccfd5372d82cd65b9f32a44ea",
+  "qualification": "Original whole Linux producer log and API/ZIP/JSON bytes retained. Derived Freeze/loader/upload excerpts are not a separately retained original Freeze.stdout. No loader/build/test rerun. Local661 observer exit1 remains separate; no component/native/Host/currentCI acceptance inferred.",
+  "raw_closure_archive": "CANDIDATE-CLOSURE-01\\CANDIDATE-RAW-01.zip",
+  "raw_closure_archive_bytes": 1798205,
+  "raw_closure_archive_sha256": "607882c65f2626e2045d18b8ba5769e1a8288348cf625b65eb722bda272049d6",
+  "recorded_utc": "2026-12-28T07:43:06.600715+00:00",
+  "run": 52248809527,
+  "runtime_release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+}
