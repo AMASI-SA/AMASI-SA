@@ -1,0 +1,21 @@
+{
+  "qualification": "UI-observed preflight only; exact native receipts will be captured by verified launch wrapper. No native B3 process started.",
+  "observed_utc": "2026-12-28T01:45:30.666244+00:00",
+  "owner_verify_exit": 0,
+  "owner_verified": true,
+  "owner_checks": 3,
+  "owner_status_active": false,
+  "fresh_guard_active": false,
+  "HEAD": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "branch": "hotfix/prod-snap-meta-final",
+  "tracked_changes": 0,
+  "node": "24.19.0",
+  "yarn": "1.22.22",
+  "python": "3.11.18",
+  "system": "Linux",
+  "architecture": "aarch64",
+  "app_free_bytes": 687505408,
+  "tmp_free_bytes": 257013366784,
+  "attempted_input": "UI explicitly reported no input was sent before launch command; connection lost. This is not a native execution failure or acceptance.",
+  "new_release_publication_authorized": false
+}

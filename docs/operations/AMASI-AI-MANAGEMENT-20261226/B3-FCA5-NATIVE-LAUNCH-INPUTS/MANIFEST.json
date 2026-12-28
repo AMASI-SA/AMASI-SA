@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "launch_isolated_native_fca5.py",
+      "bytes": 3234,
+      "sha256": "87fdb7cb56a2ff4bdd721c27daf4280211035cdcba464935c05ed2c000afb7aa"
+    },
+    {
+      "path": "PREFLIGHT-UI-OBSERVATION.json",
+      "bytes": 847,
+      "sha256": "9d262cd84f857b81fb8a57c8741654edbbbc8f140c3f95269e35c62e4d4c30d8"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 436,
+      "sha256": "d9937f27e6010a83cdc1d2b9573a70ccfde163c1011e19053e2ac75c7f55a387"
+    }
+  ]
+}
