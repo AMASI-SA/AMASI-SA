@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 7225,
+      "path": "SCOPE-AND-RED-PLAN.json",
+      "sha256": "1c2df12fd6e0c55531e3bf43660314536353a97f718d9498f9c7069c18f8697a"
+    },
+    {
+      "bytes": 31937,
+      "path": "SOURCE-ANCHORS-PREEDIT.json",
+      "sha256": "d4a669a1c4f729f054b42377e463785e5ace4b8c1b8357dedb3fc22885396432"
+    },
+    {
+      "bytes": 670,
+      "path": "STATUS-SCOPE.json",
+      "sha256": "0f01f92c071c0a60601c34f3d4cac2f22e469b7ea728c2daed58583d81a7cf09"
+    }
+  ],
+  "role": "Durable scope before source changes"
+}

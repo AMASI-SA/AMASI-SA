@@ -1,0 +1,12 @@
+{
+  "checkpoint_role": "WIP_SCOPE_ONLY_NOT_SOURCE_ACCEPTANCE",
+  "next_safe_action": "Add narrow tests in the three owned files and preserve genuine RED before editing the four production files; source author is shared_memory, metadata independent reviewer.",
+  "own_tests_run": 0,
+  "production_changed": false,
+  "source_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
+  "source_product_edits": 0,
+  "state": "APPROVED_SCOPE_BEFORE_PRODUCT_EDIT_OR_OWN_RED",
+  "task": "R4 optional native saved-review worker observation"
+}

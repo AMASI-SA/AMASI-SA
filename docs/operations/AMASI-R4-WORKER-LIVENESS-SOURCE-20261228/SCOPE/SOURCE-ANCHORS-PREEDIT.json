@@ -1,0 +1,810 @@
+{
+  "all_source_edits_still_zero": true,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "created_utc": "2026-12-28T06:24:15.542800+00:00",
+  "files": {
+    "backend/background_worker_runner.py": {
+      "Git_blob": "24cbd585a6940d23ae41e88aa8a8c90bbc658fca",
+      "LF_sha256": "45947efd292207d0a270ebd131a4e85c609250004929c55f3575eb8b1ae18386",
+      "bytes": 5668,
+      "definitions": [
+        {
+          "AST_sha256": "dd7de74c67fc8cc5a6649802764f34efd10510bf710bc5c4b105c3fe69447855",
+          "first_line": 12,
+          "last_line": 34,
+          "name": "parent_closed"
+        },
+        {
+          "AST_sha256": "324c554583c5d9039768d07fa9c6a327b82eceda94cce7ea40536ee3cd94d207",
+          "first_line": 37,
+          "last_line": 48,
+          "name": "heartbeat"
+        },
+        {
+          "AST_sha256": "c86400bbd7b703a5e5cc5c473fa9b37812ac907c3adeed6629ff90ea85d1c3be",
+          "first_line": 51,
+          "last_line": 74,
+          "name": "record_worker_exit"
+        },
+        {
+          "AST_sha256": "732c4a1b0fdb3689e9285572bb76f168cb1272727ed3f838fd7e9a1c66aa3046",
+          "first_line": 77,
+          "last_line": 82,
+          "name": "add_team_review_task"
+        },
+        {
+          "AST_sha256": "caca3de6e01c597efb087a3ea127c43e7ec09f5f69b598e9cb72f988a5308cde",
+          "first_line": 85,
+          "last_line": 124,
+          "name": "run"
+        }
+      ],
+      "working_raw_sha256": "3f2d401b1f24d6e5f504bd6488a3a624034e94398531532d222b6922dd656234"
+    },
+    "backend/mezan_ai_team_runtime.py": {
+      "Git_blob": "4477e29ac47b87b18cdb41deb84f93fc4e2fc649",
+      "LF_sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+      "bytes": 29811,
+      "definitions": [
+        {
+          "AST_sha256": "1eab24f7b487a9a98a9fcff21b11f83a066e2d8573184a3d22034fda8f75461c",
+          "first_line": 38,
+          "last_line": 39,
+          "name": "now"
+        },
+        {
+          "AST_sha256": "a584e3e4197cdf02ec5fc8c1934f1b7e6d4f63185db2521332b076fcf423df60",
+          "first_line": 42,
+          "last_line": 43,
+          "name": "aware"
+        },
+        {
+          "AST_sha256": "64fd27a7ed426034b3e88ce5de0ae89810de9c60a870c9c96a8e58d34b5c3f01",
+          "first_line": 46,
+          "last_line": 47,
+          "name": "key"
+        },
+        {
+          "AST_sha256": "02dbc9ba2582413d1f51894a303da4aa713c79a83d0d699436553da579b28ea2",
+          "first_line": 50,
+          "last_line": 51,
+          "name": "canonical"
+        },
+        {
+          "AST_sha256": "53fa85b3a079d2409603b1ddbf8c5f5481ea1caee6c74b62acef202e8fdc70a3",
+          "first_line": 54,
+          "last_line": 55,
+          "name": "worker_enabled"
+        },
+        {
+          "AST_sha256": "de2b9ea97831a52b8a767a2738a392b8f9b27659d3a765ac91404b0227aa872c",
+          "first_line": 58,
+          "last_line": 70,
+          "name": "parameters"
+        },
+        {
+          "AST_sha256": "2d67befcf99b9e194e5970fbd96cbd710feaf39aa5773b7a80418fde637e1014",
+          "first_line": 73,
+          "last_line": 79,
+          "name": "review_period"
+        },
+        {
+          "AST_sha256": "a9832823234be7cfb2bc7edaa49ac955be4560e9ec06d81bd37aeedf855b4947",
+          "first_line": 82,
+          "last_line": 89,
+          "name": "safe_result"
+        },
+        {
+          "AST_sha256": "747b6d4621418aa61ef287311e7ca54b8c91466a609875822662554710b36b43",
+          "first_line": 92,
+          "last_line": 127,
+          "name": "transaction"
+        },
+        {
+          "AST_sha256": "43398af2938421a90dca1be5f06ef1a98da9a406e33dc5a445db17611a7412fd",
+          "first_line": 130,
+          "last_line": 137,
+          "name": "json_value"
+        },
+        {
+          "AST_sha256": "9b651808a85bc301223b806b15c5314defe5889821902ffc1a39f04e9cf71881",
+          "first_line": 140,
+          "last_line": 154,
+          "name": "public_task"
+        },
+        {
+          "AST_sha256": "f0f25728d2cd0cdab0040f804a289bfe007ec37c38c934925e4dab7788ff60db",
+          "first_line": 157,
+          "last_line": 161,
+          "name": "ensure_indexes"
+        },
+        {
+          "AST_sha256": "9f79c74b8dba71286e76ebbd33d6e634eb5f79fd6655538db406eb6dfb9cb47c",
+          "first_line": 164,
+          "last_line": 166,
+          "name": "owner_available"
+        },
+        {
+          "AST_sha256": "da6996a97eaa858da909901dd74502ac8cf29c031120c6e35e68e99efa07164a",
+          "first_line": 169,
+          "last_line": 171,
+          "name": "emergency_stopped"
+        },
+        {
+          "AST_sha256": "fd22a521500812a59dd2377eda79f523d836d53449f250c3eb7417ce3639a2ed",
+          "first_line": 174,
+          "last_line": 209,
+          "name": "enqueue"
+        },
+        {
+          "AST_sha256": "98c00cac431fb7112a69d3bff59a6a7710440549c74d0d8e0cda03562cb03a03",
+          "first_line": 212,
+          "last_line": 214,
+          "name": "task_get"
+        },
+        {
+          "AST_sha256": "4e64cdabcbd3468fa86cfdbf63cee1e781415548bbc0352a9d144cc41f3739ed",
+          "first_line": 217,
+          "last_line": 219,
+          "name": "live"
+        },
+        {
+          "AST_sha256": "3681b37a3d6c031e5b1b14e9e08ac35f882004f3690e56bec03850a917ff44a6",
+          "first_line": 222,
+          "last_line": 233,
+          "name": "claim_next"
+        },
+        {
+          "AST_sha256": "af1ef892455fa14d8767b210286215b6251227f609180af1b679e8015d9a1c26",
+          "first_line": 236,
+          "last_line": 239,
+          "name": "checkpoint"
+        },
+        {
+          "AST_sha256": "9be6d96a05c227195fdf99af74cce069d048c6dec31753c27af46925193bb19d",
+          "first_line": 242,
+          "last_line": 264,
+          "name": "complete"
+        },
+        {
+          "AST_sha256": "9c679adf2932ad5e6ab046ad1a9ce5140cd9154e0e7ef856414c10e615c8dccc",
+          "first_line": 267,
+          "last_line": 273,
+          "name": "fail_claim"
+        },
+        {
+          "AST_sha256": "4b972acb002cfb30c3e68c4c77e7b5545aa6602472672ffc6e89a4ab771a0d32",
+          "first_line": 276,
+          "last_line": 283,
+          "name": "retryable_native_read_timeout"
+        },
+        {
+          "AST_sha256": "eb78c610665ecd630d8fb1f73a486e52d947d1437a0efcc99dbfe874ff81604c",
+          "first_line": 286,
+          "last_line": 314,
+          "name": "process_claim"
+        },
+        {
+          "AST_sha256": "953f87fdd957defc7ebe684a2fbd3a50bf1b37818d33a755aef0dbbfb988c840",
+          "first_line": 317,
+          "last_line": 333,
+          "name": "validate_schedule"
+        },
+        {
+          "AST_sha256": "e428e519016c9e2a6cabad09e8bf654dcfdccb024bfd9160b55e64b6fbfd88ab",
+          "first_line": 336,
+          "last_line": 356,
+          "name": "latest_slot"
+        },
+        {
+          "AST_sha256": "f5d88b04112d1ca3e4ceefa0f8b35895134b2484efc4e0e2e952cf74fbbaa536",
+          "first_line": 359,
+          "last_line": 374,
+          "name": "save_schedule"
+        },
+        {
+          "AST_sha256": "ddd180ac5ce8d12480360dadab49d4eb0aaa33cb16c440edb52827ebe26ac686",
+          "first_line": 377,
+          "last_line": 404,
+          "name": "activate_schedule"
+        },
+        {
+          "AST_sha256": "c809d4861df29f8602898fdad103d7d15f0f52d86f5088fb4f3c6d8b57bace77",
+          "first_line": 407,
+          "last_line": 421,
+          "name": "enqueue_due"
+        },
+        {
+          "AST_sha256": "aa6c13eb4536c532d22f6d7f04ea134e84b14e51a3eeca5701412334548b13ee",
+          "first_line": 424,
+          "last_line": 437,
+          "name": "set_emergency_stop"
+        },
+        {
+          "AST_sha256": "4f9715a6256cea6f0ed03135474f117fe16dfba169538559abb5f4c8d45dfa5e",
+          "first_line": 440,
+          "last_line": 441,
+          "name": "_pick"
+        },
+        {
+          "AST_sha256": "2e4e84c0e1a0e7240fa0ac7df3e678523e6ab3077d22b5edd032587ceb6c21fc",
+          "first_line": 455,
+          "last_line": 493,
+          "name": "_saved_report"
+        },
+        {
+          "AST_sha256": "28f6a31dede0542a1bb2f273f2be2b756ec2f8071476a1697e78a6bbdb39e512",
+          "first_line": 496,
+          "last_line": 514,
+          "name": "default_handler"
+        },
+        {
+          "AST_sha256": "7b6750288a2f2720172ebd754165b7c7dd86b71c99b257f8aca71c724fe90fae",
+          "first_line": 517,
+          "last_line": 534,
+          "name": "run"
+        },
+        {
+          "AST_sha256": "20d4c6b698a79fa1e85f79162f82598e3d54551a866c95f258296831f2040cc6",
+          "first_line": 537,
+          "last_line": 541,
+          "name": "start_worker"
+        }
+      ],
+      "working_raw_sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad"
+    },
+    "backend/mezan_mcp/ads_decision_sources.py": {
+      "Git_blob": "1eb17a7ce7b5fea1d9b297ed56e817c0dc4e2d90",
+      "LF_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "bytes": 18973,
+      "definitions": [
+        {
+          "AST_sha256": "a96bce3377cca7195f889d6797c9e254566e646423419b4210986b7da1aaaa15",
+          "first_line": 32,
+          "last_line": 33,
+          "name": "fail"
+        },
+        {
+          "AST_sha256": "2cab2fcf4c549c123e3ef180d5c6f29ac80abf98535f1482d306775049abacf2",
+          "first_line": 36,
+          "last_line": 87,
+          "name": "DecisionDatabase"
+        },
+        {
+          "AST_sha256": "576a39015aec108f8daa79f1d3e38feb5eb298c8ca19ef7a87b14e4f93a5a62e",
+          "first_line": 90,
+          "last_line": 147,
+          "name": "DecisionCursor"
+        },
+        {
+          "AST_sha256": "2f1677a895956c34cf31da45977cc751a8d03a6276897bb290bb2ace0a867a7e",
+          "first_line": 150,
+          "last_line": 187,
+          "name": "DecisionCollection"
+        },
+        {
+          "AST_sha256": "8a3e963467e881c83a249ccf435595f7e77faa5a044c086da7d02ed5db0da780",
+          "first_line": 197,
+          "last_line": 222,
+          "name": "catalogue"
+        },
+        {
+          "AST_sha256": "d150bc4504265490de9ccf8e2cfc24f96e5911f81a64e062ced5397a39cf0fb4",
+          "first_line": 225,
+          "last_line": 338,
+          "name": "load_facts"
+        }
+      ],
+      "working_raw_sha256": "10fb4e7f8ad57d52810973f09954661782d8a201c9fa5336de45d2181ecd149b"
+    },
+    "backend/mezan_mcp/ai_executive.py": {
+      "Git_blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "LF_sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "bytes": 22828,
+      "definitions": [
+        {
+          "AST_sha256": "da13a6142c8c63e914936283aeeb5d35c088b1dd5c4e8b7c47d539f5f31f5965",
+          "first_line": 31,
+          "last_line": 32,
+          "name": "_projection"
+        },
+        {
+          "AST_sha256": "36debe0a33b1f8f96bbc56b0f2037a8af93fa21f94a12b5666117ff566947edc",
+          "first_line": 53,
+          "last_line": 60,
+          "name": "_instant"
+        },
+        {
+          "AST_sha256": "5e280649dcc1892a1d4861530f8c3fccea32285b67bdeeec526997386a59e425",
+          "first_line": 63,
+          "last_line": 73,
+          "name": "required_periods"
+        },
+        {
+          "AST_sha256": "2405710644d76651620c424be5b5da79f42100c9e0678683a4d61b49c6e94cdc",
+          "first_line": 76,
+          "last_line": 77,
+          "name": "_pick"
+        },
+        {
+          "AST_sha256": "761f554f4d27363ee71eb29bf156852014c0559c61a5adb31ba4463216982402",
+          "first_line": 80,
+          "last_line": 81,
+          "name": "_error"
+        },
+        {
+          "AST_sha256": "84549a3a3d9c1eec4960edcb316fc4cd393e715ff22cb506ce634e58151fc529",
+          "first_line": 84,
+          "last_line": 104,
+          "name": "_saved_field"
+        },
+        {
+          "AST_sha256": "d69b8c20151cffd95501b1313c056cf2a1e350ca79ea6c7ba05c193f0fd16f3e",
+          "first_line": 107,
+          "last_line": 111,
+          "name": "_page"
+        },
+        {
+          "AST_sha256": "f3fbcc32b3f6130393d9a17600eecc33a2094b2ebd3e98414fdda34482ca9753",
+          "first_line": 114,
+          "last_line": 150,
+          "name": "_financials"
+        },
+        {
+          "AST_sha256": "ed5cc189dd10daa026937f153fdde703a397d5fe217478fab21905662019312c",
+          "first_line": 153,
+          "last_line": 203,
+          "name": "_balances"
+        },
+        {
+          "AST_sha256": "b191b060b89c9b35124580a4c816c88d5e3187993a0d268d998e185ddd69a5ff",
+          "first_line": 206,
+          "last_line": 233,
+          "name": "_team"
+        },
+        {
+          "AST_sha256": "bcd99d618c5636762c4ced530ed2df96b8741a8b0aaae47429bdd6ab2da2ee5e",
+          "first_line": 236,
+          "last_line": 304,
+          "name": "build"
+        }
+      ],
+      "working_raw_sha256": "32a3fbd7c129360ef8943a145293f86818a7829334ba1df78abea15156e9b8cd"
+    },
+    "backend/tests/test_mezan_ai_team_runtime.py": {
+      "Git_blob": "ae5cceeedb6ae5b8592fb8e17cdf5104e879cf5f",
+      "LF_sha256": "349822174dddf541870158c46a8c575b1a4e0f1291883f984b280d27000adbb3",
+      "bytes": 44643,
+      "definitions": [
+        {
+          "AST_sha256": "584fd10fdd4d1411eae0fe2b7103db87b402f6c97307e76caefe17be177d6741",
+          "first_line": 15,
+          "last_line": 23,
+          "name": "db"
+        },
+        {
+          "AST_sha256": "29954849a13ec46e0845343cf60e1aa852baa66c8eae6afb1c0baef083822763",
+          "first_line": 27,
+          "last_line": 35,
+          "name": "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work"
+        },
+        {
+          "AST_sha256": "19ef0d634cdac610bfc30a8b11d7da392f58ae47942f9aaf5843e6e2a9feea58",
+          "first_line": 39,
+          "last_line": 54,
+          "name": "test_one_claim_and_expired_attempt_resumes_saved_checkpoint"
+        },
+        {
+          "AST_sha256": "2efc5e62065365569d84f73e0053676c5173d60a40ee1680ae12c9c788ae50bc",
+          "first_line": 58,
+          "last_line": 71,
+          "name": "test_retry_backoff_and_owner_revocation_prevent_work"
+        },
+        {
+          "AST_sha256": "b95fd720e09e6eb48c869a6dd1d46b42d63166511c23dcdc489312c3070ba7a9",
+          "first_line": 75,
+          "last_line": 88,
+          "name": "test_schedules_require_owner_activation_and_do_not_queue_duplicate_slots"
+        },
+        {
+          "AST_sha256": "cab16d478aff427d9ad7e76464b3e0c7020e8b591a5797d2d37b371a1cbe7dac",
+          "first_line": 92,
+          "last_line": 97,
+          "name": "test_owner_and_other_jobs_are_isolated"
+        },
+        {
+          "AST_sha256": "3780d4a89ed065092a770843e6e77f4183e74cf485188dc36be99549733c58ce",
+          "first_line": 101,
+          "last_line": 109,
+          "name": "test_paused_schedule_fences_inflight_observation_commit"
+        },
+        {
+          "AST_sha256": "cd567059e5ac41836c223f439f725ade49c947abbec532b5a2f26d30b6706265",
+          "first_line": 113,
+          "last_line": 122,
+          "name": "test_default_digest_has_no_provider_calls_and_public_result_is_json_safe"
+        },
+        {
+          "AST_sha256": "eee5c4bba1b535b0083de54402d9597f20656dceb70497c0225afb1a5823983e",
+          "first_line": 126,
+          "last_line": 134,
+          "name": "test_public_enqueue_task_id_remains_a_lookup_key_for_native_task"
+        },
+        {
+          "AST_sha256": "39dba5d643a343b5267ce6675878c7af584f49c029ce054fd682d56b4188e033",
+          "first_line": 138,
+          "last_line": 183,
+          "name": "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup"
+        },
+        {
+          "AST_sha256": "f7a64553542760811f39ca140f4cbebc695ac3cec073907665e0587e2166a161",
+          "first_line": 186,
+          "last_line": 205,
+          "name": "test_public_task_preserves_only_bound_native_task_id_and_keeps_payload_redacted"
+        },
+        {
+          "AST_sha256": "96cb2edf59415da4b0f5e6fd1ffc478ddf93f9489d82b438a2dbdad9ab3364bd",
+          "first_line": 209,
+          "last_line": 226,
+          "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers"
+        },
+        {
+          "AST_sha256": "d385107cc2ec4ad36a97bec5a7f643b18ad606fb132b89fb2e2feab078e9eced",
+          "first_line": 230,
+          "last_line": 233,
+          "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers"
+        },
+        {
+          "AST_sha256": "81ae56b48078078c449f8e1a593fc2944efb8e2b72751d07854e92ad9048b8fb",
+          "first_line": 236,
+          "last_line": 244,
+          "name": "test_public_task_keeps_the_existing_serialized_capacity_boundary"
+        },
+        {
+          "AST_sha256": "55a713434d6282bf09208f1838fea3df9ff0a4eea29b1395fa88a07602deb94e",
+          "first_line": 247,
+          "last_line": 265,
+          "name": "test_public_task_checks_capacity_after_restoring_a_compressed_native_id"
+        },
+        {
+          "AST_sha256": "26d18247b717fee6927062e1498ed67c6c24c360bd9d987ebcecbb73de0187b9",
+          "first_line": 269,
+          "last_line": 279,
+          "name": "test_emergency_stop_fences_enqueues_claims_and_running_commits"
+        },
+        {
+          "AST_sha256": "34b037a1733ac0a19ee5012f148be03e3ed40515a26d2ca01c66bf5f72c69dd5",
+          "first_line": 282,
+          "last_line": 285,
+          "name": "test_daily_schedule_runs_at_riyadh_clock"
+        },
+        {
+          "AST_sha256": "b4732006529b05685de2ecdc29ccac3a9cdda92b75503d0f1698142358f92c92",
+          "first_line": 288,
+          "last_line": 300,
+          "name": "test_report_periods_use_riyadh_days_and_preserve_legacy_idempotency_shape"
+        },
+        {
+          "AST_sha256": "1f4e7d28744da00294d25a2fd1eed1f1515213fa42762f0039b4df2cdfac9085",
+          "first_line": 304,
+          "last_line": 338,
+          "name": "test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns"
+        },
+        {
+          "AST_sha256": "ca175ee8d27361b8c8eda448da0926cc1ddfa51519d1f1550d92c4e9a651cbaf",
+          "first_line": 342,
+          "last_line": 356,
+          "name": "test_canonical_saved_review_reads_real_native_sources_without_writes"
+        },
+        {
+          "AST_sha256": "9a90654e46ecd44a9ee82eabeb2c7705e1df67243651725a435f1011c9839b2f",
+          "first_line": 362,
+          "last_line": 452,
+          "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority"
+        },
+        {
+          "AST_sha256": "6168a756b78d288707aca63c10a777e9007b6616019ac2cb82ca542c3650596a",
+          "first_line": 456,
+          "last_line": 493,
+          "name": "test_stop_interleaved_at_activation_cas_cannot_leave_an_active_schedule"
+        },
+        {
+          "AST_sha256": "ed69c90ca90065edb67e93a242b5f8bb36fc9605dc6106edb8ecc73a45a76b48",
+          "first_line": 497,
+          "last_line": 515,
+          "name": "test_aborted_first_namespace_commit_retries_same_task_identity"
+        },
+        {
+          "AST_sha256": "23cfac36d30fc182d6c37734b6fe545eb08676a92fcf427a2b9e7c282a61c4c8",
+          "first_line": 519,
+          "last_line": 539,
+          "name": "test_lost_commit_ack_retries_same_transaction_without_replaying_callback"
+        },
+        {
+          "AST_sha256": "4233ae58ca53106722cad7cc33006f782664198d33d639eb31d81a96054a7fb0",
+          "first_line": 542,
+          "last_line": 551,
+          "name": "_expired_native_read"
+        },
+        {
+          "AST_sha256": "f6780f8afd6061de17ec0fc82a8116c94af5db680b9fd234fb27f87186cf841f",
+          "first_line": 554,
+          "last_line": 556,
+          "name": "_saved_retry_evidence"
+        },
+        {
+          "AST_sha256": "330fd4d974d802c2259a025a786d2bac6260dab191325432f6de1be15e280f7e",
+          "first_line": 564,
+          "last_line": 613,
+          "name": "test_native_read_timeout_retries_after_client_restart_without_duplicate_result"
+        },
+        {
+          "AST_sha256": "cbf92d208a3473076cdd95d08d9c65fb214a91da84f4420d50090d8f4ff1651d",
+          "first_line": 630,
+          "last_line": 648,
+          "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors"
+        },
+        {
+          "AST_sha256": "528929af312a6fe9014aa23be3476f3b152a7b527ab4f26e068147268c11ed80",
+          "first_line": 652,
+          "last_line": 662,
+          "name": "test_native_read_capacity_error_remains_terminal"
+        },
+        {
+          "AST_sha256": "50724ab2c67700f40dad9d82f5203b58954ab0059542daa8a257e4d600a2b71c",
+          "first_line": 666,
+          "last_line": 679,
+          "name": "test_native_read_timeout_respects_last_attempt_bound"
+        },
+        {
+          "AST_sha256": "27e7035da5f406c8ce09607332f49802b726291d55ce564f4f03c71099779303",
+          "first_line": 683,
+          "last_line": 697,
+          "name": "test_native_read_timeout_cannot_mutate_a_lost_lease"
+        },
+        {
+          "AST_sha256": "4381cbc23abbf8bd63deba4468c8886236c46dd3ad29f74f55b3894c4b82a0c0",
+          "first_line": 702,
+          "last_line": 718,
+          "name": "test_native_read_timeout_does_not_resume_after_owner_revocation"
+        },
+        {
+          "AST_sha256": "660c8b49c83aca475db6a44419b71d751a5aeb0167017184b38c7466d409e776",
+          "first_line": 722,
+          "last_line": 741,
+          "name": "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure"
+        }
+      ],
+      "working_raw_sha256": "fec688c5d958af66004c66fcce591cd84f2928931afeb27508ecdfb75ea2214b"
+    },
+    "backend/tests/test_mezan_ai_team_worker_hook.py": {
+      "Git_blob": "39558d9631f076566fdbcd52123029cc611873b7",
+      "LF_sha256": "7e14afeadacc6253edd0a20bc5b42b53a61a0709175ba0e53c8c7a19f7f94ed7",
+      "bytes": 3127,
+      "definitions": [
+        {
+          "AST_sha256": "4af04c52081257a50ef63278d1d5d4b1cbea5ba54ce5d3c29ac3ecf4bb8d5d58",
+          "first_line": 14,
+          "last_line": 21,
+          "name": "test_disabled_worker_hook_does_not_access_database_or_change_native_task_list"
+        },
+        {
+          "AST_sha256": "e6d64224148e8685718fd6f63ea4d67656c3f8260ce77a811c85120645814dd9",
+          "first_line": 25,
+          "last_line": 33,
+          "name": "test_failed_opt_in_initialization_preserves_native_tasks"
+        },
+        {
+          "AST_sha256": "33eaac80394ce0003e6da5299d2725d4efbc9d5fcf532a061017d446c2838680",
+          "first_line": 37,
+          "last_line": 76,
+          "name": "test_real_runner_supervises_review_failure_and_drains_all_tasks"
+        }
+      ],
+      "working_raw_sha256": "9a5e34dc161fbf86e7efe2e192f7461ed0120fb7282816bdcab2f731594a7be9"
+    },
+    "backend/tests/test_mezan_mcp_ai_executive.py": {
+      "Git_blob": "cb6ffa7ad445442d4e5961171449cfce898996bb",
+      "LF_sha256": "79943d66ceb61e930b9115dcd1302670dde9b57d3c55e1e0610fba898bceb87d",
+      "bytes": 34650,
+      "definitions": [
+        {
+          "AST_sha256": "bff1629966e3feeddbbb3f4e1106963206a1e3cfb24cc4b23b8844bcd08edcfe",
+          "first_line": 34,
+          "last_line": 42,
+          "name": "db"
+        },
+        {
+          "AST_sha256": "bceb0c827cbfc81392ad5ac13dc789511fdd97236a8a14c89cf5d39c2b7244d0",
+          "first_line": 45,
+          "last_line": 52,
+          "name": "fact"
+        },
+        {
+          "AST_sha256": "ffc1e5f5565088c1a3b1f66b8ddd4cf9390c2ce518c23745106acdda2a8bbb9a",
+          "first_line": 55,
+          "last_line": 61,
+          "name": "build"
+        },
+        {
+          "AST_sha256": "173f3728592693ea00703f31c84cfa9542f6e164070e33fda4c7bb1003e2aaa6",
+          "first_line": 64,
+          "last_line": 73,
+          "name": "ready_balances"
+        },
+        {
+          "AST_sha256": "25c6501a3653ba16ea2a1fce68f8a97f43397f30531a779fd86f7a704771ead2",
+          "first_line": 76,
+          "last_line": 83,
+          "name": "test_riyadh_windows_cover_year_boundary_without_calendar_guessing"
+        },
+        {
+          "AST_sha256": "e0d7f8f19fd1da412ef175b0637a11d2f5566016521504b10e4c9133d21bc948",
+          "first_line": 87,
+          "last_line": 103,
+          "name": "test_true_today_yesterday_month_slices_reuse_facts_and_preserve_narrow_margin"
+        },
+        {
+          "AST_sha256": "9c0f4791f47fe70a38fbc9c4190bc52fbed0d3aaa8c1accb0a3e0c95d936fed9",
+          "first_line": 107,
+          "last_line": 114,
+          "name": "test_undated_or_source_incomplete_facts_never_become_zero_sales_or_profit"
+        },
+        {
+          "AST_sha256": "9595ba346efe1823adfb00da61d79210a182e6c43c7f72d5cb1d6e9b14b4098a",
+          "first_line": 118,
+          "last_line": 127,
+          "name": "test_operational_obligations_require_actual_native_projection_and_all_proofs"
+        },
+        {
+          "AST_sha256": "8cb16c12a94cb225ee5e77c665653dfc3697c0e6c484c068f52f6414d8aeacbf",
+          "first_line": 131,
+          "last_line": 145,
+          "name": "test_native_balance_decimals_survive_mongo_and_json_without_float_rounding"
+        },
+        {
+          "AST_sha256": "875d1393b74a92ba5e636311f5326668275e7e22184e0632fcb2e56480856231",
+          "first_line": 150,
+          "last_line": 159,
+          "name": "test_uncertified_cache_yields_unknown_obligations_without_reinterpretation"
+        },
+        {
+          "AST_sha256": "67b5cf67ea115affa75571962e834520db4ff9954f48a5a9fee08a920daadf0f",
+          "first_line": 163,
+          "last_line": 183,
+          "name": "test_actual_team_pages_owner_requests_and_native_actions_stay_distinct"
+        },
+        {
+          "AST_sha256": "e6ccca6a614b5abd67debead3b482d40e736e83fd782848c61f2745fec156ef6",
+          "first_line": 187,
+          "last_line": 205,
+          "name": "test_saved_metadata_cannot_leak_pii_or_grant_authority_and_reads_create_nothing"
+        },
+        {
+          "AST_sha256": "4849b1f10828911b8ce37f1fb911537b37f6ce35df14d2c0a7bb71e8acb73ba9",
+          "first_line": 209,
+          "last_line": 221,
+          "name": "test_owner_boundary_capacity_and_pagination_remain_explicit"
+        },
+        {
+          "AST_sha256": "6782138452383ef1e57ecbd405349bde09f6cddf6c0614d50187d9ebcd66abcd",
+          "first_line": 225,
+          "last_line": 228,
+          "name": "test_large_result_is_rejected_instead_of_silently_clipping_financial_output"
+        },
+        {
+          "AST_sha256": "bc686d5c078a96b7f30fc443ac09f1542d3f999d30b77f77754805f4d15cf5bf",
+          "first_line": 232,
+          "last_line": 245,
+          "name": "test_malformed_native_metadata_is_unknown_and_not_a_private_payload"
+        },
+        {
+          "AST_sha256": "4b2e2648598f70f76c346d4845b31269f95db5623edca5c39ed4e9fe2ba4d2c2",
+          "first_line": 249,
+          "last_line": 253,
+          "name": "test_canonical_financial_numbers_are_not_depth_clipped"
+        },
+        {
+          "AST_sha256": "2ad64952520cd06bed2283c819f519c0985eefca3414110fbdde12ad98d45dca",
+          "first_line": 261,
+          "last_line": 266,
+          "name": "_view_record"
+        },
+        {
+          "AST_sha256": "fb8f19e166467c3e38f4564b361d01e942cc78d3b6fcf9bc18afd7ccf45c42ad",
+          "first_line": 269,
+          "last_line": 273,
+          "name": "_view_call"
+        },
+        {
+          "AST_sha256": "5d400b88b7d3485b0e289f30e56f619f81bddb0eb74ffda22754278fa8923320",
+          "first_line": 276,
+          "last_line": 285,
+          "name": "_view_fingerprint"
+        },
+        {
+          "AST_sha256": "de01c388c71570cda723d44279d8b1b8a0a4ea9545e912ba3abe0aa1a0395a00",
+          "first_line": 289,
+          "last_line": 294,
+          "name": "view_clock"
+        },
+        {
+          "AST_sha256": "437a2ec1c7bb7c1b2ef09c87220d13b057fe446e23317fbc6ab2b9e8a2d38c56",
+          "first_line": 297,
+          "last_line": 350,
+          "name": "_view_dense_seed"
+        },
+        {
+          "AST_sha256": "45e2634ac50e0f75017c7d917318c375c580211c7f80e301423f217159dee800",
+          "first_line": 353,
+          "last_line": 361,
+          "name": "test_optional_financial_view_descriptor_is_executive_only"
+        },
+        {
+          "AST_sha256": "843d2a9c177d00e0083e7c60d00b88f9c90a769a22ded296713f43852e54aeb7",
+          "first_line": 365,
+          "last_line": 392,
+          "name": "test_optional_financial_view_public_native_null_sections_and_links"
+        },
+        {
+          "AST_sha256": "881c135a9de3b4c42493f7cde282559b82532d64e98f9ecd263796217dd7c5e3",
+          "first_line": 397,
+          "last_line": 431,
+          "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved"
+        },
+        {
+          "AST_sha256": "980f77804a047b0c895df86c1dfc0f522e834936457bfdfad63146cd765b0683",
+          "first_line": 436,
+          "last_line": 440,
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly"
+        },
+        {
+          "AST_sha256": "4012229812733a63db6fadaff1eecb74d159d7bd3bbfcda230217532ee042f08",
+          "first_line": 446,
+          "last_line": 448,
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool"
+        },
+        {
+          "AST_sha256": "c2f9dd10a5a1b20e9bf7d490bd9341856771c84c849408a247f6e19e5473749b",
+          "first_line": 452,
+          "last_line": 474,
+          "name": "test_optional_financial_view_has_no_detail_or_campaign_probe_reads"
+        },
+        {
+          "AST_sha256": "6653080d3c72eb59856bba3d7f0a7bb54e0428c5b8baa88327b2945bafaf41b4",
+          "first_line": 479,
+          "last_line": 486,
+          "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged"
+        },
+        {
+          "AST_sha256": "c11ef0deb20d410f6d829d6e37260dbc4510bdbc9bf5da0190074c566b4a1ca8",
+          "first_line": 491,
+          "last_line": 502,
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply"
+        },
+        {
+          "AST_sha256": "2fcda62ba03638468178b1e3eb7f3eb5ebee29cc416e26cd1b6cea51626c0d83",
+          "first_line": 507,
+          "last_line": 525,
+          "name": "test_optional_financial_view_final_fences_discard_result"
+        },
+        {
+          "AST_sha256": "0b2fca66614f656424c1445f4f4119988465e72c692eca7afdd39abeb1279eea",
+          "first_line": 529,
+          "last_line": 554,
+          "name": "test_optional_financial_view_comparison_outside_month_and_exact_detail_dates"
+        }
+      ],
+      "working_raw_sha256": "86bdb17b7edef7fe06a58e8f140066c4245b41667eb63411d82437fecbb4a91b"
+    }
+  },
+  "initial_clean": true,
+  "physical_worktree_attached_to_chat": true,
+  "root_contract": {
+    "commit": "48a4fb6c3c360ccc7a87b585aa4a93864551d075",
+    "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-WORKER-LIVENESS-SOURCE-CONTRACT.json",
+    "sha256": "b978048df2313d56fbd875c202f54b2d39111997aa0eadcf6f50db4066f9eb82"
+  },
+  "sparse_checkout_initialization_qualification": "--no-checkout left an empty index; verified only .git/no tracked index/no untracked content, then initialized original HEAD with read-tree -mu HEAD honoring sparse patterns. No reset/delete/user content.",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r4-worker-liveness-source-20261228\\AMASI-SA"
+}

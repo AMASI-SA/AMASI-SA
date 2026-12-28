@@ -1,0 +1,87 @@
+{
+  "RED_plan": [
+    "Preserve peer diagnostic original pulse1P+1F as missing-feature evidence only; an unbound fake task is not a positive authorization fixture.",
+    "Own positive producer case uses the actual native run context on a controlled Task, native configured owner authorization/release fixture and disposable Mongo; capture missing proof on unmodified product before patch. No shared background process or production worker activation.",
+    "Positive public full/narrow owner executive cases with genuine UUID Mongo and native HTTP harness must fail absent current consumer support, then pass without gapNone crash or financial-value drift.",
+    "Reject oldTask/new-config owner or release mismatch, taskdone/cancel/duplicates, disabled hook, malformed context and owner/release revocation; clear prior proof while generic heartbeat stays identical.",
+    "Native Mongo pipeline/literal/expiry tests cover dollar-prefixed data and delayed write; no refreshed sample from $$NOW. Freshness checked afterawait; lost or expired sample staysunknown.",
+    "Collection-specific nested query/projection clamp and aggregate denial prevent generic fields and foreign owner/release leakage. More than10candidates, invalid/future/stale/missing or replica false observations staynull. No global negative inference.",
+    "Original source row/byte/deadline/tenant guards, task retry/claim/completion/stop-clear semantics and all original test bodies remain intact. No cap/permission/financial math assertions softened."
+  ],
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "bounded_cost": {
+    "cadence": "Existing10s sleep/45s generic TTL unchanged; optional work must be bounded and cannot fail generic heartbeat or Qoyod/stock.",
+    "consumer": "One bounded find in existing caller-owned snapshot, at most11rows, exact positive projection; original20000rows/16MiB/15s unchanged.",
+    "producer": "Original configured identity parsing and boot release identity lookup (no new I/O for release), at most two bounded original authorize reads within a short optional absolute deadline per pulse; no background proof loop."
+  },
+  "branch": "codex/amasi-r4-worker-liveness-source-20261228",
+  "implementation_slices": [
+    "Capture immutable private native principal/owner/release context inside the existing run when its actual owner is captured, without changing startup/shutdown/flag/claim/schedule/stop logic.",
+    "Add optional producer proof to the existing heartbeat update. Match one unique native task, authorize its captured principal through the original bounded owner path and revalidate config/context/release/task/flag after awaits. Failure or disablement clears previous proof in the same original update. Treat all variable Mongo pipeline values as literal data; preserve generic jobs/Qoyod timestamps/10s sleep/45s TTL.",
+    "Register proof-only nine-field projection and an exact collection-specific nested owner+sourceSHA+RG query fence in DecisionDatabase. Deny aggregate for this collection so generic jobs/pipeline cannot be projected through the generic aggregate allowlist. No raw DB/client/session/reader owner alias.",
+    "Read at most LIMIT+1(11) projected proofs through the same DecisionDatabase session and shared budgets. Recheck remaining_ms/current wall time afterawait. Missing/corrupt/future/stale/partial proofs yield null. Preserve capacity/deadline/tenant failures. Positive full+narrow clears only the liveness gap and updates the liveness section while preserving financial data/unknowns/authority; filter nullable gap before sortedset."
+  ],
+  "invariants": [
+    "A4/B095/intent/Root docs untouched",
+    "No new worker/collection/session/client/flag/permission or task scheduling behavior",
+    "No provider/model/financial actions or publication/lease",
+    "Current unknown output is truthful; this is observability enhancement, not proof an actual production worker failed",
+    "No current or future always-on/finished-task/hard-cap/activation claim"
+  ],
+  "next_safe_action": "Add narrow tests in the three owned files and preserve genuine RED before editing the four production files; source author is shared_memory, metadata independent reviewer.",
+  "observable_outcome": "Executive worker_is_running can be true only for an observed fresh native named Task bound to the actual captured owner and verified release. Otherwise null with a typed source gap; never a replica-wide false.",
+  "own_implementation_or_tests_executed": false,
+  "peer_diagnostic_RED": {
+    "commit": "3e01338c2fa17fc85ac214ee2a85a2eb2a7cf86f",
+    "limits": "Mock pulse only, no native authorization or positive worker acceptance; own native RED still pending.",
+    "raw_sha256": "0fe6ae5ca909c23fcf99cec0c632a5b71c7e981759f999125973ab27a0eb4df7",
+    "report_sha256": "08b8beec52aedd84905b4b1a13c9ee8e1d5d079af913d64893301d999545f47a"
+  },
+  "proof_schema": {
+    "container": "background_worker_status.ai_team_saved_review",
+    "expires_at": "min(sampled_at+45s,stored_at+45s)",
+    "fields": [
+      "schema_version",
+      "user_id",
+      "source_git_sha",
+      "release_id",
+      "job_name",
+      "running",
+      "sampled_at",
+      "stored_at",
+      "expires_at"
+    ],
+    "job_name": "mezan-ai-team-saved-evidence",
+    "no_top_level_owner_alias": true,
+    "running": "exact bool true",
+    "sampled_at": "aware UTC native sample after awaits and actual Task/context/flag rechecks",
+    "schema_version": 1,
+    "stored_at": "MongoDB $$NOW"
+  },
+  "root_contract": {
+    "commit": "48a4fb6c3c360ccc7a87b585aa4a93864551d075",
+    "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-WORKER-LIVENESS-SOURCE-CONTRACT.json",
+    "sha256": "b978048df2313d56fbd875c202f54b2d39111997aa0eadcf6f50db4066f9eb82"
+  },
+  "runtime_paths": [
+    "backend/background_worker_runner.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ai_executive.py",
+    "backend/mezan_mcp/ads_decision_sources.py"
+  ],
+  "schema_version": 1,
+  "state": "APPROVED_SCOPE_BEFORE_PRODUCT_EDIT_OR_OWN_RED",
+  "task": "R4 optional native saved-review worker observation",
+  "test_paths": [
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py"
+  ],
+  "verification_plan": {
+    "environment": "Existing Python/venv and immutable repository dependencies, original noconftest/native test invocation where registered; tmp/logs/pytest cache/bytecode outputs onD. No install or provider/network outside loopback fixture.",
+    "first": "Focused original and new RED captures in owned test modules with unchanged product; retain every first result.",
+    "native_Mongo": "Existing owned27509 only after PID/port/dbpath/replica proof; UUID fixtures and disposable data onD only, no27426 or production URI/.env.",
+    "next": "GREEN focused slice then all three owned modules plus original background process/exit and bounded decision/gateway neighbors appropriate to actual diff."
+  },
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r4-worker-liveness-source-20261228\\AMASI-SA"
+}
