@@ -1,0 +1,181 @@
+{
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+  "HTTP_qualification": "Original inline HTTP assertions/step14 SUCCESS and package/runtime proof only; raw response bodies/headers or exact request counts not retained and not invented.",
+  "PR": 2616,
+  "actual_checkouts": [
+    {
+      "actual_checkout": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "anchors": {
+        "Git_verify": 3494,
+        "HTTP_inline": 12445,
+        "loader": 3493,
+        "package": 8467
+      },
+      "host_node": "20.20.2",
+      "job": 161608039898,
+      "raw_log_sha256": "9c6709f39a6bf7cc1b33d830e3b47a35798a8355c280ab89de9ca79424ed4e96"
+    },
+    {
+      "actual_checkout": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "anchors": {
+        "Git_verify": 3494,
+        "HTTP_inline": 12447,
+        "loader": 3493,
+        "package": 8469
+      },
+      "host_node": "24.19.0",
+      "job": 161608039937,
+      "raw_log_sha256": "cd70145bdd31e23f6f7b7783aee1923f6d15dd3a29abc264dc6761a59ea4f868"
+    }
+  ],
+  "all_original_host_timeout_45_unchanged": true,
+  "attempt": 1,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "collector_archive": {
+    "all_CRC_size_hash_names_match": true,
+    "all_hashrows": 47,
+    "bytes": 17874007,
+    "members": 48,
+    "sha256": "f4596df8bef9e27fb81574e2d6680d45566ce0a6da73aacac5d1819b42e5a88a"
+  },
+  "collector_manifest_sha256": "3ac24e1190c2be0f2e89294a78a8683a0a61490e296a5a3c6427e92085f67609",
+  "collector_report_sha256": "7b7ae39f6ac9fa6469fb349f89d09930d98820ef91ebcea767db57f7fefbe6be",
+  "counts_derived_current_originals": {
+    "backend_package_records_each": 1760,
+    "build_meta_file_rows_each": 392,
+    "directories_each": 6,
+    "frontend_build_regular_each": 393,
+    "frontend_package_records_each": 1899,
+    "generated_regular_excluding_tracked_intent": 395,
+    "public_rows_each": 390,
+    "regular_each": 396,
+    "tar_members_each": 402
+  },
+  "created_utc": "2026-12-28T09:01:44.912418+00:00",
+  "current_source_contract": {
+    "function_anchors": {
+      "_canonical_file_tree_sha256": {
+        "first_line": 138,
+        "last_line": 143,
+        "sha256": "fa4d8fdea99a55d6d37e5974989d12ec2d701dcff95e328f3406d5517b93534e",
+        "source": "scripts/emergent_deployment_adapter.py"
+      },
+      "_file_records": {
+        "first_line": 1410,
+        "last_line": 1476,
+        "sha256": "34c59475b576f0170d55bbacabf599efb3632e78f2f90710f13c3b9790cb82ea",
+        "source": "scripts/emergent_deployment_adapter.py"
+      },
+      "canonical_identity_core": {
+        "first_line": 1108,
+        "last_line": 1118,
+        "sha256": "7417c9105c7d3071caefa0795a09156ed30b249af6d7b227993a858a78b432ae",
+        "source": "backend/release_protocol_v5.py"
+      },
+      "canonical_source_records_sha256": {
+        "first_line": 344,
+        "last_line": 352,
+        "sha256": "e994cb89f90fb95fe5743d95ff1bf5ad45ea093083e6e8cd1271679022fb4d2e",
+        "source": "backend/release_protocol_v5.py"
+      },
+      "deterministic_release_id": {
+        "first_line": 1121,
+        "last_line": 1125,
+        "sha256": "c8987917834fdc33747d688e13c5863fd66899c72de62e30e68a50fab1b64cb8",
+        "source": "backend/release_protocol_v5.py"
+      },
+      "verify_package_boundaries": {
+        "first_line": 1538,
+        "last_line": 1723,
+        "sha256": "b9a27070abf21bde871d700d4f227f3739f85ec802fcb29ed00ab19f7262cd30",
+        "source": "scripts/emergent_deployment_adapter.py"
+      }
+    },
+    "original_Host_timeout_minutes": 45,
+    "three_original_blobs_bound_to_current_Git": {
+      ".github/workflows/mezan-production-release.yml": {
+        "bytes": 33985,
+        "git_blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205",
+        "mode": "100644",
+        "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+      },
+      "backend/release_protocol_v5.py": {
+        "bytes": 61486,
+        "git_blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2",
+        "mode": "100644",
+        "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+      },
+      "scripts/emergent_deployment_adapter.py": {
+        "bytes": 75902,
+        "git_blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e",
+        "mode": "100644",
+        "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+      }
+    }
+  },
+  "four_API_digest_size_head_run_repo_bound_artifactZIPs": [
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 4096636,
+      "id": 18034403476,
+      "members": 2,
+      "sha256": "c5c8a23841d75a0267de7de1681fc5d9ac017127adb184a11a2746c8234ac12d"
+    },
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 65418,
+      "id": 18034692846,
+      "members": 4,
+      "sha256": "bc651582174a8b37442874def6ca1df7983bc14aa69d0aa65ecabb7737518fec"
+    },
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 4096658,
+      "id": 18034559265,
+      "members": 2,
+      "sha256": "68f4410e06182c19074306979822a9c3ea6f124fd3120260cac70edf3fb53b17"
+    },
+    {
+      "API_repo_B_run_attempt_custody_CRC_all_mapped_hashes": true,
+      "bytes": 65420,
+      "id": 18035546677,
+      "members": 4,
+      "sha256": "0b653704cb741e1835e1e8c4aedbadaebb2b2940f6556f91e6356b503f6c2c68"
+    }
+  ],
+  "generated_records": "Both complete396regular maps identical by path/mode/size/bytes;395generated +tracked intent, not396frontend files. All dirs0755/regular0644. Full map included.",
+  "global_BCI_acceptance": false,
+  "host_environment": "Original CI Linux x86_64/Python3.11.18, actual HostNode20.20.2 and24.19.0. Governed pinned toolchain separately recorded. No shared Code/native Cloud/build invoked by reviewer.",
+  "material_findings": [],
+  "native_Cloud_publication_activation_acceptance": false,
+  "no_Actions_GET_test_build_loader_source_Rootdocs_or_live_operations": true,
+  "no_old_B095_or_SourceCI_execution_acceptance_transferred": true,
+  "original_run": 52258727697,
+  "own_archive": {
+    "all_CRC_hashes_verified": true,
+    "bytes": 586157,
+    "file": "HOST-REVIEW-01.zip",
+    "hashrows": 13,
+    "members": 14,
+    "sha256": "d91c73c6d67fb197d526439aa16db376d858371b4b75adc7ea940981d2eae881"
+  },
+  "own_manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+  "own_proof_sha256": "37cef39749ceea230dbf3e4b479983215d69d8d6d7e403c97cdf88853e8fd465",
+  "packages": "Current A7893/RGe417 identity, frontend build-meta/source/proof/two-clean passes/checksum/full package digests independently rederived and original verify-packages/loader/Git commands executed exit-success.",
+  "retention_limits": [
+    "Original CI Linux x86_64 actual clean-clone/Gitless package simulation; not shared Code/native Cloud/deployed acceptance.",
+    "Package directories not dumped; full package digests reconstructed from current source manifest metadata and actual generated tar bytes, with original verify-packages execution/proof.",
+    "Source Git path/mode/blob records and critical6 raw bytes reverified; other source raw blobs not all materialized here.",
+    "HTTP evidence is original inline assertion step success/package proof/runtime log; raw HTTP responses and exact request count are not retained.",
+    "No SourceCI or B095 result transferred to current Host acceptance; no tests/builds/loaders/Actions GET repeated.",
+    "Global BCI/native/publication/activation remain separate."
+  ],
+  "reviewer_role": "Prior source integration/R4 author; independent official current Host data/custody review, not new independent semantic source approval.",
+  "runtime_RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_A_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "source_Git": "Current B commit raw SHA/soleparentA, current A local Git full7693records and reconstructed B tree plus all3637 scoped records/critical6/source contract3 blobs bound. Other source raw blobs not all materialized here.",
+  "upstream_remote_transfer_at_review": "pending/not assumed; verdict rests on sealed original local bytes",
+  "verdict": "QUALIFIED_PASS_CURRENT_E9D8_HOST20_24_ONLY"
+}

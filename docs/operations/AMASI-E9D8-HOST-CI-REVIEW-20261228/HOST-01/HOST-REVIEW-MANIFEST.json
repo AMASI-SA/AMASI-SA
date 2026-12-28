@@ -1,0 +1,74 @@
+{
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "row_count": 13,
+  "rows": [
+    {
+      "bytes": 1735,
+      "path": "REVIEW-CONTRACT.json",
+      "sha256": "c00f315ba70d56e0b2d8c559679652b2e84916092d7957794f8b60116bede7c6"
+    },
+    {
+      "bytes": 1372,
+      "path": "INPUT-PINS-OBSERVED.json",
+      "sha256": "9efa27e73153819f96ce9e58a07c58a13a582074a69b8af62d1aa752b49346a9"
+    },
+    {
+      "bytes": 14355,
+      "path": "HOST-PROOF-01.json",
+      "sha256": "37cef39749ceea230dbf3e4b479983215d69d8d6d7e403c97cdf88853e8fd465"
+    },
+    {
+      "bytes": 83479,
+      "path": "CURRENT-396-REGULAR-RECORDS.json",
+      "sha256": "839fc5050cbd88ce76daaa06ee8e5d2b00a3ddcda0a179e937aa9d22bb0e3cf0"
+    },
+    {
+      "bytes": 657,
+      "path": "HOST-REVIEWER-QUALIFICATIONS.json",
+      "sha256": "92c36ac178cf27e09e255b7bee8f5433544fcae9a772c9e0e78778e78cd3eb4e"
+    },
+    {
+      "bytes": 18505,
+      "path": "audit_current_host.py",
+      "sha256": "f7ff95bb4e19c8818c3b02fb526c8f1555e7ea893813513c8d5b3aa03c547c87"
+    },
+    {
+      "bytes": 7010,
+      "path": "seal_host_review.py",
+      "sha256": "a1366920993b0b3110bdff5f34890189b0bed26e5880aef72149d2171bfe19a8"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/A-commit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 281,
+      "path": "git-data/A-commit.stdout",
+      "sha256": "a0d3a59c10ba202ca3460b674f6ca0a0b6aaa3ea22825f9c7ec26e4326305d36"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/A-full-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 828328,
+      "path": "git-data/A-full-tree.stdout",
+      "sha256": "2da5a99076bf40953d57a843f9140b37f3f06344c53a86953127f11f98bfa834"
+    },
+    {
+      "bytes": 0,
+      "path": "git-data/J-full-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 828328,
+      "path": "git-data/J-full-tree.stdout",
+      "sha256": "7d11a77e12c3f91b5729dd8f483f515eb15514d751dbd0af50bb38a05f51adce"
+    }
+  ],
+  "scope": "Own data-only review evidence; original17.8MB Host archive referenced by exact hash, not duplicated.",
+  "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "stage": "HOST20_24_ONLY"
+}
