@@ -1,0 +1,49 @@
+{
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "rows": [
+    {
+      "requirement": "Exact A4/D465 source and untouched prior intent lineage",
+      "evidence": [
+        "SOURCE-PREFLIGHT.json",
+        "CANDIDATE-SEMANTIC-REVIEW.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "requirement": "Original ZIP/API/digest/sole JSON bytes",
+      "evidence": [
+        "CANDIDATE-SEMANTIC-REVIEW.json",
+        "UPSTREAM-CLOSURE-REVIEW.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "requirement": "Original native canonical loader execution binds current A4/base and same uploaded path",
+      "evidence": [
+        "ORIGINAL-LOADER-PROVENANCE-REVIEW.json"
+      ],
+      "result": "PASS_ORIGINAL_LINUX_PRODUCER"
+    },
+    {
+      "requirement": "All3637 source records plus6critical bytes/Git identities and J-to-A summaries",
+      "evidence": [
+        "GIT-RECORD-BYTE-PROOF.json"
+      ],
+      "result": "PASS_INDEPENDENT_BYTE_REHASH"
+    },
+    {
+      "requirement": "Original embedded frontend/proof/clientenv/RG semantic validation",
+      "evidence": [
+        "CANDIDATE-SEMANTIC-REVIEW.json"
+      ],
+      "result": "PASS_ORIGINAL_PURE_HELPERS"
+    },
+    {
+      "requirement": "Local whole loader, generated artifact bytes, B/Host/native/Cloud/release acceptance",
+      "evidence": [
+        "REPORT.json"
+      ],
+      "result": "NOT_CLAIMED"
+    }
+  ]
+}

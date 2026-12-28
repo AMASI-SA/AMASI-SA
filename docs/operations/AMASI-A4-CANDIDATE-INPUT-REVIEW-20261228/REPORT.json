@@ -1,0 +1,150 @@
+{
+  "task": "INDEPENDENT_A4_CANDIDATE_INPUT_REVIEW",
+  "verdict": "QUALIFIED_INPUT_PASS",
+  "material_findings": [],
+  "acceptance_scope": "INPUT_ONLY",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2613",
+  "candidate": {
+    "artifact_ID": 18023721205,
+    "producer_run": 52229148672,
+    "attempt": 1,
+    "job": 161512711644,
+    "JSON_bytes": 1792038,
+    "JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "ZIP_bytes": 511344,
+    "ZIP_sha256": "f77cfab4857eb243e2c9f3ff65416c125dd2a4d46a04e70c45a2f328dad33406",
+    "sole_original_member_bytes_equal": true,
+    "CRC": true,
+    "branch": "hotfix/prod-snap-meta-final",
+    "RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3"
+  },
+  "lineage": {
+    "sole_parent_D465": true,
+    "previous_intent_source_ancestor_of_D465": true,
+    "previous_source_to_D465_intent_only": true,
+    "D465_to_A4_intent_full_history_empty": true,
+    "tracked_old_intent_byte_equal": true,
+    "fresh_source_ref": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "fresh_production_ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "origin_expected": true
+  },
+  "source_integrity": {
+    "all_current_records_rehashed": 3637,
+    "backend": 1759,
+    "control": 372,
+    "frontend": 1506,
+    "all_path_mode_blob_bytes_SHA256_equal_Git": true,
+    "all_base_records_independently_derived": true,
+    "backend_control_manifests_rebuilt_with_original_builder": true,
+    "frontend_source_exact_Git_tree_and_records": true,
+    "critical_backend_hashes_rehashed": 6,
+    "backend_modified": 3,
+    "control_modified": 0,
+    "tombstones": 0,
+    "selective_source_blobs_hydrated_on_D": 17
+  },
+  "original_contract_checks": {
+    "pure_helpers_unmodified": true,
+    "helpers": [
+      "validate_source_manifest",
+      "_source_proof",
+      "_validate_frontend_evidence",
+      "_reviewed_client_environment",
+      "_assert_client_environment_binding",
+      "source_manifest_summary",
+      "canonical_identity_core",
+      "deterministic_release_id",
+      "build_source_manifest"
+    ],
+    "runtime_identity_core_and_RG_equal": true,
+    "frontend_build_and_reproducibility_original_pure_validation": true,
+    "client_environment_exact_approved_public_origin": true,
+    "tracked_frontend_env_neutral_comments_and_Git_bytes_preserved": true,
+    "source_protocol_files_exact_D465": 12
+  },
+  "canonical_loader": {
+    "original_Linux_full_loader_success_supported": true,
+    "workflow_job": "frontend-build",
+    "actual_literal_checkout": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "definition_lines": [
+      1250,
+      1299
+    ],
+    "source_sha256": "ff249a8cedaaedb58d0489f3987de60e0c30a0e5cac5866d6b1432004dbf09b3",
+    "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+    "original_call_log_line": 8745,
+    "original_steps": [
+      {
+        "number": 11,
+        "name": "Freeze a candidate reviewed intent from the source commit",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:08:51Z",
+        "completed_at": "2026-12-28T05:08:54Z"
+      },
+      {
+        "number": 12,
+        "name": "Retain the candidate reviewed intent",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:08:54Z",
+        "completed_at": "2026-12-28T05:08:55Z"
+      }
+    ],
+    "unmasked_direct_call_under_set_euo": true,
+    "same_freeze_load_upload_path": true,
+    "original_freeze_stdout_redirected_and_unretained": true,
+    "JSON_hash_not_directly_printed_by_step": true,
+    "custody_basis": "Original same-path Freeze/canonical-loader then adjacent upload; upload ID/digest agrees with API and ZIP, sole member equals raw JSON.",
+    "reviewer_local_whole_loader_run": false
+  },
+  "upstream_frozen_closure": {
+    "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "upstream_evidence_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
+    "zip_sha256": "3b25d9818bbc6591756ad4f3f1b4827c1446bcbadc8ecb9bdb881f746554ad72",
+    "zip_bytes": 1977581,
+    "members": 109,
+    "manifest_rows": 108,
+    "all_hashes_CRC": true,
+    "manifest_sha256": "c0cab5cd4a8fc94f587576f1e41598d93f0c92fc33cee09dee33a3c613235362",
+    "original_API_log_ZIP_JSON_current_paths_equal_archive": true,
+    "no_upstream_file_changed": true
+  },
+  "independent_actions": {
+    "new_Actions_API_GETs": 0,
+    "candidate_downloads": 0,
+    "source_or_intent_changes": false,
+    "root_or_author_worktree_access": false,
+    "Node_install": false,
+    "build_or_CI_rerun": false,
+    "lease_Code_flags_or_publish": false
+  },
+  "limitations": [
+    "Whole load_candidate_release_intent was not executed locally on Windows. Existing NTFS/POSIX mode boundary was not altered; no shim, permissions substitution, global monkeypatch or CI environment emulation was used. The whole-loader success claim belongs to the exact original Linux producer invocation.",
+    "All governed source bytes were independently rehashed from Git. Actual generated frontend artifact and proof-file bytes were not separately downloaded/rebuilt here; their embedded records/proof were checked by unchanged pure validators and bound by the original producer.",
+    "Overall SourceCI, B creation/intent-only Git acceptance, Host20/24, native rehearsal, Cloud Build behavior and production deployment were not accepted by this input review.",
+    "This validates a candidate input, not user publication approval or functional acceptance of all source behavior. Root owns B; r11 owns original complete CI."
+  ],
+  "first_check_classification": "Retained reviewer-only text expectation and log-label matcher failures; source/candidate bytes were unchanged. See classified records in raw proof.",
+  "commands": [
+    {
+      "script": "PREFLIGHT-02.py",
+      "exit": 0,
+      "tool_chunk": "cb2d38"
+    },
+    {
+      "script": "REVIEW-01.py",
+      "exit": 0,
+      "tool_chunk": "332a12"
+    },
+    {
+      "script": "PROVENANCE-03.py",
+      "exit": 0,
+      "tool_chunk": "61f160"
+    }
+  ],
+  "next_safe_action": "Root may use exact original candidate as an explicitly labeled B WIP input; complete source CI, B-specific checks, native original rehearsal and separate release authorization remain required."
+}

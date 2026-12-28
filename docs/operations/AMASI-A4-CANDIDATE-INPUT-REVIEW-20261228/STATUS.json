@@ -1,0 +1,14 @@
+{
+  "task": "INDEPENDENT_A4_CANDIDATE_INPUT_REVIEW",
+  "status": "INPUT_REVIEW_COMPLETE_QUALIFIED_PASS",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "candidate_JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "source_or_intent_changed": false,
+  "overall_source_CI": "owned by r11; not accepted here",
+  "B_or_publication": "root only; not accepted here",
+  "production_changed": false,
+  "next_safe_action": "Root may use exact original candidate as an explicitly labeled B WIP input; complete source CI, B-specific checks, native original rehearsal and separate release authorization remain required."
+}

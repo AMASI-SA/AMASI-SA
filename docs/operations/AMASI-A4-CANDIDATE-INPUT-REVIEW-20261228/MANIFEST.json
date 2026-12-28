@@ -1,0 +1,31 @@
+{
+  "scope": "QUALIFIED_A4_CANDIDATE_INPUT_REVIEW_ONLY",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 6497,
+      "sha256": "0d512c57b5d26290700dc430965ccbbc9afe41cf0ad642d6be41f80ec45e24ed"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 1404,
+      "sha256": "23c4a65cba68943ae4b4d8347f3fe95e99953ea08222bcc72fea971b5ac13ee5"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 843,
+      "sha256": "0f58b49d5241dcd52aa37083af03149363ca0b4d14cd264b88150b8ef4882b9a"
+    },
+    {
+      "path": "RAW-PROOF-01.zip",
+      "bytes": 609878,
+      "sha256": "2450dc3be8efb2429028534418e592d263f05ed5e7fa16b876b5745349ccda73"
+    },
+    {
+      "path": "RAW-BINDING.json",
+      "bytes": 257,
+      "sha256": "5cef60695154b8137df8b85eadf004b6d0e638d59f83e06d7b5b7e5dc7143ce0"
+    }
+  ]
+}
