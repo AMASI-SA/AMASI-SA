@@ -1,0 +1,44 @@
+{
+  "CI_at_checkpoint": {
+    "attempts": 1,
+    "pending": [
+      "Operational Stock Eligibility",
+      "Operational Balance Web"
+    ],
+    "reruns_or_mutations": false,
+    "terminal_success": 10,
+    "total_original_workflows": 12
+  },
+  "author_evidence": "a794 packet independently CRC/hash verified57rows/58members; same17IDs RED11F6P to17P, exact testbytes; source LF binds frozen03e; author actual executions pre-commit onD465 with dirty pinned bytes, not literal03e checkout",
+  "author_limits": [
+    "55P3nativeSKIP full;30P16nativeSKIP adjacent; adjacent did not import lazy marketing reducer",
+    "Native skips stay unexecuted in local contexts; do not add17 subset to55",
+    "Author first Path(None) checker error retained, not product/test failure"
+  ],
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "behaviour_verified": [
+    "Assigned known revenue/costs/products and known native-margin subtotal remain available",
+    "Unattributed/inferred/ambiguous orders keep all row finalprofit/margin/ratios unknown and row.complete/scaling false, even when unassigned order itself has complete known costs",
+    "Empty uncertain entity financial totals null; truly empty/known pending/fully attributed filter controls retain baseline semantics",
+    "Saved provider spend/purchases/provider ROAS remain independent known evidence",
+    "Positive inventory/budget/product readiness control can scale a complete row; same readiness rejects attribution-incomplete result via unchanged top guard"
+  ],
+  "engineering_quality": "Qualified PASS within two-path R2 delta; full native/public acceptance comes from original CI separately",
+  "local_actual_HEAD": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+  "local_result": "63P/3nativeSKIP (55 original marketing passes plus8 reviewer probes); R2 original17 subset of55",
+  "material_findings": [],
+  "next": "Capture first original terminal CI and targeted raw logs/JUnit, retain first failure; sourceDraft only.",
+  "own_limits": [
+    "WindowsPython3.13.15 existing environment, synthetic memory DB; no nativeMongo/public transport proof locally",
+    "All220 imported project module LF blobs checked against exact Git source records; source/worktree HEAD/tree/bytes unchanged before/after",
+    "8 reviewer cases are outside source PR and CI;63 local passes are not LinuxCI result",
+    "Reviewer previously authored unchanged Snap window code outside this R2 delta; current campaign row patch is by shared_memory",
+    "No source/test/workflow/prod/Code/provider/MCP/liveDB/lease/flag/merge/publication modification or calls"
+  ],
+  "phase": "INDEPENDENT_SOURCE_AND_LOCAL_REVIEW_PASS_ORIGINAL_CI_NOT_YET_TERMINAL",
+  "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+  "source_composition": "7693 complete Git path/mode/type/blob records;7691 outside two modified paths exactBASE; sole parentD465; intent unchanged",
+  "source_invariants": "Only campaign_profitability changes. All other module AST, original matching/account/scope/dedup loop, awaits/query AST and top.complete expression unchanged; owner/read/scale callers whole Git blobs unchanged.",
+  "source_pr": 2609,
+  "specification": "PASS requested conservative row contract in source and independent isolated tests; whole originalCI pending"
+}

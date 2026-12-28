@@ -1,0 +1,36 @@
+{
+  "old_test_and_helper_definitions_AST_equal": 41,
+  "only_changed_function": "campaign_profitability",
+  "original_awaits_and_read_query_AST_equal": true,
+  "original_order_matching_account_scope_dedup_loop_AST_equal": true,
+  "other_module_nodes_all_AST_equal": true,
+  "review_scope": "Conservative attribution-coverage row contract only; existing Snap reader originally authored by this reviewer is outside current delta.",
+  "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+  "top_complete_AST_equal": true,
+  "unchanged_callers": [
+    {
+      "Git_blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+      "LF_sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "source_and_base_identical": true
+    },
+    {
+      "Git_blob": "307a54785c46fab717bbceccaaae32ace3fcdd88",
+      "LF_sha256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "source_and_base_identical": true
+    },
+    {
+      "Git_blob": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+      "LF_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "path": "backend/mezan_mcp/finance_read.py",
+      "source_and_base_identical": true
+    },
+    {
+      "Git_blob": "2274c031a67732c27ebb351992201bec6bb5e795",
+      "LF_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+      "path": "backend/mezan_mcp/gateway.py",
+      "source_and_base_identical": true
+    }
+  ]
+}
