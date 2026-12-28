@@ -1,16 +1,65 @@
 {
   "task": "AMASI-RECONCILED-A3-SOURCE-20261228",
-  "state": "SOURCE-FROZEN-PUSHED-DRAFT; fresh CI pending",
+  "state": "SOURCE_A3_AND_ORIGINAL_TERMINAL_SOURCECI_FROZEN; INDEPENDENT_REVIEW_PENDING; B3_TERMINAL_CI_NEXT",
   "source_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
   "candidate_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
   "source_branch": "codex/amasi-reconciled-a3-source-20261228",
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-reconciled-a3-20261228\\AMASI-SA",
   "verified": "fresh production exact8b; 20source paths; sole overlap union; 19exactoldsource;7673outside exactnewbase;intent unchanged",
   "local_tests": "679P/0FES on exact staged source tree:96scope+232core+351providers. Local Windows dependency versions differ from pinned LinuxCI; qualifications explicit.",
-  "ci": "SourceCI original raw partial acquired19successful runs/35successful jobs/16artifacts; errors0,2external current-source payloads reused. Latest progress20S+1RUNNING+CreatorSKIP. Final terminal metadata/acquisition/audit pending. B3 full terminal collection will follow SourceCI; metadata exclusively acquires EARLY Host20/24 original payloads.",
+  "ci": {
+    "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "terminal": true,
+    "workflows": "21SUCCESS+Creator conditionalSKIP,22total,attempt1",
+    "jobs": "37SUCCESS+7conditionalSKIP,44total",
+    "checks": "38SUCCESS+7conditionalSKIP,45total,required4SUCCESS",
+    "raw": "37joblogs/21attemptZIPs/18artifactZIPs/20XML22395P0FES observations",
+    "actual_checkout": "18literalSource+19PRmerge fcb4a446273ba590660d611eb26ccd8c05f02f75/treeSource",
+    "qualification": "Google30/Tik115 native enclosing167/927 batches; no percaseXML; Google60/Meta104 offline skip observations retained. SourceHost skipped; no B/native/deployed acceptance.",
+    "remote_files": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/",
+    "freeze": {
+      "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+      "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+      "REPORT_sha256": "635807b173bbe712ceac971ec201b599f8cc594f131d6c09ed21e0ebcc28ec88",
+      "RISK_sha256": "92f1d56b32ea05eef090c5b653ec5f87b65b9a36614e24fcd90e3e8bd676c90b",
+      "MANIFEST_sha256": "712be1f77d1a0312c94e8f1bacffe7caa712eb24ce78e6e9bec54deb93615867",
+      "RAW": {
+        "file": "SOURCE-CI-01.zip",
+        "bytes": 23270503,
+        "sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+        "members": 1691,
+        "manifest_rows": 1690,
+        "CRC_all_valid": true,
+        "all_rows_verified": true
+      },
+      "counts": {
+        "workflows": 22,
+        "workflow_success": 21,
+        "workflow_conditional_skip": 1,
+        "original_attempts": [
+          1
+        ],
+        "jobs": 44,
+        "job_success": 37,
+        "job_conditional_skips": 7,
+        "checks": 45,
+        "check_success": 38,
+        "check_conditional_skips": 7,
+        "successful_job_raw_logs": 37,
+        "successful_attempt_raw_ZIPs": 21,
+        "artifact_ZIPs": 18,
+        "XML_packets": 20,
+        "XML_case_observations_passed": 22395,
+        "XML_case_failures_errors_skipped": 0,
+        "actual_checkout_literal_source": 18,
+        "actual_checkout_PR_merge_tree_equivalent": 19
+      },
+      "state": "FROZEN_LOCAL; remote checkpoint next; independent review pending"
+    }
+  },
   "history": "A091/B5887 frozen historical INPUT ONLY; never reused as current acceptance",
   "production_changed_by_this_agent": "no",
-  "next": "Bind independent review to frozen source commit, collect original new-source CI APIs/logs/artifacts/XML/actual checkouts; candidate INPUT ONLY. No B/intent/merge/lease/publish.",
+  "next": "Independent sourceCI review; collect original terminal B3 allworkflows using metadata frozen current Host2logs+4artifacts without duplicateGET; no CI rerun or Code/business action.",
   "limits": "No Code/app/live/lease/merge/B/intent/publish/provider/model/business actions.",
   "source_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
@@ -32,5 +81,12 @@
       "publication_approval": "No exact new approval supplied"
     },
     "actual_calls": 0
+  },
+  "sourceCI_remote_transport": {
+    "branch": "codex/amasi-a3-sourceci-archive-20261228",
+    "format": "Exact original sealed ZIP in45Gitblobparts plus INDEX; wholearchive reconstructed byte-exact and verified",
+    "raw_sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+    "failed_whole_push_commit_local_only": "f3439ea50d96a5fa0eae5ec6e3ac4c43a2ef367b",
+    "no_source_or_CI_changes": true
   }
 }

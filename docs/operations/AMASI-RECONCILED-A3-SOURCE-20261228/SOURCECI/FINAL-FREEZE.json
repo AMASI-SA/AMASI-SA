@@ -1,0 +1,39 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "REPORT_sha256": "635807b173bbe712ceac971ec201b599f8cc594f131d6c09ed21e0ebcc28ec88",
+  "RISK_sha256": "92f1d56b32ea05eef090c5b653ec5f87b65b9a36614e24fcd90e3e8bd676c90b",
+  "MANIFEST_sha256": "712be1f77d1a0312c94e8f1bacffe7caa712eb24ce78e6e9bec54deb93615867",
+  "RAW": {
+    "file": "SOURCE-CI-01.zip",
+    "bytes": 23270503,
+    "sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+    "members": 1691,
+    "manifest_rows": 1690,
+    "CRC_all_valid": true,
+    "all_rows_verified": true
+  },
+  "counts": {
+    "workflows": 22,
+    "workflow_success": 21,
+    "workflow_conditional_skip": 1,
+    "original_attempts": [
+      1
+    ],
+    "jobs": 44,
+    "job_success": 37,
+    "job_conditional_skips": 7,
+    "checks": 45,
+    "check_success": 38,
+    "check_conditional_skips": 7,
+    "successful_job_raw_logs": 37,
+    "successful_attempt_raw_ZIPs": 21,
+    "artifact_ZIPs": 18,
+    "XML_packets": 20,
+    "XML_case_observations_passed": 22395,
+    "XML_case_failures_errors_skipped": 0,
+    "actual_checkout_literal_source": 18,
+    "actual_checkout_PR_merge_tree_equivalent": 19
+  },
+  "state": "FROZEN_LOCAL; remote checkpoint next; independent review pending"
+}

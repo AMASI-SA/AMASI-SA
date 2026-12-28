@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "target_file": "SOURCE-CI-01.zip",
+  "target_bytes": 23270503,
+  "target_sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+  "format": "Concatenate RAW-PARTS/part-000.bin... in ascending index as raw binary; verify exact target SHA256/bytes, ZIP CRC and all1690 original manifest rows. No archive member or frozen report changed.",
+  "parts": [
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-000.bin",
+      "offset": 0,
+      "bytes": 524288,
+      "sha256": "9b527d9574c75fc2d4999dade8ba74c0f2b33880b9e93c023381a512b3cd909e",
+      "git_blob": "a7db7964a877957f3a5d7c54969a86e0b6b33203"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-001.bin",
+      "offset": 524288,
+      "bytes": 524288,
+      "sha256": "7af6f2eea717d01880786ff70662d6794a8544fa2ec71a6ba64cb07f5a463670",
+      "git_blob": "5da3f542f20dd8644dd61f1ee5d590fa6d21700c"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-002.bin",
+      "offset": 1048576,
+      "bytes": 524288,
+      "sha256": "a1d2a6a52049f33e9a77f25a65723814eb1b97d3aed8b8601f4cc1719e149baa",
+      "git_blob": "8ae3b036cd72ffd392ecb0bec2791274b83cbd4a"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-003.bin",
+      "offset": 1572864,
+      "bytes": 524288,
+      "sha256": "4d1c81d5401a06d2502792a6a60848ff397f65f2eb3545acb89493a541d1bbc3",
+      "git_blob": "cd5ba2ea5f30825c1a462bff7f9804a9b3aa6b0c"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-004.bin",
+      "offset": 2097152,
+      "bytes": 524288,
+      "sha256": "c8be4e0b969e7631eb243795c5300b00005e1d18e115a3f0d2626da7d1081871",
+      "git_blob": "62d37e2ae053cd8acaf33704827b34e70510b4d5"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-005.bin",
+      "offset": 2621440,
+      "bytes": 524288,
+      "sha256": "7010551083362aece2957e6c202bad75d86afe5ac03a15d2c9feff8cedee926d",
+      "git_blob": "426f8a61ec1a6f7c8e034c0860422aed14f31a66"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-006.bin",
+      "offset": 3145728,
+      "bytes": 524288,
+      "sha256": "969e652344b168a2d2e0d3c928b6e3f7f254ef827b807ac19c0615b1433bb241",
+      "git_blob": "6c4ba8d25ff44cdb4f1614f0c91b32921a12d980"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-007.bin",
+      "offset": 3670016,
+      "bytes": 524288,
+      "sha256": "1d566f1588db6c85d2dc8ae78ddbe2bac46f048065988984c568e2fab10af467",
+      "git_blob": "77f948f80d9086813efcacc90e6cf5fa314eb1a0"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-008.bin",
+      "offset": 4194304,
+      "bytes": 524288,
+      "sha256": "1c1e88efb6c896dc227d85fb5102aef3e1440e063f065c952000d908acc5e889",
+      "git_blob": "310cd79f34f4175d3f4233d6146c60973670041e"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-009.bin",
+      "offset": 4718592,
+      "bytes": 524288,
+      "sha256": "729eb756ddfd895c7541b7e4ee46f2b42e6b7d5413b1236aa2693976b806b5a7",
+      "git_blob": "071a188fd0bee24c2028073881691407fd5b5ac7"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-010.bin",
+      "offset": 5242880,
+      "bytes": 524288,
+      "sha256": "10940dcd13f3e6ab8bf7e69cc519d2e8a295174a57e833d05b8ffb79c3cbb385",
+      "git_blob": "e04b850714acf6d22c4b576eb78b3064ede8457c"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-011.bin",
+      "offset": 5767168,
+      "bytes": 524288,
+      "sha256": "523810f50c47ec0ed00dc7b3d2a8bb289231e500aed7301614351df13af6dc1d",
+      "git_blob": "c0758ddad5e54a542fc6bb34875ab2ce556a38dd"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-012.bin",
+      "offset": 6291456,
+      "bytes": 524288,
+      "sha256": "1bd4c220f3434a10a2df3b39352147c45488259eb2b7977195f704b1e7d34ad0",
+      "git_blob": "b4fb0d47e713c2115765338212e475ae4d5ad73e"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-013.bin",
+      "offset": 6815744,
+      "bytes": 524288,
+      "sha256": "0772e10b70a1e111a479178d376f129b6a015f948bd616d950c8822c4aa58716",
+      "git_blob": "8a640460898243d99b88181c2849e90b8b348e1f"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-014.bin",
+      "offset": 7340032,
+      "bytes": 524288,
+      "sha256": "6907ddc2c532491a642880fbeac87a1e5a7f440458ae4b5f71fe8ce4088c3bcc",
+      "git_blob": "45d1b9670af4d9ad6a0c2698dcc6d96af1d1f33a"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-015.bin",
+      "offset": 7864320,
+      "bytes": 524288,
+      "sha256": "7aa50c09f3420c7beada81c8a98ba8d1fe1edece3fbb92958ab87f9ace510c35",
+      "git_blob": "776f9908d070bf11ee1117973c8c0317b8bf4ff7"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-016.bin",
+      "offset": 8388608,
+      "bytes": 524288,
+      "sha256": "a722a32729a1039f36e1913dc9ce1e5bd18c9e205cfd37244ef5abd4b08321f5",
+      "git_blob": "9f5469c02c26fa7486c4bf52bfb0c33a18eba9a6"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-017.bin",
+      "offset": 8912896,
+      "bytes": 524288,
+      "sha256": "c480a2e070d180e6ece8c59fb69533ee618c2d319b4c51d94d4206d5e8cfcd94",
+      "git_blob": "7b7fe2b1cf9569e728ddd9abbade802455edc54a"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-018.bin",
+      "offset": 9437184,
+      "bytes": 524288,
+      "sha256": "d41038dffcaf186df4b40f387216bb960581eacaeb1c7d4e66c34fc0dac7187b",
+      "git_blob": "dd9ca44caf3e7ffb3f08bb212fc5af44d7f706bb"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-019.bin",
+      "offset": 9961472,
+      "bytes": 524288,
+      "sha256": "9119ea8ed053703b16ebeac6c1dbc58f58f55ec27a9d49501385a44485f35e12",
+      "git_blob": "ef72231ce1a4c94285802f3cf27494e119c33ef4"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-020.bin",
+      "offset": 10485760,
+      "bytes": 524288,
+      "sha256": "52b422462f56743e9e990594d5c98bf5c13779a1f2c033b9bce20cc157e8a66b",
+      "git_blob": "0d9c2ce9ae1e9ce5202df7257c2ac7f83c7c9c0f"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-021.bin",
+      "offset": 11010048,
+      "bytes": 524288,
+      "sha256": "1b563bf941bfe7f0cb936d085fe0e02a68ca1b7a3babc91bb4632255c845941c",
+      "git_blob": "b044b54b943c59bc1e074ca1c1cabf4ffbc32a4a"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-022.bin",
+      "offset": 11534336,
+      "bytes": 524288,
+      "sha256": "e906da08090045d65936cfd548410850cecdbef0e0a6c08c0a50ea90ee0f51f6",
+      "git_blob": "ae5141875969387ebef1740a6b71a3fd08e67b97"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-023.bin",
+      "offset": 12058624,
+      "bytes": 524288,
+      "sha256": "e8cc59c5d1eef509a87204e8fed84d80b07fca5cc66e069b9ecbe10289afaab1",
+      "git_blob": "ed81d03dc4af1b9e5bbc9d8743834d66528833c5"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-024.bin",
+      "offset": 12582912,
+      "bytes": 524288,
+      "sha256": "a0042a40cfd4fac87570bbdbd92503efc7bed07cbbb440d6ba1439c49a89a85a",
+      "git_blob": "870f1988aa2a72320d402809a7601b278ab509ba"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-025.bin",
+      "offset": 13107200,
+      "bytes": 524288,
+      "sha256": "cfd9ffae6ee98fda967e9d3bd7c21354f3746db56f66e0af44fe050e2a475c35",
+      "git_blob": "47e8cd9305223d8001aac382b48e4f6a0e6b3020"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-026.bin",
+      "offset": 13631488,
+      "bytes": 524288,
+      "sha256": "99079b49889b9e0842c83118a67f1b866e3c8a27db6fe8f72244d63bf5f1712d",
+      "git_blob": "f8e08358ae44440f1bd7971f4e5266623a36c01c"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-027.bin",
+      "offset": 14155776,
+      "bytes": 524288,
+      "sha256": "eb4f0f8268273cdaa0e575cec1ec8c8d75b4e675a440e234e17ccada8cb53c4c",
+      "git_blob": "d694e89f61c29b3e16f452d5f5efa51c0d4e531a"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-028.bin",
+      "offset": 14680064,
+      "bytes": 524288,
+      "sha256": "31b5af33f980311c2e34db6fc8559494b2be18d002ac79483c53fedb418426a6",
+      "git_blob": "9c5f64651c3caad539e899f4070ca69180097e45"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-029.bin",
+      "offset": 15204352,
+      "bytes": 524288,
+      "sha256": "d2561e6080b55c6adb66b07780d15898edf8ba3f7859e428bd82350764bf478d",
+      "git_blob": "394eaf173a88252d65e0f04b073aae71839c806b"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-030.bin",
+      "offset": 15728640,
+      "bytes": 524288,
+      "sha256": "5666eef5278e4b1f973f9a1eb03eb5b71877a542622b201b74c275ce74fe7e7c",
+      "git_blob": "0b4926f8dd63bf68bbf115b99643c9e52e045755"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-031.bin",
+      "offset": 16252928,
+      "bytes": 524288,
+      "sha256": "3156f0fd6e29bef3db02ae24a4b78706b642d2fb6b0c8225966e6299a2faad8a",
+      "git_blob": "4c9596d4b0e356c896e9e3d88e1ea28e5f4b9f58"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-032.bin",
+      "offset": 16777216,
+      "bytes": 524288,
+      "sha256": "330eb1036fe128eacc116b756d2a89b3d2dc80abaf7a381290b6d5ee38ac1e4c",
+      "git_blob": "0989ba97c1d667c6eaebd7ccbe279b68c08f51f3"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-033.bin",
+      "offset": 17301504,
+      "bytes": 524288,
+      "sha256": "32ef7cb968052343229a57f2d6b3ef2ef12ff793b888c6c8d988e21b1e952ac6",
+      "git_blob": "08dc343936637be1a0248ad9f540900bae2ebd41"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-034.bin",
+      "offset": 17825792,
+      "bytes": 524288,
+      "sha256": "1974205f1636334300a7ea19d44b092ef46a8a9e44a6bd795f562b05075307d1",
+      "git_blob": "e7bde7b1ab908617d196d1e437aed4947532c3e0"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-035.bin",
+      "offset": 18350080,
+      "bytes": 524288,
+      "sha256": "0c22166a5ec1b375251007b3369e4b08ed21e97d9cdb863091c63f2e5bb36a08",
+      "git_blob": "2ac3e2f65487b0fd6b6e73b98eb3f5d5f6787738"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-036.bin",
+      "offset": 18874368,
+      "bytes": 524288,
+      "sha256": "517aa574251395a4d7e8ed3cda0cc501b1bfd2b7b23429165ec0fdc8a53aff31",
+      "git_blob": "4cbf5fdf5bd1fc46a74f56483e9aabad9f7e560c"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-037.bin",
+      "offset": 19398656,
+      "bytes": 524288,
+      "sha256": "f4e7f8041a7dcbeb494e4651b8af1841c6135dddffc5f40a6d38385cfbad5ff8",
+      "git_blob": "b1f1493ccaf13f37f8389a74eaad9d5ce204ecaf"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-038.bin",
+      "offset": 19922944,
+      "bytes": 524288,
+      "sha256": "c28bd948b9f2173e574127d2f92f1538c0adac1d9c1516729f4ccded7012c9c4",
+      "git_blob": "d500348161f65e510d2a97ea2d988efcc11b86bd"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-039.bin",
+      "offset": 20447232,
+      "bytes": 524288,
+      "sha256": "e06f1068dc59aa05809a4f0d3b9acf2b7cd0f2e5c12dae4623f6922a6ad842f3",
+      "git_blob": "fd3a922feccd5c2fbe1277841cd435ded3f02875"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-040.bin",
+      "offset": 20971520,
+      "bytes": 524288,
+      "sha256": "473ba63e6ba0cac03d5af49b1322162eee88bd89fb6380fc809001060c71a9b5",
+      "git_blob": "b260bba183435bcf25cbe48be0f49633a92f0b3c"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-041.bin",
+      "offset": 21495808,
+      "bytes": 524288,
+      "sha256": "0ef3606ef4e90391fd9248f8335d2f07a0afb1d9fa9e6ce93ad380b47a5184e9",
+      "git_blob": "8a927ecc1dc6af19e8753ebb5d54cb5098711dfc"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-042.bin",
+      "offset": 22020096,
+      "bytes": 524288,
+      "sha256": "d5fe8f8ba05ead8e58257cfc7c9bec6b767809cf9651a3976fadc2c4930e4276",
+      "git_blob": "7f7976013ca9f7744a9da18cbe948466aeb3764d"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-043.bin",
+      "offset": 22544384,
+      "bytes": 524288,
+      "sha256": "5bfbc7c2c01cc957fbb0d8d66f9443f73013ab976f5fe2e61b6c9e10fcccdd71",
+      "git_blob": "d68241817da317b3580f1324964509cc94a65d3d"
+    },
+    {
+      "path": "docs/operations/AMASI-RECONCILED-A3-SOURCE-20261228/SOURCECI/RAW-PARTS/part-044.bin",
+      "offset": 23068672,
+      "bytes": 201831,
+      "sha256": "b70c1542759baded2ea007650a146b0f0adc5c77881ad6d0d5aab976caa98abf",
+      "git_blob": "63aa4b8503b6f692b3e308eecfbe1acc90b8b778"
+    }
+  ],
+  "transport_qualification": "Whole Git RPC stalled twice; first own client and verified timeout children were stopped with raw exits preserved. This GitHub API content-addressed chunk transport changes storage only; no source/test/CI/guard change or waiver."
+}

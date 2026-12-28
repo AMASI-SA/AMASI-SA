@@ -1,0 +1,37 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "specification": "PASS exact original terminal sourceCI metadata/raw/checkouts/cohorts custody",
+  "quality": "Qualified; SourceCI is not B3/Host/native/deployed acceptance. No open sourceCI execution failure.",
+  "matrix": [
+    {
+      "risk": "Wrong checkout/source or replayed history",
+      "evidence": "18literalA3 +19PRmerge tree34ec, all original attempt1; directparent8b/20scope source proof and independent e830; no oldA091/B5887 CI data accepted.",
+      "state": "PASS_SOURCE_BINDING"
+    },
+    {
+      "risk": "Missing original executions or transformed artifact bytes",
+      "evidence": "All37successful job logs/21attemptZIPs/18artifactZIPs/20XML captured, original provider digests/sizes/memberCRC/SHA checked; current-source canonical2payload reuse explicit.",
+      "state": "PASS_CUSTODY_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "risk": "Quiet/conditional/offline cases overstated",
+      "evidence": "Google30+Tik115 supported by original full native167/927 batches without percaseXML; Google60 and Meta104 offline skip observations retained;7job skips+Creator skip explicit.20XML0skip is not a global0skip claim.",
+      "state": "QUALIFIED"
+    },
+    {
+      "risk": "Performance/dependency/platform or live business-data extrapolation",
+      "evidence": "Actual sourceCI Linux contexts vary dependencies; local679used existing Windows deps/tree binding. No uniformdeps/live latency/SLA/historicalCOGS/current-stock guarantee inferred. Existing cold/coverage/data qualifications retained.",
+      "state": "UNVERIFIED_OUTSIDE_SOURCECI"
+    },
+    {
+      "risk": "Conflating artifact/rehearsal/publication/ChatGPT exposure",
+      "evidence": "SourceHost skipped. B3/Host and actual isolatedCode run/DeploymentSucceeded/verify3/actualChatGPT metadata+7core+inventory cases remain separate. D=null/calls0 in plan.",
+      "state": "NOT_RELEASE_APPROVAL"
+    },
+    {
+      "risk": "Source author performing own review",
+      "evidence": "Authored R11/view; source structural independent e830 is pinned, terminalCI review by shared agent requested after this freeze.",
+      "state": "QUALIFIED_NOT_INDEPENDENT_SOURCE_APPROVAL"
+    }
+  ]
+}

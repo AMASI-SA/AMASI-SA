@@ -1,0 +1,227 @@
+{
+  "task": "AMASI-A3-ORIGINAL-TERMINAL-SOURCECI-20261228",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "sole_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "PR": 2606,
+  "specification_verdict": "PASS_ORIGINAL_TERMINAL_SOURCECI_CUSTODY",
+  "quality_verdict": "QUALIFIED_PASS_WITH_EXPLICIT_CONTEXT_LIMITS; independent review pending",
+  "production_acceptance": "NOT_PROVIDED",
+  "counts": {
+    "workflows": 22,
+    "workflow_success": 21,
+    "workflow_conditional_skip": 1,
+    "original_attempts": [
+      1
+    ],
+    "jobs": 44,
+    "job_success": 37,
+    "job_conditional_skips": 7,
+    "checks": 45,
+    "check_success": 38,
+    "check_conditional_skips": 7,
+    "successful_job_raw_logs": 37,
+    "successful_attempt_raw_ZIPs": 21,
+    "artifact_ZIPs": 18,
+    "XML_packets": 20,
+    "XML_case_observations_passed": 22395,
+    "XML_case_failures_errors_skipped": 0,
+    "actual_checkout_literal_source": 18,
+    "actual_checkout_PR_merge_tree_equivalent": 19
+  },
+  "required4": [
+    {
+      "name": "Frontend build",
+      "id": 161422017728,
+      "conclusion": "success"
+    },
+    {
+      "name": "Backend security contracts",
+      "id": 161422017600,
+      "conclusion": "success"
+    },
+    {
+      "name": "Backend preflight",
+      "id": 161422017265,
+      "conclusion": "success"
+    },
+    {
+      "name": "Frontend dependency and CSP checks",
+      "id": 161422016990,
+      "conclusion": "success"
+    }
+  ],
+  "actual_PR_merge_checkout": "fcb4a446273ba590660d611eb26ccd8c05f02f75",
+  "actual_PR_merge_parents": [
+    "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "e460a10f014370d74519b512d5fa9bdb356e8c12"
+  ],
+  "actual_PR_merge_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "source_composition": "20paths only;19exactA091 plus entire8b scope-test module with exact2 oldfinancial rows;7673outside exact8b; intent delta/fullhistory empty. Source review e830 separately pinned.",
+  "cohorts": [
+    {
+      "name": "Meta",
+      "static_new": 104,
+      "new_XML_observations": {
+        "passed": 104
+      },
+      "XML_module_totals": [
+        {
+          "artifact": 18012083705,
+          "cases": 106,
+          "outcomes": {
+            "passed": 106
+          },
+          "xml": "amasi-ai-contracts.xml",
+          "xml_sha256": "2040507c866e789c0a0dfa995e7818df49699a48620c34d11ffe479c3834dcee"
+        }
+      ],
+      "quiet_group_contexts": 2
+    },
+    {
+      "name": "GoogleScheduler",
+      "static_new": 30,
+      "new_XML_observations": {},
+      "XML_module_totals": [],
+      "quiet_group_contexts": 3
+    },
+    {
+      "name": "TikTok",
+      "static_new": 115,
+      "new_XML_observations": {},
+      "XML_module_totals": [],
+      "quiet_group_contexts": 1
+    },
+    {
+      "name": "Snap",
+      "static_new": 19,
+      "new_XML_observations": {
+        "passed": 19
+      },
+      "XML_module_totals": [
+        {
+          "artifact": 18012083705,
+          "cases": 41,
+          "outcomes": {
+            "passed": 41
+          },
+          "xml": "amasi-ai-contracts.xml",
+          "xml_sha256": "2040507c866e789c0a0dfa995e7818df49699a48620c34d11ffe479c3834dcee"
+        }
+      ],
+      "quiet_group_contexts": 1
+    },
+    {
+      "name": "Executive",
+      "static_new": 27,
+      "new_XML_observations": {
+        "passed": 27
+      },
+      "XML_module_totals": [
+        {
+          "artifact": 18012083705,
+          "cases": 45,
+          "outcomes": {
+            "passed": 45
+          },
+          "xml": "amasi-ai-contracts.xml",
+          "xml_sha256": "2040507c866e789c0a0dfa995e7818df49699a48620c34d11ffe479c3834dcee"
+        }
+      ],
+      "quiet_group_contexts": 1
+    },
+    {
+      "name": "Charge",
+      "static_new": 44,
+      "new_XML_observations": {
+        "passed": 44
+      },
+      "XML_module_totals": [
+        {
+          "artifact": 18012083705,
+          "cases": 71,
+          "outcomes": {
+            "passed": 71
+          },
+          "xml": "amasi-ai-contracts.xml",
+          "xml_sha256": "2040507c866e789c0a0dfa995e7818df49699a48620c34d11ffe479c3834dcee"
+        }
+      ],
+      "quiet_group_contexts": 1
+    },
+    {
+      "name": "TeamPlans",
+      "static_new": 6,
+      "new_XML_observations": {
+        "passed": 6
+      },
+      "XML_module_totals": [
+        {
+          "artifact": 18012083705,
+          "cases": 17,
+          "outcomes": {
+            "passed": 17
+          },
+          "xml": "amasi-ai-contracts.xml",
+          "xml_sha256": "2040507c866e789c0a0dfa995e7818df49699a48620c34d11ffe479c3834dcee"
+        }
+      ],
+      "quiet_group_contexts": 1
+    },
+    {
+      "name": "TeamGateway",
+      "static_new": 46,
+      "new_XML_observations": {
+        "passed": 46
+      },
+      "XML_module_totals": [
+        {
+          "artifact": 18012083705,
+          "cases": 57,
+          "outcomes": {
+            "passed": 57
+          },
+          "xml": "amasi-ai-contracts.xml",
+          "xml_sha256": "2040507c866e789c0a0dfa995e7818df49699a48620c34d11ffe479c3834dcee"
+        }
+      ],
+      "quiet_group_contexts": 1
+    }
+  ],
+  "XML_modules": {
+    "test_mezan_mcp_ai_executive": 45,
+    "test_meta_management_readiness": 106,
+    "test_mezan_mcp_ads_decision_marketing": 41,
+    "test_operational_order_charge_export": 71,
+    "test_mezan_ai_team_plans": 17,
+    "test_mezan_mcp_ai_team": 57,
+    "test_amasi_ai_scope_profile": 96
+  },
+  "GoogleScheduler": "30new source cases; original native full-module batch167P/no skip at job161422016711 lines361-380; ADS_LEASE_TEST_MONGO_PORT27017 + realMongo8.0.12 container + committed fixture2568-2588. No individual XML. Two original offline30SKIP contexts retained (60observations): job161422016487 line185 and161422016733 line3435. Batch totals are not standalone30P claims.",
+  "TikTok": "115new source cases in full committed module; original native batch927P/no skip, job161422016952 lines238-284, explicitTEST_TIKTOK_MONGO_URL. No individual XML; not a fabricated standalone115P report.",
+  "Meta": "104new individually PASS in original native XML/106total; original backend-security offline57P104SKIP at job161422017600 line1016 remains.",
+  "Source_Host_matrix": "CONDITIONALLY_SKIPPED; no B/Host/native/runtime acceptance from sourceCI.",
+  "canonical_candidate_external_reuse": {
+    "original_run": 52200842394,
+    "job": 161422017728,
+    "artifact": 18013080496,
+    "artifact_ZIP_sha256": "7564d017c4152e4a2c6c197d6ab7be7cf9b26aab3ded65a66aa263361dd2433d",
+    "candidate_JSON_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+    "origin_commit": "3c3b30e5a66e97b17bb1ae34b6b19c34145edfce",
+    "method": "Exact current-source metadata-agent original bytes copied after independent108manifest-row/109CRC validation; no duplicate candidate/job GET. Raw provider receipts+API/source anchors included; complete origin packet separately remote.",
+    "limitation": "Original separate Freeze.stdout was not retained by producer artifact; exact original job/freeze-validator/argv/upload evidence and full candidate are retained; no missing stdout is fabricated."
+  },
+  "evidence_paths": {
+    "LATEST-SNAPSHOT.json": "D:\\CodexTaskEvidence\\AMASI\\RECONCILED_A3_SOURCE_20261228\\r11_port_after_guard\\ci\\snapshots\\20261228T014036069223Z\\SNAPSHOT.json",
+    "LATEST-PAYLOADS.json": "D:\\CodexTaskEvidence\\AMASI\\RECONCILED_A3_SOURCE_20261228\\r11_port_after_guard\\ci\\continuations\\20261228T014112607258Z\\PAYLOADS.json",
+    "LATEST-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\RECONCILED_A3_SOURCE_20261228\\r11_port_after_guard\\ci\\output-audit\\20261228T014252278713Z\\REPORT.json",
+    "LATEST-CHECKOUT-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\RECONCILED_A3_SOURCE_20261228\\r11_port_after_guard\\ci\\checkout-audit\\20261228T014252296834Z\\REPORT.json",
+    "LATEST-COHORT-AUDIT.json": "D:\\CodexTaskEvidence\\AMASI\\RECONCILED_A3_SOURCE_20261228\\r11_port_after_guard\\ci\\cohort-audit\\20261228T014407907473Z\\REPORT.json"
+  },
+  "acquisition_errors": [],
+  "no_CI_rerun_cancel_dispatch_waiver": true,
+  "no_source_tests_builds_or_Code_business_actions_in_CI_audit": true,
+  "author_independence": "This agent authored R11/view source. Custody audit is not independent source approval; frozen source review e830 and terminalCI independent review are separate.",
+  "postpublish_plan": "131da5d28d9e7c07741702e30957911e66423f98 binds A3/B3/RG/candidate INPUTS only,7core args unchanged, actualdeploymentD=null/calls0; no new exact publication approval.",
+  "next": "Independent terminal SourceCI review; then complete original terminal B3 CI with frozen metadata Host payloads. Root alone handles actualCode/lease/merge/publication."
+}
