@@ -1,6 +1,6 @@
 {
-  "state": "SOURCE_A23_CI_AND_INPUT_GATES_CLOSED_B8CC3_DRAFT2625_CURRENT_B_GATES_PENDING",
-  "recorded_utc": "2026-12-28T16:03:11.935665+00:00",
+  "state": "SOURCE_A23_CI_INPUTS_CLOSED_CURRENT_B8CC3_HOST_CLOSED_BCI_CUSTODY_PENDING",
+  "recorded_utc": "2026-12-28T17:29:09.299683+00:00",
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
   "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -58,9 +58,11 @@
     "literal_source_checkout_log_anchor": "3406->3407",
     "independent_input_review": "PENDING",
     "terminal_source_CI": "PENDING",
-    "candidate_is_not_B_or_Code_or_publication_acceptance": true
+    "candidate_is_not_B_or_Code_or_publication_acceptance": true,
+    "historical_snapshot_only": true,
+    "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
-  "next_safe_action": "Collect original exactB CI/Host20+24 and independent structure/recovery/package reviews; preserve originalprogramFAIL and separatetransportPASS. Fresh Main reconciliation and approved current native inputs then Code clone-only rehearsal only after explicit user handback/original inactiveguard/currentenvironment checks. Later separately authorized exactversion merge/publish. No olda9c/SourceCI/fixture evidence transfer.",
+  "next_safe_action": "Complete originalcurrentB CI custody and independentreview; currentHost20/24 closed with exact currentmaps. Review currentCode input bytes; clone-only native rehearsal only after explicituserhandback, actualoriginal inactiveguard, freshMainEC/branch/clean/supportedhost checks. H09full21 implementation/staticreview only until newRootstartdecision. Separate exactversion owner publication authorization remains absent; no oldpair/result transfer.",
   "source_R1_future_excluded": true,
   "new_B_created": true,
   "new_owner_publication_authorization": false,
@@ -99,7 +101,9 @@
       "remote_mirror": false,
       "availability": "Original GitHub runs/artifacts and local sealedD; current metadata publication/independent review pending. No fullrawremote claim."
     },
-    "independent_current_SourceCI_review": "PENDING"
+    "independent_current_SourceCI_review": "PENDING",
+    "historical_snapshot_only": true,
+    "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
   "candidate_and_composition_input_review": {
     "commit": "e4f6fb95409f9cea9dcec95ad88da5c4b7b0be16",
@@ -135,7 +139,9 @@
     "inherited_sparse_file_initial_guard_refusal_retained": true,
     "source_checkout_shared_config_unchanged": true,
     "new_B_commit": false,
-    "no_Code_guard_lease_publish_activation": true
+    "no_Code_guard_lease_publish_activation": true,
+    "historical_snapshot_only": true,
+    "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
   "B_actual": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
   "B_release_PR": 2625,
@@ -145,5 +151,18 @@
     "bytes": 23617716,
     "sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
     "parts": 46
+  },
+  "current_source_and_release_gates": {
+    "SourceCI": "18SUCCESS/required4; de9d71d221e21a47f1d024931d94b8158302f3f1 peer; fullraw9f469bbb68507b899851f0c32d22b0237348a2e1 verified",
+    "candidate_and_composition_peer": "e4acea0ec40060cfc3150f3006267becf76c3553",
+    "freeze_actual_program_invocations": 1,
+    "freeze_actual_exit": 1,
+    "separate_transport_recovery_exit": 0,
+    "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "PR": 2625,
+    "Host_peer": "e64302d59490254bacda0a6d39f7152d8e92b412",
+    "BCI_custody_and_peer": "PENDING",
+    "actual_Code": "NOT_RUN",
+    "owner_publication_authorization": "NOT_REQUESTED"
   }
 }

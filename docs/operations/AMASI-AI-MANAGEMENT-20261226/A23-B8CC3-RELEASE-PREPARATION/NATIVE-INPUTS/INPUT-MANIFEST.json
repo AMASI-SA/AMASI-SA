@@ -1,0 +1,27 @@
+{
+  "state": "PREPARED_STATIC_CURRENT_INPUTS_ONLY",
+  "files": [
+    {
+      "path": "BOOTSTRAP.py",
+      "bytes": 8597,
+      "sha256": "3028742c0904049fc5575d8b51dec77e7d18a298a871f68910c4ba1a48267f1e"
+    },
+    {
+      "path": "CAPTURE.py",
+      "bytes": 5073,
+      "sha256": "9708531bff24e11940c34bc74dbcd9df005a1d6721a29169cd82c69996390184"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 2175,
+      "sha256": "f99bb057b6325d6facc5ca446892445f2021d03d7aa15269d00d128e560745f2"
+    },
+    {
+      "path": "CONTROL-DELTA-PROOF.json",
+      "bytes": 1873,
+      "sha256": "5e549667a9aaf1ed3422053be80151f26b3dd54cf1e51329a04ec33f44d3d8ed"
+    }
+  ],
+  "actual_Code_guard_helper_fixture_executions": 0,
+  "independent_review": "PENDING"
+}

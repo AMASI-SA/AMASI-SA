@@ -1,0 +1,29 @@
+{
+  "state": "CURRENT_A23_B8CC3_NATIVE_CODE_INPUTS_PREPARED_STATIC_ONLY_NOT_RUN",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base_EC1": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "runtime_release_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+  "candidate_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+  "reused_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "baseline_inputs": "f1ce9383258ed1790b3e00fe1a4bdfa8c8a554d4",
+  "baseline_static_review": "266a94f435cb275456d2e48e93c2dc8a066957cd",
+  "approved_control_origin": "Inherited original238/e735/6e8 controls without changes beyond exact current identities/owned labels/metadata names/boundbootstrap hash.",
+  "operator_control_equality": "Full normalized bytes and AST equality; nested monitor/stream/capture/failure controls unchanged.",
+  "baseline_7_mock_fixtures": "Historical only; not rerun or transferred as actualCode proof.",
+  "actual_Code_helper_guard_or_runtime_execution": false,
+  "full_NTFS_source_only_process_provenance_claim": false,
+  "preconditions": [
+    "Explicit user Code/terminal handback; no CUA while pending",
+    "Current actualoriginal /app guardstatus inactive and actualbranch/trackedclean/freshMain+originEC/environment",
+    "Current exactB CI/Host closures and independent current input review",
+    "Supported actual hostNode20.20.2 or24.19.0/Yarn1.22.22; no marker/toolchain/OS emulation",
+    "Owned clone-only helper execution ONCE, no/app source/env mutation or lease",
+    "Stop first failure, preserve stdout/stderr/timeout/spawn/capture receipts; do not rerun closed #2607verify or clear foreignlease"
+  ],
+  "package_comparison": "Actual native generated+intent full path/size/bytes/mode maps MUST match BOTH CURRENT B8cc Hosts (402TAR/396regular maps); never compare oldA9 or SourceCI assetlesscandidate as if current physicalpackages. Counts alone insufficient.",
+  "manual_takeover": "PENDING_USER_HANDBACK",
+  "independent_static_review": "PENDING",
+  "publication_authorization": false,
+  "production_changed": false
+}

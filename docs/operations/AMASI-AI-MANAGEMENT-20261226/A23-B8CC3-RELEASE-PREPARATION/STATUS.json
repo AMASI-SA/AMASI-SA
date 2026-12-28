@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_B8CC3_REMOTE_DRAFT2625_BCI_HOST_PENDING_NOT_PUBLICATION_READY",
-  "recorded_utc": "2026-12-28T17:01:44.304414+00:00",
+  "state": "CURRENT_B8CC3_HOST_PEER_CLOSED_BCI_TERMINAL_CUSTODY_PENDING_NATIVE_NOT_RUN",
+  "recorded_utc": "2026-12-28T17:29:09.299683+00:00",
   "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
   "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -69,12 +69,81 @@
     "remote_commit_connector_sha256": "5252dab9402144e7cefeb71ae8e52b464b0128d936fdfd403f749d5bbdccf4d7",
     "root_PR_connector_corroborated_exact_B_base_EC": true
   },
-  "BCI_Host_current": "PENDING_ORIGINAL_EXACT_B_EVIDENCE",
+  "BCI_Host_current": "CURRENT_HOST_CLOSED_BCI_TERMINAL_REPORTED_CUSTODY_AND_PEER_PENDING",
   "actual_Code_rehearsal": "NOT_RUN",
   "current_App_guard_state": "NOT_OBSERVED",
   "manual_browser_takeover": "PENDING_NO_CUA_UNTIL_EXPLICIT_USER_HANDBACK",
   "new_lease_publish_activation_business_write": false,
   "owner_publication_authorization": "NOT_REQUESTED",
   "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-  "next_safe_action": "Collect original exactB CI/Host20+24 and independent structure/recovery/package reviews; preserve originalprogramFAIL and separatetransportPASS. Fresh Main reconciliation and approved current native inputs then Code clone-only rehearsal only after explicit user handback/original inactiveguard/currentenvironment checks. Later separately authorized exactversion merge/publish. No olda9c/SourceCI/fixture evidence transfer."
+  "next_safe_action": "Complete originalcurrentB CI custody and independentreview; currentHost20/24 closed with exact currentmaps. Review currentCode input bytes; clone-only native rehearsal only after explicituserhandback, actualoriginal inactiveguard, freshMainEC/branch/clean/supportedhost checks. H09full21 implementation/staticreview only until newRootstartdecision. Separate exactversion owner publication authorization remains absent; no oldpair/result transfer.",
+  "current_Host_acceptance": {
+    "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
+    "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
+    "report_path": "docs/operations/AMASI-B8CC3-HOST-CI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+    "report_sha256": "f92c85aecbbdc198eebc441e5a4532a1486e7174bf5bcb6ae0bafd7995d98099",
+    "manifest_sha256": "15d2c496be0186c0c46c6cdc56868e6da87baa83f4b37898d46064388f27eb0b",
+    "remote_documents_byte_exact": 9,
+    "workflow": 52342153348,
+    "host_nodes": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governed_build_node": "22.23.2",
+    "governed_yarn": "1.22.22",
+    "current_tar_records": 402,
+    "regular_files": 396,
+    "generated_excluding_intent": 395,
+    "frontend_package_files": 1900,
+    "backend_package_files": 1765,
+    "all_current_path_byte_size_mode_maps_equal": true,
+    "current_Host_regular_map_sha256": "b2edd9b4516b99b8edf6786134efc5e5623394a0ed1c82e9ee9f770aedfa63b2",
+    "map_digest_qualification": "Collector serialized396regular map digest; independent record-map and402TAR digests use different schemas. All compare actualcurrent bytes/modes, not equal digest strings across schemas.",
+    "original_loader_full_Git_clone_Gitless_and_HTTP_assertion_steps_success": true,
+    "raw_HTTP_bodies_and_exact_request_count_retained": false,
+    "BCI_native_Code_production_or_owner_activation_acceptance": false,
+    "qualifications": [
+      "Original CI Linux x86_64 actual clean-clone/Gitless package simulation; not shared Code/native Cloud/deployed acceptance.",
+      "Package directories not dumped; full package digests reconstructed from current source manifest metadata and actual generated tar bytes, with original verify-packages execution/proof.",
+      "Source Git path/mode/blob records and critical6 raw bytes reverified; other source raw blobs not all materialized here.",
+      "HTTP evidence is original inline assertion step success/package proof/runtime log; raw HTTP responses and exact request count are not retained.",
+      "No old Host/SourceCI/B/local/component result transferred to current Host acceptance; no tests/builds/loaders/Actions GET repeated.",
+      "Global BCI/native/publication/activation remain separate.",
+      "Outer Host20/24 versions differ from governed build Node22.23.2; neither is a production Code environment observation.",
+      "Host environment capture before later outer-install/build steps has false observed flags; those flags are not universal absence claims. Original later workflow steps are reviewed separately.",
+      "Original HTTP step may perform internal polling; no exact count, raw response body, raw network trace, production or preview deployment acceptance is invented.",
+      "Full current BCI remains separate, including its privately retained whole BackgroundWorkers log transfer failure outside this complete Host subset. No old SourceCI log replay is accepted.",
+      "Prior R4/integration authorship disclosed. Mechanical/input/custody review does not provide semantic self-approval."
+    ],
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8158426343"
+  },
+  "BCI_terminal_reported_not_yet_sealed": {
+    "utc": "2026-12-28T17:27:19Z",
+    "attempt": 1,
+    "workflows": 19,
+    "success": 18,
+    "Creator_skipped": 1,
+    "jobs": 43,
+    "checks": 44,
+    "required_success": 4,
+    "terminal_failure_observed": false,
+    "collector_custody_and_independent_peer": "PENDING",
+    "not_a_global_zero_skip_claim": true
+  },
+  "native_Code_input_preparation": {
+    "state": "CURRENT_PINNED_INPUTS_WIP_STATIC_REVIEW_PENDING_NOT_RUN",
+    "directory": "NATIVE-INPUTS",
+    "pins": {
+      "BOOTSTRAP.py": "3028742c0904049fc5575d8b51dec77e7d18a298a871f68910c4ba1a48267f1e",
+      "CAPTURE.py": "9708531bff24e11940c34bc74dbcd9df005a1d6721a29169cd82c69996390184",
+      "PLAN.json": "f99bb057b6325d6facc5ca446892445f2021d03d7aa15269d00d128e560745f2",
+      "CONTROL-DELTA-PROOF.json": "5e549667a9aaf1ed3422053be80151f26b3dd54cf1e51329a04ec33f44d3d8ed",
+      "INPUT-MANIFEST.json": "83a99e136524003fc6c3197a7a1fd6313cc6651abdbc981d551e9961a773b2ef"
+    },
+    "full_normalized_bytes_and_AST_equal_prior_reviewed_controls": true,
+    "historical7mockfixtures_not_rerun_or_native_acceptance": true,
+    "current_static_peer": "PENDING",
+    "Code_guard_helper_source_or_business_executions": 0,
+    "all_plan_preconditions_still_required": true
+  }
 }

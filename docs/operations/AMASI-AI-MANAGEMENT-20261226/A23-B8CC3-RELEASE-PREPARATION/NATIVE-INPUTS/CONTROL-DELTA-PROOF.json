@@ -1,0 +1,51 @@
+{
+  "state": "EXACT_PIN_LABEL_METADATA_SUBSTITUTIONS_ONLY_NOT_EXECUTED",
+  "utc": "2026-12-28T17:18:44.285672+00:00",
+  "baseline_input_commit": "f1ce9383258ed1790b3e00fe1a4bdfa8c8a554d4",
+  "baseline_bootstrap_sha256": "9918e983f3efa3aad54127b1384720dc4489a65400692eb5748062e3dc4c9b68",
+  "baseline_capture_sha256": "bdcb2f6cf7620a0781845bcb793b5407ab887a241e26b83a09caa7717843f34b",
+  "new_bootstrap_sha256": "3028742c0904049fc5575d8b51dec77e7d18a298a871f68910c4ba1a48267f1e",
+  "new_capture_sha256": "9708531bff24e11940c34bc74dbcd9df005a1d6721a29169cd82c69996390184",
+  "normalization_full_bytes_and_AST_equal": true,
+  "replacements": [
+    [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "ec1c0e62de825a292f2e156717ec5b3f61449630"
+    ],
+    [
+      "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+      "a23f7b54e111e43ca751a4fa88ba265ffd0f381a"
+    ],
+    [
+      "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+      "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e"
+    ],
+    [
+      "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+      "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05"
+    ],
+    [
+      "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+      "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964"
+    ],
+    [
+      "amasi-a6a9c-launch-",
+      "amasi-a23b8cc-launch-"
+    ],
+    [
+      "NATIVE-A6-A9C-RAW-01.zip",
+      "NATIVE-A23-B8CC3-RAW-01.zip"
+    ],
+    [
+      "source_A6",
+      "source_A23"
+    ],
+    [
+      "source_base_D465",
+      "source_base_EC1"
+    ]
+  ],
+  "capture_bound_bootstrap_replacement": true,
+  "actual_guard_Code_helper_mock_fixture_execution": 0,
+  "first_reader_AST_literal_eval_dict_unpack_refusal": "Read-only inspection failed before file changes; safe reader then extracted literals only. No input/helper execution or code change."
+}
