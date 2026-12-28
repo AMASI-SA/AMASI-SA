@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/inventory-purchase-precision-drafts-20261228",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-  "state": "IMPLEMENTED: local targeted tests passed; Draft PR #2619 for review only",
+  "state": "RELEASE AUTHORIZED: CI failures diagnosed; targeted frontend regressions pass; official full gates and v5 release pending",
   "scope": [
     "six-decimal purchase unit or line total",
     "explicit USD-to-SAR rate",
@@ -33,9 +33,11 @@
       "payment_fee_SAR": "11.31",
       "gross_SAR": "884.17"
     },
-    "additional_receipt_integration": "Local real MongoDB unavailable; extended receipt suite stopped after connection failures; official operational CI required. Pure exact receipt-cost lot reconciliation tested."
+    "additional_receipt_integration": "Local real MongoDB unavailable; extended receipt suite stopped after connection failures; official operational CI required. Pure exact receipt-cost lot reconciliation tested.",
+    "first_official_CI": "a81f8f1: Operational Balance Backend success; 13 workflows successful, 2 failed; frontend mock omitted independent draft list, browser fixture expected metadata layout without currency and lacked draft listing API. No product or finance logic change for these fixes.",
+    "release_regression": "181 targeted frontend tests passed, 4 suites; browser fixture preserves adjacent supplier fields and exercises SAR/USD conditional FX field; official browser/whole suite still required."
   },
   "production_changed": false,
-  "release": "No production lease, merge, publish, live invoice, receipt, payment, scope change, or financial posting.",
-  "next": "Review only. Independent server draft requires supplier/reference/date and valid lines; unfinished entry remains local. Keep PR draft; no release intent, merge, or publish absent separate explicit authorization and v5 gates."
+  "release": "User explicitly authorized merge/publish; do not merge until reviewed intent B, relevant CI, current base and fresh idle guard and clean-clone official adapter rehearsal are verified.",
+  "next": "Build source A and freeze v5 intent B against the currently published J; check official CI, actual Emergent rehearsal and fresh idle guard; use a normal merge and verify three official probes after one publish."
 }

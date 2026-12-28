@@ -11,6 +11,7 @@ jest.mock('./api', () => ({
   operationalApi: {
     context: jest.fn(),
     inventoryPurchases: jest.fn(),
+    inventoryPurchaseDrafts: jest.fn(),
     inventoryCatalog: jest.fn(),
     inventoryAvailability: jest.fn(),
     inventoryPurchaseEntry: jest.fn(),
@@ -88,6 +89,7 @@ beforeEach(() => {
   api.movement.mockResolvedValue({});
   api.movements.mockResolvedValue({items:[]});
   api.inventoryPurchases.mockResolvedValue({items:[],stock:[]});
+  api.inventoryPurchaseDrafts.mockResolvedValue({items:[],next_offset:null});
   api.inventoryCatalog.mockResolvedValue({items:[]});
   api.audit.mockResolvedValue({
     items: []
@@ -473,6 +475,7 @@ test('purchase navigation excludes reports and main reports contain read-only in
   expect(host.textContent).not.toContain('مراجعة الفاتورة');
   await click('شراء المخزون');
   expect(host.textContent).toContain('مراجعة الفاتورة');
+  expect(api.inventoryPurchaseDrafts).toHaveBeenCalledTimes(1);
   expect(host.textContent).not.toContain('فواتير وكميات المشتريات');
   expect(host.textContent).not.toContain('إجمالي الكميات المشتراة');
 });

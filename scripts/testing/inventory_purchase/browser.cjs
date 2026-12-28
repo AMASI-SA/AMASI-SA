@@ -52,6 +52,7 @@ const server = http.createServer(async (request,response)=>{
       assert.equal(url.searchParams.get('configured'),'true');
       return send(200,{products:[f.product,f.necklace,sidePolicy.product],items:[f.component],locations:f.locations});
     }
+    if (request.method==='GET' && url.pathname===base+'/inventory-purchase-drafts') return send(200,{items:[],next_offset:null});
     if (request.method==='GET' && url.pathname===base+'/entities/supplier') return send(200,{items:f.suppliers});
     if (url.pathname===optionRolePath) {
       if (request.method==='GET') return send(200,sidePolicy);
@@ -206,13 +207,19 @@ const evidence=()=>({synthetic_only:true,actual_components:true,chromium_sandbox
       const layout=await page.locator('.mz-stock-native-form').evaluate(form=>{
         const box=form.getBoundingClientRect(),parent=form.parentElement.getBoundingClientRect();
         return {width:box.width,parent:parent.width,left:box.left-parent.left,right:parent.right-box.right,
-          fields:[...form.querySelectorAll('.mz-invoice-draft > .mz-invoice-meta > label')].map(label=>{const r=label.getBoundingClientRect();return {label:label.querySelector('span').textContent,top:r.top,left:r.left,right:r.right};})};
+          fields:[...form.querySelectorAll('.mz-invoice-draft > .mz-invoice-meta:first-of-type > label')].map(label=>{const r=label.getBoundingClientRect();return {label:label.querySelector('span').textContent,top:r.top,left:r.left,right:r.right};})};
       });
       assert(Math.abs(layout.width/layout.parent-.7)<.01,JSON.stringify(layout));
       assert(Math.abs(layout.left-layout.right)<=2,JSON.stringify(layout));
       assert.deepEqual(layout.fields.map(item=>item.label),['المورد','رقم فاتورة المورد','تاريخ الفاتورة']);
       assert(Math.max(...layout.fields.map(item=>item.top))-Math.min(...layout.fields.map(item=>item.top))<=2);
       assert(layout.fields[0].left>=layout.fields[1].right && layout.fields[1].left>=layout.fields[2].right);
+      assert.equal(await field('عملة الفاتورة').inputValue(),'SAR');
+      assert.equal(await field('سعر الصرف الفعلي (ريال لكل دولار)').count(),0);
+      await field('عملة الفاتورة').selectOption('USD');
+      assert.equal(await field('سعر الصرف الفعلي (ريال لكل دولار)').count(),1);
+      await field('عملة الفاتورة').selectOption('SAR');
+      assert.equal(await field('سعر الصرف الفعلي (ريال لكل دولار)').count(),0);
       measurements.push({name:'desktop-form',...layout});
       const supplierLink=page.getByRole('link',{name:'إضافة أو إدارة الموردين',exact:true});
       assert.equal(await supplierLink.getAttribute('href'),'/suppliers-v2');
