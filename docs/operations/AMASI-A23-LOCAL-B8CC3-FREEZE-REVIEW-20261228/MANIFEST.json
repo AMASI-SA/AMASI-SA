@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 5340,
+      "sha256": "ed5380f528837ca52aeb9bd77794485f34851fb76117c733608a45a279a4f7db"
+    },
+    {
+      "path": "PUBLIC-DERIVATION.json",
+      "bytes": 13076,
+      "sha256": "e19e56a00e2dbf9902cc7b43fbbdd30decfe91368b1b487d7b6620a3ab96f49c"
+    }
+  ]
+}

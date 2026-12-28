@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:36:38.184965+00:00",
+  "verdict": "QUALIFIED_LOCAL_B_STRUCTURE_AND_RECORDED_FREEZE_BINDING_PASS_ORIGINAL_PROGRAM_FAILED_AT_PUSH",
+  "material_structural_findings": [],
+  "local_B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "sole_parent": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "mechanical": {
+    "full_source_and_B_tree_records": 7709,
+    "both_tree_Git_hashes_independently_reconstructed": true,
+    "raw_commit_Git_OID_tree_and_sole_parent_checked": true,
+    "nonintent_records_byte_mode_blob_preserved": 7708,
+    "changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_mode": "100644",
+    "intent_bytes": 1795097,
+    "intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "intent_blob": "7a42def92284b1841afe2c130a275b327a99111a",
+    "exact_original_candidate_and_recorded_commit_bytes": true,
+    "recorded_post_commit_status_empty": true
+  },
+  "source_identity": {
+    "A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "J_EC": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "current_candidate_run_job_artifact": [
+      52325626680,
+      161831237693,
+      18063295608
+    ]
+  },
+  "recorded_invocation": {
+    "count": 1,
+    "original_program_sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+    "READY_sha256": "c52fc56702e6fa956a8c1e38b74b27e7f4709343e3141c9067bca6bf3c2680aa",
+    "calls": 21,
+    "first20exit0": true,
+    "call21_push_exit": 1,
+    "program_exit": 1,
+    "all42_Git_streams_and_outer_streams_size_hash_verified": true,
+    "original_push_stderr_bytes": 379,
+    "original_push_stderr_sha256": "c007199f915458349eb1fef74698f043a083eaeab6475b000b1c44008b8503bb",
+    "outer_stderr_bytes": 621,
+    "outer_stderr_sha256": "8ec59013e250dc4523c402543750768783e8f27c77a00e2bf7958744c5d99198",
+    "failure_classification": "Git packing transport failed on missing promised blob c739e366474520da5808f5ce77b32955577e8a25 with lazy fetching disabled. The local intent-only commit already existed; this is not successful completion of the original program.",
+    "final_ROOT_FROZEN_B_INPUTS_absent": true,
+    "program_final_remote_check_call22_and_final_tree_call23_not_reached": true
+  },
+  "pure_helpers": {
+    "original_program_control_flow_reached_after_deterministic_release_id_and_client_environment_binding_assertions": true,
+    "execution_context_qualified": true,
+    "module_origin_source_only_import_full_NTFS_claim": false,
+    "no_helpers_reexecuted_by_reviewer": true
+  },
+  "freshness": {
+    "original_recorded_fetch_tracking_FETCH_HEAD_ls_remote_triplet": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "reviewer_did_not_refetch_or_check_live_Main": true,
+    "future_drift_requires_separate_original_gates": true
+  },
+  "outer_preinvocation_refusal": {
+    "refused_before_program": true,
+    "not_second_program_invocation": true,
+    "reported_inherited_Codex_routing_key_count": 10,
+    "configuration_values_not_read_or_reprinted_by_reviewer": true,
+    "preserve_entire_routing_no_auth_or_configuration_change_Root_attestation": true,
+    "frozen_program_bytes_unchanged": true
+  },
+  "remote": {
+    "initial_push_failure_alone_does_not_prove_remote_absence": true,
+    "later_collector_exact_ref_receipt": {
+      "report_sha256": "e1a013192032d07423ccff479907ff7e7cab622f89dc6f315936df4e529a2322",
+      "captured_utc": "2026-12-28T16:33:49.775160+00:00",
+      "exact_release_ref": "refs/heads/codex/amasi-after-stock-receipts-release-20261228",
+      "state": "ABSENT",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "no_reviewer_remote_call": true,
+      "time_bound_only": true
+    },
+    "successful_transport_or_remote_B_not_accepted": true,
+    "no_push_or_repair_plan_executed_by_reviewer": true
+  },
+  "prior_inputs": {
+    "READY_peer_packet": "712ae424ec60eb8e2f4f9f142d7124c8446a6beb",
+    "READY_and_H08_closure": "5fd240161db3ec27b0c755a73ebbf274a2f2664f",
+    "sourceCI_peer": "de9d71d221e21a47f1d024931d94b8158302f3f1",
+    "candidate_composition_peer": "e4acea0ec40060cfc3150f3006267becf76c3553",
+    "operator_static_peer": "326b7fc3c43ef57bcd52c71c3523801075162a2a",
+    "not_reused_as_current_B_CI_or_native_acceptance": true
+  },
+  "disclosures": [
+    "Reviewer previously authored R4 input; this is independent mechanical/custody review, not semantic self-approval.",
+    "No Windows canonical loader, full physical NTFS mode, module-origin, source-only/cache or fresh current B local pytest claim.",
+    "No current B CI/Host/native/Cloud/production/permission/owner activation acceptance; future R1 smoke is a separate task.",
+    "No Source CLI, helper/program import or execution, Git write/fetch/push, tests/builds/Actions/Code/guard/lease or production action by reviewer. One exact local read-only cat-file obtained the commit payload.",
+    "Original failure and pre-invocation refusal remain retained. Any bounded exact-commit transport needs a separately reviewed plan and Root decision; no original program rerun."
+  ]
+}
