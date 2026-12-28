@@ -1,0 +1,30 @@
+{
+  "private_only_no_Git_or_publication": true,
+  "rows": [
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_AUTH_BINDING_REVIEW_20261228\\shared_memory\\REPORT.json",
+      "bytes": 7667,
+      "sha256": "7c04faed999e7705619e430bbd1dc1646a5094e1399758bd0e526c05da58eb7b"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_AUTH_BINDING_REVIEW_20261228\\shared_memory\\DERIVATION.json",
+      "bytes": 1406,
+      "sha256": "111bf64dbfa799a04bc1cc9bf3498a9bb0a53bb9061a0ade44d340d3ed3f3ba4"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_AUTH_BINDING_REVIEW_20261228\\shared_memory\\derive_static.py",
+      "bytes": 6682,
+      "sha256": "ea4c64327a532ac85a8c481a0ddb40189b763ed64c3106cfd27dd6bf6dc60b71"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_AUTH_BINDING_REVIEW_20261228\\shared_memory\\STATIC-01.stdout",
+      "bytes": 150,
+      "sha256": "b274395a6c308d46cde7484125ba17b3ee966d28eb4bd0ba6dc063a016f82d77"
+    },
+    {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_AUTH_BINDING_REVIEW_20261228\\shared_memory\\STATIC-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

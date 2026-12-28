@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Do not repeat publish or verify; exact own lease was closed. Preserve UI release-wording qualification and financial completeness/performance limits. Continue independent R1/H09 preparation: new Root decision, one-pin immutable controller successor and peer review must precede one local native test attempt. No new production business write/worker/memory/advertising activation.",
+  "next_safe_action": "After this checkpoint is pushed, freshly confirmed and logged, Root may issue one exact local RUN to metadata_capture_ff. Do not repeat current982 publish or verification.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "f6df1280d2898041f4c9154ef611b82687b5d664",
+  "last_remote_checkpoint": "9189d6e412e79b40ead77bd0c987a7be62265ec4",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T22:44:58.183713+00:00",
+  "last_updated_utc": "2026-12-28T22:54:48.002021+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "f6df1280d2898041f4c9154ef611b82687b5d664",
-  "checkpoint_recorded_utc": "2026-12-28T22:44:58.183713+00:00",
+  "checkpoint_parent_sha": "9189d6e412e79b40ead77bd0c987a7be62265ec4",
+  "checkpoint_recorded_utc": "2026-12-28T22:54:48.002021+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -7248,7 +7248,7 @@
       "verified_internal_checks": 3
     },
     "live_current_release_acceptance": false,
-    "next_safe_action": "Do not repeat publish or verify; exact own lease was closed. Preserve UI release-wording qualification and financial completeness/performance limits. Continue independent R1/H09 preparation: new Root decision, one-pin immutable controller successor and peer review must precede one local native test attempt. No new production business write/worker/memory/advertising activation.",
+    "next_safe_action": "Current982 publish/verify are complete for the original guard; preserve literal UI wording qualification. Continue independent local R1/H09-04 under its one-attempt frozen Root commitment and separate RUN; do not touch later production leases or activate business actions.",
     "excluded": [
       "PR2627 stock-PDF source",
       "PR2624 Qoyod WIP",
@@ -7757,5 +7757,104 @@
     "ChatGPT_UI_evidence_document": "CHATGPT-UI-AVAILABILITY-01.json",
     "ChatGPT_UI_conversational_tool_invocation": "NOT_RUN",
     "functional_connected_read_calls_and_UI_catalogue_are_distinct": true
+  },
+  "latest_R1_H09_04_authorization_commitment": {
+    "state": "ROOT_ONE_EXACT_LOCAL_H09_04_ATTEMPT_AUTHORIZED_PEER_CLOSED_NOT_RUN",
+    "recorded_utc": "2026-12-28T22:54:48.002021+00:00",
+    "checkpoint_parent": "9189d6e412e79b40ead77bd0c987a7be62265ec4",
+    "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+    "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+    "inputs": [
+      {
+        "role": "decision",
+        "filename": "ROOT-H09-FULL21-START-DECISION-02.json",
+        "bytes": 3999,
+        "sha256": "8108816575a1e843a6bbb285ae17a81c82aef601f523440a47d8f8e1c1d55599",
+        "original_retention": "Private non-ephemeral D evidence; exact original input not rewritten."
+      },
+      {
+        "role": "authorized_controller",
+        "filename": "EXECUTE-H09-04-FULL21-AUTHORIZED-01.py",
+        "bytes": 13478,
+        "sha256": "b13ad40114d6c3af4fb1407cd249689ae688381dcbde28712c49abde0ba6df2d",
+        "original_retention": "Private non-ephemeral D evidence; exact original input not rewritten."
+      },
+      {
+        "role": "launcher",
+        "filename": "LAUNCH-H09-04-01.py",
+        "bytes": 2764,
+        "sha256": "e8baa613b402d380f53acb29129c2c226baef80d0b131e0eef990288e641694c",
+        "original_retention": "Private non-ephemeral D evidence; exact original input not rewritten."
+      },
+      {
+        "role": "binding_launcher_peer",
+        "filename": "REPORT.json",
+        "bytes": 7667,
+        "sha256": "7c04faed999e7705619e430bbd1dc1646a5094e1399758bd0e526c05da58eb7b",
+        "original_retention": "Private non-ephemeral D evidence; exact original input not rewritten."
+      }
+    ],
+    "manifest79_sha256": "c4db6eb0df169ddb77bf148f46d355fd2c8b6c8ec57e2627c8f38c3dae3439d3",
+    "plan_sha256": "7da5e273cb936b85e491806f9e7526cd74820e8acbf22d04803c9d1900a68792",
+    "harness_sha256": "a3440c20009941a69a6df877aa53ea6365fba0ace834065d77fa9b0f6c0f42e2",
+    "outer_controller_sha256": "d75e634e5d1b0c9168dc9a37010cdded7bef74da40c98f447d97458ab9c26da8",
+    "one_pin_inverse_full_bytes_and_AST_verified_by_independent_peer": true,
+    "replica_cases": [
+      "N01",
+      "N20",
+      "N19",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16"
+    ],
+    "standalone_cases": [
+      "N18"
+    ],
+    "planned_source_calls_if_all_cases_pass": 22,
+    "attempts_authorized": 1,
+    "actual_native_attempts": 0,
+    "operator": "metadata_capture_ff under a subsequent separate exact Root RUN",
+    "execution_preconditions": [
+      "Immutable task checkpoint pushed and freshly read back; continuation ledger updated.",
+      "Separate Root RUN bound to these frozen bytes; earliest caller streams retained outside launcher capture.",
+      "Original controller enforces source/SDK/port/path/ownership gates before local synthetic fixture execution."
+    ],
+    "failure_policy": "Stop later cases and modes at first unexpected failure; preserve original stdout/stderr, journals, case results, cleanup, exact owned STOP and fresh OS empty-port result. No retry or Source patch.",
+    "scope": "Only the already reviewed local synthetic fixture and exact owned lifecycle; Source business writes0.",
+    "private_originals_not_copied_to_Git": [
+      "Root decision body containing synthetic namespace",
+      "Controller and runtime raw data/OS logs",
+      "Fixture database and service identity"
+    ],
+    "static_review_bounds": [
+      "A real Root local decision now exists; the previous prepared sentinel report remains a valid historical description of that separate template. The authorized successor is a new file, not a rewrite of prepared/current source inputs.",
+      "The decision is conditional on successor/launcher peer review and Root checkpoint followed by a separate exact RUN. This static report does not itself invoke the program or broaden Root authority; the launcher does not independently authenticate completion of the external peer/checkpoint step.",
+      "Root must use the exact frozen launcher and intended ordinary interpreter. PINS names the intended Python executable; launcher uses the actual sys.executable rather than providing an independent complete process/module-origin attestation.",
+      "Initial launcher checks or capture allocation may fail before internal child-stream files exist; the external Root caller must retain that earliest launcher stdout/stderr. Storage/OS loss can defeat final receipt retention.",
+      "No hard subprocess-tree cancellation or atomic exclusion of an external writer follows from these checks. Existing inherited controller cleanup restrictions on input drift/START failure remain in prior c9a42... report.",
+      "No helper/pure/native rerun, current MQL or source correctness proof, quantity/cost/valuation/complete inventory acceptance, production publish or current982 verifier acceptance is inferred.",
+      "Actual01 remains N01 FAIL /0 PASS /20 NOT_RUN. Future actual results must preserve first failures/not-run cases unchanged before any source or observer repair.",
+      "Original private decision, synthetic namespaces and raw runtime data remain private local inputs; no raw decisions, fixture namespaces or identifiers are copied into this report or Git. An initial review-tool display echoed two synthetic namespace fields; that tool transcript is an explicit exception to a D-only display claim, not a runtime or Git publication."
+    ],
+    "production_changed": false,
+    "production_or_guard_or_provider_action_authorized": false,
+    "quantity_cost_valuation_complete_inventory_acceptance": false,
+    "campaign_worker_memory_activation_authorized": false,
+    "prior_failure_preserved": "H09 actual01 N01 FAIL /0 PASS /20 NOT_RUN, N19 NOT_RUN; not a proven Source bug.",
+    "next_safe_action": "After this checkpoint is pushed, freshly confirmed and logged, Root may issue one exact local RUN to metadata_capture_ff. Do not repeat current982 publish or verification."
   }
 }

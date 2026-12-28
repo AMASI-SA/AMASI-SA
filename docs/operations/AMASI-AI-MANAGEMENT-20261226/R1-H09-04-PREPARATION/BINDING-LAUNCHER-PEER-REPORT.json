@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T22:52:54.381165+00:00",
+  "verdict": "BOUNDED_STATIC_BINDING_AND_LAUNCHER_READINESS",
+  "material_findings": [],
+  "scope": "Private actual-byte independent static review of new Root local decision, exact one-pin H09-04 controller successor and new launcher. No target execution or independent new authorization.",
+  "inputs": {
+    "PINS": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\PINS-01.json",
+      "bytes": 1232,
+      "sha256": "159a51bbb84ffefe8689f8c97bf97c6dc13723bdec8ff354a3fa19245e4a1e7c"
+    },
+    "decision": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\ROOT-H09-FULL21-START-DECISION-02.json",
+      "bytes": 3999,
+      "sha256": "8108816575a1e843a6bbb285ae17a81c82aef601f523440a47d8f8e1c1d55599"
+    },
+    "authorized_controller": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\EXECUTE-H09-04-FULL21-AUTHORIZED-01.py",
+      "bytes": 13478,
+      "sha256": "b13ad40114d6c3af4fb1407cd249689ae688381dcbde28712c49abde0ba6df2d"
+    },
+    "prepared_controller": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\R1_PHYSICAL_READ_SURFACE_20261228\\metadata_capture_ff\\NATIVE-PLAN-01\\EXECUTE-H09-04-FULL21-PREPARED-01.py",
+      "bytes": 13460,
+      "sha256": "93e226e17bc1a00dc6b73a2deb45283d49b8109aeb71656ae0ea79e3bb08f634"
+    },
+    "launcher": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\H09_04_ROOT_AUTHORIZATION_20261228\\LAUNCH-H09-04-01.py",
+      "bytes": 2764,
+      "sha256": "e8baa613b402d380f53acb29129c2c226baef80d0b131e0eef990288e641694c"
+    }
+  },
+  "decision_binding": {
+    "one_DECISION_literal_only": true,
+    "inverse_full_bytes_and_whole_module_AST_exact_prepared93e": true,
+    "prepared_template_unchanged": true,
+    "template_header_PENDING_is_retained_historical_provenance_not_current_authority": true,
+    "decision_current_exact_body_hash_bound": true,
+    "decision_source0b_tree_plan7da_harnessa344_outerd75_manifestc4db_exact": true,
+    "all79_runtime_files_freshly_rehashed_exact": true,
+    "case_order_exact_plan": true,
+    "replica_cases": 20,
+    "standalone_cases": 1,
+    "expected_original_source_calls_if_all_pass": 22,
+    "attempts_authorized": 1,
+    "first_unexpected_failure_stops_remaining_cases_and_modes": true,
+    "loopback_binary_port_service_fixture_roots_exact_plan": true,
+    "decision_recorded_UTC_timezone_aware": true,
+    "prior_harness_and_top_peer_refs_bound": true,
+    "production_Cloud_App_guard_provider_activation_quantity_acceptance_authorized": false
+  },
+  "launcher_static_semantics": [
+    "Current actual launcher body is2764B/e8baa...; decision and controller body hashes are literal-pinned before any invocation. Current absolute launcher location implies the same LAUNCH-01 capture root as Root PINS/decision.",
+    "It rejects optimized Python and controller/decision/NP path redirection before allocating capture. Child is the same sys.executable with -B, environment PYTHONDONTWRITEBYTECODE=1 and PYTHONOPTIMIZE=0, preserving other environment values without writing environment files.",
+    "CAPTURE.mkdir is exclusive and outside the controller-owned output/service roots. Existing or conflicting capture paths fail before subprocess launch; no old evidence is deleted or overwritten.",
+    "STARTED metadata is written before the child dispatch. It is dispatch-intent metadata, not alone proof that the child actually ran. Exactly one subprocess.run site exists, with an argv list, no shell and no retry.",
+    "Both original stdout and stderr are opened xb before subprocess spawn. Spawn/control exceptions are captured; finally records actual returncode or None, exception, stream byte lengths/hashes and UTC completion. Final exit propagates child returncode, or1 on control/spawn failure. Child failure is not reclassified as pass.",
+    "No source patch, SDK/client constructor, DB/provider call, service lifecycle command or production operation is introduced directly by the launcher. It only dispatches the exact pinned local controller under the Root decision."
+  ],
+  "inherited_controller_contract": "Every controller byte except DECISION is identical to the independently reviewed prepared93e. All original input/source gates, service START/OUTER/STOP, requested-case/results/audit checks, source zero-constructor/write constraints, role closure, coordinator settlement, first-failure retention, source-after and fresh OS-empty checks remain unchanged. No current source/query/session/SDK/clock/cap change is inferred.",
+  "point_in_time_local_checks": {
+    "launch_capture_absent": true,
+    "controller_output_absent": true,
+    "service_root_absent": true,
+    "no_port_or_process_query_or_Git_source_status_by_reviewer": true,
+    "subject_executions_by_reviewer": 0,
+    "no_new_Root_RUN_in_review": true
+  },
+  "bounds_and_next": [
+    "A real Root local decision now exists; the previous prepared sentinel report remains a valid historical description of that separate template. The authorized successor is a new file, not a rewrite of prepared/current source inputs.",
+    "The decision is conditional on successor/launcher peer review and Root checkpoint followed by a separate exact RUN. This static report does not itself invoke the program or broaden Root authority; the launcher does not independently authenticate completion of the external peer/checkpoint step.",
+    "Root must use the exact frozen launcher and intended ordinary interpreter. PINS names the intended Python executable; launcher uses the actual sys.executable rather than providing an independent complete process/module-origin attestation.",
+    "Initial launcher checks or capture allocation may fail before internal child-stream files exist; the external Root caller must retain that earliest launcher stdout/stderr. Storage/OS loss can defeat final receipt retention.",
+    "No hard subprocess-tree cancellation or atomic exclusion of an external writer follows from these checks. Existing inherited controller cleanup restrictions on input drift/START failure remain in prior c9a42... report.",
+    "No helper/pure/native rerun, current MQL or source correctness proof, quantity/cost/valuation/complete inventory acceptance, production publish or current982 verifier acceptance is inferred.",
+    "Actual01 remains N01 FAIL /0 PASS /20 NOT_RUN. Future actual results must preserve first failures/not-run cases unchanged before any source or observer repair.",
+    "Original private decision, synthetic namespaces and raw runtime data remain private local inputs; no raw decisions, fixture namespaces or identifiers are copied into this report or Git. An initial review-tool display echoed two synthetic namespace fields; that tool transcript is an explicit exception to a D-only display claim, not a runtime or Git publication."
+  ],
+  "independence": "Prior R4 source author, not H09 top controller/harness or this launcher author. Static binding/control scope only; no semantic self-approval.",
+  "own_actions": "Python standard-library byte/hash/JSON/AST parsing and local existence reads only. No helper, Source/SDK import, service/client/native/Code/guard/Git/production action, and no Root/Meta input edit.",
+  "private_prior_top_review_sha256": "c9a42aa66265bea8f1d37c119d08ce20362b5ea9f5d21c26d39b2acba9ea51ce",
+  "reader_result": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "no_subject_calls": true
+  },
+  "support": [
+    "DERIVATION.json",
+    "derive_static.py",
+    "STATIC-01.stdout",
+    "STATIC-01.stderr"
+  ]
+}

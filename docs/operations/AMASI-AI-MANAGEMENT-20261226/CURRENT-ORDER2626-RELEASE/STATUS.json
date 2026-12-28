@@ -95,7 +95,7 @@
     "verified_internal_checks": 3
   },
   "live_current_release_acceptance": false,
-  "next_safe_action": "Do not repeat publish or verify; exact own lease was closed. Preserve UI release-wording qualification and financial completeness/performance limits. Continue independent R1/H09 preparation: new Root decision, one-pin immutable controller successor and peer review must precede one local native test attempt. No new production business write/worker/memory/advertising activation.",
+  "next_safe_action": "Current982 publish/verify are complete for the original guard; preserve literal UI wording qualification. Continue independent local R1/H09-04 under its one-attempt frozen Root commitment and separate RUN; do not touch later production leases or activate business actions.",
   "excluded": [
     "PR2627 stock-PDF source",
     "PR2624 Qoyod WIP",
