@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
 import logging
+import math
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
@@ -51,6 +54,212 @@ from .cadence import automatic_next_due, shadow_interval_seconds
 MAX_SYNC_DAYS = 30
 HEARTBEAT_SECONDS = 20.0
 logger = logging.getLogger(__name__)
+
+
+class _CapturedCatalogGeneration:
+    """Bound original API captures; never assert saved inventory or money."""
+
+    REQUIRED = ("campaign", "ad_squad")
+    RAW_FIELDS = ("daily_budget_micro", "lifetime_spend_cap_micro", "lifetime_budget_micro",
+                  "start_time", "end_time")
+    MAX_ROWS = 500
+    MAX_INPUT_BYTES = 256 * 1024
+    MAX_OUTPUT_BYTES = 64 * 1024
+    MAX_NODES = 12000
+
+    def __init__(self, user_id, account_id, run_id):
+        self.scope = {"user_id": user_id, "ad_account_id": account_id, "sync_run_id": run_id}
+        self.parts = {kind: {"status": "unavailable", "row_count": None, "canonical_digest": None}
+                      for kind in self.REQUIRED}
+        self.persistence = {kind: {"status": "not_attempted", "rows_saved_reported": None}
+                            for kind in self.REQUIRED}
+        self.ids, self.parents = {}, set()
+        # Reserve bounded scope/generation overhead before any input is copied.
+        self.rows, self.bytes, self.nodes = 0, 8192, 100
+        self.unavailable = None
+        self.scope_valid = True
+        try:
+            for value in self.scope.values():
+                self._string(value, required=True)
+        except (ValueError, UnicodeError):
+            self.scope_valid = False
+            self.scope = {key: None for key in self.scope}
+
+    @staticmethod
+    def _string(value, *, required=False):
+        if (type(value) is not str or len(value) > 128
+                or required and (not value or value.strip() != value)
+                or any(ord(char) < 32 for char in value)):
+            raise ValueError("invalid_scalar")
+        # len is checked before encoding; no giant string is copied to measure it.
+        if len(value.encode("utf-8")) > 512:
+            raise ValueError("invalid_scalar")
+        return 2 + sum(2 if char in {'"', '\\'} else 1 if ord(char) < 127
+                       else 6 if ord(char) <= 65535 else 12 for char in value)
+
+    @classmethod
+    def _scalar_size(cls, value):
+        if value is None:
+            return 4
+        if type(value) is str:
+            return cls._string(value)
+        if type(value) is int and value.bit_length() <= 63:
+            return 24
+        if type(value) is float and math.isfinite(value):
+            return 32
+        # No repr/default=str, recursion or deepcopy for unsupported values.
+        raise ValueError("invalid_scalar")
+
+    @staticmethod
+    def _object_size(items):
+        return 2 + max(0, len(items) - 1) + sum(len(key) + 3 + size for key, size in items)
+
+    def capture(self, kind, fetched):
+        if kind not in self.REQUIRED:
+            return
+        part = self.parts[kind]
+        try:
+            if self.unavailable is not None:
+                part["status"] = self.unavailable
+                return
+            if not self.scope_valid or type(fetched) is not dict or part["status"] != "unavailable":
+                raise ValueError("invalid_source")
+            for key, expected in self.scope.items():
+                if key in fetched:
+                    self._string(fetched[key], required=True)
+                    if fetched[key] != expected:
+                        raise ValueError("scope_mismatch")
+            rows, proof = fetched.get("rows"), fetched.get("coverage")
+            if type(rows) is not list or type(proof) is not dict:
+                raise ValueError("invalid_receipt")
+            if self.rows + len(rows) > self.MAX_ROWS:
+                part["status"] = "capacity_unavailable"
+                self.unavailable = "capacity_unavailable"
+                return
+            expected, completed, count = (proof.get(key) for key in
+                                          ("expected_requests", "completed_requests", "rows_received"))
+            self._string(proof.get("status"), required=True)
+            self._string(proof.get("data_state"), required=True)
+            if (proof.get("status") != "complete"
+                    or proof.get("data_state") != ("confirmed_data" if rows else "confirmed_no_data")
+                    or type(expected) is not int or not 0 < expected < 2**63
+                    or type(completed) is not int or completed != expected
+                    or type(count) is not int or count != len(rows)):
+                raise ValueError("invalid_receipt")
+            seen, parents = set(), set()
+            size, nodes = 2 + max(0, len(rows) - 1), 1
+            # Validate the complete fixed projection before making canonical copies.
+            for row in rows:
+                if type(row) is not dict or type(row.get("raw")) is not dict:
+                    raise ValueError("invalid_row")
+                for key, expected_value in self.scope.items():
+                    if key in row:
+                        self._string(row[key], required=True)
+                        if row[key] != expected_value:
+                            raise ValueError("scope_mismatch")
+                self._string(row.get("entity_type"), required=True)
+                if row.get("ad_account_id") != self.scope["ad_account_id"] or row.get("entity_type") != kind:
+                    raise ValueError("scope_mismatch")
+                identity = row.get("external_id")
+                self._string(identity, required=True)
+                if identity in seen:
+                    raise ValueError("duplicate_identity")
+                seen.add(identity)
+                campaign, squad = row.get("campaign_id"), row.get("ad_squad_id")
+                for value in (campaign, squad, row.get("status")):
+                    if value is not None:
+                        self._string(value)
+                if kind == "campaign" and (campaign not in (None, identity) or squad is not None):
+                    raise ValueError("invalid_parent")
+                if kind == "ad_squad":
+                    self._string(campaign, required=True)
+                    if squad not in (None, identity):
+                        raise ValueError("invalid_parent")
+                    parents.add(campaign)
+                fields = [(key, self._scalar_size(value)) for key, value in
+                    (("entity_type", kind), ("external_id", identity), ("campaign_id", campaign),
+                     ("ad_squad_id", squad), ("status", row.get("status")))]
+                raw_fields = [(key, self._scalar_size(row["raw"][key])) for key in self.RAW_FIELDS if key in row["raw"]]
+                row_nodes = 13 + 2 * len(raw_fields)
+                size += self._object_size([*fields, ("raw", self._object_size(raw_fields))])
+                nodes += row_nodes
+                if row_nodes > 24 or self.nodes + nodes > self.MAX_NODES or self.bytes + size > self.MAX_INPUT_BYTES:
+                    part["status"] = "capacity_unavailable"
+                    self.unavailable = "capacity_unavailable"
+                    return
+            header = [(key, self._string(value)) for key, value in self.scope.items()]
+            size = self._object_size([*header, ("entity_type", self._string(kind)), ("rows", size)])
+            if self.bytes + size > self.MAX_INPUT_BYTES:
+                part["status"] = "capacity_unavailable"
+                self.unavailable = "capacity_unavailable"
+                return
+            canonical_rows = [{"entity_type": kind, "external_id": row["external_id"],
+                "campaign_id": row.get("campaign_id"), "ad_squad_id": row.get("ad_squad_id"),
+                "status": row.get("status"), "raw": {key: row["raw"][key] for key in self.RAW_FIELDS if key in row["raw"]}}
+                for row in sorted(rows, key=lambda row: row["external_id"])]
+            packet = {**self.scope, "entity_type": kind, "rows": canonical_rows}
+            raw = json.dumps(packet, ensure_ascii=True, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
+            if len(raw) > size:
+                raise ValueError("canonical_size_mismatch")
+            self.rows += len(rows)
+            self.bytes += size
+            self.nodes += nodes
+            self.ids[kind] = seen
+            if kind == "ad_squad":
+                self.parents = parents
+            part.update(status="captured", row_count=len(rows), canonical_digest=hashlib.sha256(raw).hexdigest())
+        except (ValueError, TypeError, OverflowError, UnicodeError):
+            part.update(status="invalid", row_count=None, canonical_digest=None)
+            self.unavailable = "invalid"
+
+    def begin_save(self, kind):
+        if kind in self.persistence:
+            self.persistence[kind]["status"] = "pending"
+
+    def saved(self, kind, result):
+        if kind not in self.persistence:
+            return
+        count = result.get("rows_saved") if type(result) is dict else None
+        valid = type(count) is int and 0 <= count <= self.MAX_ROWS
+        self.persistence[kind] = {"status": "reported_success" if valid and count == self.parts[kind]["row_count"] else "unverified_ack",
+                                  "rows_saved_reported": count if valid else None}
+
+    def failed(self, kind):
+        if kind in self.persistence and self.persistence[kind]["status"] == "pending":
+            self.persistence[kind] = {"status": "failed", "rows_saved_reported": None}
+
+    def snapshot(self):
+        statuses = {part["status"] for part in self.parts.values()}
+        hierarchy = "unproven"
+        status = "capacity_unavailable" if "capacity_unavailable" in statuses else "invalid" if "invalid" in statuses else "partial"
+        digest = None
+        if statuses == {"captured"}:
+            hierarchy = "validated" if self.parents <= self.ids["campaign"] else "invalid"
+            status = "captured" if hierarchy == "validated" else "invalid"
+            if status == "captured":
+                body = {**self.scope, "required_entity_types": list(self.REQUIRED),
+                        "parts": {kind: self.parts[kind]["canonical_digest"] for kind in self.REQUIRED}}
+                digest = hashlib.sha256(json.dumps(body, ensure_ascii=True, allow_nan=False,
+                    sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
+        value = {"version": 1, "meaning": "captured_catalog_generation_only",
+            "scope": {**self.scope, "required_entity_types": list(self.REQUIRED)},
+            "api_capture": {"status": status, "entity_types": {kind: dict(part) for kind, part in self.parts.items()},
+                            "generation_digest": digest},
+            "persistence": {"entity_types": {kind: dict(part) for kind, part in self.persistence.items()}},
+            "hierarchy_structure_status": hierarchy, "persisted_inventory_complete": False,
+            "provider_atomicity_proven": False, "all_account_completeness_proven": False,
+            "budget_ownership_complete": False, "committed_remaining_native": None,
+            "reporting_lag_buffer_native": None, "authority_eligible": False}
+        # Only fixed metadata, bounded scope strings and two digests reach output.
+        if len(json.dumps(value, ensure_ascii=True, allow_nan=False).encode("ascii")) > self.MAX_OUTPUT_BYTES:
+            value["scope"] = {key: None for key in self.scope} | {"required_entity_types": list(self.REQUIRED)}
+            value["api_capture"] = {"status": "capacity_unavailable", "generation_digest": None,
+                "entity_types": {kind: {"status": "capacity_unavailable", "row_count": None,
+                    "canonical_digest": None} for kind in self.REQUIRED}}
+            value["persistence"] = {"entity_types": {kind: {"status": "unverified_ack",
+                "rows_saved_reported": None} for kind in self.REQUIRED}}
+            value["hierarchy_structure_status"] = "unproven"
+        return value
 
 
 def _campaign_scope_ids(campaign_rows: list[dict], report_campaign_ids: list[str] | None) -> list[str]:
@@ -280,6 +489,7 @@ class SnapchatV2SyncPipeline:
     ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         summary: dict[str, Any] = {}
         errors: list[dict[str, Any]] = []
+        captured = _CapturedCatalogGeneration(user_id, account_id, sync_run_id)
         for entity_type in ("campaign", "ad_squad", "ad"):
             await update_sync_stage(
                 self.db,
@@ -290,6 +500,8 @@ class SnapchatV2SyncPipeline:
             )
             try:
                 fetched = await client.fetch_entities(account_id, entity_type)
+                captured.capture(entity_type, fetched)
+                captured.begin_save(entity_type)
                 saved = await sync_entities(
                     self.db,
                     user_id=user_id,
@@ -299,6 +511,7 @@ class SnapchatV2SyncPipeline:
                     sync_run_id=sync_run_id,
                     now=self.now(),
                 )
+                captured.saved(entity_type, saved)
                 summary[entity_type] = {
                     **saved,
                     "coverage": fetched["coverage"],
@@ -308,6 +521,7 @@ class SnapchatV2SyncPipeline:
                     if scope is not None:
                         summary["_campaign_catalog_scope"] = scope
             except Exception as exc:  # noqa: BLE001
+                captured.failed(entity_type)
                 errors.append(
                     {
                         "level": entity_type,
@@ -333,6 +547,7 @@ class SnapchatV2SyncPipeline:
             },
             now=self.now,
         )
+        summary["captured_catalog_generation"] = captured.snapshot()
         return summary, errors
 
     async def _sync_breakdown_performance(
