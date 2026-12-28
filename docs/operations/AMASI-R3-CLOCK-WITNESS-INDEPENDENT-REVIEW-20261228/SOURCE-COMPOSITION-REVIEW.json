@@ -1,0 +1,52 @@
+{
+  "AGENTS_blob_unchanged": true,
+  "all_component_top_level_AST_retained": true,
+  "all_other_baseline_source_preserved_including_A3_Qoyod_inventory": true,
+  "all_other_entries_exact": 7691,
+  "authority_cases": 84,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "changed_functions": [
+    "enforce_native_dispatch",
+    "_recheck_native_dispatch_clock",
+    "require_native_write"
+  ],
+  "changed_paths": [
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "component_base_blobs_D465_equal8b": true,
+  "component_tests": {
+    "clock": {
+      "cases": 24,
+      "functions": [
+        "test_native_hook_clock_boundary_denies_after_await",
+        "test_native_hook_clock_boundary_keeps_explicit_test_time"
+      ],
+      "original_AST_exact": true
+    },
+    "witness": {
+      "cases": 13,
+      "functions": [
+        "test_stored_budget_proof_absent_current_evidence_still_blocks_reservation",
+        "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch",
+        "test_stored_budget_proof_missing_field_denies_before_dispatch_cas"
+      ],
+      "original_AST_exact": true
+    }
+  },
+  "entries": 7693,
+  "intent_history_empty": true,
+  "new_interaction_cases": 21,
+  "new_interaction_functions": [
+    "test_combined_complete_witness_cas_miss_then_expiry_never_claims_or_refunds",
+    "test_combined_expiry_after_real_cas_and_concurrent_witness_loss_retains_uncertainty",
+    "test_combined_missing_witness_and_clock_boundary_preserve_reserved_claim"
+  ],
+  "only_interaction_tests_added_after_parent": true,
+  "parent": "0a807510dd40b6344f32ea03ac22eea75946c066",
+  "runtime_matches_clock_plus_exact_witness_block": true,
+  "runtime_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "test_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+  "tree": "af126710b5435ef66310125ff216be7aa4f76774"
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Read-only source/AST and existing native evidence verification; no product code imported or tests rerun",
+  "commands": [
+    {
+      "argv": [
+        "python.exe",
+        "-B",
+        "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_WITNESS_COMBINED_20261228\\metadata_capture_ff_review\\ACQUIRE-01.py"
+      ],
+      "exit": 0,
+      "tool_chunk": "e46e21"
+    },
+    {
+      "argv": [
+        "python.exe",
+        "-B",
+        "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_WITNESS_COMBINED_20261228\\metadata_capture_ff_review\\REVIEW-01.py"
+      ],
+      "exit": 0,
+      "tool_chunk": "5d479d"
+    }
+  ],
+  "Git_commands": "STATIC-REVIEW-COMMANDS.json",
+  "network": "Only Git object fetch and two immutable docs API reads; no Actions acquisition or live business APIs",
+  "new_probes": "None: current source-bound cases cover the material requested boundaries",
+  "author_native_runs": "Reviewed original XML/collection/setup-call-teardown/log/source-hash receipts; not rerun",
+  "no_source_edits": true,
+  "no_Mongo_connections_by_reviewer": true,
+  "no_source_CI_GETs": true
+}

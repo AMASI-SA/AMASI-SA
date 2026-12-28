@@ -1,0 +1,76 @@
+{
+  "task": "INDEPENDENT_R3_CLOCK_WITNESS_COMBINED_REVIEW",
+  "verdict": "QUALIFIED_SOURCE_AND_ORIGINAL_NATIVE_EVIDENCE_PASS",
+  "material_findings": [],
+  "specification_verdict": "PASS for the bounded final-dispatch clock plus stored-witness composition",
+  "engineering_quality_verdict": "PASS within the reviewed source and fixture boundaries",
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "tree": "af126710b5435ef66310125ff216be7aa4f76774",
+  "parent": "0a807510dd40b6344f32ea03ac22eea75946c066",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_branch": "codex/amasi-r3-clock-witness-combined-20261228",
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2612",
+  "source_composition": {
+    "changed_paths": [
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "runtime_exact_clock_plus_original_witness_guard": true,
+    "other_entries_exact": 7691,
+    "component_tests_AST_exact": true,
+    "intent_delta_and_history_empty": true,
+    "original_A3_Qoyod_inventory_and_release_protocol_preserved": true
+  },
+  "native_evidence": {
+    "full_cases": 133,
+    "authority_cases": 84,
+    "native_hook_cases": 18,
+    "owner_route_cases": 31,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "original_clock_new_cases": 24,
+    "original_witness_new_cases": 13,
+    "combined_new_cases": 21,
+    "focused_21_is_subset_of_full_133": true,
+    "denominator_note": "Do not sum focused21 with full133 or count original37 outside full133.",
+    "literal_clean_final_checkout": true,
+    "imported_repo_source_paths_verified": 365,
+    "archive_bytes": 690716,
+    "archive_members": 95,
+    "manifest_hash_rows_verified": 94,
+    "archive_sha256": "3589d3fac59d1298d13126129e66db09200994ebcc5fbec6bbdebe09200ff19a",
+    "upstream_evidence_commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f"
+  },
+  "semantic_results": [
+    "Native hook preserves now=None so awaited boundaries use fresh time; explicit now remains deterministic.",
+    "A missing monetary or digest witness refuses before exposure arithmetic and claim CAS; no zero substitution.",
+    "After load/account await, a clock boundary refuses dispatch; after genuine CAS miss, expired retry refuses.",
+    "If CAS succeeds before a late time boundary, dispatch return is refused while dispatch_claimed and reservation remain; no automatic refund or release of uncertain commitment.",
+    "Stop/revoke before CAS retains existing sequence conflict semantics; state transitions and permissions were not changed."
+  ],
+  "environment": {
+    "platform": "Windows",
+    "python": "3.13.15",
+    "Mongo": "8.0.12",
+    "scope": "Existing loopback Mongo owned by shared_memory; original disposable UUID fixtures, synthetic installed fences/authority and provider transport doubles."
+  },
+  "qualifications": [
+    "Current native collector still produces evidence=None. This review does not establish live SAR15000 provider hard-cap, complete commitments/lag bounds, native activation or paid delivery.",
+    "activate and reserve_native_action clock behavior are not part of this bounded final-dispatch repair.",
+    "The focused21 run used parent0a plus dirty test whose LF bytes equal final647; the full133 run used literal clean647.",
+    "Native runs are Windows fixture evidence, not Linux CI or provider E2E. Author owns original current-source CI; no CI acceptance is asserted here.",
+    "Stored source_digest shape is checked using the pre-existing contract; this is not proof of provider authenticity or a recomputed source witness.",
+    "No new probes were added because unchanged component regressions and genuine combined I/O/CAS cases cover the requested material risks."
+  ],
+  "review_actions": {
+    "source_edits": false,
+    "test_reruns": false,
+    "new_tests": false,
+    "CI_GETs": false,
+    "Mongo_access": false,
+    "live_MCP_or_provider": false,
+    "app_lease_or_activation": false
+  },
+  "next_safe_action": "Root may review this source-qualified checkpoint alongside author original CI. Any future integrated release requires current-production reconciliation, a newly bound release candidate and separate release authorization."
+}

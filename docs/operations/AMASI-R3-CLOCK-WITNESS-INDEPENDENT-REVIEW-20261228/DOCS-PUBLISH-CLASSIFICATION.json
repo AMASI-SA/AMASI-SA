@@ -1,0 +1,41 @@
+{
+  "classification": "OWN_DOCS_CRLF_FORMATTING_ONLY",
+  "first_publish_exit": 1,
+  "first_git_diff_check_exit": 2,
+  "first_stdout_not_retained_in_full": "Command logger replaced stdout over4096B with a placeholder; original command metadata preserved. Diagnostic below replays the same immutable tree for classification only.",
+  "diagnostics": [
+    {
+      "argv": [
+        "git",
+        "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+        "diff",
+        "--check",
+        "8296f0a7256974493c0d1328435efa1069ca6e14",
+        "a418056f4c2b104d9b8884223b2a9beca06cbc29"
+      ],
+      "exit": 2,
+      "stdout_bytes": 508844,
+      "stdout_sha256": "88e85ecd5a1bd502f9a3a3b667f629e8b3a641a5c69651224ab63613b10c6673",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check",
+        "8296f0a7256974493c0d1328435efa1069ca6e14",
+        "a418056f4c2b104d9b8884223b2a9beca06cbc29"
+      ],
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    }
+  ],
+  "recovery": "Use command-local core.whitespace=cr-at-eol to recognize preserved native Windows CRLF JSON. No file bytes, repository config, source, tests or runtime policy changed.",
+  "source_review_verdict_unchanged": true,
+  "product_tests_rerun": false
+}

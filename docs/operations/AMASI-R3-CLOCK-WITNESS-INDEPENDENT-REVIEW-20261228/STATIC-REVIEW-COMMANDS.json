@@ -1,0 +1,196 @@
+[
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "ls-tree",
+      "-rz",
+      "--full-tree",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 828328,
+    "stdout_sha256": "5caf0ba53a7ee55490c5b2f614f61f871d41ddccbbd1826f3f37cb4d278957e9"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "ls-tree",
+      "-rz",
+      "--full-tree",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 828328,
+    "stdout_sha256": "7d11a77e12c3f91b5729dd8f483f515eb15514d751dbd0af50bb38a05f51adce"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "-s",
+      "--format=%H %T %P",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 123,
+    "stdout_sha256": "f689a20db1301de06f5711db73d427f97ca2866a5a856666a29b6089ed60dc22"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "-s",
+      "--format=%P",
+      "0a807510dd40b6344f32ea03ac22eea75946c066"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 41,
+    "stdout_sha256": "4d6934d6db7521bad76e907ee708d50d1894f72d9f245cc84ad83ebdba4eb9bd"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "log",
+      "--full-history",
+      "--format=%H",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9..6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "--",
+      "release/release-intent-v5.json"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "diff",
+      "--check",
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8:backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 42744,
+    "stdout_sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8:backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 18721,
+    "stdout_sha256": "568ef7329bd7e12ea3e71d49ac867497129e95f83653bc4fa683c5ee7e9590f7"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "0a807510dd40b6344f32ea03ac22eea75946c066:backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 43898,
+    "stdout_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "0a807510dd40b6344f32ea03ac22eea75946c066:backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 29518,
+    "stdout_sha256": "081ded23ee36d3a41065b0848fb3a18f6b168e7b4260cc48bfd67d5394227c42"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041:backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 43898,
+    "stdout_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041:backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 35511,
+    "stdout_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041:backend/mezan_mcp/ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 43898,
+    "stdout_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "show",
+      "6472311e3b9c127a1f09dcfe50ac9a49dc8de041:backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 35511,
+    "stdout_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b"
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=D:\\CodexTaskEvidence\\AMASI\\B3_HOST20_24_20261228\\metadata_capture_ff\\source.git",
+      "cat-file",
+      "--batch"
+    ],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 7395794,
+    "stdout_sha256": "f598c98b5b33e89ca551504be541c3e09fcb159928ea690e065cd19c5a08ffea"
+  }
+]

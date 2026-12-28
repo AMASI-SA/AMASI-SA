@@ -1,0 +1,28 @@
+{
+  "checkpoint_commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f",
+  "remote_manifest_and_packet_equal_local": true,
+  "files": [
+    {
+      "commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f",
+      "path": "https://github.com/AMASI-SA/AMASI-SA/blob/f25a3a9d9863e4967ac26edb5412a70a8f5d433f/docs/operations/AMASI-R3-CLOCK-WITNESS-COMBINED-20261228/NATIVE-MANIFEST.json",
+      "bytes": 15713,
+      "sha256": "dd2eb84a526e255d78e4efbd87c9a131f7a36e5deb18c69b124c8ac4089fd4be",
+      "blob": "fa79da718187fe64ace2e8e76e1769aef622e342",
+      "local_equal": true
+    },
+    {
+      "commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f",
+      "path": "https://github.com/AMASI-SA/AMASI-SA/blob/f25a3a9d9863e4967ac26edb5412a70a8f5d433f/docs/operations/AMASI-R3-CLOCK-WITNESS-COMBINED-20261228/NATIVE-PACKET.json",
+      "bytes": 397,
+      "sha256": "3bddcde7b957a08ecd0a0ef6ae5e9a48ce618c0b1e466a97eefc20e783540a9e",
+      "blob": "edf2766d2fd450e07279ad242acb2f4c33122549",
+      "local_equal": true
+    }
+  ],
+  "raw_archive_verified_locally": {
+    "bytes": 690716,
+    "sha256": "3589d3fac59d1298d13126129e66db09200994ebcc5fbec6bbdebe09200ff19a",
+    "members": 95,
+    "manifest_rows": 94
+  }
+}

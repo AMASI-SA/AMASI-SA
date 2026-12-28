@@ -1,0 +1,110 @@
+{
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "matrix": [
+    {
+      "requirement": "Composition preserves reviewed component behavior and complete D465 baseline",
+      "observable": "Only authority runtime/test differ; runtime byte equality to clock after removal of exact original witness block; all component ASTs retained.",
+      "evidence": [
+        "SOURCE-COMPOSITION-REVIEW.json",
+        "REVIEW-01.py"
+      ],
+      "result": "PASS",
+      "detail": {
+        "other_entries_exact": 7691,
+        "intent_full_history_empty": true,
+        "protocol_AGENTS_unchanged": true
+      }
+    },
+    {
+      "requirement": "All 37 original new cases retained without rewritten oracles",
+      "observable": "Clock 24 + witness 13 decorators/functions/helpers match immutable component ASTs; all 37 occur in literal final full run.",
+      "evidence": [
+        "SOURCE-COMPOSITION-REVIEW.json",
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS",
+      "detail": {
+        "clock_cases": 24,
+        "witness_cases": 13,
+        "original_new_total": 37
+      }
+    },
+    {
+      "requirement": "Dynamic time refreshed after awaited loads/accounts and CAS retry/success",
+      "observable": "20 negative cases cover 5 boundaries across 4 genuine I/O seams through native hook with now=None; 4 explicit-now controls still dispatch.",
+      "source_anchor": "backend/mezan_mcp/ai_ads_authority.py:669,719,734",
+      "test_anchor": "backend/tests/test_mezan_mcp_ai_ads_authority.py:371,400,453,478",
+      "evidence": [
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS_WITH_LOCAL_FIXTURE_QUALIFICATION"
+    },
+    {
+      "requirement": "Missing stored witness fails closed before dispatch CAS",
+      "observable": "8 original missing-field cases plus 16 combined cases refuse with reservation and sequence unchanged; CAS seams not entered when witness already incomplete.",
+      "source_anchor": "backend/mezan_mcp/ai_ads_authority.py:759",
+      "test_anchor": "backend/tests/test_mezan_mcp_ai_ads_authority.py:499,565",
+      "evidence": [
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "requirement": "Genuine CAS miss followed by expiry cannot dispatch or refund",
+      "observable": "Concurrent writer alone advances sequence; genuine original CAS misses; retry rejects expired native permit and leaves claim reserved.",
+      "test_anchor": "backend/tests/test_mezan_mcp_ai_ads_authority.py:649",
+      "evidence": [
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "requirement": "Successful CAS followed by expiry retains commitment and uncertainty",
+      "observable": "Four combined cases use real successful CAS with complete BSON Int64 witness, then witness loss and expiry; return rejects, one CAS increment remains, dispatch_claimed and positive reservation retained.",
+      "source_anchor": "backend/mezan_mcp/ai_ads_authority.py:776",
+      "test_anchor": "backend/tests/test_mezan_mcp_ai_ads_authority.py:598",
+      "evidence": [
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS",
+      "tradeoff": "Claim is retained rather than refunded; no authorization to send after late expiry."
+    },
+    {
+      "requirement": "Known valid controls and absence of current evidence remain distinct",
+      "observable": "Four native-int/BSON-Int64 controls dispatch under fixed time; evidence=None reservation control refuses without source-state mutation.",
+      "test_anchor": "backend/tests/test_mezan_mcp_ai_ads_authority.py:528,554",
+      "evidence": [
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS",
+      "limit": "Digest shape validation is not provider authenticity or recomputation of historical evidence."
+    },
+    {
+      "requirement": "Existing native hooks and owner boundaries preserved",
+      "observable": "18 native-hook +31 owner-route cases pass in final 133; unchanged Git entries include producer, gateway, permission, Qoyod/inventory/A3 paths and release intent.",
+      "evidence": [
+        "SOURCE-COMPOSITION-REVIEW.json",
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json"
+      ],
+      "result": "PASS_WITH_SYNTHETIC_PROVIDER_FIXTURES"
+    },
+    {
+      "requirement": "Evidence binds exact final source and does not hide focused dirty checkout",
+      "observable": "Full run is literal clean647; focused21 occurred on parent0a with dirty test bytes equal final647. Reviewed archive95 members/94 hashes/CRC, all365 loaded repo LF hashes match immutable Git.",
+      "evidence": [
+        "NATIVE-PACKET-INDEPENDENT-REVIEW.json",
+        "IMPORTED-SOURCE-INDEPENDENT-REVIEW.json",
+        "UPSTREAM-REMOTE-BINDING.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "requirement": "Live native hard cap, native collector, owner activation and release readiness",
+      "observable": "No live action performed. Current saved producer still returns evidence=None; source CI remains separately owned by author.",
+      "evidence": [
+        "SOURCE-COMPOSITION-REVIEW.json"
+      ],
+      "result": "OUT_OF_SCOPE_NOT_PROVEN"
+    }
+  ]
+}

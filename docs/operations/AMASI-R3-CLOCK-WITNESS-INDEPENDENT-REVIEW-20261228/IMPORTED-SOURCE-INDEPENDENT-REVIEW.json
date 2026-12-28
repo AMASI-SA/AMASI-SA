@@ -1,0 +1,2563 @@
+{
+  "all_LF_source_hashes_verified": true,
+  "files": [
+    {
+      "LF_sha256": "3bac96bdf253fc4a58f43bfa05a9343c0f1351be4563e047736af1bb458e189d",
+      "blob": "54e4b7476d265071677fc90729decbcbd65c6a24",
+      "git_bytes": 7984,
+      "matched": true,
+      "path": "backend/accounting_atomic.py"
+    },
+    {
+      "LF_sha256": "9192223f3deba066e19f3671b5916446b5e002e2105a454b04b9a1df4c480b23",
+      "blob": "fa251f1ed19c440d9b20b97803ba654a94a35440",
+      "git_bytes": 4262,
+      "matched": true,
+      "path": "backend/accounting_financial_identity.py"
+    },
+    {
+      "LF_sha256": "1f9d6dda242e3033229c6850a615fd08da03480bd5208708fcae8b4bf1a5443b",
+      "blob": "2db712aeb9ab693e67dd5819a5930185a3a6acb8",
+      "git_bytes": 93297,
+      "matched": true,
+      "path": "backend/accounting_ledger_v2.py"
+    },
+    {
+      "LF_sha256": "4ee3a5a3775168f23c214448dad35179ee28d1674ba94bd7f51b75fbbfc71f7e",
+      "blob": "56d1a289969a36b1d5e52f824e8e8b58c717494d",
+      "git_bytes": 12276,
+      "matched": true,
+      "path": "backend/accounting_module_contract.py"
+    },
+    {
+      "LF_sha256": "7c5e4f35e2c37efb549cf2bea343b5631f861cb040d956c039440fd09fe2a9d3",
+      "blob": "8c1eb4db7919cebbfbe96564f5b39adb4c43a693",
+      "git_bytes": 8088,
+      "matched": true,
+      "path": "backend/accounting_module_readiness.py"
+    },
+    {
+      "LF_sha256": "4984f67c6223af939ddecc040fa761c6127974dc665a2b321fe8f60d28642342",
+      "blob": "d28f7a7fa4ec90396210e5416b5679f67a60b92e",
+      "git_bytes": 1854,
+      "matched": true,
+      "path": "backend/accounting_mz2_balances.py"
+    },
+    {
+      "LF_sha256": "083fbc551e4ef69eb6304af548306b377bdac218e92478e155ee894ca98d5499",
+      "blob": "68bdc2617ae73454cec2ad41644cf4c8b957c2eb",
+      "git_bytes": 25128,
+      "matched": true,
+      "path": "backend/accounting_mz2_reports.py"
+    },
+    {
+      "LF_sha256": "d01b57255c695ae4970598ea764e22679fd6ea264cfe0c76e0d3fd8a8596d142",
+      "blob": "7d15168cc443c3e5ce39d6a2f31c8d3f1796a988",
+      "git_bytes": 29282,
+      "matched": true,
+      "path": "backend/accounting_onboarding_ssot.py"
+    },
+    {
+      "LF_sha256": "e109507b7c40df8a7be81ae1d88c72ed077c87ec15d89d827415de63c020dc94",
+      "blob": "49e4a6d0c28018be9069a80658fca79eb09c986c",
+      "git_bytes": 3811,
+      "matched": true,
+      "path": "backend/accounting_periods.py"
+    },
+    {
+      "LF_sha256": "3756379947b947002cecbb9b4d3547b7a1d1bd066a89e92302f0131e06876eee",
+      "blob": "f91df7811b10908747810278cf491935c35b3095",
+      "git_bytes": 5127,
+      "matched": true,
+      "path": "backend/accounting_recognition_native.py"
+    },
+    {
+      "LF_sha256": "f3858d3a667c37b7dae1a2c93ade89edf1cbd7212c5a6393c19582b9e078d8d9",
+      "blob": "034ce5bf6c105b3cb0f29f309f062bf5a9079377",
+      "git_bytes": 2115,
+      "matched": true,
+      "path": "backend/accounting_report_dates.py"
+    },
+    {
+      "LF_sha256": "bf8b37d10a7cdce348d624482f41f930be68a4948fe7097cab4b4c36a2c4a06f",
+      "blob": "5af58caf6413f87b50f88a95ffa1e2640a9b02c3",
+      "git_bytes": 22579,
+      "matched": true,
+      "path": "backend/accounting_settlement_service.py"
+    },
+    {
+      "LF_sha256": "e73203c83742c5e07dc246b15ef337159f99faab3c6ff6d46bea52369efb5a7f",
+      "blob": "a508a5fc02af9eba4e0eb59e19bfc6a9d60fdf7b",
+      "git_bytes": 6313,
+      "matched": true,
+      "path": "backend/accounting_write_control.py"
+    },
+    {
+      "LF_sha256": "58e03f72dd18aebb914fb25311cbcacd9482a66250709a50d368318d3d59c430",
+      "blob": "11bf11e76020a2a9019ee2cddbac85c716b72101",
+      "git_bytes": 5703,
+      "matched": true,
+      "path": "backend/ad_spend_reporting.py"
+    },
+    {
+      "LF_sha256": "86855b79725ee93cb6cb7521446bd3a0f640c113064314f2dcd11a3787291a72",
+      "blob": "8b27c785434d7ac6c2600c74cb5d35b63924081c",
+      "git_bytes": 2943,
+      "matched": true,
+      "path": "backend/ads_manager/__init__.py"
+    },
+    {
+      "LF_sha256": "9be8ada89637f5f69d3aa122e7189f864d8bf0ba58e375a6495dda5435e0af8e",
+      "blob": "327b0fb964960ea62197af666071f34f8ced98c8",
+      "git_bytes": 17720,
+      "matched": true,
+      "path": "backend/ads_manager/account_cost_settings.py"
+    },
+    {
+      "LF_sha256": "5c5abc708f6b5a542a71f1d38a234d63a32597272d32e4b68280db373e711bc7",
+      "blob": "8c61d7943a2a22f18e474c52fe7eaecc7dda873a",
+      "git_bytes": 9960,
+      "matched": true,
+      "path": "backend/ads_manager/google_native_overview.py"
+    },
+    {
+      "LF_sha256": "d6c5977fd35407f261583e555c92471160a6181163c7564b876e44d9b5b07fc1",
+      "blob": "c6404c27a9f8548b433c8a016ed19f53d92015bb",
+      "git_bytes": 7037,
+      "matched": true,
+      "path": "backend/ads_manager/models.py"
+    },
+    {
+      "LF_sha256": "0e1821176ea08af25ed2fe3d396488204035e7a435b58be9cc440a7aa2645ef0",
+      "blob": "0a9279e83b387ff58dc221d60442f04f0099520c",
+      "git_bytes": 3394,
+      "matched": true,
+      "path": "backend/ads_manager/routes.py"
+    },
+    {
+      "LF_sha256": "ef71a2281e65be8260058e4185f39035d29ca7c523f8ee19637e27efa9eb7c5f",
+      "blob": "c25b922316d183bf5c8b4492c5a0086d8399c14e",
+      "git_bytes": 123466,
+      "matched": true,
+      "path": "backend/ads_manager/service.py"
+    },
+    {
+      "LF_sha256": "758bd6d96f0d054b46ea068c577ec7cbf4b8ffc0fb9dee5d47203511710b8afb",
+      "blob": "93f267aba0e16fd4c08c424470dfe891ff88c9ea",
+      "git_bytes": 11147,
+      "matched": true,
+      "path": "backend/ai_management_routes.py"
+    },
+    {
+      "LF_sha256": "ed8f6146c14a87ec7b77403773f746487cfa76bb718a5d5f71045dfca640ba26",
+      "blob": "e890fbe93c05ed9f519be0956da2e529e0e8d002",
+      "git_bytes": 16386,
+      "matched": true,
+      "path": "backend/ai_store_access_contract.py"
+    },
+    {
+      "LF_sha256": "8836d0a55dc6d0c8f6ba46de59cdc0a6ec11591f884dcfd280aaa3bf98f02c8b",
+      "blob": "f030f75526f7a5c4de12369820156ce8bb695eb9",
+      "git_bytes": 5082,
+      "matched": true,
+      "path": "backend/assembly_status_policy.py"
+    },
+    {
+      "LF_sha256": "15976e0188e05286680cf0c4244e674f8f35efd186b2b7b9ba2a3b41092181ff",
+      "blob": "45263056812277f7ff48591769dd7b2ef17fce6a",
+      "git_bytes": 22978,
+      "matched": true,
+      "path": "backend/auth.py"
+    },
+    {
+      "LF_sha256": "69536f5efa2e8d72660054bc021dd3e52c294f4790496832740b9e042e47e9a3",
+      "blob": "9b6184a7786c8fb95ecbe763be7dd26af0a50894",
+      "git_bytes": 2799,
+      "matched": true,
+      "path": "backend/awaiting_payment_cohort.py"
+    },
+    {
+      "LF_sha256": "984b00cef3b193f5d62be3ccbb0411ba8e6387b1fb106c9964934c32ef3349bf",
+      "blob": "93db7c5baa277fd94fef1938c32dccaf1a6bdfc2",
+      "git_bytes": 15409,
+      "matched": true,
+      "path": "backend/awaiting_payment_eligibility.py"
+    },
+    {
+      "LF_sha256": "e40490214e82b7e76a2105a1ab9b5718ed770c2e9977f92d747de77b6ae78c63",
+      "blob": "d942ef901006aaa7126f794187c2d68c6dfe7245",
+      "git_bytes": 19268,
+      "matched": true,
+      "path": "backend/awaiting_payment_history.py"
+    },
+    {
+      "LF_sha256": "1a47b6c77f59c84a8ac2b78db2f65ae709305ec31b4eaf3227ac5e7f13012a43",
+      "blob": "4a02246f69c86f0452a38f117b8dce116cb7a977",
+      "git_bytes": 846,
+      "matched": true,
+      "path": "backend/bnpl/__init__.py"
+    },
+    {
+      "LF_sha256": "329634a659e32fed79c3d2743868798e3f418bb9c163a1eee1a2111af70b82d3",
+      "blob": "3ae66206451795ee81a461fce4c491930a37ea56",
+      "git_bytes": 19959,
+      "matched": true,
+      "path": "backend/bnpl/audit_routes.py"
+    },
+    {
+      "LF_sha256": "c1e7859a1c953c1ad70cc88da44c7d23932f9e0bd9967b432938d3d8d04b78b7",
+      "blob": "21f24520b737ad9ac3662dcf1479d5a16d214b13",
+      "git_bytes": 3140,
+      "matched": true,
+      "path": "backend/bnpl/auto_sync_routes.py"
+    },
+    {
+      "LF_sha256": "e80e7f1c84f823ce337edc8a3cec8be9c2b06a9a6d63318498f6722784bcdb0c",
+      "blob": "7ecdec36f439e5f72e876c3d3f3cdab309870bba",
+      "git_bytes": 6717,
+      "matched": true,
+      "path": "backend/bnpl/auto_sync_service.py"
+    },
+    {
+      "LF_sha256": "9139ea33228a30ac5903c4d91ed734953c809f3c066e202f9db90220ed58efe4",
+      "blob": "fa50f265255a3cec0da5f19a7159341f4ee70cbc",
+      "git_bytes": 171,
+      "matched": true,
+      "path": "backend/bnpl/clients/__init__.py"
+    },
+    {
+      "LF_sha256": "381bae225a0eca2af14d1b8c6e3327b855ad9a7a141a2d096fb53ac24fc3e4fe",
+      "blob": "050d8d3cf3b4efa72e1d40fe02b20b29b02fdba8",
+      "git_bytes": 8853,
+      "matched": true,
+      "path": "backend/bnpl/clients/tabby.py"
+    },
+    {
+      "LF_sha256": "4b529fb2d96ab4f4679097215428e00f54322592db102ad68e74c8f0233c687f",
+      "blob": "1fd33833a273d66d8c97edb62d26136e5f96adaa",
+      "git_bytes": 3674,
+      "matched": true,
+      "path": "backend/bnpl/clients/tamara.py"
+    },
+    {
+      "LF_sha256": "119edf7a3b733e483b35267d6085251395bb9e0106cf28cd05b3e4e34b30a699",
+      "blob": "b28dae0bc7b54f04eb4e66f7b13b25018b7eea42",
+      "git_bytes": 21699,
+      "matched": true,
+      "path": "backend/bnpl/config_store.py"
+    },
+    {
+      "LF_sha256": "717bbf8e15c792ef84c08afe5eb491d16bbc06ac928bdb02246db4a1e1c53b47",
+      "blob": "9ef95a5281252dab0db4ee23cffcf2492b029404",
+      "git_bytes": 445,
+      "matched": true,
+      "path": "backend/bnpl/crypto.py"
+    },
+    {
+      "LF_sha256": "d0e87521d65efa03bacf385f16410eb375847cc1df5e5737f2e7a0c5b1af354c",
+      "blob": "36d7259253579fff57abdc8ee7c2096e15be6a62",
+      "git_bytes": 31975,
+      "matched": true,
+      "path": "backend/bnpl/diagnostics_routes.py"
+    },
+    {
+      "LF_sha256": "df289b937bb51796e5092616a9bb0339e22907dceaaa4e6fc9f50e7b5625d893",
+      "blob": "88a820c81251c80964d2940bb88697238a4e16ee",
+      "git_bytes": 12346,
+      "matched": true,
+      "path": "backend/bnpl/ledger_bridge.py"
+    },
+    {
+      "LF_sha256": "1e583ba937dbf76969b46f397fad217596cad0ce44d25e9d9a16513927515011",
+      "blob": "05d575b21e4d4759981625bbe3cd3dda1f1ddf4c",
+      "git_bytes": 15662,
+      "matched": true,
+      "path": "backend/bnpl/refund_audit_routes.py"
+    },
+    {
+      "LF_sha256": "59abf23ac583b4e0cbda41c333fe23dbfd7c926e776b8d03a6ef6e2b6611bf91",
+      "blob": "51515acf7a5fe13d622dc0531375fc449939a4fd",
+      "git_bytes": 24227,
+      "matched": true,
+      "path": "backend/bnpl/routes.py"
+    },
+    {
+      "LF_sha256": "2005f30a6ce27b23cd12dffa6a9a79152ce24c58643d665dbf74d74e35070da6",
+      "blob": "128ef9b1fcb44a2c055ebbd72076df9e0a9ebffc",
+      "git_bytes": 16198,
+      "matched": true,
+      "path": "backend/bnpl/settlement_bridge.py"
+    },
+    {
+      "LF_sha256": "42a73e28b4926235a4af191bedf63a492dfffbe90fafca4555d53c31fe532aa9",
+      "blob": "7eb9149aaff79eb15f86881699f420a3c04c6632",
+      "git_bytes": 57837,
+      "matched": true,
+      "path": "backend/bnpl/settlements_routes.py"
+    },
+    {
+      "LF_sha256": "752869ae3bbd321f8532fe60151088651b5e94a94b7571bfd8718abde9547d93",
+      "blob": "c030ea23fc0332f8016c55c37422d0ce5f2315ef",
+      "git_bytes": 81762,
+      "matched": true,
+      "path": "backend/bnpl/settlements_service.py"
+    },
+    {
+      "LF_sha256": "75b7212f90a99d214625a61bf14569e433bef7256f5498d5da30b4fb71a3bdbb",
+      "blob": "751e4a33fb3d85e6d452a7d02f252ade608994a8",
+      "git_bytes": 17461,
+      "matched": true,
+      "path": "backend/bnpl/sync_service.py"
+    },
+    {
+      "LF_sha256": "b9321aafe7bff6d6bf9a8f74f7450ba0bdcd6d29f5c98b41d0a481c12b7eaa75",
+      "blob": "96092d2578eba0070cd0a529676bc34967c0f0d2",
+      "git_bytes": 10213,
+      "matched": true,
+      "path": "backend/bnpl/tabby_backfill_jobs.py"
+    },
+    {
+      "LF_sha256": "39a9aedf6f5f0568bb892e24738bfa0c4f3eb803bc6b39a57331d5b73d0e1e69",
+      "blob": "4667aee304c01b92a4c3f69968d9917d423e603f",
+      "git_bytes": 16656,
+      "matched": true,
+      "path": "backend/bnpl/tamara_backfill.py"
+    },
+    {
+      "LF_sha256": "a15f0d323c155e1af41deae0ed0a29fd4665181c4798f3f97891da0043ac3304",
+      "blob": "097ffeb784df5c105d708e1d5696fadd41525404",
+      "git_bytes": 2149,
+      "matched": true,
+      "path": "backend/bnpl/timezone.py"
+    },
+    {
+      "LF_sha256": "1cf5d9944a6510069ffb13f14ea1142ccb223b6148919cfc2c1a4a061a7580fa",
+      "blob": "6962c34e22eaec91342103fd5e203b594407e431",
+      "git_bytes": 16136,
+      "matched": true,
+      "path": "backend/bnpl/webhook_routes.py"
+    },
+    {
+      "LF_sha256": "c97760dde113ec76e61dc1c8ea944c7ceeb5750d9c43aa26f8d04ffa272a7cd7",
+      "blob": "07bdb671718244d4b17cbc593ffd78bb819a6b01",
+      "git_bytes": 21184,
+      "matched": true,
+      "path": "backend/campaign_ai_decision_prompts_v3.py"
+    },
+    {
+      "LF_sha256": "4e7247f306956c164ae4fdbcd1a320d393ea7027f6292deaec232ad806045cbe",
+      "blob": "53d4aa70aff06bf50d5745f7224aac4ec75b21b7",
+      "git_bytes": 73349,
+      "matched": true,
+      "path": "backend/campaign_ai_execution_quality_gate.py"
+    },
+    {
+      "LF_sha256": "a157549e0fc631e39cce56ba4dcd09ce312981131723206e087941770c376e21",
+      "blob": "88d9fd8c764b3df6c6f0aeadba3e9565e041934a",
+      "git_bytes": 137153,
+      "matched": true,
+      "path": "backend/campaign_ai_monitor_legacy.py"
+    },
+    {
+      "LF_sha256": "2df769f7f4a4d0a9bc2022819eb68b4eda2fadd4fcd0eaa4a1fb7b1bdea05546",
+      "blob": "ce2bdc1bb26fbb3a84cecb8e5154c68c7aa0736d",
+      "git_bytes": 3515,
+      "matched": true,
+      "path": "backend/campaign_ai_profit_accounting_gate.py"
+    },
+    {
+      "LF_sha256": "9ed429e095bf3b077c8782c78d519bcbd9becaf6f1de13abff2cfb2ce9949f82",
+      "blob": "89cc25f95293d4b7b8dd6be798f225ace162ea57",
+      "git_bytes": 8722,
+      "matched": true,
+      "path": "backend/campaign_ai_research_contract.py"
+    },
+    {
+      "LF_sha256": "a45bfb35696af751f3b73a7e6bddfcdbf14f9e10afa62cc6f8abd973426e681d",
+      "blob": "549058b86629a7ea9271cdd762dc64cc7fb364cf",
+      "git_bytes": 49915,
+      "matched": true,
+      "path": "backend/campaign_ai_snapchat_autonomy.py"
+    },
+    {
+      "LF_sha256": "6243c1f69713531fee34d0c92c22455e691d2bffbe6cca08a21f54b1f0f12c58",
+      "blob": "cca4c78ae0ca5e01657d2c554bf682f368317214",
+      "git_bytes": 4062,
+      "matched": true,
+      "path": "backend/campaign_amasi_research.py"
+    },
+    {
+      "LF_sha256": "aac6d983a61f667ea358a7c557d626a0582c8aa246c08af12ed409841d57b04c",
+      "blob": "e73fec8cc7d96e7688c9b271f08453903c12c4c7",
+      "git_bytes": 6634,
+      "matched": true,
+      "path": "backend/campaign_price_review.py"
+    },
+    {
+      "LF_sha256": "ad296f5f860ab0e1e334b99fd05431fd485cbc37b8e539750f1d7c26a5daa73e",
+      "blob": "51d0ff2dddc24db118ee7fd494e760c39b3c623b",
+      "git_bytes": 5918,
+      "matched": true,
+      "path": "backend/campaign_product_catalog.py"
+    },
+    {
+      "LF_sha256": "155c12724c3d823b6dc86111375ca64daa395ada63c0a65d8ca87d447afce198",
+      "blob": "fd775362e666c5084dcb2d3723738965c1faf911",
+      "git_bytes": 22820,
+      "matched": true,
+      "path": "backend/carrier_handoff.py"
+    },
+    {
+      "LF_sha256": "c47cb86e0d0591b6581ed07a0a2f3d32b441f62003d2b08b01d796d0f377c44f",
+      "blob": "d8ded68965aac190c8a4d33b20dff44a0290ab70",
+      "git_bytes": 1522,
+      "matched": true,
+      "path": "backend/component_status_policy.py"
+    },
+    {
+      "LF_sha256": "86403d8dad11beec6962bc2f59f8a8f979fcba7df0de488a8bf319be1828f977",
+      "blob": "7e53c482c72eebfe854ed58fe264c16d91b48b4b",
+      "git_bytes": 6365,
+      "matched": true,
+      "path": "backend/courier_shipping_policy.py"
+    },
+    {
+      "LF_sha256": "d4b96530f4066d2c77b3f4d3da550d7f200675248fadeb54af70991af4a2eaec",
+      "blob": "968df1a2a9a8849f18b60104631eb9d7371ea4b3",
+      "git_bytes": 16073,
+      "matched": true,
+      "path": "backend/customer_identity.py"
+    },
+    {
+      "LF_sha256": "6cfdb266f9dae58f8ce99fb5e0f00f495100cb5c388d55eef933426827f5ccff",
+      "blob": "c61d14c69985afadae23d7e56231c14c07e60701",
+      "git_bytes": 525,
+      "matched": true,
+      "path": "backend/customer_intelligence/__init__.py"
+    },
+    {
+      "LF_sha256": "f2ce4e0e012eb2819712c42d1fa9eb8a2e71c7a6e9f4809903446e39cf8ee9b8",
+      "blob": "d28636ad490ae6cc70a42ce6c0593608486fb49d",
+      "git_bytes": 26230,
+      "matched": true,
+      "path": "backend/customer_intelligence/channel_gateway.py"
+    },
+    {
+      "LF_sha256": "803537726aefb90f1f076dc7c049521d6fb88384348bb5642b791fef37d201f1",
+      "blob": "dc04971f52cde3bf835054ebd8e734f5a3e077a4",
+      "git_bytes": 13297,
+      "matched": true,
+      "path": "backend/customer_intelligence/foundation.py"
+    },
+    {
+      "LF_sha256": "29743dabd259793fa0468c02a5c92dc6680d0f3a1e1bb5ce4e33bf0005c6b14f",
+      "blob": "7867b356253b13c77e6defc5c43758aa8916019f",
+      "git_bytes": 19958,
+      "matched": true,
+      "path": "backend/customer_intelligence/inbox.py"
+    },
+    {
+      "LF_sha256": "ac6fd8eafdfc07c1d5827cfdc2b3f3e1a1d0eba7a09aa94d82e518a4de753472",
+      "blob": "45dfd53e5895570cfcf514d8ba3491381ce14820",
+      "git_bytes": 13780,
+      "matched": true,
+      "path": "backend/customer_intelligence/instagram_provisioning.py"
+    },
+    {
+      "LF_sha256": "1ca20cd35edfb21730d9c46ebd044269903bd84f16093ca5f7051ea445e628a4",
+      "blob": "d6ce1fe22209327b34b728619326b998254b0072",
+      "git_bytes": 11399,
+      "matched": true,
+      "path": "backend/customer_intelligence/learning_contract.py"
+    },
+    {
+      "LF_sha256": "27f75949dde67d3296c8d5be351f6fe3bd9cf7a2319a772985423c34cb473305",
+      "blob": "88e6d2391df3ff682856fc57dce6080e41eedea0",
+      "git_bytes": 4711,
+      "matched": true,
+      "path": "backend/customer_intelligence/learning_status.py"
+    },
+    {
+      "LF_sha256": "2dcc63441ccdf87359ede8292f8172bfc6140c78c47f87da7bac5df7ed8d077b",
+      "blob": "8d3fe926d9196f3bbdb3464f920314678df2ffe2",
+      "git_bytes": 29641,
+      "matched": true,
+      "path": "backend/customer_intelligence/learning_worker.py"
+    },
+    {
+      "LF_sha256": "e7df00316dc18a67a9eb3ed73a4121e7ae6d0890b048026275a68ed9c73b8521",
+      "blob": "070cc8740b438869c997e8c12bd9718326c85bf7",
+      "git_bytes": 8972,
+      "matched": true,
+      "path": "backend/customer_intelligence/models.py"
+    },
+    {
+      "LF_sha256": "8eca77b5d1e0022efac05dc6646da60f685767ea84c7d806558150cd82800339",
+      "blob": "e218fc67864b28b148440f0ce1c0ac4e89d61cec",
+      "git_bytes": 45790,
+      "matched": true,
+      "path": "backend/customer_intelligence/reply_suggestions.py"
+    },
+    {
+      "LF_sha256": "e943abf27037bd3d2c529e92c1bf5d6870db9ea9beb8623906dc1d3fa799424c",
+      "blob": "773c86b5d5b28e8f5aec76ee1acacae546216ef9",
+      "git_bytes": 16976,
+      "matched": true,
+      "path": "backend/customer_intelligence/routes.py"
+    },
+    {
+      "LF_sha256": "670a15f63ef478761c0a77c7e3cefeaa49c97a667c7d28a44ad1d3c7470e0634",
+      "blob": "b911bce0465d1cf12932633a0713efd215515a2d",
+      "git_bytes": 21736,
+      "matched": true,
+      "path": "backend/customer_intelligence/service.py"
+    },
+    {
+      "LF_sha256": "08732c7560e6a102e86bad8ca675138d4505ec8a1ebb3396562e37cf70880c8a",
+      "blob": "1f72ce63873457a8cad0367824a46f44835d58ac",
+      "git_bytes": 16465,
+      "matched": true,
+      "path": "backend/dashboard_ads_account_results.py"
+    },
+    {
+      "LF_sha256": "76a6546bc9077664124c88de95d8fb84296e4b28f6e03e5338263fe4b830786f",
+      "blob": "523ba90a0eb8d7a8731c1c30561a6cbc8c81b9c7",
+      "git_bytes": 10843,
+      "matched": true,
+      "path": "backend/dashboard_ads_costs.py"
+    },
+    {
+      "LF_sha256": "b3f56e8a659a703f9f69ccae7c53ac7d6d2a2e8cd108699174bcb8e7b0a58bf8",
+      "blob": "8a1dee64f25f27f04914400d255a8e8ed2583cad",
+      "git_bytes": 5226,
+      "matched": true,
+      "path": "backend/dashboard_ads_periods.py"
+    },
+    {
+      "LF_sha256": "e10212602aaf84f00d6414fe3f5e9b2851c22f40db6a92f12f120b791c8c098c",
+      "blob": "8af0d1b12076f308b351452a0f4cd9f707e06ea6",
+      "git_bytes": 1066,
+      "matched": true,
+      "path": "backend/dashboard_cpu_budget.py"
+    },
+    {
+      "LF_sha256": "8b9c016aa52813fc8570f1ac500b948b485d462eaa85e5e6e1e4533615b6f8d7",
+      "blob": "04069144477c297a7d9b5f24532fd1f03515de2b",
+      "git_bytes": 9727,
+      "matched": true,
+      "path": "backend/dashboard_edited_payment_fees.py"
+    },
+    {
+      "LF_sha256": "be9797f937bf0811f3bb7cada8aac8f634e5d17c9ed1a340a15a5f3ff8ca3efd",
+      "blob": "5b8d4677f53ff53aa9102ee4532f4b84502c11cb",
+      "git_bytes": 25766,
+      "matched": true,
+      "path": "backend/dashboard_operational_statement_fees.py"
+    },
+    {
+      "LF_sha256": "28093c073a93ec8f4e355b5c654358d5fcaf42ed3b4ba09f17d803a4ce2347ce",
+      "blob": "548d24f1114269d621b4a47468500724ec24c027",
+      "git_bytes": 78969,
+      "matched": true,
+      "path": "backend/dashboard_payment_fees.py"
+    },
+    {
+      "LF_sha256": "584b377f3a25329c2f7f8489384b91326d592dde298bae81e4e2dcfe25ed191a",
+      "blob": "7de9118442449977901f50b1d94013f2821f203e",
+      "git_bytes": 43982,
+      "matched": true,
+      "path": "backend/dashboard_snapchat_spend.py"
+    },
+    {
+      "LF_sha256": "471e76892cc1f359d432ee4685bf98434430ccabc5c770009ad0a40a1f67c3f4",
+      "blob": "0eb54f26adce784bae29f30264ba9ac1881e161a",
+      "git_bytes": 5236,
+      "matched": true,
+      "path": "backend/dashboard_snapshot_cache.py"
+    },
+    {
+      "LF_sha256": "d48cfc2af72e43bd3d4f9f6d8bee603271ca60fe2fb0c344cf36444aeaeafb00",
+      "blob": "34a46461ada272841f550a37e16b2d6d5e47da0d",
+      "git_bytes": 25941,
+      "matched": true,
+      "path": "backend/dashboard_split_payment_fees.py"
+    },
+    {
+      "LF_sha256": "ca2d323fbdda9d894d01412aa24e1a45a76dd20c53273eef5727b766d92d7112",
+      "blob": "ffa8c146b7193a6220bc0add2c72ef4250682a18",
+      "git_bytes": 8391,
+      "matched": true,
+      "path": "backend/dashboard_tiktok_coverage.py"
+    },
+    {
+      "LF_sha256": "e6af1c60cfd22c0322ecc99021cbf6c0af674932983b6d07b0e6aeab7f7f5c87",
+      "blob": "53d98423e81a307bef9c79724a433df0cf24c65b",
+      "git_bytes": 28443,
+      "matched": true,
+      "path": "backend/dashboard_v2_ad_costs.py"
+    },
+    {
+      "LF_sha256": "79f18c1afbfb9034a5c47def3bdc55acd095d2bef2c3bcb05085570581afa3a0",
+      "blob": "ab39ce6ac68928159910a0caeddcf2c19fc9cb74",
+      "git_bytes": 19348,
+      "matched": true,
+      "path": "backend/dashboard_v2_ads_executive.py"
+    },
+    {
+      "LF_sha256": "2d4bafc8468b3c99b53abe06021409d24e6234ae4bd64f4c2c426bc1c228e5a3",
+      "blob": "bdaa09535f0310686a2981c18617b1a1ae8ae278",
+      "git_bytes": 139143,
+      "matched": true,
+      "path": "backend/dashboard_v2_routes.py"
+    },
+    {
+      "LF_sha256": "2cae63da34f9bdd280c1507db6be57d3ed6527c74c094d57c24f69fa309dc695",
+      "blob": "f3bf7deb693463d2dc4deedd782453dc8b28a29e",
+      "git_bytes": 9329,
+      "matched": true,
+      "path": "backend/demand_read_diagnostics.py"
+    },
+    {
+      "LF_sha256": "9d104a8879ca3678240700ec7f3b9bfb6bd6a07d40a367a9554c5a235a2d6fa9",
+      "blob": "8dea65bacdf349bb6a5efcdd1a20db034b63d813",
+      "git_bytes": 20750,
+      "matched": true,
+      "path": "backend/employee_payroll_status.py"
+    },
+    {
+      "LF_sha256": "a4fd431a3bd8efe142d9389230ac4b6e3509403728d83629380b0e2bd70fd66c",
+      "blob": "bd58b2f36a130833bc486fd3aff4b648aa5e9052",
+      "git_bytes": 26457,
+      "matched": true,
+      "path": "backend/excel_parser.py"
+    },
+    {
+      "LF_sha256": "97144a7da641b3727e807427881fc7438ca0a20fcc8d44b3fdbf5b227a6261fa",
+      "blob": "b7d4286db484ddf2e38d12956048ec4193105010",
+      "git_bytes": 50809,
+      "matched": true,
+      "path": "backend/expenses_routes.py"
+    },
+    {
+      "LF_sha256": "c47b1b6df8787c9cdf337480432bbfc20875479b068a3c37e1255de53a6ea4cd",
+      "blob": "0e87208e5d4776ac26fb21e66245b51429264fe1",
+      "git_bytes": 2662,
+      "matched": true,
+      "path": "backend/external_amasi_storefront.py"
+    },
+    {
+      "LF_sha256": "54fff0c9018af31a05510d9fa38164a76a04f159f7148d40fab6568d13b08db6",
+      "blob": "0c8e98de46fed6d76e5e8d237a18194cd16678b3",
+      "git_bytes": 4193,
+      "matched": true,
+      "path": "backend/external_browser_connection.py"
+    },
+    {
+      "LF_sha256": "9e332f140284167d2e4a90be6d0ae30ee94d36830b35b6535b8ebe5c83e4e424",
+      "blob": "0b482c8d0505a51b12c7acd063c61db1df3d1603",
+      "git_bytes": 5210,
+      "matched": true,
+      "path": "backend/external_storefront_pilot.py"
+    },
+    {
+      "LF_sha256": "cb63921e1798cd3efa7ea1050afd8983069bd1c3790fd5a46245e5bf67a5cfc4",
+      "blob": "38cd0daae91ccfb694ad985fef11e900eb8ed517",
+      "git_bytes": 643,
+      "matched": true,
+      "path": "backend/first_party_attribution/__init__.py"
+    },
+    {
+      "LF_sha256": "5bc921084fdc5b5253552e1c613f953e02a9b757637560e6593871f41f74108e",
+      "blob": "c128501c82cd91f15ef17db2b46f1395063d08c4",
+      "git_bytes": 22909,
+      "matched": true,
+      "path": "backend/first_party_attribution/core.py"
+    },
+    {
+      "LF_sha256": "029c1aaa1ae3e5acb4582e4142d6cb383701870c7efc5757b76f456bde87064d",
+      "blob": "695fd91d347137c02e2852cf907b48ff3b0dc551",
+      "git_bytes": 6675,
+      "matched": true,
+      "path": "backend/first_party_attribution/live_sources.py"
+    },
+    {
+      "LF_sha256": "0d245887fa82b94aa477501755744fc6fa9877b8a7026137e71c66631a96ec5f",
+      "blob": "90c8bd7d813d0c709027947744ab67cca97122a7",
+      "git_bytes": 5484,
+      "matched": true,
+      "path": "backend/first_party_attribution/routes.py"
+    },
+    {
+      "LF_sha256": "3ac5808d9ade80cc333c818be59b0f88edb0d89e323aaa95312c9dde0d92556f",
+      "blob": "35f20968f9ca6609c6b859bdfb9595c2ad6d467c",
+      "git_bytes": 14621,
+      "matched": true,
+      "path": "backend/integrations_control_center/__init__.py"
+    },
+    {
+      "LF_sha256": "0fbe23b69ff5493fd9b893358db00f47d4b72a88490077a058b0572a667096f4",
+      "blob": "d63baabed7050302b552972b65ca7d038f361050",
+      "git_bytes": 5924,
+      "matched": true,
+      "path": "backend/integrations_control_center/ad_daily_close_proof.py"
+    },
+    {
+      "LF_sha256": "00ef8b6ab3fe5654db1981cb53b96aceb42bae8e6733b21cc013e28033f6a412",
+      "blob": "2de2a8e1890f5553ae0695f9aa29009344e9592d",
+      "git_bytes": 6568,
+      "matched": true,
+      "path": "backend/integrations_control_center/ads_platform_hourly.py"
+    },
+    {
+      "LF_sha256": "65211efad5b7b7ed4a5d39aa9eca8e9b163796b9ed2f7c855424cdc1ccd84fbb",
+      "blob": "0f4ed006c8437fd43a13a1d48534376b7cd9ae66",
+      "git_bytes": 30164,
+      "matched": true,
+      "path": "backend/integrations_control_center/campaign_product_associations.py"
+    },
+    {
+      "LF_sha256": "3c3bfb4d544f689a9587d83da94701beeafd54c3aab6c8566acbd7253550c47b",
+      "blob": "d2438ec4c8ba60dbfbef578109a4100aa06d39e3",
+      "git_bytes": 17588,
+      "matched": true,
+      "path": "backend/integrations_control_center/catalog.py"
+    },
+    {
+      "LF_sha256": "f93650b4146087d0892c8f81ac17cc37e667687b4c2a8ba62a1c301bb94a31f1",
+      "blob": "8e9afcd811b28406d845967a0e7642519d5a5122",
+      "git_bytes": 3148,
+      "matched": true,
+      "path": "backend/integrations_control_center/dashboard_ads_executive_routes.py"
+    },
+    {
+      "LF_sha256": "9b701e8163c9032ada7c897e43660253521b5237f3127b7411a2a8dbe2417950",
+      "blob": "fc647bfdfbca90a392a43d777280207b2bba07f4",
+      "git_bytes": 8241,
+      "matched": true,
+      "path": "backend/integrations_control_center/dashboard_authoritative_summary_routes.py"
+    },
+    {
+      "LF_sha256": "3a0fd5b7fe68431f7414642c6fc9d50b1b3f2b09ba6bbf46a39ae79487a4c145",
+      "blob": "d4d2e9843594620b6d296b2634b18669819cf1a3",
+      "git_bytes": 18654,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_account_selection.py"
+    },
+    {
+      "LF_sha256": "e6e49d9d6044fc231ef8bc9aa89a3a96210b8b0bc926d9a62db05249ed3749ac",
+      "blob": "27e44bf4145c7815c1e075bd7c46a4915a4da09c",
+      "git_bytes": 93125,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_campaign_builder.py"
+    },
+    {
+      "LF_sha256": "2f5344e178ed7684e61e3d3791ac0f863737e0ac1af45c30b41887a398ce2e35",
+      "blob": "07237d4c39ab94ab4a72e2c09b2b307dc5c20ede",
+      "git_bytes": 29545,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_campaign_contract.py"
+    },
+    {
+      "LF_sha256": "d43bd74475ea074f801613de57df12dc5dfaab95a161ba0648a93732e7f1582c",
+      "blob": "f1337f2d9baf2df57c555065960c0078ad8c5a06",
+      "git_bytes": 14810,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_client.py"
+    },
+    {
+      "LF_sha256": "f36695a60eaed4b3ea06771786d4f26a48b08cc60a8b62fb828f078e193adc9a",
+      "blob": "20eac816b9324c09b53159f6c3d4da72175a7983",
+      "git_bytes": 46302,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_management.py"
+    },
+    {
+      "LF_sha256": "bb1baf9373fbce2fc024ce618bec59fabf6c5464ec2fafa90e4f3461c4d8874e",
+      "blob": "f1352cd78fa2fa3fa0db5ca3e6008ce314f45213",
+      "git_bytes": 38412,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_reporting.py"
+    },
+    {
+      "LF_sha256": "35c5f03c29737505f5d251b1cea875182bfb62cc6ea98f14100f29937a78908b",
+      "blob": "04bc5aa4e7a0708af5159457cb2ddb8811f0f34f",
+      "git_bytes": 31826,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_routes.py"
+    },
+    {
+      "LF_sha256": "4fcddcd70b3d17880181c55c765aa8597e564e06f3ffc657b9cf421f65896c31",
+      "blob": "57aeee047b62fb677a3aed6472d79b5ca60d8fb6",
+      "git_bytes": 22639,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_ads_workspace.py"
+    },
+    {
+      "LF_sha256": "0f48434223b805e25cd1c7e11a934a0051af73c8ad29308fa975c76bfbd4cf83",
+      "blob": "7c5c37f392f66735fc2c18c895c81f2370a6cf60",
+      "git_bytes": 19768,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_analytics_realtime_routes.py"
+    },
+    {
+      "LF_sha256": "70ecec80cc41a6ae9a5fd330a7bc93b356ab569e59d2ad9f77a9484da9bda1fc",
+      "blob": "2cc9f517c8d0a8043424740d995b12e3fa2097d0",
+      "git_bytes": 14345,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_analytics_source_attribution_routes.py"
+    },
+    {
+      "LF_sha256": "f64a4146e4be7aff4c6c0f7c5bd19a3c1535730f6b4cc4db33766e6ec0e6b4d5",
+      "blob": "3cbe7859a4e2dc37f91cd523a8303265ddbe97ef",
+      "git_bytes": 11392,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_connections.py"
+    },
+    {
+      "LF_sha256": "3c3aa58f64dd819fccebb2c9fd6d4a5470baa9980c83fb2bd0494979389540e9",
+      "blob": "04f95b58646dba5eafca4546f4ba52901857b3f7",
+      "git_bytes": 3459,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_credential_refresh_cas.py"
+    },
+    {
+      "LF_sha256": "1e2936f46887ff9ba598d0dc6f8326346e4861e8a98757f50daca5634865edbb",
+      "blob": "b31c75db013c6c1fdaf5873ff18c7db7312e357b",
+      "git_bytes": 14490,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_dashboard_spend.py"
+    },
+    {
+      "LF_sha256": "9944cac8f38ba53a62eb4aab31739a18b88363fc0b3892b3b370946e1ee3e2fe",
+      "blob": "0fea33b1bc01a808e7dedeb00b1b6244ec6ec06f",
+      "git_bytes": 6387,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_discovery.py"
+    },
+    {
+      "LF_sha256": "319d9c99fbcc035db4b275e5c0bfdfe6d1ba3eef508ae5c46a8fda6283cb86d2",
+      "blob": "8548044e0db9b20bac839a3d3ce6bf3847eeb36c",
+      "git_bytes": 2683,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_error_resolution.py"
+    },
+    {
+      "LF_sha256": "82949338d3e9b14fc0a8fa5c2b5744a09f7de6111c0b7e96df7aeddfbdcee986",
+      "blob": "080a7f0c322ed9ec60887abab4270f7df3a1ab4a",
+      "git_bytes": 20730,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_merchant_registration.py"
+    },
+    {
+      "LF_sha256": "9523ed45eb4f31e56213e9ada763f7c98b83400184ff92499e1cc5523106f778",
+      "blob": "e97f8b681ce40d02e723df4a875f7db479a3ba37",
+      "git_bytes": 11253,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_oauth_security.py"
+    },
+    {
+      "LF_sha256": "a674239fc17dc3612479f49a0779347b6f5913385f6294e97222b12e8df8f135",
+      "blob": "d68a078abef1b88e5e86b244de55c95b4254d2e8",
+      "git_bytes": 10450,
+      "matched": true,
+      "path": "backend/integrations_control_center/google_projection.py"
+    },
+    {
+      "LF_sha256": "e7a391b3f13b1f7b12f1df2bd4109f2ab41560cd7a4a833a5fe63205e8228c49",
+      "blob": "83b2d2c2c64f4ce2fe49bc324cb8a2b6119eb3c1",
+      "git_bytes": 40421,
+      "matched": true,
+      "path": "backend/integrations_control_center/legacy_readers.py"
+    },
+    {
+      "LF_sha256": "7a412721a37767712de22e739f0052599afa9a19a2757376378575460837a3c5",
+      "blob": "5fee6bc47c12764404ad1ee0eb611c977142e579",
+      "git_bytes": 14932,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_account_selection.py"
+    },
+    {
+      "LF_sha256": "cd7c670ed1e0576b9f880f22ddc9af3c2cc461c4bc7535752c0df3ca043066a5",
+      "blob": "5f321b96120eaf0f10398cf50642e9cd5618ae64",
+      "git_bytes": 17917,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_campaign_management.py"
+    },
+    {
+      "LF_sha256": "54b63c5157cd8ba87445a8c973c8075a57ca5967b50e67c84a153634122b734a",
+      "blob": "db89d3192eb28ce4a43b9b13db97e1605aeb93ea",
+      "git_bytes": 16176,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_campaign_reporting.py"
+    },
+    {
+      "LF_sha256": "98f72f56ddf92754ce3890b4edf7d5b1a2cb430ddb6c1fb3b5592907f7d14504",
+      "blob": "08e685a884cb506420ffcbbe56006a7d82ee4934",
+      "git_bytes": 2940,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_catalog_native.py"
+    },
+    {
+      "LF_sha256": "7311840ecddb13769fa04a0f52a1de4d66dd1f721138fce283f2f1695251ba03",
+      "blob": "134b5fd3012d34dd8acd5b36ca3ed91fad712d15",
+      "git_bytes": 13054,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_connections.py"
+    },
+    {
+      "LF_sha256": "c8b50a6df48d147478e7b40b99d6e14416806c5058e354ee47061accaf65c704",
+      "blob": "f7d4c3f4ff7bf2805fbbff4eb320fbfab86d0916",
+      "git_bytes": 8775,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_dashboard_summary_routes.py"
+    },
+    {
+      "LF_sha256": "c5776cdeba9d041bf373a8b85745fcbaaae85dfdb074b7840a722bd943aa9d98",
+      "blob": "d4e25e5b768d51b8fa1782fb720b413d720752c9",
+      "git_bytes": 13018,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_discovery.py"
+    },
+    {
+      "LF_sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89",
+      "blob": "8d54c0c4efa8faa56d80efde5d0aae87ceddffde",
+      "git_bytes": 22828,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_management_readiness.py"
+    },
+    {
+      "LF_sha256": "347c5fd83cf75053af275aaaa71e0d180f1d10a30f15f9239367e5adff1ee13e",
+      "blob": "55309b73c65bd0419603058bdb59b1c31602f04b",
+      "git_bytes": 24125,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_native_reporting.py"
+    },
+    {
+      "LF_sha256": "406a664e7d8134d9d6d8bb143b6d0bcee5511cb183cf5ce6e38af8d3eab7b21f",
+      "blob": "bf4aa8c2143d81cd04b59a30012c222c2e45f774",
+      "git_bytes": 13513,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_native_reporting_routes.py"
+    },
+    {
+      "LF_sha256": "4221447da1af2250f67fbab36d654747221852efc05a3bea0b9eabfa7cbeeb35",
+      "blob": "a7cf07d38a1c1443bc769c63f09b302a1cdf3f71",
+      "git_bytes": 12697,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_oauth_security.py"
+    },
+    {
+      "LF_sha256": "1a3c102979f5c557baadd32c34cf78978278f1d04c9329d71ec51499d4e7e37b",
+      "blob": "b8b38c106377ab59765ddf2758f9514e313b5038",
+      "git_bytes": 12093,
+      "matched": true,
+      "path": "backend/integrations_control_center/meta_projection.py"
+    },
+    {
+      "LF_sha256": "a9c38ae28a63eac8fb5df4e0d59923fb3cbf9de7b93e3679e47d2603e2dbb793",
+      "blob": "13cce47b380ade07bcb7fcbe6292e7bb18a1727c",
+      "git_bytes": 9971,
+      "matched": true,
+      "path": "backend/integrations_control_center/models.py"
+    },
+    {
+      "LF_sha256": "0fc618cabbf573df3637b7f717ac6cfd2b678fe36921c79d568cd1b1aba35ffb",
+      "blob": "cf10f36e7b7697c709551235e1b6693480171cd5",
+      "git_bytes": 9172,
+      "matched": true,
+      "path": "backend/integrations_control_center/routes.py"
+    },
+    {
+      "LF_sha256": "db42e7c198d67f77a121513ffd61f5af12b012012adc7cf1356016eff76a8a72",
+      "blob": "ad901176a0379e95900f20f4cf172227bd13542d",
+      "git_bytes": 60686,
+      "matched": true,
+      "path": "backend/integrations_control_center/service.py"
+    },
+    {
+      "LF_sha256": "91df9d695d017f15134bb7c5ca615e770e2064f5a822848670959e911697d163",
+      "blob": "1c15cdef25145ecb0a11f832bc5c9dae91ec65fe",
+      "git_bytes": 22949,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_account_delivery_refresh.py"
+    },
+    {
+      "LF_sha256": "b2ce4f8fe6201037e0f78e4059395fbba4768773f845d74d5c2ca3eee4123275",
+      "blob": "b434495f68bc62c83299281cfd2a44f2dfd703af",
+      "git_bytes": 21662,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_account_hourly_chart.py"
+    },
+    {
+      "LF_sha256": "121edb94a46700a3d7b2180cb37fea5bf8cb9e1352bbdcd1357dc33af4341b65",
+      "blob": "f2197c432cdef81ac18a19427410ff7cb4716ff0",
+      "git_bytes": 40110,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_account_hourly_refresh.py"
+    },
+    {
+      "LF_sha256": "85a571fcd84765aff3e01a1da68a63f285b3eb4ff396b2eaaa0987d9cdc51483",
+      "blob": "6b788b99836005c164647fdbbbfb5c26d7135237",
+      "git_bytes": 31693,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_account_selection.py"
+    },
+    {
+      "LF_sha256": "2170b6ea8b497da28af1e999369fab142ff2ec99ff2dead6eaf06a87a680bab1",
+      "blob": "b18dc8a95f551b6ab19a021654a8b2f7c8f7ebd3",
+      "git_bytes": 51776,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_account_timezone_manager.py"
+    },
+    {
+      "LF_sha256": "151e5684e571a83cdcf9915eead2fd761d64fe75a2bd1b3e6c2f9132efa9a3bf",
+      "blob": "8189702fccd382f0b17655b26ca26f76954437ca",
+      "git_bytes": 940,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_account_timezone_retention.py"
+    },
+    {
+      "LF_sha256": "5d09dfaeee9efc5f3c8b5721ab5b067a6e69d31b7192bd6282bfe5cf547f10b3",
+      "blob": "39a2d4ca12841375531cd71d074313ce95603285",
+      "git_bytes": 5303,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_active_campaign_filtering.py"
+    },
+    {
+      "LF_sha256": "d45c57d894cf8418ea9b8150c350a07d6a52e102f8c62dea37cc0a1fa37f3bd7",
+      "blob": "5d32f5b3591b459fa6baae1879b4d12c84afe828",
+      "git_bytes": 66521,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_ad_performance.py"
+    },
+    {
+      "LF_sha256": "8406da85b9bdee5b73a58e117b513fc935dc5f81d0948a18060df6e41ed8d238",
+      "blob": "f59e9f214c94cff0d8410678ba0c0bee7d53e938",
+      "git_bytes": 1423,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_ads_manager_attribution.py"
+    },
+    {
+      "LF_sha256": "d9fbe7dbbcb5ad8c3be94286cc341386576f92a6ada9247d07137c9ddea5928a",
+      "blob": "852777545fff0442c61c227f3a677619be1da47d",
+      "git_bytes": 12462,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_adsquad_parent_delivery.py"
+    },
+    {
+      "LF_sha256": "e6a4ae5ff022ea41ea5ea4ee97eedc329b52b25cb8690ff0283f2ad4b88a0fc5",
+      "blob": "de375cd0b0326555d42860e3a8d3ab6b26cf2882",
+      "git_bytes": 55171,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_adsquad_performance.py"
+    },
+    {
+      "LF_sha256": "c6e3c9de81a9113b0c376f40de721e112b378b151390095f5bf8500cf9a50c45",
+      "blob": "3acbbd000203aa0fa55338ca48f68b661d294793",
+      "git_bytes": 5191,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_adsquad_status_delivery_separation.py"
+    },
+    {
+      "LF_sha256": "4f70a328437539820d2880d1ac6682398a4817a3c4b6f72980ac6db10c1b9bb8",
+      "blob": "477c9aa37faabdee4e14393c38102650463b25a1",
+      "git_bytes": 50668,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_analytics_backfill.py"
+    },
+    {
+      "LF_sha256": "ae42a39e2ab211e19e6838430534ce48af82d7a0455e477458d5d2ec076085d3",
+      "blob": "ba8e3b70d3316c1cf724d17f14861d5c45b8e43f",
+      "git_bytes": 7497,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_catalog_refresh.py"
+    },
+    {
+      "LF_sha256": "442c69ad768c7c49d32b8f40c292ba89fd3e4f5748747cd792b53098a1ce7925",
+      "blob": "24fd07ebc3d0c7955619ea766a9fd7c2ac00a194",
+      "git_bytes": 21330,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_created_order_semantics.py"
+    },
+    {
+      "LF_sha256": "e3101d96b1ab000bb1c6bb64f232decb2493c57e49214b1304f9ff29765dcade",
+      "blob": "eb218dc3b9d995d9f1f903bbb940c2e65e4e93ac",
+      "git_bytes": 292211,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_management.py"
+    },
+    {
+      "LF_sha256": "b78ed757ae5808a055f0217397aa0e0cc0fad61cbc4d24f1b455f15622fadd80",
+      "blob": "689cf420cf1f1d4af90449990fc65fdb781367e7",
+      "git_bytes": 33103,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_preview_async.py"
+    },
+    {
+      "LF_sha256": "240c4042b4e1b039f4a8ad0a8d0e4fd27df90007851d011adeaf038cc213f88c",
+      "blob": "f92e696961331de7ac36ebb6afbdd2acadb3e34b",
+      "git_bytes": 66720,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_publication.py"
+    },
+    {
+      "LF_sha256": "0614d9de554943dcfd9de00c676ad8391c7378714e7d2752e993aa7eda609118",
+      "blob": "6ec9d36759aa527f32152e6f7f4173b76eb0a624",
+      "git_bytes": 17470,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_report_routes.py"
+    },
+    {
+      "LF_sha256": "a2d5d43c1ae5bd6621f45319f13573d93777adace29ea6d9145e75d92a50538a",
+      "blob": "8423b9b030214924405f113d7f19fd3bc5d9b78a",
+      "git_bytes": 20141,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_campaign_result_source_routes.py"
+    },
+    {
+      "LF_sha256": "0ed0daeeecd084aa06620ce07d7da54b677298ddaa5c9da60e9f2e82f99d9d6e",
+      "blob": "9672dc6d147801b0ad503243fff02cae49aa50f0",
+      "git_bytes": 2262,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_catalog_native.py"
+    },
+    {
+      "LF_sha256": "82f536eb055ce6896b019cda2a61cb2e164192c75b22807bd12c7c8e06ac4cb8",
+      "blob": "5972b6382bb199f5af888a1ac7c7bfd89a306360",
+      "git_bytes": 13149,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_connections.py"
+    },
+    {
+      "LF_sha256": "e418379bd98fdc253b0ec7eb31a5f92943651b840587c638bc7e74654a6c1669",
+      "blob": "71a2abaf8778e6bd9a9372344907c3adc24943e0",
+      "git_bytes": 15014,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_dashboard_summary_routes.py"
+    },
+    {
+      "LF_sha256": "4e7d5229c00288d80f96dffc704660573cf5569b3ab2f8aeeadc52504878c87c",
+      "blob": "edd2d4651afc5de1ff94b9cd730c03ca1d70f469",
+      "git_bytes": 46570,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_decision_ledger.py"
+    },
+    {
+      "LF_sha256": "208c5104ade2b88cd7a53c43d8ba20929577722b0f45008cc615659ac33cf63e",
+      "blob": "cb437f9c032e5de7061c1871d4c4695d55f52136",
+      "git_bytes": 56959,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_decision_metrics.py"
+    },
+    {
+      "LF_sha256": "9e10386c167e84763eed039fdbf885f9a3370f5cbb11379aa36db939ddbf5b73",
+      "blob": "804fd135d8468c251a51c6d51b6fd3535b941ba4",
+      "git_bytes": 11155,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_decision_routes.py"
+    },
+    {
+      "LF_sha256": "0726430beca345a18fee893ab4483b24db93bcbe3486f76b15f628280ab0a33a",
+      "blob": "6556c108b07a923e0faeb2675e404f3b9d93282e",
+      "git_bytes": 3773,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_discovery.py"
+    },
+    {
+      "LF_sha256": "0218e3f3dafaf3211afb7401778569c452d4f707aefdb7b89c941d4bdfc524d7",
+      "blob": "10c80253374ca85c1d2c8729f72673cbf8fe47b7",
+      "git_bytes": 46371,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_entity_settings.py"
+    },
+    {
+      "LF_sha256": "3827cd52545a75117f52b69f25f5365fab97a9140f87f11e3e147e086dcaba57",
+      "blob": "d9f4c584c349eb9eaae5c921fc9aa9da3d911b0a",
+      "git_bytes": 13878,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_freshness_impl_v6.py"
+    },
+    {
+      "LF_sha256": "436b2fac0cef1c067e87f5fc31e4263dc553557326c09fb70564b03002104af3",
+      "blob": "48e6801ceb99bc3a9de4805387adb2e9b2f157d7",
+      "git_bytes": 44433,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_media_upload.py"
+    },
+    {
+      "LF_sha256": "e1cae6ae71b7133933d481e75f254db966f6b8292025eb099d0106cc35fbaf25",
+      "blob": "ba4f7eb48312fd484085fb049e5f29d45c282054",
+      "git_bytes": 12212,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_account_day.py"
+    },
+    {
+      "LF_sha256": "6f4bd7167884266504816815751f1d1c05aea4b44697b0b58e41a342d998a34f",
+      "blob": "1902d6af71e51710d402e9281ef69f890ece4755",
+      "git_bytes": 21684,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_async_routes.py"
+    },
+    {
+      "LF_sha256": "ab712d3a9ef5995a91bab0201ebb9af20e2d80e1a5af278d705a078df4c15eee",
+      "blob": "9c1cf0872349715a3854bc578d039002dd909a81",
+      "git_bytes": 27580,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_data_common.py"
+    },
+    {
+      "LF_sha256": "5ab65416142474e200b358710ab366beeb9881bd62663a464a10a1dbd82051d2",
+      "blob": "61e5c613d07406538b571e718002ca5b45a1e191",
+      "git_bytes": 4572,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_data_routes.py"
+    },
+    {
+      "LF_sha256": "00748fea403530c4f52f5463e726b4b467f3a57a94468c5133a4986f43a5e6e5",
+      "blob": "736544808bdcb277ab8ea536710900b42095f038",
+      "git_bytes": 20033,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_data_sync.py"
+    },
+    {
+      "LF_sha256": "95e9abd4d15c3b879132a4c756730d1d6413a1ba5ab9a589f9e05c975d457c71",
+      "blob": "7eefd57d7d7052ea1c4922b1543e794982719bab",
+      "git_bytes": 34468,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_entities_sync.py"
+    },
+    {
+      "LF_sha256": "819dc4aa0e4117a63bd6624f79da68ba18cb5d1d9ecc040d3a62387933216bfd",
+      "blob": "288f298a39b0368cf6b3868e778ba56e95c3d365",
+      "git_bytes": 1745,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_guard.py"
+    },
+    {
+      "LF_sha256": "041e3cf8ee808b20ddc679543a46525620e092854922215d87c83fbcdced6bf2",
+      "blob": "4ba69e510816f672206edf30ee035b7bbf395963",
+      "git_bytes": 19307,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_performance_sync.py"
+    },
+    {
+      "LF_sha256": "7358260d4065a1e74db044d8ad2b6a3ebf463ae837274497b894c49218148dd0",
+      "blob": "83609dd58f42a06e65d99c0e72f1e69c63f41e24",
+      "git_bytes": 6678,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_selected_reads.py"
+    },
+    {
+      "LF_sha256": "b279ea2faf64df51a56e679e7ac451c65a0bf0740ca95976e04fb96bcd46c0c4",
+      "blob": "a0ca14c9653677e9c607e8e92f1d5925366dd6ae",
+      "git_bytes": 35499,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_tracking_diagnostics.py"
+    },
+    {
+      "LF_sha256": "041623b72b0a3d34bade6150f637720943a8355d48d81bb6ac1c3cea90ca45c7",
+      "blob": "17faecc557f371ead136bdf5f2be6682ace3edb5",
+      "git_bytes": 1023,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_tracking_models.py"
+    },
+    {
+      "LF_sha256": "5ee4e11f989d86da0777f2c8e1b1ef18feba174ab197b58e9c8834e7ce1b5590",
+      "blob": "ddbca34c2215f76f7f73bca327592aa0c10cdf81",
+      "git_bytes": 7466,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_native_tracking_routes.py"
+    },
+    {
+      "LF_sha256": "5764c7b6ae73f91d4b24030e2a285d7c3cbbd1a46e6213e548c900c870e1df38",
+      "blob": "d7ebb6bcc9e18ad8d62adc5efaa3898286f840f9",
+      "git_bytes": 11687,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_oauth_security.py"
+    },
+    {
+      "LF_sha256": "ad92d280bee752de904b9a5809d8e36ab9f28470363cc04d9a4678381ec4d3e5",
+      "blob": "df08f55875d347a9df233e3e557349a50001dd09",
+      "git_bytes": 4087,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_operational_error_resolution.py"
+    },
+    {
+      "LF_sha256": "aca3022406f79992dc5116d7e24e325e928bdfe943f18d4cd76682532da96807",
+      "blob": "5f937ac2b3934aeca0046d756197ad52b2e386df",
+      "git_bytes": 16048,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_order_source_audit.py"
+    },
+    {
+      "LF_sha256": "b0e29d152033e0925ac3198a2d2578b538a75626b82518bfb0ba39383e8194f2",
+      "blob": "9b7792f36f6ccc9cb97a7792b12026a0469d15b7",
+      "git_bytes": 57453,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_platform_source_integrity.py"
+    },
+    {
+      "LF_sha256": "7f2d37169617f1e1976e80377cbe3e49f2e916281812041074a89894fcc30223",
+      "blob": "db586b009b6fed4cc174ac103f9c49ff2e49ac91",
+      "git_bytes": 8962,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_projection.py"
+    },
+    {
+      "LF_sha256": "43fe728c3c9ae6eb3cd6035af0feed2d80440189b65009e47f9909b302046cc1",
+      "blob": "1969b2cbcfc52471a9adb25ba608a36e7ad152f8",
+      "git_bytes": 24117,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_readiness_provenance.py"
+    },
+    {
+      "LF_sha256": "0408bda26ba5e333ec9989f2e5249f9fcd12580a8f75a5ba9c68f9e107548ca6",
+      "blob": "9f08dea355a4752b063ab07a5e378eaa5d8922d8",
+      "git_bytes": 7970,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_salla_campaign_outcomes.py"
+    },
+    {
+      "LF_sha256": "2633e6ed0b99226aaeac06315672bd0f2c06b6c12c699a6469d8c11d4b8f4ee6",
+      "blob": "c94610d92c52efdde7615bc3d602b74a52f88cbc",
+      "git_bytes": 11110,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_salla_source_hybrid.py"
+    },
+    {
+      "LF_sha256": "50ac52a374f6eb4297b5c62d0c5fe8d8f92e24d5acee0031d37391d9856cdcad",
+      "blob": "b4fed2b2cc4628818d4f877d72652aaf71560593",
+      "git_bytes": 8423,
+      "matched": true,
+      "path": "backend/integrations_control_center/snapchat_tracking_error_details.py"
+    },
+    {
+      "LF_sha256": "e3cda0564f1844e577f7ab622ef5e4d69561216544a030c0d9320fd154129188",
+      "blob": "f95e30e985e8e3296ccaf0a688dccf3eaf23d26d",
+      "git_bytes": 7019,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_account_refresh.py"
+    },
+    {
+      "LF_sha256": "9571a3742083922e1c25c2e9ffd2d8f15dc82544272d5b65ce6f64946d8e9026",
+      "blob": "7f98fc736f6bc41f3df394069480695e6c17dc12",
+      "git_bytes": 27548,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_ad_builder.py"
+    },
+    {
+      "LF_sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6",
+      "blob": "c181d905004b9604f92ca21841be129e2fb3d7f2",
+      "git_bytes": 49599,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_campaign_management.py"
+    },
+    {
+      "LF_sha256": "c0a515e56298f830bcb5868c883b7cfe277352461f13cf64a8274c0c9bd125ff",
+      "blob": "64b2183332def3e0af154018797c726c80d4d8e7",
+      "git_bytes": 5272,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_campaign_products.py"
+    },
+    {
+      "LF_sha256": "827b574e216984baa8e7dc60acebd576ac4d1120d3c758fe57953bc27d6d2844",
+      "blob": "88685c04bb5ffafb4d18fc024bbee1634f102480",
+      "git_bytes": 2355,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_catalog_native.py"
+    },
+    {
+      "LF_sha256": "b44c965e2384e7c366d9db86531c0ef711e01f6e9321b33f24e7c04d52e91089",
+      "blob": "62b47816015dc43580b7e1dfaad6a04f9cee7e3a",
+      "git_bytes": 18774,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_child_management.py"
+    },
+    {
+      "LF_sha256": "b45e1fa80e49b2fc8ffa1231073bf1f8e9043a4b6322e208dfc98da91dd928e2",
+      "blob": "ea0fb52807422bbd398b346804b778e98754d6ad",
+      "git_bytes": 19100,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_comment_replies.py"
+    },
+    {
+      "LF_sha256": "ed60300e4d4a97619c654d246f77b5a46666fb6d6adbe9eb13cd1c6cd0b12f74",
+      "blob": "d24b0ce3fd0ffdf411553bcb757f367d231b39e3",
+      "git_bytes": 16324,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_comments_ingress.py"
+    },
+    {
+      "LF_sha256": "6e043983f4c03ff894012a74c4891d1e3fe03e9c14fe37ea4ba732a1d20fdc4b",
+      "blob": "0d830054f0400bd4c2dcc8a74785017053e27fd1",
+      "git_bytes": 13116,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_connections.py"
+    },
+    {
+      "LF_sha256": "936d41e207879aa1d721bb3bc48cc89c08ce28e22e61b105616152c5af8b85e9",
+      "blob": "280d13de6eb9b841ef7cdb6ede923f07586ad339",
+      "git_bytes": 38005,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_content_publishing.py"
+    },
+    {
+      "LF_sha256": "02dbde68045d00f41ad627f91def4f0002931ee19b7119edf92e67de3890dada",
+      "blob": "2e5fd2568c271755dd2b3eb1a05f52658031d93b",
+      "git_bytes": 18444,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_creator_accounts.py"
+    },
+    {
+      "LF_sha256": "fee2e62adb88db0c6c9ac408682cbba280df71493d6f4648ad4eeff01c070b00",
+      "blob": "2a8266c867aa780d5412bf5a0d64b7ffe84c8a08",
+      "git_bytes": 10472,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_creator_api.py"
+    },
+    {
+      "LF_sha256": "eb1f660f873f0c080bf608f8a79c6d253c9a896da3df1d02149197a207f00cd2",
+      "blob": "df141042a47d6867560f26c3eafa61a56717e4b0",
+      "git_bytes": 2570,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_discovery.py"
+    },
+    {
+      "LF_sha256": "944082da8f99c4e73ab579f3a33bd56e45f964219b2df8a47d992aab8a9f732e",
+      "blob": "186eb98aa5ea59147909017d9ae27ab9f6c8dd8d",
+      "git_bytes": 587,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_features.py"
+    },
+    {
+      "LF_sha256": "3d14c59b712ed50fbcd346000252ef5fbfbe414cf580846cd71349b2752fb622",
+      "blob": "95922660ba1d205507430bc7c407dcbe3ccd650d",
+      "git_bytes": 7014,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_file_api.py"
+    },
+    {
+      "LF_sha256": "66255c42c64e5dd2c9250086ba6da4fa65f04d2275cae8e835655e3fbac3ee08",
+      "blob": "8a45ae2017a4573d834d722d6d0612bd12b8c3c7",
+      "git_bytes": 25013,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_file_publishing.py"
+    },
+    {
+      "LF_sha256": "86261fa054f8a387dcd95b937642f44d5156cd1ad695594a4880323ddf881be6",
+      "blob": "b4d550360a98f67d40d75d2cdc295a10f0a4584d",
+      "git_bytes": 26671,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_native_hierarchy.py"
+    },
+    {
+      "LF_sha256": "1f5e20ddb0c2f6d20e516b2eda402031f798c8b4978ade412178922a2acb4385",
+      "blob": "d9de4c3184a957cc59f2f81d04f36caf2bc5130f",
+      "git_bytes": 16038,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_native_insights.py"
+    },
+    {
+      "LF_sha256": "edccb50cb8f56f3f33a194ecd66dad047e5c517edbeadb8b882dc65774809560",
+      "blob": "fac89c5bc66c79a327091fc2b5567bbdb1ad8a27",
+      "git_bytes": 37317,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_native_reporting.py"
+    },
+    {
+      "LF_sha256": "7002a0d987fd59ae913018d09a4cd7ccb3b56036cd336406c6545e217e214f25",
+      "blob": "f5cab2ed343bcbf260bda0850e64985d8c519ce9",
+      "git_bytes": 17897,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_native_reporting_routes.py"
+    },
+    {
+      "LF_sha256": "6fe058de36f7b7bb25c733db668cd08a3af9625cedd9c8580e8071c7291c5d84",
+      "blob": "e697da4a4c42f8ca564456c91a869a4058d876ef",
+      "git_bytes": 10104,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_oauth_security.py"
+    },
+    {
+      "LF_sha256": "7a259c48ed24b598811ad875c920f3fb7d59dcc3392a42c83d0cff61e37e8923",
+      "blob": "298d3b30750f0574b651ec6863c8b6e40581e9c9",
+      "git_bytes": 12263,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_post_copy.py"
+    },
+    {
+      "LF_sha256": "00a337aa9a1adeecaa7a14bfef8cc15367cf7cdc6e22d80cd03414e8219c9a68",
+      "blob": "f8ead97a4b3c51bfc3e4f5664c1066f5dca969ba",
+      "git_bytes": 8214,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_projection.py"
+    },
+    {
+      "LF_sha256": "7fa9ee0794c65e7395b68771cd308e5be64aa4e19cdb06c6a8e61af4da928c8a",
+      "blob": "a2a72f3f2db47fe360522a9e3f07112ad15f93d1",
+      "git_bytes": 6951,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_reporting_zero_observation.py"
+    },
+    {
+      "LF_sha256": "789a57f14bd993a8dd5eb37ddccd1de16e211ba2e00e2a55c7b6c9fa405eacff",
+      "blob": "286446e63225afa4116f8c580899855c9dfb6a1b",
+      "git_bytes": 20801,
+      "matched": true,
+      "path": "backend/integrations_control_center/tiktok_spend_guard.py"
+    },
+    {
+      "LF_sha256": "0e30c40cc26331fe26670037e4406f3661d6fd33e5d44df79d7ef52b1ff97349",
+      "blob": "298a823631c1eb28b58b6bcb686003faaae5fa8d",
+      "git_bytes": 5181,
+      "matched": true,
+      "path": "backend/latency_evidence.py"
+    },
+    {
+      "LF_sha256": "3a2d037ad2781b8dc1cd3a51cc00beabfafebedeb2567ebd95bf3e48ac5cda4b",
+      "blob": "9c733c943870113e32fd9e30cd7006c3acfd320a",
+      "git_bytes": 16211,
+      "matched": true,
+      "path": "backend/meta_instagram_webhooks.py"
+    },
+    {
+      "LF_sha256": "8bf22764bc4736bbea6f23305bbe7eedf618f29ffaae2992af385114bac81056",
+      "blob": "307305e158c75d03da60121c4cae2e5ff2c4c5dc",
+      "git_bytes": 3822,
+      "matched": true,
+      "path": "backend/meta_reviewer_access.py"
+    },
+    {
+      "LF_sha256": "5a35b397f024c15d522e1a2e231f6b9ea0dbd8f1ae8438a8827d4b7791db679e",
+      "blob": "d8e59fd03030375a3183533dcb06cb652f04fb5c",
+      "git_bytes": 16153,
+      "matched": true,
+      "path": "backend/mezan_ai_ads_budget_evidence.py"
+    },
+    {
+      "LF_sha256": "523be1f065830b0d47b5aa37e71949a60c8778572afe17ac25053ad58add4ab7",
+      "blob": "4477e29ac47b87b18cdb41deb84f93fc4e2fc649",
+      "git_bytes": 29811,
+      "matched": true,
+      "path": "backend/mezan_ai_team_runtime.py"
+    },
+    {
+      "LF_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11",
+      "blob": "6d337f04c300fba1fdb662a401550dddd4cd464b",
+      "git_bytes": 14921,
+      "matched": true,
+      "path": "backend/mezan_attribution_order_ledger.py"
+    },
+    {
+      "LF_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+      "blob": "ac2123a17be32c851c39463909214471d909c817",
+      "git_bytes": 132,
+      "matched": true,
+      "path": "backend/mezan_mcp/__init__.py"
+    },
+    {
+      "LF_sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "blob": "221197310af0a9a3d01464206a16760a144c8cf5",
+      "git_bytes": 47991,
+      "matched": true,
+      "path": "backend/mezan_mcp/ads_decision_marketing.py"
+    },
+    {
+      "LF_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "blob": "92a7c6f09be61df386928219f73ac6355c5b363e",
+      "git_bytes": 31525,
+      "matched": true,
+      "path": "backend/mezan_mcp/ads_decision_profit.py"
+    },
+    {
+      "LF_sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+      "blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8",
+      "git_bytes": 21390,
+      "matched": true,
+      "path": "backend/mezan_mcp/ads_decision_read.py"
+    },
+    {
+      "LF_sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "blob": "1eb17a7ce7b5fea1d9b297ed56e817c0dc4e2d90",
+      "git_bytes": 18973,
+      "matched": true,
+      "path": "backend/mezan_mcp/ads_decision_sources.py"
+    },
+    {
+      "LF_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+      "blob": "2826e1c4ee87cfa02093197722604b76e50d8e5f",
+      "git_bytes": 31971,
+      "matched": true,
+      "path": "backend/mezan_mcp/ads_platforms.py"
+    },
+    {
+      "LF_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+      "blob": "5a6d0fc635613602f9392c325c90026af4ef241b",
+      "git_bytes": 43898,
+      "matched": true,
+      "path": "backend/mezan_mcp/ai_ads_authority.py"
+    },
+    {
+      "LF_sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "blob": "a755b396b7fda0e947dd3220a2b11fdf950e5f97",
+      "git_bytes": 22828,
+      "matched": true,
+      "path": "backend/mezan_mcp/ai_executive.py"
+    },
+    {
+      "LF_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+      "blob": "13e9436009f1020b8a5c2aa4078494e356e001d8",
+      "git_bytes": 29338,
+      "matched": true,
+      "path": "backend/mezan_mcp/ai_market.py"
+    },
+    {
+      "LF_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "blob": "dfc5b00a8902bf3e30457010a7af395746b06949",
+      "git_bytes": 27312,
+      "matched": true,
+      "path": "backend/mezan_mcp/ai_team.py"
+    },
+    {
+      "LF_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+      "blob": "2d13ddda158cf5a7a46259ae007b216955f34d03",
+      "git_bytes": 11216,
+      "matched": true,
+      "path": "backend/mezan_mcp/finance_projection.py"
+    },
+    {
+      "LF_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "blob": "acd05b5e1471bd3e1c5090caee57f717d62114c5",
+      "git_bytes": 25970,
+      "matched": true,
+      "path": "backend/mezan_mcp/finance_read.py"
+    },
+    {
+      "LF_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+      "blob": "2274c031a67732c27ebb351992201bec6bb5e795",
+      "git_bytes": 25401,
+      "matched": true,
+      "path": "backend/mezan_mcp/gateway.py"
+    },
+    {
+      "LF_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+      "blob": "5fed67f28e01b5254191ac76f902153fbf3a695e",
+      "git_bytes": 26581,
+      "matched": true,
+      "path": "backend/mezan_mcp/google_ads.py"
+    },
+    {
+      "LF_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+      "blob": "da65f645064947541308b06a7d2e088ac55644dc",
+      "git_bytes": 5594,
+      "matched": true,
+      "path": "backend/mezan_mcp/google_ads_write.py"
+    },
+    {
+      "LF_sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214",
+      "blob": "dc4e9f14a1947e6be52b99475b72c2afe95cf6db",
+      "git_bytes": 23915,
+      "matched": true,
+      "path": "backend/mezan_mcp/inventory_read.py"
+    },
+    {
+      "LF_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+      "blob": "2b7545ecb5d947de7a7b7897a3db2a90539401e6",
+      "git_bytes": 33333,
+      "matched": true,
+      "path": "backend/mezan_mcp/products.py"
+    },
+    {
+      "LF_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+      "blob": "5f098b773101307b143127f38361bb67caa67b37",
+      "git_bytes": 28173,
+      "matched": true,
+      "path": "backend/mezan_mcp/purchases.py"
+    },
+    {
+      "LF_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+      "blob": "9360dc465b2689114887c5350b6e090c2e362e01",
+      "git_bytes": 18132,
+      "matched": true,
+      "path": "backend/mezan_mcp/security.py"
+    },
+    {
+      "LF_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+      "blob": "bc7ee0dc01345613b83dcee35e8a933131a37b2c",
+      "git_bytes": 32583,
+      "matched": true,
+      "path": "backend/mezan_mcp/services.py"
+    },
+    {
+      "LF_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+      "blob": "f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a",
+      "git_bytes": 25916,
+      "matched": true,
+      "path": "backend/mezan_mcp/snapchat.py"
+    },
+    {
+      "LF_sha256": "cb38768f5fc2fa5c2b91af21189473c5d1806efe23a431a028a8569f83da3dd0",
+      "blob": "4bc719b9a5120cb1dbeb487f4c86a63fa3d1b72b",
+      "git_bytes": 11396,
+      "matched": true,
+      "path": "backend/mezan_profit_engine.py"
+    },
+    {
+      "LF_sha256": "bada82b20420287c6526fb201eb498722566e78cb86341d5fb2f56a8e568ff3d",
+      "blob": "be20eaf4e65e1c82e70cc4e02e7f4bb5c86dcac8",
+      "git_bytes": 5599,
+      "matched": true,
+      "path": "backend/observability_metrics.py"
+    },
+    {
+      "LF_sha256": "38b65996fbd4a84e3dd847fea4baad64f843bf0212819094ae6bb5422a716e8c",
+      "blob": "07f020d2dbb54deca9782efc0190dabb66424d82",
+      "git_bytes": 13464,
+      "matched": true,
+      "path": "backend/operational_balance_access.py"
+    },
+    {
+      "LF_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+      "blob": "d4294ac60e544891f9664a19f150ad7be358d96e",
+      "git_bytes": 16600,
+      "matched": true,
+      "path": "backend/operational_balance_archive.py"
+    },
+    {
+      "LF_sha256": "0644825862c16d7681dea2a541e086d6cb4f1ff731f8ead892843e64b7c365b0",
+      "blob": "7441217389f3e306690c3257beeac5b798f10516",
+      "git_bytes": 25524,
+      "matched": true,
+      "path": "backend/operational_balance_bank_orders.py"
+    },
+    {
+      "LF_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+      "blob": "e577aedfa27f975fcf6dcfee0814f24ebe9d822f",
+      "git_bytes": 10580,
+      "matched": true,
+      "path": "backend/operational_balance_store.py"
+    },
+    {
+      "LF_sha256": "14684d291b594f6c961bbed31467b0067900f0a4c7a9b61a843f9d5de9cda814",
+      "blob": "8e1f76a393b6350174cef595ce157b05e49a926e",
+      "git_bytes": 18202,
+      "matched": true,
+      "path": "backend/operational_configured_provider_fees.py"
+    },
+    {
+      "LF_sha256": "6e131167dafb7b1b97f4db2221c78464c8269570c2d9d7520923b72d6c9039cb",
+      "blob": "ac61073eb3481047b38e39ed2e86e420e562d7f2",
+      "git_bytes": 1872,
+      "matched": true,
+      "path": "backend/operational_fee_methods.py"
+    },
+    {
+      "LF_sha256": "a9f8983d4671508beaed18283969f3d2d60ce5071966740bbcb47db387921713",
+      "blob": "2dd60377e36c316e49b68d55762c9e79dbee00ce",
+      "git_bytes": 48351,
+      "matched": true,
+      "path": "backend/operational_finance_read_model.py"
+    },
+    {
+      "LF_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+      "blob": "bff8b4556c9444fc938549f6f81ed3346ec96b6d",
+      "git_bytes": 6216,
+      "matched": true,
+      "path": "backend/operational_financial_activity_runtime.py"
+    },
+    {
+      "LF_sha256": "61803f30127d16d427c3bf217348da897cc7e1e06d2dfb22c1cf73054d8ce5a3",
+      "blob": "a1f5a0138ab6d9b4dc853bf55d4a91b486c720bf",
+      "git_bytes": 5580,
+      "matched": true,
+      "path": "backend/operational_financial_position_state.py"
+    },
+    {
+      "LF_sha256": "c9eb3f0f8672c16dc40dc9b29668d716098b630fe35a5f4b1d19a83d589cbd6e",
+      "blob": "5b708c89989a581fa68317e987f0282be1f31e7a",
+      "git_bytes": 16724,
+      "matched": true,
+      "path": "backend/operational_payment_evidence.py"
+    },
+    {
+      "LF_sha256": "1f058f55ff1363a4e39cea1ac0651e0d7d4a2974e6110c5daf3d4bff0c5adb8e",
+      "blob": "b7b40d85941c6dce5d6d87c27709325e70c2ec14",
+      "git_bytes": 24953,
+      "matched": true,
+      "path": "backend/operational_provider_fees.py"
+    },
+    {
+      "LF_sha256": "80f11a3719243151dc208a25e6fe4f7568e7139114faf6a913a23a23be990d46",
+      "blob": "6f244f7cfc2ad8b299c98a6677d124219382cff3",
+      "git_bytes": 52685,
+      "matched": true,
+      "path": "backend/operational_provider_statement_fees.py"
+    },
+    {
+      "LF_sha256": "5a67158416030aa0ffec203f53d4c675c1cf1aaa612ca7d4e9afd538fcc4b990",
+      "blob": "2913e406377e321ecd81430ece16b8cb67746aed",
+      "git_bytes": 2335,
+      "matched": true,
+      "path": "backend/operational_report_copy.py"
+    },
+    {
+      "LF_sha256": "98d122c3909e6fa77e934d8164d679fce495f6862b52c000c5e94cff0a9e8e0d",
+      "blob": "cc265a612bd370e18bb79e4b435e011705b2a6d8",
+      "git_bytes": 28713,
+      "matched": true,
+      "path": "backend/operational_state_pages.py"
+    },
+    {
+      "LF_sha256": "57fbd408be520e94a0a6af59ee92c1197d06be4eee7caf44f49c8d8813a9a7c8",
+      "blob": "bf9b98fba6e2771842c628385bc2b2311579cca7",
+      "git_bytes": 19596,
+      "matched": true,
+      "path": "backend/operational_statement_payment.py"
+    },
+    {
+      "LF_sha256": "ab752fd96d393c662ace9cc5418ce621ecf966a732fbc3654492f9f54f3610b2",
+      "blob": "e136e2a02797531e219b0ba952a89fde7a584bc0",
+      "git_bytes": 9101,
+      "matched": true,
+      "path": "backend/operational_tiktok_reporting.py"
+    },
+    {
+      "LF_sha256": "b27af35733a55c37409db5d156a6cf2ef92fcf45be835020cafaa74dc867b4d5",
+      "blob": "0b9dd5a2e1c26689f60468fe50d33f5d3880b8d7",
+      "git_bytes": 18534,
+      "matched": true,
+      "path": "backend/operational_web_page_policy.py"
+    },
+    {
+      "LF_sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+      "blob": "8710aa4a3296b6bfb7f913b9fcfa87167a22ca51",
+      "git_bytes": 65638,
+      "matched": true,
+      "path": "backend/order_cost_authority.py"
+    },
+    {
+      "LF_sha256": "a24fbde6597dd465004132bb7d60d1ff5973d843ece024c72a06825e605c7e9b",
+      "blob": "61f6f7a7c179632b32b622371ac8b6137b267dd4",
+      "git_bytes": 16110,
+      "matched": true,
+      "path": "backend/order_currency.py"
+    },
+    {
+      "LF_sha256": "1b604dfb0b8ae679975361a616e99dc705cd73fda3daf3d3b0cf9d202ffcb030",
+      "blob": "6c79785870eebb4d7b1997fcf323ddcf6de10478",
+      "git_bytes": 10648,
+      "matched": true,
+      "path": "backend/order_status_policy.py"
+    },
+    {
+      "LF_sha256": "7d5e9a69c59ed43e9e346b545e707bc8f97c89db439fc01162b7856b5638db0a",
+      "blob": "d453645d4dddeae45252a9af1cb19863845c6c33",
+      "git_bytes": 10956,
+      "matched": true,
+      "path": "backend/order_tracking_notes.py"
+    },
+    {
+      "LF_sha256": "6f28257a3a1c3be82f218a2346729c2f5d59e3432afd43b1d127b7da7d41953a",
+      "blob": "5177722470a72bd92d07969779e4b742df4579b0",
+      "git_bytes": 53848,
+      "matched": true,
+      "path": "backend/orders_db.py"
+    },
+    {
+      "LF_sha256": "dbd7a766467d75221a93b824b3dfd51d98353051ced291243c01f07e49255d18",
+      "blob": "d1226418a957781db17c4271504b0f1c6a8ac7ad",
+      "git_bytes": 6040,
+      "matched": true,
+      "path": "backend/payment_method_fee_status.py"
+    },
+    {
+      "LF_sha256": "12d548ed2a8de6c017a468291ce1c5d63a8dae53408a09b75f84f1a40727f723",
+      "blob": "fd2b917d4b9957202ba5a3a17cfee69f4a72b0fe",
+      "git_bytes": 13039,
+      "matched": true,
+      "path": "backend/payment_method_setup.py"
+    },
+    {
+      "LF_sha256": "63c0d655b513776d9f9f17eb653543265613ac1cd0c471ed8ac6f8903748a89b",
+      "blob": "1427f7756227357863455e21dad100da7c369dd0",
+      "git_bytes": 21921,
+      "matched": true,
+      "path": "backend/payment_methods.py"
+    },
+    {
+      "LF_sha256": "30b283d7f57f251327d089d91c852c1e4fd81855552a2d904b50ae32c7610e4c",
+      "blob": "bea1ac88a6ddabb03ae4f66214e0372ed56b595e",
+      "git_bytes": 10321,
+      "matched": true,
+      "path": "backend/product_catalog_cost_resolution.py"
+    },
+    {
+      "LF_sha256": "b7b1b72235e9a078d7ea06b9d99ec43c752e245f533a8949eb7535839869b867",
+      "blob": "4076f716ceb5563670b1f0e1aeda848be5d94f3f",
+      "git_bytes": 3498,
+      "matched": true,
+      "path": "backend/product_cost_revision.py"
+    },
+    {
+      "LF_sha256": "29dc3462838c0c5be3ed73cd83a0fc4556ed08464a6ceb4c635224577e99b727",
+      "blob": "f21adeec30b933f437768ab93c4c68c34f12fb00",
+      "git_bytes": 15882,
+      "matched": true,
+      "path": "backend/product_fulfillment_rules.py"
+    },
+    {
+      "LF_sha256": "d96486c146ed88ed66f0b81d20530053b2801065e9815d7abf10eab484e5df8a",
+      "blob": "65f887f520ac7bae89545b021505654a60dae64d",
+      "git_bytes": 23780,
+      "matched": true,
+      "path": "backend/product_option_cost_routes.py"
+    },
+    {
+      "LF_sha256": "2405a6f73e4be65980d075b2539393855a8c1aa0ec3de781f31e7d3f4400e758",
+      "blob": "f3157d8bff5b6a587cf46ac729a007ed40fdf8cf",
+      "git_bytes": 10869,
+      "matched": true,
+      "path": "backend/product_traffic_sources.py"
+    },
+    {
+      "LF_sha256": "cf93f30c10a8d590e36d39bba13808559c8ff169b0b0197789b7c4d4f3b4a561",
+      "blob": "bc2bb450ee11e80c4b2b6f7acbc7f248eded6f30",
+      "git_bytes": 21814,
+      "matched": true,
+      "path": "backend/product_v2_details_routes.py"
+    },
+    {
+      "LF_sha256": "a6ccac50935816c4816c7f26f5e9224d0ed76dd97cd785e319f774adfabc20eb",
+      "blob": "d490b14e6e6ad48afd8ae2e87410fe3f0bd92479",
+      "git_bytes": 20859,
+      "matched": true,
+      "path": "backend/product_v2_routes.py"
+    },
+    {
+      "LF_sha256": "a5645bd4caf1eb6d98edf35e5534a84cbbcc3f8a96f7e450a10d6c22d70a2831",
+      "blob": "1946c312bf7eda51b0f0d44d2e45a2ebedc0c7f3",
+      "git_bytes": 4550,
+      "matched": true,
+      "path": "backend/provider_fee_sources.py"
+    },
+    {
+      "LF_sha256": "d1d6b23a3e587ff3669c5f318c6a23c7b3ecaa33878fe570d306179dbc84e54d",
+      "blob": "e0521501d56ecfc12cca2acfd5ee898749d3d5a3",
+      "git_bytes": 5556,
+      "matched": true,
+      "path": "backend/provider_fee_statement_actual_sources.py"
+    },
+    {
+      "LF_sha256": "4825afc0990b5933a79323879ad1d435555b42b4258ad03003e9933d09271a6c",
+      "blob": "2ef92072e4dba91833d6a453ee71f2527b6ba42b",
+      "git_bytes": 12374,
+      "matched": true,
+      "path": "backend/provider_fee_weekly_average.py"
+    },
+    {
+      "LF_sha256": "9403535c888ebf0b2720eec66d4675e59f8c261ff315eeb91d75e9b828cf3fea",
+      "blob": "e626e8cb18eaeb88a0057e31df92df397716cb57",
+      "git_bytes": 12424,
+      "matched": true,
+      "path": "backend/provider_fee_weekly_sources.py"
+    },
+    {
+      "LF_sha256": "eb9e94b4cc90f93fba968d1e5af2ca91cb66697f96a575934f7919f56131805f",
+      "blob": "10ec883dcafd7128605ae125a31e8ccbb9004052",
+      "git_bytes": 8481,
+      "matched": true,
+      "path": "backend/read_path_diagnostics.py"
+    },
+    {
+      "LF_sha256": "9e8d7ad54131afbdec03cb403651b9583660ca036d161d8f721a8768ca6c5f22",
+      "blob": "376d13cfa801a2582feff1ab3e3d4a17386f84b6",
+      "git_bytes": 27275,
+      "matched": true,
+      "path": "backend/recurring_obligations_routes.py"
+    },
+    {
+      "LF_sha256": "cc94fc8faeb0f811735f22423c7e6e501df1718faec5974904ec1eefe6e5a659",
+      "blob": "8c4b4251b21de40cc3f5d57b779695c01b954056",
+      "git_bytes": 14940,
+      "matched": true,
+      "path": "backend/resource_governor.py"
+    },
+    {
+      "LF_sha256": "220bace6fcd5875bd267d54dac975a8936de4249f8e0960c28ba291413f5f9c8",
+      "blob": "98b9b163cdf324be1e041e78bf98aa0e3b9df20d",
+      "git_bytes": 1676,
+      "matched": true,
+      "path": "backend/runtime_mongo.py"
+    },
+    {
+      "LF_sha256": "7f2f3ad7346e1962b760590d0e34fb8a74207a70aac080b28e1fd5ff375ee9eb",
+      "blob": "0c12335c37c4d32219112e098785aec51c431a72",
+      "git_bytes": 3725,
+      "matched": true,
+      "path": "backend/salla_binding_authority.py"
+    },
+    {
+      "LF_sha256": "c1c9b9a6aa41cd12d0d6581b62b6dfec091486968748430562cdc346595116a6",
+      "blob": "d35192bab22ac26229b1e64c948f90d5e78eb918",
+      "git_bytes": 895,
+      "matched": true,
+      "path": "backend/salla_integration/__init__.py"
+    },
+    {
+      "LF_sha256": "11ef3355385e9a3a249c5b3695c3bef06b5c5b1eb3aed74f72e6bdcdda79170d",
+      "blob": "ac14fe2c8e31a12d1c6853c0e32213f66245f640",
+      "git_bytes": 51544,
+      "matched": true,
+      "path": "backend/salla_integration/abandoned_carts.py"
+    },
+    {
+      "LF_sha256": "47d2a65c5db8d7f20ea5509a1e2e4d5e0ca7ac873cd921f02c650ba06580915c",
+      "blob": "c2400dbb522534db1198685919f9b7a6f925dfa7",
+      "git_bytes": 13453,
+      "matched": true,
+      "path": "backend/salla_integration/cart_order_reconciliation.py"
+    },
+    {
+      "LF_sha256": "41778b834fd3bf8f445e40da908d209490bb986871cf0fe0f393bc7d7065621f",
+      "blob": "1078dc4465decc2357048bd8ba224d533261b820",
+      "git_bytes": 3172,
+      "matched": true,
+      "path": "backend/salla_integration/config_store.py"
+    },
+    {
+      "LF_sha256": "ff46bb6330dd846c9abbe4a5904752cfcddcaaca6858b69a054acfdbf9f35ca2",
+      "blob": "03c3dec4e9695f829a0cb5a6b4046ccf4a05f8df",
+      "git_bytes": 2707,
+      "matched": true,
+      "path": "backend/salla_integration/crypto.py"
+    },
+    {
+      "LF_sha256": "3362402e76beb093439448f77aef838f3ac8d42e4399f391bb23114dfb2066aa",
+      "blob": "8913828671c6f248385e9a5c5aacbbaf65d5a370",
+      "git_bytes": 44837,
+      "matched": true,
+      "path": "backend/salla_integration/routes.py"
+    },
+    {
+      "LF_sha256": "fd57e246899f58691844846e404388a6b315da921856e1ee82d2aa725fea6308",
+      "blob": "3a470273f9595b69464d28f400dfc1aaae952f03",
+      "git_bytes": 43095,
+      "matched": true,
+      "path": "backend/salla_integration/service.py"
+    },
+    {
+      "LF_sha256": "6ffb49775a856066cccd2218fd46d36dbf76f8dae6b84095683ca3b41b56def7",
+      "blob": "f825042073b9a7747f9611bc70ceeb0bae5bbbed",
+      "git_bytes": 7800,
+      "matched": true,
+      "path": "backend/salla_integration/status_snapshot_completion.py"
+    },
+    {
+      "LF_sha256": "2b54993f8916826a11813c37521d8ed7504de8629e27fe96f4b1082d76ae9083",
+      "blob": "2cc47e32db801cb6cf8922b236f75a3e572492da",
+      "git_bytes": 1571,
+      "matched": true,
+      "path": "backend/salla_integration/store_scope.py"
+    },
+    {
+      "LF_sha256": "a1379e4c0c1771b486ddbc8c7d24cb072e79f55765a127769a592c507c545613",
+      "blob": "69fcb3a452bc026731cb09c92be3e28e1df70023",
+      "git_bytes": 105745,
+      "matched": true,
+      "path": "backend/salla_integration/sync.py"
+    },
+    {
+      "LF_sha256": "f624a5d2e61869b11355b3ce778d993e6d63381c84b831b7b4f6b9f6944f3b95",
+      "blob": "5ffb452a53c67146df09da204f898a03b128237a",
+      "git_bytes": 21902,
+      "matched": true,
+      "path": "backend/salla_integration/webhook_monitor_routes.py"
+    },
+    {
+      "LF_sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0",
+      "blob": "5df0bf29e8be2b4a429444a3fa44fd29187a4451",
+      "git_bytes": 18863,
+      "matched": true,
+      "path": "backend/salla_marketing_attribution.py"
+    },
+    {
+      "LF_sha256": "751d6f9e0961bdd886a1ac0d73c9bc5711697d6155e0555545dc72fdd0779b23",
+      "blob": "caf87ef138337d18236550ac06910eb8d89340d0",
+      "git_bytes": 14926,
+      "matched": true,
+      "path": "backend/salla_payment_collection.py"
+    },
+    {
+      "LF_sha256": "0c831b32e350cc8e8613e0256249aff2b71f17141d2530a33688ccad24c23196",
+      "blob": "c72d4b516464b2d9ccd3df2f4ce25f526b2cd872",
+      "git_bytes": 18274,
+      "matched": true,
+      "path": "backend/salla_shipping.py"
+    },
+    {
+      "LF_sha256": "93b3b38428ecfc202ec553982987af267f445ae9b3a7e8ef37513f3ae78698e5",
+      "blob": "0bc19b54db433c5d42c285abd22af18238abd646",
+      "git_bytes": 787,
+      "matched": true,
+      "path": "backend/security_public_errors.py"
+    },
+    {
+      "LF_sha256": "ad7769f63e74661f53920cb965da01d7c8d15add55d6e00de90b4f14f1751a39",
+      "blob": "756de347f19d375d4b04463b839d49ce2e0db6e5",
+      "git_bytes": 2361,
+      "matched": true,
+      "path": "backend/security_sensitive_routes.py"
+    },
+    {
+      "LF_sha256": "db5e17bf81d4814d8f5a766fbaf6276bb0e3974cb00d869bfdca85869928a9e7",
+      "blob": "923145fae4d642af0c9535c800a6b1b1d0d0a4fe",
+      "git_bytes": 6446,
+      "matched": true,
+      "path": "backend/shipping_companies.py"
+    },
+    {
+      "LF_sha256": "a92cecd2115a0294d9b3690e3f3ae0c7c144a507d71e5d50667ffdd3e8141e9e",
+      "blob": "5711e5a58f2ac2b359f2ddac4edfee5ce5d5ef45",
+      "git_bytes": 6841,
+      "matched": true,
+      "path": "backend/shipping_cost_ssot.py"
+    },
+    {
+      "LF_sha256": "29a5f122df3d41f3b6c7a506fb7cc2abcfe45b8061a45b4535d9a2c13b777763",
+      "blob": "ecc518ffb53d4ea500a7a502fb13d9f5abaf4752",
+      "git_bytes": 637,
+      "matched": true,
+      "path": "backend/snapchat_v2/__init__.py"
+    },
+    {
+      "LF_sha256": "7572a8a3651af409a0b379bebc7a4bd6e3d3e532a0cebfbc4d5b8f556c4b7f82",
+      "blob": "f8949a92b8e580622ce96a143253c0f75db01176",
+      "git_bytes": 11347,
+      "matched": true,
+      "path": "backend/snapchat_v2/accounts.py"
+    },
+    {
+      "LF_sha256": "84f4d540f7061d69f6e7800ac0faf8a3cce0d43f1be86b1acbffba021975fadf",
+      "blob": "9b251f8fbfe7311571564c33c1f85e32c504e1ad",
+      "git_bytes": 2339,
+      "matched": true,
+      "path": "backend/snapchat_v2/cadence.py"
+    },
+    {
+      "LF_sha256": "e874d5773cb86ccfba55db7cd08a0f3fc4e08b94014b0a5862846aa207873a7a",
+      "blob": "792f14cfb0ec2af18a9707d99142781a94e4be44",
+      "git_bytes": 90822,
+      "matched": true,
+      "path": "backend/snapchat_v2/client.py"
+    },
+    {
+      "LF_sha256": "9c55c9f4f521aceb201c3ff4ee67a5c86fc412b5103f5c02c7eae698269b32f7",
+      "blob": "c048ad93cd6eb7715a9b8ee306c427596c47fef0",
+      "git_bytes": 6378,
+      "matched": true,
+      "path": "backend/snapchat_v2/committed_totals.py"
+    },
+    {
+      "LF_sha256": "ab145bb0db18e3e117d7305cf150809e038eedeadefebad3e57196921ab10af3",
+      "blob": "845ff5d25ef27d83a317235e28cf095164b3c545",
+      "git_bytes": 10371,
+      "matched": true,
+      "path": "backend/snapchat_v2/connection.py"
+    },
+    {
+      "LF_sha256": "801864ff1963b4254c736824b9d9c1ff98d51c84b0f181e2c210834081f9f3a7",
+      "blob": "ea845c9b4924046093e6fb57b20fb00fd4878a3f",
+      "git_bytes": 5518,
+      "matched": true,
+      "path": "backend/snapchat_v2/empty_hierarchy.py"
+    },
+    {
+      "LF_sha256": "dff7b44946738596f8dbd67788f8125ae17016fe364d6b260b94a9018b4782b4",
+      "blob": "e25b86561589e4f29a4288715c062b96a74dc412",
+      "git_bytes": 6156,
+      "matched": true,
+      "path": "backend/snapchat_v2/entities.py"
+    },
+    {
+      "LF_sha256": "209229f251ae7b28055c241561b56849a60be5ec5474488fdf71ccf051953261",
+      "blob": "0e6142f9f7d2ebc40cf85e18acbc7905a142e6bd",
+      "git_bytes": 13819,
+      "matched": true,
+      "path": "backend/snapchat_v2/facts.py"
+    },
+    {
+      "LF_sha256": "fabf7ccca9b597b784d9c6b5dd99af2db5ec74d4f503989fe6710934c0c5b1a0",
+      "blob": "77ef49d029e158c767c2c1dfbdf8a04f0a2bb23e",
+      "git_bytes": 8459,
+      "matched": true,
+      "path": "backend/snapchat_v2/headline.py"
+    },
+    {
+      "LF_sha256": "e99995792162d0c3fa1a3f29f282f4d5e6530e1ae24221ff054c23c1f972c216",
+      "blob": "ab2a83e0e46bbde0f77bdd34eb2a06cd56680d16",
+      "git_bytes": 6550,
+      "matched": true,
+      "path": "backend/snapchat_v2/lease.py"
+    },
+    {
+      "LF_sha256": "c66fd834770ae75a1affa094c6d065d076cd553066e3ece5e1e17de591105870",
+      "blob": "a2ef172393a15339e08501abf3af2ca5a825a144",
+      "git_bytes": 17762,
+      "matched": true,
+      "path": "backend/snapchat_v2/manual_spend.py"
+    },
+    {
+      "LF_sha256": "b5381b31fb4052e442012eb15a611a627ca0f9f6db6727632824e804389be19a",
+      "blob": "2308432259b5db1de359002006e4ae110b49bae6",
+      "git_bytes": 3489,
+      "matched": true,
+      "path": "backend/snapchat_v2/models.py"
+    },
+    {
+      "LF_sha256": "7ceaf72f34acf7b0591d3c59116b1abc0d6caaa7633f8d7a271809479f841d81",
+      "blob": "96ebb2bfb459305f533819f9c9b7d1a8a9d14a38",
+      "git_bytes": 15893,
+      "matched": true,
+      "path": "backend/snapchat_v2/operational_hours.py"
+    },
+    {
+      "LF_sha256": "af576eabf445d446713e9fdca2e67c8ac3a46fc902462bb333be1fe188e5bd1b",
+      "blob": "90c75ea1e1280062472f83b70030a489166dbc8f",
+      "git_bytes": 2164,
+      "matched": true,
+      "path": "backend/snapchat_v2/period_candidates.py"
+    },
+    {
+      "LF_sha256": "2fe330f540190a5d2afb6ffb7b458ac6df9d0e710f262b29bd5c9de914dd5d71",
+      "blob": "db8c448377d38c1860b437ba8bdd743b5c530543",
+      "git_bytes": 5544,
+      "matched": true,
+      "path": "backend/snapchat_v2/period_diagnostics.py"
+    },
+    {
+      "LF_sha256": "af6cc4578b3f8b7b2dece772e9da64c58848b3acb4fff4684871b76a02c4898c",
+      "blob": "8ad7afd607c46b251e30671512d47597b5a69756",
+      "git_bytes": 1787,
+      "matched": true,
+      "path": "backend/snapchat_v2/period_evidence.py"
+    },
+    {
+      "LF_sha256": "81d2a2b0af7afd249f56ed950bf12bb42b82baab0e7f922697cb30183ba155ea",
+      "blob": "94085a5f259c7e689930048e1e05c644866c9053",
+      "git_bytes": 18195,
+      "matched": true,
+      "path": "backend/snapchat_v2/projections.py"
+    },
+    {
+      "LF_sha256": "981987ecf9840a2c386970627343f806f5d09bd68bbf0ee83eea42644d03210d",
+      "blob": "a43d421b86164d26932c6e754490ebfa589b07a1",
+      "git_bytes": 13109,
+      "matched": true,
+      "path": "backend/snapchat_v2/provider_total.py"
+    },
+    {
+      "LF_sha256": "0596ac639111d1c9042c1d2f056da37a47ba32925ea568b8df66585ddbee8c9f",
+      "blob": "a0c73183476c3973bdfb0f331e40d3c5f07ca19f",
+      "git_bytes": 15943,
+      "matched": true,
+      "path": "backend/snapchat_v2/reconciliation.py"
+    },
+    {
+      "LF_sha256": "bf862bca957d21774420c895f34f1f6d45d200c9096ba40b40893792074c80af",
+      "blob": "153c54c6a190f81e3bb29bbe6249f3ed6f3d7030",
+      "git_bytes": 45140,
+      "matched": true,
+      "path": "backend/snapchat_v2/routes.py"
+    },
+    {
+      "LF_sha256": "592873ab4d132b7befb3224a755719e8333b20faafe353ea530b778f30ecec73",
+      "blob": "901c9f7c8a1fb0ff7166ac7cec022fa83e6f2cc2",
+      "git_bytes": 31337,
+      "matched": true,
+      "path": "backend/snapchat_v2/salla_outcomes.py"
+    },
+    {
+      "LF_sha256": "3aed57ce9338d5145ac870ef46ae8d58b7611ee5e738d6efbcfbd39db3f9ce33",
+      "blob": "763e181da3ad1a3774983c8759bd63643497c664",
+      "git_bytes": 5146,
+      "matched": true,
+      "path": "backend/snapchat_v2/status.py"
+    },
+    {
+      "LF_sha256": "5573eff20575592f084955a998e082ad37cd019a2b350ed344ca94bebd7450f7",
+      "blob": "2670c9d8e82b8db18650fa6de7abdd570cc9c4a5",
+      "git_bytes": 45472,
+      "matched": true,
+      "path": "backend/snapchat_v2/sync_pipeline.py"
+    },
+    {
+      "LF_sha256": "68e30fc55eb4bf3b6fea40c6cb0e0a89bfb41e756a47a0e2b2b38f9a853e77d0",
+      "blob": "a6d16e6aeb9ef48c1af4725c431b77954e85a4e9",
+      "git_bytes": 9263,
+      "matched": true,
+      "path": "backend/snapchat_v2/sync_runs.py"
+    },
+    {
+      "LF_sha256": "8e8c24e4423fd8aa958ec5ac54a8932367f42073e050b6edb469f3a9c7132710",
+      "blob": "ab05da8b1a8477d138692529b161515fa8bc7621",
+      "git_bytes": 18632,
+      "matched": true,
+      "path": "backend/snapchat_v2/token_store.py"
+    },
+    {
+      "LF_sha256": "9a3ded5e4a7090a349d2156ef6e790320f16d270e3a89d1d9c9dc8e642c3368e",
+      "blob": "8164b3f1d81d52ef21ae4fc7919db5151a6ca1d9",
+      "git_bytes": 10150,
+      "matched": true,
+      "path": "backend/snapchat_v2/total_facts.py"
+    },
+    {
+      "LF_sha256": "eb474a2dc56b4c7d89e9814b70fc28aa631b7ceefd9a3fd110effbfc8f7367e1",
+      "blob": "5b2e670b83c77e797c71c15321fc7449234dd881",
+      "git_bytes": 7537,
+      "matched": true,
+      "path": "backend/sold_product_cost_details.py"
+    },
+    {
+      "LF_sha256": "b572e675d60a8206388cab02dd08d236df4a1c337d88c9e97c2b509e417d957a",
+      "blob": "af5d4601e58e19c41bbd7c22edd13587d2d398a4",
+      "git_bytes": 15353,
+      "matched": true,
+      "path": "backend/sold_products_report_v2.py"
+    },
+    {
+      "LF_sha256": "a6c5cfaee7ce15abffcd6815ecc85bed500f20655e7b49409a3768877b56889b",
+      "blob": "be6bf33a602093900ba7f7b7832267f1679ed5b6",
+      "git_bytes": 59756,
+      "matched": true,
+      "path": "backend/supplier_invoice_reporting_costs.py"
+    },
+    {
+      "LF_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "git_bytes": 0,
+      "matched": true,
+      "path": "backend/tests/__init__.py"
+    },
+    {
+      "LF_sha256": "1b74c43d937f5b9f3fb3231441eb197b8588064157a6aba586580867b9a84371",
+      "blob": "4d0a7eb3a6218167e0ccd3ad61fcb2bc33b49e2b",
+      "git_bytes": 17123,
+      "matched": true,
+      "path": "backend/tests/test_ai_management_routes.py"
+    },
+    {
+      "LF_sha256": "b9a916c3948c9fd405b5ff6394c1b34a5b322cc256682f8ab6aa170628f2da24",
+      "blob": "03e4489d4476ae2ad9a925fe5d6e13971ca8a771",
+      "git_bytes": 6632,
+      "matched": true,
+      "path": "backend/tests/test_campaign_ai_meta_provider_uncertainty_p0_4.py"
+    },
+    {
+      "LF_sha256": "1c491c751b52dd245b547721ad46cf51f7d635d07ccb02cfb74aa06a48484071",
+      "blob": "8b132b35f9bb5c923a40ee849a370e3af8dcce95",
+      "git_bytes": 35309,
+      "matched": true,
+      "path": "backend/tests/test_google_ads_management.py"
+    },
+    {
+      "LF_sha256": "1c4f94e993c4cb7cb3d967d75458d8c266000b856824a38783ed52e16373e8b7",
+      "blob": "7224904199b264c45505de1e06366222c82118e8",
+      "git_bytes": 5134,
+      "matched": true,
+      "path": "backend/tests/test_meta_campaign_management.py"
+    },
+    {
+      "LF_sha256": "b1248b674b966d80a419820f4110b9cca05904e8f870c90e5bfeebb23bf13a59",
+      "blob": "420b55f151fc540a6724cc30d7d45ab533c08342",
+      "git_bytes": 15880,
+      "matched": true,
+      "path": "backend/tests/test_mezan_ai_ads_budget_evidence.py"
+    },
+    {
+      "LF_sha256": "02d294a806645b9533409abe0c43565f35eb55c0d6b8c389f2e4b78f9573f56e",
+      "blob": "1979d705064249de99077902fb9a9389980a063c",
+      "git_bytes": 17448,
+      "matched": true,
+      "path": "backend/tests/test_mezan_ai_ads_native_hooks.py"
+    },
+    {
+      "LF_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+      "blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "git_bytes": 35511,
+      "matched": true,
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    },
+    {
+      "LF_sha256": "3e1f9d2fb20907f5792b6f47db51b0cf04ecbb50b3f349aa914c7c6ba74d0536",
+      "blob": "cf74a4b68be3f67a89b7db3ac29d41f304b1ab73",
+      "git_bytes": 13991,
+      "matched": true,
+      "path": "backend/tests/test_mezan_mcp_finance_read.py"
+    },
+    {
+      "LF_sha256": "836edba531040c31df7af081379ef3f6b363f9d427714f312485eaea865109f8",
+      "blob": "c9aac2cfecb8a796c7bc6da7599073bbc79b8056",
+      "git_bytes": 58712,
+      "matched": true,
+      "path": "backend/tests/test_snapchat_campaign_publication.py"
+    },
+    {
+      "LF_sha256": "01e22fc93259e95208990651049cd7933e688ecefd36154740fd8557f96770c0",
+      "blob": "7317980b4828f4ef93d23d24a9fe00a93612d7ce",
+      "git_bytes": 43811,
+      "matched": true,
+      "path": "backend/tests/test_snapchat_management_execution_hardening_v1.py"
+    },
+    {
+      "LF_sha256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69",
+      "blob": "112f762498c26951b43b129416781bd1767b1855",
+      "git_bytes": 54471,
+      "matched": true,
+      "path": "backend/tests/test_tiktok_campaign_management.py"
+    },
+    {
+      "LF_sha256": "b816c36e673a6beabf84f0f3481767b7073873554eaa9e0a745799673f8f2895",
+      "blob": "f1fc53bc5efdc337a2970d1a61b5ff9b094856a3",
+      "git_bytes": 10162,
+      "matched": true,
+      "path": "backend/tz_utils.py"
+    },
+    {
+      "LF_sha256": "635ef27840c143eb89fd993495af45b071b1e0851277b925a6603b2d376e2b6e",
+      "blob": "dff81528fdd5429850559f70a3087437e3774072",
+      "git_bytes": 189,
+      "matched": true,
+      "path": "backend/unified_marketing/__init__.py"
+    },
+    {
+      "LF_sha256": "1366cfeb313cdca29753f4acd8ce1475994f33fe5f50560b0a3d40b17981f936",
+      "blob": "ce07587a18e99c113b42d56051ff6244af6748fc",
+      "git_bytes": 172,
+      "matched": true,
+      "path": "backend/unified_marketing/adapters/__init__.py"
+    },
+    {
+      "LF_sha256": "8147483c8e2041b333655be98d5b66123b3e54623810b57a5ca1d8ab39a42f56",
+      "blob": "c943e6c9ffe9a1384ee5ff02870e40469713d8dd",
+      "git_bytes": 19344,
+      "matched": true,
+      "path": "backend/unified_marketing/adapters/snapchat_v2.py"
+    },
+    {
+      "LF_sha256": "147c1f102aa8f13895ec1861a32beeffb551751fa5bf7df7e3224a0d5613ffad",
+      "blob": "71c295874134f90fd0d6501aaa315bcc2e77e9e8",
+      "git_bytes": 5537,
+      "matched": true,
+      "path": "backend/unified_marketing/commerce_carts.py"
+    },
+    {
+      "LF_sha256": "731f9b17bde514835605eca39707d8800a12d3bc85113dffb64606579bd64c0e",
+      "blob": "dfda78db5a459376d08184503015a1f54306ba98",
+      "git_bytes": 8639,
+      "matched": true,
+      "path": "backend/unified_marketing/contract.py"
+    },
+    {
+      "LF_sha256": "ae5f2b0097707cb1c2806656fbb5563de67c6b557c1b7da88b0f901914aa922e",
+      "blob": "cde6d145c9ae6bc4c73d68c623d3023ec7774c30",
+      "git_bytes": 6039,
+      "matched": true,
+      "path": "backend/unified_marketing/dashboard_shadow.py"
+    },
+    {
+      "LF_sha256": "eb27c232a4546dac56691bd1d48d0cc1ddc27639f40f750ddfd90bb383a8d034",
+      "blob": "302b42b7a051bd1645b79ff296a1173ddb16fd0f",
+      "git_bytes": 4839,
+      "matched": true,
+      "path": "backend/unified_marketing/gateway.py"
+    },
+    {
+      "LF_sha256": "c231774b6d82b6c6a64372033be11dc88d64916940ad065d47a64fad0f1ec3f5",
+      "blob": "550f59420d9185643357a6d4b61c88b35b333016",
+      "git_bytes": 1829,
+      "matched": true,
+      "path": "backend/unified_marketing/providers.py"
+    },
+    {
+      "LF_sha256": "9f4779be71cef017ad11c448b21b450798fec39fdbaf88ad42bc443fd1313af2",
+      "blob": "a61cd1c29dc32e7ab09e695d8a4b71cdcfeebf71",
+      "git_bytes": 270,
+      "matched": true,
+      "path": "backend/unified_marketing/readers/__init__.py"
+    },
+    {
+      "LF_sha256": "7461340dd9d255a6e67b3fae646b22aa5338da698923116ed69e10a3b39a15e5",
+      "blob": "5cc3ea0058b2fe1af60fc13b809a886a1fc9ec64",
+      "git_bytes": 54753,
+      "matched": true,
+      "path": "backend/unified_marketing/readers/snapchat_v2.py"
+    },
+    {
+      "LF_sha256": "cbb88b96e212e953e7456bd73f93980789423dd736ef79f5bfd32d02849ab91b",
+      "blob": "eb10d24a3ad711ab9b5034bfa1340808d396400a",
+      "git_bytes": 9449,
+      "matched": true,
+      "path": "backend/unified_marketing/readers/snapchat_v2_decision_evidence.py"
+    },
+    {
+      "LF_sha256": "4aee6b5296ed874dfb5205de5f7c7c1c5f67249a4186264fd6c47a7e3dffa4c6",
+      "blob": "c376c065759df9e05eba0473ff5864d5481e2b18",
+      "git_bytes": 16882,
+      "matched": true,
+      "path": "backend/web_detail_pages.py"
+    },
+    {
+      "LF_sha256": "6aa7d58a7f755c1102088637b59a1d4ad0a5813eccc29d95507590b4c60d9255",
+      "blob": "6fce449ae85d838864a815fda9ce12c3889c1f75",
+      "git_bytes": 7335,
+      "matched": true,
+      "path": "backend/web_employee_page_policy.py"
+    },
+    {
+      "LF_sha256": "137aa08ee547b8a0bb58b094dbc5ab15b03dc647357eb90c66480a17c4a17993",
+      "blob": "e1ab32350a987e23cfe13c2a0d361f8dc20ce5f7",
+      "git_bytes": 13930,
+      "matched": true,
+      "path": "backend/web_extra_pages.py"
+    },
+    {
+      "LF_sha256": "52ed937ac125a4f00c22ae7d4bc2911aaed9127efaaf8f4b146c19bd5ca742b1",
+      "blob": "d06e76c6cd54a64c9b05518b57d181ec59e5c456",
+      "git_bytes": 9137,
+      "matched": true,
+      "path": "backend/web_legacy_page_policy.py"
+    },
+    {
+      "LF_sha256": "fc1255f1dc14b05a1a3a83b4be1c37593e883639ffe9c7f58ff67c042655ea45",
+      "blob": "ea14c7cdd51a65a95ea143bb38e19d57a09c9217",
+      "git_bytes": 19793,
+      "matched": true,
+      "path": "backend/web_legacy_page_readers.py"
+    },
+    {
+      "LF_sha256": "94189f2ed93c80c85471d8fd2fedaed74e1fe6c52006986c75f92ab7a0cb592b",
+      "blob": "eb34e750f44b5c78d8a36374ec5be73b7e856c35",
+      "git_bytes": 14148,
+      "matched": true,
+      "path": "backend/web_marketing_page_policy.py"
+    },
+    {
+      "LF_sha256": "25a3387f62141bc2352e76cbee809754f39431286a14a2c77b3237b326e38222",
+      "blob": "a2ee7da43b01007f57ee58f50cc86520e7d6b7e9",
+      "git_bytes": 17854,
+      "matched": true,
+      "path": "backend/web_page_access.py"
+    },
+    {
+      "LF_sha256": "057bf081802fd3ea2c8e751df9d8b0806362306ff97950979a9c32d2f699495a",
+      "blob": "63779c7c9e1b5f2ba1e1f0f96ae2f312daa39b16",
+      "git_bytes": 8679,
+      "matched": true,
+      "path": "backend/web_workspace_pages.py"
+    }
+  ],
+  "observed_aliases": 386,
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "unique_paths": 365
+}
