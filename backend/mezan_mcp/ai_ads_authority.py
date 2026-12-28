@@ -744,8 +744,13 @@ async def require_native_write(db, owner, reservation_id, permit, *, now=None):
             stamp = _instant(bucket.get("source_as_of"))
             if stamp is None or not timedelta(0) <= current - stamp < timedelta(seconds=90):
                 _fail("ai_ads_budget_coverage_incomplete")
-            exposure = sum(bucket.get(key, 0) for key in (
-                "actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas"))
+            amount_fields = ("actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas")
+            if (not isinstance(bucket.get("source_digest"), str)
+                    or not _DIGEST.fullmatch(bucket["source_digest"])
+                    or any(not isinstance(bucket.get(key), int) or isinstance(bucket[key], bool)
+                           or bucket[key] < 0 for key in amount_fields)):
+                _fail("ai_ads_budget_coverage_incomplete")
+            exposure = sum(bucket[key] for key in amount_fields)
             exposure += sum(value["reserved_halalas"] for value in _active_claims(bucket))
             if exposure > previous["daily_cap_halalas"]:
                 _fail("ai_ads_global_cap_exceeded")
