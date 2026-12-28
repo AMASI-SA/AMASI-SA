@@ -1,0 +1,190 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/ref/heads/codex/amasi-a9c275-release-ci-evidence-20261228"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6d781cecfa091293def17ac1463c6a422925f1b6f542d912efeef621933fed21",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/commits/6d1c7b2a86bb914f499fe0e336f379abcf9a86f9"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4f33e2dacad6743720c8631bc60f2824ccac3e0fddeec107ac1d7d4063862314",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-0.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6de855b9b24e9781101be9bbbb9d5d4db1561ef5ad395a5f5cdf938a7a3e312a",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-1.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c999bb03cbd15b52ee3538b18dd09ad5c23704b6c743ef5b6f804a7b0374959c",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-2.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "26f2129ea46bdb1c4822cbb969f17fb1ee6f0fc0897346978173f5045154c6dc",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-3.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "27f4817d7472b53c3d6bc907da1e3c1afd85190505bfadc384403a5b6142ac3c",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-4.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b63b81b7b1c373c39f7017d10ab4ca8812345176490243342f8c00816ddaa422",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-5.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4600ca3639d91575d956643b142f6d7971f0e02b8dcfccd30fcea04209e0de97",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-6.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4707726bafcb7facc396eb6e2d640b072a56d5f63633105f88243538ed6b5809",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-7.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "528aedceca00c4de9832e99408f884d584147fad4dbc9d52d39af35b35cf109b",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-8.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "cdc10297a71403cebb6be4765ec8114367b4ce899555548e973bfebdb92897b4",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-9.input.json"
+    ],
+    "exit": 1,
+    "stderr_sha256": "1ff109e5fe543855266b7b1de202cb325dbfe9de0a731f313fb7ccd6b4f27e3f",
+    "stdout_sha256": "06538877fab513379b1d448af80c1f1a8dcfe237ed50df3bb3824e4b66535873",
+    "transport": "Process-local HTTP1 only; no CI environment, global config, token or permissions changes"
+  }
+]

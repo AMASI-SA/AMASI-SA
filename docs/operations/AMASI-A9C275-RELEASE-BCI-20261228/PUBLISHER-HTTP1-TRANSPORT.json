@@ -1,0 +1,7 @@
+{
+  "before_sha256": "a583c3e4453e3f8384425bf371f145c38922211ecbfa2ab6579fcea1c89d325a",
+  "original_script_preserved_as": "publisher_before_http1.py",
+  "after_sha256": "7191d460284123c19705a3031407b80156a656b2c5a87555af5057089585578a",
+  "effective_after_closed_Host_raw_commit": "5397cd2f8be9dfbc6c32656ac47cddbcd4ab555c",
+  "scope": "Future own documentation REST transfers only. Existing credentials, ref CAS, size/hash verification, immutable public readback, and no automatic retry remain unchanged. No original CI execution environment, source, limits, flags, global configuration, or provider setting is changed."
+}

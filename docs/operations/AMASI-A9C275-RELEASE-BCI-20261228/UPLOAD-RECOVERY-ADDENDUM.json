@@ -1,0 +1,22 @@
+{
+  "all_40_readbacks_byte_exact": true,
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "first_failure_preserved_unchanged": true,
+  "input_sha256": "6763abed5bf50e936ff5b0549f54d4ffe6718a9ea7e39df5ff488f3fc8b6d453",
+  "no_commit_or_ref_from_failed_upload_stage_was_written": true,
+  "no_credential_config_or_CI_execution_change": true,
+  "no_source_B_production_native_or_paid_action": true,
+  "original_HTTP_status": 400,
+  "original_and_successful_recovery_input_byte_exact": true,
+  "original_exit": 1,
+  "original_failed_blob_number": 9,
+  "original_failed_part": "FINAL-RAW-PARTS/B-A9C275.part010",
+  "original_stage": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01",
+  "original_stderr_bytes": 13,
+  "original_stderr_sha256": "1ff109e5fe543855266b7b1de202cb325dbfe9de0a731f313fb7ccd6b4f27e3f",
+  "original_stdout_sha256": "06538877fab513379b1d448af80c1f1a8dcfe237ed50df3bb3824e4b66535873",
+  "recovered_raw_commit": "7535550377f617cf0da4eb84d1171524919417b9",
+  "recovery_parent": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9",
+  "scope": "Own task-document transport only; the frozen original CI report/risk/archive was not rewritten.",
+  "successful_original_Git_blobs_reused_without_POST": 9
+}

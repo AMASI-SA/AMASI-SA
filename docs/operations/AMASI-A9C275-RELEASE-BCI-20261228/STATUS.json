@@ -1,10 +1,15 @@
 {
+  "Host_independent_review": "22c9080bed6805977fa31c1717010831d1f73280",
+  "current_BCI_independent_review": "544794c151b40e1414a17c98fc0cbee3543876f3",
+  "final_handoff": "HANDOFF.json",
   "final_report": "FINAL-REPORT.json",
+  "full_metadata_commit": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9",
+  "full_raw_commit": "7535550377f617cf0da4eb84d1171524919417b9",
   "latest_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T123521941400Z",
-  "next": "Close independent current BCI review and remote original raw custody. Root alone owns current production reconciliation, actual native Code after owner handback, and any separately authorized concrete publication.",
+  "next": "Root alone rechecks authoritative current production and owner browser handback, performs any authorized original isolated native rehearsal, and requests any separately required concrete publication approval. This collection grants no publication or paid authority.",
   "no_App_guard_native_lease_publish_or_flags": true,
   "owner_Actions_GET": "r11_port_after_guard only",
-  "phase": "ORIGINAL_CURRENT_BCI_TERMINAL_LOCAL_QUALIFIED_PASS_SEALED_FOR_REVIEW",
+  "phase": "CURRENT_B_ORIGINAL_CI_HOST_REMOTE_CUSTODY_AND_QUALIFIED_REVIEW_CLOSED",
   "pin": {
     "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
     "acceptance": "WIP_B_ORIGINAL_CI_CAPTURE_NOT_PUBLICATION_READY",
@@ -21,6 +26,8 @@
     "source_candidate_as_input_only": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\candidate-early\\candidate-source.json"
   },
   "production_changed": false,
+  "production_changed_by_collector": false,
+  "recorded_utc": "2026-12-28T13:20:36.696333+00:00",
   "reviewers": "shared_memory original Host/current BCI from local captured bytes; metadata_capture_ff B lineage, no duplicate Actions GET",
   "task": "INTEGRATED-A9C275-RELEASE-BCI-20261228"
 }

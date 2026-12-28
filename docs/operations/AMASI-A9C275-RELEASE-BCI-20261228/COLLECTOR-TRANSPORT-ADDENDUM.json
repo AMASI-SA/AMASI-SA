@@ -1,0 +1,15 @@
+{
+  "CI_source_environment_or_settings_changed": false,
+  "archive_rewritten": false,
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "frozen_current_helper_sha256": "fb08c8d79e9c18783a281fdc7a44bae82f536d66c21cf9eae7457774d6a7f8a5",
+  "initial_generation_record": "COLLECTOR-PROVENANCE.json records the initially generated helper, not a claim that no subsequent local transport patch occurred.",
+  "initial_helper_immutable_commit": "d718980d0b0072e63a54821194b0c327db3020cc",
+  "initial_helper_readback": "transport/WIP/readback-6.raw",
+  "initial_helper_sha256": "5a7b9086a4485ca7b9157f39ebd231572ecfcbd8b2064765293768fcb16ff9fa",
+  "no_successful_original_payload_downloaded_twice": true,
+  "only_later_helper_change": "Import os and run each new local gh acquisition process with GODEBUG=http2client=0, recording that local transport method in its receipt. All registry deduplication, endpoint, expected-head, payload hash, ZIP path/size/CRC and no-automatic-retry gates remain intact.",
+  "original_HTTP2_failures_unchanged_and_qualified": true,
+  "parent_environment_auth_or_global_configuration_changed": false,
+  "scope": "Transport instrumentation provenance only; the frozen report/risk/archive and all original CI results remain unchanged."
+}

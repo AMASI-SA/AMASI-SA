@@ -1,0 +1,20 @@
+{
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "acceptance": "Current original BCI/Host data only; no actual native Cloud, deployment, activation, or paid authority acceptance.",
+  "all_remote_bytes_and_published_inner_hashes_CRC_exact": true,
+  "archive_bytes": 41515864,
+  "archive_sha256": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7",
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "manifest_rows": 1329,
+  "members": 1330,
+  "metadata_commit": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9",
+  "method": "Reassembly and verification from already-fetched immutable public HTTPS readbacks; no further GET or CI/test execution.",
+  "original_private_stderr_still_exact_on_D": true,
+  "parts": 40,
+  "prefix": "docs/operations/AMASI-A9C275-RELEASE-BCI-20261228/",
+  "private_negative_stderr_redactions": 1,
+  "raw_commit": "7535550377f617cf0da4eb84d1171524919417b9",
+  "recorded_utc": "2026-12-28T13:19:20.490337+00:00",
+  "remote_files": 48,
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}

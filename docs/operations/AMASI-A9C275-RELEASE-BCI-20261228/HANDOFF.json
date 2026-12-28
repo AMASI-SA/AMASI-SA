@@ -1,0 +1,181 @@
+{
+  "BCI_review": {
+    "actual_report_file": "CI-REVIEW-REPORT.json",
+    "collector_transport_addendum": "Reviewer noted the later b547c5b23af4a50ae890e5e56aab554b7db103a8c5b2c3d30b64d639158efa68 addendum as a separate initial/current transport-helper record without re-execution or process/module-origin claims.",
+    "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8150804217",
+    "no_additional_Actions_GET_tests_or_source_mutation": true,
+    "prefix": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/",
+    "privacy": "Original signed-download-query stderr remains private on D; public copy is explicitly redacted and original length/hash retained.",
+    "raw_locally_verified_by_reviewer": "1329 published manifest hashes and 1330 member CRCs",
+    "reported_closure_commit": "544794c151b40e1414a17c98fc0cbee3543876f3",
+    "reported_packet_commit": "8f47088c65b401c83370af2111ac2eb047f8fd09",
+    "reported_report_sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600",
+    "review_time_qualification": "Upstream full raw remote transfer was still pending at peer freeze; later custody closure must not rewrite that historical state.",
+    "reviewer": "shared_memory",
+    "scope": "Qualified original current BCI evidence/custody/coverage only; not semantic self-approval of earlier R4/integration authorship, actual native Cloud, deployment, activation, or paid authority acceptance."
+  },
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "CI_rerun_dispatch_cancel_or_waiver": false,
+  "Draft_release_PR": 2618,
+  "Host_remote": {
+    "acceptance": "Current original Host inputs only; no global BCI, actual native Cloud, raw HTTP response bodies, deployment, or paid authority acceptance.",
+    "all_remote_bytes_and_inner_hashes_CRC_exact": true,
+    "archive_bytes": 19035950,
+    "archive_sha256": "ee1a8239f0308fb41074bfa1891a572631793dc96c741a8552cbca2e6ddde385",
+    "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "independent_Host_review": "22c9080bed6805977fa31c1717010831d1f73280",
+    "manifest_rows": 68,
+    "members": 69,
+    "metadata_commit": "9b4e19326a7bb355d22af879254b7dbe30b9f894",
+    "no_additional_GET_or_execution": true,
+    "parts": 19,
+    "raw_commit": "5397cd2f8be9dfbc6c32656ac47cddbcd4ab555c",
+    "recorded_utc": "2026-12-28T12:31:00.620228+00:00",
+    "remote_files": 26,
+    "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+  },
+  "Host_review": {
+    "actual_report_file": "HOST-REVIEW-REPORT.json",
+    "authorship_boundary": "The reviewer disclosed earlier R4/integration authorship; this review is data/custody/Host-input verification, not new semantic approval of those components.",
+    "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8150125004",
+    "no_extra_GET_or_execution_requested": true,
+    "prebuild_diagnostics": "Three FNF prebuild diagnostics per Host remain explicit; fail-closed BOOT behavior and later package-health proof are separate observations.",
+    "prefix": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/HOST-01/",
+    "reported_commit": "22c9080bed6805977fa31c1717010831d1f73280",
+    "reported_report_sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833",
+    "reviewer": "shared_memory",
+    "scope": "Qualified current original Host inputs only; not component semantic self-approval, global BCI, actual native Cloud, raw HTTP responses, deployment, or paid authority acceptance."
+  },
+  "XML": {
+    "actual_testcase_instances": 20914,
+    "declared_header_total": 21397,
+    "errors": 0,
+    "failures": 0,
+    "files": 15,
+    "header_surplus_not_extra_tests": 483,
+    "skips": 0
+  },
+  "actual_checkout_qualifications": {
+    "LITERAL_B_EXACT_TREE": 19,
+    "NO_EXECUTION_LOG_PROOF_PENDING_OR_SKIPPED": 6,
+    "PR_MERGE_OR_OTHER_TREE_EQUIVALENT_NOT_LITERAL_B": 18
+  },
+  "actual_commit_objects": {
+    "a9c275e24193614cf4c6c34c9aef347f4d32a3c9": {
+      "parents": [
+        "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+      ],
+      "proof": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T123521941400Z\\B-COMMIT.json",
+      "sha": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+      "tree": "b66bf67cec8e754d755ae6ff621172df418425e9"
+    },
+    "c9b883ffab1a88ab285b8898d95d6664cb3a0335": {
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+        "a9c275e24193614cf4c6c34c9aef347f4d32a3c9"
+      ],
+      "proof": "original-get/git-commit-c9b883ffab1a88ab285b8898d95d6664cb3a0335.json",
+      "sha": "c9b883ffab1a88ab285b8898d95d6664cb3a0335",
+      "tree": "b66bf67cec8e754d755ae6ff621172df418425e9"
+    }
+  },
+  "annotations": {
+    "levels": {
+      "warning": 39
+    },
+    "specific_CodeQL_observations": "CODEQL-ORIGINAL-TRANSITION.json",
+    "total": 39
+  },
+  "artifact_ZIPs": 20,
+  "base_at_freeze": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "checks": {
+    "states": {
+      "skipped": 6,
+      "success": 38
+    },
+    "total": 44
+  },
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "full_remote": {
+    "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+    "acceptance": "Current original BCI/Host data only; no actual native Cloud, deployment, activation, or paid authority acceptance.",
+    "all_remote_bytes_and_published_inner_hashes_CRC_exact": true,
+    "archive_bytes": 41515864,
+    "archive_sha256": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7",
+    "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "manifest_rows": 1329,
+    "members": 1330,
+    "metadata_commit": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9",
+    "method": "Reassembly and verification from already-fetched immutable public HTTPS readbacks; no further GET or CI/test execution.",
+    "original_private_stderr_still_exact_on_D": true,
+    "parts": 40,
+    "prefix": "docs/operations/AMASI-A9C275-RELEASE-BCI-20261228/",
+    "private_negative_stderr_redactions": 1,
+    "raw_commit": "7535550377f617cf0da4eb84d1171524919417b9",
+    "recorded_utc": "2026-12-28T13:19:20.490337+00:00",
+    "remote_files": 48,
+    "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+  },
+  "jobs": {
+    "states": {
+      "skipped": 6,
+      "success": 37
+    },
+    "total": 43
+  },
+  "native_Code_guard_lease_merge_publish_activation_or_business_write": false,
+  "next": "Root alone rechecks authoritative current production and owner browser handback, performs any authorized original isolated native rehearsal, and requests any separately required concrete publication approval. This collection grants no publication or paid authority.",
+  "qualifications": [
+    "The six skipped jobs/checks and conditionally skipped Creator workflow have no execution proof. Quiet skip/deselection contexts remain distinct from zero XML skips.",
+    "XML observations repeat scoped executions and are not unique tests; header surplus is retained separately. New attribution is supported by fresh whole-module execution without invented per-node XML.",
+    "Original CodeQL states on the same check ID and global warning annotations are separate. Per-job Linux/Python/toolchain evidence does not establish a single environment for every job.",
+    "The failed 997294-byte ZIP and zero-byte Gateway log transfers remain explicitly classified. One failed immutable ZIP transfer was recovered using process-local HTTP1; the Gateway log was recovered from an already-fetched original run ZIP. No successful original payload was downloaded twice or CI execution retried.",
+    "One signed download query in original failed stderr remains unchanged privately on D; an explicitly labeled query-redacted copy and original hash/length are public. Positive evidence was not rewritten.",
+    "The initial/current acquisition-helper hashes describe separate transport stages; the b547c5b addendum preserves that distinction without rewriting the frozen original packet.",
+    "Host package/TAR/HTTP assertion evidence is not actual Emergent Cloud deployment evidence; raw response bodies/counts and a complete isolated package listing were not retained. Three fail-closed prebuild diagnostics per Host remain distinct from later package-health proof.",
+    "Any synthetic benchmark is fixture evidence rather than production latency. Native source-only module execution is not paid-provider or SAR15000 native hard-cap proof. Remaining commitments/monetary lag and captured catalog limitations remain.",
+    "Independent review disclosed earlier R4/integration authorship and covers evidence/custody/coverage, not semantic self-approval. Its upstream raw-pending state at review freeze is preserved; this receipt closes custody later.",
+    "SourceCI, candidate INPUT, old B results, actual native Cloud, actual ChatGPT tool acceptance, production verification, and paid authority remain separate layers."
+  ],
+  "recorded_utc": "2026-12-28T13:20:36.696333+00:00",
+  "required4_success": true,
+  "run_log_ZIPs": 18,
+  "runtime_release_id": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_A6_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "source_or_production_mutated_by_collector": false,
+  "task": "INTEGRATED-A9C275-RELEASE-BCI-20261228",
+  "upload_transport_recovery": {
+    "all_40_readbacks_byte_exact": true,
+    "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "first_failure_preserved_unchanged": true,
+    "input_sha256": "6763abed5bf50e936ff5b0549f54d4ffe6718a9ea7e39df5ff488f3fc8b6d453",
+    "no_commit_or_ref_from_failed_upload_stage_was_written": true,
+    "no_credential_config_or_CI_execution_change": true,
+    "no_source_B_production_native_or_paid_action": true,
+    "original_HTTP_status": 400,
+    "original_and_successful_recovery_input_byte_exact": true,
+    "original_exit": 1,
+    "original_failed_blob_number": 9,
+    "original_failed_part": "FINAL-RAW-PARTS/B-A9C275.part010",
+    "original_stage": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A9C275_RELEASE_BCI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01",
+    "original_stderr_bytes": 13,
+    "original_stderr_sha256": "1ff109e5fe543855266b7b1de202cb325dbfe9de0a731f313fb7ccd6b4f27e3f",
+    "original_stdout_sha256": "06538877fab513379b1d448af80c1f1a8dcfe237ed50df3bb3824e4b66535873",
+    "recovered_raw_commit": "7535550377f617cf0da4eb84d1171524919417b9",
+    "recovery_parent": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9",
+    "scope": "Own task-document transport only; the frozen original CI report/risk/archive was not rewritten.",
+    "successful_original_Git_blobs_reused_without_POST": 9
+  },
+  "verdict": "QUALIFIED_CURRENT_ORIGINAL_BCI_HOST_DATA_CUSTODY_AND_REVIEW_CLOSED",
+  "workflows": {
+    "all_original_attempt1": true,
+    "states": {
+      "skipped": 1,
+      "success": 18
+    },
+    "total": 19
+  }
+}

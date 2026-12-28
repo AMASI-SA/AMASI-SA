@@ -1,0 +1,16 @@
+{
+  "deployment_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "reviewer": "shared_memory",
+  "reported_packet_commit": "8f47088c65b401c83370af2111ac2eb047f8fd09",
+  "reported_closure_commit": "544794c151b40e1414a17c98fc0cbee3543876f3",
+  "prefix": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/",
+  "actual_report_file": "CI-REVIEW-REPORT.json",
+  "reported_report_sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8150804217",
+  "scope": "Qualified original current BCI evidence/custody/coverage only; not semantic self-approval of earlier R4/integration authorship, actual native Cloud, deployment, activation, or paid authority acceptance.",
+  "review_time_qualification": "Upstream full raw remote transfer was still pending at peer freeze; later custody closure must not rewrite that historical state.",
+  "raw_locally_verified_by_reviewer": "1329 published manifest hashes and 1330 member CRCs",
+  "privacy": "Original signed-download-query stderr remains private on D; public copy is explicitly redacted and original length/hash retained.",
+  "collector_transport_addendum": "Reviewer noted the later b547c5b23af4a50ae890e5e56aab554b7db103a8c5b2c3d30b64d639158efa68 addendum as a separate initial/current transport-helper record without re-execution or process/module-origin claims.",
+  "no_additional_Actions_GET_tests_or_source_mutation": true
+}
