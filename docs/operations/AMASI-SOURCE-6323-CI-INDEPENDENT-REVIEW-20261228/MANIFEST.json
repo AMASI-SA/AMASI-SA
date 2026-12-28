@@ -1,0 +1,83 @@
+{
+  "payload_rows": [
+    {
+      "bytes": 16260,
+      "path": "CHECKOUT-AND-QUALIFIERS.json",
+      "sha256": "b939a0c56527482b7a4d7354baf5b8a8b558491293f9b4dc37d190ae8edfa15f"
+    },
+    {
+      "bytes": 49608,
+      "path": "CURRENT-COVERAGE.json",
+      "sha256": "70762c746cb7d083144a8c949da693857d5c947c59b511c4250325b895683b78"
+    },
+    {
+      "bytes": 46678,
+      "path": "CURRENT-ORIGINALS-VERIFIED.json",
+      "sha256": "48e657bc8666c1bf26202dbd9a8b59a1e0092ad8eccdf06a70b45e8c025d330e"
+    },
+    {
+      "bytes": 13830,
+      "path": "FINAL-REVIEW-REPORT.json",
+      "sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
+    },
+    {
+      "bytes": 2986,
+      "path": "final_metrics_js.py",
+      "sha256": "b07f38b5ab6f7ccd518a026b19c7c44986fc9d9e787c2ac614eeb6224af4a240"
+    },
+    {
+      "bytes": 5756,
+      "path": "FIXTURE-AND-JEST-METRICS.json",
+      "sha256": "571026a058987b5bb29b8f7f8a96c19354a3d9479812b671cae42fa810880e30"
+    },
+    {
+      "bytes": 1732,
+      "path": "ORIGINAL-CAPSULE-CUSTODY.json",
+      "sha256": "93d0361b6768b0f0216bab1fbc004c92fdcccf73232be6c7ca828dd266e2fb5d"
+    },
+    {
+      "bytes": 1728,
+      "path": "REVIEW.md",
+      "sha256": "c765443f962386aefeca7deba31817272bb2aa3345eab057143c81371e729496"
+    },
+    {
+      "bytes": 3113,
+      "path": "REVIEWER-QUALIFICATIONS.json",
+      "sha256": "7c10e08a5cf2edb9e7ecab85bd511b331ca8b04734e2f642dece38f8933295b3"
+    },
+    {
+      "bytes": 8950,
+      "path": "verify_coverage.py",
+      "sha256": "811165f8d2849bef604b81ff8a9ca4169529ac393fe6aacb91a9d1e50e05a573"
+    },
+    {
+      "bytes": 10727,
+      "path": "verify_current_payloads.py",
+      "sha256": "6a1a404509e39b67d0a86b64923807de482ad48396e5d9ac9004cbbca7d73577"
+    },
+    {
+      "bytes": 4611,
+      "path": "verify_final_archive.py",
+      "sha256": "e9a4921d3c93944543bb7d9b62bf146fabcc878da52548a81ec7102bb4322b1c"
+    },
+    {
+      "bytes": 5079,
+      "path": "verify_final_details.py",
+      "sha256": "0cf728abc0a9c4223422fe99901765070857a1e45679d73c95c464ff3e34a35f"
+    },
+    {
+      "bytes": 7609,
+      "path": "verify_qualifiers.py",
+      "sha256": "f22b6310225c560bf620a9867639d6194c96af938b01d2a51487471f69d9b065"
+    },
+    {
+      "bytes": 10876,
+      "path": "XML-DENOMINATORS-AND-IDENTITIES.json",
+      "sha256": "176a14dffd603bcb5db5648b3ec4ed6d73f50afb5c30802e320ac0902b3c1b57"
+    }
+  ],
+  "rows": 15,
+  "scope": "Compact data-only independent current CI review; no business raw data",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+}

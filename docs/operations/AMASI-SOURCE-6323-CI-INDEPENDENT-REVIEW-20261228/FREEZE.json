@@ -1,0 +1,20 @@
+{
+  "archive": {
+    "bytes": 50098,
+    "file": "SOURCE-6323-CI-REVIEW-01.zip",
+    "hashes": 15,
+    "members": 16,
+    "sha256": "a13ad77c9176b7362520a71a53cbd37f37cbb4f382143f492c25b2371db804d2"
+  },
+  "manifest": {
+    "file": "MANIFEST.json",
+    "sha256": "5aa5dad897dcec3b11757a7f322f9c9f0685830570668827fc09f3529ca36a55"
+  },
+  "remote_prefix": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/",
+  "report": {
+    "file": "FINAL-REVIEW-REPORT.json",
+    "sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
+  },
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+}

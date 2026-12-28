@@ -1,0 +1,307 @@
+{
+  "fresh_coverage": {
+    "AMASI_fresh_XML_parent_nodes": 1449,
+    "Attribution_new19": {
+      "basis": "Current6323 immutable AST has19 new parameter cases; original Production TikTok Native Hierarchy job161674674466 unfiltered whole-file ledger_sync/order_ledger targets are inside36 modules with946passed at original stdout line285",
+      "fresh_per_node_or_explicit_whole_target_proof_of_old_bridge6_not_claimed": true,
+      "in20914_XML_sum": false,
+      "native_Mongo_or_actual_merchant_effect_of_these19_claimed": false,
+      "old_COMPAT38_or_gateway38_used_as_attribution_pass": false,
+      "per_node_XML": false
+    },
+    "Meta_whole_module106_fresh_XML_passed": true,
+    "Snap_new42": {
+      "basis": "Current6323 immutable AST inventories42 new parameter cases, no skip calls in the registered module; whole module in fresh Ads Auto Sync209P and Snapchat Integrations161P3SKIP quiet contexts",
+      "in20914_XML_sum": false,
+      "other_context3SKIP_not_deleted_or_reclassified": true,
+      "per_node_XML": false
+    },
+    "XML_files": 15,
+    "XML_header_surplus_not_extra_parent_nodes": 483,
+    "XML_header_tests": 21397,
+    "XML_parent_testcase_observations": {
+      "cases": 20914,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0
+    },
+    "charge_whole_fixture_XML_nodes_passed": 71,
+    "descriptor_XML_node_passed": 1,
+    "generation_race_XML_nodes_passed": 2,
+    "global_unique_test_or_experiment_count_claim": false,
+    "native86MiB_case_fresh_current_XML_passed": true,
+    "new_A4_XML_nodes_passed": 75,
+    "new_R4_XML_nodes_passed": 57,
+    "source_Readiness_native163": {
+      "actual_B_Host_clean_clone_or_Emergent_native_proof": false,
+      "basis": "Original Linux Backend preflight whole five-module command and163tests/OK stdout; no per-node XML retained"
+    }
+  },
+  "identity": {
+    "Draft_PR": 2617,
+    "actual_PR_merge": "8cd102cfdb363da976584d6ff8dfc1044cac39ba",
+    "branch": "codex/amasi-management-attribution-source-20261228",
+    "merge_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+    ],
+    "merge_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "original_terminal_snapshot": "20261228T112308839068Z",
+    "sole_parent_and_PR_base_at_original_snapshot": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+  },
+  "local_evidence_root": "D:\\CodexTaskEvidence\\AMASI\\SOURCE_6323_CI_REVIEW_20261228\\shared_memory",
+  "material_findings_in_reviewed_scope": [],
+  "original_gate_counts": {
+    "actual_equal_tree_PR_merge_checkouts_not_literal_source": 18,
+    "actual_executed_joblogs": 35,
+    "all_required4_success": true,
+    "checks": {
+      "count": 42,
+      "states": {
+        "skipped": 6,
+        "success": 36
+      }
+    },
+    "jobs": {
+      "count": 41,
+      "states": {
+        "skipped": 6,
+        "success": 35
+      }
+    },
+    "literal_source_checkouts": 17,
+    "no_CI_failure_cancel_or_rerun_observed_in_original_captured_attempt1_metadata": true,
+    "original_artifact_ZIPs_API_digest_size_CRC_verified": 17,
+    "original_whole_run_ZIPs": 18,
+    "required4": {
+      "Backend preflight": [
+        {
+          "check_id": 161674675019,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52279114496/job/161674675019",
+          "status": "completed"
+        }
+      ],
+      "Backend security contracts": [
+        {
+          "check_id": 161674674874,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52279114401/job/161674674874",
+          "status": "completed"
+        }
+      ],
+      "Frontend build": [
+        {
+          "check_id": 161674674960,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52279114496/job/161674674960",
+          "status": "completed"
+        }
+      ],
+      "Frontend dependency and CSP checks": [
+        {
+          "check_id": 161674674450,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52279114401/job/161674674450",
+          "status": "completed"
+        }
+      ]
+    },
+    "skipped_jobs_have_no_execution_proof": [
+      {
+        "job": 161675055818,
+        "name": "Frontend Snapchat settings tests and build",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52279114446
+      },
+      {
+        "job": 161675056509,
+        "name": "Backend settings and zero-write regressions",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52279114446
+      },
+      {
+        "job": 161675606636,
+        "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52279114496
+      },
+      {
+        "job": 161675607098,
+        "name": "Emergent manual redeploy required",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52279114496
+      },
+      {
+        "job": 161674955449,
+        "name": "Publication backend and existing write guards",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52279114526
+      },
+      {
+        "job": 161674956463,
+        "name": "Publication frontend and existing media flow",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52279114526
+      }
+    ],
+    "workflows": {
+      "attempts": [
+        1
+      ],
+      "count": 18,
+      "states": {
+        "success": 18
+      }
+    }
+  },
+  "recorded_utc": "2026-12-28T11:34:51.063709+00:00",
+  "release_and_business_boundary": {
+    "base_freshness_is_original_snapshot_observation_not_current_or_future_production_promise": true,
+    "future_gates": [
+      "Separate current candidate/input review and exact intent-only B construction",
+      "Actual exact-B Linux loader/full Git/package and Host20/24 proofs",
+      "Fresh production reconciliation and original release guard/operator/owner approval requirements",
+      "Original publication completion/verify3 and separately authorized live acceptance"
+    ],
+    "no_B_Host_native_deploy_merge_publication_activation_or_owner_approval": true,
+    "no_actual_attributed_campaign_profit_native_order_fee_COGS_FX_or_data_repair_proof": true,
+    "no_continuous_ChatGPT_worker_or_new_spend_hardcap_claim": true
+  },
+  "remote_prefix": "docs/operations/AMASI-SOURCE-6323-CI-INDEPENDENT-REVIEW-20261228/",
+  "retained_qualifications": {
+    "CodeQL_same_original_check": {
+      "annotations": 0,
+      "attempt1_from_original_run_metadata_not_a_CI_rerun": true,
+      "current": "success",
+      "current_title": "No new alerts in code changed by this pull request",
+      "first": "neutral",
+      "first_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T105159202049Z",
+      "first_title": "1 configuration not found",
+      "same_check_id": 161675637223,
+      "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+    },
+    "annotations": {
+      "count": 37,
+      "levels": {
+        "warning": 37
+      },
+      "specific_CodeQL_annotations": 0
+    },
+    "candidate": "Original candidate artifact API/ZIP custody belongs to this current run; byte/manifests/RG input review remains separately owned by metadata_capture_ff. Candidate ZIP intent-only, no generated asset or B acceptance inferred.",
+    "fixture_performance": "Current cold1373.4939789999316ms and all four target flags are true in this CI fixture; report reduction0.95/results_equal/source_unchanged true. This does not resolve historical PERF-1 or prove production performance.",
+    "global_zero_skip_or_no_warning_claim": false,
+    "original_partial_log_recovery": {
+      "complete_job_member_bound_to_verified_original_runZIP": true,
+      "full_bytes": 497400,
+      "full_original_runZIP_member": "2_scope.txt",
+      "full_sha256": "2295f4294c3fe850b7237cf90739c3f77b57fa3ad76b297e0afe8eb21fe3460c",
+      "job": 161674675042,
+      "no_new_job_GET_or_CI_rerun": true,
+      "original_direct_GET_exit": 1,
+      "original_partial_not_relabeled_complete": true,
+      "original_recovery_record_sha256": "4ba53cca0608b977b556fbb8bae9fc456b35f6fec5c77822d66b68f03b5abfdf",
+      "partial_bytes": 64534,
+      "partial_equals_complete_prefix": true,
+      "partial_sha256": "25abb823f61e8ecf448a9d9afa87890b3d942cdcbae7436bac72ca9740b0d96b",
+      "run": 52279114526
+    },
+    "quiet_nonzero_skips_or_deselection": [
+      {
+        "counts": {
+          "deselected": 1,
+          "passed": 88
+        },
+        "job": 161674674874,
+        "line": 885,
+        "run": 52279114401,
+        "summary": "2026-12-28T10:49:47.1564709Z 88 passed, 1 deselected, 6 warnings in 7.57s",
+        "workflow": "Security Gate"
+      },
+      {
+        "counts": {
+          "passed": 57,
+          "skipped": 104
+        },
+        "job": 161674674874,
+        "line": 1017,
+        "run": 52279114401,
+        "summary": "2026-12-28T10:50:12.9042418Z 57 passed, 104 skipped in 1.81s",
+        "workflow": "Security Gate"
+      },
+      {
+        "counts": {
+          "passed": 481,
+          "skipped": 29
+        },
+        "job": 161674674007,
+        "line": 393,
+        "run": 52279114410,
+        "summary": "2026-12-28T10:49:12.5061440Z 481 passed, 29 skipped, 6 warnings in 10.50s",
+        "workflow": "Snapchat MCP native management"
+      },
+      {
+        "counts": {
+          "passed": 161,
+          "skipped": 3
+        },
+        "job": 161674675683,
+        "line": 363,
+        "run": 52279114560,
+        "summary": "2026-12-28T10:49:33.4689648Z 161 passed, 3 skipped, 2 warnings in 6.48s",
+        "workflow": "Snapchat Integrations V2"
+      }
+    ],
+    "reporter_prose_typo_only": {
+      "actual_current_originals": "Snapchat MCP job161674674007 line393 is481P29SKIP; Security job161674674874 line1017 is57P104SKIP",
+      "classification": "Reporter prose typo only; original CI outcomes and independently derived counts unchanged",
+      "frozen_original_unchanged": true,
+      "incorrect_prose": "FINAL-RISK.quiet_coverage says native/provider104P29SKIP"
+    },
+    "reviewer_first_path_Git_availability_AST_reader_qualifications": "REVIEWER-QUALIFICATIONS.json retained; none are original CI/product failures",
+    "source_Readiness_Host20_24": "Engine/dispatcher contracts only. Actual B clean-clone matrix and manual redeploy are original conditional SKIPs here.",
+    "upstream_full_raw_remote_custody_at_review_freeze": "Collector transfer in progress, not assumed completed; complete local sealed25,118,653-byte capsule independently verified."
+  },
+  "review_scope_and_independence": {
+    "Actions_GET_download_collection_tests_build_loader_native_Code_business_or_provider_calls_by_reviewer": false,
+    "evidence": "Complete original current6323 API responses, joblogs, original run/artifact ZIPs and XML; read-only immutable current Git test AST inventory",
+    "own_docs_publication_readback_is_separate_from_original_CI_acquisition": true,
+    "prior_GREEN249_or_SourceCI7893_or_BCIe9d8_or_owned661_imported_as_current_pass": false,
+    "prior_R4_and_integration_authorship_disclosed": true,
+    "scope": "Original current-head CI custody, source/checkout binding, executed coverage and qualifications only",
+    "semantic_self_approval_of_owned_R4": false
+  },
+  "sealed_original_custody": {
+    "all_listed_local_originals_equal_sealed_rows_at_review": true,
+    "archive": {
+      "all_member_bytes_hashes_and_CRC": true,
+      "bytes": 25118653,
+      "internal_manifest_exact": true,
+      "manifest_rows": 1041,
+      "members": 1042,
+      "sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d"
+    },
+    "collector_rollup_matches_independent_current_raw_API_logs_XML_readers": true,
+    "collector_root": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard",
+    "collector_seal_pins": {
+      "FINAL-MANIFEST.json": "cddce2c39a3be5f358395c2e2fa3904489e7df8d8c4d778530b3deb7b0b1bc49",
+      "FINAL-REPORT.json": "dc414e4bedbca1f9a1c5a12ffa10ae4225c1d60ac7853f18fda3f88a9cb05780",
+      "FINAL-RISK.json": "883e8287a284a1a79538a6df44bf7146830b430841e1cd80292e82f8b40a9efa",
+      "SOURCE-A6-CI-01.zip": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d"
+    },
+    "editorial_risk_note": {
+      "actual_current_originals": "Snapchat MCP job161674674007 line393 is481P29SKIP; Security job161674674874 line1017 is57P104SKIP",
+      "classification": "Reporter prose typo only; original CI outcomes and independently derived counts unchanged",
+      "frozen_original_unchanged": true,
+      "incorrect_prose": "FINAL-RISK.quiet_coverage says native/provider104P29SKIP"
+    },
+    "local_files_changed_since_seal": [],
+    "no_CI_GET_reacquisition_product_import_tests_builds_loaders_Code_or_business_calls": true,
+    "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "upstream_remote_transfer": "Collector starting transport at seal; not assumed independently complete by this local archive review"
+  },
+  "verdict": "QUALIFIED_PASS_CURRENT_A6_SOURCE_CI_EVIDENCE_ONLY"
+}
