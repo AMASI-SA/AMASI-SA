@@ -11,7 +11,15 @@ launch=json.loads((launcher/"LAUNCH.json").read_bytes())
 assert completion["exit_code"]==0 and completion["argv"]==launch["argv"]
 assert "095d2d174608d20581c198865b2a01f153f97cd8" in launch["argv"]
 assert "1406e1c0a6c762122e64a8628f1acea51a9ac97c" in launch["argv"]
-stdout=(launcher/"native.stdout").read_bytes()
+streams={}
+for name in ["native.stdout","native.stderr"]:
+ source=launcher/name
+ assert source.is_file() and not source.is_symlink()
+ raw=source.read_bytes()
+ receipt=completion[name]
+ assert len(raw)==receipt["bytes"] and hashlib.sha256(raw).hexdigest()==receipt["sha256"],name
+ streams[name]=raw
+stdout=streams["native.stdout"]
 records=[json.loads(line) for line in stdout.decode().splitlines() if line.startswith("{")]
 final=records[-1]
 assert final["result"]=="ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT"
@@ -48,7 +56,7 @@ for command in preflight_commands:
   launcher_names.append(row["path"])
 for name in launcher_names:
  source=launcher/name;assert source.is_file() and not source.is_symlink();files["launcher/"+name]=source.read_bytes()
-assert sha(files["launcher/BOOTSTRAP.py"])=="4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6"
+assert sha(files["launcher/BOOTSTRAP.py"])=="12ca371c938099ff4dbed03a4948154a81bcc500e31cf6091f3dc5e6b9a13002"
 rows=[{"path":name,"bytes":len(raw),"sha256":sha(raw)} for name,raw in sorted(files.items())]
 capture={"captured_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_A4":result["A"],"source_base_D465":result["J"],"B":result["B"],"runtime_release_id":result["RG"],"original_native_manifest_rows_verified":len(manifest["files"]),"launcher":str(launcher),"evidence_root":str(root),"files":rows,"previous_PR2607_original_verify_custody_commit":"6349b8186a2da9c42ef3451c493a36b8f5497418","current_original_preflight_status_retained":True,"scope":"ORIGINAL_NATIVE_RAW_CAPTURE_ONLY_NOT_DEPLOYMENT_OR_LIVE_ACCEPTANCE"}
 archive=root/"NATIVE-A4-B095-RAW-01.zip"

@@ -136,9 +136,11 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Current Codex transport declaration lacksview; fresh ChatGPT UI smoke works but full7raw controls remainNOT_RUN.",
-    "Saved catalogue color-value/variant references do not align;2colorcasesNOT_RUN; no physical/catalogue stock or valuation fabrication.",
-    "Financial/physical data remain incomplete; netprofit/valuation and productionPERF1under2s/hard15000ceiling/continuousChatGPTworker are not certified."
+    "Next PR2614 needs original Code terminal and isolated native rehearsal; manual browser takeover remains pending; no new guard status read or lease created.",
+    "Original Codex exposure declaration gate remains unmet; financial7 transport evidence retains other-tool negative FAIL_UNLOCALIZED and full/default parity INCONCLUSIVE.",
+    "Gold/silver identity joins passed from live original Salla fields, but both physical availability rows remain unknown; stocktake/batch/variant/owner evidence is unproven.",
+    "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
+    "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
   "next_safe_action": "While manual browser takeover is pending, make no CUA calls and do not emit browser completion. Finish BCI/Host original evidence and independent reviews. After explicit owner handback, obtain fresh Code/terminal state, run original /app status and preserve Main before using the reviewed isolated operator. No merge/publication/activation authorization has been requested for B095.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
@@ -303,7 +305,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "A3_E460_B3_FCA5_FROZEN_WIP_ORIGINAL_SOURCE_AND_B_HOST_CI_IN_PARALLEL",
+  "current_checkpoint": "PR2607_DEPLOYED_VERIFIED_CLOSED_NEXT_B095_CI_SEALED_NATIVE_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -3806,15 +3808,15 @@
       "actual_readiness_document": "B3-465B-PRODUCTION-RELEASE/R4-LIVE-READINESS-QUALIFICATION.json"
     },
     "current_parallel_source_work": [
-      "Five-path R2/R3 source native/CI and independent review",
-      "Existing R4 engine phased configuration and owner-plan readiness manifest"
+      "B095 original CI/Host custody and independent reviews",
+      "Static native operator custody fix and independent successor review; actual Code rehearsal pending manual restore"
     ],
     "R3_combined": {
       "draft": 2612,
       "head": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
       "native_cases": 133,
       "independent_review": "229f14ba0a16581ef1a8d7b6f5d0ed91f2721494",
-      "state": "Native/source review qualifiedPASS; originalCI being collected; notmerged/published/activated"
+      "state": "SOURCE_NATIVE_AND_12CI_CLOSED_QUALIFIED_NOT_MERGED_OR_PUBLISHED"
     },
     "executive_description": {
       "draft": 2611,
@@ -3828,20 +3830,23 @@
       "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
       "changed_paths": 5,
       "outside_records_preserved": 7688,
-      "native_CI_review": "IN_PROGRESS",
+      "native_CI_review": "SOURCE_NATIVE_AND_SOURCE_CI_INDEPENDENT_QUALIFIED_PASS",
       "no_intent_or_runtime_activation": true,
       "draft": 2613,
       "native_cases_passed": 237,
       "native_failures_errors_skips": 0,
       "independent_source_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
-      "original_CI": "RUNNING_SOURCE_1406",
-      "B_intent": "NOT_CREATED"
+      "original_CI": "12SUCCESS_ATTEMPT1_REVIEW6f3_CLOSED",
+      "B_intent": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "next_native": "NOT_RUN_CODE_MANUAL_RESTORE_PENDING"
     },
     "saved_variant_diagnosis": {
       "evidence": "6ee3ed8ca459ddee985b85382cc3f41c7e16f4ec",
       "source_patch_justified": false,
       "provider_reads_or_refresh": 0,
-      "next": "Private bounded original-source-field read plan"
+      "next": "Separate live Salla identity join completed; physical availability remains unknown; no source patch proven.",
+      "later_live_review": "9382cf551fba391aeb083d5d3a15f7be3c76d363",
+      "later_source_only_coverage_diagnosis": "068d7839d27ff08c0e6e5e54f2827f8d977a5150"
     }
   },
   "historical_ChatGPT_UI_smoke_observation": {
@@ -3998,7 +4003,8 @@
       "queue_empty_observation_only": true
     },
     "phased_manifest": "ce183a40cb0b01603cd794cd358d8d258f5c665c",
-    "independent_staged_proposal_review": "99490691332c2121b4653985819bcd2f1ec284ef"
+    "independent_staged_proposal_review": "99490691332c2121b4653985819bcd2f1ec284ef",
+    "total_actual_readiness_reads_including_separate_task_queue": 3
   },
   "replacement_option_diagnostic": {
     "saved_plan_state": "STOP_DISJOINT_REFERENCE_AFTER2READS",
@@ -4008,10 +4014,39 @@
     "independent_review": "9382cf551fba391aeb083d5d3a15f7be3c76d363"
   },
   "next_release_pair": {
-    "state": "B_WIP_FOR_CI_AND_REHEARSAL_NOT_PUBLICATION_READY",
     "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
-    "source_base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
     "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+    "source_base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "release_checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-release-20261228\\AMASI-SA",
+    "branch": "codex/amasi-r2-r3-release-20261228",
+    "tracked_clean": true,
+    "source_record_count": 7693,
+    "intent_still_previous_D465_blob": "c739e366474520da5808f5ce77b32955577e8a25",
+    "new_intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "production_mutated": false,
+    "local_build_or_lease_or_publish": false,
+    "new_sparse_initial_index_populated_after_no_checkout": true,
+    "PR_source": 2613,
+    "native_cases_passed": 237,
+    "native_failures_errors_skips": 0,
+    "independent_source_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
+    "original_source_CI": "12WORKFLOW_SUCCESS_ATTEMPT1_INDEPENDENT_REVIEW_CLOSED",
+    "candidate_intent_artifact": {
+      "run": 52229148672,
+      "attempt": 1,
+      "job": 161512711644,
+      "artifact": 18023721205,
+      "json_bytes": 1792038,
+      "json_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+      "candidate_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+      "original_packet_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
+      "independent_review": "41df913ca030c6fa7a6f58a06215398445af16d1",
+      "qualification": "ORIGINAL_CANDIDATE_INPUT_QUALIFIED_PASS_EXACT_BYTES_FROZEN_AS_B095_NOT_NATIVE_OR_DEPLOYMENT"
+    },
+    "B_intent": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "new_owner_publication_authorization": "NOT_REQUESTED",
+    "new_deployment": "NOT_RUN",
+    "state": "B_CI_SEALED_REVIEW_IN_PROGRESS_NATIVE_NOT_RUN_CODE_MANUAL_RESTORE_PENDING",
     "intent_B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "intent_B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
     "B_sole_parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
@@ -4023,24 +4058,22 @@
     "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
     "original_source_CI_candidate_artifact": 18023721205,
     "original_source_CI_candidate_run": 52229148672,
-    "source_CI_author_report": "12SUCCESS_attempt1_independent_review_in_progress",
-    "source_candidate_independent_input_review": "QUALIFIED_INPUT_PASS_closing_remote_record",
+    "source_CI_author_report": "12SUCCESS_attempt1_independent_review6f3_CLOSED",
+    "source_candidate_independent_input_review": "QUALIFIED_INPUT_PASS_41df_CLOSED",
     "original_loader_local_NTFS_claim": false,
     "original_pure_client_environment_helpers_pass": true,
     "pure_original_runtime_id_rederived": true,
     "exact_candidate_bytes_copied_without_json_rewrite": true,
     "remote_B_exact": true,
-    "production_mutated": false,
     "lease_or_publish_or_activation": false,
-    "new_owner_publication_authorization": "NOT_REQUESTED",
     "PR_B": 2614,
     "PR_B_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2614",
     "PR_B_draft": true,
     "source_CI_original_packet": "9582410b502cfe3d1264fc5e5f94a5318e91c191",
     "source_native_independent_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
     "candidate_independent_input_review": "41df913ca030c6fa7a6f58a06215398445af16d1",
-    "B_CI": "RUNNING_OR_QUEUED_ORIGINALS",
-    "Host20_24": "PENDING",
+    "B_CI": "AUTHOR_ORIGINALS_SEALED_13WORKFLOWS_12SUCCESS_CREATOR_SKIP_INDEPENDENT_REVIEW_RUNNING",
+    "Host20_24": "QUALIFIED_INDEPENDENT_PASS_bec8659",
     "isolated_native_rehearsal": "NOT_RUN",
     "publication_approval": "NOT_REQUESTED",
     "production": "UNCHANGED_D465",
@@ -4060,11 +4093,49 @@
     },
     "native_operator_inputs": {
       "path": "NATIVE-INPUTS/INPUT-MANIFEST.json",
-      "state": "PREPARED_NOT_RUN",
+      "state": "STATIC_REVIEW_FIX01_SEVEN_FIXTURES_PASS_NOT_RUN",
       "generic_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
-      "wrapper_sha256": "4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6",
+      "wrapper_sha256": "12ca371c938099ff4dbed03a4948154a81bcc500e31cf6091f3dc5e6b9a13002",
       "static_AST_pass": true,
-      "independent_review": "PENDING"
+      "independent_review": "SUCCESSOR_REVIEW_PENDING",
+      "capture_sha256": "34eb0ab77d03b01871989db81fa7d2c01b62437da46514e20856a01121e0c479",
+      "seven_local_custody_fixtures_passed": true,
+      "real_fixture_subprocess_or_network_calls": 0,
+      "prior_static_review_sha256": "8034e72ae4cf519169443fa7ebcd65d45a1877e47c5b77c76b312b511cc829a8",
+      "helper08_unchanged": true
+    },
+    "next_safe_action": "While manual browser takeover is pending, make no CUA calls and do not emit browser completion. Finish BCI/Host original evidence and independent reviews. After explicit owner handback, obtain fresh Code/terminal state, run original /app status and preserve Main before using the reviewed isolated operator. No merge/publication/activation authorization has been requested for B095.",
+    "Host_independent_review": "bec8659a83057cfd533e230170112fc5a323aa3d",
+    "Host_independent_report_sha256": "083658ec45e8f9aafa2ef143fe91d8a2efd99ae4ac0e6cb4569c6a939c12b89d",
+    "B_CI_original_custody": {
+      "workflow_count": 13,
+      "workflow_success": 12,
+      "workflow_skipped": 1,
+      "jobs_success": 26,
+      "jobs_skipped": 6,
+      "checks_success": 27,
+      "checks_skipped": 6,
+      "required_success": 4,
+      "attempt": 1,
+      "original_job_logs": 26,
+      "original_run_zip": 12,
+      "original_artifact_zip": 19,
+      "original_XML": 13,
+      "XML_execution_observations_passed": 20390,
+      "XML_failures_errors_skips": 0,
+      "separate_quiet_passed": 104,
+      "separate_skip_observations": 29,
+      "global_zero_skip_claim": false,
+      "literal_B_checkouts": 16,
+      "equivalent_PR_merge_checkouts": 10,
+      "PR_merge": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "raw_zip_bytes": 35888427,
+      "raw_zip_members": 918,
+      "raw_zip_rows": 917,
+      "raw_zip_sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b",
+      "author_remote_packet": "UPLOAD_READBACK_IN_PROGRESS",
+      "independent_review": "IN_PROGRESS",
+      "native_or_deployment_acceptance": false
     }
   }
 }

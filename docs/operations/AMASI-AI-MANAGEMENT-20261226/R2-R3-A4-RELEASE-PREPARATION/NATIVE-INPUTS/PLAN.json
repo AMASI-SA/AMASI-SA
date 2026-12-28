@@ -18,5 +18,22 @@
   "no_native_or_guard_command_executed_yet": true,
   "success_capture_is_not_deployment_or_approval": true,
   "failure_rule": "Preserve all raw launch/preflight/native files and checkpoint the first failure; no automatic rerun or reconstruction. CAPTURE success path is used only after original exit0 and final success.",
-  "expected_compare": "After genuine native success, compare its all396 generated/intent records with both original Host packages; no inference from metadata alone."
+  "expected_compare": "After genuine native success, compare its all396 generated/intent records with both original Host packages; no inference from metadata alone.",
+  "revision": "STATIC_REVIEW_FIX01_NOT_RUN",
+  "prior_review": {
+    "operator_inputs_commit": "cfa1b0b165fd7e4f3ddbe9d5337c6f2e93b1279e",
+    "report_sha256": "8034e72ae4cf519169443fa7ebcd65d45a1877e47c5b77c76b312b511cc829a8",
+    "findings": [
+      "Persist timeout/spawn failure argv, elapsed time and partial raw streams before refusal.",
+      "Bind both native streams to original COMPLETION receipt before parsing success."
+    ],
+    "superseded_input_execution": "NOT_RUN"
+  },
+  "fix_scope": [
+    "BOOTSTRAP preflight custody and early operator snapshot only",
+    "CAPTURE original stream receipt binding only",
+    "Local extracted-code fixtures; no real command/network/native runner"
+  ],
+  "fixture_cases_passed": 7,
+  "independent_successor_review": "PENDING"
 }

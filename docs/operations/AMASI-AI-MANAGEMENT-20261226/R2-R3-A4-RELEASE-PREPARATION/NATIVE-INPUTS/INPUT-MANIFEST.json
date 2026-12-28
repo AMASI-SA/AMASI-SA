@@ -2,18 +2,28 @@
   "files": [
     {
       "path": "BOOTSTRAP.py",
-      "bytes": 7800,
-      "sha256": "4734325d0d6c58f5bac660e368af380d0717fa47603ec057cf5facdf18d82af6"
+      "bytes": 8595,
+      "sha256": "12ca371c938099ff4dbed03a4948154a81bcc500e31cf6091f3dc5e6b9a13002"
     },
     {
       "path": "CAPTURE.py",
-      "bytes": 4792,
-      "sha256": "a57ab98d363f290c5f9ecce8ed73a32cf2049fde11f9432721f37a192845470b"
+      "bytes": 5075,
+      "sha256": "34eb0ab77d03b01871989db81fa7d2c01b62437da46514e20856a01121e0c479"
     },
     {
       "path": "PLAN.json",
-      "bytes": 1349,
-      "sha256": "4b2b4d595e0937868f1e8cc13ff03eaa5d6c0a5782d44f7df4d2cab6a1cb887f"
+      "bytes": 2128,
+      "sha256": "b7b47291329d4a31b27e61a1ea264a71562d574a3f2dec9de06625bc728a54d2"
+    },
+    {
+      "path": "VERIFY-STATIC-FIXTURES-REPORT.json",
+      "bytes": 1376,
+      "sha256": "ea71d9827b7a3259d53be3080311c0e18320ae3c329e3f661ed22ee07ee6d7a3"
+    },
+    {
+      "path": "VERIFY-STATIC-FIXTURES.py",
+      "bytes": 5559,
+      "sha256": "d10dbc529c3fb49b777edd05080bf9976dfa45fa69017e4f99d7bcde583c4332"
     }
   ],
   "execution": "NOT_RUN",
@@ -21,7 +31,12 @@
     "operator AST",
     "nested monitor AST",
     "capture AST",
-    "actual JSON newline literals",
-    "preflight capture paths bounded to owned launcher"
-  ]
+    "fixture AST",
+    "seven mocked/local custody fixtures",
+    "no real subprocess or network in fixtures",
+    "early original operator snapshot",
+    "preflight failure raw-byte and elapsed capture",
+    "original completion stream binding before parsing"
+  ],
+  "independent_successor_review": "PENDING"
 }

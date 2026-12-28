@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,subprocess,os,datetime,platform,hashlib,tempfile,sys,shutil
+import json,subprocess,os,datetime,platform,hashlib,tempfile,sys,shutil,time
 sys.dont_write_bytecode=True
 MAIN=Path('/app')
 EXPECTED_MAIN='465bbdf65f34fec318e53338edc4eeaac5a3c1e9'
@@ -11,18 +11,36 @@ preflight_root=Path(tempfile.mkdtemp(prefix='amasi-a4b095-launch-',dir='/tmp')).
 assert preflight_root.parent==Path('/tmp').resolve()
 preflight_commands=[]
 preflight_env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'}
+(preflight_root/'BOOTSTRAP.py').write_bytes(Path(__file__).read_bytes())
+(preflight_root/'PREFLIGHT-COMMANDS.json').write_text('[]\n')
 def preflight_run(label,argv):
     idx=len(preflight_commands)+1
     stem=f'preflight-{idx:02d}-{label}'
     started=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    result=subprocess.run(argv,cwd='/app',env=preflight_env,capture_output=True,timeout=45)
-    row={'label':label,'argv':argv,'exit_code':result.returncode,'started_utc':started,'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
-    for name,raw in [('stdout',result.stdout),('stderr',result.stderr)]:
+    started_clock=time.monotonic()
+    result=None
+    failure=None
+    try:
+        result=subprocess.run(argv,cwd='/app',env=preflight_env,capture_output=True,timeout=45)
+    except BaseException as error:
+        failure=error
+    row={'label':label,'argv':argv,'exit_code':None if result is None else result.returncode,'started_utc':started,'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'elapsed_seconds':time.monotonic()-started_clock,'timed_out':isinstance(failure,subprocess.TimeoutExpired)}
+    if failure is not None:
+        row['failure']={'type':type(failure).__name__,'message':str(failure)}
+        if isinstance(failure,subprocess.TimeoutExpired):
+            row['timeout_seconds']=failure.timeout
+    stream_source=result if result is not None else failure
+    for name in ['stdout','stderr']:
+        raw=getattr(stream_source,name,None)
+        raw=b'' if raw is None else raw.encode('utf-8') if isinstance(raw,str) else raw
+        assert isinstance(raw,bytes)
         filename=stem+'.'+name
         (preflight_root/filename).write_bytes(raw)
         row[name]={'path':filename,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
     preflight_commands.append(row)
     (preflight_root/'PREFLIGHT-COMMANDS.json').write_text(json.dumps(preflight_commands,indent=2)+'\n')
+    if failure is not None:
+        raise failure
     assert result.returncode==0,(label,result.returncode,'raw original streams retained')
     return result.stdout.decode().strip()
 try:
@@ -49,7 +67,6 @@ try:
     assert preflight_run('tracked-after',['git','status','--porcelain','--untracked-files=no'])==''
     preflight={'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'HEAD':head,'branch':branch,'tracked_clean':True,'original_guard':guard,'fresh_origin_production':remote,'host_node':host_node,'host_yarn':'1.22.22','platform':platform.system(),'architecture':platform.machine(),'python':platform.python_version(),'tmp_free_bytes':shutil.disk_usage('/tmp').free,'app_free_bytes':shutil.disk_usage('/app').free,'new_lease_or_publish_or_Main_source_mutation':False,'previous_completed_PR2607_verify_not_repeated':True,'untracked_Main_files_preserved':True}
     (preflight_root/'PREFLIGHT.json').write_text(json.dumps(preflight,indent=2)+'\n')
-    (preflight_root/'BOOTSTRAP.py').write_bytes(Path(__file__).read_bytes())
 except BaseException as error:
     (preflight_root/'PREFLIGHT-REFUSAL.json').write_text(json.dumps({'state':'REFUSED_BEFORE_NATIVE_LAUNCH','error_type':type(error).__name__,'message':str(error),'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'no_abort_or_source_update_or_lease_or_publish':True},indent=2)+'\n')
     print(json.dumps({'state':'REFUSED_BEFORE_NATIVE_LAUNCH','evidence_root':str(preflight_root)}),flush=True)

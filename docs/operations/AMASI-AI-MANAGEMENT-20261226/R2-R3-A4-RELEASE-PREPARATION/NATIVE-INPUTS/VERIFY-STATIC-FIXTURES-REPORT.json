@@ -1,0 +1,54 @@
+{
+  "state": "SEVEN_LOCAL_CUSTODY_FIXTURES_PASSED_NOT_NATIVE_EXECUTION",
+  "cases": [
+    {
+      "case": "success",
+      "result": "PASS",
+      "scope": "MOCKED_PREFLIGHT_CUSTODY"
+    },
+    {
+      "case": "nonzero",
+      "result": "PASS",
+      "scope": "MOCKED_PREFLIGHT_CUSTODY"
+    },
+    {
+      "case": "timeout",
+      "result": "PASS",
+      "scope": "MOCKED_PREFLIGHT_CUSTODY"
+    },
+    {
+      "case": "spawn_failure",
+      "result": "PASS",
+      "scope": "MOCKED_PREFLIGHT_CUSTODY"
+    },
+    {
+      "case": "matching_streams",
+      "result": "PASS",
+      "scope": "LOCAL_STREAM_RECEIPT_BINDING"
+    },
+    {
+      "case": "tampered_stdout",
+      "result": "PASS",
+      "scope": "LOCAL_STREAM_RECEIPT_BINDING"
+    },
+    {
+      "case": "tampered_stderr",
+      "result": "PASS",
+      "scope": "LOCAL_STREAM_RECEIPT_BINDING"
+    }
+  ],
+  "fixture_root": "D:\\CodexTaskEvidence\\AMASI\\FINANCIAL_VIEW_RELEASE_QOYOD82_20261228\\A4-1406\\native-input-fixtures-77pza4yk",
+  "input_files": [
+    {
+      "path": "BOOTSTRAP.py",
+      "bytes": 8595,
+      "sha256": "12ca371c938099ff4dbed03a4948154a81bcc500e31cf6091f3dc5e6b9a13002"
+    },
+    {
+      "path": "CAPTURE.py",
+      "bytes": 5075,
+      "sha256": "34eb0ab77d03b01871989db81fa7d2c01b62437da46514e20856a01121e0c479"
+    }
+  ],
+  "real_subprocess_or_network_or_guard_or_native_runner_calls": 0
+}
