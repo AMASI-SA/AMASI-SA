@@ -1,0 +1,7 @@
+{
+  "GREEN_verified_by_reviewer": false,
+  "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "native_CI_publication_acceptance": false,
+  "report_sha256": "bb259fe48c9d580ac8fab6daf0a585ed38bfce0fa3481307385806d181be74dc",
+  "verdict": "QUALIFIED_STATIC_SOURCE_SCOPE_CONTRACT_PASS_GREEN_PENDING"
+}
