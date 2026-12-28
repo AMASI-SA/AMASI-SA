@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_ACTUAL_COLLECTION_COVERAGE_PASS_RESULT_PENDING",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "scope": "Independent coverage and identity qualification of the current original combined run. No component CI acceptance is transferred.",
+  "all_input_case_coverage": {
+    "A4_total": 237,
+    "R4_total": 288,
+    "Snap_total": 111,
+    "unique_union": 590,
+    "overlapping_prior_instances": 46,
+    "missing_from_current_collection": 0,
+    "new_subsets": {
+      "A4": 75,
+      "R4": 57,
+      "Snap": 42
+    },
+    "subsets_not_additional_observations": true
+  },
+  "actual_collection": {
+    "nodes": 661,
+    "unique_native_nodeids": 661,
+    "unique_repository_path_and_parameter_names": 661,
+    "whole_modules_once": 16,
+    "extra_whole_charge_fixture_module_cases": 71,
+    "descriptor_once_in_whole_ads_decision_module": true,
+    "generation_race_False_and_True_both_present": true,
+    "selector_or_deselection_flags": false,
+    "PYTEST_ADDOPTS_absent": true
+  },
+  "source_bindings": {
+    "selected_test_module_source_hashes_match_HEAD_and_START": true,
+    "whole_modules_byte_exact_to_reviewed_component_inputs": true,
+    "fixture_blob_from_6ed_exact": true,
+    "descriptor_function_body_and_position_bound_to_A4": true,
+    "all_prior_unique_function_bodies_and_decorators_exact": {
+      "A4": 121,
+      "R4": 138,
+      "Snap": 59
+    },
+    "no_new_skip_decorators_added": true
+  },
+  "original_metadata": {
+    "START_sha256": "e491b4c712f000d5c2fe615e4771f911264f04dcffdae0453297fb6d5ec73aba",
+    "COLLECTED_sha256": "630b24bb571cc42752381e447964cba79b8474305bdb0531cf7902b30940c05e",
+    "plan_sha256": "3cd1b4de90c55e5ccacb7ab5c972f285020ebc30ae6be16631e426a1db974363",
+    "harness_sha256": "37473e7b0acecfa061f2b1565ad75771b1fdd9ba0facdf1fba9f4e622c434ffa"
+  },
+  "current_result_status": "PENDING: original process still running when this checkpoint was prepared. This report does not assert PASS, runtime import validity, DB cleanup, CI, current facts, release or publication acceptance.",
+  "reviewer": {
+    "pytest_collection_runs": 0,
+    "suite_runs": 0,
+    "DB_calls": 0,
+    "Actions_calls": 0,
+    "source_edits": 0,
+    "metadata_commands": [
+      {
+        "file": "VERIFY-PLANNED-UNION.py",
+        "exit": 0,
+        "toolchunk": "f892da"
+      },
+      {
+        "file": "VERIFY-ACTUAL-COLLECTION.py",
+        "exit": 0,
+        "toolchunk": "01aaa1"
+      },
+      {
+        "file": "VERIFY-CASE-BODIES.py",
+        "exit": 0,
+        "toolchunk": "b5f055"
+      }
+    ],
+    "first_verifier_failure_preserved": "Assumed START.cwd was repository root; original cwd is backend. Repository-relative scope corrected using pinned composition root without rewriting source/COLLECTED or repeating execution."
+  },
+  "next": "Read the same original run XML/AUDIT/result once sealed, bind its actual HEAD/imports and every expected node, and retain its failures/cleanup qualifications. Do not rerun or replace component results.",
+  "production_changed": false
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "scope": "Current collection coverage only; outcome pending",
+  "files": [
+    {
+      "path": "REPORT-COLLECTION.json",
+      "bytes": 3121,
+      "sha256": "65108cf7e20bb3bf839d637b0ea3b81831d6dd1a1f122e0661a3042ec073183c"
+    },
+    {
+      "path": "ACTUAL-COLLECTION-PROOF.json",
+      "bytes": 3110,
+      "sha256": "d79e6f6b90fc86e54dc88e916834501974e06754953b7605265bb8d87ecffc60"
+    },
+    {
+      "path": "PLANNED-UNION-PROOF.json",
+      "bytes": 8816,
+      "sha256": "63288d8e05a94fbf023606ec8e9928ca78e0a11091199e4b1263315c9d641ece"
+    },
+    {
+      "path": "CASE-BODY-PRESERVATION.json",
+      "bytes": 932,
+      "sha256": "cc22e3bb3ece356e66da03fc4a450d4b1602d2820fb30fce5146eee8310dbbd9"
+    },
+    {
+      "path": "REQUIRED-CASE-UNION.json",
+      "bytes": 105472,
+      "sha256": "3063e7d6ccc4f4cdfc112e68b1f25804c107fdcb5b9b6cad2c2624adce398b74"
+    },
+    {
+      "path": "CURRENT-CANONICAL-CASE-IDS.json",
+      "bytes": 297726,
+      "sha256": "d35193d79835dc260cabaad567023566d68795d232d2ea3004e7720c6645dd26"
+    },
+    {
+      "path": "TEST-PLAN-ORIGINAL.json",
+      "bytes": 34110,
+      "sha256": "3cd1b4de90c55e5ccacb7ab5c972f285020ebc30ae6be16631e426a1db974363"
+    },
+    {
+      "path": "SOURCE-WIP-COMPOSITION-ORIGINAL.json",
+      "bytes": 7093,
+      "sha256": "cbfefa3832c2d79047dc1fa5a5ae3ad9d40d648a31ece8426f03cca19ad94976"
+    },
+    {
+      "path": "INTEGRATION-START-ORIGINAL.json",
+      "bytes": 9168,
+      "sha256": "e491b4c712f000d5c2fe615e4771f911264f04dcffdae0453297fb6d5ec73aba"
+    },
+    {
+      "path": "COLLECTED-ORIGINAL.json",
+      "bytes": 248303,
+      "sha256": "630b24bb571cc42752381e447964cba79b8474305bdb0531cf7902b30940c05e"
+    },
+    {
+      "path": "PRIOR-CASE-INPUTS.json",
+      "bytes": 101652,
+      "sha256": "ee9f4a2f9c8cff69fa8b739aae5fde445095ea967d7d6b976fae6a8a03fbd5ff"
+    },
+    {
+      "path": "PRIOR-A4-COVERAGE.json",
+      "bytes": 70488,
+      "sha256": "dba3c0c790a94fc1d1767a64ca41ebaa9df1124471d57d83d09de308092f7a8b"
+    },
+    {
+      "path": "VERIFY-PLANNED-UNION.py",
+      "bytes": 7087,
+      "sha256": "ee756d1e43255f4ffd73c91bb0af9e5c1e39af8303f2304438c9ef05cf38bc75"
+    },
+    {
+      "path": "VERIFY-ACTUAL-COLLECTION.py",
+      "bytes": 4607,
+      "sha256": "a017e66135fa2bc574a3044ed544dc15c837a341f59316dcd20b69add96b9f46"
+    },
+    {
+      "path": "VERIFY-ACTUAL-COLLECTION-FIRST.py",
+      "bytes": 4453,
+      "sha256": "bbffb499bde283a931738692c31fab755155fbef5122bc47b844d664c3fa1cab"
+    },
+    {
+      "path": "VERIFY-CASE-BODIES.py",
+      "bytes": 2375,
+      "sha256": "305aa4d40b615cd77081a77e46db115fb2f0082f0c3451c0784bf2d3362404a4"
+    },
+    {
+      "path": "FIRST-VERIFIER-CLASSIFICATION.json",
+      "bytes": 419,
+      "sha256": "8597748f12fa2cbfac2eaf6b1005b135578d69237ef8c51f51ec7f480f407b74"
+    }
+  ]
+}

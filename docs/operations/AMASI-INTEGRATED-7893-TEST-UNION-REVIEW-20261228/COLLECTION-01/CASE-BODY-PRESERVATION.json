@@ -1,0 +1,26 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "rows": [
+    {
+      "input": "A4",
+      "reference": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "unique_test_functions_and_decorators_preserved": 121,
+      "case_parameterization_and_function_body_AST_exact": true
+    },
+    {
+      "input": "R4",
+      "reference": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+      "unique_test_functions_and_decorators_preserved": 138,
+      "case_parameterization_and_function_body_AST_exact": true
+    },
+    {
+      "input": "Snap",
+      "reference": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+      "unique_test_functions_and_decorators_preserved": 59,
+      "case_parameterization_and_function_body_AST_exact": true
+    }
+  ],
+  "component_existing_test_bodies_and_decorators_not_replaced_or_skipped": true,
+  "PYTEST_ADDOPTS_absent_in_original_env_keys": true,
+  "source_execution_or_collection_by_reviewer": false
+}

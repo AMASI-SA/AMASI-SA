@@ -1,0 +1,74 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "verdict": "QUALIFIED_ACTUAL_COLLECTION_COVERAGE_PASS_RESULT_PENDING",
+  "original_START_sha256": "e491b4c712f000d5c2fe615e4771f911264f04dcffdae0453297fb6d5ec73aba",
+  "original_COLLECTED_sha256": "630b24bb571cc42752381e447964cba79b8474305bdb0531cf7902b30940c05e",
+  "plan_sha256": "3cd1b4de90c55e5ccacb7ab5c972f285020ebc30ae6be16631e426a1db974363",
+  "harness_sha256": "37473e7b0acecfa061f2b1565ad75771b1fdd9ba0facdf1fba9f4e622c434ffa",
+  "actual_argv_sixteen_whole_modules_once": true,
+  "no_selectors_deselection_or_collect_only_args": true,
+  "pytest_config_no_added_selection_rules": true,
+  "actual_unique_native_nodeids": 661,
+  "actual_unique_path_and_parameter_case_ids": 661,
+  "prior_component_required_union_unique": 590,
+  "overlapping_prior_instances_deduped_not_dropped": 46,
+  "all_required_input_cases_present": true,
+  "missing_required_cases": 0,
+  "new_and_specific_subsets": {
+    "A4_75": {
+      "required": 75,
+      "collected": 75,
+      "missing": 0,
+      "canonical_IDs_exact": true
+    },
+    "R4_57": {
+      "required": 57,
+      "collected": 57,
+      "missing": 0,
+      "canonical_IDs_exact": true
+    },
+    "Snap_42": {
+      "required": 42,
+      "collected": 42,
+      "missing": 0,
+      "canonical_IDs_exact": true
+    },
+    "descriptor": {
+      "required": 1,
+      "collected": 1,
+      "missing": 0,
+      "canonical_IDs_exact": true
+    },
+    "generation_race": {
+      "required": 2,
+      "collected": 2,
+      "missing": 0,
+      "canonical_IDs_exact": true
+    }
+  },
+  "additional_full_fixture_module_cases": 71,
+  "current_tests_all_source_hash_bound": true,
+  "descriptor_in_actual_ads_decision_module_count": 1,
+  "generation_race_False_True_actual_cases": 2,
+  "per_module_counts": {
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": 58,
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py": 84,
+    "backend/tests/test_mezan_ai_ads_native_hooks.py": 18,
+    "backend/tests/test_ai_management_routes.py": 31,
+    "backend/tests/test_mezan_mcp_ai_executive.py": 79,
+    "backend/tests/test_mezan_mcp_ads_decision.py": 46,
+    "backend/tests/test_mezan_ai_team_worker_hook.py": 24,
+    "backend/tests/test_mezan_ai_team_runtime.py": 62,
+    "backend/tests/test_mezan_ai_team_plans.py": 17,
+    "backend/tests/test_mezan_mcp_ai_team.py": 57,
+    "backend/tests/test_background_worker_exit_diagnostic.py": 3,
+    "backend/tests/test_snapchat_native_data_sync_v2.py": 52,
+    "backend/tests/test_snapchat_reporting_v2_entity_performance.py": 18,
+    "backend/tests/test_snapchat_reporting_v2_hourly_publish_heartbeat.py": 5,
+    "backend/tests/test_snapchat_reporting_v2_operational_hours.py": 36,
+    "backend/tests/test_operational_order_charge_export.py": 71
+  },
+  "scope": "Original current-run collection coverage only. No outcome or imported runtime proof before the same process writes XML/AUDIT. Components237/288/111 are identity inputs only, not current successes.",
+  "reviewer_collection_suite_DB_Actions_calls": 0
+}

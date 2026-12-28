@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "files": [
+    {
+      "path": "ACTUAL-COLLECTION-PROOF.json",
+      "bytes": 3110,
+      "sha256": "d79e6f6b90fc86e54dc88e916834501974e06754953b7605265bb8d87ecffc60"
+    },
+    {
+      "path": "CASE-BODY-PRESERVATION.json",
+      "bytes": 932,
+      "sha256": "cc22e3bb3ece356e66da03fc4a450d4b1602d2820fb30fce5146eee8310dbbd9"
+    },
+    {
+      "path": "PLANNED-UNION-PROOF.json",
+      "bytes": 8816,
+      "sha256": "63288d8e05a94fbf023606ec8e9928ca78e0a11091199e4b1263315c9d641ece"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 2917,
+      "sha256": "53b73f08df4a0fc891555f9f6c0890ab4cb600a6711553d941b8c87991e7fca4"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 3121,
+      "sha256": "65108cf7e20bb3bf839d637b0ea3b81831d6dd1a1f122e0661a3042ec073183c"
+    },
+    {
+      "path": "REQUIRED-CASE-UNION.json",
+      "bytes": 105472,
+      "sha256": "3063e7d6ccc4f4cdfc112e68b1f25804c107fdcb5b9b6cad2c2624adce398b74"
+    },
+    {
+      "path": "UNION-COLLECTION-RAW-01.zip",
+      "bytes": 95628,
+      "sha256": "01974f9da1566b4ff276ec8519fdd146a164b1378d8a1532510e061e92b8735b"
+    }
+  ]
+}
