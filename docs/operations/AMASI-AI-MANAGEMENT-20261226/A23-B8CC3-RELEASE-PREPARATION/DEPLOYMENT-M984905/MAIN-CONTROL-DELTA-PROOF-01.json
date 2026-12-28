@@ -1,0 +1,31 @@
+{
+  "state": "PIN_AND_METADATA_ONLY_REUSE_OF_EXISTING_MAIN_REHEARSAL_CONTROL_NOT_EXECUTED",
+  "recorded_utc": "2026-12-28T19:45:54.060945+00:00",
+  "original_bytes": 6371,
+  "original_sha256": "515180b927be3591bf66dc19d2c9b6ae788870935f957858df27d913e00c2a5d",
+  "new_bytes": 6380,
+  "new_sha256": "ebf334d8003c029e71c4b618430245224c81ef688acbb53ea6dd2b4d834a945c",
+  "replacement_occurrences": {
+    "465bbdf65f34fec318e53338edc4eeaac5a3c1e9": 1,
+    "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8": 1,
+    "fca5c691189f9c5e70117a56cd1122a1452320dd": 1,
+    "e460a10f014370d74519b512d5fa9bdb356e8c12": 1,
+    "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e": 1,
+    "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124": 1,
+    "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460": 1,
+    "amasi-b3-d465-release-": 1,
+    "D465": 1,
+    "source_A3": 1
+  },
+  "full_reverse_bytes_AST_exact": true,
+  "logic_changed": false,
+  "phases": [
+    "update",
+    "build"
+  ],
+  "original_status_inactive_before_each_phase": true,
+  "source_env_mutation_surface": "Only approved FF and governed adapter via original yarn build; build process gets reviewed public origin, own cache and TMPDIR as in original control",
+  "no_lease_prepare_prepub_publish_verify_or_business_actions": true,
+  "generated_records": "Existing control records395 generated files excluding tracked intent; compare against current396 regular map with separately pinned intent",
+  "current_execution": "NONE; current input review and original gates required, preserve old generated/pycache before adapter phase"
+}
