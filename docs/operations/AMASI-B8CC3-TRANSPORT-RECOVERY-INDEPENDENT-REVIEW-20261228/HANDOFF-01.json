@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:05:23.443Z",
+  "packet_commit": "de238d5f0f1d618cb653269ba28c720e3418f044",
+  "report_path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "db9db4b3c0e50c619ad08ad51a191a976e563dcd05bbf9d5ee084fb0f547c250",
+  "manifest_sha256": "3be2be16f3605b757a7745aa2e2e8a212cee753e3cbd9dc578c02517bed6c1fd",
+  "verdict": "QUALIFIED_ACTUAL_NORMAL_TRANSPORT_RECOVERY_PASS_ORIGINAL_PROGRAM_FAIL_RETAINED",
+  "five_review_files_byte_exact": true,
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "sole_parent": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "later_push_success_does_not_relabel_original_program": true,
+  "minimal_default_thin_proofs_also_succeeded_and_full_original_failure_not_reproduced": true,
+  "BCI_Host_native_production_acceptance": false,
+  "new_execution_authorization": false,
+  "upstream_capsule_local_hashes_CRC_verified": true,
+  "upstream_full_raw_remote_custody_claim": false,
+  "reviewer_no_subject_Git_or_program_or_live_acquisition": true,
+  "ledger": {
+    "id": 8157893820,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8157893820"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:05:00.993Z",
+  "commit": "de238d5f0f1d618cb653269ba28c720e3418f044",
+  "parent": "36c4fdff4847a8da5305d76c69451c7b304d0e7f",
+  "tree": "1c5f82025a564b352b6b633010232e0be44e3b90",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 7995,
+      "sha256": "db9db4b3c0e50c619ad08ad51a191a976e563dcd05bbf9d5ee084fb0f547c250",
+      "Git_blob": "2311560e9b2de531501a0d9fe90b77db83964ca5",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 665,
+      "sha256": "3be2be16f3605b757a7745aa2e2e8a212cee753e3cbd9dc578c02517bed6c1fd",
+      "Git_blob": "3e359600d96f8182a90897e0b191abfef7f64217",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/PUBLIC-DERIVATION.json",
+      "bytes": 14032,
+      "sha256": "49220e16501d82d6ab2f5fbe922e8c869981b109f2bca7796cfaa77b7d16a39d",
+      "Git_blob": "88e35cc06417f8ddcd1494769899118ee68679dc",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/REVIEWER-AUDIT-01.json",
+      "bytes": 411,
+      "sha256": "640b571dcab0bf351938e2f5678878853fa0d0eab0da5f388cfd59de4c9b38e6",
+      "Git_blob": "c88221bdb2e69035059b4b0d43081161cf3303e3",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-B8CC3-TRANSPORT-RECOVERY-INDEPENDENT-REVIEW-20261228/UPSTREAM-LOCAL-CAPSULE.json",
+      "bytes": 974,
+      "sha256": "e09a284b17f2652cf038f80a1f63f430128ff3870b297bd435130a3c2b8f0141",
+      "Git_blob": "ca43480e93aa840bb6977a948c2672448d767505",
+      "byte_equal": true
+    }
+  ],
+  "only_five_review_docs_added": true,
+  "no_subject_program_or_push_or_network_acquisition_by_reviewer": true,
+  "original_program_failure_retained": true,
+  "later_normal_transport_separate": true
+}
