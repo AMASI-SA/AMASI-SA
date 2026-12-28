@@ -1,0 +1,107 @@
+{
+  "all_byte_mode_blob_exact_D465": true,
+  "helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "original_entrypoint_blob": "1ace57d110b43d70ff2e2d8f851489b641b839fa",
+  "paths": {
+    "backend/frontend_build_identity.py": {
+      "Git_record": "100644 blob e7be1fa9a21e9312544f38b0e5f5b309cbdc165d",
+      "bytes": 27060,
+      "helper08_exact_D465": true,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "staged_tree_exact_D465": true
+    },
+    "backend/release_identity.py": {
+      "Git_record": "100644 blob ee4d95f2808f114435dfccef38b77276875cbb0b",
+      "bytes": 6279,
+      "helper08_exact_D465": true,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "staged_tree_exact_D465": true
+    },
+    "backend/release_protocol_v5.py": {
+      "Git_record": "100644 blob 513321a4199e03bcb0965aab7baeabf0ee2410e2",
+      "bytes": 61486,
+      "helper08_exact_D465": true,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/package.json": {
+      "Git_record": "100644 blob 6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0",
+      "bytes": 4193,
+      "helper08_exact_D465": true,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/scripts/build-entry.cjs": {
+      "Git_record": "100644 blob 327ea41b20dc49c6ce3597969b77774deed6c0d3",
+      "bytes": 4166,
+      "helper08_exact_D465": true,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/scripts/build-frontend.cjs": {
+      "Git_record": "100644 blob 40dd60ebc8d56a4a9d55f5902304ad8da21aa5df",
+      "bytes": 1375,
+      "helper08_exact_D465": true,
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/scripts/build-release-frontend.cjs": {
+      "Git_record": "100644 blob 63704e2148fc2fe745376bae6dc3e6eab8c4c339",
+      "bytes": 4171,
+      "helper08_exact_D465": true,
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/scripts/governed-preview.cjs": {
+      "Git_record": "100644 blob 606a98e1cbff3921019f912885b91fcd8b5895ce",
+      "bytes": 3087,
+      "helper08_exact_D465": true,
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/scripts/start-governed-runtime.cjs": {
+      "Git_record": "100644 blob 95f82a70ae264d256745b0b219e098b14dd1e446",
+      "bytes": 11547,
+      "helper08_exact_D465": true,
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "staged_tree_exact_D465": true
+    },
+    "frontend/vite.config.js": {
+      "Git_record": "100644 blob 904fdc99e7fa19ce78f6ae43865aebffcb5f1a36",
+      "bytes": 3255,
+      "helper08_exact_D465": true,
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "staged_tree_exact_D465": true
+    },
+    "scripts/emergent_deployment_adapter.py": {
+      "Git_record": "100644 blob ffc6d15a6aae6db7024a1fde26f02de76889480e",
+      "bytes": 75902,
+      "helper08_exact_D465": true,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "staged_tree_exact_D465": true
+    },
+    "scripts/frontend_release_toolchain.py": {
+      "Git_record": "100644 blob 24ec1b60656aafe4bf1514df06592d8c108335e2",
+      "bytes": 52209,
+      "helper08_exact_D465": true,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "staged_tree_exact_D465": true
+    },
+    "scripts/production_release_guard.py": {
+      "Git_record": "100644 blob bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252",
+      "bytes": 68995,
+      "helper08_exact_D465": true,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "staged_tree_exact_D465": true
+    },
+    "scripts/verify_frontend_build.py": {
+      "Git_record": "100644 blob 8d9a5c31963aba825dc4a1d8edebf0db92c00601",
+      "bytes": 2769,
+      "helper08_exact_D465": true,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "staged_tree_exact_D465": true
+    }
+  },
+  "role_rows": 17,
+  "unique_paths": 14
+}

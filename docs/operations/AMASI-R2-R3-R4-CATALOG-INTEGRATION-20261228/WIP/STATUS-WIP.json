@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-28T07:27:27.326354+00:00",
+  "entrypoints_helper08_roles17_unique14_exact": true,
+  "no_PR_CI_candidate_intent_activation_production_change": true,
+  "phase": "MECHANICAL_WIP_FROZEN_ORIGINAL_16MODULE_INTEGRATION_PENDING",
+  "preserved_other_records": 7678,
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_HEAD": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_branch": "codex/amasi-r2-r3-r4-catalog-source-20261228",
+  "source_paths": 15,
+  "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "upstream_passes_not_transferred": true
+}

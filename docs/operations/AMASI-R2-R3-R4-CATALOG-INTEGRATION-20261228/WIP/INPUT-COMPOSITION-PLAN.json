@@ -1,0 +1,276 @@
+{
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "base_records": 7693,
+  "created_utc": "2026-12-28T07:19:43.650865+00:00",
+  "disjoint_modify_only_paths": 15,
+  "fresh": {
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "after_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "before_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "helper_paths": [
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/.gitattributes",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/MANIFEST.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/ORIGINAL-MANIFEST.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/ORIGINAL-REFUSAL-REFERENCE.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/ORIGINAL-SOURCE-RECEIPT.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/ORIGINAL-linux_rehearsal.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/PATCH.diff",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/QUALIFICATION.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/QUALIFY_ENV_CANDIDATE.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/REQUIREMENT-MATRIX.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/REVIEWED-ENTRYPOINTS.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/ROOT-INDEPENDENT-ENV-REVIEW.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/ROOT-PACKAGE-CUSTODY.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/RUNTIME-FILES-MANIFEST.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/SOURCE-AGENTS.md",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/linux_rehearsal.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/B5887-NATIVE-CODE-ENV-RUNNER/proof_check.py"
+  ],
+  "inputs": {
+    "A4": {
+      "intent_history_empty": true,
+      "paths": {
+        "backend/mezan_mcp/ads_decision_marketing.py": {
+          "Git_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+          "Git_bytes": 48477,
+          "Git_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+          "mode": "100644"
+        },
+        "backend/mezan_mcp/ads_decision_read.py": {
+          "Git_blob": "b178463f0c0a16f4cc755de9eac08d0626ab26a7",
+          "Git_bytes": 21610,
+          "Git_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+          "mode": "100644"
+        },
+        "backend/mezan_mcp/ai_ads_authority.py": {
+          "Git_blob": "5a6d0fc635613602f9392c325c90026af4ef241b",
+          "Git_bytes": 43898,
+          "Git_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+          "mode": "100644"
+        },
+        "backend/tests/test_mezan_mcp_ads_decision_marketing.py": {
+          "Git_blob": "c852623f242623577f7eb61f37738f5baf405759",
+          "Git_bytes": 46148,
+          "Git_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+          "mode": "100644"
+        },
+        "backend/tests/test_mezan_mcp_ai_ads_authority.py": {
+          "Git_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+          "Git_bytes": 35511,
+          "Git_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+          "mode": "100644"
+        }
+      },
+      "pin": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "tree": "4fc673c381788443eeaae815b34bfd9d32e73075"
+    },
+    "R4": {
+      "intent_history_empty": true,
+      "paths": {
+        "backend/background_worker_runner.py": {
+          "Git_blob": "9285341bef214807b9d9b4c4ab7a769142b9e378",
+          "Git_bytes": 8754,
+          "Git_sha256": "3e68f4b7f66457359dd57f4223310c90916c04f236ab0e1eb56d0bc6de51f2da",
+          "mode": "100644"
+        },
+        "backend/mezan_ai_team_runtime.py": {
+          "Git_blob": "a5d72de42453110b13e00bb93adccf2bde7444bb",
+          "Git_bytes": 31525,
+          "Git_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+          "mode": "100644"
+        },
+        "backend/mezan_mcp/ads_decision_sources.py": {
+          "Git_blob": "28f576f6666ed09160c85fe5d8040495684ee3a9",
+          "Git_bytes": 19821,
+          "Git_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+          "mode": "100644"
+        },
+        "backend/mezan_mcp/ai_executive.py": {
+          "Git_blob": "0a1df9844ec8909371b8f13eab9bbc85142f5688",
+          "Git_bytes": 26632,
+          "Git_sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430",
+          "mode": "100644"
+        },
+        "backend/tests/test_mezan_ai_team_runtime.py": {
+          "Git_blob": "850af85e3c744386f37eb8fe89810fd121c417bd",
+          "Git_bytes": 45888,
+          "Git_sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723",
+          "mode": "100644"
+        },
+        "backend/tests/test_mezan_ai_team_worker_hook.py": {
+          "Git_blob": "affae42c89cefc9202a4991627554381b90506d9",
+          "Git_bytes": 15684,
+          "Git_sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d",
+          "mode": "100644"
+        },
+        "backend/tests/test_mezan_mcp_ai_executive.py": {
+          "Git_blob": "7e95157ba843f6c298d3eaf77fc7f69c3c2d9790",
+          "Git_bytes": 48799,
+          "Git_sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7",
+          "mode": "100644"
+        }
+      },
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+      "tree": "bef3c367844397a2a4d5f17c0e5194892b70274f"
+    },
+    "Snap": {
+      "intent_history_empty": true,
+      "paths": {
+        "backend/snapchat_v2/sync_pipeline.py": {
+          "Git_blob": "960bd557822ac5ce954cdff39f5242e4f1f01834",
+          "Git_bytes": 57581,
+          "Git_sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9",
+          "mode": "100644"
+        },
+        "backend/tests/test_snapchat_native_data_sync_v2.py": {
+          "Git_blob": "be710f6d726ba1b795a89db92573c775f00a2e18",
+          "Git_bytes": 39686,
+          "Git_sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1",
+          "mode": "100644"
+        }
+      },
+      "pin": "295feaa3748cb3b1e32cdff1539ba6b828446e0e",
+      "tree": "57690836de125a065bcc80ac62db4d90e193ebc2"
+    },
+    "fixture": {
+      "intent_history_empty": true,
+      "paths": {
+        "backend/tests/test_operational_order_charge_export.py": {
+          "Git_blob": "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef",
+          "Git_bytes": 50084,
+          "Git_sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9",
+          "mode": "100644"
+        }
+      },
+      "pin": "6ed0afd2d98ade632f7369476dad306cc20ffea8",
+      "tree": "968b7d7641685e1bd8ef280456d9ae6ce85d6656"
+    }
+  },
+  "source_copied_or_worktree_created": false,
+  "unchanged_other_records_expected": 7678,
+  "union": {
+    "backend/background_worker_runner.py": {
+      "Git_blob": "9285341bef214807b9d9b4c4ab7a769142b9e378",
+      "Git_bytes": 8754,
+      "Git_sha256": "3e68f4b7f66457359dd57f4223310c90916c04f236ab0e1eb56d0bc6de51f2da",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/mezan_ai_team_runtime.py": {
+      "Git_blob": "a5d72de42453110b13e00bb93adccf2bde7444bb",
+      "Git_bytes": 31525,
+      "Git_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/mezan_mcp/ads_decision_marketing.py": {
+      "Git_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+      "Git_bytes": 48477,
+      "Git_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+      "input": "A4",
+      "mode": "100644",
+      "pin": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    },
+    "backend/mezan_mcp/ads_decision_read.py": {
+      "Git_blob": "b178463f0c0a16f4cc755de9eac08d0626ab26a7",
+      "Git_bytes": 21610,
+      "Git_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+      "input": "A4",
+      "mode": "100644",
+      "pin": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    },
+    "backend/mezan_mcp/ads_decision_sources.py": {
+      "Git_blob": "28f576f6666ed09160c85fe5d8040495684ee3a9",
+      "Git_bytes": 19821,
+      "Git_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/mezan_mcp/ai_ads_authority.py": {
+      "Git_blob": "5a6d0fc635613602f9392c325c90026af4ef241b",
+      "Git_bytes": 43898,
+      "Git_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+      "input": "A4",
+      "mode": "100644",
+      "pin": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    },
+    "backend/mezan_mcp/ai_executive.py": {
+      "Git_blob": "0a1df9844ec8909371b8f13eab9bbc85142f5688",
+      "Git_bytes": 26632,
+      "Git_sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/snapchat_v2/sync_pipeline.py": {
+      "Git_blob": "960bd557822ac5ce954cdff39f5242e4f1f01834",
+      "Git_bytes": 57581,
+      "Git_sha256": "90e5c779dd80a3d7e7affa30c86ce5583efd8d4115471ff2d227c01a885814b9",
+      "input": "Snap",
+      "mode": "100644",
+      "pin": "295feaa3748cb3b1e32cdff1539ba6b828446e0e"
+    },
+    "backend/tests/test_mezan_ai_team_runtime.py": {
+      "Git_blob": "850af85e3c744386f37eb8fe89810fd121c417bd",
+      "Git_bytes": 45888,
+      "Git_sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/tests/test_mezan_ai_team_worker_hook.py": {
+      "Git_blob": "affae42c89cefc9202a4991627554381b90506d9",
+      "Git_bytes": 15684,
+      "Git_sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": {
+      "Git_blob": "c852623f242623577f7eb61f37738f5baf405759",
+      "Git_bytes": 46148,
+      "Git_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+      "input": "A4",
+      "mode": "100644",
+      "pin": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    },
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py": {
+      "Git_blob": "54a75f1e7efaea8aeefd41ddb4ede1428496657d",
+      "Git_bytes": 35511,
+      "Git_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+      "input": "A4",
+      "mode": "100644",
+      "pin": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    },
+    "backend/tests/test_mezan_mcp_ai_executive.py": {
+      "Git_blob": "7e95157ba843f6c298d3eaf77fc7f69c3c2d9790",
+      "Git_bytes": 48799,
+      "Git_sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7",
+      "input": "R4",
+      "mode": "100644",
+      "pin": "d3b3cc6d3cfcbc69460094ceb61127c65714402d"
+    },
+    "backend/tests/test_operational_order_charge_export.py": {
+      "Git_blob": "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef",
+      "Git_bytes": 50084,
+      "Git_sha256": "405144e1e1adf06368ae85b94d9a6b5e1774e9b8710e7442b6e93eb65705aaa9",
+      "input": "fixture",
+      "mode": "100644",
+      "pin": "6ed0afd2d98ade632f7369476dad306cc20ffea8"
+    },
+    "backend/tests/test_snapchat_native_data_sync_v2.py": {
+      "Git_blob": "be710f6d726ba1b795a89db92573c775f00a2e18",
+      "Git_bytes": 39686,
+      "Git_sha256": "d66acbf234ab2b9c61e27abc6545fcb0eb0f97c633c0080815ca417c8c3d61b1",
+      "input": "Snap",
+      "mode": "100644",
+      "pin": "295feaa3748cb3b1e32cdff1539ba6b828446e0e"
+    }
+  }
+}
