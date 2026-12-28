@@ -20,6 +20,7 @@
     "role": "INPUT_ONLY",
     "run": 52229148672
   },
+  "candidate_remote_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
   "changed_paths": [
     "backend/mezan_mcp/ads_decision_marketing.py",
     "backend/mezan_mcp/ads_decision_read.py",
@@ -27,12 +28,29 @@
     "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
     "backend/tests/test_mezan_mcp_ai_ads_authority.py"
   ],
+  "current_source_CI": {
+    "failures": [],
+    "pending": [
+      {
+        "id": 52229148649,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress"
+      },
+      {
+        "id": 52229148653,
+        "name": "Operational Balance Web",
+        "status": "in_progress"
+      }
+    ],
+    "terminal": 10,
+    "workflows": 12
+  },
   "descriptor_check": "one string constant; all schema/other AST exactD",
   "native_integration": "237P/0FES literal clean1406; see REPORT-NATIVE/NATIVE-COVERAGE",
   "native_remote_commit": "5bb408ee70324fda2caa37d71c3f5a41fa41dec7",
   "new_slices": "R2new17 +clock24+witness13+joint21 are subsets of237",
-  "next_safe_action": "Root and independent reviewer inspect this exact immutable input and current SourceCI; root alone may later create B after appropriate gates and fresh-production reconciliation. No publication authorization implied.",
-  "phase": "DRAFT_LOCAL_GREEN_CANONICAL_CANDIDATE_INPUT_FROZEN_SOURCECI_PENDING",
+  "next_safe_action": "Preserve targeted original proof then collect remaining original terminal SourceCI without rerun; root alone owns any later B after candidate review/fresh-production reconciliation.",
+  "phase": "DRAFT_LOCAL237_TARGETED_ORIGINAL_CI1538_PASS_GLOBAL2_PENDING",
   "production_changed": false,
   "source_HEAD": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
   "source_inputs": {
@@ -42,5 +60,6 @@
   },
   "source_remote_ref_exact": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
   "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "targeted_CI": "CI/TARGETED-01/REPORT.json",
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-campaign-source-20261228\\AMASI-SA"
 }

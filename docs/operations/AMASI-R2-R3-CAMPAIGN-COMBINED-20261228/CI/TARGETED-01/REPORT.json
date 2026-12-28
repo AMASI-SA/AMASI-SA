@@ -1,0 +1,84 @@
+{
+  "PR": 2613,
+  "actual_checkout_bindings": "proof/CHECKOUT-AUDIT.json",
+  "actual_per_job_environment": "proof/EXECUTION-EXCERPTS.json",
+  "all_4_XML": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 1538,
+    "skips": 0
+  },
+  "candidate_input_remote_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
+  "global_state_at_capture": {
+    "failures": [],
+    "pending": [
+      {
+        "id": 52229148649,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress"
+      },
+      {
+        "id": 52229148653,
+        "name": "Operational Balance Web",
+        "status": "in_progress"
+      }
+    ],
+    "terminal": 10,
+    "workflows": 12
+  },
+  "groups": {
+    "authority": 84,
+    "descriptor": 1,
+    "executive": 45,
+    "marketing": 58,
+    "native_hooks": 18,
+    "owner_routes": 31
+  },
+  "native237_and_new75_are_subsets": true,
+  "new_slices": {
+    "R2_new": 17,
+    "clock_new": 24,
+    "joint_new": 21,
+    "witness_new": 13
+  },
+  "production_changed": false,
+  "qualifications": [
+    "Only4 targeted original joblogs/AMASI4XML here; other CI awaits terminal metadata and does not have raw execution proof from this packet.",
+    "Source1406 literal AMASI and tree-equivalent original Gateway PR merge distinguished; per-job runner/Python variations retained.",
+    "Remaining Stock/Balance workflows not accepted until original terminal state; no rerun/cancel/dispatch.",
+    "Source/native independent review and canonical candidate are separate layers; no HostB, full producer/hard-cap, activation, always-on, live-tool or publication conclusion."
+  ],
+  "role": "TARGETED_ORIGINAL_SOURCE_CI_PASS_GLOBAL_PENDING",
+  "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "suites": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 33,
+      "xml": "amasi-fee-contracts.xml"
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 20,
+      "xml": "amasi-owner-navigation.xml"
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 1392,
+      "xml": "amasi-ai-contracts.xml"
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "testcases": 93,
+      "xml": "amasi-native-inventory.xml"
+    }
+  ],
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075"
+}
