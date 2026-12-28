@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:33:06.899Z",
+  "commit": "712ae424ec60eb8e2f4f9f142d7124c8446a6beb",
+  "parent": "de9d71d221e21a47f1d024931d94b8158302f3f1",
+  "tree": "974b962acab1036d75e5b2f9a6b99850119a8a27",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-A23-READY-ACTUAL-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "bytes": 4707,
+      "sha256": "8379a8b1bbc6b5e21268c783bd975c4eb9973a93befd46f4e5f59a7b16a0dd52",
+      "Git_blob": "0b09118842891c2e2b1ef907d036d1dea3e902a3",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-A23-READY-ACTUAL-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+      "bytes": 175,
+      "sha256": "e5e6189234491211c456ca3f6afd4696e9b16265db183cee0b604007ee750034",
+      "Git_blob": "b8c7c04f50dab350fed563b69265ca8e603b1e38",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H08-PLAN07-02/REPORT.json",
+      "bytes": 9739,
+      "sha256": "d4528b908f9e1d0040069bead2956311bc746bb5af64fefdc63d831bf3d0ae19",
+      "Git_blob": "feb7830dbc82b07b0745066e99511f391920ba0e",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H08-PLAN07-02/MANIFEST.json",
+      "bytes": 175,
+      "sha256": "3b0e96a0c50319401487c0594840cc42e0969623d8f9ac1cd95ddf464cf0cd76",
+      "Git_blob": "586f39c49c66f6a877e458cc07c9fda5788a6dcc",
+      "byte_equal": true
+    }
+  ],
+  "compare": {
+    "status": "ahead",
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "docs/operations/AMASI-A23-READY-ACTUAL-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-A23-READY-ACTUAL-INDEPENDENT-REVIEW-20261228/REPORT.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H08-PLAN07-02/MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H08-PLAN07-02/REPORT.json",
+        "status": "added"
+      }
+    ]
+  },
+  "qualification": "Separate static scopes only. No operator invocation, SDK/database/test/build/Code/B/publication actions by reviewer. READY local-only remote RAW availability retained at its freeze; later upstream raw closure is separate."
+}

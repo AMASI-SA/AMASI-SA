@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T16:33:35.764Z",
+  "packet_commit": "712ae424ec60eb8e2f4f9f142d7124c8446a6beb",
+  "parent": "de9d71d221e21a47f1d024931d94b8158302f3f1",
+  "branch": "codex/amasi-r1-successor-nativeplan-review-20261228",
+  "scopes": [
+    {
+      "scope": "ACTUAL_READY",
+      "verdict": "QUALIFIED_STATIC_INPUT_RECEIPT_PASS_NOT_INVOCATION_PERMISSION",
+      "path": "docs/operations/AMASI-A23-READY-ACTUAL-INDEPENDENT-REVIEW-20261228/REPORT.json",
+      "report_sha256": "8379a8b1bbc6b5e21268c783bd975c4eb9973a93befd46f4e5f59a7b16a0dd52",
+      "manifest_sha256": "e5e6189234491211c456ca3f6afd4696e9b16265db183cee0b604007ee750034"
+    },
+    {
+      "scope": "H08_02_PLAN07_02",
+      "verdict": "QUALIFIED_STATIC_SEQUENTIAL_CLIENT_SCOPE_PASS_NOT_EXECUTION_AUTHORIZATION",
+      "path": "docs/operations/AMASI-R1-SUCCESSOR-NATIVEPLAN-REVIEW-20261228/H08-PLAN07-02/REPORT.json",
+      "report_sha256": "d4528b908f9e1d0040069bead2956311bc746bb5af64fefdc63d831bf3d0ae19",
+      "manifest_sha256": "3b0e96a0c50319401487c0594840cc42e0969623d8f9ac1cd95ddf464cf0cd76"
+    }
+  ],
+  "remote_readback": {
+    "files": 4,
+    "all_byte_equal": true,
+    "compare_only_requested_docs": true
+  },
+  "ledger": {
+    "id": 8157015294,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8157015294"
+  },
+  "later_upstream_delivery": {
+    "received_from_collector": true,
+    "not_reacquired_by_reviewer": true,
+    "raw_commit": "9f469bbb68507b899851f0c32d22b0237348a2e1",
+    "closure_commit": "b0f667b3573cac08431ffa6bcbb9fa407a49f37b",
+    "raw_sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93",
+    "raw_bytes": 23617716,
+    "classification": "Later upstream custody closure does not change pending/local-only at SourceCI peer/READY freeze."
+  },
+  "disclosures": {
+    "prior_R4_author": true,
+    "no_semantic_self_approval": true,
+    "no_execution_or_database_or_source_or_B_or_production_actions": true,
+    "no_Root_docs_writes": true,
+    "failed_attempts_preserved": true,
+    "root_separate_execution_decision_required": true
+  }
+}
