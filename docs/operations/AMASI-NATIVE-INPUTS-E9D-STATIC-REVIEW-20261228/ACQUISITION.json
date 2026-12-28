@@ -1,0 +1,43 @@
+{
+  "immutable_ref": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "tool": "GitHub fetch_file base64 decoded without repair",
+  "author_private_copy_exact": true,
+  "files": [
+    {
+      "path": "BOOTSTRAP.py",
+      "bytes": 8595,
+      "sha256": "adc55d0603da3c6f9aa9f55b9d6c687c4102b0ed243a66916aedcc31d7e69216",
+      "Gitblob": "aada551db582155106dd50d621c00df58a3b2e8a"
+    },
+    {
+      "path": "CAPTURE.py",
+      "bytes": 5075,
+      "sha256": "d31b2938e793e026ca7f4c6ab6f5e57dd23a05738438df4aec9f814bf3f7eaa2",
+      "Gitblob": "f00e886427c964fd52243ebd2c13b44524dad4a6"
+    },
+    {
+      "path": "INPUT-MANIFEST.json",
+      "bytes": 1097,
+      "sha256": "82cfb49f4964109b9c13395390b7185f5146547480a2be6939a03890d0c3dbc1",
+      "Gitblob": "14f966eb973446fddce84241f2c889fb8a2619b2"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1247,
+      "sha256": "1519114112a602f8efad5cadc1ba2d740e95b3f95eecff0f47fbeae6911a8c5e",
+      "Gitblob": "8a5f04156b1e818cce80438b4fa808a07bbf1bee"
+    },
+    {
+      "path": "VERIFY-STATIC-FIXTURES-REPORT.json",
+      "bytes": 1376,
+      "sha256": "63327cbf14c72ea0f5a3cb7bc0d94d066addebdcccb64e5f8c3e1c675b353b44",
+      "Gitblob": "4acab01812754699a02e01498e375f0127d97d1f"
+    },
+    {
+      "path": "VERIFY-STATIC-FIXTURES.py",
+      "bytes": 5559,
+      "sha256": "d10dbc529c3fb49b777edd05080bf9976dfa45fa69017e4f99d7bcde583c4332",
+      "Gitblob": "3c7e2cba6ecc955e34eb66a58e4789ae3e09eb76"
+    }
+  ]
+}

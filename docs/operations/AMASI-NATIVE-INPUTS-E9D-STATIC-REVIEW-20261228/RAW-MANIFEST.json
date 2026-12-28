@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "scope": "Static current A5/B e9d8 operator input review only; all native actions NOT_RUN",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8163,
+      "sha256": "80b20a496e4ad3b900b926de18b9006f0f627b039f60030c2c6ecf094d0b9a0a"
+    },
+    {
+      "path": "STATIC-REVIEW-PROOF.json",
+      "bytes": 3451,
+      "sha256": "a02e36cd849e5381f976bd3d5e7ba7393ec9ec2992f3ba4392eca1db39c2ac21"
+    },
+    {
+      "path": "SOURCE-ENTRYPOINT-PROOF.json",
+      "bytes": 15812,
+      "sha256": "8f4ff2fcb9b44aedc39180cb8247348b7f0f06e0cf72f9276acdc6f18cd6dc74"
+    },
+    {
+      "path": "ACQUISITION.json",
+      "bytes": 1466,
+      "sha256": "3e2f9572e998162feea638548fb80df83279b74cf4b4199bcc8481ca159aaf09"
+    },
+    {
+      "path": "CONSTANT-DELTA.json",
+      "bytes": 1151,
+      "sha256": "986378d961cafd15b022e1fc7ffd2dd148509246a8bc9f0f62e9230d252d13a3"
+    },
+    {
+      "path": "WRAPPER-DELTA.diff",
+      "bytes": 6711,
+      "sha256": "b2392abebf341d2f6b3a667ce8966130ce95d6d272c0d83dd9de9f27aaf51ea4"
+    },
+    {
+      "path": "MONITOR-EXTRACTED.py",
+      "bytes": 735,
+      "sha256": "6ff7ca2f3f1a5418e0e7b1b51380d1d402e385c774a44c9b29445d7fa9393169"
+    },
+    {
+      "path": "HISTORICAL-HELPER-ACQUISITION.json",
+      "bytes": 973,
+      "sha256": "78114fa88e70bc8e77d131d01abde503c14cde11cd7788c34736b2d2b53adb16"
+    },
+    {
+      "path": "IMMUTABLE-GIT-READS.json",
+      "bytes": 34426,
+      "sha256": "86935b3993e7f779885db49250ffa6038c22f3ad183bb34a1f9bdfd13ccce114"
+    },
+    {
+      "path": "VERIFY-STATIC.py",
+      "bytes": 8964,
+      "sha256": "50122a768a6c3c927b889bf5022c889b976cf53ea9d4cb5e2bb2c21892eecb66"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 464,
+      "sha256": "a69327e705bf3b41f07a5f0ec9b9f382a39cbe703ccf29840b26cdc799556cfa"
+    },
+    {
+      "path": "AGENTS-465bbdf.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "AGENTS-7893bd5.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "AGENTS-e9d8b1b.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "original-e73594/BOOTSTRAP.py",
+      "bytes": 8595,
+      "sha256": "adc55d0603da3c6f9aa9f55b9d6c687c4102b0ed243a66916aedcc31d7e69216"
+    },
+    {
+      "path": "original-e73594/CAPTURE.py",
+      "bytes": 5075,
+      "sha256": "d31b2938e793e026ca7f4c6ab6f5e57dd23a05738438df4aec9f814bf3f7eaa2"
+    },
+    {
+      "path": "original-e73594/INPUT-MANIFEST.json",
+      "bytes": 1097,
+      "sha256": "82cfb49f4964109b9c13395390b7185f5146547480a2be6939a03890d0c3dbc1"
+    },
+    {
+      "path": "original-e73594/PLAN.json",
+      "bytes": 1247,
+      "sha256": "1519114112a602f8efad5cadc1ba2d740e95b3f95eecff0f47fbeae6911a8c5e"
+    },
+    {
+      "path": "original-e73594/VERIFY-STATIC-FIXTURES-REPORT.json",
+      "bytes": 1376,
+      "sha256": "63327cbf14c72ea0f5a3cb7bc0d94d066addebdcccb64e5f8c3e1c675b353b44"
+    },
+    {
+      "path": "original-e73594/VERIFY-STATIC-FIXTURES.py",
+      "bytes": 5559,
+      "sha256": "d10dbc529c3fb49b777edd05080bf9976dfa45fa69017e4f99d7bcde583c4332"
+    },
+    {
+      "path": "helper/linux_rehearsal.py",
+      "bytes": 24271,
+      "sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457"
+    },
+    {
+      "path": "helper/proof_check.py",
+      "bytes": 4331,
+      "sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429"
+    },
+    {
+      "path": "helper/REVIEWED-ENTRYPOINTS.json",
+      "bytes": 5345,
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    },
+    {
+      "path": "helper/RUNTIME-FILES-MANIFEST.json",
+      "bytes": 766,
+      "sha256": "9d13877a713bd75d7c4925246bcd056b2e4ed0fa4350ebceb6ea2083cca07a03"
+    },
+    {
+      "path": "REMOTE-API/BOOTSTRAP.py.json",
+      "bytes": 12187,
+      "sha256": "9d8338a976f732ed13f860a3f0b6a56b63376c5c4d5ad41f276d58675d894606"
+    },
+    {
+      "path": "REMOTE-API/CAPTURE.py.json",
+      "bytes": 7335,
+      "sha256": "aec1abf9ee41bd71913dd28ecabb11387b4a8fc11c87f1615c7f6426971690d7"
+    },
+    {
+      "path": "REMOTE-API/INPUT-MANIFEST.json.json",
+      "bytes": 1873,
+      "sha256": "7162c1d6f710104df8fc8c79f054bfb38dfef59d04c9554579b3cc9355d07060"
+    },
+    {
+      "path": "REMOTE-API/PLAN.json.json",
+      "bytes": 2059,
+      "sha256": "793a68e487e8c040b4dfdea0e1c1201ac5f478e50f4fb4c78c20196d5fecac24"
+    },
+    {
+      "path": "REMOTE-API/VERIFY-STATIC-FIXTURES-REPORT.json.json",
+      "bytes": 2287,
+      "sha256": "a02b99caa44d16c7e6b9e8bb54e031e782fe4a48347b08f9135d6f5a786aebea"
+    },
+    {
+      "path": "REMOTE-API/VERIFY-STATIC-FIXTURES.py.json",
+      "bytes": 8031,
+      "sha256": "ccb10627944ee09d9307a4414771b34e808abdcda867df53443687983d8fc6b2"
+    },
+    {
+      "path": "approved238/BOOTSTRAP.py",
+      "bytes": 8595,
+      "sha256": "12ca371c938099ff4dbed03a4948154a81bcc500e31cf6091f3dc5e6b9a13002"
+    },
+    {
+      "path": "approved238/CAPTURE.py",
+      "bytes": 5075,
+      "sha256": "34eb0ab77d03b01871989db81fa7d2c01b62437da46514e20856a01121e0c479"
+    },
+    {
+      "path": "historical-approved-review/REPORT.json",
+      "bytes": 4778,
+      "sha256": "173deb6707b778eb27d9d59428192fee2cd7a67731ff74dad9f92f33c2490dbe"
+    }
+  ]
+}

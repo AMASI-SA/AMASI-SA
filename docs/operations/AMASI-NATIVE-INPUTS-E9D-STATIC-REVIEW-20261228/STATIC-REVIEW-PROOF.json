@@ -1,0 +1,145 @@
+{
+  "input_ref": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "pins": {
+    "A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "candidate_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437"
+  },
+  "six_remote_and_author_files_exact": true,
+  "input_manifest5_verified": true,
+  "normalized_wrappers_equal": true,
+  "nested_monitor_bytes_and_AST_equal": true,
+  "preflight_function_AST_equal": true,
+  "helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "helper_files": [
+    {
+      "path": "RUNTIME-FILES-MANIFEST.json",
+      "bytes": 766,
+      "sha256": "9d13877a713bd75d7c4925246bcd056b2e4ed0fa4350ebceb6ea2083cca07a03"
+    },
+    {
+      "path": "linux_rehearsal.py",
+      "bytes": 24271,
+      "sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457"
+    },
+    {
+      "path": "proof_check.py",
+      "bytes": 4331,
+      "sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429"
+    },
+    {
+      "path": "REVIEWED-ENTRYPOINTS.json",
+      "bytes": 5345,
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    }
+  ],
+  "entrypoint_matches": 42,
+  "entrypoint_paths": 14,
+  "argv": [
+    "<sys.executable>",
+    "-B",
+    "<str(d / 'linux_rehearsal.py')>",
+    "--source-sha",
+    "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "--source-base-sha",
+    "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "--deployment-sha",
+    "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "--runtime-release-id",
+    "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "--candidate-intent-sha256",
+    "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "--expected-host-node",
+    "<preflight['host_node']>"
+  ],
+  "preflight_calls": [
+    {
+      "line": 55,
+      "label": "head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "line": 56,
+      "label": "branch",
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ]
+    },
+    {
+      "line": 57,
+      "label": "tracked",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    },
+    {
+      "line": 59,
+      "label": "original-status",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/production_release_guard.py",
+        "status"
+      ]
+    },
+    {
+      "line": 61,
+      "label": "fresh-origin",
+      "argv": [
+        "git",
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/hotfix/prod-snap-meta-final"
+      ]
+    },
+    {
+      "line": 63,
+      "label": "host-node",
+      "argv": [
+        "node",
+        "--version"
+      ]
+    },
+    {
+      "line": 65,
+      "label": "host-yarn",
+      "argv": [
+        "yarn",
+        "--version"
+      ]
+    },
+    {
+      "line": 66,
+      "label": "head-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "line": 67,
+      "label": "tracked-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    }
+  ],
+  "author7fixtures_reviewed_only": true,
+  "no_target_or_fixture_or_native_execution": true
+}

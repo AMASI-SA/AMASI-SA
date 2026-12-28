@@ -1,0 +1,9 @@
+{
+  "task": "NATIVE_INPUTS_E9D_STATIC_REVIEW_20261228",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "state": "QUALIFIED_STATIC_INPUT_REVIEW_CLOSED_OPERATOR_NOT_RUN",
+  "next": "Root may review this checkpoint; native use remains deferred until user handback and real preflight. No publication approval.",
+  "production_changed": false
+}

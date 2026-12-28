@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "task": "INDEPENDENT_STATIC_OPERATOR_INPUT_REVIEW_A5_E9D8",
+  "input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "approved_wrapper_baseline": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "verdict": "QUALIFIED_STATIC_OPERATOR_INPUT_PASS_NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE",
+  "specification_verdict": "PASS for the requested static constant-delta, guard, custody and source-entrypoint review only.",
+  "engineering_verdict": "No material finding in the scoped current delta; inherited execution and crash-durability qualifications remain.",
+  "findings": [],
+  "state": "PREPARED_NOT_RUN_WAITING_CODE_MANUAL_HANDBACK",
+  "pins": {
+    "A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "candidate_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437"
+  },
+  "exact_inputs": {
+    "bootstrap_bytes": 8595,
+    "bootstrap_sha256": "adc55d0603da3c6f9aa9f55b9d6c687c4102b0ed243a66916aedcc31d7e69216",
+    "capture_bytes": 5075,
+    "capture_sha256": "d31b2938e793e026ca7f4c6ab6f5e57dd23a05738438df4aec9f814bf3f7eaa2",
+    "remote_files_byte_equal_to_private_author_copies": 6,
+    "input_manifest_hashed_members": 5
+  },
+  "requirements": [
+    {
+      "check": "Changed surface",
+      "evidence": "CONSTANT-DELTA.json and WRAPPER-DELTA.diff; current text and AST equal approved238 after reversing only exact A/B/RG/candidate/bootstrap hash and owned path/archive/metadata labels.",
+      "result": "STATIC_PASS"
+    },
+    {
+      "check": "Main preflight and inactive original guard",
+      "evidence": "BOOTSTRAP lines 5–66: Linux/path/type and three original entrypoint hashes precede nine preflight commands. Main branch/HEAD/tracked clean, original status active=false and incomplete=false, fresh production ls-remote, supported native Host Node/Yarn, then repeated HEAD/tracked checks are required before download/launch.",
+      "result": "STATIC_PASS_FUTURE_NATIVE_OBSERVATIONS_NOT_MADE"
+    },
+    {
+      "check": "Source, release protocol and helper entrypoints",
+      "evidence": "SOURCE-ENTRYPOINT-PROOF.json independently compares 14 unique paths (17 role entries) against immutable D465/A5/B in own bare Git: 42 exact mode/blob/size/SHA matches. AGENTS identical across all three. Generic08 four helper files exactly match original hard pins.",
+      "result": "STATIC_PASS"
+    },
+    {
+      "check": "Exact explicit argv and monitor",
+      "evidence": "STATIC-REVIEW-PROOF.json: 15-element argv binds current A5/J/B/RG/candidate, dynamic Host Node only from successful preflight. Nested monitor bytes and AST equal approved238; child executes that recorded argv, records native exit and raw stream byte hashes, then writes COMPLETION.",
+      "result": "STATIC_PASS"
+    },
+    {
+      "check": "Main environment and clone isolation",
+      "evidence": "Unchanged pinned linux_rehearsal.py: main_env copies original environment plus PYTHONDONTWRITEBYTECODE; environment_check retains GitHub/Git/Python/Node override refusals. Original 19-key clone/install inheritance allowlist excludes GIT_ASKPASS and PYTHONSTARTUP. Clone uses public repository, owned HOME, empty credential.helper/core.askPass and GIT_TERMINAL_PROMPT=0. No environment clearing or CI marker emulation.",
+      "result": "STATIC_PASS"
+    },
+    {
+      "check": "Owned roots and no duplicate attempt",
+      "evidence": "BOOTSTRAP refuses any existing current launcher prefix before creating its /tmp-owned launch directory. Helper owns a distinct /tmp rehearsal and clone; no Main fetch/pull/reset/cleanup. Capture requires launcher/evidence root parents and expected prefixes, relative members within owned roots, regular nonsymlink files and no existing archive.",
+      "result": "STATIC_PASS_WITH_NONATOMIC_OBSERVATION_LIMIT"
+    },
+    {
+      "check": "Preflight failure custody",
+      "evidence": "Pinned preflight_run saves operator bytes and initial empty ledger before commands. Success/nonzero/timeout/spawn paths retain argv, original available bytes, byte lengths/SHA, timing and exception data before rejection/rethrow. Function AST is unchanged from approved238.",
+      "result": "STATIC_PASS"
+    },
+    {
+      "check": "Stream binding before parse",
+      "evidence": "CAPTURE lines 15–25 verify both native streams against COMPLETION byte lengths/SHA and regular nonsymlink files before parsing stdout. This block is unchanged from approved238. Native exit and LAUNCH/COMPLETION argv must agree; current result pins and manifest are checked.",
+      "result": "STATIC_PASS"
+    },
+    {
+      "check": "Success capture and failure preservation",
+      "evidence": "Capture traverses all native manifest rows and original preflight streams with exact size/SHA before creating a new exclusive ZIP, then CRC/all rows are verified. Capture requires native exit 0 and success result. Failed attempts remain original owned launcher/rehearsal streams; no automatic retry/abort/cleanup/failure-success relabel.",
+      "result": "STATIC_PASS_SUCCESS_ARCHIVE_ONLY"
+    },
+    {
+      "check": "Fixture meaning",
+      "evidence": "Seven author fixtures are bound to exact current inputs and were reviewed without rerun: four extracted preflight cases with a fake subprocess; three extracted local stream cases. They do not invoke operator module, helper, guard or a real process. Tampered-stream cases change length and hash; earlier approved review also separately exercised fixed-length corruption.",
+      "result": "AUTHOR_MOCK_EVIDENCE_REVIEWED_NOT_NATIVE_PASS"
+    },
+    {
+      "check": "No authority or publication change",
+      "evidence": "Only input pins and owned labels change. No prepare/prepublish/abort/publish, provider/model/financial/ad/owner activation or source/intent edit is introduced. Original status may create its own .git operation-lock metadata, as previously disclosed.",
+      "result": "STATIC_PASS"
+    }
+  ],
+  "prior_findings": {
+    "OI_01_preflight_failure_custody": "Remains closed; function AST and original behavior unchanged.",
+    "OI_02_stream_COMPLETION_binding": "Remains closed; exact binding block unchanged."
+  },
+  "verification": {
+    "metadata_verifier": "VERIFY-STATIC.py",
+    "exit": 0,
+    "tool_chunk": "9d7781",
+    "author_fixtures_reviewed": 7,
+    "author_fixtures_rerun": 0,
+    "operator_or_helper_or_extracted_control_execution": 0,
+    "tests_build_native_commands": 0,
+    "Code_CUA_DB_MCP_provider_lease_flags_calls": 0,
+    "own_isolated_Git_reads_only": true,
+    "remote_input_files": 6,
+    "helper_files": 4,
+    "entrypoint_matches": 42
+  },
+  "limits": [
+    "This static review proves the exact input/control delta and immutable source bindings; it does not observe current Main/guard/Host/runtime/Cloud state. The required future native checks must genuinely pass.",
+    "No operator, helper or author fixture was run by this reviewer. No Linux emulation, full NTFS loader, process module-origin audit, CloudBuild observation or native package count is claimed.",
+    "Assertions require ordinary assertion-enabled Python. Abrupt process/host death or evidence-write failure is not proven crash-durable by caught-exception mocks.",
+    "Snapshot polling is observation, not a lease, lock or atomic exclusion fence. A stale preflight alone cannot authorize publication; helper observes Main again before/during/after owned work.",
+    "Success capture is not an archive of failed attempts. Original owned prefixes and first errors must be retained without blind retry. Download or monitor-start errors outside the preflight function are not represented as successful native completion.",
+    "Old A4/B095 or earlier native outcomes are historical only. Current inputs remain NOT_RUN; all BCI/Host/native/Cloud/owner-publication and postdeploy acceptance remain separate.",
+    "Native operator use must await user handback and Root control. Review grants no owner publication authorization."
+  ],
+  "production_changed": false
+}

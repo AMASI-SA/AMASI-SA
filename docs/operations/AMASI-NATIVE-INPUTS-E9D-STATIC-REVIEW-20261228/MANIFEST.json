@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "input_ref": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "files": [
+    {
+      "path": "ACQUISITION.json",
+      "bytes": 1466,
+      "sha256": "3e2f9572e998162feea638548fb80df83279b74cf4b4199bcc8481ca159aaf09"
+    },
+    {
+      "path": "NATIVE-INPUT-STATIC-RAW-01.zip",
+      "bytes": 84191,
+      "sha256": "957a3437f51aa109b1c1b98d96ba3c890b7f4a82c0d1a45fb222d142c9c9aeef"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 5473,
+      "sha256": "390b4f42c8ddb7e44f4c36b2b0ceb69cb3b144779ffef1b397ef70cea1ae8598"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 8163,
+      "sha256": "80b20a496e4ad3b900b926de18b9006f0f627b039f60030c2c6ecf094d0b9a0a"
+    },
+    {
+      "path": "SOURCE-ENTRYPOINT-PROOF.json",
+      "bytes": 15812,
+      "sha256": "8f4ff2fcb9b44aedc39180cb8247348b7f0f06e0cf72f9276acdc6f18cd6dc74"
+    },
+    {
+      "path": "STATIC-REVIEW-PROOF.json",
+      "bytes": 3451,
+      "sha256": "a02e36cd849e5381f976bd3d5e7ba7393ec9ec2992f3ba4392eca1db39c2ac21"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 464,
+      "sha256": "a69327e705bf3b41f07a5f0ec9b9f382a39cbe703ccf29840b26cdc799556cfa"
+    }
+  ],
+  "raw_members": 34,
+  "raw_hashed_files": 33,
+  "raw_CRC_verified": true
+}

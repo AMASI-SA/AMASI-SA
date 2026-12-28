@@ -1,0 +1,362 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "unique_paths": 14,
+  "role_entries": 17,
+  "records": [
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "git_record": "100644 blob bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252\tscripts/production_release_guard.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "git_record": "100644 blob e7be1fa9a21e9312544f38b0e5f5b309cbdc165d\tbackend/frontend_build_identity.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "git_record": "100644 blob 513321a4199e03bcb0965aab7baeabf0ee2410e2\tbackend/release_protocol_v5.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "git_record": "100644 blob ffc6d15a6aae6db7024a1fde26f02de76889480e\tscripts/emergent_deployment_adapter.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "scripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "git_record": "100644 blob 24ec1b60656aafe4bf1514df06592d8c108335e2\tscripts/frontend_release_toolchain.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "scripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "git_record": "100644 blob 8d9a5c31963aba825dc4a1d8edebf0db92c00601\tscripts/verify_frontend_build.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "backend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "git_record": "100644 blob ee4d95f2808f114435dfccef38b77276875cbb0b\tbackend/release_identity.py",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/package.json",
+      "bytes": 4193,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "git_record": "100644 blob 6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0\tfrontend/package.json",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/scripts/build-entry.cjs",
+      "bytes": 4166,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "git_record": "100644 blob 327ea41b20dc49c6ce3597969b77774deed6c0d3\tfrontend/scripts/build-entry.cjs",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "bytes": 4171,
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "git_record": "100644 blob 63704e2148fc2fe745376bae6dc3e6eab8c4c339\tfrontend/scripts/build-release-frontend.cjs",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "bytes": 1375,
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "git_record": "100644 blob 40dd60ebc8d56a4a9d55f5902304ad8da21aa5df\tfrontend/scripts/build-frontend.cjs",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "bytes": 11547,
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "git_record": "100644 blob 95f82a70ae264d256745b0b219e098b14dd1e446\tfrontend/scripts/start-governed-runtime.cjs",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "bytes": 3087,
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "git_record": "100644 blob 606a98e1cbff3921019f912885b91fcd8b5895ce\tfrontend/scripts/governed-preview.cjs",
+      "match": true
+    },
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "path": "frontend/vite.config.js",
+      "bytes": 3255,
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "git_record": "100644 blob 904fdc99e7fa19ce78f6ae43865aebffcb5f1a36\tfrontend/vite.config.js",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "git_record": "100644 blob bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252\tscripts/production_release_guard.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "git_record": "100644 blob e7be1fa9a21e9312544f38b0e5f5b309cbdc165d\tbackend/frontend_build_identity.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "git_record": "100644 blob 513321a4199e03bcb0965aab7baeabf0ee2410e2\tbackend/release_protocol_v5.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "git_record": "100644 blob ffc6d15a6aae6db7024a1fde26f02de76889480e\tscripts/emergent_deployment_adapter.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "scripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "git_record": "100644 blob 24ec1b60656aafe4bf1514df06592d8c108335e2\tscripts/frontend_release_toolchain.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "scripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "git_record": "100644 blob 8d9a5c31963aba825dc4a1d8edebf0db92c00601\tscripts/verify_frontend_build.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "backend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "git_record": "100644 blob ee4d95f2808f114435dfccef38b77276875cbb0b\tbackend/release_identity.py",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/package.json",
+      "bytes": 4193,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "git_record": "100644 blob 6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0\tfrontend/package.json",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/scripts/build-entry.cjs",
+      "bytes": 4166,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "git_record": "100644 blob 327ea41b20dc49c6ce3597969b77774deed6c0d3\tfrontend/scripts/build-entry.cjs",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "bytes": 4171,
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "git_record": "100644 blob 63704e2148fc2fe745376bae6dc3e6eab8c4c339\tfrontend/scripts/build-release-frontend.cjs",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "bytes": 1375,
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "git_record": "100644 blob 40dd60ebc8d56a4a9d55f5902304ad8da21aa5df\tfrontend/scripts/build-frontend.cjs",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "bytes": 11547,
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "git_record": "100644 blob 95f82a70ae264d256745b0b219e098b14dd1e446\tfrontend/scripts/start-governed-runtime.cjs",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "bytes": 3087,
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "git_record": "100644 blob 606a98e1cbff3921019f912885b91fcd8b5895ce\tfrontend/scripts/governed-preview.cjs",
+      "match": true
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "path": "frontend/vite.config.js",
+      "bytes": 3255,
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "git_record": "100644 blob 904fdc99e7fa19ce78f6ae43865aebffcb5f1a36\tfrontend/vite.config.js",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "git_record": "100644 blob bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252\tscripts/production_release_guard.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "git_record": "100644 blob e7be1fa9a21e9312544f38b0e5f5b309cbdc165d\tbackend/frontend_build_identity.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "git_record": "100644 blob 513321a4199e03bcb0965aab7baeabf0ee2410e2\tbackend/release_protocol_v5.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "git_record": "100644 blob ffc6d15a6aae6db7024a1fde26f02de76889480e\tscripts/emergent_deployment_adapter.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "scripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "git_record": "100644 blob 24ec1b60656aafe4bf1514df06592d8c108335e2\tscripts/frontend_release_toolchain.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "scripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "git_record": "100644 blob 8d9a5c31963aba825dc4a1d8edebf0db92c00601\tscripts/verify_frontend_build.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "backend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "git_record": "100644 blob ee4d95f2808f114435dfccef38b77276875cbb0b\tbackend/release_identity.py",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/package.json",
+      "bytes": 4193,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "git_record": "100644 blob 6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0\tfrontend/package.json",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/scripts/build-entry.cjs",
+      "bytes": 4166,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "git_record": "100644 blob 327ea41b20dc49c6ce3597969b77774deed6c0d3\tfrontend/scripts/build-entry.cjs",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "bytes": 4171,
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "git_record": "100644 blob 63704e2148fc2fe745376bae6dc3e6eab8c4c339\tfrontend/scripts/build-release-frontend.cjs",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "bytes": 1375,
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "git_record": "100644 blob 40dd60ebc8d56a4a9d55f5902304ad8da21aa5df\tfrontend/scripts/build-frontend.cjs",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "bytes": 11547,
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "git_record": "100644 blob 95f82a70ae264d256745b0b219e098b14dd1e446\tfrontend/scripts/start-governed-runtime.cjs",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "bytes": 3087,
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "git_record": "100644 blob 606a98e1cbff3921019f912885b91fcd8b5895ce\tfrontend/scripts/governed-preview.cjs",
+      "match": true
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "path": "frontend/vite.config.js",
+      "bytes": 3255,
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "git_record": "100644 blob 904fdc99e7fa19ce78f6ae43865aebffcb5f1a36\tfrontend/vite.config.js",
+      "match": true
+    }
+  ],
+  "AGENTS": [
+    {
+      "ref": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "ref": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    }
+  ]
+}
