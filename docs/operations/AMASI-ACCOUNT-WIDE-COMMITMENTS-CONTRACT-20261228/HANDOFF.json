@@ -1,0 +1,52 @@
+{
+  "AST_parse_only": 47,
+  "RED_report_sha256": "56b9e9fc8097ded0756486987eed0d91c267189d5b7897781b0d2ba525556be3",
+  "WIP_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8141414831",
+  "WIP_remote_commit": "c7027211d7aa4f7977bbe4a35ec1c36aa880a792",
+  "archive": {
+    "all_member_hashes_and_CRC_verified": true,
+    "archive": "CONTRACT-RED-SOURCE-01.zip",
+    "archive_STATUS": "Exact frozen phase snapshot; later external handoffSTATUS may advance without changing this ZIP",
+    "bytes": 380679,
+    "contract_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+    "manifest_rows": 82,
+    "manifest_sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0",
+    "members": 83,
+    "report_sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25",
+    "sha256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04"
+  },
+  "branch": "codex/amasi-account-wide-commitments-contract-20261228",
+  "contract": {
+    "path": "CONTRACT-CATALOGUE-CAPTURE-01.json",
+    "sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58"
+  },
+  "contract_remote_commit": "d0d914f56400e4fa92232b196331520353fa8edb",
+  "implementation_approved": false,
+  "manifest_sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0",
+  "meaning": "captured_catalog_generation_only; original API rows distinct from reported persistence success",
+  "new_reader_ledger_API_cache_collection_flag": false,
+  "next_safe_action": "Root reviews exact contract3816f74b and the original RED; only a separately authorized isolated implementation may modify the two proposed source/test paths on a fresh canonical production base. No B095 changes.",
+  "original_harness_refusal": "RED-01 first11F before body retained with exact test/runner/XML/logs; Windows internal loopback socketpair denied. No failure hidden or product source changed.",
+  "prefix": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/",
+  "production_or_B_or_Source_changed": false,
+  "qualified_RED": "9 new-contract failures+2 original controls passed, no errors/skips; exact original function AST with synthetic immediate awaits and no eventloop",
+  "recorded_utc": "2026-12-28T06:39:09.927902+00:00",
+  "remaining_and_lag": "null; collector remains evidence=None",
+  "report_sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25",
+  "retained_false_flags": [
+    "persisted_inventory_complete",
+    "provider_atomicity_proven",
+    "all_account_completeness_proven",
+    "budget_ownership_complete",
+    "authority_eligible"
+  ],
+  "root_approval_required_for_source_work": true,
+  "smallest_future_paths": [
+    "backend/snapchat_v2/sync_pipeline.py",
+    "backend/tests/test_snapchat_captured_catalog_generation.py"
+  ],
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_files": 48,
+  "source_scope": "Exact immutable inputs requested by root; not a live main/app/guard observation"
+}

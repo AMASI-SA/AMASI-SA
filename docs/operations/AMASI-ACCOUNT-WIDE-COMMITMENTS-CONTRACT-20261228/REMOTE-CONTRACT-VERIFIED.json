@@ -1,0 +1,119 @@
+{
+  "all83_CRC_and82_hashes_verified": true,
+  "all_remote_bytes_exact": true,
+  "branch": "codex/amasi-account-wide-commitments-contract-20261228",
+  "files": [
+    {
+      "bytes": 1364,
+      "exact": true,
+      "git_blob": "94ad475fb095739368c244c4ea78a3966ec80ab9",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/STATUS.json",
+      "readback": "transport/CONTRACT-01/readback-0.raw",
+      "sha256": "622d97439d3352caae08e6b9eb4e07e3d603346aaff03caa7b6e1c9bc46fba2c"
+    },
+    {
+      "bytes": 3255,
+      "exact": true,
+      "git_blob": "6d337d6674386105b7ba006b44b51fa51390256f",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/REPORT.json",
+      "readback": "transport/CONTRACT-01/readback-1.raw",
+      "sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25"
+    },
+    {
+      "bytes": 7469,
+      "exact": true,
+      "git_blob": "3378d559e14de72f4b297259d50697e769ac2432",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/REPORT.md",
+      "readback": "transport/CONTRACT-01/readback-2.raw",
+      "sha256": "f7555b7beaeeef91bffbc04de8e0e828c6584789ff69860a0721c19c7acc36cd"
+    },
+    {
+      "bytes": 1587,
+      "exact": true,
+      "git_blob": "477f3f2dca1a75b37f60e0b4ad034c31a71683c3",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/RISK.json",
+      "readback": "transport/CONTRACT-01/readback-3.raw",
+      "sha256": "83a5eaec2d5f3244f664ddb934d0e0f194d5066e5c5c734db6401113b93e3ae6"
+    },
+    {
+      "bytes": 1929,
+      "exact": true,
+      "git_blob": "5ab2876630a32991123ba41a64d41bd54c66a675",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/CLASSIFICATION.json",
+      "readback": "transport/CONTRACT-01/readback-4.raw",
+      "sha256": "9b541f0f3fa5e79bf5f26b9f8a1358c44e31be319cf9e7eef33ac92b4c5775aa"
+    },
+    {
+      "bytes": 9651,
+      "exact": true,
+      "git_blob": "97deafe78193785ed7e333df894213f97ef412f2",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/CONTRACT-CATALOGUE-CAPTURE-01.json",
+      "readback": "transport/CONTRACT-01/readback-5.raw",
+      "sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58"
+    },
+    {
+      "bytes": 9949,
+      "exact": true,
+      "git_blob": "b55c534ff2006c98db84821b03d77e35abdc4b2a",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/PLATFORM-MATRIX.json",
+      "readback": "transport/CONTRACT-01/readback-6.raw",
+      "sha256": "0bd0ee86f2e88562eced4a06400de22822155f6bdd2d55305e77ea5897d03098"
+    },
+    {
+      "bytes": 5150,
+      "exact": true,
+      "git_blob": "14de7e7d14f3103e1b802dc170233608de0228dc",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/OFFICIAL-DOCS.json",
+      "readback": "transport/CONTRACT-01/readback-7.raw",
+      "sha256": "0d36a933583371a126be116c7e877042e4a650538ab3ab670c69dcb1546acbf2"
+    },
+    {
+      "bytes": 14491,
+      "exact": true,
+      "git_blob": "4a6e2f252210d4369ec9fe902e262f662e040165",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/SOURCE-ANCHORS.json",
+      "readback": "transport/CONTRACT-01/readback-8.raw",
+      "sha256": "3639f1aec38d03d702348947d00588f970ef10123f64f53b63a66f1eabd7395f"
+    },
+    {
+      "bytes": 15411,
+      "exact": true,
+      "git_blob": "66a8200b850e8a9fe78f156a2928fa505d358425",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/MANIFEST.json",
+      "readback": "transport/CONTRACT-01/readback-9.raw",
+      "sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0"
+    },
+    {
+      "bytes": 627,
+      "exact": true,
+      "git_blob": "0b352d1f189c670195abf7a5f501c2a4d26ed145",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/FREEZE.json",
+      "readback": "transport/CONTRACT-01/readback-10.raw",
+      "sha256": "febdf390e040f09c1ec73df9fc304490c851e9ade5272ebe808e0bc41ead8ee0"
+    },
+    {
+      "bytes": 380679,
+      "exact": true,
+      "git_blob": "676e9e2324796f80b58d2aea2a4a09f017679859",
+      "path": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/CONTRACT-RED-SOURCE-01.zip",
+      "readback": "transport/CONTRACT-01/readback-11.raw",
+      "sha256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04"
+    }
+  ],
+  "method": "Use successful original immutable GitHub Contents raw responses retained by own publisher; no extra GET, source, CI, provider or native execution",
+  "prefix": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/",
+  "raw_archive": {
+    "all_member_hashes_and_CRC_verified": true,
+    "archive": "CONTRACT-RED-SOURCE-01.zip",
+    "archive_STATUS": "Exact frozen phase snapshot; later external handoffSTATUS may advance without changing this ZIP",
+    "bytes": 380679,
+    "contract_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
+    "manifest_rows": 82,
+    "manifest_sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0",
+    "members": 83,
+    "report_sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25",
+    "sha256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04"
+  },
+  "recorded_utc": "2026-12-28T06:39:09.926932+00:00",
+  "remote_commit": "d0d914f56400e4fa92232b196331520353fa8edb"
+}
