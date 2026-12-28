@@ -1,0 +1,38 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "actual_deployment_git_sha": null,
+  "matrix": [
+    {
+      "evidence": "Fresh independent Git J\u2192A4\u2192B intent-only/full-history,1792038-byte candidate exact, literalB16 and original PRmerge10 complete treeB",
+      "residual": "Not actual main/native/deployed identity",
+      "risk": "wrong code/intent or operational B confused with sourceA4"
+    },
+    {
+      "evidence": "Actual Linux Host20/24 raw4artifact ZIPs and2logs;396 regular/402tar, current A4/RG/proof, independent1899/1760 package record digests and exact both-host fingerprints",
+      "residual": "No full isolated package directory dump; original verifier required records/digests retained",
+      "risk": "Host-dependent or Gitless/isolated package differs"
+    },
+    {
+      "evidence": "Original unmasked inline assertion step success and current source/retained runtime logs onbothHosts",
+      "residual": "No raw response/header/retry-count trace; not actual Emergent/public production probe",
+      "risk": "metadata route falls back to SPA or bad MIME/cache"
+    },
+    {
+      "evidence": "Exhaustive exact-head13 triggered workflows,32jobs,33checks metadata, explicit Creator/job skips and quiet104/29 skip contexts",
+      "residual": "No claim untriggered workflows executed or global unique/product coverage",
+      "risk": "CI skips or absent workflows relabelled full execution"
+    },
+    {
+      "evidence": "All B artifacts/API/log hashes fresh; B AMASI current artifact proves237 expected IDs and75new subsets; source expectations only",
+      "residual": "Synthetic clocks/native fixtures/provider transports, no full actual budgetproducer/activation/hardcap/always-on proof",
+      "risk": "SourceCI reused as B execution proof"
+    },
+    {
+      "evidence": "Separate source/BaseD/B pins preserved, root is sole production actor",
+      "residual": "Fresh original guard/main/ref and separately approved native/publish/verify remain required",
+      "risk": "production drifts before native/publication"
+    }
+  ],
+  "merge_or_publication_authorized": false,
+  "scope": "Current original BCI/Host only"
+}

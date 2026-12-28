@@ -24,6 +24,33 @@
     "sourceA4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
     "sourceJ": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
   },
+  "actual_deployment_git_sha": null,
+  "counts": {
+    "XML_outcomes": {
+      "passed": 20390
+    },
+    "XML_packets": 13,
+    "actual_checkouts": {
+      "LITERAL_B_EXACT_TREE": 16,
+      "LOG_NOT_CAPTURED_PENDING_OR_SKIPPED": 6,
+      "OTHER_CHECKOUT_TREE_EQUIVALENT_B_NOT_LITERAL_B": 10
+    },
+    "artifacts": 19,
+    "checks": {
+      "skipped": 6,
+      "success": 27
+    },
+    "joblogs": 26,
+    "jobs": {
+      "skipped": 6,
+      "success": 26
+    },
+    "run_ZIPs": 12,
+    "workflows": {
+      "skipped": 1,
+      "success": 12
+    }
+  },
   "current_exact_B_workflow_count": 13,
   "early_host": "HOST-01/REPORT.json",
   "first_Host_states": [
@@ -41,9 +68,10 @@
     }
   ],
   "first_snapshot": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\snapshots\\20261228T054203003134Z",
-  "next_safe_action": "Root reviews early Host/native inputs and alone controls future Code rehearsal after fresh guard check; collector reuses these exact own early payloads for complete original BCI without duplicate GET.",
+  "freeze": "FINAL-FREEZE.json",
+  "next_safe_action": "Root may review this exact original BCI/Host packet and independent findings. Recheck canonical production and original guard/main before root-only native rehearsal; no merge or publication permission implied.",
   "original_Runtime_HTTP_retention": "Source/step success/runtime log, no raw response/header traces",
-  "phase": "ORIGINAL_HOST_LAYER_QUALIFIED_PASS_RAW_SEALED_FULL_BCI_PENDING",
+  "phase": "FINAL_CURRENT_BCI_HOST_QUALIFIED_PASS_SEALED_REMOTE_PENDING",
   "pin": {
     "B": "095d2d174608d20581c198865b2a01f153f97cd8",
     "PR": 2614,
@@ -61,5 +89,7 @@
     "sha256": "fe07ec129bb4a7a4aa470edc24c9bc9ee9a67320d1e6fbdf7f1b48d05dfd4ab2"
   },
   "release_original_run_id": 52232491479,
+  "report": "FINAL-REPORT.json",
+  "risk": "FINAL-RISK.json",
   "source_layers": "Source1406 native237/CI1538/candidate input are separate frozen proof, not BCI"
 }

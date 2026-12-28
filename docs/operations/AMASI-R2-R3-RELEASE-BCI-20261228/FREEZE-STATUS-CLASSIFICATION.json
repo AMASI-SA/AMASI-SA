@@ -1,0 +1,19 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "all917_manifest_hashes_apply_to_archive_members_not_mutable_task_files": true,
+  "archive_unchanged": {
+    "all_size_hash_CRC_exact": true,
+    "bytes": 35888427,
+    "file": "B095-CI-01.zip",
+    "manifest_rows": 917,
+    "manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+    "members": 918,
+    "no_source_CI_or_archive_rewrite": true,
+    "report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+    "sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b"
+  },
+  "frozen_STATUS_member_sha256": "0cb7b34289f9306577a246537c597c527254aa6b5e31b99160743a0fba80ccb9",
+  "frozen_STATUS_role": "Exact earlier continuity-status snapshot included when raw archive was frozen; authoritative final CI evidence is FINAL-REPORT/COUNTS and original raw.",
+  "mutable_current_STATUS_role": "Task continuity STATUS advances after freeze and is separately published; it is not claimed byte-identical to frozen STATUS member.",
+  "preserved_exact_archive_STATUS": "FINAL-SNAPSHOT-STATUS.json"
+}

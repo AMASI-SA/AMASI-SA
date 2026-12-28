@@ -1,0 +1,26 @@
+{
+  "XML_outcomes": {
+    "passed": 20390
+  },
+  "XML_packets": 13,
+  "actual_checkouts": {
+    "LITERAL_B_EXACT_TREE": 16,
+    "LOG_NOT_CAPTURED_PENDING_OR_SKIPPED": 6,
+    "OTHER_CHECKOUT_TREE_EQUIVALENT_B_NOT_LITERAL_B": 10
+  },
+  "artifacts": 19,
+  "checks": {
+    "skipped": 6,
+    "success": 27
+  },
+  "joblogs": 26,
+  "jobs": {
+    "skipped": 6,
+    "success": 26
+  },
+  "run_ZIPs": 12,
+  "workflows": {
+    "skipped": 1,
+    "success": 12
+  }
+}

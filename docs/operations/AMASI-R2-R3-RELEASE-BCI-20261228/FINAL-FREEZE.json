@@ -1,0 +1,11 @@
+{
+  "all_size_hash_CRC_exact": true,
+  "bytes": 35888427,
+  "file": "B095-CI-01.zip",
+  "manifest_rows": 917,
+  "manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+  "members": 918,
+  "no_source_CI_or_archive_rewrite": true,
+  "report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+  "sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b"
+}

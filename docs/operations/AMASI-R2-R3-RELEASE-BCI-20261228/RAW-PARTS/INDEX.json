@@ -1,0 +1,128 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "archive": {
+    "all_size_hash_CRC_exact": true,
+    "bytes": 35888427,
+    "file": "B095-CI-01.zip",
+    "manifest_rows": 917,
+    "manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+    "members": 918,
+    "no_source_CI_or_archive_rewrite": true,
+    "report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+    "sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b"
+  },
+  "format": "Parts are not ZIP archives independently. Reassemble then exact size/SHA256/all918ZIP CRC/917 manifest row checks.",
+  "max_part_bytes": 2097152,
+  "parts": [
+    {
+      "bytes": 2097152,
+      "offset": 0,
+      "path": "RAW-PARTS/part-0001.bin",
+      "sha256": "96cd2d79e8e1033dfb08036ae791ddd0eff20aaf14293f6d330790707d55e4ca"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 2097152,
+      "path": "RAW-PARTS/part-0002.bin",
+      "sha256": "1000316058b173ad96340dec546ccdb3eedf4ef34b5af97506191204004e368e"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 4194304,
+      "path": "RAW-PARTS/part-0003.bin",
+      "sha256": "996df1bff4b4b2ab5f461d6963ed964fba3717ad42c9a923e23b249b9b9df747"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 6291456,
+      "path": "RAW-PARTS/part-0004.bin",
+      "sha256": "dfad7ba7c14ee2fa4a5aa704e95f2fab688c4e70b6dc9a5ab9236a3220c851c0"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 8388608,
+      "path": "RAW-PARTS/part-0005.bin",
+      "sha256": "52d98814ca77c138ef80a5d0e30c9e26d16c4ab8ba958bf412feaf48cfb94ce8"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 10485760,
+      "path": "RAW-PARTS/part-0006.bin",
+      "sha256": "0c55b167519e63af7fcd423e1af61495950930e1e599c20866f9658aff5ef5ad"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 12582912,
+      "path": "RAW-PARTS/part-0007.bin",
+      "sha256": "dd796d2fcb1234c0fa8c811d0340afc13f880b6cc2664d8fac6d7234da94f0fa"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 14680064,
+      "path": "RAW-PARTS/part-0008.bin",
+      "sha256": "03e5562582e635526539b403113603f97ccaabaab17ee591cf761811969d9db6"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 16777216,
+      "path": "RAW-PARTS/part-0009.bin",
+      "sha256": "63695f1256a4bfdd438a1061d4eacf5c377635da2f554d9ffc65dcf2c48ddeb1"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 18874368,
+      "path": "RAW-PARTS/part-0010.bin",
+      "sha256": "e67477040972e5d26ec92f4ca831cc6040a4edbf1bc5b6e359e07bf882bf6ff5"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 20971520,
+      "path": "RAW-PARTS/part-0011.bin",
+      "sha256": "9fe96b96584acdb4c048f892dd02f2758081e71e8d44a7d1b7f218729d2310dc"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 23068672,
+      "path": "RAW-PARTS/part-0012.bin",
+      "sha256": "84a92d12bac9129ca27dc3750bfc7c533cfa82a074ce950ca53ca3dc0b28bd50"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 25165824,
+      "path": "RAW-PARTS/part-0013.bin",
+      "sha256": "7d64f12225e0e7f04e2112863943384be3e7134f69e2a428eb2c20d72b8a8bfe"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 27262976,
+      "path": "RAW-PARTS/part-0014.bin",
+      "sha256": "0922f505a1c99f35c7495c8ceac14438ba745c61c073a6ae82b67cfe4070416c"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 29360128,
+      "path": "RAW-PARTS/part-0015.bin",
+      "sha256": "3fb3f44e9880987423926d8ecd60df5cdb82796b67395d56640e3cdb5dc63ec1"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 31457280,
+      "path": "RAW-PARTS/part-0016.bin",
+      "sha256": "a7dfbddb2a4c81fdbdabd1c5da04837101e6eca6992754a7e9430744340c1203"
+    },
+    {
+      "bytes": 2097152,
+      "offset": 33554432,
+      "path": "RAW-PARTS/part-0017.bin",
+      "sha256": "109ca296261a40f23c6566abd203d37f3c49e4ff74efe944dc1d5344ffd3ff11"
+    },
+    {
+      "bytes": 236843,
+      "offset": 35651584,
+      "path": "RAW-PARTS/part-0018.bin",
+      "sha256": "9f5faaf0a02a91110f1b728c76ae3e8734c54499a48800f677e785d0deed75a2"
+    }
+  ],
+  "role": "Concatenate exact binary parts by ascending offset; original complete B archive unchanged",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+}

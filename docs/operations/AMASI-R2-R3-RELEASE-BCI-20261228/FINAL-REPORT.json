@@ -1,0 +1,435 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "Host_summary": [
+    {
+      "evidence_artifact": 18025475677,
+      "generated_artifact": 18025136044,
+      "host": "20.20.2",
+      "job": 161523705950,
+      "original_HTTP_step": {
+        "completed_at": "2026-12-28T05:36:46Z",
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "started_at": "2026-12-28T05:36:46Z",
+        "status": "completed"
+      },
+      "records_fingerprint": "d2b29b07595ab2ce8cfa67a872138b4fb79e2ef678184dca4d11d29b4f60c6df",
+      "run": 52232491479,
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    },
+    {
+      "evidence_artifact": 18025755097,
+      "generated_artifact": 18024921584,
+      "host": "24.19.0",
+      "job": 161523705929,
+      "original_HTTP_step": {
+        "completed_at": "2026-12-28T05:36:32Z",
+        "conclusion": "success",
+        "name": "Prove the governed runtime returns build metadata as JSON",
+        "number": 14,
+        "started_at": "2026-12-28T05:36:31Z",
+        "status": "completed"
+      },
+      "records_fingerprint": "d2b29b07595ab2ce8cfa67a872138b4fb79e2ef678184dca4d11d29b4f60c6df",
+      "run": 52232491479,
+      "verdict": "PASS_ORIGINAL_LINUX_HOST_CI_WITH_RETENTION_LIMITS"
+    }
+  ],
+  "PR": 2614,
+  "actual_checkout_commits": {
+    "095d2d174608d20581c198865b2a01f153f97cd8": {
+      "parents": [
+        "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+      ],
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    "adc24aa0e670c307d0116c1febad32b949de9c02": {
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+        "095d2d174608d20581c198865b2a01f153f97cd8"
+      ],
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    }
+  },
+  "actual_deployment_git_sha": null,
+  "candidate_JSON_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+  "conditional_jobs": [
+    {
+      "attempt": 1,
+      "capture": "NOT_COMPLETED_OR_CONDITIONALLY_SKIPPED",
+      "conclusion": "skipped",
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 161524690781,
+      "name": "Emergent manual redeploy required",
+      "original_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491479/job/161524690781",
+      "run": 52232491479,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "attempt": 1,
+      "capture": "NOT_COMPLETED_OR_CONDITIONALLY_SKIPPED",
+      "conclusion": "skipped",
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 161523265546,
+      "name": "reviewed-candidate",
+      "original_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491527/job/161523265546",
+      "run": 52232491527,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "attempt": 1,
+      "capture": "NOT_COMPLETED_OR_CONDITIONALLY_SKIPPED",
+      "conclusion": "skipped",
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 161523405337,
+      "name": "Publication backend and existing write guards",
+      "original_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491435/job/161523405337",
+      "run": 52232491435,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "attempt": 1,
+      "capture": "NOT_COMPLETED_OR_CONDITIONALLY_SKIPPED",
+      "conclusion": "skipped",
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 161523405457,
+      "name": "Publication frontend and existing media flow",
+      "original_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491435/job/161523405457",
+      "run": 52232491435,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "attempt": 1,
+      "capture": "NOT_COMPLETED_OR_CONDITIONALLY_SKIPPED",
+      "conclusion": "skipped",
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 161523526867,
+      "name": "Frontend Snapchat settings tests and build",
+      "original_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491485/job/161523526867",
+      "run": 52232491485,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "attempt": 1,
+      "capture": "NOT_COMPLETED_OR_CONDITIONALLY_SKIPPED",
+      "conclusion": "skipped",
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 161523527413,
+      "name": "Backend settings and zero-write regressions",
+      "original_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491485/job/161523527413",
+      "run": 52232491485,
+      "status": "completed",
+      "steps": []
+    }
+  ],
+  "conditional_workflows": [
+    {
+      "conclusion": "skipped",
+      "id": 52232491527,
+      "name": "TikTok Creator Release Candidate"
+    }
+  ],
+  "counts": {
+    "XML_outcomes": {
+      "passed": 20390
+    },
+    "XML_packets": 13,
+    "actual_checkouts": {
+      "LITERAL_B_EXACT_TREE": 16,
+      "LOG_NOT_CAPTURED_PENDING_OR_SKIPPED": 6,
+      "OTHER_CHECKOUT_TREE_EQUIVALENT_B_NOT_LITERAL_B": 10
+    },
+    "artifacts": 19,
+    "checks": {
+      "skipped": 6,
+      "success": 27
+    },
+    "joblogs": 26,
+    "jobs": {
+      "skipped": 6,
+      "success": 26
+    },
+    "run_ZIPs": 12,
+    "workflows": {
+      "skipped": 1,
+      "success": 12
+    }
+  },
+  "created_utc": "2026-12-28T06:03:11.100755+00:00",
+  "current_primary_B_case_groups": {
+    "authority": 84,
+    "descriptor": 1,
+    "executive": 45,
+    "marketing": 58,
+    "native_hooks": 18,
+    "owner_routes": 31
+  },
+  "engineering_quality_verdict": "Qualified evidence PASS from immutable current inputs/original executions and retained byte/mode/digest/source/checkout boundaries; independent reviews and actual root native deployment separate",
+  "evidence_matrix": [
+    {
+      "evidence": "Fresh independent Git J\u2192A4\u2192B intent-only/full-history,1792038-byte candidate exact, literalB16 and original PRmerge10 complete treeB",
+      "residual": "Not actual main/native/deployed identity",
+      "risk": "wrong code/intent or operational B confused with sourceA4"
+    },
+    {
+      "evidence": "Actual Linux Host20/24 raw4artifact ZIPs and2logs;396 regular/402tar, current A4/RG/proof, independent1899/1760 package record digests and exact both-host fingerprints",
+      "residual": "No full isolated package directory dump; original verifier required records/digests retained",
+      "risk": "Host-dependent or Gitless/isolated package differs"
+    },
+    {
+      "evidence": "Original unmasked inline assertion step success and current source/retained runtime logs onbothHosts",
+      "residual": "No raw response/header/retry-count trace; not actual Emergent/public production probe",
+      "risk": "metadata route falls back to SPA or bad MIME/cache"
+    },
+    {
+      "evidence": "Exhaustive exact-head13 triggered workflows,32jobs,33checks metadata, explicit Creator/job skips and quiet104/29 skip contexts",
+      "residual": "No claim untriggered workflows executed or global unique/product coverage",
+      "risk": "CI skips or absent workflows relabelled full execution"
+    },
+    {
+      "evidence": "All B artifacts/API/log hashes fresh; B AMASI current artifact proves237 expected IDs and75new subsets; source expectations only",
+      "residual": "Synthetic clocks/native fixtures/provider transports, no full actual budgetproducer/activation/hardcap/always-on proof",
+      "risk": "SourceCI reused as B execution proof"
+    },
+    {
+      "evidence": "Separate source/BaseD/B pins preserved, root is sole production actor",
+      "residual": "Fresh original guard/main/ref and separately approved native/publish/verify remain required",
+      "risk": "production drifts before native/publication"
+    }
+  ],
+  "exhaustive_current_triggered_B_workflows": 13,
+  "material_findings": [],
+  "new75_B_PASS_are_subsets": 75,
+  "next_safe_action": "Root may review this exact original BCI/Host packet and independent findings. Recheck canonical production and original guard/main before root-only native rehearsal; no merge or publication permission implied.",
+  "old_22_workflow_count_not_assumed": true,
+  "original_attempt": 1,
+  "package_record_derivation": {
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "all_counts_derived_from_current_B3_intent_tar_and_native_package_proof": true,
+    "hosts": [
+      {
+        "backend_package_digest_matches_independent_record_reconstruction": true,
+        "current_backend_manifest_records": 1759,
+        "current_intent_public_files": 390,
+        "derived_backend_package_records": 1760,
+        "derived_frontend_package_records": 1899,
+        "frontend_package_digest_matches_independent_record_reconstruction": true,
+        "generated_build_regular_files": 393,
+        "generated_tar_regular_files": 396,
+        "generated_tar_total_members": 402,
+        "host_node": "20.20.2",
+        "native_backend_package_count": 1760,
+        "native_frontend_package_count": 1899,
+        "native_proof_covers_counts_digests_and_original_verifier_success_not_a_new_package_execution": true,
+        "no_original_isolated_package_directory_dump_retained": true,
+        "source_frontend_records_ignored_by_original_copy_policy": [],
+        "source_frontend_records_included": 1506
+      },
+      {
+        "backend_package_digest_matches_independent_record_reconstruction": true,
+        "current_backend_manifest_records": 1759,
+        "current_intent_public_files": 390,
+        "derived_backend_package_records": 1760,
+        "derived_frontend_package_records": 1899,
+        "frontend_package_digest_matches_independent_record_reconstruction": true,
+        "generated_build_regular_files": 393,
+        "generated_tar_regular_files": 396,
+        "generated_tar_total_members": 402,
+        "host_node": "24.19.0",
+        "native_backend_package_count": 1760,
+        "native_frontend_package_count": 1899,
+        "native_proof_covers_counts_digests_and_original_verifier_success_not_a_new_package_execution": true,
+        "no_original_isolated_package_directory_dump_retained": true,
+        "source_frontend_records_ignored_by_original_copy_policy": [],
+        "source_frontend_records_included": 1506
+      }
+    ],
+    "no_old_counts_or_payloads_used": true,
+    "no_tests_builds_adapter_import_or_execution": true,
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "task": "AMASI-R2-R3-B-HOST20-24-EVIDENCE-20261228"
+  },
+  "primary_AMASI_B_artifact": {
+    "artifact_id": 18023829315,
+    "name": "amasi-ai-native-contracts",
+    "provider_digest": "sha256:bbd5bf49e9312ac554650d8441d64af94f56b48678ca611780cef198576ecab7",
+    "run": 52232491470,
+    "sha256": "bbd5bf49e9312ac554650d8441d64af94f56b48678ca611780cef198576ecab7",
+    "workflow_run": {
+      "head_branch": "codex/amasi-r2-r3-release-20261228",
+      "head_repository_id": 1250664189,
+      "head_sha": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "id": 52232491470,
+      "repository_id": 1250664189
+    }
+  },
+  "production_changed": false,
+  "qualifications": [
+    "13 current triggered workflows derive from this exact B API cohort, not prior22 or whole repository workflow coverage. Creator conditional skip is not execution.",
+    "13 XML20390 are original packet observations with no F/E/S, not global unique tests. Quiet57P/104SKIP security and481P/29SKIP backend contexts remain separately retained.",
+    "B actual checkout095 differs intentionally from runtime/package sourceA41406. Original PRmerge adc24aa0e670c307d0116c1febad32b949de9c02 is complete treeB but never relabelled literalB.",
+    "Current native237 expected IDs plus75new subsets are proved by B artifact data; prior SourceCI1538 and native237 data used only as expected contract, not B execution proof.",
+    "Host396regular includes395generated and tracked intent. Native actual/package full-directory dump not retained; original verifier counts/digests/required records plus current independent record reconstruction are retained.",
+    "HTTP proof is current original step/script/runtime log, no raw headers/responses or exact retry/request count trace; Linux CI deliberately models Gitless package boundary, not actual Cloud/main/native production.",
+    "Original current Host2logs+4artifacts reused byte-exact from this own early packet, with explicit source/index/hash receipts and no duplicate GET; no historical B/source payload used.",
+    "Legacy helper labels A2/A3/B3 retained only as names with normalized role record; immutable current IDs/candidate scopes authoritative, no old raw/counts reused.",
+    "Collector never builds/runs repository code/tests/loader, dispatches/reruns/cancels CI, changesSource/intent/flags/gates, touches Code/app/leases/providers/business, merges or publishes.",
+    "Full actual trusted budgetproducer remains absent and authority/hardcap/always-on not established. Root alone owns native rehearsal after fresh original guard and later separately approved publication/verify."
+  ],
+  "quiet_skipped_contexts": [
+    {
+      "job": 161523262699,
+      "line": 1017,
+      "name": "Backend security contracts",
+      "raw_file": "payloads\\20261228T055540406376Z\\jobs\\161523262699.log",
+      "sha256": "6636b26b9aa61bb9f76ae1607821a0ac6b7dc14c66aab900349175cea1276110",
+      "text": "2026-12-28T05:34:53.2042113Z 57 passed, 104 skipped in 1.37s"
+    },
+    {
+      "job": 161523262625,
+      "line": 393,
+      "name": "backend",
+      "raw_file": "payloads\\20261228T055540406376Z\\jobs\\161523262625.log",
+      "sha256": "ae489ec18ebcce051c8752a7627c2daf7a74c407144e8cca79d505dd183fb86d",
+      "text": "2026-12-28T05:34:17.0531978Z 481 passed, 29 skipped, 6 warnings in 11.92s"
+    }
+  ],
+  "reported_RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+  "required_four_checks": "SUCCESS",
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_binding": {
+    "A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "CI_checkout_is_separate_raw_log_proof_still_required": true,
+    "J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "RG": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "all_other_source_blobs_materialized": false,
+    "backend_manifest_files": 1759,
+    "critical_files": 6,
+    "git_metadata_and_required_blobs_independently_fetched": true,
+    "intent_bytes": 1792038,
+    "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "no_alternates_or_old_cache": true,
+    "no_code_or_adapter_execution": true,
+    "path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\git-binding\\20261228T054209456655Z",
+    "pin": {
+      "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "PR": 2614,
+      "branch": "codex/amasi-r2-r3-release-20261228",
+      "parent": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "root_assignment": "Exact B WIP immutable pin supplied by root; no publication approval",
+      "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+      "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    "trees": {
+      "A4": {
+        "records": 7693,
+        "records_raw_sha256": "12a8a79918106ac4181748894126cb4a21ebd1a138b0f278d889775939c4ee90",
+        "sha": "4fc673c381788443eeaae815b34bfd9d32e73075"
+      },
+      "B": {
+        "records": 7693,
+        "records_raw_sha256": "364e50479b80895c1f749830b79dd67d24d4cfd332f577f6f7d5b21d7155a583",
+        "sha": "057b381ec56f89b7b81a45fe404f37870b64816d"
+      },
+      "J": {
+        "records": 7693,
+        "records_raw_sha256": "7d11a77e12c3f91b5729dd8f483f515eb15514d751dbd0af50bb38a05f51adce",
+        "sha": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e"
+      }
+    }
+  },
+  "specification_verdict": "Qualified PASS for current B original triggered CI/source identity/Host package+HTTP contracts only; full product/native/global cap and deployed acceptance outside scope",
+  "task": "AMASI-R2-R3-B-ORIGINAL-CI-20261228",
+  "verdict": "QUALIFIED_ORIGINAL_BCI_AND_HOST20_24_PASS_NOT_NATIVE_OR_PUBLICATION",
+  "workflow_links": [
+    {
+      "conclusion": "success",
+      "id": 52232491479,
+      "name": "Mezan Release Readiness",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491479"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491460,
+      "name": "Security Gate",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491460"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 52232491527,
+      "name": "TikTok Creator Release Candidate",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491527"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491435,
+      "name": "Snapchat Direct Active Publication",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491435"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491485,
+      "name": "Snapchat Settings Management V2",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491485"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491630,
+      "name": "Qoyod Payment Freshness",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491630"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491481,
+      "name": "Snapchat MCP native management",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491481"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491520,
+      "name": "Mezan MCP Gateway security tests",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491520"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491470,
+      "name": "AMASI AI management contracts",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491470"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491454,
+      "name": "G47 Focused Integration",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491454"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491525,
+      "name": "Operational Stock Eligibility",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491525"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491487,
+      "name": "CodeQL",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491487"
+    },
+    {
+      "conclusion": "success",
+      "id": 52232491540,
+      "name": "Operational Balance Web",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52232491540"
+    }
+  ]
+}

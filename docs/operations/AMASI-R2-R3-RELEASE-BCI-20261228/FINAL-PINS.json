@@ -1,0 +1,14 @@
+{
+  "B_frozen_unchanged": true,
+  "B_task_branch": "codex/amasi-r2-r3-release-20261228",
+  "B_task_ref": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "Git_operation_scope": "Own private bare Git remote-tracking metadata only; no checkout, source/main/Code/app/guard/lease/merge/pub mutation",
+  "Source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "canonical_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "must_refresh_before_native_or_publication": true,
+  "observed_utc": "2026-12-28T06:04:49.878425+00:00",
+  "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "production_matches_source_J": true,
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+}
