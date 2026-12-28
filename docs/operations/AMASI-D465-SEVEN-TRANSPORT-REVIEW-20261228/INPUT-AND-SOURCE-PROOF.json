@@ -1,0 +1,110 @@
+{
+  "status": "BYTE_AND_SOURCE_BINDINGS_PASS",
+  "raw_file_hashes": [
+    {
+      "case": "DAY_OMITTED",
+      "surface": "request",
+      "bytes": 474,
+      "sha256": "1bfc4e2827a2ed126a8438ad998d6e366b57eeb846d2fbd4f6f7d9bc11a213fb"
+    },
+    {
+      "case": "DAY_OMITTED",
+      "surface": "response",
+      "bytes": 467096,
+      "sha256": "c0cfd7bdafc5711ac0dd508f979a3af5943e1bfe486ff6747ccc8f64a6679d28"
+    },
+    {
+      "case": "DAY_EXPLICIT_FULL",
+      "surface": "request",
+      "bytes": 500,
+      "sha256": "8749da98a67975066af30567dec9cd9d80c73b34ca52429f8644362fe607f10b"
+    },
+    {
+      "case": "DAY_EXPLICIT_FULL",
+      "surface": "response",
+      "bytes": 467122,
+      "sha256": "f29dea18c1a1c6c01d0aadfe9cd103ce3cc34f53eeaf77a5b9cc844dd5e88774"
+    },
+    {
+      "case": "DAY_FINANCIAL_TEAM",
+      "surface": "request",
+      "bytes": 515,
+      "sha256": "2489fd6b642a52df971eee03955d4708899e15a82eb6bcdd1764a43d36b09ecb"
+    },
+    {
+      "case": "DAY_FINANCIAL_TEAM",
+      "surface": "response",
+      "bytes": 63413,
+      "sha256": "2d07fbd4dbeb391ffe7fb19dc42ff3a53e965d8f784a03dc2368bea76757d493"
+    },
+    {
+      "case": "WEEK_FULL_CONTROL",
+      "surface": "request",
+      "bytes": 500,
+      "sha256": "96701fdf359d011d7d7a0125fe23b4e7fb2bc5d4774f51399c15125099598415"
+    },
+    {
+      "case": "WEEK_FULL_CONTROL",
+      "surface": "response",
+      "bytes": 919,
+      "sha256": "e13236ce9050084e2d45a60148a1bbab0363e7ecac429635886cf7f9f7320d34"
+    },
+    {
+      "case": "WEEK_FINANCIAL_TEAM",
+      "surface": "request",
+      "bytes": 516,
+      "sha256": "f9ea188afd617a386ce83a32e0fad7b7856328c1d29cfc5be718f58e52d0e2f1"
+    },
+    {
+      "case": "WEEK_FINANCIAL_TEAM",
+      "surface": "response",
+      "bytes": 63414,
+      "sha256": "d65b336252122625a3fa65d17c262f8aa8290e6e03ac9cb250cfd735c4d6df5b"
+    },
+    {
+      "case": "INVALID_VIEW_ENUM",
+      "surface": "request",
+      "bytes": 507,
+      "sha256": "e90c46129fbfe90d434e4ff263b7c5c74bb718e8a9678e76a9b68a5ce0bdbfe1"
+    },
+    {
+      "case": "INVALID_VIEW_ENUM",
+      "surface": "response",
+      "bytes": 3051,
+      "sha256": "ee8451960e4f9a5ece6fb99276059b63c7ced193c10545fe260b7ee5cef40077"
+    },
+    {
+      "case": "VIEW_OTHER_TOOL_REJECTED",
+      "surface": "request",
+      "bytes": 488,
+      "sha256": "b48394a7c6a9523f57f58803727b88b3a626f8fea06399d8bfee8cc99a7498a1"
+    },
+    {
+      "case": "VIEW_OTHER_TOOL_REJECTED",
+      "surface": "response",
+      "bytes": 66846,
+      "sha256": "bba8b6d1b37a27527d82cb1bb7459b30027ade391142e4ed7f8deefacaeb871e"
+    }
+  ],
+  "custody_sha256": "9519858ded9d70c613de0738081b61bf7ebe7160f81dbd3cbd1d206d646a5067",
+  "addendum_sha256": "6fde22cd168e795f2ca0c936e45f094c460866375c65677e0cada19ca50f175a",
+  "source_files": [
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+      "exact_D465": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "sha256": "754485b10521180358993a325920f43d7c2136df8dea40c05207fe6670811c4c",
+      "exact_D465": true
+    }
+  ],
+  "connector_error_details_intentionally_excluded": true,
+  "local_reader_parse_error_before_execution_retained_as_reader_error_not_native_outcome": true
+}

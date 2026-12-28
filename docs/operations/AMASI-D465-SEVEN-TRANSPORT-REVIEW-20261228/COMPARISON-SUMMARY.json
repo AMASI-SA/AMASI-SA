@@ -1,0 +1,58 @@
+[
+  {
+    "comparison": "default_vs_explicit_full",
+    "raw_equal": false,
+    "raw_difference_count": 252,
+    "allowed_clock_differences": 30,
+    "strict_difference_count": 222,
+    "strict_path_counts": {
+      "budget.as_of": 1,
+      "budget.budgets.items.#.observed_at": 38,
+      "budget.budgets.items.#.entity_id": 23,
+      "budget.budgets.items.#.schedule_state": 8,
+      "budget.budgets.items.#.starts_at": 23,
+      "budget.budgets.items.#.status": 8,
+      "budget.budgets.items.#.amount_native": 2,
+      "budget.budgets.items.#.amount_sar": 2,
+      "budget.platforms.#.accounts.#.as_of": 1,
+      "integrations.items.#.last_sync_at": 5,
+      "read_budget.bytes": 1,
+      "read_budget.rows": 1,
+      "selected_period_decision.budget.as_of": 1,
+      "selected_period_decision.budget.budgets.items.#.observed_at": 38,
+      "selected_period_decision.budget.budgets.items.#.entity_id": 23,
+      "selected_period_decision.budget.budgets.items.#.schedule_state": 8,
+      "selected_period_decision.budget.budgets.items.#.starts_at": 23,
+      "selected_period_decision.budget.budgets.items.#.status": 8,
+      "selected_period_decision.budget.budgets.items.#.amount_native": 2,
+      "selected_period_decision.budget.budgets.items.#.amount_sar": 2,
+      "selected_period_decision.budget.platforms.#.accounts.#.as_of": 1,
+      "sources.#.last_source_update": 2,
+      "sources.#.records_read": 1
+    },
+    "private_diff_sha256": "c4fb1fe6677964326711fb643c4dce9047dde624ab4a3e2c266d952493d291e6"
+  },
+  {
+    "comparison": "full_day_vs_narrow_day_core",
+    "raw_equal": false,
+    "raw_difference_count": 8,
+    "allowed_clock_differences": 4,
+    "strict_difference_count": 4,
+    "strict_path_counts": {
+      "financials.month_to_date.known_confirmed_sales_subtotal_sar": 1,
+      "financials.month_to_date.last_order_source_update": 1,
+      "financials.today.known_confirmed_sales_subtotal_sar": 1,
+      "financials.today.last_order_source_update": 1
+    },
+    "private_diff_sha256": "9b1554ece665d8320eef676cf48379cfef50afb8578034bcd0afeaee77a663f9"
+  },
+  {
+    "comparison": "narrow_day_vs_narrow_week_core",
+    "raw_equal": false,
+    "raw_difference_count": 4,
+    "allowed_clock_differences": 4,
+    "strict_difference_count": 0,
+    "strict_path_counts": {},
+    "private_diff_sha256": "29d9ec20da1d62f9ed4e551f027e03c5a6a7cf40c1dd0425ef688a320906223a"
+  }
+]

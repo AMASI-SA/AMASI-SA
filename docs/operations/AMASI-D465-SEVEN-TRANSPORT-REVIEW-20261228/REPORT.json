@@ -1,0 +1,207 @@
+{
+  "verdict": "QUALIFIED_TRANSPORT_EVIDENCE_WITH_NEGATIVE_FAIL_UNLOCALIZED_AND_PARITY_INCONCLUSIVE",
+  "all_seven_green": false,
+  "reviewer_MCP_provider_UI_Code_DB_calls": 0,
+  "root_checkpoint": "371040bf84d573ed78ccb16c881291afc814acd7",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "captured_cases": 7,
+  "caller_attempts_each": 1,
+  "caller_retries_observed": 0,
+  "optional_case_executed": false,
+  "serial_wrapper_intervals_pass": true,
+  "frozen_arguments_all_exact": true,
+  "frozen_core_canonical_sha256": "ad995b2f3c46d6abf6cf5a9ba10659267ebcc87f5f85f192cc478c5c3b47e220",
+  "descriptor_exposure_gate": "NOT_FULFILLED_IN_CAPTURED_CODEX_DECLARATION",
+  "positive_response_identities_matched": 5,
+  "positive_text_JSON_structured_equal": 5,
+  "cases": [
+    {
+      "case": "DAY_OMITTED",
+      "classification": "SUCCESS_LEGACY_FULL_SHAPE_PARITY_INCONCLUSIVE",
+      "text_JSON_equals_structured": true,
+      "identity_match": true,
+      "view_absence_is_original_full_shape": true
+    },
+    {
+      "case": "DAY_EXPLICIT_FULL",
+      "classification": "SUCCESS_LEGACY_FULL_SHAPE_PARITY_INCONCLUSIVE",
+      "text_JSON_equals_structured": true,
+      "identity_match": true,
+      "view_absence_is_original_full_shape": true
+    },
+    {
+      "case": "DAY_FINANCIAL_TEAM",
+      "classification": "PASS_NARROW_CONTRACT_WITH_DATA_COVERAGE_QUALIFICATIONS",
+      "text_JSON_equals_structured": true,
+      "identity_match": true,
+      "fixed_financial_windows_match_own_clock": true,
+      "selected_period_and_detail_schemas_pass": true,
+      "null_not_requested_contract_pass": true
+    },
+    {
+      "case": "WEEK_FULL_CONTROL",
+      "classification": "EXPECTED_ORIGINAL_CAPACITY_REFUSAL_NOT_FULL_WEEK_SUCCESS",
+      "text_JSON_equals_structured": false,
+      "visible_error_payload_matches": true,
+      "structured_surface_adds_error_code": true,
+      "identity_bearing_response": false
+    },
+    {
+      "case": "WEEK_FINANCIAL_TEAM",
+      "classification": "PASS_NARROW_CONTRACT_WITH_DATA_COVERAGE_QUALIFICATIONS",
+      "text_JSON_equals_structured": true,
+      "identity_match": true,
+      "fixed_financial_windows_match_own_clock": true,
+      "selected_period_and_detail_schemas_pass": true,
+      "null_not_requested_contract_pass": true
+    },
+    {
+      "case": "INVALID_VIEW_ENUM",
+      "classification": "EXPECTED_VISIBLE_CONNECTOR_ENUM_REJECTION_QUALIFIED",
+      "text_JSON_equals_structured": false,
+      "server_wire_delivery_proven": false,
+      "private_error_context_excluded": true
+    },
+    {
+      "case": "VIEW_OTHER_TOOL_REJECTED",
+      "classification": "FAIL_EXPECTED_REJECTION_NOT_OBSERVED_UNLOCALIZED",
+      "isError": false,
+      "identity_match": true,
+      "view_absent_in_business_response": true,
+      "text_JSON_equals_structured": true,
+      "upstream_view_delivery_proven": false
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "default_vs_explicit_full",
+      "raw_equal": false,
+      "raw_difference_count": 252,
+      "allowed_clock_differences": 30,
+      "strict_difference_count": 222,
+      "strict_path_counts": {
+        "budget.as_of": 1,
+        "budget.budgets.items.#.observed_at": 38,
+        "budget.budgets.items.#.entity_id": 23,
+        "budget.budgets.items.#.schedule_state": 8,
+        "budget.budgets.items.#.starts_at": 23,
+        "budget.budgets.items.#.status": 8,
+        "budget.budgets.items.#.amount_native": 2,
+        "budget.budgets.items.#.amount_sar": 2,
+        "budget.platforms.#.accounts.#.as_of": 1,
+        "integrations.items.#.last_sync_at": 5,
+        "read_budget.bytes": 1,
+        "read_budget.rows": 1,
+        "selected_period_decision.budget.as_of": 1,
+        "selected_period_decision.budget.budgets.items.#.observed_at": 38,
+        "selected_period_decision.budget.budgets.items.#.entity_id": 23,
+        "selected_period_decision.budget.budgets.items.#.schedule_state": 8,
+        "selected_period_decision.budget.budgets.items.#.starts_at": 23,
+        "selected_period_decision.budget.budgets.items.#.status": 8,
+        "selected_period_decision.budget.budgets.items.#.amount_native": 2,
+        "selected_period_decision.budget.budgets.items.#.amount_sar": 2,
+        "selected_period_decision.budget.platforms.#.accounts.#.as_of": 1,
+        "sources.#.last_source_update": 2,
+        "sources.#.records_read": 1
+      },
+      "private_diff_sha256": "c4fb1fe6677964326711fb643c4dce9047dde624ab4a3e2c266d952493d291e6"
+    },
+    {
+      "comparison": "full_day_vs_narrow_day_core",
+      "raw_equal": false,
+      "raw_difference_count": 8,
+      "allowed_clock_differences": 4,
+      "strict_difference_count": 4,
+      "strict_path_counts": {
+        "financials.month_to_date.known_confirmed_sales_subtotal_sar": 1,
+        "financials.month_to_date.last_order_source_update": 1,
+        "financials.today.known_confirmed_sales_subtotal_sar": 1,
+        "financials.today.last_order_source_update": 1
+      },
+      "private_diff_sha256": "9b1554ece665d8320eef676cf48379cfef50afb8578034bcd0afeaee77a663f9"
+    },
+    {
+      "comparison": "narrow_day_vs_narrow_week_core",
+      "raw_equal": false,
+      "raw_difference_count": 4,
+      "allowed_clock_differences": 4,
+      "strict_difference_count": 0,
+      "strict_path_counts": {},
+      "private_diff_sha256": "29d9ec20da1d62f9ed4e551f027e03c5a6a7cf40c1dd0425ef688a320906223a"
+    }
+  ],
+  "comparison_qualification": [
+    "Default and explicit full both completed with the same original key shape and no view key. Full-value equality was not proved: 252 raw differences, with only 30 source-documented allowed per-call clocks qualified and 222 retained strict differences.",
+    "The retained strict paths include budget list order/positions and observed stamps, integration last-sync values, read_budget byte/row counters, and saved-source records/read-update metadata. The Meta daily-performance/hourly evidence changed. Do not normalize these away or infer a regression from separate mutable snapshots.",
+    "Position-level amount/status/start differences do not establish monetary mutation of the same entity: the unique composite identity sets are equal and matching-identity amounts/currency/schedule values are equal. Raw order still differs, and 38 matching-identity observation stamps changed. This diagnostic is not a sorted/normalized parity PASS.",
+    "Full-day versus narrow-day core has four retained strict differences in current-day/MTD known-sales subtotals and last order-source update stamps. Exact core parity is inconclusive across those snapshots. Narrow-day versus narrow-week core differs only by the four permitted clocks.",
+    "Four executive source/snapshot revision and native cache timestamps match exactly, and the two full inventory generations match. These do not freeze independently changing advertising/order collections. Native financial G/job/charge-export bindings are not exposed/proved by these results."
+  ],
+  "budget_identity_diagnostic": {
+    "composite_identity_fields": [
+      "platform",
+      "account_id",
+      "level",
+      "entity_id"
+    ],
+    "unique_identity_sets_equal": true,
+    "raw_sequence_equal": false,
+    "same_identity_native_amount_currency_schedule_values_equal": true,
+    "same_identity_observed_at_changes": 38,
+    "not_used_to_normalize_or_pass_raw_parity": true
+  },
+  "balance_metadata_sha256": "c1e78c7a2da66649d4a6e087d473df1fa41594cc2616a1029f4dd95998ad9a05",
+  "balance_R_snapshot_stamps_all_four_equal": true,
+  "full_inventory_epoch_equal_between_default_and_explicit": true,
+  "positive_full_release_objects_equal_including_boot": false,
+  "data_qualification": {
+    "executive_responses": 4,
+    "all_operational_balance_complete_false": true,
+    "balance_source_gap": "native_balance_coverage_incomplete",
+    "all_sar_balances_null": true,
+    "all_three_financial_window_net_profit_forecast_experiment_budget_null": true,
+    "source_R_equals_snapshot_R_does_not_remove_coverage_gap": true,
+    "authoritative_profit_valuation_or_spend_permission_proven": false
+  },
+  "window_and_link_qualification": {
+    "selected_custom_envelope_matches_each_case": true,
+    "all_fixed_financial_windows_match_own_aware_Riyadh_clock": true,
+    "historical_week_is_not_fixed_window_week_profit": true,
+    "allowed_per_call_clock_values_within_own_wrapper_intervals": 126,
+    "detail_arguments_schema_checks": 34,
+    "detail_view_absent": true,
+    "business_detail_has_no_pagination": true,
+    "budget_detail_arguments_empty": true,
+    "no_auto_detail_calls": true
+  },
+  "negative_control_qualification": [
+    "The invalid-enum control produced a visible connector rejection, not positive evidence that the backend received or rejected the request. Its private diagnostic context is excluded entirely; only file hash/status enter this report.",
+    "VIEW_OTHER_TOOL_REJECTED returned a successful business read. The required rejection was not observed: FAIL_UNLOCALIZED. The caller capture includes view, but upstream argument delivery is not captured. Do not relabel this as a passing rejection or assert that the server accepted an unsupported argument.",
+    "Exact D465 gateway _validate_tool_arguments at 204-219 rejects unknown fields; line376 invokes it before business dispatch at390+. Original public schemas have additionalProperties=false and view only on executive. This supports a delivery-layer question, not a server patch or schema expansion. No ASGI/DB/network test was necessary or run here."
+  ],
+  "read_budget": {
+    "all_five_positive_responses_within_original_reported_20k_rows_16MiB_ceilings": true,
+    "read_counters_not_normalized": true,
+    "transport_elapsed_not_PERF_or_server_only_timing": true,
+    "original_15s_runtime_budget_not_changed": true
+  },
+  "privacy": {
+    "raw_payloads_values_business_IDs_and_full_differences_D_only": true,
+    "connector_private_error_context_not_copied_to_report_or_Git": true,
+    "public_output_flags_counts_hash_classification_only": true,
+    "source_flags_permissions_cache_or_business_data_changed_by_reviewer": false
+  },
+  "remaining_acceptance": [
+    "Fresh descriptor exposure remains unfulfilled.",
+    "Default/full full-value parity remains inconclusive under observed data/counter drift.",
+    "Expected other-tool unknown-property rejection remains FAIL_UNLOCALIZED.",
+    "No G/job/export proof, complete balances/P&L, live provider health, expansion authority or full weekly repair acceptance."
+  ],
+  "source_anchors": {
+    "unknown_property_guard": "backend/mezan_mcp/gateway.py:204-219,376-390",
+    "narrow_null_and_links": "backend/mezan_mcp/ads_decision_read.py:150-187,246-249",
+    "fixed_windows": "backend/mezan_mcp/ai_executive.py:63-73,114-149",
+    "balance_coverage_fence": "backend/mezan_mcp/ai_executive.py:153-199"
+  }
+}

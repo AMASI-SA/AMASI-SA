@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 11144,
+      "sha256": "ab33e7de356e9768ddbe4da57513f84a0b497a175a15d11c009e5bba8adc3824"
+    },
+    {
+      "path": "INPUT-AND-SOURCE-PROOF.json",
+      "bytes": 3594,
+      "sha256": "25450c3c88a1de83bad0763390d9a853fd3e51d54423a5191c38fe3de664c2ec"
+    },
+    {
+      "path": "COMPARISON-SUMMARY.json",
+      "bytes": 2453,
+      "sha256": "11301ed5e19b89e410d71d4c9679d700e66ae3e454056d20ed879926c6f5af35"
+    }
+  ],
+  "raw_private_and_difference_files_excluded": true
+}
