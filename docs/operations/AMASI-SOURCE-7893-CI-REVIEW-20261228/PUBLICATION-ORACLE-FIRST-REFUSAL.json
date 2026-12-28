@@ -1,0 +1,17 @@
+{
+  "classification": "reviewer publication precheck filename mistake; no original CI or product failure",
+  "first_exit": 1,
+  "exception": "KeyError: There is no item named MANIFEST.json in the archive",
+  "reason": "Publisher precheck assumed internal member MANIFEST.json; sealed review archive and seal_review.py name it INTERNAL-MANIFEST.json.",
+  "correction": "Read the existing exact INTERNAL-MANIFEST.json member; archive/report/manifest bytes unchanged.",
+  "failed_before_git_index_commit_or_push": true,
+  "no_test_CI_or_original_acquisition_repeated": true,
+  "readback_first_precheck": {
+    "exit": 1,
+    "exception": "binascii.Error: Only base64 data is allowed",
+    "reason": "GitHub standard base64 content contains line breaks; the original response bytes were retained.",
+    "correction": "Remove ASCII whitespace from base64 transport text before strict decoding and full byte/hash/Git-blob equality. No new GET or original file changes.",
+    "failed_before_closure_git_index_commit_or_push": true
+  },
+  "evidence": "first tools.exec_command exit1 is retained in this chat; this metadata describes that tool result, not an original CI log"
+}

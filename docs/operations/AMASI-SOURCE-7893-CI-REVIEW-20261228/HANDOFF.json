@@ -1,0 +1,38 @@
+{
+  "B_native_Cloud_publication_activation_acceptance": false,
+  "CodeQL": "samecheck161576172463 NEUTRAL to SUCCESS, attempt1; original partial-JS log refusal retained, complete original runZIP member used without new GET",
+  "PR": 2615,
+  "XML": "15files/20914parent nodes0FES, header21397 including483subtest surplus; not unique-experiment sum",
+  "annotations": "35warning; CodeQLaggregate0",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "candidate_content_review": "metadata_capture_ff separately; not repeated",
+  "checks": "34SUCCESS+6conditionalSKIP",
+  "jobs": "33SUCCESS+6conditionalSKIP",
+  "local661_or_components_transferred_as_current_CI_pass": false,
+  "manifest_sha256": "eb3ba3334cb7e2e344c4feebfc14ecf4432a662f92d1577dc17c57fa097de9f9",
+  "material_findings": [],
+  "next": "Root may consider source-CI input accepted with qualifications and separately reviewed candidate. No B construction/CI/native/authorization/deploy action performed here.",
+  "original_workflows": "17 SUCCESS, attempt1",
+  "preserved_quiet_contexts": [
+    "Security57P104SKIP",
+    "SnapchatMCP481P29SKIP",
+    "SnapchatIntegrations161P3SKIP",
+    "Security88P1deselected"
+  ],
+  "readback_sha256": "d976c21896fbf9c6f3ff1003b52dff89d793b5b868adbe8b659731a75fb02dce",
+  "report_sha256": "b5f834792de2809d4364c7fd76657d0babe7e762eeb6997b260356471a19978c",
+  "required4": "SUCCESS",
+  "review_archive": {
+    "bytes": 71816,
+    "members": 19,
+    "rows": 18,
+    "sha256": "db3aa0781f0f3e371698bb418d2d1eed03b26cfe8468cebd60f3a77a3340f076"
+  },
+  "review_packet_commit": "d606d207f67b513fd56f2b10c07b7ec4fa28f73b",
+  "reviewer_role": "Prior integration/R4 author; independently derived current official CI evidence/custody/coverage, not a new independent semantic code review",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_checkout_evidence": "17literal7893+16mergef2da_equal_tree; six skipped jobs have no executed checkout proof",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "utc": "2026-12-28T08:19:21.992734+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_SOURCE_CI_INPUTS_ONLY"
+}
