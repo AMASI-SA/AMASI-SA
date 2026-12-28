@@ -1,0 +1,69 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "producer_run": 52279114496,
+  "attempt": 1,
+  "producer_job": 161674674960,
+  "actual_literal_checkout": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "checkout_command_and_value_lines": [
+    3390,
+    3391
+  ],
+  "original_joblog_bytes": 904551,
+  "original_joblog_sha256": "0a0158067003349c9aac10d27c6b34083ba813501ff5d70ed2fd6bd282de341f",
+  "native_runner_OS_excerpt": [
+    "Ubuntu",
+    "26.04.1",
+    "LTS",
+    "##[endgroup]"
+  ],
+  "native_setup_python_versions": [],
+  "workflow_path": ".github/workflows/mezan-production-release.yml",
+  "workflow_sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+  "workflow_job_key": "frontend-build",
+  "freeze_body_sha256": "a9757e2e4ac58d3e5ad27b72efa1d0cb7a82137e817d3dc5b423b08d0f71fa7a",
+  "canonical_loader_definition_lines": [
+    1250,
+    1299
+  ],
+  "canonical_loader_definition_sha256": "ff249a8cedaaedb58d0489f3987de60e0c30a0e5cac5866d6b1432004dbf09b3",
+  "canonical_call_raw_log_line": 8771,
+  "canonical_call_unmasked_no_swallowed_error": true,
+  "same_candidate_file_path_freeze_validate_adjacent_upload": true,
+  "no_post_validate_candidate_writes_in_inline_Python": true,
+  "original_Freeze_stdout_redirected_not_separately_retained": true,
+  "candidate_JSON_hash_not_directly_printed_by_step": true,
+  "steps": [
+    {
+      "number": 11,
+      "name": "Freeze a candidate reviewed intent from the source commit",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-28T10:50:11Z",
+      "completed_at": "2026-12-28T10:50:15Z"
+    },
+    {
+      "number": 12,
+      "name": "Retain the candidate reviewed intent",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-28T10:50:15Z",
+      "completed_at": "2026-12-28T10:50:17Z"
+    }
+  ],
+  "fresh_source_and_production_refs_exact": {
+    "refs/heads/codex/amasi-management-attribution-source-20261228": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "refs/heads/hotfix/prod-snap-meta-final": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "original_full_loader_not_locally_run_on_Windows": true,
+  "native_original_Linux_full_loader_success_supported": true,
+  "no_permission_shim_CI_env_emulation_or_global_patch": true,
+  "no_B_Host_Cloud_or_overall_SourceCI_acceptance": true,
+  "current_log_capture": {
+    "original_stderr_bytes": 0,
+    "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_full_joblog_directly_retained": true,
+    "no_prior_source_refusal_adopted": true
+  }
+}

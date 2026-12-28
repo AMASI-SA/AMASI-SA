@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "scope": "INDEPENDENT_ORIGINAL_A6_CANDIDATE_INPUT_ONLY",
+  "verdict": "QUALIFIED_INPUT_PASS",
+  "findings": [],
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "sole_parent_and_source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_branch": "codex/amasi-management-attribution-source-20261228",
+  "deployment_branch_field": "hotfix/prod-snap-meta-final",
+  "source_PR": 2617,
+  "candidate": {
+    "artifact_id": 18041459764,
+    "producer_run": 52279114496,
+    "attempt": 1,
+    "producer_job": 161674674960,
+    "JSON_bytes": 1792040,
+    "JSON_sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+    "ZIP_bytes": 511350,
+    "ZIP_sha256": "f3da9e7d58a25179d5d0cf23e9fb858ffe96bbf42fad2223ff1707779b038c00",
+    "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47"
+  },
+  "results": {
+    "raw_artifact_API_JSON_ZIP_single_member_CRC_digest": "PASS",
+    "source_records": {
+      "backend": 1759,
+      "release_control": 372,
+      "frontend": 1506,
+      "total": 3637,
+      "all_paths_modes_Git_OIDs_bytes_SHA256_rederived": true
+    },
+    "source_base_manifests_and_tombstones": "Exact canonical manifests reconstructed from current A6 and D465 Git bytes",
+    "critical_file_hashes_rehashed": 6,
+    "RG_and_runtime_identity": "Canonical pure-data validators and deterministic identity derivation agree",
+    "client_environment": "Only public REACT_APP_BACKEND_URL=https://mezansalla.com; exact binding to frontend build",
+    "frontend_source_summary": "Exact to immutable Git plus matching build/runtime source summary and repro evidence",
+    "intent_lineage": "D465 intent byte equal in A6; full history D465..A6 empty; previous intent source is ancestor with intent-only transition to D465",
+    "protocol_helpers": "Eight raw exports mode/blob/hash identical in A6/D465 and previously reviewed exports",
+    "original_native_producer": "Literal A6 checkout at raw log lines 3390/3391. Unmasked canonical load_candidate_release_intent call at line 8771, successful Freeze step11 then same-path upload step12; original workflow/adapter bytes reviewed.",
+    "original_job_API_reuse": "Terminal original API from snapshot105159 reused byte-exact in snapshot110340; original CALLS and reused record bound independently",
+    "upstream_closure": "27 members/26 hashes, CRC and original-file equality verified. Entire author frozen archive retained in own raw packet."
+  },
+  "execution": {
+    "preparation": {
+      "script": "PREPARE-REVIEW.py",
+      "exit": 0,
+      "tool_chunk": "a903d9"
+    },
+    "pure_data_and_Git_checks": {
+      "script": "REVIEW-SEMANTICS-01.py",
+      "exit": 0,
+      "tool_chunk": "22eb90"
+    },
+    "native_original_provenance": {
+      "script": "VERIFY-PROVENANCE-01.py",
+      "exit": 0,
+      "tool_chunk": "96fdcf"
+    },
+    "supplementary_data": {
+      "script": "VERIFY-SUPPLEMENTARY-DATA.py",
+      "exit": 0,
+      "tool_chunk": "055b0a"
+    },
+    "job_API_reuse": {
+      "script": "VERIFY-REUSED-JOB-API.py",
+      "exit": 0,
+      "tool_chunk": "2c2b87"
+    },
+    "commands": "Only reviewer metadata scripts, selected original pure-data validators, own immutable Git reads and exact source/prod ls-remote. Zero source objects needed hydration. No Actions GET, suite, native or full loader replay."
+  },
+  "limits": [
+    "INPUT_ONLY. Overall A6 SourceCI gates, B creation/Host/BCI/native/publish approval are not reviewed or accepted here.",
+    "Whole load_candidate_release_intent was not locally executed on Windows NTFS. No POSIX emulation, permission shim or original helper/global patch. Pure-data validator use is explicitly separate from the native Linux evidence.",
+    "Whole original Linux job log and API steps support canonical successful execution. Separate original Freeze.stdout was not retained; candidate JSON SHA was not directly printed by that step. Same candidate file path, adjacent upload and original artifact/API digest bind the retained bytes.",
+    "Ubuntu26.04.1 LTS is visible in the original producer log. A CPython setup version is not inferred when absent. Frontend proof reports pinned Node22.23.2/Vite8.2.6/Yarn1.22.22; no CloudBuild observed claim.",
+    "No prior7893/e9d8 candidate, failure, local test result or approval is relabeled as A6. Source249 local16/38 and semantic review remain separate input layers.",
+    "At sealing, author docs transport was pending after preserved401 on first binary part; this is not a producer/test failure. Own packet independently includes the exact frozen raw archive.",
+    "No Code, CUA, lease, flag, DB/provider/business/model/advertising actions or production source/config writes."
+  ],
+  "related_mechanical_review": {
+    "commit": "20decc97096293e9e5f75fd474062fccffd6f62d",
+    "scope": "Transfer/custody only; no semantic self-approval"
+  },
+  "evidence": [
+    "CANDIDATE-SEMANTIC-REVIEW.json",
+    "GIT-RECORD-BYTE-PROOF.json",
+    "ORIGINAL-LINUX-LOADER-PROVENANCE.json",
+    "JOBS-API-REUSE-PROVENANCE.json",
+    "SUPPLEMENTARY-DATA-BINDINGS.json",
+    "ORIGINAL-HELPER-PINS.json",
+    "UPSTREAM-CLOSURE-PROOF.json"
+  ]
+}

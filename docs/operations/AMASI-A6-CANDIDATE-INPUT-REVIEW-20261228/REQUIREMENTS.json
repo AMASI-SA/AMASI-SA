@@ -1,0 +1,66 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "role": "INPUT_ONLY",
+  "rows": [
+    {
+      "id": "C01",
+      "requirement": "Original API/artifact/run/job and exact sole JSON",
+      "result": "PASS",
+      "evidence": "CANDIDATE-SEMANTIC-REVIEW.json"
+    },
+    {
+      "id": "C02",
+      "requirement": "Current source/tree/sole parent/base/intent lineage",
+      "result": "PASS",
+      "evidence": "GIT-RECORD-BYTE-PROOF.json"
+    },
+    {
+      "id": "C03",
+      "requirement": "All3637 native source records mode/path/OID/bytes/SHA",
+      "result": "PASS",
+      "evidence": "GIT-RECORD-BYTE-PROOF.json"
+    },
+    {
+      "id": "C04",
+      "requirement": "Base/source manifests and six critical hashes",
+      "result": "PASS",
+      "evidence": "GIT-RECORD-BYTE-PROOF.json"
+    },
+    {
+      "id": "C05",
+      "requirement": "Canonical identity/RG/client env/frontend/repro",
+      "result": "PASS_PURE_DATA_ONLY",
+      "evidence": "CANDIDATE-SEMANTIC-REVIEW.json; SUPPLEMENTARY-DATA-BINDINGS.json"
+    },
+    {
+      "id": "C06",
+      "requirement": "Original Linux literal checkout/canonical Freeze11→upload12",
+      "result": "PASS_QUALIFIED",
+      "evidence": "ORIGINAL-LINUX-LOADER-PROVENANCE.json"
+    },
+    {
+      "id": "C07",
+      "requirement": "First original terminal JOBS API and later byteequal reuse",
+      "result": "PASS",
+      "evidence": "JOBS-API-REUSE-PROVENANCE.json"
+    },
+    {
+      "id": "C08",
+      "requirement": "Frozen upstream27members/26hashes/CRC/originalbytes",
+      "result": "PASS_LOCAL_FROZEN_RAW",
+      "evidence": "UPSTREAM-CLOSURE-PROOF.json"
+    },
+    {
+      "id": "C09",
+      "requirement": "Separate original Freeze.stdout and direct printed JSON hash",
+      "result": "UNAVAILABLE_RETAINED_LIMIT",
+      "evidence": "ORIGINAL-LINUX-LOADER-PROVENANCE.json"
+    },
+    {
+      "id": "C10",
+      "requirement": "Overall CI/B/Host/native/Cloud/publish",
+      "result": "NOT_ACCEPTED",
+      "evidence": "REPORT.json limits"
+    }
+  ]
+}

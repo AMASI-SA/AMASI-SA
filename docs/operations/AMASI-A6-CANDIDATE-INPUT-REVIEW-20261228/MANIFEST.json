@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "files": [
+    {
+      "path": "A6-CANDIDATE-RAW-01.part01.bin",
+      "bytes": 700000,
+      "sha256": "67d38000c37f94bd24bdee87768da3667eebc872276a5aa9ccfa0a6e4fc3a5b5"
+    },
+    {
+      "path": "A6-CANDIDATE-RAW-01.part02.bin",
+      "bytes": 700000,
+      "sha256": "96027074a7f9d96647d344d8f44ec133b586c893d93c138728b06b56dbe7e26d"
+    },
+    {
+      "path": "A6-CANDIDATE-RAW-01.part03.bin",
+      "bytes": 700000,
+      "sha256": "1f2a440e5be3560b136985dda6149683f98d449d9069dbb203f148bf1a176200"
+    },
+    {
+      "path": "A6-CANDIDATE-RAW-01.part04.bin",
+      "bytes": 423106,
+      "sha256": "f317f52754dd60fba0f05266b6028c0ee15a82e3b0d7ad7e36ede3a8b56df723"
+    },
+    {
+      "path": "CANDIDATE-SEMANTIC-REVIEW.json",
+      "bytes": 2319,
+      "sha256": "d4344bc43700dcaa763758cf6bb8eab91fdac2ce3b269ca9ff8428673f2e294c"
+    },
+    {
+      "path": "ORIGINAL-LINUX-LOADER-PROVENANCE.json",
+      "bytes": 2727,
+      "sha256": "17df78f4cb82276ef716c1b2eaeab1bdd6442b65ec230f275a9aa4752ab11c91"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 6232,
+      "sha256": "616357db87142251c9031e30911bcb88ffd3a02969af6bdb34635dc54595a714"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 5236,
+      "sha256": "7af460fdb0737edefea94ebebba3553a5bcb376c70020a2a29f9853b2c2f2619"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 2025,
+      "sha256": "5c580672162a8049c0b67a673b42fec18d2e2b244369279ebb37caf7f06f3ce0"
+    }
+  ],
+  "archive": {
+    "reassemble": "concatenate ordered parts",
+    "bytes": 2523106,
+    "sha256": "97c66f5293109fc51fbfe932e58a2d3c1f9ef46cae1ccf9136552c8594742c15",
+    "members": 36,
+    "hash_rows": 35,
+    "parts": [
+      {
+        "path": "A6-CANDIDATE-RAW-01.part01.bin",
+        "bytes": 700000,
+        "sha256": "67d38000c37f94bd24bdee87768da3667eebc872276a5aa9ccfa0a6e4fc3a5b5",
+        "order": 1
+      },
+      {
+        "path": "A6-CANDIDATE-RAW-01.part02.bin",
+        "bytes": 700000,
+        "sha256": "96027074a7f9d96647d344d8f44ec133b586c893d93c138728b06b56dbe7e26d",
+        "order": 2
+      },
+      {
+        "path": "A6-CANDIDATE-RAW-01.part03.bin",
+        "bytes": 700000,
+        "sha256": "1f2a440e5be3560b136985dda6149683f98d449d9069dbb203f148bf1a176200",
+        "order": 3
+      },
+      {
+        "path": "A6-CANDIDATE-RAW-01.part04.bin",
+        "bytes": 423106,
+        "sha256": "f317f52754dd60fba0f05266b6028c0ee15a82e3b0d7ad7e36ede3a8b56df723",
+        "order": 4
+      }
+    ]
+  }
+}

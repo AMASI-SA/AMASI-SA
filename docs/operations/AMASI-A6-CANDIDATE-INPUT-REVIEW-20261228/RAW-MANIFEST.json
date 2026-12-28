@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "role": "ORIGINAL_CANDIDATE_INPUT_ONLY",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 5236,
+      "sha256": "7af460fdb0737edefea94ebebba3553a5bcb376c70020a2a29f9853b2c2f2619"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 2025,
+      "sha256": "5c580672162a8049c0b67a673b42fec18d2e2b244369279ebb37caf7f06f3ce0"
+    },
+    {
+      "path": "CANDIDATE-SEMANTIC-REVIEW.json",
+      "bytes": 2319,
+      "sha256": "d4344bc43700dcaa763758cf6bb8eab91fdac2ce3b269ca9ff8428673f2e294c"
+    },
+    {
+      "path": "GIT-RECORD-BYTE-PROOF.json",
+      "bytes": 2003312,
+      "sha256": "edb8a0fc1a372e2848dc992435ca0abe594746bf24d85c05617e84bb13510187"
+    },
+    {
+      "path": "ORIGINAL-LINUX-LOADER-PROVENANCE.json",
+      "bytes": 2727,
+      "sha256": "17df78f4cb82276ef716c1b2eaeab1bdd6442b65ec230f275a9aa4752ab11c91"
+    },
+    {
+      "path": "JOBS-API-REUSE-PROVENANCE.json",
+      "bytes": 1156,
+      "sha256": "62e83ea72e7e28a54366013df94b6b7833a14aa16ba1914f75a194dedd3a11ff"
+    },
+    {
+      "path": "SUPPLEMENTARY-DATA-BINDINGS.json",
+      "bytes": 387,
+      "sha256": "5db9ea527015ad4a55a0db8c0fd64690645a31283ee20b8b0cae29147dea430b"
+    },
+    {
+      "path": "ORIGINAL-HELPER-PINS.json",
+      "bytes": 2664,
+      "sha256": "30cbd509256def773dc624d9cb11baa1b6397f161abd3a6dcddc651eaa105998"
+    },
+    {
+      "path": "UPSTREAM-CLOSURE-PROOF.json",
+      "bytes": 438,
+      "sha256": "58344acefe916d1eddad2671fc2181bdeccc8c499295ff5e5b3d5fda2e12c8d8"
+    },
+    {
+      "path": "OBJECT-PRESENCE.json",
+      "bytes": 177,
+      "sha256": "fde851047d9cced7a3a945f33d0da3ec9e469278c99779e24c1fce53491db4f5"
+    },
+    {
+      "path": "TEMPLATE-PARAMETERS.json",
+      "bytes": 1994,
+      "sha256": "58e509927918b2f585b9a211466b390347eee0323d3a3ceb52ea1473cd6f6716"
+    },
+    {
+      "path": "PREFLIGHT-GIT-COMMANDS.json",
+      "bytes": 5939,
+      "sha256": "136230b153421d662114c2df19ac6b5435572204fafca6b080c506e1a058422b"
+    },
+    {
+      "path": "REVIEW-01-GIT-COMMANDS.json",
+      "bytes": 5821,
+      "sha256": "2244d3292f68b311d99f448eaa3ba593fa967641c44b06b1b7c3364ca45070eb"
+    },
+    {
+      "path": "PROVENANCE-GIT-COMMANDS.json",
+      "bytes": 705,
+      "sha256": "1cfa4e33e41a8bd4f7316d30137c613164c9015d6628a4d21712c53f5224ba4e"
+    },
+    {
+      "path": "PREPARE-REVIEW.py",
+      "bytes": 4085,
+      "sha256": "cd3818fb038ff982578b1edcb68253d70f868afd6882e7007121ae9095ce5431"
+    },
+    {
+      "path": "REVIEW-SEMANTICS-01.py",
+      "bytes": 13015,
+      "sha256": "35432e7857186dc8c23924937260779d4e09fbb1a3b7d279f340c2dd429c2f5d"
+    },
+    {
+      "path": "VERIFY-PROVENANCE-01.py",
+      "bytes": 8056,
+      "sha256": "6876f81990d3676b6b090228305d26ac57a9bf3f89bc488411963ad10f34a06b"
+    },
+    {
+      "path": "VERIFY-SUPPLEMENTARY-DATA.py",
+      "bytes": 1326,
+      "sha256": "e7ea48ef3c74f8104d80b867f77a1e7c7ed32235f21ffb0568d7908df1f659e4"
+    },
+    {
+      "path": "VERIFY-REUSED-JOB-API.py",
+      "bytes": 1934,
+      "sha256": "e8962ab1cf992a993b74121a1986a19f425d2cb4567ae4e79cf745332e62669a"
+    },
+    {
+      "path": "upstream-freeze/CANDIDATE-RAW-01.zip",
+      "bytes": 1822273,
+      "sha256": "8bbc228e4e91337e331442fb9e2b18fb96d6ed4ab95462df29c426437bdc3908"
+    },
+    {
+      "path": "upstream-freeze/MANIFEST.json",
+      "bytes": 4901,
+      "sha256": "c2d9f8bfbab1b4d9e5aef4d447fc77c81a4c05207d3a362a4f80ad9c4bb0603b"
+    },
+    {
+      "path": "upstream-freeze/REPORT.json",
+      "bytes": 1387,
+      "sha256": "5fad8920dc0c00db67ff0f3b2f651d059686651c56629a6fe9e9bcf541e3a2a4"
+    },
+    {
+      "path": "upstream-freeze/INDEX.json",
+      "bytes": 704,
+      "sha256": "436c88a7bc16e461b2c4e3680b4dc8c67e9accb0eccad0fb482cf48e4e32b155"
+    },
+    {
+      "path": "source/.github/workflows/mezan-production-release.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "source/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "source/backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+    },
+    {
+      "path": "source/backend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d"
+    },
+    {
+      "path": "source/backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "path": "source/scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "source/scripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e"
+    },
+    {
+      "path": "source/scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    },
+    {
+      "path": "source/scripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36"
+    },
+    {
+      "path": "supplementary-original/FIRST-JOBS-52279114496-PAGE-1.json",
+      "bytes": 13293,
+      "sha256": "5b65f6b7a27215dbde1ff5eac33731145735224553626749b42a45a79bc9d6ba"
+    },
+    {
+      "path": "supplementary-original/FIRST-SNAPSHOT-CALLS.json",
+      "bytes": 10146,
+      "sha256": "3436b4d7fbcc70a053b3bd3712d2d4b33a9483ad518ffcbe15a3c418219a473d"
+    },
+    {
+      "path": "supplementary-original/REUSED-IMMUTABLE-RESPONSES.json",
+      "bytes": 9411,
+      "sha256": "de4f2f243efd5f644b9c5376a6d9da42380322bce839fee6a783bcacbcc98470"
+    }
+  ],
+  "nested_original_archive": {
+    "path": "upstream-freeze/CANDIDATE-RAW-01.zip",
+    "members": 27,
+    "hash_rows": 26,
+    "sha256": "8bbc228e4e91337e331442fb9e2b18fb96d6ed4ab95462df29c426437bdc3908"
+  },
+  "upstream_original_raw_included": true
+}
