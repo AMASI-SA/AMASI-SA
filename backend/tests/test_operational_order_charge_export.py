@@ -124,9 +124,11 @@ async def h(mongo_uri, monkeypatch, request):
     assert ready["native_report_generation"] == capture.generation
     value = Harness((db, capture, principal))
     value.before_source, value.failure_calls = before_source, failure_calls
-    yield value
-    await client.drop_database(name)
-    client.close()
+    try:
+        yield value
+    finally:
+        await client.drop_database(name)
+        client.close()
 
 
 async def publish(h):
