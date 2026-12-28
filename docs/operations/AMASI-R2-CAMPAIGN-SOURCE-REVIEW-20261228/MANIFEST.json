@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 8593,
+      "sha256": "5770ef1b4ddb819c817a45e5be06092d62c3dee94bf9ff83bd1e25b81bbc3d4c"
+    },
+    {
+      "path": "RED-PROPOSAL.md",
+      "bytes": 2970,
+      "sha256": "5716c86db62dab5e7415b593540390ffeb840d7d4c400879c028bd4950edebeb"
+    },
+    {
+      "path": "SOURCE-ANCHORS.json",
+      "bytes": 4582,
+      "sha256": "b44317e7acbefef662a7cc356655192d4f57d50d953c9a48cc82e4a70786118c"
+    },
+    {
+      "path": "CAMPAIGN-REDUCER-ANCHOR.txt",
+      "bytes": 11839,
+      "sha256": "8d9a22b8b47528c187af56cabb606135d5da147ea74219ea866fb234668e28fe"
+    },
+    {
+      "path": "capture_source_anchors.py",
+      "bytes": 2603,
+      "sha256": "aab7baea85c14a9090ea94febe9f291d6f174f16aa94dcf5ba4700041502e6b0"
+    }
+  ],
+  "bytes": 30587,
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "no_native_or_source_execution": true
+}

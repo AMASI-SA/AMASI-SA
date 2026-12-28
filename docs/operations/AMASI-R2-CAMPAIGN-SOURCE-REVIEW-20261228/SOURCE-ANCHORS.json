@@ -1,0 +1,171 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "files": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90",
+      "functions": [
+        {
+          "name": "descriptors",
+          "first": 24,
+          "last": 77
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "sha256": "572f0c85c021bae12dee7195cacad609d418fa323336ed9335e397c3381a0ba9",
+      "functions": [
+        {
+          "name": "load_facts",
+          "first": 225,
+          "last": 338
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "functions": [
+        {
+          "name": "order_facts",
+          "first": 167,
+          "last": 372
+        },
+        {
+          "name": "product_summary",
+          "first": 396,
+          "last": 449
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_order_cost_evidence.py",
+      "sha256": "ff13e0b0be7ec31713aed9d4d1e185c224add362fda5d692684a70c936b75aee",
+      "functions": []
+    },
+    {
+      "path": "backend/order_cost_authority.py",
+      "sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+      "functions": [
+        {
+          "name": "resolve_order_line_cost",
+          "first": 996,
+          "last": 1066
+        }
+      ]
+    },
+    {
+      "path": "backend/order_currency.py",
+      "sha256": "a24fbde6597dd465004132bb7d60d1ff5973d843ece024c72a06825e605c7e9b",
+      "functions": [
+        {
+          "name": "order_amount_to_sar",
+          "first": 272,
+          "last": 280
+        },
+        {
+          "name": "order_total_sar",
+          "first": 283,
+          "last": 301
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11",
+      "functions": [
+        {
+          "name": "build_order_attribution_ledger_row",
+          "first": 247,
+          "last": 343
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743",
+      "functions": [
+        {
+          "name": "_number",
+          "first": 79,
+          "last": 86
+        },
+        {
+          "name": "_rate",
+          "first": 146,
+          "last": 155
+        },
+        {
+          "name": "_performance_summary",
+          "first": 584,
+          "last": 625
+        },
+        {
+          "name": "campaign_profitability",
+          "first": 628,
+          "last": 782
+        }
+      ]
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_reports.py",
+      "sha256": "288ab49c0ace4dd5ebec4a4e42e526f2ecc743eaf9978114ea2e44a346136270",
+      "functions": [
+        {
+          "name": "dashboard",
+          "first": 241,
+          "last": 273
+        },
+        {
+          "name": "scale_readiness",
+          "first": 276,
+          "last": 309
+        }
+      ]
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "sha256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4",
+      "functions": [
+        {
+          "name": "order",
+          "first": 165,
+          "last": 170
+        },
+        {
+          "name": "ledger",
+          "first": 159,
+          "last": 162
+        },
+        {
+          "name": "test_campaign_pending_orders_excluded_and_ad_spend_once",
+          "first": 174,
+          "last": 192
+        },
+        {
+          "name": "test_duplicate_order_claimed_by_two_platforms_is_excluded_from_both",
+          "first": 196,
+          "last": 201
+        },
+        {
+          "name": "test_campaign_unknown_cost_has_no_complete_profit",
+          "first": 205,
+          "last": 212
+        },
+        {
+          "name": "test_native_order_margin_does_not_certify_campaign_profit_or_scale",
+          "first": 292,
+          "last": 311
+        }
+      ]
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision.py",
+      "sha256": "9b4ddcb884e1c3422fb011994aa43dbd20ef952f6ff17bbdd512aa79841044ff",
+      "functions": []
+    }
+  ],
+  "data_or_source_execution": false
+}

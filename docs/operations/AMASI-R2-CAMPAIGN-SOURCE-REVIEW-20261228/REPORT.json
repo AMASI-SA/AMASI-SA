@@ -1,0 +1,60 @@
+{
+  "task": "R2_CAMPAIGN_PROFIT_SOURCE_REVIEW",
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "verdict": "SOURCE_MAP_AND_ONE_BOUNDED_RED_PROPOSAL_NOT_ACTUAL_CAMPAIGN_PROFIT_ACCEPTANCE",
+  "reviewer_new_tests_or_source_execution": false,
+  "reviewer_DB_MCP_Code_provider_model_or_business_calls": false,
+  "reviewer_source_flags_activation_or_A3_B3_changes": false,
+  "native_cost_path": [
+    "ads_decision_read.py:240 invokes campaign profitability on current owner-bound load_facts output within the existing shared read budget/snapshot.",
+    "ads_decision_sources.py:294 obtains native historical shipping/payment evidence; :300 calls existing order cost authority with current_profitability_estimate=False; :310 resolves each actual order line with historical proof, not catalogue cost fallback; :314 reuses order_facts.",
+    "order_cost_authority.py:1001 checks frozen line fingerprint/quantity/product identity and :1014 selected-option/bundle evidence. A mismatch returns unknown; a current expected estimate cannot satisfy the actual-profit gate.",
+    "ads_decision_profit.py:265 requires historical_cost_verified + mezan_cost_complete + calculation_cost_available + nonnegative line total + cost_stage=actual. :282 exposes supplier/resources/customization/packaging from those same proven components.",
+    "ads_decision_profit.py:113 qualifies allowed native source/revision/VAT treatment. Public evidence overrides legacy saved fee/shipping guesses. Missing actual fee/VAT/shipping or order FX remains null, not a new estimate.",
+    "ads_order_cost_evidence.py:615 consumes server-loaded owner orders, order-version and native state/model bindings under the existing deadline/session/read budget; legacy order facts are explicitly uncertified and unused at :639-646.",
+    "ads_decision_profit.py:223 deliberately leaves other direct operating expenses uncertified on this public native shipping/payment path. Native order margin before shared expenses reuses summarize_order_profitability at :315 and remains separately named; it is not full campaign profit or scale permission."
+  ],
+  "attribution_and_metric_boundaries": [
+    "mezan_attribution_order_ledger.py:274 marks only a unique exact campaign-ID match confirmed/decision_safe. A unique campaign-name match at :284 is inferred and does not set decision_safe. Product association and provider purchase counts do not prove Salla attribution.",
+    "ads_decision_marketing.py:637 reads only owner/order-key attribution projection, not ledger P&L. :650 rejects duplicate order identities/claims; :658 requires confirmed + decision_safe; selected account/platform/scopes remain mandatory.",
+    "Provider campaign/group/ad performance is a separate hierarchy. Account totals are not allocated to campaigns. Provider conversions/ROAS remain labeled provider_reported_attribution_not_confirmed_mezan_orders; Salla totals are not added to them.",
+    "ads_decision_marketing.py:153 returns no conversion rate when saved account currency/FX proof is missing or mismatched; _performance_summary:581-625 keeps spend incomplete/null on FX/coverage/time gaps. No fixed peg or inferred allocation is introduced.",
+    "Advertised products use the newest verified link event only; purchased products come from actual order lines. Links are not cost proof or additional order attribution."
+  ],
+  "programmatic_gap_candidate": {
+    "id": "CAMPAIGN_ROW_CONFIDENCE_OMITS_ATTRIBUTION_EXCLUSIONS",
+    "severity": "Medium analytical-output/decision-hint consistency",
+    "source_confidence": "High for the inspected control flow; RED not executed",
+    "anchors": [
+      "backend/mezan_mcp/ads_decision_marketing.py:650-671 excludes ambiguous/unassigned/unavailable-scope orders before entity buckets",
+      "backend/mezan_mcp/ads_decision_marketing.py:689-696 uses all(confirmed) and empty sums without the attribution-gap counters",
+      "backend/mezan_mcp/ads_decision_marketing.py:738-739 computes proven from entity gaps only",
+      "backend/mezan_mcp/ads_decision_marketing.py:765-768 sets entity complete/status/eligible_to_scale",
+      "backend/mezan_mcp/ads_decision_marketing.py:776 applies ambiguous/unattributed/scope_missing only to top-level complete",
+      "backend/mezan_mcp/ads_decision_reports.py:270 budget_wasting_campaigns also classifies saved spend + zero attributed confirmed orders without checking attribution completeness"
+    ],
+    "observable_source_path": "With complete saved entity spend and a nonempty owner-period order cohort that has no safe attribution, the campaign bucket can be empty. all([]) is true and empty sums become zero. Per-entity exact profit/loss/complete can then look known while the top-level complete is correctly false. No attribution or cost is actually learned from that exclusion.",
+    "conditional_scale_hint_path": "A reducer caller providing one fully complete known order plus another unassigned unknown order can leave the first entity eligible_to_scale=true while global complete=false. This is a proposed contract RED, not proof of current public/native complete-profit data.",
+    "current_protection": "ads_decision_reports.py:280 scale_readiness already requires campaigns.complete=true, then inventory/budget/current catalogue/native readiness. Thus this review does not establish an end-to-end automatic scale bypass. The current public native cost path also does not certify other direct expenses, so confirmed-order full profit stays unknown.",
+    "existing_test_gap": "Unknown-cost and native-margin tests at marketing test:205 and :292 cover attributed facts. Duplicate-claim test:194 seeds no complete entity-performance row, so an empty items list cannot expose this row confidence path. The weekly no-orders test:423 intentionally tests a genuinely empty source cohort and must remain distinct.",
+    "proposed_RED": "See RED-PROPOSAL.md; reuse original reducer/test fixtures with a nonempty unresolved cohort and complete saved performance. Assert nonempty row, top-level attribution gap and unknown per-entity actual-profit confidence. No new suite has been run.",
+    "smallest_proposed_scope_after_RED_and_contract_confirmation": [
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    ],
+    "direction_only": "Reuse the existing attribution coverage gate for per-row complete/status/scale hints and explicitly qualified subtotals. Do not invent attribution shares or reimplement financial arithmetic. A dashboard budget-wasting label guard would be a separate small scope decision."
+  },
+  "native_data_or_supported_scope_gaps_not_software_fallbacks": [
+    "Actual historical product/supplier/option cost requires matching owner/order/line/quantity/selection and an actual cost stage. Missing snapshots, mismatched selections or only expected/current catalogue cost cannot be repaired by substituting a price or zero.",
+    "Shipping/payment require the existing accepted native source/order-version/state/release/model proof and explicit VAT treatment. Finance ready/G alone, a Qoyod invoice marker or current settings do not certify charge completeness.",
+    "The existing reader certifies native historical shipping/payment only, not all direct/shared operating expenses. Separately qualified native order margin/known subtotal may be available while strict complete profit remains unknown by design.",
+    "Campaign attribution needs a unique exact native campaign/account identity and decision_safe proof. UTM/name clues, verified product links and platform conversion counts cannot fill absent native attribution.",
+    "Saved spend needs the correct entity level, period/account timezone, coverage and compatible saved currency/FX. Missing evidence stays unknown. No current live facts, counts, monetary amounts, profitability ratios or provider conversion allocations were observed or manufactured."
+  ],
+  "actions_and_limits": [
+    "Only immutable source/test/fixture inspection and own AST/hash data capture were performed. No source imports, reducer invocation, new suite, DB/client construction, live MCP/UI/Code/provider/model calls, flags, activation or business writes.",
+    "This is a source control-flow finding candidate and a bounded RED proposal, not an executed regression result or a diagnosis of any current live campaign.",
+    "A3/B3/#2607 and all prior source/CI/native/approval evidence remain unchanged. No actual campaign profit or expansion authorization is accepted."
+  ]
+}

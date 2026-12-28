@@ -1,0 +1,156 @@
+backend/mezan_mcp/ads_decision_marketing.py:628
+async def campaign_profitability(db, owner, period, order_facts, *, arguments=None, scopes=frozenset()):
+    from .ads_decision_profit import MARGIN_SCOPE, MARGIN_SOURCE
+    arguments = arguments or {}
+    level = arguments.get("level", "campaign")
+    if level not in {"campaign", "group", "ad"}:
+        raise ValueError("ads_decision_invalid_entity_level")
+    accounts, settings, duplicates = await _context(db, owner)
+    performance = await _performance(db, owner, period, accounts, settings, level, arguments, scopes)
+    keys = [str(row.get("order_key") or "") for row in order_facts if row.get("order_key")]
+    ledger = await _read(db, LEDGER, owner, {"order_key": {"$in": sorted(set(keys))}}) if keys else []
+    claims = defaultdict(list)
+    for row in ledger:
+        claims[str(row.get("order_key") or "")].append(row.get("attribution") or {})
+    counts = Counter(keys)
+    buckets = {key: [] for key in performance}
+    ambiguous = unattributed = scope_missing = 0
+    seen_orders = set()
+    for order in order_facts:
+        identity = str(order.get("order_key") or "")
+        if not identity:
+            unattributed += 1
+            continue
+        if identity in seen_orders:
+            continue
+        seen_orders.add(identity)
+        candidates = claims.get(identity) or []
+        if len(candidates) > 1 or counts[identity] > 1:
+            ambiguous += 1
+            continue
+        attribution = candidates[0] if candidates else {}
+        if attribution.get("quality") != "confirmed" or attribution.get("decision_safe") is not True:
+            if attribution.get("quality") == "ambiguous":
+                ambiguous += 1
+            else:
+                unattributed += 1
+            continue
+        platform = _platform(attribution.get("provider"))
+        aid = str(attribution.get("account_id") or "")
+        if (platform, aid) not in accounts or not _permitted(platform, scopes):
+            scope_missing += 1
+            continue
+        key = _entity_key(platform, aid, attribution, level)
+        if key is None:
+            unattributed += 1
+            continue
+        if any(arguments.get(arg) and str(arguments[arg]) != value for arg, value in
+               (("platform", key[0]), ("account_id", key[1]), ("campaign_id", key[2]), ("group_id", str(attribution.get("ad_group_id") or "")),
+                ("ad_id", str(attribution.get("ad_id") or "")))):
+            continue
+        buckets.setdefault(key, []).append(order)
+    links = await _read(db, LINKS, owner, {"campaign_id": {"$in": sorted({key[2] for key in buckets})}}) if buckets else []
+    # Link rows are append-only events. Resolve the newest event before checking
+    # active/verified; an old verified event cannot revive a detached product.
+    latest = {}
+    for link in links:
+        recorded = _instant(link.get("recorded_at"))
+        if recorded is not None and recorded >= _instant(period["end"]):
+            continue
+        identity = str(link.get("association_key") or link.get("event_id") or "")
+        revision = _number(link.get("revision"))
+        if identity and (identity not in latest or (revision or 0) > (_number(latest[identity].get("revision")) or 0)):
+            latest[identity] = link
+    items = []
+    for key, orders in buckets.items():
+        account = accounts.get(key[:2]) or {}
+        provider = _performance_summary(key, performance.get(key) or [], account, period)
+        confirmed = [order for order in orders if order.get("confirmed") is True]
+        complete = all(order.get("complete") is True and _number(order.get("profit_before_ads_sar")) is not None for order in confirmed)
+        before = sum((_number(order["profit_before_ads_sar"]) for order in confirmed), Decimal(0)) if complete else None
+        revenue = _sum_optional(_number(order.get("revenue_sar")) for order in confirmed) if confirmed else Decimal(0)
+        ex_vat = _sum_optional(_number(order.get("revenue_ex_vat_sar")) for order in confirmed) if confirmed else Decimal(0)
+        spend = _number(provider["spend_sar"])
+        margin_values = [_number(order.get("order_margin_before_shared_operating_expenses_sar")) for order in confirmed]
+        margin_complete = bool(confirmed) and all(order.get("native_order_margin_complete") is True for order in confirmed) and all(value is not None for value in margin_values)
+        native_margin = sum(margin_values, Decimal(0)) if margin_complete else None
+        after = before - spend if before is not None and spend is not None else None
+        product_cost = _sum_optional(_number(order.get("product_cost_sar")) for order in confirmed) if confirmed else Decimal(0)
+        execution_cost = _sum_optional(_number(order.get("execution_cost_sar")) for order in confirmed) if confirmed else Decimal(0)
+        roi_cost = (product_cost + execution_cost + spend if product_cost is not None
+                    and execution_cost is not None and spend is not None else None)
+        purchased = {}
+        for order in confirmed:
+            for product in order.get("products") or []:
+                pkey = (str(product.get("product_id") or ""), str(product.get("variant_id") or ""), str(product.get("sku") or ""))
+                target = purchased.setdefault(pkey, {"product_id": pkey[0] or None, "variant_id": pkey[1] or None,
+                    "sku": pkey[2] or None, "quantity": 0.0})
+                quantity = _number(product.get("quantity"))
+                target["quantity"] = target["quantity"] + float(quantity) if quantity is not None and target["quantity"] is not None else None
+        advertised = []
+        for link in latest.values():
+            if (link.get("state") != "active" or (link.get("evidence") or {}).get("verification_status") != "verified"
+                    or _platform(link.get("provider")) != key[0] or str(link.get("account_id") or "") != key[1]
+                    or str(link.get("campaign_id") or "") != key[2]):
+                continue
+            valid_from, valid_to = _instant(link.get("valid_from")), _instant(link.get("valid_to"))
+            if valid_from is not None and valid_from >= _instant(period["end"]) or valid_to is not None and valid_to <= _instant(period["start"]):
+                continue
+            if level != "campaign" and str(link.get("ad_squad_id") or link.get("ad_group_id") or "") not in {"", key[3]}:
+                continue
+            if level == "ad" and str(link.get("ad_id") or "") not in {"", key[4]}:
+                continue
+            advertised.append({"product_id": link.get("product_id"), "variant_id": link.get("product_variant_id")})
+        statuses = Counter(str(order.get("status_category") or "unknown") for order in orders)
+        gaps = list(provider["gaps"])
+        if not complete:
+            gaps.append("confirmed_order_costs_incomplete")
+        if confirmed and ex_vat is None:
+            gaps.append("confirmed_order_vat_basis_incomplete")
+        if key[:2] in duplicates:
+            gaps.append("account_identity_ambiguous")
+        proven = not gaps and before is not None and spend is not None
+        items.append({"platform": key[0], "account_id": key[1], "campaign_id": key[2],
+            "group_id": key[3] or None, "ad_id": key[4] or None, "level": level,
+            "spend_sar": provider["spend_sar"], "platform_attribution": provider,
+            "salla": {"confirmed_orders": len(confirmed), "pending_orders": statuses["pending"],
+                "cancelled_orders": statuses["cancelled"], "refunded_orders": statuses["refunded"],
+                "revenue_sar": _money(revenue), "revenue_ex_vat_sar": _money(ex_vat),
+                "revenue_basis": "native_order_total_after_discounts_including_vat_and_customer_shipping",
+                "product_cost_sar": _money(product_cost), "execution_cost_sar": _money(execution_cost),
+                "new_customers": None, "returning_customers": None,
+                "source": LEDGER + ":attribution_only;current_mezan_order_cost_authority:financial_facts"},
+            "advertised_products": advertised[:25], "purchased_products": list(purchased.values())[:25],
+            "profit_before_advertising_sar": _money(before), "profit_after_advertising_sar": _money(after),
+            "order_margin_before_shared_operating_expenses_sar": _money(native_margin),
+            "known_order_margin_before_shared_operating_expenses_subtotal_sar": _money(sum((value for value in margin_values if value is not None), Decimal(0))) if any(value is not None for value in margin_values) else None,
+            "order_margin_after_ads_before_unallocated_expenses_sar": _money(native_margin - spend) if native_margin is not None and spend is not None else None,
+            "native_order_margin_complete": margin_complete, "margin_scope": MARGIN_SCOPE, "margin_source_contract": MARGIN_SOURCE,
+            "margin_missing_data": sorted({gap for order in confirmed for gap in order.get("margin_missing_data", [])}),
+            "expense_coverage_gaps": sorted({gap for order in confirmed for gap in order.get("expense_coverage_gaps", [])}),
+            "cost_per_confirmed_order_sar": _money(spend / len(confirmed)) if spend is not None and confirmed else None,
+            "customer_acquisition_cost_sar": None,
+            "roas": float(ex_vat / spend) if ex_vat is not None and spend is not None and spend > 0 else None,
+            "roi": float(after / roi_cost) if after is not None and roi_cost is not None and roi_cost > 0 else None,
+            "conversion_rate": float(Decimal(len(confirmed)) / _number(provider["clicks"])) if _number(provider["clicks"]) is not None
+                and _number(provider["clicks"]) > 0 else None,
+            "conversion_rate_basis": "salla_confirmed_orders_per_provider_click_not_unique_customer_rate",
+            "complete": proven, "eligible_to_scale": proven and after is not None and after > 0 and bool(confirmed),
+            "scale_eligibility_basis": "financial_only_requires_separate_inventory_and_execution_readiness",
+            "profitability_status": "unknown" if not proven else "profitable" if after > 0 else "loss" if after < 0 else "break_even",
+            "gaps": sorted(set(gaps)), "as_of": provider["as_of"]})
+    items.sort(key=lambda row: (row["profit_after_advertising_sar"] is None,
+        -(row["profit_after_advertising_sar"] or 0), row["platform"], row["campaign_id"]))
+    limit, offset = max(1, min(25, int(arguments.get("limit", 25)))), max(0, int(arguments.get("offset", 0)))
+    page = items[offset:offset + limit]
+    return {"read_only": True, "currency": "SAR", "timezone": "Asia/Riyadh", "level": level,
+        "period": {"from": period["from_date"], "to": period["to_date"]}, "items": page,
+        "total_entities": len(items), "next_offset": offset + limit if offset + limit < len(items) else None,
+        "complete": bool(items) and all(row["complete"] for row in items) and not (ambiguous or unattributed or scope_missing),
+        "attribution_coverage": {"source_orders": len(order_facts), "ambiguous_orders": ambiguous,
+            "unattributed_orders": unattributed, "scope_or_account_unavailable_orders": scope_missing,
+            "policy": "one_canonical_order_one_confirmed_owner_across_all_platforms"},
+        "platform_vs_salla": "separate_evidence_never_added_or_redistributed",
+        "unknown_is_zero": False, "source_contract": {"attribution": LEDGER, "product_links": LINKS,
+            "financial_facts": "caller_current_mezan_order_cost_authority"},
+        "gaps": ["google_saved_entity_performance_and_budget_catalogue_unavailable"] if any(key[0] == "google" for key in accounts) else []}
