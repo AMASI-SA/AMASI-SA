@@ -1,0 +1,13 @@
+{
+  "scope": "Subsequent small upstream metadata receipt read locally; separate from original full RAW availability",
+  "receipt_local_suffix": "CURRENT-METADATA-01/REMOTE-VERIFY-01/REPORT.json",
+  "receipt_bytes": 4186,
+  "receipt_sha256": "886534610d31cac1ccb28a5d69e71b1fb967d5e898a3f18881ea9d557d837db2",
+  "commit": "7d94a35aa933e691341efa301490a3cca3e9da81",
+  "tree": "6dcfa75b932f8f46d5ff6c32a63a17c33ddf81d3",
+  "verified_metadata_files": 15,
+  "full_upstream_RAW_remote_at_receipt": false,
+  "full_RAW_mirror_readback_not_available_at_peer_freeze": true,
+  "no_new_GET_by_peer": true,
+  "original_REPORT_and_MANIFEST_unchanged": true
+}

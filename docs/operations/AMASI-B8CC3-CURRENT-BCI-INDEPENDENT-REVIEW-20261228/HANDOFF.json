@@ -1,0 +1,18 @@
+{
+  "state": "CLOSED_QUALIFIED_CURRENT_BCI_EVIDENCE_REVIEW",
+  "packet_commit": "779f33a2d17d7d6ec970203848dc3a8b5c1ee28c",
+  "packet_tree": "542c8fff657a9fd0e81fc483cebcbbd43b523569",
+  "prefix": "docs/operations/AMASI-B8CC3-CURRENT-BCI-INDEPENDENT-REVIEW-20261228/",
+  "report_path": "docs/operations/AMASI-B8CC3-CURRENT-BCI-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "manifest_path": "docs/operations/AMASI-B8CC3-CURRENT-BCI-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+  "report_sha256": "7022245ba49481c96ad95a354df9d936dcfee7a05dd4bbd68bedfda2c7d43915",
+  "manifest_sha256": "1d1a9eb9ac3c9593e104ec9fb31bef72566d713c71aa39f60574e4652ffc4755",
+  "own_remote_files_verified": 16,
+  "material_findings": 0,
+  "prior_R4_author_no_semantic_self_approval": true,
+  "quiet_skips_deselection_and_transport_refusal_retained": true,
+  "original_full_RAW_D_only_at_collector_and_peer_freeze": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8159134473",
+  "live_or_native_Code_or_deploy_or_activation_acceptance": false,
+  "next_scope": "Await exact frozen H09 actual implementation; no execution authorized by this report."
+}
