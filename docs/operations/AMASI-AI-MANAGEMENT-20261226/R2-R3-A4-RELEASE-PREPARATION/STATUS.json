@@ -1,0 +1,23 @@
+{
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_tree": "4fc673c381788443eeaae815b34bfd9d32e73075",
+  "source_base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "release_checkout": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r2-r3-release-20261228\\AMASI-SA",
+  "branch": "codex/amasi-r2-r3-release-20261228",
+  "tracked_clean": true,
+  "source_record_count": 7693,
+  "intent_still_previous_D465_blob": "c739e366474520da5808f5ce77b32955577e8a25",
+  "new_intent_B": "NOT_CREATED_CANDIDATE_CI_ARTIFACT_PENDING",
+  "production_mutated": false,
+  "local_build_or_lease_or_publish": false,
+  "new_sparse_initial_index_populated_after_no_checkout": true,
+  "PR_source": 2613,
+  "native_cases_passed": 237,
+  "native_failures_errors_skips": 0,
+  "independent_source_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
+  "original_source_CI": "RUNNING",
+  "candidate_intent_artifact": "PENDING_ORIGINAL_CI_ARTIFACT",
+  "B_intent": "NOT_CREATED",
+  "new_owner_publication_authorization": "NOT_REQUESTED_UNTIL_REVIEWABLE",
+  "new_deployment": "NOT_RUN"
+}

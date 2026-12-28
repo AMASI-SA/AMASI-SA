@@ -3707,7 +3707,13 @@
       "changed_paths": 5,
       "outside_records_preserved": 7688,
       "native_CI_review": "IN_PROGRESS",
-      "no_intent_or_runtime_activation": true
+      "no_intent_or_runtime_activation": true,
+      "draft": 2613,
+      "native_cases_passed": 237,
+      "native_failures_errors_skips": 0,
+      "independent_source_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
+      "original_CI": "RUNNING_SOURCE_1406",
+      "B_intent": "NOT_CREATED"
     },
     "saved_variant_diagnosis": {
       "evidence": "6ee3ed8ca459ddee985b85382cc3f41c7e16f4ec",
@@ -3848,6 +3854,32 @@
     "acceptance_writes": 0,
     "permission_changes": 0,
     "paid_model_or_ad_authority_changes": 0,
-    "next": "Prepare source-bound phased configuration/owner-plan review from existing engine. Preserve disabled controls; no invented IDs/revisions or automatic activation."
+    "next": "Prepare source-bound phased configuration/owner-plan review from existing engine. Preserve disabled controls; no invented IDs/revisions or automatic activation.",
+    "separate_unfiltered_task_queue_observation": {
+      "id": "R4-TASK-QUEUE-READINESS-01",
+      "transport": "returned",
+      "is_error": false,
+      "proof": {
+        "bytes": 1997,
+        "sha256": "0982f205f82d47898a744278a2ae49420a08ba6c5c3101a62890147cfccbb464"
+      },
+      "task_count_returned": 0,
+      "next_offset": null,
+      "worker_enabled": false,
+      "read_only": true,
+      "permission_changed": false,
+      "accounting_changed": false,
+      "provider_changed": false,
+      "source_identity_matches": true,
+      "release_identity_matches": true,
+      "emergency_stop_proven_false": false,
+      "queue_empty_observation_only": true
+    },
+    "phased_manifest": "ce183a40cb0b01603cd794cd358d8d258f5c665c"
+  },
+  "replacement_option_diagnostic": {
+    "plan": "B3-465B-PRODUCTION-RELEASE/REPLACEMENT-SAVED-COLOR-DIAGNOSTIC-PLAN.json",
+    "execution": "PREPARED_NOT_RUN",
+    "original_inventory10_unchanged": true
   }
 }

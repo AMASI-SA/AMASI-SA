@@ -1,0 +1,46 @@
+{
+  "id": "REPLACEMENT-SAVED-COLOR-DIAGNOSTIC-01",
+  "execution": "PREPARED_NOT_RUN",
+  "authority": "Existing user authorization to substitute another product when AMS13354 is unavailable.",
+  "scope": "Separate bounded saved-catalogue/physical-option diagnostic; original ten-call inventory suite and its qualifications remain unchanged.",
+  "candidate_sku": "AMS11889",
+  "first_request": {
+    "tool": "mezan_search_products",
+    "arguments": {
+      "query": "AMS11889",
+      "status": "all",
+      "limit": 1,
+      "offset": 0
+    }
+  },
+  "max_calls": 4,
+  "max_searches": 1,
+  "max_saved_gets": 1,
+  "max_variant_availability": 2,
+  "attempts_each": 1,
+  "automatic_retries": false,
+  "current_saved_catalogue_only": true,
+  "provider_or_Salla_reads": false,
+  "cache_refresh_or_build": false,
+  "production_writes": false,
+  "require_exact_current_SKU_hit": true,
+  "require_original_exact_option_value_to_variant_binding": true,
+  "no_name_order_or_cross_variant_quantity_inference": true,
+  "availability_arguments_without_real_ids": {
+    "period": "custom",
+    "from_date": "2026-12-25",
+    "to_date": "2026-12-25",
+    "compare_previous": false,
+    "limit": 2,
+    "offset": 0
+  },
+  "expected_source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "expected_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "stop_if": [
+    "No exact current saved SKU result",
+    "Saved original option/variant IDs do not prove an unambiguous relation",
+    "Unexpected release identity or a write/cache side effect"
+  ],
+  "no_full_inventory_valuation_or_availability_claim": true,
+  "all_raw_IDs_values_and_payloads_private_D_only": true
+}

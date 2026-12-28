@@ -1,0 +1,20 @@
+{
+  "id": "R4-TASK-QUEUE-READINESS-01",
+  "transport": "returned",
+  "is_error": false,
+  "proof": {
+    "bytes": 1997,
+    "sha256": "0982f205f82d47898a744278a2ae49420a08ba6c5c3101a62890147cfccbb464"
+  },
+  "task_count_returned": 0,
+  "next_offset": null,
+  "worker_enabled": false,
+  "read_only": true,
+  "permission_changed": false,
+  "accounting_changed": false,
+  "provider_changed": false,
+  "source_identity_matches": true,
+  "release_identity_matches": true,
+  "emergency_stop_proven_false": false,
+  "queue_empty_observation_only": true
+}
