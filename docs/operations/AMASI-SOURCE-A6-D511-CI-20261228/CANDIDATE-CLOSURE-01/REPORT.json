@@ -1,0 +1,29 @@
+{
+  "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+  "actual_checkouts": [
+    {
+      "command_line": 3390,
+      "sha": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+      "value_line": 3391
+    }
+  ],
+  "all_hashes_CRC_exact": true,
+  "artifact_ZIP_bytes": 511350,
+  "artifact_ZIP_sha256": "f3da9e7d58a25179d5d0cf23e9fb858ffe96bbf42fad2223ff1707779b038c00",
+  "artifact_id": 18041459764,
+  "attempt": 1,
+  "candidate_JSON_bytes": 1792040,
+  "candidate_JSON_sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+  "manifest_rows": 26,
+  "manifest_sha256": "c2d9f8bfbab1b4d9e5aef4d447fc77c81a4c05207d3a362a4f80ad9c4bb0603b",
+  "members": 27,
+  "producer_job": 161674674960,
+  "producer_log": "original-get\\job-161674674960.bin",
+  "producer_log_sha256": "0a0158067003349c9aac10d27c6b34083ba813501ff5d70ed2fd6bd282de341f",
+  "qualification": "Whole producer log retained, Freeze/validate/upload excerpts derived; standaloneoriginalFreeze.stdout unavailable. No loader/build/test rerun. Source249/previous SourceCI/B remain separate input layers.",
+  "raw_archive_bytes": 1822273,
+  "raw_archive_sha256": "8bbc228e4e91337e331442fb9e2b18fb96d6ed4ab95462df29c426437bdc3908",
+  "run": 52279114496,
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+}
