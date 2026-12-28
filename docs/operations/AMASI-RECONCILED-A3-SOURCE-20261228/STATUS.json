@@ -1,15 +1,19 @@
 {
   "task": "AMASI-RECONCILED-A3-SOURCE-20261228",
-  "state": "WIP-STAGED-COMPOSITION-CHECKPOINT; not source acceptance",
+  "state": "SOURCE-FROZEN-PUSHED-DRAFT; fresh CI pending",
   "source_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
   "candidate_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
   "source_branch": "codex/amasi-reconciled-a3-source-20261228",
   "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-reconciled-a3-20261228\\AMASI-SA",
   "verified": "fresh production exact8b; 20source paths; sole overlap union; 19exactoldsource;7673outside exactnewbase;intent unchanged",
-  "local_tests": "Not run yet",
-  "ci": "No new source commit/push/PR/CI yet",
+  "local_tests": "679P/0FES on exact staged source tree:96scope+232core+351providers. Local Windows dependency versions differ from pinned LinuxCI; qualifications explicit.",
+  "ci": "New source-specific original CI collection next; no old CI acceptance reused.",
   "history": "A091/B5887 frozen historical INPUT ONLY; never reused as current acceptance",
   "production_changed_by_this_agent": "no",
-  "next": "Bounded actual local scope/executive/affected checks, independent staged source review, freeze one direct-parent8b source commit, normal push/Draft then collect new original CI.",
-  "limits": "No Code/app/live/lease/merge/B/intent/publish/provider/model/business actions."
+  "next": "Bind independent review to frozen source commit, collect original new-source CI APIs/logs/artifacts/XML/actual checkouts; candidate INPUT ONLY. No B/intent/merge/lease/publish.",
+  "limits": "No Code/app/live/lease/merge/B/intent/publish/provider/model/business actions.",
+  "source_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "source_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2606"
 }

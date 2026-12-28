@@ -1,0 +1,59 @@
+{
+  "source_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "sole_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "branch": "codex/amasi-reconciled-a3-source-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-reconciled-a3-20261228\\AMASI-SA",
+  "remote_ref_exact": true,
+  "source_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "all_records": 7693,
+  "outside20_exact_base_records": 7673,
+  "nonoverlap19_exact_A091": true,
+  "scope_union": "Entire8b file plus exact two A091 cases; current scope helper/script and all baseline inventory records retained.",
+  "intent_delta_empty": true,
+  "intent_full_history_after_base_empty": true,
+  "historical_A091_B5887_not_ancestors": true,
+  "local_test_binding": "679P/0FES on immutable staged tree34ec while HEAD8b; frozen source tree exactly equal. These are Windows checks using existing private deps, not Linux/source-CI or publication acceptance.",
+  "local_groups": {
+    "scope": {
+      "cases": 96,
+      "exit": 0,
+      "elapsed_seconds": 15.710301999992225
+    },
+    "core": {
+      "cases": 232,
+      "exit": 0,
+      "elapsed_seconds": 161.47822109999834
+    },
+    "providers": {
+      "cases": 351,
+      "exit": 0,
+      "elapsed_seconds": 130.6145802999963
+    }
+  },
+  "independent_staged_review": "shared_memory, evidence8d18f0f5f73e7cb89fe26058da0b9698e11591be; commit/CI review pending.",
+  "production_changed_by_this_agent": false,
+  "B_created": false,
+  "publication_authorization": "Not part of this source task; no B/intent/lease/merge/publication action."
+}

@@ -1,0 +1,2942 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "counts_by_module": {
+    "backend.tests.test_amasi_ai_scope_profile": 96,
+    "backend.tests.test_mezan_mcp_ai_executive": 45,
+    "backend.tests.test_mezan_mcp_ads_decision_marketing": 41,
+    "backend.tests.test_operational_order_charge_export": 71,
+    "backend.tests.test_mezan_ai_team_plans": 17,
+    "backend.tests.test_mezan_mcp_ai_team": 57,
+    "backend.tests.test_mezan_mcp_purchases": 1,
+    "backend.tests.test_ads_auto_sync_scheduler_v2": 90,
+    "backend.tests.test_meta_management_readiness": 106,
+    "backend.tests.test_tiktok_campaign_management": 155
+  },
+  "total_cases": 679,
+  "outcomes": {
+    "passed": 679
+  },
+  "cohorts": [
+    {
+      "module": "test_meta_management_readiness",
+      "total_xml_cases": 106,
+      "new_function_names": [
+        "test_original_meta_get_default_control_uses_native_credential_and_transport",
+        "test_original_meta_get_default_keeps_its_existing_unbounded_buffered_branch",
+        "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext",
+        "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time",
+        "test_raw_meta_caller_deadline_limits_whole_native_operation_and_closes_client",
+        "test_raw_meta_cancellation_during_stream_closes_response_and_client",
+        "test_raw_meta_external_cancellation_propagates_and_closes_native_client",
+        "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend",
+        "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read",
+        "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed",
+        "test_raw_meta_native_numeric_string_account_alias_is_selected_without_coercing_types",
+        "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo",
+        "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence",
+        "test_raw_meta_requires_unique_native_owner_selection_and_read_credential",
+        "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation",
+        "test_raw_meta_total_deadline_also_bounds_original_credential_mongo_read",
+        "test_raw_meta_two_reads_share_actual_128kib_stream_budget"
+      ],
+      "new_function_xml_cases": 104,
+      "matches": [
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[0]",
+          "time": "0.286",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[0001.2500]",
+          "time": "0.242",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_sdk25_strings_are_observed_without_monetary_interpretation[NaN]",
+          "time": "0.234",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_original_meta_get_default_control_uses_native_credential_and_transport",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_absent]",
+          "time": "0.278",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_disabled]",
+          "time": "0.234",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_inactive]",
+          "time": "0.275",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_deleted]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_staff]",
+          "time": "0.296",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[owner_duplicate]",
+          "time": "0.306",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_absent]",
+          "time": "0.261",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_duplicate]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_reauth]",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[connection_manual]",
+          "time": "0.265",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_foreign]",
+          "time": "0.343",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_duplicate]",
+          "time": "0.293",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_unselected]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_reauth]",
+          "time": "0.309",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_manual]",
+          "time": "0.325",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_alias_mismatch]",
+          "time": "0.323",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[account_numeric_type]",
+          "time": "0.283",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_absent]",
+          "time": "0.305",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_duplicate]",
+          "time": "0.246",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_expired]",
+          "time": "0.266",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[credential_invalid]",
+          "time": "0.294",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[permission_missing]",
+          "time": "0.326",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[permission_malformed]",
+          "time": "0.264",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[selection_over_limit]",
+          "time": "0.309",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[unsupported_api]",
+          "time": "0.308",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_requires_unique_native_owner_selection_and_read_credential[invalid_api]",
+          "time": "0.267",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_numeric_string_account_alias_is_selected_without_coercing_types",
+          "time": "0.304",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-owner_disabled]",
+          "time": "0.311",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-connection_reauth]",
+          "time": "0.292",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-permission_epoch]",
+          "time": "0.293",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-selection_changed]",
+          "time": "0.295",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-selected_set_changed]",
+          "time": "0.328",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-integration_identity_changed]",
+          "time": "0.263",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_rotated]",
+          "time": "0.261",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_scope_changed]",
+          "time": "0.339",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_subject_changed]",
+          "time": "0.306",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-account_replaced]",
+          "time": "0.261",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-credential_duplicate]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[1-api_changed]",
+          "time": "0.294",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-owner_disabled]",
+          "time": "0.280",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-connection_reauth]",
+          "time": "0.368",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-permission_epoch]",
+          "time": "0.323",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-selection_changed]",
+          "time": "0.311",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-selected_set_changed]",
+          "time": "0.325",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-integration_identity_changed]",
+          "time": "0.384",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_rotated]",
+          "time": "0.330",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_scope_changed]",
+          "time": "0.322",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_subject_changed]",
+          "time": "0.327",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-account_replaced]",
+          "time": "0.325",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-credential_duplicate]",
+          "time": "0.306",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_rechecks_source_bindings_after_native_get_without_timestamp_fence[2-api_changed]",
+          "time": "0.294",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[1]",
+          "time": "0.353",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[2]",
+          "time": "0.339",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[3]",
+          "time": "0.368",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_native_credential_token_must_match_fingerprinted_ciphertext[4]",
+          "time": "0.369",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-None]",
+          "time": "0.244",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-0]",
+          "time": "0.293",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-False]",
+          "time": "0.276",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-value3]",
+          "time": "0.291",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-value4]",
+          "time": "0.230",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+          "time": "0.277",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[spend_cap-1\\n2]",
+          "time": "0.280",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[amount_spent-None]",
+          "time": "0.275",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[amount_spent-1.5]",
+          "time": "0.291",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-None]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-sar]",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[currency-SARX]",
+          "time": "0.277",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[timezone_name-Unknown/Zone]",
+          "time": "0.291",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[timezone_name-False]",
+          "time": "0.250",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[id-act_99]",
+          "time": "0.259",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_missing_or_wrong_wire_fields_cannot_be_observed[id-1234567890]",
+          "time": "0.305",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[spend_cap]",
+          "time": "0.257",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[amount_spent]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[currency]",
+          "time": "0.245",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_actual_returned_fields_are_fingerprinted_twice_not_updated_time[timezone_name]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[forbidden]",
+          "time": "0.250",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[redirect]",
+          "time": "0.232",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[error]",
+          "time": "0.431",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[invalid_json]",
+          "time": "0.292",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[root_list]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_native_provider_errors_stay_unknown_without_redirect_retry_or_echo[missing_field]",
+          "time": "0.245",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[single_overflow_lying_header]",
+          "time": "0.387",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[combined_overflow]",
+          "time": "0.289",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[combined_exact_limit]",
+          "time": "0.280",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_two_reads_share_actual_128kib_stream_budget[lying_large_header]",
+          "time": "0.305",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_original_meta_get_default_keeps_its_existing_unbounded_buffered_branch",
+          "time": "0.294",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[expired]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[bool]",
+          "time": "0.291",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[nan]",
+          "time": "0.260",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_or_expired_deadline_does_not_start_native_read[infinite]",
+          "time": "0.234",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[naive]",
+          "time": "0.303",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[future]",
+          "time": "0.293",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[stale]",
+          "time": "0.408",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_invalid_observation_clock_cannot_restamp_saved_spend[not_datetime]",
+          "time": "0.243",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_caller_deadline_limits_whole_native_operation_and_closes_client",
+          "time": "0.353",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_external_cancellation_propagates_and_closes_native_client[cancel]",
+          "time": "0.291",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_external_cancellation_propagates_and_closes_native_client[outer_timeout]",
+          "time": "0.448",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_cancellation_during_stream_closes_response_and_client",
+          "time": "0.309",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_meta_management_readiness",
+          "name": "test_raw_meta_total_deadline_also_bounds_original_credential_mongo_read",
+          "time": "0.354",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_tiktok_campaign_management",
+      "total_xml_cases": 155,
+      "new_function_names": [
+        "test_scaling_absent_field_does_not_use_legacy_or_changelog_alias",
+        "test_scaling_actual_native_account_result_matches_fingerprinted_source",
+        "test_scaling_caller_deadline_includes_native_http_and_closes_provider",
+        "test_scaling_default_request_preserves_original_acknowledgement_compatibility",
+        "test_scaling_external_cancellation_is_joined_and_closes_native_resources",
+        "test_scaling_global_budget_and_cancellation_include_native_close_join",
+        "test_scaling_global_budget_cancels_original_account_mongo_read",
+        "test_scaling_invalid_or_expired_deadline_never_starts_provider_read",
+        "test_scaling_long_caller_deadline_cannot_extend_native_fourteen_second_operation",
+        "test_scaling_native_factory_cannot_change_the_authorized_token",
+        "test_scaling_native_source_must_bind_one_active_owner_and_account",
+        "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry",
+        "test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock",
+        "test_scaling_opaque_field_never_enters_original_create_body_or_confirmation",
+        "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims",
+        "test_scaling_original_account_and_read_control_keeps_legacy_field_mask",
+        "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning",
+        "test_scaling_raw_observation_uses_native_account_provider_and_one_selected_get",
+        "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at",
+        "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed",
+        "test_scaling_strict_response_requires_exact_native_zero_code",
+        "test_scaling_string_zero_acknowledgement_is_native_success_without_coercion"
+      ],
+      "new_function_xml_cases": 115,
+      "matches": [
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_raw_observation_uses_native_account_provider_and_one_selected_get",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_original_account_and_read_control_keeps_legacy_field_mask",
+          "time": "0.231",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[None-null]",
+          "time": "0.282",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[False-boolean]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[True-boolean]",
+          "time": "0.277",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[0-number]",
+          "time": "0.309",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[1.25-number]",
+          "time": "0.295",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[0-string]",
+          "time": "0.245",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[-string]",
+          "time": "0.281",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[value7-array]",
+          "time": "0.245",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[value8-object]",
+          "time": "0.295",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_present_json_values_have_no_null_zero_or_disabled_meaning[value9-object]",
+          "time": "0.266",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_absent_field_does_not_use_legacy_or_changelog_alias[budget_auto_adjust_strateg]",
+          "time": "0.308",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_absent_field_does_not_use_legacy_or_changelog_alias[budget_auto_adjust_strategy]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[owner_missing]",
+          "time": "0.276",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[owner_disabled]",
+          "time": "0.310",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[owner_inactive]",
+          "time": "0.324",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[owner_staff]",
+          "time": "0.261",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[owner_duplicate]",
+          "time": "0.263",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[connection_missing]",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[connection_disconnected]",
+          "time": "0.264",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[connection_manual]",
+          "time": "0.310",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[connection_reauth]",
+          "time": "0.265",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[connection_duplicate]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[account_foreign]",
+          "time": "0.307",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[account_disconnected]",
+          "time": "0.293",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[account_manual]",
+          "time": "0.310",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[account_duplicate]",
+          "time": "0.354",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[account_alias_mismatch]",
+          "time": "0.327",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[account_numeric]",
+          "time": "0.296",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[credential_missing]",
+          "time": "0.339",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[credential_duplicate]",
+          "time": "0.252",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[advertiser_removed]",
+          "time": "0.325",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[advertiser_scalar]",
+          "time": "0.294",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[advertiser_duplicate]",
+          "time": "0.263",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[credential_invalid]",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[oauth_unconfigured]",
+          "time": "0.264",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_source_must_bind_one_active_owner_and_account[unsupported_api]",
+          "time": "0.296",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[owner_disabled]",
+          "time": "0.330",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[account_disconnected]",
+          "time": "0.383",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[connection_revoked]",
+          "time": "0.332",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[permission_epoch]",
+          "time": "0.371",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[account_replaced]",
+          "time": "0.549",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[account_selection_changed]",
+          "time": "0.374",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[credential_rotated]",
+          "time": "0.245",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[credential_epoch_changed]",
+          "time": "0.281",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[credential_scope_changed]",
+          "time": "0.288",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[advertiser_removed]",
+          "time": "0.266",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_rechecks_actual_binding_after_read_not_only_updated_at[api_changed]",
+          "time": "0.273",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[False]",
+          "time": "0.246",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[0.0]",
+          "time": "0.230",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[True]",
+          "time": "0.231",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[1]",
+          "time": "0.214",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[None]",
+          "time": "0.229",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[00]",
+          "time": "0.218",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[code6]",
+          "time": "0.218",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_strict_response_requires_exact_native_zero_code[code7]",
+          "time": "0.226",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_default_request_preserves_original_acknowledgement_compatibility[False]",
+          "time": "0.232",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_default_request_preserves_original_acknowledgement_compatibility[0.0]",
+          "time": "0.227",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_string_zero_acknowledgement_is_native_success_without_coercion",
+          "time": "0.214",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[foreign_advertiser]",
+          "time": "0.217",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[foreign_campaign]",
+          "time": "0.228",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[numeric_advertiser]",
+          "time": "0.235",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[numeric_campaign]",
+          "time": "0.273",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[duplicate_rows]",
+          "time": "0.341",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[empty_rows]",
+          "time": "0.387",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[page_missing]",
+          "time": "0.312",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[page_boolean]",
+          "time": "0.228",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[total_number_bool]",
+          "time": "0.216",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[total_number_float]",
+          "time": "0.292",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[total_number_missing]",
+          "time": "0.240",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[total_page_bool]",
+          "time": "0.239",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[total_page_two]",
+          "time": "0.214",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[page_two]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_single_exact_row_and_typed_single_page_cannot_be_guessed[page_size_bool]",
+          "time": "0.250",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source[ciphertext-1]",
+          "time": "0.262",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source[ciphertext-2]",
+          "time": "0.279",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source[epoch-1]",
+          "time": "0.297",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source[epoch-2]",
+          "time": "0.280",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source[account_currency-1]",
+          "time": "0.339",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_actual_native_account_result_matches_fingerprinted_source[account_currency-2]",
+          "time": "0.296",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_factory_cannot_change_the_authorized_token",
+          "time": "0.231",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[oversized_lying_header]",
+          "time": "0.218",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[exact_byte_limit]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[lying_large_header]",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[forbidden]",
+          "time": "0.243",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[redirect]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[invalid_json]",
+          "time": "0.235",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_native_stream_keeps_actual_byte_limit_without_redirects_or_retry[nan_code]",
+          "time": "0.229",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[deep]",
+          "time": "0.246",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[nodes]",
+          "time": "0.234",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[array_items]",
+          "time": "0.229",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[object_keys]",
+          "time": "0.232",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[long_string]",
+          "time": "0.232",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[long_key]",
+          "time": "0.202",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[control_string]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[empty_key]",
+          "time": "0.218",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[aggregate_bytes]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_json_is_bounded_and_finite_without_schema_claims[nonfinite]",
+          "time": "0.220",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_invalid_or_expired_deadline_never_starts_provider_read[expired]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_invalid_or_expired_deadline_never_starts_provider_read[bool]",
+          "time": "0.233",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_invalid_or_expired_deadline_never_starts_provider_read[nan]",
+          "time": "0.235",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_invalid_or_expired_deadline_never_starts_provider_read[infinite]",
+          "time": "0.219",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_invalid_or_expired_deadline_never_starts_provider_read[huge_int]",
+          "time": "0.200",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock[naive]",
+          "time": "0.246",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock[future]",
+          "time": "0.249",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_observed_time_cannot_be_fabricated_from_invalid_clock[stale]",
+          "time": "0.226",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_caller_deadline_includes_native_http_and_closes_provider",
+          "time": "0.433",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_long_caller_deadline_cannot_extend_native_fourteen_second_operation",
+          "time": "12.204",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_external_cancellation_is_joined_and_closes_native_resources[http]",
+          "time": "0.202",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_external_cancellation_is_joined_and_closes_native_resources[stream]",
+          "time": "0.271",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_global_budget_and_cancellation_include_native_close_join[deadline]",
+          "time": "0.684",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_global_budget_and_cancellation_include_native_close_join[cancel]",
+          "time": "0.232",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_global_budget_cancels_original_account_mongo_read",
+          "time": "0.495",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_tiktok_campaign_management",
+          "name": "test_scaling_opaque_field_never_enters_original_create_body_or_confirmation",
+          "time": "0.408",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_ads_auto_sync_scheduler_v2",
+      "total_xml_cases": 90,
+      "new_function_names": [
+        "test_google_configuration_cancellation_propagates_and_closes_native_clients",
+        "test_google_configuration_does_not_requalify_invalid_observation_clock",
+        "test_google_configuration_final_running_cas_cannot_reinsert_positive_capsule",
+        "test_google_configuration_keeps_existing_native_read_bounds",
+        "test_google_configuration_optional_window_uses_original_run_expiry",
+        "test_google_configuration_rechecks_native_owner_account_epoch_and_run",
+        "test_google_configuration_safe_summary_and_status_never_echo_private_packet",
+        "test_google_native_status_keeps_malformed_cached_reason_unavailable",
+        "test_google_optional_configuration_failure_preserves_native_spend",
+        "test_google_original_reporting_failure_does_not_read_configuration",
+        "test_google_sync_observes_new_native_configuration_without_relabelling_spend"
+      ],
+      "new_function_xml_cases": 30,
+      "matches": [
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_sync_observes_new_native_configuration_without_relabelling_spend",
+          "time": "0.980",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_optional_configuration_failure_preserves_native_spend[daily]",
+          "time": "0.887",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_optional_configuration_failure_preserves_native_spend[missing_total]",
+          "time": "0.933",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_original_reporting_failure_does_not_read_configuration",
+          "time": "0.445",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[credential]",
+          "time": "0.900",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[credential_before_receipt]",
+          "time": "0.852",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[owner]",
+          "time": "0.853",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[connection]",
+          "time": "0.840",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[account]",
+          "time": "0.808",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[replacement]",
+          "time": "0.898",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[manager]",
+          "time": "0.899",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[selection]",
+          "time": "0.896",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[run_status]",
+          "time": "0.928",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[run_date]",
+          "time": "0.963",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[currency_before_r2]",
+          "time": "0.926",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_rechecks_native_owner_account_epoch_and_run[timezone_after_r2]",
+          "time": "0.824",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_final_running_cas_cannot_reinsert_positive_capsule",
+          "time": "0.939",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_keeps_existing_native_read_bounds[501]",
+          "time": "0.911",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_keeps_existing_native_read_bounds[pagination]",
+          "time": "0.818",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_keeps_existing_native_read_bounds[missing_required_field]",
+          "time": "0.742",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_keeps_existing_native_read_bounds[packet_size]",
+          "time": "1.087",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_keeps_existing_native_read_bounds[native_http]",
+          "time": "0.847",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_cancellation_propagates_and_closes_native_clients[False]",
+          "time": "0.849",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_cancellation_propagates_and_closes_native_clients[True]",
+          "time": "0.744",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_optional_window_uses_original_run_expiry",
+          "time": "3.299",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_does_not_requalify_invalid_observation_clock[naive]",
+          "time": "0.930",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_does_not_requalify_invalid_observation_clock[future]",
+          "time": "0.886",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_configuration_safe_summary_and_status_never_echo_private_packet",
+          "time": "0.907",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_native_status_keeps_malformed_cached_reason_unavailable[list]",
+          "time": "0.867",
+          "outcome": "passed"
+        },
+        {
+          "group": "providers",
+          "classname": "backend.tests.test_ads_auto_sync_scheduler_v2",
+          "name": "test_google_native_status_keeps_malformed_cached_reason_unavailable[object]",
+          "time": "0.896",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_mezan_mcp_ads_decision_marketing",
+      "total_xml_cases": 41,
+      "new_function_names": [
+        "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+        "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+        "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline",
+        "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+        "test_snapchat_weekly_entity_read_preserves_all_daily_facts",
+        "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+        "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates",
+        "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution",
+        "test_snapchat_windows_are_half_open_and_stop_at_now_or_end"
+      ],
+      "new_function_xml_cases": 19,
+      "matches": [
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[campaign]",
+          "time": "0.592",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[group]",
+          "time": "0.683",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_weekly_entity_read_preserves_all_daily_facts[ad]",
+          "time": "0.589",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_daily_limit_still_fails_closed_without_truncation",
+          "time": "0.129",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_exact_daily_capacity_preserves_next_window_row",
+          "time": "0.145",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff0]",
+          "time": "0.005",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff1]",
+          "time": "0.005",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff2]",
+          "time": "0.006",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[campaign-filters0]",
+          "time": "0.013",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[group-filters1]",
+          "time": "0.010",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[ad-filters2]",
+          "time": "0.011",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[duplicate-entity_fact_identity_ambiguous]",
+          "time": "0.007",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[missing-entity_period_coverage_incomplete]",
+          "time": "0.008",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[incomplete-entity_coverage_incomplete]",
+          "time": "0.007",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
+          "time": "0.425",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[rows]",
+          "time": "1.536",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[bytes]",
+          "time": "0.111",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[time]",
+          "time": "0.057",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ads_decision_marketing",
+          "name": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+          "time": "1.329",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_mezan_mcp_ai_executive",
+      "total_xml_cases": 45,
+      "new_function_names": [
+        "test_optional_financial_view_comparison_outside_month_and_exact_detail_dates",
+        "test_optional_financial_view_dense_native_full_refusal_is_preserved",
+        "test_optional_financial_view_descriptor_is_executive_only",
+        "test_optional_financial_view_final_fences_discard_result",
+        "test_optional_financial_view_has_no_detail_or_campaign_probe_reads",
+        "test_optional_financial_view_invalid_enum_and_types_rejected_publicly",
+        "test_optional_financial_view_is_rejected_on_every_other_tool",
+        "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged",
+        "test_optional_financial_view_original_owner_scope_gates_still_apply",
+        "test_optional_financial_view_public_native_null_sections_and_links"
+      ],
+      "new_function_xml_cases": 27,
+      "matches": [
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_descriptor_is_executive_only",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_public_native_null_sections_and_links",
+          "time": "0.430",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved[row_budget]",
+          "time": "22.804",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_dense_native_full_refusal_is_preserved[byte_budget]",
+          "time": "19.189",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[unknown]",
+          "time": "0.184",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[]",
+          "time": "0.199",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[None]",
+          "time": "0.199",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[True]",
+          "time": "0.199",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[0]",
+          "time": "0.183",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[value5]",
+          "time": "0.202",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_invalid_enum_and_types_rejected_publicly[value6]",
+          "time": "0.202",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_ads_decision_dashboard]",
+          "time": "0.215",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_business_profitability]",
+          "time": "0.182",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_campaign_profitability]",
+          "time": "0.185",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_inventory_availability]",
+          "time": "0.214",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_product_profitability]",
+          "time": "0.187",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_order_profitability]",
+          "time": "0.197",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_is_rejected_on_every_other_tool[mezan_ads_budget_monitor]",
+          "time": "0.212",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_has_no_detail_or_campaign_probe_reads",
+          "time": "0.294",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged[mandatory_rows]",
+          "time": "7.718",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_mandatory_financial_budget_failure_is_not_salvaged[mandatory_bytes]",
+          "time": "4.324",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[disabled_owner]",
+          "time": "0.210",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[missing_scope]",
+          "time": "0.202",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_original_owner_scope_gates_still_apply[wrong_subject]",
+          "time": "0.231",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_final_fences_discard_result[owner_revocation]",
+          "time": "0.289",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_final_fences_discard_result[release_change]",
+          "time": "0.295",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_executive",
+          "name": "test_optional_financial_view_comparison_outside_month_and_exact_detail_dates",
+          "time": "0.450",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_operational_order_charge_export",
+      "total_xml_cases": 71,
+      "new_function_names": [
+        "test_charge_timeout_retains_ready_finance_and_expiring_safe_outcome",
+        "test_current_finance_missing_charge_recovers_through_fresh_native_job",
+        "test_duplicate_outcome_start_cannot_downgrade_success",
+        "test_last_admitted_job_still_renews_without_replenishing_ceiling",
+        "test_legacy_native_generation_without_outcome_can_recover",
+        "test_malformed_optional_metadata_does_not_break_read_only_balances",
+        "test_null_charge_capture_is_blocked_metadata_not_zero_cost",
+        "test_null_recovery_control_cannot_reset_admission_budget",
+        "test_optional_charge_failure_has_bound_safe_read_only_status",
+        "test_original_terminal_native_failure_is_not_force_requeued",
+        "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job",
+        "test_outcome_guard_time_cannot_add_a_post_deadline_write",
+        "test_outcome_publication_retains_original_native_context_fences",
+        "test_permanent_charge_denial_does_not_loop_or_consume_admission",
+        "test_published_charge_stops_maintenance_without_new_demand",
+        "test_recovery_cooldown_and_ceiling_survive_new_generations_and_restart",
+        "test_recovery_keeps_original_resource_refusal",
+        "test_recovery_rechecks_authority_source_and_job_after_admission",
+        "test_recovery_replicas_share_one_admission_and_native_key",
+        "test_running_phase_requires_native_expiry_and_cannot_block_recovery",
+        "test_same_native_key_keeps_ready_cache_until_original_expiry_before_recovery"
+      ],
+      "new_function_xml_cases": 44,
+      "matches": [
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_optional_charge_failure_has_bound_safe_read_only_status[automatic_failure]",
+          "time": "0.621",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_current_finance_missing_charge_recovers_through_fresh_native_job[automatic_failure]",
+          "time": "1.275",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_published_charge_stops_maintenance_without_new_demand[automatic]",
+          "time": "0.731",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_legacy_native_generation_without_outcome_can_recover[automatic_failure]",
+          "time": "1.016",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_replicas_share_one_admission_and_native_key[automatic_failure]",
+          "time": "1.083",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_cooldown_and_ceiling_survive_new_generations_and_restart[automatic_failure]",
+          "time": "1.880",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[not_captured-automatic_failure]",
+          "time": "0.623",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[native_charge_export_source_capacity-automatic_failure]",
+          "time": "0.623",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[native_charge_export_cpu_capacity-automatic_failure]",
+          "time": "0.639",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_permanent_charge_denial_does_not_loop_or_consume_admission[native_charge_export_generation_conflict-automatic_failure]",
+          "time": "0.565",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_keeps_original_resource_refusal[warning-True-resource_pressure-automatic_failure]",
+          "time": "0.602",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_keeps_original_resource_refusal[normal-False-resource_budget_unavailable-automatic_failure]",
+          "time": "0.586",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_rechecks_authority_source_and_job_after_admission[owner-automatic_failure]",
+          "time": "0.663",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_rechecks_authority_source_and_job_after_admission[revision-automatic_failure]",
+          "time": "0.662",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_rechecks_authority_source_and_job_after_admission[release-automatic_failure]",
+          "time": "0.631",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_rechecks_authority_source_and_job_after_admission[flags-automatic_failure]",
+          "time": "0.616",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_recovery_rechecks_authority_source_and_job_after_admission[job-automatic_failure]",
+          "time": "0.690",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[owner-automatic_failure]",
+          "time": "0.596",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[revision-automatic_failure]",
+          "time": "0.568",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[release-automatic_failure]",
+          "time": "0.491",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[flags-automatic_failure]",
+          "time": "0.522",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[job-automatic_failure]",
+          "time": "0.599",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[job_start-automatic_failure]",
+          "time": "0.570",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_publication_retains_original_native_context_fences[job_source-automatic_failure]",
+          "time": "0.538",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job[finance_generation-automatic_failure]",
+          "time": "0.576",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job[job_generation-automatic_failure]",
+          "time": "0.706",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_CAS_cannot_overwrite_a_new_financial_generation_or_job[job_started_at-automatic_failure]",
+          "time": "0.613",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_duplicate_outcome_start_cannot_downgrade_success[automatic]",
+          "time": "0.729",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_null_charge_capture_is_blocked_metadata_not_zero_cost[automatic_failure]",
+          "time": "0.646",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[None-automatic_failure]",
+          "time": "0.580",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[bad1-automatic_failure]",
+          "time": "0.600",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[bad2-automatic_failure]",
+          "time": "0.587",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_malformed_optional_metadata_does_not_break_read_only_balances[bad3-automatic_failure]",
+          "time": "0.597",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_null_recovery_control_cannot_reset_admission_budget[automatic_failure]",
+          "time": "0.630",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_original_terminal_native_failure_is_not_force_requeued[automatic_failure]",
+          "time": "0.679",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_charge_timeout_retains_ready_finance_and_expiring_safe_outcome[automatic_failure]",
+          "time": "8.797",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[None-automatic_failure]",
+          "time": "0.743",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[2099-01-01T00:00:00+00:00-automatic_failure]",
+          "time": "0.695",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[until2-automatic_failure]",
+          "time": "0.692",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_running_phase_requires_native_expiry_and_cannot_block_recovery[until3-automatic_failure]",
+          "time": "0.730",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_guard_time_cannot_add_a_post_deadline_write[running-automatic_failure]",
+          "time": "0.797",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_outcome_guard_time_cannot_add_a_post_deadline_write[native_charge_export_unavailable-automatic_failure]",
+          "time": "0.728",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_last_admitted_job_still_renews_without_replenishing_ceiling[automatic_failure]",
+          "time": "1.149",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_operational_order_charge_export",
+          "name": "test_same_native_key_keeps_ready_cache_until_original_expiry_before_recovery[automatic_failure]",
+          "time": "1.381",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_mezan_ai_team_plans",
+      "total_xml_cases": 17,
+      "new_function_names": [
+        "test_public_native_id_roundtrip_plan_activation_after_restart",
+        "test_public_plan_does_not_restore_unbound_native_identifiers",
+        "test_public_plan_final_capacity_after_native_identifier_restoration"
+      ],
+      "new_function_xml_cases": 6,
+      "matches": [
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_ai_team_plans",
+          "name": "test_public_native_id_roundtrip_plan_activation_after_restart",
+          "time": "0.490",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_ai_team_plans",
+          "name": "test_public_plan_does_not_restore_unbound_native_identifiers[missing]",
+          "time": "0.291",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_ai_team_plans",
+          "name": "test_public_plan_does_not_restore_unbound_native_identifiers[foreign]",
+          "time": "0.298",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_ai_team_plans",
+          "name": "test_public_plan_does_not_restore_unbound_native_identifiers[wrong_kind]",
+          "time": "0.328",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_ai_team_plans",
+          "name": "test_public_plan_does_not_restore_unbound_native_identifiers[invalid_revision]",
+          "time": "0.286",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_ai_team_plans",
+          "name": "test_public_plan_final_capacity_after_native_identifier_restoration",
+          "time": "0.290",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    },
+    {
+      "module": "test_mezan_mcp_ai_team",
+      "total_xml_cases": 57,
+      "new_function_names": [
+        "test_native_memory_and_schedule_envelope_capacity_after_restoration",
+        "test_owner_instruction_first_save_replay_lookup_after_restart",
+        "test_owner_overview_native_schedule_key_supports_actual_activation",
+        "test_public_memory_identifier_requires_typed_native_owner_binding",
+        "test_public_native_id_roundtrip_memory_lookup_after_restart",
+        "test_public_native_id_roundtrip_schedule_activation_after_restart",
+        "test_public_native_memory_foreign_lookup_stays_tenant_bound",
+        "test_public_schedule_identifier_requires_typed_native_owner_binding",
+        "test_saved_memory_first_save_replay_get_search_after_restart"
+      ],
+      "new_function_xml_cases": 46,
+      "matches": [
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_native_id_roundtrip_memory_lookup_after_restart",
+          "time": "0.312",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_native_id_roundtrip_schedule_activation_after_restart[False]",
+          "time": "0.437",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_native_id_roundtrip_schedule_activation_after_restart[True]",
+          "time": "0.369",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[valid]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_owner]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[foreign_owner]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[unbound_owner]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_native_id]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_record_id]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[uppercase]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[non_hex]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[short]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[long]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[non_string]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[unknown_record_type]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[secret_text]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_value]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[valid]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_owner]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[foreign_owner]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[unbound_owner]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_native_id]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[uppercase]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_hex]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[short]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[long]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_kind]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_state]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_kind]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_state]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[boolean_revision]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[zero_revision]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_value]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+          "time": "0.002",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+          "time": "0.001",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_public_native_memory_foreign_lookup_stays_tenant_bound",
+          "time": "0.302",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_saved_memory_first_save_replay_get_search_after_restart",
+          "time": "0.329",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_owner_overview_native_schedule_key_supports_actual_activation",
+          "time": "0.387",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_memory_get-record_id]",
+          "time": "0.449",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_schedules-schedule_id]",
+          "time": "0.695",
+          "outcome": "passed"
+        },
+        {
+          "group": "core",
+          "classname": "backend.tests.test_mezan_mcp_ai_team",
+          "name": "test_owner_instruction_first_save_replay_lookup_after_restart",
+          "time": "0.290",
+          "outcome": "passed"
+        }
+      ],
+      "qualification": "New functions derived from immutable base/source AST; existing-function parameter additions, if any, are not inferred as new by this method."
+    }
+  ],
+  "binding": "Local executions on exact staged tree with baseline HEAD; not new source CI."
+}

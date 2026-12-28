@@ -1,0 +1,36 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "specification": "PASS for exact20-path composition, invariant preservation and approved scope union, subject to frozen commit independent check.",
+  "quality": "QUALIFIED local679P/0FES; fresh Linux CI and canonical candidate validation pending.",
+  "risks": [
+    {
+      "risk": "Inventory/gateway/security/profile/frontend regression from replay",
+      "control": "7673 outside20 exact8b;19 exactA091; scope exact8b plus exact3line insertion;96scope tests incl17 workflow cases; latest-gateway public executive/team tests pass.",
+      "state": "No material local/composition finding; independent review pending sourceSHA binding."
+    },
+    {
+      "risk": "View conceals failed full report or unknown costs/fees",
+      "control": "Original full path and capacity rejection tests retained; optional financial_and_team explicit null/not_requested sections and exact links; mandatory budget failures remain fatal.",
+      "state": "Current local45 executive cases PASS; fresh Linux CI pending."
+    },
+    {
+      "risk": "Provider/recovery/team security and global budget behavior",
+      "control": "Exact reviewed runtime blobs, native disposable UUID tests, 104new Meta/115TikTok/30scheduler/19Snap/27executive cases matched in current localXML;71charge/74team total. No writes to real providers/business systems.",
+      "state": "Current bounded checks PASS; original CI context and skips still must be audited."
+    },
+    {
+      "risk": "Local platform/dependency mismatch",
+      "control": "Actual Python3.13.15 Windows metadata captured inclfastapi0.110.1/pytest9.0.3; Linux workflow uses pinned distinct deps. No local loader/POSIX/HTTP/package claim, waiver or emulation.",
+      "state": "Fresh sourceCI/canonical Linux candidate required."
+    },
+    {
+      "risk": "Release lineage/input drift or accidental publication",
+      "control": "Soleparent8b; exactremote; source20only; empty intent delta/fullhistory; historical A091/B5887 not ancestors. No B/intent/app/Code/lease/merge/publish actions.",
+      "state": "Source only; actual new release and connector acceptance unverified."
+    }
+  ],
+  "retained_early_failures": [
+    "Wrong guessed remote ref fetch failed then immutableSHA succeeded",
+    "Pre-write CRLF/LF assertion failed; exact immutable LF composition and staged-tree checks resolved without changing Git/environment guards."
+  ]
+}
