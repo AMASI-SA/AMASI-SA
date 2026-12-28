@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "files": [
+    {
+      "path": "FINAL-RESULT-QUALIFICATION.json",
+      "bytes": 3672,
+      "sha256": "7e43c4fe4f99d51fd255f7f97b5b1b9bd9e8d4accd58be335d3c047bd67290ed"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 2716,
+      "sha256": "b6656a0d04065e1d2a10423e4794365a6548fb48f534f720951464d1f7c57c24"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 7753,
+      "sha256": "e8c306cc17507eead0533c71277683305790f16236b847eb4076dd3dfe456ea1"
+    },
+    {
+      "path": "SEALED-PACKET-PROOF.json",
+      "bytes": 1238,
+      "sha256": "8aadf1392181a605aeaffd09f62ee0ec6a24180f0fd8e113d34f5499eec461f1"
+    },
+    {
+      "path": "UNION-RESULT-REVIEW-RAW-01.zip",
+      "bytes": 99689,
+      "sha256": "402c9a7a4657cb5b09308c27d24cf7bd05e399f73ba4917cfb2f0e65d1981e7b"
+    },
+    {
+      "path": "UPSTREAM-PUBLIC-READBACK-PROOF.json",
+      "bytes": 4838,
+      "sha256": "9d5390a4efae770be1a152165e49236441898aeb65d083ae42ad7c6be87dce88"
+    }
+  ]
+}

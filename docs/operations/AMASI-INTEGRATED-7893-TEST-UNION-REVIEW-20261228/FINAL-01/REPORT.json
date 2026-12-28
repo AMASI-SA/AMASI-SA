@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_CURRENT_TEST_UNION_AND_LOCAL_PYTEST_EVIDENCE_WITH_ORIGINAL_WRAPPER_EXIT1",
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "PR": 2615,
+  "scope": "Independent identity/coverage/outcome qualification of original current integrated tests. Runtime composition is reviewed separately by R11/root; this is not source-CI, release or publication approval.",
+  "collection_checkpoint": {
+    "immutable_commit": "1c201c03bd46ede1e918d474760693a7ef95699c",
+    "prefix": "docs/operations/AMASI-INTEGRATED-7893-TEST-UNION-REVIEW-20261228/COLLECTION-01/",
+    "report_sha256": "65108cf7e20bb3bf839d637b0ea3b81831d6dd1a1f122e0661a3042ec073183c",
+    "manifest_sha256": "8c7162475b6d91f020c61e44030f4121ce7f50bb6ddc81d3e54bc1fe253b27d7",
+    "readback_sha256": "f3b8991f65d3aaba9694ab0283d31923a796ad51233adbfb6992dbffae328034",
+    "original_pending_status_retained": true,
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8143006363"
+  },
+  "current_case_coverage": {
+    "actual_nodes": 661,
+    "unique_native_and_canonical_case_IDs": 661,
+    "whole_modules_once": 16,
+    "all_prior_required_union_cases": 590,
+    "prior_overlap_instances_deduped": 46,
+    "additional_complete_original_fixture_module": 71,
+    "critical_subsets": {
+      "A4new": 75,
+      "R4new": 57,
+      "Snapnew": 42,
+      "descriptor_in_actual_whole_ads_decision_module": 1,
+      "generation_race_False_True": 2
+    },
+    "missing": 0,
+    "duplicate": 0,
+    "phase_or_scope_selector_dropping_required_case": false,
+    "component_case_successes_not_transferred": true
+  },
+  "case_source_integrity": {
+    "selected_test_files_byte_exact_to_reviewed_component_or_fixture_inputs": true,
+    "all_function_bodies_and_parametrization_AST_preserved": {
+      "A4": 121,
+      "R4": 138,
+      "Snap": 59
+    },
+    "descriptor_position_and_body_A4_exact": true,
+    "fixture_6ed_blob_exact": true,
+    "START_plan_harness_current_source_hashes_bound": true
+  },
+  "actual_result": {
+    "pytest_exit": 0,
+    "pytest_passed": 661,
+    "pytest_failures": 0,
+    "pytest_errors": 0,
+    "pytest_skips": 0,
+    "wrapper_exit": 1,
+    "wall_seconds": 286.25704699999187,
+    "source_and_current_HEAD_unchanged": true,
+    "original_XML_matches_COLLECTED_every_node": true,
+    "actual_logged_source_and_test_imports": 595,
+    "import_origins": {
+      "C_current_worktree": 353,
+      "D_immutable_dependency_export": 242
+    },
+    "all_595_raw_LF_Git_bound_to_7893": true,
+    "all_24_START_selected_source_bindings_verified": true,
+    "missing_or_mismatched_imports": 0,
+    "fresh_pycache_prefix_uncreated": true,
+    "stderr_bytes": 529,
+    "stderr_sha256": "7412b6d3c76dcb65713e5928025fb43ee1cca3f3734f005a9724d568bdf5d05f",
+    "stdout_sha256": "3c0d1f50d1798be98c9ada682c1cb6f818a9527f4d2592ba271509cc9909acb1",
+    "XML_sha256": "e4777c39f51e0270b188b9de32f323a1db7e2ac51cbfca8fb015bf9647c6d86c",
+    "RESULT_sha256": "22bf4d6238bb65959c5b4ca81fb279ec966c86871b6240088084d873a8269f63",
+    "AUDIT_private_sha256": "d7eaa3475676890bec3278071b3a25c5bffea2cd97e3ac3f99c5c4f241041c80"
+  },
+  "observer_qualification": {
+    "original_failure": "AssertionError: original fixture cleanup not complete; no harness cleanup",
+    "finite_prefix_allowlist_omissions": 3,
+    "original_observed_names": 383,
+    "original_successful_fixture_drops": 383,
+    "original_empty_checks": 380,
+    "followup_exact_recorded_names_read_only_empty": 3,
+    "ownership_and_finally_drops_bound_to_exact_current_source": true,
+    "public_prefixes": [
+      "mezan_ads_bson_hours_",
+      "mezan_ads_decision_marketing_",
+      "mezan_snap_windows_"
+    ],
+    "public_qualification_sha256": "7fb245debf4d8e38508e6b658ed159355ec914c65c14cebeb0a33550d7ecf13c",
+    "private_read_receipt_sha256": "a8fd95802d9bea720643b1d40899764f8d8ec2c82adabe6127b3f4c0c3dcaf91",
+    "original_wrapper_failure_and_raw_AUDIT_unchanged": true,
+    "no_followup_cleanup_writes_or_test_collection_rerun": true,
+    "original_foreign_label_not_production_access_evidence": true,
+    "all_empty_evidence_is_original_380_plus_followup_3_not_original_383_checks": true
+  },
+  "archive_custody": {
+    "public": {
+      "file": "INTEGRATION-7893-PUBLIC-EVIDENCE-01.zip",
+      "bytes": 651927,
+      "sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9",
+      "manifest_sha256": "ed2978fa5cb5a643a1fdfd2c3aacdc4d613762bb3c2c5982f1114dcf99e42d8c",
+      "members": 55,
+      "all_member_hashes": 54,
+      "CRC": true,
+      "scope": "Public sanitized full-byte evidence"
+    },
+    "private_D_only": {
+      "file": "INTEGRATION-7893-PRIVATE-RAW-01.zip",
+      "bytes": 3598749,
+      "sha256": "0e8d49491c4d6477e46769b7fefa5375f0b6496ac81387aaf65a3826033fcca5",
+      "manifest_sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e",
+      "members": 342,
+      "all_member_hashes": 341,
+      "CRC": true,
+      "scope": "Private D-only raw; not uploaded or copied into reviewer public artifact"
+    },
+    "all_public_54_and_private_341_member_hashes_and_CRC_verified": true,
+    "original_RESULT_XML_STREAMS_START_COLLECTED_equal_packets": true,
+    "no_recorded_private_DB_name_or_UUID_suffix_in_public_archive": true,
+    "public_summary_all_595_module_rows_equal_private_AUDIT": true,
+    "raw_private_AUDIT_and_UUIDs_excluded_from_reviewer_public_artifact": true,
+    "upstream_remote_status": {
+      "public_commit": "e7aed1e4eb8f993e735e76e2e9092cab8c3e470f",
+      "prefix": "docs/operations/AMASI-R2-R3-R4-CATALOG-INTEGRATION-20261228/NATIVE-01/",
+      "eight_original_API_readback_responses_independently_decoded_and_Git_blob_bound": true,
+      "original_provider_responses_reused_without_duplicate_network_GET": true,
+      "proof_sha256": "9d5390a4efae770be1a152165e49236441898aeb65d083ae42ad7c6be87dce88",
+      "private_full_raw_remains_D_only": true
+    }
+  },
+  "limits": [
+    "Original local Windows execution with loopback disposable Mongo, local ASGI/MockTransport and controlled Task fixtures only. No native worker/production activation or provider/model actions.",
+    "I/O refusal counters dotenv/external sockets/DNS/subprocess are zero; allowed Mongo and stdlib IPC were used. This is a process-local observer, not an exhaustive machine or production trace.",
+    "Pytest passed and original wrapper exited1. Supplemental source/drop/read-empty provenance qualifies the result; it does not rewrite a successful wrapper exit or erase the finite-prefix defect.",
+    "No Linux/source-CI acceptance, current provider/financial facts, always-on proof, all-account/native spend-cap guarantee, new candidate/B or publication acceptance.",
+    "Component237/288/111 and75/57/42 are input identities/subsets. Current661 outcomes alone are counted."
+  ],
+  "reviewer": {
+    "collection_runs": 0,
+    "test_suite_runs": 0,
+    "DB_calls": 0,
+    "Actions_calls": 0,
+    "source_edits": 0,
+    "verification_commands": [
+      {
+        "file": "VERIFY-CURRENT-RESULT.py",
+        "exit": 0,
+        "toolchunk": "734b8b"
+      },
+      {
+        "file": "VERIFY-SEALED-PACKETS.py",
+        "exit": 0,
+        "toolchunk": "daeb99"
+      }
+    ],
+    "first_metadata_oracle_errors_preserved": [
+      "Repository cwd vs backend cwd comparison corrected using pinned source root.",
+      "Public summary uses original_private_AUDIT_sha256; guessed field key corrected without original change."
+    ]
+  },
+  "next": "Coordinate current-source CI evidence with its sole collector R11 and root integration review; preserve the wrapper qualification. No rerun or publication inference.",
+  "production_changed": false
+}

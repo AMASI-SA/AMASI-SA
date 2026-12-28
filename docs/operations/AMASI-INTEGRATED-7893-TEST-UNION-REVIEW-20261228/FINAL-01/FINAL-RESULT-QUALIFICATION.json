@@ -1,0 +1,75 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "verdict": "QUALIFIED_UNION_AND_CURRENT_PYTEST_OUTCOMES_PASS_ORIGINAL_WRAPPER_REFUSAL_RETAINED",
+  "pytest_exit": 0,
+  "wrapper_exit": 1,
+  "all_original_661_nodes_PASS_0FES": true,
+  "XML_equals_actual_COLLECTED_case_set": true,
+  "all590_input_cases_and75_57_42_subsets_present_and_passed": true,
+  "descriptor_and_both_generation_race_cases_passed_once": true,
+  "actual_imported_source_and_test_modules_raw_LF_Git_bound": 595,
+  "module_origins": {
+    "C_current_worktree": 353,
+    "D_immutable_dependency_export": 242
+  },
+  "current_source_hashes_in_START_bound": 24,
+  "source_unchanged_and_actual_HEAD_verified": true,
+  "original_AUDIT_sha256": "d7eaa3475676890bec3278071b3a25c5bffea2cd97e3ac3f99c5c4f241041c80",
+  "original_RESULT_sha256": "22bf4d6238bb65959c5b4ca81fb279ec966c86871b6240088084d873a8269f63",
+  "original_XML_sha256": "e4777c39f51e0270b188b9de32f323a1db7e2ac51cbfca8fb015bf9647c6d86c",
+  "original_stderr_bytes": 529,
+  "original_stderr_sha256": "7412b6d3c76dcb65713e5928025fb43ee1cca3f3734f005a9724d568bdf5d05f",
+  "original_stdout_sha256": "3c0d1f50d1798be98c9ada682c1cb6f818a9527f4d2592ba271509cc9909acb1",
+  "outer_wall_seconds": 286.25704699999187,
+  "original_383_observed_equal_383_successful_fixture_drops": true,
+  "original_380_remaining_checks_empty": true,
+  "original_unlisted_label_count_retained": 3,
+  "three_original_UUID_creators_finally_drops_bound": [
+    {
+      "function": "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+      "function_line": 372,
+      "original_drop_lines": [
+        394
+      ],
+      "original_successful_drop_observed": true,
+      "prefix_line": 380,
+      "public_prefix": "mezan_ads_bson_hours_",
+      "read_only_collection_count_after": 0,
+      "source": "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    },
+    {
+      "function": "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+      "function_line": 327,
+      "original_drop_lines": [
+        352
+      ],
+      "original_successful_drop_observed": true,
+      "prefix_line": 334,
+      "public_prefix": "mezan_ads_decision_marketing_",
+      "read_only_collection_count_after": 0,
+      "source": "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    },
+    {
+      "function": "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+      "function_line": 611,
+      "original_drop_lines": [
+        654
+      ],
+      "original_successful_drop_observed": true,
+      "prefix_line": 620,
+      "public_prefix": "mezan_snap_windows_",
+      "read_only_collection_count_after": 0,
+      "source": "backend/tests/test_mezan_mcp_ads_decision_marketing.py"
+    }
+  ],
+  "followup_three_names_read_only_empty_bound_to_original_AUDIT": true,
+  "followup_private_receipt_sha256": "a8fd95802d9bea720643b1d40899764f8d8ec2c82adabe6127b3f4c0c3dcaf91",
+  "public_qualification_sha256": "7fb245debf4d8e38508e6b658ed159355ec914c65c14cebeb0a33550d7ecf13c",
+  "original_wrapper_no_success_rewrite": true,
+  "no_cleanup_writes_or_test_collection_rerun_in_followup": true,
+  "original_no_dotenv_external_socket_DNS_subprocess_refusals": true,
+  "raw_AUDIT_and_private_names_not_exported_to_public_artifact": true,
+  "reviewer_collection_suite_DB_Actions_calls": 0,
+  "qualification": "Source-only local Windows tests and original finite-list observer plus explicitly linked read-only emptiness addendum. Pytest passed; original wrapper exit1 remains. No Linux CI, provider/current financial state, live worker, source release or publication acceptance."
+}

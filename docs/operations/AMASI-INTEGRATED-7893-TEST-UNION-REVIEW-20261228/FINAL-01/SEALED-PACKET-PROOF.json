@@ -1,0 +1,30 @@
+{
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "packets": [
+    {
+      "file": "INTEGRATION-7893-PUBLIC-EVIDENCE-01.zip",
+      "bytes": 651927,
+      "sha256": "105c1ceccc731f9ad3e367bf9921c8603f316f4d5db4d4405de3f620d461ffd9",
+      "manifest_sha256": "ed2978fa5cb5a643a1fdfd2c3aacdc4d613762bb3c2c5982f1114dcf99e42d8c",
+      "members": 55,
+      "all_member_hashes": 54,
+      "CRC": true,
+      "scope": "Public sanitized full-byte evidence"
+    },
+    {
+      "file": "INTEGRATION-7893-PRIVATE-RAW-01.zip",
+      "bytes": 3598749,
+      "sha256": "0e8d49491c4d6477e46769b7fefa5375f0b6496ac81387aaf65a3826033fcca5",
+      "manifest_sha256": "762edcdf28ebdd94480ccf167b06ec3b338156574ba1c890ffb9712d060ac94e",
+      "members": 342,
+      "all_member_hashes": 341,
+      "CRC": true,
+      "scope": "Private D-only raw; not uploaded or copied into reviewer public artifact"
+    }
+  ],
+  "public_archive_contains_no_exact_recorded_private_DB_name_or_UUID_suffix": true,
+  "original_result_XML_streams_and_collection_byte_bound_in_both_packets": true,
+  "public_summary_595_module_rows_equal_original_private_AUDIT": true,
+  "raw_private_AUDIT_omitted_from_public": true,
+  "reviewer_no_suite_collection_DB_Actions": true
+}

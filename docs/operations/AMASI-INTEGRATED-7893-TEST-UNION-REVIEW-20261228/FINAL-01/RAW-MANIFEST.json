@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "scope": "Current local test union and result qualification; original wrapperexit1 retained. Private DB IDs and rawAUDIT excluded.",
+  "files": [
+    {
+      "path": "REPORT-FINAL.json",
+      "bytes": 7753,
+      "sha256": "e8c306cc17507eead0533c71277683305790f16236b847eb4076dd3dfe456ea1"
+    },
+    {
+      "path": "FINAL-RESULT-QUALIFICATION.json",
+      "bytes": 3672,
+      "sha256": "7e43c4fe4f99d51fd255f7f97b5b1b9bd9e8d4accd58be335d3c047bd67290ed"
+    },
+    {
+      "path": "SEALED-PACKET-PROOF.json",
+      "bytes": 1238,
+      "sha256": "8aadf1392181a605aeaffd09f62ee0ec6a24180f0fd8e113d34f5499eec461f1"
+    },
+    {
+      "path": "UPSTREAM-PUBLIC-READBACK-PROOF.json",
+      "bytes": 4838,
+      "sha256": "9d5390a4efae770be1a152165e49236441898aeb65d083ae42ad7c6be87dce88"
+    },
+    {
+      "path": "CURRENT-IMPORT-IDENTITIES.json",
+      "bytes": 244154,
+      "sha256": "3bc03073f145ffd8374ed6883b5fba93aa66d03093583d4c843b3955b70c7f33"
+    },
+    {
+      "path": "OBSERVER-EXIT1-QUALIFICATION-ORIGINAL.json",
+      "bytes": 2323,
+      "sha256": "7fb245debf4d8e38508e6b658ed159355ec914c65c14cebeb0a33550d7ecf13c"
+    },
+    {
+      "path": "VERIFY-CURRENT-RESULT.py",
+      "bytes": 8397,
+      "sha256": "1c0cca580d0d7ecff95a83a90a21968ff8e2bec19b5b137424da9df0173470c9"
+    },
+    {
+      "path": "VERIFY-SEALED-PACKETS.py",
+      "bytes": 3320,
+      "sha256": "4fff4bef56c7c70d40d1402f81ec5ef66ebe08e9e8be99fbfcdccaed0242761b"
+    },
+    {
+      "path": "VERIFY-SEALED-PACKETS-FIRST.py",
+      "bytes": 3082,
+      "sha256": "6b101a14e0b0928faf604ab7573fc5b099e78cd8dd1122039ad16e11a1e2d5dc"
+    },
+    {
+      "path": "VERIFY-UPSTREAM-READBACK.py",
+      "bytes": 1832,
+      "sha256": "16716408b2e8113c16bcefba88c9809f4954078f4773e2ab68241df4acd7ea53"
+    },
+    {
+      "path": "PACKET-VERIFIER-FIRST-CLASSIFICATION.json",
+      "bytes": 321,
+      "sha256": "42258601b8ad83b145b8a152240304c2bb7a97b3780dfcf091552caf356d3fdc"
+    },
+    {
+      "path": "original-public-result/RESULT.json",
+      "bytes": 537,
+      "sha256": "22bf4d6238bb65959c5b4ca81fb279ec966c86871b6240088084d873a8269f63"
+    },
+    {
+      "path": "original-public-result/junit.xml",
+      "bytes": 82752,
+      "sha256": "e4777c39f51e0270b188b9de32f323a1db7e2ac51cbfca8fb015bf9647c6d86c"
+    },
+    {
+      "path": "original-public-result/stderr.txt",
+      "bytes": 529,
+      "sha256": "7412b6d3c76dcb65713e5928025fb43ee1cca3f3734f005a9724d568bdf5d05f"
+    },
+    {
+      "path": "original-public-result/stdout.txt",
+      "bytes": 4155,
+      "sha256": "3c0d1f50d1798be98c9ada682c1cb6f818a9527f4d2592ba271509cc9909acb1"
+    }
+  ]
+}
