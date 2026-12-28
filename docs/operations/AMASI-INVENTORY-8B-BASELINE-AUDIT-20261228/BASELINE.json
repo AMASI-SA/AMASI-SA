@@ -1,0 +1,1144 @@
+{
+  "task": "AMASI-INVENTORY-8B-BASELINE-AUDIT-20261228",
+  "old_production": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+  "new_production_pin": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "new_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+  "new_parents": [
+    "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "6201a1d94773d77e9023e74ffce00217fb9f6bf3"
+  ],
+  "source091": "091045b7643c8d8bad9c1b0b2e6126646312d92f",
+  "tree_entry_counts": {
+    "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f": 7679,
+    "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8": 7693,
+    "091045b7643c8d8bad9c1b0b2e6126646312d92f": 7679
+  },
+  "actual_changed_paths": [
+    ".github/workflows/mezan-mcp-gateway-tests.yml",
+    ".github/workflows/operational-balance-web.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    ".github/workflows/warehouse-cabinet-archive.yml",
+    "backend/inventory_bin_occupancy.py",
+    "backend/inventory_option_policy.py",
+    "backend/mezan_mcp/gateway.py",
+    "backend/mezan_mcp/purchases.py",
+    "backend/mezan_mcp/security.py",
+    "backend/mezan_supplier_management_routes.py",
+    "backend/mezan_supplier_management_routes/__init__.py",
+    "backend/operational_balance_inventory.py",
+    "backend/operational_balance_routes.py",
+    "backend/operational_inventory_purchase_receipts.py",
+    "backend/operational_opening_inventory.py",
+    "backend/operational_purchase_metadata.py",
+    "backend/salla_stock_opening.py",
+    "backend/standalone_inventory_entry.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_mcp_purchases.py",
+    "backend/tests/test_operational_inventory_alibaba_purchase.py",
+    "backend/tests/test_operational_inventory_mixed_bins.py",
+    "backend/tests/test_operational_inventory_purchase_receipts.py",
+    "backend/tests/test_salla_customized_stock_acceptance.py",
+    "backend/tests/test_salla_opening_stale_variant_definitions.py",
+    "backend/tests/test_warehouse_cabinet_labels.py",
+    "backend/warehouse_cabinet_label_pdf.py",
+    "backend/warehouse_location_routes.py",
+    "backend/warehouse_room_routes.py",
+    "backend/web_page_access.py",
+    "docs/operations/ALIBABA-PURCHASE-SALLA-STOCK-20261228/STATUS.json",
+    "docs/operations/MCP_INVENTORY_PURCHASES.md",
+    "frontend/src/pages/PurchaseInvoices.jsx",
+    "frontend/src/pages/PurchaseInvoices.test.jsx",
+    "frontend/src/pages/WarehouseHierarchyWorkspace.jsx",
+    "frontend/src/pages/WarehouseHierarchyWorkspace.test.jsx",
+    "frontend/src/pages/operational/InventoryPurchaseDraft.jsx",
+    "frontend/src/pages/operational/InventoryPurchaseReceipts.jsx",
+    "frontend/src/pages/operational/InventoryPurchases.jsx",
+    "frontend/src/pages/operational/InventoryPurchases.test.jsx",
+    "frontend/src/pages/operational/OpeningInventory.jsx",
+    "frontend/src/pages/operational/PurchaseConfiguration.jsx",
+    "frontend/src/pages/operational/SallaOpenings.jsx",
+    "frontend/src/pages/operational/SallaOpenings.test.jsx",
+    "frontend/src/pages/operational/StandaloneInventoryEntry.jsx",
+    "frontend/src/pages/operational/inventoryLocationLabel.js",
+    "frontend/src/pages/operational/inventoryLocationLabel.test.js",
+    "frontend/src/pages/operational/inventoryPurchaseWorkflow.js",
+    "frontend/src/pages/operational/inventoryPurchaseWorkflow.test.js",
+    "release/release-intent-v5.json",
+    "scripts/amasi_ai_scope_profile.py",
+    "scripts/testing/inventory_purchase/browser.cjs",
+    "scripts/testing/inventory_purchase/fixtures.cjs"
+  ],
+  "source091_delta20_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/demand_read_jobs.py",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/meta_management_readiness.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/mezan_ai_team_plans.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_team.py",
+    "backend/operational_finance_read_model.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_meta_management_readiness.py",
+    "backend/tests/test_mezan_ai_team_plans.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_operational_order_charge_export.py",
+    "backend/tests/test_tiktok_campaign_management.py"
+  ],
+  "actual_overlap": [
+    "backend/tests/test_amasi_ai_scope_profile.py"
+  ],
+  "changed_records": {
+    ".github/workflows/mezan-mcp-gateway-tests.yml": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7e881adcdce899fe90070697603af4070bb8cf10"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1e15ac25c515111cfa9ab9bb241ecabe75540585"
+      }
+    },
+    ".github/workflows/operational-balance-web.yml": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "938d0dc5fe1e346ae50aa8909041f5ca5da788de"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f99688c414411a0b7c37dd787a6c718028a8582d"
+      }
+    },
+    ".github/workflows/snapchat-settings-management-v2.yml": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4c3fa393eba27b32b1d1ec2ffcd5f7552380e6f9"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7adfdac4b8a634d07b20f46d60effac1bfea44b0"
+      }
+    },
+    ".github/workflows/warehouse-cabinet-archive.yml": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "09b4ba789576296cb5edd1743ae5e4ce0a599a67"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8cba29cc53bb3bf719fd9369346df5e5ca7b8ab5"
+      }
+    },
+    "backend/inventory_bin_occupancy.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e1f629d47f905f83f5dc0403567b7af997682a3d"
+      }
+    },
+    "backend/inventory_option_policy.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6a4bb6222e8b7c669d1e2dcf33c91ac42b928a5d"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5353858eaf646fdebbab6e1057082fe9dd65be30"
+      }
+    },
+    "backend/mezan_mcp/gateway.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2c7a4c42f217e374475208eb7b0880ed55ff6a9b"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2274c031a67732c27ebb351992201bec6bb5e795"
+      }
+    },
+    "backend/mezan_mcp/purchases.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5f098b773101307b143127f38361bb67caa67b37"
+      }
+    },
+    "backend/mezan_mcp/security.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98ad6c20d9857cc14a09178d51a4df0923c2c6ea"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9360dc465b2689114887c5350b6e090c2e362e01"
+      }
+    },
+    "backend/mezan_supplier_management_routes.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "87cc2e3ae9da75635aac3eb93ae241493422ab38"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cca8b77c70609d7ee5ca08d9933f18628370627"
+      }
+    },
+    "backend/mezan_supplier_management_routes/__init__.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f73d4ad1a8055c5131946bdffd62f47433d27dae"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cab0abf1edfb6459dafa3fce736ee0d814f73ba0"
+      }
+    },
+    "backend/operational_balance_inventory.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bff640aded19f2d2d8638c70ea57b19ec73623d9"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d978270bb607744bbd9a6779b1ffe8e603aa617e"
+      }
+    },
+    "backend/operational_balance_routes.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "44f463016af1b9af682191d07dbb276b6fdd473a"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3cb5d459497ee5a1d9c320da11cea9eb1689145a"
+      }
+    },
+    "backend/operational_inventory_purchase_receipts.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7801821fda70f9177a979a8a10465cbf0c21b821"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "16584cce98870040b7b10796c4154e7545d1d144"
+      }
+    },
+    "backend/operational_opening_inventory.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "99f717df07215d4342c6f7588b98d5b78fd11950"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17b9bb1236ca95b52aa524cc20ee62963f568ae5"
+      }
+    },
+    "backend/operational_purchase_metadata.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ea8e603f3f43560c16e53b639f768c564f3813a9"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "36a1c516f809043b1081fc78ec12b748ba8aaf67"
+      }
+    },
+    "backend/salla_stock_opening.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e483c7ea3c3a862e0ba3a4959fb9cc604ddd4218"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2d15f7fde8a7131859ce70f76ee90779ff8dd6dc"
+      }
+    },
+    "backend/standalone_inventory_entry.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e3d34ce21f7ce55a566ca60ce31c49538e1d93ba"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "06199d8d7b069523661b0b3eca800b70d552ceb7"
+      }
+    },
+    "backend/tests/test_amasi_ai_scope_profile.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4254163241ddda7cb4053677c3fc13b2869b2650"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "15e4465708642f78d264727d448f870a45af12c7"
+      }
+    },
+    "backend/tests/test_mezan_mcp_purchases.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1d93237a6dcb1bc1d5f0e4af1886136359260fd8"
+      }
+    },
+    "backend/tests/test_operational_inventory_alibaba_purchase.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "aaea1e24c38cce0fee7a898ea744744ef4ea5277"
+      }
+    },
+    "backend/tests/test_operational_inventory_mixed_bins.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2b212fcffb50caf8889e4801c12698b032688201"
+      }
+    },
+    "backend/tests/test_operational_inventory_purchase_receipts.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4e5241727de7e785f10f989d3665841991a1b1ec"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "26aa21d5c78132eaec19f4a5571a73e659e676e5"
+      }
+    },
+    "backend/tests/test_salla_customized_stock_acceptance.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c4307f10c6dada03513ed267e9895f4b8863edf6"
+      }
+    },
+    "backend/tests/test_salla_opening_stale_variant_definitions.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b20470c19dbfe2e5cdfe03b8c4f7b6edf7184333"
+      }
+    },
+    "backend/tests/test_warehouse_cabinet_labels.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fff6ade4b6f7bb3e0e9fe8cb1e39d98225c88b99"
+      }
+    },
+    "backend/warehouse_cabinet_label_pdf.py": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "faa15ab2a2f532f1d82640df33149e98f08e5d36"
+      }
+    },
+    "backend/warehouse_location_routes.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6467cfb16cabf661fac684e2ea59785760eb7995"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f723160d6cda913ad9ae2cb8cf8f8d071126d14c"
+      }
+    },
+    "backend/warehouse_room_routes.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8e5e6a2c27da6e2cd4f43d9d1b54ae87bf825493"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4267eec293f6db404781617ad6918d5959c4ee4c"
+      }
+    },
+    "backend/web_page_access.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8d0f13ea204896048b01ab95839765f2fd282653"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a2ee7da43b01007f57ee58f50cc86520e7d6b7e9"
+      }
+    },
+    "docs/operations/ALIBABA-PURCHASE-SALLA-STOCK-20261228/STATUS.json": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bf79db22e975e1946945dba26a8631cb00953899"
+      }
+    },
+    "docs/operations/MCP_INVENTORY_PURCHASES.md": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bff20f72622faa7e4d1375176e4e73c8549a98bd"
+      }
+    },
+    "frontend/src/pages/PurchaseInvoices.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3d45ca1cd18d4b1758952a4265be9c4a28773e9c"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc1dc6396e805b96459b9a7247232c4500019e9e"
+      }
+    },
+    "frontend/src/pages/PurchaseInvoices.test.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6c25430254a7c80fe81203162c5ef4633008f0ab"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bfd465b3526a0fafb076c7d7f51de2b0aa45b5e4"
+      }
+    },
+    "frontend/src/pages/WarehouseHierarchyWorkspace.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d9f36892d1c2e1aca52477e74ac0a9033275863f"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d528d1da3c9b2c228cb43c541c2cb04fc36b1d80"
+      }
+    },
+    "frontend/src/pages/WarehouseHierarchyWorkspace.test.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5099adafa92b214a7247e28abacdbf705de6a262"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9d4a5a728572c665325561137fb190c25c6964cf"
+      }
+    },
+    "frontend/src/pages/operational/InventoryPurchaseDraft.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1ba9006a59e9245e705fba6d8aa8be49cba2cdee"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8d22ec111c7e2692c90643273aedaec0f98b299e"
+      }
+    },
+    "frontend/src/pages/operational/InventoryPurchaseReceipts.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8ea6e833b26fee92ec10d1042f83405b08d40e70"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e52e6ddca387de6d8250a116f2ccd3ebec46e9c1"
+      }
+    },
+    "frontend/src/pages/operational/InventoryPurchases.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c39a61cf70c5e3aadb73edb752286dc5d4621d0f"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f920c4ecb32e19d3ab71099a8d86002f7958036c"
+      }
+    },
+    "frontend/src/pages/operational/InventoryPurchases.test.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "03707b13a91c3567fdb8a844f2fee2eedcfffd4e"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dd127a96b31d65b09e32a08c8357e79dd68a478e"
+      }
+    },
+    "frontend/src/pages/operational/OpeningInventory.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b5e29cfd9be1cb53b29517f3e55c34310a769d2f"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bf3b323f7b7a4ad4033c5b2d9f0f411102ded48"
+      }
+    },
+    "frontend/src/pages/operational/PurchaseConfiguration.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "791cd35f5059c4b8e0fd5333b9cdea902f14bbad"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "70f4794c732b0ef8a62b6afbc42314e4089dd822"
+      }
+    },
+    "frontend/src/pages/operational/SallaOpenings.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9ca57387c6e0fd6602c27471caad4f510a941d8b"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "40d23a9e58619e85074fe937ac0bd11657cff9c1"
+      }
+    },
+    "frontend/src/pages/operational/SallaOpenings.test.jsx": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "abe0e7b240333044f61250d558af7712764f277c"
+      }
+    },
+    "frontend/src/pages/operational/StandaloneInventoryEntry.jsx": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1a0e404750e49bcf0282fa8a401c41646bdd063d"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ddb24399a840db651159b93d52547debc4199687"
+      }
+    },
+    "frontend/src/pages/operational/inventoryLocationLabel.js": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a55d950fbc4ce9f1780e833b2391bd7a1ca00cae"
+      }
+    },
+    "frontend/src/pages/operational/inventoryLocationLabel.test.js": {
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f4d2ee772b9131ec701bbf01e54da764c9f0d847"
+      }
+    },
+    "frontend/src/pages/operational/inventoryPurchaseWorkflow.js": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1011e1ca6adc9ce877e23f91da955f328d3ffa5c"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7197524756b2a6ec4ffea78d8ad8cb0148c9a26e"
+      }
+    },
+    "frontend/src/pages/operational/inventoryPurchaseWorkflow.test.js": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "67468bc42bb91c8229f99f72c658f3692ada8c43"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3a5256e966a5bbe80800d60e82c822b85c560db8"
+      }
+    },
+    "release/release-intent-v5.json": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bf60dcdc30c6bd983139d8b5c9e2e4af963de1cc"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "42fbe4bce3515437231712702e2c73a583d65d07"
+      }
+    },
+    "scripts/amasi_ai_scope_profile.py": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fee5d1dfb65d8107bb881d454f7f140d374f1a22"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d9cdd0940ae3a98b7dcafcb40eb6fbbf590ff40b"
+      }
+    },
+    "scripts/testing/inventory_purchase/browser.cjs": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "04f99362bc5ac15fdf143af01c008280797befa3"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e55fe28e400192b52f41f5b3deefe1f30378d8d4"
+      }
+    },
+    "scripts/testing/inventory_purchase/fixtures.cjs": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7022276a79bb91c2fc2f3325448f56d5e88ec8cf"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a0375cdde6117b4749440a3c912e281a5193cd26"
+      }
+    }
+  },
+  "source091_records": {
+    ".github/workflows/amasi-ai-management.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c22c32e6ca4c22b64e0612c077e557e35ad10171"
+    },
+    "backend/demand_read_jobs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "db59377d7bde395c515d8884de6b95166587a4cd"
+    },
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1d2c5e47676b3ebfb273e6649cf5bfeb81c8602"
+    },
+    "backend/integrations_control_center/meta_management_readiness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d54c0c4efa8faa56d80efde5d0aae87ceddffde"
+    },
+    "backend/integrations_control_center/tiktok_campaign_management.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c181d905004b9604f92ca21841be129e2fb3d7f2"
+    },
+    "backend/mezan_ai_team_plans.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c83a173241e286ae57520f1370d46b7cd929d12f"
+    },
+    "backend/mezan_mcp/ads_decision_marketing.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "221197310af0a9a3d01464206a16760a144c8cf5"
+    },
+    "backend/mezan_mcp/ads_decision_read.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "695243c42dbe30c57568a87b31f72e0a7dc3d7f8"
+    },
+    "backend/mezan_mcp/ai_team.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dfc5b00a8902bf3e30457010a7af395746b06949"
+    },
+    "backend/operational_finance_read_model.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2dd60377e36c316e49b68d55762c9e79dbee00ce"
+    },
+    "backend/operational_order_charge_export.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a7f8906b9441f2de180f9ec4fc1999f767438290"
+    },
+    "backend/tests/test_ads_auto_sync_scheduler_v2.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "accfa5169ba416c1b11b4f6762778ff807a04cc9"
+    },
+    "backend/tests/test_amasi_ai_scope_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "42ac83b18245d0166abe5d950edd3ba3fd19cb87"
+    },
+    "backend/tests/test_meta_management_readiness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5d1829ba8a82cd9d1514a7c442ef1cd95fc786df"
+    },
+    "backend/tests/test_mezan_ai_team_plans.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4cb174cda5ba8691119ebff31cc031d76b75b7a5"
+    },
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "40fcbe79e357c370a774269706a518d43a044bd2"
+    },
+    "backend/tests/test_mezan_mcp_ai_executive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb6ffa7ad445442d4e5961171449cfce898996bb"
+    },
+    "backend/tests/test_mezan_mcp_ai_team.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2c8638fa5dc80528a638a564009ec972cd9b2a18"
+    },
+    "backend/tests/test_operational_order_charge_export.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9d69d2f4a181af0771acd37f142de61cc244ad18"
+    },
+    "backend/tests/test_tiktok_campaign_management.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "112f762498c26951b43b129416781bd1767b1855"
+    }
+  },
+  "entrypoint_bindings": [
+    {
+      "role": "main_guard_import_paths",
+      "path": "scripts/production_release_guard.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "reviewed_bytes": 68995
+    },
+    {
+      "role": "main_guard_import_paths",
+      "path": "backend/frontend_build_identity.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "reviewed_bytes": 27060
+    },
+    {
+      "role": "main_guard_import_paths",
+      "path": "backend/release_protocol_v5.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "reviewed_bytes": 61486
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "scripts/production_release_guard.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "reviewed_bytes": 68995
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ffc6d15a6aae6db7024a1fde26f02de76889480e"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "reviewed_bytes": 75902
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "scripts/frontend_release_toolchain.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "24ec1b60656aafe4bf1514df06592d8c108335e2"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "24ec1b60656aafe4bf1514df06592d8c108335e2"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e",
+      "reviewed_bytes": 52209
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "scripts/verify_frontend_build.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8d9a5c31963aba825dc4a1d8edebf0db92c00601"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8d9a5c31963aba825dc4a1d8edebf0db92c00601"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36",
+      "reviewed_bytes": 2769
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "backend/frontend_build_identity.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "reviewed_bytes": 27060
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "backend/release_protocol_v5.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "reviewed_bytes": 61486
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "backend/release_identity.py",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ee4d95f2808f114435dfccef38b77276875cbb0b"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ee4d95f2808f114435dfccef38b77276875cbb0b"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "reviewed_bytes": 6279
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/package.json",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6f4e37e7cd3a72e54ff624f8ff417e2cfe5704e0"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c",
+      "reviewed_bytes": 4193
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/scripts/build-entry.cjs",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "327ea41b20dc49c6ce3597969b77774deed6c0d3"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "327ea41b20dc49c6ce3597969b77774deed6c0d3"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8",
+      "reviewed_bytes": 4166
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/scripts/build-release-frontend.cjs",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "63704e2148fc2fe745376bae6dc3e6eab8c4c339"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "63704e2148fc2fe745376bae6dc3e6eab8c4c339"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf",
+      "reviewed_bytes": 4171
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/scripts/build-frontend.cjs",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "40dd60ebc8d56a4a9d55f5902304ad8da21aa5df"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "40dd60ebc8d56a4a9d55f5902304ad8da21aa5df"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e",
+      "reviewed_bytes": 1375
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/scripts/start-governed-runtime.cjs",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95f82a70ae264d256745b0b219e098b14dd1e446"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95f82a70ae264d256745b0b219e098b14dd1e446"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb",
+      "reviewed_bytes": 11547
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/scripts/governed-preview.cjs",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "606a98e1cbff3921019f912885b91fcd8b5895ce"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "606a98e1cbff3921019f912885b91fcd8b5895ce"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125",
+      "reviewed_bytes": 3087
+    },
+    {
+      "role": "clone_build_import_paths",
+      "path": "frontend/vite.config.js",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "904fdc99e7fa19ce78f6ae43865aebffcb5f1a36"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "904fdc99e7fa19ce78f6ae43865aebffcb5f1a36"
+      },
+      "unchanged": true,
+      "reviewed_sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3",
+      "reviewed_bytes": 3255
+    }
+  ],
+  "unique_entrypoints": 14,
+  "protocol_extra_records": {
+    "AGENTS.md": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209"
+      }
+    },
+    ".github/workflows/mezan-production-release.yml": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3214c4b301df9622c3e9a8c8e687e5c7415b4205"
+      }
+    },
+    "frontend/yarn.lock": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "22dce826321e92a5fa2140ee22e511a11bac0a66"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "22dce826321e92a5fa2140ee22e511a11bac0a66"
+      }
+    },
+    "frontend/.env": {
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2fde32a897cd5f3fbcad891d5766bfa94f135160"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2fde32a897cd5f3fbcad891d5766bfa94f135160"
+      }
+    }
+  },
+  "original_release_protocol_changed_paths": [],
+  "intent": {
+    "source": "e0f2c50c9f75de1bedf4f68be6b6622ccc78de67",
+    "source_base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "runtime_release_id": "rg5-bb92145c35986eaf8dab3700c3d1d0c152d2785ca90f553815998b9fabe4a71d",
+    "schema_version": 2,
+    "bytes": 1792040,
+    "sha256": "f7eb15818b45f3506e753bb0e58cbc78c718f0f35213ada66bb4635ab7d0cf32",
+    "J_ancestor_A": true,
+    "A_ancestor_merge": true,
+    "A_to_merge_net_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "J_to_A_intent_fullhistory": [],
+    "J_to_A_intent_net_paths": []
+  },
+  "fresh_remote_production_tip": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8\trefs/heads/hotfix/prod-snap-meta-final",
+  "own_evidence_ref": "8485f4785beb10e5f437546587a74805be7f8149",
+  "private_git_store": "D:\\CodexTaskEvidence\\AMASI\\INVENTORY_8B_BASELINE_AUDIT_20261228\\metadata_capture_ff\\audit.git",
+  "no_alternates": true,
+  "release_code_imported_executed": false,
+  "native_or_live_inventory_verification": false
+}

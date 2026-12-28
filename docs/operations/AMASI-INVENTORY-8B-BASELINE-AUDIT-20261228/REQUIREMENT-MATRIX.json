@@ -1,0 +1,58 @@
+[
+  {
+    "id": "BASE-01",
+    "requirement": "Exact actual production Git delta",
+    "observable": "53 paths; 14 added/39 modified/0 deleted; merge parent/tree pinned",
+    "evidence": "BASELINE.json",
+    "result": "PASS"
+  },
+  {
+    "id": "BASE-02",
+    "requirement": "Source overlap and preservation",
+    "observable": "19 nonoverlap records unchanged since82; only scope-profile test intersects",
+    "evidence": "COUPLING-SUPPLEMENT.json",
+    "result": "PASS_STATIC"
+  },
+  {
+    "id": "PROTOCOL-01",
+    "requirement": "Original guard/loader/Host recipe unchanged",
+    "observable": "17 role bindings/14 unique entrypoints plus AGENTS/workflow/lock/env exact Git records",
+    "evidence": "BASELINE.json;COUPLING.json",
+    "result": "PASS_GIT_DATA"
+  },
+  {
+    "id": "INTENT-01",
+    "requirement": "Intent source/base/RG/ancestry",
+    "observable": "source e0f2/base82; source ancestor8b; source-to8b intent-only; base-to-source no intent history",
+    "evidence": "BASELINE.json",
+    "result": "PASS_GIT_DATA_NO_LOADER"
+  },
+  {
+    "id": "COUPLING-01",
+    "requirement": "Keep exact isolated inventory profile",
+    "observable": "exact branch and 53-path scope; legacy validator AST unchanged",
+    "evidence": "COUPLING.json",
+    "result": "PASS_STATIC"
+  },
+  {
+    "id": "COUPLING-02",
+    "requirement": "Preserve both scope-profile test branches",
+    "observable": "8 base +7 inventory +2 financial =17 literal rows; new helper/four test defs retained",
+    "evidence": "COUPLING.json;COUPLING-SUPPLEMENT.json",
+    "result": "REQUIRED_A3_CONTRACT_NOT_EXECUTED"
+  },
+  {
+    "id": "COUPLING-03",
+    "requirement": "New gateway/security/purchases remain intact",
+    "observable": "two gateway wrappers and only protected_resource_metadata changed; five direct imported symbols AST equal",
+    "evidence": "COUPLING-SUPPLEMENT.json",
+    "result": "PASS_STATIC"
+  },
+  {
+    "id": "LIVE-01",
+    "requirement": "Live inventory/release acceptance",
+    "observable": "Not requested or executed in this bounded audit",
+    "evidence": "REPORT.json",
+    "result": "NOT_VERIFIED"
+  }
+]

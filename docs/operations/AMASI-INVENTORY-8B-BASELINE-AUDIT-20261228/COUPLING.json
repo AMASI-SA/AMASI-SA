@@ -1,0 +1,274 @@
+{
+  "task": "AMASI-INVENTORY-8B-BASELINE-AUDIT-20261228",
+  "source_test_overlap": "backend/tests/test_amasi_ai_scope_profile.py",
+  "added_inventory_test_or_helper_defs": [
+    "purchase_env",
+    "test_exact_purchase_allowlist_is_bounded_and_scopes_are_disjoint",
+    "test_purchase_profile_rejects_unreviewed_even_with_legacy_owned_file",
+    "test_purchase_profile_requires_all_metadata",
+    "test_purchase_profile_requires_exact_same_repository_event"
+  ],
+  "added_source091_defs": [],
+  "parametrization_union": [
+    {
+      "function": "test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr",
+      "parametrization": "'changed,metadata,exit_code,run_tests'",
+      "base_literal_rows": 8,
+      "inventory_literal_rows": 15,
+      "source091_literal_rows": 10,
+      "added_inventory_rows": [
+        "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/ai_ads_authority.py'], purchase_env(), 1, None)",
+        "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/purchases.py', 'release/release-intent-v5.json'], purchase_env(), 0, 'true')",
+        "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/purchases.py'], dict(purchase_env(), PULL_REQUEST_HEAD_REF='codex/alibaba-purchases-salla-stock-20261228-extra'), 1, None)",
+        "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/purchases.py'], dict(purchase_env(), PULL_REQUEST_HEAD_REPOSITORY='fork/AMASI-SA'), 1, None)",
+        "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/snapchat.py'], purchase_env(), 1, None)",
+        "(['backend/mezan_mcp/purchases.py', 'scripts/production_release_guard.py'], purchase_env(), 1, None)",
+        "(['backend/operational_opening_inventory.py'], purchase_env(), 0, 'true')"
+      ],
+      "added_source091_rows": [
+        "(['backend/mezan_mcp/ads_decision_read.py', 'backend/tests/test_mezan_mcp_ai_executive.py'], {'PULL_REQUEST_HEAD_REF': 'codex/amasi-executive-financial-view-20261228'}, 0, 'false')",
+        "(['backend/mezan_mcp/ads_decision_read.py', 'backend/tests/test_mezan_mcp_ai_executive.py'], {}, 0, 'true')"
+      ],
+      "removed_inventory_rows": 0,
+      "removed_source091_rows": 0,
+      "union_literal_rows": 17
+    }
+  ],
+  "policy_script": {
+    "added_defs": [
+      "validate_purchase_paths"
+    ],
+    "changed_defs": [
+      "main",
+      "select_profile"
+    ],
+    "legacy_AMASI_validate_extra_paths_AST_unchanged": true
+  },
+  "security_AST_delta": {
+    "added_defs": [],
+    "removed_defs": [],
+    "changed_defs": [
+      "protected_resource_metadata"
+    ]
+  },
+  "source091_direct_imports_from_changed_baseline_modules": [
+    {
+      "source_path": "backend/mezan_mcp/ai_team.py",
+      "line": 23,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/operational_finance_read_model.py",
+      "line": 60,
+      "module": "mezan_mcp.security",
+      "names": [
+        "Principal"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_ai_team_plans.py",
+      "line": 246,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_ai_team_plans.py",
+      "line": 298,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "line": 24,
+      "module": "mezan_mcp.security",
+      "names": [
+        "Principal"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "line": 355,
+      "module": "mezan_mcp.gateway",
+      "names": [
+        "_tool"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/gateway.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "line": 366,
+      "module": "mezan_mcp.gateway",
+      "names": [
+        "_validate_tool_arguments"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/gateway.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "line": 545,
+      "module": "mezan_mcp.gateway",
+      "names": [
+        "_validate_tool_arguments"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/gateway.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 15,
+      "module": "mezan_mcp.gateway",
+      "names": [
+        "_tool"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/gateway.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 16,
+      "module": "mezan_mcp.security",
+      "names": [
+        "Principal"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 222,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 253,
+      "module": "mezan_mcp.gateway",
+      "names": [
+        "_tool_result"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/gateway.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 254,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 288,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 326,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    },
+    {
+      "source_path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "line": 374,
+      "module": "mezan_mcp.security",
+      "names": [
+        "sanitize_output"
+      ],
+      "baseline_changed_paths": [
+        "backend/mezan_mcp/security.py"
+      ]
+    }
+  ],
+  "new_purchases_contract": {
+    "READ_SCOPE": "mezan:purchases:read",
+    "WRITE_SCOPE": "mezan:purchases:write",
+    "environment_key_names": [
+      "MEZAN_MCP_OAUTH_ISSUER",
+      "MEZAN_MCP_PURCHASES_OWNER_BINDING",
+      "MEZAN_MCP_PURCHASES_READ_ENABLED",
+      "MEZAN_MCP_PURCHASES_WRITE_ENABLED",
+      "MEZAN_MCP_REQUIRED_SCOPE"
+    ]
+  },
+  "host_recipe": {
+    "package_scripts": {
+      "start": "node scripts/start-governed-runtime.cjs",
+      "build": "node scripts/build-entry.cjs",
+      "build:release": "node scripts/build-release-frontend.cjs",
+      "preview": "vite preview --host 0.0.0.0"
+    },
+    "workflow_lines": [
+      "host-node: [\"20.20.2\", \"24.19.0\"]",
+      "node-version: ${{ matrix.host-node }}",
+      "run: corepack enable && corepack prepare yarn@1.22.22 --activate",
+      "node-version: \"22.23.2\"",
+      "run: corepack enable && corepack prepare yarn@1.22.22 --activate",
+      "run: yarn install --frozen-lockfile --non-interactive",
+      "- name: Build production frontend twice and retain verified build B",
+      "load_candidate_release_intent,",
+      "payload = load_candidate_release_intent(",
+      "host-node: [\"20.20.2\", \"24.19.0\"]",
+      "node-version: ${{ matrix.host-node }}",
+      "run: corepack enable && corepack prepare yarn@1.22.22 --activate",
+      "yarn install --frozen-lockfile --non-interactive"
+    ]
+  },
+  "real_coupling_constraints": [
+    "Keep new8b inventory scope script/gateway/security/purchases and all other53 baseline records intact.",
+    "Use8b test module as base and retain both A091 financial-view parametrization rows,plus every new inventory helper/test/row.",
+    "Inventory profile exact branch and53-path allowlist remain separate from original AMASI/legacy profile;do not broaden or combine profiles.",
+    "No guard/loader/Host recipe changes detected;new A3/J8b/B/RG/candidate proof still required separately."
+  ],
+  "runtime_compatibility_or_live_inventory_verified": false,
+  "tests_builds_release_code_imports_or_executions": false
+}

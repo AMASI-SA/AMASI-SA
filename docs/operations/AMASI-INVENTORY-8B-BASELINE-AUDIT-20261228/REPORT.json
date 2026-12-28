@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "task": "AMASI-INVENTORY-8B-BASELINE-AUDIT-20261228",
+  "scope": "Independent Git/data and static AST baseline audit only",
+  "specification_verdict": "PASS_FOR_REQUESTED_GIT_DATA_AUDIT",
+  "engineering_quality_verdict": "PARTIAL_STATIC_EVIDENCE_ONLY",
+  "release_acceptance": false,
+  "live_inventory_verified": false,
+  "material_findings": [],
+  "pins": {
+    "old_production": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "new_production": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "new_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+    "new_parents": [
+      "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+      "6201a1d94773d77e9023e74ffce00217fb9f6bf3"
+    ],
+    "historical_source091": "091045b7643c8d8bad9c1b0b2e6126646312d92f"
+  },
+  "delta": {
+    "changed_paths": 53,
+    "status_counts": {
+      "added": 14,
+      "modified": 39,
+      "deleted": 0
+    },
+    "tree_entry_counts": {
+      "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f": 7679,
+      "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8": 7693,
+      "091045b7643c8d8bad9c1b0b2e6126646312d92f": 7679
+    },
+    "source091_delta_paths": 20,
+    "actual_overlap": [
+      "backend/tests/test_amasi_ai_scope_profile.py"
+    ],
+    "changed_records_evidence": "BASELINE.json"
+  },
+  "protocol": {
+    "verdict": "UNCHANGED_ORIGINAL_RELEASE_PROTOCOL",
+    "changed_paths": [],
+    "entrypoint_roles": 17,
+    "unique_entrypoints": 14,
+    "agents_git_blob": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+    "agents_sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461",
+    "host_node": [
+      "20.20.2",
+      "24.19.0"
+    ],
+    "governed_node": "22.23.2",
+    "yarn": "1.22.22",
+    "recipe": "yarn install --frozen-lockfile --non-interactive",
+    "loader_or_guard_executed": false
+  },
+  "intent": {
+    "source": "e0f2c50c9f75de1bedf4f68be6b6622ccc78de67",
+    "source_base": "82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f",
+    "runtime_release_id": "rg5-bb92145c35986eaf8dab3700c3d1d0c152d2785ca90f553815998b9fabe4a71d",
+    "schema_version": 2,
+    "bytes": 1792040,
+    "sha256": "f7eb15818b45f3506e753bb0e58cbc78c718f0f35213ada66bb4635ab7d0cf32",
+    "J_ancestor_A": true,
+    "A_ancestor_merge": true,
+    "A_to_merge_net_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "J_to_A_intent_fullhistory": [],
+    "J_to_A_intent_net_paths": [],
+    "qualification": "Git/data-compatible intent-only binding; original loader and live deployment identity not executed or verified."
+  },
+  "coupling": {
+    "policy_script": {
+      "added_defs": [
+        "validate_purchase_paths"
+      ],
+      "changed_defs": [
+        "main",
+        "select_profile"
+      ],
+      "legacy_AMASI_validate_extra_paths_AST_unchanged": true
+    },
+    "security_AST_delta": {
+      "added_defs": [],
+      "removed_defs": [],
+      "changed_defs": [
+        "protected_resource_metadata"
+      ]
+    },
+    "gateway_changed_top_level_defs": [
+      "make_mezan_mcp_router",
+      "tool_descriptors"
+    ],
+    "direct_imported_symbol_AST_unchanged": [
+      [
+        "mezan_mcp.gateway",
+        "_tool"
+      ],
+      [
+        "mezan_mcp.gateway",
+        "_tool_result"
+      ],
+      [
+        "mezan_mcp.gateway",
+        "_validate_tool_arguments"
+      ],
+      [
+        "mezan_mcp.security",
+        "Principal"
+      ],
+      [
+        "mezan_mcp.security",
+        "sanitize_output"
+      ]
+    ],
+    "scope_profile_test_union": [
+      {
+        "function": "test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr",
+        "parametrization": "'changed,metadata,exit_code,run_tests'",
+        "base_literal_rows": 8,
+        "inventory_literal_rows": 15,
+        "source091_literal_rows": 10,
+        "added_inventory_rows": [
+          "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/ai_ads_authority.py'], purchase_env(), 1, None)",
+          "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/purchases.py', 'release/release-intent-v5.json'], purchase_env(), 0, 'true')",
+          "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/purchases.py'], dict(purchase_env(), PULL_REQUEST_HEAD_REF='codex/alibaba-purchases-salla-stock-20261228-extra'), 1, None)",
+          "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/purchases.py'], dict(purchase_env(), PULL_REQUEST_HEAD_REPOSITORY='fork/AMASI-SA'), 1, None)",
+          "(['backend/mezan_mcp/gateway.py', 'backend/mezan_mcp/snapchat.py'], purchase_env(), 1, None)",
+          "(['backend/mezan_mcp/purchases.py', 'scripts/production_release_guard.py'], purchase_env(), 1, None)",
+          "(['backend/operational_opening_inventory.py'], purchase_env(), 0, 'true')"
+        ],
+        "added_source091_rows": [
+          "(['backend/mezan_mcp/ads_decision_read.py', 'backend/tests/test_mezan_mcp_ai_executive.py'], {'PULL_REQUEST_HEAD_REF': 'codex/amasi-executive-financial-view-20261228'}, 0, 'false')",
+          "(['backend/mezan_mcp/ads_decision_read.py', 'backend/tests/test_mezan_mcp_ai_executive.py'], {}, 0, 'true')"
+        ],
+        "removed_inventory_rows": 0,
+        "removed_source091_rows": 0,
+        "union_literal_rows": 17
+      }
+    ],
+    "A3_required_preservation": {
+      "literal_source091_records": 19,
+      "test_scope_union_base": "8b",
+      "union_param_function": "test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr",
+      "union_literal_workflow_rows": 17,
+      "inventory_literal_rows_preserved": 15,
+      "source091_financial_rows_added": 2,
+      "inventory_new_defs_preserved": [
+        "purchase_env",
+        "test_exact_purchase_allowlist_is_bounded_and_scopes_are_disjoint",
+        "test_purchase_profile_rejects_unreviewed_even_with_legacy_owned_file",
+        "test_purchase_profile_requires_all_metadata",
+        "test_purchase_profile_requires_exact_same_repository_event"
+      ],
+      "all_other_new_baseline_records_preserved": 7673,
+      "no_source_branch_authorship_or_test_execution_by_this_auditor": true
+    },
+    "new_purchases_contract": {
+      "READ_SCOPE": "mezan:purchases:read",
+      "WRITE_SCOPE": "mezan:purchases:write",
+      "environment_key_names": [
+        "MEZAN_MCP_OAUTH_ISSUER",
+        "MEZAN_MCP_PURCHASES_OWNER_BINDING",
+        "MEZAN_MCP_PURCHASES_READ_ENABLED",
+        "MEZAN_MCP_PURCHASES_WRITE_ENABLED",
+        "MEZAN_MCP_REQUIRED_SCOPE"
+      ]
+    },
+    "new_purchase_tool_names": [
+      "mezan_inventory_purchase_context",
+      "mezan_inventory_purchase_execute",
+      "mezan_inventory_purchase_payment_context",
+      "mezan_inventory_purchase_payment_execute",
+      "mezan_inventory_purchase_payment_preview",
+      "mezan_inventory_purchase_preview",
+      "mezan_inventory_supplier_execute",
+      "mezan_inventory_supplier_preview"
+    ],
+    "new_purchase_write_tool_names": [
+      "mezan_inventory_purchase_execute",
+      "mezan_inventory_purchase_payment_execute",
+      "mezan_inventory_supplier_execute"
+    ]
+  },
+  "commands": {
+    "raw_receipts": "git-control/*.receipt.json and coupling-control/*.receipt.json",
+    "collect_baseline": "COLLECT_BASELINE.py exited 0; Git/data only",
+    "coupling": "ANALYZE_COUPLING.py exited 0; ast.parse only",
+    "first_static_check": "VERIFY_STATIC_CONTRACTS.py exited 1: audit expected nested mcp_post to be top-level; preserved and classified in STATIC-FIRST-ERROR.json",
+    "static_diagnostic": "DIAGNOSE_GATEWAY_AST.py exited 0",
+    "corrected_static_check": "VERIFY_STATIC_CONTRACTS_02.py exited 0; corrected only expected wrapper name, source unchanged"
+  },
+  "independence": {
+    "own_fresh_GitHub_bare": true,
+    "no_alternates": true,
+    "no_shared_index": true,
+    "no_source_authorship": true,
+    "no_source_or_tests_modified": true,
+    "no_tests_builds_baseline_imports_or_release_executables": true,
+    "no_UI_Cloud_lease_provider_or_financial_actions": true
+  },
+  "limits": [
+    "No runtime, current deployment, inventory data, permission or flag-value verification.",
+    "No A3 source composition verdict; another author/reviewer owns the new source and original CI.",
+    "Historical A091/B5887 evidence remains tied to its immutable historical heads.",
+    "Unchanged directly imported AST symbols do not prove all transitive or cross-feature runtime compatibility."
+  ],
+  "next_reviewable_action": "Preserve all 8b baseline records, apply the 19 literal A091 records and the scoped test union separately, then obtain fresh exact-source CI/candidate and independent acceptance."
+}

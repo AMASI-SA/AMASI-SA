@@ -1,0 +1,15 @@
+{
+  "task": "AMASI-INVENTORY-8B-BASELINE-AUDIT-20261228",
+  "zip": {
+    "file": "BASELINE-AUDIT-01.zip",
+    "bytes": 105938,
+    "members": 113,
+    "sha256": "799460f29ba6fcbaecf419c9cac23682f5a7b6adb4ed09528da0a1b4ade13b0d",
+    "CRC_all_PASS": true,
+    "all_member_hashes_verified": 112
+  },
+  "manifest_sha256": "1bd0c39c554f71fa6f49742a7cf26819e1a481cee9116cc57a79b2f6e9abc19a",
+  "report_sha256": "8852f4427568a6bfe5ed279541c4f2cd66f5ba69d3322aafa4374d98c8c6fd9d",
+  "matrix_sha256": "7c197d1b43a9b5e9229626c11fefd5bdff4bb997741d8b90dcb3f9ac2ed0cde3",
+  "qualification": "Git/data+static AST only; no runtime/test/build/loader/live verification."
+}

@@ -1,0 +1,77 @@
+{
+  "task": "AMASI-INVENTORY-8B-BASELINE-AUDIT-20261228",
+  "changed_gateway_defs": [
+    "make_mezan_mcp_router",
+    "tool_descriptors"
+  ],
+  "source091_direct_imported_symbol_AST_all_unchanged": [
+    [
+      "mezan_mcp.gateway",
+      "_tool"
+    ],
+    [
+      "mezan_mcp.gateway",
+      "_tool_result"
+    ],
+    [
+      "mezan_mcp.gateway",
+      "_validate_tool_arguments"
+    ],
+    [
+      "mezan_mcp.security",
+      "Principal"
+    ],
+    [
+      "mezan_mcp.security",
+      "sanitize_output"
+    ]
+  ],
+  "source091_nonoverlap19_baseline_records_unchanged_since82": true,
+  "A3_preservation_contract": {
+    "literal_source091_records": 19,
+    "test_scope_union_base": "8b",
+    "union_param_function": "test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr",
+    "union_literal_workflow_rows": 17,
+    "inventory_literal_rows_preserved": 15,
+    "source091_financial_rows_added": 2,
+    "inventory_new_defs_preserved": [
+      "purchase_env",
+      "test_exact_purchase_allowlist_is_bounded_and_scopes_are_disjoint",
+      "test_purchase_profile_rejects_unreviewed_even_with_legacy_owned_file",
+      "test_purchase_profile_requires_all_metadata",
+      "test_purchase_profile_requires_exact_same_repository_event"
+    ],
+    "all_other_new_baseline_records_preserved": 7673,
+    "no_source_branch_authorship_or_test_execution_by_this_auditor": true
+  },
+  "new_purchase_tool_names": [
+    "mezan_inventory_purchase_context",
+    "mezan_inventory_purchase_execute",
+    "mezan_inventory_purchase_payment_context",
+    "mezan_inventory_purchase_payment_execute",
+    "mezan_inventory_purchase_payment_preview",
+    "mezan_inventory_purchase_preview",
+    "mezan_inventory_supplier_execute",
+    "mezan_inventory_supplier_preview"
+  ],
+  "new_purchase_write_tool_names": [
+    "mezan_inventory_purchase_execute",
+    "mezan_inventory_purchase_payment_execute",
+    "mezan_inventory_supplier_execute"
+  ],
+  "scopes": {
+    "read": "mezan:purchases:read",
+    "write": "mezan:purchases:write"
+  },
+  "environment_names_only": [
+    "MEZAN_MCP_OAUTH_ISSUER",
+    "MEZAN_MCP_PURCHASES_OWNER_BINDING",
+    "MEZAN_MCP_PURCHASES_READ_ENABLED",
+    "MEZAN_MCP_PURCHASES_WRITE_ENABLED",
+    "MEZAN_MCP_REQUIRED_SCOPE"
+  ],
+  "protocol_git_data_verdict": "UNCHANGED_ORIGINAL_RELEASE_PROTOCOL_AND_HOST_RECIPE",
+  "intent_Git_ancestry_verdict": "COMPATIBLE_INTENT_ONLY_GIT_BINDING_NO_LOADER_EXECUTION",
+  "live_inventory_flags_permissions_values_or_published_identity": "NOT_READ_OR_VERIFIED",
+  "runtime_cross_feature_compatibility": "Not established by this static Git/data audit;fresh A3/independent native checks belong to their authors."
+}

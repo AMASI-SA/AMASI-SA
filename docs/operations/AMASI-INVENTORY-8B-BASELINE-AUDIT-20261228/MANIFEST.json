@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "task": "AMASI-INVENTORY-8B-BASELINE-AUDIT-20261228",
+  "scope": "Compact static audit metadata; source data input bytes are Git-pinned and hash-indexed separately.",
+  "files": [
+    {
+      "path": "ACQUISITION-NOTES.json",
+      "bytes": 247,
+      "sha256": "946c6d64e5fd16bd7cb985f0bd0c30fe64c72b408b411a36280a157f35d0712b"
+    },
+    {
+      "path": "ANALYZE_COUPLING.py",
+      "bytes": 7816,
+      "sha256": "515934142129ec35f5eb9a8b38e2664fe2a0080a5dbc8061add339786407a4e1"
+    },
+    {
+      "path": "BASELINE.json",
+      "bytes": 36189,
+      "sha256": "ce2d6c633402216ab45afa13a43a0b0070a6d0b4e2dd02ebfda70eeda55b0d74"
+    },
+    {
+      "path": "COLLECT_BASELINE.py",
+      "bytes": 7762,
+      "sha256": "48407724624a0aa54f832b8463278c402e3e1c29e6cb6fe6b077e044e7043829"
+    },
+    {
+      "path": "coupling-control/001-source-data-091045b7-backend_demand_read_jobs.receipt.json",
+      "bytes": 389,
+      "sha256": "12a41292531306fb52de15559f2267145aa2a38329f83d9251ebc972b79b0ebd"
+    },
+    {
+      "path": "coupling-control/002-source-data-091045b7-backend_integrations_control_center_ads_auto_sync_scheduler.receipt.json",
+      "bytes": 425,
+      "sha256": "f39e765b8397e10404c6381cce4324fc1bc83d3f825c8d0f6ead91f93a573f28"
+    },
+    {
+      "path": "coupling-control/003-source-data-091045b7-backend_integrations_control_center_meta_management_readiness.receipt.json",
+      "bytes": 426,
+      "sha256": "84967835e374574c055e4e6a45f0ee40a33a57f143ab20473ee8e70be8e0495c"
+    },
+    {
+      "path": "coupling-control/004-source-data-091045b7-backend_integrations_control_center_tiktok_campaign_management.receipt.json",
+      "bytes": 427,
+      "sha256": "47844e95845d1fc6a4058709e215d2827f9dd4b1b4fdf1892c0a5c00735647dc"
+    },
+    {
+      "path": "coupling-control/005-source-data-091045b7-backend_mezan_ai_team_plans.receipt.json",
+      "bytes": 392,
+      "sha256": "14f99b1509c1de7a39b380728c880fd32db2c60ae3fc6994fe04b0e5d67ff206"
+    },
+    {
+      "path": "coupling-control/006-source-data-091045b7-backend_mezan_mcp_ads_decision_marketing.receipt.json",
+      "bytes": 405,
+      "sha256": "dfa8a2068b4f08e22dd66db069c15178d4be19fdfcd43613b3d20eea5d4430a6"
+    },
+    {
+      "path": "coupling-control/007-source-data-091045b7-backend_mezan_mcp_ads_decision_read.receipt.json",
+      "bytes": 400,
+      "sha256": "6fc108e03a5aa0f993ff1fe3f9b8280a2494de13a50b8d766ba325fb2f713e16"
+    },
+    {
+      "path": "coupling-control/008-source-data-091045b7-backend_mezan_mcp_ai_team.receipt.json",
+      "bytes": 390,
+      "sha256": "3b21618cd952cfefe47e95a498d37eb74e6e9b55141e4b25edd0fa844462ada3"
+    },
+    {
+      "path": "coupling-control/009-source-data-091045b7-backend_operational_finance_read_model.receipt.json",
+      "bytes": 403,
+      "sha256": "0818e23bec2656a73ab5968e4ab8a5e7e8f4423200e5f6e14393d0e63c81d1ad"
+    },
+    {
+      "path": "coupling-control/010-source-data-091045b7-backend_operational_order_charge_export.receipt.json",
+      "bytes": 404,
+      "sha256": "875af87f8a2fddfd51c42ca1f72fa828bbe806893219a15c7e30b76ea2e74c00"
+    },
+    {
+      "path": "coupling-control/011-source-data-091045b7-backend_tests_test_ads_auto_sync_scheduler_v2.receipt.json",
+      "bytes": 411,
+      "sha256": "d40b79cb3abab8acc6a5bd8c045cffe3d6f22da8553b9d01d8637e33e5f3b13e"
+    },
+    {
+      "path": "coupling-control/012-source-data-091045b7-backend_tests_test_meta_management_readiness.receipt.json",
+      "bytes": 409,
+      "sha256": "bfecb49949a3e5340ee7702a9bba0218b8fe6584e5eb63cde7ce02e3759d6bc7"
+    },
+    {
+      "path": "coupling-control/013-source-data-091045b7-backend_tests_test_mezan_ai_team_plans.receipt.json",
+      "bytes": 403,
+      "sha256": "a0592353d9c78acaca0a6e0da874d91c9af133e4568aad53322ce4f63cb922f4"
+    },
+    {
+      "path": "coupling-control/014-source-data-091045b7-backend_tests_test_mezan_mcp_ads_decision_marketing.receipt.json",
+      "bytes": 416,
+      "sha256": "8929a141249af0e3b7ee4fc3d98d209002a391b3c3d9ebb20a646479f9f0dd93"
+    },
+    {
+      "path": "coupling-control/015-source-data-091045b7-backend_tests_test_mezan_mcp_ai_executive.receipt.json",
+      "bytes": 406,
+      "sha256": "ee98aa2390a30787db3f802b727f2e863ed7c666720cc1e2d6caf48532286259"
+    },
+    {
+      "path": "coupling-control/016-source-data-091045b7-backend_tests_test_mezan_mcp_ai_team.receipt.json",
+      "bytes": 401,
+      "sha256": "a7945c60d625592a6db5b3107bc2f1f8a39ee7b9202013a1df34f2df91929727"
+    },
+    {
+      "path": "coupling-control/017-source-data-091045b7-backend_tests_test_operational_order_charge_export.receipt.json",
+      "bytes": 415,
+      "sha256": "0167c31b5b72c6bc88474c3c348bca939713ab836e9f2a278d1f082aefc3b511"
+    },
+    {
+      "path": "coupling-control/018-source-data-091045b7-backend_tests_test_tiktok_campaign_management.receipt.json",
+      "bytes": 410,
+      "sha256": "2bdf030d6b2f0c6b15d8026b3fc31c0aa70ebac5a56f5846697fd0805e2aa8af"
+    },
+    {
+      "path": "coupling-control/019-A091-financial-test-rows-patch.receipt.json",
+      "bytes": 514,
+      "sha256": "008ba6ed4d1b782b3d011720d2aad8816aee4490a458904d0fb49d7000da616f"
+    },
+    {
+      "path": "COUPLING-SUPPLEMENT.json",
+      "bytes": 2745,
+      "sha256": "9cf033e8e0a500d1f55c50cd871f8f376de6f46c6a68a297f227769445832953"
+    },
+    {
+      "path": "COUPLING.json",
+      "bytes": 9194,
+      "sha256": "b99d7c9cbdd196b237a2537c77da16c9cb4e23507a6a79d0d8105dc022f83c9d"
+    },
+    {
+      "path": "DIAGNOSE_GATEWAY_AST.py",
+      "bytes": 692,
+      "sha256": "319a3449de4f936625ef947827b7182b9f42647ab9835b012147671fb7ae6477"
+    },
+    {
+      "path": "GATEWAY-STATIC-DIAGNOSTIC.json",
+      "bytes": 268,
+      "sha256": "2901ece785026bb011da6158b622f362c2cedf094050df3a4c3fe18e2b4bc828"
+    },
+    {
+      "path": "git-control/001-new-independent-bare.receipt.json",
+      "bytes": 307,
+      "sha256": "0e193e457d9fed8903ed5fe0c533f24e84115a1535e795d34b7fa44acc2cee69"
+    },
+    {
+      "path": "git-control/002-origin.receipt.json",
+      "bytes": 386,
+      "sha256": "ee4ccf0ec8343f534c4d730585a5c9f408be3a4b482b35cfb10a9a4df543c5ff"
+    },
+    {
+      "path": "git-control/003-promisor-origin.receipt.json",
+      "bytes": 357,
+      "sha256": "ffeed660f45854228249596cd53391c754f5b7ddd2b3fc0be19f5b1baa96e122"
+    },
+    {
+      "path": "git-control/004-promisor.receipt.json",
+      "bytes": 354,
+      "sha256": "6b3afacf9dc5741ec08825775bfb283bfc21db0aff140ea8d8e3c56db56a9488"
+    },
+    {
+      "path": "git-control/005-private-no-auto-maintenance.receipt.json",
+      "bytes": 349,
+      "sha256": "9da02f6a3df752acb19649e7b965460ed13668b063c7c224f54eb40c7b29d2bf"
+    },
+    {
+      "path": "git-control/006-private-no-auto-gc.receipt.json",
+      "bytes": 336,
+      "sha256": "9901bd195648e655ed1ff6c7611c5d3c197fcaa1c2a150ba79cd856190c5e57f"
+    },
+    {
+      "path": "git-control/007-fresh-independent-GitHub-fetch.receipt.json",
+      "bytes": 575,
+      "sha256": "68b7686edb989b76af774b901353833eaafa4b1a640bc03f91b621a5f41ef931"
+    },
+    {
+      "path": "git-control/008-pinned-commit-82c0f8a1.receipt.json",
+      "bytes": 381,
+      "sha256": "7855071c622b81f4b1b9c6a32a87de0baedc23084e973026f10a0d7533749f4f"
+    },
+    {
+      "path": "git-control/009-pinned-commit-8b5569ae.receipt.json",
+      "bytes": 381,
+      "sha256": "e20744873d0d69323237b273ab1bdb911bf4b653c75380b797f16ae968873d50"
+    },
+    {
+      "path": "git-control/010-pinned-commit-091045b7.receipt.json",
+      "bytes": 381,
+      "sha256": "29dad8098c59c306862830e42772f260614b55b40fa17b22a62ec90f04408c4d"
+    },
+    {
+      "path": "git-control/011-new-baseline-commit.receipt.json",
+      "bytes": 375,
+      "sha256": "117f3337798ca3b4b7a743ad17ab8365ea54f62ec14913d963549a149b7d739a"
+    },
+    {
+      "path": "git-control/011-new-baseline-commit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-control/011-new-baseline-commit.stdout",
+      "bytes": 1255,
+      "sha256": "35884fedee8c3833b125ee9533f76f26616d8b1a801d975d998e4f9fc83f3a78"
+    },
+    {
+      "path": "git-control/012-full-tree-82c0f8a1.receipt.json",
+      "bytes": 397,
+      "sha256": "79671f8127938fe79751f35acb551751cf196d3d412c5c4ce6557b0e00d02cc7"
+    },
+    {
+      "path": "git-control/013-full-tree-8b5569ae.receipt.json",
+      "bytes": 397,
+      "sha256": "a434ad41dc080d72aa9da23a6dfa5f542821916ef0aa12ab4c315d9ffe97cada"
+    },
+    {
+      "path": "git-control/014-full-tree-091045b7.receipt.json",
+      "bytes": 397,
+      "sha256": "720c93ff2ddb1e2e2f75085a99d699b1bf78139aac87842a93230db22107819d"
+    },
+    {
+      "path": "git-control/015-new-baseline-tree.receipt.json",
+      "bytes": 370,
+      "sha256": "fc6254e4c4ed58ac91084c87d938afd0e3d544fcfcebee33cec196033b9c1edf"
+    },
+    {
+      "path": "git-control/016-actual53-raw-delta.receipt.json",
+      "bytes": 455,
+      "sha256": "715c878dd839ebe3c06733af4d6e93a10fbd3e34f8a223396169d4daa53c7e41"
+    },
+    {
+      "path": "git-control/016-actual53-raw-delta.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-control/016-actual53-raw-delta.stdout",
+      "bytes": 4362,
+      "sha256": "77c942116718a81a63e1ce40d2639cbe704b238c1c3558da46d94fea6e8d0b23"
+    },
+    {
+      "path": "git-control/017-actual53-numstat.receipt.json",
+      "bytes": 459,
+      "sha256": "6fc7278dfd404f76d1108a638827487006f4baa06533bbfa3c7bc4f170acd3ae"
+    },
+    {
+      "path": "git-control/017-actual53-numstat.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-control/017-actual53-numstat.stdout",
+      "bytes": 2780,
+      "sha256": "6dae3a46eede173f45112a7a6b1d360877d5e2d750b76ff55968cd9cb3f0917b"
+    },
+    {
+      "path": "git-control/018-coupled-contracts-patch.receipt.json",
+      "bytes": 671,
+      "sha256": "6521abe7fcdb54515c06791f5b09dabb3d3f7fdbaba2dacd941e3106d4ce6068"
+    },
+    {
+      "path": "git-control/018-coupled-contracts-patch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-control/018-coupled-contracts-patch.stdout",
+      "bytes": 49301,
+      "sha256": "3ad1e2d826df028076168395eec8e8a3e69cfd2d034ef51e633700da4dc3973d"
+    },
+    {
+      "path": "git-control/019-data-82c0f8a1-scripts_amasi_ai_scope_profile.receipt.json",
+      "bytes": 395,
+      "sha256": "73b9d0372efab2068b14472cf958c3e5611fbe259f93e80abfdb3988ec51bd5f"
+    },
+    {
+      "path": "git-control/020-data-82c0f8a1-backend_tests_test_amasi_ai_scope_profile.receipt.json",
+      "bytes": 406,
+      "sha256": "e38d42830f3f883d84cee3a4b33539d8c21b8c4dc5269828a9de39671c5c6356"
+    },
+    {
+      "path": "git-control/021-data-82c0f8a1-backend_mezan_mcp_gateway.receipt.json",
+      "bytes": 390,
+      "sha256": "ddc9f2508ba3760ea10aea6939111f2f911a03fd4af3e81dd21f2d0e45198cfa"
+    },
+    {
+      "path": "git-control/022-data-82c0f8a1-backend_mezan_mcp_security.receipt.json",
+      "bytes": 391,
+      "sha256": "68d3e3880b1b63ccb0c812664bdd4097af1025ef3e0a17d709c054c8e357427b"
+    },
+    {
+      "path": "git-control/023-data-82c0f8a1-AGENTS.receipt.json",
+      "bytes": 371,
+      "sha256": "dbeab50cba5de5fe8cd6190b904fc4a37032821eee2250f68b981e537b46f31c"
+    },
+    {
+      "path": "git-control/024-data-82c0f8a1-release_release-intent-v5.receipt.json",
+      "bytes": 394,
+      "sha256": "2ad0c99544de1d66927032c2d9ad4fc8ffe82efa0287fbdecf204b604d1ff623"
+    },
+    {
+      "path": "git-control/025-data-8b5569ae-scripts_amasi_ai_scope_profile.receipt.json",
+      "bytes": 395,
+      "sha256": "68bda8ea1d8792741dcb7fbb84adc1cef6e40f0945183b99e4114e857f04c87e"
+    },
+    {
+      "path": "git-control/026-data-8b5569ae-backend_tests_test_amasi_ai_scope_profile.receipt.json",
+      "bytes": 406,
+      "sha256": "a069a7bd96220cd2adfccc2f77c01e640df27b9bf2f19452574a56afbdda25ae"
+    },
+    {
+      "path": "git-control/027-data-8b5569ae-backend_mezan_mcp_gateway.receipt.json",
+      "bytes": 390,
+      "sha256": "8aa1481be07bb2c4aa181ddb29e4a04a505aa263a341344b9895d732bb25dc2d"
+    },
+    {
+      "path": "git-control/028-data-8b5569ae-backend_mezan_mcp_security.receipt.json",
+      "bytes": 391,
+      "sha256": "ca36cb5c88983181aa1a3fd3b108d6e462da3ff17a0c8e8fe209ad499e5901e9"
+    },
+    {
+      "path": "git-control/029-data-8b5569ae-backend_mezan_mcp_purchases.receipt.json",
+      "bytes": 392,
+      "sha256": "34c60d655f3136a0c74131f603f6dcc396620ee4a193300a4ce6da571befca39"
+    },
+    {
+      "path": "git-control/030-data-8b5569ae-AGENTS.receipt.json",
+      "bytes": 371,
+      "sha256": "68616ef45a6b855d462e2eaf98f89de59689d2faf22440886fd1a70d31708663"
+    },
+    {
+      "path": "git-control/031-data-8b5569ae-release_release-intent-v5.receipt.json",
+      "bytes": 394,
+      "sha256": "2dfa636cac68a49a6ea07cee0a46cbd5df7e88a9ab972b99658f60384ea25283"
+    },
+    {
+      "path": "git-control/032-data-091045b7-scripts_amasi_ai_scope_profile.receipt.json",
+      "bytes": 395,
+      "sha256": "2fb597f9fe3a96258ee4e5c86fc6d982bde9e8a5c277641118e842f187a4d9d0"
+    },
+    {
+      "path": "git-control/033-data-091045b7-backend_tests_test_amasi_ai_scope_profile.receipt.json",
+      "bytes": 406,
+      "sha256": "41e242b3164223d617409b9f1d1d198999392a956c56d93d481c61e82373b6e6"
+    },
+    {
+      "path": "git-control/034-data-091045b7-backend_mezan_mcp_gateway.receipt.json",
+      "bytes": 390,
+      "sha256": "607dbf50729d0164d8fe3f733292ab669238b5b22ddad12b98acf60f665fa94c"
+    },
+    {
+      "path": "git-control/035-data-091045b7-backend_mezan_mcp_security.receipt.json",
+      "bytes": 391,
+      "sha256": "0753beff8a0be680c9abbbad5274c4eaeb95be968f7d0768bfd88b1b37ae1ab1"
+    },
+    {
+      "path": "git-control/036-data-091045b7-AGENTS.receipt.json",
+      "bytes": 371,
+      "sha256": "99061bc10542d75166eb785b896d9f8049ca9f44b967f1f7eb49a1149b81294d"
+    },
+    {
+      "path": "git-control/037-data-091045b7-release_release-intent-v5.receipt.json",
+      "bytes": 394,
+      "sha256": "678a66779793b638ca0661b4a5fbf936b02e53cfd7e688f919d01b8eb05bdb88"
+    },
+    {
+      "path": "git-control/038-reviewed-entry-data-scripts_production_release_guard.receipt.json",
+      "bytes": 397,
+      "sha256": "9e806032442477126dd0a302a9c50447861538a2581e156edfc88d5eb3f787cb"
+    },
+    {
+      "path": "git-control/039-reviewed-entry-data-backend_frontend_build_identity.receipt.json",
+      "bytes": 396,
+      "sha256": "b52326208af803155a6ed953266bb61b0d804ec59d8849caa04f50f021a7dc99"
+    },
+    {
+      "path": "git-control/040-reviewed-entry-data-backend_release_protocol_v5.receipt.json",
+      "bytes": 392,
+      "sha256": "126008a8d1dbb21e44d9bfcaf07394d2da60b8b650021e313fa09477629a1517"
+    },
+    {
+      "path": "git-control/041-reviewed-entry-data-scripts_emergent_deployment_adapter.receipt.json",
+      "bytes": 400,
+      "sha256": "fc7ae9bf8bcd65fcec8dbde12ba8728e4a6e95e536882e4119b9e9b616bfcdde"
+    },
+    {
+      "path": "git-control/042-reviewed-entry-data-scripts_frontend_release_toolchain.receipt.json",
+      "bytes": 399,
+      "sha256": "099ef43c29d4b9fde27b12cddb7b40191414778f53bc84e6913457faf1b62f89"
+    },
+    {
+      "path": "git-control/043-reviewed-entry-data-scripts_verify_frontend_build.receipt.json",
+      "bytes": 393,
+      "sha256": "2549a9d12215c8bd010d34f6707de49443c4192fb66924f263f5bdfb54e03bc1"
+    },
+    {
+      "path": "git-control/044-reviewed-entry-data-backend_release_identity.receipt.json",
+      "bytes": 388,
+      "sha256": "5694d06454a2f699644a88ea2ab9a12cbbde9c5a14f7ebc904dd80500b7ecf1f"
+    },
+    {
+      "path": "git-control/045-reviewed-entry-data-frontend_package.receipt.json",
+      "bytes": 382,
+      "sha256": "e3efdbc398be633b73fd8b8f97132c812da8e980cd3d7203bae3a2497d9eee8a"
+    },
+    {
+      "path": "git-control/046-reviewed-entry-data-frontend_scripts_build-entry.receipt.json",
+      "bytes": 393,
+      "sha256": "50f8af4c482c019c8124f09e88f63c19692fa59febe28f9954757f89fe05e129"
+    },
+    {
+      "path": "git-control/047-reviewed-entry-data-frontend_scripts_build-release-frontend.receipt.json",
+      "bytes": 404,
+      "sha256": "15dc4fe32ab9b76814c1caab0c78a000689ba16b677344a9d48ae4dcb905acb5"
+    },
+    {
+      "path": "git-control/048-reviewed-entry-data-frontend_scripts_build-frontend.receipt.json",
+      "bytes": 396,
+      "sha256": "bda67e9fe71dece7366db180e9bf54a76dca299b36f4b0e6a5f1df4940a969a7"
+    },
+    {
+      "path": "git-control/049-reviewed-entry-data-frontend_scripts_start-governed-runtime.receipt.json",
+      "bytes": 405,
+      "sha256": "e256db39d53ec480736a466b09335fae87f3bf07a900d9f0a4a3782221b8f58e"
+    },
+    {
+      "path": "git-control/050-reviewed-entry-data-frontend_scripts_governed-preview.receipt.json",
+      "bytes": 398,
+      "sha256": "fd37e92ae107606396b5bd6da4b4944cbf410770a1c69b8705ad7cddaba6f2e6"
+    },
+    {
+      "path": "git-control/051-reviewed-entry-data-frontend_vite.config.receipt.json",
+      "bytes": 384,
+      "sha256": "f97d6a41dece4e13375a673233c31dd2b6a014ed58e0fc334f7fe07cbc559815"
+    },
+    {
+      "path": "git-control/052-protocol-extra-AGENTS.receipt.json",
+      "bytes": 371,
+      "sha256": "68616ef45a6b855d462e2eaf98f89de59689d2faf22440886fd1a70d31708663"
+    },
+    {
+      "path": "git-control/053-protocol-extra-.github_workflows_mezan-production-release.receipt.json",
+      "bytes": 408,
+      "sha256": "75321aeed856c7b32df11f454a196c07c319c59e0da7cf27b868279914fcd145"
+    },
+    {
+      "path": "git-control/054-protocol-extra-frontend_yarn.receipt.json",
+      "bytes": 381,
+      "sha256": "d2590c2b9b04c04c9bfbc3bb671db63bed4b9f2cf3a9a80e4768ac5bcb841394"
+    },
+    {
+      "path": "git-control/055-protocol-extra-frontend_.receipt.json",
+      "bytes": 373,
+      "sha256": "3238e7025d135ee03c2111e83a989491eba4f69009b58eee30d3ad696db57e43"
+    },
+    {
+      "path": "git-control/056-intent-J-ancestor-A.receipt.json",
+      "bytes": 434,
+      "sha256": "7f90b407f6fc49e14a9e1cd24dc34919162942d1496edf2238f24bde9d124f84"
+    },
+    {
+      "path": "git-control/057-intent-A-ancestor-new-baseline.receipt.json",
+      "bytes": 434,
+      "sha256": "7a8786125b5ab5e704fb11bd36cbf9452ebf060f46402659cd963a6b981556a7"
+    },
+    {
+      "path": "git-control/058-intent-source-to-merge-net-diff.receipt.json",
+      "bytes": 427,
+      "sha256": "985934af5dc9316075647df5bc26a9fdddf1e0cb507f0851f7949a0a3ced42a7"
+    },
+    {
+      "path": "git-control/059-intent-path-J-to-A-full-history.receipt.json",
+      "bytes": 476,
+      "sha256": "e1ba527076283bbfb2634df34a22db7828e70238e297d9fd6a89a26f84626daa"
+    },
+    {
+      "path": "git-control/060-intent-path-J-to-A-net-diff.receipt.json",
+      "bytes": 476,
+      "sha256": "92525a8f6fb59b1b20ef7fca9f0cc2b0d7025b7fb0e4843cda899f97129a1bb6"
+    },
+    {
+      "path": "git-control/061-inventory-reviewed-source-commit.receipt.json",
+      "bytes": 374,
+      "sha256": "74412bf3c3ef5dee5221c1b3e8e9eb7e466766b6940c0bd67c4b6378e2893800"
+    },
+    {
+      "path": "git-control/062-inventory-branch-deployment-commit.receipt.json",
+      "bytes": 374,
+      "sha256": "cc27a9dc37bd9c61701f02a3dac2ad5c1eb1578cc78dc353eb27893a6b266bce"
+    },
+    {
+      "path": "git-control/063-fresh-remote-production.receipt.json",
+      "bytes": 376,
+      "sha256": "04d8bce71082422131bfa63b6146a671db9e2b95b07bee52fd85496ff811bac5"
+    },
+    {
+      "path": "git-control/064-own-existing-evidence-head.receipt.json",
+      "bytes": 355,
+      "sha256": "03936890c7beb57e5335bf96509e816b9feee2480fbf20fbb228ad45b0d8f079"
+    },
+    {
+      "path": "INITIAL-GITHUB-METADATA.json",
+      "bytes": 4621,
+      "sha256": "7f255fdbcb6f4103369dfdcd55f51a121a704e127d828c1af9eea53cf5e55c99"
+    },
+    {
+      "path": "LOCAL-INPUT-HASHES.json",
+      "bytes": 12184,
+      "sha256": "57410cbd08dd2bb7876e8cdbcc81ad43745aa58211c8600121fcbdc3d5f4d8ac"
+    },
+    {
+      "path": "ORIGINAL-REVIEWED-ENTRYPOINTS.json",
+      "bytes": 5345,
+      "sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 8515,
+      "sha256": "8852f4427568a6bfe5ed279541c4f2cd66f5ba69d3322aafa4374d98c8c6fd9d"
+    },
+    {
+      "path": "REQUIREMENT-MATRIX.json",
+      "bytes": 2112,
+      "sha256": "7c197d1b43a9b5e9229626c11fefd5bdff4bb997741d8b90dcb3f9ac2ed0cde3"
+    },
+    {
+      "path": "SEAL-01-ERROR.json",
+      "bytes": 379,
+      "sha256": "272184ba5e77181867320140b47080d5d73ecd8f2dc95ca76c9e950b568445f9"
+    },
+    {
+      "path": "SEAL_AUDIT.py",
+      "bytes": 2802,
+      "sha256": "e11258427563f4afb68136ab4fa46ac43cf2e2362fce92873dcf3742592905ec"
+    },
+    {
+      "path": "SEAL_AUDIT_02.py",
+      "bytes": 2845,
+      "sha256": "0f4328d12a833ef52ce10d0efe8b664ab9997199a1aebda4987759e89bc967f0"
+    },
+    {
+      "path": "SOURCE-AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "STATIC-FIRST-ERROR.json",
+      "bytes": 518,
+      "sha256": "87f054d7f0670c13c5e4c1f8c5985bf730eaaf3cfb607cd49074af87a44f0564"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 304,
+      "sha256": "77d44a38b70976842f348f2e94c72bee44e9794020cc28824eae6d4b64271785"
+    },
+    {
+      "path": "VERIFY_STATIC_CONTRACTS.py",
+      "bytes": 3956,
+      "sha256": "45bd79f6d9bddea354900f9336a5c558d9633be4181d7b2d5ce5ad11f9509175"
+    },
+    {
+      "path": "VERIFY_STATIC_CONTRACTS_02.py",
+      "bytes": 3969,
+      "sha256": "c607408ca298d344dcda46bf961b00889f44b29bad328077e33e014933251587"
+    }
+  ]
+}

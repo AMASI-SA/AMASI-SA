@@ -1,0 +1,285 @@
+{
+  "qualification": "Hashes only; immutable Git source refs and file records in BASELINE.json; no live/environment values collected.",
+  "files": [
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/demand_read_jobs.py",
+      "bytes": 22027,
+      "sha256": "659f5d3537f102c679d3ab891b285509bab24abae0864b43157948d90065b063"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "bytes": 117460,
+      "sha256": "b9380bad3c4cac258d5bc5b3fb09173e7a4a3f491e3286b871a81c04240355cd"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/integrations_control_center/meta_management_readiness.py",
+      "bytes": 22828,
+      "sha256": "41f85fa6754795090611670727cc57cd3aeaecc0aeb32cb6b10ac1fc116a8f89"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/integrations_control_center/tiktok_campaign_management.py",
+      "bytes": 49599,
+      "sha256": "e97aacf03da3adb0cb94b0b344e27a47349b1e84ccaf078e5bbc58455b1905b6"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/mezan_ai_team_plans.py",
+      "bytes": 23266,
+      "sha256": "3725e543409e0df1e48e5c7d64e2aca4648c0715bf78c33721642616bb367ec5"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/mezan_mcp/ads_decision_marketing.py",
+      "bytes": 47991,
+      "sha256": "e802f16cae10ab46820f50b5b2e1fccd7abf0aaa2830604d11ea1d74afbe8743"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/mezan_mcp/ads_decision_read.py",
+      "bytes": 21390,
+      "sha256": "a9d6f6f7cf856be1cdb2d90ace6a7d20357c79ddb88b3164cfd5591349e80e90"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/mezan_mcp/ai_team.py",
+      "bytes": 27312,
+      "sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/mezan_mcp/gateway.py",
+      "bytes": 24271,
+      "sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/mezan_mcp/security.py",
+      "bytes": 17777,
+      "sha256": "bd7aa620bcdbe7426e45e9a0600bd248d8e4e9791c5a334762398c94fc4f5aea"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/operational_finance_read_model.py",
+      "bytes": 48351,
+      "sha256": "a9f8983d4671508beaed18283969f3d2d60ce5071966740bbcb47db387921713"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/operational_order_charge_export.py",
+      "bytes": 23573,
+      "sha256": "b6211b746db5fcb4e9b63cf9b09a5fed42ff7704d6d8d5559c52a1fa10b95d56"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_ads_auto_sync_scheduler_v2.py",
+      "bytes": 115787,
+      "sha256": "fed4581692d6f991ed5c71e521e8130ab5a6115fae208704111d96650245fb4f"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_amasi_ai_scope_profile.py",
+      "bytes": 16850,
+      "sha256": "04634f96ad4dfe1f1ea76ee0cae548fbe43b85ed6dec7c14df7bb1d43079a9cf"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_meta_management_readiness.py",
+      "bytes": 34148,
+      "sha256": "4367f3249124d9b158d852ce61387b267dc4b0cd1c51cfc7599fc42fd7c1515a"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_mezan_ai_team_plans.py",
+      "bytes": 21883,
+      "sha256": "72a75405c3f19868a47a2940fe6450d7a994463f209fb6bb6298b7f0e4d3c8fe"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "bytes": 34905,
+      "sha256": "d16d6378c01b4c2b4e8a91111984c57d7914e11177b5999eb30af975f23b91e4"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_mezan_mcp_ai_executive.py",
+      "bytes": 34650,
+      "sha256": "79943d66ceb61e930b9115dcd1302670dde9b57d3c55e1e0610fba898bceb87d"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_mezan_mcp_ai_team.py",
+      "bytes": 30214,
+      "sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_operational_order_charge_export.py",
+      "bytes": 50050,
+      "sha256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/backend/tests/test_tiktok_campaign_management.py",
+      "bytes": 54471,
+      "sha256": "eaee8ab084dbac3dc29d272a6841502b2ef34a89c6f5b3a673e2c17ef9e3ac69"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/release/release-intent-v5.json",
+      "bytes": 1788845,
+      "sha256": "5812416a83683992d973f3087c8417ca1a3eb6d96a09cf297a0b65e92e606798"
+    },
+    {
+      "path": "source-data/091045b7643c8d8bad9c1b0b2e6126646312d92f/scripts/amasi_ai_scope_profile.py",
+      "bytes": 10588,
+      "sha256": "82d26c59206bffee100df7bf6b5691af37523fa536b3514c2e87f47a579bbe9f"
+    },
+    {
+      "path": "source-data/82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "source-data/82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f/backend/mezan_mcp/gateway.py",
+      "bytes": 24271,
+      "sha256": "d043116cc6e7599294c8a440f9dc986e54c127cd31e59ba816c2bee36f1d67cd"
+    },
+    {
+      "path": "source-data/82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f/backend/mezan_mcp/security.py",
+      "bytes": 17777,
+      "sha256": "bd7aa620bcdbe7426e45e9a0600bd248d8e4e9791c5a334762398c94fc4f5aea"
+    },
+    {
+      "path": "source-data/82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f/backend/tests/test_amasi_ai_scope_profile.py",
+      "bytes": 16546,
+      "sha256": "3db5c1c5052d27832be63617b9f326999fab459249f7f3966f5752795072ada6"
+    },
+    {
+      "path": "source-data/82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f/release/release-intent-v5.json",
+      "bytes": 1788845,
+      "sha256": "5812416a83683992d973f3087c8417ca1a3eb6d96a09cf297a0b65e92e606798"
+    },
+    {
+      "path": "source-data/82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f/scripts/amasi_ai_scope_profile.py",
+      "bytes": 10588,
+      "sha256": "82d26c59206bffee100df7bf6b5691af37523fa536b3514c2e87f47a579bbe9f"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/backend/mezan_mcp/gateway.py",
+      "bytes": 25401,
+      "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/backend/mezan_mcp/purchases.py",
+      "bytes": 28173,
+      "sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/backend/mezan_mcp/security.py",
+      "bytes": 18132,
+      "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/backend/tests/test_amasi_ai_scope_profile.py",
+      "bytes": 20329,
+      "sha256": "4725ce1736ff2011b38c41604604a36bc1a36a3ee38a18cc954687406055db53"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/release/release-intent-v5.json",
+      "bytes": 1792040,
+      "sha256": "f7eb15818b45f3506e753bb0e58cbc78c718f0f35213ada66bb4635ab7d0cf32"
+    },
+    {
+      "path": "source-data/8b5569ae2e08ea9294215f5b9b6843aee44ed5a8/scripts/amasi_ai_scope_profile.py",
+      "bytes": 15225,
+      "sha256": "860f2d87424ac1aefeb9e48d89ce42a020df58da80312737df7192e4c8573530"
+    },
+    {
+      "path": "release-data/.github/workflows/mezan-production-release.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "release-data/AGENTS.md",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "release-data/backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87"
+    },
+    {
+      "path": "release-data/backend/release_identity.py",
+      "bytes": 6279,
+      "sha256": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d"
+    },
+    {
+      "path": "release-data/backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69"
+    },
+    {
+      "path": "release-data/frontend/.env",
+      "bytes": 108,
+      "sha256": "d4bf7fd6787bdff6430b1d17290dc7bbe64789718912aae9f137d267ac166b4d"
+    },
+    {
+      "path": "release-data/frontend/package.json",
+      "bytes": 4193,
+      "sha256": "efc4ad2d882676e0a389fe68b2cc0f0a6f795c86371e8de87602611ca54eff8c"
+    },
+    {
+      "path": "release-data/frontend/scripts/build-entry.cjs",
+      "bytes": 4166,
+      "sha256": "bde39d8a0c6c7870f566de331b35f3c1f1978e879bda0f3825985783da59f6a8"
+    },
+    {
+      "path": "release-data/frontend/scripts/build-frontend.cjs",
+      "bytes": 1375,
+      "sha256": "6c9fcc39e17f3471a4c7e2c616cc92b477dcfc8a478975d41e23f4aa55a0588e"
+    },
+    {
+      "path": "release-data/frontend/scripts/build-release-frontend.cjs",
+      "bytes": 4171,
+      "sha256": "f0810a0ed8afee1d515c4b7f0db75409c2b7b388615b99c639a9d02eb9e3e5bf"
+    },
+    {
+      "path": "release-data/frontend/scripts/governed-preview.cjs",
+      "bytes": 3087,
+      "sha256": "624d11ffb01ddd85a78a0509c6862d275165de868b559043181714d1d1b71125"
+    },
+    {
+      "path": "release-data/frontend/scripts/start-governed-runtime.cjs",
+      "bytes": 11547,
+      "sha256": "f4b9c740aa99eb693302872e6e04c235d56316a2ea2259d24faf38259ce3dabb"
+    },
+    {
+      "path": "release-data/frontend/vite.config.js",
+      "bytes": 3255,
+      "sha256": "57bfa7129e5c80e4308563cad913fc11afaed383db4492caa09e9a593d9cdfc3"
+    },
+    {
+      "path": "release-data/frontend/yarn.lock",
+      "bytes": 541857,
+      "sha256": "4f57199a09be2d891eba5880d4136fe7d9730a114669bc54dc7c6e68f0901a5b"
+    },
+    {
+      "path": "release-data/scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4"
+    },
+    {
+      "path": "release-data/scripts/frontend_release_toolchain.py",
+      "bytes": 52209,
+      "sha256": "31583e3777ab2b899697085a34b9f55bb9fff9f79a82631468d28b1a7b24c80e"
+    },
+    {
+      "path": "release-data/scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+    },
+    {
+      "path": "release-data/scripts/verify_frontend_build.py",
+      "bytes": 2769,
+      "sha256": "dc05ee02ba8dc373d4d85f52f684dadcc59537fc6c019e427b09ffc7ca224e36"
+    },
+    {
+      "path": "TREE-RECORDS.json",
+      "bytes": 4118868,
+      "sha256": "ce8267ba16a38d354ce0d7a43e95d3e6658aa52ba3139b8a5eb1e9af85046334"
+    }
+  ]
+}
