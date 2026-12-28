@@ -1,0 +1,30 @@
+{
+  "CI_or_source_action": false,
+  "XML_actual_testcase_nodes": 20914,
+  "XML_counting": "Actual20914case nodes are reported; header surplus483 is retained and not extra executed tests",
+  "XML_declared_testsuite_headers": 21397,
+  "current_exact_quiet_contexts": [
+    {
+      "job": 161674674007,
+      "line": 393,
+      "log_sha256": "5ae7bb9f8fe6f2bdf25f18f35f78788070cf0a88a9483f40db3211e90d76921f",
+      "meaning": "SnapchatMCP481passed29skipped",
+      "observed": "2026-12-28T10:49:12.5061440Z 481 passed, 29 skipped, 6 warnings in 10.50s"
+    },
+    {
+      "job": 161674674874,
+      "line": 1017,
+      "log_sha256": "020c45794a944cbfcc04d83dc9b2ca4f47a917d6c011907c5bc7cc509b06ee64",
+      "meaning": "Security57passed104skipped;104isSKIP,notPASS",
+      "observed": "2026-12-28T10:50:12.9042418Z 57 passed, 104 skipped in 1.81s"
+    }
+  ],
+  "header_surplus": 483,
+  "original_raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+  "original_report_risk_raw_unchanged": true,
+  "other_limits": "Currentcold1373.493979 fixture benchmark only/native163source-only; newattribution target946Pwhole-module has no per-nodeXML; gatewayquiet38P not COMPAT249",
+  "recorded_utc": "2026-12-28T11:36:24.449722+00:00",
+  "scope": "Correct current evidence wording without altering the sealed original report/risk/raw",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "supersedes_field": "FINAL-RISK.json quiet_coverage text104P29SKIP is a template wording error, not a current source observation"
+}

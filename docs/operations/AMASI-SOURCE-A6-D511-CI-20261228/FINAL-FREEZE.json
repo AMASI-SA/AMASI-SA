@@ -1,0 +1,14 @@
+{
+  "all_hashes_CRC_exact": true,
+  "archive": "SOURCE-A6-CI-01.zip",
+  "archive_bytes": 25118653,
+  "archive_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+  "manifest_rows": 1041,
+  "manifest_sha256": "cddce2c39a3be5f358395c2e2fa3904489e7df8d8c4d778530b3deb7b0b1bc49",
+  "members": 1042,
+  "report_sha256": "dc414e4bedbca1f9a1c5a12ffa10ae4225c1d60ac7853f18fda3f88a9cb05780",
+  "risk_sha256": "883e8287a284a1a79538a6df44bf7146830b430841e1cd80292e82f8b40a9efa",
+  "scope": "Fresh currentSourceCI qualified only; not futureB/native/publication",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+}
