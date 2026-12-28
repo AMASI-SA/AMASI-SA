@@ -1,0 +1,68 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "PR": 2618,
+  "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+  "actual_shared_Code_native_or_Cloud_publication_activation_acceptance": false,
+  "base_at_original_snapshot": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "closed_current_Host_review": "22c9080bed6805977fa31c1717010831d1f73280",
+  "counts": {
+    "XML": "15files/20914parentobservations0FES/header21397/surplus483",
+    "actualcheckouts": "19literalB+18actualPRmergec9b/treeB",
+    "artifactZIPs": 20,
+    "checks": "38SUCCESS+6SKIP",
+    "jobs": "37SUCCESS+6SKIP",
+    "required4": "SUCCESS",
+    "runZIPs": 18,
+    "warnings": 39,
+    "workflows": "18SUCCESS+CreatorSKIP/19attempt1"
+  },
+  "current_fixture_cold_ms": 1673.2444450001367,
+  "current_fixture_first_useful_target_met": true,
+  "five_remote_files_exact": true,
+  "historical_PERF1_or_production_performance_resolution": false,
+  "links": {
+    "archive": "https://github.com/AMASI-SA/AMASI-SA/blob/8f47088c65b401c83370af2111ac2eb047f8fd09/docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/BCI-REVIEW-01.zip",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8150804217",
+    "manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/8f47088c65b401c83370af2111ac2eb047f8fd09/docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/MANIFEST.json",
+    "report": "https://github.com/AMASI-SA/AMASI-SA/blob/8f47088c65b401c83370af2111ac2eb047f8fd09/docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/CI-REVIEW-REPORT.json"
+  },
+  "manifest_sha256": "3e1f3b8e1aece545f82e0406ceceebf6bdfd6c924bdb2d90c74e9a2b09744cc1",
+  "material_findings": [],
+  "no_Actions_GET_tests_build_loader_Code_source_Rootdocs_or_business_calls_by_reviewer": true,
+  "old_source_component_local_or_B_outcomes_not_adopted": true,
+  "original_archive": {
+    "all_member_CRC_bytes_hashes_and_internal_manifest_exact": true,
+    "bytes": 41515864,
+    "manifest_rows": 1329,
+    "members": 1330,
+    "sha256": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7"
+  },
+  "own_archive": {
+    "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "archive_bytes": 52201,
+    "archive_members": 17,
+    "archive_sha256": "d509adf07d3067492d0e253e22470a1595f0bbf07273b89589b06cf7102b967d",
+    "hash_rows": 16,
+    "manifest_sha256": "3e1f3b8e1aece545f82e0406ceceebf6bdfd6c924bdb2d90c74e9a2b09744cc1",
+    "only_current_CI_evidence_acceptance_no_native_or_publication": true,
+    "report_sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600"
+  },
+  "own_review_packet_commit": "8f47088c65b401c83370af2111ac2eb047f8fd09",
+  "owner_publication_authorization": "NOT_REQUESTED",
+  "prior_R4_and_integration_authorship_disclosed": true,
+  "private_signed_URL_original543B_on_D_query_only_public241B_verified": true,
+  "quiet_skips_and_deselection_preserved": true,
+  "readback_sha256": "aa7bfb51f1065714f4d2dd3eea8fc78848dc6e9ab1d7375587e4662b4343be6b",
+  "report_sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600",
+  "semantic_self_approval": false,
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_A6_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "upstream_custody_after_review_freeze": {
+    "full_raw40parts": "pending, not assumed complete; original local sealed1329hashes1330CRCs verified",
+    "metadata_commit_reported_by_collector": "6d1c7b2a86bb914f499fe0e336f379abcf9a86f9"
+  },
+  "utc": "2026-12-28T12:51:54.318177+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_A9C275_GLOBAL_BCI_EVIDENCE_ONLY",
+  "zero_byte_failed_job_not_a_partial_content_prefix_claim": true
+}

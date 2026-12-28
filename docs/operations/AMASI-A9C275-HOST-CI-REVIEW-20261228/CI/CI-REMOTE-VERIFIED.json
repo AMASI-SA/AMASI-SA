@@ -1,0 +1,47 @@
+{
+  "17CRC16innerhashes": true,
+  "5outerfiles_byte_hash_Gitblob_exact": [
+    {
+      "Git_blob": "973b7898884c00762ee901b8fee7e0ed5147c3cc",
+      "bytes": 14073,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/CI-REVIEW-REPORT.json",
+      "sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600"
+    },
+    {
+      "Git_blob": "eea13926259533ecbca9a5ab1adf16f98dc8b8c4",
+      "bytes": 2920,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/MANIFEST.json",
+      "sha256": "3e1f3b8e1aece545f82e0406ceceebf6bdfd6c924bdb2d90c74e9a2b09744cc1"
+    },
+    {
+      "Git_blob": "b49af849354bb0a47c7a1b46fc2f081d9f0206e9",
+      "bytes": 52201,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/BCI-REVIEW-01.zip",
+      "sha256": "d509adf07d3067492d0e253e22470a1595f0bbf07273b89589b06cf7102b967d"
+    },
+    {
+      "Git_blob": "ad271980adf95cc4158bd9e1d7d6f7518c166248",
+      "bytes": 470,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/FREEZE.json",
+      "sha256": "4956f5442c75ec1506591d3d8f5c7570e442639758c91e82391973118641d1d8"
+    },
+    {
+      "Git_blob": "69d29e171d36906504a4258ad81cf8a2ba4e8979",
+      "bytes": 13191,
+      "path": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/CURRENT-CHECKOUT-AND-QUALIFIERS.json",
+      "sha256": "657cfd7cb2b660af466b3a19c4683c73315b4e13758e04e0da6b40fd8d94b5a1"
+    }
+  ],
+  "archive_bytes": 52201,
+  "archive_sha256": "d509adf07d3067492d0e253e22470a1595f0bbf07273b89589b06cf7102b967d",
+  "branch": "codex/amasi-a9c275-host-ci-review-20261228",
+  "commit": "8f47088c65b401c83370af2111ac2eb047f8fd09",
+  "current_global_BCI_evidence_only_not_actual_Code_native_pub_or_activation": true,
+  "no_Actions_reacquisition_tests_build_loaders_or_Source_Rootdocs_changes": true,
+  "prefix": "docs/operations/AMASI-A9C275-HOST-CI-REVIEW-20261228/CI/",
+  "prior_R4_authorship_disclosed_no_semantic_self_approval": true,
+  "private_signed_URL_stderr_not_exported": true,
+  "recorded_utc": "2026-12-28T12:50:23.683504+00:00",
+  "tree": "d8174bfaae6946460f400d7cea71186955eb85de",
+  "verdict": "OWN_CURRENT_A9C275_GLOBAL_BCI_REVIEW_REMOTE_READBACK_PASS"
+}
