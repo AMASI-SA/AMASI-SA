@@ -1,0 +1,23 @@
+{
+  "scope": "TARGETED_ORIGINAL_CI_PROOF_ONLY_WHOLE_CI_PENDING",
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "PR": 2610,
+  "verdict": "Source-native targeted PASS; final whole-CI result pending",
+  "original_AMASI": {
+    "run": 52219380675,
+    "job": 161481440636,
+    "actual_checkout": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+    "new_cases": 13,
+    "authority_cases": 39,
+    "all_four_XML_cases": 1476,
+    "failures_errors_skips": 0
+  },
+  "remaining_original_workflow": "Operational Balance Web/run52219380713; no rerun/cancel/dispatch",
+  "other_checkouts": "Gateway3 jobs use PR merge4bb0a3444b9b50084bd9d123034d30fbe0d9c962; tree equals source5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50.",
+  "qualification": "Per-job original environments differ. Source AMASI is Ubuntu22.04.5/CPython3.12.16; Gateway job161481441437 is Ubuntu26.04.1/CPython3.11.18. See rawlogs.",
+  "format": "Evidence bytes including CRLF are preserved. Only this docs-checkpoint diff uses command-local core.whitespace=cr-at-eol; no config/source/guard change.",
+  "not_native_hardcap_or_activation": true,
+  "clock_PR2608_not_combined": true,
+  "source_unchanged_after_freeze": true,
+  "next": "Await original OpBalance workflow, seal final raw/report, post source CI result. No source or live runtime action."
+}

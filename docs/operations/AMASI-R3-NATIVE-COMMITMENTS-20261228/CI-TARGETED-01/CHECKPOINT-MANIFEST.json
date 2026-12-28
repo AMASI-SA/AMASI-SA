@@ -1,0 +1,31 @@
+{
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "scope": "TARGETED_ORIGINAL_CI_PROOF_ONLY_WHOLE_CI_PENDING",
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "bytes": 11019,
+      "sha256": "40bce958d785004627ceb8d64ae6f16bcdcdbb12301993675a514fd4324c1063"
+    },
+    {
+      "path": "RAW-VALIDATION.json",
+      "bytes": 282,
+      "sha256": "64bee49c9bdf1e882092a37bb1ca2b29f2acb82b246fde66ade4e761a9e1ef10"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 10638,
+      "sha256": "c0fd52c5a8182a77ee65fe269603f40d9ccbed23e3a0192637f25bc70ca9e984"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1312,
+      "sha256": "f54800b2fcbb582be9889ecc46b5c489344255926beae5bfa8892371f5ad057d"
+    },
+    {
+      "path": "TARGETED-RAW.zip",
+      "bytes": 394831,
+      "sha256": "f18dcad4de1cbe2354ce86fe8daf590f44a1c68fe09ac86d4b5adf41de077237"
+    }
+  ]
+}

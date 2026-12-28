@@ -1,0 +1,301 @@
+{
+  "actual_AMASI_checkout": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "artifact": {
+    "all_crc_pass": true,
+    "artifact_id": 18019771622,
+    "expires_at": "2027-03-28T03:47:05Z",
+    "members": [
+      {
+        "bytes": 228845,
+        "crc32": "c12b98b2",
+        "path": "proof\\xml\\amasi-ai-contracts.xml",
+        "sha256": "67565f1f9875027073063a405e2cd192d47e634676a54cf0b434d88aef27d2a2",
+        "zip_name": "amasi-ai-contracts.xml"
+      },
+      {
+        "bytes": 3290,
+        "crc32": "537ba77b",
+        "path": "proof\\xml\\amasi-owner-navigation.xml",
+        "sha256": "c7b51d92712b2b58fd15e1d7ed87e80345361b956016cc9c7a24cab825173645",
+        "zip_name": "amasi-owner-navigation.xml"
+      },
+      {
+        "bytes": 6439,
+        "crc32": "69dc9b96",
+        "path": "proof\\xml\\amasi-fee-contracts.xml",
+        "sha256": "e53ffc74d62797a161f06862249695c2b6d0d8e2678363aea1bb6215fccb9a08",
+        "zip_name": "amasi-fee-contracts.xml"
+      },
+      {
+        "bytes": 16647,
+        "crc32": "9958a31c",
+        "path": "proof\\xml\\amasi-native-inventory.xml",
+        "sha256": "672b0d45804e786cb1d9eccc5293643176873376625502bec25d735d4d62470c",
+        "zip_name": "amasi-native-inventory.xml"
+      }
+    ],
+    "provider_digest": "sha256:6b1a9eb2f67ab530b4392b26ef547a792ce60873166f6fc31effd3f79f0bffae",
+    "run_id": 52219380675,
+    "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+    "suites": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 1330,
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 20,
+        "xml": "amasi-owner-navigation.xml"
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 33,
+        "xml": "amasi-fee-contracts.xml"
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 93,
+        "xml": "amasi-native-inventory.xml"
+      }
+    ],
+    "zip_bytes": 28880,
+    "zip_members": 4,
+    "zip_sha256": "6b1a9eb2f67ab530b4392b26ef547a792ce60873166f6fc31effd3f79f0bffae"
+  },
+  "checkouts": {
+    "bindings": [
+      {
+        "parents": [
+          "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+          "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6"
+        ],
+        "qualification": "PR synthetic merge, same reviewed source tree",
+        "sha": "4bb0a3444b9b50084bd9d123034d30fbe0d9c962",
+        "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50"
+      },
+      {
+        "parents": [
+          "6b009666e02cc2195068effa19837f82a2982dea"
+        ],
+        "qualification": "literal reviewed source",
+        "sha": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+        "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50"
+      }
+    ],
+    "literal_source_jobs": 1,
+    "other_jobs_checkout_proof_claimed": false,
+    "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+    "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50",
+    "tree_equivalent_pr_merge_jobs": 3
+  },
+  "clock_PR2608_not_combined": true,
+  "coverage": {
+    "AMASI_artifact_cases": 1476,
+    "AMASI_artifact_statuses": {
+      "errors": 0,
+      "failures": 0,
+      "pass": 1476,
+      "skips": 0
+    },
+    "all_workflow_test_body_coverage_claimed": false,
+    "clock_fix_not_combined": true,
+    "cohorts": {
+      "test_ai_management_routes": {
+        "cases": 31,
+        "errors": 0,
+        "failures": 0,
+        "pass": 31,
+        "skips": 0
+      },
+      "test_mezan_ai_ads_budget_evidence": {
+        "cases": 21,
+        "errors": 0,
+        "failures": 0,
+        "pass": 21,
+        "skips": 0
+      },
+      "test_mezan_ai_ads_exposure_evidence": {
+        "cases": 64,
+        "errors": 0,
+        "failures": 0,
+        "pass": 64,
+        "skips": 0
+      },
+      "test_mezan_ai_ads_native_hooks": {
+        "cases": 18,
+        "errors": 0,
+        "failures": 0,
+        "pass": 18,
+        "skips": 0
+      },
+      "test_mezan_mcp_ai_ads_authority": {
+        "cases": 39,
+        "errors": 0,
+        "failures": 0,
+        "pass": 39,
+        "skips": 0
+      }
+    },
+    "created_utc": "2026-12-28T03:55:21.735939+00:00",
+    "expected_new_cases": 13,
+    "new13_subset_of_authority39": true,
+    "new_cases": [
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[actual_high_water_halalas-final-fence]",
+        "skipped": false,
+        "time": "0.132",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[actual_high_water_halalas-native-hook]",
+        "skipped": false,
+        "time": "0.129",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[committed_remaining_halalas-final-fence]",
+        "skipped": false,
+        "time": "0.129",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[committed_remaining_halalas-native-hook]",
+        "skipped": false,
+        "time": "0.128",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[lag_buffer_halalas-final-fence]",
+        "skipped": false,
+        "time": "0.130",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[lag_buffer_halalas-native-hook]",
+        "skipped": false,
+        "time": "0.129",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[source_digest-final-fence]",
+        "skipped": false,
+        "time": "0.130",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_missing_field_denies_before_dispatch_cas[source_digest-native-hook]",
+        "skipped": false,
+        "time": "0.129",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch[native-int-final-fence]",
+        "skipped": false,
+        "time": "0.130",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch[native-int-native-hook]",
+        "skipped": false,
+        "time": "0.134",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch[native-bson-int64-final-fence]",
+        "skipped": false,
+        "time": "0.135",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch[native-bson-int64-native-hook]",
+        "skipped": false,
+        "time": "0.137",
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "classname": "backend.tests.test_mezan_mcp_ai_ads_authority",
+        "error": false,
+        "failure": false,
+        "name": "test_stored_budget_proof_absent_current_evidence_still_blocks_reservation",
+        "skipped": false,
+        "time": "0.125",
+        "xml": "amasi-ai-contracts.xml"
+      }
+    ],
+    "new_cases_all_pass": true,
+    "no_global_hardcap_or_live_acceptance": true,
+    "qualified_environment": "Use actual setup CPython versions and original invoked Mongo image from EXECUTION-EXCERPTS, not the Windows collector version or old clock prose.",
+    "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+    "unique_cases_by_class_name": 1476
+  },
+  "digest_scope": "Existing64hex shape/presence only, not provider authenticity or proof recomputation",
+  "environment_evidence": "Original per-job setup versions and OS headers in rawlogs; AMASI Ubuntu22.04.5/CPython3.12.16/Mongo image8.0.26; Gateway job161481441437 Ubuntu26.04.1/CPython3.11.18 differs.",
+  "native_bound_collector_still_None": true,
+  "native_local_packet": "c27e48104ff5c480d47efd5d2e88cb123874a85e",
+  "no_hardcap_or_activation_or_release_acceptance": true,
+  "no_source_or_test_execution_by_this_CI_collector": true,
+  "original_AMASI_job": 161481440636,
+  "original_AMASI_run": 52219380675,
+  "production_changed": false,
+  "scope": "Original AMASI/Gateway logs and native JUnit only; not whole workflow closure",
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "verdict": "QUALIFIED_TARGETED_ORIGINAL_CI_PASS_WHOLE_CI_PENDING",
+  "whole_CI_at_cutoff": {
+    "failures": [],
+    "pending": [
+      {
+        "id": 52219380713,
+        "name": "Operational Balance Web",
+        "status": "in_progress"
+      }
+    ],
+    "run_count": 12,
+    "snapshot": "polls/20261228T040316741257Z.json",
+    "terminal_count": 11
+  }
+}
