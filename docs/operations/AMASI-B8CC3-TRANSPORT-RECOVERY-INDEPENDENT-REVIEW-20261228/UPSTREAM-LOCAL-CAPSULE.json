@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:04:09.437955+00:00",
+  "upstream_report_sha256": "39cdf10c197dfc64fe746da4d36af0cfd9103d9fa6100432e2d04c675739e926",
+  "upstream_manifest_sha256": "f395db09e0a710b354d279df07bd1ce2650498e3d415ceb5d3b07afd99b586fb",
+  "raw_bytes": 2766614,
+  "raw_sha256": "255231ee2419aca876f14956ac10b7a4d611e9c97be8f8c3bab40fc9e79f2e01",
+  "members": 80,
+  "member_hashes": 79,
+  "all_CRC_and_hashes_pass": true,
+  "Root_decision_B_source_process_options_bound": true,
+  "Root_decision_sha256": "ecebd3146ec469ea635cdbdc83c42fee3aff956e761f05d503961e5bb08343d2",
+  "local_capsule_only_no_full_remote_claim": true,
+  "first_reviewer_introspection_key_assumption": {
+    "tool_chunk": "d37218",
+    "exit": 1,
+    "classification": "Expected files key during schema display; original uses rows. Failed before capsule verification; no subject or evidence changed."
+  },
+  "no_subject_Git_network_or_push_execution": true
+}

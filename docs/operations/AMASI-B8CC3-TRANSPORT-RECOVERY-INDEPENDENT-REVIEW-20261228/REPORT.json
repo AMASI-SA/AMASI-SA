@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T17:03:01.144640+00:00",
+  "verdict": "QUALIFIED_UNCHANGED_B_ACTUAL_NORMAL_TRANSPORT_RECOVERY_SUCCESS_ORIGINAL_FREEZER_FAIL_PRESERVED",
+  "material_findings": [],
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "tree": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+  "sole_parent": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "branch": "codex/amasi-after-stock-receipts-release-20261228",
+  "current_bindings": {
+    "tree_records": 7709,
+    "nonintent_records_preserved": 7708,
+    "same_source_and_B_full_tree_streams_as_prior_independent_local_review": true,
+    "intent_only_path": "release/release-intent-v5.json",
+    "intent_bytes": 1795097,
+    "intent_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "intent_mode": "100644",
+    "intent_blob": "7a42def92284b1841afe2c130a275b327a99111a",
+    "no_new_commit_or_source_delta": true,
+    "prior_independent_local_packet": "31e287fc26da76816766a027b67923ee0597349d",
+    "prior_independent_local_closure": "e630173a5e69cc7036f9bebc96c13c6a458a6e8a"
+  },
+  "actual_recorded_recovery": {
+    "calls": 8,
+    "push_calls": 1,
+    "all_recorded_exits": 0,
+    "remote_before": "ABSENT",
+    "remote_after": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+    "fresh_pre_push_Main": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "fresh_pre_push_source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "recorded_utc": "2026-12-28T16:54:20.168994+00:00",
+    "process_only_config_options": [
+      "core.autocrlf=false",
+      "core.longpaths=true",
+      "pack.window=0",
+      "pack.depth=0"
+    ],
+    "forced_push": false,
+    "no_original_program_rerun_or_new_final_file": true,
+    "existing_routing_environment_inherited": true,
+    "process_no_prompt_optional_lock_and_no_lazy_fetch_controls_only": true,
+    "protected_scope_record_count": 6,
+    "protected_hash_state_unchanged_reported_and_enforced_by_original_script": true
+  },
+  "original_program_failure": {
+    "calls": 21,
+    "first20exit0": true,
+    "push21exit1": true,
+    "all42_streams_unchanged": true,
+    "program_READY_exact": true,
+    "final_ROOT_FROZEN_B_INPUTS_absent": true
+  },
+  "pack_proof": {
+    "default_minimal_packs": [
+      {
+        "label": "01-default-explicit-A23",
+        "bytes": 2744,
+        "sha256": "30d887d5d87d09a6f902acaf3610f0b652214480a18f1f78d8622ed06204832b",
+        "exit": 0,
+        "object_count": 4
+      },
+      {
+        "label": "02-default-with-offered-historical-A6",
+        "bytes": 2744,
+        "sha256": "30d887d5d87d09a6f902acaf3610f0b652214480a18f1f78d8622ed06204832b",
+        "exit": 0,
+        "object_count": 4
+      }
+    ],
+    "full_original_push_negotiation_not_reproduced": true,
+    "no_delta_pack_bytes": 540138,
+    "no_delta_pack_sha256": "f9c0cc69dbfe01724f61dea6cba4a90bd2e6bf66847838846903e0bcf986bb94",
+    "all_four_objects_bounded_decompressed_and_GitOID_recomputed": true,
+    "objects": [
+      {
+        "oid": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+        "type": "commit",
+        "unpacked_bytes": 271,
+        "packed_bytes": 189,
+        "offset": 12,
+        "delta": false
+      },
+      {
+        "oid": "f31f76f298388b3621c024db54c2e9d553dbc41f",
+        "type": "tree",
+        "unpacked_bytes": 861,
+        "packed_bytes": 742,
+        "offset": 201,
+        "delta": false
+      },
+      {
+        "oid": "24294fa5e172a5a212fc8ddef65a98db00406a21",
+        "type": "tree",
+        "unpacked_bytes": 50,
+        "packed_bytes": 60,
+        "offset": 943,
+        "delta": false
+      },
+      {
+        "oid": "7a42def92284b1841afe2c130a275b327a99111a",
+        "type": "blob",
+        "unpacked_bytes": 1795097,
+        "packed_bytes": 539115,
+        "offset": 1003,
+        "delta": false
+      }
+    ],
+    "standalone_object_integrity_not_full_repository_connectivity": true,
+    "missing_c739_still_absent_recorded_after_proof": true,
+    "no_causal_or_global_missing_object_resolution_claim": true,
+    "no_raw_actual_push_pack_wire_retained_or_compared": true
+  },
+  "remote_evidence": {
+    "Git_endpoint_sha_tree_parent_match": true,
+    "normalized_connector_confirms_sha_path_only": true,
+    "normalized_shape_first_reader_refusal_retained_by_actor": true,
+    "no_duplicate_candidate_or_CI_GET": true
+  },
+  "evidence_local_reports": {
+    "pack_proof_report_sha256": "d8ef335678e5c7b29e5cc13d803b23ff0dba47bc21dc865b0aeaa82f4e938dd8",
+    "recovery_report_sha256": "baa71e33f309d625fe8bfdcb9979a706d349e6bdf76078b3fd24769e82879343",
+    "server_commit_original_json_sha256": "5252dab9402144e7cefeb71ae8e52b464b0128d936fdfd403f749d5bbdccf4d7",
+    "normalized_connector_receipt_sha256": "8e3c102bb64cb7847c7179ea48d8ac8bfffc7fd1fc474ed813c9090de86a8b54",
+    "full_upstream_remote_capsule_custody_claim": false
+  },
+  "Root_reported_Draft2625": {
+    "head_matches_recovered_B": true,
+    "base_EC": true,
+    "draft": true,
+    "classification": "Root-supplied corroboration, not another PR acquisition or proof of merge/publication by reviewer"
+  },
+  "scope_and_limits": [
+    "Actual later normal-push success is separate from earlier original freezer FAIL1 and local freeze PASS. No final program success is fabricated.",
+    "Two minimal default thin packs also succeeded. They were bounded B-minus-advertised-common proof, not reproduction of the complete failed push negotiation; no exclusive delta root cause is established.",
+    "No-delta pack proves four object bytes and hashes only; it is not whole partial repository connectivity or a captured byte stream of the actual push pack.",
+    "Six protected config/ref/HEAD/index file hashes were checked by the actor before/after. Existing inherited routing keys remain copied; no credential values or all-machine global configuration audit was performed by reviewer. No global config/auth command appears in the exact recorded recovery commands.",
+    "Fresh Main/source/ref observations are original captured pre-push gates and post-push remote metadata. Reviewer made no live observation; later drift remains possible.",
+    "SourceCI/Host/BCI/native/current production/release/owner activation acceptance remains separate; Draft2625 is Root-reported corroboration, not a merge or publication authorization.",
+    "The four explicit process-only Git options were core.autocrlf=false,core.longpaths=true,pack.window=0,pack.depth=0. Inherited routing is copied; process no-prompt controls are explicit, not a claim of every environment variable remaining equal.",
+    "No prior R4 semantic self-approval: this is mechanical/custody recovery review, with prior R4 authorship disclosed.",
+    "The actual recovery success is a later transport result, not a reclassification of original program FAIL1. Successful minimal default pack proofs prevent an exclusive no-delta-cause claim."
+  ],
+  "reviewer_data_audit": {
+    "result": {
+      "utc": "2026-12-28T17:02:22.447056+00:00",
+      "script_sha256": "db749de035c1d8fa4e1dc4c2d4f39f36cf904d5d1a4cdd1ad2acfde648e8029a",
+      "exit": 0,
+      "elapsed": 0.24006129999179393,
+      "stdout_bytes": 3545,
+      "stdout_sha256": "7193c0c653b646367eb2a402be3d2e84872e8e51212647c07fa76547d5cef38c",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "subject_imports_or_execution": 0,
+    "Git_push_fetch_or_other_Git_commands": 0,
+    "application_database_Production_Code_guard_lease_or_Actions_calls": 0,
+    "existing_files_JSON_AST_hashes_bounded_zlib_only": true,
+    "documentation_checkpoint_and_readback_on_own_branch_separate": true
+  },
+  "acceptance_separation": {
+    "local_B_structure": true,
+    "later_normal_transport": true,
+    "original_full_program_success": false,
+    "BCI": false,
+    "Host": false,
+    "native": false,
+    "Cloud_or_production_or_owner_activation": false,
+    "new_execution_permission": false
+  }
+}
