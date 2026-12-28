@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T15:28:11.461468+00:00",
+  "verdict": "QUALIFIED_STATIC_H07_PLAN06_SAME_CLIENT_READINESS_PASS",
+  "material_findings": [],
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "harness_sha256": "5902b83e7ff195fa52c5bf5270ae0f71d7044330d8e3818adcf4c8411ae6ab24",
+  "plan_sha256": "ec42a604a1a5d74dc444a9df3cfb278754a363d0db5fff656cb7d322650c9d8e",
+  "private_manifest_sha256": "90a7c3f65f9ffd9e2b8698a2d3a3d33288a49f72161a08171809729c1665037e",
+  "verified_input_count": 9,
+  "input_pins": [
+    {
+      "path": "NATIVE-PLAN-06.json",
+      "bytes": 17251,
+      "sha256": "ec42a604a1a5d74dc444a9df3cfb278754a363d0db5fff656cb7d322650c9d8e"
+    },
+    {
+      "path": "NATIVE-HARNESS-07.py",
+      "bytes": 48270,
+      "sha256": "5902b83e7ff195fa52c5bf5270ae0f71d7044330d8e3818adcf4c8411ae6ab24"
+    },
+    {
+      "path": "RUN-NATIVE-SMOKE-03.py",
+      "bytes": 4129,
+      "sha256": "cdb33044aa27ab5c5e9a783b819bef78e320a55d62533fbf4c02880dad4dcabc"
+    },
+    {
+      "path": "NATIVE-FIXTURE-DRAFT-02.py",
+      "bytes": 10052,
+      "sha256": "34ba64d83609abb01fb4bea84af4fd6ac69dc1a7da940c6d3832b947dca88a6d"
+    },
+    {
+      "path": "START-OWNED-MONGO-05.ps1",
+      "bytes": 11706,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "bytes": 8124,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "path": "SERVICE-SCRIPTS-MANIFEST-05.json",
+      "bytes": 854,
+      "sha256": "bfb3d97ccea6f7681ea4224ef40b5a33671c7fece78073e6f0f7385d26d8bf25"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-PROOF-08.json",
+      "bytes": 1306,
+      "sha256": "c7c0f05c1395407c889ac81e843fc0f09b963bdbe6c80890127678bf2dc0a94d"
+    },
+    {
+      "path": "SMOKE-SLICE-MANIFEST-08.json",
+      "bytes": 1409,
+      "sha256": "c4af8c305b88076449d7adef5774df01a947419be58457ba6389e2488eef6548"
+    }
+  ],
+  "delta": {
+    "new_helper_only": "Harness.sdk_cached_capability",
+    "changed_existing_methods": [
+      "setup",
+      "run_case"
+    ],
+    "all_other_AST_equal": true,
+    "all_other_method_bytes_equal": true,
+    "H06_invoke_and_observer_bytes_exact": true,
+    "eight_derived_plan_identity_paths_only": [
+      "/fixture_database",
+      "/fixture_uuid",
+      "/modes/0/dbpath",
+      "/modes/0/replset",
+      "/modes/1/dbpath",
+      "/replica_set",
+      "/service_args_replica_extra/1",
+      "/service_root"
+    ],
+    "source_fixture_outer_start_stop_and_budgets_unchanged": true
+  },
+  "SDK_static_evidence": {
+    "report_sha256": "3207fe55f4e0249c9a26d3e7f5745998a3fae3a337ad60b1d0a1a83919d230ee",
+    "known_server_interface_sha256": "e4b4adf8aaf36ccd8d3ab9cb978a5690617e43fc4af2bf3630d38c77c2d622d4",
+    "installed_file_pins_matched_without_import": [
+      {
+        "distribution": "pymongo",
+        "version": "4.20.3",
+        "source_bytes": 141108,
+        "source_sha256": "9b6576d9a1db7d96e8e0ae954c41f13cf9f3ab6111b30a9e69f824c270523076",
+        "class": "MongoClient",
+        "line": 1346,
+        "end_line": 1378
+      },
+      {
+        "distribution": "pymongo",
+        "version": "4.20.3",
+        "source_bytes": 30317,
+        "source_sha256": "f3687205944f37649f10c7e4193fa349845312debe4c4138eca3eb4ff7ae9aea",
+        "class": "TopologyDescription",
+        "line": 221,
+        "end_line": 223
+      },
+      {
+        "distribution": "motor",
+        "version": "3.7.1",
+        "source_bytes": 84867,
+        "source_sha256": "c5690d7e1c7b3f5ff9795ae4636463c92101ebba12f6a23bd2a357cbdb5a399a",
+        "class": "AgnosticClient",
+        "line": 129,
+        "end_line": 129
+      }
+    ],
+    "server_description_sha256": "15fc53551e4766039265bfccbe792e88fcaf88ed16a632af230ae2efea35d333",
+    "property_semantics": "Motor exposes topology_description as ReadOnlyProperty. PyMongo public getter returns an immutable description or an Unknown description when no topology exists; getter does not force monitoring, select a server or open another client. Public TTL and server-description accessors are passive field/copy reads.",
+    "qualifier": "Current installed-source static compatibility only; not historical process imports/cache provenance or proof of runtime property values."
+  },
+  "readiness_review": {
+    "same_existing_client_only": true,
+    "no_private_cache_or_monitor_setter": true,
+    "replica_predicate": [
+      "strict positive integer cached topology TTL",
+      "strict positive actual hello TTL equal cached TTL",
+      "actual hello reviewed setName and isWritablePrimary true",
+      "exactly one known 127.0.0.1:27837 cached server",
+      "cached server RSPrimary with matching set/TTL and writable true"
+    ],
+    "capture_stage_limits": {
+      "max_samples": 205,
+      "max_poll_stage_number": 201,
+      "max_servers": 1,
+      "max_compact_sample_payload_bytes": 8192
+    },
+    "sample_limits_qualifier": "8192 counts compact serialized sample before save; pretty-print/newline overhead is separate. No hard whole-process time or transient-memory claim.",
+    "clock": "Original end=time.monotonic()+20 remains after original replSetInitiate. Each original hello poll saves reply and cached sample, then requires now<end before admitting ready; clock is never reset. Original 0.1s poll sleep and SDK heartbeat/config unchanged.",
+    "additional_admin_poll_qualification": "Readiness may keep the existing bounded hello loop active after server primary readiness while waiting for matching SDK cache. This is not a product tools/call/query retry.",
+    "pre_case": "After original fixture seed, one cached sample gates replica N01/N20; no extra client or product invocation. Its hello anchor is the last bootstrap reply, not a new per-case server hello. Cached readiness is an observation, not a transaction-success or future-freshness guarantee.",
+    "standalone": "Capture only before N18. No replica positive gate; original real unsupported-session/transaction classification and saved-status calibration remain exact."
+  },
+  "prior_outcomes": {
+    "attempt04_N01": "FAIL_REPORTED_ORIGINAL_PRESERVED",
+    "N20_N18_in_attempt04": "NOT_RUN",
+    "diagnosis": "Root reported one ConfigurationError propagated through nine source frames, not nine distinct failures. Cached topology at that time was not retained; no retrospective cache-cause or source-bug conclusion.",
+    "earlier_failures_not_relabelled": true
+  },
+  "implemented_slice": [
+    "N01",
+    "N20",
+    "N18"
+  ],
+  "remaining18": "NOT_IMPLEMENTED_NOT_RUN",
+  "execution_by_reviewer": {
+    "SDK_import": false,
+    "harness_or_fixture_run": false,
+    "client_or_service_created": false,
+    "database_or_provider_or_CI_call": false
+  },
+  "qualifications": [
+    "Root retains later execution decision. This static verdict does not accept native product behavior, current A/B, A23 CI, production or deployment.",
+    "All sample records and endpoint/set details remain D-private; public packet contains hashes and classifications only.",
+    "All H06 observer privacy/capture/current-thread/overhead limitations remain unchanged.",
+    "Snapshot/wire/source-write guards remain necessary for any native case result; SDK readiness alone does not establish them."
+  ]
+}
