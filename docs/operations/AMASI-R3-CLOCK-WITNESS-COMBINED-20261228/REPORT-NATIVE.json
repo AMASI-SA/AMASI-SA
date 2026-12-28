@@ -1,0 +1,72 @@
+{
+  "CI_grade": "pending current source",
+  "all_other_Git_records_exact_base": true,
+  "base_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "component_inputs": {
+    "clock": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+    "witness": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6"
+  },
+  "contract_results": [
+    "Incomplete stored monetary/digest witness rejects before arithmetic/CAS; pre-CAS refusal leaves sequence and reservation unchanged.",
+    "Real read/account delays cross expiry and reject dispatch. Complete Int64 proof remains admissible under the original fixed-time controls.",
+    "A genuine successful claim CAS followed by expiry refuses the late return and retains positive dispatch_claimed commitment. No automatic refund.",
+    "A genuine CAS miss followed by expiry rejects retry; only the injected concurrent writer advances sequence; claim remains reserved.",
+    "Current native budget producer remains evidence=None. Complete producer/native provider cap/owner activation/paid delivery are unproven."
+  ],
+  "immediate_parent": "0a807510dd40b6344f32ea03ac22eea75946c066",
+  "merge_or_publication": "not authorized by this task",
+  "production_changed": false,
+  "qualifications": [
+    "Windows Python3.13.15/Mongo8.0.12, real owned loopback replica set UUID fixtures; not Linux or complete provider E2E.",
+    "Authority-enabled flags, installed-fence declarations, credentials and HTTP transports are synthetic original test fixtures; no live provider/financial/MCP writes.",
+    "No old clock/witness CI is classified as current composite CI. Fresh original automatic CI is pending at this checkpoint.",
+    "Future candidate requires fresh latest-production reconciliation before any A/B or owner publication decision.",
+    "Initial own bootstrap Python path-literal SyntaxError retained and corrected before Git mutation; not product failure."
+  ],
+  "release_intent_delta_and_history_after_base": "empty",
+  "runtime": "Byte-exact approved clock implementation plus exact approved stored-witness guard; no third runtime change.",
+  "source_HEAD": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "source_commits": "normal WIP and interaction-test checkpoint, no rewrite of any original input",
+  "source_grade": "qualified local PASS; source only",
+  "source_paths": [
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "tree": "af126710b5435ef66310125ff216be7aa4f76774",
+  "verification": {
+    "full_native": {
+      "authority": 84,
+      "clock_new_subset": 24,
+      "errors": 0,
+      "failures": 0,
+      "joint_new_subset": 21,
+      "literal_clean_checkout": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "native_hooks": 18,
+      "owner_routes": 31,
+      "passed": 133,
+      "skips": 0,
+      "wall_seconds": 59.80491779994918,
+      "witness_new_subset": 13
+    },
+    "imports": {
+      "aliases": 365,
+      "all_LF_source_bytes_match_HEAD": true,
+      "unique_Git_paths": 365
+    },
+    "interaction": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 21,
+      "qualification": "Ran on early HEAD with dirty test only; both actual LF source files equal frozen647; not literal final checkout.",
+      "skips": 0
+    },
+    "network": {
+      "dotenv_attempts": 0,
+      "external_DNS_attempts": 0,
+      "external_socket_attempts": 0,
+      "numeric_loopback_resolutions": 390,
+      "owned_Mongo_connects": 390,
+      "stdlib_socketpair_IPC": 131
+    }
+  }
+}

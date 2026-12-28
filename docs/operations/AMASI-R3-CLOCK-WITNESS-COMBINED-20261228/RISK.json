@@ -1,0 +1,30 @@
+{
+  "matrix": [
+    {
+      "control": "original clock cases24 plus joint21; live now=None recomputed across real awaits/CAS",
+      "residual": "No provider/native complete hard-cap acceptance",
+      "risk": "native dispatch clock stale after I/O"
+    },
+    {
+      "control": "exact approved witness guard; original13 plus joint pre-CAS cases; no sequence advancement",
+      "residual": "Digest format/presence is not trusted complete producer authentication",
+      "risk": "missing monetary field treated as zero"
+    },
+    {
+      "control": "joint real-CAS success/expiry retains positive dispatch_claimed and one sequence increment",
+      "residual": "No claim of remote delivery cancellation",
+      "risk": "uncertain dispatch commitment refunded"
+    },
+    {
+      "control": "all Git records outside2 exactD; owner routes31/native_hooks18",
+      "residual": "Later latest-production reconciliation required",
+      "risk": "unrelated A3/Qoyod/inventory regression"
+    },
+    {
+      "control": "real UUID Mongo; no dotenv/external sockets/DNS; original synthetic fences explicit",
+      "residual": "Linux CI and installed live integrations separate pending layers",
+      "risk": "test fixture bypass or network side effect"
+    }
+  ],
+  "scope": "source and disposable native checks only"
+}
