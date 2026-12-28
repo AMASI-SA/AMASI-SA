@@ -1,0 +1,203 @@
+{
+  "status": "FROZEN_WIP_DRAFT_SOURCE_NOT_RELEASE_ACCEPTED",
+  "source": {
+    "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "tree": "f097b99cf601904f0146ac1a5299544273edd810",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "branch": "codex/amasi-r2-campaign-attribution-unknown-20261228",
+    "files": {
+      "backend/mezan_mcp/ads_decision_marketing.py": {
+        "Git_LF_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+        "tested_raw_sha256": "b527ed7feb8803977f75dd704092d4d88562c6372a26138f857fb8cfaf9891aa",
+        "literal_CRLF_to_LF_and_AST_equal": true
+      },
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py": {
+        "Git_LF_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+        "tested_raw_sha256": "b2b9b2121831b2c3592aa7bf273db3d52c059475152e0a11cd4821bc51854598",
+        "literal_CRLF_to_LF_and_AST_equal": true
+      }
+    },
+    "docs_checkpoint_before_source_commit": "a794fd32608b418bb09ccdaf3f1617de314bf803",
+    "intent_delta_and_history_empty": true,
+    "working_tree_clean": true,
+    "status": "WIP_LOCAL_UNIT_QUALIFIED_NOT_RELEASE_OR_NATIVE_CI_ACCEPTANCE",
+    "fresh_remote_ref_exact": true
+  },
+  "PR": {
+    "number": 2609,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2609",
+    "draft": true,
+    "head": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "evidence_checkpoint_before_source": {
+    "commit": "a794fd32608b418bb09ccdaf3f1617de314bf803",
+    "parent": "c77cb22a644a79810cb019edce37f49d6f545d28",
+    "branch": "codex/public-native-ids-review-20261227",
+    "prefix": "docs/operations/AMASI-R2-CAMPAIGN-ATTRIBUTION-UNKNOWN-20261228/UNIT-01/",
+    "files": {
+      "REPORT.json": {
+        "bytes": 11133,
+        "sha256": "9b189345ea62aaef55ca216c7e0c5480a3b0a669ec2a3c7d9b3687733132cb71"
+      },
+      "MANIFEST.json": {
+        "bytes": 379,
+        "sha256": "86249d1787f59f7c648451e7595453b6c77d13e1f322f723a7014e1db21e75f9"
+      },
+      "R2-ATTRIBUTION-UNIT-01.zip": {
+        "bytes": 136265,
+        "sha256": "b41ed40b4aa60203767435aeee96f14be05404bc5d2812bd6f3d6ac973f4ad97"
+      }
+    },
+    "fresh_remote_ref_matches": true,
+    "local_commit_blobs_byte_exact": true,
+    "source_commit_not_yet_created_at_this_checkpoint": true
+  },
+  "independent_GitHub_readback": {
+    "source": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "source_files_GitHub_readback": [
+      {
+        "path": "backend/mezan_mcp/ads_decision_marketing.py",
+        "bytes": 48477,
+        "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+        "Git_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "bytes": 46148,
+        "sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+        "Git_blob": "c852623f242623577f7eb61f37738f5baf405759"
+      }
+    ],
+    "docs_checkpoint": "a794fd32608b418bb09ccdaf3f1617de314bf803",
+    "remote_unit_ZIP_bytes_exact": 136265,
+    "remote_unit_ZIP_sha256": "b41ed40b4aa60203767435aeee96f14be05404bc5d2812bd6f3d6ac973f4ad97",
+    "all_57_hashes_58_CRC": true,
+    "fresh_original_CI_initial": [
+      {
+        "id": 52216863672,
+        "name": "AMASI AI management contracts",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52216863641,
+        "name": "Security Gate",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52216863657,
+        "name": "G47 Focused Integration",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52216863639,
+        "name": "CodeQL",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52216863643,
+        "name": "Operational Stock Eligibility",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52216863678,
+        "name": "Snapchat Direct Active Publication",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52216863692,
+        "name": "Snapchat Settings Management V2",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52216863660,
+        "name": "Qoyod Payment Freshness",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52216863717,
+        "name": "Operational Balance Web",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52216863733,
+        "name": "Mezan MCP Gateway security tests",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52216863707,
+        "name": "Snapchat MCP native management",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52216864060,
+        "name": "Mezan Release Readiness",
+        "head_sha": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+        "run_attempt": 1,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "CI_terminal_or_acceptance_claim": false,
+    "no_fetched_code_executed": true,
+    "first_readback_checker_error": "Checker01 selected the connector's nested display wrapper rather than decoding its original content JSON. KeyError workflow_runs was a local reader error; same saved API bytes were re-read, no CI request repeated. Checker01 source preserved."
+  },
+  "verification_summary": {
+    "original_three_case_RED": "2FAIL+1PASS retained at116f and exact test AST reused",
+    "extended_RED": "11FAIL+6PASS/0ERROR/SKIP on unchanged D465",
+    "same_extended_GREEN": "17PASS/0F/E/S",
+    "affected_module": "55PASS+3native_unexecuted/0F/E",
+    "adjacent_module": "30PASS+16native_unexecuted/0F/E; lazy marketing not imported",
+    "unique_current_passes": 85,
+    "do_not_add_focused17_again": true
+  },
+  "material_limits": [
+    "Windows Python3.13 unit evidence; no native Mongo, Linux/runtime/public MCP acceptance.",
+    "All19 local native fixtures are explicitly unexecuted; fresh original CI and independent review remain required, with no waiver.",
+    "Actual native attribution, historical product/supplier/option costs, fee proof and FX remain data prerequisites; the code change creates none of them.",
+    "Conservative withholding affects final campaign P&L/attribution-derived ratios, while saved provider metrics/known assigned facts/named margin subtotal remain separate.",
+    "A3/B3/approved D465 and root files/flags/requirements/CI/limits/intent are untouched. No merge, new B, lease, Code, provider action or publication."
+  ],
+  "next_safe_action": "Root may assign independent review and archive the fresh original CI on exact03e06; preserve original failures/skips and never rerun or relax gates to qualify this WIP.",
+  "raw_archive": {
+    "path": "HANDOFF-RAW-01.zip",
+    "bytes": 201404,
+    "sha256": "7834b90136ee52ade4fba9e78d011df71700df0df22c9e44cc6a48d852cd6d24",
+    "members": 17,
+    "hash_rows": 16,
+    "all_CRC_and_hashes_verified": true
+  }
+}

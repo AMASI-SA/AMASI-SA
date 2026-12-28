@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "HANDOFF.json",
+      "bytes": 8397,
+      "sha256": "6f85df1d9b8b2787b2e48286be8e473940467d420e69f4c89ac94ca24d33f4ee"
+    },
+    {
+      "path": "HANDOFF-RAW-01.zip",
+      "bytes": 201404,
+      "sha256": "7834b90136ee52ade4fba9e78d011df71700df0df22c9e44cc6a48d852cd6d24"
+    }
+  ],
+  "count": 2,
+  "bytes": 209801
+}
