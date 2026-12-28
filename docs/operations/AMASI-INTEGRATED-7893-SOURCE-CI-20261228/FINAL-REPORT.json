@@ -1,0 +1,413 @@
+{
+  "CodeQL_original_transition": {
+    "check_id": 161576172463,
+    "final_specific_annotations_count": 0,
+    "global_check_annotations_count": 35,
+    "original_conclusion": "neutral",
+    "original_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T074051469535Z",
+    "original_title": "1 configuration not found",
+    "same_check_id_no_rerun": true,
+    "terminal_conclusion": "success",
+    "terminal_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T075934863543Z",
+    "terminal_title": "No new alerts in code changed by this pull request"
+  },
+  "XML_case_cohorts": "CURRENT-FOCUSED-XML-COHORTS.json + audits COHORTS.json",
+  "XML_errors": 0,
+  "XML_failures": 0,
+  "XML_files": 15,
+  "XML_not_unique_tests": true,
+  "XML_skips": 0,
+  "XML_testcase_instances": 20914,
+  "actual_checkout_counts": {
+    "LITERAL_SOURCE_EXACT_TREE": 17,
+    "NO_EXECUTION_LOG_PROOF_PENDING_OR_SKIPPED": 6,
+    "PR_MERGE_OR_OTHER_TREE_EQUIVALENT_NOT_LITERAL_SOURCE": 16
+  },
+  "actual_commit_objects": {
+    "7893bd5328ae004617b9ee33ba721feda57ba447": {
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+      ],
+      "proof": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T075934863543Z\\SOURCE-COMMIT.json",
+      "sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+    },
+    "f2da8426934fe8e8414a7da1d8bb794846e9a7bc": {
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+        "7893bd5328ae004617b9ee33ba721feda57ba447"
+      ],
+      "proof": "original-get/git-commit-f2da8426934fe8e8414a7da1d8bb794846e9a7bc.json",
+      "sha": "f2da8426934fe8e8414a7da1d8bb794846e9a7bc",
+      "tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+    }
+  },
+  "all17original_workflows_success_attempt1": true,
+  "all_artifact_provider_digests_sizes_CRC_verified": true,
+  "audit": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\audits\\20261228T080530332089Z\\REPORT.json",
+  "candidate_independent_review": "6218b19611ae8cd1417f9541ecc9c09fabd86f96 INPUT_ONLY qualifiedPASS; no Bfreeze",
+  "candidate_input": {
+    "acceptance": "CURRENT_SOURCE_CANDIDATE_INPUT_ONLY",
+    "all_hashes_CRC_exact": true,
+    "artifact_id": 18030738105,
+    "attempt": 1,
+    "candidate_JSON_bytes": 1792038,
+    "candidate_JSON_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+    "manifest_rows": 25,
+    "manifest_sha256": "cc0a9d3079e55f05d56f8dedf811e8591b4a6ecba084ce8e790ace1edfff7c54",
+    "members": 26,
+    "original_candidate_archive_bytes": 511335,
+    "original_candidate_archive_sha256": "e58f53631406cd26046ed20cc725fbfe956bb22d8627b1c80cbaf15e072749af",
+    "original_log_checkout": [
+      {
+        "command_line": 3381,
+        "sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+        "value_line": 3382
+      }
+    ],
+    "producer_job": 161574999327,
+    "producer_log_sha256": "d296ddb48bd3ab4eefd301aee5e82cfef356a68ccfd5372d82cd65b9f32a44ea",
+    "qualification": "Original whole Linux producer log and API/ZIP/JSON bytes retained. Derived Freeze/loader/upload excerpts are not a separately retained original Freeze.stdout. No loader/build/test rerun. Local661 observer exit1 remains separate; no component/native/Host/currentCI acceptance inferred.",
+    "raw_closure_archive": "CANDIDATE-CLOSURE-01\\CANDIDATE-RAW-01.zip",
+    "raw_closure_archive_bytes": 1798205,
+    "raw_closure_archive_sha256": "607882c65f2626e2045d18b8ba5769e1a8288348cf625b65eb722bda272049d6",
+    "recorded_utc": "2026-12-28T07:43:06.600715+00:00",
+    "run": 52248809527,
+    "runtime_release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+    "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+    "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
+  },
+  "check_annotation_count": 35,
+  "check_annotation_levels": {
+    "warning": 35
+  },
+  "check_count": 40,
+  "checks": {
+    "skipped": 6,
+    "success": 34
+  },
+  "independent_sourceCI_rollup": "shared_memory reading local original bytes; pending final verdict at this packet time",
+  "job_count": 39,
+  "jobs": {
+    "skipped": 6,
+    "success": 33
+  },
+  "mechanical_review": "afc2ff1c42c39a5fc4c739d355ba9b5f3bde515a +75f1318116f02307acf6591c4f9c1336de7b6a3c qualified composition only",
+  "next": "Independent original SourceCI rollup and full raw remote custody; root alone decides B freeze/current production reconciliation. No merge/publication approval.",
+  "original_artifact_archives": 17,
+  "original_payload_bytes_reused_not_redownloaded": true,
+  "original_terminal_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T075934863543Z",
+  "payloads": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\payload-captures\\20261228T080154192963Z\\PAYLOADS.json",
+  "production_changed": false,
+  "quiet_summaries": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\audits\\20261228T080530332089Z\\QUIET-SUMMARIES.json",
+  "recorded_utc": "2026-12-28T08:09:52.360989+00:00",
+  "required4": [
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Backend preflight",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+          "id": 161574999826,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809527/job/161574999826"
+        }
+      ]
+    },
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Backend security contracts",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+          "id": 161574998964,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809299/job/161574998964"
+        }
+      ]
+    },
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Frontend build",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+          "id": 161574999327,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809527/job/161574999327"
+        }
+      ]
+    },
+    {
+      "all_visible_required_success": true,
+      "app_id": 15368,
+      "context": "Frontend dependency and CSP checks",
+      "visible_checks": [
+        {
+          "conclusion": "success",
+          "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+          "id": 161574999721,
+          "status": "completed",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809299/job/161574999721"
+        }
+      ]
+    }
+  ],
+  "required4_all_success": true,
+  "risk": "FINAL-RISK.json",
+  "skipped_jobs": [
+    {
+      "conclusion": "skipped",
+      "execution_proof": false,
+      "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809384/job/161575775947",
+      "id": 161575775947,
+      "name": "Frontend Snapchat settings tests and build",
+      "run_id": 52248809384,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "conclusion": "skipped",
+      "execution_proof": false,
+      "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809384/job/161575777501",
+      "id": 161575777501,
+      "name": "Backend settings and zero-write regressions",
+      "run_id": 52248809384,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "conclusion": "skipped",
+      "execution_proof": false,
+      "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809527/job/161575887761",
+      "id": 161575887761,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "run_id": 52248809527,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "conclusion": "skipped",
+      "execution_proof": false,
+      "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809527/job/161575941768",
+      "id": 161575941768,
+      "name": "Emergent manual redeploy required",
+      "run_id": 52248809527,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "conclusion": "skipped",
+      "execution_proof": false,
+      "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809542/job/161575621166",
+      "id": 161575621166,
+      "name": "Publication backend and existing write guards",
+      "run_id": 52248809542,
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "conclusion": "skipped",
+      "execution_proof": false,
+      "head_sha": "7893bd5328ae004617b9ee33ba721feda57ba447",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809542/job/161575621521",
+      "id": 161575621521,
+      "name": "Publication frontend and existing media flow",
+      "run_id": 52248809542,
+      "status": "completed",
+      "steps": []
+    }
+  ],
+  "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "source_Draft_PR": 2615,
+  "source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_or_B_or_CI_mutation": false,
+  "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8",
+  "unproven_checkout_jobs": [],
+  "unresolved_payload_errors": [],
+  "verdict": "QUALIFIED_PASS_ORIGINAL_CURRENT_SOURCE_CI",
+  "whole_run_log_archives": 17,
+  "workflows": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809527,
+      "name": "Mezan Release Readiness",
+      "path": ".github/workflows/mezan-production-release.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809527"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809263,
+      "name": "Mobile Order Tracking",
+      "path": ".github/workflows/mobile-order-tracking.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809263"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809510,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809510"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809384,
+      "name": "Snapchat Settings Management V2",
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809384"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809399,
+      "name": "Snapchat Integrations V2",
+      "path": ".github/workflows/snapchat-integrations-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809399"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809550,
+      "name": "Snapchat Reporting V2 Shadow",
+      "path": ".github/workflows/snapchat-reporting-v2.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809550"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809475,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "path": ".github/workflows/background-workers-qoyod-two-hour.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809475"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809378,
+      "name": "Qoyod Payment Freshness",
+      "path": ".github/workflows/qoyod-payment-freshness.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809378"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809289,
+      "name": "Mezan MCP Gateway security tests",
+      "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809289"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809306,
+      "name": "Snapchat MCP native management",
+      "path": ".github/workflows/snapchat-mcp-management.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809306"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809542,
+      "name": "Snapchat Direct Active Publication",
+      "path": ".github/workflows/snapchat-campaign-publication.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809542"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809478,
+      "name": "G47 Focused Integration",
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809478"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809299,
+      "name": "Security Gate",
+      "path": ".github/workflows/security-gate.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809299"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809255,
+      "name": "AMASI AI management contracts",
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809255"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809410,
+      "name": "Operational Stock Eligibility",
+      "path": ".github/workflows/operational-stock-eligibility.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809410"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809265,
+      "name": "CodeQL",
+      "path": ".github/workflows/codeql.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809265"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "id": 52248809377,
+      "name": "Operational Balance Web",
+      "path": ".github/workflows/operational-balance-web.yml",
+      "status": "completed",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52248809377"
+    }
+  ]
+}

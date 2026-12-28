@@ -1,0 +1,16 @@
+{
+  "CLI_escape_refusal": "First canonical producer joblog GET retained an empty log plus local GH terminal-escape output refusal; --allow-escape-sequences corrected output only. Existing candidate artifact/JSON were reused, no CI rerun.",
+  "CodeQL": "Original same-check NEUTRAL/title1 configuration not found becomes terminalSUCCESS/No new alerts in code changed by this pull request without rerun. SpecificCodeQL0annotations does not imply global0;35current check annotations and runner/deprecation warnings retained. No claim that all pre-existing branch alerts are absent.",
+  "CodeQL_partial_transport": "Original individual JS log GET timed out after310294 partial bytes,exit1 retained. Complete793100-byte original full-job member in already-fetched whole-run ZIP was used with exact SHA/CRC instead; no repeated GET and no synthetic reconstructed log.",
+  "Snap_module": "Existing registered native_data_sync module ran in original quiet contexts161P3SKIP and209P0SKIP; there is no per-node Snap XML. Do not claim52fresh per-node CI records from those contexts. Local52/111 and localintegrated661 remain separate evidence layers.",
+  "acceptance": "Qualified current original SourceCI evidence only; not candidate semantic approval, B intent freeze, HostB adapter, native Code, production verification, paid-action authority or hard-cap proof.",
+  "candidate": "Original JSON1792038B/SHA73d043dd remains unchanged from artifact18030738105. Whole producer log retained; original standaloneFreeze.stdout unavailable, excerpts are derived. Independent input6218b196 is separate; no loader/build rerun.",
+  "environments": "Linux CI job environments differ; per-job ENVIRONMENT-LINES and whole logs are authoritative. Do not call every job Ubuntu22 or Python3.12. WindowsCPython3.13 local tests and observerexit1/661XML remain separate.",
+  "identity": "33 actual log checkouts=17 literal7893 and16 PR mergef2da8426934fe8e8414a7da1d8bb794846e9a7bc. Both Git trees exactly288c; merge parents D465 and7893. Merge checkouts are never relabeled literal source.",
+  "performance": "Any CI timing/cold-capacity samples are synthetic CI observations, not live production latency or business/provider capacity proof.",
+  "quiet_qualifications": "Retain whole logs and current QUIET-SUMMARIES: native/provider quiet104P+29SKIP and3otherSKIP, Security88P+1deselected, plus any other displayed summaries. They are not silently converted to fully executed coverage.",
+  "remaining_business_gaps": "Current account-wide commitment/reporting-lag and monetary authority qualifications remain. Passing SourceCI does not invent complete persisted catalogue or future money exposure witness.",
+  "skips": "6 conditionally skipped jobs have no execution/checkout proof. Source clean-clone Emergent adapter/manual publication jobs are among the skips; engine/dispatcher source checks do not supply future B Host/HTTP acceptance.",
+  "source_scope": "No source/workflow/limit/flag edits, CI rerun/dispatch/cancel, cloud/app/lease/merge/provider/financial/advertising/publication action occurred in this collection.",
+  "test_counting": "20914 are fresh XML testcase instances across separately scoped suites/artifacts, not unique tests and not the local661 result. XML0SKIP does not mean global0SKIP:6jobs and quiet native/provider cases remain skipped/deselected."
+}

@@ -1,5 +1,5 @@
 {
-  "all_sourceCI_gates": "Not yet terminal, no all-pass claim",
+  "all_sourceCI_gates": "17workflowSUCCESS attempt1 +required4SUCCESS; skips and warnings retained",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "current_candidate": {
     "acceptance": "CURRENT_SOURCE_CANDIDATE_INPUT_ONLY",
@@ -32,10 +32,11 @@
     "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
     "source_tree": "288c92f896dbc1c31faac239751e6bfe6a4646a8"
   },
-  "latest_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T074051469535Z",
-  "next": "Collect original terminal run/job logs, artifacts, XML, actual checkouts, annotations, conditional skips and required contexts. Reuse this candidate payload once. No CI rerun/cancel, source/B/merge/Code/native/publication action.",
+  "final_report": "FINAL-REPORT.json",
+  "latest_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_7893_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T075934863543Z",
+  "next": "Complete independent rollup and raw remote readback; root alone owns B freeze/release. No CI/provider/source action.",
   "owner_Actions_GET": "r11_port_after_guard only; metadata_capture_ff reviews retained bytes without repeatedGET",
-  "phase": "ORIGINAL_SOURCE_CI_IN_PROGRESS_CANDIDATE_INPUT_CAPTURED",
+  "phase": "ORIGINAL_SOURCE_CI_TERMINAL_QUALIFIED_PASS_FINAL_RAW_SEALED_FOR_REMOTE",
   "production_changed": false,
   "source": "7893bd5328ae004617b9ee33ba721feda57ba447",
   "source_Draft": true,
