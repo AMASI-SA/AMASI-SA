@@ -1,0 +1,24 @@
+{
+  "commit": "0d3470824a59dde74a7d718ecddb3196839a69a3",
+  "URL": "https://raw.githubusercontent.com/AMASI-SA/AMASI-SA/0d3470824a59dde74a7d718ecddb3196839a69a3/docs/operations/AMASI-AI-MANAGEMENT-20261226/B3-NATIVE-ACTUAL-ATTEMPT01/NATIVE-B3-FCA5-RAW-01.zip",
+  "method": "Independent HTTPS raw immutable GitHub commit download; no sender object store or alternate used",
+  "HTTP_status": 200,
+  "headers": {
+    "Content-Type": "application/zip",
+    "Content-Length": "5311360",
+    "ETag": "\"3d531f4c94b3700c0d6629aae318449c77a7c46ac5c4751b13bbe7146e35214e\"",
+    "Last-Modified": null,
+    "Date": "Mon, 28 Dec 2026 02:32:35 GMT"
+  },
+  "started_utc": "2026-12-28T02:32:33.773356+00:00",
+  "finished_utc": "2026-12-28T02:33:12.365958+00:00",
+  "archive_bytes": 5311360,
+  "archive_sha256": "186796911ed0f317253e14a0c1da1f8d3017afb1e20173e7cb8eb0c5bbe0f285",
+  "archive_members": 652,
+  "all_capture_rows_verified_from_remote": 651,
+  "all_original_native_rows_verified_from_remote": 635,
+  "CRC_PASS": true,
+  "remote_bytes_equal_private_Code_download": true,
+  "separate_Git_readback": "Not claimed here; original single Git fetch is pending or retained as its own transport result. No repeated Git push, native run or build.",
+  "scope": "COMPLETE_REMOTE_NATIVE_RAW_CUSTODY_NOT_PUBLICATION"
+}

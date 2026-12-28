@@ -1,0 +1,222 @@
+{
+  "created_UTC": "2026-12-28T02:28:04.141104+00:00",
+  "verdict": "QUALIFIED_PASS_ORIGINAL_B3_ISOLATED_NATIVE_BUILD_PACKAGE_REHEARSAL_ONLY",
+  "material_findings": [],
+  "specification_verdict": "PASS bounded original native command/loader/Git/host/package/main-state evidence requirements",
+  "engineering_quality_verdict": "Qualified PASS. No material native input finding; original status imports, prior owner evidence and Cloud/live boundaries remain explicit.",
+  "identity": {
+    "A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "J8b": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "A3_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+    "B3_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+    "J8b_tree": "074e915dbc3b06b60124e1eb3c7c72aba9111759",
+    "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "raw_intent_SHA256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460"
+  },
+  "original_result": {
+    "A": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "B": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "RG": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "failure": null,
+    "financial_provider_model_calls": false,
+    "finished_utc": "2026-12-28T02:17:46.405617+00:00",
+    "lease_publish_operations": false,
+    "main_untracked_not_enumerated_or_modified": true,
+    "monitor_is_observation_not_lease_or_atomic_fence": true,
+    "observed_main_state_acceptable": true,
+    "original_status_operation_lock_side_effect_disclosed": true,
+    "preview_http_runtime_acceptance": "NOT_RUN_BY_EXPLICIT_SCOPE",
+    "result": "ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT",
+    "wrapper_performed_no_cleanup": true
+  },
+  "original_launcher_exit": 0,
+  "original_native_finished_UTC": "2026-12-28T02:17:46.405617+00:00",
+  "raw_custody": {
+    "original_ZIP_bytes": 5311360,
+    "original_ZIP_SHA256": "186796911ed0f317253e14a0c1da1f8d3017afb1e20173e7cb8eb0c5bbe0f285",
+    "ZIP_members": 652,
+    "all651_capture_rows_byte_hash_verified": true,
+    "all635_original_native_rows_byte_hash_verified": true,
+    "full_CRC_PASS": true,
+    "original_manifest_bytes": 115476,
+    "original_manifest_SHA256": "c298e3364bb93ef1af075316cf7e77afbfc96ff5a3091595b8d76ec538b5cd4e",
+    "root_original_raw_remote_preservation": "Root is preserving separately; this reviewer read the supplied local exact original bytes and did not reacquire native evidence."
+  },
+  "current_native_commands": {
+    "count": 309,
+    "all_stdout_stderr_bytes_and_hash_references_verified": true,
+    "main_readonly_original_operations": 280,
+    "owned_clone_operations": 29,
+    "original_expected_nonzero_diff_checks": [
+      {
+        "index": 79,
+        "label": "nonempty-J-A",
+        "exit": 1
+      },
+      {
+        "index": 111,
+        "label": "nonempty-A-B-intent",
+        "exit": 1
+      }
+    ],
+    "all_other307_command_exits": 0,
+    "actual_native_full_loader_plus_Git_command": {
+      "argv": [
+        "/usr/local/bin/python3",
+        "-c",
+        "from scripts.emergent_deployment_adapter import load_release_intent, verify_release_intent_git; verify_release_intent_git(load_release_intent())"
+      ],
+      "cwd": "/tmp/amasi-v5-linux-rehearsal-h6zez34r/repo",
+      "ended_utc": "2026-12-28T02:15:26.126865+00:00",
+      "exit": 0,
+      "index": 119,
+      "label": "original-intent-validator",
+      "owned_process_group": 8726,
+      "started_utc": "2026-12-28T02:15:23.922971+00:00",
+      "stderr": "logs/0119-original-intent-validator.stderr",
+      "stderr_record": {
+        "bytes": 169,
+        "sha256": "f5a3dd76a2cdb290ca90b85174c84fbf3da91cff25649ac37e5684ffff26ea92"
+      },
+      "stdout": "logs/0119-original-intent-validator.stdout",
+      "stdout_record": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stop_reason": null,
+      "timeout_seconds": 180
+    },
+    "public_clone_and_source_ancestry_full_history_intent_checks_succeeded": true,
+    "actual_original_frontend_verify_package_verify_and_CI_identity_assertions_exit0": true,
+    "actual_own_clone_Git_removed_before_build_and_verifiers_restored_before_final_B_clean_checks": true,
+    "all_timestamps_timezone_aware_and_ordered": true
+  },
+  "native_main_observations": {
+    "count": 40,
+    "each_seven_original_raw_command_outputs_exact_bound": true,
+    "all_guard_active_false": true,
+    "all_HEAD_J8b_branchproduction_tree_J8b_tracked_clean": true,
+    "before_and_after_snapshots_exact_bound": true,
+    "original_status_operation_lock_side_effect_disclosed": true,
+    "untracked_not_enumerated_or_modified_by_wrapper": true,
+    "observation_not_lease_or_atomic_fence": true,
+    "source_only_or_fresh_prefix_import_trace_claim": false,
+    "qualification": "Actual original status from tracked script path after source fingerprint/HEAD checks. -B/DWB does not prevent cache reads; no fresh-prefix argument/import tracing is claimed. Actual AGENTS requires original inactive status, not a source-only claim."
+  },
+  "actual_native_host": {
+    "system": "Linux",
+    "architecture": "aarch64",
+    "Python": "3.11.18",
+    "host_Node": "24.19.0",
+    "host_Yarn": "1.22.22",
+    "governed_Node": "22.23.2",
+    "governed_Yarn": "1.22.22",
+    "Github_markers": [],
+    "CI_present": false,
+    "overall_timeout_seconds": 2700,
+    "main_poll_seconds": 10,
+    "outer_yarn_frozen_install_seconds": 30.520378,
+    "plain_yarn_build_seconds": 77.525885,
+    "duration_qualification": "Original command wall times, not a comparative/Production performance result."
+  },
+  "helper_and_operator": {
+    "immutable_helper_source": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+    "runner_SHA256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+    "all_three_captured_runtime_helper_files_raw_Git08_exact": true,
+    "whole_helper_AST_equals_C90_after_only_GIT_ASKPASS_PYTHONSTARTUP_parent_rejection_string_removals": true,
+    "child19key_allowlist_unchanged_and_does_not_forward_those_two": true,
+    "operator_SHA256": "52ec4d1ec92697b242951e125e38a26254023ebc7faa366c228337258e41409a",
+    "bootstrap_SHA256": "87fdb7cb56a2ff4bdd721c27daf4280211035cdcba464935c05ed2c000afb7aa",
+    "current_capture_matches_static_reviewed_operator_bootstrap": true,
+    "historical_C90_first_exit2": "Preserved by original bc18cd7f92e14326ae23cd10cd62ddc1c41b361a and root historical packet; not relabeled as success or rerun in this review."
+  },
+  "current_generated_output_and_packages": {
+    "tar_members": 402,
+    "regular_files": 396,
+    "directories": 6,
+    "all_directories_mode": "0755",
+    "all_regular_modes_sizes_hashes_exact_to_both_current_Hosts": true,
+    "frontend_build_regular_files": 393,
+    "full_buildmeta_files_rows": 392,
+    "public_files": 390,
+    "other_three_regular_files": [
+      "frontend/.release/reproducible-build.json",
+      "backend/release_identity.json",
+      "release/release-intent-v5.json"
+    ],
+    "tracked_intent_exact_current_B_candidate": true,
+    "runtime_identity_and_two_clean_proof_exact_current_candidate": true,
+    "all_metadata_file_hashes_and_two_nonpublic_headers_bound": true,
+    "frontend_package_records": 1899,
+    "backend_package_records": 1760,
+    "native_package_proof": {
+      "backend": {
+        "file_count": 1760,
+        "git_directory_present": false,
+        "health_verified": true,
+        "identity": {
+          "bytes": 617926,
+          "path": "release_identity.json",
+          "sha256": "5c6bb56b3d4d783df0b185684a08341aee6d0b80523c5b133c01c4e09dbfee78"
+        },
+        "isolated_verified": true,
+        "package_tree_sha256": "9cbe5babdabddf5756be0a58442a2251b7c5d2a0ef5ad33f40b9a7b7fbce9110",
+        "runtime_root": "backend",
+        "sibling_frontend_present": false
+      },
+      "frontend": {
+        "artifact_tree_sha256": "29d16b332c49a6ca3930a24c4f5e444c50f18b56a09665dd90c1a92df8683ff9",
+        "build_meta": {
+          "bytes": 612646,
+          "path": "build/build-meta.json",
+          "sha256": "cd15d5a62a9a853d57043e54d7aee60f6c2f9f3f816c1f4ee7fe0abd02f230bf"
+        },
+        "content_type_contract": "application/json",
+        "file_count": 1899,
+        "isolated_runtime_artifact_verified": true,
+        "package_tree_sha256": "7d7d17df3c6c176c162eb2e1ec0085a6527d56a7af446f9cd17efe1cfe036346",
+        "runtime_root": "frontend",
+        "static_root": "frontend/build"
+      },
+      "kind": "mezan_release_package_boundary_proof_v1",
+      "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+      "schema_version": 1,
+      "source_git_sha": "e460a10f014370d74519b512d5fa9bdb356e8c12"
+    },
+    "full_native_package_proof_JSON_exact_both_original_current_Hosts": true,
+    "native_generated_tar_SHA256": "9a97b9e78f53ad1ab6d151069a4732e73190d67196e7ad953e2d2889027440ee",
+    "current_Host_independent_reference_commit": "8ab4d4bc246094487aa334cac2d7aaf3d0e04052",
+    "current_Host_independent_ZIP_SHA256": "440973003b2f41453a3a1981321be7bbb0e4539dd55760ffd1cd75847f2af761",
+    "full_isolated_package_directory_dump_retained": false
+  },
+  "prior_owner_proof": {
+    "raw_original_verify_receipts_available": false,
+    "raw_receipts_reconstructed": false,
+    "original_owner_verify_repeated_by_reviewer": false,
+    "proof_in_current_capture": "Pinned prior UI observation847B/SHA9d262cd84f857b81fb8a57c8741654edbbbc8f140c3f95269e35c62e4d4c30d8 and explicit qualification only. Not authenticated raw prior verify bytes.",
+    "prepared_strict_raw_owner_wrapper_executed": false,
+    "does_not_prove_current_production_deployment_or_current_lease": true
+  },
+  "independent_prior_current_layers": {
+    "source_composition": "e830dcdf311ba59cb2cebeaad0ffb02ed4a797d5",
+    "canonical_A3_input": "60b1541775ae2104dc4a13bdc024a83f9ea63a09",
+    "B3_structural": "c1e8fdba3886b53d426b01dc6d087c3dd14a9e94",
+    "A3_SourceCI": "199646f18d5785c3a7383c6c4415195d96fa6688",
+    "B3_Hosts": "8ab4d4bc246094487aa334cac2d7aaf3d0e04052",
+    "B3_global_original_CI_Host": "89b88fd02b3013b14d09aa404e1a3bcc9f388b22"
+  },
+  "qualifications": [
+    "Current original one-run raw capture proves the isolated Linux/aarch64 native build/package result only. No tests/builds/loaders/CI or native experiment was executed/rerun by reviewer.",
+    "All309 command records and40 main snapshots are original current B3 data. Two expected nonempty gitdiff checks exit1 at79/111 are preserved; every other command exits0. No failure was waived or relabeled.",
+    "Preview/native HTTP runtime acceptance was explicitly NOT_RUN; original B3 CI Host inline HTTP proofs remain a separate qualified layer. No actual shared Cloud/publication/deployed service/tool result is inferred from native package success.",
+    "Main snapshot status is original guard status, not fresh-prefix/source-only import proof, and not an atomic release lease. Untracked/service/business data is not enumerated or accepted by this snapshot evidence.",
+    "Prior owner verify raw receipts were lost after temporary-root reset and are not fabricated. Only the explicitly pinned historical UI observation/owner comment qualification is retained.",
+    "Full generated396-file bytes/modes and package proof equal both current original B3 Hosts6ab; oldA091/B5887 results/counts are not current evidence. The unchanged helper08 and historical C90 failure are provenance references only.",
+    "Missing financial/fee/COGS/shipping/stock/G-job-charge/budget authority proof remains unknown. This native release-package evidence confers no financial, provider, model or business-write authority.",
+    "Any exact merge/publication needs explicit authorization, fresh original Production gates/owned lease and actual deployment completion+originalverify3; postpublish finance/inventory/tool acceptance remains NOT_RUN here."
+  ],
+  "reviewer_actions": "Read immutable source AST and supplied original ZIP/log/JSON/TAR bytes; write and publish own docs-only review packet. No Code/app/UI/live MCP/provider/model/financial/sourceA/B/intent/permission/CI/lease/merge/publication operations.",
+  "Cloud_publication_or_postpublish_live_acceptance_granted": false
+}

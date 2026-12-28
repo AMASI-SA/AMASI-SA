@@ -1,0 +1,80 @@
+{
+  "state": "READY_FOR_SEPARATE_OWNER_MERGE_AND_PUBLICATION_DECISION",
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "B3": "fca5c691189f9c5e70117a56cd1122a1452320dd",
+  "B3_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "intent_sha256": "b7d61e8f66353444c5081b394f0ef65a3efa1c28dddd51862c7af0769754f460",
+  "PR": 2607,
+  "draft": true,
+  "owner_merge_or_publication_approval_received": false,
+  "production_changed_by_this_release_task": false,
+  "scope": "Financial/team executive-view and reviewed bounded read/export/saved-platform-evidence fixes, preserving inventory/Qoyod baseline. No advertising/worker activation.",
+  "source_CI": {
+    "workflows": 22,
+    "success": 21,
+    "conditional_Creator_skip": 1,
+    "attempts": [
+      1
+    ],
+    "required4_passed": true,
+    "raw_commit": "0d1db1d9ae644df9491606f58adacc2bca0f4ffa",
+    "raw_parts": 45,
+    "raw_bytes": 23270503,
+    "raw_sha256": "bfb569514c60b71494cd645b10de54dd8d27efb6eb7bdcca7c80ee49a4d5ce21",
+    "independent_review_commit": "199646f18d5785c3a7383c6c4415195d96fa6688"
+  },
+  "B3_CI": {
+    "workflows": 22,
+    "success": 21,
+    "conditional_Creator_skip": 1,
+    "attempts": [
+      1
+    ],
+    "required4_passed": true,
+    "raw_commit": "b754afd497a5a67267cc5e855f463f5276ae2262",
+    "raw_parts": 96,
+    "raw_bytes": 50329922,
+    "raw_sha256": "990f4e579c43dec0f59ef4d4451446ead58e08518894d0efecae31846838a1cb",
+    "handoff_commit": "c73f0c13709ba3d22d9a39d5dd4398b6f3dad2bc",
+    "independent_global_review_commit": "89b88fd02b3013b14d09aa404e1a3bcc9f388b22",
+    "independent_Host_review_commit": "8ab4d4bc246094487aa334cac2d7aaf3d0e04052"
+  },
+  "actual_isolated_native": {
+    "started_once": true,
+    "exit": 0,
+    "finished_utc": "2026-12-28T02:17:46.405617+00:00",
+    "commands": 309,
+    "main_clean_exact_inactive_observations": 40,
+    "all_generated_byte_mode_records_equal_both_B3_Hosts": 396,
+    "package_frontend": 1899,
+    "package_backend": 1760,
+    "raw_commit": "0d3470824a59dde74a7d718ecddb3196839a69a3",
+    "raw_bytes": 5311360,
+    "raw_sha256": "186796911ed0f317253e14a0c1da1f8d3017afb1e20173e7cb8eb0c5bbe0f285",
+    "remote_readback_method": "Fresh HTTPS immutable GitHub raw bytes, all651capture+635originalrows/652CRC; sender store not used. Optional separate Git reader stopped after it remained pending; no successful Git readback claimed.",
+    "independent_review_commit": "35909a942dfbf27c73c16365850e98efc43a327a"
+  },
+  "qualifications": [
+    "Original offline Google60/Meta104 skip contexts and one deselected security case retained; quiet Google/TikTok batches are not per-node XML. XML parent-node observations are not unique test totals.",
+    "No fresh-prefix/source-only import claim from original status snapshots; -B/DWB prevents writes only.",
+    "Previous owner raw /tmp receipts disappeared after restoration; earlier actual read remains pinned as UI-only observation, not reconstructed bytes or a repeated verify.",
+    "Actual shared /app build, new Cloud Build handoff, new Deployment Succeeded plus original verify3, and fresh ChatGPT descriptor/financial/inventory acceptance remain required after authorization.",
+    "Historical Production under-two-second PERF-1 not demonstrated by synthetic CI timing.",
+    "SAR15000 hard delivery ceiling and continuous advertising/worker activation are not certified or enabled by this view."
+  ],
+  "independent_R3_clock_followup": {
+    "source_commit": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+    "part_of_B3": false,
+    "state": "WIP normal task branch; independent review; no release approval or activation"
+  },
+  "postpublish_plan": {
+    "docs_commit": "131da5d28d9e7c07741702e30957911e66423f98",
+    "core_financial_calls": 7,
+    "inventory_max_calls": 12,
+    "actual_new_release_calls": 0,
+    "actual_deployment_D": null
+  },
+  "next_safe_action": "Obtain separate exact owner authorization for normal merge/publication of PR2607 B3 from A3. Then preserve ancestry/tree, perform fresh inactive guard and actual /app FF+governed rehearsal, prepare/prepublish, one publish, explicit newer success plus original verify3/inactive, then fresh ChatGPT plan. No old approval reused."
+}

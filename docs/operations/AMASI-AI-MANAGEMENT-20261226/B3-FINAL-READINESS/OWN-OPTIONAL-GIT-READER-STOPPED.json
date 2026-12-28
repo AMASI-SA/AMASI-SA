@@ -1,0 +1,7 @@
+{
+  "scope": "Only this task waiting Git readback reader",
+  "parent": 5856,
+  "native_build_or_publish_repeated": false,
+  "verified_independent_HTTPS_archive_sha256": "186796911ed0f317253e14a0c1da1f8d3017afb1e20173e7cb8eb0c5bbe0f285",
+  "stopped_process": 55636
+}

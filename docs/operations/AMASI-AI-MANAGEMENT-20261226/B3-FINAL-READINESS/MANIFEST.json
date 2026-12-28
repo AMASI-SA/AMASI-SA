@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 61,
+      "sha256": "22106984a6c1274ead5c283789ca11d75b303658949aaa627698747e7b2d6160"
+    },
+    {
+      "path": "B3CI-REMOTE-READBACK.json",
+      "bytes": 614,
+      "sha256": "a586124b27548c3b0ffc9c4459435b203891eb4dd47517a3704881468441b3a8"
+    },
+    {
+      "path": "NATIVE-RAW-PUSH-FIRST-TIMEOUT.txt",
+      "bytes": 201,
+      "sha256": "e8a3e4dff03e7aadc84ef678f19725a0743ccf261fb7cf0889f49c8f3c1c6683"
+    },
+    {
+      "path": "OWN-OPTIONAL-GIT-READER-STOPPED.json",
+      "bytes": 273,
+      "sha256": "6432762b33c0da531c1a078582ed71e4af1224038d7f8ab975934864b1aa7278"
+    },
+    {
+      "path": "ROOT-B3-GLOBAL-CI-CUSTODY.json",
+      "bytes": 575,
+      "sha256": "8daa322dc3f88cd851d2c94fad6e73f09a37a262256cd81ac8711dd622d61353"
+    },
+    {
+      "path": "ROOT-NATIVE-ACCEPTANCE.json",
+      "bytes": 1914,
+      "sha256": "ee7ed84863e7d91605f9210f34482e5265f6c012202ea27960c2d443661b109d"
+    },
+    {
+      "path": "ROOT-PEER-GLOBAL-CI-REPORT.json",
+      "bytes": 26211,
+      "sha256": "1f4e177ea59431453b87522b40903fd507875112e51e4e5d65e2a7fb91c64635"
+    },
+    {
+      "path": "ROOT-PEER-NATIVE-REPORT.json",
+      "bytes": 12390,
+      "sha256": "da5e842a24a7edd6ad39b4518cb3c74ea673ac21ff2b9c01410a21b58d825cac"
+    },
+    {
+      "path": "ROOT-PEER-SOURCE-CI-REPORT.json",
+      "bytes": 22201,
+      "sha256": "78a9b58e3fc66edb85a24df43afd4c2b5564cb6e8925aadc5f1fcaa7484d1e04"
+    },
+    {
+      "path": "ROOT-REMOTE-NATIVE-HTTPS-READBACK.json",
+      "bytes": 1326,
+      "sha256": "ed0680b9929358861b5593618e811e41d22c55372b8de6a154964e554febc577"
+    },
+    {
+      "path": "SOURCECI-REMOTE-READBACK.json",
+      "bytes": 548,
+      "sha256": "219db2347f15b04149df0bfb251fe62d2580f3a4fc60fbbd4a6881b8ed1cd328"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 4363,
+      "sha256": "443b3e75a632200d96aeb09d1eb9d4d3a514e189856a34d827d6e0a655101331"
+    }
+  ]
+}

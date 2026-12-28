@@ -1,0 +1,1 @@
+Command '['git', '-C', 'C:\\Users\\amasi\\.codex\\worktrees\\mezan-ads-readonly-20261226\\AMASI-SA', 'push', 'origin', 'HEAD:refs/heads/codex/mezan-ads-readonly-20261226']' timed out after 90 seconds
